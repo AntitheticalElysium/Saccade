@@ -152,7 +152,9 @@ class Calibration:
 
     def load(self, st):
         self.offset, self.world, self.versions = st["offset"].cpu(), st["world"].cpu(), st["versions"]
-        self.S = {tuple(float(x) for x in k.strip("()").split(",")): v for k, v in st["S"].items()}
+        self.S = {tuple(float(x) for x in k.strip("()").split(",")): v.cpu() for k, v in st["S"].items()}   # on the CPU, as
+                                                                         # observe keeps them (11-25: a checkpoint loads them
+                                                                         # onto the GPU, and stage B's first flush failed)
         self.N = {tuple(float(x) for x in k.strip("()").split(",")): v for k, v in st["N"].items()}
 
     def score(self):

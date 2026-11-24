@@ -1,6 +1,14 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
-## Stage B on the ninth stage A: reading 1 and the identity swap pass (readings 3 and 4 pending)
+## Stage B on the ninth stage A: readings 1, 4 and 6 pass; reading 3 has no headroom to test repair
+
+**Verdict.**
+- The world redraws revisited places from the agent's own location code (reading 1), and draws what the read hands
+  it (reading 6).
+- Memory carries into 16-step dreams when the dream's motion is right (reading 4).
+- Reading 3, the central causal chain, fails its bar and cannot test repair here. With tracking, the outages cost
+  the drawing almost nothing: the clean-sense reference is +0.0001 over no recognition. So there is nothing for
+  repair to recover.
 
 **Stage B ran 2,000 updates** on the recalibrated ninth stage A (`run/denoiser_2000.pt`, `world_train.log`,
 `run/train_log.json`).
@@ -36,6 +44,47 @@ first sighting:
 **Reading 6, the identity swap.** With plausible donors from another place injected, the drawn cell takes the donor's
 class 0.664 of the time, against 0.288 with empty memory: **+0.376** (bar ≥ +0.30; stage 1 +0.56). The world draws
 what the read hands it.
+
+**Reading 3, the causal chain** (1,000 outage-and-return events of 8, 16 or 32 steps, 4,436 target cells first seen
+during the outage and revisited after the return, `reading3_2000.json`):
+
+| Arm | Agreement, all target cells | Surprising target cells |
+|---|---|---|
+| Empty memory | 0.650 | 0.329 |
+| No recognition | 0.722 | 0.382 |
+| Current code corrected only | 0.724 | 0.383 |
+| Current code plus repair | 0.724 | 0.383 |
+| Clean sense (never withheld) | 0.722 | 0.400 |
+
+- **Fails its bar.** Repair minus current-only is -0.0001 [-0.0003, +0.0002], against the bar of +0.10.
+- **The reading has no headroom.** The clean-sense reference gains +0.0001 over no recognition on all target cells,
+  and +0.018 on surprising ones. The PLAN's competing explanation, "the sense's return fixes it", is what happens:
+  tracking keeps outage drift near zero (median 0.04 cells; 26% of returns drift beyond WIDTH), so the outages
+  barely hurt the drawing.
+- What this rules out: repair paying at this scale and in this setting. It does not test repair under drift that
+  matters. Memory itself helps on these cells: +0.072 over empty.
+- **Not computed by this run:** 3b, wrong corrections accepted on mined lookalikes. The gates report 4 right poses
+  spoiled among 165 commits.
+
+**Reading 5, the one-step motion cost** (2,102 revisit cells during outages): drawn at the predicted code 0.882,
+at the true code 0.888, a cost of 0.006.
+
+**Reading 4, dreams** (16-step dreams from real starts, motion sampled; `dream_2000.json`):
+
+| Since last seen | Memory, dream motion right | Empty memory, motion right | Memory, motion wrong | Empty, motion wrong |
+|---|---|---|---|---|
+| ≤ 16 steps | **0.933** (2,942 cells) | 0.662 | 0.685 | 0.659 |
+| 17-64 | 0.910 | 0.649 | 0.610 | 0.528 |
+| 65+ | 0.873 | 0.514 | 0.647 | 0.521 |
+
+- **Passes:** 0.933 ≥ 0.85 where the dream's motion is right, and +0.271 over empty memory (bar +0.20).
+- The dream's sampled motion is right on 0.372 of steps. Where it is wrong, memory helps far less (+0.03 at ≤ 16
+  steps).
+- **Paired repair in dreams:**
+  - pose wrong, ≤ 16 steps: repaired 0.730 against unrepaired 0.728;
+  - pose right, ≤ 16 steps: 0.945 against 0.952 (1,575 cells).
+  - The PLAN asks for an interval; this run's reading 4 does not compute one. The effect is near zero, as in reading
+    3.
 
 ## Ninth stage A, the location code as the only state and associative retrieval: all four gates pass, two at the bar
 

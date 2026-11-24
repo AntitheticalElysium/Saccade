@@ -172,7 +172,9 @@ def train(updates=2000, saves=(1000, 2000)):
     carry, cache, record = ck["carry"], ck["cache"].to(DEV), ck["record"].to(DEV)
     sb = StreamBatch(parts, d["streams"], split["train"], spos, start)
     calib = parts["calib"]
-    base, micro = ck["state"]["update"], d["accumulate_at_64"]
+    base, micro = ck["state"]["update"], int(os.environ.get("STAGEB_MICRO", d["accumulate_at_64"]))   # 11-25: 4 x 4
+                                                                         # streams (the same mean gradient over the 16) after
+                                                                         # an out-of-memory at 2 x 8
     log, t0, losses, tmem = [], time.time(), [], 0.0
     for u in range(1, updates + 1):
         chunk = streams.next(64)

@@ -179,7 +179,7 @@ class Motion(nn.Module):
 
     def forward(self, p, v, a):
         o = self.net(torch.cat([p.flatten(1).float(), v.float(), F.one_hot(a.clamp(min=0), 17).float()], -1)).view(-1, KM, 5)
-        return o[..., 0].log_softmax(-1), o[..., 1:3], o[..., 3:5].clamp(-7, 3)
+        return o[..., 0].log_softmax(-1), o[..., 1:3], o[..., 3:5].clamp(-3, 3)    # σ ≥ 0.05: no degenerate spikes
 
     def nll(self, p, v, a, d):
         lp, mu, ls = self(p, v, a)
@@ -410,7 +410,11 @@ def outage_mask(T, rng):
 
 # ---------------------------------------------------------------- stage A: the outage schedule, and the parts reused unchanged
 
-def train_motion(data, passes=4):
+def train_motion(data, passes=8):
+    """The motion model by maximum likelihood on the sense. Fixed 11-24 after the sixth stage A: the first stage A's
+    model had collapsed to "stay" for every command (exact discrete displacements drove its components into
+    degenerate spikes, with no spread floor and no clipping). Each component's spread now has a floor, gradients are
+    clipped, and training runs 8 passes."""
     mot = Motion().to(DEV)
     opt = torch.optim.Adam(mot.parameters(), lr=1e-3)
     X = [(r["p"][:-1].float(), r["v"][:-1].float(), r["prev_action"][1:], sensed(r)[1:]) for r in data]
@@ -421,9 +425,23 @@ def train_motion(data, passes=4):
         for i in range(0, len(P), 512):
             b = perm[i:i + 512]
             loss = mot.nll(P[b].to(DEV), V[b].to(DEV), A[b].to(DEV), Dd[b].to(DEV)).mean()
-            opt.zero_grad(); loss.backward(); opt.step(); tot += float(loss) * len(b)
+            opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(mot.parameters(), 1.0); opt.step(); tot += float(loss) * len(b)
         print(f"motion pass {ps} nll {tot / len(P):.4f}", flush=True)
     return mot
+
+
+def motion_check(mot, data):
+    """Per command class on held-out episodes: how often the motion model's selected motion is the sensed one."""
+    P = torch.cat([r["p"][:-1].float() for r in data]); V = torch.cat([r["v"][:-1].float() for r in data])
+    A = torch.cat([r["prev_action"][1:] for r in data]); D = torch.cat([sensed(r)[1:] for r in data])
+    with torch.no_grad():
+        mode = torch.cat([mot.mode(P[i:i + 4096].to(DEV), V[i:i + 4096].to(DEV), A[i:i + 4096].to(DEV))[0].cpu() for i in range(0, len(P), 4096)])
+    right = (mode - D).abs().amax(-1) < 0.5
+    move = (A >= 1) & (A <= 4)
+    res = {"movement_commands": int(move.sum()), "movement_right": float(right[move].float().mean()),
+           "movement_moved": float((D[move].abs().sum(-1) > 0).float().mean()), "other_right": float(right[~move].float().mean())}
+    print("motion check", json.dumps(res), flush=True)
+    return res
 
 
 def train_code(data, steps=2000):
@@ -597,7 +615,7 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
                                  keep_log=True, post_hook=post, gate=gate, ref=diag)
         for b, i in enumerate(idx):
             n = grp[b]["T"] + 1
-            out[i] = {"xpre": xpre[b, :n].cpu(), "xpost": xpost[b, :n].cpu(), "X": mem.X[b, :n].cpu(), "xtrue": XT[b, :n].cpu(),
+            out[i] = {"vo": (int(mem._vo_used), int(mem._vo_asked)) if b == 0 else (0, 0), "xpre": xpre[b, :n].cpu(), "xpost": xpost[b, :n].cpu(), "X": mem.X[b, :n].cpu(), "xtrue": XT[b, :n].cpu(),
                       "var": mem.var[b, :n].cpu(), "log": mem.log[b], "commits": mem.commits[b], "cands": mem.cands[b],
                       **{k: v[b, :n].cpu() for k, v in rec.items()}}
         del mem
@@ -699,7 +717,7 @@ def save(parts, path=None):
     torch.save({k: parts[k].state_dict() for k in ("motion", "code", "key", "cell", "gate")} |
                {"commit": parts["commit"].state_dict() if parts.get("commit") is not None else None,
                 "platt": parts.get("platt"), "commit_platt": parts.get("commit_platt"),
-                "theta": parts["theta"], "tau": parts.get("tau"), "calib": parts["calib"].state(), "stats": parts.get("stats")}, path or RUN / "location_v2.pt")
+                "theta": parts["theta"], "tau": parts.get("tau"), "vo": parts.get("vo", False), "calib": parts["calib"].state(), "stats": parts.get("stats")}, path or RUN / "location_v2.pt")
 
 
 def load(path=None):
@@ -711,27 +729,33 @@ def load(path=None):
     parts["calib"].load(st["calib"])
     parts["theta"], parts["stats"], parts["tau"] = st["theta"], st.get("stats"), st.get("tau")
     parts["platt"], parts["commit_platt"], parts["commit"] = st.get("platt"), st.get("commit_platt"), None
+    parts["vo"] = st.get("vo", False)
     if st.get("commit") is not None:
         parts["commit"] = CommitGate().to(DEV); parts["commit"].load_state_dict(st["commit"]); parts["commit"].eval().requires_grad_(False)
     return parts
 
 
-def stage_a(n_train=270, smoke=False):
-    """The recognition parts and the gate, on the first stage A's calibration, motion model and code (unchanged)."""
+def stage_a(n_train=200, smoke=False):
+    """Stage A (amended 11-24 after the sixth): the camera calibration and the position code are the first stage A's
+    (unchanged); the motion model is retrained (fixed); the key, the verifier and the motion model train on TRAIN 0-199;
+    the gates fit on 0-119; τ and both gates' calibration use TRAIN 200-269, which no training touches; 270-299 stay
+    held out for the gates."""
     t0 = time.time()
     data = train_data()
     tr = data[:8] if smoke else data[:n_train]
+    cal_eps = data[200:204] if smoke else data[200:270]
     first = torch.load(RUN / "location.pt", map_location=DEV, weights_only=False)
-    parts = {"calib": Calibration(), "motion": Motion().to(DEV), "code": Code().to(DEV)}
+    parts = {"calib": Calibration(), "code": Code().to(DEV), "vo": True}
     parts["calib"].load(first["calib"])
-    for k in ("motion", "code"):
-        parts[k].load_state_dict(first[k]); parts[k].eval().requires_grad_(False)
+    parts["code"].load_state_dict(first["code"]); parts["code"].eval().requires_grad_(False)
+    parts["motion"] = train_motion(tr, passes=1 if smoke else 8).eval().requires_grad_(False)
+    motion_stats = motion_check(parts["motion"], cal_eps)
     parts["key"] = train_view_key(tr, parts["calib"], steps=20 if smoke else 3000, nq=16 if smoke else 128).eval().requires_grad_(False)
     parts["cell"] = train_verifier(tr, parts["calib"], parts["key"], steps=20 if smoke else 3000, nq=16 if smoke else 64).eval().requires_grad_(False)
     parts["gate"], parts["theta"] = Gate().to(DEV).eval(), None
     parts["platt"], parts["commit"], parts["commit_platt"] = None, None, None
     rng = np.random.default_rng(20261124)
-    fit_eps, cal_eps = (tr[:4], tr[4:8]) if smoke else (tr[:120], tr[120:240])
+    fit_eps = tr[:4] if smoke else tr[:120]
     parts["tau"] = calibrate_tau(parts, cal_eps, np.random.default_rng(20261126))
     rounds = []
     for rnd in (1, 2, 3):
@@ -754,7 +778,7 @@ def stage_a(n_train=270, smoke=False):
             st["commit_gate"] = "too few candidates or one class: every candidate commits"
         print("round", json.dumps(st, default=float), flush=True)
         rounds.append(st)
-    parts["stats"] = {"gate_rounds": rounds, "seconds": time.time() - t0}
+    parts["stats"] = {"gate_rounds": rounds, "motion_check_on_calibration": motion_stats, "seconds": time.time() - t0}
     save(parts)
     print("stage A saved", json.dumps(parts["stats"]), flush=True)
 
@@ -909,6 +933,13 @@ def gates(smoke=False):
     none = [e for e in ev if e["mode"] == "none" and e["drifted"]]
     anch = [e for e in full if e.get("right_anchor_available")]
     res["drifted_returns"] = {"full": len(full), "panel": sum(1 for e in full if e["panel"]), "with_trustworthy_anchor": len(anch)}
+    nall = [e for e in ev if e["mode"] == "none"]
+    res["drift_without_recognition"] = {"returns": len(nall), "drifted_share": mean([e["drifted"] for e in nall]),
+                                        "drift_at_return_median": float(np.median([e["drift_at_return"] for e in nall])) if nall else None,
+                                        "first_returns_drift_median": float(np.median([e["drift_at_return"] for e in nall if e["first"]])) if nall else None}
+    vo = [o["vo"] for o in runs["full"] if o["vo"] != (0, 0)]
+    res["tracking"] = {"enabled": bool(parts.get("vo")) and os.environ.get("VO", "1") != "0",
+                       "consecutive_view_steps_used_share": (sum(u for u, _ in vo) / max(sum(a for _, a in vo), 1)) if vo else None}
     res["recall_given_anchor"] = mean([e["recovered"] for e in anch])
     res["recall_all_returns"] = mean([e["recovered"] for e in full])
     res["recall_no_recognition"] = mean([e["recovered"] for e in none])

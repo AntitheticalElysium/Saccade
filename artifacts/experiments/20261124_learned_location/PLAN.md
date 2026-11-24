@@ -519,6 +519,44 @@ decided):
   by sensed motion in the preceding 16 steps.
 - **Run:** a full stage A. The gates are unchanged from the fifth amendment, and they release stage B as before.
 
+## Amended 11-24, after the sixth stage A: the motion model, tracking, held-out calibration (before any result)
+
+**Why:**
+- **The motion model was broken since the first stage A.** It selected "stay" for every movement command (Codex,
+  checked here). On held-out episodes it was right on 0.218 of movement commands, the blocked share; commands succeed
+  0.782 of the time.
+- **Why it broke:** exact discrete displacements drove its components into degenerate spikes. Their spread had no
+  floor (log σ down to -7), and gradients weren't clipped. Its training loss swung between 0.65, 0.51, 0.63 and 0.14.
+  The outages' drift (about 10 cells) came mostly from this.
+- **Codex's check:** the existing verifier, comparing consecutive real views, told staying from moving as commanded
+  on 0.993 of movement commands during outages (0.983 in the dark).
+- **The calibration was optimistic:** the commit gate was calibrated on episodes the key and verifier had trained on.
+
+**The changes:**
+- **The motion model:** each component's spread has a floor (σ ≥ 0.05), gradients are clipped at 1, and training runs 8
+  passes. Retrained on TRAIN 0-199, it is right on 0.926 of movement commands on held-out episodes (200-269).
+- **Tracking** (`batch.track`): where the sense is withheld, frame t is aligned with frame t - 1 by the verifier.
+  - Each alignment's score is added to the motion prior's log density for that displacement, against the verifier's
+    "none" at the prior's best.
+  - Where the best alignment's probability is at least 0.5, it replaces the predicted step, with variance
+    (1 - p) × the predicted variance.
+  - Tracking applies in every mode, so the no-recognition arm tracks too, and the paired comparison still isolates
+    recognition.
+- **The data split:**
+  - the key, the verifier and the motion model train on TRAIN 0-199;
+  - the gates fit on 0-119;
+  - τ and both gates' Platt calibration use TRAIN 200-269, which no training touches, under the training outage
+    schedule (the regime P1 will face);
+  - 270-299 and the panel stay for the gates;
+  - the camera calibration and the position code are still the first stage A's.
+- **Run:**
+  1. a full stage A and its gates;
+  2. then a replay of the gates with tracking off on the same checkpoint (`VO=0`, `gates_v7_no_tracking.json`), which
+     isolates tracking;
+  3. stage B only if all four gates pass.
+- **To watch:** with a working motion model and tracking, outages may drift too little to test recognition. Gate 4
+  (at least 200 drifted panel returns) reports that.
+
 ## Limits, declared
 
 - One seed.

@@ -1595,6 +1595,16 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
      vestibular and proprioceptive senses in an animal; in Classic, a motion sensor reporting the displacement, which
      is the command and whether it moved. A blocked command still turns the player, so the two are distinct facts.
    - In dreams there is no sense, so the motion is predicted from the view and the command.
+   - **Tracking by consecutive views** (amended 11-24 after the sixth stage A; the user and Codex agreed). Where the
+     motion sense is missing, once a real frame arrives it is aligned with the previous one (visual odometry).
+     - The verifier's evidence for each alignment is combined with the motion model's prediction for the command
+       (Bayes). Where the best alignment is more likely right than wrong, it replaces the predicted step.
+     - The predicted motion still serves before the frame arrives, and in dreams.
+     - The sources agree:
+       - every SLAM system tracks frame to frame (ORB-SLAM3's tracking thread);
+       - RatSLAM estimates "rotation and forward speed between images for odometry";
+       - entorhinal grid and speed cells combine "locomotion, optic flow and landmark cues" (Campbell et al. 2018);
+       - the honeybee's "odometer" is "visually driven" (Srinivasan et al. 2000).
 2. **Location: a learned position code.**
    - Path-integrated by a learned transition from the previous code, the command and the sensed (or, dreaming,
      predicted) motion, with the current view as input.

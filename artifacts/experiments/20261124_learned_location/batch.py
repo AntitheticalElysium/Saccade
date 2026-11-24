@@ -6,7 +6,7 @@ ties are broken toward the newer entry. profile() times it against P1's budget.
 
     LOC_DEVICE=cuda JAX_PLATFORMS=cpu .venv/bin/python -m artifacts.experiments.20261124_learned_location.batch profile
 """
-import importlib, json, math, sys, time
+import importlib, json, math, os, sys, time
 
 import numpy as np
 import torch
@@ -84,6 +84,9 @@ class BatchMemory:
         self.frames = torch.arange(C, device=DEV)
         self._applied = torch.zeros((), dtype=torch.long, device=DEV); self._proposals = torch.zeros((), dtype=torch.long, device=DEV)
         self._verified = torch.zeros((), dtype=torch.long, device=DEV)
+        self._vo_used = torch.zeros((), dtype=torch.long, device=DEV); self._vo_asked = torch.zeros((), dtype=torch.long, device=DEV)
+        self.vo = bool(parts.get("vo", True)) and os.environ.get("VO", "1") != "0"   # tracking by consecutive views (11-24)
+        self.mdn = None; self.mstep = z(B, 2); self.mvar = z(B)
         self.log = [[] for _ in range(B)]                                # per lane: (t, feats, delta, accept, ok, gain)
         self.keep_log = False
         self.last = None                                                 # the last step's alignments (ref: diagnostics)
@@ -112,7 +115,10 @@ class BatchMemory:
     def predict(self, t, a, d, sensed):
         """t [B] frame index (> 0), a [B] command, d [B, 2] sensed displacement, sensed [B] bool -> x [B, 2], var [B]."""
         bi = torch.arange(self.B, device=DEV)
-        mode, var = self.p["motion"].mode(self.tok[bi, (t - 1).clamp(min=0)].float(), self.light[bi, (t - 1).clamp(min=0)], a)
+        tp, lt = self.tok[bi, (t - 1).clamp(min=0)].float(), self.light[bi, (t - 1).clamp(min=0)]
+        mode, var = self.p["motion"].mode(tp, lt, a)
+        self.mdn = self.p["motion"](tp, lt, a)                           # the motion prior, for consecutive-view alignment
+        self.mstep = torch.where(sensed[:, None], torch.zeros_like(mode), mode); self.mvar = var
         path = torch.where((t == 0)[:, None], torch.zeros_like(self.path), self.path + torch.where(sensed[:, None], d, mode))
         self.path_next = path                                            # the motion-only estimate, kept apart (Codex)
         v = torch.where(sensed, torch.full_like(var, LOC.SENSED_VAR), var)
@@ -193,6 +199,8 @@ class BatchMemory:
         B = self.B
         act = active
         self.path = torch.where(act[:, None], self.path_next, self.path)
+        if self.vo:                                                      # tracking: align with the previous real view
+            x, var = self.track(t, p, v, x, var, act & ~sensed_now & (t > 0))
         self.put(self.X, t, x, act); self.put(self.var, t, var, act); self.put(self.Pf, t, self.path, act)
         self.var_since = torch.where(act, self.var_since + var, self.var_since)
         newly = act & ~self.lost & (self.var_since > WIDTH ** 2)
@@ -245,6 +253,44 @@ class BatchMemory:
         self.put(self.tok, t, p, act); self.put(self.light, t, v, act); self.put(self.g, t, g, act)
         self.put(self.win, t, M.window(fix), act); self.put(self.unc, t, self.var_since.sqrt(), act)
         self.n = torch.where(act, torch.maximum(self.n, t + 1), self.n)
+
+    def track(self, t, p, v, x, var, m):
+        """Consecutive-view alignment (visual odometry) where the motion sense is withheld. Once frame t arrives, the
+        verifier scores every alignment of it with frame t - 1; each alignment's evidence is combined with the motion
+        model's prior for the command (Bayes: verifier score + log prior density), against the verifier's "none of these"
+        answer at the prior's best. Where the best alignment is more likely right than wrong, it replaces the predicted
+        step, and the step's variance becomes (1 - p) of the predicted variance (sensed precision as p -> 1). ORB-SLAM's
+        tracking thread, RatSLAM's scanline odometry, optic flow in the entorhinal code and the honeybee's visually
+        driven odometer."""
+        if not bool(m.any()):
+            return x, var
+        B, bi = self.B, torch.arange(self.B, device=DEV)
+        tab = LOC.pair_tables(self.p["calib"]); cells, dvec = tab["cells"], tab["dvec"]
+        cc = self.p["cell"]
+        tp = (t - 1).clamp(min=0)
+        uq = cc(p[:, cells], v)
+        up = self.ucode[bi, tp][:, cells].float()
+        z = cc.evidence(torch.einsum("bce,bde->bcd", uq, up))[:, None]
+        wp = self.wm[bi, tp][:, cells][:, None]
+        _, score, ovl = LOC.align(tab, z, wp, self.X[bi, tp][:, None], torch.ones(B, 1, dtype=torch.bool, device=DEV))
+        lp, mu, ls = self.mdn
+        dd = dvec[None, :, None] - mu[:, None]                           # [B, nD, KM, 2]
+        lg = (-0.5 * (dd / ls.exp()[:, None]) ** 2 - ls[:, None] - 0.5 * math.log(2 * math.pi)).sum(-1)
+        prior = torch.logsumexp(lp[:, None] + lg, -1)                    # log p(displacement | view, command)
+        L = (score[:, 0] + prior).masked_fill(ovl[:, 0] == 0, -float("inf"))
+        none = cc.nu + prior.max(-1).values
+        Z = torch.logsumexp(torch.cat([L, none[:, None]], -1), -1)
+        best = L.argmax(-1)
+        pb = torch.exp(L[bi, best] - Z)
+        use = m & (pb >= LOC.ADMIT)
+        step = dvec[best]
+        new_path = self.path - self.mstep + step
+        self.path = torch.where(use[:, None], new_path, self.path)
+        x = torch.where(use[:, None], new_path + self.dtrack, x)
+        v_new = (1 - pb) * self.mvar + pb * LOC.SENSED_VAR
+        var = torch.where(use, v_new, var)                               # the step then accumulates it
+        self._vo_used += use.sum(); self._vo_asked += m.sum()
+        return x, var
 
     def propose(self, t, p, v, act, provisional):
         """Recognition for the lanes in act with t - EXCL > 0. The pool is chosen before the shortlist: a provisional

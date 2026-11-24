@@ -1,5 +1,50 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Third stage A, anchors and relative labels: recognition works on clean returns; gate 3 still fails; stage B not run
+
+**Verdict: recognition now works where the map is exact, and errors spread through wrongly trusted anchors.** Gates 1,
+2 and 4 pass; gate 3 fails. The run is in `gates_v3.json` and `stage_a_v2.log` (the chain reuses that name); stage A
+took 17.5 minutes and its gates 2.5. The operating point was met on calibration episodes: θ = 0.81, with 0.969 right
+at 0.80.
+
+| | Recognition | No recognition | Bar |
+|---|---|---|---|
+| Recovered within 16 steps, all drifted returns (1,725) | 0.218 | 0.019 | ≥ 0.35 |
+| Accepted corrections moving the code toward the truth, all | 0.735 | n/a | ≥ 0.95 |
+| First returns (83): recovered | 0.771 | 0.024 | n/a |
+| First returns: toward the truth | 0.893 | n/a | n/a |
+| Paired panel returns (1,522 drifted in the control) | rescued 366, spoiled 8 | n/a | n/a |
+| Dark bands: recovered | 0.00-0.08 | n/a | ≥ 0.35 |
+
+- On first returns the true place is scored on 0.988 of drifted returns and wins on 0.880 (0.928 by the relative
+  label). The frozen-token reference wins on 0.855.
+
+**Where the wrong corrections come from** (`diagnosis_v3.py`, `diagnosis_v3.json`: every accepted correction on the
+panel, 7,077):
+- **The matching is right.** 0.986 of accepted corrections align correctly with the view they matched (the relative
+  label). Of the corrections wrong in absolute terms, 0.969 were right alignments to a matched view whose own stored
+  position was wrong.
+- **A right anchor gives a right correction.** The big corrections against correctly stored views (683) take the error
+  from 1.41 cells (median) to 0.07, and recover 0.924 of the time.
+  - The gain is 0.97 (median), and the squared error is 1.6 times the motion variance (median): the motion model is
+    mildly overconfident, and that is not what limits recovery.
+- **Anchors go wrong when repair re-anchors them.**
+  - Views re-anchored by an earlier correction's repair are stored right only 0.423 of the time.
+  - Views written while anchored are right 0.832 of the time; their errors are inherited from earlier wrong anchors.
+- **The bridge variance doesn't rescue repaired views.** A repaired view's variance, V_τ (V_t - V_τ) / V_t (a random
+  walk pinned at both ends), orders the errors but leaves even the most certain ones mostly wrong:
+
+  | Repaired provisional views, by bridge variance | Views | Stored right | Median error |
+  |---|---|---|---|
+  | ≤ σ²_match | 1,146 | 0.41 | 0.68 |
+  | σ²_match-0.25 | 521 | 0.19 | 1.33 |
+  | 0.25-1 | 4,951 | 0.18 | 1.00 |
+  | > 1 | 5,492 | 0.02 | 4.29 |
+
+  Repair spreads the correction by accumulated variance: an interpolation of dead reckoning, not a verification.
+- **The dark is where the spread compounds.** There, matched views are stored right only 0.239 of the time, against
+  0.997 relative correctness.
+
 ## Second stage A, recognition propose then verify (11-24 amendment): recognition fails again; stage B not run
 
 **Verdict: gate 3 fails because no correction was accepted.** Gates 1, 2 and 4 pass: the code tests, coverage 1.000, and

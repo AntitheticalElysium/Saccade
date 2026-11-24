@@ -477,6 +477,8 @@ def reading3(update, smoke=False):
             z = PR.cells(L, so, rows5, dr5[a], rterr)
             m5[a] += z["agree"][z["group"] != "first"].tolist()
         per_event += [dict(ev, e=int(e)) for e in grp for ev in evs_all[e]]
+        for e in grp:                                                    # 11-25: only this group's rows read them (the
+            del cur[e]                                                   # 10 GB cap was hit at episode 32 of 119)
         print("episodes", k0 + len(grp), "of", len(eps_e), flush=True)
     res = {"update": update, "events": len(per_event)}
     for a in arms:

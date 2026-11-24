@@ -1689,6 +1689,10 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
    - Its location is its source frame's code composed with the cell's offset in that view, never an absolute address.
    - An entry is written when it adds evidence: a new place, or new evidence about a familiar place (a new glimpse, a
      changed cell), even when recognition says "same place" (Codex).
+     - **Deferred, and the first lever if memory has to scale** (the user, 11-24). The test prototype writes every
+       cell of every frame: 51.3% of revisit queries already had at least 25 earlier sightings of the same cell.
+     - Storage is a different choice from what recognition and the read weigh. Merge repeated sightings, and keep a
+       new glimpse, a changed cell, or a view that helps recognise the place under other lighting (Codex).
 4. **The trail, and repair.**
    - Frames keep their relations to their neighbours: the relative motion between consecutive frames, and
      recognitions between distant ones. That is keyframe SLAM's graph of frames (ORB-SLAM, read 11-24).

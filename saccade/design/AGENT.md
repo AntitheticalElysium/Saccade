@@ -1668,9 +1668,14 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
          place". Video Google re-ranks retrieved frames by spatial consistency. ORB-SLAM's similarity transform is its
          "geometrical validation".
        - There is a "none of these" answer.
-     - **Combine.** A learned gate decides whether to accept the verified match. An accepted match moves the code by
-       its precision relative to the path-integrated estimate: TEM's "precision weighted mean", TEM-t's
-       g = g_path + f(·)(g_retrieved - g_path).
+     - **Combine.**
+       - The verified matches are evidence for competing corrections (below, "Trust comes from independent, consistent
+         evidence").
+       - The leading correction guides the tracked pose provisionally.
+       - A learned commit gate decides when to apply it in full: TEM-t's g = g_path + f(·)(g_retrieved - g_path), with
+         f learned as a commit decision.
+       - Applying a precision-weighted fraction left residual errors that later writes inherited (fourth stage A), so
+         the fraction was replaced by the commit decision.
      - **The brain recognises configurations.** Place fields were "maintained by any two of the 4 cues" (O'Keefe &
        Conway 1978), and CA3 completes memories "on the basis of incomplete sets of cues" (Nakazawa et al. 2002).
        Genuinely identical places stay ambiguous even with experience (Spiers et al. 2015), so declining is a correct

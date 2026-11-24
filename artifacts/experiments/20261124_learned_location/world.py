@@ -655,7 +655,7 @@ def smoke():
     global RUN
     import shutil
     RUN = HERE / "run_smoke"; RUN.mkdir(exist_ok=True)
-    shutil.copy(HERE / "run" / "location.pt", RUN / "location.pt")
+    shutil.copy(HERE / "run" / "location_v2.pt", RUN / "location_v2.pt")
     LOC.RUN = RUN
     train(updates=30, saves=(30,))
     reading1(30, smoke=True); reading3(30, smoke=True); reading4(30, smoke=True)

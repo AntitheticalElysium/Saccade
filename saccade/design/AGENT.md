@@ -1598,9 +1598,27 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
 2. **Location: a learned position code.**
    - Path-integrated by a learned transition from the previous code, the command and the sensed (or, dreaming,
      predicted) motion, with the current view as input.
-   - Corrected by memory: a learned recognition key of the new view retrieves the codes stored with matching entries.
-     A learned gate combines them with the path-integrated code, as TEM-t does (g = g_path + f(·)(g_retrieved -
-     g_path)).
+   - Corrected by memory, in two steps: propose, then verify (amended 11-24, after stage A's per-cell recognition
+     failed; the user and Codex agreed).
+     - **Propose.** A learned recognition key of the whole view, one per frame, retrieves a few remembered views worth
+       checking. They are kept distinct by place, and the views stored nearest the current estimate are added. A
+       single cell is shared by many places: in stage A, a median of 114 entries elsewhere looked as close as a cell's
+       true one. A view is far less ambiguous.
+     - **Verify.** Each candidate is aligned with the current view under one displacement, and the arrangement as a
+       whole decides.
+       - Each overlapping cell gives learned evidence for or against, bounded both ways. A moved mob, a changed cell
+         or a lighting shift costs a little; it never vetoes the match (the user). Common content counts for little.
+       - FAB-MAP: "identical but indistinctive observations receive a low probability of having come from the same
+         place". Video Google re-ranks retrieved frames by spatial consistency. ORB-SLAM's similarity transform is its
+         "geometrical validation".
+       - There is a "none of these" answer.
+     - **Combine.** A learned gate decides whether to accept the verified match. An accepted match moves the code by
+       its precision relative to the path-integrated estimate: TEM's "precision weighted mean", TEM-t's
+       g = g_path + f(·)(g_retrieved - g_path).
+     - **The brain recognises configurations.** Place fields were "maintained by any two of the 4 cues" (O'Keefe &
+       Conway 1978), and CA3 completes memories "on the basis of incomplete sets of cues" (Nakazawa et al. 2002).
+       Genuinely identical places stay ambiguous even with experience (Spiers et al. 2015), so declining is a correct
+       answer.
    - It may be approximate where precision isn't needed (recollection, the agent's read). It must express a precise
      correspondence where the evidence supports one (drawing).
 3. **Entries: what was seen, anchored to where it was seen from.**
@@ -1631,8 +1649,11 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
      memory read at the path-integrated code.
    - Once frame t arrives, it corrects the location. The correction is judged by a later prediction or by withheld
      evidence, never by redrawing the frame that made it (Codex).
-   - The recognition key also gets a direct signal from overlapping real views: the same place in consecutive frames,
-     and on returns the motion confirms. Otherwise a weak memory teaches the denoiser to ignore it (Codex).
+   - Recognition also gets a direct signal from overlapping real views. On returns the motion confirms which stored
+     views overlap the current one, and by what displacement. Lookalike views, and moments with no true match among
+     the candidates, are the negatives. The key and the verifier are each taught on the decision they make: which
+     views to check, and which alignment, if any, is right. Otherwise a weak memory teaches the denoiser to ignore it
+     (Codex).
    - No simulator labels.
 7. **Embodiment is learned, not declared.**
    - There is no mask. The player's own cell, the status rows and the night static are learned as carrying no evidence

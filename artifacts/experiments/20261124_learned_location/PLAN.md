@@ -140,7 +140,7 @@ an outage the agent integrates its own predicted motion, as it does in dreams.
   33,000 entries, which fits. Keyframe selection and pruning wait for a capacity trigger, as decision 6 already says.
 
 **The trail, recognition, correction, repair.**
-- **Recognition key.** A learned key κ(token, context) per cell.
+- *(Superseded by the 11-24 recognition amendment below.)* **Recognition key.** A learned key κ(token, context) per cell.
   - **Its teacher (direct, Codex):** a contrastive loss over memory.
   - Positives: world-anchored entries that the integrated sensed motion places at the same world position as the
     current cell, at any age or light. Returns across lighting changes are included (Codex: 81% of daylight revisits
@@ -149,7 +149,7 @@ an outage the agent integrates its own predicted motion, as it does in dreams.
     lookalikes).
   - NetVLAD trains place recognition the same way, from views of a place "taken at different times", with only
     approximate GPS as supervision.
-- **Candidates.**
+- *(Superseded by the 11-24 recognition amendment below.)* **Candidates.**
   - After frame t arrives, each world-anchored cell retrieves its top 8 entries by κ (**choice**). There is at most
     one per source frame and one per proposed place (amended, Codex).
   - Entries from the last 16 frames are excluded (**choice**), as ORB-SLAM excludes keyframes already connected to
@@ -165,7 +165,7 @@ an outage the agent integrates its own predicted motion, as it does in dreams.
     the way grid-cell phases encode position. The agent keeps an odometry-like estimate in its own frame.
   - **What is learned:** the similarity geometry (Ω), the camera model, the motion model, recognition and the gate.
   - **Memory is read by code similarity,** never by an integer address.
-- **Correction:** x_t ← x_path + γ Δ, TEM-t's gated form, as a displacement.
+- *(Superseded by the 11-24 recognition amendment below.)* **Correction:** x_t ← x_path + γ Δ, TEM-t's gated form, as a displacement.
   - The gate γ is learned. It sees the agreement (how many cells support x̂, and how strongly), the second-best
     place's support (lookalikes), |Δ|, the lighting, whether the sense is present, and the motion uncertainty since
     the last anchor.
@@ -188,7 +188,7 @@ an outage the agent integrates its own predicted motion, as it does in dreams.
     width.
   - From then on, it writes into a fresh trail with no link to the old one.
   - A recognition later joins the two, and the repair re-places the fresh trail (ORB-SLAM3's Atlas).
-- **Choice: the gate is trained on outages,** with the withheld sense's displacement as the target: a Huber loss on
+- *(Superseded by the 11-24 recognition amendment below.)* **Choice: the gate is trained on outages,** with the withheld sense's displacement as the target: a Huber loss on
   the error of x_path + γΔ.
   - It is trained in two rounds: proposals are collected without corrections, then with the first gate.
   - The causal check is reading 3.
@@ -260,6 +260,102 @@ the 3 h denoiser fine-tune, is released only if all four hold:
 4. the outages produce at least 200 drifted returns, with drift beyond the read's width, on the panel.
 
 If a gate fails, the run stops and the failure is diagnosed before anything changes.
+
+## Amended 11-24, after stage A's first gates: recognition, propose then verify (before any result of it)
+
+**Why.** Stage A's recognition gate failed: recovery within 16 steps 0.019, the same as with recognition off, and
+accepted corrections right 0.49 of the time (RESULTS.md). The measured cause is aliasing. One cell's appearance is
+shared by many places, and the per-cell shortlist was cut before the arrangement of the view could count. Decision 6
+was amended (AGENT.md; the user and Codex agreed). The parts below replace this PLAN's recognition key, candidates,
+correction and gate. Everything else stands.
+
+**Propose.**
+- A learned key of the whole view, κ_v: an orderless pool over the view's world cells (token with the lighting), a
+  unit 32-vector.
+- The top 64 views by key among those more than 16 frames old are kept distinct by place: a view is dropped when a
+  better-ranked one was stored within the read's width. The best 16 remain.
+- The 4 views stored nearest the current estimate are added (Cartographer searches around the estimate).
+  - Codex, checked: on the 1,522 drifted panel returns of the control, a 4-cell radius holds the true place on only
+    0.217 of them, and 8 cells on 0.409.
+  - So the global branch has to carry recovery.
+
+**Verify.**
+- Each view's cells get a verifier code u(token, lighting), a 32-vector.
+- A pair of sightings gives evidence 2·tanh(u·u'/2 + β): bounded both ways (**choice**, bound 2).
+  - The user: a moved mob or a changed cell should cost a little, never veto the match.
+  - Common content can learn to count for little.
+- Every alignment the camera model allows is scored: pairs of world cells (now, stored) binned by off[c'] - off[c]
+  at the read's width, 221 in Classic.
+  - An alignment's score is its pairs' summed evidence over the candidate's world cells.
+  - The place it implies is the candidate's stored position plus that displacement.
+- The verifier's answer is a softmax over all alignments of all candidates, plus a learned "none of these" logit ν.
+
+**Decide.**
+- **The gate's evidence:**
+  - the probability of the best place, summed over the candidates showing it;
+  - the probability of none;
+  - the best score;
+  - the runner-up at a distinct place, beyond two widths (Codex);
+  - the score at the current estimate;
+  - the best alignment's overlap;
+  - |Δ|, and |Δ| over the motion uncertainty accumulated since the last anchor, and that uncertainty itself;
+  - whether the sense is present;
+  - agreement over 3 frames;
+  - whether the agent is lost;
+  - the lighting.
+- **The gate learns whether the match's place is the true one** (binary cross-entropy, scored against the withheld
+  sense), in two rounds as before.
+  - Its acceptance threshold is the lowest in 0.50-0.99 at which large proposals (beyond the width) are right at least
+    0.97 of the time on the training rows.
+  - That is an operating point, as FAB-MAP and DBoW2 report recall at full precision.
+- **An accepted match moves the code by k Δ,** with k = σ²_path / (σ²_path + σ²_match).
+  - σ²_path is the motion variance accumulated since the last anchor. σ²_match = (width/2)² (**choice**).
+  - This is TEM's precision weighting. It answers Codex's point that a correct 11-cell match applied at 0.6 still
+    leaves 4.4 cells of error.
+  - With the sense present, σ²_path is tiny, so a recognition barely moves the code.
+- **Unchanged:** repair spreads kΔ along the trail; 3-frame acceptance; lost; trail joins.
+
+**Training** (the TRAIN episodes; sensed positions only).
+- **The key:** InfoNCE (τ 0.1) over views.
+  - The positive is an older view sharing at least 16 world cells.
+  - There are 63 negatives sharing none, half of them the closest by mean raw token.
+  - 3,000 steps of 128 queries.
+- **The verifier:** cross-entropy over alignments with a "none" answer (Bârsan et al. 2018's loss over pose
+  hypotheses).
+  - The candidates are built as at inference: the key's shortlist, plus the 4 views nearest an estimate displaced
+    uniformly by up to 12 cells.
+  - The positives are the alignments at the true place sharing at least 8 cells (**choice**).
+  - With probability 0.25, every candidate showing the true place is removed, and the answer is none (Codex).
+  - Frames whose only true alignments share fewer than 8 cells are skipped.
+  - 3,000 steps of 64 queries.
+- **Reused unchanged from the first stage A** (`run/location.pt`): the calibration, the motion model and the code.
+  The new parts are in `run/location_v2.pt`.
+
+**Built for speed.**
+- Everything runs batched on the GPU: stage A's collection and gates too, in lanes of 32 episodes grouped by length.
+- The per-episode CPU estimator is retired. Its code is at c299deff.
+- The memory step has one host sync. Measured with 16 lanes: 5.6 ms per batched step, 0.35 ms per frame-stream,
+  against P1's budget of 0.28.
+  - Launch overhead dominates, so capturing the step as a CUDA graph is the next engineering step.
+  - It must reproduce these results exactly.
+
+**Gates: the bars are unchanged.** Two corrections to the gate code:
+1. Gate 3 checks the bars in every band with at least 30 returns, as this PLAN says. The first gates' code checked
+   only the overall figures. Those are checked too.
+2. Recovery is read from the online code after each step. The first gates read the final codes, which later repairs
+   could move.
+
+Also reported (Codex), per drifted return:
+- whether an alignment at the true place was scored (with any shared cells, and with at least 16);
+- whether it won;
+- whether the accepted corrections had the right place;
+- the error after the first accept.
+
+And across the panel:
+- returns rescued and spoiled, paired against no recognition;
+- wrong-place accepts on all panel frames;
+- the frozen-token reference on the same frames (Codex): a shortlist by mean raw token, and alignment by mean L1 over
+  at least 16 shared cells.
 
 ## Limits, declared
 

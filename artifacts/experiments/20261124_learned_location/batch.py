@@ -1,8 +1,10 @@
-"""The location stage's estimator and the world's read, batched over lanes (streams in training, episodes in the
-readings) on the GPU. The algorithm is location.Estimator's, step for step; only the computation is batched. Exact
-ties are broken toward the newer entry. selftest() compares it with location.Estimator on panel episodes.
+"""The location stage's estimator and the world's read, batched over lanes (streams in training, episodes in stage
+A and the readings) on the GPU. Recognition is propose then verify (location.candidates, align, decide; amended 11-24):
+the whole-view key proposes candidate views, every alignment of each with the current view is scored by the bounded
+cell code, and an accepted match moves the code by its precision relative to the path-integrated estimate's. Exact
+ties are broken toward the newer entry. profile() times it against P1's budget.
 
-    LOC_DEVICE=cuda JAX_PLATFORMS=cpu .venv/bin/python -m artifacts.experiments.20261124_learned_location.batch selftest
+    LOC_DEVICE=cuda JAX_PLATFORMS=cpu .venv/bin/python -m artifacts.experiments.20261124_learned_location.batch profile
 """
 import importlib, json, math, sys, time
 
@@ -12,9 +14,9 @@ import torch.nn.functional as F
 
 LOC = importlib.import_module("artifacts.experiments.20261124_learned_location.location")
 LM, M = LOC.LM, LOC.LM.M
-DEV, NCELL, WIDTH, EXCL, TOPR, ACC = LOC.DEV, LOC.NCELL, LOC.WIDTH, LOC.EXCL, LOC.TOPR, LOC.ACC
+DEV, NCELL, WIDTH, EXCL, ACC = LOC.DEV, LOC.NCELL, LOC.WIDTH, LOC.EXCL, LOC.ACC
 MAP = LM.MAP
-KC_, NEAR, PER_PLACE, KREC = 25, 100, 5, 32
+KC_, NEAR, PER_PLACE = 25, 100, 5
 FEAT = 5 + 16 + 1 + 8 + 64 + 1 + 9 + 2 + 1 + 1 + 1      # age, token, write conf, light, fine, flag, crop, rel d, sim, unc, dream
 REL = slice(104, 106)                                   # the relative displacement (the read expands it to phases)
 
@@ -43,14 +45,19 @@ def chunked_topk(score, Fm, k, largest):
 
 
 class BatchMemory:
-    """B lanes, capacity C frames each. mode: 'full', 'current' or 'none' (as location.Estimator)."""
+    """B lanes, capacity C frames each. mode: 'full' (correction and repair), 'current' (correction of the current
+    frame only) or 'none' (no recognition). gate False: proposals are logged, never applied. ref: also score Codex's
+    frozen-token reference (stage A's gates). Every frame writes its world cells, each with the offset it was written
+    with, its view key and its cells' verifier codes."""
 
-    def __init__(self, parts, B, C, mode="full", gate=True):
-        self.p, self.B, self.C, self.mode, self.use_gate = parts, B, C, mode, gate
+    def __init__(self, parts, B, C, mode="full", gate=True, ref=False):
+        self.p, self.B, self.C, self.mode, self.use_gate, self.ref = parts, B, C, mode, gate, ref
         z = lambda *s, dt=torch.float32: torch.zeros(*s, device=DEV, dtype=dt)
         self.X, self.var, self.R = z(B, C, 2), z(B, C), z(B, C, 2)       # R: repairs added to earlier frames
         self.trail = z(B, C, dt=torch.long)
-        self.keys = z(B, C, NCELL, 32); self.off = z(B, C, NCELL, 2); self.wm = z(B, C, NCELL, dt=torch.bool)
+        self.vkey = z(B, C, 32); self.ucode = z(B, C, NCELL, LOC.EMB, dt=torch.float16)
+        self.rawkey = z(B, C, 16) if ref else None
+        self.off = z(B, C, NCELL, 2); self.wm = z(B, C, NCELL, dt=torch.bool)
         self.tok = z(B, C, NCELL, 16, dt=torch.float16); self.light = z(B, C, 8)
         self.g = z(B, C, 9, 64, dt=torch.float16); self.win = torch.full((B, C, 9), -1, dtype=torch.long, device=DEV)
         self.unc = z(B, C); self.dream = z(B, C, dt=torch.bool)
@@ -59,15 +66,18 @@ class BatchMemory:
         self.rec_t = torch.full((B, ACC), -10 ** 9, dtype=torch.long, device=DEV); self.rec_d = z(B, ACC, 2)
         self.n = z(B, dt=torch.long)                                     # frames written
         self.frames = torch.arange(C, device=DEV)
-        self.applied = 0; self.proposals = 0
-        self.log = [[] for _ in range(B)]                                # per lane: (t, feats, delta, gamma, ok)
+        self._applied = torch.zeros((), dtype=torch.long, device=DEV); self._proposals = torch.zeros((), dtype=torch.long, device=DEV)
+        self.log = [[] for _ in range(B)]                                # per lane: (t, feats, delta, accept, ok, gain)
         self.keep_log = False
+        self.last = None                                                 # the last step's alignments (ref: diagnostics)
 
     def reset(self, lanes):
         if not len(lanes):
             return
-        for a in (self.X, self.var, self.R, self.keys, self.off, self.light, self.unc):
+        for a in (self.X, self.var, self.R, self.vkey, self.ucode, self.off, self.light, self.unc):
             a[lanes] = 0
+        if self.rawkey is not None:
+            self.rawkey[lanes] = 0
         for a in (self.trail, self.wm, self.dream, self.anchor, self.cur, self.lost, self.n):
             a[lanes] = 0
         self.tok[lanes] = 0; self.g[lanes] = 0; self.win[lanes] = -1
@@ -142,120 +152,114 @@ class BatchMemory:
 
     # ------------------------------------------------------------------ the frame
 
+    @property
+    def applied(self):
+        return int(self._applied)
+
+    @property
+    def proposals(self):
+        return int(self._proposals)
+
+    def put(self, arr, t, val, act):
+        """arr[lane, t[lane]] = val for the lanes in act, without a host sync (inactive lanes keep their value)."""
+        bi = torch.arange(self.B, device=DEV)
+        arr[bi, t] = torch.where(act.view(-1, *([1] * (val.dim() - 1))), val.to(arr.dtype), arr[bi, t])
+
     def step(self, t, p, v, g, fix, x, var, sensed_now, active):
         """Frame t [B] observed (lanes in `active`): place it at x, recognise, maybe correct (and repair), write."""
-        B, bi = self.B, torch.arange(self.B, device=DEV)
+        B = self.B
         act = active
-        self.X[bi[act], t[act]] = x[act]; self.var[bi[act], t[act]] = var[act]
+        self.put(self.X, t, x, act); self.put(self.var, t, var, act)
         self.var_since = torch.where(act, self.var_since + var, self.var_since)
         newly = act & ~self.lost & (self.var_since > WIDTH ** 2)
         self.lost |= newly
         self.cur = torch.where(newly, self.n_trails, self.cur); self.n_trails = self.n_trails + newly.long()
-        self.trail[bi[act], t[act]] = self.cur[act]
+        self.put(self.trail, t, self.cur, act)
         if self.mode != "none":
             pr = self.propose(t, p, v, act & (t > 0))
             if pr is not None:
                 has, delta, f, trl = pr
-                f[:, 4] = sensed_now.float()
+                f[:, LOC.F_SENSED] = sensed_now.float()
                 big = delta.abs().max(-1).values > WIDTH
-                slot = t % ACC
                 upd = has & big
                 old = self.rec_t < (t - ACC + 1)[:, None]
                 self.rec_t = torch.where(upd[:, None] & old, torch.full_like(self.rec_t, -10 ** 9), self.rec_t)
-                self.rec_t[bi[upd], slot[upd]] = t[upd]; self.rec_d[bi[upd], slot[upd]] = delta[upd]
+                slot = F.one_hot(t % ACC, ACC).bool() & upd[:, None]
+                self.rec_t = torch.where(slot, t[:, None], self.rec_t); self.rec_d = torch.where(slot[..., None], delta[:, None], self.rec_d)
                 live = self.rec_t >= (t - ACC + 1)[:, None]
                 cons_big = (live & ((self.rec_d - delta[:, None]).abs().max(-1).values < WIDTH)).sum(-1)
                 cons = torch.where(big, cons_big, torch.full_like(cons_big, ACC))
-                f[:, 6] = torch.where(big, cons.float() / ACC, torch.ones_like(f[:, 6]))
-                gam = self.p["gate"](f, v) if self.use_gate else torch.zeros(B, device=DEV)
-                ok = has & (cons >= ACC) & (gam > 0.5) & (delta.abs().max(-1).values > 1e-3) & torch.tensor(self.use_gate, device=DEV)
-                self.proposals += int(has.sum())
+                f[:, LOC.F_CONS] = torch.where(big, cons.float() / ACC, torch.ones_like(f[:, LOC.F_CONS]))
+                acc = self.p["gate"](f, v) if self.use_gate else torch.zeros(B, device=DEV)
+                gain = self.var_since / (self.var_since + LOC.VAR_MATCH)       # the match's precision against the path's
+                ok = has & (cons >= ACC) & (acc > self.p.get("theta", 0.5)) & (delta.abs().max(-1).values > 1e-3) & self.use_gate
+                self._proposals += has.sum()
                 if self.keep_log:
-                    for b in torch.nonzero(has)[:, 0].tolist():
-                        self.log[b].append((int(t[b]), f[b].cpu(), delta[b].cpu(), float(gam[b]), bool(ok[b])))
-                if ok.any():
-                    self.apply(t, gam[:, None] * delta, trl, ok)
-        cells = torch.arange(NCELL, device=DEV)
-        ia = bi[act]; ta = t[act]
-        if len(ia):
-            k = self.p["key"](p[ia].reshape(-1, 16), v[ia][:, None].expand(-1, NCELL, -1).reshape(-1, 8),
-                              cells[None].expand(len(ia), -1).reshape(-1)).view(len(ia), NCELL, 32)
-            self.keys[ia, ta] = k
-            self.off[ia, ta] = self.p["calib"].offset.to(DEV); self.wm[ia, ta] = self.p["calib"].world.to(DEV)
-            self.tok[ia, ta] = p[ia].half(); self.light[ia, ta] = v[ia]; self.g[ia, ta] = g[ia].half()
-            self.win[ia, ta] = M.window(fix[ia]); self.unc[ia, ta] = self.var_since[ia].sqrt()
-            self.n[ia] = torch.maximum(self.n[ia], ta + 1)
+                    hl = torch.nonzero(has)[:, 0]
+                    tc, fc, dc, ac, oc, gc = (z[hl].cpu() for z in (t, f, delta, acc, ok, gain))
+                    for j, b in enumerate(hl.tolist()):
+                        self.log[b].append((int(tc[j]), fc[j], dc[j], float(ac[j]), bool(oc[j]), float(gc[j])))
+                if self.use_gate:
+                    self.apply(t, gain[:, None] * delta, trl, ok)
+        tab = LOC.pair_tables(self.p["calib"])
+        cells = tab["cells"]
+        self.put(self.vkey, t, self.p["key"](p[:, cells], v), act)
+        self.put(self.ucode, t, self.p["cell"](p, v), act)
+        if self.rawkey is not None:
+            self.put(self.rawkey, t, p[:, cells].float().mean(1), act)
+        self.put(self.off, t, tab["offset"].expand(B, -1, -1), act); self.put(self.wm, t, tab["world"].expand(B, -1), act)
+        self.put(self.tok, t, p, act); self.put(self.light, t, v, act); self.put(self.g, t, g, act)
+        self.put(self.win, t, M.window(fix), act); self.put(self.unc, t, self.var_since.sqrt(), act)
+        self.n = torch.where(act, torch.maximum(self.n, t + 1), self.n)
 
     def propose(self, t, p, v, act):
-        """Recognition, as location.Estimator.propose, for the lanes in act with t - EXCL > 0."""
+        """Recognition for the lanes in act with t - EXCL > 0: the whole-view key proposes candidate views (distinct
+        places, plus the views stored nearest the current estimate), every alignment of each with the current view is
+        scored by the bounded cell code, and the verifier answers (location.decide). Returns has, Δ, the gate's
+        features and the best candidate's trail."""
+        self.last = None
         Fn = t - EXCL
         act = act & (Fn > 0)
-        if not act.any():
+        Fm = int(Fn.max())                                               # the one host sync of the step
+        tab = LOC.pair_tables(self.p["calib"])
+        cells = tab["cells"]
+        if Fm <= 0 or not len(cells):
             return None
-        calib = self.p["calib"]
-        cells = torch.nonzero(calib.world.to(DEV))[:, 0]; nW = len(cells)
-        if not nW:
-            return None
-        B = self.B
-        q = self.p["key"](p[:, cells].reshape(-1, 16), v[:, None].expand(-1, nW, -1).reshape(-1, 8),
-                          cells[None].expand(B, -1).reshape(-1)).view(B, nW, 32)
-        Fm = int(Fn.max())
+        B, bi = self.B, torch.arange(self.B, device=DEV)
+        valid = (self.frames[None, :Fm] < Fn[:, None]) & self.wm[:, :Fm].any(-1) & act[:, None]
+        x_now = self.X[bi, t]
+        tq = p[:, cells]
+        kq = self.p["key"](tq, v)
+        cand, cv = LOC.candidates(torch.einsum("bd,bfd->bf", kq, self.vkey[:, :Fm]), self.X[:, :Fm], valid, x_now)
+        Xc = self.X[bi[:, None], cand]
+        wmc = self.wm[bi[:, None], cand][:, :, cells]
+        uq = self.p["cell"](tq, v)
+        uc = self.ucode[bi[:, None], cand][:, :, cells].float()
+        z = self.p["cell"].evidence(torch.einsum("bce,bkde->bkcd", uq, uc))
+        xh, score, ovl = LOC.align(tab, z, wmc, Xc, cv)
+        has, xb, best, f = LOC.decide(self.p["cell"].nu, xh, score, ovl, x_now, self.var_since, self.lost)
+        has = has & act
+        if self.ref:
+            self.last = {"learned": (xh.flatten(1, 2), ovl.flatten(1), xb, has), "ref": self.reference(tab, tq, x_now, valid, Fm, act)}
+        trail = self.trail[bi, cand[bi, best // len(tab["NP"])]]
+        return has, xb - x_now, f, trail
 
-        def score(a, b):
-            valid = self.wm[:, a:b] & (self.frames[None, a:b, None] < Fn[:, None, None])
-            sims = torch.einsum("bqd,bmd->bqm", q, self.keys[:, a:b].reshape(B, -1, 32))
-            fr_all = self.frames[a:b, None].expand(b - a, NCELL).reshape(-1)
-            sims = sims + 1e-6 * fr_all.float() / self.C                  # exact ties: newer first
-            return sims.masked_fill(~valid.reshape(B, -1)[:, None], -float("inf"))
-        ts_, ti = chunked_topk(score, Fm, KREC, largest=True)              # [B, nW, k]
-        k = ts_.shape[-1]
-        okc = torch.isfinite(ts_)
-        fr, ce = ti // NCELL, ti % NCELL
-        bi = torch.arange(B, device=DEV)[:, None, None]
-        P_e = self.X[bi, fr] + self.off[bi, fr, ce]
-        xh = P_e - calib.offset.to(DEV)[cells][None, :, None]
-        w_ = ts_.clamp(min=0).masked_fill(~okc, 0)
-        trl = self.trail[bi, fr]
-        kept = torch.zeros(B, nW, k, dtype=torch.bool, device=DEV)
-        for j in range(k):                                               # the greedy choice, batched
-            prior = kept[..., :j]
-            same_f = (fr[..., :j] == fr[..., j:j + 1]) & prior
-            near_p = ((xh[..., :j, :] - xh[..., j:j + 1, :]).abs().max(-1).values < WIDTH) & prior
-            room = prior.sum(-1) < TOPR
-            kept[..., j] = okc[..., j] & ~same_f.any(-1) & ~near_p.any(-1) & room
-        # compact the kept points, in cell order then candidate order (as the per-episode lists)
-        flat_k = kept.reshape(B, -1)
-        nmax = int(flat_k.sum(-1).max()) if flat_k.any() else 0
-        has = act & flat_k.any(-1)
-        if nmax == 0:
-            return None
-        order = torch.argsort((~flat_k).to(torch.int8), dim=-1, stable=True)[:, :nmax]
-        gk = lambda a: torch.gather(a.reshape(B, -1, *a.shape[3:]), 1, order.view(B, nmax, *([1] * (a.dim() - 3))).expand(B, nmax, *a.shape[3:]))
-        pts, ws, trs = gk(xh), gk(w_), gk(trl)
-        cid = torch.gather(torch.arange(nW, device=DEV)[None, :, None].expand(B, nW, k).reshape(B, -1), 1, order)
-        pv = torch.gather(flat_k, 1, order)
-        near = ((pts[:, :, None] - pts[:, None]).abs().max(-1).values < WIDTH) & pv[:, :, None] & pv[:, None, :]
-        vals = near.float() * ws[:, None, :]
-        Mx = torch.zeros(B, nmax, nW, device=DEV).scatter_reduce(2, cid[:, None, :].expand(B, nmax, nmax), vals, "amax", include_self=True)
-        sup = Mx.sum(-1).masked_fill(~pv, -1.0)
-        b = sup.argmax(-1)
-        bb = torch.arange(B, device=DEV)
-        mem = near[bb, b]
-        wsum = (ws * mem).sum(-1)
-        xhat = (pts * (ws * mem)[..., None]).sum(1) / wsum.clamp(min=1e-6)[:, None]
-        far = ((pts - pts[bb, b][:, None]).abs().max(-1).values > 2 * WIDTH) & pv
-        second = torch.where(far.any(-1), sup.masked_fill(~far, -1.0).max(-1).values, torch.zeros(B, device=DEV))
-        cellhit = torch.zeros(B, nW, device=DEV).scatter_add(1, cid, mem.float()) > 0
-        ncell = cellhit.sum(-1).float()
-        nall = (torch.zeros(B, nW, device=DEV).scatter_add(1, cid, pv.float()) > 0).sum(-1).float()
-        maxtr = int(self.n_trails.max()) + 1
-        tcount = torch.zeros(B, maxtr, device=DEV).scatter_add(1, trs.clamp(max=maxtr - 1), mem.float())
-        trail = tcount.argmax(-1)
-        delta = xhat - self.X[bb, t]
-        supb = sup[bb, b]
-        f = torch.stack([ncell / nW, supb / nW, second / supb.clamp(min=1e-6), delta.norm(dim=-1) / 4, torch.zeros(B, device=DEV),
-                         self.var_since.sqrt(), torch.zeros(B, device=DEV), nall / nW, self.lost.float()], -1)
-        return has, delta, f, trail
+    def reference(self, tab, tq, x_now, valid, Fm, act):
+        """Codex's frozen-token reference (diagnostic only): the shortlist by mean raw token (L1), and alignments scored
+        by the mean L1 between raw tokens over the shared cells, with at least 16 shared."""
+        B, bi, cells = self.B, torch.arange(self.B, device=DEV), tab["cells"]
+        d = (self.rawkey[:, :Fm] - tq.float().mean(1)[:, None]).abs().mean(-1)
+        cand, cv = LOC.candidates(-d, self.X[:, :Fm], valid, x_now)
+        K, nW = cand.shape[1], len(cells)
+        Xc = self.X[bi[:, None], cand]
+        wmc = self.wm[bi[:, None], cand][:, :, cells]
+        tc = self.tok[bi[:, None], cand][:, :, cells].float()
+        l1 = torch.cdist(tq.float()[:, None].expand(B, K, nW, 16).reshape(B * K, nW, 16), tc.reshape(B * K, nW, 16), p=1).view(B, K, nW, nW)
+        xh, score, ovl = LOC.align(tab, -l1, wmc, Xc, cv)
+        hv = (ovl >= 16).flatten(1)
+        m = (score / ovl.clamp(min=1)).flatten(1).masked_fill(~hv, -float("inf"))
+        xf = xh.flatten(1, 2)
+        return xf, ovl.flatten(1), xf[bi, m.argmax(-1)], hv.any(-1) & act
 
     def apply(self, t, c, trail, ok):
         """Corrections c [B, 2] at frames t for the lanes in ok: the current frame; with repair, the frames since the
@@ -269,23 +273,22 @@ class BatchMemory:
             rep_ = (rng & (self.frames[None] < t[:, None]) & (ok & (t - self.anchor > 1))[:, None]).float()
             add = rep_[..., None] * share[..., None] * c[:, None]
             self.X += add; self.R += add
-        self.X[bi[ok], t[ok]] += c[ok]
+        self.X[bi, t] = self.X[bi, t] + c * ok[:, None]
         join = ok & (self.lost | (self.cur != trail))
-        for b in torch.nonzero(join)[:, 0].tolist():
-            self.trail[b][self.trail[b] == self.cur[b]] = trail[b]
+        self.trail = torch.where(join[:, None] & (self.trail == self.cur[:, None]), trail[:, None], self.trail)
         self.cur = torch.where(join, trail, self.cur)
         self.anchor = torch.where(ok, t, self.anchor); self.var_since = torch.where(ok, torch.zeros_like(self.var_since), self.var_since)
         self.lost = self.lost & ~ok
         self.rec_t = torch.where(ok[:, None], torch.full_like(self.rec_t, -10 ** 9), self.rec_t)
-        self.applied += int(ok.sum())
+        self._applied += ok.sum()
 
 
-def run_lanes(parts, eps, mode="full", masks=None, hook=None, keep_log=False, post_hook=None):
+def run_lanes(parts, eps, mode="full", masks=None, hook=None, keep_log=False, post_hook=None, gate=True, ref=False):
     """Episodes as lanes, stepped together. eps: dicts with p, v, g, fix, prev_action [T + 1, ...] and pos (motion
     sensor). masks: per episode, True where the sense is withheld. hook(mem, t, x, active): called before each step
     (the reading's features). Returns the memory and per lane x before correction."""
     B = len(eps); T = [len(e["p"]) - 1 for e in eps]; C = max(T) + 1
-    mem = BatchMemory(parts, B, C, mode); mem.keep_log = keep_log
+    mem = BatchMemory(parts, B, C, mode, gate, ref); mem.keep_log = keep_log
     pad = lambda k, shape, dt: torch.stack([torch.cat([torch.as_tensor(e[k]).to(DEV).to(dt), torch.zeros((C - len(e[k]),) + shape, device=DEV, dtype=dt)]) for e in eps])
     P = pad("p", (NCELL, 16), torch.float32); V = pad("v", (8,), torch.float32); G = pad("g", (9, 64), torch.float32)
     FX = pad("fix", (2,), torch.long); A = pad("prev_action", (), torch.long)
@@ -316,32 +319,26 @@ def run_lanes(parts, eps, mode="full", masks=None, hook=None, keep_log=False, po
     return mem, xpre
 
 
-def selftest(n=6):
-    """The batched memory against location.Estimator on panel episodes with the training outages: positions after
-    correction, corrections applied, proposals."""
+def profile(n=16, frames=400):
+    """Seconds per batched step of the memory (prediction, recognition, writes; not the read) for n lanes of panel
+    episodes with the training outages, against P1's budget for the component: 0.28 ms per frame-stream."""
     parts = LOC.load()
-    data = torch.load(LM.DATA / "tokens_panel.pt")[:n]
+    eps = []
+    for r in torch.load(LM.DATA / "tokens_panel.pt")[:n]:
+        T = min(r["T"], frames)
+        eps.append({k: (x[:T + 1] if torch.is_tensor(x) and len(x) == r["T"] + 1 else x) for k, x in r.items()} | {"T": T})
     rng = np.random.default_rng(7)
-    masks = [LOC.outage_mask(r["T"], rng) for r in data]
-    t0 = time.time()
-    mem, xpre = run_lanes(parts, data, "full", masks, keep_log=True)
-    tb = time.time() - t0
-    res = {"episodes": n, "batched_seconds": tb}
-    agree_x, agree_ok, ref_time = [], [], 0.0
-    for b, r in enumerate(data):
-        t1 = time.time()
-        est, xp_ref, _ = LOC.run_episode(parts, r, "full", True, masks[b])
-        ref_time += time.time() - t1
-        T = r["T"]
-        dx = (mem.X[b, :T + 1] - est.X[:T + 1]).abs().max(-1).values
-        agree_x.append(float((dx < 1e-3).float().mean()))
-        okr = {t for t, f, dl, g, ok in est.log if ok}; okb = {t for t, f, dl, g, ok in mem.log[b] if ok}
-        agree_ok.append((len(okr), len(okb), len(okr & okb)))
-    res.update({"reference_seconds": ref_time, "frames": int(sum(r["T"] + 1 for r in data)),
-                "positions_identical_share": agree_x, "corrections_ref_batched_both": agree_ok})
+    masks = [LOC.outage_mask(e["T"], rng) for e in eps]
+    run_lanes(parts, eps[:2], "full", masks[:2])                         # warm-up
+    torch.cuda.synchronize(); t0 = time.time()
+    mem, _ = run_lanes(parts, eps, "full", masks)
+    torch.cuda.synchronize(); dt = time.time() - t0
+    steps = max(e["T"] for e in eps) + 1
+    res = {"lanes": n, "steps": steps, "sec_per_batched_step": dt / steps, "ms_per_frame_stream": 1000 * dt / steps / n,
+           "budget_ms_per_frame_stream": 0.28, "corrections_applied": mem.applied, "proposals": mem.proposals}
     print(json.dumps(res, indent=1))
-    (LOC.HERE / "batch_selftest.json").write_text(json.dumps(res, indent=1) + "\n")
+    (LOC.HERE / "profile_gpu.json").write_text(json.dumps(res, indent=1) + "\n")
 
 
 if __name__ == "__main__":
-    {"selftest": lambda: selftest()}[sys.argv[1]]()
+    {"profile": lambda: profile()}[sys.argv[1]]()

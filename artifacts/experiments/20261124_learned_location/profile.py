@@ -1,4 +1,7 @@
 """Where the location component's time goes, per frame of one stream (engineering check, 11-24; no result of the
+Ran against the first stage A's code (commit c299deff); the location module has since been replaced (11-24
+recognition amendment), so this script runs only at that commit.
+
 test). Times each part of an estimator step and the read on one panel episode, with the sense withheld on the
 training schedule so recognition has real work.
 

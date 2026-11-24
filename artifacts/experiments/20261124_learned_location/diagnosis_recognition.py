@@ -1,4 +1,7 @@
 """Why recognition rarely proposes the true place (stage A, 11-24; diagnosis, no change to the design).
+Ran against the first stage A's code (commit c299deff); the location module has since been replaced (11-24
+recognition amendment), so this script runs only at that commit.
+
 
 On panel episodes 0-22 with stage A's evaluation outages (gates' events), at every proposal while the agent is drifted
 (true error > the read's width), with simulator positions scoring only:

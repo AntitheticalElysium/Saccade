@@ -93,6 +93,39 @@ at the true code 0.888, a cost of 0.006.
   - pooled at ≤ 16 steps, 0.793 against 0.793 (5,416 cells).
   - The PLAN asks for an interval; this run's reading 4 does not compute one. The effect is nil, as in reading 3.
 
+## Cost against P1's budget, measured 11-25: about 10.5 h over P1 today, against a 2 h budget
+
+P1 is 12,500 updates of 64 steps and 3,125 of 256: 25,000 64-step equivalents, 13.7 h at P1.5's measured 2.03 s and
+7.65 s per update. A 2 h budget allows 0.29 s per 64-step equivalent.
+
+**Stage B's update, measured** (12 updates after 2 warm-up updates, 4 micro-batches, fine-tuning the denoiser only):
+
+| Part | With the read | Without the read | Added |
+|---|---|---|---|
+| Memory phase: step, read, feature loop | 1.07 s | — | 1.07 s |
+| Copying features to the CPU | 0.13 s | — | 0.13 s |
+| Denoiser forward and backward | 2.49 s | 2.18 s | 0.31 s |
+| Total | 3.74 s | 2.21 s | **1.53 s** |
+
+At P1's scale that is about 37,750 s, **10.5 h on top of P1's 13.7 h**, five times the budget.
+
+**Where the memory step's time goes** (16 lanes, 401 frames, panel episodes with the training outages):
+- 13.8 ms per batched step of wall time, of which the GPU is busy only 3.0 ms (2.0 ms without the read);
+- about 1,100 kernel launches and 4.8 host syncs per step.
+
+So the step is bound by Python and kernel launches, not arithmetic. With synchronised timing per method: the read
+4.5 ms, proposals 3.4, forward evidence 2.8, reverse 1.6, prediction 1.3, tracking 1.1, commits 0.7. Stage B's
+feature loop adds about 2.9 ms per step of per-lane Python and syncs (16.7 against 13.8 ms).
+
+**How it grew past the early estimates:**
+- 11-24, before anything was built: 0.5-2 ms per batched step, so 25-65 min over P1, an estimate only.
+- The first measured GPU-batched step was 5.6 ms (0.35 ms per frame-stream), already 25% over. The CUDA-graph
+  capture proposed then was not done.
+- Since then: tracking by consecutive views, forward and reverse evidence with the commit gate, the 32-phase code
+  state and the three-cue read. The step went from 5.6 to 13.8 ms.
+- Not counted in any estimate: the feature loop, the copy to the CPU, and the read inside the denoiser (0.31 s per
+  64-step update; guessed at 0.1 s per 256-step update).
+
 ## Ninth stage A, the location code as the only state and associative retrieval: all four gates pass, two at the bar
 
 **Verdict: all four gates pass, so stage B started as planned.** Two readings sit exactly at their bars: forward commits

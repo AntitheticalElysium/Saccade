@@ -1594,7 +1594,41 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
    - What the body sensed of the result, where the body senses motion: wheel odometry and an IMU on a robot; the
      vestibular and proprioceptive senses in an animal; in Classic, a motion sensor reporting the displacement, which
      is the command and whether it moved. A blocked command still turns the player, so the two are distinct facts.
-   - In dreams there is no sense, so the motion is predicted from the view and the command.
+   - In dreams there is no sense, so the motion is predicted from the view and the command, and the world is told the
+     motion it predicted (amended 11-25; the user agreed).
+     - **The motion model: learned prototype moves, each with an offset and a spread.**
+       - The prototypes come from clustering the agent's own sensed motion.
+       - A classifier picks among them from the view, the lighting and the command.
+       - The offset and the spread are learned on the prototype that actually happened. That is BeT's form
+         (Shafiullah et al. 2022), which beat its own mixture-density variant; VQ-BeT learns the prototypes for more
+         dimensions (Lee et al. 2024).
+       - Nothing in it lists Craftax's moves. In Classic the prototypes should come out as its five moves, with zero
+         offsets. On a robot they are typical motions, whose offsets and spreads carry slip and odometry noise
+         (Codex).
+     - **It is chosen by what dreams use.** On held-out data: calibrated outcome probabilities (landing within the
+       location's tolerance, rare blocked moves included) and the position after 16 sampled steps.
+       - It is never chosen by continuous likelihood. On outcomes that repeat exactly, that rewards sharp peaks over
+         putting probability in the right place ("arbitrary high likelihoods even on test data", Theis et al. 2016).
+       - The 11-24 restarts show it. Continuous likelihood chose seed 2, with 13.1% of its mass on impossible moves,
+         against seed 1's 1.9% (seed 0: 13.6%).
+       - The number of prototypes is not set by the one-step tolerance alone, since a small bias accumulates over a
+         dream (Codex).
+     - Tracking's prior and its acceptance are refitted with it, in stage A.
+     - **The world is told the committed motion.** One displacement drives location, the read, the write and the
+       drawing. The command stays a separate input, since a blocked command still turns the player.
+       - Awake, it is the sensed motion, already known before the frame (point 6). During outages it is the predicted
+         step, and in dreams the sampled one.
+       - Navigation World Models condition the world the same way: the relative displacement, summed into one
+         conditioning vector (Bar et al. 2025).
+       - Imagery is updated "by motor efference" (Byrne, Becker & Burgess 2007), and "motor imagery recruits the
+         forward models" (Kilteni et al. 2018).
+     - **Measured on the frozen stage B checkpoint** (Codex, 11-25, `20261125_dream_motion`):
+       - the Gaussian mixture sampled moves outside both real outcomes on 13.8% of draws;
+       - a learned categorical over the observed outcomes raised the position right after 16 dream steps from 10.4%
+         to 59.4%.
+       - Blocked moves stay weak from dreamed views: 72.7% right, against 93.5% from real views. Of 4,910 blocked
+         commands, 2,549 came during sleep, 1,850 met solid terrain and 511 a mob (Codex). The cause is diagnosed
+         before any fix.
    - **Tracking by consecutive views** (amended 11-24 after the sixth stage A; the user and Codex agreed). Where the
      motion sense is missing, once a real frame arrives it is aligned with the previous one (visual odometry).
      - The verifier's evidence for each alignment is combined with the motion model's prediction for the command
@@ -1728,8 +1762,19 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
      - what is seen: the view key of the latest real frame, available before the target (Codex);
      - recency: the latest frames.
 
-     Within each nominated view, the cell whose code best matches the drawn cell is the candidate, with its code
-     difference. The hippocampus indexes "by real or imagined location" and completes from partial cues (Byrne,
+     Within a view nominated by the code or by recency, the cell whose code best matches the drawn cell is the
+     candidate, with its code difference.
+
+     A view nominated by what is seen is first aligned with the latest real frame. This uses the verifier's
+     alignment, which recognition already computes. The predicted move is then composed onto it, so its cells are
+     picked by evidence, not by a possibly drifted code (amended 11-25; the user agreed).
+     - One verified transform serves the whole view.
+     - The read falls back to the code when overlap or evidence is weak.
+     - A provisional match can help one prediction without earning the authority to rewrite memory (Codex).
+     - Codex's replay: 168 revisit cells on 30 drifted frames, with the same 8 views. The right cell rose from 46 to
+       54 reads, 8 rescued and none spoiled; the views held the answer on 62.
+
+     The hippocampus indexes "by real or imagined location" and completes from partial cues (Byrne,
      Becker & Burgess 2007; Teyler & Rudy 2007).
    - **The world teaches the read's relative code.** The read applies a learned map to the code difference before its
      cosine and sine, and the world's prediction trains that map, the read, and its attention.
@@ -1760,8 +1805,8 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
      prediction within about 500 trials (Kilteni, Houborg & Ehrsson 2019). Robots learn which visual items their motors
      control (Gold & Scassellati 2009).
    - The rest of the agent still uses the body and status cues.
-8. **Dreams** use the same read, through the copy-on-write overlay. The motion is predicted, with one coherent motion
-   for the whole imagined view, and real entries are never overwritten.
+8. **Dreams** use the same read, through the copy-on-write overlay. The motion is predicted (point 1), with one
+   coherent motion for the whole imagined view, which the world is told. Real entries are never overwritten.
 9. **Left to the test plan, with the reason for each:**
    - **The code's form.** TEM-t's vector with learned transitions comes first. Codex's point stands: a continuous
      vector still leaves the hard part, teaching what motion means. GTM-SM's 3-D walker needed displacement targets
@@ -2896,9 +2941,13 @@ References:
 **Framing and judging:**
 
 8. **Task specification and retasking:** what happened versus how a goal scores it; how new tasks enter
-   (demonstrations, corrections, rewards).
-9. **How goals shape learning** (on hold).
-10. **The lifetime judge,** and what counts as a new situation.
-11. **Acuity.**
+   (demonstrations, corrections, rewards). **Deferred (11-25, the user agreed):** in Classic the task is the reward,
+   and nothing in the first proof depends on how new tasks enter. It matters for robots.
+9. **How goals shape learning** (on hold, unchanged).
+10. **The first proof's judge (settled 11-25, the user agreed):** the same continuing agent with and without dream
+    practice, at the same real-step budget, with compute and wall time reported. The lifetime judge and what counts
+    as a new situation stay with decision 7's later tests (Codex's changed-rule protocol).
+11. **Acuity: dropped (11-25).** The user settled it on 11-21 and 11-23: acuity stays, and full Craftax is the eye's
+    real test.
 
 **A separate track:** a good enough world. The day coin and the self-feeding fade are world quality, not agent design.

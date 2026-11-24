@@ -1608,7 +1608,15 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
        agreed).
        - A view is anchored when it is connected to the map.
        - Unsensed motion makes the stretch after it provisional: its views share the drift, so they can't reveal it.
-       - A verified return to an anchored view reconnects the stretch, and repair re-anchors it.
+       - A verified return re-anchors the current position, once the applied pose agrees with the verified
+         alignment (Codex).
+       - Repair moves the stretch's views, for the read, but they don't become anchors (amended 11-24 after the
+         third stage A; the user and Codex agreed).
+         - Repair interpolates dead reckoning; it doesn't verify it. Only 13% of repaired interior views were within
+           half a cell.
+         - A repaired view needs independent evidence before it can anchor.
+         - The brain likewise learns which cues are stable before they control place cells (Knierim, Kudrimoti &
+           McNaughton 1995: cue control "depends on the rat's learned perception of the stability of the cues").
        - Provisional views are still kept for tracking and the read. The filter applies before the shortlist, so
          provisional views take no candidate slots.
        - ORB-SLAM separates local tracking from loop-closure candidates, and discards keyframes connected to the

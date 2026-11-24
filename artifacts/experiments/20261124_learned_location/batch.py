@@ -201,8 +201,9 @@ class BatchMemory:
                     tc, fc, dc, ac, oc, gc, bc, ddc = (z[hl].cpu() for z in (t, f, delta, acc, ok, gain, bf, bd))
                     for j, b in enumerate(hl.tolist()):
                         self.log[b].append((int(tc[j]), fc[j], dc[j], float(ac[j]), bool(oc[j]), float(gc[j]), int(bc[j]), ddc[j]))
-                if self.use_gate:
-                    self.apply(t, gain[:, None] * delta, trl, ok)
+                if self.use_gate:                                        # what the correction leaves: the fused variance plus
+                    left = gain * LOC.VAR_MATCH + ((1 - gain) ** 2) * (delta ** 2).sum(-1)   # the unapplied part, squared
+                    self.apply(t, gain[:, None] * delta, trl, ok, left)
         tab = LOC.pair_tables(self.p["calib"])
         cells = tab["cells"]
         self.put(self.vkey, t, self.p["key"](p[:, cells], v), act)
@@ -268,9 +269,12 @@ class BatchMemory:
         xf = xh.flatten(1, 2)
         return xf, ovl.flatten(1), xf[bi, m.argmax(-1)], hv.any(-1) & act
 
-    def apply(self, t, c, trail, ok):
+    def apply(self, t, c, trail, ok, left=None):
         """Corrections c [B, 2] at frames t for the lanes in ok: the current frame; with repair, the frames since the
-        anchor by their share of the cumulative step variance (both ends fixed)."""
+        anchor by their share of the cumulative step variance (both ends fixed). Repaired views move, for the read, but
+        don't become anchors: repair interpolates dead reckoning, it doesn't verify it. The uncertainty left is `left`
+        (the fused variance plus the unapplied part of the correction, squared), so the current view anchors only once
+        the applied pose agrees with the verified alignment (Codex)."""
         bi = torch.arange(self.B, device=DEV)
         if self.mode == "full":
             rng = (self.frames[None] > self.anchor[:, None]) & (self.frames[None] <= t[:, None])
@@ -280,12 +284,12 @@ class BatchMemory:
             rep_ = (rng & (self.frames[None] < t[:, None]) & (ok & (t - self.anchor > 1))[:, None]).float()
             add = rep_[..., None] * share[..., None] * c[:, None]
             self.X += add; self.R += add
-            self.anch |= rep_.bool()                                     # a verified return reconnects the repaired stretch
         self.X[bi, t] = self.X[bi, t] + c * ok[:, None]
         join = ok & (self.lost | (self.cur != trail))
         self.trail = torch.where(join[:, None] & (self.trail == self.cur[:, None]), trail[:, None], self.trail)
         self.cur = torch.where(join, trail, self.cur)
-        self.anchor = torch.where(ok, t, self.anchor); self.var_since = torch.where(ok, torch.zeros_like(self.var_since), self.var_since)
+        self.anchor = torch.where(ok, t, self.anchor)
+        self.var_since = torch.where(ok, torch.zeros_like(self.var_since) if left is None else left, self.var_since)
         self.lost = self.lost & ~ok
         self.rec_t = torch.where(ok[:, None], torch.full_like(self.rec_t, -10 ** 9), self.rec_t)
         self._applied += ok.sum()

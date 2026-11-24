@@ -49,7 +49,7 @@ F_SENSED, F_CONS = 10, 11
 LANES = 32                                # episodes stepped together on the GPU in stage A
 HIDE_MAX = 64                             # training queries hide the last EXCL-64 frames (return-like; this test only)
 TARGET_PRECISION = 0.97                   # the gate's operating point on calibration episodes
-DIAG = ("proposed", "proposed16", "won", "proposed_rel", "won_rel", "ref_proposed16", "ref_won")
+DIAG = ("proposed", "proposed16", "won", "proposed_rel", "won_rel", "ref_proposed16", "ref_won", "anchor_available", "right_anchor_available")
 
 # ---------------------------------------------------------------- data
 
@@ -528,6 +528,7 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
     with diag, per frame: whether an alignment at the true place was scored (with any, or at least 16, shared cells)
     and whether it won, for the learned recognition and the frozen-token reference."""
     BT = importlib.import_module("artifacts.experiments.20261124_learned_location.batch")
+    tab = pair_tables(parts["calib"])
     order = sorted(range(len(eps)), key=lambda i: eps[i]["T"])
     out = [None] * len(eps)
     for g0 in range(0, len(order), LANES):
@@ -560,6 +561,12 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
                         rec["proposed_rel"][:, t] = (rel & (ov > 0)).any(-1) & active
                         best = L[4].masked_fill(ov == 0, -float("inf")).argmax(-1)
                         rec["won_rel"][:, t] = has & rel[bi, best] & active
+                Fm = t - EXCL                                            # a trustworthy anchor exists: an anchored view sharing at
+                if Fm > 0:                                               # least 16 cells with the view (true positions), stored right
+                    an = mem.anch[:, :Fm] & (overlap(tab, XT[:, t, None] - XT[:, :Fm]) >= 16)
+                    right = (mem.X[:, :Fm] - XT[:, :Fm]).abs().amax(-1) < WIDTH
+                    rec["anchor_available"][:, t] = an.any(-1) & active
+                    rec["right_anchor_available"][:, t] = (an & right).any(-1) & active
         mem, xpre = BT.run_lanes(parts, grp, mode, [masks[i] for i in idx] if masks is not None else None,
                                  keep_log=True, post_hook=post, gate=gate, ref=diag)
         for b, i in enumerate(idx):
@@ -822,6 +829,8 @@ def gates(smoke=False):
     res["operating_point"] = {"theta": parts["theta"], "note": "met on calibration episodes" if parts["theta"] is not None
                               else "no operating point met the precision target on calibration episodes: nothing is accepted"}
     res["breakdown_drifted_full"] = {k: mean([e[k] for e in full if k in e]) for k in DIAG + ("recovered",)}
+    res["breakdown_drifted_full_day_dark"] = {lab: {k: mean([e[k] for e in full if k in e and e["dark"] is not None and e["dark"] == dk]) for k in DIAG + ("recovered",)}
+                                              for lab, dk in (("day", False), ("dark", True))}
     ff, fn = [e for e in full if e["first"]], [e for e in none if e["first"]]
     fa = [e for e in allf if e["first"]]
     res["first_returns"] = {"drifted_full": len(ff), "recall_full": mean([e["recovered"] for e in ff]),
@@ -843,7 +852,7 @@ def gates(smoke=False):
                                           and all((v["precision"] or 0) >= 0.95 and (v["recall"] or 0) >= 0.35 for v in ok_bands)),
                     "4_drifted_returns": res["drifted_returns"]["panel"] >= 200}
     res["seconds"] = time.time() - t0
-    (HERE / ("gates_v2_smoke.json" if smoke else "gates_v2.json")).write_text(json.dumps({"summary": res, "events": ev}, indent=1, default=float) + "\n")
+    (HERE / ("gates_v2_smoke.json" if smoke else os.environ.get("GATES_OUT", "gates_v2.json"))).write_text(json.dumps({"summary": res, "events": ev}, indent=1, default=float) + "\n")
     print(json.dumps(res, indent=1, default=float), flush=True)
 
 

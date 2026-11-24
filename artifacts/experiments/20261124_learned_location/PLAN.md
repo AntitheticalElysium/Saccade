@@ -391,6 +391,30 @@ the clean diagnostic. Also reported:
 - the relative versions of the breakdown: was a right alignment scored, and did it win;
 - the operating point and its calibration curve.
 
+## Amended 11-24, after the third stage A: repaired views are not anchors (before any result)
+
+**Why.** In the third stage A, 0.986 of accepted corrections aligned correctly with the view they matched. But 0.969 of
+the corrections wrong in absolute terms were right alignments to wrongly stored anchors. Views re-anchored by repair
+were stored right only 0.423 of the time (RESULTS.md, third stage A). The user and Codex agreed:
+- **Repaired views move but are not anchors.** Repair still moves the views since the last anchor by their variance
+  share, for the read. It no longer marks them anchored: repair interpolates dead reckoning, it doesn't verify it.
+  - Codex, checked: only 1,571 of 12,110 repaired interior views (13.0%) were within half a cell after smoothing.
+- **The current pose anchors only once it agrees with the verified alignment** (Codex).
+  - An accepted correction no longer clears the uncertainty. It leaves the fused variance plus the unapplied part of
+    the correction, squared: k σ²_match + ((1 - k) |Δ|)².
+  - A view is anchored when written with that uncertainty at most σ²_match, as before. So a partial correction keeps
+    the position provisional until a further verified match finishes it.
+  - Codex, checked: 102 accepted corrections had their proposed endpoint within half a cell of the truth but left the
+    applied pose outside it. 51 were large; their median gain was 0.0, because acceptance had cleared the
+    uncertainty.
+- **The same weights first, then a full rerun** (Codex).
+  1. The gates are replayed with the third stage A's weights and the new estimator rule (`gates_v4_replay.json`).
+     That isolates the change.
+  2. Then stage A reruns in full, and its gates release stage B as before.
+- **Also reported:** how often a trustworthy anchor is available on drifted returns, by day and dark (Codex). That is
+  an anchored view at least 16 frames old sharing at least 16 cells with the view, and the same with its stored
+  position right.
+
 ## Limits, declared
 
 - One seed.

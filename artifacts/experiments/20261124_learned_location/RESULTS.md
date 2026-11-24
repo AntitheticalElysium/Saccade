@@ -1,5 +1,36 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Sixth stage A, the model gates each choice: the best recognition yet; gate 3 fails narrowly; stage B not run
+
+**Verdict: forward commits land 0.913 against 0.95, and two bands miss the recall bar.** Everything else passes
+(`gates_v6.json`). Stage A took 19 minutes and its gates 3.
+
+| | Sixth | Fifth (replay, θ 0.64) | Fourth | Bar |
+|---|---|---|---|---|
+| Forward commits landing within the width | 0.913 (263 of 674 candidates) | 0.944 | — | ≥ 0.95 |
+| Reverse verifications landing | 0.966 (89 of 153) | 0.982 | — | ≥ 0.95 |
+| Right poses spoiled by a commit | 0 | 0 | — | — |
+| Recovered, given a trustworthy anchor | **0.474** | 0.359 | — | ≥ 0.35 |
+| Bands, given an anchor (≥ 30 returns) | day 0.55 / 0.47 / **0.31**; dark ≥ 0.1 **0.34** | — | — | ≥ 0.35 each |
+| Recovered, all drifted returns | 0.182 | 0.135 | 0.352 | — |
+| First returns recovered | **0.826** | 0.505 | 0.807 | — |
+| Paired: rescued / spoiled | 293 / 12 | 217 / 16 | 567 / 6 | — |
+
+- The day bands are light change ≥ 0.1, 0.02-0.1 and < 0.02 (32 returns). Recovery without recognition is 0.019.
+- **The gates' calibration:**
+  - the alignment gate was right 0.940 of the time at a calibrated 0.5;
+  - the commit gate landed 0.980 at 0.95, on calibration episodes;
+  - Platt parameters (0.66, 0.85) and (0.42, 1.54).
+
+**The commit gate is calibrated on episodes the pipeline trained on.** Under the training outage schedule, its accepted
+commits land:
+- 0.974 on the calibration episodes (TRAIN 120-239, in the key's and verifier's training);
+- 0.943 on held-out TRAIN 270-299, in no training;
+- 0.951 on the panel (episodes 0-59).
+
+The gates' return events, with outages placed just before returns, are harder for forward commits: 0.913. So the
+calibration is about 3 points optimistic, and the return regime costs a few more.
+
 ## Fifth stage A, trust from independent evidence: commits are safe, recall halves; gate 3 fails; stage B not run
 
 **Verdict: the mechanism makes the map safe but slow to recover.** Gate 3 fails in all three runs (`gates_v5_replay.json`,

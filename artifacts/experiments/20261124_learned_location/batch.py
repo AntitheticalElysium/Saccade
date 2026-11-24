@@ -240,7 +240,9 @@ class BatchMemory:
         has, xb, best, f = LOC.decide(self.p["cell"].nu, xh, score, ovl, x_now, self.var_since, self.lost)
         has = has & act
         if self.ref:
-            self.last = {"learned": (xh.flatten(1, 2), ovl.flatten(1), xb, has), "ref": self.reference(tab, tq, x_now, valid, Fm, act)}
+            fr = cand[:, :, None].expand(-1, -1, len(tab["NP"])).flatten(1)
+            self.last = {"learned": (xh.flatten(1, 2), ovl.flatten(1), xb, has, score.flatten(1), fr, f),
+                         "ref": self.reference(tab, tq, x_now, valid, Fm, act)}
         trail = self.trail[bi, cand[bi, best // len(tab["NP"])]]
         return has, xb - x_now, f, trail
 

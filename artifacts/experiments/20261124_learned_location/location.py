@@ -539,7 +539,8 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
             xpost[:, t] = mem.X[bi, tt]
             if diag and mem.last is not None:
                 xt = XT[:, t]
-                for k, (xf, ov, xb, has) in (("", mem.last["learned"]), ("ref_", mem.last["ref"])):
+                for k, L in (("", mem.last["learned"]), ("ref_", mem.last["ref"])):
+                    xf, ov, xb, has = L[:4]
                     at = (xf - xt[:, None]).abs().amax(-1) < WIDTH
                     if not k:
                         rec["proposed"][:, t] = (at & (ov > 0)).any(-1) & active

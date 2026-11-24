@@ -1,5 +1,49 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Second stage A, recognition propose then verify (11-24 amendment): recognition fails again; stage B not run
+
+**Verdict: gate 3 fails because no correction was accepted.** Gates 1, 2 and 4 pass: the code tests, coverage 1.000, and
+1,522 drifted panel returns. Stage A took 13 minutes and its gates 2.5, both on the GPU (`gates_v2.json`,
+`stage_a_v2.log`, `chain.log`).
+
+**Three causes, measured** (`diagnosis_v2.py`; `diagnosis_v2.json` covers all returns, `diagnosis_v2_first.json` each
+episode's first return; corrections off, simulator positions scoring only):
+1. **My operating-point rule disabled acceptance.**
+   - The rule takes the lowest threshold at which large training proposals are right at least 0.97 of the time. On
+     the second gate round no threshold reached it, and my fallback set 0.99, which nothing clears.
+   - On the panel's first returns, the final gate's large proposals are right 0.945 of the time at 0.79 (346
+     accepted frames) and 1.000 at 0.9 (112).
+2. **Uncorrected drift accumulates in the map, and my labels ignore it.**
+   - With no correction, every outage leaves its drift in every later stored position.
+   - In the control arm, first returns drift a median of 1.47 cells. Later returns drift 12.1 cells (1,427 of the
+     1,541 panel returns).
+   - An alignment with an old view written after an earlier outage places the agent in the map's drifted frame. The
+     gate's training label and these diagnostics scored the match by the simulator's position, so they call such
+     correct alignments wrong.
+   - The teacher knows the right label in hindsight: whether the alignment equals the true displacement between the
+     two views.
+3. **On first returns, where the map is exact,** the true place is among the alignments scored on 0.977 of drifted
+   frames. The winner is:
+   - the true place: 0.482;
+   - the drifted estimate itself: 0.186. These are views stored during or after the outage (0.997 of these wins),
+     which share its drift and agree with it; only older memory can reveal it;
+   - a third place, a lookalike: 0.331.
+
+**On all returns (confounded by cause 2):**
+- The true place is among the alignments on 0.486 of drifted frames and wins on 0.113 of those. Third places win
+  0.818.
+- Those winners have higher per-cell evidence than the true alignment (0.34 against 0.03). Overlap size is ruled out
+  as the reason.
+- The frozen-token reference does no better: it wins on 0.112 of drifted returns, against 0.118 for the learned
+  recognition.
+
+**Not touched by this:**
+- The data supports views as the unit of comparison. At the true pose, the best single old view shares a median of
+  43 of the view's world cells, and all old views together 51.
+- Codex's local-radius figures (0.217 within 4 cells, 0.409 within 8) are mostly the accumulated drift of later
+  returns.
+
+
 **Verdict: stage A stops at its recognition gate. Stage B was not run.** Recognition almost never proposes the true
 place: a single cell's appearance is shared by many places, and the shortlist is cut per cell before the arrangement
 of the view can count. The plan's rule holds: the failure is diagnosed, and nothing changes until it is discussed.

@@ -1,5 +1,43 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Seventh stage A, tracking and the fixed motion model: drift collapses, recovery jumps, but nothing commits
+
+**Verdict: gate 3 fails because the commit gate committed nothing.** Tracking is the largest gain of the day.
+Recognition recovers returns through provisional tracking, but never changes the map (`gates_v7.json`,
+`gates_v7_no_tracking.json`). Stage A took 19 minutes; each gate run took 3.
+
+| | Tracking on | Tracking off (same checkpoint) | Sixth run | Bar |
+|---|---|---|---|---|
+| Drift at return without recognition, median (cells) | **0.94** | 6.09 | — | — |
+| Drift at first returns, median (cells) | 0.005 | 1.02 | — | — |
+| Returns drifted without recognition | 0.62 | 0.95 | — | — |
+| Recovered, given a trustworthy anchor | **0.833** | 0.499 | 0.474 | ≥ 0.35 |
+| Recovered, all drifted returns | **0.603** | 0.148 | 0.182 | — |
+| Recovered without recognition | 0.427 | 0.039 | 0.019 | — |
+| Paired: rescued / spoiled | 216 / 4 | 245 / 15 | 293 / 12 | — |
+| Anchor availability on drifted returns | 0.56 | 0.26 | 0.38 | — |
+| Forward commits | **0** of 1,013 candidates | 0 of 2,631 | 263 | ≥ 0.95 landing |
+
+- With tracking, every band with at least 30 anchored returns recovers: dark ≥ 0.1 0.75, day 0.02-0.1 0.90, day
+  ≥ 0.1 0.88.
+- Tracking replaced the predicted step on 0.981 of unsensed steps.
+- On the panel, 973 of the 1,013 forward candidates (0.96) would have landed.
+
+**Why nothing commits: the commit gate's calibration is starved.**
+- With tracking, the training outage schedule leaves few drifted moments. Under round 3 the calibration episodes
+  (TRAIN 200-269) gave 27 commit candidates, 0.67 of them right.
+- Platt scaling on 27 points mapped every output below 0.95 (parameters 0.27 and -0.96), so the gate never commits.
+- Recovery here comes from the leading hypothesis moving the tracked pose. The map is never corrected, and views
+  written after an outage stay provisional, so the anchor pool stops growing.
+
+**The motion model's selected motion is fragile.**
+- On held-out movement commands, the heaviest component's mean is right 0.565 of the time. The mixture's
+  highest-density point is right 0.702, and "the command succeeded" would be 0.782.
+- The model's median probability on the true displacement is 0.73.
+- Training is unstable across initialisations: the same recipe gave 0.926 in a standalone check.
+- With tracking, it matters awake only on the 2% of unsensed steps that tracking declines. It still matters for
+  dreams.
+
 ## Sixth stage A, the model gates each choice: the best recognition yet; gate 3 fails narrowly; stage B not run
 
 **Verdict: forward commits land 0.913 against 0.95, and two bands miss the recall bar.** Everything else passes

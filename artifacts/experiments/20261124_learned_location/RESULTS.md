@@ -1,5 +1,42 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Stage B on the ninth stage A: reading 1 and the identity swap pass (readings 3 and 4 pending)
+
+**Stage B ran 2,000 updates** on the recalibrated ninth stage A (`run/denoiser_2000.pt`, `world_train.log`,
+`run/train_log.json`).
+- Three engineering failures came first, none of them in the design:
+  - the calibration's stored sums loaded on the GPU, so the running calibration's flush failed at update 100;
+  - the GPU ran out of memory near update 530 with 2 micro-batches of 8 streams. It now runs 4 of 4, the same mean
+    gradient over the same 16 streams, at a 3.24 GiB peak;
+  - reading 3 kept every episode's captured read features and hit the 10 GB memory cap.
+- Stage B is not bitwise reproducible across processes: two runs of identical code differed at update 100.
+- 3.88 s per update, 1.24 s of it in the memory. Over training the read's output weight grew from 0 to a norm of
+  1.51, and 1,705 corrections were applied.
+
+**Reading 1, revisits with the sense present** (120 panel episodes, `eval_2000.json`), class-matched revisit minus
+first sighting:
+
+| Surprising cells, gap | With memory | Empty memory on the drawn cells | Wrong donors | Bar |
+|---|---|---|---|---|
+| 2-16 steps | **+0.516** [0.495, 0.535] | -0.004 | -0.007 | within 0.10 of +0.570 |
+| 17-64 | **+0.494** [0.467, 0.520] | -0.022 | -0.026 | within 0.10 of +0.569 |
+| 65-256 | +0.431 | -0.043 | -0.039 | — |
+| 257+ | +0.288 | -0.031 | +0.039 | — |
+
+- **Passes.** Emptying the memory removes the whole gain, so the gain comes from what the read retrieves, not from
+  more training.
+- The guards hold. First sightings are 0.323 (surprising) and 0.836 (predictable), within 0.03 of P1.5's 0.341 and
+  0.829.
+- The gain sits 0.05-0.08 below stage 1's oracle-address memory. Stage 1 knew each entry's true place; here the
+  location is the agent's own code, and retrieval is associative.
+- The fine swap changes nothing (+0.516). Swapping in another place's glimpse leaves the drawing as it was.
+- **Per read:** the read's best candidate is the right cell on 0.973 of revisit reads. Drawing gains 0.463 when it
+  is right, and loses 0.053 when it is wrong (136 cells).
+
+**Reading 6, the identity swap.** With plausible donors from another place injected, the drawn cell takes the donor's
+class 0.664 of the time, against 0.288 with empty memory: **+0.376** (bar ≥ +0.30; stage 1 +0.56). The world draws
+what the read hands it.
+
 ## Ninth stage A, the location code as the only state and associative retrieval: all four gates pass, two at the bar
 
 **Verdict: all four gates pass, so stage B started as planned.** Two readings sit exactly at their bars: forward commits

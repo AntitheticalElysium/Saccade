@@ -660,6 +660,44 @@ similarity. 24 candidates per drawn cell, as the 25 slots allowed before.
 against P1's budget of 0.28. Optimising the step (host syncs, CUDA-graph capture) comes before P1 and doesn't change
 results.
 
+## Amended 11-25, after the ninth stage A and before its gates
+
+The ninth stage A finished (23.6 min). The chain was paused before its gates ran, for two code fixes from Codex's
+review (both verified) and one shortfall in stage A itself. No design changes.
+
+**1. The read offered fewer candidates than its budget** (`batch.BatchMemory.read`, a bug).
+- The code cue marked every view in its 48-place pool as taken, not only the views each drawn cell picked. So the
+  key and recency cues could not offer a pooled view that a cell never chose.
+- Codex's controlled case, reproduced on the CPU: 24 views at distinct places. The combined read filled 13 slots per
+  drawn cell, against 24 for each single cue.
+- Fixed: each drawn cell skips only the views it already holds. The same case now fills 24.
+- Check on the CPU, eighth stage A parts, 4 panel episodes, 5 frames each:
+  - single-cue reads are bit-identical to before (15 of 15);
+  - no view appears twice for a drawn cell;
+  - combined slot counts are unchanged on these real states, whose pools held no more than 12 places.
+- The occupied slots are now reported beside the coverage.
+
+**2. A missing commit gate meant "commit everything", and gate 3 passed a direction with no commits** (a bug).
+- Commit-all is stage A's collection policy. It is now explicit (`commit_policy`), set only while stage A collects,
+  and never saved. Without a trained and calibrated commit gate, nothing commits.
+- Gate 3 now requires a trained, calibrated commit gate, and commits measured in both directions, each landing at
+  least 0.95. A direction with no commits had passed.
+
+**3. Stage A's commit gate came out uncalibrated** (a configuration shortfall).
+- Its calibration set had 161 candidates, under the minimum of 200. All 161 landed: 102 forward, 59 reverse.
+- Three outage draws over the 70 calibration episodes were too few to reach the minimum, which stands.
+- Only that set is collected again (`location.stage_a_calibrate`):
+  - six independent draws instead of three, on the same episodes (TRAIN 200-269);
+  - the same return-like outages and the same collection policy;
+  - a new seed.
+- The commit gate as stage A trained it, and every other part, are unchanged. This is the eighth stage A's
+  selective refit.
+
+**Speed, no change to results.** Return events are cached per episode. They depend only on positions, so the
+draws had rebuilt them identically (Codex).
+
+The gates then run on the recalibrated checkpoint. Stage B and the readings follow only if all four pass.
+
 ## Limits, declared
 
 - One seed.

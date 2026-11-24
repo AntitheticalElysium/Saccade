@@ -773,7 +773,7 @@ def collect(parts, data, rng, gate, returns=False, reps=1):
         masks = [outage_mask(r["T"], rng) for r in data]
         if returns:                                                      # plus return-like outages (a test stand-in)
             for m, r in zip(masks, data):
-                for a, L, s_ in return_events(r)[0]:
+                for a, L, s_ in return_events(r)[0]:                     # cached: the same for every draw
                     m[a:a + L] = True
         for r, o in zip(data, run_group(parts, data, "full", masks, gate=gate)):
             xt = o["xtrue"]
@@ -895,7 +895,7 @@ def stage_a(n_train=200, smoke=False):
     tr = data[:8] if smoke else data[:n_train]
     cal_eps = data[200:204] if smoke else data[200:270]
     first = torch.load(RUN / "location.pt", map_location=DEV, weights_only=False)
-    parts = {"calib": Calibration(), "vo": True}
+    parts = {"calib": Calibration(), "vo": True, "commit_policy": "all"}   # every candidate commits while stage A collects
     parts["calib"].load(first["calib"])
     parts["motion"], motion_stats = motion_restarts(data[:6] if smoke else data[:170], data[6:8] if smoke else data[170:200],
                                                     seeds=(0,) if smoke else (0, 1, 2), passes=1 if smoke else 8)
@@ -930,12 +930,35 @@ def stage_a(n_train=200, smoke=False):
                 st["commit_gate"] = "too few candidates or one class"
         print("round", json.dumps(st, default=float), flush=True)
         rounds.append(st)
+    parts.pop("commit_policy")                                           # collection only: never saved, never evaluated
     parts["stats"] = {"gate_rounds": rounds, "motion": motion_stats, "spacing": spacing, "seconds": time.time() - t0}
     save(parts)
     print("stage A saved", json.dumps(parts["stats"], default=float), flush=True)
 
 
 # ---------------------------------------------------------------- stage A's gates
+
+def stage_a_calibrate(reps=6, smoke=False):
+    """11-25, after the ninth stage A: its commit gate's calibration set had 161 outcomes, under the PLAN's minimum of
+    200 (all 161 landed), so the gate stayed uncalibrated and could allow no commit. Only that set is collected again:
+    six independent outage draws instead of three, on the same calibration episodes (TRAIN 200-269), with the same
+    return-like outages and the same collection policy (every candidate commits). The commit gate as stage A trained it,
+    and every other part, are unchanged (the eighth stage A's selective refit, again)."""
+    t0 = time.time()
+    parts = load()
+    data = train_data()
+    cal_eps = data[200:202] if smoke else data[200:270]
+    parts["commit_policy"] = "all"
+    _, cal_c = collect(parts, cal_eps, np.random.default_rng(20261125), gate=True, returns=True, reps=1 if smoke else reps)
+    parts.pop("commit_policy")
+    parts["commit_platt"], st = calibrate(parts["commit"], cal_c)
+    st.update({"reps": reps, "by_direction": {k: sum(c[3] == k for c in cal_c) for k in ("forward", "reverse")},
+               "landed_by_direction": {k: sum(c[3] == k and c[2] for c in cal_c) for k in ("forward", "reverse")},
+               "seconds": time.time() - t0})
+    parts["stats"] = dict(parts.get("stats") or {}, commit_recalibration=st)
+    print("commit recalibration", json.dumps(st, default=float), flush=True)
+    save(parts, RUN / "location_v2_smoke.pt" if smoke else None)
+
 
 def smoke_code(code):
     """Closed paths return, orders agree, steps compose, similarity is unchanged by the origin, and reading a code back
@@ -969,6 +992,7 @@ def read_reach(parts, eps, masks=None, budgets=None, drifted_only=False):
     Kn = K.cpu().numpy().astype(np.int64)
     world = parts["calib"].world[:LM.MAP].cpu().numpy().astype(bool)
     hits = {k: 0 for k in budgets}
+    slots = {k: 0 for k in budgets}                                      # occupied candidate slots on those cells (Codex)
     n = 0
     order = sorted(range(len(eps)), key=lambda i: eps[i]["T"])
     for g0 in range(0, len(order), LANES):
@@ -1008,6 +1032,7 @@ def read_reach(parts, eps, masks=None, budgets=None, drifted_only=False):
                 pq = XT[:, t][:, None, None] + K[None, :, None]
                 hit = (((pe - pq).abs().amax(-1) < 0.5) & ok).any(-1)
                 hits[name] += int((hit & rv).sum())
+                slots[name] += int((ok.sum(-1) * rv).sum())
 
         def post(mem, tt, active):
             t = int(tt[0]); ac = active.cpu().numpy()
@@ -1016,26 +1041,50 @@ def read_reach(parts, eps, masks=None, budgets=None, drifted_only=False):
                     seen[b].update(tuple(v) for v in XTn[b, t] + Kn)
         BT.run_lanes(parts, grp, "full", [masks[i] for i in idx] if masks is not None else None, hook=hook, post_hook=post)
         torch.cuda.empty_cache()
-    return {"cells": n, **{k: (v / n if n else None) for k, v in hits.items()}}
+    return {"cells": n, **{k: (v / n if n else None) for k, v in hits.items()},
+            "slots": {k: (v / n if n else None) for k, v in slots.items()}}
+
+
+_EVENTS = {}                              # id(episode) -> (episode, events): deterministic, so computed once (11-25)
 
 
 def return_events(r):
     """Reading 2b's events (unchanged): outages of 8, 16 or 32 steps starting at movement steps that precede a return
-    to old memory within 32 steps. Returns the events (start, length, return) and each world cell's first sighting."""
-    T, pos = r["T"], r["pos"]
-    first_seen = {}
-    for t in range(T + 1):
-        for k in range(LM.MAP):
-            first_seen.setdefault((int(pos[t][0]) + int(LM.KR[k]), int(pos[t][1]) + int(LM.KC[k])), t)
-    events, t0 = [], 9
-    Ls = [8, 16, 32]
+    to old memory within 32 steps. Returns the events (start, length, return) and each world cell's first sighting.
+    Cached per episode object (the events depend only on its positions; Codex, 11-25)."""
+    hit = _EVENTS.get(id(r))
+    if hit is not None and hit[0] is r:
+        return hit[1]
+    out = _return_events(r)
+    _EVENTS[id(r)] = (r, out)
+    return out
+
+
+def _return_events(r):
+    """Vectorised 11-25 (identical events and first sightings on 220 TRAIN and panel episodes; 52 s -> 0.2 s)."""
+    T = r["T"]
+    pos = np.asarray(r["pos"])[:T + 1]
+    pos = np.trunc(pos).astype(np.int64) if pos.dtype.kind == "f" else pos.astype(np.int64)
+    KR, KC = np.asarray(LM.KR[:LM.MAP]).astype(np.int64), np.asarray(LM.KC[:LM.MAP]).astype(np.int64)
+    px, py = pos[:, 0, None] + KR[None], pos[:, 1, None] + KC[None]       # [T + 1, MAP]: each sighting's place
+    key = (px + 10 ** 6) * (2 * 10 ** 6 + 1) + (py + 10 ** 6)
+    _, first_idx, inv = np.unique(key.reshape(-1), return_index=True, return_inverse=True)
+    first_t = first_idx // LM.MAP
+    fs = first_t[inv].reshape(T + 1, LM.MAP)                             # when each sighting's place was first seen
+    o = np.argsort(first_idx, kind="stable")
+    first_seen = {(int(a), int(b)): int(t) for a, b, t in zip(px.reshape(-1)[first_idx[o]], py.reshape(-1)[first_idx[o]], first_t[o])}
+    big = np.iinfo(np.int64).max
+    m = np.full(T + 1, big)                                              # the entering cells' earliest first sighting
+    ent = (np.abs(px[1:] - pos[:-1, 0, None]) > 3) | (np.abs(py[1:] - pos[:-1, 1, None]) > 4)
+    m[1:] = np.where(ent, fs[1:], big).min(-1)
+    moved = np.zeros(T + 1, bool); moved[1:] = (pos[1:] != pos[:-1]).any(-1)
+    events, t0, Ls = [], 9, [8, 16, 32]
     while t0 < T - 33:
-        if (pos[t0] != pos[t0 - 1]).any():
-            for s in range(t0 + 1, t0 + 33):
-                if any(first_seen[(int(pos[s][0]) + int(LM.KR[k]), int(pos[s][1]) + int(LM.KC[k]))] < t0 - 1 for k in range(LM.MAP)
-                       if abs(int(pos[s][0]) + int(LM.KR[k]) - int(pos[s - 1][0])) > 3 or abs(int(pos[s][1]) + int(LM.KC[k]) - int(pos[s - 1][1])) > 4):
-                    events.append((t0, Ls[len(events) % 3], s)); t0 = s + 17
-                    break
+        if moved[t0]:
+            hit = np.nonzero(m[t0 + 1:t0 + 33] < t0 - 1)[0]
+            if len(hit):
+                s = t0 + 1 + int(hit[0])
+                events.append((t0, Ls[len(events) % 3], s)); t0 = s + 17
         t0 += 1
     return events, first_seen
 
@@ -1168,8 +1217,10 @@ def gates(smoke=False):
     ok_bands = [v for v in res["by_band"].values() if v["with_anchor"] >= 30]
     landed = [c["lands"] for v in coms.values() for c in v]
     res["gates"] = {"1_code": res["code_smoke"]["pass"], "2_coverage": res["revisit_coverage"] >= 0.95,
-                    "3_recognition": bool(len(landed) > 0 and mean(landed) >= 0.95
-                                          and all((v["landed"] is None or v["landed"] >= 0.95) for v in res["commits"].values())
+                    "3_recognition": bool(parts.get("commit") is not None and parts.get("commit_platt") is not None
+                                          and len(landed) > 0 and mean(landed) >= 0.95     # 11-25: a trained, calibrated
+                                          and all(v["n"] > 0 and v["landed"] >= 0.95 for v in res["commits"].values())  # head,
+                                          # and commits measured in both directions (a direction without any had passed; Codex)
                                           and (res["recall_given_anchor"] or 0) >= 0.35
                                           and all((v["recall_given_anchor"] or 0) >= 0.35 for v in ok_bands)),
                     "4_drifted_returns": res["drifted_returns"]["panel"] >= 200}
@@ -1179,4 +1230,5 @@ def gates(smoke=False):
 
 
 if __name__ == "__main__":
-    {"smoke": lambda: (stage_a(smoke=True), gates(smoke=True)), "stage_a": lambda: stage_a(), "gates": gates}[sys.argv[1]]()
+    {"smoke": lambda: (stage_a(smoke=True), gates(smoke=True)), "stage_a": lambda: stage_a(), "gates": gates,
+     "calibrate_commit": lambda: stage_a_calibrate(smoke=len(sys.argv) > 2 and sys.argv[2] == "smoke")}[sys.argv[1]]()

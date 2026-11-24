@@ -140,7 +140,9 @@ class BatchMemory:
           sightings, at most `budget[0]`, one per view;
         - what is seen: views whose key is nearest that of the latest real frame (available before the target);
         - recency: the latest views.
-        For the last two, the candidate is the view's cell whose code best matches the drawn cell's. Each candidate
+        For the last two, the candidate is the view's cell whose code best matches the drawn cell's. A view is offered to
+        a drawn cell once: the later cues skip the views that cell already holds (11-25: the pool, not the cell's own
+        choices, had been marked as taken, so a small store filled 12 of 24 slots; Codex). Each candidate
         carries its code difference (the read's relative code) and similarity; candidates are ordered by similarity.
         Returns the features [B, 63, 25, FEAT] and each drawn cell's best candidate (frame, cell, ok); all candidates
         stay in last_read."""
@@ -160,7 +162,7 @@ class BatchMemory:
         rec = 1e-6 * fr_.float() / Fm                                    # exact ties: newer first
         q = xq[:, None] + self.psi[:MAP][None]                           # [B, 63, PH]
         qc, qs = q.cos(), q.sin()
-        taken = torch.zeros(B, Fm, dtype=torch.bool, device=DEV)
+        held = torch.zeros(B, MAP, Fm, dtype=torch.bool, device=DEV)    # the views each drawn cell already holds
 
         def match(views, vok):
             """Each drawn cell's similarity to each view's world cells, and the best cell per view [B, 63, K]."""
@@ -171,6 +173,7 @@ class BatchMemory:
             return sb, nb
 
         F_parts, C_parts, S_parts = [], [], []
+        nheld = 0                                                        # the most views any drawn cell holds so far
         if k1:
             s1 = (torch.cos(TH[:, :Fm] - xq[:, None]).mean(-1) + rec).masked_fill(~valid, -float("inf"))
             kk = min(NOM, Fm)
@@ -182,20 +185,29 @@ class BatchMemory:
             first = okk & ~(close & earlier & okk[:, None, :]).any(-1)
             order = torch.argsort((~first).to(torch.int8), dim=-1, stable=True)[:, :POOL]
             pool, pok = torch.gather(si, 1, order), torch.gather(first, 1, order)
-            taken = taken | torch.zeros_like(taken).scatter(1, pool, pok)
             sb, nb = match(pool, pok)                                    # [B, 63, P]
             kq = min(k1, pool.shape[1])
             sv1, j1 = sb.topk(kq, dim=-1)
-            F_parts.append(torch.gather(pool[:, None].expand(-1, MAP, -1), 2, j1)); C_parts.append(torch.gather(nb, 2, j1)); S_parts.append(sv1)
+            f1 = torch.gather(pool[:, None].expand(-1, MAP, -1), 2, j1)
+            held = held | torch.zeros_like(held).scatter(2, f1, torch.isfinite(sv1)); nheld = kq
+            F_parts.append(f1); C_parts.append(torch.gather(nb, 2, j1)); S_parts.append(sv1)
         for k, score in ((k2, lambda: torch.einsum("bd,bfd->bf", self.vkey[bi, (t - 1).clamp(min=0)], self.vkey[:, :Fm]) + rec),
                          (k3, lambda: fr_.float()[None].expand(B, -1))):
-            if k:
-                s = score().masked_fill(~valid | taken, -float("inf"))
-                sv, si = s.topk(min(k, Fm), dim=-1)
+            if k:                                                        # the cue's best views, enough that each cell
+                s = score().masked_fill(~valid, -float("inf"))           # still has k after skipping those it holds
+                sv, si = s.topk(min(k + nheld, Fm), dim=-1)
                 vok = torch.isfinite(sv)
-                taken = taken | torch.zeros_like(taken).scatter(1, si, vok)
-                sb, nb = match(si, vok)
-                F_parts.append(si[:, None].expand(-1, MAP, -1)); C_parts.append(nb); S_parts.append(sb)
+                sb, nb = match(si, vok)                                  # [B, 63, K']
+                fs = si[:, None].expand(-1, MAP, -1)
+                free = vok[:, None] & ~torch.gather(held, 2, fs)
+                Kp = si.shape[1]
+                keep = free & (free.cumsum(-1) <= k)                     # each cell's first k free views, in the cue's order
+                ks = min(k, Kp)
+                j = torch.where(keep, Kp - torch.arange(Kp, device=DEV), 0).topk(ks, dim=-1).indices
+                kj = torch.gather(keep, 2, j); fj = torch.gather(fs, 2, j)
+                held = held | torch.zeros_like(held).scatter(2, fj, kj); nheld += ks
+                F_parts.append(fj); C_parts.append(torch.gather(nb, 2, j))
+                S_parts.append(torch.gather(sb, 2, j).masked_fill(~kj, -float("inf")))
         f_ = torch.cat(F_parts, -1); nb = torch.cat(C_parts, -1); sb = torch.cat(S_parts, -1)   # [B, 63, K]
         K = f_.shape[-1]
         ok = torch.isfinite(sb) & world[None, :, None]
@@ -403,12 +415,14 @@ class BatchMemory:
         return torch.sigmoid(ab[0] * z + ab[1])
 
     def decide_commit(self, cand, f, light):
-        """The commit gate's decision for the candidates in cand: without a trained commit gate (stage A's collection
-        policy), every candidate commits; an uncalibrated gate changes nothing."""
+        """The commit gate's decision for the candidates in cand. Under stage A's collection policy (parts
+        "commit_policy" == "all", set only while it collects) every candidate commits; otherwise a missing or uncalibrated
+        commit gate changes nothing (11-25: a missing gate had meant committing everything, which evaluation could reach;
+        Codex)."""
         g = self.p.get("commit")
-        if g is None:
+        if self.p.get("commit_policy") == "all":
             return cand, torch.ones_like(f[:, 0])
-        if self.p.get("commit_platt") is None:
+        if g is None or self.p.get("commit_platt") is None:
             return torch.zeros_like(cand), torch.zeros_like(f[:, 0])
         pc = self.calibrated(g(f, light), "commit_platt")
         return cand & (pc >= LOC.RISK), pc

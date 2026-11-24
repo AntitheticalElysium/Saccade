@@ -73,6 +73,10 @@ class BatchMemory:
         self.hx = z(B, H, 2); self.hxf = z(B, H, 2); self.hV = z(B, H)   # variance then, its time and trail), and reverse
         self.ht = torch.full((B, H), -1, dtype=torch.long, device=DEV); self.htr = z(B, H, dt=torch.long)
         self.hf0 = z(B, H, dt=torch.long); self.hf1 = z(B, H, dt=torch.long)   # the supports' stored frames (first, last)
+        self.hx0 = z(B, H, 2); self.hl = z(B, H); self.hmin = z(B, H)    # first viewpoint; summed and least match logit/prob
+        self.hrv = z(B, H, dt=torch.bool); self.hrt = z(B, H, dt=torch.bool)   # a reference reverse-verified / from a commit
+        self.pv_x0 = z(B, C, 2); self.pv_l = z(B, C); self.pv_min = z(B, C)
+        self.cands = [[] for _ in range(B)]                              # commit candidates: (kind, t, target, feats, light, pose, p)
         self.revv = z(B, C, dt=torch.bool)                               # the view was verified by the reverse path
         self.pv_n = z(B, C, dt=torch.long); self.pv_d = z(B, C, 2); self.pv_x = z(B, C, 2)   # support for provisional views
         self.root = z(B, C, dt=torch.long); self.root_cur = z(B, dt=torch.long); self.n_root = z(B, dt=torch.long)
@@ -96,11 +100,12 @@ class BatchMemory:
         self.tok[lanes] = 0; self.g[lanes] = 0; self.win[lanes] = -1
         self.var_since[lanes] = 0; self.n_trails[lanes] = 1; self.rec_t[lanes] = -10 ** 9; self.rec_d[lanes] = 0
         for a in (self.path, self.path_next, self.Pf, self.dtrack, self.hd, self.hn, self.hx, self.hxf, self.hV, self.htr, self.hf0, self.hf1, self.revv,
+                  self.hx0, self.hl, self.hmin, self.hrv, self.hrt, self.pv_x0, self.pv_l, self.pv_min,
                   self.pv_n, self.pv_d, self.pv_x, self.root, self.root_cur, self.n_root):
             a[lanes] = 0
         self.ht[lanes] = -1
         for b in lanes.tolist():
-            self.log[b] = []; self.commits[b] = []
+            self.log[b] = []; self.commits[b] = []; self.cands[b] = []
 
     # ------------------------------------------------------------------ before the frame
 
@@ -210,8 +215,12 @@ class BatchMemory:
                 cons_big = (live & ((self.rec_d - delta[:, None]).abs().max(-1).values < WIDTH)).sum(-1)
                 f[:, LOC.F_CONS] = torch.where(big, cons_big.float() / ACC, torch.ones_like(f[:, LOC.F_CONS]))
                 acc = self.p["gate"](f, v) if self.use_gate else torch.zeros(B, device=DEV)
-                theta = self.p.get("theta", 0.5)
-                adm = has & (acc > (2.0 if theta is None else theta)) & self.use_gate   # an admitted measurement
+                if self.p.get("platt") is not None:                      # a calibrated probability, admitted when more likely
+                    pr = self.calibrated(acc, "platt")                       # right than wrong
+                    adm = has & (pr >= LOC.ADMIT) & self.use_gate
+                else:
+                    theta = self.p.get("theta", 0.5); pr = acc
+                    adm = has & (acc > (2.0 if theta is None else theta)) & self.use_gate
                 self._proposals += has.sum()
                 if self.keep_log:
                     hl = torch.nonzero(has)[:, 0]
@@ -222,8 +231,8 @@ class BatchMemory:
                 xb = self.X[torch.arange(B, device=DEV), t] + delta
                 if self.ref:
                     self.last_ev = (has, acc, adm, provisional, xb, bf)
-                self.forward(t, adm & provisional, xb, bf, trl)
-                self.reverse(t, adm & ~provisional, xb, bf)
+                self.forward(t, adm & provisional, xb, bf, trl, pr, v)
+                self.reverse(t, adm & ~provisional, xb, bf, pr, v)
         tab = LOC.pair_tables(self.p["calib"])
         cells = tab["cells"]
         self.put(self.vkey, t, self.p["key"](p[:, cells], v), act)
@@ -265,7 +274,8 @@ class BatchMemory:
         uc = self.ucode[bi[:, None], cand][:, :, cells].float()
         z = self.p["cell"].evidence(torch.einsum("bce,bkde->bkcd", uq, uc))
         xh, score, ovl = LOC.align(tab, z, wmc, Xc, cv)
-        has, xb, best, f = LOC.decide(self.p["cell"].nu, xh, score, ovl, x_now, self.var_since, self.lost)
+        has, xb, best, f = LOC.decide(self.p["cell"].nu, xh, score, ovl, x_now, self.var_since, self.lost,
+                                      self.unc[bi[:, None], cand] ** 2, provisional)
         has = has & act
         if self.ref:
             fr = cand[:, :, None].expand(-1, -1, len(tab["NP"])).flatten(1)
@@ -292,61 +302,112 @@ class BatchMemory:
         xf = xh.flatten(1, 2)
         return xf, ovl.flatten(1), xf[bi, m.argmax(-1)], hv.any(-1) & act
 
-    def forward(self, t, m, xb, bf, trl):
+    def calibrated(self, p, key):
+        """A gate's raw output mapped to a calibrated probability (Platt scaling fitted on calibration episodes)."""
+        ab = self.p.get(key)
+        if ab is None:
+            return p
+        z = torch.logit(p.clamp(1e-6, 1 - 1e-6))
+        return torch.sigmoid(ab[0] * z + ab[1])
+
+    def decide_commit(self, cand, f, light):
+        """The commit gate's decision for the candidates in cand: without a trained commit gate (stage A's first round),
+        every candidate commits."""
+        g = self.p.get("commit")
+        if g is None:
+            return cand, torch.ones_like(f[:, 0])
+        pc = self.calibrated(g(f, light), "commit_platt")
+        return cand & (pc >= LOC.RISK), pc
+
+    def forward(self, t, m, xb, bf, trl, pr, light):
         """Evidence about the current, provisional pose. A measurement is the correction to the motion-only estimate that
-        the alignment implies, δ = x̂ - path.
+        the alignment implies, δ = x̂ - path, with pr its calibrated probability of being right.
         - It must agree with the motion history: |δ| within τ standard deviations of the variance accumulated since the
-          last commit (ROVER; Kimera's odometry check; τ fitted on calibration episodes).
+          last commit (ROVER; Kimera's odometry check; τ fitted on calibration trajectories).
         - It supports a hypothesis it agrees with: within the read's width, plus τ times the unsensed motion since that
-          hypothesis's last support, since the offset may change across further unsensed motion (Codex).
-        - It counts as independent support only if both the current viewpoint and the stored view differ by at least a
-          cell from the last support's (ORB-SLAM3 verifies in other views; Codex: distinct visual evidence).
-        - LOC.SUPPORTS independent supports commit it; otherwise it starts a hypothesis in the weakest slot.
+          hypothesis's last support (the offset may change across further unsensed motion).
+        - It is independent support when the current viewpoint differs by at least a cell from the last support's; the
+          stored view may repeat (ORB-SLAM3 verifies one match from other current-side views).
+        - From LOC.SUPPORTS supports, the commit gate decides from the accumulated evidence; otherwise a new
+          measurement starts a hypothesis in the weakest slot.
         - The leading hypothesis moves the tracked pose; the motion-only estimate and the other hypotheses stay alive."""
         B, H, bi = self.B, LOC.HYP, torch.arange(self.B, device=DEV)
         tau = float(self.p.get("tau") or 3.0)
-        d, V, xf = xb - self.path, self.var_since, self.X[bi, bf]
+        d, V = xb - self.path, self.var_since
+        lg = torch.logit(pr.clamp(1e-6, 1 - 1e-6))
         m = m & (d.abs().amax(-1) <= tau * (V + LOC.VAR_MATCH).sqrt())
         live = self.hn > 0
         cons = live & ((d[:, None] - self.hd).abs().amax(-1) <= WIDTH + tau * (V[:, None] - self.hV).clamp(min=0).sqrt())
         key = self.hn.float() * 1e7 + self.ht.float()
         j = torch.where(cons, key, torch.full_like(key, -float("inf"))).argmax(-1)
-        indep = ((self.path - self.hx[bi, j]).abs().amax(-1) >= 1.0) & ((xf - self.hxf[bi, j]).abs().amax(-1) >= 1.0)
+        indep = (self.path - self.hx[bi, j]).abs().amax(-1) >= 1.0
         inc = m & cons.any(-1) & indep
         new = m & ~cons.any(-1)
         slot = torch.where(inc, j, torch.where(live, key, torch.full_like(key, -1.0)).argmin(-1))
         oh = F.one_hot(slot, H).bool() & (inc | new)[:, None]
+        on = oh & new[:, None]
+        rv, rt = self.revv[bi, bf], self.root[bi, bf] > 0
         self.hn = torch.where(oh, torch.where(inc[:, None], self.hn + 1, torch.ones_like(self.hn)), self.hn)
         put = lambda a, val: torch.where(oh.view(B, H, *([1] * (a.dim() - 2))), val, a)
-        self.hd = put(self.hd, d[:, None]); self.hx = put(self.hx, self.path[:, None]); self.hxf = put(self.hxf, xf[:, None])
+        put0 = lambda a, val: torch.where(on.view(B, H, *([1] * (a.dim() - 2))), val, a)
+        self.hd = put(self.hd, d[:, None]); self.hx = put(self.hx, self.path[:, None]); self.hxf = put(self.hxf, self.X[bi, bf][:, None])
         self.hV = put(self.hV, V[:, None]); self.ht = put(self.ht, t[:, None]); self.htr = put(self.htr, trl[:, None])
-        self.hf1 = put(self.hf1, bf[:, None]); self.hf0 = torch.where(oh & new[:, None], bf[:, None], self.hf0)
+        self.hf1 = put(self.hf1, bf[:, None]); self.hf0 = put0(self.hf0, bf[:, None]); self.hx0 = put0(self.hx0, self.path[:, None])
+        self.hl = torch.where(on, lg[:, None], torch.where(oh, self.hl + lg[:, None], self.hl))
+        self.hmin = torch.where(on, pr[:, None], torch.where(oh, torch.minimum(self.hmin, pr[:, None]), self.hmin))
+        self.hrv = torch.where(on, rv[:, None], self.hrv | (oh & rv[:, None])); self.hrt = torch.where(on, rt[:, None], self.hrt | (oh & rt[:, None]))
         live = self.hn > 0
         lead = torch.where(live, self.hn.float() * 1e7 + self.ht.float(), torch.full_like(key, -float("inf"))).argmax(-1)
         self.dtrack = torch.where(live.any(-1)[:, None], self.hd[bi, lead], torch.zeros_like(self.dtrack))
-        ok = (inc | new) & (self.hn[bi, slot] >= LOC.SUPPORTS)
+        n = self.hn[bi, slot]
+        cand = (inc | new) & (n >= LOC.SUPPORTS)
+        other = torch.where(F.one_hot(slot, H).bool(), torch.zeros_like(self.hn), self.hn).amax(-1)
+        f = torch.stack([n.float() / 10, self.hl[bi, slot] / n.clamp(min=1) / 10, self.hmin[bi, slot],
+                         (self.hx[bi, slot] - self.hx0[bi, slot]).abs().amax(-1) / 4,
+                         (d.abs().amax(-1) / (V + LOC.VAR_MATCH).sqrt()).clamp(max=20) / 10, V.sqrt().clamp(max=20) / 4,
+                         other.float() / n.clamp(min=1).float(), self.hrv[bi, slot].float(), self.hrt[bi, slot].float()], -1)
+        ok, pc = self.decide_commit(cand, f, light)
+        if self.keep_log and bool(cand.any()):
+            x_new = self.path + d
+            for b in torch.nonzero(cand)[:, 0].tolist():
+                self.cands[b].append(("forward", int(t[b]), int(t[b]), f[b].cpu(), light[b].cpu(), x_new[b].cpu(), float(pc[b])))
         self.commit(t, ok, self.hd[bi, slot], self.htr[bi, slot], (self.hf0[bi, slot], self.hf1[bi, slot]))
 
-    def reverse(self, t, m, xb, bf):
+    def reverse(self, t, m, xb, bf, pr, light):
         """Evidence about a provisional stored view from a trusted current pose: the same operation in the other
         direction. The alignment says view f is off by δ = x_now - x̂.
         - It must agree with that view's own uncertainty when written (τ standard deviations).
         - It supports the view's pending correction if it agrees within the read's width, from a current viewpoint at
           least a cell from the last support's.
-        - LOC.SUPPORTS supports correct the view and make it trusted; its entries move with it."""
+        - From LOC.SUPPORTS supports, the same commit gate decides; a committed view is corrected and trusted, and its
+          entries move with it."""
         B, bi = self.B, torch.arange(self.B, device=DEV)
         tau = float(self.p.get("tau") or 3.0)
         d, f = self.X[bi, t] - xb, bf
-        m = m & ~self.anch[bi, f] & (d.abs().amax(-1) <= tau * (self.unc[bi, f] ** 2 + LOC.VAR_MATCH).sqrt())
+        lg = torch.logit(pr.clamp(1e-6, 1 - 1e-6))
+        uv = self.unc[bi, f] ** 2
+        m = m & ~self.anch[bi, f] & (d.abs().amax(-1) <= tau * (uv + LOC.VAR_MATCH).sqrt())
         n0, d0, x0 = self.pv_n[bi, f], self.pv_d[bi, f], self.pv_x[bi, f]
         cons = (n0 > 0) & ((d - d0).abs().amax(-1) <= WIDTH)
         inc = m & cons & ((self.path - x0).abs().amax(-1) >= 1.0)
         new = m & ~cons
         n1 = torch.where(inc, n0 + 1, torch.where(new, torch.ones_like(n0), n0))
         w = inc | new
-        ok = inc & (n1 >= LOC.SUPPORTS)
+        x0n = torch.where(new[:, None], self.path, self.pv_x0[bi, f])
+        l1 = torch.where(new, lg, torch.where(inc, self.pv_l[bi, f] + lg, self.pv_l[bi, f]))
+        mn = torch.where(new, pr, torch.where(inc, torch.minimum(self.pv_min[bi, f], pr), self.pv_min[bi, f]))
+        cand = w & (n1 >= LOC.SUPPORTS)
+        rt = (self.root_cur > 0).float()
+        fe = torch.stack([n1.float() / 10, l1 / n1.clamp(min=1) / 10, mn, (self.path - x0n).abs().amax(-1) / 4,
+                          (d.abs().amax(-1) / (uv + LOC.VAR_MATCH).sqrt()).clamp(max=20) / 10, uv.sqrt().clamp(max=20) / 4,
+                          torch.zeros_like(mn), torch.zeros_like(mn), rt], -1)
+        ok, pc = self.decide_commit(cand, fe, light)
+        if self.keep_log and bool(cand.any()):
+            for b in torch.nonzero(cand)[:, 0].tolist():
+                self.cands[b].append(("reverse", int(t[b]), int(f[b]), fe[b].cpu(), light[b].cpu(), (self.X[b, f[b]] + d[b]).cpu(), float(pc[b])))
         self.pv_n[bi, f] = torch.where(ok, torch.zeros_like(n1), n1)
         self.pv_d[bi, f] = torch.where(w[:, None], d, d0); self.pv_x[bi, f] = torch.where(w[:, None], self.path, x0)
+        self.pv_x0[bi, f] = x0n; self.pv_l[bi, f] = l1; self.pv_min[bi, f] = mn
         before = self.X[bi, f].clone()
         self.X[bi, f] = torch.where(ok[:, None], before + d, before); self.R[bi, f] = self.R[bi, f] + d * ok[:, None]
         self.anch[bi, f] = self.anch[bi, f] | ok; self.revv[bi, f] = self.revv[bi, f] | ok

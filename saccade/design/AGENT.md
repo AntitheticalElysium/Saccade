@@ -1611,12 +1611,22 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
        - **Forward:** a provisional current pose holds a few competing correction hypotheses, each an offset to the
          motion-only estimate, and alignments with trusted views support them.
          - A measurement must agree with the motion history (ROVER; Kimera's odometry check).
-         - It counts as independent support only if both the current viewpoint and the stored view differ from the last
-           support's (ORB-SLAM3 confirms a match in other views; Codex).
-         - Two independent supports commit the correction: correct, merge trails, repair, and trust the frames tied by
-           sensed motion. Interpolated frames stay provisional.
-       - **Reverse:** a trusted current pose searches the provisional views; two independent supports correct a stored
-         view and make it trusted. Repaired memories earn trust this way.
+         - It counts as independent support when the current viewpoint differs from the last support's. The stored view
+           may repeat: ORB-SLAM3 verifies one match from other current-side views (amended 11-24 after the fifth stage
+           A; requiring the stored view to differ too had discarded correct evidence).
+         - From three current-side viewpoints (the user's design choice), a learned commit gate decides whether the
+           accumulated evidence should change the map. It is taught in hindsight by the sense, on whether committing
+           lands the target, and it sees the supports, the viewpoints' spread, agreement with the motion history, the
+           runner-up hypothesis and how the reference views earned their trust.
+         - A commit corrects, merges trails, repairs, and trusts the frames tied by sensed motion. Interpolated frames
+           stay provisional.
+       - **The model gates each choice** (the user, 11-24). Both gates output calibrated probabilities.
+         - A match is evidence when it is more likely right than wrong.
+         - The map changes when the commit gate gives at least 0.95, the stated tolerance for wrong map changes.
+         - One rule serves both directions. The gates' inputs are framed as the trusted reference and the uncertain
+           target, whichever view is older.
+       - **Reverse:** a trusted current pose searches the provisional views, and the same supports and commit gate
+         correct a stored view and make it trusted. Repaired memories earn trust this way.
        - Before commit, the leading hypothesis moves the tracked pose. The motion-only estimate and the other
          hypotheses stay alive, and only commitment changes the trusted map.
        - The sources agree: PCM keeps the largest mutually consistent set of loop closures, since one alone is

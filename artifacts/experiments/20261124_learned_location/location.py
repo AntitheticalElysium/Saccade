@@ -48,10 +48,13 @@ NFEAT = 13                                # the gate's evidence features (F_SENS
 F_SENSED, F_CONS = 10, 11
 LANES = 32                                # episodes stepped together on the GPU in stage A
 HIDE_MAX = 64                             # training queries hide the last EXCL-64 frames (return-like; this test only)
-TARGET_PRECISION = 0.97                   # the gate's operating point on calibration episodes
 DIAG = ("proposed", "proposed16", "won", "proposed_rel", "won_rel", "ref_proposed16", "ref_won", "anchor_available", "right_anchor_available",
         "hypothesis_at_truth")
-HYP, SUPPORTS = 4, 2                      # correction hypotheses per stream; independent supports to commit (user, 11-24)
+HYP, SUPPORTS = 4, 3                      # correction hypotheses per stream; current-side viewpoints before a commit is
+                                          # considered (the user's design choice, 11-24; ORB-SLAM3 verifies in three)
+NCF = 9                                   # the commit gate's evidence features
+ADMIT, RISK = 0.5, 0.95                   # a match is evidence when more likely right than wrong; the map changes when
+                                          # the commit gate gives at least 0.95 (the stated tolerance for wrong changes)
 TAU_Q = 0.99                              # the motion-consistency tolerance: this quantile on calibration trajectories
 
 # ---------------------------------------------------------------- data
@@ -256,6 +259,20 @@ class CellCode(nn.Module):
         return BND * torch.tanh(z / BND + self.beta)
 
 
+class CommitGate(nn.Module):
+    """Whether a hypothesis's accumulated evidence should change the map: the probability that committing lands the
+    target within the read's width, from its supports (count, mean and least match probability, viewpoint spread),
+    its agreement with the motion history, the runner-up hypothesis, how the reference views earned their trust, and
+    the lighting. One gate for both directions: inputs are the uncertain target's and the trusted reference's."""
+
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(nn.Linear(NCF + 8, 32), nn.GELU(), nn.Linear(32, 1))
+
+    def forward(self, f, v):
+        return torch.sigmoid(self.net(torch.cat([f, v.float()], -1)))[..., 0]
+
+
 class Gate(nn.Module):
     """Whether to accept the verified match, from the verifier's evidence and the lighting."""
 
@@ -348,9 +365,11 @@ def align(tab, z, wmc, Xc, cvalid):
     return Xc[:, :, None] + tab["dvec"][None, None], score, ovl
 
 
-def decide(nu, xh, score, ovl, x_now, var_since, lost):
-    """The verifier's answer and the gate's evidence. Returns has [B], the best alignment's place [B, 2], its candidate
-    index [B] (within the flattened candidates), and the features [B, NFEAT]."""
+def decide(nu, xh, score, ovl, x_now, var_since, lost, cand_var=None, provisional=None):
+    """The verifier's answer and the alignment gate's evidence. Returns has [B], the best alignment's place [B, 2], its
+    candidate index [B] (within the flattened candidates), and the features [B, NFEAT]. With cand_var (the candidates'
+    variance when written) and provisional, the uncertainty features are the uncertain target's, whichever end it is:
+    the current pose when provisional, the matched stored view otherwise (Codex, 11-24)."""
     B = xh.shape[0]
     hv = (ovl > 0).flatten(1)
     lg = score.flatten(1).masked_fill(~hv, -float("inf"))
@@ -369,7 +388,9 @@ def decide(nu, xh, score, ovl, x_now, var_since, lost):
     near = (gap(x_now) < WIDTH) & hv
     s_null = torch.where(near.any(-1), lg.masked_fill(~near, -float("inf")).amax(-1), torch.zeros_like(sb))
     delta = xb - x_now
-    sd = var_since.clamp(min=1e-12).sqrt()
+    tv = var_since if cand_var is None else torch.where(provisional, var_since, cand_var[bb, best // xh.shape[2]])
+    sd = tv.clamp(min=1e-12).sqrt()
+    lost = lost if provisional is None else lost & provisional
     f = torch.stack([p_place, p_none, sb / 10, second / 10, s_null / 10, near.any(-1).float(), ovl.flatten(1)[bb, best] / 62,
                      delta.norm(dim=-1) / 4, (delta.norm(dim=-1) / sd.clamp(min=1e-3)).clamp(max=100) / 10, sd.clamp(max=20),
                      torch.zeros_like(sb), torch.zeros_like(sb), lost.float()], -1)
@@ -577,7 +598,8 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
         for b, i in enumerate(idx):
             n = grp[b]["T"] + 1
             out[i] = {"xpre": xpre[b, :n].cpu(), "xpost": xpost[b, :n].cpu(), "X": mem.X[b, :n].cpu(), "xtrue": XT[b, :n].cpu(),
-                      "var": mem.var[b, :n].cpu(), "log": mem.log[b], "commits": mem.commits[b], **{k: v[b, :n].cpu() for k, v in rec.items()}}
+                      "var": mem.var[b, :n].cpu(), "log": mem.log[b], "commits": mem.commits[b], "cands": mem.cands[b],
+                      **{k: v[b, :n].cpu() for k, v in rec.items()}}
         del mem
         torch.cuda.empty_cache()
     return out
@@ -600,16 +622,62 @@ def calibrate_tau(parts, data, rng):
 
 
 def collect(parts, data, rng, gate):
-    """Proposals over episodes with training outages: the gate's evidence, the lighting, Δ, whether the best alignment
-    is right (relative: it equals the true displacement between the two views, from the sense in hindsight; an
-    alignment with a view in the map's drifted frame can be right), and whether the proposal is large."""
+    """Proposals and commit candidates over episodes with training outages, scored in hindsight against the withheld
+    sense. Proposals: the gate's evidence, the lighting, whether the best alignment is right (relative: it equals the
+    true displacement between the two views), whether it is large. Commit candidates: the commit gate's evidence, the
+    lighting, whether committing lands the target within the read's width (absolute: what a map change must get right)."""
     masks = [outage_mask(r["T"], rng) for r in data]
-    rows = []
+    rows, cands = [], []
     for r, o in zip(data, run_group(parts, data, "full", masks, gate=gate)):
         xt = o["xtrue"]
         for t, f, dl, _, _, _, bf, bd in o["log"]:
             rows.append((f, r["v"][t].float(), float((bd - (xt[t] - xt[bf])).abs().max()) < WIDTH, float(dl.abs().max()) > WIDTH))
-    return rows
+        for kind, t, tg, fe, lv, pose, _ in o["cands"]:
+            cands.append((fe, lv, float((pose - xt[tg]).abs().max()) < WIDTH, kind))
+    return rows, cands
+
+
+def platt(p, y, steps=300):
+    """Platt scaling (a, b): sigmoid(a logit(p) + b) fitted to the outcomes y on calibration episodes, so that a gate's
+    output means what it says. Identity with fewer than 20 outcomes or a single class."""
+    if len(y) < 20 or float(y.min()) == float(y.max()):
+        return (1.0, 0.0)
+    z = torch.logit(p.clamp(1e-6, 1 - 1e-6)).detach()
+    ab = torch.tensor([1.0, 0.0], device=z.device, requires_grad=True)
+    opt = torch.optim.Adam([ab], lr=0.05)
+    for _ in range(steps):
+        loss = F.binary_cross_entropy_with_logits(ab[0] * z + ab[1], y)
+        opt.zero_grad(); loss.backward(); opt.step()
+    return (float(ab[0]), float(ab[1]))
+
+
+def train_commit_gate(cands, steps=800):
+    """The commit gate learns, in hindsight, whether committing lands the target (binary cross-entropy)."""
+    Fm = torch.stack([c[0] for c in cands]).to(DEV); V = torch.stack([c[1] for c in cands]).to(DEV)
+    y = torch.tensor([c[2] for c in cands], dtype=torch.float32, device=DEV)
+    gate = CommitGate().to(DEV)
+    opt = torch.optim.Adam(gate.parameters(), lr=3e-3)
+    for _ in range(steps):
+        loss = F.binary_cross_entropy(gate(Fm, V).clamp(1e-6, 1 - 1e-6), y)
+        opt.zero_grad(); loss.backward(); opt.step()
+    return gate
+
+
+def calibrate(gate, rows, label=2, light=1):
+    """A gate's Platt parameters on calibration rows, and what its calibrated output does there."""
+    if not rows:
+        return (1.0, 0.0), {"rows": 0}
+    Fm = torch.stack([x[0] for x in rows]).to(DEV); V = torch.stack([x[light] for x in rows]).to(DEV)
+    y = torch.tensor([x[label] for x in rows], dtype=torch.float32, device=DEV)
+    with torch.no_grad():
+        p = gate(Fm, V)
+    ab = platt(p, y)
+    pc = torch.sigmoid(ab[0] * torch.logit(p.clamp(1e-6, 1 - 1e-6)) + ab[1])
+    st = {"rows": len(rows), "right_share": float(y.mean())}
+    for th in (ADMIT, RISK):
+        sel = pc >= th
+        st[f"at_{th}"] = {"accepted": int(sel.sum()), "right": float(y[sel].mean()) if sel.any() else None}
+    return ab, st
 
 
 def train_gate(rows, steps=1500):
@@ -626,34 +694,12 @@ def train_gate(rows, steps=1500):
     return gate
 
 
-def choose_theta(gate, rows):
-    """The acceptance threshold, chosen on calibration episodes the gate never trained on (Codex): the lowest in
-    0.50-0.99 at which large proposals are right at least TARGET_PRECISION of the time, with at least 20 accepted. An
-    operating point, as FAB-MAP and DBoW2 report recall at full precision. None when no threshold meets it: recognition
-    then accepts nothing, and the result says so."""
-    Fm = torch.stack([x[0] for x in rows]).to(DEV); V = torch.stack([x[1] for x in rows]).to(DEV)
-    y = torch.tensor([x[2] for x in rows], dtype=torch.float32, device=DEV)
-    big = torch.tensor([x[3] for x in rows], device=DEV)
-    with torch.no_grad():
-        a = gate(Fm, V)
-    theta, curve = None, {}
-    for th in np.arange(0.50, 0.995, 0.01):
-        sel = big & (a > th)
-        prec = float(y[sel].mean()) if sel.any() else None
-        curve[f"{th:.2f}"] = {"accepted": int(sel.sum()), "right": prec}
-        if theta is None and int(sel.sum()) >= 20 and prec >= TARGET_PRECISION:
-            theta = float(th)
-    st = {"calibration_rows": len(rows), "big": int(big.sum()), "big_right_share": float(y[big].mean()) if big.any() else None,
-          "theta": theta, "operating_point": "met" if theta is not None else "no operating point met the precision target",
-          "curve": {k: curve[k] for k in ("0.50", "0.60", "0.70", "0.80", "0.90", "0.95", "0.99") if k in curve}}
-    print("gate", json.dumps(st), flush=True)
-    return theta, st
-
-
 def save(parts, path=None):
     RUN.mkdir(parents=True, exist_ok=True)
     torch.save({k: parts[k].state_dict() for k in ("motion", "code", "key", "cell", "gate")} |
-               {"theta": parts["theta"], "tau": parts.get("tau"), "calib": parts["calib"].state(), "stats": parts.get("stats")}, path or RUN / "location_v2.pt")
+               {"commit": parts["commit"].state_dict() if parts.get("commit") is not None else None,
+                "platt": parts.get("platt"), "commit_platt": parts.get("commit_platt"),
+                "theta": parts["theta"], "tau": parts.get("tau"), "calib": parts["calib"].state(), "stats": parts.get("stats")}, path or RUN / "location_v2.pt")
 
 
 def load(path=None):
@@ -664,6 +710,9 @@ def load(path=None):
         parts[k].load_state_dict(st[k]); parts[k].eval().requires_grad_(False)
     parts["calib"].load(st["calib"])
     parts["theta"], parts["stats"], parts["tau"] = st["theta"], st.get("stats"), st.get("tau")
+    parts["platt"], parts["commit_platt"], parts["commit"] = st.get("platt"), st.get("commit_platt"), None
+    if st.get("commit") is not None:
+        parts["commit"] = CommitGate().to(DEV); parts["commit"].load_state_dict(st["commit"]); parts["commit"].eval().requires_grad_(False)
     return parts
 
 
@@ -680,18 +729,31 @@ def stage_a(n_train=270, smoke=False):
     parts["key"] = train_view_key(tr, parts["calib"], steps=20 if smoke else 3000, nq=16 if smoke else 128).eval().requires_grad_(False)
     parts["cell"] = train_verifier(tr, parts["calib"], parts["key"], steps=20 if smoke else 3000, nq=16 if smoke else 64).eval().requires_grad_(False)
     parts["gate"], parts["theta"] = Gate().to(DEV).eval(), None
+    parts["platt"], parts["commit"], parts["commit_platt"] = None, None, None
     rng = np.random.default_rng(20261124)
     fit_eps, cal_eps = (tr[:4], tr[4:8]) if smoke else (tr[:120], tr[120:240])
     parts["tau"] = calibrate_tau(parts, cal_eps, np.random.default_rng(20261126))
     rounds = []
-    for rnd in (1, 2):                                                    # proposals without, then with, the gate
-        rows = collect(parts, fit_eps, rng, gate=(rnd == 2))
-        cal = collect(parts, cal_eps, rng, gate=(rnd == 2))
-        print(f"gate round {rnd}: {len(rows)} proposals to fit, {len(cal)} to calibrate", flush=True)
-        gate = train_gate(rows, steps=50 if smoke else 1500).eval().requires_grad_(False)
-        theta, st = choose_theta(gate, cal)
-        parts["gate"], parts["theta"] = gate, theta
-        rounds.append(dict(st, round=rnd, fit_rows=len(rows)))
+    for rnd in (1, 2, 3):
+        # 1: no admissions; the alignment gate learns. 2: the gate admits, every candidate commits; the gate retrains and
+        # the commit gate learns. 3: both gates active; the commit gate retrains. Each gate is Platt-calibrated on the
+        # calibration episodes under its round's conditions.
+        rows, cands = collect(parts, fit_eps, rng, gate=(rnd >= 2))
+        cal, cal_c = collect(parts, cal_eps, rng, gate=(rnd >= 2))
+        print(f"round {rnd}: {len(rows)} proposals and {len(cands)} commit candidates to fit; {len(cal)} and {len(cal_c)} to calibrate", flush=True)
+        st = {"round": rnd, "fit_rows": len(rows), "fit_candidates": len(cands)}
+        if rnd <= 2:
+            gate = train_gate(rows, steps=50 if smoke else 1500).eval().requires_grad_(False)
+            parts["gate"] = gate
+        parts["platt"], st["alignment_gate"] = calibrate(parts["gate"], cal)
+        if rnd >= 2 and len(cands) >= 20 and len({c[2] for c in cands}) == 2:
+            cg = train_commit_gate(cands, steps=50 if smoke else 800).eval().requires_grad_(False)
+            parts["commit"] = cg
+            parts["commit_platt"], st["commit_gate"] = calibrate(cg, cal_c)
+        elif rnd >= 2:
+            st["commit_gate"] = "too few candidates or one class: every candidate commits"
+        print("round", json.dumps(st, default=float), flush=True)
+        rounds.append(st)
     parts["stats"] = {"gate_rounds": rounds, "seconds": time.time() - t0}
     save(parts)
     print("stage A saved", json.dumps(parts["stats"]), flush=True)
@@ -811,7 +873,9 @@ def gates(smoke=False):
     if parts.get("tau") is None:                                         # a replay on an earlier checkpoint
         parts["tau"] = calibrate_tau(parts, data[124:128] if smoke else data[120:240], np.random.default_rng(20261126))
     res = {"code_smoke": smoke_code(parts["code"]), "calibration": parts["calib"].score(), "stage_a": parts["stats"],
-           "operating_point": parts["theta"], "tau": parts["tau"], "supports": SUPPORTS}
+           "decisions": {"admit": ADMIT, "risk": RISK, "supports": SUPPORTS, "alignment_platt": parts.get("platt"),
+                         "commit_platt": parts.get("commit_platt"), "commit_gate": parts.get("commit") is not None,
+                         "legacy_theta": parts["theta"]}, "tau": parts["tau"]}
     held = data[270:272] if smoke else data[270:]
     panel = torch.load(LM.DATA / "tokens_panel.pt")[:2 if smoke else 120]
     cov_eps = held[:1] + panel[:1] if smoke else held[:10] + panel[:12]
@@ -827,13 +891,15 @@ def gates(smoke=False):
             m[a:a + L] = True
         masks.append(m)
     runs = {mode: run_group(parts, eps, mode, masks, diag=(mode == "full")) for mode in ("full", "none")}
-    ev, coms = [], {"forward": [], "reverse": []}
+    ev, coms, cand_n = [], {"forward": [], "reverse": []}, {"forward": [0, 0], "reverse": [0, 0]}
     for i, r in enumerate(eps):
         light = r["light"].numpy() if is_panel[i] else None
         for mode in ("full", "none"):
             ev += [dict(x, panel=is_panel[i]) for x in event_rows(r, runs[mode][i], evs[i][0], evs[i][1], mode, light)]
         if is_panel[i]:                                                  # every confirmed map change on the panel
             o = runs["full"][i]
+            for kind, t, tg, fe, lv, pose, pc in o["cands"]:
+                cand_n[kind][0] += 1; cand_n[kind][1] += int(float((pose - o["xtrue"][tg]).abs().max()) < WIDTH)
             for kind, t, f, before, after, sups in o["commits"]:
                 xt = o["xtrue"][f]
                 coms[kind].append({"lands": float((after - xt).abs().max()) < WIDTH, "was_right": float((before - xt).abs().max()) < WIDTH,
@@ -848,7 +914,8 @@ def gates(smoke=False):
     res["recall_no_recognition"] = mean([e["recovered"] for e in none])
     res["anchor_availability"] = mean([e.get("right_anchor_available", False) for e in full])
     res["commits"] = {k: {"n": len(v), "landed": mean([c["lands"] for c in v]), "toward_old_metric": mean([c["toward"] for c in v]),
-                          "spoiled_a_right_pose": sum(c["was_right"] and not c["lands"] for c in v)} for k, v in coms.items()}
+                          "spoiled_a_right_pose": sum(c["was_right"] and not c["lands"] for c in v),
+                          "candidates": cand_n[k][0], "candidates_that_would_land": cand_n[k][1]} for k, v in coms.items()}
     bands = {}
     for e in full:
         if e["light_change"] is None:

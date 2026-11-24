@@ -473,6 +473,52 @@ decided):
    0.99 of the time (`gates_v5_replay_strict.json`).
 3. Run stage A in full; its gates release stage B as before.
 
+## Amended 11-24, after the fifth stage A: the model gates each choice (before any result)
+
+**Why.** The fifth stage A's commits were safe, but recall halved.
+- My independence rule discarded 1,186 correct measurements from new viewpoints because they matched the same stored
+  view.
+- Lookalike regions passed two supports.
+- The commit decision was a counting rule, and the alignment threshold was tuned to a precision target. The user
+  asked that the model gate each choice, keeping three viewpoints as the design choice. Codex agreed on one rule for
+  both directions.
+
+**The changes:**
+- **Independence is current-side only:** the current viewpoint differs by at least a cell from the last support's,
+  and the stored view may repeat (ORB-SLAM3).
+- **From 3 supports** (the user's design choice), a learned commit gate (`CommitGate`) decides.
+  - It gives the probability that committing lands the target within the read's width.
+  - Its inputs, the same in both directions:
+    - the supports' count, mean and least match probability;
+    - the viewpoints' spread;
+    - |δ| over the target's motion uncertainty, and that uncertainty;
+    - the runner-up hypothesis's supports relative to this one's;
+    - whether a reference view was reverse-verified or rooted in an earlier commit;
+    - the lighting.
+  - It is taught in hindsight by the sense, with the absolute label: does committing land the target? That is what a
+    map change must get right. A geometrically right match can inherit a reference's error, which the alignment
+    gate's relative label can't see (Codex).
+- **Both gates are Platt-calibrated** on calibration episodes (TRAIN 120-239) under their round's conditions, so
+  their outputs are probabilities. The two decisions are stated values, not tuned thresholds:
+  - a match is admitted as evidence at a calibrated probability of at least 0.5;
+  - the map changes at a calibrated commit probability of at least 0.95.
+- **The alignment gate's uncertainty inputs are the uncertain target's:** the current pose when it is provisional,
+  the matched stored view otherwise (Codex).
+- **Stage A runs three rounds:**
+  1. no admissions; the alignment gate learns;
+  2. the gate admits and every candidate commits; the gate retrains and the commit gate learns;
+  3. both gates are active; the commit gate retrains.
+- **Still set by hand:**
+  - the read's width;
+  - τ, the 0.99 quantile on calibration trajectories, which stands in for a calibrated motion model;
+  - the shortlist sizes, the 16 excluded frames and the evidence bound;
+  - the 4 hypothesis slots;
+  - network sizes and training settings.
+- **Dropped, on evidence (Codex):** immediate verification against recent views. Of the 122 drifted dark returns with
+  a trustworthy anchor, 121 were still inside the outage at the return frame, and only one had three viewpoints tied
+  by sensed motion in the preceding 16 steps.
+- **Run:** a full stage A. The gates are unchanged from the fifth amendment, and they release stage B as before.
+
 ## Limits, declared
 
 - One seed.

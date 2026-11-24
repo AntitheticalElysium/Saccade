@@ -183,6 +183,9 @@ def train(updates=2000, saves=(1000, 2000)):
         torch.cuda.synchronize(); tm0 = time.time()
         feats = sb.feats(chunk, Pc).cpu()                               # off the GPU while the world trains (memory)
         torch.cuda.synchronize(); tmem += time.time() - tm0
+        torch.cuda.empty_cache()                                         # 11-25: hand the memory phase's freed pages back
+                                                                         # before the backward (update ~530 ran out at 4.60
+                                                                         # GiB allocated with 349 MiB reserved unused)
         if u % 100 == 0:                                                 # the running calibration (option 3)
             sb.flush_calibration(calib); calib.fit()
         boot = TR.bootstrap_rows(cfg, ck["world_seed"], base + u)
@@ -205,7 +208,9 @@ def train(updates=2000, saves=(1000, 2000)):
             log.append({"update": u, "g1": float(np.mean(losses[-100 * micro:])), "read_out_norm": float(den.mem_out.weight.norm()),
                         "corrections_applied": sb.mem.applied, "proposals": sb.mem.proposals, "steps": sb.steps,
                         "withheld_share": sb.withheld / max(sb.steps, 1), "calibration": calib.score(),
-                        "memory_sec_per_update": tmem / u, "sec_per_update": (time.time() - t0) / u})
+                        "memory_sec_per_update": tmem / u, "sec_per_update": (time.time() - t0) / u,
+                        "peak_allocated_GiB": torch.cuda.max_memory_allocated() / 2 ** 30,
+                        "peak_reserved_GiB": torch.cuda.max_memory_reserved() / 2 ** 30})
             print(json.dumps(log[-1]), flush=True)
             (RUN / "train_log.json").write_text(json.dumps(log, indent=1) + "\n")
         if u in saves:

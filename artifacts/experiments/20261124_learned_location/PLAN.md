@@ -357,6 +357,40 @@ And across the panel:
 - the frozen-token reference on the same frames (Codex): a shortlist by mean raw token, and alignment by mean L1 over
   at least 16 shared cells.
 
+## Amended 11-24, after the second stage A's gates: anchors, relative labels, the operating point (before any result)
+
+**Why.** The second stage A accepted no correction (RESULTS.md, second stage A). The user agreed four fixes, with
+Codex's refinement of the second.
+1. **Relative labels.** The gate learns whether the best alignment is right: whether it equals the true displacement
+   between the two views, from the sense in hindsight. Labels by the simulator's position called alignments with views
+   in the map's drifted frame wrong.
+2. **Recognition against anchored views only,** with the filter before the shortlist.
+   - A view is anchored when it is written while the code is anchored: the variance accumulated since the last anchor
+     is at most σ²_match.
+   - The episode starts anchored. Unsensed motion makes the stretch after it provisional, even once the sense
+     returns: a clean motion reading after an outage tells how far the agent just moved, and leaves the earlier error
+     in place (Codex).
+   - An accepted correction re-anchors the current view. With repair, it re-anchors every repaired view since the
+     last anchor.
+   - Provisional views stay in memory for the read.
+   - The target, on first returns: 319 of the 320 same-drift winners came from views stored during or after the
+     outage. 1,429 of the 1,758 scored frames had their best true alignment to a pre-outage view (Codex, checked).
+3. **The operating point is chosen on calibration episodes** the gate never trained on (Codex).
+   - The gate fits on TRAIN episodes 0-119, and the threshold is chosen on 120-239, collected under the same round's
+     conditions. The target is unchanged: large proposals right at least 0.97 of the time, with at least 20 accepted.
+   - With no silent fallback: if no threshold meets the target, recognition accepts nothing, and stage A and the gates
+     report "no operating point met the precision target".
+4. **Return-like training queries.** The key's and the verifier's candidate views come from before a hidden recent
+   stretch, drawn uniformly from 16 to 64 frames.
+   - Returns face older, partial overlaps; random frames mostly don't.
+   - This is this test's stand-in only. In P1 the key and the verifier learn from the estimator's own candidate sets
+     on its own stream, labelled by the sense in hindsight, so nothing is handpicked (the user, 11-24).
+
+**Gates: the bars are unchanged, read on all returns.** First returns, where the map is exact, are reported apart as
+the clean diagnostic. Also reported:
+- the relative versions of the breakdown: was a right alignment scored, and did it win;
+- the operating point and its calibration curve.
+
 ## Limits, declared
 
 - One seed.
@@ -368,6 +402,8 @@ And across the panel:
   render makes each cell a fixed offset. A real camera gives a ray, not a ground point (Codex), so a robot would
   learn a ray and depth instead.
 - The motion sensor is exact in Classic, so outages are what make the corrective machinery necessary.
+- Return-like training queries (a hidden recent stretch) are a test-time stand-in. P1 must teach recognition from the
+  estimator's own candidate sets on its own stream, with no handpicked returns (the user, 11-24).
 
 ## As built (11-24, before any result; `location.py`, `world.py`)
 

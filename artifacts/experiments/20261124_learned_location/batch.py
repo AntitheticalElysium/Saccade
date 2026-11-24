@@ -58,6 +58,7 @@ class BatchMemory:
         self.vkey = z(B, C, 32); self.ucode = z(B, C, NCELL, LOC.EMB, dt=torch.float16)
         self.rawkey = z(B, C, 16) if ref else None
         self.off = z(B, C, NCELL, 2); self.wm = z(B, C, NCELL, dt=torch.bool)
+        self.anch = z(B, C, dt=torch.bool)                               # the view is anchored: connected to the map
         self.tok = z(B, C, NCELL, 16, dt=torch.float16); self.light = z(B, C, 8)
         self.g = z(B, C, 9, 64, dt=torch.float16); self.win = torch.full((B, C, 9), -1, dtype=torch.long, device=DEV)
         self.unc = z(B, C); self.dream = z(B, C, dt=torch.bool)
@@ -78,7 +79,7 @@ class BatchMemory:
             a[lanes] = 0
         if self.rawkey is not None:
             self.rawkey[lanes] = 0
-        for a in (self.trail, self.wm, self.dream, self.anchor, self.cur, self.lost, self.n):
+        for a in (self.trail, self.wm, self.anch, self.dream, self.anchor, self.cur, self.lost, self.n):
             a[lanes] = 0
         self.tok[lanes] = 0; self.g[lanes] = 0; self.win[lanes] = -1
         self.var_since[lanes] = 0; self.n_trails[lanes] = 1; self.rec_t[lanes] = -10 ** 9; self.rec_d[lanes] = 0
@@ -178,7 +179,7 @@ class BatchMemory:
         if self.mode != "none":
             pr = self.propose(t, p, v, act & (t > 0))
             if pr is not None:
-                has, delta, f, trl = pr
+                has, delta, f, trl, bf, bd = pr
                 f[:, LOC.F_SENSED] = sensed_now.float()
                 big = delta.abs().max(-1).values > WIDTH
                 upd = has & big
@@ -192,13 +193,14 @@ class BatchMemory:
                 f[:, LOC.F_CONS] = torch.where(big, cons.float() / ACC, torch.ones_like(f[:, LOC.F_CONS]))
                 acc = self.p["gate"](f, v) if self.use_gate else torch.zeros(B, device=DEV)
                 gain = self.var_since / (self.var_since + LOC.VAR_MATCH)       # the match's precision against the path's
-                ok = has & (cons >= ACC) & (acc > self.p.get("theta", 0.5)) & (delta.abs().max(-1).values > 1e-3) & self.use_gate
+                theta = self.p.get("theta", 0.5)
+                ok = has & (cons >= ACC) & (acc > (2.0 if theta is None else theta)) & (delta.abs().max(-1).values > 1e-3) & self.use_gate
                 self._proposals += has.sum()
                 if self.keep_log:
                     hl = torch.nonzero(has)[:, 0]
-                    tc, fc, dc, ac, oc, gc = (z[hl].cpu() for z in (t, f, delta, acc, ok, gain))
+                    tc, fc, dc, ac, oc, gc, bc, ddc = (z[hl].cpu() for z in (t, f, delta, acc, ok, gain, bf, bd))
                     for j, b in enumerate(hl.tolist()):
-                        self.log[b].append((int(tc[j]), fc[j], dc[j], float(ac[j]), bool(oc[j]), float(gc[j])))
+                        self.log[b].append((int(tc[j]), fc[j], dc[j], float(ac[j]), bool(oc[j]), float(gc[j]), int(bc[j]), ddc[j]))
                 if self.use_gate:
                     self.apply(t, gain[:, None] * delta, trl, ok)
         tab = LOC.pair_tables(self.p["calib"])
@@ -208,15 +210,17 @@ class BatchMemory:
         if self.rawkey is not None:
             self.put(self.rawkey, t, p[:, cells].float().mean(1), act)
         self.put(self.off, t, tab["offset"].expand(B, -1, -1), act); self.put(self.wm, t, tab["world"].expand(B, -1), act)
+        self.put(self.anch, t, self.var_since <= LOC.VAR_MATCH, act)    # provisional since unsensed motion, until reconnected
         self.put(self.tok, t, p, act); self.put(self.light, t, v, act); self.put(self.g, t, g, act)
         self.put(self.win, t, M.window(fix), act); self.put(self.unc, t, self.var_since.sqrt(), act)
         self.n = torch.where(act, torch.maximum(self.n, t + 1), self.n)
 
     def propose(self, t, p, v, act):
-        """Recognition for the lanes in act with t - EXCL > 0: the whole-view key proposes candidate views (distinct
-        places, plus the views stored nearest the current estimate), every alignment of each with the current view is
-        scored by the bounded cell code, and the verifier answers (location.decide). Returns has, Δ, the gate's
-        features and the best candidate's trail."""
+        """Recognition for the lanes in act with t - EXCL > 0, against anchored views only (connected to the map; the
+        filter comes before the shortlist): the whole-view key proposes candidate views (distinct places, plus the
+        anchored views stored nearest the current estimate), every alignment of each with the current view is scored by
+        the bounded cell code, and the verifier answers (location.decide). Returns has, Δ, the gate's features, the best
+        candidate's trail, its frame and its alignment's displacement."""
         self.last = None
         Fn = t - EXCL
         act = act & (Fn > 0)
@@ -226,7 +230,7 @@ class BatchMemory:
         if Fm <= 0 or not len(cells):
             return None
         B, bi = self.B, torch.arange(self.B, device=DEV)
-        valid = (self.frames[None, :Fm] < Fn[:, None]) & self.wm[:, :Fm].any(-1) & act[:, None]
+        valid = (self.frames[None, :Fm] < Fn[:, None]) & self.wm[:, :Fm].any(-1) & self.anch[:, :Fm] & act[:, None]   # anchors only
         x_now = self.X[bi, t]
         tq = p[:, cells]
         kq = self.p["key"](tq, v)
@@ -241,10 +245,11 @@ class BatchMemory:
         has = has & act
         if self.ref:
             fr = cand[:, :, None].expand(-1, -1, len(tab["NP"])).flatten(1)
-            self.last = {"learned": (xh.flatten(1, 2), ovl.flatten(1), xb, has, score.flatten(1), fr, f),
+            self.last = {"learned": (xh.flatten(1, 2), ovl.flatten(1), xb, has, score.flatten(1), fr, f,
+                                     Xc[:, :, None].expand(-1, -1, len(tab["NP"]), -1).flatten(1, 2)),
                          "ref": self.reference(tab, tq, x_now, valid, Fm, act)}
-        trail = self.trail[bi, cand[bi, best // len(tab["NP"])]]
-        return has, xb - x_now, f, trail
+        bf = cand[bi, best // len(tab["NP"])]
+        return has, xb - x_now, f, self.trail[bi, bf], bf, tab["dvec"][best % len(tab["NP"])]
 
     def reference(self, tab, tq, x_now, valid, Fm, act):
         """Codex's frozen-token reference (diagnostic only): the shortlist by mean raw token (L1), and alignments scored
@@ -275,6 +280,7 @@ class BatchMemory:
             rep_ = (rng & (self.frames[None] < t[:, None]) & (ok & (t - self.anchor > 1))[:, None]).float()
             add = rep_[..., None] * share[..., None] * c[:, None]
             self.X += add; self.R += add
+            self.anch |= rep_.bool()                                     # a verified return reconnects the repaired stretch
         self.X[bi, t] = self.X[bi, t] + c * ok[:, None]
         join = ok & (self.lost | (self.cur != trail))
         self.trail = torch.where(join[:, None] & (self.trail == self.cur[:, None]), trail[:, None], self.trail)

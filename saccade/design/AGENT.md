@@ -1604,6 +1604,15 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
        checking. They are kept distinct by place, and the views stored nearest the current estimate are added. A
        single cell is shared by many places: in stage A, a median of 114 entries elsewhere looked as close as a cell's
        true one. A view is far less ambiguous.
+     - **Only anchored views can correct the position** (amended 11-24 after the second stage A; the user and Codex
+       agreed).
+       - A view is anchored when it is connected to the map.
+       - Unsensed motion makes the stretch after it provisional: its views share the drift, so they can't reveal it.
+       - A verified return to an anchored view reconnects the stretch, and repair re-anchors it.
+       - Provisional views are still kept for tracking and the read. The filter applies before the shortlist, so
+         provisional views take no candidate slots.
+       - ORB-SLAM separates local tracking from loop-closure candidates, and discards keyframes connected to the
+         current one. Codex: two views can align perfectly while both are six cells off in the same direction.
      - **Verify.** Each candidate is aligned with the current view under one displacement, and the arrangement as a
        whole decides.
        - Each overlapping cell gives learned evidence for or against, bounded both ways. A moved mob, a changed cell
@@ -1654,6 +1663,10 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
      the candidates, are the negatives. The key and the verifier are each taught on the decision they make: which
      views to check, and which alignment, if any, is right. Otherwise a weak memory teaches the denoiser to ignore it
      (Codex).
+   - The teaching is relative: an alignment is right when it equals the true displacement between the two views. An
+     alignment with a view in the map's drifted frame can be right.
+   - In P1 the key and the verifier learn from the estimator's own candidate sets on its own stream, labelled in
+     hindsight by the sense, so returns arise naturally and none are handpicked (the user, 11-24).
    - No simulator labels.
 7. **Embodiment is learned, not declared.**
    - There is no mask. The player's own cell, the status rows and the night static are learned as carrying no evidence

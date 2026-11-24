@@ -47,6 +47,9 @@ SENSED_VAR = 1e-6                         # a sensed step's variance (Classic's 
 NFEAT = 13                                # the gate's evidence features (F_SENSED, F_CONS filled by the estimator)
 F_SENSED, F_CONS = 10, 11
 LANES = 32                                # episodes stepped together on the GPU in stage A
+HIDE_MAX = 64                             # training queries hide the last EXCL-64 frames (return-like; this test only)
+TARGET_PRECISION = 0.97                   # the gate's operating point on calibration episodes
+DIAG = ("proposed", "proposed16", "won", "proposed_rel", "won_rel", "ref_proposed16", "ref_won")
 
 # ---------------------------------------------------------------- data
 
@@ -429,7 +432,8 @@ def episode_views(data, tab):
 def train_view_key(data, calib, steps=3000, nq=128, nneg=63, tau=0.1):
     """InfoNCE over views (temperature 0.1): a frame's view against an older view sharing at least 16 world cells (by
     the agent's own sensed motion, any age or light), and 63 older views sharing none, half of them the closest by mean
-    raw token (lookalikes). Only views more than EXCL frames old, as recognition sees them."""
+    raw token (lookalikes). Only views before a hidden recent stretch of EXCL-64 frames, as a return after an outage
+    faces them (this test's stand-in: in P1 the key learns from the estimator's own candidate sets)."""
     tab = pair_tables(calib)
     eps = [e for e in episode_views(data, tab) if e[3] > EXCL + 2]
     means = [tok.float().mean(1) for _, tok, _, _ in eps]
@@ -442,7 +446,8 @@ def train_view_key(data, calib, steps=3000, nq=128, nneg=63, tau=0.1):
             i = int(g.integers(len(eps)))
             X, tok, v, T = eps[i]
             t = int(g.integers(EXCL + 2, T + 1))
-            ov = overlap(tab, X[t] - X[:t - EXCL])
+            w = min(int(g.integers(EXCL, HIDE_MAX + 1)), t - 2)             # a hidden recent stretch, as a return faces
+            ov = overlap(tab, X[t] - X[:t - w])
             pos, neg = torch.nonzero(ov >= 16)[:, 0], torch.nonzero(ov == 0)[:, 0]
             if not len(pos) or len(neg) < nneg:
                 continue
@@ -465,7 +470,9 @@ def train_verifier(data, calib, key, steps=3000, nq=64, drop=0.25, displace=12.0
     """Cross-entropy over alignments with a "none of these" answer (Bârsan et al. 2018's loss over pose hypotheses).
     For a frame: the candidates the estimator would check (the trained key's shortlist, distinct places, plus the views
     nearest an estimate displaced by up to 12 cells), and every alignment of each with the frame. Positives: the
-    alignments at the true place (by sensed motion) sharing at least MINOV cells. With probability 0.25 every candidate
+    alignments at the true place (by sensed motion) sharing at least MINOV cells. Candidates come from before a hidden
+    recent stretch of EXCL-64 frames, as a return faces them (this test's stand-in for the estimator's own candidate
+    sets, which P1 will use). With probability 0.25 every candidate
     showing the true place is removed and the answer is none; frames with no candidate showing it answer none; frames
     whose only true alignments share fewer than MINOV cells are skipped."""
     tab = pair_tables(calib)
@@ -480,11 +487,12 @@ def train_verifier(data, calib, key, steps=3000, nq=64, drop=0.25, displace=12.0
     for s_ in range(steps):
         qi = [int(i) for i in g.integers(len(eps), size=nq)]
         qt = [int(g.integers(EXCL + 2, eps[i][3] + 1)) for i in qi]
-        Fm = max(qt) - EXCL
+        nv = [t - min(int(g.integers(EXCL, HIDE_MAX + 1)), t - 2) for t in qt]   # views before a hidden recent stretch
+        Fm = max(nv)
         Kb = torch.zeros(nq, Fm, 32, device=DEV); Xb = torch.zeros(nq, Fm, 2, device=DEV)
         Vb = torch.zeros(nq, Fm, dtype=torch.bool, device=DEV)
-        for b, (i, t) in enumerate(zip(qi, qt)):
-            Kb[b, :t - EXCL] = keys[i][:t - EXCL]; Xb[b, :t - EXCL] = eps[i][0][:t - EXCL]; Vb[b, :t - EXCL] = True
+        for b, (i, n) in enumerate(zip(qi, nv)):
+            Kb[b, :n] = keys[i][:n]; Xb[b, :n] = eps[i][0][:n]; Vb[b, :n] = True
         xq = torch.stack([eps[i][0][t] for i, t in zip(qi, qt)])
         kq = torch.stack([keys[i][t] for i, t in zip(qi, qt)])
         x_est = xq + (torch.rand(nq, 2, device=DEV, generator=gt) * 2 - 1) * displace
@@ -530,7 +538,7 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
         for b, e in enumerate(grp):
             XT[b, :e["T"] + 1] = torch.cumsum(sensed(e), 0).to(DEV)
         xpost = torch.zeros(B, C, 2, device=DEV)
-        names = ("proposed", "proposed16", "won", "ref_proposed16", "ref_won")
+        names = DIAG
         rec = {k: torch.zeros(B, C, dtype=torch.bool, device=DEV) for k in names}
         bi = torch.arange(B, device=DEV)
 
@@ -546,6 +554,12 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
                         rec["proposed"][:, t] = (at & (ov > 0)).any(-1) & active
                     rec[k + "proposed16"][:, t] = (at & (ov >= 16)).any(-1) & active
                     rec[k + "won"][:, t] = has & ((xb - xt).abs().amax(-1) < WIDTH) & active
+                    if not k:                                            # relative: the alignment equals the true displacement
+                        fr = L[5]
+                        rel = ((xf - L[7]) - (xt[:, None] - XT[bi[:, None], fr])).abs().amax(-1) < WIDTH
+                        rec["proposed_rel"][:, t] = (rel & (ov > 0)).any(-1) & active
+                        best = L[4].masked_fill(ov == 0, -float("inf")).argmax(-1)
+                        rec["won_rel"][:, t] = has & rel[bi, best] & active
         mem, xpre = BT.run_lanes(parts, grp, mode, [masks[i] for i in idx] if masks is not None else None,
                                  keep_log=True, post_hook=post, gate=gate, ref=diag)
         for b, i in enumerate(idx):
@@ -558,24 +572,22 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
 
 
 def collect(parts, data, rng, gate):
-    """Proposals over episodes with training outages: the gate's evidence, the lighting, Δ, and the error before
-    (x_true - x_pre, scoring the gate against the withheld sense)."""
+    """Proposals over episodes with training outages: the gate's evidence, the lighting, Δ, whether the best alignment
+    is right (relative: it equals the true displacement between the two views, from the sense in hindsight; an
+    alignment with a view in the map's drifted frame can be right), and whether the proposal is large."""
     masks = [outage_mask(r["T"], rng) for r in data]
     rows = []
     for r, o in zip(data, run_group(parts, data, "full", masks, gate=gate)):
-        for t, f, dl, _, _, _ in o["log"]:
-            rows.append((f, r["v"][t].float(), dl, o["xtrue"][t] - o["xpre"][t]))
+        xt = o["xtrue"]
+        for t, f, dl, _, _, _, bf, bd in o["log"]:
+            rows.append((f, r["v"][t].float(), float((bd - (xt[t] - xt[bf])).abs().max()) < WIDTH, float(dl.abs().max()) > WIDTH))
     return rows
 
 
 def train_gate(rows, steps=1500):
-    """The gate learns whether the verified match's place is the true one (binary cross-entropy). Its acceptance
-    threshold is the lowest in 0.50-0.99 at which large proposals (beyond the read's width) are right at least 0.97 of
-    the time on these rows: an operating point, as FAB-MAP and DBoW2 report recall at full precision."""
+    """The gate learns whether the verified alignment is right (binary cross-entropy on the relative label)."""
     Fm = torch.stack([x[0] for x in rows]).to(DEV); V = torch.stack([x[1] for x in rows]).to(DEV)
-    Dl = torch.stack([x[2] for x in rows]).to(DEV); E = torch.stack([x[3] for x in rows]).to(DEV)
-    y = ((Dl - E).abs().amax(-1) < WIDTH).float()
-    big = Dl.abs().amax(-1) > WIDTH
+    y = torch.tensor([x[2] for x in rows], dtype=torch.float32, device=DEV)
     gate = Gate().to(DEV)
     opt = torch.optim.Adam(gate.parameters(), lr=1e-3)
     g = torch.Generator().manual_seed(3)
@@ -583,19 +595,31 @@ def train_gate(rows, steps=1500):
         b = torch.randint(len(Fm), (1024,), generator=g).to(DEV)
         loss = F.binary_cross_entropy(gate(Fm[b], V[b]).clamp(1e-6, 1 - 1e-6), y[b])
         opt.zero_grad(); loss.backward(); opt.step()
+    return gate
+
+
+def choose_theta(gate, rows):
+    """The acceptance threshold, chosen on calibration episodes the gate never trained on (Codex): the lowest in
+    0.50-0.99 at which large proposals are right at least TARGET_PRECISION of the time, with at least 20 accepted. An
+    operating point, as FAB-MAP and DBoW2 report recall at full precision. None when no threshold meets it: recognition
+    then accepts nothing, and the result says so."""
+    Fm = torch.stack([x[0] for x in rows]).to(DEV); V = torch.stack([x[1] for x in rows]).to(DEV)
+    y = torch.tensor([x[2] for x in rows], dtype=torch.float32, device=DEV)
+    big = torch.tensor([x[3] for x in rows], device=DEV)
     with torch.no_grad():
         a = gate(Fm, V)
-    theta = 0.99
+    theta, curve = None, {}
     for th in np.arange(0.50, 0.995, 0.01):
         sel = big & (a > th)
-        if int(sel.sum()) >= 20 and float(y[sel].mean()) >= 0.97:
+        prec = float(y[sel].mean()) if sel.any() else None
+        curve[f"{th:.2f}"] = {"accepted": int(sel.sum()), "right": prec}
+        if theta is None and int(sel.sum()) >= 20 and prec >= TARGET_PRECISION:
             theta = float(th)
-            break
-    acc = big & (a > theta)
-    st = {"rows": len(rows), "big": int(big.sum()), "big_right_share": float(y[big].mean()) if big.any() else None,
-          "theta": theta, "big_accepted": int(acc.sum()), "big_accepted_right": float(y[acc].mean()) if acc.any() else None}
+    st = {"calibration_rows": len(rows), "big": int(big.sum()), "big_right_share": float(y[big].mean()) if big.any() else None,
+          "theta": theta, "operating_point": "met" if theta is not None else "no operating point met the precision target",
+          "curve": {k: curve[k] for k in ("0.50", "0.60", "0.70", "0.80", "0.90", "0.95", "0.99") if k in curve}}
     print("gate", json.dumps(st), flush=True)
-    return gate, theta, st
+    return theta, st
 
 
 def save(parts, path=None):
@@ -627,15 +651,18 @@ def stage_a(n_train=270, smoke=False):
         parts[k].load_state_dict(first[k]); parts[k].eval().requires_grad_(False)
     parts["key"] = train_view_key(tr, parts["calib"], steps=20 if smoke else 3000, nq=16 if smoke else 128).eval().requires_grad_(False)
     parts["cell"] = train_verifier(tr, parts["calib"], parts["key"], steps=20 if smoke else 3000, nq=16 if smoke else 64).eval().requires_grad_(False)
-    parts["gate"], parts["theta"] = Gate().to(DEV).eval(), 0.5
+    parts["gate"], parts["theta"] = Gate().to(DEV).eval(), None
     rng = np.random.default_rng(20261124)
+    fit_eps, cal_eps = (tr[:4], tr[4:8]) if smoke else (tr[:120], tr[120:240])
     rounds = []
     for rnd in (1, 2):                                                    # proposals without, then with, the gate
-        rows = collect(parts, tr[:4] if smoke else tr[:120], rng, gate=(rnd == 2))
-        print(f"gate round {rnd}: {len(rows)} proposals", flush=True)
-        gate, theta, st = train_gate(rows, steps=50 if smoke else 1500)
-        parts["gate"], parts["theta"] = gate.eval().requires_grad_(False), theta
-        rounds.append(st)
+        rows = collect(parts, fit_eps, rng, gate=(rnd == 2))
+        cal = collect(parts, cal_eps, rng, gate=(rnd == 2))
+        print(f"gate round {rnd}: {len(rows)} proposals to fit, {len(cal)} to calibrate", flush=True)
+        gate = train_gate(rows, steps=50 if smoke else 1500).eval().requires_grad_(False)
+        theta, st = choose_theta(gate, cal)
+        parts["gate"], parts["theta"] = gate, theta
+        rounds.append(dict(st, round=rnd, fit_rows=len(rows)))
     parts["stats"] = {"gate_rounds": rounds, "seconds": time.time() - t0}
     save(parts)
     print("stage A saved", json.dumps(parts["stats"]), flush=True)
@@ -719,9 +746,9 @@ def event_rows(r, o, evs, first_seen, mode, light):
     T, pos = r["T"], r["pos"]
     err = lambda x, t: float((x[t] - o["xtrue"][t]).abs().max())
     rows = []
-    for a, L, s in evs:
+    for j, (a, L, s) in enumerate(evs):
         w = slice(s, min(T + 1, s + 17))
-        acc = [(t, dl, gn) for t, f, dl, ac, ok, gn in o["log"] if a <= t <= s + 16 and ok]
+        acc = [(t, dl, gn) for t, f, dl, ac, ok, gn, bf, bd in o["log"] if a <= t <= s + 16 and ok]
         toward = sum(int(float((o["xpre"][t] + gn * dl - o["xtrue"][t]).norm()) < float((o["xpre"][t] - o["xtrue"][t]).norm())) for t, dl, gn in acc)
         right = sum(int(float((o["xpre"][t] + dl - o["xtrue"][t]).abs().max()) < WIDTH) for t, dl, gn in acc)
         lc = None
@@ -729,13 +756,13 @@ def event_rows(r, o, evs, first_seen, mode, light):
             fs = [first_seen[(int(pos[s][0]) + int(LM.KR[k]), int(pos[s][1]) + int(LM.KC[k]))] for k in range(LM.MAP)]
             fs = [f for f in fs if f < a - 1]
             lc = float(np.median([abs(light[s] - light[f]) for f in fs])) if fs else None
-        row = {"mode": mode, "t0": a, "L": L, "return": s, "drift_at_return": err(o["xpre"], s), "drifted": err(o["xpre"], s) > WIDTH,
+        row = {"mode": mode, "first": j == 0, "t0": a, "L": L, "return": s, "drift_at_return": err(o["xpre"], s), "drifted": err(o["xpre"], s) > WIDTH,
                "recovered": any(err(o["xpost"], u) < WIDTH for u in range(s, min(T + 1, s + 17))),
                "accepted": len(acc), "accepted_toward_truth": toward, "accepted_right_place": right,
                "error_after_first_accept": err(o["xpost"], acc[0][0]) if acc else None,
                "dark": (bool(light[s] < 0.5) if light is not None else None), "light_change": lc}
         if mode == "full":
-            row.update({k: bool(o[k][w].any()) for k in ("proposed", "proposed16", "won", "ref_proposed16", "ref_won")})
+            row.update({k: bool(o[k][w].any()) for k in DIAG})
         rows.append(row)
     return rows
 
@@ -768,7 +795,7 @@ def gates(smoke=False):
         if is_panel[i]:                                                  # every accepted correction on the panel
             o = runs["full"][i]
             panel_frames += r["T"] + 1
-            for t, f, dl, ac, ok, gn in o["log"]:
+            for t, f, dl, ac, ok, gn, bf, bd in o["log"]:
                 if ok and float((o["xpre"][t] + dl - o["xtrue"][t]).abs().max()) >= WIDTH:
                     false_acc += 1
                     aligned_spoiled += int(float((o["xpre"][t] - o["xtrue"][t]).abs().max()) < WIDTH)
@@ -792,7 +819,16 @@ def gates(smoke=False):
                           "accepted": sum(e["accepted"] for e in v),
                           "precision": (sum(e["accepted_toward_truth"] for e in v) / sum(e["accepted"] for e in v)) if sum(e["accepted"] for e in v) else None}
                       for b, v in sorted(bands.items())}
-    res["breakdown_drifted_full"] = {k: mean([e[k] for e in full if k in e]) for k in ("proposed", "proposed16", "won", "ref_proposed16", "ref_won", "recovered")}
+    res["operating_point"] = {"theta": parts["theta"], "note": "met on calibration episodes" if parts["theta"] is not None
+                              else "no operating point met the precision target on calibration episodes: nothing is accepted"}
+    res["breakdown_drifted_full"] = {k: mean([e[k] for e in full if k in e]) for k in DIAG + ("recovered",)}
+    ff, fn = [e for e in full if e["first"]], [e for e in none if e["first"]]
+    fa = [e for e in allf if e["first"]]
+    res["first_returns"] = {"drifted_full": len(ff), "recall_full": mean([e["recovered"] for e in ff]),
+                            "recall_no_recognition": mean([e["recovered"] for e in fn]),
+                            "accepted": sum(e["accepted"] for e in fa),
+                            "precision": (sum(e["accepted_toward_truth"] for e in fa) / sum(e["accepted"] for e in fa)) if sum(e["accepted"] for e in fa) else None,
+                            "breakdown": {k: mean([e[k] for e in ff if k in e]) for k in DIAG}}
     res["breakdown_drifted_full"]["accepted_right_place_share"] = (sum(e["accepted_right_place"] for e in full) / max(sum(e["accepted"] for e in full), 1))
     res["error_after_first_accept_median"] = float(np.median([e["error_after_first_accept"] for e in full if e["error_after_first_accept"] is not None])) if any(e["error_after_first_accept"] is not None for e in full) else None
     pf = [e for e in ev if e["mode"] == "full" and e["panel"]]; pn = [e for e in ev if e["mode"] == "none" and e["panel"]]

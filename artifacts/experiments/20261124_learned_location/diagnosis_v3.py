@@ -12,7 +12,7 @@ Simulator positions score only.
 
     LOC_DEVICE=cuda JAX_PLATFORMS=cpu .venv/bin/python -m artifacts.experiments.20261124_learned_location.diagnosis_v3
 """
-import importlib, json
+import importlib, json, os
 
 import numpy as np
 import torch
@@ -109,7 +109,7 @@ def main():
         for lab, m in (("<= var_match", rp[:, 0] <= LOC.VAR_MATCH), ("var_match-0.25", (rp[:, 0] > LOC.VAR_MATCH) & (rp[:, 0] <= 0.25)),
                        ("0.25-1", (rp[:, 0] > 0.25) & (rp[:, 0] <= 1)), ("> 1", rp[:, 0] > 1))}}
     print(json.dumps(res, indent=1))
-    (LOC.HERE / "diagnosis_v3.json").write_text(json.dumps({"summary": res, "rows": rows}, indent=1) + "\n")
+    (LOC.HERE / os.environ.get("DIAG_OUT", "diagnosis_v3.json")).write_text(json.dumps({"summary": res, "rows": rows}, indent=1) + "\n")
 
 
 if __name__ == "__main__":

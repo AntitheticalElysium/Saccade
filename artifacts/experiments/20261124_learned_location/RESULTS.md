@@ -1,5 +1,41 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Fourth stage A, repaired views not anchors: recall passes overall, precision and the dark bands still fail; stage B not run
+
+**Verdict: gate 3 fails, on precision and on recall in the dark.** Gates 1, 2 and 4 pass (`gates_v4.json`). The
+operating point was met on calibration episodes: θ = 0.64, with 0.965 right at 0.60.
+
+Replaying the gates with the third stage A's weights and the new rule isolated the change (`gates_v4_replay.json`).
+It raised recall to 0.292 and precision to 0.841. But coverage fell to 0.943: with the sense present, wrong big
+accepts inflated the uncertainty, so the agent was "lost" on 7.6% of frames. Retraining the gate under the new rule
+(this run) restored coverage to 1.000.
+
+| | Fourth | Replay | Third | No recognition | Bar |
+|---|---|---|---|---|---|
+| Recovered within 16 steps, all drifted returns | 0.352 | 0.292 | 0.218 | 0.019 | ≥ 0.35 |
+| Accepted corrections toward the truth, as implemented | 0.835 | 0.841 | 0.735 | — | ≥ 0.95 |
+| Coverage with the sense | 1.000 | 0.943 | 1.000 | — | ≥ 0.95 |
+| Paired panel: rescued / spoiled | 567 / 6 | 465 / 8 | 366 / 8 | — | — |
+| First returns: recovered | 0.807 | 0.798 | 0.771 | 0.024 | — |
+| First returns: toward the truth | 0.891 | 0.878 | 0.893 | — | — |
+| Recovered by band: day | 0.34-0.51 | — | — | — | ≥ 0.35 each |
+| Recovered by band: dark | 0.00-0.24 | — | — | — | ≥ 0.35 each |
+
+**Why precision is short** (`diagnosis_v4.json`: every accepted correction on the panel, 10,868):
+- **The bar as implemented counts tiny confirmations.** 9,428 accepted corrections (0.87) are smaller than the read's
+  width. 0.735 of them move toward the truth, and 0.858 leave the code within the width.
+- **Big corrections (relocalizations, 1,440):**
+  - 0.921 move the code toward the truth;
+  - 0.824 land within the width;
+  - 0.943 align correctly with the view they matched.
+  - Both readings of the bar fail.
+- **The remaining big errors (253):** 0.32 are lookalikes. 0.71 are matches to anchors stored wrong (the two overlap).
+  - The trusted anchors are much cleaner than in the third run: 0.876 stored right, against 0.56.
+  - Wrong anchors now come from earlier wrong corrections, after which the position was re-anchored.
+- **A right anchor still gives a right correction:** 0.992 of big corrections against correctly stored views recover.
+- **The dark is short of anchors.** On drifted returns, a trustworthy anchor exists 0.57 of the time by day and 0.36 in
+  the dark. Recovery is 0.43 by day and 0.22 in the dark.
+
 ## Third stage A, anchors and relative labels: recognition works on clean returns; gate 3 still fails; stage B not run
 
 **Verdict: recognition now works where the map is exact, and errors spread through wrongly trusted anchors.** Gates 1,

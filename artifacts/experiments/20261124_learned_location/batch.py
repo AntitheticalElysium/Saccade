@@ -362,6 +362,8 @@ class BatchMemory:
         g = self.p.get("commit")
         if g is None:
             return cand, torch.ones_like(f[:, 0])
+        if self.p.get("commit_platt") is None:                           # an uncalibrated gate changes nothing
+            return torch.zeros_like(cand), torch.zeros_like(f[:, 0])
         pc = self.calibrated(g(f, light), "commit_platt")
         return cand & (pc >= LOC.RISK), pc
 

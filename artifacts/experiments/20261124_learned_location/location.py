@@ -187,12 +187,16 @@ class Motion(nn.Module):
         return -torch.logsumexp(lp + lg, -1)
 
     def mode(self, p, v, a):
-        """The most probable component's mean (one coherent motion) and the mixture's total variance."""
+        """The mixture's highest-density point among its component means (one coherent motion; amended 11-24: the
+        heaviest component's mean misses when the likely motion is split across components) and the mixture's total
+        variance."""
         lp, mu, ls = self(p, v, a)
         w = lp.exp()
         m = (w[..., None] * mu).sum(1)
         var = ((w[..., None] * (ls.exp() ** 2 + mu ** 2)).sum(1) - m ** 2).sum(-1)
-        return mu[torch.arange(len(mu)), lp.argmax(-1)], var
+        dd = mu[:, :, None] - mu[:, None]
+        dens = torch.logsumexp(lp[:, None] + (-0.5 * (dd / ls.exp()[:, None]) ** 2 - ls[:, None] - 0.5 * math.log(2 * math.pi)).sum(-1), -1)
+        return mu[torch.arange(len(mu)), dens.argmax(-1)], var
 
     def sample(self, p, v, a, gen):
         lp, mu, ls = self(p, v, a)
@@ -430,16 +434,55 @@ def train_motion(data, passes=8):
     return mot
 
 
-def motion_check(mot, data):
-    """Per command class on held-out episodes: how often the motion model's selected motion is the sensed one."""
+def motion_restarts(fit, val, seeds=(0, 1, 2), passes=8):
+    """The motion model from several predeclared restarts, the one with the lowest likelihood loss on validation
+    episodes it never trained on (Codex)."""
+    best, rep = None, []
+    for sd in seeds:
+        torch.manual_seed(sd)
+        mot = train_motion(fit, passes=passes).eval().requires_grad_(False)
+        chk = motion_check(mot, val)
+        rep.append(dict(chk, seed=sd))
+        if best is None or chk["validation_nll"] < best[0]:
+            best = (chk["validation_nll"], mot, sd)
+    return best[1], {"restarts": rep, "chosen_seed": best[2]}
+
+
+def motion_check(mot, data, H=16):
+    """On held-out episodes: the validation loss; how often the selected motion is the sensed one (movement commands
+    and the rest); the probability mass within half a cell of the realised displacement, and (movement commands, a
+    Classic diagnostic) outside both feasible outcomes, staying and moving as commanded; and the error of 16-step
+    displacements sampled from the mixture with the real views as inputs (Codex)."""
     P = torch.cat([r["p"][:-1].float() for r in data]); V = torch.cat([r["v"][:-1].float() for r in data])
     A = torch.cat([r["prev_action"][1:] for r in data]); D = torch.cat([sensed(r)[1:] for r in data])
     with torch.no_grad():
         mode = torch.cat([mot.mode(P[i:i + 4096].to(DEV), V[i:i + 4096].to(DEV), A[i:i + 4096].to(DEV))[0].cpu() for i in range(0, len(P), 4096)])
     right = (mode - D).abs().amax(-1) < 0.5
     move = (A >= 1) & (A <= 4)
-    res = {"movement_commands": int(move.sum()), "movement_right": float(right[move].float().mean()),
-           "movement_moved": float((D[move].abs().sum(-1) > 0).float().mean()), "other_right": float(right[~move].float().mean())}
+    with torch.no_grad():
+        outs = [mot(P[i:i + 4096].to(DEV), V[i:i + 4096].to(DEV), A[i:i + 4096].to(DEV)) for i in range(0, len(P), 4096)]
+        nll = torch.cat([mot.nll(P[i:i + 4096].to(DEV), V[i:i + 4096].to(DEV), A[i:i + 4096].to(DEV), D[i:i + 4096].to(DEV)).cpu() for i in range(0, len(P), 4096)])
+    lp, mu, ls = (torch.cat([o[k] for o in outs]).cpu() for k in range(3))
+    sd = ls.exp()
+    Phi = lambda x: 0.5 * (1 + torch.erf(x / math.sqrt(2)))
+    box = lambda c: (lp.exp() * (Phi((c[:, None] + 0.5 - mu) / sd) - Phi((c[:, None] - 0.5 - mu) / sd)).prod(-1)).sum(-1)
+    cmd = torch.zeros_like(D)
+    for a, v in ((1, (0., -1.)), (2, (0., 1.)), (3, (-1., 0.)), (4, (1., 0.))):
+        cmd[A == a] = torch.tensor(v)
+    feasible = box(torch.zeros_like(D)) + box(cmd)
+    g = torch.Generator().manual_seed(11)
+    errs, k0 = [], 0
+    for r in data:
+        n = r["T"]
+        with torch.no_grad():
+            smp = mot.sample(P[k0:k0 + n].to(DEV), V[k0:k0 + n].to(DEV), A[k0:k0 + n].to(DEV), torch.Generator(device=DEV).manual_seed(11 + k0)).cpu()
+        for w0 in range(0, n - H + 1, H):
+            errs.append(float((smp[w0:w0 + H].sum(0) - D[k0 + w0:k0 + w0 + H].sum(0)).abs().max()))
+        k0 += n
+    res = {"validation_nll": float(nll.mean()), "movement_commands": int(move.sum()), "movement_right": float(right[move].float().mean()),
+           "movement_moved": float((D[move].abs().sum(-1) > 0).float().mean()), "other_right": float(right[~move].float().mean()),
+           "mass_within_half_cell_of_realised": float(box(D).mean()), "movement_mass_outside_feasible": float((1 - feasible[move]).mean()),
+           "sampled_16_step_error_median": float(np.median(errs)) if errs else None}
     print("motion check", json.dumps(res), flush=True)
     return res
 
@@ -639,12 +682,16 @@ def calibrate_tau(parts, data, rng):
     return tau
 
 
-def collect(parts, data, rng, gate):
+def collect(parts, data, rng, gate, returns=False):
     """Proposals and commit candidates over episodes with training outages, scored in hindsight against the withheld
     sense. Proposals: the gate's evidence, the lighting, whether the best alignment is right (relative: it equals the
     true displacement between the two views), whether it is large. Commit candidates: the commit gate's evidence, the
     lighting, whether committing lands the target within the read's width (absolute: what a map change must get right)."""
     masks = [outage_mask(r["T"], rng) for r in data]
+    if returns:                                                          # plus return-like outages (a test stand-in)
+        for m, r in zip(masks, data):
+            for a, L, s_ in return_events(r)[0]:
+                m[a:a + L] = True
     rows, cands = [], []
     for r, o in zip(data, run_group(parts, data, "full", masks, gate=gate)):
         xt = o["xtrue"]
@@ -655,11 +702,18 @@ def collect(parts, data, rng, gate):
     return rows, cands
 
 
+PLATT_MIN = 200                           # outcomes a calibration needs before it is trusted (choice, 11-24)
+
+
 def platt(p, y, steps=300):
     """Platt scaling (a, b): sigmoid(a logit(p) + b) fitted to the outcomes y on calibration episodes, so that a gate's
-    output means what it says. Identity with fewer than 20 outcomes or a single class."""
-    if len(y) < 20 or float(y.min()) == float(y.max()):
-        return (1.0, 0.0)
+    output means what it says. Platt's own target smoothing regularises it: the positive targets are (N+ + 1)/(N+ + 2)
+    and the negative 1/(N- + 2). With fewer than PLATT_MIN outcomes, the calibration is not trusted and returns None:
+    the caller reports it, and no map change is allowed on an uncalibrated gate."""
+    if len(y) < PLATT_MIN:
+        return None
+    npos, nneg = float(y.sum()), float((1 - y).sum())
+    y = torch.where(y > 0.5, torch.full_like(y, (npos + 1) / (npos + 2)), torch.full_like(y, 1 / (nneg + 2)))
     z = torch.logit(p.clamp(1e-6, 1 - 1e-6)).detach()
     ab = torch.tensor([1.0, 0.0], device=z.device, requires_grad=True)
     opt = torch.optim.Adam([ab], lr=0.05)
@@ -690,8 +744,11 @@ def calibrate(gate, rows, label=2, light=1):
     with torch.no_grad():
         p = gate(Fm, V)
     ab = platt(p, y)
+    st = {"rows": len(rows), "right_share": float(y.mean()), "calibrated": ab is not None}
+    if ab is None:
+        return None, st
     pc = torch.sigmoid(ab[0] * torch.logit(p.clamp(1e-6, 1 - 1e-6)) + ab[1])
-    st = {"rows": len(rows), "right_share": float(y.mean())}
+    st["max_reachable"] = float(torch.sigmoid(torch.tensor(ab[0] * 13.8155 + ab[1])))
     for th in (ADMIT, RISK):
         sel = pc >= th
         st[f"at_{th}"] = {"accepted": int(sel.sum()), "right": float(y[sel].mean()) if sel.any() else None}
@@ -733,6 +790,44 @@ def load(path=None):
     if st.get("commit") is not None:
         parts["commit"] = CommitGate().to(DEV); parts["commit"].load_state_dict(st["commit"]); parts["commit"].eval().requires_grad_(False)
     return parts
+
+
+def stage_a_commit(src, motion=False, smoke=False):
+    """The commit gate alone, on a frozen checkpoint (amended 11-24 after the seventh stage A; Codex): the tracker, the
+    verifier and the alignment gate stay as they are. The commit gate is trained on candidates collected with tracking
+    under the training outage schedule plus return-like outages (a declared test stand-in: tracking leaves the training
+    schedule too few drifted moments), on separate fit (TRAIN 0-119) and calibration (TRAIN 200-269) episodes, in two
+    rounds: every candidate commits, then the gate is active. With motion, the motion model is refitted first from three
+    restarts on TRAIN 0-169, chosen on 170-199, and τ is recalibrated."""
+    t0 = time.time()
+    data = train_data()
+    parts = load(RUN / src)
+    stats = {"source": src, "motion_refit": motion}
+    if motion:
+        parts["motion"], stats["motion"] = motion_restarts(data[:8] if smoke else data[:170], data[8:12] if smoke else data[170:200],
+                                                           seeds=(0,) if smoke else (0, 1, 2), passes=1 if smoke else 8)
+        parts["tau"] = calibrate_tau(parts, data[200:204] if smoke else data[200:270], np.random.default_rng(20261126))
+    fit_eps, cal_eps = (data[:4], data[200:204]) if smoke else (data[:120], data[200:270])
+    parts["commit"], parts["commit_platt"] = None, None
+    rng = np.random.default_rng(20261128)
+    rounds = []
+    for rnd in (1, 2):
+        _, cands = collect(parts, fit_eps, rng, gate=True, returns=True)
+        _, cal_c = collect(parts, cal_eps, rng, gate=True, returns=True)
+        st = {"round": rnd, "fit_candidates": len(cands), "calibration_candidates": len(cal_c),
+              "fit_by_direction": {k: sum(c[3] == k for c in cands) for k in ("forward", "reverse")},
+              "fit_would_land": float(np.mean([c[2] for c in cands])) if cands else None}
+        if len(cands) >= 20 and len({c[2] for c in cands}) == 2:
+            cg = train_commit_gate(cands, steps=50 if smoke else 800).eval().requires_grad_(False)
+            parts["commit"] = cg
+            parts["commit_platt"], st["commit_gate"] = calibrate(cg, cal_c)
+        else:
+            st["commit_gate"] = "too few candidates or one class"
+        print("commit round", json.dumps(st, default=float), flush=True)
+        rounds.append(st)
+    parts["stats"] = dict(stats, commit_rounds=rounds, seconds=time.time() - t0, previous=parts.get("stats"))
+    save(parts)
+    print("stage A (commit gate) saved", flush=True)
 
 
 def stage_a(n_train=200, smoke=False):
@@ -985,4 +1080,6 @@ def gates(smoke=False):
 
 
 if __name__ == "__main__":
-    {"smoke": lambda: (stage_a(smoke=True), gates(smoke=True)), "stage_a": lambda: stage_a(), "gates": gates}[sys.argv[1]]()
+    {"smoke": lambda: (stage_a(smoke=True), gates(smoke=True)), "stage_a": lambda: stage_a(), "gates": gates,
+     "stage_a_commit": lambda: stage_a_commit(sys.argv[2]), "stage_a_commit_motion": lambda: stage_a_commit(sys.argv[2], motion=True),
+     "smoke_commit": lambda: stage_a_commit(sys.argv[2], motion=True, smoke=True)}[sys.argv[1]]()

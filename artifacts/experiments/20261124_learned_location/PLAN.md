@@ -557,6 +557,37 @@ decided):
 - **To watch:** with a working motion model and tracking, outages may drift too little to test recognition. Gate 4
   (at least 200 drifted panel returns) reports that.
 
+## Amended 11-24, after the seventh stage A: commit-gate data, then the motion model (before any result)
+
+**Why.**
+- The seventh stage A committed nothing. The commit gate trained on 66 candidates and was calibrated on 27, because
+  tracking leaves the training schedule few drifted moments.
+- Its Platt parameters capped any calibrated output at 0.942, so the 0.95 decision was unreachable (Codex, checked).
+- The motion model's selected motion was fragile: right 0.565 on held-out moves, against 0.926 for the same recipe
+  in a standalone check.
+
+**Two configurations, each with its own gates** (Codex: separable):
+1. **The commit-gate fix alone** (`stage_a_commit`, `gates_v8a.json`).
+   - v7's tracker, verifier, alignment gate and motion model stay frozen.
+   - The commit gate is trained on candidates collected with tracking under the training schedule plus return-like
+     outages (`return_events`, a declared test stand-in), on TRAIN 0-119.
+   - It is calibrated on TRAIN 200-269, in two rounds: every candidate commits, then the gate is active.
+   - Platt scaling uses Platt's own target smoothing ((N+ + 1)/(N+ + 2) and 1/(N- + 2)) and needs at least 200
+     outcomes (**choice**).
+   - An uncalibrated commit gate changes nothing.
+2. **Plus the motion fix** (`stage_a_commit_motion`, `gates_v8b.json`).
+   - The selected motion becomes the mixture's highest-density point among its component means.
+   - The model is chosen from three predeclared restarts trained on TRAIN 0-169, by the likelihood loss on 170-199,
+     which none of them trained on. τ is recalibrated after it.
+   - Reported per restart, on the validation episodes:
+     - the likelihood loss;
+     - movement commands right;
+     - the mass within half a cell of the realised displacement;
+     - the mass outside both feasible Classic outcomes;
+     - the error of 16-step sampled displacements.
+
+Stage B runs on the second configuration, only if all four of its gates pass. The gates are unchanged.
+
 ## Limits, declared
 
 - One seed.

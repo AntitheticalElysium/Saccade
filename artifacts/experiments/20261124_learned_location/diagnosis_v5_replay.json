@@ -1,0 +1,35 @@
+{
+ "tau": 3.7310500144958496,
+ "theta": 0.6400000000000001,
+ "frames": {
+  "drifted_window_frames": 24032,
+  "best_at_truth": 5394,
+  "best_at_truth_admitted": 3661,
+  "best_at_truth_provisional": 5394,
+  "best_at_truth_admitted_provisional": 3661
+ },
+ "forward_measurements_at_truth": {
+  "at_truth_admitted": 3811,
+  "prior_rejected": 14,
+  "new_hypothesis": 103,
+  "independent_support": 150,
+  "repeat_same_viewpoint": 2358,
+  "repeat_same_stored_view": 1186,
+  "evicted_a_true_hypothesis": 0
+ },
+ "forward_commits": 266,
+ "forward_landed": 0.943609022556391,
+ "reverse_commits": 57,
+ "wrong_forward_commits": {
+  "n": 15,
+  "supports_reverse_verified": 0.06666666666666667,
+  "supports_rooted_in_a_commit": 0.7333333333333333,
+  "all_supports_stored_right": 0.8
+ },
+ "right_forward_commits": {
+  "n": 251,
+  "supports_reverse_verified": 0.027888446215139442,
+  "supports_rooted_in_a_commit": 0.7370517928286853
+ },
+ "reverse_landed": 0.9824561403508771
+}

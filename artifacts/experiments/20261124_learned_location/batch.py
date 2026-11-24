@@ -72,6 +72,8 @@ class BatchMemory:
         self.hd = z(B, H, 2); self.hn = z(B, H, dt=torch.long)           # last support's viewpoint and stored view, the
         self.hx = z(B, H, 2); self.hxf = z(B, H, 2); self.hV = z(B, H)   # variance then, its time and trail), and reverse
         self.ht = torch.full((B, H), -1, dtype=torch.long, device=DEV); self.htr = z(B, H, dt=torch.long)
+        self.hf0 = z(B, H, dt=torch.long); self.hf1 = z(B, H, dt=torch.long)   # the supports' stored frames (first, last)
+        self.revv = z(B, C, dt=torch.bool)                               # the view was verified by the reverse path
         self.pv_n = z(B, C, dt=torch.long); self.pv_d = z(B, C, 2); self.pv_x = z(B, C, 2)   # support for provisional views
         self.root = z(B, C, dt=torch.long); self.root_cur = z(B, dt=torch.long); self.n_root = z(B, dt=torch.long)
         self.commits = [[] for _ in range(B)]                            # per lane: (kind, t, frame, before, after, roots)
@@ -93,7 +95,7 @@ class BatchMemory:
             a[lanes] = 0
         self.tok[lanes] = 0; self.g[lanes] = 0; self.win[lanes] = -1
         self.var_since[lanes] = 0; self.n_trails[lanes] = 1; self.rec_t[lanes] = -10 ** 9; self.rec_d[lanes] = 0
-        for a in (self.path, self.path_next, self.Pf, self.dtrack, self.hd, self.hn, self.hx, self.hxf, self.hV, self.htr,
+        for a in (self.path, self.path_next, self.Pf, self.dtrack, self.hd, self.hn, self.hx, self.hxf, self.hV, self.htr, self.hf0, self.hf1, self.revv,
                   self.pv_n, self.pv_d, self.pv_x, self.root, self.root_cur, self.n_root):
             a[lanes] = 0
         self.ht[lanes] = -1
@@ -218,6 +220,8 @@ class BatchMemory:
                     for j, b in enumerate(hl.tolist()):
                         self.log[b].append((int(tc[j]), fc[j], dc[j], float(ac[j]), bool(oc[j]), float(gc[j]), int(bc[j]), ddc[j]))
                 xb = self.X[torch.arange(B, device=DEV), t] + delta
+                if self.ref:
+                    self.last_ev = (has, acc, adm, provisional, xb, bf)
                 self.forward(t, adm & provisional, xb, bf, trl)
                 self.reverse(t, adm & ~provisional, xb, bf)
         tab = LOC.pair_tables(self.p["calib"])
@@ -316,11 +320,12 @@ class BatchMemory:
         put = lambda a, val: torch.where(oh.view(B, H, *([1] * (a.dim() - 2))), val, a)
         self.hd = put(self.hd, d[:, None]); self.hx = put(self.hx, self.path[:, None]); self.hxf = put(self.hxf, xf[:, None])
         self.hV = put(self.hV, V[:, None]); self.ht = put(self.ht, t[:, None]); self.htr = put(self.htr, trl[:, None])
+        self.hf1 = put(self.hf1, bf[:, None]); self.hf0 = torch.where(oh & new[:, None], bf[:, None], self.hf0)
         live = self.hn > 0
         lead = torch.where(live, self.hn.float() * 1e7 + self.ht.float(), torch.full_like(key, -float("inf"))).argmax(-1)
         self.dtrack = torch.where(live.any(-1)[:, None], self.hd[bi, lead], torch.zeros_like(self.dtrack))
         ok = (inc | new) & (self.hn[bi, slot] >= LOC.SUPPORTS)
-        self.commit(t, ok, self.hd[bi, slot], self.htr[bi, slot])
+        self.commit(t, ok, self.hd[bi, slot], self.htr[bi, slot], (self.hf0[bi, slot], self.hf1[bi, slot]))
 
     def reverse(self, t, m, xb, bf):
         """Evidence about a provisional stored view from a trusted current pose: the same operation in the other
@@ -344,14 +349,14 @@ class BatchMemory:
         self.pv_d[bi, f] = torch.where(w[:, None], d, d0); self.pv_x[bi, f] = torch.where(w[:, None], self.path, x0)
         before = self.X[bi, f].clone()
         self.X[bi, f] = torch.where(ok[:, None], before + d, before); self.R[bi, f] = self.R[bi, f] + d * ok[:, None]
-        self.anch[bi, f] = self.anch[bi, f] | ok
+        self.anch[bi, f] = self.anch[bi, f] | ok; self.revv[bi, f] = self.revv[bi, f] | ok
         self.root[bi, f] = torch.where(ok, self.root_cur, self.root[bi, f])
         self._verified += ok.sum()
         if self.keep_log and bool(ok.any()):
             for b in torch.nonzero(ok)[:, 0].tolist():
-                self.commits[b].append(("reverse", int(t[b]), int(f[b]), before[b].cpu(), self.X[b, f[b]].cpu()))
+                self.commits[b].append(("reverse", int(t[b]), int(f[b]), before[b].cpu(), self.X[b, f[b]].cpu(), []))
 
-    def commit(self, t, ok, d, trail):
+    def commit(self, t, ok, d, trail, sup=None):
         """A confirmed correction d (to the motion-only estimate) at frames t for the lanes in ok.
         - The current frame moves to path + d.
         - With repair, the frames since the last commit move by their share of the motion variance accumulated (both
@@ -386,7 +391,9 @@ class BatchMemory:
         self._applied += ok.sum()
         if self.keep_log and bool(ok.any()):
             for b in torch.nonzero(ok)[:, 0].tolist():
-                self.commits[b].append(("forward", int(t[b]), int(t[b]), before[b].cpu(), self.X[b, t[b]].cpu()))
+                f0, f1 = (int(sup[0][b]), int(sup[1][b])) if sup is not None else (-1, -1)
+                self.commits[b].append(("forward", int(t[b]), int(t[b]), before[b].cpu(), self.X[b, t[b]].cpu(),
+                                        [(f, int(self.root[b, f]), bool(self.revv[b, f])) for f in (f0, f1) if f >= 0]))
 
 
 def run_lanes(parts, eps, mode="full", masks=None, hook=None, keep_log=False, post_hook=None, gate=True, ref=False):

@@ -1,5 +1,42 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Fifth stage A, trust from independent evidence: commits are safe, recall halves; gate 3 fails; stage B not run
+
+**Verdict: the mechanism makes the map safe but slow to recover.** Gate 3 fails in all three runs (`gates_v5_replay.json`,
+`gates_v5_replay_strict.json`, `gates_v5.json`). τ was fitted on calibration trajectories at 3.73: the median ratio is
+1.32, against 0.67 for a calibrated Gaussian, so the motion variance is overconfident.
+
+| | Replay, θ 0.64 | Replay, θ 0.90 | Full stage A, θ 0.69 | Fourth run | Bar |
+|---|---|---|---|---|---|
+| Forward commits landing within the width | 0.944 (267) | **0.968** (217) | 0.835 (266) | — | ≥ 0.95 |
+| Reverse verifications landing | 0.982 (57) | 1.000 (16) | 0.941 (238) | — | ≥ 0.95 |
+| Right poses spoiled by a commit | 0 | 0 | 3 | — | — |
+| Recovered, given a trustworthy anchor | **0.359** | 0.312 | 0.342 | — | ≥ 0.35 |
+| Dark band, light change ≥ 0.1, given an anchor (≥ 100 returns) | 0.22 | 0.18 | 0.23 | — | ≥ 0.35 |
+| Recovered, all drifted returns | 0.135 | 0.111 | 0.121 | 0.352 | — |
+| First returns recovered | 0.505 | 0.515 | 0.505 | 0.807 | — |
+| Paired: rescued / spoiled | 217 / 16 | 192 / 16 | 199 / 18 | 567 / 6 | — |
+| Anchor availability on drifted returns | 0.37 | 0.35 | 0.35 | — | — |
+
+**Where it loses** (`diagnosis_v5.py`; `diagnosis_v5_replay.json`, `diagnosis_v5_full.json`):
+- **Recall: my independence rule blocks the second support.** Of the 3,811 forward measurements at the true offset that
+  the gate admitted in drifted return windows (replay), only 150 counted as independent support:
+  - 2,358 repeated the same viewpoint: the agent had not moved a cell since the last support;
+  - 1,186 came from a new viewpoint but matched the same stored view;
+  - 14 were rejected by the motion-history check;
+  - no hypothesis at the true offset was evicted.
+
+  ORB-SLAM3 counts other current-side views matching the same candidate area as verification, so the stored-side
+  condition is stricter than its precedent.
+- **Precision: lookalike regions, and in the full run a cascade too.**
+  - In the replay, 0.80 of the 15 wrong forward commits had both supports stored right. Two viewpoints matched a
+    repetitive region consistently at the same wrong offset.
+  - In the full run, 0.57 of the 44 wrong commits are such lookalikes, and 0.43 lean on a wrongly stored support.
+  - Its retrained gate admits far more: 235 reverse verifications against 57, at 0.941.
+  - Supports rooted in an earlier commit are equally common among right and wrong commits (0.73-0.74 in the replay).
+    They are not the signal.
+- **Committed poses are exact when right:** the median error after the first commit is 0.0003 cells.
+
 ## Fourth stage A, repaired views not anchors: recall passes overall, precision and the dark bands still fail; stage B not run
 
 **Verdict: gate 3 fails, on precision and on recall in the dark.** Gates 1, 2 and 4 pass (`gates_v4.json`). The

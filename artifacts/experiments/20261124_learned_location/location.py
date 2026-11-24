@@ -834,7 +834,7 @@ def gates(smoke=False):
             ev += [dict(x, panel=is_panel[i]) for x in event_rows(r, runs[mode][i], evs[i][0], evs[i][1], mode, light)]
         if is_panel[i]:                                                  # every confirmed map change on the panel
             o = runs["full"][i]
-            for kind, t, f, before, after in o["commits"]:
+            for kind, t, f, before, after, sups in o["commits"]:
                 xt = o["xtrue"][f]
                 coms[kind].append({"lands": float((after - xt).abs().max()) < WIDTH, "was_right": float((before - xt).abs().max()) < WIDTH,
                                    "toward": float((after - xt).norm()) < float((before - xt).norm()), "size": float((after - before).abs().max())})

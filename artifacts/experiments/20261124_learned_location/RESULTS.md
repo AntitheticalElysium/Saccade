@@ -5,7 +5,8 @@
 **Verdict.**
 - The world redraws revisited places from the agent's own location code (reading 1), and draws what the read hands
   it (reading 6).
-- Memory carries into 16-step dreams when the dream's motion is right (reading 4).
+- Memory helps 16-step dreams: +0.101 at ≤ 16 steps, pooled over motion outcomes (reading 4). Most of the dream's
+  remaining loss is its motion: sampled moves are right on 0.372 of steps.
 - Reading 3, the central causal chain, fails its bar and cannot test repair here. With tracking, the outages cost
   the drawing almost nothing: the clean-sense reference is +0.0001 over no recognition. So there is nothing for
   repair to recover.
@@ -77,14 +78,20 @@ at the true code 0.888, a cost of 0.006.
 | 17-64 | 0.910 | 0.649 | 0.610 | 0.528 |
 | 65+ | 0.873 | 0.514 | 0.647 | 0.521 |
 
-- **Passes:** 0.933 ≥ 0.85 where the dream's motion is right, and +0.271 over empty memory (bar +0.20).
+- **Passes its bar as written,** but the bar's comparison is loose. The bar: 0.933 ≥ 0.85 where the dream's motion
+  is right, and +0.271 over empty memory (≥ +0.20). The two arms are each filtered by whether their *own* sampled
+  motion was right (2,942 against 2,671 cells), so +0.271 does not isolate memory at the same motion (Codex,
+  checked).
+- **Pooled over motion outcomes, the gain at ≤ 16 steps is +0.101:** 0.761 against 0.660 on the same 9,592
+  cells. At 17-64 steps it is +0.137 (0.698 against 0.561), and at 65+ +0.183 (0.703 against 0.520). This is the
+  number to lead with.
 - The dream's sampled motion is right on 0.372 of steps. Where it is wrong, memory helps far less (+0.03 at ≤ 16
   steps).
 - **Paired repair in dreams:**
   - pose wrong, ≤ 16 steps: repaired 0.730 against unrepaired 0.728;
   - pose right, ≤ 16 steps: 0.945 against 0.952 (1,575 cells).
-  - The PLAN asks for an interval; this run's reading 4 does not compute one. The effect is near zero, as in reading
-    3.
+  - pooled at ≤ 16 steps, 0.793 against 0.793 (5,416 cells).
+  - The PLAN asks for an interval; this run's reading 4 does not compute one. The effect is nil, as in reading 3.
 
 ## Ninth stage A, the location code as the only state and associative retrieval: all four gates pass, two at the bar
 

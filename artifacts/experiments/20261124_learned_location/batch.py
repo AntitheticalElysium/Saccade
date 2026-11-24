@@ -66,8 +66,18 @@ class BatchMemory:
         self.lost = z(B, dt=torch.bool); self.n_trails = torch.ones(B, dtype=torch.long, device=DEV)
         self.rec_t = torch.full((B, ACC), -10 ** 9, dtype=torch.long, device=DEV); self.rec_d = z(B, ACC, 2)
         self.n = z(B, dt=torch.long)                                     # frames written
+        H = LOC.HYP                                                      # evidence (11-24): the motion-only estimate, the
+        self.path = z(B, 2); self.path_next = z(B, 2); self.Pf = z(B, C, 2)   # tracked offset, the correction hypotheses
+        self.dtrack = z(B, 2)                                            # (offset to the motion-only estimate, supports, the
+        self.hd = z(B, H, 2); self.hn = z(B, H, dt=torch.long)           # last support's viewpoint and stored view, the
+        self.hx = z(B, H, 2); self.hxf = z(B, H, 2); self.hV = z(B, H)   # variance then, its time and trail), and reverse
+        self.ht = torch.full((B, H), -1, dtype=torch.long, device=DEV); self.htr = z(B, H, dt=torch.long)
+        self.pv_n = z(B, C, dt=torch.long); self.pv_d = z(B, C, 2); self.pv_x = z(B, C, 2)   # support for provisional views
+        self.root = z(B, C, dt=torch.long); self.root_cur = z(B, dt=torch.long); self.n_root = z(B, dt=torch.long)
+        self.commits = [[] for _ in range(B)]                            # per lane: (kind, t, frame, before, after, roots)
         self.frames = torch.arange(C, device=DEV)
         self._applied = torch.zeros((), dtype=torch.long, device=DEV); self._proposals = torch.zeros((), dtype=torch.long, device=DEV)
+        self._verified = torch.zeros((), dtype=torch.long, device=DEV)
         self.log = [[] for _ in range(B)]                                # per lane: (t, feats, delta, accept, ok, gain)
         self.keep_log = False
         self.last = None                                                 # the last step's alignments (ref: diagnostics)
@@ -83,19 +93,23 @@ class BatchMemory:
             a[lanes] = 0
         self.tok[lanes] = 0; self.g[lanes] = 0; self.win[lanes] = -1
         self.var_since[lanes] = 0; self.n_trails[lanes] = 1; self.rec_t[lanes] = -10 ** 9; self.rec_d[lanes] = 0
+        for a in (self.path, self.path_next, self.Pf, self.dtrack, self.hd, self.hn, self.hx, self.hxf, self.hV, self.htr,
+                  self.pv_n, self.pv_d, self.pv_x, self.root, self.root_cur, self.n_root):
+            a[lanes] = 0
+        self.ht[lanes] = -1
         for b in lanes.tolist():
-            self.log[b] = []
+            self.log[b] = []; self.commits[b] = []
 
     # ------------------------------------------------------------------ before the frame
 
     def predict(self, t, a, d, sensed):
         """t [B] frame index (> 0), a [B] command, d [B, 2] sensed displacement, sensed [B] bool -> x [B, 2], var [B]."""
         bi = torch.arange(self.B, device=DEV)
-        prev = self.X[bi, (t - 1).clamp(min=0)]
         mode, var = self.p["motion"].mode(self.tok[bi, (t - 1).clamp(min=0)].float(), self.light[bi, (t - 1).clamp(min=0)], a)
-        x = prev + torch.where(sensed[:, None], d, mode)
+        path = torch.where((t == 0)[:, None], torch.zeros_like(self.path), self.path + torch.where(sensed[:, None], d, mode))
+        self.path_next = path                                            # the motion-only estimate, kept apart (Codex)
         v = torch.where(sensed, torch.full_like(var, LOC.SENSED_VAR), var)
-        return torch.where((t == 0)[:, None], torch.zeros_like(x), x), torch.where(t == 0, torch.full_like(v, LOC.SENSED_VAR), v)
+        return path + self.dtrack, torch.where(t == 0, torch.full_like(v, LOC.SENSED_VAR), v)
 
     def read(self, t, xq, X=None, extra=None):
         """The read's candidates for frame t [B] at places xq [B, 2] + each map cell's offset: the current trail's
@@ -167,21 +181,24 @@ class BatchMemory:
         arr[bi, t] = torch.where(act.view(-1, *([1] * (val.dim() - 1))), val.to(arr.dtype), arr[bi, t])
 
     def step(self, t, p, v, g, fix, x, var, sensed_now, active):
-        """Frame t [B] observed (lanes in `active`): place it at x, recognise, maybe correct (and repair), write."""
+        """Frame t [B] observed (lanes in `active`): place it at x (the motion-only estimate plus the tracked offset),
+        recognise, weigh the evidence, maybe commit (and repair), write."""
         B = self.B
         act = active
-        self.put(self.X, t, x, act); self.put(self.var, t, var, act)
+        self.path = torch.where(act[:, None], self.path_next, self.path)
+        self.put(self.X, t, x, act); self.put(self.var, t, var, act); self.put(self.Pf, t, self.path, act)
         self.var_since = torch.where(act, self.var_since + var, self.var_since)
         newly = act & ~self.lost & (self.var_since > WIDTH ** 2)
         self.lost |= newly
         self.cur = torch.where(newly, self.n_trails, self.cur); self.n_trails = self.n_trails + newly.long()
         self.put(self.trail, t, self.cur, act)
         if self.mode != "none":
-            pr = self.propose(t, p, v, act & (t > 0))
+            provisional = self.var_since > LOC.VAR_MATCH                 # the current pose, before this frame's evidence
+            pr = self.propose(t, p, v, act & (t > 0), provisional)
             if pr is not None:
                 has, delta, f, trl, bf, bd = pr
                 f[:, LOC.F_SENSED] = sensed_now.float()
-                big = delta.abs().max(-1).values > WIDTH
+                big = delta.abs().max(-1).values > WIDTH                 # the gate's agreement feature (unchanged)
                 upd = has & big
                 old = self.rec_t < (t - ACC + 1)[:, None]
                 self.rec_t = torch.where(upd[:, None] & old, torch.full_like(self.rec_t, -10 ** 9), self.rec_t)
@@ -189,21 +206,20 @@ class BatchMemory:
                 self.rec_t = torch.where(slot, t[:, None], self.rec_t); self.rec_d = torch.where(slot[..., None], delta[:, None], self.rec_d)
                 live = self.rec_t >= (t - ACC + 1)[:, None]
                 cons_big = (live & ((self.rec_d - delta[:, None]).abs().max(-1).values < WIDTH)).sum(-1)
-                cons = torch.where(big, cons_big, torch.full_like(cons_big, ACC))
-                f[:, LOC.F_CONS] = torch.where(big, cons.float() / ACC, torch.ones_like(f[:, LOC.F_CONS]))
+                f[:, LOC.F_CONS] = torch.where(big, cons_big.float() / ACC, torch.ones_like(f[:, LOC.F_CONS]))
                 acc = self.p["gate"](f, v) if self.use_gate else torch.zeros(B, device=DEV)
-                gain = self.var_since / (self.var_since + LOC.VAR_MATCH)       # the match's precision against the path's
                 theta = self.p.get("theta", 0.5)
-                ok = has & (cons >= ACC) & (acc > (2.0 if theta is None else theta)) & (delta.abs().max(-1).values > 1e-3) & self.use_gate
+                adm = has & (acc > (2.0 if theta is None else theta)) & self.use_gate   # an admitted measurement
                 self._proposals += has.sum()
                 if self.keep_log:
                     hl = torch.nonzero(has)[:, 0]
-                    tc, fc, dc, ac, oc, gc, bc, ddc = (z[hl].cpu() for z in (t, f, delta, acc, ok, gain, bf, bd))
+                    fwd_f = provisional.float()                          # 1 forward (current pose), 0 reverse (a stored view)
+                    tc, fc, dc, ac, oc, gc, bc, ddc = (z[hl].cpu() for z in (t, f, delta, acc, adm, fwd_f, bf, bd))
                     for j, b in enumerate(hl.tolist()):
                         self.log[b].append((int(tc[j]), fc[j], dc[j], float(ac[j]), bool(oc[j]), float(gc[j]), int(bc[j]), ddc[j]))
-                if self.use_gate:                                        # what the correction leaves: the fused variance plus
-                    left = gain * LOC.VAR_MATCH + ((1 - gain) ** 2) * (delta ** 2).sum(-1)   # the unapplied part, squared
-                    self.apply(t, gain[:, None] * delta, trl, ok, left)
+                xb = self.X[torch.arange(B, device=DEV), t] + delta
+                self.forward(t, adm & provisional, xb, bf, trl)
+                self.reverse(t, adm & ~provisional, xb, bf)
         tab = LOC.pair_tables(self.p["calib"])
         cells = tab["cells"]
         self.put(self.vkey, t, self.p["key"](p[:, cells], v), act)
@@ -211,17 +227,19 @@ class BatchMemory:
         if self.rawkey is not None:
             self.put(self.rawkey, t, p[:, cells].float().mean(1), act)
         self.put(self.off, t, tab["offset"].expand(B, -1, -1), act); self.put(self.wm, t, tab["world"].expand(B, -1), act)
-        self.put(self.anch, t, self.var_since <= LOC.VAR_MATCH, act)    # provisional since unsensed motion, until reconnected
+        self.put(self.anch, t, self.var_since <= LOC.VAR_MATCH, act)    # trusted when written from a trusted pose
+        self.put(self.root, t, self.root_cur, act)
         self.put(self.tok, t, p, act); self.put(self.light, t, v, act); self.put(self.g, t, g, act)
         self.put(self.win, t, M.window(fix), act); self.put(self.unc, t, self.var_since.sqrt(), act)
         self.n = torch.where(act, torch.maximum(self.n, t + 1), self.n)
 
-    def propose(self, t, p, v, act):
-        """Recognition for the lanes in act with t - EXCL > 0, against anchored views only (connected to the map; the
-        filter comes before the shortlist): the whole-view key proposes candidate views (distinct places, plus the
-        anchored views stored nearest the current estimate), every alignment of each with the current view is scored by
-        the bounded cell code, and the verifier answers (location.decide). Returns has, Δ, the gate's features, the best
-        candidate's trail, its frame and its alignment's displacement."""
+    def propose(self, t, p, v, act, provisional):
+        """Recognition for the lanes in act with t - EXCL > 0. The pool is chosen before the shortlist: a provisional
+        pose searches trusted views (evidence about itself), a trusted pose searches provisional views (evidence about
+        them; the reverse path). The whole-view key proposes candidate views (distinct places, plus the pool's views
+        stored nearest the motion-only estimate), every alignment of each with the current view is scored by the bounded
+        cell code, and the verifier answers (location.decide). Returns has, Δ (from the tracked pose), the gate's
+        features, the best candidate's trail, its frame and its alignment's displacement."""
         self.last = None
         Fn = t - EXCL
         act = act & (Fn > 0)
@@ -231,11 +249,12 @@ class BatchMemory:
         if Fm <= 0 or not len(cells):
             return None
         B, bi = self.B, torch.arange(self.B, device=DEV)
-        valid = (self.frames[None, :Fm] < Fn[:, None]) & self.wm[:, :Fm].any(-1) & self.anch[:, :Fm] & act[:, None]   # anchors only
+        pool = torch.where(provisional[:, None], self.anch[:, :Fm], ~self.anch[:, :Fm])
+        valid = (self.frames[None, :Fm] < Fn[:, None]) & self.wm[:, :Fm].any(-1) & pool & act[:, None]
         x_now = self.X[bi, t]
         tq = p[:, cells]
         kq = self.p["key"](tq, v)
-        cand, cv = LOC.candidates(torch.einsum("bd,bfd->bf", kq, self.vkey[:, :Fm]), self.X[:, :Fm], valid, x_now)
+        cand, cv = LOC.candidates(torch.einsum("bd,bfd->bf", kq, self.vkey[:, :Fm]), self.X[:, :Fm], valid, self.path)
         Xc = self.X[bi[:, None], cand]
         wmc = self.wm[bi[:, None], cand][:, :, cells]
         uq = self.p["cell"](tq, v)
@@ -248,7 +267,7 @@ class BatchMemory:
             fr = cand[:, :, None].expand(-1, -1, len(tab["NP"])).flatten(1)
             self.last = {"learned": (xh.flatten(1, 2), ovl.flatten(1), xb, has, score.flatten(1), fr, f,
                                      Xc[:, :, None].expand(-1, -1, len(tab["NP"]), -1).flatten(1, 2)),
-                         "ref": self.reference(tab, tq, x_now, valid, Fm, act)}
+                         "ref": self.reference(tab, tq, x_now, valid, Fm, act), "provisional": provisional.clone()}
         bf = cand[bi, best // len(tab["NP"])]
         return has, xb - x_now, f, self.trail[bi, bf], bf, tab["dvec"][best % len(tab["NP"])]
 
@@ -269,30 +288,105 @@ class BatchMemory:
         xf = xh.flatten(1, 2)
         return xf, ovl.flatten(1), xf[bi, m.argmax(-1)], hv.any(-1) & act
 
-    def apply(self, t, c, trail, ok, left=None):
-        """Corrections c [B, 2] at frames t for the lanes in ok: the current frame; with repair, the frames since the
-        anchor by their share of the cumulative step variance (both ends fixed). Repaired views move, for the read, but
-        don't become anchors: repair interpolates dead reckoning, it doesn't verify it. The uncertainty left is `left`
-        (the fused variance plus the unapplied part of the correction, squared), so the current view anchors only once
-        the applied pose agrees with the verified alignment (Codex)."""
-        bi = torch.arange(self.B, device=DEV)
+    def forward(self, t, m, xb, bf, trl):
+        """Evidence about the current, provisional pose. A measurement is the correction to the motion-only estimate that
+        the alignment implies, δ = x̂ - path.
+        - It must agree with the motion history: |δ| within τ standard deviations of the variance accumulated since the
+          last commit (ROVER; Kimera's odometry check; τ fitted on calibration episodes).
+        - It supports a hypothesis it agrees with: within the read's width, plus τ times the unsensed motion since that
+          hypothesis's last support, since the offset may change across further unsensed motion (Codex).
+        - It counts as independent support only if both the current viewpoint and the stored view differ by at least a
+          cell from the last support's (ORB-SLAM3 verifies in other views; Codex: distinct visual evidence).
+        - LOC.SUPPORTS independent supports commit it; otherwise it starts a hypothesis in the weakest slot.
+        - The leading hypothesis moves the tracked pose; the motion-only estimate and the other hypotheses stay alive."""
+        B, H, bi = self.B, LOC.HYP, torch.arange(self.B, device=DEV)
+        tau = float(self.p.get("tau") or 3.0)
+        d, V, xf = xb - self.path, self.var_since, self.X[bi, bf]
+        m = m & (d.abs().amax(-1) <= tau * (V + LOC.VAR_MATCH).sqrt())
+        live = self.hn > 0
+        cons = live & ((d[:, None] - self.hd).abs().amax(-1) <= WIDTH + tau * (V[:, None] - self.hV).clamp(min=0).sqrt())
+        key = self.hn.float() * 1e7 + self.ht.float()
+        j = torch.where(cons, key, torch.full_like(key, -float("inf"))).argmax(-1)
+        indep = ((self.path - self.hx[bi, j]).abs().amax(-1) >= 1.0) & ((xf - self.hxf[bi, j]).abs().amax(-1) >= 1.0)
+        inc = m & cons.any(-1) & indep
+        new = m & ~cons.any(-1)
+        slot = torch.where(inc, j, torch.where(live, key, torch.full_like(key, -1.0)).argmin(-1))
+        oh = F.one_hot(slot, H).bool() & (inc | new)[:, None]
+        self.hn = torch.where(oh, torch.where(inc[:, None], self.hn + 1, torch.ones_like(self.hn)), self.hn)
+        put = lambda a, val: torch.where(oh.view(B, H, *([1] * (a.dim() - 2))), val, a)
+        self.hd = put(self.hd, d[:, None]); self.hx = put(self.hx, self.path[:, None]); self.hxf = put(self.hxf, xf[:, None])
+        self.hV = put(self.hV, V[:, None]); self.ht = put(self.ht, t[:, None]); self.htr = put(self.htr, trl[:, None])
+        live = self.hn > 0
+        lead = torch.where(live, self.hn.float() * 1e7 + self.ht.float(), torch.full_like(key, -float("inf"))).argmax(-1)
+        self.dtrack = torch.where(live.any(-1)[:, None], self.hd[bi, lead], torch.zeros_like(self.dtrack))
+        ok = (inc | new) & (self.hn[bi, slot] >= LOC.SUPPORTS)
+        self.commit(t, ok, self.hd[bi, slot], self.htr[bi, slot])
+
+    def reverse(self, t, m, xb, bf):
+        """Evidence about a provisional stored view from a trusted current pose: the same operation in the other
+        direction. The alignment says view f is off by δ = x_now - x̂.
+        - It must agree with that view's own uncertainty when written (τ standard deviations).
+        - It supports the view's pending correction if it agrees within the read's width, from a current viewpoint at
+          least a cell from the last support's.
+        - LOC.SUPPORTS supports correct the view and make it trusted; its entries move with it."""
+        B, bi = self.B, torch.arange(self.B, device=DEV)
+        tau = float(self.p.get("tau") or 3.0)
+        d, f = self.X[bi, t] - xb, bf
+        m = m & ~self.anch[bi, f] & (d.abs().amax(-1) <= tau * (self.unc[bi, f] ** 2 + LOC.VAR_MATCH).sqrt())
+        n0, d0, x0 = self.pv_n[bi, f], self.pv_d[bi, f], self.pv_x[bi, f]
+        cons = (n0 > 0) & ((d - d0).abs().amax(-1) <= WIDTH)
+        inc = m & cons & ((self.path - x0).abs().amax(-1) >= 1.0)
+        new = m & ~cons
+        n1 = torch.where(inc, n0 + 1, torch.where(new, torch.ones_like(n0), n0))
+        w = inc | new
+        ok = inc & (n1 >= LOC.SUPPORTS)
+        self.pv_n[bi, f] = torch.where(ok, torch.zeros_like(n1), n1)
+        self.pv_d[bi, f] = torch.where(w[:, None], d, d0); self.pv_x[bi, f] = torch.where(w[:, None], self.path, x0)
+        before = self.X[bi, f].clone()
+        self.X[bi, f] = torch.where(ok[:, None], before + d, before); self.R[bi, f] = self.R[bi, f] + d * ok[:, None]
+        self.anch[bi, f] = self.anch[bi, f] | ok
+        self.root[bi, f] = torch.where(ok, self.root_cur, self.root[bi, f])
+        self._verified += ok.sum()
+        if self.keep_log and bool(ok.any()):
+            for b in torch.nonzero(ok)[:, 0].tolist():
+                self.commits[b].append(("reverse", int(t[b]), int(f[b]), before[b].cpu(), self.X[b, f[b]].cpu()))
+
+    def commit(self, t, ok, d, trail):
+        """A confirmed correction d (to the motion-only estimate) at frames t for the lanes in ok.
+        - The current frame moves to path + d.
+        - With repair, the frames since the last commit move by their share of the motion variance accumulated (both
+          ends fixed), for the read. Those tied to the current frame by sensed motion move rigidly with it and become
+          trusted; the interpolated ones stay provisional until verified.
+        - Trails merge, and the hypotheses clear."""
+        B, bi = self.B, torch.arange(self.B, device=DEV)
+        x_new = self.path + d
+        before = self.X[bi, t].clone()
         if self.mode == "full":
-            rng = (self.frames[None] > self.anchor[:, None]) & (self.frames[None] <= t[:, None])
-            cs = torch.cumsum(self.var * rng, 1)
+            span = (self.frames[None] > self.anchor[:, None]) & (self.frames[None] <= t[:, None])
+            cs = torch.cumsum(self.var * span, 1)
             tot = cs[bi, t].clamp(min=1e-12)
-            share = cs / tot[:, None]
-            rep_ = (rng & (self.frames[None] < t[:, None]) & (ok & (t - self.anchor > 1))[:, None]).float()
-            add = rep_[..., None] * share[..., None] * c[:, None]
+            rng = span & (self.frames[None] < t[:, None]) & ok[:, None]
+            add = torch.where(rng[..., None], self.Pf + (cs / tot[:, None])[..., None] * d[:, None] - self.X, torch.zeros_like(self.X))
             self.X += add; self.R += add
-        self.X[bi, t] = self.X[bi, t] + c * ok[:, None]
+            tied = rng & ((tot[:, None] - cs) <= LOC.VAR_MATCH)
+            self.anch |= tied
+            self.root = torch.where(tied, (self.n_root + 1)[:, None], self.root)
+        self.X[bi, t] = torch.where(ok[:, None], x_new, self.X[bi, t])
+        self.path = torch.where(ok[:, None], x_new, self.path)
+        self.dtrack = torch.where(ok[:, None], torch.zeros_like(self.dtrack), self.dtrack)
         join = ok & (self.lost | (self.cur != trail))
         self.trail = torch.where(join[:, None] & (self.trail == self.cur[:, None]), trail[:, None], self.trail)
         self.cur = torch.where(join, trail, self.cur)
         self.anchor = torch.where(ok, t, self.anchor)
-        self.var_since = torch.where(ok, torch.zeros_like(self.var_since) if left is None else left, self.var_since)
+        self.var_since = torch.where(ok, torch.zeros_like(self.var_since), self.var_since)
         self.lost = self.lost & ~ok
         self.rec_t = torch.where(ok[:, None], torch.full_like(self.rec_t, -10 ** 9), self.rec_t)
+        self.hn = torch.where(ok[:, None], torch.zeros_like(self.hn), self.hn)
+        self.n_root = self.n_root + ok.long(); self.root_cur = torch.where(ok, self.n_root, self.root_cur)
         self._applied += ok.sum()
+        if self.keep_log and bool(ok.any()):
+            for b in torch.nonzero(ok)[:, 0].tolist():
+                self.commits[b].append(("forward", int(t[b]), int(t[b]), before[b].cpu(), self.X[b, t[b]].cpu()))
 
 
 def run_lanes(parts, eps, mode="full", masks=None, hook=None, keep_log=False, post_hook=None, gate=True, ref=False):

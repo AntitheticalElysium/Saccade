@@ -49,7 +49,10 @@ F_SENSED, F_CONS = 10, 11
 LANES = 32                                # episodes stepped together on the GPU in stage A
 HIDE_MAX = 64                             # training queries hide the last EXCL-64 frames (return-like; this test only)
 TARGET_PRECISION = 0.97                   # the gate's operating point on calibration episodes
-DIAG = ("proposed", "proposed16", "won", "proposed_rel", "won_rel", "ref_proposed16", "ref_won", "anchor_available", "right_anchor_available")
+DIAG = ("proposed", "proposed16", "won", "proposed_rel", "won_rel", "ref_proposed16", "ref_won", "anchor_available", "right_anchor_available",
+        "hypothesis_at_truth")
+HYP, SUPPORTS = 4, 2                      # correction hypotheses per stream; independent supports to commit (user, 11-24)
+TAU_Q = 0.99                              # the motion-consistency tolerance: this quantile on calibration trajectories
 
 # ---------------------------------------------------------------- data
 
@@ -567,15 +570,33 @@ def run_group(parts, eps, mode="full", masks=None, gate=True, diag=False):
                     right = (mem.X[:, :Fm] - XT[:, :Fm]).abs().amax(-1) < WIDTH
                     rec["anchor_available"][:, t] = an.any(-1) & active
                     rec["right_anchor_available"][:, t] = (an & right).any(-1) & active
+                at = ((mem.hd - (XT[:, t] - mem.path)[:, None]).abs().amax(-1) < WIDTH) & (mem.hn > 0)
+                rec["hypothesis_at_truth"][:, t] = at.any(-1) & active
         mem, xpre = BT.run_lanes(parts, grp, mode, [masks[i] for i in idx] if masks is not None else None,
                                  keep_log=True, post_hook=post, gate=gate, ref=diag)
         for b, i in enumerate(idx):
             n = grp[b]["T"] + 1
             out[i] = {"xpre": xpre[b, :n].cpu(), "xpost": xpost[b, :n].cpu(), "X": mem.X[b, :n].cpu(), "xtrue": XT[b, :n].cpu(),
-                      "log": mem.log[b], **{k: v[b, :n].cpu() for k, v in rec.items()}}
+                      "var": mem.var[b, :n].cpu(), "log": mem.log[b], "commits": mem.commits[b], **{k: v[b, :n].cpu() for k, v in rec.items()}}
         del mem
         torch.cuda.empty_cache()
     return out
+
+
+def calibrate_tau(parts, data, rng):
+    """The motion-consistency tolerance, fitted on calibration trajectories (Codex): with the training outages and no
+    recognition, the quantile TAU_Q of the motion-only error over its accumulated standard deviation,
+    |x_true - x|∞ / sqrt(V + σ²_match), at provisional frames."""
+    masks = [outage_mask(r["T"], rng) for r in data]
+    ratios = []
+    for o in run_group(parts, data, "none", masks):
+        V = torch.cumsum(o["var"], 0)
+        sel = V > VAR_MATCH
+        ratios.append(((o["xtrue"] - o["X"]).abs().amax(-1) / (V + VAR_MATCH).sqrt())[sel])
+    r = torch.cat(ratios)
+    tau = float(torch.quantile(r, TAU_Q)) if len(r) else 3.0
+    print("tau", json.dumps({"tau": tau, "frames": len(r), "median_ratio": float(r.median()) if len(r) else None}), flush=True)
+    return tau
 
 
 def collect(parts, data, rng, gate):
@@ -632,17 +653,17 @@ def choose_theta(gate, rows):
 def save(parts, path=None):
     RUN.mkdir(parents=True, exist_ok=True)
     torch.save({k: parts[k].state_dict() for k in ("motion", "code", "key", "cell", "gate")} |
-               {"theta": parts["theta"], "calib": parts["calib"].state(), "stats": parts.get("stats")}, path or RUN / "location_v2.pt")
+               {"theta": parts["theta"], "tau": parts.get("tau"), "calib": parts["calib"].state(), "stats": parts.get("stats")}, path or RUN / "location_v2.pt")
 
 
 def load(path=None):
-    st = torch.load(path or RUN / "location_v2.pt", map_location=DEV, weights_only=False)
+    st = torch.load(path or os.environ.get("LOC_PARTS") or RUN / "location_v2.pt", map_location=DEV, weights_only=False)
     parts = {"motion": Motion().to(DEV), "code": Code().to(DEV), "key": ViewKey().to(DEV), "cell": CellCode().to(DEV),
              "gate": Gate().to(DEV), "calib": Calibration()}
     for k in ("motion", "code", "key", "cell", "gate"):
         parts[k].load_state_dict(st[k]); parts[k].eval().requires_grad_(False)
     parts["calib"].load(st["calib"])
-    parts["theta"], parts["stats"] = st["theta"], st.get("stats")
+    parts["theta"], parts["stats"], parts["tau"] = st["theta"], st.get("stats"), st.get("tau")
     return parts
 
 
@@ -661,6 +682,7 @@ def stage_a(n_train=270, smoke=False):
     parts["gate"], parts["theta"] = Gate().to(DEV).eval(), None
     rng = np.random.default_rng(20261124)
     fit_eps, cal_eps = (tr[:4], tr[4:8]) if smoke else (tr[:120], tr[120:240])
+    parts["tau"] = calibrate_tau(parts, cal_eps, np.random.default_rng(20261126))
     rounds = []
     for rnd in (1, 2):                                                    # proposals without, then with, the gate
         rows = collect(parts, fit_eps, rng, gate=(rnd == 2))
@@ -747,17 +769,18 @@ def return_events(r):
 
 def event_rows(r, o, evs, first_seen, mode, light):
     """Per event: drift at the return; recovery within 16 steps after it (the online code after each step, within the
-    read's width); the accepted corrections in [start, return + 16], each scored by whether it moved the code toward
-    the truth and whether its place was right; the error after the first; and (full, diag) whether the true place was
-    proposed and whether it won, for the learned recognition and the frozen-token reference."""
+    read's width); the forward commits in [start, return + 16], each scored by whether the committed pose lands within
+    the width and whether it moved the pose toward the truth (the old metric); the error after the first; and (full,
+    diag) the breakdown: proposed, won, a trustworthy anchor available, a hypothesis at the true offset."""
     T, pos = r["T"], r["pos"]
     err = lambda x, t: float((x[t] - o["xtrue"][t]).abs().max())
     rows = []
     for j, (a, L, s) in enumerate(evs):
         w = slice(s, min(T + 1, s + 17))
-        acc = [(t, dl, gn) for t, f, dl, ac, ok, gn, bf, bd in o["log"] if a <= t <= s + 16 and ok]
-        toward = sum(int(float((o["xpre"][t] + gn * dl - o["xtrue"][t]).norm()) < float((o["xpre"][t] - o["xtrue"][t]).norm())) for t, dl, gn in acc)
-        right = sum(int(float((o["xpre"][t] + dl - o["xtrue"][t]).abs().max()) < WIDTH) for t, dl, gn in acc)
+        com = [c for c in o["commits"] if c[0] == "forward" and a <= c[1] <= s + 16]
+        xt = lambda c: o["xtrue"][c[1]]
+        lands = sum(int(float((c[4] - xt(c)).abs().max()) < WIDTH) for c in com)
+        toward = sum(int(float((c[4] - xt(c)).norm()) < float((c[3] - xt(c)).norm())) for c in com)
         lc = None
         if light is not None:
             fs = [first_seen[(int(pos[s][0]) + int(LM.KR[k]), int(pos[s][1]) + int(LM.KC[k]))] for k in range(LM.MAP)]
@@ -765,8 +788,8 @@ def event_rows(r, o, evs, first_seen, mode, light):
             lc = float(np.median([abs(light[s] - light[f]) for f in fs])) if fs else None
         row = {"mode": mode, "first": j == 0, "t0": a, "L": L, "return": s, "drift_at_return": err(o["xpre"], s), "drifted": err(o["xpre"], s) > WIDTH,
                "recovered": any(err(o["xpost"], u) < WIDTH for u in range(s, min(T + 1, s + 17))),
-               "accepted": len(acc), "accepted_toward_truth": toward, "accepted_right_place": right,
-               "error_after_first_accept": err(o["xpost"], acc[0][0]) if acc else None,
+               "commits": len(com), "commits_landed": lands, "commits_toward": toward,
+               "error_after_first_commit": float((com[0][4] - xt(com[0])).abs().max()) if com else None,
                "dark": (bool(light[s] < 0.5) if light is not None else None), "light_change": lc}
         if mode == "full":
             row.update({k: bool(o[k][w].any()) for k in DIAG})
@@ -775,10 +798,20 @@ def event_rows(r, o, evs, first_seen, mode, light):
 
 
 def gates(smoke=False):
+    """Stage A's four gates (PLAN; gate 3 as amended 11-24 after the fourth stage A, before any result): the code, coverage
+    with the sense, recognition, and enough drifted returns. Gate 3: confirmed map changes (commits, both directions)
+    land within the read's width at least 0.95 of the time, and recovery within 16 steps is at least 0.35 on drifted
+    returns where a trustworthy anchor exists, overall and in every band with at least 30 such returns. Reported beside
+    it: all-return recovery, anchor availability, a supported hypothesis at the true offset, the old precision metric."""
     t0 = time.time()
     parts = load()
-    res = {"code_smoke": smoke_code(parts["code"]), "calibration": parts["calib"].score(), "stage_a": parts["stats"]}
+    if os.environ.get("THETA"):
+        parts["theta"] = float(os.environ["THETA"])                      # a replay at another operating point
     data = train_data()
+    if parts.get("tau") is None:                                         # a replay on an earlier checkpoint
+        parts["tau"] = calibrate_tau(parts, data[124:128] if smoke else data[120:240], np.random.default_rng(20261126))
+    res = {"code_smoke": smoke_code(parts["code"]), "calibration": parts["calib"].score(), "stage_a": parts["stats"],
+           "operating_point": parts["theta"], "tau": parts["tau"], "supports": SUPPORTS}
     held = data[270:272] if smoke else data[270:]
     panel = torch.load(LM.DATA / "tokens_panel.pt")[:2 if smoke else 120]
     cov_eps = held[:1] + panel[:1] if smoke else held[:10] + panel[:12]
@@ -794,62 +827,59 @@ def gates(smoke=False):
             m[a:a + L] = True
         masks.append(m)
     runs = {mode: run_group(parts, eps, mode, masks, diag=(mode == "full")) for mode in ("full", "none")}
-    ev, false_acc, aligned_spoiled, panel_frames = [], 0, 0, 0
+    ev, coms = [], {"forward": [], "reverse": []}
     for i, r in enumerate(eps):
         light = r["light"].numpy() if is_panel[i] else None
         for mode in ("full", "none"):
             ev += [dict(x, panel=is_panel[i]) for x in event_rows(r, runs[mode][i], evs[i][0], evs[i][1], mode, light)]
-        if is_panel[i]:                                                  # every accepted correction on the panel
+        if is_panel[i]:                                                  # every confirmed map change on the panel
             o = runs["full"][i]
-            panel_frames += r["T"] + 1
-            for t, f, dl, ac, ok, gn, bf, bd in o["log"]:
-                if ok and float((o["xpre"][t] + dl - o["xtrue"][t]).abs().max()) >= WIDTH:
-                    false_acc += 1
-                    aligned_spoiled += int(float((o["xpre"][t] - o["xtrue"][t]).abs().max()) < WIDTH)
+            for kind, t, f, before, after in o["commits"]:
+                xt = o["xtrue"][f]
+                coms[kind].append({"lands": float((after - xt).abs().max()) < WIDTH, "was_right": float((before - xt).abs().max()) < WIDTH,
+                                   "toward": float((after - xt).norm()) < float((before - xt).norm()), "size": float((after - before).abs().max())})
+    mean = lambda xs: float(np.mean(xs)) if len(xs) else None
     full = [e for e in ev if e["mode"] == "full" and e["drifted"]]
     none = [e for e in ev if e["mode"] == "none" and e["drifted"]]
-    allf = [e for e in ev if e["mode"] == "full"]
-    acc, good = sum(e["accepted"] for e in allf), sum(e["accepted_toward_truth"] for e in allf)
-    mean = lambda xs: float(np.mean(xs)) if len(xs) else None
-    res["drifted_returns"] = {"full": len(full), "panel": sum(1 for e in full if e["panel"])}
-    res["recall_full"] = mean([e["recovered"] for e in full])
+    anch = [e for e in full if e.get("right_anchor_available")]
+    res["drifted_returns"] = {"full": len(full), "panel": sum(1 for e in full if e["panel"]), "with_trustworthy_anchor": len(anch)}
+    res["recall_given_anchor"] = mean([e["recovered"] for e in anch])
+    res["recall_all_returns"] = mean([e["recovered"] for e in full])
     res["recall_no_recognition"] = mean([e["recovered"] for e in none])
-    res["precision_full"] = good / acc if acc else None
-    res["accepted_full"] = acc
+    res["anchor_availability"] = mean([e.get("right_anchor_available", False) for e in full])
+    res["commits"] = {k: {"n": len(v), "landed": mean([c["lands"] for c in v]), "toward_old_metric": mean([c["toward"] for c in v]),
+                          "spoiled_a_right_pose": sum(c["was_right"] and not c["lands"] for c in v)} for k, v in coms.items()}
     bands = {}
-    for e in allf:
+    for e in full:
         if e["light_change"] is None:
             continue
         b = ("dark" if e["dark"] else "day") + "/" + ("<0.02" if e["light_change"] < 0.02 else "0.02-0.1" if e["light_change"] < 0.1 else ">=0.1")
         bands.setdefault(b, []).append(e)
-    res["by_band"] = {b: {"n": sum(e["drifted"] for e in v), "recall": mean([e["recovered"] for e in v if e["drifted"]]),
-                          "accepted": sum(e["accepted"] for e in v),
-                          "precision": (sum(e["accepted_toward_truth"] for e in v) / sum(e["accepted"] for e in v)) if sum(e["accepted"] for e in v) else None}
+    res["by_band"] = {b: {"drifted": len(v), "with_anchor": sum(bool(e.get("right_anchor_available")) for e in v),
+                          "recall_given_anchor": mean([e["recovered"] for e in v if e.get("right_anchor_available")]),
+                          "recall_all": mean([e["recovered"] for e in v]),
+                          "commits": sum(e["commits"] for e in v),
+                          "commits_landed": (sum(e["commits_landed"] for e in v) / sum(e["commits"] for e in v)) if sum(e["commits"] for e in v) else None}
                       for b, v in sorted(bands.items())}
-    res["operating_point"] = {"theta": parts["theta"], "note": "met on calibration episodes" if parts["theta"] is not None
-                              else "no operating point met the precision target on calibration episodes: nothing is accepted"}
     res["breakdown_drifted_full"] = {k: mean([e[k] for e in full if k in e]) for k in DIAG + ("recovered",)}
     res["breakdown_drifted_full_day_dark"] = {lab: {k: mean([e[k] for e in full if k in e and e["dark"] is not None and e["dark"] == dk]) for k in DIAG + ("recovered",)}
                                               for lab, dk in (("day", False), ("dark", True))}
     ff, fn = [e for e in full if e["first"]], [e for e in none if e["first"]]
-    fa = [e for e in allf if e["first"]]
-    res["first_returns"] = {"drifted_full": len(ff), "recall_full": mean([e["recovered"] for e in ff]),
-                            "recall_no_recognition": mean([e["recovered"] for e in fn]),
-                            "accepted": sum(e["accepted"] for e in fa),
-                            "precision": (sum(e["accepted_toward_truth"] for e in fa) / sum(e["accepted"] for e in fa)) if sum(e["accepted"] for e in fa) else None,
+    res["first_returns"] = {"drifted_full": len(ff), "recall": mean([e["recovered"] for e in ff]), "recall_no_recognition": mean([e["recovered"] for e in fn]),
                             "breakdown": {k: mean([e[k] for e in ff if k in e]) for k in DIAG}}
-    res["breakdown_drifted_full"]["accepted_right_place_share"] = (sum(e["accepted_right_place"] for e in full) / max(sum(e["accepted"] for e in full), 1))
-    res["error_after_first_accept_median"] = float(np.median([e["error_after_first_accept"] for e in full if e["error_after_first_accept"] is not None])) if any(e["error_after_first_accept"] is not None for e in full) else None
+    res["error_after_first_commit_median"] = float(np.median([e["error_after_first_commit"] for e in full if e["error_after_first_commit"] is not None])) if any(e["error_after_first_commit"] is not None for e in full) else None
     pf = [e for e in ev if e["mode"] == "full" and e["panel"]]; pn = [e for e in ev if e["mode"] == "none" and e["panel"]]
     pairs = [(a, b) for a, b in zip(pf, pn) if b["drifted"]]
     assert all(a["t0"] == b["t0"] and a["return"] == b["return"] for a, b in zip(pf, pn))
     res["paired_panel"] = {"control_drifted": len(pairs), "rescued": sum(a["recovered"] and not b["recovered"] for a, b in pairs),
                            "spoiled": sum(b["recovered"] and not a["recovered"] for a, b in pairs)}
-    res["panel_wrong_place_accepts"] = {"frames": panel_frames, "accepted_wrong_place": false_acc, "of_which_code_was_aligned": aligned_spoiled}
-    ok_bands = [v for v in res["by_band"].values() if v["n"] >= 30]
+    ok_bands = [v for v in res["by_band"].values() if v["with_anchor"] >= 30]
+    landed = [c["lands"] for v in coms.values() for c in v]
     res["gates"] = {"1_code": res["code_smoke"]["pass"], "2_coverage": res["revisit_coverage"] >= 0.95,
-                    "3_recognition": bool(res["precision_full"] is not None and res["precision_full"] >= 0.95 and (res["recall_full"] or 0) >= 0.35
-                                          and all((v["precision"] or 0) >= 0.95 and (v["recall"] or 0) >= 0.35 for v in ok_bands)),
+                    "3_recognition": bool(len(landed) > 0 and mean(landed) >= 0.95
+                                          and all((v["landed"] is None or v["landed"] >= 0.95) for v in res["commits"].values())
+                                          and (res["recall_given_anchor"] or 0) >= 0.35
+                                          and all((v["recall_given_anchor"] or 0) >= 0.35 for v in ok_bands)),
                     "4_drifted_returns": res["drifted_returns"]["panel"] >= 200}
     res["seconds"] = time.time() - t0
     (HERE / ("gates_v2_smoke.json" if smoke else os.environ.get("GATES_OUT", "gates_v2.json"))).write_text(json.dumps({"summary": res, "events": ev}, indent=1, default=float) + "\n")

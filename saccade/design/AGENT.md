@@ -1604,6 +1604,25 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
        checking. They are kept distinct by place, and the views stored nearest the current estimate are added. A
        single cell is shared by many places: in stage A, a median of 114 entries elsewhere looked as close as a cell's
        true one. A view is far less ambiguous.
+     - **Trust comes from independent, consistent evidence** (amended 11-24 after the fourth stage A; the user and
+       Codex agreed). A position starts provisional, evidence accumulates, and it becomes trusted once enough
+       independent evidence agrees. The same mechanism serves the current pose and stored views.
+       - Every verified alignment is a relative measurement between two views.
+       - **Forward:** a provisional current pose holds a few competing correction hypotheses, each an offset to the
+         motion-only estimate, and alignments with trusted views support them.
+         - A measurement must agree with the motion history (ROVER; Kimera's odometry check).
+         - It counts as independent support only if both the current viewpoint and the stored view differ from the last
+           support's (ORB-SLAM3 confirms a match in other views; Codex).
+         - Two independent supports commit the correction: correct, merge trails, repair, and trust the frames tied by
+           sensed motion. Interpolated frames stay provisional.
+       - **Reverse:** a trusted current pose searches the provisional views; two independent supports correct a stored
+         view and make it trusted. Repaired memories earn trust this way.
+       - Before commit, the leading hypothesis moves the tracked pose. The motion-only estimate and the other
+         hypotheses stay alive, and only commitment changes the trusted map.
+       - The sources agree: PCM keeps the largest mutually consistent set of loop closures, since one alone is
+         "unobservable"; RRR: "Only by collecting more evidence over time we can detect and correct these mistakes".
+         The brain learns which cues are stable before they control place cells (Knierim 1995; Jeffery 1998).
+       - What follows records how it came to this.
      - **Only anchored views can correct the position** (amended 11-24 after the second stage A; the user and Codex
        agreed).
        - A view is anchored when it is connected to the map.

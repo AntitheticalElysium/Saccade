@@ -415,6 +415,64 @@ were stored right only 0.423 of the time (RESULTS.md, third stage A). The user a
   an anchored view at least 16 frames old sharing at least 16 cells with the view, and the same with its stored
   position right.
 
+## Amended 11-24, after the fourth stage A: trust from independent evidence (before any result)
+
+**Why.** The fourth stage A's remaining big errors were 0.32 lookalikes and 0.71 matches to wrongly stored anchors, which
+came from earlier wrong corrections; anchors were scarce in the dark (RESULTS.md, fourth stage A). The user and Codex
+agreed on one mechanism for both the current pose and stored views (AGENT.md decision 6).
+
+**The mechanism** (`batch.py`: forward, reverse, commit).
+- **Evidence.** Each step, the verifier's best alignment that the gate admits (its acceptance above θ) is a measurement.
+  - With the current pose provisional (variance since the last commit above σ²_match), the pool is trusted views only:
+    evidence about the current pose.
+  - With it trusted, the pool is provisional views only: evidence about them, the reverse path (Codex).
+  - The pool is chosen before the shortlist. The local branch searches near the motion-only estimate, not the tracked
+    pose, so a provisional pose can't steer its own search (Codex).
+- **Forward hypotheses:** up to 4 per stream, each an offset δ to the motion-only estimate.
+  - A measurement must agree with the motion history: |δ| ≤ τ (V + σ²_match)^½, where V is the variance since the last
+    commit.
+  - It supports a hypothesis within the read's width plus τ (ΔV)^½, where ΔV is the unsensed variance since that
+    hypothesis's last support. The offset may change across further unsensed motion (Codex).
+  - It is independent support only if the current viewpoint (motion-only position) and the stored view both differ
+    by at least a cell from the last support's.
+  - 2 independent supports commit (the user: k = 2).
+  - The leading hypothesis (most supports, then newest) moves the tracked pose before commit.
+- **Commit:**
+  - the current pose moves to path + δ;
+  - repair moves the frames since the last commit by their variance share;
+  - the frames tied to the current frame by sensed motion (accumulated variance since them at most σ²_match) become
+    trusted, and the interpolated ones stay provisional;
+  - trails merge, and the hypotheses clear.
+- **Reverse:** a measurement says a provisional stored view f is off by δ = x_now - x̂.
+  - It must agree with f's own uncertainty when written: |δ| ≤ τ (unc_f² + σ²_match)^½.
+  - It supports f's pending correction within the read's width, from a current viewpoint at least a cell from the
+    last support's.
+  - 2 supports correct f and make it trusted.
+- **τ is fitted on calibration trajectories** (Codex): the 0.99 quantile of |x_true - x|∞ / (V + σ²_match)^½ under
+  the training outages without recognition, on TRAIN episodes 120-239.
+- **Replaced:** the gain and the 3-frame acceptance. The 3-frame agreement feature still feeds the gate, as trained.
+
+**Gate 3, redefined before any result** (the user agreed; Codex would keep all-return recall as the gate, and the user
+decided):
+- Confirmed map changes (commits, forward and reverse) land within the read's width at least 0.95 of the time, in each
+  direction and overall.
+- Recovery within 16 steps is at least 0.35 on drifted returns where a trustworthy anchor exists, overall and in every
+  band with at least 30 such returns.
+- Reported beside it (Codex):
+  - all-return recovery;
+  - anchor availability;
+  - a supported hypothesis at the true offset;
+  - the old metric, toward the truth;
+  - spoiled poses;
+  - the paired count.
+
+**Order** (Codex):
+1. Replay the fourth stage A's checkpoint at its operating point (θ 0.64) with the new mechanism
+   (`gates_v5_replay.json`).
+2. Replay it at the stricter operating point, θ 0.90, the first saved point of its calibration curve right at least
+   0.99 of the time (`gates_v5_replay_strict.json`).
+3. Run stage A in full; its gates release stage B as before.
+
 ## Limits, declared
 
 - One seed.

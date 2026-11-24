@@ -1,0 +1,72 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:469: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(mot.parameters(), 1.0); opt.step(); tot += float(loss) * len(b)
+motion pass 0 nll 1.3417
+motion pass 1 nll 0.5298
+motion pass 2 nll -0.8229
+motion pass 3 nll -2.1870
+motion pass 4 nll -2.5163
+motion pass 5 nll -3.0395
+motion pass 6 nll -3.1848
+motion pass 7 nll -3.2673
+motion check {"validation_nll": -3.1407055854797363, "movement_commands": 4282, "movement_right": 0.7330686450004578, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8273595571517944, "movement_mass_outside_feasible": 0.13641873002052307, "sampled_16_step_error_median": 1.766731858253479}
+motion pass 0 nll 1.0443
+motion pass 1 nll 0.2510
+motion pass 2 nll -1.3330
+motion pass 3 nll -2.0688
+motion pass 4 nll -2.5521
+motion pass 5 nll -2.4270
+motion pass 6 nll -2.7756
+motion pass 7 nll -3.1725
+motion check {"validation_nll": -3.3468053340911865, "movement_commands": 4282, "movement_right": 0.806865930557251, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8998716473579407, "movement_mass_outside_feasible": 0.019097350537776947, "sampled_16_step_error_median": 0.9391496181488037}
+motion pass 0 nll 3.5348
+motion pass 1 nll 0.3650
+motion pass 2 nll -0.4804
+motion pass 3 nll -1.2601
+motion pass 4 nll -2.1960
+motion pass 5 nll -3.3229
+motion pass 6 nll -3.3533
+motion pass 7 nll -3.6627
+motion check {"validation_nll": -3.7103030681610107, "movement_commands": 4282, "movement_right": 0.9051845073699951, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8692885637283325, "movement_mass_outside_feasible": 0.13128381967544556, "sampled_16_step_error_median": 1.3723769187927246}
+code step 0 loss 0.0557 top1 1.000
+code step 250 loss 0.0438 top1 1.000
+code step 500 loss 0.0386 top1 1.000
+code step 750 loss 0.0304 top1 1.000
+code step 1000 loss 0.0258 top1 1.000
+code step 1250 loss 0.0232 top1 1.000
+code step 1500 loss 0.0195 top1 1.000
+code step 1750 loss 0.0174 top1 1.000
+code step 1999 loss 0.0158 top1 1.000
+code {"spacing": 0.9890439510345459, "smoke": {"closed_loop_max": 2.384185791015625e-07, "order_max": 0.0, "offset_composition_max": 9.5367431640625e-07, "origin_change": 1.4901161193847656e-08, "decode_max": 4.76837158203125e-07, "pass": true}}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:338: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1523.)
+  dvec = torch.zeros(len(uniq), 2).index_reduce_(0, inv, dd, "mean", include_self=False)
+view key step 0 loss 4.1597 top1 0.141
+view key step 250 loss 3.6019 top1 0.242
+view key step 500 loss 3.2690 top1 0.367
+view key step 750 loss 3.4404 top1 0.352
+view key step 1000 loss 2.8890 top1 0.445
+view key step 1250 loss 3.3265 top1 0.398
+view key step 1500 loss 3.3245 top1 0.367
+view key step 1750 loss 3.2591 top1 0.406
+view key step 2000 loss 2.6668 top1 0.469
+view key step 2250 loss 2.8303 top1 0.469
+view key step 2500 loss 2.8236 top1 0.430
+view key step 2750 loss 2.6879 top1 0.500
+view key step 2999 loss 2.7071 top1 0.477
+verifier step 0 loss 7.1770 right 0.238 none_share 0.317 used 63
+verifier step 250 loss 2.1029 right 0.672 none_share 0.328 used 64
+verifier step 500 loss 1.9604 right 0.656 none_share 0.328 used 64
+verifier step 750 loss 1.0043 right 0.790 none_share 0.258 used 62
+verifier step 1000 loss 1.8761 right 0.714 none_share 0.302 used 63
+verifier step 1250 loss 1.5418 right 0.730 none_share 0.365 used 63
+verifier step 1500 loss 1.7932 right 0.729 none_share 0.424 used 59
+verifier step 1750 loss 1.7208 right 0.677 none_share 0.323 used 62
+verifier step 2000 loss 1.1073 right 0.812 none_share 0.359 used 64
+verifier step 2250 loss 1.5351 right 0.714 none_share 0.381 used 63
+verifier step 2500 loss 1.7142 right 0.714 none_share 0.333 used 63
+verifier step 2750 loss 0.6879 right 0.906 none_share 0.297 used 64
+verifier step 2999 loss 1.2914 right 0.778 none_share 0.302 used 63
+tau {"tau": 1.2129884958267212, "frames": 4679, "median_ratio": 0.051940612494945526}
+round {"round": 1, "fit_rows": 9014, "alignment_gate": {"rows": 3273, "right_share": 0.45768406987190247, "calibrated": true, "max_reachable": 0.9999997615814209, "at_0.5": {"accepted": 1511, "right": 0.9847782850265503}, "at_0.95": {"accepted": 1391, "right": 0.998562216758728}}}
+round {"round": 2, "fit_rows": 6599, "alignment_gate": {"rows": 3817, "right_share": 0.10715220868587494, "calibrated": true, "max_reachable": 0.9999921321868896, "at_0.5": {"accepted": 393, "right": 0.9440203309059143}, "at_0.95": {"accepted": 245, "right": 0.995918333530426}}, "fit_candidates": 329, "calibration_candidates": 161, "fit_by_direction": {"forward": 238, "reverse": 91}, "calibration_by_direction": {"forward": 102, "reverse": 59}, "commit_gate": {"rows": 161, "right_share": 1.0, "calibrated": false}}
+stage A saved {"gate_rounds": [{"round": 1, "fit_rows": 9014, "alignment_gate": {"rows": 3273, "right_share": 0.45768406987190247, "calibrated": true, "max_reachable": 0.9999997615814209, "at_0.5": {"accepted": 1511, "right": 0.9847782850265503}, "at_0.95": {"accepted": 1391, "right": 0.998562216758728}}}, {"round": 2, "fit_rows": 6599, "alignment_gate": {"rows": 3817, "right_share": 0.10715220868587494, "calibrated": true, "max_reachable": 0.9999921321868896, "at_0.5": {"accepted": 393, "right": 0.9440203309059143}, "at_0.95": {"accepted": 245, "right": 0.995918333530426}}, "fit_candidates": 329, "calibration_candidates": 161, "fit_by_direction": {"forward": 238, "reverse": 91}, "calibration_by_direction": {"forward": 102, "reverse": 59}, "commit_gate": {"rows": 161, "right_share": 1.0, "calibrated": false}}], "motion": {"restarts": [{"validation_nll": -3.1407055854797363, "movement_commands": 4282, "movement_right": 0.7330686450004578, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8273595571517944, "movement_mass_outside_feasible": 0.13641873002052307, "sampled_16_step_error_median": 1.766731858253479, "seed": 0}, {"validation_nll": -3.3468053340911865, "movement_commands": 4282, "movement_right": 0.806865930557251, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8998716473579407, "movement_mass_outside_feasible": 0.019097350537776947, "sampled_16_step_error_median": 0.9391496181488037, "seed": 1}, {"validation_nll": -3.7103030681610107, "movement_commands": 4282, "movement_right": 0.9051845073699951, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8692885637283325, "movement_mass_outside_feasible": 0.13128381967544556, "sampled_16_step_error_median": 1.3723769187927246, "seed": 2}], "chosen_seed": 2}, "spacing": 0.9890439510345459, "seconds": 1416.4709038734436}

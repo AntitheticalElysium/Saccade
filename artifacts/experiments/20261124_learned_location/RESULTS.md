@@ -1,5 +1,68 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Ninth stage A, the location code as the only state and associative retrieval: all four gates pass, two at the bar
+
+**Verdict: all four gates pass, so stage B started as planned.** Two readings sit exactly at their bars: forward commits
+landing (95 of 100) and the dark ≥ 0.1 band (21 of 60). The read reaches the right memory on 0.958 of revisits with
+the sense, but on only 0.539 of revisit cells once the pose has drifted (`gates_v9.json`, `stage_a_v9.log`,
+`calibrate_v9b.log`; PLAN, "Amended 11-24 (night)" and "Amended 11-25").
+
+**Before the gates** (PLAN, "Amended 11-25"):
+- Two code fixes from Codex's review were verified and made: the read's candidate exclusion, and gate 3 with the
+  commit policy.
+- Stage A left its commit gate uncalibrated: 161 calibration outcomes against the 200 minimum, all of them landed.
+- That set alone was collected again over six draws: 308 outcomes, all landed (193 forward, 115 reverse). The Platt
+  fit is nearly flat (a 0.023, b 5.54), so every candidate scores about 0.996 and commits.
+
+| | Ninth (code state, associative read) | Eighth, motion fix | Bar |
+|---|---|---|---|
+| Code checks (loop, order, composition, decode) | pass, max error 1e-6 | — | pass |
+| Revisit coverage with the sense (the read itself) | **0.958** (14,041 cells) | — (old lookup) | ≥ 0.95 |
+| Forward commits landing | **0.950** (95 of 100) | 0.990 (103) | ≥ 0.95 |
+| Reverse verifications landing | **0.954** (62 of 65) | 0.941 (51) | ≥ 0.95 |
+| Right poses spoiled by a commit | 1 forward, 3 reverse | 1 | — |
+| Recovered, given a trustworthy anchor | 0.512 | 0.514 | ≥ 0.35 |
+| Bands with ≥ 30 anchored returns | dark ≥ 0.1 **0.35** (60), day ≥ 0.1 0.67 (52) | dark ≥ 0.1 0.35, day ≥ 0.1 0.70 | ≥ 0.35 each |
+| Recovered, all drifted returns | 0.318 | — | — |
+| Recovered without recognition | 0.135 | — | — |
+| Drift at return without recognition, median | 0.04 cells | 0.04 | — |
+| Drifted panel returns | 254 | 250 | ≥ 200 |
+| Paired: rescued / spoiled | 198 / 2 | 258 / 3 | — |
+
+**Codex's test: is the right memory reachable when the pose is off?** On the panel's drifted frames (the predicted
+code reads back more than WIDTH from the truth), revisit cells, 24 views per drawn cell:
+
+| Cues | Right place among the candidates | Slots filled |
+|---|---|---|
+| All three (12 code, 8 key, 4 recency) | **0.539** | 23.0 |
+| Code only | 0.523 | 22.1 |
+| Key only | 0.402 | 23.0 |
+| Recency only | 0.333 | 23.0 |
+
+- With the sense, the same read reaches 0.958. Drift costs about 0.42.
+- The key cue reaches the right view by appearance, but picks the cell within it by the drifted code (Codex's third
+  finding). The design says so (AGENT.md decision 6, point 5). Changing it is a design decision for the user.
+
+**Stage A itself** (23.6 min):
+- The motion restarts reproduced the eighth's bit for bit (seed 2 chosen, loss -3.71). Stage A can now reuse them
+  (`LOC_MOTION_FROM`).
+- The code trained to top-1 1.000 on its InfoNCE (loss 0.016). The camera code's spacing is 0.989 cell, so WIDTH is
+  0.495.
+- τ = 1.21.
+- Round 2's alignment gate: 3,817 rows, 0.107 right. At 0.95 it accepts 245, of which 0.996 are right.
+- Commit candidates under the collection policy: 329 fit (238 forward, 91 reverse) and 161 calibration.
+- Tracking replaced the predicted step on 0.986 of unsensed steps.
+- The gates took 3.2 min.
+
+**What the numbers say.**
+- The code-only state works as well as the coordinate state did: recall, drift and band results match the eighth run.
+- Both directions now commit. Reverse rose from 0.941 to 0.954, so the commit-gate data fix did what it was for.
+- Calibration flatters the commit gate. Every calibration candidate landed, but on the gates' panel 5 of 100 forward
+  and 3 of 65 reverse commits missed. The calibration episodes are easier than the gates' regime, as in the seventh
+  run (about 3 points).
+- Retrieval under drift is the weak point, and it is what the user cares about most: the right memory found when the
+  pose is wrong.
+
 ## Eighth stage A, commit-gate data and the motion fix: one number short (reverse verifications 0.941)
 
 **Verdict: gate 3 fails only on reverse verifications, 48 of 51 landing against 0.95.** Everything else passes in the

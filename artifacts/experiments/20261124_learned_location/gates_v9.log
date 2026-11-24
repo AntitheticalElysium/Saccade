@@ -1,0 +1,329 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:338: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1523.)
+  dvec = torch.zeros(len(uniq), 2).index_reduce_(0, inv, dd, "mean", include_self=False)
+{
+ "code_smoke": {
+  "closed_loop_max": 2.384185791015625e-07,
+  "order_max": 0.0,
+  "offset_composition_max": 9.5367431640625e-07,
+  "origin_change": 1.4901161193847656e-08,
+  "decode_max": 4.76837158203125e-07,
+  "pass": true
+ },
+ "calibration": {
+  "world_cells": 62,
+  "map_cells_world": 62,
+  "map_cells_expected": 62,
+  "nonmap_flagged_world": 0,
+  "offsets_exact_up_to_constant": 1.0
+ },
+ "stage_a": {
+  "gate_rounds": [
+   {
+    "round": 1,
+    "fit_rows": 9014,
+    "alignment_gate": {
+     "rows": 3273,
+     "right_share": 0.45768406987190247,
+     "calibrated": true,
+     "max_reachable": 0.9999997615814209,
+     "at_0.5": {
+      "accepted": 1511,
+      "right": 0.9847782850265503
+     },
+     "at_0.95": {
+      "accepted": 1391,
+      "right": 0.998562216758728
+     }
+    }
+   },
+   {
+    "round": 2,
+    "fit_rows": 6599,
+    "alignment_gate": {
+     "rows": 3817,
+     "right_share": 0.10715220868587494,
+     "calibrated": true,
+     "max_reachable": 0.9999921321868896,
+     "at_0.5": {
+      "accepted": 393,
+      "right": 0.9440203309059143
+     },
+     "at_0.95": {
+      "accepted": 245,
+      "right": 0.995918333530426
+     }
+    },
+    "fit_candidates": 329,
+    "calibration_candidates": 161,
+    "fit_by_direction": {
+     "forward": 238,
+     "reverse": 91
+    },
+    "calibration_by_direction": {
+     "forward": 102,
+     "reverse": 59
+    },
+    "commit_gate": {
+     "rows": 161,
+     "right_share": 1.0,
+     "calibrated": false
+    }
+   }
+  ],
+  "motion": {
+   "restarts": [
+    {
+     "validation_nll": -3.1407055854797363,
+     "movement_commands": 4282,
+     "movement_right": 0.7330686450004578,
+     "movement_moved": 0.7762727737426758,
+     "other_right": 1.0,
+     "mass_within_half_cell_of_realised": 0.8273595571517944,
+     "movement_mass_outside_feasible": 0.13641873002052307,
+     "sampled_16_step_error_median": 1.766731858253479,
+     "seed": 0
+    },
+    {
+     "validation_nll": -3.3468053340911865,
+     "movement_commands": 4282,
+     "movement_right": 0.806865930557251,
+     "movement_moved": 0.7762727737426758,
+     "other_right": 1.0,
+     "mass_within_half_cell_of_realised": 0.8998716473579407,
+     "movement_mass_outside_feasible": 0.019097350537776947,
+     "sampled_16_step_error_median": 0.9391496181488037,
+     "seed": 1
+    },
+    {
+     "validation_nll": -3.7103030681610107,
+     "movement_commands": 4282,
+     "movement_right": 0.9051845073699951,
+     "movement_moved": 0.7762727737426758,
+     "other_right": 1.0,
+     "mass_within_half_cell_of_realised": 0.8692885637283325,
+     "movement_mass_outside_feasible": 0.13128381967544556,
+     "sampled_16_step_error_median": 1.3723769187927246,
+     "seed": 2
+    }
+   ],
+   "chosen_seed": 2
+  },
+  "spacing": 0.9890439510345459,
+  "seconds": 1416.4709038734436,
+  "commit_recalibration": {
+   "rows": 308,
+   "right_share": 1.0,
+   "calibrated": true,
+   "max_reachable": 0.9971573352813721,
+   "at_0.5": {
+    "accepted": 308,
+    "right": 1.0
+   },
+   "at_0.95": {
+    "accepted": 308,
+    "right": 1.0
+   },
+   "reps": 6,
+   "by_direction": {
+    "forward": 193,
+    "reverse": 115
+   },
+   "landed_by_direction": {
+    "forward": 193,
+    "reverse": 115
+   },
+   "seconds": 194.39490342140198
+  }
+ },
+ "spacing": 0.9890439510345459,
+ "width": 0.49452197551727295,
+ "decisions": {
+  "admit": 0.5,
+  "risk": 0.95,
+  "supports": 3,
+  "alignment_platt": [
+   0.8045797348022461,
+   0.6311516761779785
+  ],
+  "commit_platt": [
+   0.02310638315975666,
+   5.540958404541016
+  ],
+  "commit_gate": true,
+  "legacy_theta": null
+ },
+ "tau": 1.2129884958267212,
+ "revisit_coverage": 0.9582650808346984,
+ "revisit_coverage_cells": 14041,
+ "reach_when_drifted": {
+  "cells": 14368,
+  "all_cues": 0.5393234966592427,
+  "code_only": 0.5234548997772829,
+  "view_only": 0.4016564587973274,
+  "recency_only": 0.33331013363028955,
+  "slots": {
+   "all_cues": 22.96332126948775,
+   "code_only": 22.06389198218263,
+   "view_only": 22.994988864142538,
+   "recency_only": 22.994988864142538
+  }
+ },
+ "drifted_returns": {
+  "full": 277,
+  "panel": 254,
+  "with_trustworthy_anchor": 162
+ },
+ "drift_without_recognition": {
+  "returns": 1859,
+  "drifted_share": 0.26304464766003227,
+  "drift_at_return_median": 0.03793907165527344,
+  "first_returns_drift_median": 0.004399359226226807
+ },
+ "tracking": {
+  "enabled": true,
+  "consecutive_view_steps_used_share": 0.9863277426091497
+ },
+ "recall_given_anchor": 0.5123456790123457,
+ "recall_all_returns": 0.3176895306859206,
+ "recall_no_recognition": 0.13496932515337423,
+ "anchor_availability": 0.5848375451263538,
+ "commits": {
+  "forward": {
+   "n": 100,
+   "landed": 0.95,
+   "toward_old_metric": 0.54,
+   "spoiled_a_right_pose": 1,
+   "candidates": 100,
+   "candidates_that_would_land": 95
+  },
+  "reverse": {
+   "n": 65,
+   "landed": 0.9538461538461539,
+   "toward_old_metric": 0.5692307692307692,
+   "spoiled_a_right_pose": 3,
+   "candidates": 65,
+   "candidates_that_would_land": 62
+  }
+ },
+ "by_band": {
+  "dark/0.02-0.1": {
+   "drifted": 15,
+   "with_anchor": 9,
+   "recall_given_anchor": 0.2222222222222222,
+   "recall_all": 0.2,
+   "commits": 2,
+   "commits_landed": 0.5
+  },
+  "dark/<0.02": {
+   "drifted": 2,
+   "with_anchor": 1,
+   "recall_given_anchor": 0.0,
+   "recall_all": 0.0,
+   "commits": 0,
+   "commits_landed": null
+  },
+  "dark/>=0.1": {
+   "drifted": 95,
+   "with_anchor": 60,
+   "recall_given_anchor": 0.35,
+   "recall_all": 0.22105263157894736,
+   "commits": 9,
+   "commits_landed": 0.7777777777777778
+  },
+  "day/0.02-0.1": {
+   "drifted": 24,
+   "with_anchor": 18,
+   "recall_given_anchor": 0.5555555555555556,
+   "recall_all": 0.4583333333333333,
+   "commits": 0,
+   "commits_landed": null
+  },
+  "day/<0.02": {
+   "drifted": 4,
+   "with_anchor": 3,
+   "recall_given_anchor": 0.0,
+   "recall_all": 0.0,
+   "commits": 0,
+   "commits_landed": null
+  },
+  "day/>=0.1": {
+   "drifted": 114,
+   "with_anchor": 52,
+   "recall_given_anchor": 0.6730769230769231,
+   "recall_all": 0.3333333333333333,
+   "commits": 1,
+   "commits_landed": 1.0
+  }
+ },
+ "breakdown_drifted_full": {
+  "proposed": 0.4620938628158845,
+  "proposed16": 0.35018050541516244,
+  "won": 0.2779783393501805,
+  "proposed_rel": 0.4693140794223827,
+  "won_rel": 0.2851985559566787,
+  "ref_proposed16": 0.35018050541516244,
+  "ref_won": 0.1299638989169675,
+  "anchor_available": 0.6137184115523465,
+  "right_anchor_available": 0.5848375451263538,
+  "hypothesis_at_truth": 0.06859205776173286,
+  "recovered": 0.3176895306859206
+ },
+ "breakdown_drifted_full_day_dark": {
+  "day": {
+   "proposed": 0.323943661971831,
+   "proposed16": 0.2112676056338028,
+   "won": 0.176056338028169,
+   "proposed_rel": 0.33098591549295775,
+   "won_rel": 0.18309859154929578,
+   "ref_proposed16": 0.2112676056338028,
+   "ref_won": 0.06338028169014084,
+   "anchor_available": 0.5492957746478874,
+   "right_anchor_available": 0.5140845070422535,
+   "hypothesis_at_truth": 0.035211267605633804,
+   "recovered": 0.34507042253521125
+  },
+  "dark": {
+   "proposed": 0.6160714285714286,
+   "proposed16": 0.5089285714285714,
+   "won": 0.4107142857142857,
+   "proposed_rel": 0.625,
+   "won_rel": 0.41964285714285715,
+   "ref_proposed16": 0.5089285714285714,
+   "ref_won": 0.21428571428571427,
+   "anchor_available": 0.6517857142857143,
+   "right_anchor_available": 0.625,
+   "hypothesis_at_truth": 0.09821428571428571,
+   "recovered": 0.21428571428571427
+  }
+ },
+ "first_returns": {
+  "drifted_full": 2,
+  "recall": 1.0,
+  "recall_no_recognition": 1.0,
+  "breakdown": {
+   "proposed": 0.0,
+   "proposed16": 0.0,
+   "won": 0.0,
+   "proposed_rel": 0.0,
+   "won_rel": 0.0,
+   "ref_proposed16": 0.0,
+   "ref_won": 0.0,
+   "anchor_available": 1.0,
+   "right_anchor_available": 1.0,
+   "hypothesis_at_truth": 0.0
+  }
+ },
+ "error_after_first_commit_median": 0.014161944389343262,
+ "paired_panel": {
+  "control_drifted": 430,
+  "rescued": 198,
+  "spoiled": 2
+ },
+ "gates": {
+  "1_code": true,
+  "2_coverage": true,
+  "3_recognition": true,
+  "4_drifted_returns": true
+ },
+ "seconds": 189.88179183006287
+}

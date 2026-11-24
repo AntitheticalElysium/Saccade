@@ -1608,6 +1608,18 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
 2. **Location: a learned position code.**
    - Path-integrated by a learned transition from the previous code, the command and the sensed (or, dreaming,
      predicted) motion, with the current view as input.
+   - **The code is the only location state** (made explicit 11-24, after the build kept a 2D displacement sum
+     underneath it; the user agreed).
+     - Each frame stores its code, never coordinates. The transition turns the body's sensed or predicted motion into
+       a step of the code.
+     - The camera is a learned code offset per screen cell, not a 2D offset. Both are learned from the agent's own
+       experience: the motion sense, and which cells show the same place.
+     - Where a code change must be weighed against the motion sense's uncertainty, it is read back through the learned
+       transition, as the motion that would produce it. That is also the code's own metric for "same place" and for
+       tolerances, which are relative to the camera code's spacing rather than Classic constants.
+     - In Classic, with an exact 2D motion sense, this holds the same information as integrated motion (Codex), as
+       the grid code does in a rat (Gardner et al. 2022). The gain is that nothing assumes the sense or the camera,
+       and the behaviour that matters comes from the retrieval and the read (point 5).
    - Corrected by memory, in two steps: propose, then verify (amended 11-24, after stage A's per-cell recognition
      failed; the user and Codex agreed).
      - **Propose.** A learned recognition key of the whole view, one per frame, retrieves a few remembered views worth
@@ -1709,6 +1721,23 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
      tokens.
    - There is a learned null slot, and the output is zero-initialised.
    - One motion hypothesis serves the whole drawn view.
+   - **Retrieval is associative, with no coordinate cutoff** (made explicit 11-24; the build had used the 100 entries
+     nearest in 2D, then half-cell bins; the user and Codex agreed). Three cues each bring stored views into reach,
+     within a fixed budget:
+     - the code: views whose code is near the drawn view's;
+     - what is seen: the view key of the latest real frame, available before the target (Codex);
+     - recency: the latest frames.
+
+     Within each nominated view, the cell whose code best matches the drawn cell is the candidate, with its code
+     difference. The hippocampus indexes "by real or imagined location" and completes from partial cues (Byrne,
+     Becker & Burgess 2007; Teyler & Rudy 2007).
+   - **The world teaches the read's relative code.** The read applies a learned map to the code difference before its
+     cosine and sine, and the world's prediction trains that map, the read, and its attention.
+     - The estimator's own code stays as stage A learned it while the read trains. A hard shortlist passes it no
+       gradient, and every stored code was integrated with it, so changing it would silently move every memory (Codex,
+       checked).
+     - Refining the estimator's code from the world needs soft retrieval or re-integrating memory, and comes after the
+       read is shown to use what it retrieves.
 6. **The teacher is the world's own prediction, causally.**
    - Frame t is predicted from what is known before it: the command, the sensed motion when the body has it, and
      memory read at the path-integrated code.

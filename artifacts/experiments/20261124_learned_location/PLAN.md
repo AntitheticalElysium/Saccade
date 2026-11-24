@@ -588,6 +588,78 @@ decided):
 
 Stage B runs on the second configuration, only if all four of its gates pass. The gates are unchanged.
 
+## Amended 11-24 (night), the location code as the only state, and associative retrieval (before any result)
+
+**Why.** The build deviated from decision 6 (the user, 11-24; Codex agreed):
+- location was a 2D displacement sum with a learned embedding on top;
+- the code's frequencies were fitted to a Gaussian of true Euclidean distance;
+- the world's read took the 100 entries nearest in 2D, then half-cell bins, with the code's frequencies frozen;
+- tolerances were Classic constants;
+- the world's prediction never taught location.
+
+The user agreed three changes. AGENT.md decision 6 points 2 and 5 now say them.
+
+**1. The code is the only location state** (`location.Code`, `batch.BatchMemory`).
+- Each frame stores its code: PH = 32 unwrapped phases. The transition turns the sensed or predicted motion into a code
+  step, W m. The camera is a learned code offset per screen cell, psi.
+- Integration, corrections, hypotheses, repair and the reverse path all act on codes.
+- Where a code change is weighed against the motion sense's uncertainty, it is read back through the transition (the
+  motion that would produce it).
+- Tolerances are relative to the camera code's spacing: WIDTH is half the median nearest-cell relation, and one cell
+  for viewpoint independence. They are derived, not typed in.
+- In Classic this holds the same information as integrated motion (Codex's check on 49,338 transitions). Behaviour
+  changes come from the read.
+- **The code is trained by the decision it serves.** InfoNCE (τ 0.1) over sightings: a query cell against another
+  sighting of the same world place (by the sense and the calibrated cells, in hindsight), and 63 other places, half
+  from frames within 8 steps. TRAIN 0-199, 2,000 steps. W starts from the first stage A's frequencies, psi from them
+  applied to the calibrated offsets.
+- Checkpoints from before this amendment load with psi = W · offsets, the same geometry.
+- The camera calibration is still the first stage A's. psi stays as stage A learned it; the running calibration
+  still updates which cells show the world.
+
+**2. Retrieval is associative** (`batch.BatchMemory.read`), with no coordinate cutoff and no bins. Three cues bring
+the current trail's views into reach:
+- **The code, per drawn cell (TEM-t's query).** The 512 views most similar to the drawn view's code, kept one per
+  place (newest first on ties), give a pool of 48 places. Each drawn cell takes its 12 most similar sightings in the
+  pool, one per view.
+- **What is seen:** the 8 views whose key is nearest the latest real frame's, available before the target (Codex).
+- **Recency:** the 4 latest views.
+
+For those last two, the candidate is the view's best-matching cell. Each candidate carries its code difference and
+similarity. 24 candidates per drawn cell, as the 25 slots allowed before.
+- Built, a first pass missed: per-frame nomination by the drawn view's centre reached the right memory on only 0.880 of
+  revisits with the sense present; edge cells, where revisits enter, were missed.
+- The per-cell code cue reaches 0.964 (code cue alone 0.956), on 6 held-out TRAIN and 6 panel episodes with the
+  previous checkpoint's parts.
+- Dreamed frames carry the key of what was dreamed.
+
+**3. The world teaches the read's relative code** (`world.install`).
+- The code difference passes through a learned linear map (identity at first, full precision), then cosine and sine.
+  The world's prediction trains it with the read.
+- The estimator's code stays as stage A learned it in stage B. A hard shortlist passes it no gradient, and every
+  stored code was integrated with it (Codex, checked). Teaching it from the world needs soft retrieval or
+  re-integration, and comes after the read is shown to use what it retrieves.
+
+**The commit gate's data, fixed** (`stage_a`). The eighth stage A's commit gate saw no reverse example.
+- Round 1: no admissions; the alignment gate learns and is calibrated.
+- Round 2: the alignment gate admits, retrains and recalibrates. The commit gate's candidates are collected under the
+  training-only policy that every candidate commits, so both directions stay active (Codex). They come from three
+  independent outage draws with return-like outages added (a test stand-in), on fit episodes (TRAIN 0-119) and
+  calibration episodes (200-269).
+- There is no third round. The Platt minimum of 200 outcomes stands.
+- The motion model comes from three restarts (TRAIN 0-169, chosen on 170-199), as in the eighth stage A.
+
+**Gates: unchanged bars.**
+- Gate 2's coverage is now measured on the read itself: on revisit cells, any of the read's candidates shows the right
+  world place.
+- Also reported, Codex's test on the panel's drifted frames (the predicted code more than WIDTH from the truth): the
+  right memory reachable by all cues, the code alone, the key alone and recency alone, at the same 24-view budget.
+- Stage B and the readings follow only if all four gates pass.
+
+**Cost, measured before the run:** 14.2 ms per batched step of 16 lanes (the read 3.5 ms), 0.89 ms per frame-stream,
+against P1's budget of 0.28. Optimising the step (host syncs, CUDA-graph capture) comes before P1 and doesn't change
+results.
+
 ## Limits, declared
 
 - One seed.

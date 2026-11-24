@@ -1,0 +1,36 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:432: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(mot.parameters(), 1.0); opt.step(); tot += float(loss) * len(b)
+motion pass 0 nll 1.3417
+motion pass 1 nll 0.5298
+motion pass 2 nll -0.8229
+motion pass 3 nll -2.1870
+motion pass 4 nll -2.5163
+motion pass 5 nll -3.0395
+motion pass 6 nll -3.1848
+motion pass 7 nll -3.2673
+motion check {"validation_nll": -3.1407055854797363, "movement_commands": 4282, "movement_right": 0.7330686450004578, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8273595571517944, "movement_mass_outside_feasible": 0.13641873002052307, "sampled_16_step_error_median": 1.766731858253479}
+motion pass 0 nll 1.0443
+motion pass 1 nll 0.2510
+motion pass 2 nll -1.3330
+motion pass 3 nll -2.0688
+motion pass 4 nll -2.5521
+motion pass 5 nll -2.4270
+motion pass 6 nll -2.7756
+motion pass 7 nll -3.1725
+motion check {"validation_nll": -3.3468053340911865, "movement_commands": 4282, "movement_right": 0.806865930557251, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8998716473579407, "movement_mass_outside_feasible": 0.019097350537776947, "sampled_16_step_error_median": 0.9391496181488037}
+motion pass 0 nll 3.5348
+motion pass 1 nll 0.3650
+motion pass 2 nll -0.4804
+motion pass 3 nll -1.2601
+motion pass 4 nll -2.1960
+motion pass 5 nll -3.3229
+motion pass 6 nll -3.3533
+motion pass 7 nll -3.6627
+motion check {"validation_nll": -3.7103030681610107, "movement_commands": 4282, "movement_right": 0.9051845073699951, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_half_cell_of_realised": 0.8692885637283325, "movement_mass_outside_feasible": 0.13128381967544556, "sampled_16_step_error_median": 1.3723769187927246}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:307: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1523.)
+  dvec = torch.zeros(len(uniq), 2).index_reduce_(0, inv, d.reshape(-1, 2), "mean", include_self=False)
+tau {"tau": 1.604134202003479, "frames": 4685, "median_ratio": 0.05492803826928139}
+commit round {"round": 1, "fit_candidates": 120, "calibration_candidates": 58, "fit_by_direction": {"forward": 98, "reverse": 22}, "fit_would_land": 0.9666666666666667, "commit_gate": {"rows": 58, "right_share": 0.9655172228813171, "calibrated": false}}
+commit round {"round": 2, "fit_candidates": 696, "calibration_candidates": 321, "fit_by_direction": {"forward": 696, "reverse": 0}, "fit_would_land": 0.9798850574712644, "commit_gate": {"rows": 321, "right_share": 0.9563862681388855, "calibrated": true, "max_reachable": 0.9976615905761719, "at_0.5": {"accepted": 313, "right": 0.9808306694030762}, "at_0.95": {"accepted": 287, "right": 0.989547073841095}}}
+stage A (commit gate) saved

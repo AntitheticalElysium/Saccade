@@ -1,5 +1,42 @@
 # Decision 6's learned location, the locked design: results (2026-11-24)
 
+## Eighth stage A, commit-gate data and the motion fix: one number short (reverse verifications 0.941)
+
+**Verdict: gate 3 fails only on reverse verifications, 48 of 51 landing against 0.95.** Everything else passes in the
+second configuration (`gates_v8a.json`, `gates_v8b.json`, `stage_a_v8a.log`, `stage_a_v8b.log`).
+
+| | Commit-gate fix alone (frozen v7) | Plus the motion fix | Bar |
+|---|---|---|---|
+| Forward commits landing | 0.931 (87 of 158 candidates) | **0.990** (103 of 227) | ≥ 0.95 |
+| Reverse verifications landing | 0.949 (39 of 52) | **0.941** (51 of 68) | ≥ 0.95 |
+| Right poses spoiled by a commit | 1 | 1 | — |
+| Recovered, given a trustworthy anchor | 0.639 | 0.514 | ≥ 0.35 |
+| Bands with ≥ 30 anchored returns | dark ≥ 0.1 0.54, day 0.02-0.1 0.73, day ≥ 0.1 0.66 | dark ≥ 0.1 0.35, day ≥ 0.1 0.70 | ≥ 0.35 each |
+| Drift at return without recognition, median | 0.90 cells | **0.04** | — |
+| Drifted panel returns | 773 | 250 | ≥ 200 |
+| Paired: rescued / spoiled | 88 / 0 | 258 / 3 | — |
+
+**The motion model, from three restarts** (validation TRAIN 170-199). The predeclared rule chose seed 2, with the lowest
+likelihood loss (-3.71). It is right on 0.905 of movement commands and puts 0.869 of its mass within half a cell of
+the realised displacement. Seed 1 had a worse loss but a better distribution.
+
+| Seed | Loss | Moves right | Mass within half a cell | Mass outside both feasible outcomes | 16-step sampled error |
+|---|---|---|---|---|---|
+| 0 | -3.14 | 0.733 | 0.827 | 0.136 | 1.77 |
+| 1 | -3.35 | 0.807 | 0.900 | **0.019** | **0.94** |
+| 2 (chosen) | **-3.71** | **0.905** | 0.869 | 0.131 | 1.37 |
+
+**Why the reverse direction misses: its gate never saw a reverse example in the final round.**
+- In round 1, every candidate committed (120 candidates: 98 forward, 22 reverse), but its gate could not be
+  calibrated: 58 calibration outcomes, against the 200 minimum.
+- An uncalibrated gate changes nothing, so round 2 made no commits. Without commits the current pose never became
+  trusted again, so the reverse path never ran: 696 forward candidates and 0 reverse.
+- The final gate's reverse decisions are therefore extrapolated from forward data.
+
+**The recognition test has lost power.** With the fixed motion model and tracking, outages barely drift (median 0.04
+cells), so only 250 panel returns drift and the per-band counts are small. Good news for the agent, weaker evidence
+for recognition.
+
 ## Seventh stage A, tracking and the fixed motion model: drift collapses, recovery jumps, but nothing commits
 
 **Verdict: gate 3 fails because the commit gate committed nothing.** Tracking is the largest gain of the day.

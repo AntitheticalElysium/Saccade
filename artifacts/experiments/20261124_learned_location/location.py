@@ -897,8 +897,14 @@ def stage_a(n_train=200, smoke=False):
     first = torch.load(RUN / "location.pt", map_location=DEV, weights_only=False)
     parts = {"calib": Calibration(), "vo": True, "commit_policy": "all"}   # every candidate commits while stage A collects
     parts["calib"].load(first["calib"])
-    parts["motion"], motion_stats = motion_restarts(data[:6] if smoke else data[:170], data[6:8] if smoke else data[170:200],
-                                                    seeds=(0,) if smoke else (0, 1, 2), passes=1 if smoke else 8)
+    if os.environ.get("LOC_MOTION_FROM"):                                # a checkpoint whose motion model trained on the
+        mst = torch.load(os.environ["LOC_MOTION_FROM"], map_location=DEV, weights_only=False)   # same data and seeds:
+        parts["motion"] = Motion().to(DEV); parts["motion"].load_state_dict(mst["motion"])      # training is deterministic
+        parts["motion"].eval().requires_grad_(False)                     # (the ninth stage A's restarts reproduced the
+        motion_stats = dict(mst["stats"]["motion"], reused_from=os.environ["LOC_MOTION_FROM"])  # eighth's bit for bit)
+    else:
+        parts["motion"], motion_stats = motion_restarts(data[:6] if smoke else data[:170], data[6:8] if smoke else data[170:200],
+                                                        seeds=(0,) if smoke else (0, 1, 2), passes=1 if smoke else 8)
     parts["code"] = train_code(tr, parts["calib"], first["code"]["W"], steps=20 if smoke else 2000, nq=32 if smoke else 256)
     spacing = set_scale(parts["code"], parts["calib"])
     print("code", json.dumps({"spacing": spacing, "smoke": smoke_code(parts["code"])}), flush=True)

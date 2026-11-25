@@ -1,31 +1,31 @@
-motion prototypes [[0.0, 0.0], [0.0, 1.0], [0.0, -1.0], [-1.0, 0.0], [1.0, 0.0]]
-motion pass 0 loss -1.9789
-motion pass 1 loss -4.3951
-motion pass 2 loss -4.6374
-motion pass 3 loss -5.2022
-motion pass 4 loss -5.3740
-motion pass 5 loss -5.6372
-motion pass 6 loss -6.0184
-motion pass 7 loss -5.8459
-motion check {"within_tolerance_loglik": -0.03199216350913048, "movement_commands": 4282, "movement_right": 0.9761793613433838, "blocked_right": 0.9561586380004883, "blocked_mass_within_tolerance": 0.9393413066864014, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9831212759017944, "movement_mass_outside_feasible": 0.0024434346705675125, "sampled_16_step_error_median": 0.46857699751853943, "sampled_16_step_within_tolerance": 0.5454545454545454}
-motion prototypes [[0.0, 0.0], [0.0, 1.0], [0.0, -1.0], [-1.0, 0.0], [1.0, 0.0]]
-motion pass 0 loss -2.0665
-motion pass 1 loss -4.2141
-motion pass 2 loss -5.1956
-motion pass 3 loss -4.8173
-motion pass 4 loss -5.4509
-motion pass 5 loss -5.8372
-motion pass 6 loss -5.5857
-motion pass 7 loss -6.2236
-motion check {"within_tolerance_loglik": -0.029514627531170845, "movement_commands": 4282, "movement_right": 0.9787482619285583, "blocked_right": 0.9551148414611816, "blocked_mass_within_tolerance": 0.9479424953460693, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9790757894515991, "movement_mass_outside_feasible": 0.0017020382219925523, "sampled_16_step_error_median": 0.7176865339279175, "sampled_16_step_within_tolerance": 0.3322314049586777}
-motion prototypes [[0.0, 0.0], [0.0, 1.0], [0.0, -1.0], [-1.0, 0.0], [1.0, 0.0]]
-motion pass 0 loss -2.1004
-motion pass 1 loss -4.0792
-motion pass 2 loss -4.6613
-motion pass 3 loss -5.0071
-motion pass 4 loss -5.1998
-motion pass 5 loss -5.4580
-motion pass 6 loss -5.7880
-motion pass 7 loss -6.0550
-motion check {"within_tolerance_loglik": -0.03222322836518288, "movement_commands": 4282, "movement_right": 0.9740775227546692, "blocked_right": 0.9405010342597961, "blocked_mass_within_tolerance": 0.9258292317390442, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9799536466598511, "movement_mass_outside_feasible": 0.0018492639064788818, "sampled_16_step_error_median": 0.3159017562866211, "sampled_16_step_within_tolerance": 0.6942148760330579}
-{"transitions": 49338, "movement": 23782, "blocked": 4910, "arms": {"mdn_sample": {"one_step_move": 0.7204188108444214, "one_step_blocked": 0.699185311794281, "one_step_moved": 0.7259432077407837, "pose16": 0.19632714986801147, "median16": 1.4419827461242676}, "mdn_mode": {"one_step_move": 0.9136742353439331, "one_step_blocked": 0.7095723152160645, "one_step_moved": 0.9667761921882629, "pose16": 0.4144894480705261, "median16": 0.786473274230957}, "categorical_sample": {"one_step_move": 0.9777142405509949, "one_step_blocked": 0.9443991780281067, "one_step_moved": 0.9863819479942322, "pose16": 0.8681055307388306, "median16": 0.0}, "categorical_mode": {"one_step_move": 0.9840635657310486, "one_step_blocked": 0.95152747631073, "one_step_moved": 0.9925286173820496, "pose16": 0.904981255531311, "median16": 0.0}, "prototypes_sample": {"one_step_move": 0.9730468392372131, "one_step_blocked": 0.9694501161575317, "one_step_moved": 0.9739826321601868, "pose16": 0.37008288502693176, "median16": 0.6899476051330566}, "prototypes_mode": {"one_step_move": 0.9862921833992004, "one_step_blocked": 0.9822810888290405, "one_step_moved": 0.987335741519928, "pose16": 0.3355841636657715, "median16": 0.6469945907592773}}, "prototypes": [[0.0, 0.0], [0.0, 1.0], [0.0, -1.0], [-1.0, 0.0], [1.0, 0.0]], "prototypes_offset_max": 0.7197602391242981, "prototypes_spread_median": 0.040442291647195816, "motion_stage_a": {"restarts": [{"within_tolerance_loglik": -0.03199216350913048, "movement_commands": 4282, "movement_right": 0.9761793613433838, "blocked_right": 0.9561586380004883, "blocked_mass_within_tolerance": 0.9393413066864014, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9831212759017944, "movement_mass_outside_feasible": 0.0024434346705675125, "sampled_16_step_error_median": 0.46857699751853943, "sampled_16_step_within_tolerance": 0.5454545454545454, "seed": 0}, {"within_tolerance_loglik": -0.029514627531170845, "movement_commands": 4282, "movement_right": 0.9787482619285583, "blocked_right": 0.9551148414611816, "blocked_mass_within_tolerance": 0.9479424953460693, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9790757894515991, "movement_mass_outside_feasible": 0.0017020382219925523, "sampled_16_step_error_median": 0.7176865339279175, "sampled_16_step_within_tolerance": 0.3322314049586777, "seed": 1}, {"within_tolerance_loglik": -0.03222322836518288, "movement_commands": 4282, "movement_right": 0.9740775227546692, "blocked_right": 0.9405010342597961, "blocked_mass_within_tolerance": 0.9258292317390442, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9799536466598511, "movement_mass_outside_feasible": 0.0018492639064788818, "sampled_16_step_error_median": 0.3159017562866211, "sampled_16_step_within_tolerance": 0.6942148760330579, "seed": 2}], "chosen_seed": 1}}
+motion prototypes {"protos": [[0.0, 0.0], [0.0, 1.0], [0.0, -1.0], [-1.0, 0.0], [1.0, 0.0]], "scale": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]}
+motion pass 0 loss -17.4972
+motion pass 1 loss -18.0794
+motion pass 2 loss -18.3367
+motion pass 3 loss -18.3699
+motion pass 4 loss -18.3890
+motion pass 5 loss -18.3964
+motion pass 6 loss -18.3987
+motion pass 7 loss -18.4102
+motion check {"within_tolerance_loglik": -0.024460582062602043, "movement_commands": 4282, "movement_right": 0.9789817929267883, "blocked_right": 0.9728600978851318, "blocked_mass_within_tolerance": 0.9619309306144714, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9866116046905518, "movement_mass_outside_feasible": 0.0005226584034971893, "sampled_16_step_error_median": 0.0004642359563149512, "sampled_16_step_within_tolerance": 0.8661157024793389}
+motion prototypes {"protos": [[0.0, 0.0], [0.0, 1.0], [0.0, -1.0], [-1.0, 0.0], [1.0, 0.0]], "scale": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]}
+motion pass 0 loss -17.5052
+motion pass 1 loss -18.0035
+motion pass 2 loss -18.3124
+motion pass 3 loss -18.3770
+motion pass 4 loss -18.3854
+motion pass 5 loss -18.3949
+motion pass 6 loss -18.4016
+motion pass 7 loss -18.4092
+motion check {"within_tolerance_loglik": -0.02482232078909874, "movement_commands": 4282, "movement_right": 0.9775805473327637, "blocked_right": 0.9603340029716492, "blocked_mass_within_tolerance": 0.9532546401023865, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.985819399356842, "movement_mass_outside_feasible": 0.001006332808174193, "sampled_16_step_error_median": 0.0004697450785897672, "sampled_16_step_within_tolerance": 0.8541322314049586}
+motion prototypes {"protos": [[0.0, 0.0], [0.0, 1.0], [0.0, -1.0], [-1.0, 0.0], [1.0, 0.0]], "scale": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]}
+motion pass 0 loss -17.5179
+motion pass 1 loss -18.0794
+motion pass 2 loss -18.3355
+motion pass 3 loss -18.3714
+motion pass 4 loss -18.3904
+motion pass 5 loss -18.3990
+motion pass 6 loss -18.3966
+motion pass 7 loss -18.4065
+motion check {"within_tolerance_loglik": -0.03470434993505478, "movement_commands": 4282, "movement_right": 0.9682391285896301, "blocked_right": 0.9572024941444397, "blocked_mass_within_tolerance": 0.9495331645011902, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9809096455574036, "movement_mass_outside_feasible": 0.0013727903133258224, "sampled_16_step_error_median": 0.00048828125, "sampled_16_step_within_tolerance": 0.8090909090909091}
+{"transitions": 49338, "movement": 23782, "blocked": 4910, "arms": {"mdn_sample": {"one_step_move": 0.7204188108444214, "one_step_blocked": 0.699185311794281, "one_step_moved": 0.7259432077407837, "pose16": 0.19632714986801147, "median16": 1.4419827461242676}, "mdn_mode": {"one_step_move": 0.9136742353439331, "one_step_blocked": 0.7095723152160645, "one_step_moved": 0.9667761921882629, "pose16": 0.4144894480705261, "median16": 0.786473274230957}, "categorical_sample": {"one_step_move": 0.9777142405509949, "one_step_blocked": 0.9443991780281067, "one_step_moved": 0.9863819479942322, "pose16": 0.8681055307388306, "median16": 0.0}, "categorical_mode": {"one_step_move": 0.9840635657310486, "one_step_blocked": 0.95152747631073, "one_step_moved": 0.9925286173820496, "pose16": 0.904981255531311, "median16": 0.0}, "prototypes_sample": {"one_step_move": 0.9740560054779053, "one_step_blocked": 0.97535640001297, "one_step_moved": 0.9737176895141602, "pose16": 0.8701459765434265, "median16": 0.0004715919494628906}, "prototypes_mode": {"one_step_move": 0.9818350076675415, "one_step_blocked": 0.981670081615448, "one_step_moved": 0.9818779230117798, "pose16": 0.9160460829734802, "median16": 0.0}}, "prototypes": [[0.0, 0.0], [0.0, 1.0], [0.0, -1.0], [-1.0, 0.0], [1.0, 0.0]], "prototypes_offset_max": 0.0, "prototypes_spread_median": 9.99999901978299e-05, "motion_stage_a": {"restarts": [{"within_tolerance_loglik": -0.024460582062602043, "movement_commands": 4282, "movement_right": 0.9789817929267883, "blocked_right": 0.9728600978851318, "blocked_mass_within_tolerance": 0.9619309306144714, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9866116046905518, "movement_mass_outside_feasible": 0.0005226584034971893, "sampled_16_step_error_median": 0.0004642359563149512, "sampled_16_step_within_tolerance": 0.8661157024793389, "seed": 0}, {"within_tolerance_loglik": -0.02482232078909874, "movement_commands": 4282, "movement_right": 0.9775805473327637, "blocked_right": 0.9603340029716492, "blocked_mass_within_tolerance": 0.9532546401023865, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.985819399356842, "movement_mass_outside_feasible": 0.001006332808174193, "sampled_16_step_error_median": 0.0004697450785897672, "sampled_16_step_within_tolerance": 0.8541322314049586, "seed": 1}, {"within_tolerance_loglik": -0.03470434993505478, "movement_commands": 4282, "movement_right": 0.9682391285896301, "blocked_right": 0.9572024941444397, "blocked_mass_within_tolerance": 0.9495331645011902, "movement_moved": 0.7762727737426758, "other_right": 1.0, "mass_within_tolerance_of_realised": 0.9809096455574036, "movement_mass_outside_feasible": 0.0013727903133258224, "sampled_16_step_error_median": 0.00048828125, "sampled_16_step_within_tolerance": 0.8090909090909091, "seed": 2}], "chosen_seed": 0}}

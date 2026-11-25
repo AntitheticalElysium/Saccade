@@ -146,3 +146,31 @@ Stage A took 86 s; the gates 9 s. **All three gates pass.**
     among tied candidates.
   - It is a change to the read's behaviour, so it waits for review. The open choice belongs with the learned
     retrieval score planned for when the read is revisited.
+
+## Discussion support: the read's redundancy, whole-frame retrieval, repeats at write (11-25 night)
+
+`retrieval_eda.py`, `retrieval_eda.json`. Scoring only, on the CPU, on the coverage gate's episodes with the sense
+present. Nothing is trained or changed. It supports the user's 11-25 questions on a learned retrieval, reading whole
+frames, and learned writes.
+
+- **The committed read encodes the same sightings many times** (first 400 frames of 8 episodes, 2,031 frames).
+  - Per frame, 1,373 valid candidate slots hold 1,153 distinct stored sightings, from 39 frames (at most 60).
+  - Per 16-frame tile, the denoiser read's unit, 21,788 slots hold 3,128 distinct sightings from 85 frames. The
+    candidate network therefore encodes each distinct sighting about 7.0 times per pass.
+- **Whole frames: one well-chosen earlier frame covers almost every revisit cell** (the gate's 14,041 revisit cells;
+  the committed read's coverage is 0.957 with 25 slots per cell).
+
+  | Earlier frames read | 1 | 2 | 4 | 8 | 16 |
+  |---|---:|---:|---:|---:|---:|
+  | Greedy cover by true positions | 0.993 | 1.000 | 1.000 | 1.000 | 1.000 |
+  | Ranked by what they saw beyond the last 8 frames | 0.963 | 0.972 | 0.987 | 0.995 | 0.998 |
+  | Ranked by overlap with the view | 0.594 | 0.663 | 0.757 | 0.847 | 0.919 |
+  | Ranked by the code's similarity | 0.616 | 0.653 | 0.687 | 0.710 | 0.735 |
+  | The latest frames | 0.000 | 0.068 | 0.162 | 0.295 | 0.458 |
+
+  - The greedy cover never needs more than 2 frames (median 1).
+  - Ranking by similarity or overlap picks the frames the temporal window already holds. The useful frames are those
+    that saw what the window didn't.
+- **Repeats at write.** 97.3% of cell writes (484,726 of 497,984) re-sight a place already stored. Only 7.6% of those
+  repeat the newest stored token exactly; the L1 distance has median 0.21 and 90th percentile 2.74 over the 16
+  channels. So exact repeats are rare: deciding "already known" needs a judgement.

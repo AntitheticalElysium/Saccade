@@ -1,0 +1,97 @@
+{
+ "A_read_redundancy": {
+  "frames": 2031,
+  "per_frame": {
+   "valid_slots_mean": 1373.1580502215656,
+   "distinct_sightings_mean": 1153.1506646971934,
+   "distinct_frames_mean": 39.20777941900542,
+   "distinct_frames_max": 60
+  },
+  "per_16_frame_tile": {
+   "tiles": 128,
+   "valid_slots_mean": 21788.15625,
+   "distinct_sightings_mean": 3127.625,
+   "slots_per_distinct_sighting": 6.966358259062388,
+   "distinct_frames_mean": 84.703125
+  },
+  "seconds": 9.359543085098267
+ },
+ "B_frame_retrieval": {
+  "revisit_cells": 14041,
+  "frames_with_revisits": 2059,
+  "k": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "coverage": {
+   "overlap": [
+    0.594,
+    0.6625,
+    0.7567,
+    0.847,
+    0.9187,
+    0.9716,
+    0.9901
+   ],
+   "beyond_window": [
+    0.9626,
+    0.9724,
+    0.9869,
+    0.9953,
+    0.9981,
+    0.9989,
+    0.9992
+   ],
+   "code": [
+    0.6161,
+    0.6527,
+    0.6865,
+    0.7104,
+    0.7351,
+    0.7874,
+    0.859
+   ],
+   "recent": [
+    0.0,
+    0.0678,
+    0.1615,
+    0.2952,
+    0.458,
+    0.6062,
+    0.7509
+   ],
+   "greedy": [
+    0.9926,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "greedy_frames_for_full_cover": {
+   "median": 1.0,
+   "p90": 1.0,
+   "max": 2
+  }
+ },
+ "C_duplicates_at_write": {
+  "resighted": 484726,
+  "exact_equal_to_newest": 36880,
+  "entries_all": 497984,
+  "l1_to_newest_quantiles": {
+   "0.1": 0.0302886962890625,
+   "0.25": 0.11181640625,
+   "0.5": 0.2130126953125,
+   "0.75": 0.8613739013671875,
+   "0.9": 2.74493408203125
+  }
+ },
+ "seconds": 17.85327649116516
+}

@@ -644,10 +644,12 @@ class PlaceMemory:
         bi = torch.arange(self.B, device=DEV)
         arr[bi, t] = torch.where(act.view(-1, *([1] * (val.dim() - 1))), val.to(arr.dtype), arr[bi, t])
 
-    def predict(self, t, a, d, sensed=None):
+    def predict(self, t, a, d, sensed=None, active=None):
         """Move: frame t [B]'s code is the previous code plus the step of the sensed motion d [B, 2] (motion units), or,
         where sensed [B] is False, of the motion model's most likely move, whose variance accumulates. sensed None: every
-        lane sensed (Classic), and the motion model isn't run."""
+        lane sensed (Classic), and the motion model isn't run. active [B]: the lanes stepping (None: all); the others keep
+        their code (11-26: training's StreamBatch passes t = 0 for lanes not stepping, which reset their codes to zero
+        mid-episode about every 240 frames; the 11-24 code committed the path only for active lanes)."""
         if sensed is None:
             m, var = d, torch.zeros(self.B, device=DEV)
         else:
@@ -656,8 +658,11 @@ class PlaceMemory:
             m, var = torch.where(sensed[:, None], d, mode), torch.where(sensed, torch.zeros_like(v), v)
         self.motion_used = m
         start = (t == 0)
-        self.path = torch.where(start[:, None], torch.zeros_like(self.path), self.path + self.step_code(m))
-        self.var = torch.where(start, torch.zeros_like(self.var), self.var + var)
+        path = torch.where(start[:, None], torch.zeros_like(self.path), self.path + self.step_code(m))
+        var = torch.where(start, torch.zeros_like(self.var), self.var + var)
+        if active is not None:
+            path, var = torch.where(active[:, None], path, self.path), torch.where(active, var, self.var)
+        self.path, self.var = path, var
         return self.path, self.var
 
     def read(self, t, xq, TH=None, budget=None, Fm=None):

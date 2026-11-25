@@ -310,3 +310,57 @@ This run's recipe exactly, with the motion input never reaching the world (its n
   -0.030; surprising first-sighting agreement 0.300 against 0.308).
 - Next, fixed before results: `no_outage_1124.py`, the 11-24 code itself with its outage schedule removed, with its
   bars in its docstring.
+
+## The 11-24 code without its outages: not the outages (11-26; `no_outage_1124.py`, `run_1124_no_outage/`)
+
+The 11-24 code itself (commit 9f70d3de, run as `run_v9e.sh` ran it), with its outage schedule replaced by none:
+withheld share 0.0, no corrections or proposals in `run_1124_no_outage/train_log.json`. 2,000 updates at 3.76 s each,
+then its own reading 1.
+
+| Surprising revisit gain | 2-16 | 17-64 | 65-256 | 257+ | Gain when the best candidate is right | Identity swap |
+|---|---:|---:|---:|---:|---:|---:|
+| 11-24 run (outages on 21.8% of frames) | +0.516 [0.495, 0.535] | +0.494 [0.467, 0.520] | +0.431 | +0.288 | 0.463 | +0.376 |
+| 11-24 code, no outages | **+0.521** [0.498, 0.540] | **+0.499** [0.473, 0.524] | +0.433 | +0.280 | 0.472 | +0.393 |
+| This code, two runs (stage B; no motion input) | +0.440 / +0.435 | +0.355 / +0.368 | +0.225 / +0.289 | +0.061 / +0.148 | 0.315 / 0.331 | +0.266 / +0.256 |
+
+- **Inside the "not the outages" bars** (>= +0.495 and >= +0.467). Two runs of the 11-24 code agree, two runs of this
+  code agree, and the two codes are 0.08 apart at 2-16. So the difference is in this code's training, not in the
+  outages or the trajectory.
+- The empty control stays at zero (-0.005 / -0.022). First-sighting agreement 0.335 (surprising) and 0.859
+  (predictable).
+
+## The cause: training reset the location code mid-episode (11-26; `train_path_check.py`, `reset_check.py`)
+
+**Does training give the read the features the readings compute?** Stage B's own first 60 chunks went through
+StreamBatch as training ran them. The same per-frame inputs went through the readings' path (`capture`, no graphs), for
+the 8 lanes whose episode starts inside the window (1,895 frames, 119,385 drawn cells). Candidate order among exact
+ties is fragile (see the ties section), so the comparison uses what is invariant to it:
+
+| Training path against the readings path | Cells whose candidate count differs | Cells whose sorted similarities differ |
+|---|---:|---:|
+| This code, as trained | **7.8%** | **26.2%** |
+| This code, without CUDA graphs | 7.8% | 26.2% |
+| This code, with the 11-24 tie-break (/ frames, not / capacity) | 7.8% | 27.1% |
+| The 11-24 code (its outages removed) | 0.0% | 8.3% |
+| **This code, fixed** | **0.0%** | **6.2%** |
+
+- **The fault.** `PlaceMemory.predict` set a lane's code to zero where its t was 0. StreamBatch passes t = 0 for the
+  lanes not stepping at that frame. Mixed steps occur when a lane recomputes its prefix frames after an episode switch
+  (a quirk the two codes share: the next chunk's prefix still shows the old episode, so that lane resets twice while
+  the others read their cache). The 11-24 code committed the path only for active lanes.
+- **How often.** `reset_check.py` counts 259 mid-episode resets in the first 60 chunks, every lane affected: about one
+  per 240 frames per lane (`reset_check_before_fix.json`).
+- **What it did.** After a reset a lane writes new frames at codes offset from everything it stored before. In
+  training, older sightings came back with the wrong place and the wrong code difference, so the world learned that
+  memory beyond the last reset is unreliable. That fits a shortfall that grows with the gap (0.08 at 2-16, 0.21 at
+  65-256), weaker use when the best candidate is right (0.315 against 0.463), and a weaker identity swap.
+- **What it did not touch.** The readings, gates and retrieval scoring step all lanes together with their true t, so
+  they never reset. This is why the swap check found the memories interchangeable. Everything measured on this stage
+  B's denoiser was measured on a world trained under the fault: reading 1, the identity swap, the motion-use test
+  (followed 0.25) and the null check's magnitudes. The retrieval-only results stand (coverage, ties, glimpse,
+  retrieval EDA).
+- **The fix.** `predict` takes the stepping lanes (`active`), and the others keep their code. Afterwards the reset
+  count is 0 (`reset_check.json`) and the training path matches the readings as closely as the 11-24 code's does
+  (above).
+- Next, with bars fixed before results: `fixed_stage_b.py`, stage B's recipe exactly (with the motion input) on the
+  fixed code, then reading 1.

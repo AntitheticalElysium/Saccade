@@ -1,0 +1,125 @@
+{
+ "chunks": 60,
+ "lanes": [
+  {
+   "lane": 2,
+   "episode": 4636,
+   "frames": 66,
+   "count_differs": 0,
+   "sims_differ": 213,
+   "rows_differ": 2288,
+   "present_per_cell": {
+    "train": 19.503607503607505,
+    "readings": 19.503607503607505
+   },
+   "first_count_difference": null
+  },
+  {
+   "lane": 3,
+   "episode": 3669,
+   "frames": 335,
+   "count_differs": 0,
+   "sims_differ": 2332,
+   "rows_differ": 15340,
+   "present_per_cell": {
+    "train": 22.17370291400142,
+    "readings": 22.17370291400142
+   },
+   "first_count_difference": null
+  },
+  {
+   "lane": 4,
+   "episode": 6363,
+   "frames": 123,
+   "count_differs": 0,
+   "sims_differ": 605,
+   "rows_differ": 6029,
+   "present_per_cell": {
+    "train": 18.098335269066975,
+    "readings": 18.098335269066975
+   },
+   "first_count_difference": null
+  },
+  {
+   "lane": 5,
+   "episode": 3212,
+   "frames": 247,
+   "count_differs": 0,
+   "sims_differ": 1440,
+   "rows_differ": 12510,
+   "present_per_cell": {
+    "train": 20.98939656834394,
+    "readings": 20.98939656834394
+   },
+   "first_count_difference": null
+  },
+  {
+   "lane": 6,
+   "episode": 569,
+   "frames": 146,
+   "count_differs": 0,
+   "sims_differ": 229,
+   "rows_differ": 7707,
+   "present_per_cell": {
+    "train": 20.59252011306806,
+    "readings": 20.59252011306806
+   },
+   "first_count_difference": null
+  },
+  {
+   "lane": 7,
+   "episode": 6044,
+   "frames": 316,
+   "count_differs": 0,
+   "sims_differ": 2546,
+   "rows_differ": 14856,
+   "present_per_cell": {
+    "train": 22.117942535664053,
+    "readings": 22.117942535664053
+   },
+   "first_count_difference": null
+  },
+  {
+   "lane": 10,
+   "episode": 4897,
+   "frames": 400,
+   "count_differs": 0,
+   "sims_differ": 1616,
+   "rows_differ": 20860,
+   "present_per_cell": {
+    "train": 22.27079365079365,
+    "readings": 22.27079365079365
+   },
+   "first_count_difference": null
+  },
+  {
+   "lane": 11,
+   "episode": 3886,
+   "frames": 262,
+   "count_differs": 0,
+   "sims_differ": 907,
+   "rows_differ": 13576,
+   "present_per_cell": {
+    "train": 20.982188295165393,
+    "readings": 20.982188295165393
+   },
+   "first_count_difference": null
+  }
+ ],
+ "delivered_again": {
+  "frames": 236,
+  "differ": 9,
+  "max_abs_diff": 73.5625
+ },
+ "total": {
+  "frames": 1895,
+  "cells": 119385,
+  "count_differs": 0,
+  "sims_differ": 9888,
+  "rows_differ": 93166,
+  "count_differs_share": 0.0,
+  "sims_differ_share": 0.08282447543661264,
+  "rows_differ_share": 0.7803827951585207,
+  "seconds": 79.91750645637512
+ }
+}

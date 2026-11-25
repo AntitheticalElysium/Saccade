@@ -168,7 +168,7 @@ class StreamBatch:
                     idx = [i for i, k in enumerate(keys) if k == key]
                     self.cS[key] = self.cS.get(key, 0) + cd[idx].sum(0); self.cN[key] = self.cN.get(key, 0) + len(idx)
             with torch.no_grad():
-                x, var = self.mem.predict(tt, pa[:, j], d)
+                x, var = self.mem.predict(tt, pa[:, j], d, active=act)
                 f, _ = self.mem.read(tt, x, Fm=int(tvec.max()))
                 self.mem.write(tt, P[:, j], V[:, j], G[:, j], fixs[:, j], x, var, act)
             out[nl, j] = f[nl].half(); mo[nl, j] = self.mem.motion_used[nl]

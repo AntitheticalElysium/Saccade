@@ -174,3 +174,59 @@ frames, and learned writes.
 - **Repeats at write.** 97.3% of cell writes (484,726 of 497,984) re-sight a place already stored. Only 7.6% of those
   repeat the newest stored token exactly; the L1 distance has median 0.21 and 90th percentile 2.74 over the 16
   channels. So exact repeats are rare: deciding "already known" needs a judgement.
+
+## Stage B and its readings (11-25 night; `stage_b.log`, `run/train_log.json`, `eval_2000.json`, `dream_2000.json`)
+
+**Training.** 2,000 updates, 2.94 s each, 0.37 s of it in the memory; peak 2.86 GiB allocated, 3.84 reserved. The
+read's output weight grew from 0 to a norm of 1.37 (the 11-24 run: 1.51), and the motion input's to 0.54.
+
+**Reading 1, revisits with the sense present (120 panel episodes): fails its bar.** Class-matched revisit minus first
+sighting, surprising cells:
+
+| Gap | This run | Empty memory | Wrong donors | The 11-24 run | Bar |
+|---|---:|---:|---:|---:|---|
+| 2-16 | **+0.440** [0.419, 0.460] | -0.007 | -0.006 | +0.516 | ≥ +0.470 |
+| 17-64 | **+0.355** [0.332, 0.380] | -0.030 | -0.019 | +0.494 | ≥ +0.469 |
+| 65-256 | +0.225 | -0.059 | -0.045 | +0.431 | — |
+| 257+ | +0.061 | -0.034 | +0.006 | +0.288 | — |
+
+- Emptying the memory removes the whole gain, so what gain there is comes from the read.
+- **The guard on surprising first sightings fails narrowly:** 0.308, against 0.311 (P1.5's 0.341 minus 0.03). The
+  predictable guard holds: 0.838 against 0.829.
+- **The shortfall grows with the gap:** -0.08 at 2-16, -0.14 at 17-64, -0.21 at 65-256, -0.23 beyond.
+- **Retrieval is not where it changed.** The read's best candidate is the right cell on 0.973 of revisit reads, with
+  136 wrong cells, identical to the 11-24 run. But drawing gains 0.315 when it is right, against 0.463 then, and loses
+  0.079 when it is wrong, against 0.053.
+- The fine swap changes nothing (+0.438).
+
+**Reading 6, the identity swap: fails its bar.** Plausible donors from another place are drawn as their class 0.563 of
+the time, against 0.297 with empty memory: **+0.266** (bar ≥ +0.30; the 11-24 run +0.376).
+
+**Reading 4, dreams (16 steps from 2 real starts per episode, 4 draws, matched noise and motion draws): passes.**
+
+| Gap | Memory | Empty | Recorded motion | Memory minus empty (paired) | Recorded minus memory |
+|---|---:|---:|---:|---|---|
+| ≤ 16 | 0.849 | 0.634 | 0.881 | **+0.215** [0.186, 0.245] | +0.032 [0.019, 0.046] |
+| 17-64 | 0.786 | 0.545 | 0.813 | +0.241 [0.202, 0.279] | +0.028 [0.016, 0.042] |
+| 65+ | 0.709 | 0.540 | 0.735 | +0.169 [0.121, 0.221] | +0.025 [0.009, 0.045] |
+
+- The sampled position is right at step 16 on 0.782 of draws (the 11-24 run: 0.372).
+- Motion errors now cost about 3 points of agreement.
+
+**Does the world use the motion it is told? Fails its bar.** On movement commands, the drawn camera shift follows the
+told motion on 0.25 of steps when told it moved and 0.24 when told it stayed, where the record had the opposite (bar
+> 0.5). Told the recorded motion, the drawing follows it on 0.88 and 0.83. So a conflicting motion moves the drawing
+on about a quarter of steps; mostly, the world draws what the command and the view imply. In training the sensed
+motion always agrees with them, so the input adds little the world needs. Navigation World Models warns about this:
+an action input can be ignored when other cues predict the outcome. Which outcome the drawing shows when it does not
+follow was not recorded.
+
+**Candidate causes of reading 1's shortfall, not yet separated** (one seed each; the 11-24 run was not bitwise
+reproducible across processes):
+- the motion input, trained at the same time as the read;
+- training without outages (the 11-24 run withheld the sense on part of its frames);
+- the memory's other candidates (the retrained code and view key), since only the best candidate is known to match;
+- seed variation.
+
+A separating check would read the 11-24 checkpoint with this memory's candidates, and this checkpoint with the 11-24
+memory's. It is not run: it waits for review.

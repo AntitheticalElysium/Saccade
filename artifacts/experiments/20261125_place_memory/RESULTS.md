@@ -261,3 +261,28 @@ On 2,965 revisit cells (the first 400 frames of 8 gate episodes, the panel's own
 So retrieval is blind to the glimpse: it never prefers a sighting the eye looked at. Only the read's attention sees
 the fine token, through the candidates retrieval happened to keep. In Classic's terrain test the fine token changes
 nothing (the fine swap, above), so this costs little here; it would where acuity matters.
+
+## Does the null slot make the number read dynamic? (11-26; `null_check.py`, `null_check.json`; the user asked)
+
+This stage B's denoiser and memory, reading 1's panel, draws and seeds. Each read call drops, per head, the candidates
+weighted below that head's null (an oracle of what a retriever would have to predict), against a control dropping the
+same number per head and cell at random. The full arm reproduces reading 1 exactly.
+
+| Paired difference from the full read | Surprising, first | Surprising, revisit | Predictable, first | Predictable, revisit |
+|---|---|---|---|---|
+| Drop below the null | -0.008 [-0.010, -0.005] | **+0.002** [0.001, 0.003] | +0.001 [0.000, 0.002] | +0.001 [0.001, 0.001] |
+| Drop as many at random | +0.014 [0.011, 0.017] | **-0.012** [-0.015, -0.009] | -0.016 [-0.018, -0.014] | -0.004 [-0.005, -0.003] |
+
+| Null arm, per drawn cell | Surprising, first | Surprising, revisit | Predictable, first | Predictable, revisit |
+|---|---:|---:|---:|---:|
+| Candidates present | 22.7 | 23.4 | 22.7 | 23.5 |
+| Kept above the null (median; 10th-90th) | 11.5 (7.6-15.2) | 17.2 (11.3-23.0) | 11.3 (7.5-15.0) | 17.7 (11.5-23.1) |
+| The null's share of attention | 0.023 | 0.006 | 0.023 | 0.006 |
+
+- **The null identifies what matters.** Dropping what it outweighs costs nothing on revisits, while dropping as many at
+  random costs 1.2 points on surprising revisits. The revisit gain moves from +0.440 / +0.355 to +0.448 / +0.368.
+- **The count adapts, but it is not sparse.** About 17 candidates survive on revisits against about 11 on first
+  sightings, where no candidate shows the place. The null takes only 2.3% of attention even where nothing helps.
+  The read can mute itself through its values, so the null weight is not a calibrated "nothing here".
+- **On surprising first sightings, dropping at random helps (+0.014) and the null rule hurts (-0.008).** There the read
+  trusts candidates of other places, and the null rule keeps exactly those.

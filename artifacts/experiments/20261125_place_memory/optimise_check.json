@@ -1,0 +1,16 @@
+{
+ "ms_per_batched_step": {
+  "gated": 4.637526157788208,
+  "refactored_eager": 4.815803798951413,
+  "compiled": 3.511284949476285
+ },
+ "first_pass_with_compilation_s": 74.18551278114319,
+ "refactored_vs_gated": {
+  "max_feature_diff": 0.0,
+  "candidates_identical_share": 1.0
+ },
+ "compiled_vs_eager": {
+  "max_feature_diff": 22.973474502563477,
+  "candidates_identical_share": 0.8325867022156085
+ }
+}

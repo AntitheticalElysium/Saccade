@@ -152,7 +152,7 @@ class StreamBatch:
                     self.cS[key] = self.cS.get(key, 0) + cd; self.cN[key] = self.cN.get(key, 0) + 1
             with torch.no_grad():
                 x, var = self.mem.predict(tt, pa[:, j], d)
-                f, _ = self.mem.read(tt, x)
+                f, _ = self.mem.read(tt, x, Fm=int(tvec.max()))
                 self.mem.write(tt, P[:, j], V[:, j], G[:, j], fixs[:, j], x, var, act)
             out[nl, j] = f[nl].half(); mo[nl, j] = self.mem.motion_used[nl]
             sl = tt[nl] % 16
@@ -579,7 +579,7 @@ def reading4(update, smoke=False, H=16, MF=4):
                             opp = torch.zeros(2, device=DEV) if bool(rec_m.abs().sum() > 0) else torch.tensor(CMD[a_], dtype=torch.float32, device=DEV)
                         step[sl["opposite"]] = opp
                         pose = pose + parts["code"].step(step)
-                        f, _ = dm.read(dm.n.clone(), pose)
+                        f, _ = dm.read(dm.n.clone(), pose, Fm=t + j)
                         f[sl["empty"]] = 0
                     with torch.no_grad(), shared_noise(g, Bn, A_, MF), TR.autocast(DEV, cfg):
                         memc = S.cond(model.belief.memory(bp)[:, None], rs[:, None])

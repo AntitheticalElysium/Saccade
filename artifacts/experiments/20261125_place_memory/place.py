@@ -507,6 +507,103 @@ def train_view_key(data, parts):
 
 # ---------------------------------------------------------------- the memory
 
+def read_core(TH, wm, vkey, tok_, unc_, light_, win_, g_, dream_, psi, wp, cells, world, t, xq, unc_now, width, cap, k1, k2, k3):
+    """The world's read for frame t [B] drawn at code xq [B, PH], on the stored frames given [B, F, ...] (associative,
+    no coordinate cutoff). The sightings written before t are brought into reach by three cues:
+    - the code, per drawn cell: the views whose code is most similar to the drawn view's (NOM first, then one view per
+      place, newest first on ties: a pool of POOL places), and in them each drawn cell's most similar sightings, at most
+      k1, one per view;
+    - what is seen: the views whose key is nearest that of the latest frame (available before the target);
+    - recency: the latest views.
+    For the last two, the candidate is the view's cell whose code best matches the drawn cell's. A view is offered to a
+    drawn cell once. Each candidate carries its code difference (the read's relative code) and similarity, ordered by
+    similarity. A pure function of its tensors, so it compiles. Returns the features [B, 63, KC_, FEAT] and the
+    candidates' frames, cells and validity [B, 63, K]."""
+    B, Fm = TH.shape[:2]
+    dev = TH.device
+    bi = torch.arange(B, device=dev)
+    fr_ = torch.arange(Fm, device=dev)
+    valid = (fr_[None] < t[:, None]) & wm.any(-1)
+    rec = 1e-6 * fr_.float() / cap                                       # exact ties: newer first
+    q = xq[:, None] + psi[:MAP][None]                                    # [B, 63, PH]
+    qc, qs = q.cos(), q.sin()
+    held = torch.zeros(B, MAP, Fm, dtype=torch.bool, device=dev)
+    dec = lambda th: th @ wp.T
+
+    def match(views, vok):
+        E = TH[bi[:, None], views][:, :, None] + psi[cells][None, None]
+        wmc = wm[bi[:, None], views][:, :, cells] & vok[..., None]
+        sim = (torch.einsum("bcp,bknp->bckn", qc, E.cos()) + torch.einsum("bcp,bknp->bckn", qs, E.sin())) / PH
+        return sim.masked_fill(~wmc[:, None], -float("inf")).max(-1)
+
+    F_parts, C_parts, S_parts = [], [], []
+    nheld = 0
+    if k1:
+        s1 = (torch.cos(TH - xq[:, None]).mean(-1) + rec).masked_fill(~valid, -float("inf"))
+        kk = min(NOM, Fm)
+        sv, si = s1.topk(kk, dim=-1)
+        okk = torch.isfinite(sv)
+        Dv = dec(torch.gather(TH, 1, si[..., None].expand(-1, -1, PH)))
+        close = (Dv[:, :, None] - Dv[:, None]).abs().amax(-1) < width
+        earlier = torch.ones(kk, kk, dtype=torch.bool, device=dev).tril(-1)
+        first = okk & ~(close & earlier & okk[:, None, :]).any(-1)
+        order = torch.argsort((~first).to(torch.int8), dim=-1, stable=True)[:, :POOL]
+        pool, pok = torch.gather(si, 1, order), torch.gather(first, 1, order)
+        sb, nb = match(pool, pok)
+        kq = min(k1, pool.shape[1])
+        sv1, j1 = sb.topk(kq, dim=-1)
+        f1 = torch.gather(pool[:, None].expand(-1, MAP, -1), 2, j1)
+        held = held | torch.zeros_like(held).scatter(2, f1, torch.isfinite(sv1)); nheld = kq
+        F_parts.append(f1); C_parts.append(torch.gather(nb, 2, j1)); S_parts.append(sv1)
+    for k, which in ((k2, "seen"), (k3, "recent")):
+        if k:
+            if which == "seen":
+                s = torch.einsum("bd,bfd->bf", vkey[bi, (t - 1).clamp(min=0)], vkey) + rec
+            else:
+                s = fr_.float()[None].expand(B, -1)
+            s = s.masked_fill(~valid, -float("inf"))
+            sv, si = s.topk(min(k + nheld, Fm), dim=-1)
+            vok = torch.isfinite(sv)
+            sb, nb = match(si, vok)
+            fs = si[:, None].expand(-1, MAP, -1)
+            free = vok[:, None] & ~torch.gather(held, 2, fs)
+            Kp = si.shape[1]
+            keep = free & (free.cumsum(-1) <= k)
+            ks = min(k, Kp)
+            j = torch.where(keep, Kp - torch.arange(Kp, device=dev), 0).topk(ks, dim=-1).indices
+            kj, fj = torch.gather(keep, 2, j), torch.gather(fs, 2, j)
+            held = held | torch.zeros_like(held).scatter(2, fj, kj); nheld += ks
+            F_parts.append(fj); C_parts.append(torch.gather(nb, 2, j))
+            S_parts.append(torch.gather(sb, 2, j).masked_fill(~kj, -float("inf")))
+    f_, nb, sb = torch.cat(F_parts, -1), torch.cat(C_parts, -1), torch.cat(S_parts, -1)
+    K = f_.shape[-1]
+    ok = torch.isfinite(sb) & world[None, :, None]
+    sb = torch.where(ok, sb, torch.full_like(sb, -2.0))
+    s_, so = sb.sort(-1, descending=True)
+    ok, nb, f_ = torch.gather(ok, 2, so), torch.gather(nb, 2, so), torch.gather(f_, 2, so)
+    c_ = cells[nb]
+    bi3 = bi[:, None, None]
+    agef = PR.age_features((t[:, None, None] - f_).float(), ok)
+    tok = tok_[bi3, f_, c_].float()
+    wconf = (1 / (1 + unc_[bi3, f_]))[..., None]
+    light = light_[bi3, f_]
+    hitj = win_[bi3, f_] == c_[..., None]
+    fpres = hitj.any(-1) & ok
+    j = hitj.float().argmax(-1)
+    fine = g_[bi3, f_, j].float() * fpres[..., None]
+    crop = F.one_hot(j, 9).float() * fpres[..., None]
+    rel = TH[bi3, f_] + psi[c_] - q[:, :, None]
+    unc = unc_now[:, None, None, None].expand(-1, MAP, K, 1)
+    dre = dream_[bi3, f_].float()[..., None]
+    f = torch.cat([agef, tok, wconf, light, fine, fpres[..., None].float(), crop, rel, s_[..., None], unc, dre], -1)
+    out = torch.zeros(B, MAP, KC_, FEAT, device=dev)
+    out[:, :, :K] = f * ok[..., None]
+    return out, f_, c_, ok
+
+
+READ = torch.compile(read_core, dynamic=False) if os.environ.get("PLACE_COMPILE", "0") == "1" else read_core
+
+
 class PlaceMemory:
     """B streams (lanes), capacity C frames each, on the GPU. Each frame stores its code, its world cells' tokens, its
     view key, lighting, the eye's fine tokens and window, and the uncertainty of its code (zero when the motion was
@@ -525,6 +622,7 @@ class PlaceMemory:
         self.n = z(B, dt=torch.long)
         self.frames = torch.arange(C, device=DEV)
         self.last_read = None
+        self.frame = None                                                # the latest frame index, from the host (run_lanes)
 
     def reset(self, lanes):
         if not len(lanes):
@@ -561,103 +659,20 @@ class PlaceMemory:
         return self.path, self.var
 
     def read(self, t, xq, TH=None, budget=None, Fm=None):
-        """Recall: the world's read for frame t [B], drawn at code xq [B, PH] (associative, no coordinate cutoff). The
-        sightings written before t are brought into reach by three cues:
-        - the code, per drawn cell: the views whose code is most similar to the drawn view's (NOM first, then one view
-          per place, newest first on ties: a pool of POOL places), and in them each drawn cell's most similar
-          sightings, at most budget[0], one per view;
-        - what is seen: the views whose key is nearest that of the latest frame (available before the target);
-        - recency: the latest views.
-        For the last two, the candidate is the view's cell whose code best matches the drawn cell's. A view is offered to
-        a drawn cell once. Each candidate carries its code difference (the read's relative code) and similarity,
-        ordered by similarity. Returns the features [B, 63, KC_, FEAT] and each drawn cell's best candidate (frame,
-        cell, ok); all candidates stay in last_read. Fm: the frames written so far, from the host (no device sync); the
-        read works on them padded to the next power of two (frames not yet written are masked), so its shapes take few
-        values (11-25, for compilation; results unchanged)."""
+        """Recall: the world's read for frame t [B], drawn at code xq [B, PH] (read_core). Fm: the frames written so far,
+        from the host (no device sync); the read works on them padded to the next power of two, so its shapes take few
+        values (11-25, for compilation). Returns the features [B, 63, KC_, FEAT] and each drawn cell's best candidate
+        (frame, cell, ok); all candidates stay in last_read."""
         TH = self.TH if TH is None else TH
-        k1, k2, k3 = budget or BUDGET
-        B, bi = self.B, torch.arange(self.B, device=DEV)
         tab = tables(self.p)
-        cells = tab["cells"]
-        world = tab["world"][:MAP]
-        out = torch.zeros(B, MAP, KC_, FEAT, device=DEV)
         self.last_read = None
-        Fm = int(t.max()) if Fm is None else int(Fm)
-        if Fm == 0 or not len(cells):
-            return out, None
-        Fm = min(self.C, 1 << (Fm - 1).bit_length())                     # the bucket
-        fr_ = self.frames[:Fm]
-        valid = (fr_[None] < t[:, None]) & self.wm[:, :Fm].any(-1)
-        rec = 1e-6 * fr_.float() / self.C                                # exact ties: newer first
-        q = xq[:, None] + self.psi[:MAP][None]                           # [B, 63, PH]
-        qc, qs = q.cos(), q.sin()
-        held = torch.zeros(B, MAP, Fm, dtype=torch.bool, device=DEV)
-
-        def match(views, vok):
-            """Each drawn cell's similarity to each view's world cells, and the best cell per view [B, 63, K]."""
-            E = TH[bi[:, None], views][:, :, None] + self.psi[cells][None, None]
-            wmc = self.wm[bi[:, None], views][:, :, cells] & vok[..., None]
-            sim = (torch.einsum("bcp,bknp->bckn", qc, E.cos()) + torch.einsum("bcp,bknp->bckn", qs, E.sin())) / PH
-            return sim.masked_fill(~wmc[:, None], -float("inf")).max(-1)
-
-        F_parts, C_parts, S_parts = [], [], []
-        nheld = 0
-        if k1:
-            s1 = (torch.cos(TH[:, :Fm] - xq[:, None]).mean(-1) + rec).masked_fill(~valid, -float("inf"))
-            kk = min(NOM, Fm)
-            sv, si = s1.topk(kk, dim=-1)
-            okk = torch.isfinite(sv)
-            Dv = self.dec(torch.gather(TH, 1, si[..., None].expand(-1, -1, PH)))
-            close = (Dv[:, :, None] - Dv[:, None]).abs().amax(-1) < WIDTH
-            earlier = torch.ones(kk, kk, dtype=torch.bool, device=DEV).tril(-1)
-            first = okk & ~(close & earlier & okk[:, None, :]).any(-1)
-            order = torch.argsort((~first).to(torch.int8), dim=-1, stable=True)[:, :POOL]
-            pool, pok = torch.gather(si, 1, order), torch.gather(first, 1, order)
-            sb, nb = match(pool, pok)
-            kq = min(k1, pool.shape[1])
-            sv1, j1 = sb.topk(kq, dim=-1)
-            f1 = torch.gather(pool[:, None].expand(-1, MAP, -1), 2, j1)
-            held = held | torch.zeros_like(held).scatter(2, f1, torch.isfinite(sv1)); nheld = kq
-            F_parts.append(f1); C_parts.append(torch.gather(nb, 2, j1)); S_parts.append(sv1)
-        for k, score in ((k2, lambda: torch.einsum("bd,bfd->bf", self.vkey[bi, (t - 1).clamp(min=0)], self.vkey[:, :Fm]) + rec),
-                         (k3, lambda: fr_.float()[None].expand(B, -1))):
-            if k:                                                        # the cue's best views, enough that each cell
-                s = score().masked_fill(~valid, -float("inf"))           # still has k after skipping those it holds
-                sv, si = s.topk(min(k + nheld, Fm), dim=-1)
-                vok = torch.isfinite(sv)
-                sb, nb = match(si, vok)
-                fs = si[:, None].expand(-1, MAP, -1)
-                free = vok[:, None] & ~torch.gather(held, 2, fs)
-                Kp = si.shape[1]
-                keep = free & (free.cumsum(-1) <= k)
-                ks = min(k, Kp)
-                j = torch.where(keep, Kp - torch.arange(Kp, device=DEV), 0).topk(ks, dim=-1).indices
-                kj, fj = torch.gather(keep, 2, j), torch.gather(fs, 2, j)
-                held = held | torch.zeros_like(held).scatter(2, fj, kj); nheld += ks
-                F_parts.append(fj); C_parts.append(torch.gather(nb, 2, j))
-                S_parts.append(torch.gather(sb, 2, j).masked_fill(~kj, -float("inf")))
-        f_, nb, sb = torch.cat(F_parts, -1), torch.cat(C_parts, -1), torch.cat(S_parts, -1)
-        K = f_.shape[-1]
-        ok = torch.isfinite(sb) & world[None, :, None]
-        sb = torch.where(ok, sb, torch.full_like(sb, -2.0))
-        s_, so = sb.sort(-1, descending=True)
-        ok, nb, f_ = torch.gather(ok, 2, so), torch.gather(nb, 2, so), torch.gather(f_, 2, so)
-        c_ = cells[nb]
-        bi3 = bi[:, None, None]
-        agef = PR.age_features((t[:, None, None] - f_).float(), ok)
-        tok = self.tok[bi3, f_, c_].float()
-        wconf = (1 / (1 + self.unc[bi3, f_]))[..., None]
-        light = self.light[bi3, f_]
-        hitj = self.win[bi3, f_] == c_[..., None]
-        fpres = hitj.any(-1) & ok
-        j = hitj.float().argmax(-1)
-        fine = self.g[bi3, f_, j].float() * fpres[..., None]
-        crop = F.one_hot(j, 9).float() * fpres[..., None]
-        rel = TH[bi3, f_] + self.psi[c_] - q[:, :, None]
-        unc = self.unc[bi, (t - 1).clamp(min=0)][:, None, None, None].expand(-1, MAP, K, 1)
-        dre = self.dream[bi3, f_].float()[..., None]
-        f = torch.cat([agef, tok, wconf, light, fine, fpres[..., None].float(), crop, rel, s_[..., None], unc, dre], -1)
-        out[:, :, :K] = f * ok[..., None]
+        Fm = int(Fm if Fm is not None else self.frame if self.frame is not None else t.max())
+        if Fm == 0 or not len(tab["cells"]):
+            return torch.zeros(self.B, MAP, KC_, FEAT, device=DEV), None
+        Fb = min(self.C, 1 << (Fm - 1).bit_length())                     # the bucket
+        out, f_, c_, ok = READ(TH[:, :Fb], self.wm[:, :Fb], self.vkey[:, :Fb], self.tok[:, :Fb], self.unc[:, :Fb], self.light[:, :Fb],
+                               self.win[:, :Fb], self.g[:, :Fb], self.dream[:, :Fb], self.psi, self.wp, tab["cells"], tab["world"][:MAP],
+                               t, xq, self.unc[torch.arange(self.B, device=DEV), (t - 1).clamp(min=0)], WIDTH, self.C, *(budget or BUDGET))
         self.last_read = (f_, c_, ok)
         return out, (f_[..., 0], c_[..., 0], ok[..., 0])
 
@@ -695,6 +710,7 @@ def run_lanes(parts, eps, masks=None, hook=None, post_hook=None):
         for t in range(C):
             tt = torch.full((B,), t, device=DEV, dtype=torch.long)
             active = tt <= Tt
+            mem.frame = t
             x, var = mem.predict(tt, A[:, t], d[:, t], None if Wm is None else ~Wm[:, t])
             xpre[:, t] = x
             if hook is not None:

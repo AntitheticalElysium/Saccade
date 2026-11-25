@@ -179,6 +179,8 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
     with shared_noise(img, B), W.TR.autocast(DEV, cfg):
         for dt in range(1 - P, 1):
             den.place_input = expand(features[t + dt][None].to(DEV).float())[:, None]
+            if hasattr(den, "mem_motion"):                               # the real prefix: its sensed motion
+                den.motion_input = expand(torch.as_tensor(pos[t + dt] - pos[t + dt - 1], dtype=torch.float32, device=DEV)[None])[:, None]
             cache = m.context_pass(den, tuple(expand(at(k, dt)).float()[:, None] for k in ("p", "g", "v")), expand(at("prev_action", dt))[:, None],
                                    s.cond(model.belief.memory(expand(at("bp", dt)).float())[:, None], expand(rin[:, P - 1 + dt])[:, None]),
                                    expand(at("fix", dt))[:, None], cache, cfg, img)
@@ -193,7 +195,7 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
             if cl >= 0:
                 seen[tuple(pos[k] + off)] = (k, cl)
     rec, sl = [], {a: slice(i * DRAWS, (i + 1) * DRAWS) for i, a in enumerate(ARMS)}
-    f_last = None                                                        # the previous dream step's read (diagnosis)
+    f_last, b_last = None, None                                          # the previous step's read and belief (diagnosis)
     for j in range(1, H + 1):
         cmd = int(tokens["action"][t + j - 1])
         a = torch.full((B,), cmd, device=DEV, dtype=torch.long)
@@ -207,7 +209,7 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
         step[sl["oracle"]] = target
         if hook is not None:
             hook(e=int(e), t=t, j=j, cmd=cmd, target=target, last_p=last_p, last_v=last_v, real_p=at("p", j - 1).float(),
-                 real_v=at("v", j - 1).float(), sl=sl, bp=bp, f_prev=f_last)
+                 real_v=at("v", j - 1).float(), sl=sl, bp=b_last, f_prev=f_last)
         pose += parts["code"].step(step)
         f, _ = mem.read(mem.n.clone(), pose)
         f_last = f
@@ -215,6 +217,8 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
         with shared_noise(img, B), W.TR.autocast(DEV, cfg):
             memc = s.cond(model.belief.memory(bp)[:, None], rs[:, None])
             den.place_input = f[:, None]
+            if hasattr(den, "mem_motion"):                               # the dream: the committed (sampled) motion
+                den.motion_input = step[:, None]
             out = tuple(x[:, 0].float() for x in m.sample(den, dims, a[:, None], memc, fix[:, None], cache, cfg, img))
             reads0, _, _ = s.history(model, out[0], state=rm)
             feat = model.outcome.features(bp, s.embed(model, m.Percept(*out, fix), reads0)).float()
@@ -227,6 +231,7 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
             yy, carry = model.belief(model.belief.tokens(emb[:, None], reward[:, None], done[:, None], nxt[:, None]), carry)
             cache = m.context_pass(den, tuple(x[:, None] for x in out), a[:, None], memc, fix[:, None], cache, cfg, img)
         bp, rs, rm = yy[:, 1].float(), nrm, nrm
+        b_last = yy[:, 0].float()                                        # the belief after the dreamed frame (S2's reader's input)
         mem.write_dream(pose, out[0], out[2], out[1], fix)
         last_p, last_v = out[0], out[2]
         render = W.B_.terrain(readers, out[0][:, None], out[2][:, None])[:, 0].reshape(B, -1)

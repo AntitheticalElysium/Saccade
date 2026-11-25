@@ -131,6 +131,7 @@ class BatchMemory:
         mc = self.step_code(mode)
         self.mstep = torch.where(sensed[:, None], torch.zeros_like(mc), mc); self.mvar = var
         stepc = torch.where(sensed[:, None], self.step_code(d), mc)
+        self.motion_used = torch.where(sensed[:, None], d, mode)         # the committed motion, which the world is told (11-25)
         path = torch.where((t == 0)[:, None], torch.zeros_like(self.path), self.path + stepc)
         self.path_next = path                                            # the motion-only code, kept apart (Codex)
         v = torch.where(sensed, torch.full_like(var, LOC.SENSED_VAR), var)

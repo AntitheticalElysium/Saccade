@@ -61,7 +61,8 @@ def factory(proto):
                 a = torch.full((len(last_p),), cmd, device=DEV, dtype=torch.long)
                 stay = lambda pp, vv, aa: L.box_logprob(*proto(pp, vv, aa), torch.zeros(len(aa), 2, device=DEV), L.WIDTH).exp()
                 pd, pr = stay(last_p, last_v, a), float(stay(real_p, real_v, a[:1])[0])
-                sb = R["belief"](bp.half())["sleep"].argmax(-1).bool()         # the dream's belief: asleep? (11-25)
+                sb = (R["belief"](bp.half())["sleep"].argmax(-1).bool() if bp is not None   # the dream's belief after the
+                      else torch.zeros(len(last_p), dtype=torch.bool, device=DEV))          # dreamed frame: asleep? (11-25)
                 if f_prev is not None:                                   # the memory's best candidate for the target
                     cand = f_prev[:, k, 0]                               # cell: its stored token read for its kind
                     has = cand[:, 0] > 0

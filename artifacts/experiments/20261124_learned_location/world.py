@@ -66,10 +66,27 @@ def install(den):
         o = torch.einsum("btchn,btcnhd->btchd", att.softmax(-1), v).flatten(-2)
         return torch.cat([cell + den.mem_out(o).to(cell.dtype), tok[..., MAP:, :]], -2), ang
     den.embed = with_memory
+    den.mem_motion = nn.Sequential(nn.Linear(2, 64), nn.GELU(), nn.Linear(64, den.W)).to(dev)
+    nn.init.zeros_(den.mem_motion[-1].weight); nn.init.zeros_(den.mem_motion[-1].bias)
+    den.motion_input, den.motion_sub = None, None
+    cond = den.cond
+
+    def with_motion(code, prev_action):
+        """The committed motion [B, T, 2] (motion units) added to the conditioning beside the command (AGENT.md decision
+        6 point 1, 11-25; Navigation World Models' route). Starts at zero: the world begins as trained."""
+        c = cond(code, prev_action)
+        mi = den.motion_input
+        if mi is None:
+            return c
+        if mi.shape[0] != prev_action.shape[0]:
+            mi = den.motion_sub
+        return c + den.mem_motion(mi.float()).to(c.dtype)
+    den.cond = with_motion
     loss = M.shortcut_loss
 
     def shortcut_loss(d, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, start, levels=None, noise=None):
         d.place_sub = d.place_input[bootstrap]
+        d.motion_sub = d.motion_input[bootstrap] if d.motion_input is not None else None
         return loss(d, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, start, levels, noise)
     M.shortcut_loss = shortcut_loss
 
@@ -89,6 +106,7 @@ class StreamBatch:
         self.out = torch.zeros(n, self.C, dtype=torch.bool, device=DEV)
         self.cache = torch.zeros(n, 16, MAP, KC_, FEAT, device=DEV, dtype=torch.float16)
         self.cache_t = torch.full((n, 16), -1, dtype=torch.long)
+        self.cache_m = torch.zeros(n, 16, 2, device=DEV)
         self.cS, self.cN = {}, {}
         self.withheld = 0; self.steps = 0
 
@@ -101,6 +119,7 @@ class StreamBatch:
         ei, ts, valid = chunk["ep_index"], chunk["ts"], chunk["valid"]
         n, L = ei.shape
         out = torch.zeros(n, L, MAP, KC_, FEAT, device=DEV, dtype=torch.float16)
+        mo = torch.zeros(n, L, 2, device=DEV)                            # each frame's committed motion (11-25)
         pa = torch.as_tensor(chunk["prev_action"], device=DEV)
         fixs = torch.as_tensor(chunk["fixation"], device=DEV)
         P, V, G = Pc.p.float(), Pc.v.float(), Pc.g.float()
@@ -118,7 +137,7 @@ class StreamBatch:
                 if t <= self.last[b]:
                     sl = t % 16
                     assert int(self.cache_t[b, sl]) == t
-                    out[b, j] = self.cache[b, sl]; continue
+                    out[b, j] = self.cache[b, sl]; mo[b, j] = self.cache_m[b, sl]; continue
                 new.append(b); tvec[b] = t
                 if t > 0:
                     dvec[b] = self.spos[self.start[e] + t] - self.spos[self.start[e] + t - 1]
@@ -141,10 +160,11 @@ class StreamBatch:
             out[nl, j] = f[nl].half()
             sl = tt[nl] % 16
             self.cache[nl, sl] = f[nl].half(); self.cache_t[nl.cpu(), sl.cpu()] = tt[nl].cpu()
+            mo[nl, j] = self.mem.motion_used[nl]; self.cache_m[nl, sl] = self.mem.motion_used[nl]
             for b in new:
                 self.last[b] = int(tvec[b])
             self.steps += len(new); self.withheld += int((~sensed[nl]).sum())
-        return out
+        return out, mo
 
 
 def train(updates=2000, saves=(1000, 2000)):
@@ -183,7 +203,8 @@ def train(updates=2000, saves=(1000, 2000)):
         with torch.no_grad(), TR.autocast(DEV, cfg):
             Pc = model.perception(fr, fx)
         torch.cuda.synchronize(); tm0 = time.time()
-        feats = sb.feats(chunk, Pc).cpu()                               # off the GPU while the world trains (memory)
+        feats, motion = sb.feats(chunk, Pc)
+        feats = feats.cpu()                                              # off the GPU while the world trains (memory)
         torch.cuda.synchronize(); tmem += time.time() - tm0
         torch.cuda.empty_cache()                                         # 11-25: hand the memory phase's freed pages back
                                                                          # before the backward (update ~530 ran out at 4.60
@@ -196,6 +217,7 @@ def train(updates=2000, saves=(1000, 2000)):
         opt.zero_grad(set_to_none=True)
         for rows in np.array_split(np.arange(d["streams"]), micro):
             den.place_input = feats[rows].to(DEV)                       # half precision, as cached
+            den.motion_input = motion[rows]
             terms, c_new, cache_new, rec_new = TR.p1_losses(model, D.select(chunk, rows), M.carry_rows(carry, rows), cache[rows],
                                                             None, cfg, boot[rows], base + u, None, record[rows], None)
             (terms["g1"] / micro).backward()
@@ -599,6 +621,7 @@ def reading4(update, smoke=False, H=16, MF=4):
                 with torch.no_grad(), TR.autocast(DEV, cfg):
                     for dt in range(1 - P, 1):
                         den.place_input = ctx(dt)[:, None]
+                        den.motion_input = rep(torch.as_tensor(pos[t + dt] - pos[t + dt - 1], dtype=torch.float32, device=DEV)[None])[:, None]
                         cache = M.context_pass(den, tuple(rep(at(k, dt)).float()[:, None] for k in ("p", "g", "v")),
                                                rep(at("prev_action", dt))[:, None],
                                                S.cond(model.belief.memory(rep(at("bp", dt)).float())[:, None], rep(rin[:, P - 1 + dt])[:, None]),
@@ -633,6 +656,7 @@ def reading4(update, smoke=False, H=16, MF=4):
                     with torch.no_grad(), TR.autocast(DEV, cfg):
                         memc = S.cond(model.belief.memory(bp)[:, None], rs[:, None])
                         den.place_input = fj[:, None]
+                        den.motion_input = step[:, None]                 # the committed (sampled) motion (11-25)
                         out = M.sample(den, dims, pa[:, None], memc, fixj[:, None], cache, cfg, g)
                         out = tuple(x[:, 0].float() for x in out)
                         reads0, _, _ = S.history(model, out[0], state=rm)

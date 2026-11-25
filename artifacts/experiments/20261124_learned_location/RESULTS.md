@@ -147,6 +147,16 @@ of its interval against the categorical is exactly zero. `motion_parity.json`, `
   the same rows). That is the model's input.
 - In the model's own free dreams the split is the same: terrain 0.74, asleep 0.76, creature 0.21.
 - Of the shortfall from 1.0 on these rows, terrain carries about 40%, sleep 41% and creatures 19%.
+- **Follow-up checks (the user asked, 11-25):**
+  - **Sleep:** where the dreamed view lost it, the dream's belief has lost it too: 0.0 asleep, against 0.953 where
+    the view shows it. This reads the belief after the dreamed frame, which is the vector S2's reader was trained on.
+    The dream has woken the agent, so no extra input would recover it. That is world quality.
+  - **Creatures:** the memory holds a sighting of the target cell (1.00), but never the creature (0.00 kind right).
+    Creatures move, so memory can't say where one is now.
+  - **Terrain:** the memory's best candidate for the target cell holds its real kind 0.985-0.993 of the time. A
+    motion model that read memory would have the evidence it misreads in the dreamed view.
+- **What is at stake overall is small.** In dreams, short-gap terrain agreement is 87.6% with the prototypes against
+  91.7% with the recorded motion, so all of the remaining motion error costs at most 4 points.
 
 **The read's alignment of key-nominated views (AGENT.md decision 6 point 5, agreed 11-25): built, measured null.**
 - On 4 panel episodes with return-like outages, 419 drifted frames, the alignment changes 25% of the key cue's

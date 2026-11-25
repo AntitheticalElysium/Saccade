@@ -1,0 +1,61 @@
+# The place memory (AGENT.md decision 6, simplified 11-25): every size and learning setting, with its source.
+# Not here, because they come from the data: the tolerance (half the learned camera code's spacing), the camera
+# calibration (the first stage A's), and the number of distinct motion prototypes in Classic (five).
+
+sensor:
+  motion_resolution: 1.0      # the motion sensor's declared resolution. Craftax-Classic reports integer positions. A
+                              # robot declares its odometry's. "Same place" in the code's training means the same
+                              # sensed position at this resolution.
+
+code:                         # the location code (TEM-t's learned action-driven transition; Gao et al. 2019's form)
+  phases: 32                  # size (kept from 11-24)
+  steps: 2000                 # InfoNCE training (11-24)
+  queries: 256
+  negatives: 63               # half random in the episode, half from frames within `near_window` (hard negatives)
+  near_window: 8
+  temperature: 0.1            # InfoNCE temperature (SimCLR / CPC default)
+  lr: 1.0e-3                  # Adam
+
+motion:                       # learned prototype moves with offsets and spreads (BeT's form; VQ-BeT's codebook)
+  prototypes: 16              # codebook size; identical prototypes merge (Classic: its five moves)
+  hidden: 256                 # the mixture's size (11-24)
+  passes: 8
+  batch: 512
+  lr: 1.0e-3
+  clip: 1.0                   # gradient clipping (11-24 fix after the mixture collapsed)
+  restarts: [0, 1, 2]         # predeclared restarts (Codex, 11-24)
+  select_horizon: 16          # restarts are chosen by the sampled position at the dreams' horizon (AGENT.md decision 2:
+                              # DreamerV3's imag_length 15, DayDreamer 16)
+  select_draws: 4             # sampled draws per window when choosing (11-25)
+
+view_key:                     # the whole-view key the read's "what is seen" cue uses
+  size: 32
+  hidden: 128
+  steps: 3000
+  queries: 128
+  candidates: 64              # earlier views per query, sampled across the episode; soft targets in proportion to
+                              # the world they share with the query (11-25)
+  temperature: 0.1
+  lr: 1.0e-3
+
+read:                         # the world's read (AGENT.md decision 6 point 5)
+  slots: 25                   # candidates per drawn cell, plus the null slot (11-24; Codex 11-25: keep the budget)
+  cue_budgets: [12, 8, 4]     # the code, what is seen, recency. The one behaviour rule left: to become a single
+                              # learned retrieval score when the read is revisited.
+  nominate: 512               # the code cue's first views by similarity ...
+  pool: 48                    # ... kept one per place
+  heads: 4
+  head_dim: 16
+  kv_hidden: 128
+  rel_map: identity_init      # the learned map on code differences (11-24)
+
+motion_input:                 # the committed motion told to the world (11-25; Navigation World Models' route)
+  hidden: 64
+
+stage_b:                      # the read fine-tuned into P1.5's denoiser (stage 1's recipe)
+  updates: 2000
+  saves: [1000, 2000]
+  lr: 1.0e-4
+  warmup: 100
+  micro_batches_at_64: 4      # 4 x 4 streams: 2 x 8 ran out of memory on the 6 GB card (11-25)
+  lanes_in_readings: 8

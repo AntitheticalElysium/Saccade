@@ -126,6 +126,38 @@ of its interval against the categorical is exactly zero. `motion_parity.json`, `
 - **What remains is not the motion model's form.** Blocked moves from dreamed views are still 74% against 97.5% from
   real views. The blocked-move diagnosis is next.
 
+## The blocked-move diagnosis, and the read's view alignment (11-25)
+
+**Blocked moves in dreams: the evidence is lost for sleep and creatures, and misread for terrain**
+(`diagnosis_blocked.json`; PLAN, "the blocked-move diagnosis").
+- The matched replay, recorded motion, from the second dream step.
+- "Shows the evidence": the same S2 reader agrees on the dreamed and the real view before the move.
+- Probabilities are the motion model's (prototypes) for the blocked outcome.
+
+| Cause | Blocked steps (episodes) | Dream shows the evidence | From the real view | From the dreamed view | When the dream shows it | When it doesn't |
+|---|---|---|---|---|---|---|
+| Asleep | 124 (11) | 68.5% | 1.00 | 0.77 | **0.95** | 0.38 |
+| A creature in the target cell | 16 (4) | 18.8% | 0.96 | 0.21 | **1.00** | 0.03 |
+| Terrain | 136 (15) | **99.3%** | 0.94 | 0.80 | **0.80** | — |
+
+- **Sleep and creatures: the dream loses the evidence.** Where it is drawn, the model reads it almost perfectly.
+  This is the world's drawing, the known fade of self-fed dreams, which the world-quality track owns. The creature
+  rows are few.
+- **Terrain: the dream draws the obstacle, and the model is less sure from generated views** (0.80 against 0.94 on
+  the same rows). That is the model's input.
+- In the model's own free dreams the split is the same: terrain 0.74, asleep 0.76, creature 0.21.
+- Of the shortfall from 1.0 on these rows, terrain carries about 40%, sleep 41% and creatures 19%.
+
+**The read's alignment of key-nominated views (AGENT.md decision 6 point 5, agreed 11-25): built, measured null.**
+- On 4 panel episodes with return-like outages, 419 drifted frames, the alignment changes 25% of the key cue's
+  choices.
+- The right place within reach is unchanged:
+  - on revisit cells, 0.580 with or without (all cues), and 0.428 for the key alone;
+  - counting only views older than 16 frames, 12,800 against 12,797 hits.
+- The cause: the key nominates mostly recent views (median age 20 frames, 45% within 16). They share the current
+  drift, so code and alignment place them alike.
+- Switched off by default (`ALIGN_VIEWS=1` restores it), for the user's call.
+
 ## Cost against P1's budget, measured 11-25: about 10.5 h over P1 today, against a 2 h budget
 
 P1 is 12,500 updates of 64 steps and 3,125 of 256: 25,000 64-step equivalents, 13.7 h at P1.5's measured 2.03 s and

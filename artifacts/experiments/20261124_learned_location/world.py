@@ -511,7 +511,7 @@ class DreamMemory(BT.BatchMemory):
         n = t + 1
         TH = snap["TH"] if repaired else snap["THcur"]
         self.TH[:, :n] = TH[:n]
-        for name in ("wm", "tok", "light", "g", "win", "unc", "var", "vkey"):
+        for name in ("wm", "tok", "light", "g", "win", "unc", "var", "vkey", "ucode"):   # ucode: the read aligns views (11-25)
             getattr(self, name)[:, :n] = getattr(src, name)[b, :n]
         self.trail[:, :n] = snap["trail"][:n]; self.cur[:] = snap["cur"]; self.trail[:, n:] = snap["cur"]
         self.n[:] = n
@@ -532,6 +532,7 @@ class DreamMemory(BT.BatchMemory):
             near |= hit.any(-1)
         self.TH[:, i] = pose; self.wm[:, i] = world[None] & ~near
         self.vkey[:, i] = self.p["key"](p[:, tab["cells"]], v)
+        self.ucode[:, i] = self.p["cell"](p, v).half()
         self.tok[:, i] = p.half(); self.light[:, i] = v; self.g[:, i] = g.half(); self.win[:, i] = M.window(fix)
         self.unc[:, i] = 0; self.dream[:, i] = True; self.trail[:, i] = self.cur
         self.n += 1

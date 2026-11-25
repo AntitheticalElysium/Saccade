@@ -81,6 +81,10 @@ class BatchMemory:
         self.keep_log = False
         self.last = None                                                 # the last step's alignments (ref: diagnostics)
         self.last_read = None                                            # the last read's candidates (frame, cell, ok)
+        self.align_views = os.environ.get("ALIGN_VIEWS", "0") == "1"     # 11-25: key-nominated views aligned. Off: built,
+                                                                         # measured null on drifted frames (RESULTS), the
+                                                                         # user's call
+        self.last_aligned = None
 
     def reset(self, lanes):
         if not len(lanes):
@@ -140,7 +144,11 @@ class BatchMemory:
           sightings, at most `budget[0]`, one per view;
         - what is seen: views whose key is nearest that of the latest real frame (available before the target);
         - recency: the latest views.
-        For the last two, the candidate is the view's cell whose code best matches the drawn cell's. A view is offered to
+        For the last two, the candidate is the view's cell whose code best matches the drawn cell's. A view the key
+        nominated is first aligned with the latest frame (the verifier's hypotheses, with "none"); where the best is more
+        likely right than wrong, the predicted move since that frame is composed onto it and the view's cells are matched
+        from that pose, so evidence, not a possibly drifted code, picks them (AGENT.md decision 6 point 5, 11-25; Codex).
+        Otherwise the drawn code is used. A view is offered to
         a drawn cell once: the later cues skip the views that cell already holds (11-25: the pool, not the cell's own
         choices, had been marked as taken, so a small store filled 12 of 24 slots; Codex). Each candidate
         carries its code difference (the read's relative code) and similarity; candidates are ordered by similarity.
@@ -164,15 +172,38 @@ class BatchMemory:
         qc, qs = q.cos(), q.sin()
         held = torch.zeros(B, MAP, Fm, dtype=torch.bool, device=DEV)    # the views each drawn cell already holds
 
-        def match(views, vok):
-            """Each drawn cell's similarity to each view's world cells, and the best cell per view [B, 63, K]."""
+        def match(views, vok, qv=None):
+            """Each drawn cell's similarity to each view's world cells, and the best cell per view [B, 63, K]; qv
+            [B, K, 63, PH]: a query per view (aligned views), else the drawn cells' codes."""
             E = TH[bi[:, None], views][:, :, None] + self.psi[cells][None, None]       # [B, K, nW, PH]
             wmc = self.wm[bi[:, None], views][:, :, cells] & vok[..., None]
-            sim = (torch.einsum("bcp,bknp->bckn", qc, E.cos()) + torch.einsum("bcp,bknp->bckn", qs, E.sin())) / PH
+            if qv is None:
+                sim = (torch.einsum("bcp,bknp->bckn", qc, E.cos()) + torch.einsum("bcp,bknp->bckn", qs, E.sin())) / PH
+            else:
+                sim = (torch.einsum("bkcp,bknp->bckn", qv.cos(), E.cos()) + torch.einsum("bkcp,bknp->bckn", qv.sin(), E.sin())) / PH
             sb, nb = sim.masked_fill(~wmc[:, None], -float("inf")).max(-1)
             return sb, nb
 
-        F_parts, C_parts, S_parts = [], [], []
+        def aligned(views, vok):
+            """Each nominated view aligned with the latest frame: the drawn frame's query in that view's frame
+            [B, K, 63, PH] (the drawn code where no alignment is more likely right than wrong)."""
+            cc, tp = self.p["cell"], (t - 1).clamp(min=0)
+            uq = self.ucode[bi, tp][:, cells].float()
+            uc = self.ucode[bi[:, None], views][:, :, cells].float()
+            z = cc.evidence(torch.einsum("bce,bkde->bkcd", uq, uc))
+            wmc = self.wm[bi[:, None], views][:, :, cells]
+            xh, score, ovl = LOC.align(tab, z, wmc, TH[bi[:, None], views], vok, key="dcode")   # [B, K, nD, PH]
+            Lg = score.masked_fill(ovl == 0, -float("inf"))
+            Z = torch.logsumexp(torch.cat([Lg, cc.nu.expand(*Lg.shape[:2], 1)], -1), -1)
+            best = Lg.argmax(-1)
+            pb = torch.exp(torch.gather(Lg, 2, best[..., None])[..., 0] - Z)
+            ok = (pb >= LOC.ADMIT) & vok & (t > 0)[:, None]
+            x_prev = torch.gather(xh, 2, best[..., None, None].expand(-1, -1, 1, PH))[:, :, 0]
+            xd = torch.where(ok[..., None], x_prev + (xq - TH[bi, tp])[:, None], xq[:, None].expand_as(x_prev))
+            self.last_aligned = (ok.sum(), vok.sum())
+            return xd[:, :, None] + self.psi[:MAP][None, None]
+
+        F_parts, C_parts, S_parts, Q_parts = [], [], [], []              # Q: each candidate's query code
         nheld = 0                                                        # the most views any drawn cell holds so far
         if k1:
             s1 = (torch.cos(TH[:, :Fm] - xq[:, None]).mean(-1) + rec).masked_fill(~valid, -float("inf"))
@@ -191,13 +222,15 @@ class BatchMemory:
             f1 = torch.gather(pool[:, None].expand(-1, MAP, -1), 2, j1)
             held = held | torch.zeros_like(held).scatter(2, f1, torch.isfinite(sv1)); nheld = kq
             F_parts.append(f1); C_parts.append(torch.gather(nb, 2, j1)); S_parts.append(sv1)
-        for k, score in ((k2, lambda: torch.einsum("bd,bfd->bf", self.vkey[bi, (t - 1).clamp(min=0)], self.vkey[:, :Fm]) + rec),
-                         (k3, lambda: fr_.float()[None].expand(B, -1))):
+            Q_parts.append(q[:, :, None].expand(-1, -1, kq, -1))
+        for cue, (k, score) in enumerate(((k2, lambda: torch.einsum("bd,bfd->bf", self.vkey[bi, (t - 1).clamp(min=0)], self.vkey[:, :Fm]) + rec),
+                                          (k3, lambda: fr_.float()[None].expand(B, -1)))):
             if k:                                                        # the cue's best views, enough that each cell
                 s = score().masked_fill(~valid, -float("inf"))           # still has k after skipping those it holds
                 sv, si = s.topk(min(k + nheld, Fm), dim=-1)
                 vok = torch.isfinite(sv)
-                sb, nb = match(si, vok)                                  # [B, 63, K']
+                qv = aligned(si, vok) if cue == 0 and self.align_views else None
+                sb, nb = match(si, vok, qv)                              # [B, 63, K']
                 fs = si[:, None].expand(-1, MAP, -1)
                 free = vok[:, None] & ~torch.gather(held, 2, fs)
                 Kp = si.shape[1]
@@ -208,12 +241,16 @@ class BatchMemory:
                 held = held | torch.zeros_like(held).scatter(2, fj, kj); nheld += ks
                 F_parts.append(fj); C_parts.append(torch.gather(nb, 2, j))
                 S_parts.append(torch.gather(sb, 2, j).masked_fill(~kj, -float("inf")))
+                Q_parts.append(q[:, :, None].expand(-1, -1, ks, -1) if qv is None
+                               else torch.gather(qv.permute(0, 2, 1, 3), 2, j[..., None].expand(-1, -1, -1, PH)))
         f_ = torch.cat(F_parts, -1); nb = torch.cat(C_parts, -1); sb = torch.cat(S_parts, -1)   # [B, 63, K]
+        qd = torch.cat(Q_parts, 2)                                       # [B, 63, K, PH]
         K = f_.shape[-1]
         ok = torch.isfinite(sb) & world[None, :, None]
         sb = torch.where(ok, sb, torch.full_like(sb, -2.0))
         s_, so = sb.sort(-1, descending=True)
         ok = torch.gather(ok, 2, so); nb = torch.gather(nb, 2, so); f_ = torch.gather(f_, 2, so)
+        qd = torch.gather(qd, 2, so[..., None].expand(-1, -1, -1, PH))
         c_ = cells[nb]
         bi3 = bi[:, None, None]
         age = (t[:, None, None] - f_).float()
@@ -227,7 +264,7 @@ class BatchMemory:
         j = hitj.float().argmax(-1)
         fine = self.g[bi3, f_, j].float() * fpres[..., None]
         crop = F.one_hot(j, 9).float() * fpres[..., None]
-        rel = TH[bi3, f_] + self.psi[c_] - q[:, :, None]
+        rel = TH[bi3, f_] + self.psi[c_] - qd
         unc = self.unc[bi, (t - 1).clamp(min=0)][:, None, None, None].expand(-1, MAP, K, 1)
         dre = self.dream[bi3, f_].float()[..., None]
         f = torch.cat([agef, tok, wconf, light, fine, fpres[..., None].float(), crop, rel, s_[..., None], unc, dre], -1)

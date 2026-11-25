@@ -1581,8 +1581,41 @@ use.**
      state "preserved to the next episode, but not preserved between trials" (Duan et al. 2016).
    - A robot's life has no resets.
 
+**Simplified 11-25 (the user agreed): the loop P1 builds.** In Classic the motion sense is exact and always present.
+Every drift the corrective machinery fought came from outages the test imposed. So P1 builds the loop below, and
+tracking, recognition, trust and repair are shelved, alongside writing entries only when they add evidence.
+- **The loop, each awake frame:**
+  1. **Move.** The location code takes the step of the sensed motion through the learned transition (point 2).
+  2. **Recall.** The world's read brings earlier sightings into reach by the code, what is seen and recency (point 5).
+  3. **Imagine.** The world draws the frame, told the command and the committed motion (point 1).
+  4. **Remember.** The frame's code, tokens, view key and lighting are stored (point 3).
+- **Dreams** run the same loop with the motion model's sample, into an overlay (point 8). Imagination runs the prior
+  only: a dream has no observation to correct against. PlaNet's model predicts "without having access to all the
+  preceding observations" (Hafner et al. 2019).
+- **Shelved, kept in the design for when drift is real (a robot):**
+  - points 1's tracking by consecutive views, 2's corrections from recognition, the recognition part of 5, all of the
+    trust from independent evidence, and 4's repair;
+  - the training outages and return-like test events.
+- **Its replacement when needed is open.** One candidate is a learned location belief: a prior from the motion, a
+  posterior from a vote of the whole view against memory, TEM-t's gated correction with the gain learned (Backprop
+  KF's structure, trained end to end by the sense where present and by the world's prediction), and dreams running
+  the prior. It is not settled. The user: it doesn't address historical corrections, and is to be worked out when
+  needed.
+- **Why it is safe now:** frame-to-frame alignment did most of the correcting (drift 6.1 to 0.04 cells). Repair added
+  nothing measurable (`20261124_learned_location`, reading 3). The shelved parts held 14 of about 20 tuned constants
+  and roughly half the code. The step's cost halves: 8.0 against 17.4 ms per batched step.
+- **No behaviour rules in what P1 builds,** except the read's cue budgets (12, 8 and 4 views; the code cue's first 512
+  and 48 places). Those become one learned retrieval score when the read is revisited.
+  - The prototype count is a codebook size, and identical prototypes merge.
+  - The view key learns from soft targets: views are similar in proportion to the world they share.
+  - The code's "same place" is the same sensed position, at the motion sensor's declared resolution.
+- Sizes and learning settings are in one YAML with their sources (the user, 10-27).
+- **The read's alignment of key-nominated views is dropped.** It was built and measured null (11-25), and it relied on
+  the shelved verifier.
+
 **The design, locked 11-24 (the user: "this is a good design"; Codex agrees).** It supersedes every earlier
-location, address and read form in this decision. The test plan tests this design; it doesn't redefine it.
+location, address and read form in this decision. The test plan tests this design; it doesn't redefine it. Its
+tracking, recognition, trust and repair are shelved for P1 (above, 11-25).
 
 The principle: the agent learns how its observations line up across time. Where it is, is a learned code, not
 coordinates. Memory does two jobs: it recalls what was seen, and it helps the agent find where it is. That is TEM's

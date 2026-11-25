@@ -177,6 +177,9 @@ frames, and learned writes.
 
 ## Stage B and its readings (11-25 night; `stage_b.log`, `run/train_log.json`, `eval_2000.json`, `dream_2000.json`)
 
+This run was trained under a fault found on 11-26 (training reset the location code mid-episode; see "The cause"
+below). Its readings are the faulty world's. Stage B on the fixed code is in "Stage B on the fixed code" at the end.
+
 **Training.** 2,000 updates, 2.94 s each, 0.37 s of it in the memory; peak 2.86 GiB allocated, 3.84 reserved. The
 read's output weight grew from 0 to a norm of 1.37 (the 11-24 run: 1.51), and the motion input's to 0.54.
 
@@ -364,3 +367,37 @@ ties is fragile (see the ties section), so the comparison uses what is invariant
   (above).
 - Next, with bars fixed before results: `fixed_stage_b.py`, stage B's recipe exactly (with the motion input) on the
   fixed code, then reading 1.
+
+## Stage B on the fixed code: reading 1 passes (11-26; `fixed_stage_b.py`, `run_fixed/`)
+
+Stage B's recipe exactly (the read and the motion input, the same memory, streams, schedule and micro-batches) on the
+fixed code. 2,000 updates at 2.91 s each, 0.38 s of it in the memory; peak 2.86 GiB allocated, 3.84 reserved, as
+before. The read's output weight reached a norm of 1.46 (stage B 1.37, the 11-24 run 1.51), the motion input's 0.47
+(0.54).
+
+**Reading 1 (same panel, draws and seeds): recovers, and passes the PLAN's bar.**
+
+| Surprising revisit gain | 2-16 | 17-64 | 65-256 | 257+ | Gain when the best candidate is right | Identity swap |
+|---|---:|---:|---:|---:|---:|---:|
+| 11-24 run | +0.516 [0.495, 0.535] | +0.494 [0.467, 0.520] | +0.431 | +0.288 | 0.463 | +0.376 |
+| 11-24 code, no outages | +0.521 [0.498, 0.540] | +0.499 [0.473, 0.524] | +0.433 | +0.280 | 0.472 | +0.393 |
+| This code under the fault (stage B) | +0.440 [0.419, 0.460] | +0.355 [0.332, 0.380] | +0.225 | +0.061 | 0.315 | +0.266 |
+| **This code, fixed** | **+0.535** [0.514, 0.555] | **+0.513** [0.488, 0.538] | +0.440 [0.408, 0.474] | +0.304 [0.204, 0.377] | 0.473 | **+0.407** |
+
+- **Inside the "recovers" bars** (>= +0.495 and >= +0.467): the reset fault was the whole cause. The PLAN's bar
+  (within 0.10 of stage 1's +0.570 / +0.569, so >= +0.470 / +0.469) passes, and the identity swap passes its bar
+  (>= empty + 0.30): plausible donors from another place are drawn as their class 0.682 of the time, against 0.275
+  with empty memory.
+- **On revisits it draws what the 11-24 code draws, not better.** Raw agreement on surprising revisits is 0.851 /
+  0.825 / 0.760 / 0.660 by gap, against 0.856 / 0.832 / 0.769 / 0.662 for the 11-24 code without outages. The gain
+  reads 0.014 higher because the class-matched baseline, first sightings, is lower.
+- **First sightings are worse than the 11-24 code's, inside the guards.** Surprising 0.313 [0.301, 0.325] against
+  0.335 (guard >= 0.311, P1.5's 0.341 minus 0.03); predictable 0.814 [0.808, 0.822] against 0.859 (guard >= 0.799,
+  P1.5's 0.829 minus 0.03). The predictable one is the lowest of the five runs (the others 0.836, 0.838, 0.844,
+  0.859) and below P1.5's 0.829. Memory hurts surprising first sightings in every run (empty memory: 0.374 here, 0.388
+  for the 11-24 code), as the null check found: there the read trusts candidates of other places. Why this run's
+  first sightings sit lower is not measured; one run, so it is not separated from trajectory variation.
+- The empty control stays at zero at short gaps (-0.003 / -0.023), and the wrong donors give nothing (-0.007 /
+  -0.023). The best candidate is the right cell on 0.973 of revisit reads (136 wrong cells, as before); drawing loses
+  0.031 when it is wrong (stage B 0.079, the 11-24 run 0.053).
+

@@ -228,5 +228,36 @@ reproducible across processes):
 - the memory's other candidates (the retrained code and view key), since only the best candidate is known to match;
 - seed variation.
 
-A separating check would read the 11-24 checkpoint with this memory's candidates, and this checkpoint with the 11-24
-memory's. It is not run: it waits for review.
+## The swap check: the shortfall follows the trained denoiser (11-26; `swap_check.py`, `swap_check.json`; the user agreed)
+
+Reading 1 in one process, the same panel, draws and seeds, with the 11-24 and this run's denoisers and memories
+crossed. The 11-24 memory is its own code at commit 9f70d3de with its ninth stage A, as its reading 1 ran.
+
+| Denoiser | Memory | 2-16 | 17-64 | 65-256 | 257+ | Gain when the best candidate is right | Identity swap |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 11-24 | 11-24 | +0.516 | +0.494 | +0.431 | +0.288 | 0.463 | +0.376 |
+| 11-24 | this run's | +0.516 | +0.492 | +0.434 | +0.288 | 0.463 | +0.374 |
+| this run's | 11-24 | +0.442 | +0.366 | +0.225 | +0.066 | 0.319 | +0.266 |
+| this run's | this run's | +0.440 | +0.355 | +0.225 | +0.061 | 0.315 | +0.266 |
+| this run's, no motion told | this run's | +0.443 | +0.358 | +0.226 | +0.062 | 0.316 | +0.263 |
+
+- **The harness reproduces both committed readings exactly** (the diagonal).
+- **The memories are interchangeable:** each denoiser reads either memory to within 0.011.
+- **The motion told at reading time doesn't matter** (+0.443 without it).
+- **So the shortfall is in what training taught the denoiser.** The recipes are otherwise identical (learning rate,
+  warm-up, weight decay, micro-batches, streams, schedule). Two differences remain, plus seed variation:
+  - this run co-trained the motion input;
+  - the 11-24 run withheld the sense on 21.8% of its frames.
+- Next, fixed before results: `no_motion_stage_b.py`, this run's recipe without the motion input, with its bars in
+  its docstring.
+
+## The glimpse in retrieval (11-26; `glimpse_eda.py`, `glimpse_eda.json`; the user asked; scoring only, CPU)
+
+On 2,965 revisit cells (the first 400 frames of 8 gate episodes, the panel's own fixations):
+- 72.4% have an earlier sighting where the eye looked at that place;
+- of those, the read keeps a glimpsed right-place candidate on only 67.4%;
+- glimpsed sightings are 11.6% of the right-place sightings available and 10.9% of those kept.
+
+So retrieval is blind to the glimpse: it never prefers a sighting the eye looked at. Only the read's attention sees
+the fine token, through the candidates retrieval happened to keep. In Classic's terrain test the fine token changes
+nothing (the fine swap, above), so this costs little here; it would where acuity matters.

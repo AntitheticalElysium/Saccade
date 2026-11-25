@@ -1,0 +1,101 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+state keys {"old": {"missing": ["mem_motion.0.bias", "mem_motion.0.weight", "mem_motion.2.bias", "mem_motion.2.weight"], "unexpected": []}, "new": {"missing": [], "unexpected": []}}
+encoded 0/120
+/tmp/claude-1000/-home-antithetical-EPITA-PERSO-DynamicHorizons-Mamba-JEPA/9be39331-f260-4956-80ad-aa7aadc09647/scratchpad/oldloc_pkg/oldloc/location.py:340: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1523.)
+  dvec = torch.zeros(len(uniq), 2).index_reduce_(0, inv, dd, "mean", include_self=False)
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 8 of 120 237
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 16 of 120 440
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 24 of 120 584
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 32 of 120 770
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 40 of 120 971
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 48 of 120 1138
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 56 of 120 1321
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 64 of 120 1480
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 72 of 120 1687
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 80 of 120 1912
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 88 of 120 2119
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 96 of 120 2319
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 104 of 120 2539
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 112 of 120 2745
+batch 0
+batch 0
+batch 0
+batch 0
+batch 0
+episodes 120 of 120 2926
+denoiser_old/memory_old {"surprising/2-16": 0.516, "surprising/17-64": 0.494, "surprising/65-256": 0.431, "surprising/257-1000000000": 0.288} {"best_candidate_is_the_cell_share": 0.9727782225780625, "gain_when_right": 0.46280864197530863, "gain_when_wrong": -0.05330882352941176, "cells_wrong": 136} 0.376
+denoiser_new/memory_new {"surprising/2-16": 0.44, "surprising/17-64": 0.355, "surprising/65-256": 0.225, "surprising/257-1000000000": 0.061} {"best_candidate_is_the_cell_share": 0.9727782225780625, "gain_when_right": 0.3147119341563786, "gain_when_wrong": -0.07904411764705882, "cells_wrong": 136} 0.266
+denoiser_old/memory_new {"surprising/2-16": 0.516, "surprising/17-64": 0.492, "surprising/65-256": 0.434, "surprising/257-1000000000": 0.288} {"best_candidate_is_the_cell_share": 0.9727782225780625, "gain_when_right": 0.4632201646090535, "gain_when_wrong": -0.06066176470588235, "cells_wrong": 136} 0.374
+denoiser_new/memory_old {"surprising/2-16": 0.442, "surprising/17-64": 0.366, "surprising/65-256": 0.225, "surprising/257-1000000000": 0.066} {"best_candidate_is_the_cell_share": 0.9727782225780625, "gain_when_right": 0.3187242798353909, "gain_when_wrong": -0.08088235294117647, "cells_wrong": 136} 0.266
+denoiser_new/memory_new/no_motion_told {"surprising/2-16": 0.443, "surprising/17-64": 0.358, "surprising/65-256": 0.226, "surprising/257-1000000000": 0.062} {"best_candidate_is_the_cell_share": 0.9727782225780625, "gain_when_right": 0.31584362139917693, "gain_when_wrong": -0.08455882352941177, "cells_wrong": 136} 0.263

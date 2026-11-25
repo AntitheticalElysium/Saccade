@@ -173,8 +173,44 @@ class Calibration:
 
 # ---------------------------------------------------------------- learned parts
 
-class Motion(nn.Module):
-    """p(δ | view, lighting, command): a mixture density network (Bishop 1994) taught by the motion sense."""
+def box_logprob(lp, mu, ls, x, h):
+    """log P(|δ - x|∞ < h) for a mixture of diagonal Gaussians (log weights lp [N, K], means mu and log spreads ls
+    [N, K, 2]) at points x [N, ..., 2]: the probability of landing within the location's tolerance h of x. This is the
+    score dreams and tracking use (11-25): bounded, so exactly repeated outcomes can't buy it with sharp peaks."""
+    N, K = lp.shape
+    shp = (N,) + (1,) * (x.dim() - 2) + (K,)
+    mu_, sd_ = mu.reshape(shp + (2,)), ls.exp().reshape(shp + (2,))
+    xs = x[..., None, :]
+    Phi = lambda z: 0.5 * (1 + torch.erf(z / math.sqrt(2)))
+    m = (Phi((xs + h - mu_) / sd_) - Phi((xs - h - mu_) / sd_)).prod(-1)
+    return torch.logsumexp(lp.reshape(shp) + m.clamp_min(1e-30).log(), -1)
+
+
+def fit_prototypes(D, tight, kmax=64, iters=50, seed=0):
+    """Prototype moves fitted to the agent's sensed displacements D [N, 2] (k-means: Lloyd's iterations from a
+    k-means++ start, on the distinct displacements weighted by count): the fewest prototypes, up to kmax, that hold 99%
+    of the displacements within `tight` (max-axis) of their nearest prototype. Nothing is assumed about the motion's
+    values; in Classic they come out as its distinct moves (11-25)."""
+    U, W = torch.unique(D.float(), dim=0, return_counts=True)
+    W = W.float()
+    g = torch.Generator().manual_seed(seed)
+    for k in range(1, kmax + 1):
+        C = U[torch.multinomial(W, 1, generator=g)]
+        while len(C) < min(k, len(U)):
+            d2 = (U[:, None] - C[None]).pow(2).sum(-1).amin(-1)
+            C = torch.cat([C, U[torch.multinomial(W * d2 + 1e-12, 1, generator=g)]])
+        for _ in range(iters):
+            a = (U[:, None] - C[None]).pow(2).sum(-1).argmin(-1)
+            C = torch.stack([(U[a == j] * W[a == j, None]).sum(0) / W[a == j].sum() if (a == j).any() else C[j] for j in range(len(C))])
+        err = (U[:, None] - C[None]).abs().amax(-1).amin(-1)
+        if float(W[err <= tight].sum() / W.sum()) >= 0.99 or len(C) == len(U):
+            return C
+    return C
+
+
+class MDNMotion(nn.Module):
+    """p(δ | view, lighting, command): a mixture density network (Bishop 1994) taught by the motion sense. Replaced on
+    11-25 by Motion; kept to load checkpoints from before (the frozen stage B checkpoint's dreams)."""
 
     def __init__(self):
         super().__init__()
@@ -206,6 +242,51 @@ class Motion(nn.Module):
         c = torch.multinomial(lp.exp(), 1, generator=gen)[:, 0]
         i = torch.arange(len(mu), device=mu.device)
         return mu[i, c] + ls[i, c].exp() * torch.randn(mu[i, c].shape, device=mu.device, generator=gen)
+
+
+class Motion(nn.Module):
+    """p(δ | view, lighting, command) as learned prototype moves, each with an offset and a spread (amended 11-25;
+    AGENT.md decision 6 point 1; BeT's form, Shafiullah et al. 2022). The prototypes are fitted to the agent's own
+    sensed motion (fit_prototypes). A classifier over them reads the view, the lighting and the command; the offset and
+    the spread are learned on the prototype that happened. The interface is the mixture's it replaced: forward gives
+    (log weights, means, log spreads), so prediction, tracking and dreams read it unchanged."""
+
+    def __init__(self, protos):
+        super().__init__()
+        self.register_buffer("protos", protos.float().clone())
+        self.net = nn.Sequential(nn.Linear(NCELL * 16 + 8 + 17, 256), nn.GELU(), nn.Linear(256, 256), nn.GELU(),
+                                 nn.Linear(256, len(protos) * 5))
+
+    def forward(self, p, v, a):
+        o = self.net(torch.cat([p.flatten(1).float(), v.float(), F.one_hot(a.clamp(min=0), 17).float()], -1)).view(-1, len(self.protos), 5)
+        return o[..., 0].log_softmax(-1), self.protos + o[..., 1:3], o[..., 3:5].clamp(-7, 3)   # the floor is numerical only
+
+    def loss(self, p, v, a, d):
+        """Which prototype happened (cross-entropy); its offset (squared error, BeT's masked loss); its spread (the
+        Gaussian likelihood of the remaining residual, which doesn't move the offset)."""
+        lp, mu, ls = self(p, v, a)
+        i, k = torch.arange(len(d), device=d.device), (d[:, None] - self.protos).abs().amax(-1).argmin(-1)
+        r = d - mu[i, k]
+        return -lp[i, k] + r.pow(2).sum(-1) + (0.5 * (r.detach() / ls[i, k].exp()) ** 2 + ls[i, k]).sum(-1)
+
+    def mode(self, p, v, a):
+        """The prototype move most likely to land within the location's tolerance, and the total variance."""
+        lp, mu, ls = self(p, v, a)
+        w = lp.exp()
+        m = (w[..., None] * mu).sum(1)
+        var = ((w[..., None] * (ls.exp() ** 2 + mu ** 2)).sum(1) - m ** 2).sum(-1)
+        return mu[torch.arange(len(mu)), box_logprob(lp, mu, ls, mu, WIDTH).argmax(-1)], var
+
+    def sample(self, p, v, a, gen):
+        lp, mu, ls = self(p, v, a)
+        c = torch.multinomial(lp.exp(), 1, generator=gen)[:, 0]
+        i = torch.arange(len(mu), device=mu.device)
+        return mu[i, c] + ls[i, c].exp() * torch.randn(mu[i, c].shape, device=mu.device, generator=gen)
+
+
+def motion_of(st):
+    """The motion model a checkpoint's state dict holds: prototypes (from 11-25) or the mixture before."""
+    return (Motion(st["protos"]) if "protos" in st else MDNMotion()).to(DEV)
 
 
 class Code(nn.Module):
@@ -454,57 +535,56 @@ def outage_mask(T, rng):
 # ---------------------------------------------------------------- stage A: the outage schedule, and the parts reused unchanged
 
 def train_motion(data, passes=8):
-    """The motion model by maximum likelihood on the sense. Fixed 11-24 after the sixth stage A: the first stage A's
-    model had collapsed to "stay" for every command (exact discrete displacements drove its components into
-    degenerate spikes, with no spread floor and no clipping). Each component's spread now has a floor, gradients are
-    clipped, and training runs 8 passes."""
-    mot = Motion().to(DEV)
-    opt = torch.optim.Adam(mot.parameters(), lr=1e-3)
+    """The motion model, taught by the motion sense (11-25: prototypes fitted to the sensed displacements, then Motion's
+    loss; gradients clipped, 8 passes)."""
     X = [(r["p"][:-1].float(), r["v"][:-1].float(), r["prev_action"][1:], sensed(r)[1:]) for r in data]
     P, V, A, Dd = (torch.cat([x[i] for x in X]) for i in range(4))
+    mot = Motion(fit_prototypes(Dd, math.sqrt(VAR_MATCH))).to(DEV)
+    print("motion prototypes", json.dumps(mot.protos.cpu().tolist()), flush=True)
+    opt = torch.optim.Adam(mot.parameters(), lr=1e-3)
     g = torch.Generator().manual_seed(0)
     for ps in range(passes):
         perm = torch.randperm(len(P), generator=g); tot = 0.0
         for i in range(0, len(P), 512):
             b = perm[i:i + 512]
-            loss = mot.nll(P[b].to(DEV), V[b].to(DEV), A[b].to(DEV), Dd[b].to(DEV)).mean()
+            loss = mot.loss(P[b].to(DEV), V[b].to(DEV), A[b].to(DEV), Dd[b].to(DEV)).mean()
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(mot.parameters(), 1.0); opt.step(); tot += float(loss) * len(b)
-        print(f"motion pass {ps} nll {tot / len(P):.4f}", flush=True)
+        print(f"motion pass {ps} loss {tot / len(P):.4f}", flush=True)
     return mot
 
 
 def motion_restarts(fit, val, seeds=(0, 1, 2), passes=8):
-    """The motion model from several predeclared restarts, the one with the lowest likelihood loss on validation
-    episodes it never trained on (Codex)."""
+    """The motion model from several predeclared restarts: the one whose held-out probability of landing within the
+    location's tolerance of the sensed motion is highest (11-25; it was the continuous likelihood, which picked a
+    worse sampler), on validation episodes it never trained on (Codex)."""
     best, rep = None, []
     for sd in seeds:
         torch.manual_seed(sd)
         mot = train_motion(fit, passes=passes).eval().requires_grad_(False)
         chk = motion_check(mot, val)
         rep.append(dict(chk, seed=sd))
-        if best is None or chk["validation_nll"] < best[0]:
-            best = (chk["validation_nll"], mot, sd)
+        if best is None or chk["within_tolerance_loglik"] > best[0]:
+            best = (chk["within_tolerance_loglik"], mot, sd)
     return best[1], {"restarts": rep, "chosen_seed": best[2]}
 
 
 def motion_check(mot, data, H=16):
-    """On held-out episodes: the validation loss; how often the selected motion is the sensed one (movement commands
-    and the rest); the probability mass within half a cell of the realised displacement, and (movement commands, a
-    Classic diagnostic) outside both feasible outcomes, staying and moving as commanded; and the error of 16-step
-    displacements sampled from the mixture with the real views as inputs (Codex)."""
+    """On held-out episodes: the log probability of landing within the location's tolerance of the sensed motion (the
+    selection score, 11-25); how often the most likely move is the sensed one (movement commands, blocked ones, the
+    rest); the mass within tolerance of the realised displacement, and (movement commands, a Classic diagnostic)
+    outside both feasible outcomes, staying and moving as commanded; and 16-step displacements sampled with the real
+    views as inputs: the median error and the share within tolerance (Codex)."""
     P = torch.cat([r["p"][:-1].float() for r in data]); V = torch.cat([r["v"][:-1].float() for r in data])
     A = torch.cat([r["prev_action"][1:] for r in data]); D = torch.cat([sensed(r)[1:] for r in data])
     with torch.no_grad():
         mode = torch.cat([mot.mode(P[i:i + 4096].to(DEV), V[i:i + 4096].to(DEV), A[i:i + 4096].to(DEV))[0].cpu() for i in range(0, len(P), 4096)])
-    right = (mode - D).abs().amax(-1) < 0.5
+    right = (mode - D).abs().amax(-1) < WIDTH
     move = (A >= 1) & (A <= 4)
+    blocked = move & (D.abs().sum(-1) == 0)
     with torch.no_grad():
         outs = [mot(P[i:i + 4096].to(DEV), V[i:i + 4096].to(DEV), A[i:i + 4096].to(DEV)) for i in range(0, len(P), 4096)]
-        nll = torch.cat([mot.nll(P[i:i + 4096].to(DEV), V[i:i + 4096].to(DEV), A[i:i + 4096].to(DEV), D[i:i + 4096].to(DEV)).cpu() for i in range(0, len(P), 4096)])
     lp, mu, ls = (torch.cat([o[k] for o in outs]).cpu() for k in range(3))
-    sd = ls.exp()
-    Phi = lambda x: 0.5 * (1 + torch.erf(x / math.sqrt(2)))
-    box = lambda c: (lp.exp() * (Phi((c[:, None] + 0.5 - mu) / sd) - Phi((c[:, None] - 0.5 - mu) / sd)).prod(-1)).sum(-1)
+    box = lambda c: box_logprob(lp, mu, ls, c, WIDTH).exp()
     cmd = torch.zeros_like(D)
     for a, v in ((1, (0., -1.)), (2, (0., 1.)), (3, (-1., 0.)), (4, (1., 0.))):
         cmd[A == a] = torch.tensor(v)
@@ -518,10 +598,13 @@ def motion_check(mot, data, H=16):
         for w0 in range(0, n - H + 1, H):
             errs.append(float((smp[w0:w0 + H].sum(0) - D[k0 + w0:k0 + w0 + H].sum(0)).abs().max()))
         k0 += n
-    res = {"validation_nll": float(nll.mean()), "movement_commands": int(move.sum()), "movement_right": float(right[move].float().mean()),
+    res = {"within_tolerance_loglik": float(box(D).clamp_min(1e-30).log().mean()), "movement_commands": int(move.sum()),
+           "movement_right": float(right[move].float().mean()), "blocked_right": float(right[blocked].float().mean()),
+           "blocked_mass_within_tolerance": float(box(D)[blocked].mean()),
            "movement_moved": float((D[move].abs().sum(-1) > 0).float().mean()), "other_right": float(right[~move].float().mean()),
-           "mass_within_half_cell_of_realised": float(box(D).mean()), "movement_mass_outside_feasible": float((1 - feasible[move]).mean()),
-           "sampled_16_step_error_median": float(np.median(errs)) if errs else None}
+           "mass_within_tolerance_of_realised": float(box(D).mean()), "movement_mass_outside_feasible": float((1 - feasible[move]).mean()),
+           "sampled_16_step_error_median": float(np.median(errs)) if errs else None,
+           "sampled_16_step_within_tolerance": float(np.mean(np.array(errs) < WIDTH)) if errs else None}
     print("motion check", json.dumps(res), flush=True)
     return res
 
@@ -865,7 +948,7 @@ def load(path=None):
     """The location parts, and the tolerances set from their camera code. A checkpoint from before 11-24 has no camera
     code: psi is then its transition applied to the calibrated offsets, which is the same geometry."""
     st = torch.load(path or os.environ.get("LOC_PARTS") or RUN / "location_v2.pt", map_location=DEV, weights_only=False)
-    parts = {"motion": Motion().to(DEV), "code": Code().to(DEV), "key": ViewKey().to(DEV), "cell": CellCode().to(DEV),
+    parts = {"motion": motion_of(st["motion"]), "code": Code().to(DEV), "key": ViewKey().to(DEV), "cell": CellCode().to(DEV),
              "gate": Gate().to(DEV), "calib": Calibration()}
     parts["calib"].load(st["calib"])
     for k in ("motion", "code", "key", "cell", "gate"):
@@ -899,17 +982,17 @@ def stage_a(n_train=200, smoke=False):
     first = torch.load(RUN / "location.pt", map_location=DEV, weights_only=False)
     parts = {"calib": Calibration(), "vo": True, "commit_policy": "all"}   # every candidate commits while stage A collects
     parts["calib"].load(first["calib"])
+    parts["code"] = train_code(tr, parts["calib"], first["code"]["W"], steps=20 if smoke else 2000, nq=32 if smoke else 256)
+    spacing = set_scale(parts["code"], parts["calib"])                   # before the motion model (11-25): it is fitted and
+    print("code", json.dumps({"spacing": spacing, "smoke": smoke_code(parts["code"])}), flush=True)   # chosen at this tolerance
     if os.environ.get("LOC_MOTION_FROM"):                                # a checkpoint whose motion model trained on the
         mst = torch.load(os.environ["LOC_MOTION_FROM"], map_location=DEV, weights_only=False)   # same data and seeds:
-        parts["motion"] = Motion().to(DEV); parts["motion"].load_state_dict(mst["motion"])      # training is deterministic
-        parts["motion"].eval().requires_grad_(False)                     # (the ninth stage A's restarts reproduced the
-        motion_stats = dict(mst["stats"]["motion"], reused_from=os.environ["LOC_MOTION_FROM"])  # eighth's bit for bit)
+        parts["motion"] = motion_of(mst["motion"]); parts["motion"].load_state_dict(mst["motion"])   # training is
+        parts["motion"].eval().requires_grad_(False)                     # deterministic (the ninth stage A's restarts
+        motion_stats = dict(mst["stats"]["motion"], reused_from=os.environ["LOC_MOTION_FROM"])  # reproduced the eighth's)
     else:
         parts["motion"], motion_stats = motion_restarts(data[:6] if smoke else data[:170], data[6:8] if smoke else data[170:200],
                                                         seeds=(0,) if smoke else (0, 1, 2), passes=1 if smoke else 8)
-    parts["code"] = train_code(tr, parts["calib"], first["code"]["W"], steps=20 if smoke else 2000, nq=32 if smoke else 256)
-    spacing = set_scale(parts["code"], parts["calib"])
-    print("code", json.dumps({"spacing": spacing, "smoke": smoke_code(parts["code"])}), flush=True)
     parts["key"] = train_view_key(tr, parts, steps=20 if smoke else 3000, nq=16 if smoke else 128).eval().requires_grad_(False)
     parts["cell"] = train_verifier(tr, parts, parts["key"], steps=20 if smoke else 3000, nq=16 if smoke else 64).eval().requires_grad_(False)
     parts["gate"], parts["theta"] = Gate().to(DEV).eval(), None

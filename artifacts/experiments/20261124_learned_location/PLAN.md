@@ -698,6 +698,50 @@ draws had rebuilt them identically (Codex).
 
 The gates then run on the recalibrated checkpoint. Stage B and the readings follow only if all four pass.
 
+## Amended 11-25 (later): the motion model as learned prototypes, and its Classic parity check (before any result)
+
+AGENT.md decision 6, point 1 (agreed 11-25).
+
+**The model** (`location.Motion`, `fit_prototypes`, `box_logprob`).
+- **Prototypes:** k-means on the sensed displacements of TRAIN 0-169. The fewest prototypes (up to 64) holding 99%
+  of displacements within the verified match's spread, √VAR_MATCH, of their nearest prototype. Nothing about the
+  motion's values is given.
+- **Classifier and offsets:** an MLP over the view, the lighting and the command, of the same size as the mixture's.
+  - Which prototype happened: cross-entropy.
+  - Its offset: squared error on that prototype only (BeT).
+  - Its spread: the Gaussian likelihood of the remaining residual. Its floor is numerical only.
+- **Scoring, everywhere, by the probability of landing within the location's tolerance (WIDTH):**
+  - stage A chooses among its three restarts (TRAIN 170-199) by this, not by continuous likelihood;
+  - the most likely move uses it;
+  - the tracker's prior over alignment hypotheses uses it. The hypotheses are about a cell apart, so their boxes
+    don't overlap.
+- Stage A trains the code before the motion model, since the tolerance comes from the code.
+- The 11-24 mixture stays loadable (`MDNMotion`), so the frozen stage B checkpoint's dreams can be replayed.
+
+**The parity check** (`motion_parity.py`). Classic is the special case where the general model must match the tested
+categorical head (Codex, `20261125_dream_motion`). That head is retrained by Codex's own recipe as the reference:
+seed 918, 8 epochs, the exact observed outcomes masked per command.
+1. **Real inputs, the 120 DEV panel episodes, Codex's measures:**
+   - one-step right on movement commands and on blocked ones (sampled, and the most likely move);
+   - position within tolerance after 16 sampled steps (overlapping windows).
+   - Reported for the prototypes, the categorical reference and the 11-24 mixture.
+2. **The matched dream replay on the frozen stage B checkpoint (`denoiser_2000.pt`),** Codex's harness and protocol:
+   - 24 DEV episodes, 2 starts each, 4 draws, 16 steps;
+   - shared starts, commands, fixations, rendering noise and motion draws;
+   - arms: the 11-24 mixture, the categorical reference, the prototypes, and the recorded motion.
+
+**Bars, fixed now:**
+- The prototypes fitted in Classic are its five distinct moves. A check, reported.
+- **Real-input parity:** the prototypes' sampled movement-right and blocked-right each within 1.0 point of the
+  categorical's, and the 16-step position within 2.0 points.
+- **Dream parity:** the paired 95% episode-bootstrap interval of prototypes minus categorical includes zero or lies
+  above it, for the step-16 position and for short-gap terrain agreement.
+- If parity fails, the cause is diagnosed before any change: offsets or spreads not near zero, or the classifier
+  weaker without a per-command mask.
+
+**What it rules out:** a pass rules out that generality costs anything in Classic. It does not test continuous
+motion, which needs its own data. The blocked-move diagnosis follows separately, on the model chosen here.
+
 ## Limits, declared
 
 - One seed.

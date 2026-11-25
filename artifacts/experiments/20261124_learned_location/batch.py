@@ -314,7 +314,8 @@ class BatchMemory:
     def track(self, t, p, v, x, var, m):
         """Consecutive-view alignment (visual odometry) where the motion sense is withheld. Once frame t arrives, the
         verifier scores every alignment of it with frame t - 1; each alignment's evidence is combined with the motion
-        model's prior for the motion it implies (Bayes: verifier score + log prior density), against the verifier's
+        model's prior for the motion it implies (Bayes: verifier score + the log probability that the step lands within
+        the location's tolerance of that motion, 11-25), against the verifier's
         "none of these" answer at the prior's best. Where the best alignment is more likely right than wrong, its code
         step replaces the predicted one, and the step's variance becomes (1 - p) of the predicted variance. ORB-SLAM's
         tracking thread, RatSLAM's scanline odometry, optic flow in the entorhinal code and the honeybee's visually
@@ -331,9 +332,7 @@ class BatchMemory:
         wp = self.wm[bi, tp][:, cells][:, None]
         _, score, ovl = LOC.align(tab, z, wp, self.TH[bi, tp][:, None], torch.ones(B, 1, dtype=torch.bool, device=DEV), key="dcode")
         lp, mu, ls = self.mdn
-        dd = dvec[None, :, None] - mu[:, None]                           # [B, nD, KM, 2]
-        lg = (-0.5 * (dd / ls.exp()[:, None]) ** 2 - ls[:, None] - 0.5 * math.log(2 * math.pi)).sum(-1)
-        prior = torch.logsumexp(lp[:, None] + lg, -1)                    # log p(motion | view, command)
+        prior = LOC.box_logprob(lp, mu, ls, dvec[None].expand(B, -1, -1), LOC.WIDTH)   # log P(motion | view, command) [B, nD]
         L = (score[:, 0] + prior).masked_fill(ovl[:, 0] == 0, -float("inf"))
         none = cc.nu + prior.max(-1).values
         Z = torch.logsumexp(torch.cat([L, none[:, None]], -1), -1)

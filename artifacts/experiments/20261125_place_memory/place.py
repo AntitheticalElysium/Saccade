@@ -560,7 +560,7 @@ class PlaceMemory:
         self.var = torch.where(start, torch.zeros_like(self.var), self.var + var)
         return self.path, self.var
 
-    def read(self, t, xq, TH=None, budget=None):
+    def read(self, t, xq, TH=None, budget=None, Fm=None):
         """Recall: the world's read for frame t [B], drawn at code xq [B, PH] (associative, no coordinate cutoff). The
         sightings written before t are brought into reach by three cues:
         - the code, per drawn cell: the views whose code is most similar to the drawn view's (NOM first, then one view
@@ -571,7 +571,9 @@ class PlaceMemory:
         For the last two, the candidate is the view's cell whose code best matches the drawn cell's. A view is offered to
         a drawn cell once. Each candidate carries its code difference (the read's relative code) and similarity,
         ordered by similarity. Returns the features [B, 63, KC_, FEAT] and each drawn cell's best candidate (frame,
-        cell, ok); all candidates stay in last_read."""
+        cell, ok); all candidates stay in last_read. Fm: the frames written so far, from the host (no device sync); the
+        read works on them padded to the next power of two (frames not yet written are masked), so its shapes take few
+        values (11-25, for compilation; results unchanged)."""
         TH = self.TH if TH is None else TH
         k1, k2, k3 = budget or BUDGET
         B, bi = self.B, torch.arange(self.B, device=DEV)
@@ -580,12 +582,13 @@ class PlaceMemory:
         world = tab["world"][:MAP]
         out = torch.zeros(B, MAP, KC_, FEAT, device=DEV)
         self.last_read = None
-        Fm = int(t.max())
+        Fm = int(t.max()) if Fm is None else int(Fm)
         if Fm == 0 or not len(cells):
             return out, None
+        Fm = min(self.C, 1 << (Fm - 1).bit_length())                     # the bucket
         fr_ = self.frames[:Fm]
         valid = (fr_[None] < t[:, None]) & self.wm[:, :Fm].any(-1)
-        rec = 1e-6 * fr_.float() / Fm                                    # exact ties: newer first
+        rec = 1e-6 * fr_.float() / self.C                                # exact ties: newer first
         q = xq[:, None] + self.psi[:MAP][None]                           # [B, 63, PH]
         qc, qs = q.cos(), q.sin()
         held = torch.zeros(B, MAP, Fm, dtype=torch.bool, device=DEV)

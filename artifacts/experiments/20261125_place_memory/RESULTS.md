@@ -401,3 +401,27 @@ before. The read's output weight reached a norm of 1.46 (stage B 1.37, the 11-24
   -0.023). The best candidate is the right cell on 0.973 of revisit reads (136 wrong cells, as before); drawing loses
   0.031 when it is wrong (stage B 0.079, the 11-24 run 0.053).
 
+**Reading 4 on the fixed world (`run_fixed/dream_2000.json`, `run_fixed/reading4.log`): dreams pass, and memory now
+helps more.** 16 steps from 2 real starts per episode, 4 draws, the same noise and motion draws as stage B's reading 4.
+
+| Gap | Memory | Empty | Recorded motion | Memory minus empty (paired) | Recorded minus memory | Stage B: memory minus empty |
+|---|---:|---:|---:|---|---|---:|
+| ≤ 16 | 0.888 | 0.634 | 0.941 | **+0.254** [0.224, 0.284] | +0.053 [0.038, 0.071] | +0.215 |
+| 17-64 | 0.840 | 0.540 | 0.913 | +0.300 [0.265, 0.333] | +0.074 [0.045, 0.109] | +0.241 |
+| 65+ | 0.808 | 0.539 | 0.868 | +0.270 [0.192, 0.356] | +0.060 [0.032, 0.092] | +0.169 |
+
+- The bar (the paired interval at ≤ 16 steps above zero) passes. Memory raises dream agreement by 0.04 to 0.10 over
+  the faulty world, most at the longest gaps; empty memory is unchanged (0.634 / 0.540 / 0.539).
+- Motion errors now cost 5 to 7 points instead of about 3: a world that relies on memory loses more when the sampled
+  position is wrong. The sampled position is right at step 16 on 0.770 of draws (stage B 0.782).
+
+**Does the world use the motion it is told? Mixed: passes pooled, fails when told it moved.** On movement commands
+where the told motion is the opposite of the record, the drawn camera shift follows the told motion on **0.62** of
+steps when told it stayed (5,692 steps; stage B 0.24) and **0.39** when told it moved (1,532 steps; stage B 0.25):
+0.575 pooled, against the bar of more than half. Told the recorded motion, the drawing follows it on 0.89 (moved) and
+0.91 (stayed), the reader's ceiling here. So the world now follows a conflicting motion on most steps, but still
+draws a blocked move as blocked more often than not when told it moved. The fault is the likely reason the stage B
+world ignored the input (the recipes differ only by the fix), but motion use was measured on one run of each, so this
+is not separated from trajectory variation. Why the two directions differ is not measured. Which outcome the drawing shows when it does not follow is still not
+recorded.
+

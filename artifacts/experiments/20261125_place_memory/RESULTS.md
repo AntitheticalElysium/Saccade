@@ -286,3 +286,27 @@ same number per head and cell at random. The full arm reproduces reading 1 exact
   The read can mute itself through its values, so the null weight is not a calibrated "nothing here".
 - **On surprising first sightings, dropping at random helps (+0.014) and the null rule hurts (-0.008).** There the read
   trusts candidates of other places, and the null rule keeps exactly those.
+
+## Without the motion input: not the cause (11-26; `no_motion_stage_b.py`, `run_no_motion/`)
+
+This run's recipe exactly, with the motion input never reaching the world (its network stayed at zero: norm 0.0 in
+`run_no_motion/train_log.json`). 2,000 updates at 2.94 s each, then reading 1 on the same panel, draws and seeds.
+
+| Surprising revisit gain | 2-16 | 17-64 | 65-256 | 257+ | Gain when the best candidate is right | Identity swap |
+|---|---:|---:|---:|---:|---:|---:|
+| 11-24 run | +0.516 [0.495, 0.535] | +0.494 [0.467, 0.520] | +0.431 | +0.288 | 0.463 | +0.376 |
+| This stage B | +0.440 [0.419, 0.460] | +0.355 [0.332, 0.380] | +0.225 | +0.061 | 0.315 | +0.266 |
+| Without the motion input | **+0.435** [0.411, 0.456] | **+0.368** [0.341, 0.394] | +0.289 [0.254, 0.321] | +0.148 | 0.331 | +0.256 |
+
+- **Inside the "does not recover" bars** (<= +0.460 and <= +0.380), so the motion input is not the cause. Left: the
+  11-24 run's outages, or its trajectory (two runs of identical code already differ at update 100, commit b4a1c11f),
+  or another difference between the 11-24 code and this one.
+- The two runs of this recipe agree at short gaps (within 0.005 at 2-16, 0.013 at 17-64). The 11-24 run is 0.08 and
+  0.13 above both.
+- Outside the bars: at the long gaps the run without the motion input is higher (+0.289 against +0.225 at 65-256,
+  +0.148 against +0.061 beyond 256), still well below the 11-24 run. This is not separated from trajectory variation,
+  so no claim.
+- First sightings, the empty and wrong controls and the predictable context match this stage B (empty -0.006 /
+  -0.030; surprising first-sighting agreement 0.300 against 0.308).
+- Next, fixed before results: `no_outage_1124.py`, the 11-24 code itself with its outage schedule removed, with its
+  bars in its docstring.

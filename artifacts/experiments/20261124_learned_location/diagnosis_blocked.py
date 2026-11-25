@@ -51,7 +51,7 @@ def read(R, p, v):
 
 def factory(proto):
     def per_start(R):
-        def hook(e, t, j, cmd, target, last_p, last_v, real_p, real_v, sl):
+        def hook(e, t, j, cmd, target, last_p, last_v, real_p, real_v, sl, bp=None, f_prev=None):
             if cmd not in CMD or j < 2 or bool(target.abs().sum()):
                 return
             c, k = cause(e, t + j - 1, cmd), DEST[cmd]
@@ -61,11 +61,19 @@ def factory(proto):
                 a = torch.full((len(last_p),), cmd, device=DEV, dtype=torch.long)
                 stay = lambda pp, vv, aa: L.box_logprob(*proto(pp, vv, aa), torch.zeros(len(aa), 2, device=DEV), L.WIDTH).exp()
                 pd, pr = stay(last_p, last_v, a), float(stay(real_p, real_v, a[:1])[0])
+                sb = R["belief"](bp.half())["sleep"].argmax(-1).bool()         # the dream's belief: asleep? (11-25)
+                if f_prev is not None:                                   # the memory's best candidate for the target
+                    cand = f_prev[:, k, 0]                               # cell: its stored token read for its kind
+                    has = cand[:, 0] > 0
+                    km = R["kind"](torch.cat([cand[:, 5:21], cand[:, 22:30]], -1).half())["kind"].argmax(1)
+                else:
+                    has = torch.zeros(len(last_p), dtype=torch.bool, device=DEV); km = torch.zeros(len(last_p), dtype=torch.long, device=DEV)
             for arm in ("oracle", "prototypes"):
                 for b in range(sl[arm].start, sl[arm].stop):
                     present = bool(sd[b] == sr[0]) if c == "asleep" else bool(kd[b, k] == kr[0, k])
                     ROWS.append(dict(e=e, t=t, j=j, arm=arm, cause=c, present=present, p_dream=float(pd[b]), p_real=pr,
-                                     real_shows=bool(sr[0]) if c == "asleep" else int(kr[0, k])))
+                                     real_shows=bool(sr[0]) if c == "asleep" else int(kr[0, k]),
+                                     belief_asleep=bool(sb[b]), memory_has=bool(has[b]), memory_kind_right=bool(has[b] and km[b] == kr[0, k])))
         return hook
     return per_start
 
@@ -85,6 +93,11 @@ def summarise(rows):
                              "p_blocked_from_real_view_same_rows_when_drawn": m(pres, "p_real")}
         if c == "asleep":
             out[f"{arm}/{c}"]["real_reader_shows_asleep_share"] = float(np.mean([r["real_shows"] for r in rr]))
+            out[f"{arm}/{c}"]["belief_asleep_when_view_lost_it"] = m([dict(x=float(r["belief_asleep"])) for r in absn], "x")
+            out[f"{arm}/{c}"]["belief_asleep_when_view_shows_it"] = m([dict(x=float(r["belief_asleep"])) for r in pres], "x")
+        else:
+            out[f"{arm}/{c}"]["memory_has_target"] = m([dict(x=float(r["memory_has"])) for r in rr], "x")
+            out[f"{arm}/{c}"]["memory_kind_right"] = m([dict(x=float(r["memory_kind_right"])) for r in rr], "x")
     return out
 
 

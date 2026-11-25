@@ -193,6 +193,7 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
             if cl >= 0:
                 seen[tuple(pos[k] + off)] = (k, cl)
     rec, sl = [], {a: slice(i * DRAWS, (i + 1) * DRAWS) for i, a in enumerate(ARMS)}
+    f_last = None                                                        # the previous dream step's read (diagnosis)
     for j in range(1, H + 1):
         cmd = int(tokens["action"][t + j - 1])
         a = torch.full((B,), cmd, device=DEV, dtype=torch.long)
@@ -206,9 +207,10 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
         step[sl["oracle"]] = target
         if hook is not None:
             hook(e=int(e), t=t, j=j, cmd=cmd, target=target, last_p=last_p, last_v=last_v, real_p=at("p", j - 1).float(),
-                 real_v=at("v", j - 1).float(), sl=sl)
+                 real_v=at("v", j - 1).float(), sl=sl, bp=bp, f_prev=f_last)
         pose += parts["code"].step(step)
         f, _ = mem.read(mem.n.clone(), pose)
+        f_last = f
         fix = expand(at("fix", j))
         with shared_noise(img, B), W.TR.autocast(DEV, cfg):
             memc = s.cond(model.belief.memory(bp)[:, None], rs[:, None])

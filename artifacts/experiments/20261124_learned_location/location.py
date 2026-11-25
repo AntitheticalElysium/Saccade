@@ -255,11 +255,15 @@ class Motion(nn.Module):
         super().__init__()
         self.register_buffer("protos", protos.float().clone())
         self.net = nn.Sequential(nn.Linear(NCELL * 16 + 8 + 17, 256), nn.GELU(), nn.Linear(256, 256), nn.GELU(),
-                                 nn.Linear(256, len(protos) * 5))
+                                 nn.Linear(256, len(protos) * 3))
+        self.spread = nn.Linear(256, len(protos) * 2)     # on features it can't change (11-25: in the shared network the
+                                                          # spread's pull toward its floor starved the classifier)
 
     def forward(self, p, v, a):
-        o = self.net(torch.cat([p.flatten(1).float(), v.float(), F.one_hot(a.clamp(min=0), 17).float()], -1)).view(-1, len(self.protos), 5)
-        return o[..., 0].log_softmax(-1), self.protos + o[..., 1:3], o[..., 3:5].clamp(-7, 3)   # the floor is numerical only
+        h = self.net[:-1](torch.cat([p.flatten(1).float(), v.float(), F.one_hot(a.clamp(min=0), 17).float()], -1))
+        o = self.net[-1](h).view(-1, len(self.protos), 3)
+        ls = self.spread(h.detach()).view(-1, len(self.protos), 2).clamp(-7, 3)   # the floor is numerical only
+        return o[..., 0].log_softmax(-1), self.protos + o[..., 1:3], ls
 
     def loss(self, p, v, a, d):
         """Which prototype happened (cross-entropy); its offset (squared error, BeT's masked loss); its spread (the
@@ -548,7 +552,9 @@ def train_motion(data, passes=8):
         for i in range(0, len(P), 512):
             b = perm[i:i + 512]
             loss = mot.loss(P[b].to(DEV), V[b].to(DEV), A[b].to(DEV), Dd[b].to(DEV)).mean()
-            opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(mot.parameters(), 1.0); opt.step(); tot += float(loss) * len(b)
+            opt.zero_grad(); loss.backward()
+            torch.nn.utils.clip_grad_norm_(mot.net.parameters() if hasattr(mot, "spread") else mot.parameters(), 1.0)
+            opt.step(); tot += float(loss.detach()) * len(b)
         print(f"motion pass {ps} loss {tot / len(P):.4f}", flush=True)
     return mot
 

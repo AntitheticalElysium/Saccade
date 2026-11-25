@@ -739,6 +739,23 @@ seed 918, 8 epochs, the exact observed outcomes masked per command.
 - If parity fails, the cause is diagnosed before any change: offsets or spreads not near zero, or the classifier
   weaker without a per-command mask.
 
+**First run, failed (11-25), and its diagnosis** (`motion_parity_real.log`).
+- Movement right 47.6% sampled, against the categorical's 97.8%. The true prototype's offsets were near zero (median
+  0.045), so the classifier failed: it gave the true prototype a mean probability of 0.47 on movement commands,
+  against 0.98.
+- Four trainings on the same data localised it:
+
+  | Variant | Probability of the true move | Most likely move right |
+  |---|---|---|
+  | Classifier only | 0.966 | 97.5% |
+  | Plus offsets | 0.982 | 98.9% |
+  | Plus the spread in the shared network (what ran) | 0.472 | 75.2% |
+  | The spread on its own head | 0.982 | 98.9% |
+
+- The cause: the spread's pull toward its floor dominated the shared network's gradient and its clipping.
+- Fixed in the implementation, not the design. The spread is fitted by its own head on features it can't change,
+  outside the clipped gradient. The bars are unchanged, and the check reruns.
+
 **What it rules out:** a pass rules out that generality costs anything in Classic. It does not test continuous
 motion, which needs its own data. The blocked-move diagnosis follows separately, on the model chosen here.
 

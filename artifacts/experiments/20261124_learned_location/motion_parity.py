@@ -156,8 +156,9 @@ def shared_noise(gen, B):
 
 
 @torch.no_grad()
-def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, source, lane, t, snapshot, features, e):
-    """One start, every arm, Codex's replay (`saccade_dream_probe.roll`), four arms."""
+def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, source, lane, t, snapshot, features, e, hook=None):
+    """One start, every arm, Codex's replay (`saccade_dream_probe.roll`), four arms. hook(...) sees each step's views
+    before the move (the blocked-move diagnosis)."""
     m, s, den = W.M, W.S, model.denoiser
     B, P = len(ARMS) * DRAWS, cfg["data"]["context_prefix"]
     expand = lambda x: x.expand(B, *x.shape[1:]).clone()
@@ -203,6 +204,9 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
         q = sl["categorical"]; step[q] = ref.atoms[categorical(ref(last_p[q], last_v[q], a[q]).softmax(-1), u)]
         q = sl["prototypes"]; step[q] = mix_draw(proto(last_p[q], last_v[q], a[q]), u, z)
         step[sl["oracle"]] = target
+        if hook is not None:
+            hook(e=int(e), t=t, j=j, cmd=cmd, target=target, last_p=last_p, last_v=last_v, real_p=at("p", j - 1).float(),
+                 real_v=at("v", j - 1).float(), sl=sl)
         pose += parts["code"].step(step)
         f, _ = mem.read(mem.n.clone(), pose)
         fix = expand(at("fix", j))
@@ -239,7 +243,7 @@ def roll(model, cfg, parts, proto, ref, labels, readers, pin, tokens, pos, sourc
     return rec
 
 
-def dream(parts, proto, ref):
+def dream(parts, proto, ref, hook=None, rows_out="motion_parity_dream_rows.json"):
     model, cfg, parts_w = W.load_world(2000)
     readers = W.S2.load_readers(model, cfg)
     labels = dict(np.load(W.S.LABELS / "s0_dev_labels.npz"))
@@ -263,9 +267,10 @@ def dream(parts, proto, ref):
         for b, (e, en) in enumerate(zip(grp, ens)):
             terr = W.PM.real_terrain(readers, en)
             for t in cases[int(e)]:
-                rows += roll(model, cfg, parts_w, proto, ref, terr, readers, ens, en, ed[b]["pos"], mem, b, t, cap[b]["snap"][t], cap[b]["feat"], e)
+                rows += roll(model, cfg, parts_w, proto, ref, terr, readers, ens, en, ed[b]["pos"], mem, b, t, cap[b]["snap"][t], cap[b]["feat"], e,
+                             hook=hook(readers) if hook is not None else None)
         print("episodes", min(i + 8, len(ids)), flush=True)
-    (HERE / "motion_parity_dream_rows.json").write_text(json.dumps(rows) + "\n")
+    (HERE / rows_out).write_text(json.dumps(rows) + "\n")
     return rows
 
 

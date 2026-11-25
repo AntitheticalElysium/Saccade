@@ -93,6 +93,39 @@ at the true code 0.888, a cost of 0.006.
   - pooled at ≤ 16 steps, 0.793 against 0.793 (5,416 cells).
   - The PLAN asks for an interval; this run's reading 4 does not compute one. The effect is nil, as in reading 3.
 
+## The motion model as learned prototypes: Classic parity passes (11-25)
+
+**Verdict: the general model matches the Classic-only categorical head.** On real inputs it is equal or better, and in
+the matched dream replay it is within noise. The position after 16 dream steps sits at the bar's edge: the upper bound
+of its interval against the categorical is exactly zero. `motion_parity.json`, `motion_parity_real.log`,
+`motion_parity_dream.log`; PLAN, "Amended 11-25 (later)".
+
+- Fitted prototypes: Classic's five moves, with offsets and spreads of exactly zero. Each prototype's own residual
+  scale is zero, so it carries neither.
+- The three restarts agree: the 16-step sampled position is 0.866, 0.854 and 0.809 on TRAIN 170-199. Seed 0 chosen.
+
+| Real inputs, 120 DEV episodes, sampled | Prototypes | Categorical (Codex's recipe) | 11-24 mixture | Bar |
+|---|---|---|---|---|
+| Movement step right | 97.4% | 97.8% | 72.0% | within 1.0 point |
+| Blocked step right | **97.5%** | 94.4% | 69.9% | within 1.0 point |
+| Position within tolerance at step 16 | 87.0% | 86.8% | 19.6% | within 2.0 points |
+
+| Matched dream replay (24 DEV episodes, 48 starts, 4 draws) | 11-24 mixture | Categorical | Prototypes | Recorded motion |
+|---|---|---|---|---|
+| Movement step right | 64.6% | 87.3% | 85.4% | 100% |
+| Blocked step right | 51.0% | 72.9% | 74.0% | 100% |
+| Position right at step 16 | 8.9% | 58.3% | 56.3% | 100% |
+| Short-gap terrain agreement (2,080 cells) | 74.7% | 88.3% | 87.6% | 91.7% |
+
+- Paired 95% intervals, prototypes minus categorical: position at step 16 [-4.7, 0.0] points; short-gap terrain
+  [-1.9, +0.3]. Both pass, the first at its edge.
+- This replay reproduces Codex's: categorical 59.4% and 88.2%, mixture 10.4% and 75.3%.
+- **Two failed runs came first, both diagnosed and fixed in the implementation** (PLAN):
+  - the spread, fitted inside the shared network, starved the classifier (movement right 47.6%);
+  - unscaled offsets of about 0.045 cells accumulated over 16 steps (position 37.0%).
+- **What remains is not the motion model's form.** Blocked moves from dreamed views are still 74% against 97.5% from
+  real views. The blocked-move diagnosis is next.
+
 ## Cost against P1's budget, measured 11-25: about 10.5 h over P1 today, against a 2 h budget
 
 P1 is 12,500 updates of 64 steps and 3,125 of 256: 25,000 64-step equivalents, 13.7 h at P1.5's measured 2.03 s and

@@ -774,6 +774,29 @@ seed 918, 8 epochs, the exact observed outcomes masked per command.
 **What it rules out:** a pass rules out that generality costs anything in Classic. It does not test continuous
 motion, which needs its own data. The blocked-move diagnosis follows separately, on the model chosen here.
 
+## Amended 11-25 (later): the blocked-move diagnosis (before any result)
+
+**The question.** In dreams, the motion model gets blocked moves right 74% of the time, against 97.5% from real
+views (the prototypes, matched replay). Is the evidence missing from the dreamed view, or is it drawn and misread?
+Codex's correction stands: of 4,910 blocked commands, 2,549 came during sleep, 1,850 met terrain and 511 a creature.
+
+**The measure** (`diagnosis_blocked.py`, on motion_parity's matched replay, so the same starts, commands and noise).
+- At every recorded movement command the simulator blocked, from the second dream step on:
+  - its cause from the simulator's labels: asleep; a creature in the target cell; otherwise terrain;
+  - whether the dreamed view before the move shows the evidence the real view shows, by the same S2 reader on both:
+    the sleep flag for sleep, the target cell's kind for terrain and creatures. No list of blocking kinds is given;
+  - the motion model's probability of the blocked outcome (landing within tolerance of no motion) from the dreamed
+    view, and from the real view.
+- Arms: the recorded motion (the dream's position is right) and the model's own samples.
+
+**What each outcome rules out.**
+- If the dreamed view shows the evidence and the model still misses: the model misreads generated views. The fix
+  is in the model's input, as its robustness to generated tokens.
+- If it misses mostly where the evidence isn't drawn: the world's drawing is the cause. The fix is to supply the
+  evidence from elsewhere: remembered terrain through the memory read, sleep through the belief. A creature's
+  current position has no such source.
+- Split by cause, since the routes differ. No bars: a diagnosis, reported, then discussed before any fix.
+
 ## Limits, declared
 
 - One seed.

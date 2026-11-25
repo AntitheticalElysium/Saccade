@@ -57,4 +57,92 @@ Stage A took 86 s; the gates 9 s. **All three gates pass.**
   | elementwise add | 0.25 |
   | max-reduce | 0.20 |
   | 14 device-to-device copies | 0.17 |
-- **So the read is launch- and latency-bound.** Each step does little arithmetic over 16 lanes.
+- **Each step does little arithmetic over 16 lanes, in many small kernels.** Part 2 shows that running these kernels,
+  not launching them, is most of the cost.
+
+## Optimisation, part 2, and the matched benchmark (11-25)
+
+### The benchmark (`bench_p1.py`, `bench_p1.json`)
+
+- **What it times.** A full P1 update on P1.5's own checkpoints (ckpt_04 at 64 steps, ckpt_10 at 256), with P1's
+  micro-batches (2 and 8), the whole world trainable, the harmoniser's loss and the chooser of the time, as
+  `20261123_step_costs/training_perf.py` does.
+- **The memory arm adds:**
+  - the chunk's perception without gradient;
+  - the memory phase (move, recall, remember over the 16 streams);
+  - the read and the motion input in the denoiser;
+  - their parameters in the optimizer.
+- **Protocol.** Three warm-up updates, then medians. The arms ran back to back, because the laptop GPU drifts with
+  heat: the same native 64-step update took 2.14 s cool and 2.36 s warm.
+
+| Median s per update | 64 steps | 256 steps |
+|---|---:|---:|
+| P1 without memory | 2.44 | 9.20 |
+| P1 with memory | 3.14 | 12.63 |
+| Overhead | **+0.70** | **+3.43** |
+| … perception for the memory | 0.02 | 0.07 |
+| … memory phase | 0.39 | 1.99 (with one 1.8 GiB copy to pinned host memory) |
+| … the read inside the world update | 0.30 | 1.37 |
+| Peak reserved, GiB | 4.74 against 3.83 | 4.76 against 3.96 |
+
+- **Over P1's 12,500 short and 3,125 long updates: about 5.4 h over the 15.31 h, against the +2 h budget.**
+  - Memory phase 3.1 h, the read inside the world 2.2 h, perception 0.1 h.
+  - The perception pass can be shared with P1's own in integration.
+
+### What changed (no change to what is computed, except where stated)
+
+- **The denoiser's read is computed per tile of 16 frames and recomputed in the backward.**
+  - Without it, the memory arm ran out of memory at both shapes with P1's micro-batches, not only at 256 steps.
+  - Each frame's read is independent, so only rounding changes. Between two eager tile sizes (8 and 16) the
+    outputs and gradients differ by 0.001-0.006 relative, bf16's own rounding.
+  - Tile size barely moves the time (88-94 ms per micro-batch of 8 × 72 frames), while the extra memory goes from
+    1.78 GiB untiled to 0.43 GiB (`prof_denoiser_read.json`).
+- **The memory's read is replayed as a CUDA graph per bucket in training** (`PlaceMemory(graphs=True)`, used by
+  `StreamBatch`; `graph_check.py`, `graph_check.json`).
+  - Features and candidates are **bitwise identical** to eager on 41 compared frames.
+  - It saves 15%: 4.82 → 4.11 ms per batched step.
+  - The read is about 270 small kernels in sequence, so their execution, not their launch, is most of its cost.
+- **The running calibration's distances are one batch per step.** Only the summation order of its sums changes. The
+  prefix cache is indexed from the host, which removes three device syncs per step.
+- **A bug fixed in the readings.** `load_world` froze the model before `install` added the read, so the read's
+  weights still required gradients. Reading 1 then built an autograd graph through every context frame and ran out
+  of memory in the smoke. Values were unaffected. Both smoke readings now finish (24 s and 27 s on 8 episodes).
+
+### Tried and not adopted
+
+- **Batching the memory's reads over time.** The read never feeds the recurrence, so a chunk's reads can run after its
+  writes.
+  - Its work grows with the queries: the pairwise one-view-per-place check over 512 nominated views, and the cell
+    matching. Four frames together cost 3.3 ms per frame against 4.2 ms one at a time.
+  - It is not exact. Even with the exact-tie variant below, batched reads matched per-step reads on only 99.98% of
+    valid candidates. It was not measured on the committed read.
+- **Compiling the denoiser's read** (`denoiser_read_check.py`, `denoiser_read_check.json`).
+  - It is equivalent: outputs and gradients differ from eager by 0.001-0.006 relative, the same as between two eager
+    tile sizes.
+  - In isolation it is faster: 75.7 ms against 99.7 per micro-batch with gradient, 5.5 against 8.1 ms per teacher
+    pass. That is about 50 ms per 64-step update. Dynamic shapes were slower (182 ms).
+  - Its full-update test (world update 2.53-2.56 s) is **unresolved**. It ran at a different GPU temperature from
+    both eager runs (2.40 cool, 2.66 warm), and new teacher-row counts recompile on the way (one 5.2 s update). It
+    is left out for now, as a candidate of about 0.4 h for integration.
+
+### The read's ties (`diag_ties.py`, `diag_ties.json`; a property of the committed read, unchanged)
+
+- **The newest sighting is often not the one kept.** On the coverage gate's 14,041 revisit cells (coverage 0.957),
+  the newest earlier sighting of the right place is among the candidates on only **61.8%** of covered cells.
+  - The newest right-place candidate is on average 9.7 frames older than the newest available sighting. It is
+    older on 38% of covered cells and more than 50 frames older on 3.2%.
+  - The median place has 24 earlier sightings; 70% have more than 12. The read keeps 7.1 right-place candidates.
+- **The cause.** Right-place candidates differ in similarity by a median of 0.0024 (90th percentile 0.0048).
+  - That comes from where in the view the place was seen: the learned camera code is not an exact translation.
+  - Similarity, not recency, therefore picks among sightings of one place.
+- **The intended tie-break doesn't work.** It was 1e-6 × frame / capacity. That is below float32's resolution for
+  frames less than about 24 apart at capacity 401, and about 150 apart at 2,501. So exact ties fall to the
+  kernel's order, and the final sort is not stable.
+  - This fragility is why compiled or batched reads differ from eager on a fraction of candidates.
+- **What a variant showed** (`ranked`, uncommitted; numbers kept outside the repo).
+  - The variant ranks with an exact newest-first tie-break and stable sorts, and drops the constant.
+  - Its batched reads matched per-step reads on 99.98% of valid candidates.
+  - It changed 49% of valid candidates slot by slot against the committed read. That count includes permutations
+    among tied candidates.
+  - It is a change to the read's behaviour, so it waits for review. The open choice belongs with the learned
+    retrieval score planned for when the read is revisited.

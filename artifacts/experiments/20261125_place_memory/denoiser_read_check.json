@@ -1,0 +1,46 @@
+{
+ "eager_tile16_vs_tile8": {
+  "output": 0.0012446690816432238,
+  "cell_grad": 0.0015922313323244452,
+  "kv_weight_grad": 0.0041417707689106464,
+  "q_weight_grad": 0.005834880284965038,
+  "rel_weight_grad": 1.0313530765415635e-05,
+  "out_weight_grad": 0.0042760553769767284
+ },
+ "compiled_static": {
+  "vs_eager": {
+   "output": 0.0023978452663868666,
+   "cell_grad": 0.004396101925522089,
+   "kv_weight_grad": 0.002595502883195877,
+   "q_weight_grad": 0.005905952304601669,
+   "rel_weight_grad": 0.0012763228733092546,
+   "out_weight_grad": 0.0025641070678830147
+  },
+  "train_ms": {
+   "eager": 99.71380233764648,
+   "compiled": 75.69460868835449
+  },
+  "nograd_teacher_ms": {
+   "eager": 8.09941291809082,
+   "compiled": 5.476999282836914
+  }
+ },
+ "compiled_dynamic": {
+  "vs_eager": {
+   "output": 0.002397904172539711,
+   "cell_grad": 0.0043960921466350555,
+   "kv_weight_grad": 0.0025900916662067175,
+   "q_weight_grad": 0.005905915983021259,
+   "rel_weight_grad": 0.0012758701341226697,
+   "out_weight_grad": 0.002564191585406661
+  },
+  "train_ms": {
+   "eager": 101.55258178710938,
+   "compiled": 181.74219131469727
+  },
+  "nograd_teacher_ms": {
+   "eager": 7.799386978149414,
+   "compiled": 6.184101104736328
+  }
+ }
+}

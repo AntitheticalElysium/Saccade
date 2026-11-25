@@ -1,0 +1,36 @@
+{
+ "pin_MiB": 240.5181884765625,
+ "tile_8": {
+  "train_fwd_bwd_ms": 92.97466278076172,
+  "nograd_fwd_ms": 26.270627975463867,
+  "peak_extra_MiB": 234.9052734375
+ },
+ "tile_16": {
+  "train_fwd_bwd_ms": 93.24288368225098,
+  "nograd_fwd_ms": 26.50618553161621,
+  "peak_extra_MiB": 434.09130859375
+ },
+ "tile_36": {
+  "train_fwd_bwd_ms": 90.53516387939453,
+  "nograd_fwd_ms": 26.601076126098633,
+  "peak_extra_MiB": 914.33740234375
+ },
+ "tile_72": {
+  "train_fwd_bwd_ms": 88.15193176269531,
+  "nograd_fwd_ms": 26.202917098999023,
+  "peak_extra_MiB": 1775.0947265625
+ },
+ "eager": {
+  "train_fwd_bwd_ms": 92.66448020935059,
+  "nograd_fwd_ms": 26.54099464416504
+ },
+ "compiled": {
+  "train_fwd_bwd_ms": 69.75317001342773,
+  "nograd_fwd_ms": 18.817424774169922
+ },
+ "compiled_vs_eager_rel": {
+  "out": NaN,
+  "cell": NaN,
+  "kv": NaN
+ }
+}

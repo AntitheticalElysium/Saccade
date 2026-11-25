@@ -601,16 +601,18 @@ def read_core(TH, wm, vkey, tok_, unc_, light_, win_, g_, dream_, psi, wp, cells
     return out, f_, c_, ok
 
 
-READ = torch.compile(read_core, dynamic=False) if os.environ.get("PLACE_COMPILE", "0") == "1" else read_core
+READ = read_core           # compiled, it is not equivalent (11-25: fused arithmetic changes the near-ties it ranks by)
 
 
 class PlaceMemory:
     """B streams (lanes), capacity C frames each, on the GPU. Each frame stores its code, its world cells' tokens, its
     view key, lighting, the eye's fine tokens and window, and the uncertainty of its code (zero when the motion was
-    sensed). predict moves, read recalls, write remembers."""
+    sensed). predict moves, read recalls, write remembers. graphs: the read replayed as a CUDA graph per bucket (one
+    long-lived memory, as in training: the same kernels, so identical results, without their launch cost)."""
 
-    def __init__(self, parts, B, C):
+    def __init__(self, parts, B, C, graphs=False):
         self.p, self.B, self.C = parts, B, C
+        self.graphs, self._graphs, self._pool = graphs, {}, (torch.cuda.graph_pool_handle() if graphs else None)
         code = parts["code"]
         self.Wt, self.wp, self.psi = code.W.detach().T.contiguous(), code.wp().detach(), code.psi.detach()
         z = lambda *s, dt=torch.float32: torch.zeros(*s, device=DEV, dtype=dt)
@@ -670,11 +672,39 @@ class PlaceMemory:
         if Fm == 0 or not len(tab["cells"]):
             return torch.zeros(self.B, MAP, KC_, FEAT, device=DEV), None
         Fb = min(self.C, 1 << (Fm - 1).bit_length())                     # the bucket
-        out, f_, c_, ok = READ(TH[:, :Fb], self.wm[:, :Fb], self.vkey[:, :Fb], self.tok[:, :Fb], self.unc[:, :Fb], self.light[:, :Fb],
-                               self.win[:, :Fb], self.g[:, :Fb], self.dream[:, :Fb], self.psi, self.wp, tab["cells"], tab["world"][:MAP],
-                               t, xq, self.unc[torch.arange(self.B, device=DEV), (t - 1).clamp(min=0)], WIDTH, self.C, *(budget or BUDGET))
+        args = (TH[:, :Fb], self.wm[:, :Fb], self.vkey[:, :Fb], self.tok[:, :Fb], self.unc[:, :Fb], self.light[:, :Fb],
+                self.win[:, :Fb], self.g[:, :Fb], self.dream[:, :Fb], self.psi, self.wp, tab["cells"], tab["world"][:MAP],
+                t, xq, self.unc[torch.arange(self.B, device=DEV), (t - 1).clamp(min=0)], WIDTH, self.C, *(budget or BUDGET))
+        if self.graphs and TH is self.TH:
+            out, f_, c_, ok = self.replay((Fb, budget, id(tab["cells"])), args)
+        else:
+            out, f_, c_, ok = READ(*args)
         self.last_read = (f_, c_, ok)
         return out, (f_[..., 0], c_[..., 0], ok[..., 0])
+
+    def replay(self, key, args):
+        """read_core as a CUDA graph for this bucket, captured on first use. The store slices are views of this memory's
+        arrays, which are only ever changed in place; t, xq and the uncertainty are copied into the graph's inputs. The
+        outputs are the graph's own and are overwritten by the next replay."""
+        if key not in self._graphs:
+            static = list(args)
+            for i in (13, 14, 15):
+                static[i] = args[i].clone()
+            side = torch.cuda.Stream()
+            side.wait_stream(torch.cuda.current_stream())
+            with torch.cuda.stream(side):
+                for _ in range(2):
+                    read_core(*static)
+            torch.cuda.current_stream().wait_stream(side)
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph, pool=self._pool):
+                out = read_core(*static)
+            self._graphs[key] = (graph, static, out)
+        graph, static, out = self._graphs[key]
+        for i in (13, 14, 15):
+            static[i].copy_(args[i])
+        graph.replay()
+        return out
 
     def write(self, t, p, v, g, fix, x, var, active):
         """Remember: frame t [B] (lanes in active) at code x, with its code's uncertainty (the root of var)."""

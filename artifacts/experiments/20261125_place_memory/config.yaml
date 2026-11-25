@@ -57,5 +57,9 @@ stage_b:                      # the read fine-tuned into P1.5's denoiser (stage 
   saves: [1000, 2000]
   lr: 1.0e-4
   warmup: 100
-  micro_batches_at_64: 4      # 4 x 4 streams: 2 x 8 ran out of memory on the 6 GB card (11-25)
+  micro_batches_at_64: 4      # 4 x 4 streams (11-25, before the read was tiled: 2 x 8 ran out of memory); kept
   lanes_in_readings: 8
+
+engineering:                  # no effect on what is computed, only on memory and time
+  read_tile_frames: 16        # the denoiser's read runs per tile of frames; in training each tile is recomputed in the
+                              # backward (11-25: P1's micro-batches of 8 x 72 frames ran out of memory without it)

@@ -16,6 +16,7 @@ import dataclasses, importlib, json, os, sys, time
 import numpy as np
 import torch
 import torch.nn as nn
+from torch.utils.checkpoint import checkpoint
 
 PL = importlib.import_module("artifacts.experiments.20261125_place_memory.place")
 LM, PR, S2, D, M = PL.LM, PL.PR, PL.S2, PL.D, PL.M
@@ -27,6 +28,7 @@ FINE, FPRES = slice(30, 94), 94
 SHIFT = torch.tensor([float(LM.SHIFT[0]), float(LM.SHIFT[1])], device=DEV)   # the identity swap's wrong address
 SB = CFG["stage_b"]
 LANES = SB["lanes_in_readings"]
+TILE = CFG["engineering"]["read_tile_frames"]
 CMD = {1: (0, -1), 2: (0, 1), 3: (-1, 0), 4: (1, 0)}   # Classic's commands as displacements (the motion-use test only)
 
 
@@ -50,10 +52,8 @@ def install(den):
     den.place_input = torch.zeros(1, 1, MAP, KC_, FEAT, device=dev)
     embed = den.embed
 
-    def with_memory(x, memory, fix):
-        tok, ang = embed(x, memory, fix)
-        pin = den.place_input if den.place_input.shape[0] == tok.shape[0] else den.place_sub
-        cell = tok[..., :MAP, :]
+    def read_out(cell, pin):
+        """The read's contribution to the map cells' tokens, for frames [b, t] of cell tokens and candidates."""
         pres = pin[..., 0:1] > 0
         with torch.autocast(device_type=pin.device.type, enabled=False):
             ph = den.mem_rel(pin[..., REL].float())
@@ -65,7 +65,21 @@ def install(den):
         mask = torch.cat([pres[..., 0], torch.ones_like(pres[..., :1, 0])], -1)
         att = (torch.einsum("btchd,btcnhd->btchn", q, k) / hd ** 0.5).masked_fill(~mask[..., None, :], -1e4)
         o = torch.einsum("btchn,btcnhd->btchd", att.softmax(-1), v).flatten(-2)
-        return torch.cat([cell + den.mem_out(o).to(cell.dtype), tok[..., MAP:, :]], -2), ang
+        return den.mem_out(o).to(cell.dtype)
+    den.read_out = read_out
+
+    def with_memory(x, memory, fix):
+        """Per tile of frames (memory only: each frame's read is independent); while training, each tile is recomputed
+        in the backward instead of keeping its activations."""
+        tok, ang = embed(x, memory, fix)
+        pin = den.place_input if den.place_input.shape[0] == tok.shape[0] else den.place_sub
+        cell = tok[..., :MAP, :]
+        grad = torch.is_grad_enabled()
+        outs = []
+        for a in range(0, cell.shape[1], TILE):
+            c_, p_ = cell[:, a:a + TILE], pin[:, a:a + TILE].to(cell.device, non_blocking=True)
+            outs.append(checkpoint(read_out, c_, p_, use_reentrant=False) if grad else read_out(c_, p_))
+        return torch.cat([cell + torch.cat(outs, 1), tok[..., MAP:, :]], -2), ang
     den.embed = with_memory
     mh = CFG["motion_input"]["hidden"]
     den.mem_motion = nn.Sequential(nn.Linear(2, mh), nn.GELU(), nn.Linear(mh, den.W)).to(dev)
@@ -101,7 +115,7 @@ class StreamBatch:
     def __init__(self, parts, n, eps, spos, start):
         self.parts, self.eps, self.spos, self.start = parts, eps, spos, start
         self.C = max(e.T for e in eps) + 1
-        self.mem = PL.PlaceMemory(parts, n, self.C)
+        self.mem = PL.PlaceMemory(parts, n, self.C, graphs=True)
         self.n = n; self.ep = [-1] * n; self.last = [-1] * n
         self.cache = torch.zeros(n, 16, MAP, KC_, FEAT, device=DEV, dtype=torch.float16)
         self.cache_m = torch.zeros(n, 16, 2, device=DEV)
@@ -145,19 +159,23 @@ class StreamBatch:
             tt = torch.as_tensor(tvec, device=DEV)
             act = torch.zeros(n, dtype=torch.bool, device=DEV); act[nl] = True
             d = torch.as_tensor(dvec, device=DEV)
-            for b in new:                                                # the running calibration's counts
-                if tvec[b] > 0 and np.abs(dvec[b]).sum() > 0:
-                    key = (round(float(dvec[b][0]), 2), round(float(dvec[b][1]), 2))
-                    cd = torch.cdist(self.mem.tok[b, tvec[b] - 1].float()[None], P[b, j][None], p=1)[0]
-                    self.cS[key] = self.cS.get(key, 0) + cd; self.cN[key] = self.cN.get(key, 0) + 1
+            mv = [b for b in new if tvec[b] > 0 and np.abs(dvec[b]).sum() > 0]    # the running calibration's counts,
+            if mv:                                                               # one distance batch per step
+                bm = torch.tensor(mv, device=DEV)
+                cd = torch.cdist(self.mem.tok[bm, torch.as_tensor(tvec[mv] - 1, device=DEV)].float(), P[bm, j], p=1)
+                keys = [(round(float(dvec[b][0]), 2), round(float(dvec[b][1]), 2)) for b in mv]
+                for key in set(keys):
+                    idx = [i for i, k in enumerate(keys) if k == key]
+                    self.cS[key] = self.cS.get(key, 0) + cd[idx].sum(0); self.cN[key] = self.cN.get(key, 0) + len(idx)
             with torch.no_grad():
                 x, var = self.mem.predict(tt, pa[:, j], d)
                 f, _ = self.mem.read(tt, x, Fm=int(tvec.max()))
                 self.mem.write(tt, P[:, j], V[:, j], G[:, j], fixs[:, j], x, var, act)
             out[nl, j] = f[nl].half(); mo[nl, j] = self.mem.motion_used[nl]
-            sl = tt[nl] % 16
+            slh = tvec[new] % 16                                         # the prefix cache, indexed from the host
+            sl = torch.as_tensor(slh, device=DEV)
             self.cache[nl, sl] = f[nl].half(); self.cache_m[nl, sl] = self.mem.motion_used[nl]
-            self.cache_t[nl.cpu(), sl.cpu()] = tt[nl].cpu()
+            self.cache_t[new, slh] = torch.as_tensor(tvec[new])
             for b in new:
                 self.last[b] = int(tvec[b])
             self.steps += len(new)
@@ -239,10 +257,10 @@ def train(updates=None, saves=None):
 
 def load_world(update):
     model, cfg = S2.load(); S2.EV.guard()
-    for prm in model.parameters():
-        prm.requires_grad_(False)
     parts = PL.load()
     install(model.denoiser)
+    for prm in model.parameters():                                       # after install: the read's own weights too
+        prm.requires_grad_(False)
     if update:
         st = torch.load(RUN / f"denoiser_{update}.pt", map_location=DEV, weights_only=False)
         model.denoiser.load_state_dict(st["read"], strict=False); parts["calib"].load(st["calib"])

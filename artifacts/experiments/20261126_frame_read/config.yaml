@@ -1,0 +1,39 @@
+# The frame read (AGENT.md decision 6 point 5, revised 11-26): every size and learning setting, with its source.
+# Stage A's parts (the location code, the camera calibration, the motion model, the view key) and their settings are
+# 20261125_place_memory's, unchanged (its config.yaml and run/place.pt).
+
+read:
+  frames: 4                   # frames fetched per drawn frame (a size: one well-chosen frame covers 0.993 of revisit
+                              # cells, the greedy cover never needed more than 2; 20261125_place_memory retrieval_eda)
+  frames_in_training: 8       # training reads the top `frames` plus as many sampled from the rest by score, so the
+                              # score learns about frames it would not have fetched (Landmark trains on more blocks
+                              # than it retrieves)
+  heads: 4                    # kept from the 11-24 / 11-25 read
+  head_dim: 16                # the content part per head
+  kv_hidden: 128              # the stored cell's content -> key and value (kept)
+  place_init: code_similarity # the place part starts as stage A's code similarity over the code's InfoNCE temperature
+                              # (20261125 config code.temperature): amplitude 1 / (temperature x phases) per phase
+  rel_map: identity_init      # the learned map on the codes before rotation (kept, 11-24)
+  score_hidden: 64            # the frame score's MLP
+  score_prior: entering_share # the score starts as the share of the drawn view the frame shows that the previous frame
+                              # doesn't (the greedy cover's first pick); its weight is learned, from 1
+  window: 8                   # the "last frames" fact: P1.5's context prefix (cfg data.context_prefix)
+
+motion_input:                 # the committed motion told to the world (kept 11-26, the user)
+  hidden: 64
+
+stage_b:                      # the read fine-tuned into P1.5's denoiser: 20261125's recipe exactly
+  updates: 2000
+  saves: [1000, 2000]
+  lr: 1.0e-4
+  warmup: 100
+  micro_batches_at_64: 4
+  lanes_in_readings: 8
+  explore_seed: 20261126      # the training read's sampled frames (deterministic per update)
+
+engineering:                  # no effect on what is computed, only on memory and time
+  read_tile_frames: 64        # the denoiser's read per tile of frames, recomputed in the backward (11-25: 16 for the
+                              # explicit read's logits; the fused read needs little memory, and small tiles cost launches)
+  score_tile_queries: 256     # the memory phase scores stored frames for this many drawn frames at a time
+  belief_groups: 2            # the belief pre-pass runs the 16 streams in this many groups (all 16 at 256 steps need
+                              # 1.3 GiB for the spatial history's scan)

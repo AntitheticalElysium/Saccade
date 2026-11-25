@@ -1,0 +1,17 @@
+{
+ "fused": {
+  "forward_ms": 13.748735904693604,
+  "forward_backward_ms": 62.69286346435547
+ },
+ "explicit": {
+  "forward_ms": 32.43212699890137,
+  "forward_backward_ms": 109.22137451171875
+ },
+ "stages_one_tile_forward_ms": {
+  "score": 0.22579199820756912,
+  "kv_mlp": 2.0362240076065063,
+  "rotations": 0.517632007598877,
+  "whole_read": 11.78163194656372
+ },
+ "peak_GiB": 1.919872760772705
+}

@@ -1604,8 +1604,8 @@ tracking, recognition, trust and repair are shelved, alongside writing entries o
 - **Why it is safe now:** frame-to-frame alignment did most of the correcting (drift 6.1 to 0.04 cells). Repair added
   nothing measurable (`20261124_learned_location`, reading 3). The shelved parts held 14 of about 20 tuned constants
   and roughly half the code. The step's cost halves: 8.0 against 17.4 ms per batched step.
-- **No behaviour rules in what P1 builds,** except the read's cue budgets (12, 8 and 4 views; the code cue's first 512
-  and 48 places). Those become one learned retrieval score when the read is revisited.
+- **No behaviour rules in what P1 builds.** The read's cue budgets (12, 8 and 4 views; the code cue's first 512 and 48
+  places) were replaced on 11-26 by one learned frame score (point 5; the user agreed).
   - The prototype count is a codebook size, and identical prototypes merge.
   - The view key learns from soft targets: views are similar in proportion to the world they share.
   - The code's "same place" is the same sensed position, at the motion sensor's declared resolution.
@@ -1647,7 +1647,10 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
        - The number of prototypes is not set by the one-step tolerance alone, since a small bias accumulates over a
          dream (Codex).
      - Tracking's prior and its acceptance are refitted with it, in stage A.
-     - **The world is told the committed motion.** One displacement drives location, the read, the write and the
+     - **The world is told the committed motion** (kept 11-26, the user: on the fixed stage B world the drawing
+       follows a conflicting told motion on 0.62 of steps told it stayed and 0.39 told it moved, where it ignored it
+       under the training fault; `20261125_place_memory/RESULTS.md`). One displacement drives location, the read, the
+       write and the
        drawing. The command stays a separate input, since a blocked command still turns the player.
        - Awake, it is the sensed motion, already known before the frame (point 6). During outages it is the predicted
          step, and in dreams the sampled one.
@@ -1768,6 +1771,15 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
    - Its location is its source frame's code composed with the cell's offset in that view, never an absolute address.
    - An entry is written when it adds evidence: a new place, or new evidence about a familiar place (a new glimpse, a
      changed cell), even when recognition says "same place" (Codex).
+     - **When memory has to scale, writes reuse the read** (proposed 11-26; deferred until needed, the user). At write
+       time the read has already found the cell's stored sightings and the world has predicted the cell from them. A
+       small prediction error means memory already had it: refresh the stored entry. A large one (a change, new
+       lighting, a new place) writes a new entry. TEM-t adds a memory only if none matches that position and stimulus;
+       a retrieved memory is updated only when retrieval brings a prediction error (Sevenster, Beckers & Kindt 2013);
+       when capacity binds, accumulated attention picks what to keep (H2O, Zhang et al. 2023). The world's errors and
+       attention decide; its gradient can't, since a write pays off hundreds of frames later through a store with no
+       gradient. 97.3% of cell writes re-sight a stored place but only 7.6% repeat its token exactly, so "already
+       known" needs that judgement (`20261125_place_memory/retrieval_eda.json`).
      - **Deferred, and the first lever if memory has to scale** (the user, 11-24). The test prototype writes every
        cell of every frame: 51.3% of revisit queries already had at least 25 earlier sightings of the same cell.
      - Storage is a different choice from what recognition and the read weigh. Merge repeated sightings, and keep a
@@ -1782,40 +1794,85 @@ form (Whittington et al. 2020, read in full 11-24) in its attention version, TEM
      of the keyframes that observes it".
    - When the agent is lost, it starts a fresh local trail and joins it to the old one once it recognises a place,
      rather than writing into the wrong place (ORB-SLAM3's multi-map Atlas).
-5. **The world's read.**
-   - Each drawn cell's token attends over stored entries, keyed by their position code relative to the cell being
-     drawn and by content. The keys also carry age, confidence, provenance and context; the values are the entries'
-     tokens.
-   - There is a learned null slot, and the output is zero-initialised.
-   - One motion hypothesis serves the whole drawn view.
-   - **Retrieval is associative, with no coordinate cutoff** (made explicit 11-24; the build had used the 100 entries
-     nearest in 2D, then half-cell bins; the user and Codex agreed). Three cues each bring stored views into reach,
-     within a fixed budget:
-     - the code: views whose code is near the drawn view's;
-     - what is seen: the view key of the latest real frame, available before the target (Codex);
-     - recency: the latest frames.
+5. **The world's read** (revised 11-26, the user agreed: whole frames fetched by one learned frame score, rotary
+   location, the null slot as the part that decides how much is read; `20261126_frame_read`). It replaces the three
+   cues, their budgets and the per-cell candidates (below, superseded).
+   - **Writing a frame.** Every real frame is stored whole (point 3). Each of its world cells gives a key and a value
+     from its own content only: its coarse token, its fine token where the eye looked (and where in the glimpse), and
+     the frame's lighting. Neither depends on the cell being drawn, so both can be computed once per stored frame and
+     shared by every drawn cell, head and sampler step that reads it.
+   - **The location as rotary positions.** A drawn cell's query and a stored cell's key each have a place part,
+     rotated by their location code (the frame's code composed with the cell's camera offset) through a learned linear
+     map, the identity at first.
+     - Their product depends only on the code difference, as RoPE's depends on token distance (RoFormer, Su et al.
+       2021). Per head and phase it has a learned amplitude and phase, so the read learns its own function of the
+       difference; it starts as stage A's code similarity over the code's training temperature.
+     - The place part depends on position only, as TEM-t's keys and queries do (Whittington, Warren & Behrens 2022),
+       so a cell can be matched by place while its own input is still mostly noise. A content part (the drawn cell's
+       token against the stored cell's content) is added.
+     - The attention does the spatial alignment softly: no per-cell matching, no one-view-per-place step, no
+       tie-break. Nothing in it is a grid or a Craftax fact: the codes are already phases.
+   - **The frame score.** Before a frame is drawn, every stored frame gets one score from frame-level facts:
+     - the share of the drawn view it shows;
+     - the share it shows that the previous frame doesn't, which is where memory is needed: P1.5's eight-frame window
+       gave no revisit gain (+0.000 at 2-16, `20261123_place_memory`), so the window is not a place memory;
+     - the share the last eight frames don't show;
+     - the same two for its glimpse;
+     - view-key similarity with the latest frame, its age, its lighting and the latest frame's;
+     - its write confidence, the current code's uncertainty, and whether it was dreamed (provenance);
+     - the belief, with no gradient flowing back into it: it is what knows hidden state (asleep, dark).
 
-     Within a view nominated by the code or by recency, the cell whose code best matches the drawn cell is the
-     candidate, with its code difference.
-
-     A view nominated by what is seen is first aligned with the latest real frame. This uses the verifier's
-     alignment, which recognition already computes. The predicted move is then composed onto it, so its cells are
-     picked by evidence, not by a possibly drifted code (amended 11-25; the user agreed).
-     - One verified transform serves the whole view.
-     - The read falls back to the code when overlap or evidence is weak.
-     - A provisional match can help one prediction without earning the authority to rewrite memory (Codex).
-     - Codex's replay: 168 revisit cells on 30 drifted frames, with the same 8 views. The right cell rose from 46 to
-       54 reads, 8 rescued and none spoiled; the views held the answer on 62.
-
-     The hippocampus indexes "by real or imagined location" and completes from partial cues (Byrne,
-     Becker & Burgess 2007; Teyler & Rudy 2007).
-   - **The world teaches the read's relative code.** The read applies a learned map to the code difference before its
-     cosine and sine, and the world's prediction trains that map, the read, and its attention.
-     - The estimator's own code stays as stage A learned it while the read trains. A hard shortlist passes it no
-       gradient, and every stored code was integrated with it, so changing it would silently move every memory (Codex,
-       checked).
-     - Refining the estimator's code from the world needs soft retrieval or re-integrating memory, and comes after the
-       read is shown to use what it retrieves.
+     The top four are fetched, once per drawn frame, shared by all its cells, heads and sampler steps. The score starts
+     as the share it shows that the previous frame doesn't. Ranking by that is exactly the greedy cover's first pick,
+     which covers 0.993 of revisit cells with one frame (`20261125_place_memory/retrieval_eda.json`). Inputs that never
+     vary in Classic's training (the code's uncertainty, provenance) start with no weight and keep it until they vary.
+   - **The read.** Each drawn cell attends over the fetched frames' cells plus a learned null, and each frame's score is
+     added to the logits of all its cells. A cell's weight is then the frame's share times the cell's share within the
+     frame: Landmark Attention's two-level form (Mohtashami & Jaggi 2023).
+     - In Landmark the frame's share comes from its summary token alone. Here it is the score together with how well
+       the frame's cells match, because the score is per drawn frame, not per cell: otherwise a fetched frame would
+       push its content onto cells it shows nothing about.
+     - Landmark retrieves per token and per head. One set per drawn frame is what lets the set be chosen before drawing
+       and reused across sampler steps; Landmark's own table prices sharing the set across tokens at 15.10 against
+       14.92 perplexity (4 blocks).
+     - The output is zero-initialised. One motion hypothesis serves the whole drawn view.
+   - **Training the score.** The world's loss reaches the score through that addition: a frame whose read helped the
+     prediction is raised, one that hurt is lowered (Landmark's end-to-end signal).
+     - Training reads eight frames, the top four and four sampled from the rest by score, so the score also learns
+       about frames it would not have fetched. Drawing reads four. Landmark also trains on more blocks than it
+       retrieves.
+     - There is no separate distillation loss. Atlas compared attention distillation, end-to-end training, perplexity
+       distillation and leave-one-out on the same tasks and found "no significant systematic differences" (Izacard et
+       al. 2022, Sec. 4.3); its gradient also measures whether a frame helped, not where attention went. Izacard &
+       Grave's distillation (2021) stays in reserve if the score learns too slowly.
+     - Atlas chose perplexity distillation partly as "more stable than EMDR2 or ADist"; the score's and the read's
+       sizes are watched during training.
+   - **The null and the fetch count are separate decisions (the user, 11-26).** The null decides how much of what was
+     fetched is read; a price on fetching decides how much is fetched. The null makes a useless read harmless, the
+     price makes it costly, and the world's loss is indifferent to compute, so a scalable memory needs both.
+     - Before 11-26 a candidate's value saw its code difference, so the read could mute a wrong place by its value and
+       never needed the null (the null took about 2% of the attention even where nothing helped,
+       `20261125_place_memory/null_check.json`). Content-only values can't, so the null is the only way to read
+       nothing. Expected, not measured: the readings measure the null's share where no fetched frame shows the place.
+     - The price comes when the fetch count can change cost: a learned "fetch nothing" option in the score, frames
+       fetched only above it up to the maximum, and a target count held by a multiplier that adjusts itself (as SAC
+       tunes its entropy temperature to a target) rather than a fixed weight. With batched reads a smaller fetch
+       saves no time, so it waits; the readings measure the waste it would remove: fetched frames that every drawn
+       cell weighs below the null.
+   - The hippocampus indexes "by real or imagined location" and completes from partial cues (Byrne, Becker & Burgess
+     2007; Teyler & Rudy 2007).
+   - **The world teaches the read's relative code.** The map on the codes, the place amplitudes and the score are
+     trained by the world's prediction.
+     - The estimator's own code stays as stage A learned it while the read trains: every stored code was integrated
+       with it, so changing it would silently move every memory (Codex, checked).
+     - Refining the estimator's code from the world needs re-integrating memory, and comes after the read is shown to
+       use what it retrieves.
+   - **Superseded 11-26:** retrieval by three cues within fixed budgets (the code: views near the drawn view's code, 512
+     nominated and 48 places kept; what is seen: the latest real frame's view key; recency: the latest frames), the
+     cell of each view whose code best matches the drawn cell as the candidate, and an MLP of the whole candidate,
+     code difference included, for keys and values. The view key's alignment with the latest frame was dropped on
+     11-25 (built and measured null). Codex's replay (168 revisit cells on 30 drifted frames: right cell 46 to 54 reads)
+     belonged to that form.
 6. **The teacher is the world's own prediction, causally.**
    - Frame t is predicted from what is known before it: the command, the sensed motion when the body has it, and
      memory read at the path-integrated code.

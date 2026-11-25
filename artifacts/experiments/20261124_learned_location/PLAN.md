@@ -756,6 +756,21 @@ seed 918, 8 epochs, the exact observed outcomes masked per command.
 - Fixed in the implementation, not the design. The spread is fitted by its own head on features it can't change,
   outside the clipped gradient. The bars are unchanged, and the check reruns.
 
+**Second run, failed on the integrated position (11-25).**
+- One step passed: movement right 97.3% sampled against 97.8%, blocked right 97.0% against 94.4%.
+- The position at step 16 failed: 37.0% against 86.8%. The most likely move did worse (33.6%), so it is bias, not
+  noise.
+- The cause is Codex's warning: offsets are never exactly zero (about 0.045 cells), and over 16 steps the bias passes
+  the tolerance.
+- Selection by the one-step score also chose the restart with the worst 16-step position: 0.33 against 0.55 and 0.69.
+- **Fixes:**
+  - Each prototype's offset and spread are expressed in units of its own observed residual scale (the root mean
+    square of its members' deviations). A prototype the sense never deviated from has neither; Classic's moves are
+    such prototypes, and a robot's slipping ones are not. A parametrisation, not a rule.
+  - Restarts are chosen by the sampled 16-step position (4 draws per window), the horizon dreams use, with the
+    one-step score as tie-break.
+  - The bars are unchanged, and the check reruns.
+
 **What it rules out:** a pass rules out that generality costs anything in Classic. It does not test continuous
 motion, which needs its own data. The blocked-move diagnosis follows separately, on the model chosen here.
 

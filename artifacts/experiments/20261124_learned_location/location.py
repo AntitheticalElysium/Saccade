@@ -190,7 +190,8 @@ def fit_prototypes(D, tight, kmax=64, iters=50, seed=0):
     """Prototype moves fitted to the agent's sensed displacements D [N, 2] (k-means: Lloyd's iterations from a
     k-means++ start, on the distinct displacements weighted by count): the fewest prototypes, up to kmax, that hold 99%
     of the displacements within `tight` (max-axis) of their nearest prototype. Nothing is assumed about the motion's
-    values; in Classic they come out as its distinct moves (11-25)."""
+    values; in Classic they come out as its distinct moves (11-25). Returns the prototypes and each one's residual
+    scale per axis (the root mean square of its members' deviations)."""
     U, W = torch.unique(D.float(), dim=0, return_counts=True)
     W = W.float()
     g = torch.Generator().manual_seed(seed)
@@ -203,9 +204,11 @@ def fit_prototypes(D, tight, kmax=64, iters=50, seed=0):
             a = (U[:, None] - C[None]).pow(2).sum(-1).argmin(-1)
             C = torch.stack([(U[a == j] * W[a == j, None]).sum(0) / W[a == j].sum() if (a == j).any() else C[j] for j in range(len(C))])
         err = (U[:, None] - C[None]).abs().amax(-1).amin(-1)
-        if float(W[err <= tight].sum() / W.sum()) >= 0.99 or len(C) == len(U):
-            return C
-    return C
+        if float(W[err <= tight].sum() / W.sum()) >= 0.99 or len(C) == len(U) or k == kmax:
+            a = (U[:, None] - C[None]).pow(2).sum(-1).argmin(-1)
+            S = torch.stack([((U[a == j] - C[j]).pow(2) * W[a == j, None]).sum(0).div(W[a == j].sum()).sqrt() if (a == j).any()
+                             else torch.zeros(2) for j in range(len(C))])
+            return C, S
 
 
 class MDNMotion(nn.Module):
@@ -248,12 +251,17 @@ class Motion(nn.Module):
     """p(δ | view, lighting, command) as learned prototype moves, each with an offset and a spread (amended 11-25;
     AGENT.md decision 6 point 1; BeT's form, Shafiullah et al. 2022). The prototypes are fitted to the agent's own
     sensed motion (fit_prototypes). A classifier over them reads the view, the lighting and the command; the offset and
-    the spread are learned on the prototype that happened. The interface is the mixture's it replaced: forward gives
-    (log weights, means, log spreads), so prediction, tracking and dreams read it unchanged."""
+    the spread are learned on the prototype that happened, in units of that prototype's own observed residual scale.
+    So a prototype the sense never deviated from has no offset and no spread (Classic's moves), and one it did keeps
+    them (a robot's slip). The interface is the mixture's it replaced: forward gives (log weights, means, log spreads),
+    so prediction, tracking and dreams read it unchanged.
+    11-25: unscaled offsets were never exactly zero (about 0.045 cells), so 16 dream steps drifted past the tolerance
+    (position at step 16: 37% against the categorical's 87%)."""
 
-    def __init__(self, protos):
+    def __init__(self, protos, scale):
         super().__init__()
         self.register_buffer("protos", protos.float().clone())
+        self.register_buffer("scale", scale.float().clone())
         self.net = nn.Sequential(nn.Linear(NCELL * 16 + 8 + 17, 256), nn.GELU(), nn.Linear(256, 256), nn.GELU(),
                                  nn.Linear(256, len(protos) * 3))
         self.spread = nn.Linear(256, len(protos) * 2)     # on features it can't change (11-25: in the shared network the
@@ -262,8 +270,8 @@ class Motion(nn.Module):
     def forward(self, p, v, a):
         h = self.net[:-1](torch.cat([p.flatten(1).float(), v.float(), F.one_hot(a.clamp(min=0), 17).float()], -1))
         o = self.net[-1](h).view(-1, len(self.protos), 3)
-        ls = self.spread(h.detach()).view(-1, len(self.protos), 2).clamp(-7, 3)   # the floor is numerical only
-        return o[..., 0].log_softmax(-1), self.protos + o[..., 1:3], ls
+        sd = self.scale * self.spread(h.detach()).view(-1, len(self.protos), 2).clamp(-7, 3).exp() + 1e-4   # numerical floor
+        return o[..., 0].log_softmax(-1), self.protos + self.scale * o[..., 1:3], sd.log()
 
     def loss(self, p, v, a, d):
         """Which prototype happened (cross-entropy); its offset (squared error, BeT's masked loss); its spread (the
@@ -290,7 +298,7 @@ class Motion(nn.Module):
 
 def motion_of(st):
     """The motion model a checkpoint's state dict holds: prototypes (from 11-25) or the mixture before."""
-    return (Motion(st["protos"]) if "protos" in st else MDNMotion()).to(DEV)
+    return (Motion(st["protos"], st["scale"]) if "protos" in st else MDNMotion()).to(DEV)
 
 
 class Code(nn.Module):
@@ -543,8 +551,8 @@ def train_motion(data, passes=8):
     loss; gradients clipped, 8 passes)."""
     X = [(r["p"][:-1].float(), r["v"][:-1].float(), r["prev_action"][1:], sensed(r)[1:]) for r in data]
     P, V, A, Dd = (torch.cat([x[i] for x in X]) for i in range(4))
-    mot = Motion(fit_prototypes(Dd, math.sqrt(VAR_MATCH))).to(DEV)
-    print("motion prototypes", json.dumps(mot.protos.cpu().tolist()), flush=True)
+    mot = Motion(*fit_prototypes(Dd, math.sqrt(VAR_MATCH))).to(DEV)
+    print("motion prototypes", json.dumps({"protos": mot.protos.cpu().tolist(), "scale": mot.scale.cpu().tolist()}), flush=True)
     opt = torch.optim.Adam(mot.parameters(), lr=1e-3)
     g = torch.Generator().manual_seed(0)
     for ps in range(passes):
@@ -560,17 +568,18 @@ def train_motion(data, passes=8):
 
 
 def motion_restarts(fit, val, seeds=(0, 1, 2), passes=8):
-    """The motion model from several predeclared restarts: the one whose held-out probability of landing within the
-    location's tolerance of the sensed motion is highest (11-25; it was the continuous likelihood, which picked a
-    worse sampler), on validation episodes it never trained on (Codex)."""
+    """The motion model from several predeclared restarts: the one whose sampled 16-step displacement lands within the
+    location's tolerance most often, the horizon dreams use (11-25; the continuous likelihood, then the one-step score,
+    each picked a worse sampler), on validation episodes it never trained on (Codex). The one-step score breaks ties."""
     best, rep = None, []
     for sd in seeds:
         torch.manual_seed(sd)
         mot = train_motion(fit, passes=passes).eval().requires_grad_(False)
         chk = motion_check(mot, val)
         rep.append(dict(chk, seed=sd))
-        if best is None or chk["within_tolerance_loglik"] > best[0]:
-            best = (chk["within_tolerance_loglik"], mot, sd)
+        key = (chk["sampled_16_step_within_tolerance"], chk["within_tolerance_loglik"])
+        if best is None or key > best[0]:
+            best = (key, mot, sd)
     return best[1], {"restarts": rep, "chosen_seed": best[2]}
 
 
@@ -595,14 +604,15 @@ def motion_check(mot, data, H=16):
     for a, v in ((1, (0., -1.)), (2, (0., 1.)), (3, (-1., 0.)), (4, (1., 0.))):
         cmd[A == a] = torch.tensor(v)
     feasible = box(torch.zeros_like(D)) + box(cmd)
-    g = torch.Generator().manual_seed(11)
     errs, k0 = [], 0
-    for r in data:
-        n = r["T"]
-        with torch.no_grad():
-            smp = mot.sample(P[k0:k0 + n].to(DEV), V[k0:k0 + n].to(DEV), A[k0:k0 + n].to(DEV), torch.Generator(device=DEV).manual_seed(11 + k0)).cpu()
-        for w0 in range(0, n - H + 1, H):
-            errs.append(float((smp[w0:w0 + H].sum(0) - D[k0 + w0:k0 + w0 + H].sum(0)).abs().max()))
+    for r in data:                                                       # 4 draws per window (11-25: one was too noisy
+        n = r["T"]                                                       # to choose by)
+        for dr in range(4):
+            with torch.no_grad():
+                smp = mot.sample(P[k0:k0 + n].to(DEV), V[k0:k0 + n].to(DEV), A[k0:k0 + n].to(DEV),
+                                 torch.Generator(device=DEV).manual_seed(11 + k0 + 100003 * dr)).cpu()
+            for w0 in range(0, n - H + 1, H):
+                errs.append(float((smp[w0:w0 + H].sum(0) - D[k0 + w0:k0 + w0 + H].sum(0)).abs().max()))
         k0 += n
     res = {"within_tolerance_loglik": float(box(D).clamp_min(1e-30).log().mean()), "movement_commands": int(move.sum()),
            "movement_right": float(right[move].float().mean()), "blocked_right": float(right[blocked].float().mean()),

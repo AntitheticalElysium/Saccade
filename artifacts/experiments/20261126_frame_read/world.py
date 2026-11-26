@@ -71,6 +71,17 @@ def install(den, parts, Bd):
         b, t, K, nW = kok.shape
         cellok = den.mem_world.expand(b, t, -1) & (pin["cellok"] if "cellok" in pin else True)
         s = den.mem_score(pin["facts"], pin["belief"])                  # [b, t, K]
+        split = getattr(den, "score_split", False)
+        if split:
+            # decision 6, revised 11-26 (the user): the score's ranking (which frames) learns only from memory cells, its
+            # level (the mean over the fetched frames: the gate against the null, whether to read at all) from every cell.
+            # The forward is unchanged and exact: the score enters without gradient, and the level's and the ranking's
+            # gradients enter through terms that are exactly zero in the forward (straight-through).
+            fv = fok.float()
+            lvl = (s * fv).sum(-1, keepdim=True) / fv.sum(-1, keepdim=True).clamp(min=1)   # [b, t, 1]
+            rank = s - lvl
+            mc = torch.zeros(b, t, cell.shape[2], dtype=torch.bool, device=s.device)
+            mc[:, :, den.mem_cells] = pin["memcell"]                     # [b, t, MAP] the drawn cells that are memory's job
         q = den.mem_q(cell).unflatten(-1, (nh, hd))                      # [b, t, MAP, nh, hd]
         k_, v_ = den.mem_kv(pin["content"].to(cell.dtype)).unflatten(-1, (2, nh, hd)).unbind(-3)   # [b, t, K, nW, nh, hd]
         with torch.autocast(device_type=cell.device.type, enabled=False):
@@ -84,7 +95,11 @@ def install(den, parts, Bd):
         if den.mem_explicit or den.capture is not None:
             lp = torch.einsum("btchp,btknp->btchkn", Qp, Kp)             # A cos(dphi) + B sin(dphi), summed over phases
             lc = torch.einsum("btchd,btknhd->btchkn", q, k_).float() / hd ** 0.5
-            logit = lc + lp + s.float()[:, :, None, None, :, None]
+            if split:
+                s_eff = (s.detach() + (lvl - lvl.detach()))[:, :, None] + mc[..., None].float() * (rank - rank.detach())[:, :, None]   # [b, t, MAP, K]
+                logit = lc + lp + s_eff.float()[:, :, :, None, :, None]
+            else:
+                logit = lc + lp + s.float()[:, :, None, None, :, None]
             ok = kok[:, :, None, None] & cellok[:, :, :, None, None, None]
             logit = logit.masked_fill(~ok, -1e4).flatten(-2)             # [b, t, MAP, nh, K nW]
             ln = torch.einsum("btchd,hd->btch", q, nk.to(q.dtype)).float() / hd ** 0.5
@@ -102,7 +117,7 @@ def install(den, parts, Bd):
             # component the null key doesn't have); the logits are never materialised. Queries and keys are written once,
             # in the kernel's layout [b t, nh, n, E].
             C, N, S_ = q.shape[2], b * t, K * nW + 1
-            E0 = hd + 2 * PH + 2
+            E0 = hd + 2 * PH + (4 if split else 2)
             E = (E0 + 7) // 8 * 8
             dt = q.dtype if q.dtype in (torch.bfloat16, torch.float16) else torch.float32
             Q = q.new_zeros(N, nh, C, E, dtype=dt)
@@ -110,11 +125,18 @@ def install(den, parts, Bd):
             Q[..., hd:hd + 2 * PH] = Qp.to(dt).flatten(0, 1).transpose(1, 2)
             Q[..., hd + 2 * PH] = 1
             Q[..., hd + 2 * PH + 1] = (~cellok).to(dt).flatten(0, 1)[:, None]
+            if split:                                                    # the ranking: from memory cells, and without gradient elsewhere
+                Q[..., hd + 2 * PH + 2] = 1                                  # the level's gradient, from every cell
+                Q[..., hd + 2 * PH + 3] = mc.to(dt).flatten(0, 1)[:, None]   # the ranking's, from memory cells only
             Kt = q.new_zeros(N, nh, S_, E, dtype=dt)
             Kt[:, :, :-1, :hd] = k_.to(dt).flatten(2, 3).flatten(0, 1).transpose(1, 2)
             Kt[:, :, :-1, hd:hd + 2 * PH] = Kp.to(dt).flatten(2, 3).flatten(0, 1)[:, None]
-            Kt[:, :, :-1, hd + 2 * PH] = (s.float()[..., None] - 1e4 * (~kok).float()).to(dt).flatten(2, 3).flatten(0, 1)[:, None]
+            Kt[:, :, :-1, hd + 2 * PH] = ((s.detach() if split else s).float()[..., None] - 1e4 * (~kok).float()).to(dt).flatten(2, 3).flatten(0, 1)[:, None]
             Kt[:, :, :-1, hd + 2 * PH + 1] = -1e4
+            if split:
+                zl, zr = (lvl - lvl.detach()).expand_as(s), rank - rank.detach()   # exactly zero in the forward
+                Kt[:, :, :-1, hd + 2 * PH + 2] = zl.float()[..., None].expand(-1, -1, -1, nW).to(dt).flatten(2, 3).flatten(0, 1)[:, None]
+                Kt[:, :, :-1, hd + 2 * PH + 3] = zr.float()[..., None].expand(-1, -1, -1, nW).to(dt).flatten(2, 3).flatten(0, 1)[:, None]
             Kt[:, :, -1, :hd] = nk.to(dt)
             V = torch.cat([v_.to(dt).flatten(2, 3).flatten(0, 1).transpose(1, 2), nv.to(dt)[None, :, None].expand(N, nh, 1, hd)], 2)
             with SDPA_KERNELS():

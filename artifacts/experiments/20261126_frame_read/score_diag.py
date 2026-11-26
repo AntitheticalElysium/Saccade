@@ -46,6 +46,7 @@ BANDS = ((2, 16), (17, 64), (65, 10 ** 9))
 # SCORE_RUN=run_continued: the world fine-tuned continuing P1.5's optimizer (continued_stage_b.py); outputs get its suffix
 RUNDIR = HERE / os.environ.get("SCORE_RUN", "run")
 SUFFIX = "" if RUNDIR == W.RUN else "_" + RUNDIR.name
+OUT_JSON = RUNDIR / "score_diag.json" if os.path.isabs(os.environ.get("SCORE_RUN", "run")) else HERE / f"score_diag{SUFFIX}.json"   # an absolute run: its own folder
 FIT = ["entering", "view", "beyond_window", "glimpse_view", "glimpse_entering", "view_key", "log_age", "is_previous", "in_window"]
 
 
@@ -365,7 +366,7 @@ def main():
     torch.cuda.empty_cache()
     _, g2, _ = run("prior", False)
     res["signal_prior"] = g2
-    (HERE / f"score_diag{SUFFIX}.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
+    OUT_JSON.write_text(json.dumps(res, indent=1, default=float) + "\n")
     print(json.dumps(res, indent=1, default=float))
 
 

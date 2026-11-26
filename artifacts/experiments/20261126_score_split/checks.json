@@ -1,0 +1,110 @@
+{
+ "mask_agreement": 1.0,
+ "fetches": 2192,
+ "forward": [
+  {
+   "explicit": false,
+   "max_abs_difference": 0.0,
+   "output_scale": 0.12499351054430008
+  },
+  {
+   "explicit": true,
+   "max_abs_difference": 0.0,
+   "output_scale": 0.12498252838850021
+  },
+  {
+   "explicit": false,
+   "max_abs_difference": 0.0,
+   "output_scale": 0.09948594868183136
+  },
+  {
+   "explicit": true,
+   "max_abs_difference": 0.0,
+   "output_scale": 0.09947413951158524
+  },
+  {
+   "explicit": false,
+   "max_abs_difference": 0.0,
+   "output_scale": 0.09868038445711136
+  },
+  {
+   "explicit": true,
+   "max_abs_difference": 0.0,
+   "output_scale": 0.0986693724989891
+  }
+ ],
+ "routing": [
+  {
+   "explicit": false,
+   "loss_on": "other_cells",
+   "gradient_spread_across_frames_median": 0.0,
+   "gradient_mean_abs": 0.04911407455801964
+  },
+  {
+   "explicit": false,
+   "loss_on": "memory_cells",
+   "gradient_spread_across_frames_median": 1.5057886838912964,
+   "gradient_mean_abs": 0.11090489476919174
+  },
+  {
+   "explicit": true,
+   "loss_on": "other_cells",
+   "gradient_spread_across_frames_median": 0.0,
+   "gradient_mean_abs": 0.04908261448144913
+  },
+  {
+   "explicit": true,
+   "loss_on": "memory_cells",
+   "gradient_spread_across_frames_median": 1.5044435262680054,
+   "gradient_mean_abs": 0.11064006388187408
+  },
+  {
+   "explicit": false,
+   "loss_on": "other_cells",
+   "gradient_spread_across_frames_median": 0.0,
+   "gradient_mean_abs": 0.04565860703587532
+  },
+  {
+   "explicit": false,
+   "loss_on": "memory_cells",
+   "gradient_spread_across_frames_median": 1.618355929851532,
+   "gradient_mean_abs": 0.052258431911468506
+  },
+  {
+   "explicit": true,
+   "loss_on": "other_cells",
+   "gradient_spread_across_frames_median": 0.0,
+   "gradient_mean_abs": 0.04563894122838974
+  },
+  {
+   "explicit": true,
+   "loss_on": "memory_cells",
+   "gradient_spread_across_frames_median": 1.6187567114830017,
+   "gradient_mean_abs": 0.05239827185869217
+  },
+  {
+   "explicit": false,
+   "loss_on": "other_cells",
+   "gradient_spread_across_frames_median": 0.0,
+   "gradient_mean_abs": 0.047203850001096725
+  },
+  {
+   "explicit": false,
+   "loss_on": "memory_cells",
+   "gradient_spread_across_frames_median": 1.6138949990272522,
+   "gradient_mean_abs": 0.05186235532164574
+  },
+  {
+   "explicit": true,
+   "loss_on": "other_cells",
+   "gradient_spread_across_frames_median": 0.0,
+   "gradient_mean_abs": 0.04697113111615181
+  },
+  {
+   "explicit": true,
+   "loss_on": "memory_cells",
+   "gradient_spread_across_frames_median": 1.6082093715667725,
+   "gradient_mean_abs": 0.051938414573669434
+  }
+ ]
+}

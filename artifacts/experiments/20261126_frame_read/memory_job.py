@@ -37,6 +37,7 @@ FV = importlib.import_module("artifacts.experiments.20261126_frame_read.fetch_va
 SD, W, FR, PL, PR, S2, D, M, TR = FV.SD, FV.W, FV.FR, FV.PL, FV.PR, FV.S2, FV.D, FV.M, FV.TR
 DEV, SB, HERE = FV.DEV, FV.SB, FV.HERE
 RUNDIR = HERE / os.environ.get("MJ_RUN", "run_continued")
+OUT_JSON = RUNDIR / "memory_job.json" if os.path.isabs(os.environ.get("MJ_RUN", "run_continued")) else HERE / "memory_job.json"   # an absolute run: its own folder
 CHUNKS, WARM = int(os.environ.get("MJ_CHUNKS", 60)), int(os.environ.get("MJ_WARM", 20))
 SETTINGS = ("trained", "prior_ranking_trained_level", "prior", "read_off")
 KN = ("previous_unchanged", "previous_changed_reappearing", "previous_changed_novel", "previous_recently_moved",
@@ -177,7 +178,7 @@ def main():
             base_ = b.sum() / n.sum()
             res[f"{s}_minus_trained"][k] = {"difference": float(dd.mean()), "relative": float(dd.mean() / base_),
                                             "ci95": [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]}
-    (HERE / "memory_job.json").write_text(json.dumps(res, indent=1) + "\n")
+    OUT_JSON.write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k != "settings"}, indent=1))
 
 

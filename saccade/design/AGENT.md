@@ -336,6 +336,21 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
    - **Training.** The world's loss trains the score through that addition, with no distillation loss (Atlas: no
      systematic difference between retriever objectives). Training reads 8 frames (the top 4 plus 4 sampled by score);
      drawing reads 4.
+   - **The score's two jobs learn from different cells** (revised 11-26, the user; `20261126_frame_read` diagnoses
+     2-4).
+     - **Its level** is the mean over the fetched frames. It is the gate against the null, deciding whether to read at
+       all, and every cell trains it.
+     - **Its ranking** is each frame's score minus that level. It decides which frames hold memory, and only memory
+       cells train it: places the learned code says are stored but the previous frame doesn't show.
+     - The forward is unchanged.
+     - **Why:**
+       - Trained by every cell, the ranking became frame age in every fine-tune. Even continuing P1.5's optimizer,
+         0.49 of memory cells were shown at update 2000, because the previous frame's cells outnumber them 30 to 1.
+       - A memory-ranked fetch costs +1.8% on shown cells of moved frames and gains 35% beyond the window.
+       - The trained level is what protects never-seen places: +4.6% without it.
+   - **Fine-tunes continue the checkpoint's optimizer** (the 11-19 rule). Stage B's fresh optimizer at P1.5's peak rate
+     caused most of the hand-over of the previous frame's content from the record to the read: the denoiser's own route
+     was +31% without the read, against +7% when continuing.
    - **The null and a fetch price are separate decisions** (the user, 11-26).
      - The null makes a useless read harmless; a price makes it costly. The world's loss is indifferent to compute, so a
        scalable memory needs both.
@@ -372,10 +387,11 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
 
 **Status.**
 - The 11-25 read passes reading 1 on the repaired training path: +0.535 / +0.513 against a bar of +0.470 / +0.469.
-- The frame read's stage B is running.
+- The frame read's stage B fails reading 1 (+0.325 / −0.011). Its retrieval is the culprit (above); the split is being
+  tested (`20261126_score_split`).
 - The grid localizer (`20261123_located_memory`) is a measured Classic baseline, not the design.
 
-## Decision 7: the fast channel, adapting in context (undecided; set aside 11-24)
+## Decision 7: the fast channel, adapting in context (undecided; a premise test agreed 11-26)
 
 **Its job.** Within a context, evidence about something hidden that varies changes what the world predicts and what the
 agent does, with no weight change. This is the selling point ("adapts to a new situation").
@@ -403,7 +419,35 @@ varied (matched histories); in life, the return after a few observations against
 Only inference tests the fast channel. A rule tied to a visible context (night, sleep) is a fixed function of what is
 seen, which the slow channel learns.
 
-**Proposed (undecided):**
+**Agreed 11-26 for a premise test (the user): fast weights in the world, with Mamba gating the plasticity.**
+- **The idea.** Mamba's selective state supplies when and where to be plastic, the way Backpropamine lets a network
+  "determine how plastic connections should be at any given time" (Miconi et al. 2019). The fast state is the current
+  belief of the world in the strongest sense: it changes the world's prediction directly.
+- **Why a dedicated plastic layer** (`20261126_surprise_evidence`):
+  - The world's whole-denoiser gradient copy fails. At safe rates it never draws water's +2.
+  - Two occurrences of the same changed event ask P1.5's weights for nearly orthogonal changes (0.04 corrected for
+    noise; self-agreement 0.78).
+  - Even the shared direction across episodes costs more elsewhere than it gains.
+  - Where the quantity varied in training, it does better: food's change transfers eight times more than water's.
+  - Meta-learning's mechanism is the missing inner product: Reptile and MAML's second term "maximizes the inner product
+    between the gradients on different minibatches from the same task" (Nichol et al. 2018).
+- **The layer.**
+  - A small fast-weight matrix per stream on the world's last hidden state of the drawn cells, just before the output
+    head. Its read is added through a small output map. Its starting state is learned (TTT: learning it "significantly
+    improves training stability").
+  - **Writes:** after each real frame, one gradient step on the world's own loss on that frame, through the head only.
+    Surprise is a gradient (Titans), and adaptation at the head alone matches MAML (ANIL, Raghu et al. 2020).
+  - **Gates:** the step size per cell (TTT's learned η, Backpropamine's modulator) and the forgetting per frame
+    (Titans' and Gated DeltaNet's data-dependent decay) are learned functions of the belief ("when") and the cell's
+    features ("where"). No hand-built surprise signal.
+  - **Training:** the world's loss on natural streams with the writes running (an outer loop through the inner one).
+    Only the layer and its gates learn. P1.5 is frozen for the premise test.
+- **What the test decides.** Whether a plastic layer learned from natural play alone carries water's and food's
+  changed rules to the next occurrence. If not, the world itself must learn with the layer active (P1 integration), or
+  training must vary along the changed quantity (proposal 2 below), which conflicts with learning only from natural
+  data.
+
+**Proposed earlier (undecided):**
 1. **No new module.** The record carries short spans, the belief long ones, plus the place memory and the context. The
    world's prediction teaches.
 2. **Variation in the training world teaches it.** A family of hidden rules:
@@ -463,8 +507,8 @@ event teach the world to read it?
 | 3. How each part learns | Agreed 11-23 | No |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 | P1-scale prototypes; stage B running |
-| 7. The fast channel | Undecided; two negative measurements 11-24 | No |
+| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split under test |
+| 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Under test |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |
 

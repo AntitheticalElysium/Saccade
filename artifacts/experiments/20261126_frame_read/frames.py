@@ -100,9 +100,10 @@ class FrameMemory(PL.PlaceMemory):
     overlay), so a frame's view is the cells it stored."""
     partial = False
 
-    def facts(self, b, t, xq, Fm, unc_now=None):
+    def facts(self, b, t, xq, Fm, unc_now=None, memcell=False):
         """For drawn frames t [Q] of lanes b [Q] at codes xq [Q, PH]: every stored frame f < t's facts [Q, Fm, NF] (FACTS)
-        and validity [Q, Fm]."""
+        and validity [Q, Fm]. With memcell, also which drawn world cells are memory's job [Q, nW]: the place is shown by
+        a stored frame older than the previous one and not by the previous frame (score_diag.kinds_of's 'memory')."""
         rel = relations(self.p)
         Q, nW, dev = len(b), rel["nW"], self.TH.device
         fr = torch.arange(Fm, device=dev)
@@ -142,6 +143,9 @@ class FrameMemory(PL.PlaceMemory):
         f = torch.cat([enter[..., None], view[..., None], beyond[..., None], gin.float().mean(-1, keepdim=True),
                        gent.float().mean(-1, keepdim=True), vk[..., None], age, lf, lp, wconf[..., None], un[..., None],
                        self.dream[b, :Fm].float()[..., None]], -1)
+        if memcell:
+            early = cover & (fr[None, :, None] < (t - 1)[:, None, None])
+            return f * ok[..., None], ok, early.any(1) & ~prev
         return f * ok[..., None], ok
 
     def content(self, b, frames, fok):
@@ -168,7 +172,7 @@ class FrameMemory(PL.PlaceMemory):
         top k (exact ties: the newer first), and in training `explore` more sampled from the rest by score (Gumbel top-k
         on the score). Returns the pin rows {content, fth, facts, kok, xq, belief, frames, fok} [Q, ...]."""
         Fm = max(int(t.max()), 1)
-        f_, ok = self.facts(b, t, xq, Fm, unc_now)
+        f_, ok, mc = self.facts(b, t, xq, Fm, unc_now, memcell=True)
         s = score(f_, belief).masked_fill(~ok, -float("inf"))
         sv, si = s.flip(-1).sort(dim=-1, descending=True, stable=True)
         si = Fm - 1 - si
@@ -188,14 +192,15 @@ class FrameMemory(PL.PlaceMemory):
         facts = torch.gather(f_, 1, frames[..., None].expand(-1, -1, NF)) * fok[..., None]
         c, fth, kok = self.content(b, frames, fok)
         return {"content": c.half(), "fth": fth.float(), "facts": facts.float(), "kok": kok, "xq": xq.float(),
-                "belief": belief.half(), "frames": frames, "fok": fok}
+                "belief": belief.half(), "frames": frames, "fok": fok, "memcell": mc}
 
 
 def empty_pin(shape, K, nW, Bd, dev=DEV):
     """An all-absent read input (only the null is read) of leading shape `shape`."""
     z = lambda *s, dt=torch.float32: torch.zeros(*shape, *s, device=dev, dtype=dt)
     return {"content": z(K, nW, CONTENT, dt=torch.float16), "fth": z(K, PH), "facts": z(K, NF), "kok": z(K, nW, dt=torch.bool),
-            "xq": z(PH), "belief": z(Bd, dt=torch.float16), "frames": z(K, dt=torch.long), "fok": z(K, dt=torch.bool)}
+            "xq": z(PH), "belief": z(Bd, dt=torch.float16), "frames": z(K, dt=torch.long), "fok": z(K, dt=torch.bool),
+            "memcell": z(nW, dt=torch.bool)}
 
 
 class ChunkMemory:

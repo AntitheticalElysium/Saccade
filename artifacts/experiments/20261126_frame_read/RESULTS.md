@@ -314,7 +314,10 @@ Memory cells are split by whether the window holds a frame showing the place (wi
   - Without the window it loses 10-12% on previous cells, 4% on memory cells within the window, and 10% on the HUD.
 - **The work moved from the record to the read, and the window's share didn't change.**
   - Over stage B the damage from another stream's record falls: 1.83 (P1.5) → 0.98 (update 1000) → 0.50 (update
-    2000).
+    2000). With the read on, that damage mixes two things: reliance on the record, and the read overriding a wrong
+    record.
+  - The cleaner measure is with the read off too ('window', `routes_*.json`): 1.83 → 1.52 → 1.23 (still). The
+    denoiser's own reliance on the record falls by a third.
   - Over the same span, the cost of removing the read on previous cells grows: +17% → +31% against P1.5.
   - Removing the window costs about the same in every world (+10% to +16% on previous cells).
   - The record's read is also among stage B's most-moved weights: 10% relative change, against 5-7.5% for the blocks.
@@ -348,9 +351,9 @@ Memory cells are split by whether the window holds a frame showing the place (wi
 
 The read's switch changes nothing in the control: its output weights stay at zero, so it is inert, as intended.
 
-- **The read caused the move.** Under the same recipe without the read, the record stays the content route. At update
-  2000, another stream's record costs 1.57 / 1.51 (still / moved), against 1.83 / 1.60 for P1.5 and 0.50 / 0.40 for
-  stage B.
+- **Under this recipe, the read caused the move.** Without the read, the record stays the content route.
+  - Another stream's record costs 1.57 / 1.51 (still / moved) at update 2000.
+  - P1.5's cost is 1.83 / 1.60. Stage B's is 1.23 / 1.21 with its read also off, and 0.50 / 0.40 with it on.
 - **The recipe also drifts the denoiser by itself, by less, and part of that may be run-to-run spread.**
   - Against P1.5, the control is +15% / +4% on previous cells and +55% on the HUD. Its record reliance falls 14%.
   - The two fine-tunes' HUD errors differ by 37% at update 2000 (stage B 0.0087, the control 0.0119), and the read
@@ -360,9 +363,51 @@ The read's switch changes nothing in the control: its output weights stay at zer
 - **The recipe breaks the 11-19 rule (fine-tunes continue the checkpoint's optimizer).** Stage B, and so this control,
   starts a fresh AdamW at 1e-4: P1.5's peak rate, ten times its final one. Stage B inherited this from 20261125's stage
   B without the check.
-  - **Not measured:** whether the hand-over also happens without that shock. That would be a fine-tune continuing
-    P1.5's optimizer, or P1 from scratch, where both routes learn together.
+  - Whether the hand-over also happens without that shock is the next section.
 - **The window's share is the same here too** (+14% / +12% on previous cells when it is switched off).
+
+### Without the shock: stage B continuing P1.5's optimizer (`continued_stage_b.py`, `routes_continued_*.json`)
+
+The user asked for this test (11-26). The recipe is stage B's, read included, with one change:
+- the denoiser's own weights continue P1.5 checkpoint 10's AdamW: its groups, decay on linear and conv weights only,
+  its final rate 1e-5, and its moments;
+- the read's new weights keep stage B's treatment: 1e-4, warmed over 100 updates.
+
+The clean measures, previous cells, still / moved:
+
+| World | All routes | Read off (own route) | Read off, another stream's record | Read on, another stream's record |
+|---|---|---|---|---|
+| P1.5 | 0.0303 / 0.0393 | | 1.83 / 1.60 | |
+| Stage B 1000 (shock) | 0.0325 / 0.0420 | 0.0355 / 0.0445 | 1.52 / 1.42 | 0.98 / 0.84 |
+| Stage B 2000 (shock) | 0.0303 / 0.0386 | 0.0396 / 0.0507 (+31% / +29%) | 1.23 / 1.21 | 0.50 / 0.40 |
+| No-read control 2000 (shock) | 0.0349 / 0.0410 | | 1.57 / 1.51 | |
+| **Continued 1000** | 0.0294 / 0.0386 | 0.0315 / 0.0410 (+4% / +4%) | 1.81 / 1.58 | 1.37 / 1.15 |
+| **Continued 2000** | **0.0292 / 0.0382** | 0.0323 / 0.0421 (+7% / +7%) | **1.79 / 1.56** | 1.14 / 0.93 |
+
+Other cells at update 2000, all routes on (read off):
+
+| | Memory within window | Memory beyond | New | HUD |
+|---|---:|---:|---:|---:|
+| P1.5 | 0.156 | 0.244 | 0.236 | 0.0077 |
+| Stage B | 0.063 (0.180) | 0.184 (0.267) | 0.240 | 0.0087 |
+| **Continued** | **0.069** (0.160) | **0.180** (0.250) | 0.239 | **0.0076** |
+
+- **Most of the hand-over needed the shock.**
+  - Without it, the denoiser keeps the record as its content route: a wrong record with the read off costs 1.79 / 1.56,
+    P1.5's 1.83 / 1.60.
+  - Its own route is only 7% worse with the read nulled, against 31% / 29% in stage B.
+  - The read still corrects a wrong record (1.79 → 1.14) because it carries the same content.
+- **A small dependency still forms and grows:** +4% at update 1000, +7% at 2000. Whether it keeps growing over a P1's
+  length isn't measured.
+- **The read learned its job just as well.** Memory cells within the window reach 0.069 (stage B 0.063, P1.5 0.156),
+  and beyond it 0.180 (stage B 0.184).
+- **This is the best world so far on every kind of cell.**
+  - It beats P1.5 on previous cells: 0.0292 / 0.0382 against 0.0303 / 0.0393. That is the first time the read helps
+    them.
+  - The HUD is back to P1.5's level (0.0076). So the shock caused the HUD damage in stage B and in the control.
+  - Training G1 is 4-9% below stage B's throughout.
+- **Not read: does the score still learn recency here?** That was reading 1's failure itself. `score_diag.py` on this
+  world would show it, and is not run.
 
 ### What the window carries: changed against unchanged cells (`ROUTES_DYNAMIC=1`, `routes_*_dynamic.json`)
 
@@ -384,7 +429,9 @@ The setup:
 **The failure's chain, each link measured.**
 1. For the cells the previous frame shows (95%), the read duplicates the record: P1.5 without a read equals stage B's
    recent read (diagnosis 3).
-2. With the read present, the fine-tune moved that job from the record onto it (this control).
+2. With the read present, stage B's fine-tune moved that job from the record onto it (the control). Most of that move
+   needed stage B's optimizer shock: continuing P1.5's optimizer, the record stays the content route and the
+   denoiser's own route is only 7% worse without the read (the section above).
 3. A denoiser that depends on the read for those cells needs the newest frames, so the world's loss prefers the
    recency fetch. 98.5% of the pull comes from those cells (diagnosis 2).
 4. The score learned exactly that: frame age (R² 0.98).
@@ -392,7 +439,7 @@ The setup:
 
 The score is faithful to what the loss asks. The read's form isn't biased toward recency either: its keys are place only
 and its values carry no time. What fails is the division of labour between the record and the read. The loss is
-indifferent to it (both give 0.0303), so the learning dynamics decide it, here under a shock recipe.
+indifferent to it (both give 0.0303), so the learning dynamics decide it, here mostly the shock recipe's.
 
 ## Proposed fix (withdrawn 11-26 by the user as reactive: understand first; kept for the record)
 

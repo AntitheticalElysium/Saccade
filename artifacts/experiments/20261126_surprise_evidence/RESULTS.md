@@ -122,10 +122,22 @@ weight norm. It is then measured on the next drink:
   - The TTT-layer and OML/ANML results get that from an outer loop trained with the inner loop running.
   - P1.5's weights were never trained that way.
 
+**The noise ceiling (`gradient_noise_ceiling.py`, the same 20 episodes, `gradient_noise_ceiling.json`).** At each
+drink, two independent 4-draw estimates of the same gradient:
+
+| | Rule A | Rule B |
+|---|---:|---:|
+| Self-agreement (same drink, independent draws), all weights | 0.78 | **0.78** |
+| Self-agreement, by group | 0.68-0.82 | 0.67 (input) to 0.96 (head) |
+| Transfer to the next drink (independent draws) | 0.025 | 0.031 |
+| **Transfer corrected for the noise** (Spearman's correction, median per pair) | 0.041 | **0.038** |
+| Corrected transfer, best group | 0.43 (input) | 0.12 (block 6) |
+
+- **The noise explanation is ruled out.** A 4-draw estimate agrees with itself at 0.78. So the near-zero transfer is
+  real: in P1.5's weights, two occurrences of the same changed event ask for nearly orthogonal changes.
+- Under rule A, the input layers carry a shared part (0.43). Under rule B, no group does (at most 0.12).
+
 **Limits.**
-- **Unmeasured noise ceiling.** The ceiling is the cosine between two independent noise draws of the same event's
-  gradient. Some of the low transfer may be the diffusion loss's gradient noise rather than instance-specific
-  gradients.
 - One checkpoint, one event (a HUD digit), 20 episodes, off-policy rule-B episodes.
 
 ## Limits

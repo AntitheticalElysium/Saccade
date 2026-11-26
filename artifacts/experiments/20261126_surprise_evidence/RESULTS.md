@@ -140,6 +140,83 @@ drink, two independent 4-draw estimates of the same gradient:
 **Limits.**
 - One checkpoint, one event (a HUD digit), 20 episodes, off-policy rule-B episodes.
 
+## Why orthogonal, does it hold for another event, and what a frozen P1.5 allows (`event_gradients.py`)
+
+The user asked (11-26) before committing to meta-training. The setup:
+- P1.5 checkpoint 10, no update between events.
+- **Two rule changes:**
+  - drink: +2 instead of +1, 179 events in 20 episodes;
+  - food: one more than the game's +6 (cow) or +4 (plant), 54 uncapped events in 20 episodes. The food digit is HUD
+    cell 64 (from the pixels, 100% agreement).
+- Error gradients are taken over 4 noise draws and stored unit-normalised.
+
+**Stiffness** (Fort et al. 2019: the cosine between examples' gradients), medians:
+
+| | Drink (rule B) | Food (rule B) |
+|---|---:|---:|
+| Consecutive events, same episode | 0.026 | **0.203** |
+| Any two events, same episode | 0.030 | 0.218 |
+| Events in different episodes | 0.020 | 0.227 |
+| Against the other episodes' mean direction | 0.26 | 0.61 |
+| A random map cell's gradient, same frame / next event | 0.000 / 0.000 | 0.001 / 0.000 |
+| Best group, consecutive | 0.11 (block 6) | 0.31 (head) |
+
+Drink against food: 0.029. Random cells against each other: 0.011.
+
+- **Both events share structure that unrelated cells don't.** A random cell's gradient is at 0.000 to the event's,
+  and the events are at 0.02-0.03 (drink) and 0.20 (food) to each other.
+- **Food's is eight times stronger than drink's.** About 7% of a drink gradient's energy lies along what all drinks
+  share (0.26 to the other episodes' mean), against about 37% for food (0.61).
+- **A reading consistent with the literature, not separated here.**
+  - Tangent features align with the directions the training targets varied along (Baratin et al. 2021; Atanasov et
+    al. 2021).
+  - Within-class stiffness decays as training goes on, "until even stiffness for inputs within the same class is lost"
+    (Fort et al. 2019).
+  - The drink's increment never varied in training: always +1. The food's did: +6 or +4, and capped. So the world
+    would have a shared, adjustable "how much food" direction and no "how much water" one.
+  - A competing reading, not ruled out: eating scenes are more alike than drinking scenes.
+
+**Top-k subspace of the other episodes' gradients** (held-out consecutive pairs, projected):
+- Drink transfer rises only from 0.026 to 0.063 at k = 8 (positive on 60%).
+- Food rises from 0.20 to 0.27 (positive on 79%).
+- Principal directions add little over the mean direction.
+
+**One step from P1.5**, sized per group as a share of the group's weight norm, as in `gradient_alignment.py`. Read at
+the next event; the true increment is drawn out of 8 draws.
+
+| Direction, size | Drink: +2 drawn | Drink: event loss | Drink: other cells | Food: +1 extra drawn | Food: event loss | Food: other cells |
+|---|---:|---:|---:|---:|---:|---:|
+| none | 0.013 | | | 0.004 | | |
+| own previous event's gradient, 3e-4 | 0.015 | −0.03 (falls 56%) | +0.0006 | **0.077** | −0.42 (71%) | +0.0007 |
+| same, 1e-3 | 0.051 | +0.01 (49%) | +0.0093 | **0.191** | −0.30 (59%) | +0.0066 |
+| other episodes' mean direction, 3e-4 | 0.036 | −0.37 (91%) | +0.0014 | **0.162** | −0.99 (97%) | +0.0011 |
+| same, 1e-3 | **0.182** | −0.79 (79%) | +0.0179 | **0.371** | −1.08 (100%) | +0.0106 |
+| own gradient in the others' top-8 subspace, 1e-3 | 0.087 | −0.07 (55%) | +0.0115 | 0.210 | −0.06 (50%) | +0.0081 |
+
+**What it shows:**
+- **The failure is event-specific.** For food, one step on the previous eat event's own error carries the change at
+  safe sizes: 0.004 → 0.08 at 3e-4, with collateral of +0.0007 per cell. For drink it doesn't (0.015).
+- **The shared direction carries both changes far better than the event's own gradient.** This is the mean over 19
+  other episodes, which is what a learned plastic direction would converge to.
+  - Drink: 0.18 at 1e-3, the loss falls on 79% of events.
+  - Food: 0.37, falling on 100%.
+  - At that size the collateral, summed over a frame's 80 other cells, exceeds the event's gain: +1.4 against −0.8
+    for drink.
+- **So within P1.5's own weights, plasticity doesn't carry the drink rule at a cost the world can afford,** even along
+  the best shared direction a learned modulator could pick. Food comes closer.
+- **That bound is for steps in P1.5's existing weights.** A new plastic layer adds weights of its own and isn't
+  limited to those directions. Its inputs still come from P1.5's features, though: it can only separate the events
+  those features separate.
+
+**Natural play has persistent errors a fast learner could use** (CPU, `fast_channel_units.json`, rule A, 2,193 drinks
+in 150 episodes):
+- P1.5 draws the true +1 on 78% of drinks.
+- Consecutive drinks' correctness correlates at 0.25 (null ±0.04).
+- After a miss, the next drink is missed:
+  - 43% of the time 11-50 steps later, against a 31% base rate;
+  - 32% at 51-200 steps, against 21%.
+- Episodes differ little overall (intraclass correlation 0.06). The persistence is local in time.
+
 ## Limits
 
 - One checkpoint, one rule (a HUD digit), off-policy rule-B episodes, 40 episodes.

@@ -1,0 +1,209 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+trained {"previous_unchanged": 0.0158, "previous_changed_reappearing": 0.0794, "previous_changed_novel": 0.0344, "previous_recently_moved": 0.0244, "memory_within_window": 0.0615, "memory_beyond_window": 0.1666, "new": 0.2367, "hud": 0.0075}
+prior_ranking_trained_level {"previous_unchanged": 0.016, "previous_changed_reappearing": 0.0828, "previous_changed_novel": 0.0374, "previous_recently_moved": 0.0246, "memory_within_window": 0.0594, "memory_beyond_window": 0.1089, "new": 0.2344, "hud": 0.0075}
+prior {"previous_unchanged": 0.0158, "previous_changed_reappearing": 0.083, "previous_changed_novel": 0.0343, "previous_recently_moved": 0.0249, "memory_within_window": 0.0588, "memory_beyond_window": 0.1078, "new": 0.2677, "hud": 0.0075}
+read_off {"previous_unchanged": 0.0167, "previous_changed_reappearing": 0.0789, "previous_changed_novel": 0.0377, "previous_recently_moved": 0.0268, "memory_within_window": 0.1665, "memory_beyond_window": 0.3032, "new": 0.2339, "hud": 0.0076}
+{
+ "world": "run_continued",
+ "chunks": 3,
+ "warm": 1,
+ "prior_ranking_trained_level_minus_trained": {
+  "previous_unchanged": {
+   "difference": -0.0002784540146696254,
+   "relative": -0.017624677762357092,
+   "ci95": [
+    -0.0005314852835433935,
+    -2.5422745795857317e-05
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": 0.0013483887585469439,
+   "relative": 0.016984389157765133,
+   "ci95": [
+    0.0005200368505489977,
+    0.00217674066654489
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": -0.00026514363119357757,
+   "relative": -0.007717347857057049,
+   "ci95": [
+    -0.0005115179951287011,
+    -1.8769267258454072e-05
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.0003613353777673333,
+   "relative": 0.014792503198544055,
+   "ci95": [
+    0.0003554292687109864,
+    0.00036724148682368025
+   ]
+  },
+  "memory_within_window": {
+   "difference": -0.0020338867210830404,
+   "relative": -0.03308757423214137,
+   "ci95": [
+    -0.003634673885765998,
+    -0.00043309955640008307
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": -0.05766304687128085,
+   "relative": -0.3461851130416344,
+   "ci95": [
+    -0.0826698810671382,
+    -0.032656212675423506
+   ]
+  },
+  "new": {
+   "difference": -0.00238111080177469,
+   "relative": -0.010057554649504006,
+   "ci95": [
+    -0.0033900283693899204,
+    -0.0013721932341594597
+   ]
+  },
+  "hud": {
+   "difference": -8.511995417848084e-06,
+   "relative": -0.0011356409151925808,
+   "ci95": [
+    -2.4693809261104132e-05,
+    7.669818425407962e-06
+   ]
+  }
+ },
+ "prior_minus_trained": {
+  "previous_unchanged": {
+   "difference": -0.0004013704183399402,
+   "relative": -0.02540464103193827,
+   "ci95": [
+    -0.00047436665208328466,
+    -0.0003283741845965957
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": 0.001515314133271952,
+   "relative": 0.01908699162064128,
+   "ci95": [
+    0.00043456652496434467,
+    0.0025960617415795597
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": -0.00012308285143906565,
+   "relative": -0.003582485370354816,
+   "ci95": [
+    -0.0003002958746333973,
+    5.413017175526599e-05
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.0005521232764990535,
+   "relative": 0.022603060303887132,
+   "ci95": [
+    0.0005478382437148097,
+    0.0005564083092832973
+   ]
+  },
+  "memory_within_window": {
+   "difference": -0.002658397099073366,
+   "relative": -0.04324720272880331,
+   "ci95": [
+    -0.0038961484607612238,
+    -0.0014206457373855085
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": -0.05874366326266017,
+   "relative": -0.35267268745717595,
+   "ci95": [
+    -0.08393048593993269,
+    -0.03355684058538766
+   ]
+  },
+  "new": {
+   "difference": 0.030953447180449373,
+   "relative": 0.13074401509407926,
+   "ci95": [
+    0.014141873752297281,
+    0.047765020608601466
+   ]
+  },
+  "hud": {
+   "difference": -3.6541407237362164e-06,
+   "relative": -0.00048752278543817457,
+   "ci95": [
+    -1.4107394513808282e-05,
+    6.799113066335849e-06
+   ]
+  }
+ },
+ "read_off_minus_trained": {
+  "previous_unchanged": {
+   "difference": 0.0011450383158074352,
+   "relative": 0.07247491606684857,
+   "ci95": [
+    0.0010349557874715152,
+    0.0012551208441433552
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": -0.00044153499582051496,
+   "relative": -0.0055616024297541235,
+   "ci95": [
+    -0.011047115354928413,
+    0.010164045363287383
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": 6.894064786598045e-05,
+   "relative": 0.0020066066029103104,
+   "ci95": [
+    -0.0009697529440222496,
+    0.0011076342397542105
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.002343147071815949,
+   "relative": 0.09592476321766383,
+   "ci95": [
+    0.0019099204578399494,
+    0.0027763736857919484
+   ]
+  },
+  "memory_within_window": {
+   "difference": 0.10505174294806864,
+   "relative": 1.7089975105197313,
+   "ci95": [
+    0.06461856436372479,
+    0.1454849215324125
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": 0.13664264967425838,
+   "relative": 0.8203460221133619,
+   "ci95": [
+    0.12679893140842738,
+    0.14648636794008935
+   ]
+  },
+  "new": {
+   "difference": -0.002880563227178161,
+   "relative": -0.012167187707981916,
+   "ci95": [
+    -0.007820568596301616,
+    0.002059442141945294
+   ]
+  },
+  "hud": {
+   "difference": 9.758134351992946e-05,
+   "relative": 0.013018964510757458,
+   "ci95": [
+    -2.2905021511279403e-05,
+    0.00021806770855113832
+   ]
+  }
+ }
+}

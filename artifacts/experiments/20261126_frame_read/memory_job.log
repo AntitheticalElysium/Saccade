@@ -1,0 +1,234 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+trained 10 1.49 s/chunk
+trained 20 1.20 s/chunk
+trained 30 1.12 s/chunk
+trained 40 1.07 s/chunk
+trained 50 1.04 s/chunk
+trained 60 1.03 s/chunk
+trained {"previous_unchanged": 0.0189, "previous_changed_reappearing": 0.3215, "previous_changed_novel": 0.0918, "previous_recently_moved": 0.0348, "memory_within_window": 0.0686, "memory_beyond_window": 0.1799, "new": 0.2385, "hud": 0.0076}
+prior_ranking_trained_level 10 0.89 s/chunk
+prior_ranking_trained_level 20 0.93 s/chunk
+prior_ranking_trained_level 30 0.95 s/chunk
+prior_ranking_trained_level 40 0.96 s/chunk
+prior_ranking_trained_level 50 0.96 s/chunk
+prior_ranking_trained_level 60 0.96 s/chunk
+prior_ranking_trained_level {"previous_unchanged": 0.0189, "previous_changed_reappearing": 0.3167, "previous_changed_novel": 0.0915, "previous_recently_moved": 0.0354, "memory_within_window": 0.0698, "memory_beyond_window": 0.117, "new": 0.2387, "hud": 0.0076}
+prior 10 0.94 s/chunk
+prior 20 0.95 s/chunk
+prior 30 0.96 s/chunk
+prior 40 0.97 s/chunk
+prior 50 0.96 s/chunk
+prior 60 0.97 s/chunk
+prior {"previous_unchanged": 0.019, "previous_changed_reappearing": 0.319, "previous_changed_novel": 0.091, "previous_recently_moved": 0.0355, "memory_within_window": 0.0695, "memory_beyond_window": 0.1164, "new": 0.2495, "hud": 0.0076}
+read_off 10 0.94 s/chunk
+read_off 20 0.95 s/chunk
+read_off 30 0.96 s/chunk
+read_off 40 0.97 s/chunk
+read_off 50 0.97 s/chunk
+read_off 60 0.97 s/chunk
+read_off {"previous_unchanged": 0.0208, "previous_changed_reappearing": 0.3174, "previous_changed_novel": 0.0934, "previous_recently_moved": 0.0386, "memory_within_window": 0.1602, "memory_beyond_window": 0.2503, "new": 0.2404, "hud": 0.0076}
+{
+ "world": "run_continued",
+ "chunks": 60,
+ "warm": 20,
+ "prior_ranking_trained_level_minus_trained": {
+  "previous_unchanged": {
+   "difference": -4.188276799906204e-05,
+   "relative": -0.002214445694507873,
+   "ci95": [
+    -0.00043706997045943373,
+    0.0002826700123883493
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": -0.0120214670137416,
+   "relative": -0.037392398940651786,
+   "ci95": [
+    -0.020444948672414438,
+    -0.0045864986961979826
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": 0.00032454577765551234,
+   "relative": 0.0035339293490521547,
+   "ci95": [
+    -0.0013844761393539359,
+    0.0020385595938625443
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.0006284983090306982,
+   "relative": 0.018057256235281156,
+   "ci95": [
+    0.0005117554097249822,
+    0.0007635871349611149
+   ]
+  },
+  "memory_within_window": {
+   "difference": 0.0012302209411758198,
+   "relative": 0.017935567203178057,
+   "ci95": [
+    -0.0005037447200454389,
+    0.0035253448179091373
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": -0.06283554674562479,
+   "relative": -0.3493553248179494,
+   "ci95": [
+    -0.06952510504274877,
+    -0.05677703625610145
+   ]
+  },
+  "new": {
+   "difference": 0.0001690829038471352,
+   "relative": 0.0007089092985481986,
+   "ci95": [
+    -0.0008265354536400796,
+    0.0012276951227682704
+   ]
+  },
+  "hud": {
+   "difference": 7.740672114032854e-06,
+   "relative": 0.0010192480945918057,
+   "ci95": [
+    -7.59686757578019e-07,
+    1.6090802160842396e-05
+   ]
+  }
+ },
+ "prior_minus_trained": {
+  "previous_unchanged": {
+   "difference": 7.137887074171074e-05,
+   "relative": 0.0037739777131338397,
+   "ci95": [
+    -0.00014708168664087211,
+    0.0003141183396123286
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": -0.003918065399074092,
+   "relative": -0.012187020461834924,
+   "ci95": [
+    -0.013020679431133414,
+    0.005096687483080173
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": -0.000840720912705338,
+   "relative": -0.009154481470176187,
+   "ci95": [
+    -0.0026585849543696595,
+    0.0009342267955775561
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.0007233804425142284,
+   "relative": 0.020783295385815404,
+   "ci95": [
+    0.0006042185639233431,
+    0.0008305501234673823
+   ]
+  },
+  "memory_within_window": {
+   "difference": 0.0008693033664767923,
+   "relative": 0.012673698217566875,
+   "ci95": [
+    -0.0008441796683010159,
+    0.0031647517237304358
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": -0.06349158128896505,
+   "relative": -0.35300276918424495,
+   "ci95": [
+    -0.07010226411767784,
+    -0.05723001323495335
+   ]
+  },
+  "new": {
+   "difference": 0.011029358771687986,
+   "relative": 0.04624249295684324,
+   "ci95": [
+    0.008315099575019011,
+    0.013769193156419068
+   ]
+  },
+  "hud": {
+   "difference": 4.012427576090734e-06,
+   "relative": 0.0005283338580126738,
+   "ci95": [
+    -3.560135450146144e-06,
+    1.1360780047719268e-05
+   ]
+  }
+ },
+ "read_off_minus_trained": {
+  "previous_unchanged": {
+   "difference": 0.001695741481799469,
+   "relative": 0.0896580527689414,
+   "ci95": [
+    0.001283478167837152,
+    0.002044184561006861
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": -0.010950970354227808,
+   "relative": -0.03406265240377581,
+   "ci95": [
+    -0.02822606663792381,
+    0.006764303890794105
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": 0.001354675043058853,
+   "relative": 0.014750849410759112,
+   "ci95": [
+    -0.0013091100862461624,
+    0.003865890673383304
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.0038506670561633135,
+   "relative": 0.11063272678829197,
+   "ci95": [
+    0.003480779214563683,
+    0.004235777436379472
+   ]
+  },
+  "memory_within_window": {
+   "difference": 0.09157572775195955,
+   "relative": 1.3350956436372936,
+   "ci95": [
+    0.08226690787722189,
+    0.10261631838988036
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": 0.07042276982292192,
+   "relative": 0.3915390396086533,
+   "ci95": [
+    0.0625646383606818,
+    0.07869990256989759
+   ]
+  },
+  "new": {
+   "difference": 0.001844956496235857,
+   "relative": 0.007735298991440072,
+   "ci95": [
+    0.00020881745503104602,
+    0.0035842878574312946
+   ]
+  },
+  "hud": {
+   "difference": 3.32057440947627e-05,
+   "relative": 0.004372345307939539,
+   "ci95": [
+    -7.657581151095076e-06,
+    7.629682839136996e-05
+   ]
+  }
+ }
+}
+exit 0

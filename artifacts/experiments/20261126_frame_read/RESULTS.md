@@ -437,6 +437,47 @@ Other cells at update 2000, all routes on (read off):
     over all cells to win a fetch budget it shares with them.
   - The shock made the pull three times stronger and turned it into a dependency. It isn't the cause.
 
+### What a score trained only through memory cells would give up (`memory_job.py`, `memory_job.json`)
+
+The user asked (11-26) about coverage of cells already on screen ("averages could conceal important failures") and
+about terrain never seen. The setup:
+- The continued world at update 2000, no update; streams and noise shared across the settings.
+- "Memory-ranked" is the prior's ranking with the trained level: what a score trained through memory cells aims for.
+- Previous cells on frames whose camera was still for 8 steps are split by their real token's change:
+  - unchanged;
+  - changed but back to what the place showed 2-8 frames ago ("reappearing": something moved off it);
+  - changed to something new.
+
+| Cells | Count | Share of world-cell error | Recency score (trained) | Memory-ranked | Prior only (untrained level) | Read off |
+|---|---:|---:|---:|---:|---:|---:|
+| Previous, still, unchanged | 516 k | 9.6% | 0.0189 | 0.0189 | 0.0190 | 0.0208 (+9%) |
+| Previous, still, reappearing | 1.6 k | 0.5% | **0.322** | 0.317 (**−3.7%**) | 0.319 | 0.317 |
+| Previous, still, changed to new | 21 k | 1.9% | 0.0918 | 0.0915 | 0.0910 | 0.0934 |
+| Previous, camera moved in the last 8 | 1.86 M | 63.5% | 0.0348 | 0.0354 (**+1.8%**) | 0.0355 | 0.0386 (+11%) |
+| Memory within the window | 33 k | 2.2% | 0.0686 | 0.0698 | 0.0695 | 0.160 |
+| Memory beyond the window | 47 k | 8.2% | 0.180 | **0.117 (−35%)** | 0.116 | 0.250 |
+| New (never seen) | 60 k | 14.0% | 0.2385 | 0.2387 | **0.2495 (+4.6%)** | 0.2404 |
+| HUD | | | 0.0076 | 0.0076 | 0.0076 | 0.0076 |
+
+Bold differences have 95% intervals over chunks that exclude zero. The memory-ranked fetch's +1.8% on moved frames does
+too: [+0.0005, +0.0008].
+
+- **What memory ranking costs on cells already shown is small and confined to moved frames.**
+  - +1.8% where the camera moved recently, the largest share of the error (63.5%); nothing on still frames.
+  - Weighted by share, that is about +1.1% of world-cell error, against −2.9% from memory beyond the window.
+- **The failure the average hides is real, but neither fetch serves it.**
+  - Reappearing cells are rare (0.07% of shown cells) and the worst-drawn kind of all: 0.32, worse than first
+    sightings (0.24).
+  - The read doesn't help them under any fetch (read off: 0.317), and memory ranking is slightly better (−3.7%).
+  - Why they fail isn't measured. One reading, not tested: the uncertain part is whether the thing covering the place
+    has moved, not what lies under it.
+- **For never-seen terrain, the danger is the gate, not the ranking.**
+  - The read barely matters for new cells (off: +0.8%), and memory ranking with the trained level is neutral.
+  - With the level untrained, new cells are 4.6% worse: the read copies stored content into places it never saw.
+  - A score trained only through memory cells would set its level only from cells that want the read open.
+  - So the ranking (which frames) and the gate (whether to read at all) are two jobs. The measurements point to
+    training the ranking through memory cells and the gate through all cells.
+
 ### What the window carries: changed against unchanged cells (`ROUTES_DYNAMIC=1`, `routes_*_dynamic.json`)
 
 The setup:

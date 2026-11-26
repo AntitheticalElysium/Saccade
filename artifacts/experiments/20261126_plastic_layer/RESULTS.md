@@ -8,6 +8,11 @@ updates of training, then `evaluate.py` on the trained layer at update 2000. Out
 occurrence. It learned a short-lived correction memory instead: about 5 frames. That memory slightly improves natural
 play everywhere and almost never changes a drawn counter.
 
+**Why (section 5, measured 11-27):**
+- For water, the write's content doesn't transfer: P1.5's features have no shared direction for the amount.
+- For food it does, isolated from forgetting (+7 drawn on 0.18 of draws at 16 times the write). The trained layer
+  forgets an eat long before the next one, and its step is about a sixteenth of the size needed.
+
 ## 1. Carrying the changed rule (the premise): fails
 
 Share of 8 draws giving the changed increment under the changed rule, by earlier confirmations in the episode. The
@@ -93,24 +98,67 @@ The events split by the gap since the previous event of the same kind (from `eva
   - The state's norm fell from 432 at update 100 to 155 at update 2000 as α fell.
 
 **Against my prediction written before the result:**
-- **Water failed, as predicted.** But not yet for the predicted reason. The predicted cause, that each drink lands on a
-  different digit, so its error is a digit-specific correction, is one of three that the saved data can't separate:
-  - the write is too weak to move a digit even on the frame it was written on;
-  - the next drink's query doesn't match the previous drink's key;
-  - the stored correction points the wrong way for the next digit.
-- **Food was not informative.**
+- **Water failed, as predicted, and for the predicted reason** (section 5): the correction a drink stores is unrelated
+  to what the next drink needs. The step works on its own frame and the keys half match.
+- **Food was not informative in the trained layer, because it forgets.** With forgetting removed (section 5), its
+  write transfers, as predicted.
 - **The request risk showed**, as a short memory that serves natural play's frame-to-frame corrections.
 
-## 5. Open, and the one measurement proposed (not run)
+## 5. Why: the write's content transfers for food, not for water (`water_step.py`, run 11-27)
 
-**Why the write at one drink doesn't move the next drink's prediction 1–3 frames later.** A readings-only pass on the
-76 water +2 events with a drink 1–3 frames earlier, using the trained layer, would separate the three causes:
-- **The inner step's own effect:** re-read the frame the write was made on, with the state after the write. Does the
-  error at the counter's cell fall? If not, the step is too weak, whatever the keys.
-- **The key match:** the cosine, per head, between the counter cell's query at the earlier drink and at the next one.
-- **The direction:** the residual the read adds at the next drink, against the change that would draw its true digit.
+Run at the user's go-ahead ("read and run what you need"). The trained layer at update 2000, the evaluated episodes
+and write pass: its trajectory matches `evaluate.py`'s exactly at every water event. At the counter's cell, for each
+pair of events (an earlier one, then the next):
+- **water:** the 76 drinks 1-3 frames after a drink, 19 episodes;
+- **food:** all 34 eats after an earlier eat, 20 episodes. These are 161 to 1,000+ frames apart, median 501.
 
-About 10 minutes on the GPU. It needs the user's go-ahead (review before run).
+Three readings:
+1. **Own frame:** the error with the state before the write, and with k times the write added (TTT's diagnostic, Sun et
+   al. 2024 Figure 4: "One step of gradient descent is able to reduce TTT loss from ℓ(W_{t−1}; x_t) to ℓ(W_t; x_t)").
+2. **The next event, isolated:** S_0 plus k times the earlier event's write alone. With no decay and no other writes,
+   forgetting plays no part.
+3. **Direction:** the cosine between what the write adds to the counter cell's hidden state and the descent direction
+   of that cell's error.
+
+Errors are totals over pairs, relative to the same frames without the write.
+
+| | Water | Food |
+|---|---:|---:|
+| Own frame, write ×1 / ×4 / ×16 | −7.5% / −26% / −55% | −8.5% / −30% / −64% |
+| Own frame better, at ×1 | 97% of pairs | 100% |
+| Own frame, direction against descent | +0.52 | +0.64 |
+| Query cosine, the two events' counter cell (4 heads) | 0.43–0.58 | 0.57–0.63 |
+| … the same, event against a frame 5 before it without one | 0.25–0.39 | 0.31–0.52 |
+| **Next event, isolated write ×1 / ×4 / ×16** | **+0.1% / +1.3% / +18.5%** | **−2.3% / −8.6% / −17%** |
+| Next event better, at ×1 | 51% of pairs | 76% |
+| **Next event, direction** (episode-clustered 95% interval) | **−0.03 [−0.08, +0.02]** | **+0.25 [+0.18, +0.34]** |
+| Changed increment drawn: slow world / ×1 / ×16 | 0.026 / 0.023 / 0.012 | 0.004 / 0.015 / **0.18** |
+
+- **The inner step works.** On its own frame the write always descends and lowers the error, for both events. It is
+  weak at its trained size, −8%.
+- **The keys half match.** Two events' counter cells share more than an event and a frame without one, and the read
+  delivers about 60% of the write's size to the next event (residual norm 10.2 of 16.8 for water, 12.5 of 20.6 for
+  food).
+- **The content transfers for food and not for water.**
+  - For water, what one drink writes is unrelated to what the next drink needs (cosine −0.03), so a stronger write
+    only hurts.
+  - For food, the earlier eat's write points the right way (+0.25). It lowers the next eat's error at every size.
+  - At 16 times its size, it draws the changed +7 on 0.18 of draws (+0.17 over the slow world, interval [+0.11,
+    +0.24]), on 44% of pairs.
+  - This matches P1.5's own gradients: consecutive eats agree at 0.20, drinks at 0.03 (`20261126_surprise_evidence`).
+    It is Sun et al. 2020's condition (Theorem 1): a test-time gradient step helps when the gradients correlate.
+
+**So the trained layer's failure has three parts:**
+1. **Water: representation.** P1.5's late features have no shared direction for "water added", so a correction learned
+   at one drink is a correction for that digit only (the PLAN's prediction). A layer on frozen features can't change
+   that.
+2. **Food: forgetting.** α 0.88 leaves nothing of an eat by the next one, though the isolated write transfers.
+3. **Both: step size.** The trained step is about a sixteenth of what draws a changed rule.
+   - The rate is capped at 1 per normalised error (a sigmoid).
+   - The output map was still growing at a constant pace when training stopped: 0.92 at update 100, 1.72 at 2000.
+
+Parts 2 and 3 are what natural play asks for: corrections that pay off within a few frames, and steps small enough not
+to harm the many frames where nothing changed.
 
 ## Limits
 

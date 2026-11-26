@@ -1,0 +1,92 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261126_plastic_layer/water_step.py:107: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  return float(err), g, res[CELL].detach()
+Loading Craftax-Classic textures from cache.
+Textures successfully loaded from cache.
+17 1 1 30 s
+18 2 2 38 s
+63 3 3 51 s
+93 4 6 65 s
+95 5 8 81 s
+99 6 9 88 s
+115 7 10 95 s
+116 8 11 104 s
+122 9 12 112 s
+125 10 13 118 s
+131 11 16 135 s
+147 12 17 144 s
+216 13 18 156 s
+264 14 19 169 s
+313 15 20 180 s
+324 16 23 198 s
+332 17 26 214 s
+354 18 28 228 s
+373 19 30 244 s
+374 20 34 262 s
+{
+ "pairs": 34,
+ "episodes": 20,
+ "own_frame_error": {
+  "before": 2.8177340655478047,
+  "x1": 2.57897268109681,
+  "x4": 1.9639466514482218,
+  "x16": 1.0102672341334469
+ },
+ "own_frame_relative": {
+  "x1": -0.11381921578541519,
+  "x4": -0.33374047041380356,
+  "x16": 0.5433705822719077
+ },
+ "own_frame_direction": 0.6400008482091567,
+ "key_cos_per_head": [
+  0.6335443100508522,
+  0.5777293822782881,
+  0.632174976170063,
+  0.5741055248414769
+ ],
+ "key_cos_baseline_per_head": [
+  0.5196483786053517,
+  0.3067547385306919,
+  0.4663310484851108,
+  0.4478403444894973
+ ],
+ "next_error": {
+  "trajectory": 2.9327130051987136,
+  "S0": 2.927233899176559,
+  "x1": 2.858807791407932,
+  "x4": 2.676789821947322,
+  "x16": 2.4288745268302807
+ },
+ "next_relative_to_S0": {
+  "x1": -0.020539236643561772,
+  "x4": 0.009974576437700097,
+  "x16": 1.0877032846762549
+ },
+ "next_direction": 0.25334048627273126,
+ "residual_norm": {
+  "self": 20.561459029422085,
+  "next": 12.457664426635294,
+  "h": 703.7252260095933
+ },
+ "changed_drawn": {
+  "slow": 0.003676470588235294,
+  "x1": 0.014705882352941176,
+  "x16": 0.17647058823529413
+ },
+ "own_frame_total_change": {
+  "x1": -0.08473524431219759,
+  "x4": -0.3030049657768521,
+  "x16": -0.6414611135643002
+ },
+ "next_total_change_vs_S0": {
+  "x1": -0.023375688491403146,
+  "x4": -0.08555656495358555,
+  "x16": -0.1702492487827736
+ },
+ "draws_differ_from_slow": {
+  "x1": 0.022058823529411766,
+  "x16": 0.2867647058823529
+ }
+}

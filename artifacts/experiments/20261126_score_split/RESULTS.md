@@ -153,27 +153,42 @@ against -2.9% of world-cell error).
 - The previous cells' 30-to-1 majority made the pull larger and faster: the split halves it.
 - The cause in both worlds is that the selection is learned only through the weighting.
 
-## 5. Not known: where the memory cells' pull toward recent frames comes from
+## 5. Where the memory cells' pull toward recent frames comes from (`drift_source.py`, run 11-27)
 
-Three candidates:
-- **The contrast with the sampled frames.** These are close to uniform over the store, so mostly old frames that show
-  none of the drawn frame's memory places. Lowering them against the top 4 teaches the score that old means low. The
-  starting rule's top 4 are mostly recent: it breaks ties newest first, and 0.80 of its top 4 are from the last 8.
-- **Within the top 4.** Among frames that show a memory cell's place, the recent ones help it more.
-- **The level's gradient leaking through the shared MLP.** It comes from every cell, and its update reorders frames too.
-  Its net push is down, mostly from new cells (net ascent -3.1e-9 per drawn frame at update 2000), which would lower the
-  recent-heavy fetched set. So this candidate predicts a pull away from recency.
+Codex ran `drift_source.py` at the user's request, in this world at update 1000, on 48 chunks after 16 warm-up chunks
+(the script's arguments; its default is 60 and 20), with 230 sampled stored frames. Output: `run/drift_source.json`.
 
-**The measurement that separates them, written and not run:** `drift_source.py`. It runs in this world at update 1000,
-with training's fetch and no update.
-- The split's gradient into the score is formed exactly as training forms it, from the per-cell ascent on each fetched
-  frame.
-- It is split into four parts that add up to it: the level, the ranking within the top 4, the ranking within the
-  sampled 4, and the ranking between the two groups.
-- Each part's induced change on every stored frame's score gives its share of the pull toward recent frames, with
-  Adam's preconditioning estimated from the per-update gradients. The run's optimizer state wasn't saved.
-- The check: the total predicted change against the observed change from update 1000 to 2000.
-- About 10 minutes on the GPU, after the plastic layer's run.
+**The check passes.** Under Adam's preconditioning, estimated from the per-update gradients, the predicted change of
+every stored frame's score correlates at 0.995 within a drawn frame with the observed change from update 1000 to 2000.
+The raw gradient predicts it at -0.64, so the decomposition must be read with Adam's preconditioning.
+
+| Part of the score's gradient | Share of the pull toward recent frames (Adam) | Gradient norm |
+|---|---:|---:|
+| The level (trained by every cell) | 0.49 | 9.6e-6 |
+| The ranking between the top 4 and the 4 sampled frames | 0.48 | 1.4e-6 |
+| The ranking within the top 4 | 0.05 | 1.9e-7 |
+| The ranking within the sampled frames | -0.01 | 1.7e-7 |
+
+- **Half the drift isn't the ranking at all.** The level reaches every frame's score through the MLP the ranking shares.
+  My prediction from the raw gradient (a pull away from recency, the old text of this section) had the right raw sign,
+  +6.3e-7, but the wrong conclusion: under Adam the level pulls toward recency. The straight-through split separates
+  the two jobs' gradients, but not their parameters.
+- **The other half is the contrast with the sampled frames.** The sampled frames are older than the top 4 (log age 4.34
+  against 1.68) and show a memory cell's place half as often (0.14 against 0.28). Per frame, the memory cells' ascent on
+  them is negative (-2.5e-10, top 4 +3.5e-10). Pushing the group down teaches "old means low".
+- **What could find the useful old frame, the ranking within the sampled frames, gets almost no gradient:** an eighth of
+  the between-group part's norm, and no share of the drift.
+- **The drift favours frames that show much of the drawn view, not what the previous frame doesn't.** The two big parts
+  raise the score with the view share (+0.39 and +0.41, Adam units) and barely with the entering share (+0.02 each). So
+  the score learns to fetch near-duplicates of the previous frame.
+
+**The same from the counterfactual bank** (`20261127_learned_selector/run/predictive_bank.pt`: 4,906 requests in this
+world at update 2000. Three fetched frames are held, and five alternatives each fill the fourth slot under the same
+noise. The whole periphery's error is read):
+- The trained score's own fourth pick shows 0.825 of the drawn view but 0.019 that the previous frame doesn't.
+- A uniformly random fourth frame is +0.29% worse on average and better on 48% of requests. 87% of random frames show
+  nothing the previous frame doesn't (+0.22%). The 4.7% that show more than 5% are 1.8% better.
+- The frame with the most entering share is 3.6% better than the trained score's pick, and better on 53%.
 
 ## Limits
 

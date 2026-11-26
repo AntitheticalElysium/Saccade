@@ -393,8 +393,15 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
   - Memory cells shown: 0.862 / 0.773 at updates 1000 / 2000, against 0.95.
   - Reading 1: +0.449 / +0.313. Its guards pass.
 - Without the shock, the drift goes against the loss: the memory ranking has the lower summed error. The fetch chooses
-  frames with no gradient, so the score learns only to weigh the frames it already fetched. Where the memory cells'
-  own pull toward recent frames comes from isn't measured yet.
+  frames with no gradient, so the score learns only to weigh the frames it already fetched.
+- Where the pull comes from (`drift_source.py`, run 11-27; Adam's predicted change matches the observed one at 0.995):
+  - half is the level, trained by every cell, reaching the ranking through the shared MLP;
+  - half is the contrast between the top 4 and the sampled frames, which are mostly old and useless;
+  - the ranking within the sampled frames, the only part that could find a useful old frame, gets almost no gradient.
+  - The drift raises frames by how much of the view they show, not by what the previous frame doesn't show.
+- A separately trained fetch score (`20261127_learned_selector`, Codex, 11-27) is credited by counterfactual
+  prediction error (three frames held, five alternatives for the fourth). On its small panel, used for all four
+  slots, it shows the place for 0.98 of memory cells and keeps long-gap recall.
 - The grid localizer (`20261123_located_memory`) is a measured Classic baseline, not the design.
 
 ## Decision 7: the fast channel, adapting in context (undecided; a premise test agreed 11-26)
@@ -458,8 +465,13 @@ seen, which the slow channel learns.
   - The layer learned a correction memory of about 5 frames (α 0.88), with no step-size ramp at events. It improves
     natural play slightly (map −0.6%, HUD −3.6%, every episode) and changes 0.3–1.5% of drawn counters.
   - Food was never tested on content: every repeat comes 65+ frames later, past the memory.
-  - Water fails even 1–3 frames after a drink, where the write is still held. Why is open: a weak step, an unmatched
-    key, or a digit-specific correction.
+  - **Why (measured 11-27, `water_step.py`).** The write always lowers its own frame's error, and the keys half match.
+    - Water: what one drink writes is unrelated to what the next needs (cosine −0.03). P1.5's features carry no shared
+      "water added".
+    - Food: with forgetting removed, an eat's write helps the next eat 161+ frames later (cosine +0.25). At 16 times
+      its size it draws the changed +7 on 0.18 of draws (slow world 0.004).
+    - Natural play asked for the rest: a 5-frame memory and a step about a sixteenth of the size needed.
+    - This is Sun et al. 2020's condition: a test-time step helps the next case only when the gradients correlate.
 
 **Proposed earlier (undecided):**
 1. **No new module.** The record carries short spans, the belief long ones, plus the place memory and the context. The
@@ -522,7 +534,7 @@ event teach the world to read it?
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
 | 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split fails its bars 11-27 (the fetch has no gradient) |
-| 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27 (5-frame memory, no transfer); cause open |
+| 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers once isolated, but the trained layer forgets it and steps too small |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |
 

@@ -406,8 +406,36 @@ Other cells at update 2000, all routes on (read off):
     them.
   - The HUD is back to P1.5's level (0.0076). So the shock caused the HUD damage in stage B and in the control.
   - Training G1 is 4-9% below stage B's throughout.
-- **Not read: does the score still learn recency here?** That was reading 1's failure itself. `score_diag.py` on this
-  world would show it, and is not run.
+
+**Does the score still learn recency without the shock? Yes** (`SCORE_RUN=run_continued score_diag.py`,
+`score_diag_run_continued.json`; the user asked for it):
+
+| Trained score's top 4 | Prior | Stage B 1000 | Continued 1000 | Stage B 2000 | Continued 2000 |
+|---|---:|---:|---:|---:|---:|
+| Fetched frames from the last 8 | 0.80 | 0.984 | 0.962 | 0.998 | **0.989** |
+| Memory cells shown, all | 0.979 | 0.515 | 0.637 | 0.401 | **0.487** |
+| at 2-16 steps | 0.976 | 0.889 | 0.941 | 0.731 | 0.855 |
+| at 17-64 steps | 0.989 | 0.115 | 0.463 | 0.005 | **0.082** |
+| at 65+ steps | 0.975 | 0.000 | 0.044 | 0.000 | 0.000 |
+| Learned part's level | | −6.4 | −0.8 | −9.1 | −8.2 |
+| Learned part's standardised weight on log age | | −0.088 | −0.054 | −0.193 | −0.116 |
+
+- **Reading 1's failure doesn't need the shock.** The continued world's score becomes a recency score too, only more
+  slowly. Its learned part is still mostly frame age (R² 0.98), and memory beyond 16 steps is lost by update 2000.
+- **The pull toward recent frames still comes from the previous cells**, measured starting from the right ranking
+  (the prior fetching, the trained read):
+  - their covariance with log age is −0.56e-8, a third of stage B's −1.52e-8;
+  - memory cells pull −0.14e-8 and new cells +0.18e-8.
+  - So the previous cells pull about four times harder than memory cells, and they are the whole of the net pull
+    (−0.51e-8).
+- **What that means for the chain.**
+  - In this world the denoiser's dependence on the read is small (+7%), and the read helps previous cells genuinely:
+    0.0292 against P1.5's 0.0303.
+  - So the recency pull doesn't require a hand-over. A small, real gain on the previous cells, which the newest frames
+    give best, is enough, because those cells are 30 times as many as memory cells.
+  - This is diagnosis 2's request problem in its plain form. The memory job is too small a share of the loss summed
+    over all cells to win a fetch budget it shares with them.
+  - The shock made the pull three times stronger and turned it into a dependency. It isn't the cause.
 
 ### What the window carries: changed against unchanged cells (`ROUTES_DYNAMIC=1`, `routes_*_dynamic.json`)
 
@@ -440,6 +468,12 @@ The setup:
 The score is faithful to what the loss asks. The read's form isn't biased toward recency either: its keys are place only
 and its values carry no time. What fails is the division of labour between the record and the read. The loss is
 indifferent to it (both give 0.0303), so the learning dynamics decide it, here mostly the shock recipe's.
+
+**Revised after the continued-optimizer world.** Links 3-5 don't need link 2's large hand-over. Without the shock, the
+read helps the previous cells a little, the denoiser depends on it only a little (+7%), and the score still learns age
+(0.49 of memory cells shown at update 2000). The pull is the previous cells' small gain from the newest frames, times
+their 30-to-1 majority. What remains is the retrieval's objective: one fetch budget shared by all cells, trained by the
+loss summed over them.
 
 ## Proposed fix (withdrawn 11-26 by the user as reactive: understand first; kept for the record)
 

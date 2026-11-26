@@ -29,6 +29,7 @@ Output: score_diag.json. Engineering: the read is the explicit form (the fused o
 
     MAMBA_DETERMINISTIC=1 LOC_DEVICE=cuda JAX_PLATFORMS=cpu PYTHONPATH=$PWD .venv/bin/python \
         -m artifacts.experiments.20261126_frame_read.score_diag
+    (SCORE_RUN=run_continued for the continued-optimizer world)
 """
 import importlib, json, math, os, sys, time
 
@@ -42,6 +43,9 @@ DEV, MAP, PH, RD, SB, HERE = W.DEV, W.MAP, W.PH, W.RD, W.SB, W.HERE
 CHUNKS, WARM = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 and sys.argv[1].isdigit() else (60, 20)
 KINDS = ("previous", "memory", "new")
 BANDS = ((2, 16), (17, 64), (65, 10 ** 9))
+# SCORE_RUN=run_continued: the world fine-tuned continuing P1.5's optimizer (continued_stage_b.py); outputs get its suffix
+RUNDIR = HERE / os.environ.get("SCORE_RUN", "run")
+SUFFIX = "" if RUNDIR == W.RUN else "_" + RUNDIR.name
 FIT = ["entering", "view", "beyond_window", "glimpse_view", "glimpse_entering", "view_key", "log_age", "is_previous", "in_window"]
 
 
@@ -125,7 +129,7 @@ def score_copies(parts, Bd):
     out = {}
     for name, u in (("prior", 2000), ("u1000", 1000), ("u2000", 2000)):
         sc = FR.FrameScore(Bd).to(DEV)
-        st = torch.load(W.RUN / f"denoiser_{u}.pt", map_location=DEV, weights_only=False)["read"]
+        st = torch.load(RUNDIR / f"denoiser_{u}.pt", map_location=DEV, weights_only=False)["read"]
         sc.load_state_dict({k[len("mem_score."):]: v for k, v in st.items() if k.startswith("mem_score.")})
         if name == "prior":
             with torch.no_grad():
@@ -144,7 +148,7 @@ def run(setting, prefs, prev_slot=False):
     den = model.denoiser
     Bd = W.belief_dim(cfg)
     W.install(den, parts, Bd)
-    st = torch.load(W.RUN / "denoiser_2000.pt", map_location=DEV, weights_only=False)
+    st = torch.load(RUNDIR / "denoiser_2000.pt", map_location=DEV, weights_only=False)
     den.load_state_dict(st["read"], strict=False); parts["calib"].load(st["calib"])
     for prm in den.parameters():
         prm.requires_grad_(False)
@@ -361,7 +365,7 @@ def main():
     torch.cuda.empty_cache()
     _, g2, _ = run("prior", False)
     res["signal_prior"] = g2
-    (HERE / "score_diag.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
+    (HERE / f"score_diag{SUFFIX}.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     print(json.dumps(res, indent=1, default=float))
 
 

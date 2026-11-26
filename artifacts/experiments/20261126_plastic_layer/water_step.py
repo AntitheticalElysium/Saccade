@@ -15,7 +15,9 @@ episodes, rules and write pass as evaluate.py. For each pair (earlier drink t0, 
 4. **The direction.** The cosine between what the write adds to the counter cell's hidden state and the descent
    direction of that cell's error, at t0 (its own frame) and at t1 (the next drink).
 
-Output: run/water_step.json.
+Output: run/water_step.json; with STEP_KIND=food, run/food_step.json (the same readings at eat pairs with any gap:
+the write is isolated, so forgetting plays no part; the separating control for whether content transfers where the
+frozen world has a shared direction for the quantity, food's 0.20 against water's 0.03).
 
     MAMBA_DETERMINISTIC=1 JAX_PLATFORMS=cpu PYTHONPATH=$PWD .venv/bin/python -m \
         artifacts.experiments.20261126_plastic_layer.water_step
@@ -32,8 +34,11 @@ E = importlib.import_module("artifacts.experiments.20261126_plastic_layer.evalua
 EG, PLS, TRN, AI, C5, S2, S, FC, TR = E.EG, E.PLS, E.TRN, E.AI, E.C5, E.S2, E.S, E.FC, E.TR
 DEV, P, RUN = E.DEV, E.P, E.RUN
 KS = (1, 4, 16)
-GAP = (1, 3)
-CELL = EG.DRINK_CELL
+KIND = os.environ.get("STEP_KIND", "drink")     # "food": the same readings at eat pairs, any gap (the write is isolated)
+GAP = (1, 3) if KIND == "drink" else (1, 10 ** 9)
+CELL = EG.DRINK_CELL if KIND == "drink" else 64  # evaluate.py's counter cells
+IDX = EG.DRINK if KIND == "drink" else EG.FOOD
+NAME = "water_step" if KIND == "drink" else "food_step"
 
 
 def frames_of_interest(ts):
@@ -117,12 +122,13 @@ def main(n_eps=20):
     dl = S.episodes(L)
     S0 = pl.S0.detach()[None].float()
     rows, t_start, done = [], time.time(), 0
-    for e in EG.episodes_for("drink", L, dl, so):
+    for e in EG.episodes_for(KIND, L, dl, so):
         if done >= n_eps:
             break
         ep = dl[e]
-        frames, drink, food, rew, term, acts = EG.replayed("drink", ep)
-        ts = EG.events_of("drink", drink, food)
+        frames, drink, food, rew, term, acts = EG.replayed(KIND, ep)
+        cnt = drink if KIND == "drink" else food
+        ts = EG.events_of(KIND, drink, food)
         if len(ts) < 2:
             continue
         done += 1
@@ -135,8 +141,8 @@ def main(n_eps=20):
         fr = capture(model, cfg, pl, st, e, keep, max(ts), 9_100_003 * (e + 1) + 1)
         for t0, t1 in pairs:
             a, b = fr[t0], fr[t1]
-            prev = int(drink[t1 - 1])
-            row = {"e": e, "t0": t0, "t1": t1, "gap": t1 - t0, "earlier": ts.index(t1)}
+            prev = int(cnt[t1 - 1])
+            row = {"e": e, "t0": t0, "t1": t1, "gap": t1 - t0, "earlier": ts.index(t1), "inc": int(cnt[t1] - cnt[t1 - 1])}
             # 1. own frame
             e0, g0, _ = cell_eval(den, pl, cfg, a, a["S"], grad=True)
             row["self"] = {"before": e0}
@@ -157,16 +163,16 @@ def main(n_eps=20):
             row["next_direction"] = float(F.cosine_similarity(r_next, -g1, dim=0))
             row["residual_norm"] = {"self": float(r_self.norm()), "next": float(r_next.norm()), "h": float(a["h"][0, 0, CELL].float().norm())}
             # draws: the slow world, and S_0 + k * write
-            row["draws"] = {"slow": E.draws(model, cfg, R, st, e, t1, EG.DRINK, prev)}
+            row["draws"] = {"slow": E.draws(model, cfg, R, st, e, t1, IDX, prev)}
             for k in (1, 16):
-                row["draws"][f"x{k}"] = E.draws(model, cfg, R, st, e, t1, EG.DRINK, prev, S0 + k * a["w"])
+                row["draws"][f"x{k}"] = E.draws(model, cfg, R, st, e, t1, IDX, prev, S0 + k * a["w"])
             rows.append(row)
         del st, fr
         torch.cuda.empty_cache()
         print(e, done, len(rows), f"{time.time() - t_start:.0f} s", flush=True)
-    (RUN / "water_step_rows.json").write_text(json.dumps(rows) + "\n")
+    (RUN / f"{NAME}_rows.json").write_text(json.dumps(rows) + "\n")
     res = summarise(rows)
-    (RUN / "water_step.json").write_text(json.dumps(res, indent=1) + "\n")
+    (RUN / f"{NAME}.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
 
 
@@ -182,7 +188,9 @@ def summarise(rows):
     out["next_relative_to_S0"] = {k: m([r["next"][k] / max(r["next"]["S0"], 1e-6) - 1 for r in rows]) for k in rows[0]["next"] if k.startswith("x")}
     out["next_direction"] = m([r["next_direction"] for r in rows])
     out["residual_norm"] = {k: m([r["residual_norm"][k] for r in rows]) for k in rows[0]["residual_norm"]}
-    out["plus2_drawn"] = {k: m([np.mean(np.array(r["draws"][k]) == 2) for r in rows]) for k in rows[0]["draws"]}
+    out["changed_drawn"] = {k: m([np.mean(np.array(r["draws"][k]) == r.get("inc", 2)) for r in rows]) for k in rows[0]["draws"]}
+    out["own_frame_total_change"] = {k: sum(r["self"][k] for r in rows) / sum(r["self"]["before"] for r in rows) - 1 for k in rows[0]["self"] if k != "before"}
+    out["next_total_change_vs_S0"] = {k: sum(r["next"][k] for r in rows) / sum(r["next"]["S0"] for r in rows) - 1 for k in rows[0]["next"] if k.startswith("x")}
     out["draws_differ_from_slow"] = {k: m([np.mean(np.array(r["draws"][k]) != np.array(r["draws"]["slow"])) for r in rows]) for k in rows[0]["draws"] if k != "slow"}
     return out
 

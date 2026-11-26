@@ -136,6 +136,16 @@ Each value is the flow error summed over the read's cells (the periphery, 40 chu
   - with the split, it is the only gradient that reaches the ranking;
   - following it evicts old frames, which raises those same memory cells' error.
 
+**A known class of failure: a selector trained only through what it selected.** Verified in the papers, pointers only:
+- RAG (Lewis et al. 2020, appendix H, "Retrieval Collapse"): the retriever "would 'collapse' and learn to retrieve the
+  same documents regardless of the input", and "the generator would learn to ignore the documents".
+- Sparsely-gated mixture of experts (Shazeer et al. 2017, §4): the top-k gate "tends to converge to a state where it
+  always produces large weights for the same few experts. This imbalance is self-reinforcing, as the favored experts
+  are trained more rapidly and thus are selected even more". Their remedy is a soft balancing constraint.
+- REALM (Guu et al. 2020, §3): the retriever's gradient is summed over the top k documents only, and "document z
+  receives a positive update whenever it performs better than expected". Its cold start ends in "a vicious cycle",
+  which REALM avoids by warm-starting the retriever.
+
 **Correction of the earlier chain.** The frame read's chain ended: "the retrieval's objective, one fetch budget shared by
 all cells, trained by the loss summed over them". The totals above contradict that in the continued world. There the
 loss summed over all cells prefers the memory ranking, and yesterday's own memory job had already shown it (+1.1%

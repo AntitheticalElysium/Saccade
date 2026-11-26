@@ -112,6 +112,8 @@ def run(eta, smoke=False):
     for n_e, e in enumerate(eps):
         ep = dl[e]
         for rule, extra in (("A", 0), ("B", 1)):
+            if (out_dir / f"e{e}_{rule}.json").exists() and (out_dir / f"e{e}_{rule}.npz").exists():
+                continue                                                 # resumable: this episode and rule are done
             frames, drink, rew, term, acts = FC.replay(ep.shard, ep.slot, extra)
             units, ups = drink_events(drink, rule)
             plus2 = [t for t in ups if drink[t] - drink[t - 1] == 2]
@@ -196,7 +198,7 @@ def boot(per_ep, fn, reps=1000, seed=0):
 def summary():
     res = {}
     for d in sorted(RUN.glob("eta_*")):
-        if d.name.endswith("_smoke"):
+        if d.name.endswith("_smoke") or not d.is_dir():
             continue
         runs = {}
         for j in sorted(d.glob("e*_?.json")):

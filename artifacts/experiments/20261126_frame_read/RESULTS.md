@@ -209,7 +209,78 @@ The same trained world, the same streams and every noise draw shared, with no up
     is about the same as the memory cells' (1.6e-14 against 1.2e-14).
 - **New cells then pull toward older frames** (+0.46e-8).
 
-## Proposed fix (for the user's review; not built)
+## Diagnosis 3: why does the denoiser gain from recent frames? It doesn't; it came to depend on them
+
+**The user's direction (11-26).** The proposed fix below is withdrawn as reactive. First understand why the denoiser
+benefits from recent frames, and change nothing until then. Measured with `context_noise.py` (`context_noise.json`,
+`.npz`; the own-route control in `context_noise_own_route.log`).
+
+**The setup.** It is fetch_value.py's setup: the same streams and noise, no update, and each cell's flow error under
+five conditions:
+- the trained score fetching ("recent");
+- the prior's ranking with the trained level ("memory");
+- only the null read ("empty");
+- **P1.5 itself, with no read installed**;
+- the trained fetch with only the previous cells' read nulled ("own route").
+
+**What training does to the context.** In training, every frame carries its own uniformly drawn noise level
+(diffusion forcing, `shortcut_levels`), so the denoiser's context frames are noised while the memory holds them clean.
+At sampling, the context sits at signal 7/8.
+
+**The cells the previous frame shows** (95% of drawn cells):
+
+| Condition | Camera still | Camera moved | By the previous frame's noise level |
+|---|---:|---:|---|
+| **P1.5, no read** | **0.0303** | **0.0393** | flat (0.0313-0.0349) |
+| Recent fetch | 0.0303 | 0.0386 | flat |
+| Memory fetch | 0.0305 | 0.0434 | flat |
+| Read emptied | 0.0396 | 0.0507 | flat |
+| **Own route** (only these cells' read nulled) | **0.0396** | **0.0507** | flat |
+
+- **The read adds nothing for these cells.** With the recent fetch, the trained world only matches P1.5, which has no
+  read at all.
+- **The clean-copy explanation is ruled out.** The error is flat in the previous frame's noise level and in the
+  cleanest of the 8 frames before it, for every condition. P1.5's spatial record is built from clean tokens and
+  already carries a clean per-cell history.
+- **The difference is all in frames where the camera moved.** When it is still, every condition with a read matches
+  P1.5.
+- **The fine-tuned denoiser has handed this work to the read.** With these cells' read nulled and everything else read
+  as usual, their error is 31% (still) and 29% (moved) above P1.5's. That is the same as emptying the whole read, so
+  it isn't an artefact of a fully empty memory. Stage B fine-tuned the whole denoiser, and its own route for this
+  content no longer works as well as P1.5's.
+- **So the loss's preference for recent frames is a dependency, not a gain.** A world that relies on the read for the
+  previous frame's content needs frames that show that content, newest first and most of all after a move. The trained
+  score learned exactly that: frame age, then view share.
+- **Memory cells**, for comparison: P1.5 0.207, recent fetch 0.133, memory fetch 0.089, read emptied 0.231. The place
+  memory's gain is real, and the recent fetch gives up a third of it.
+- **The HUD** is 0.0077 under P1.5 and 0.0087-0.0089 under every fine-tuned condition: stage B made it 13% worse. Not
+  examined.
+
+**The two routes carry the same content.** The denoiser's own context (the window and the spatial record) and the
+read give the same thing for the previous frame's cells, equally well. Fine-tuning moved the work from the first to
+the second.
+- **Why the work moved isn't measured.** Weight decay can't explain it: 0.01 at 1e-4 over 2,000 updates shrinks
+  weights by 0.2%.
+- **It is the route competition our history already knows, in reverse.** SWAX (Cabannes et al. 2025) and Po et al.
+  (2025): a local attention window starves the long-memory route of supervision. Here the new route took over the old
+  one's work.
+  The memory job, 3% of cells, then lost the competition for the 4 fetched frames.
+
+**For the unified-memory question** (the user's idea: replace the window and record with one memory):
+- **Recent content is most of what is drawn.** It is 95% of cells, and the read serves it as well as the
+  screen-keyed window and record, after a move included. A single place-aligned store could carry it.
+- **Two routes to the same content compete.** The budget of fetched frames is then spent re-serving what the window
+  already holds. A unified memory makes that split explicit: how much goes to the latest frames, and how much to places
+  beyond.
+- **The loss's own answer** to the split, with the previous frame always read: the memory fetch, −1.61% G1.
+- **What this doesn't cover**, which the window and record do today:
+  - motion over consecutive frames;
+  - the record's recency, which is where P1.5 drew its pixel clocks;
+  - the fact that the read's values are content only, with no time.
+
+  A unified memory would have to carry these. Nothing here measures them.
+
+## Proposed fix (withdrawn 11-26 by the user as reactive: understand first; kept for the record)
 
 Each change answers one measured cause:
 1. **Separate the level from the ranking: Landmark's form.**

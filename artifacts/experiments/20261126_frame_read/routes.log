@@ -1,0 +1,22 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+p15 window+record+read {"previous": [0.0303, 0.0393], "memory_within_window": [0.0011, 0.1559], "memory_beyond_window": [0.0007, 0.2444], "new": [0.2829, 0.2274], "hud": [0.0093, 0.0049]} 58 s
+p15 window+read {"previous": [1.8331, 1.6012], "memory_within_window": [0.5762, 1.1191], "memory_beyond_window": [1.7629, 1.0796], "new": [1.2195, 1.0779], "hud": [2.3834, 2.4738]} 54 s
+p15 record+read {"previous": [0.0341, 0.0434], "memory_within_window": [0.0029, 0.1621], "memory_beyond_window": [0.0025, 0.2494], "new": [0.2829, 0.2313], "hud": [0.0102, 0.0053]} 55 s
+p15 read {"previous": [1.8491, 1.6324], "memory_within_window": [0.5761, 1.2187], "memory_beyond_window": [1.6236, 1.1914], "new": [1.2103, 1.1615], "hud": [2.3734, 2.4626]} 55 s
+stageB:2000 window+record+read {"previous": [0.0303, 0.0386], "memory_within_window": [0.0035, 0.0633], "memory_beyond_window": [0.0032, 0.1837], "new": [0.2835, 0.232], "hud": [0.0106, 0.0054]} 58 s
+stageB:2000 window+record {"previous": [0.0396, 0.0507], "memory_within_window": [0.0035, 0.1805], "memory_beyond_window": [0.0035, 0.2668], "new": [0.2834, 0.2411], "hud": [0.0108, 0.0055]} 58 s
+stageB:2000 window+read {"previous": [0.4961, 0.3999], "memory_within_window": [0.1783, 0.3574], "memory_beyond_window": [0.2005, 0.59], "new": [0.8151, 0.7812], "hud": [2.2365, 2.3114]} 58 s
+stageB:2000 window {"previous": [1.2279, 1.2132], "memory_within_window": [0.4715, 0.9732], "memory_beyond_window": [1.2075, 0.9817], "new": [0.8329, 0.9819], "hud": [2.2411, 2.3152]} 58 s
+stageB:2000 record+read {"previous": [0.035, 0.0421], "memory_within_window": [0.0093, 0.0669], "memory_beyond_window": [0.0078, 0.1882], "new": [0.2835, 0.2363], "hud": [0.0113, 0.0056]} 58 s
+stageB:2000 record {"previous": [0.0496, 0.0586], "memory_within_window": [0.0106, 0.1916], "memory_beyond_window": [0.0102, 0.2749], "new": [0.2837, 0.2477], "hud": [0.0118, 0.0057]} 58 s
+stageB:2000 read {"previous": [0.6809, 0.6058], "memory_within_window": [0.1886, 0.5424], "memory_beyond_window": [0.3893, 0.7788], "new": [0.8161, 0.9208], "hud": [2.2335, 2.3071]} 58 s
+stageB:2000 none {"previous": [1.3468, 1.3478], "memory_within_window": [0.4359, 1.1304], "memory_beyond_window": [1.3464, 1.1515], "new": [0.8319, 1.1098], "hud": [2.2376, 2.3105]} 58 s
+stageB:1000 window+record+read {"previous": [0.0325, 0.042], "memory_within_window": [0.0017, 0.0762], "memory_beyond_window": [0.0012, 0.1864], "new": [0.2901, 0.2357], "hud": [0.0147, 0.0088]} 58 s
+stageB:1000 window+record {"previous": [0.0355, 0.0445], "memory_within_window": [0.0017, 0.1737], "memory_beyond_window": [0.0011, 0.257], "new": [0.2901, 0.2383], "hud": [0.0148, 0.0088]} 56 s
+stageB:1000 window+read {"previous": [0.9785, 0.8393], "memory_within_window": [0.4661, 0.5897], "memory_beyond_window": [1.0181, 0.7536], "new": [1.0605, 0.9142], "hud": [2.363, 2.4998]} 57 s
+stageB:1000 window {"previous": [1.5197, 1.4213], "memory_within_window": [0.5603, 1.0567], "memory_beyond_window": [1.3832, 1.0584], "new": [1.0777, 1.0492], "hud": [2.362, 2.4975]} 57 s
+stageB:1000 record+read {"previous": [0.0372, 0.0462], "memory_within_window": [0.0053, 0.0802], "memory_beyond_window": [0.005, 0.1914], "new": [0.2901, 0.2399], "hud": [0.015, 0.0089]} 57 s
+stageB:1000 record {"previous": [0.0425, 0.0499], "memory_within_window": [0.0049, 0.1807], "memory_beyond_window": [0.0057, 0.2631], "new": [0.2902, 0.2432], "hud": [0.0152, 0.009]} 57 s
+stageB:1000 read {"previous": [1.1154, 1.0056], "memory_within_window": [0.4409, 0.7695], "memory_beyond_window": [1.1524, 0.9202], "new": [1.0613, 1.0364], "hud": [2.3525, 2.4897]} 57 s
+stageB:1000 none {"previous": [1.5985, 1.5254], "memory_within_window": [0.5469, 1.2079], "memory_beyond_window": [1.4217, 1.2123], "new": [1.0735, 1.1694], "hud": [2.3511, 2.4872]} 57 s

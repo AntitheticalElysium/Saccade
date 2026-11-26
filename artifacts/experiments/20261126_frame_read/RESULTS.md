@@ -280,6 +280,103 @@ the second.
 
   A unified memory would have to carry these. Nothing here measures them.
 
+## Diagnosis 4: what the cache, the record and the read each carry, and why the work moved
+
+**Scope.** The user called this cardinal (11-26): understand what the context window (the cache) and the memory each
+contribute, and why the denoiser gave up a route that worked.
+
+**The setup.** `routes.py` → `routes_<world>.json`. Each route is switched off with nothing else changed, on the same
+streams and noise, with no update:
+- **window:** each frame its own episode id, so it attends only to itself;
+- **record:** another stream's real record. This keeps the input in distribution: zeroing the record's read wrecks
+  P1.5, HUD error 1.5, which measures the departure from training, not the route;
+- **read:** the all-null input.
+
+Memory cells are split by whether the window holds a frame showing the place (within the last 8) or not. There are
+2.40 M previous cells, 33 k memory cells within the window, 47 k beyond, and 60 k new cells.
+
+| World, routes on | Previous, still | Previous, moved | Memory within window | Memory beyond | New | HUD |
+|---|---:|---:|---:|---:|---:|---:|
+| **P1.5**, window + record | 0.0303 | 0.0393 | 0.156 | 0.244 | 0.236 | 0.0077 |
+| P1.5, record only (window off) | 0.0341 | 0.0434 | 0.162 | 0.249 | 0.239 | 0.0085 |
+| P1.5, window only (another stream's record) | 1.833 | 1.601 | 1.118 | 1.080 | 1.099 | 2.416 |
+| **Stage B 2000**, all three | 0.0303 | 0.0386 | **0.063** | 0.184 | 0.240 | 0.0087 |
+| Stage B 2000, window + record (no read) | 0.0396 | 0.0507 | 0.180 | 0.267 | 0.247 | 0.0089 |
+| Stage B 2000, record + read (window off) | 0.0350 | 0.0421 | 0.067 | 0.188 | 0.243 | 0.0093 |
+| Stage B 2000, window + read (another stream's record) | 0.496 | 0.400 | 0.357 | 0.590 | 0.786 | 2.263 |
+| Stage B 1000, all three | 0.0325 | 0.0420 | 0.076 | 0.186 | 0.244 | 0.0126 |
+| Stage B 1000, window + record (no read) | 0.0355 | 0.0445 | 0.174 | 0.257 | 0.246 | 0.0127 |
+| Stage B 1000, window + read (another stream's record) | 0.979 | 0.839 | 0.590 | 0.754 | 0.936 | 2.412 |
+
+**What this shows:**
+- **In P1.5 the content route is the spatial record, not the window (the cache).**
+  - Given another stream's record, P1.5 draws that stream's content: error 0.03 → 1.8, HUD 0.008 → 2.4.
+  - Without the window it loses 10-12% on previous cells, 4% on memory cells within the window, and 10% on the HUD.
+- **The work moved from the record to the read, and the window's share didn't change.**
+  - Over stage B the damage from another stream's record falls: 1.83 (P1.5) → 0.98 (update 1000) → 0.50 (update
+    2000).
+  - Over the same span, the cost of removing the read on previous cells grows: +17% → +31% against P1.5.
+  - Removing the window costs about the same in every world (+10% to +16% on previous cells).
+  - The record's read is also among stage B's most-moved weights: 10% relative change, against 5-7.5% for the blocks.
+- **The read is the only route that recalls places.** Memory cells whose place a frame in the window shows: the window
+  and record give 0.156 (P1.5), the read 0.063. Removing the window from the stage B world barely changes them
+  (0.067).
+  - So the window holds those frames but can't use them for places the previous frame doesn't show.
+  - **A memory barred from frames newer than t−8 would lose most of the recall at lags 2-8.**
+- **The redundancy is between the record and the read.** Both carry clean per-cell content of what the previous frame
+  showed. The record holds it per screen cell, the read per place.
+
+**A hypothesis for why the work moved (not measured).**
+- The two routes are summed into the same token. Wherever both carry the same content, the loss can't tell how the
+  work is split between them: the fine-tuned world with both matches P1.5 on previous cells (0.0303 = 0.0303).
+- The read also has a job only it can do, on memory cells. As it grows for that job, the split drifts onto it.
+- Gradient starvation (Pezeshki et al. 2021) is the known form of the second half: once one feature carries a
+  prediction, "the gradient contribution of examples containing that feature is diminished".
+- **The separating control** is `control_no_read.py`: stage B's recipe with the read never used. If the record route
+  holds up without the read, the read caused the move. If it degrades anyway, stage B's learning rate drifts the
+  denoiser whatever is added.
+
+### The separating control: stage B's recipe without the read (`control_no_read.py`, `routes_noread_*.json`)
+
+| World, routes on | Previous, still | Previous, moved | Memory within window | Memory beyond | New | HUD |
+|---|---:|---:|---:|---:|---:|---:|
+| **Control 2000**, window + record | 0.0349 | 0.0410 | 0.162 | 0.250 | 0.239 | 0.0119 |
+| Control 2000, record only (window off) | 0.0399 | 0.0460 | 0.169 | 0.256 | 0.244 | 0.0129 |
+| Control 2000, window only (another stream's record) | **1.569** | **1.510** | 1.051 | 1.007 | 1.036 | 2.207 |
+| Control 1000, window + record | 0.0336 | 0.0434 | 0.168 | 0.260 | 0.248 | 0.0143 |
+| Control 1000, window only (another stream's record) | 1.730 | 1.593 | 1.078 | 1.055 | 1.049 | 2.108 |
+
+The read's switch changes nothing in the control: its output weights stay at zero, so it is inert, as intended.
+
+- **The read caused the move.** Under the same recipe without the read, the record stays the content route. At update
+  2000, another stream's record costs 1.57 / 1.51 (still / moved), against 1.83 / 1.60 for P1.5 and 0.50 / 0.40 for
+  stage B.
+- **The recipe also drifts the denoiser by itself, by less, and part of that may be run-to-run spread.**
+  - Against P1.5, the control is +15% / +4% on previous cells and +55% on the HUD. Its record reliance falls 14%.
+  - The two fine-tunes' HUD errors differ by 37% at update 2000 (stage B 0.0087, the control 0.0119), and the read
+    plays no part in the HUD (stage B with and without it: 0.0087 / 0.0089).
+  - So differences of 15-40% between these single runs aren't separable from their trajectory spread. The threefold
+    difference in record reliance is.
+- **The recipe breaks the 11-19 rule (fine-tunes continue the checkpoint's optimizer).** Stage B, and so this control,
+  starts a fresh AdamW at 1e-4: P1.5's peak rate, ten times its final one. Stage B inherited this from 20261125's stage
+  B without the check.
+  - **Not measured:** whether the hand-over also happens without that shock. That would be a fine-tune continuing
+    P1.5's optimizer, or P1 from scratch, where both routes learn together.
+- **The window's share is the same here too** (+14% / +12% on previous cells when it is switched off).
+
+**The failure's chain, each link measured.**
+1. For the cells the previous frame shows (95%), the read duplicates the record: P1.5 without a read equals stage B's
+   recent read (diagnosis 3).
+2. With the read present, the fine-tune moved that job from the record onto it (this control).
+3. A denoiser that depends on the read for those cells needs the newest frames, so the world's loss prefers the
+   recency fetch. 98.5% of the pull comes from those cells (diagnosis 2).
+4. The score learned exactly that: frame age (R² 0.98).
+5. Memory cells, 3% of cells, lose the four fetched frames: 0.40 of them are shown.
+
+The score is faithful to what the loss asks. The read's form isn't biased toward recency either: its keys are place only
+and its values carry no time. What fails is the division of labour between the record and the read. The loss is
+indifferent to it (both give 0.0303), so the learning dynamics decide it, here under a shock recipe.
+
 ## Proposed fix (withdrawn 11-26 by the user as reactive: understand first; kept for the record)
 
 Each change answers one measured cause:

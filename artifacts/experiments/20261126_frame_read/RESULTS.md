@@ -132,6 +132,116 @@ entering cells. That fits a ranking pulled toward frames that show most of the v
 Landmark Attention normalises its block gate across the retrieved blocks, so the gate has no level that competes with
 anything. Ours has one. No change is proposed here: the fix is a design decision for review.
 
+## Diagnosis 2: what the trained score prefers, and why
+
+**Scope.** The user asked for this diagnosis (11-26: "measure which frames the trained score prefers and run what
+diagnostics you need"). It runs on stage B's own training streams: the first 60 chunks from P1.5's stream state, with
+statistics on chunks 21-60.
+- `score_diag.py` → `score_diag.json`.
+- `fetch_value.py` → `fetch_value.json`.
+- Both with `prev_slot` → `score_diag_prev_slot.json`, `fetch_value_prev_slot.json`.
+
+**A drawn world cell is one of three kinds:**
+- *previous*: the previous frame shows its place. These are **58.8 of 62 cells per drawn frame (95%)**.
+- *memory*: the previous frame doesn't show its place, but an earlier stored frame does. **1.97 cells (3%)**: the place
+  memory's job.
+- *new*: no stored frame shows its place. **1.26 cells (2%)**.
+
+### What the trained score fetches
+
+| Score | Fetched frames in the last 8 | Previous frame | Memory cells shown: all | 2-16 | 17-64 | 65+ |
+|---|---:|---:|---:|---:|---:|---:|
+| Prior only | 0.80 | 0.16 | **0.979** | 0.976 | 0.989 | 0.975 |
+| Trained, update 1000 | 0.984 | 0.25 | 0.515 | 0.889 | 0.115 | 0.000 |
+| Trained, update 2000 | **0.998** | 0.25 | **0.401** | 0.731 | 0.005 | 0.000 |
+
+- **The trained score is a recency score.** Within a drawn frame, its learned part is fitted with R² 0.98. The
+  standardised coefficients (update 2000) are:
+  - log age −0.19;
+  - view share +0.08;
+  - glimpse view +0.06;
+  - in the window +0.04;
+  - view key +0.02;
+  - entering share +0.001.
+- **The prior never held the ranking.** Within a drawn frame, the learned part's spread is 0.15 logits by update 1000
+  and 0.31 by update 2000. The prior's spread is 0.0085: entering shares are 0.01-0.03, because a frame adds a couple of
+  cells. "The score starts as its prior" held only while the learned part was exactly zero.
+- **The level:** the learned part's mean over candidates is −6.4 at update 1000 and −9.1 at update 2000. This is what
+  made the null win (diagnosis 1).
+
+### Which cells pushed it there: the score's training signal
+
+**The measurement.** The world's G1 is differentiated with respect to an offset per (drawn cell, fetched frame), added
+to the read's logits beside the score. Each drawn cell's share of the push is read from the gradient's covariance with
+the fetched frame's facts, centred within the drawn frame.
+
+**Starting from the right ranking** (the prior fetching, read by the trained read):
+- **The push toward recent frames comes from the previous cells.** They carry −1.52e-8 of the −1.54e-8 covariance
+  with log age (98.5%). Memory cells carry −0.20e-8, and new cells +0.18e-8 (toward older frames).
+- **The level:** new cells (−2.8e-10 per drawn frame) and previous cells (−1.6e-10) push every fetched frame down
+  against the null. Memory cells push it neither way (−0.002e-10).
+- **At the trained state** the level push is positive for every kind of cell (memory +1.1e-9, new +0.8e-9, previous
+  +0.4e-9): it sits near equilibrium.
+
+### Does the world's loss itself prefer the recent frames? Yes, slightly
+
+The same trained world, the same streams and every noise draw shared, with no update. Per-cell flow error:
+
+| Fetch | Previous cells | Memory cells | New cells | G1 against trained |
+|---|---:|---:|---:|---|
+| Trained score | 0.0330 | 0.1334 | 0.2396 | |
+| Prior ranking, trained level | 0.0346 (+5%) | **0.0890 (−33%)** | 0.2413 | **+0.54%** [+0.12, +0.95] |
+| Prior only (no level) | 0.0355 | 0.0884 | 0.2740 (+14%) | +3.75% |
+| **Prior ranking, trained level, previous frame always read** | **0.0336** | **0.0883** | 0.2407 | **−1.61%** [−1.97, −1.25] |
+
+**So the drift isn't an optimisation artefact: the objective preferred it.**
+- The 5% the recent frames give the previous cells is spread over 30 times as many cells, and outweighs the 33% the
+  memory cells lose.
+- The memory job is too small a share of the loss to be asked for (the request lesson again).
+- With the previous frame always in the read, the loss prefers the memory fetch: it gives the previous cells most of
+  their help back (0.0336) and keeps the memory cells' gain.
+
+**What the fixed slot does to the training signal** (starting from the right ranking):
+- **It reduces the pull from previous cells but doesn't remove it.**
+  - Their covariance with log age falls from −1.52e-8 to −0.51e-8 (−66%), and their share of the ranking variance
+    falls 74%.
+  - They still pull toward recent frames three times harder than memory cells (−0.17e-8), and their ranking variance
+    is about the same as the memory cells' (1.6e-14 against 1.2e-14).
+- **New cells then pull toward older frames** (+0.46e-8).
+
+## Proposed fix (for the user's review; not built)
+
+Each change answers one measured cause:
+1. **Separate the level from the ranking: Landmark's form.**
+   - **The change:** the frame score enters the read normalised over the fetched frames (a log-softmax). It shares
+     weight between frames and can't set how much memory is read against the null. The null then competes with the
+     cells' own match only, as decision 6 intended: content-only values leave the null as the only way to read nothing.
+   - **The cause it answers:** the score's level drifted to −9 and did the null's job. Without that level the null takes
+     0.003, and new cells' error rises 14%.
+2. **The previous frame is always read, as a fixed slot beside the scored frames.**
+   - **The cause it answers:** with the slot, the world's loss prefers the memory fetch (−1.61%). Without it, the loss
+     prefers recency (+0.54%).
+   - **The previous cells keep the read's help.**
+3. **The score is trained only by the cells it exists for: memory cells.** These are the drawn cells whose place a
+   stored frame shows and the previous frame doesn't.
+   - **The change:** the frame term is added to those cells' logits. Every other cell weighs frames by its match alone.
+   - **The cause it answers:** even with the slot, previous cells pull the ranking toward recent frames three times
+     harder than memory cells, and new cells pull it toward older ones.
+   - **Its definition:** it is the prior's own (the share a frame shows that the previous frame doesn't). It comes
+     from the learned location code, with no Craftax fact.
+4. **The prior in cells, not shares:** the number of the drawn frame's cells a frame shows that the previous frame
+   doesn't.
+   - **The cause it answers:** the share's spread (0.0085) was 18 times smaller than the learned part's after 1,000
+     updates.
+
+**What would test it.** Bars fixed before results:
+- Stage B retrained with the fix: PLAN.md's bars, and the null's declared reading.
+- The trained top 4 show the place of at least 0.95 of memory cells at updates 1000 and 2000 (the score diagnosis's
+  measure).
+
+**The cost:** one more frame in the read (5 when drawing, 9 in training), about +0.35 h over P1 on step 2's figure of
+1.41 h for the read.
+
 ## Cost
 
 2.56 s per update in training, 0.157 s of it the memory phase; peak 1.97 GiB allocated. The matched P1 figure is step

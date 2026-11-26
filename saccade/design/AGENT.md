@@ -452,6 +452,14 @@ seen, which the slow channel learns.
   changed rules to the next occurrence. If not, the world itself must learn with the layer active (P1 integration), or
   training must vary along the changed quantity (proposal 2 below), which conflicts with learning only from natural
   data.
+- **Result 11-27: the premise fails** (`20261126_plastic_layer`).
+  - The changed rule is drawn at 2+ confirmations on 0.013 of draws for water and 0.027 for food, against a bar of
+    0.50. Without the layer: 0.015 and 0.009.
+  - The layer learned a correction memory of about 5 frames (α 0.88), with no step-size ramp at events. It improves
+    natural play slightly (map −0.6%, HUD −3.6%, every episode) and changes 0.3–1.5% of drawn counters.
+  - Food was never tested on content: every repeat comes 65+ frames later, past the memory.
+  - Water fails even 1–3 frames after a drink, where the write is still held. Why is open: a weak step, an unmatched
+    key, or a digit-specific correction.
 
 **Proposed earlier (undecided):**
 1. **No new module.** The record carries short spans, the belief long ones, plus the place memory and the context. The
@@ -514,7 +522,7 @@ event teach the world to read it?
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
 | 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split fails its bars 11-27 (the fetch has no gradient) |
-| 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Under test |
+| 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27 (5-frame memory, no transfer); cause open |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |
 

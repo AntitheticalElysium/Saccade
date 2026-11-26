@@ -6,7 +6,9 @@
 - **Write**, after each real frame t: S <- alpha_t S - sum_c eta_{t,c} q_{t,c} e_{t,c}^T. Here e = d(world's loss on the
   frame) / d r, through the head only: one gradient step on the world's own loss, with surprise as a gradient (Titans,
   Behrouz et al. 2024) and adaptation at the head (ANIL, Raghu et al. 2020). The error is divided by a running RMS, so
-  eta is a step size in units of typical surprise, with the base rate 1 (TTT-Linear's eta_base = 1).
+  eta is a step size in units of typical surprise. The frame's cells are summed, each at its own rate (Titans 3.2,
+  Eq. 16). TTT's rate has the same form, eta_base sigma(theta_lr x), but TTT's code also averages its mini-batch and
+  divides by the head width. This layer does neither.
 - **Gates**, the modulator in Backpropamine's sense (Miconi et al. 2019):
   - eta_{t,c} = sigmoid(w [LN(h_{t,c}); LN(b_t)] + c), per head (TTT's learned eta(x) = eta_base sigma(theta_lr x));
   - alpha_t = sigmoid(w' LN(b_t) + c') per head: the data-dependent forgetting of Titans (1 - alpha_t) and Gated

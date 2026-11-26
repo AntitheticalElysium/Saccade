@@ -1,0 +1,138 @@
+# The frame read: results (2026-11-26)
+
+**Verdict: reading 1 fails.** The read itself works when a fetched frame shows the drawn place. But the trained frame
+score stopped fetching such frames: they show the place for 0.338 of surprising revisit cells, against 0.989 for the
+starting score (check `coverage`). The gain at 17-64 steps is gone. The identity swap, the null, the dreams' bar and
+motion use pass.
+
+**Diagnosis (below): the trained score is the culprit.** The same trained world with the score reset to its prior
+fetches the place for 0.992 of cells, and beats the fixed stage B at every gap (+0.553 / +0.529). But then the null
+takes almost nothing (0.003), and first sightings fall to 0.283, below their guard. The trained score's low level was
+what made the null do its job. One addition to the logits carries both the fetch ranking and the read's level against
+the null, and training moved both.
+
+The run: `run_stage_b.sh`, one seed, exit 0. Stage B trained 10:52-12:18, reading 1 finished 12:31, reading 4 12:42.
+- Readings: `run/eval_2000.json` (reading 1, the identity swap, the read's own account) and `run/dream_2000.json`
+  (reading 4).
+- Training log: `run/train_log.json`, `run/stage_b.log`.
+- "The fixed stage B" is `20261125_place_memory/run_fixed`, the previous read trained on the repaired path.
+
+## Reading 1: revisits with the sense present (120 panel episodes)
+
+Class-matched revisit minus first sighting, surprising cells, episode-bootstrap 95% intervals.
+
+| Variant | 2-16 | 17-64 | 65-256 | First sightings, surprising / predictable |
+|---|---|---|---|---|
+| **Correct read (4 frames)** | **+0.325** [0.297, 0.351] | **-0.011** [-0.028, 0.006] | -0.041 | 0.334 / 0.840 |
+| Read with 8 frames (training's count) | +0.459 [0.436, 0.480] | +0.042 [0.016, 0.066] | -0.040 | 0.331 / 0.846 |
+| Empty memory | +0.007 | -0.009 | -0.037 | 0.350 / 0.812 |
+| Wrong place (3 rows away) | +0.002 | -0.008 | -0.045 | 0.314 / 0.789 |
+| The fixed stage B, correct | +0.535 [0.514, 0.555] | +0.513 [0.488, 0.538] | | 0.313 / 0.814 |
+
+- **The locked bar fails:** +0.325 against +0.470 at 2-16, and -0.011 against +0.469 at 17-64.
+- **Against the fixed stage B: worse** (below +0.495 at 2-16 and below +0.467 at 17-64).
+- **First sightings pass the guards and improve:** 0.334 / 0.840 against the guards 0.311 / 0.799 and the fixed stage
+  B's 0.313 / 0.814. Memory no longer lowers first sightings.
+- **Training's 8 frames against drawing's 4:** +0.134 at 2-16 and +0.053 at 17-64. More fetched frames help, because
+  the score's top 4 often miss the place.
+
+## Reading 6: the identity swap
+
+The share of entering cells drawn as the donor's class: correct 0.264, empty 0.371, wrong **0.824**. Wrong minus empty
+is **+0.453**, against a bar of +0.30, so it **passes** (the fixed stage B: +0.407). The donor is taken from a frame
+the wrong read fetched, so this measures the read given a fetched frame that shows the place.
+
+## The read's own account (the correct read, last sampler step, heads averaged)
+
+- **Retrieval, the failure.**
+  - A fetched frame shows the place for **0.338** of surprising revisit cells.
+  - The gain is **+0.458** when one does and **-0.019** when none does (3,306 cells).
+- **Use.** On shown revisits, the most-weighed stored cell is the place in 1.000 of cells.
+- **The null does the job, by the declared reading,** but through the score's level, not the cells' match (see the
+  diagnosis):
+
+  | Cells | Null share |
+  |---|---:|
+  | Surprising first sightings | **0.891** (bar at least 0.5) |
+  | Revisits whose place is shown | **0.047** (bar at most 0.1) |
+  | Revisits whose place isn't shown | 0.888 |
+  | Predictable first sightings | 0.892 |
+
+- **The fetch.**
+  - Waste: 0.000 of fetched frames are weighed below the null by every drawn world cell. Every fetched frame is used
+    by at least some cells.
+  - Recall: in the 8-frame read, the score's top 4 carry 0.667 of the weight. The most-weighed frame is among them on
+    0.958 of draws.
+
+## Reading 4: dreams (16 steps, 2 starts per episode, 4 draws, matched noise and motion)
+
+| Gap | Memory | Empty | Recorded motion | Memory minus empty | The fixed stage B: memory minus empty |
+|---|---:|---:|---:|---|---:|
+| ≤ 16 | 0.872 | 0.695 | 0.919 | **+0.176** [0.147, 0.205] | +0.254 |
+| 17-64 | 0.740 | 0.576 | 0.773 | +0.164 [0.121, 0.213] | +0.300 |
+| 65+ | 0.644 | 0.572 | 0.676 | +0.072 [0.025, 0.130] | +0.270 |
+
+- **The bar passes:** the interval at ≤ 16 lies above zero.
+- **Memory helps less than the fixed stage B at every gap, most at the longest.** Dreams with memory are worse (0.872 /
+  0.740 / 0.644 against 0.888 / 0.840 / 0.808). Dreams with empty memory are better (0.695 / 0.576 / 0.572 against
+  0.634 / 0.540 / 0.539).
+- The sampled position is right at step 16 on 0.774 of draws (the fixed stage B 0.770).
+
+**Motion use passes pooled.** On movement commands with the opposite outcome told, the drawn shift follows the told
+motion on 0.658 of steps when told it stayed (5,692) and 0.416 when told it moved (1,532). Pooled that is 0.607,
+against a bar above 0.5 (the fixed stage B: 0.62 / 0.39, pooled 0.575). Told the recorded motion, the drawing follows
+it on 0.88 / 0.90.
+
+## Diagnosis: the culprit is the trained score (`prior_only.py`, `run_prior/`)
+
+This step is beyond the PLAN: it diagnoses reading 1's failure.
+- **The claim:** the shortfall is retrieval.
+- **The competing explanation:** the read can't use older frames even when they are fetched.
+- **The separating control:** the same trained world at update 2000, with the score's learned part zeroed. The score
+  is then its prior again (the entering share, weight 1.048). Reading 1 is rerun unchanged.
+
+| Variant (surprising cells) | 2-16 | 17-64 | 65-256 | 257+ | First sightings, surprising / predictable |
+|---|---|---|---|---|---|
+| **Prior score, correct read** | **+0.553** [0.531, 0.574] | **+0.529** [0.500, 0.558] | +0.495 [0.462, 0.528] | +0.459 | **0.283** / 0.832 |
+| Prior score, 8 frames | +0.551 | +0.525 | +0.496 | +0.456 | 0.287 / 0.827 |
+| Prior score, empty | +0.023 | -0.007 | -0.039 | -0.057 | 0.333 / 0.814 |
+| Trained score, correct (above) | +0.325 | -0.011 | -0.041 | -0.031 | 0.334 / 0.840 |
+| The fixed stage B, correct | +0.535 | +0.513 | | | 0.313 / 0.814 |
+
+**Retrieval is the culprit.**
+- With the prior score, a fetched frame shows the place for **0.992** of surprising revisit cells (only 39 cells
+  aren't shown), against 0.338 with the trained score.
+- The read then beats the fixed stage B at every gap. Both its bars pass: the locked bar, and "at least as good" (at
+  least +0.514 / +0.488).
+- The identity swap passes: +0.476.
+- The read was never the problem. The trained score's learned part moved the fetch away from the frames that show the
+  place.
+
+**The trained score did a second job: it lowered every fetched frame against the null.**
+- With the prior score, the null takes almost nothing: 0.003 on surprising first sightings, 0.000 on shown revisits,
+  0.002 on revisits not shown.
+- With the trained score, the null took 0.89 wherever nothing helped.
+- So the trained score made the null do its job by lowering the fetched frames' logits, not through the cells' match.
+- Without that, memory lowers first sightings again: surprising 0.283, below the 0.311 guard and empty's 0.333. That is
+  the old read's fault (0.313 against P1.5's 0.341), only larger.
+
+**What this means for the design.** The frame score is added to the logits of the frame's cells, in the same softmax
+as the null, so it carries two things at once:
+1. **Its ranking** decides which frames are fetched.
+2. **Its level** decides how much any fetched frame is read against the null.
+
+The world's loss trained both, and they moved together:
+- the level fell, which helps first sightings;
+- the ranking moved away from the entering share.
+
+Why the ranking moved isn't measured. A linearised read of the score's weights puts more on the view share (+0.26)
+than on the entering share (+0.03). The gradient into a frame's score sums over all drawn cells, and few of those are
+entering cells. That fits a ranking pulled toward frames that show most of the view, but it is a hypothesis.
+
+Landmark Attention normalises its block gate across the retrieved blocks, so the gate has no level that competes with
+anything. Ours has one. No change is proposed here: the fix is a design decision for review.
+
+## Cost
+
+2.56 s per update in training, 0.157 s of it the memory phase; peak 1.97 GiB allocated. The matched P1 figure is step
+2's: about 2.45 h over P1.

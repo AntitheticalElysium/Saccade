@@ -5,6 +5,7 @@ frame read each contribute, and why did stage B's fine-tune give up the route th
 - `p15`: P1.5, no read installed.
 - `stageB:<u>`: the stage B world at update u.
 - `noread:<u>`: the control fine-tune at update u (control_no_read.py: stage B's recipe with the read never used).
+- `continued:<u>`: stage B continuing P1.5's optimizer (continued_stage_b.py).
 
 **The routes, each switched off with nothing else changed:**
 - window: the temporal attention to earlier frames. Every frame gets its own episode id, so it attends only to itself
@@ -60,7 +61,7 @@ def build(world):
     if has_read:
         kind, u = world.split(":")
         W.install(den, parts, Bd)
-        src = {"stageB": W.RUN, "noread": HERE / "run_no_read"}[kind] / f"denoiser_{u}.pt"
+        src = {"stageB": W.RUN, "noread": HERE / "run_no_read", "continued": HERE / "run_continued"}[kind] / f"denoiser_{u}.pt"
         den.load_state_dict(torch.load(src, map_location=DEV, weights_only=False)["read"], strict=False)
         score = den.mem_score
     else:

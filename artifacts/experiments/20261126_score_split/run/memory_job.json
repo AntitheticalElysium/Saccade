@@ -1,0 +1,329 @@
+{
+ "world": "run",
+ "chunks": 60,
+ "warm": 20,
+ "settings": {
+  "trained": {
+   "per_cell_error": {
+    "previous_unchanged": 0.019086759804938402,
+    "previous_changed_reappearing": 0.3253407434622495,
+    "previous_changed_novel": 0.09082197879072205,
+    "previous_recently_moved": 0.034904253409137144,
+    "memory_within_window": 0.06486217909758416,
+    "memory_beyond_window": 0.14606229051786632,
+    "new": 0.23774011548537333,
+    "hud": 0.007573904613736538
+   },
+   "cells": {
+    "previous_unchanged": 513860,
+    "previous_changed_reappearing": 1563,
+    "previous_changed_novel": 21275,
+    "previous_recently_moved": 1862794,
+    "memory_within_window": 33364,
+    "memory_beyond_window": 46606,
+    "new": 60058,
+    "hud": 737280
+   },
+   "share_of_world_cell_error": {
+    "previous_unchanged": 0.09757404591220929,
+    "previous_changed_reappearing": 0.0050588840496342165,
+    "previous_changed_novel": 0.01922285195725723,
+    "previous_recently_moved": 0.6468453732382484,
+    "memory_within_window": 0.021529152805221056,
+    "memory_beyond_window": 0.06772316249701071,
+    "new": 0.14204652954041905
+   }
+  },
+  "prior_ranking_trained_level": {
+   "per_cell_error": {
+    "previous_unchanged": 0.019170169820854104,
+    "previous_changed_reappearing": 0.32012276594686245,
+    "previous_changed_novel": 0.09083332525898444,
+    "previous_recently_moved": 0.035273855184047354,
+    "memory_within_window": 0.06751764723621356,
+    "memory_beyond_window": 0.11138924992153075,
+    "new": 0.2376937679772465,
+    "hud": 0.007568469801122369
+   },
+   "cells": {
+    "previous_unchanged": 513101,
+    "previous_changed_reappearing": 1553,
+    "previous_changed_novel": 21372,
+    "previous_recently_moved": 1863466,
+    "memory_within_window": 33364,
+    "memory_beyond_window": 46606,
+    "new": 60058,
+    "hud": 737280
+   },
+   "share_of_world_cell_error": {
+    "previous_unchanged": 0.09863280185637448,
+    "previous_changed_reappearing": 0.004985176802592948,
+    "previous_changed_novel": 0.019466278295065868,
+    "previous_recently_moved": 0.6591237335439943,
+    "memory_within_window": 0.022588529616800343,
+    "memory_beyond_window": 0.052056822948244354,
+    "new": 0.14314665693692769
+   }
+  },
+  "prior": {
+   "per_cell_error": {
+    "previous_unchanged": 0.019155427208603366,
+    "previous_changed_reappearing": 0.3228830544022786,
+    "previous_changed_novel": 0.09123713566903253,
+    "previous_recently_moved": 0.035452578850974706,
+    "memory_within_window": 0.06713894542467375,
+    "memory_beyond_window": 0.11083141747618036,
+    "new": 0.2653342752591396,
+    "hud": 0.007574918804797113
+   },
+   "cells": {
+    "previous_unchanged": 515585,
+    "previous_changed_reappearing": 1565,
+    "previous_changed_novel": 21594,
+    "previous_recently_moved": 1860748,
+    "memory_within_window": 33364,
+    "memory_beyond_window": 46606,
+    "new": 60058,
+    "hud": 737280
+   },
+   "share_of_world_cell_error": {
+    "previous_unchanged": 0.09714893212059503,
+    "previous_changed_reappearing": 0.004970562166728953,
+    "previous_changed_novel": 0.01937986085531243,
+    "previous_recently_moved": 0.648905279476284,
+    "memory_within_window": 0.022034263716155765,
+    "memory_beyond_window": 0.050810168318592884,
+    "new": 0.15675093334633095
+   }
+  },
+  "read_off": {
+   "per_cell_error": {
+    "previous_unchanged": 0.020825148275885767,
+    "previous_changed_reappearing": 0.3306445004132951,
+    "previous_changed_novel": 0.09565927477469897,
+    "previous_recently_moved": 0.038174063978415954,
+    "memory_within_window": 0.16140070013921198,
+    "memory_beyond_window": 0.25147810019773903,
+    "new": 0.24021226597177867,
+    "hud": 0.007612259462567295
+   },
+   "cells": {
+    "previous_unchanged": 514700,
+    "previous_changed_reappearing": 1562,
+    "previous_changed_novel": 21366,
+    "previous_recently_moved": 1861864,
+    "memory_within_window": 33364,
+    "memory_beyond_window": 46606,
+    "new": 60058,
+    "hud": 737280
+   },
+   "share_of_world_cell_error": {
+    "previous_unchanged": 0.09249354057524725,
+    "previous_changed_reappearing": 0.004456680152495325,
+    "previous_changed_novel": 0.017636785853949486,
+    "previous_recently_moved": 0.6133176817271525,
+    "memory_within_window": 0.04646785874456616,
+    "memory_beyond_window": 0.10113724875031703,
+    "new": 0.12449020419627231
+   }
+  }
+ },
+ "prior_ranking_trained_level_minus_trained": {
+  "previous_unchanged": {
+   "difference": 5.50946014175358e-05,
+   "relative": 0.0028865350630797445,
+   "ci95": [
+    -0.00018801243867769783,
+    0.00034337852355326994
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": -0.00726610781575085,
+   "relative": -0.022333839095667902,
+   "ci95": [
+    -0.017694019168618954,
+    0.002394482925198864
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": 0.00042548665863236895,
+   "relative": 0.0046848424169748945,
+   "ci95": [
+    -0.0013457402493185682,
+    0.002106100941655034
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.00038232676258125015,
+   "relative": 0.010953586604467111,
+   "ci95": [
+    0.0002681714255288061,
+    0.0005049247294238041
+   ]
+  },
+  "memory_within_window": {
+   "difference": 0.002655468138629419,
+   "relative": 0.0409401622883238,
+   "ci95": [
+    0.001210250951451177,
+    0.004514131861257058
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": -0.03467304059633557,
+   "relative": -0.23738529961019866,
+   "ci95": [
+    -0.040579227452320454,
+    -0.028761632735983863
+   ]
+  },
+  "new": {
+   "difference": -4.634750812683662e-05,
+   "relative": -0.0001949503054299984,
+   "ci95": [
+    -0.0009768952117184414,
+    0.0009424224251720206
+   ]
+  },
+  "hud": {
+   "difference": -5.434812614169007e-06,
+   "relative": -0.0007175707764145945,
+   "ci95": [
+    -2.428693915833533e-05,
+    1.0621924726805782e-05
+   ]
+  }
+ },
+ "prior_minus_trained": {
+  "previous_unchanged": {
+   "difference": 0.0001329711282880927,
+   "relative": 0.006966668499369311,
+   "ci95": [
+    -0.00011594147851062185,
+    0.00046642987596554427
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": -0.0020445309609276917,
+   "relative": -0.006284275800104103,
+   "ci95": [
+    -0.012095497157746264,
+    0.008013000528812755
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": 0.0017831778549695233,
+   "relative": 0.019633770137055022,
+   "ci95": [
+    -0.00026790888376447997,
+    0.0039971184423119544
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.0005093860978579894,
+   "relative": 0.014593811587576994,
+   "ci95": [
+    0.0003581485147103679,
+    0.0006660347539279084
+   ]
+  },
+  "memory_within_window": {
+   "difference": 0.0022767663270895945,
+   "relative": 0.03510160094473907,
+   "ci95": [
+    0.000806912365778915,
+    0.004118920283448609
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": -0.03523087304168596,
+   "relative": -0.2412044403574277,
+   "ci95": [
+    -0.041439824451479895,
+    -0.02968986330261623
+   ]
+  },
+  "new": {
+   "difference": 0.027594159773766263,
+   "relative": 0.11606858908699386,
+   "ci95": [
+    0.022683578470599673,
+    0.03232846558401991
+   ]
+  },
+  "hud": {
+   "difference": 1.014191060575183e-06,
+   "relative": 0.0001339059721897974,
+   "ci95": [
+    -1.6382496792992642e-05,
+    1.6712157942081572e-05
+   ]
+  }
+ },
+ "read_off_minus_trained": {
+  "previous_unchanged": {
+   "difference": 0.0017724310594962802,
+   "relative": 0.09286180984148452,
+   "ci95": [
+    0.0014829390703326735,
+    0.0020706227419358555
+   ]
+  },
+  "previous_changed_reappearing": {
+   "difference": 0.005092212165112536,
+   "relative": 0.01565193498644416,
+   "ci95": [
+    -0.013996080976254112,
+    0.02400361543995068
+   ]
+  },
+  "previous_changed_novel": {
+   "difference": 0.005246461389593717,
+   "relative": 0.057766429001541095,
+   "ci95": [
+    0.0031411398478387496,
+    0.007658005561981395
+   ]
+  },
+  "previous_recently_moved": {
+   "difference": 0.0032507521658805146,
+   "relative": 0.09313341064128136,
+   "ci95": [
+    0.002958595798278036,
+    0.003544618667766789
+   ]
+  },
+  "memory_within_window": {
+   "difference": 0.09653852104162784,
+   "relative": 1.4883638259576064,
+   "ci95": [
+    0.08647327624663963,
+    0.10839229534348163
+   ]
+  },
+  "memory_beyond_window": {
+   "difference": 0.1054158096798727,
+   "relative": 0.721718174527588,
+   "ci95": [
+    0.09654973441556687,
+    0.11426418800458403
+   ]
+  },
+  "new": {
+   "difference": 0.00247215048640534,
+   "relative": 0.01039854162331067,
+   "ci95": [
+    0.0008604133426508962,
+    0.004153009148481094
+   ]
+  },
+  "hud": {
+   "difference": 3.8354848830756e-05,
+   "relative": 0.005064078673659699,
+   "ci95": [
+    -6.0219852300531e-06,
+    8.412417444770166e-05
+   ]
+  }
+ }
+}

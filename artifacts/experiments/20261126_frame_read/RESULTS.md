@@ -432,9 +432,11 @@ Other cells at update 2000, all routes on (read off):
   - In this world the denoiser's dependence on the read is small (+7%), and the read helps previous cells genuinely:
     0.0292 against P1.5's 0.0303.
   - So the recency pull doesn't require a hand-over. A small, real gain on the previous cells, which the newest frames
-    give best, is enough, because those cells are 30 times as many as memory cells.
-  - This is diagnosis 2's request problem in its plain form. The memory job is too small a share of the loss summed
-    over all cells to win a fetch budget it shares with them.
+    give best, is enough to pull the gradient, because those cells are 30 times as many as memory cells.
+  - **But in this world the loss summed over all cells doesn't want the drift** (corrected 11-27, from this world's
+    memory job below). With the memory ranking and the trained level, the read's cells total -1.6% error. So this is not
+    the request problem: the drift goes against the loss. What lets it happen is that the fetch has no gradient (the
+    score split's RESULTS.md, section 4).
   - The shock made the pull three times stronger and turned it into a dependency. It isn't the cause.
 
 ### What a score trained only through memory cells would give up (`memory_job.py`, `memory_job.json`)
@@ -513,8 +515,14 @@ indifferent to it (both give 0.0303), so the learning dynamics decide it, here m
 **Revised after the continued-optimizer world.** Links 3-5 don't need link 2's large hand-over. Without the shock, the
 read helps the previous cells a little, the denoiser depends on it only a little (+7%), and the score still learns age
 (0.49 of memory cells shown at update 2000). The pull is the previous cells' small gain from the newest frames, times
-their 30-to-1 majority. What remains is the retrieval's objective: one fetch budget shared by all cells, trained by the
-loss summed over them.
+their 30-to-1 majority.
+
+**Corrected 11-27: it isn't the objective.** In this world the loss summed over the read's cells prefers the memory
+ranking with the trained level (-1.6%, the memory job), so link 3 holds only for stage B. Gradient descent can move
+against the loss here because `FrameMemory.fetch` chooses frames with no gradient. The score learns only to weigh the
+frames already fetched, and evicting one costs nothing in its gradient. The score split (`20261126_score_split`), with
+only memory cells training the ranking, halves the drift and doesn't stop it. The memory cells' own pull points to
+recent frames, and following it raises their error.
 
 ## Proposed fix (withdrawn 11-26 by the user as reactive: understand first; kept for the record)
 

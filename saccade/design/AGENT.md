@@ -345,7 +345,8 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
      - The forward is unchanged.
      - **Why:**
        - Trained by every cell, the ranking became frame age in every fine-tune. Even continuing P1.5's optimizer,
-         0.49 of memory cells were shown at update 2000, because the previous frame's cells outnumber them 30 to 1.
+         0.49 of memory cells were shown at update 2000. The previous frame's cells, 30 times as many, carried most of
+         the pull.
        - A memory-ranked fetch costs +1.8% on shown cells of moved frames and gains 35% beyond the window.
        - The trained level is what protects never-seen places: +4.6% without it.
    - **Fine-tunes continue the checkpoint's optimizer** (the 11-19 rule). Stage B's fresh optimizer at P1.5's peak rate
@@ -387,8 +388,13 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
 
 **Status.**
 - The 11-25 read passes reading 1 on the repaired training path: +0.535 / +0.513 against a bar of +0.470 / +0.469.
-- The frame read's stage B fails reading 1 (+0.325 / −0.011). Its retrieval is the culprit (above); the split is being
-  tested (`20261126_score_split`).
+- The frame read's stage B fails reading 1 (+0.325 / −0.011). Its retrieval is the culprit (above).
+- The split (`20261126_score_split`, 11-27) halves the drift toward recent frames but fails its bars.
+  - Memory cells shown: 0.862 / 0.773 at updates 1000 / 2000, against 0.95.
+  - Reading 1: +0.449 / +0.313. Its guards pass.
+- Without the shock, the drift goes against the loss: the memory ranking has the lower summed error. The fetch chooses
+  frames with no gradient, so the score learns only to weigh the frames it already fetched. Where the memory cells'
+  own pull toward recent frames comes from isn't measured yet.
 - The grid localizer (`20261123_located_memory`) is a measured Classic baseline, not the design.
 
 ## Decision 7: the fast channel, adapting in context (undecided; a premise test agreed 11-26)
@@ -507,7 +513,7 @@ event teach the world to read it?
 | 3. How each part learns | Agreed 11-23 | No |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split under test |
+| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split fails its bars 11-27 (the fetch has no gradient) |
 | 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Under test |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

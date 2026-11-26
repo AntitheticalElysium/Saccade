@@ -364,6 +364,23 @@ The read's switch changes nothing in the control: its output weights stay at zer
     P1.5's optimizer, or P1 from scratch, where both routes learn together.
 - **The window's share is the same here too** (+14% / +12% on previous cells when it is switched off).
 
+### What the window carries: changed against unchanged cells (`ROUTES_DYNAMIC=1`, `routes_*_dynamic.json`)
+
+The setup:
+- Cells the previous frame shows, on still-camera frames.
+- They are split by whether their real token changed from the previous frame: the chunk's top tenth of change, which
+  covers creatures moving and things changing. That gives 63 k changed cells and 1.56 M unchanged.
+
+| World | Changed, window on | Changed, window off | Unchanged, on | Unchanged, off |
+|---|---:|---:|---:|---:|
+| P1.5 | 0.169 | 0.188 (+11%) | 0.0247 | 0.0279 (+13%) |
+| Stage B 2000 (with the read) | 0.160 | 0.196 (+22%) | 0.0251 | 0.0285 (+14%) |
+
+- **The window's share isn't about change.** In P1.5 it is the same relative gain on changed and unchanged cells, and
+  10% on the HUD.
+- **Most of what it adds is on unchanged cells:** about 80% of its summed gain in P1.5.
+- **What it is remains unmeasured.** It is a uniform gain of about 12% that neither the record nor the read supplies.
+
 **The failure's chain, each link measured.**
 1. For the cells the previous frame shows (95%), the read duplicates the record: P1.5 without a read equals stage B's
    recent read (diagnosis 3).

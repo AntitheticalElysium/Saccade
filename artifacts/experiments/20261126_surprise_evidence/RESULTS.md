@@ -80,7 +80,53 @@ AUROC for telling confirmed +2 drinks (293) from the negatives:
   repeated surprise would open after one or two confirmations given the right event.
 - **What fails is the content.** The world's whole-denoiser gradient, at rates that don't wreck it, doesn't make it
   draw +2 at the next drink. That is why the evidence ramps so slowly.
-- **Why the gradient fails** is measured by `gradient_alignment.py` (results to follow).
+- **Why the gradient fails** is measured by `gradient_alignment.py` (the next section).
+
+## Why the gradient fails (`gradient_alignment.py`, 20 episodes, `gradient_alignment.json`)
+
+The setup:
+- P1.5 checkpoint 10, with no update between events.
+- At consecutive drink events (276 pairs under rule A, 159 under rule B, all +2 then +2), each gradient is taken over 4
+  noise draws.
+- Cosines are computed for the denoiser's whole weights and per group: input, blocks 0-7, head.
+
+| | Rule A | Rule B |
+|---|---:|---:|
+| **Transfer:** cos(one drink's error gradient, the next drink's), all weights | 0.041 | **0.027** |
+| Same, the best group | 0.22 (input) | 0.11 (block 6) |
+| Same, 10th / 90th percentile | −0.13 / 0.23 | −0.17 / 0.23 |
+| **Step taken:** cos(the 8-frame block's gradient, the next drink's) | 0.007 | 0.059 |
+| The drink cell's share of the block's loss | 0.004 | **0.51** |
+| **Noise:** cos(consecutive blocks' gradients) | 0.36 | 0.30 |
+
+**An oracle-focused step** goes along the previous drink's error gradient alone, sized as a fraction of each group's
+weight norm. It is then measured on the next drink:
+
+| Step size | Rule B: next drink's loss | Its other cells | +2 drawn | Rule A: +1 drawn |
+|---|---:|---:|---:|---:|
+| none | 1.73 (median) | | 0.013 | 0.82 |
+| 1e-4 | −1% (falls on 57%) | +0.0001 | 0.010 | 0.83 |
+| 1e-3 | +0.4% (falls on 50%) | +0.009 | 0.051 | 0.68 |
+| 1e-2 | +4.8 | +1.09 | 0.085 (a wrecked world) | 0.06 |
+
+**What it shows.**
+- **Drowning is ruled out under rule B.** The changed drink carries half its block's loss, yet the step taken is nearly
+  orthogonal to the next drink's gradient (0.059).
+- **The condition of Sun et al. (2020) fails for the event itself.** Two occurrences of the same changed event, both
+  +2, have nearly orthogonal error gradients in P1.5's weights: 0.027 overall and at most 0.11 in any group.
+  - So even the step an ideal plasticity gate would choose, along that event's error alone, barely moves the next
+    occurrence: −1% at a safe size.
+  - At a size that starts to move it, the collateral on the other cells is as large as the change.
+- **Gating "when and where" doesn't supply what is missing.** The missing piece is a parameterisation in which one
+  occurrence's update carries to the next.
+  - The TTT-layer and OML/ANML results get that from an outer loop trained with the inner loop running.
+  - P1.5's weights were never trained that way.
+
+**Limits.**
+- **Unmeasured noise ceiling.** The ceiling is the cosine between two independent noise draws of the same event's
+  gradient. Some of the low transfer may be the diffusion loss's gradient noise rather than instance-specific
+  gradients.
+- One checkpoint, one event (a HUD digit), 20 episodes, off-policy rule-B episodes.
 
 ## Limits
 

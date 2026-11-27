@@ -254,6 +254,44 @@ value belongs to the set. This is a known problem class:
 - **Watch in P1:** the read's null on shown revisits is 0.13 here (E4 0.05). This read and its own score were
   trained with a drifting fetch and will co-adapt in the full run.
 
+## 9. Is the temporal cache useful, and can the place memory take its place? (`window_audit.py`, 2,059 requests per world)
+
+The user, 11-27: "have we actually verified that this information is useful to the denoiser?"
+
+**What the cache is** (saccade/model.py `dense_time`):
+- dense temporal attention in 2 of the 8 blocks, over the previous 4 frames;
+- every token, including the 18 HUD cells, glimpse and lighting;
+- 1D time rotary; keys and values are those frames' hidden states at that depth.
+
+**The read covers only the 63 map cells**, with place-only keys and time-free values.
+
+Only the drawn frame's temporal context changes. Its own input, memory tokens and read stay the same, with the same
+noise, ramp-weighted over levels 0, 2, 4 and 6. Against (cache right, read E4):
+
+| Setting | All cells | HUD | Previous, still | Previous, camera moved | Memory | New |
+|---|---:|---:|---:|---:|---:|---:|
+| Cache off (frame-read world) | **+11.2%** [10.1, 12.5] | +6.0% [3.1, 9.2] | +20.0% | +12.2% | +4.6% | +2.0% |
+| Cache off (P1.5, read inert) | **+10.7%** [9.9, 11.6] | +6.6% | +17.1% | +13.3% | +3.1% | +1.8% |
+| Cache off, read = the 4 newest frames | +19.2% | +6.2% | +20.0% | +11.5% | +119% | +0.3% |
+| Cache off, read = 2 newest + 2 entering | +10.4% | +6.3% | +20.5% | +11.4% | +4.1% | +0.1% |
+| Cache on, read = 2 newest + 2 entering | −0.36% [−0.7, −0.0] | +0.1% | +0.3% | −0.5% | +0.3% | −1.1% |
+| Cache wrong (another stream's frames) | +1,263% | +32% | +1,243% | +1,605% | +714% | +227% |
+| Cache shuffled (own frames, wrong order) | +1.7% [1.3, 2.2] | +1.2% | +0.4% | +2.4% | +0.3% | +0.3% |
+| Read off, cache on | +14.1% | +0.7% | +4.1% | +4.6% | +139% | +0.8% |
+
+- **The cache is useful: 11% of the loss** in both worlds. Most of it is on cells the previous frame shows (still +17
+  to +20%, moved +12 to +13%), then the HUD (+6.0 to +6.6%), which the read never covers.
+  - By level, off costs +12.8 / +12.4 / +12.3 / +6.2% at signal 0, 2, 4, 6.
+- **It's relied on heavily.** A wrong cache multiplies the error 12-13× (P1.5: +1,122%). The record swap of 11-26
+  showed the same kind of trust.
+- **Its time order matters a little:** shuffled +1.7%, moved cells +2.4%.
+- **Without training, recent frames through the read don't replace it.** With the cache off, previous-cell losses
+  are the same whether the read gets the 4 newest frames or the entering ones (+20.0% / +11.5% against +20.0% /
+  +12.2%). The read was trained with the cache present and never had to carry them. Whether a trained read could is
+  not tested.
+- **The cache and the read are complementary at test time:** cache off +11.2%, read off +14.1%. Most of the read's
+  value is memory cells (+139%).
+
 ## What this says (first pass, before sections 6-7)
 
 **Three things interact:**

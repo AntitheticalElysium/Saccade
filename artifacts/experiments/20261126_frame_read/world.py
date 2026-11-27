@@ -103,6 +103,12 @@ def install(den, parts, Bd):
             else:
                 logit = lc + lp + s.float()[:, :, None, None, :, None]
             ok = kok[:, :, None, None] & cellok[:, :, :, None, None, None]
+            rk = getattr(den, "route_k", 0)
+            if rk and K > rk:                                            # 20261127_gumbel_fetch/pool_audit: per-cell routing (Mixture of
+                aff = (lc + lp).float().masked_fill(~ok, -1e4)           # Contexts): each drawn cell keeps its top-rk frames by the read's
+                fs = aff.logsumexp(-1).mean(3)                           # own content + place affinity [b, t, MAP, K]; needs mem_explicit
+                keep = torch.zeros_like(fs, dtype=torch.bool).scatter_(-1, fs.topk(rk, -1).indices, True)
+                ok = ok & keep[:, :, :, None, :, None]
             logit = logit.masked_fill(~ok, -1e4).flatten(-2)             # [b, t, MAP, nh, K nW]
             ln = torch.einsum("btchd,hd->btch", q, nk.to(q.dtype)).float() / hd ** 0.5
             att = torch.cat([logit, ln[..., None]], -1).softmax(-1)

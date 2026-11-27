@@ -45,7 +45,13 @@ def panel(arms):
     orig_fetch = FR.FrameMemory.fetch
     for arm in arms:
         FR.FrameMemory.fetch = orig_fetch
-        if arm.startswith("fixed"):                                      # 2 newest + 2 chosen (train_fixed.py)
+        route = 0
+        if arm.startswith("pool16"):                                     # pool_audit.py: the 16-frame pool, dense or routed per cell
+            PA = importlib.import_module("artifacts.experiments.20261127_gumbel_fetch.pool_audit")
+            FR.FrameMemory.fetch = PA.panel_fetch()
+            route = int(arm.split("route")[1]) if "route" in arm else 0
+            sel = None
+        elif arm.startswith("fixed"):                                    # 2 newest + 2 chosen (train_fixed.py)
             fsel = (lambda f, _: f[..., 0].float()) if arm == "fixedrule" else load_selector(int(arm.split("_")[1]), "fixed_selector")
             FR.FrameMemory.fetch = TF.panel_fetch(fsel)
             sel = None
@@ -59,8 +65,9 @@ def panel(arms):
         W.RUN = SPLIT
         W.load_world = world_load
 
-        def load(update, sel=sel, arm=arm):
+        def load(update, sel=sel, arm=arm, route=route):
             model, cfg, parts = world_load(update)
+            model.denoiser.route_k, model.denoiser.mem_explicit = route, bool(route)
             if sel is not None:
                 parts["selector"] = sel
             W.RUN = RUN / arm

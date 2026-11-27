@@ -56,7 +56,10 @@ NC = 5                                                                   # candi
 FIELDS = ("content", "fth", "facts", "kok", "frames", "fok")
 GROUP = int(os.environ.get("CA_GROUP", 144))                             # windows per no-gradient forward (memory)
 SUBSET = int(os.environ.get("CA_SUBSET", 24))                            # requests per gradient pass (memory)
-CAND = ("prior_fifth", "shared_best", "view_best", "random_a", "random_b")
+REF = os.environ.get("CA_REF", "entering")   # "recent": R = the 4 newest frames (the drifted fetch), candidates below
+CAND = ("prior_fifth", "shared_best", "view_best", "random_a", "random_b") if REF == "entering" else \
+    ("newest_fifth", "entering_best", "entering_second", "view_best", "random")
+OUTN = "credit_audit" if REF == "entering" else "credit_audit_recent"
 
 
 def audit_fetch(mem, gen):
@@ -67,7 +70,7 @@ def audit_fetch(mem, gen):
         f, ok, mc = mem.facts(b, t, xq, Fm, unc_now, memcell=True)
         Q = len(b)
         ninf = -float("inf")
-        pr = f[..., 0].float().masked_fill(~ok, ninf)
+        pr = (f[..., 0].float() if REF == "entering" else torch.arange(Fm, device=DEV, dtype=torch.float)[None].expand(Q, -1)).masked_fill(~ok, ninf)
         sv, si = pr.flip(-1).sort(dim=-1, descending=True, stable=True)  # the read's own tie-break: newest first
         si = Fm - 1 - si
         if Fm < 9:
@@ -80,8 +83,9 @@ def audit_fetch(mem, gen):
         okf = torch.zeros(Q, max(Fm, 9), dtype=torch.bool, device=DEV); okf[:, :Fm] = ok
         sh = torch.full((Q, max(Fm, 9)), ninf, device=DEV); sh[:, :Fm] = score(f, belief).float()
         vw = torch.full((Q, max(Fm, 9)), ninf, device=DEV); vw[:, :Fm] = f[..., 1].float()
+        en = torch.full((Q, max(Fm, 9)), ninf, device=DEV); en[:, :Fm] = f[..., 0].float()
         picks, oks = [R, ], [okR]
-        for pri in (sh, vw, None, None):
+        for pri in ((sh, vw, None, None) if REF == "entering" else (en, en, vw, None)):
             p = torch.rand(Q, max(Fm, 9), device=DEV, generator=gen) if pri is None else pri
             p = p.masked_fill(~okf | taken, ninf)
             j = p.argmax(1, keepdim=True)
@@ -301,7 +305,7 @@ def main():
             cache[rows], record[rows] = cache_new, rec_new
             den.place_input = den.place_sub = None
         print("chunk", u, "requests", sum(len(r["memory_cells"]) for r in rows_out), f"{time.time() - t0:.0f} s", flush=True)
-        torch.save(rows_out, RUN / "credit_audit.pt")
+        torch.save(rows_out, RUN / f"{OUTN}.pt")
     summarise(rows_out)
 
 
@@ -353,12 +357,12 @@ def summarise(rows):
     # by level: the finite replacement effect of each candidate, all cells
     out["finite_replace_by_level"] = {str(s): dict(zip(CAND, cat(lambda r: torch.stack([r[s]["finite"][f"replace_{i}"][:, 0] - r[s]["finite"]["ref"][:, 0] for i in range(NC)], -1)).mean(0).tolist())) for s in LEVELS}
     out["gumbel_estimate_by_level"] = {str(s): dict(zip(CAND, cat(lambda r: r[s]["est"]["gumbel_all"]).mean(0).tolist())) for s in LEVELS}
-    (RUN / "credit_audit.json").write_text(json.dumps(out, indent=1) + "\n")
+    (RUN / f"{OUTN}.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "summarise":
-        summarise(torch.load(RUN / "credit_audit.pt", weights_only=False))
+        summarise(torch.load(RUN / f"{OUTN}.pt", weights_only=False))
     else:
         main()

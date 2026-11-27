@@ -1,0 +1,20 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+encoded 0/16
+batch 0
+episodes 8 of 16
+batch 0
+episodes 16 of 16
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261123_place_memory/place_memory.py:111: RuntimeWarning: Mean of empty slice.
+  vals = [z["agree"][b[(z["context"][b] == ctx) & (z["group"][b] == g)]].mean() for b in boots]
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:147: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+{"update": 2000, "identity": {"cells": 96, "takes_donor_class": {"correct": 0.14322916666666666, "empty": 0.375, "wrong": 0.7682291666666666}, "wrong_minus_empty": 0.39322916666666663}, "per_read": {"fetched_frames_show_the_place_share": 0.9897959183673469, "gain_when_shown": 0.422680412371134, "gain_when_not_shown": 0.125, "cells_not_shown": 2, "most_weighed_cell_is_the_place_share": 1.0, "gain_when_most_weighed_right": 0.422680412371134, "gain_when_most_weighed_wrong": null}, "null": {"surprising_first_sightings": 0.7555737609240278, "revisits_shown": 0.03051130420806789, "revisits_not_shown": 0.719714343547821, "predictable_first_sightings": 0.7731849987827737}, "fetch": {"fetched_frames": 3043, "below_the_null_for_every_cell_share": 0.14163654288531055, "wide_read_weight_on_the_top4_share": 0.33244648575782776, "wide_read_most_weighed_frame_in_the_top4_share": 0.22395833333333334}}
+done pool16
+encoded 0/16
+batch 0
+episodes 8 of 16
+batch 0
+episodes 16 of 16
+{"update": 2000, "identity": {"cells": 96, "takes_donor_class": {"correct": 0.1484375, "empty": 0.3854166666666667, "wrong": 0.7734375}, "wrong_minus_empty": 0.3880208333333333}, "per_read": {"fetched_frames_show_the_place_share": 0.9897959183673469, "gain_when_shown": 0.4097938144329897, "gain_when_not_shown": 0.125, "cells_not_shown": 2, "most_weighed_cell_is_the_place_share": 1.0, "gain_when_most_weighed_right": 0.4097938144329897, "gain_when_most_weighed_wrong": null}, "null": {"surprising_first_sightings": 0.8735928694207464, "revisits_shown": 0.0456643741117003, "revisits_not_shown": 0.8421971499919891, "predictable_first_sightings": 0.8909988400274078}, "fetch": {"fetched_frames": 3043, "below_the_null_for_every_cell_share": 0.17318435754189945, "wide_read_weight_on_the_top4_share": 0.3038184642791748, "wide_read_most_weighed_frame_in_the_top4_share": 0.15625}}
+done pool16_route4

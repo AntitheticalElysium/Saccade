@@ -433,6 +433,13 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
   - Panel: shown 1.000, +0.496 / +0.481 / +0.393 / +0.333. It passes the 17–64 bar.
   - World loss vs the entering top 4: −0.76% on all cells, +1.3% on memory cells.
   - No measurable cost.
+- **The missing element, 11-27 (sections 9-10):**
+  - The temporal cache carries 11% of the loss (previous cells, HUD); recent frames through the read don't replace it
+    without training.
+  - Reserving recent slots doesn't stop a learned per-frame fetch drifting (view corr 0.92).
+  - Letting each cell choose among a 16-frame pool beats every shared set on all cells (−0.76%) and memory cells
+    (−3.45%) at once. Panel +0.517 / +0.480 / +0.402 / +0.346.
+  - The drift was a shared fetch's majority vote. The literature routes per query (Mixture of Contexts, DecMem).
 - The grid localizer (`20261123_located_memory`) is a measured Classic baseline, not the design.
 
 ## Decision 7: the fast channel, adapting in context (undecided; a premise test agreed 11-26)

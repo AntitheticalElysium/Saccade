@@ -296,6 +296,56 @@ noise, ramp-weighted over levels 0, 2, 4 and 6. Against (cache right, read E4):
   and on requests without memory cells (66%) its top frame is the newest about two thirds of the time. So many of
   those reads held only 2 distinct frames. The other rows stand.
 
+## 10. The missing element: each cell chooses for itself (`train_fixed.py`, `pool_audit.py`)
+
+**Reserving recent slots doesn't stop the drift** (train_fixed.py: 2 guaranteed newest frames plus 2 Gumbel-trained
+slots, train.py's regime, 500 updates):
+- the learned score's within-pool correlation with view share rose from 0.40 to 0.92, and with age (older higher)
+  from −0.17 to −0.79;
+- memory cells shown by the 4 fell from 0.98 to 0.91;
+- panel: 0.888 shown, +0.500 / +0.404 / +0.217 / +0.263. The fixed rule (2 newest + 2 entering, deduplicated) gives
+  0.990, +0.510 / +0.479 / +0.404 / +0.331.
+
+**What every learned fetch here shared:**
+- one set of frames per drawn frame, shared by all 63 map cells;
+- scored by a separate frame-level score over summary facts that include view share and age;
+- credited by a loss where 94.6% of drawn map cells are ones the previous frame shows (the pool audit's counts:
+  116,082 previous, 4,340 memory, 2,214 new).
+
+**The literature routes per query,** with the attention's own affinity on pooled content features and no age input:
+- Mixture of Contexts: "each query dynamically selects a few informative chunks";
+- DecMem: "Blocks with the top-k scores are chosen to represent the fine-grained memory context C_t,i for q_t,i";
+- Landmark: "For each token, we compute the attention score for all the tokens in the k highest scoring blocks".
+
+**The test, frozen, no training** (pool_audit.py, 1,978 requests; window_audit's requests, noise, levels and kinds;
+the cache on). The pool is 16 distinct frames: 8 best entering, 4 newest not among them, 4 random.
+
+| Read, vs E4 | All cells | HUD | Previous, still | Previous, moved | Memory | New |
+|---|---:|---:|---:|---:|---:|---:|
+| mix (2 newest not in E, E1, E2), shared | −0.55% [−0.80, −0.31] | 0.0% | +0.19% | −0.69% | +0.19% | −1.4% |
+| E8, shared | −0.13% [−0.40, +0.12] | +0.1% | +0.1% | −0.1% | −1.65% | +0.7% |
+| **pool16, every cell's attention chooses** | **−0.76%** [−1.14, −0.41] | 0.0% | +0.05% | **−0.79%** | **−3.45%** [−6.5, −0.7] | 0.0% |
+| pool16, each cell routed to its top 4 by affinity | −0.50% [−0.95, −0.09] | −0.1% | +1.43% [+0.9, +2.1] | −0.40% | −3.76% [−8.1, +0.2] | −1.2% |
+| pool16, routed to top 2 | +0.04% | −0.3% | +2.64% | +0.2% | −3.5% | −1.1% |
+
+**Panel:**
+- pool16: 0.990 shown, +0.517 / +0.480 / +0.402 / +0.346; first sightings 0.319; null on shown revisits 0.031 (E4
+  0.048).
+- pool16 routed to 4: +0.486 / +0.468 / +0.386 / +0.350.
+
+**What this says:**
+- **With per-cell choice the trade-off disappears.** The dense pool beats every shared set on all cells and on memory
+  cells at once, and the read uses shown places most (null 0.031). The fresh-view job (moved cells −0.79%) and the
+  memory job (−3.45%) are served together.
+- **The "recency bias" is a shared fetch's majority vote.** Fresh frames are worth a little to most cells; entering
+  frames are worth a lot to few. A frame-level set scored by frame-level facts follows the majority.
+- **My routing criterion is the weak part.** It is raw content + place affinity in a read never trained to route,
+  and it costs still cells 1.4%. In Mixture of Contexts and DecMem, routing keys train with routing in the loop.
+- **Not shown:**
+  - that routing learned in training holds;
+  - the cost: the dense pool is 4 times today's 4-frame read. Block routing with pooled keys (DecMem) is the literature's
+    way to bound it.
+
 ## What this says (first pass, before sections 6-7)
 
 **Three things interact:**

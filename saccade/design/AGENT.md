@@ -408,6 +408,17 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
     selection gradient points the other way, whatever the scale.
   - **The untrained starting rule fetches as well as Codex's counterfactual selector:** shown 0.990, +0.496 / +0.462
     / +0.372 / +0.317, against +0.524 / +0.462 / +0.393 / +0.355.
+- **Why learning the fetch drifts (11-27, `20261127_gumbel_fetch` sections 4-5):**
+  - **The best set is a mix.** One fresh frame (the freshest not already chosen, median age 2) plus entering frames
+    beats both 4 entering (−1.2% to −1.4%) and 4 recent (+5.9%, memory cells +46%).
+  - The fresh frame's value is set-dependent: −1.44% when the set has no fresh frame, −0.28% when it has one.
+  - The read does two jobs, the place-aligned fresh view after motion and memory places, and they compete for 4
+    slots.
+  - A per-frame score with a top-k fetch can't represent the set dependence, so training raises all recent frames
+    together.
+  - First-order credit overstates strongly attended frames 10–30× (Gumbel), which speeds the overshoot.
+  - CLaRa's straight-through credit is blind here (correlation 0.03). Codex's exact-read estimate tracks the truth
+    best (0.87).
 - The grid localizer (`20261123_located_memory`) is a measured Classic baseline, not the design.
 
 ## Decision 7: the fast channel, adapting in context (undecided; a premise test agreed 11-26)
@@ -546,7 +557,7 @@ event teach the world to read it?
 | 3. How each part learns | Agreed 11-23 | No |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split and Gumbel fetch fail 11-27; the untrained starting rule fetches as well as the counterfactual selector |
+| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split and Gumbel fetch fail 11-27; cause measured: the best fetch is a set (fresh + entering) a per-frame score cannot represent |
 | 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers only isolated (dense writes erase it: capacity) |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

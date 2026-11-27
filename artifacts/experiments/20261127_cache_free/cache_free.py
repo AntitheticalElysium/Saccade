@@ -145,7 +145,7 @@ def install(den, parts):
         # granularity.py (Claude, 11-27): which frames each query may read, from the query's own affinity without the bias
         # column (frame score + age bias, which also set the level against the null); the read itself is unchanged.
         route = getattr(den, 'history_routing', None)
-        allow = None if route is None else route(Q[..., :-1], K[..., :-1], valid)   # [b, t, nq, k] bool
+        allow = pin['allow'] if 'allow' in pin else (None if route is None else route(Q[..., :-1], K[..., :-1], valid))   # [b, t, nq, k]
         pad = (-E)%8
         Q = F.pad(Q,pad=(0,pad)).flatten(0,1).transpose(1,2).contiguous()
         K = F.pad(K,pad=(0,pad)).flatten(2,3).flatten(0,1).transpose(1,2)
@@ -179,6 +179,8 @@ def install(den, parts):
         for a in range(0,tok.shape[1],24):
             pp = {k:v[:,a:a+24] for k,v in pin.items()}
             x, i = tok[:,a:a+24], idx[:,a:a+24]
+            if getattr(den, 'history_expand', None) is not None:      # routed.py: route, then gather the picked frames
+                pp = den.history_expand(x, pp, i)
             values.append(checkpoint(read,x,pp,i,use_reentrant=False) if torch.is_grad_enabled() else read(x,pp,i))
         return tok + torch.cat(values,1)
 

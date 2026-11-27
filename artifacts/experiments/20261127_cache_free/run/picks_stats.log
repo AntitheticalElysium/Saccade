@@ -1,0 +1,232 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+{
+ "block": {
+  "level_0": {
+   "distinct_of_18": [
+    7.504481434058899,
+    7.0
+   ],
+   "visits_among_18": 4.133162612035852,
+   "block_pairs_sharing_a_frame": 0.664497083511168,
+   "within_block_gap_median": 1.0,
+   "within_block_gap_le2": 0.5946449026345934,
+   "pick_age_median": 4.0,
+   "pick_age_quartiles": [
+    3.0,
+    27.0
+   ],
+   "newer_pick_age_median_blocks_with_history_cells": 33.0,
+   "newer_pick_age_median_other_blocks": 3.0,
+   "block_cells_shown_by_its_picks": 0.915802734294329,
+   "block_cells_shown_by_recent_frames": 0.9416380983850317,
+   "history_cells_shown_by_own_block_picks": 0.9569721115537848,
+   "blocks_with_history_cells": 0.07611324512732963,
+   "mean_offset_cells_by_column": {
+    "col0": [
+     0.18000000715255737,
+     0.6700000166893005
+    ],
+    "col1": [
+     0.14000000059604645,
+     0.0
+    ],
+    "col2": [
+     0.17000000178813934,
+     -0.5699999928474426
+    ]
+   },
+   "mean_offset_cells_by_row_band": {
+    "band0": [
+     0.7599999904632568,
+     0.07999999821186066
+    ],
+    "band1": [
+     0.1899999976158142,
+     0.019999999552965164
+    ],
+    "band2": [
+     -0.44999998807907104,
+     -0.0
+    ]
+   }
+  },
+  "level_6": {
+   "distinct_of_18": [
+    5.253521126760563,
+    5.0
+   ],
+   "visits_among_18": 2.6338028169014085,
+   "block_pairs_sharing_a_frame": 0.7977308294209703,
+   "within_block_gap_median": 1.0,
+   "within_block_gap_le2": 0.7769186712485682,
+   "pick_age_median": 4.0,
+   "pick_age_quartiles": [
+    3.0,
+    5.0
+   ],
+   "newer_pick_age_median_blocks_with_history_cells": 28.0,
+   "newer_pick_age_median_other_blocks": 3.0,
+   "block_cells_shown_by_its_picks": 0.9138408161579448,
+   "block_cells_shown_by_recent_frames": 0.9416380983850317,
+   "history_cells_shown_by_own_block_picks": 0.9282868525896414,
+   "blocks_with_history_cells": 0.07611324512732963,
+   "mean_offset_cells_by_column": {
+    "col0": [
+     0.10999999940395355,
+     0.4699999988079071
+    ],
+    "col1": [
+     0.10000000149011612,
+     -0.009999999776482582
+    ],
+    "col2": [
+     0.09000000357627869,
+     -0.38999998569488525
+    ]
+   },
+   "mean_offset_cells_by_row_band": {
+    "band0": [
+     0.550000011920929,
+     0.07999999821186066
+    ],
+    "band1": [
+     0.11999999731779099,
+     -0.019999999552965164
+    ],
+    "band2": [
+     -0.36000001430511475,
+     0.009999999776482582
+    ]
+   }
+  }
+ },
+ "block_mean": {
+  "level_0": {
+   "distinct_of_18": [
+    5.26888604353393,
+    5.0
+   ],
+   "visits_among_18": 3.267605633802817,
+   "block_pairs_sharing_a_frame": 0.8755868544600938,
+   "within_block_gap_median": 1.0,
+   "within_block_gap_le2": 0.5415234822451317,
+   "pick_age_median": 4.0,
+   "pick_age_quartiles": [
+    3.0,
+    29.0
+   ],
+   "newer_pick_age_median_blocks_with_history_cells": 3.0,
+   "newer_pick_age_median_other_blocks": 3.0,
+   "block_cells_shown_by_its_picks": 0.8488083928792698,
+   "block_cells_shown_by_recent_frames": 0.9416380983850317,
+   "history_cells_shown_by_own_block_picks": 0.45258964143426295,
+   "blocks_with_history_cells": 0.07611324512732963,
+   "mean_offset_cells_by_column": {
+    "col0": [
+     -0.03999999910593033,
+     0.3799999952316284
+    ],
+    "col1": [
+     0.05000000074505806,
+     -0.07000000029802322
+    ],
+    "col2": [
+     0.15000000596046448,
+     -0.4000000059604645
+    ]
+   },
+   "mean_offset_cells_by_row_band": {
+    "band0": [
+     0.3100000023841858,
+     -0.11999999731779099
+    ],
+    "band1": [
+     0.09000000357627869,
+     -0.03999999910593033
+    ],
+    "band2": [
+     -0.2199999988079071,
+     0.05000000074505806
+    ]
+   }
+  },
+  "level_6": {
+   "distinct_of_18": [
+    3.6107554417413574,
+    3.0
+   ],
+   "visits_among_18": 2.257362355953905,
+   "block_pairs_sharing_a_frame": 0.961374306444729,
+   "within_block_gap_median": 1.0,
+   "within_block_gap_le2": 0.6764032073310424,
+   "pick_age_median": 4.0,
+   "pick_age_quartiles": [
+    3.0,
+    4.0
+   ],
+   "newer_pick_age_median_blocks_with_history_cells": 3.0,
+   "newer_pick_age_median_other_blocks": 3.0,
+   "block_cells_shown_by_its_picks": 0.8532072198587419,
+   "block_cells_shown_by_recent_frames": 0.9416380983850317,
+   "history_cells_shown_by_own_block_picks": 0.301195219123506,
+   "blocks_with_history_cells": 0.07611324512732963,
+   "mean_offset_cells_by_column": {
+    "col0": [
+     -0.0,
+     0.20000000298023224
+    ],
+    "col1": [
+     0.03999999910593033,
+     -0.05000000074505806
+    ],
+    "col2": [
+     0.10000000149011612,
+     -0.1899999976158142
+    ]
+   },
+   "mean_offset_cells_by_row_band": {
+    "band0": [
+     0.1599999964237213,
+     -0.029999999329447746
+    ],
+    "band1": [
+     0.05999999865889549,
+     -0.019999999552965164
+    ],
+    "band2": [
+     -0.07999999821186066,
+     0.009999999776482582
+    ]
+   }
+  }
+ },
+ "cell": {
+  "level_0": {
+   "distinct_of_cell_picks": 38.1562099871959,
+   "visits_among_cell_picks": 14.559539052496799
+  },
+  "level_6": {
+   "distinct_of_cell_picks": 20.124199743918055,
+   "visits_among_cell_picks": 8.58898847631242
+  }
+ },
+ "map": {
+  "level_0": {
+   "pick_age_median": 4.0,
+   "pick_age_quartiles": [
+    3.0,
+    4.0
+   ],
+   "within_gap_median": 1.0
+  },
+  "level_6": {
+   "pick_age_median": 4.0,
+   "pick_age_quartiles": [
+    3.0,
+    4.0
+   ],
+   "within_gap_median": 1.0
+  }
+ }
+}

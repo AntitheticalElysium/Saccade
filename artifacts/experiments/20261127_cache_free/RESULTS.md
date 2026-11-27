@@ -221,3 +221,66 @@ Direct comparisons:
 **Limits:** frozen weights, so the affinity was never trained to route (the read was trained on entering-rule fetches); the routing score is full-resolution token affinity over the whole pool, not the compact pooled keys a real router would use before gathering (untested); one checkpoint and seed; per-block gathering touches 10–13 frames per drawn frame against 4 (cost not measured); 51 requests excluded for store resets.
 
 Reproduce: `granularity slice | entering | frame | map | block | cell | dense`, then `granularity summary` (`run/granularity.json`).
+
+## Which frames do the blocks retrieve? (`picks.py`, the user, 11-28)
+
+The per-block routing of the previous section (full-resolution affinity, frozen control), recorded per group: its two picks, their ages and view relation to the drawn frame (the model's own relation table, `frames.relations`), and which of the block's cells they show. 781 requests; level 0 unless noted.
+
+| Per block (9 map blocks, 18 picks) | Level 0 | Level 6 |
+|---|---:|---:|
+| Distinct frames among the 18 picks | 7.5 (median 7) | 5.3 |
+| Distinct visits among them (runs of frames ≤ 2 apart) | 4.1 | 2.6 |
+| Block pairs sharing at least one frame | 66% | 80% |
+| A block's two picks: median gap / within 2 frames | 1 frame / 59% | 1 / 78% |
+| Pick age: median (quartiles) | 4 (3–27) | 4 (3–5) |
+| Newer pick's age, blocks holding older-revisit cells (7.6% of blocks) | **33** | 28 |
+| Newer pick's age, other blocks | 3 | 3 |
+| Older-revisit cells shown by their own block's picks | 95.7% | 92.8% |
+
+- **The blocks retrieve clips of previously seen terrain, chosen by need.** A block's two picks are usually consecutive frames of one visit. Blocks without history cells take the next-newest frames (t − 3, t − 4); blocks that hold older-revisit cells reach back to the visit that last showed them (median 33 frames) and their picks show 96% of those cells.
+- **They are not all different.** Neighbouring blocks often share a frame (66% of pairs); the 18 picks hold 7.5 frames from about 4 visits. Per query instead of per block: 38 distinct frames from about 15 visits. The shared choice over map cells takes t − 3 and t − 4 almost always (age quartiles 3–4).
+- **Figures** (`run/picks_block_*.png`, four requests with several history cells): the drawn frame with its 9 blocks, its 2 guaranteed recent frames, and each block's two picks with the stored cells that show the block's cells outlined (from the relation table, checked numerically: the marks are the block's cells shifted by the relation's view shift).
+- **Each block's picks come from views shifted toward it** (relation table, level 0): left-column blocks' picks show their cells 0.67 columns further right (the camera was further left), right-column blocks 0.57 further left; top-band blocks 0.76 rows lower, bottom-band 0.45 rows higher.
+- Correction: a first version of the figures and of this statistic used the location code's binning unit as if it were a screen cell; both are recomputed from the relation table.
+
+## Test 1: cheap scoring with compact keys (`granularity.py` block_mean, block_region)
+
+The same frozen design, per block, with the full-resolution score replaced by compact keys a real router would score before gathering:
+
+| Per block, scored by | Full vs entering rule | Older revisits | Older-revisit coverage (level 0 → 6) |
+|---|---:|---:|---:|
+| Full resolution (logsumexp over the frame's 82 tokens) | +0.22% [−0.09, +0.60] | +4.9% [−1.4, +12.1] | 96% → 93% |
+| 11 region keys (DecMem: pooled per region of the stored frame) | +0.65% [+0.30, +1.05] | +13.3% [+7.5, +20.3] | 88% → 79% |
+| 1 mean-pooled key per frame (Mixture of Contexts' descriptor) | +3.04% [+2.16, +4.31] | +52.1% [+40.3, +70.1] | 45% → 30% |
+
+- **One mean key per frame breaks the routing.** A query matches one cell of a stored frame; averaging the key over 82 tokens dilutes that match into a footprint (the picks lose their spatial specialization). It is as bad as the shared choice.
+- **Region keys keep most of it.** 11 pooled keys per frame (the 9 map blocks, the other periphery tokens, lighting; score = logsumexp over regions of the region's mean logit + log its size) cover 88% of older-revisit cells untrained, and are 7.5 times cheaper to score than full resolution. Test 3 trains with them.
+- Mixture of Contexts and DecMem both count on training to sharpen pooled routing; that is what test 3 measures.
+
+## Tests 2 and 3: the routed read trained through C's read (`routed.py`, `routed_summary.py`, `routed_profile.py`)
+
+**Design.** From the frozen C-800 control, 392 updates for each arm on the same stream seed, Codex's continuation recipe (C.train: inherited weights at 1e-5, new `history_*` weights at 2e-4, the Mamba projection at 3e-5, fresh moments):
+- **Routed:** 2 guaranteed recent frames + each block's 2 picks by the 11 region keys over every stored frame; only the union of picks is gathered (10–13 frames per drawn frame), each query masked to its 2 + 2 through C's unchanged read. Training only: each pick replaced by a random stored frame with probability 0.2 (Mixture of Contexts' drop-in and drop-off as a substitution that keeps 4 frames per query; it publishes no rates, so 0.2 is my choice). Store-reset frames read the standard pin.
+- **Rule (matched control):** the entering rule's 2 + 2.
+- **Checks:** the training path's region scores against an independent token-level computation: 3,110 of 3,132 groups pick the same two frames, max score difference 2.4e-3 (bf16). Its losses against the frozen pool path on the same requests: −0.017% full. With the router installed, the audit's causality and streaming checks pass. The first routed run ran out of memory at update ~31 (scoring grew with history length); the scores are now computed per lane in 256-frame chunks and the arm was retrained from the start.
+
+**Test 2, cost** (same session, 12 updates each after the start, CUDA-synchronized timers): rule 2.25 s per update, routed 3.57 s (+58%); the router's scoring is 0.57 s and its picks and gather a further 0.18 s, the rest the larger masked read and its backward. Over the full 392 updates: 2.29 s against 4.06 s (+77%; scoring grows with history length).
+
+**Test 3, held-out loss** (781 poolable DEV requests, episode bootstrap):
+
+| Comparison | Full | Older revisits | Moved previous | Lighting |
+|---|---:|---:|---:|---:|
+| **Routed-trained (routed read) vs rule-trained (rule read)** | **+1.22% [+0.89, +1.61]** | +16.4% [+10.3, +23.3] | +0.85% | +5.0% |
+| Routed arm vs its start (routed read) | −0.43% [−0.98, +0.08] | −2.0% [−5.1, +1.2] | +0.21% | +2.6% |
+| Rule arm vs its start (rule read) | −1.00% [−1.47, −0.52] | −4.6% [−7.3, −2.4] | −0.66% | −1.2% |
+| At the start: routed read vs rule read | +0.65% [+0.32, +1.04] | +13.3% | −0.01% | +1.1% |
+| Routed-trained read under the rule vs rule-trained | +0.72% [+0.48, +0.95] | +5.1% | +0.91% | +5.0% |
+| Rule-trained read under routing vs rule-trained | +0.83% [+0.44, +1.26] | +17.0% | +0.03% | +0.2% |
+
+**Did training change the router?** No. Older-revisit coverage of the trained weights' region routing: 88.4% → 88.4% at level 0, 79.4% → 79.7% at level 6; 87–89% of the map blocks' picks are identical before and after training.
+
+**What this says:**
+- In this regime the routed read falls further behind the rule (+0.65% → +1.22%), and the routed-trained read is worse even under the rule (lighting +5%).
+- **The test did not test learned routing.** The parameters that define the routing score (`mem_q`, `mem_kv`, `mem_rel`, `mem_place`) are inherited weights at 1e-5 in this recipe, and in 392 updates they did not move the picks. What was measured is the read adapting to a fixed router's picks (with 20% random substitutions) against a read adapting to the rule's. My design error: the router needed a learning rate that moves it (Mixture of Contexts trains 10–20k iterations at 9e-5), and a matched control at the same rates.
+
+**Limits:** one seed; a fine-tune, not P1's from-scratch training; the substitution rate is unsourced; no self-fed dreams were run for these arms.

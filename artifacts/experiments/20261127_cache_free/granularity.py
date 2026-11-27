@@ -16,6 +16,11 @@ softmax over the pool (one vote per query, Native Sparse Attention's group aggre
 the group's top 2 are chosen. Arms differ only in the group:
     frame  one group of all 91 queries (one shared choice per frame)
     map    one group of the 62 map cells; the other queries grouped as in block (who drowns the history cells)
+    block_mean  block, scored by compact keys: one mean-pooled key per stored frame (Mixture of Contexts' descriptor),
+           i.e. the mean over the frame's tokens of the same logit instead of its logsumexp
+    block_region  block, scored by 11 pooled keys per stored frame, one per region (DecMem: pooled features per block
+           of a frame): the 9 map blocks, the other periphery tokens, lighting; frame score logsumexp over regions of
+           (the region's mean logit + log its size)
     block  map cells in 9 blocks of neighbouring cells (3 columns x rows 0-1 / 2-3 / 4-6), the 19 other periphery
            tokens (HUD, the player's cell), the glimpse and the lighting query as their own groups
     cell   every query alone
@@ -30,6 +35,7 @@ read the standard pin in every arm and are excluded from the comparisons.
         artifacts.experiments.20261127_cache_free.granularity slice|entering|frame|block|cell|dense|summary
 """
 import json
+import os
 import sys
 
 import numpy as np
@@ -40,7 +46,9 @@ from . import cache_free as C
 from .cache_free import FR, DEV
 
 WEIGHTS = C.OUT / 'reserved_control' / 'latest.pt'
-ARMS = ('slice', 'entering', 'frame', 'map', 'block', 'cell', 'dense')
+EVAL_WEIGHTS = C.OUT / os.environ['GRAN_WEIGHTS'] if 'GRAN_WEIGHTS' in os.environ else WEIGHTS   # other weights (tagged)
+TAG = os.environ.get('GRAN_TAG', '')
+ARMS = ('slice', 'entering', 'frame', 'map', 'block', 'cell', 'dense', 'block_mean', 'block_region')
 SD = A.PA.SD
 NQ = C.N + C.G + 1
 
@@ -59,6 +67,9 @@ def groups(mode, parts):
     return torch.nn.functional.one_hot(gid, 12).T.bool()
 
 
+REGION = None                                                            # [N + 1] the region of each stored token
+
+
 def router(mode, member, stash):
     def route(Qr, Kr, valid):
         b, t, k, n = valid.shape
@@ -74,6 +85,19 @@ def router(mode, member, stash):
             with torch.autocast(device_type='cuda', enabled=False):
                 R = 0
                 for h in range(Qr.shape[3]):
+                    if mode.endswith('_region'):                         # q . region-pooled keys, logsumexp over regions
+                        oh = torch.nn.functional.one_hot(REGION, 11).float()                 # [n, 11]
+                        w = valid.float()[..., None] * oh                                    # [b, t, k, n, 11]
+                        cnt = w.sum(3)                                                       # [b, t, k, 11]
+                        kr = torch.einsum('btkne,btknr->btkre', Kr[:, :, :, :, h].float(), w) / cnt.clamp(min=1)[..., None]
+                        lg = torch.einsum('btqe,btkre->btqkr', Qr[:, :, :, h].float(), kr) + cnt.clamp(min=1).log()[:, :, None]
+                        R = R + lg.masked_fill((cnt == 0)[:, :, None], -1e4).logsumexp(-1) / Qr.shape[3]
+                        continue
+                    if mode.endswith('_mean'):                           # q . mean-pooled key = mean of the token logits
+                        v = valid.float()[..., None]
+                        km = (Kr[:, :, :, :, h].float() * v).sum(3) / v.sum(3).clamp(min=1)   # [b, t, k, e]
+                        R = R + torch.einsum('btqe,btke->btqk', Qr[:, :, :, h].float(), km) / Qr.shape[3]
+                        continue
                     lg = torch.einsum('btqe,btkne->btqkn', Qr[:, :, :, h].float(), Kr[:, :, :, :, h].float())
                     R = R + lg.masked_fill(~valid[:, :, None], -1e4).logsumexp(-1) / Qr.shape[3]
                 p = R.masked_fill(~cand[:, :, None], -torch.inf).softmax(-1).nan_to_num(0.)   # one vote per query
@@ -81,6 +105,7 @@ def router(mode, member, stash):
                 top = S.topk(2, -1).indices
                 chosen = torch.zeros_like(S, dtype=torch.bool).scatter_(-1, top, True) & cand[:, :, None]
                 allow |= torch.einsum('gq,btgk->btqk', member.float(), chosen.float()) > 0
+                stash['chosen'] = chosen
         stash['allow'] = allow
         return allow
     return route
@@ -129,7 +154,10 @@ def main(mode):
     def load(arm='c', path=None):
         model, cfg, parts = load_original(arm, path)
         den = model.denoiser
-        member = groups(mode, parts) if mode in ('frame', 'map', 'block', 'cell') else None
+        member = groups(mode.removesuffix('_mean').removesuffix('_region'), parts) if mode in ('frame', 'map', 'block', 'cell', 'block_mean', 'block_region') else None
+        global REGION
+        gid = groups('block', parts).float().argmax(0)[:C.N]             # the 81 periphery positions' groups (0-9)
+        REGION = torch.cat([gid, torch.tensor([10], device=DEV)])        # + the lighting token
         cells = FR.relations(parts)['cells'].to(DEV)
         forward = den.forward
 
@@ -141,7 +169,8 @@ def main(mode):
             """2 guaranteed recent + every eligible stored frame, for the target frames [n, 1, ...] of pin1."""
             lane, tq = pin1['lane'][:, 0], pin1['tq'][:, 0]
             total = 2 + max(int(tq.max()) - 2, 2)
-            p = C.fetcher(stash['mem'], 2, 'entering', total)(den.mem_score, lane, tq, pin1['xq'][:, 0], pin1['belief'][:, 0].float(), total)
+            with torch.autocast(device_type='cuda', enabled=False):     # as the audit's own fetch: positions in fp32
+                p = C.fetcher(stash['mem'], 2, 'entering', total)(den.mem_score, lane, tq, pin1['xq'][:, 0].float(), pin1['belief'][:, 0].float(), total)
             out = {key: v[:, None] for key, v in p.items()}
             out['lane'], out['tq'] = pin1['lane'], pin1['tq']
             same = (out['frames'][:, 0, :4] == pin1['frames'][:, 0, :4]) | ~pin1['fok'][:, 0, :4]
@@ -175,7 +204,8 @@ def main(mode):
                             den.history_routing = None
                         for o, v in zip(out, po):
                             o[rows] = v
-                        d_ = diagnostics(pool, rows, den.history_gran_diag['null'], stash['allow'], cells)
+                        with torch.autocast(device_type='cuda', enabled=False):
+                            d_ = diagnostics(pool, rows, den.history_gran_diag['null'], stash['allow'], cells)
                         d_['match'] = stash['match'].numpy()
                         parts_.append(d_)
                         den.history_gran_diag = None
@@ -206,6 +236,21 @@ def main(mode):
                 out['null_' + key] = (nw * m.cpu()).sum(-1).numpy(); out['n_' + key] = m.sum(-1).cpu().numpy()
             out['null_hud'] = null[:, :C.N][:, ~C.PL.tables(mem.p)['world'][:C.N].cpu()].mean(-1).numpy()
             out['null_lighting'] = null[:, -1].numpy()
+            if member is not None:                                       # what each group picked (the user: which frames, how different)
+                ch = stash['chosen'][:, 0]                               # [n, G, k]
+                val, slot = ch.float().topk(2, -1)                       # its (up to) 2 picks
+                pid = torch.where(val > 0, ids.gather(1, slot.flatten(1)).view_as(slot), -1)   # [n, G, 2] frame ids
+                th = mem.TH[lane[:, None, None], pid.clamp(min=0)]
+                dx = (mem.dec(xq)[:, None, None] - mem.dec(th)) / C.PL.WIDTH * (pid >= 0)[..., None]   # [n, G, 2, 2] cells
+                gw = member[:, cells].float()                            # [G, nW]
+                pshow = torch.einsum('ngk,nkw->ngw', ch.float(), shows.float()) > 0   # cells shown by the group's picks
+                recent = shows[:, :2].any(1)                             # [n, nW] cells the 2 recent frames show
+                out.update(pick_ids=pid.flatten(1).cpu().numpy(), pick_dx=dx.flatten(1).cpu().numpy(),
+                           g_cells=gw.sum(-1)[None].expand(len(pid), -1).cpu().numpy(),
+                           g_shown=(pshow.float() * gw).sum(-1).cpu().numpy(),
+                           g_recent=(recent.float()[:, None] * gw).sum(-1).cpu().numpy(),
+                           g_arch=(archived.float()[:, None] * gw).sum(-1).cpu().numpy(),
+                           g_arch_shown=((archived & covered).float()[:, None] * gw * pshow.float()).sum(-1).cpu().numpy())
             return out
 
         den.forward = wrapped
@@ -213,7 +258,7 @@ def main(mode):
 
     A.fixed_fetch, A.interventions, C.load = fixed_fetch, interventions, load
     try:
-        A.audit('c', WEIGHTS, f'gran_{mode}', reserve=2, strategy='entering', total=4)
+        A.audit('c', EVAL_WEIGHTS, f'gran_{mode}{TAG}', reserve=2, strategy='entering', total=4)
     finally:
         A.fixed_fetch, A.interventions, C.load, C.extend_pin = fixed_original, interventions_original, load_original, extend_original
     save(mode, record)
@@ -224,7 +269,7 @@ def save(mode, record):
     lv = len(A.PA.LEVELS)
     tq = np.concatenate([r['tq'] for r in record[::lv]])
     ok = np.concatenate([r['poolable'] for r in record[::lv]])
-    saved = np.load(C.OUT / f'gran_{mode}.npz')
+    saved = np.load(C.OUT / f'gran_{mode}{TAG}.npz')
     assert np.array_equal(tq, saved['time']), 'request order differs from the audit file'
     out = {'time': tq, 'poolable': ok}
     if mode != 'slice':
@@ -232,13 +277,14 @@ def save(mode, record):
             calls = record[li::lv]
             for key in sorted({k for r in calls for k in r} - {'tq', 'poolable', 'rows'}):
                 full = []
+                width = next(np.shape(r[key])[1:] for r in calls if key in r)
                 for r in calls:
-                    v = np.full(len(r['tq']), np.nan)
+                    v = np.full((len(r['tq']), *width), np.nan)
                     if key in r:
                         v[r['rows']] = r[key]
                     full.append(v)
                 out[f'L{A.PA.LEVELS[li]}_{key}'] = np.concatenate(full)
-    np.savez(C.OUT / f'gran_{mode}_diag.npz', **out)
+    np.savez(C.OUT / f'gran_{mode}{TAG}_diag.npz', **out)
     print('saved diagnostics', mode, len(tq), 'poolable', int(ok.sum()), flush=True)
 
 
@@ -259,7 +305,7 @@ def summary():
         draws = 100 * dd[ids].sum(1) / bb[ids].sum(1).clip(1e-12)
         return [round(100 * dd.sum() / bb.sum(), 3), *np.quantile(draws, (.025, .975)).round(3).tolist()]
     out = {'requests': int(ok.sum()), 'episodes': len(eps), 'comparisons': {}, 'diagnostics': {}}
-    pairs = [(m, 'entering') for m in ('frame', 'map', 'block', 'cell', 'dense')] + [('map', 'frame'), ('block', 'map'), ('block', 'frame'), ('cell', 'frame'), ('cell', 'block'), ('entering', 'slice')]
+    pairs = [(m, 'entering') for m in ('frame', 'map', 'block', 'cell', 'dense', 'block_mean', 'block_region')] + [('block_region', 'block')] + [('map', 'frame'), ('block', 'map'), ('block', 'frame'), ('cell', 'frame'), ('cell', 'block'), ('block_mean', 'block'), ('block_mean', 'map'), ('entering', 'slice')]
     for x, y in pairs:
         if x in rows and y in rows:
             out['comparisons'][f'{x} vs {y}'] = {k: ratio(rows[x][0]['intact/' + k], rows[y][0]['intact/' + k]) for k in keys}

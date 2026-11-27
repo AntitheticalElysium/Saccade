@@ -3,7 +3,10 @@
 The plan and bars are in PLAN.md (commit f8a7f1ed). Training stopped at about update 1400, the user's call: the update
 1000 checkpoint already showed the drift. The readings use `selector_1000.pt`.
 
-**Verdict: fails, and the cause is now measured (sections 4 and 5).**
+**Verdict: fails. Sections 6-7 test the causes; sections 4-5 are the first pass, partly corrected.**
+- **A bug in train.py's log:** its "memory cells shown" line combined the stored frame's cells with the drawn view's
+  memory cells, two different index spaces. Its ~1.0 values are meaningless. The panel's coverage is computed
+  correctly.
 - Trained by the world's own loss through Gumbel Reranking's relaxed mask, the separate fetch score learns what the
   shared score learned: view share and recency.
 - The world's own loss prefers the opposite. The selection gradient, measured directly, points the wrong way whatever
@@ -138,21 +141,70 @@ On the same requests, sets of 4 drawn from E1..E4 (the starting rule's top 4) an
 
 - **Mixes beat both pure sets.** The recent frame that helps is the freshest not already in the set: median age 2,
   against 9–14 for the entering frames.
-- **Its value depends on the set (diminishing returns).** Swapping E4 for it gains −1.44% [−2.2, −0.8] when E1–E3
-  hold no frame at most 2 steps old (257 requests). It gains only −0.28% [−0.47, −0.12] when they already hold one
-  (747 requests).
+- **Corrected 11-27 (Codex):**
+  - My "five-fold" comparison (−1.44% when E1–E3 hold no fresh frame, −0.28% when they hold one) was confounded. The
+    frame offered differed between the groups: median age 2 against 6.
+  - Restricted to frames exactly 1 step old: −2.04% [−3.30, −0.93] (98 requests) against −1.22% [−2.14, −0.48] (62),
+    with overlapping intervals.
+  - Over all 1,004 requests the mixes are −0.66% / −0.70% / −0.63% against E4, and 4 recent +3.30%. Two recent
+    against one: −0.043% [−0.175, +0.095].
+  - The same-frame test that replaces it is in section 6.
 - **Why a fresh frame helps through the read,** consistent with `20261126_frame_read/memory_job.json`:
   - the window and the record carry the recent frames at screen positions, not places;
   - after the camera moves, the read is the only place-aligned route for the fresh view;
   - there, the memory-only fetch cost +1.8% on the previous cells of recently moved frames, and nothing on still
     frames.
-- **The attention probe** (one frame added to E4 at mask 1, attention captured):
+- **The attention probe is invalid** (Codex, 11-27; withdrawn). It averaged the heads before 1/(1 − p), and indexed
+  the drawn view's cells with the stored frame's presence mask, so its numbers below don't test the softmax
+  explanation:
   - mean shares per world cell: the recent frame 0.20, the starting rule's fifth 0.15, random 0.05;
   - implied per-cell factors 1/(1 − p) of 1.6, 1.2 and 1.1;
   - same order as the overstatement, but far smaller on average. If the softmax explains it, the overstatement
     concentrates on the few strongly attended cells that carry the loss. That is not measured.
 
-## What this says
+## 6. The same frame's value changes with the set (`same_frame.py`, 1,009 requests, `run/same_frame.json`)
+
+Codex's design: the same query, candidate, swap and noise; only the other three frames change.
+
+| The same frame's value, all requests | All cells | Memory cells |
+|---|---:|---:|
+| The newest frame not in E, replacing E4, with E1–E3 around it | −0.67% [−0.96, −0.42] | +0.2% [−1.4, +1.8] |
+| … with E1, E2 and the second-newest frame around it | −0.26% [−0.49, −0.05] | +0.2% [−1.9, +2.2] |
+| E4 against a random frame, with E1–E3 around it | **+0.18%** [+0.02, +0.35] | +0.4% [−1.4, +2.2] |
+| … with the three newest frames around it | **−6.1%** [−7.8, −4.6] | **−82%** [−109, −61] |
+
+- The fresh frame's value depends on the set: +0.40% [+0.21, +0.62]. It is never a gain on memory cells.
+- The entering frame's value depends on the set by −6.3% [−8.0, −4.8], and −82% on memory cells. After three entering
+  frames it is worth less than a random frame.
+
+## 7. Credit fidelity and on-policy learning (`credit_audit.py` with CA_REF=recent; `exact_onpolicy.py`)
+
+**From the four newest frames** (1,009 requests, `run/credit_audit_recent.json`):
+- The finite effect of swapping in the best entering frame is −2.19 on frames with memory cells, against −0.08 for
+  the 5th newest.
+- Both first-order credits rank the entering frames first: within-request correlation 0.58 (Gumbel) and 0.81
+  (Codex).
+- So first-order credit sees the entering frames' value from a recent set. The "exclusion trap" is not supported.
+
+**A per-frame fetch score trained on-policy by exact swaps** (its own top 4, the fourth swapped for four
+alternatives; PDist; 30 chunks, about 6,000 credited requests per run):
+
+| Credit | Coverage, chunks 16–30 (min) | Own set vs E4, all cells | vs E4, memory cells | Panel: shown, 2–16 / 17–64 / 65–256 / 257+ |
+|---|---:|---:|---:|---|
+| (Starting rule, untrained) | | 0 | 0 | 0.990, +0.496 / +0.462 / +0.372 / +0.317 |
+| All cells, lr 2e-3 | 0.94 (0.78) | +0.17% | +6% | 0.888, +0.509 / +0.365 / +0.275 / +0.273 |
+| All cells, lr 5e-4 | 0.93 (0.89) | +0.34% | +7% | 0.918, +0.505 / +0.406 / +0.312 / +0.285 |
+| Memory cells, lr 2e-3 | 0.97 (0.96) | **+1.55%** | +3.3% | **0.974, +0.513 / +0.450 / +0.377 / +0.347** |
+
+- **Exact credit stops the runaway drift,** unlike the read's own score and Gumbel.
+- **With all-cell credit, the learner matches E4 on all cells but loses memory recall,** at both learning rates. The
+  lower rate only slows it, so the loss isn't an oscillation artifact.
+- **With memory-cell credit, it keeps memory recall** at the starting rule's level, but is 1.55% worse on all cells:
+  it gives up the fresh view.
+- **In every run a better fourth frame exists per request:** the best alternative beats the learner's own fourth by
+  1.8% to 3.3% on all cells (chunks 16–30).
+
+## What this says (first pass, before sections 6-7)
 
 **Three things interact:**
 1. **The read's best fetch is a set with diminishing returns.**

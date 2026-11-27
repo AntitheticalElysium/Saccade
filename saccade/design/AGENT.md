@@ -419,6 +419,14 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
   - First-order credit overstates strongly attended frames 10–30× (Gumbel), which speeds the overshoot.
   - CLaRa's straight-through credit is blind here (correlation 0.03). Codex's exact-read estimate tracks the truth
     best (0.87).
+- **The cause, tested 11-27 (sections 6-7):**
+  - The same frame's value depends on the set. A 4th entering frame is +0.18% after three entering frames and −6.1%
+    (memory cells −82%) after three fresh ones.
+  - First-order credit is right in direction from both kinds of set.
+  - A per-frame score trained on-policy by EXACT swaps doesn't run away, but serves only the job its credit weighs:
+    - all-cell credit loses memory recall (17–64 +0.365 / +0.406);
+    - memory-cell credit keeps it (+0.450) and is 1.55% worse on all cells.
+  - A better fourth frame exists per request (1.8–3.3%). Mixed sets serve both jobs: −0.66% on all cells.
 - The grid localizer (`20261123_located_memory`) is a measured Classic baseline, not the design.
 
 ## Decision 7: the fast channel, adapting in context (undecided; a premise test agreed 11-26)
@@ -557,7 +565,7 @@ event teach the world to read it?
 | 3. How each part learns | Agreed 11-23 | No |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split and Gumbel fetch fail 11-27; cause measured: the best fetch is a set (fresh + entering) a per-frame score cannot represent |
+| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; cause tested 11-27: two jobs (fresh view, memory places) whose value is set-dependent; a per-frame score serves only the job its credit weighs |
 | 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers only isolated (dense writes erase it: capacity) |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

@@ -71,6 +71,8 @@ def install(den, parts, Bd):
         b, t, K, nW = kok.shape
         cellok = den.mem_world.expand(b, t, -1) & (pin["cellok"] if "cellok" in pin else True)
         s = den.mem_score(pin["facts"], pin["belief"])                  # [b, t, K]
+        if "gumbel" in pin:                                              # 20261127_gumbel_fetch: the fetch's relaxed top-k mask
+            s = s + den.fetch_mask(pin)                                  # log M (Gumbel Reranking eq. 7); absent: unchanged
         split = getattr(den, "score_split", False)
         if split:
             # decision 6, revised 11-26 (the user): the score's ranking (which frames) learns only from memory cells, its

@@ -12,6 +12,8 @@ play everywhere and almost never changes a drawn counter.
 - For water, the write's content doesn't transfer: P1.5's features have no shared direction for the amount.
 - For food it does, isolated from forgetting (+7 drawn on 0.18 of draws at 16 times the write). The trained layer
   forgets an eat long before the next one, and its step is about a sixteenth of the size needed.
+- With forgetting off, about 500 frames of dense writes erase the eat anyway (section 6). The small state can only
+  hold the recent past.
 
 ## 1. Carrying the changed rule (the premise): fails
 
@@ -152,13 +154,37 @@ Errors are totals over pairs, relative to the same frames without the write.
 1. **Water: representation.** P1.5's late features have no shared direction for "water added", so a correction learned
    at one drink is a correction for that digit only (the PLAN's prediction). A layer on frozen features can't change
    that.
-2. **Food: forgetting.** α 0.88 leaves nothing of an eat by the next one, though the isolated write transfers.
+2. **Food: forgetting, and behind it capacity.** α 0.88 leaves nothing of an eat by the next one, though the
+   isolated write transfers. Section 6: with forgetting off, the writes in between erase it anyway.
 3. **Both: step size.** The trained step is about a sixteenth of what draws a changed rule.
    - The rate is capped at 1 per normalised error (a sigmoid).
    - The output map was still growing at a constant pace when training stopped: 0.92 at update 100, 1.72 at 2000.
 
 Parts 2 and 3 are what natural play asks for: corrections that pay off within a few frames, and steps small enough not
 to harm the many frames where nothing changed.
+
+## 6. Forgetting off along the real trajectory: the writes in between erase the eat (`STEP_ALPHA1=1`, run 11-27)
+
+The capacity question from ATLAS (Behrouz et al. 2025, Proposition 1): a matrix memory "can store the mapping of at
+most O(d_k) pairs of (k_i, v_i) with linearly independent keys", and this layer writes 81 cells per frame into
+32-dimensional keys per head.
+- **The run:** the food pairs again, with forgetting switched off along the episode (α = 1).
+- **What the next eat reads:** the real accumulated state, that is the earlier eat's write plus every write since the
+  episode began. `run/food_step_alpha1.json`.
+
+| At the next eat | Earlier eat's write alone (section 5) | The real accumulated state, forgetting off |
+|---|---:|---:|
+| Error, ×1 / ×16 | −2.4% / −17% | +0.3% / **+20%** |
+| Direction against what the next eat needs | +0.26 | **−0.08** |
+| Changed +7 drawn at ×16 (slow world 0.004) | 0.17 | **0.018** |
+| State norm (the eat's write: 90) | | 602 |
+
+- **Retention isn't enough.** Even with nothing forgotten, the other writes since the episode began, about 500 frames
+  of 81 cells each, swamp the eat's write. Their sum points the wrong way.
+- So the trained α of 0.88 isn't only a learned habit: a dense write into a small state can only keep the recent past.
+- **What a design needs:** writes sparse enough that an event survives (Titans' surprise-gated writes, ATLAS's
+  learned γ pruning), or a much larger state (TTT-E2E, LaCT). The second costs compute: TTT-E2E reports training "3.4×
+  slower" than full attention at 8K context.
 
 ## Limits
 

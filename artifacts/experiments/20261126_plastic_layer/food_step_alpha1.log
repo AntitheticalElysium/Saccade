@@ -1,0 +1,105 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261126_plastic_layer/water_step.py:113: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  return float(err), g, res[CELL].detach()
+Loading Craftax-Classic textures from cache.
+Textures successfully loaded from cache.
+17 1 1 31 s
+18 2 2 40 s
+63 3 3 53 s
+93 4 6 68 s
+95 5 8 85 s
+99 6 9 93 s
+115 7 10 100 s
+116 8 11 110 s
+122 9 12 118 s
+125 10 13 124 s
+131 11 16 143 s
+147 12 17 152 s
+216 13 18 165 s
+264 14 19 179 s
+313 15 20 190 s
+324 16 23 209 s
+332 17 26 227 s
+354 18 28 242 s
+373 19 30 259 s
+374 20 34 279 s
+{
+ "pairs": 34,
+ "episodes": 20,
+ "own_frame_error": {
+  "before": 2.8154661874149873,
+  "x1": 2.577351393013754,
+  "x4": 1.9663628551780301,
+  "x16": 1.0193788652472637
+ },
+ "own_frame_relative": {
+  "x1": -0.11913294680536467,
+  "x4": -0.35330542973685086,
+  "x16": 0.5647901284972814
+ },
+ "own_frame_direction": 0.6437454092151979,
+ "key_cos_per_head": [
+  0.6327909213655135,
+  0.577358793686418,
+  0.6321504626642255,
+  0.5735289625385228
+ ],
+ "key_cos_baseline_per_head": [
+  0.5197079933303244,
+  0.30716333121937867,
+  0.46620047229396944,
+  0.44810051087509184
+ ],
+ "next_error": {
+  "trajectory": 2.938656620462151,
+  "S0": 2.9291598183815095,
+  "x1": 2.858070649918826,
+  "x4": 2.679101489813012,
+  "x16": 2.4320391114143765
+ },
+ "next_relative_to_S0": {
+  "x1": -0.021151303457006828,
+  "x4": 0.004063245584876549,
+  "x16": 1.0633934662921147
+ },
+ "next_direction": 0.25516762858366265,
+ "residual_norm": {
+  "self": 20.713610950638266,
+  "next": 12.513199182117686,
+  "h": 703.7874396829044
+ },
+ "changed_drawn": {
+  "slow": 0.003676470588235294,
+  "x1": 0.014705882352941176,
+  "x16": 0.16911764705882354,
+  "trajectory_alpha1_x16": 0.01838235294117647
+ },
+ "own_frame_total_change": {
+  "x1": -0.08457384267855739,
+  "x4": -0.3015853417215282,
+  "x16": -0.6379360299889789
+ },
+ "next_total_change_vs_S0": {
+  "x1": -0.024269474139503644,
+  "x4": -0.08536861901467208,
+  "x16": -0.169714436149071
+ },
+ "trajectory_alpha1_total_change_vs_S0": {
+  "x1": 0.0032421590727300664,
+  "x4": 0.021574699935901442,
+  "x16": 0.20169496828145617
+ },
+ "trajectory_alpha1_direction": -0.0837913407560657,
+ "trajectory_alpha1_norms": {
+  "accumulated": 602.250415577608,
+  "t0_write": 90.02316401986515,
+  "residual": 18.334753709680893
+ },
+ "draws_differ_from_slow": {
+  "x1": 0.029411764705882353,
+  "x16": 0.28308823529411764,
+  "trajectory_alpha1_x16": 0.13602941176470587
+ }
+}

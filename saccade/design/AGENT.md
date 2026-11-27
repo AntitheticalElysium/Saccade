@@ -402,6 +402,12 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
 - A separately trained fetch score (`20261127_learned_selector`, Codex, 11-27) is credited by counterfactual
   prediction error (three frames held, five alternatives for the fourth). On its small panel, used for all four
   slots, it shows the place for 0.98 of memory cells and keeps long-gap recall.
+- Gumbel Reranking's relaxed mask (`20261127_gumbel_fetch`, 11-27) trains a separate fetch score into recency too.
+  - Shown 0.699 against 0.95. Reading 1 +0.482 / +0.291.
+  - The world's own G1 prefers the entering-share fetch (−1.5%, memory cells −24%, certain), but the first-order
+    selection gradient points the other way, whatever the scale.
+  - **The untrained starting rule fetches as well as Codex's counterfactual selector:** shown 0.990, +0.496 / +0.462
+    / +0.372 / +0.317, against +0.524 / +0.462 / +0.393 / +0.355.
 - The grid localizer (`20261123_located_memory`) is a measured Classic baseline, not the design.
 
 ## Decision 7: the fast channel, adapting in context (undecided; a premise test agreed 11-26)
@@ -472,6 +478,13 @@ seen, which the slow channel learns.
       its size it draws the changed +7 on 0.18 of draws (slow world 0.004).
     - Natural play asked for the rest: a 5-frame memory and a step about a sixteenth of the size needed.
     - This is Sun et al. 2020's condition: a test-time step helps the next case only when the gradients correlate.
+    - With forgetting off along the real episode, the dense writes in between erase the eat (direction −0.08, +7
+      drawn 0.018). The state is too small for dense writes: ATLAS Proposition 1.
+  - **The literature's recipe** (read 11-27; see `20261126_plastic_layer/RESULTS.md`):
+    - TTT-E2E keeps our inner loss, the main prediction loss, and finds it beats a learned key–value loss.
+    - It meta-learns the initialization end to end; "TTT-naive" is "only slightly better than the toy baseline".
+    - It updates the last quarter's own MLPs, with mini-batched steps.
+    - Its cost: training "3.4× slower" than full attention at 8K context, too much for P1 (the user, 11-27).
 
 **Proposed earlier (undecided):**
 1. **No new module.** The record carries short spans, the belief long ones, plus the place memory and the context. The
@@ -533,8 +546,8 @@ event teach the world to read it?
 | 3. How each part learns | Agreed 11-23 | No |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split fails its bars 11-27 (the fetch has no gradient) |
-| 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers once isolated, but the trained layer forgets it and steps too small |
+| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; split and Gumbel fetch fail 11-27; the untrained starting rule fetches as well as the counterfactual selector |
+| 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers only isolated (dense writes erase it: capacity) |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |
 

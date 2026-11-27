@@ -328,23 +328,52 @@ the cache on). The pool is 16 distinct frames: 8 best entering, 4 newest not amo
 | pool16, each cell routed to its top 4 by affinity | −0.50% [−0.95, −0.09] | −0.1% | +1.43% [+0.9, +2.1] | −0.40% | −3.76% [−8.1, +0.2] | −1.2% |
 | pool16, routed to top 2 | +0.04% | −0.3% | +2.64% | +0.2% | −3.5% | −1.1% |
 
-**Panel:**
-- pool16: 0.990 shown, +0.517 / +0.480 / +0.402 / +0.346; first sightings 0.319; null on shown revisits 0.031 (E4
-  0.048).
-- pool16 routed to 4: +0.486 / +0.468 / +0.386 / +0.350.
+**Panel** (gain over first sightings; raw accuracy beside it, Codex's recomputation, checked from the saved files):
 
-**What this says:**
-- **With per-cell choice the trade-off disappears.** The dense pool beats every shared set on all cells and on memory
-  cells at once, and the read uses shown places most (null 0.031). The fresh-view job (moved cells −0.79%) and the
-  memory job (−3.45%) are served together.
-- **The "recency bias" is a shared fetch's majority vote.** Fresh frames are worth a little to most cells; entering
-  frames are worth a lot to few. A frame-level set scored by frame-level facts follows the majority.
-- **My routing criterion is the weak part.** It is raw content + place affinity in a read never trained to route,
-  and it costs still cells 1.4%. In Mixture of Contexts and DecMem, routing keys train with routing in the loop.
+| Fetch | Gain 2–16 / 17–64 / 65–256 / 257+ | Raw 17–64 revisit (54 cells) | Raw first sighting (199) | Null, first sightings |
+|---|---|---:|---:|---:|
+| E4 (entering top 4) | +0.496 / +0.462 / +0.372 / +0.317 | 84.26% | 34.05% | 0.913 |
+| 2 newest + 2 entering | +0.510 / +0.479 / +0.404 / +0.331 | 84.26% | 32.54% | 0.886 |
+| pool16, dense | +0.517 / +0.480 / +0.402 / +0.346 | 83.80% | 31.91% | 0.756 |
+| pool16 routed to 4 | +0.486 / +0.468 / +0.386 / +0.350 | 83.80% | 33.04% | 0.874 |
+
+**What this says** (corrected 11-27 after Codex's review):
+- **The pool's nomination was hand-built** (8 entering + 4 newest + 4 random). What the test shows is that the
+  existing read, choosing per cell inside a broader pool, extracts more from it, mostly on memory cells. Against the
+  deduplicated mix, dense 16 is −0.22% on all cells and −3.63% on memory cells (Codex; the saved intervals are
+  against E4, so there is no paired interval for that comparison). It does not show a learned nomination.
+- **The panel is roughly tied.** Raw revisit accuracy is 83.80–84.26% in every arm; the dense pool's gain comes with
+  a lower first-sighting baseline. Its lower null rate is partly the softmax denominator: more keys lower the null
+  everywhere, including first sightings (0.913 → 0.756), where nothing should be read.
+- **The majority-vote account is plausible, not isolated.** The learned selectors also shared the same frame-level
+  facts, ranking and relaxed training signal; 94.6% is a cell count, not a share of the gradient.
+- **The routing criterion is raw content + place affinity in a read never trained to route,** and it costs still
+  cells 1.4%. In Mixture of Contexts and DecMem, routing keys train with routing in the loop.
 - **Not shown:**
   - that routing learned in training holds;
-  - the cost: the dense pool is 4 times today's 4-frame read. Block routing with pooled keys (DecMem) is the literature's
-    way to bound it.
+  - the cost: the dense pool is 4 times today's 4-frame read. Block routing with pooled keys (DecMem) is the
+    literature's way to bound it; the real cost is the gather and memory traffic, not the nominal top-k (Codex).
+
+## 11. Where the read's per-cell attention goes in the 16-frame pool (`pool_attention.py`, 1,188 requests)
+
+The same frozen split world, pool and kinds as section 10, dense read, the cache on. For the drawn frame at levels 2
+and 6, each drawn map cell's attention mass (heads averaged) on the pool's three parts and the null, and the
+attention-weighted age of what it reads. Level 2 shown; level 6 is within 0.01 of it everywhere.
+
+| Cell kind | Cells | Entering (E1–8) | Newest not entering (N1–4) | Random (X1–4) | Null | Weighted age (steps) |
+|---|---:|---:|---:|---:|---:|---:|
+| Previous, camera still | 17,886 | 0.611 | 0.277 | 0.067 | 0.043 | 10.6 |
+| Previous, camera moved | 52,055 | 0.628 | 0.272 | 0.080 | 0.021 | 17.2 |
+| Memory | 2,484 | **0.846** | **0.051** | 0.078 | 0.020 | **68.9** |
+| New (no earlier sighting) | 1,323 | 0.123 | 0.080 | 0.052 | **0.715** | 31.7 |
+
+- **Per cell, the read's own affinity allocates by need, not by recency.** Memory cells put 85% of their mass on the
+  entering frames (the ones that show their place) and 5% on the newest; what they read is 69 steps old on average.
+  Previous cells read both, and younger frames. New cells mostly read the null.
+- This holds although the read's recency-trained frame score is still added to every logit. The recency drift lives
+  in the shared per-frame fetch, not in the per-cell affinity.
+- **Limits:** a frozen read trained under a drifting fetch; heads averaged; the pool is still hand-nominated, so this
+  says how the read allocates inside it, not how a learned nomination would behave.
 
 ## What this says (first pass, before sections 6-7)
 

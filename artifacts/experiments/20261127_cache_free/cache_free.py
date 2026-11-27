@@ -142,6 +142,10 @@ def install(den, parts):
         K = torch.cat([kk, Kp[...,None,:].expand(-1,-1,-1,-1,nh,-1).to(kk.dtype),
                        kextra[...,None,:].expand(-1,-1,-1,-1,nh,-1).to(kk.dtype),bias[...,None].to(kk.dtype)],-1)
         E = Q.shape[-1]
+        # granularity.py (Claude, 11-27): which frames each query may read, from the query's own affinity without the bias
+        # column (frame score + age bias, which also set the level against the null); the read itself is unchanged.
+        route = getattr(den, 'history_routing', None)
+        allow = None if route is None else route(Q[..., :-1], K[..., :-1], valid)   # [b, t, nq, k] bool
         pad = (-E)%8
         Q = F.pad(Q,pad=(0,pad)).flatten(0,1).transpose(1,2).contiguous()
         K = F.pad(K,pad=(0,pad)).flatten(2,3).flatten(0,1).transpose(1,2)
@@ -155,8 +159,16 @@ def install(den, parts):
                 att = logits.softmax(dim=-1).mean(1)
             trace['mass'] = att[..., :-1].unflatten(-1,(k,n)).sum(-1).cpu()
             trace['null'] = att[..., -1].cpu()
+        mask = None
+        if allow is not None:                                            # [bt, 1, nq, k n + 1]; the null is always readable
+            mask = torch.cat([allow.flatten(0,1).repeat_interleave(n,-1), allow.new_ones(b*t,nq,1)], -1)[:, None]
+            diag = getattr(den, 'history_gran_diag', None)
+            if diag is not None:
+                with torch.autocast(device_type=tok.device.type, enabled=False):
+                    diag['null'] = torch.stack([(Q[:,h:h+1].float() @ K[:,h:h+1].float().transpose(-1,-2)).masked_fill(~mask,-torch.inf)
+                                                .softmax(-1)[:,0,:,-1] for h in range(nh)], 1).mean(1).cpu()   # [bt, nq]
         with W.SDPA_KERNELS():
-            o = F.scaled_dot_product_attention(Q,K,V,scale=1.)
+            o = F.scaled_dot_product_attention(Q,K,V,attn_mask=mask,scale=1.)
         return den.mem_out(o.transpose(1,2).reshape(b,t,nq,-1).to(tok.dtype)).to(tok.dtype)
 
     def decorate(tok, idx):

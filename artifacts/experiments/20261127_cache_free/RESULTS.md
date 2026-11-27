@@ -185,3 +185,39 @@ With 2+2, the ranked slots take older frames when entering cells need them and o
 **Limits:** one seed; the budgets are frozen-weight readings (no arm trained at four frames); the ranked slots are a fixed rule (entering share), so no learned retrieval is tested; self-fed dreams were not run for these arms; the compensating route for the missing latest frame was not measured.
 
 Reproduce with `no_guarantees.sh audit | control | budget2 | cost` and `latest_split`. C-800 zero-trained is `run/unreserved/latest.pt`; the control is `run/reserved_control/latest.pt`. SHA-256: zero-trained `0ab1a0d750b39e3933942294dce485c9103d6081ea58fde68472e01fc562e6e9`, control `03d83b145eae9be60d475bede4d808da5c65a21b1f50292b3f38c1bdd04ddfa5`.
+
+## Does a shared historical choice drown the cells that need history? (`granularity.py`, Claude, 11-27 night)
+
+The user's question: are the cells that need historical information drowned out by the others, or is the problem redundancy? The separating test holds everything fixed except who chooses.
+
+**Design (frozen C-800 control, Codex's DEV audit at 2 guaranteed + 2 chosen; 781 of 832 requests, 25 episodes):**
+- **Read unchanged in every arm.** The frame score and age bias stay in every logit; they also set the read's level against the null, which has neither (the user's point). Only which frames each query may attend to changes (an inert per-query mask in `cache_free.py`'s read).
+- **Matched per-query budget:** every query reads the 2 guaranteed recent frames + 2 chosen + the null, so the softmax denominator is the same in every routed arm.
+- **Neutral pool:** every eligible stored frame (all frames before t − 2; median 190), not filtered for relevance.
+- **One score:** the query's own affinity (content including its time key, place, screen and kind) without the bias column, logsumexp over the frame's tokens, averaged over heads. Each query's affinities become a softmax over the pool (one vote per query, Native Sparse Attention's group aggregation) and are summed over a group; the group's top 2 are chosen.
+- **Arms:** one group per frame (all 91 queries); one group of the 62 map cells (others grouped as in block); 9 blocks of neighbouring map cells (3 columns × rows 0–1 / 2–3 / 4–6), with the other periphery tokens, the glimpse and lighting as their own groups; every query alone. References: the entering rule's 2 through the same pool path, and a dense read of the whole pool.
+- **Checks:** only the target frame is evaluated (C has no frame-to-frame attention). Against Codex's full-window `ctl800_r2_k4` it matches to 0.005% of the full loss; the pool path reading the entering rule's 2 picks exactly Codex's fetched frames on all 781 requests and matches to 0.001% (lighting 0.9%: the numerical floor of a masked read over a large pool). Requests whose lane reset to a new episode later in the same chunk (51) lost their history in the store and are excluded from every arm.
+
+| vs the entering rule (pool path) | Full | Fully noisy | Moved previous | Older revisits | HUD | Older-revisit coverage (level 0 → 6) | Frames gathered per drawn frame |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Entering rule (2 + 2) | ref | ref | ref | ref | ref | 97.6% | 4.0 |
+| Shared choice, all queries | +2.21% [+1.47, +3.21] | +2.73% | +0.04% | **+43.1%** [+27.8, +65.1] | +0.84% | 53.3% → 41.5% | 4.0 |
+| Shared choice, map cells | +2.49% [+1.68, +3.58] | +2.85% | +0.02% | **+46.0%** [+30.8, +67.9] | +1.27% | 52.0% → 40.0% | 7.9 |
+| Per block | +0.22% [−0.09, +0.60] | +0.03% | −0.09% | +4.9% [−1.4, +12.1] | +0.98% | 95.7% → 92.8% | 12.9 → 10.4 |
+| Per query | +0.19% [−0.19, +0.70] | +0.28% | −0.16% | +3.3% [−3.3, +12.2] | +2.08% [+0.78, +3.65] | 100% | 46.0 → 29.7 |
+| Dense pool (unmatched denominator) | +3.18% [+1.58, +5.37] | +4.58% | +0.76% | −2.9% | +9.04% | 100% | 189 |
+
+Direct comparisons:
+- **Per block vs shared over map cells: −2.21% [−3.25, −1.40] full, −28.2% [−38.7, −19.0] older revisits.** Per query vs shared over all queries: −1.98%, older revisits −27.8%.
+- Shared over map cells vs shared over all queries: +0.27% [−0.01, +0.78] (older revisits +2.0%): the non-map votes are not what drowns the history cells.
+- Per query vs per block: −0.03% [−0.25, +0.20] full, older revisits −1.5% [−5.4, +2.0], HUD +1.09% [+0.10, +2.17].
+- Null share (level 0, previous / older revisit / new cells): entering 0.036 / 0.122 / 0.863; shared over map cells 0.036 / 0.463 / 0.858; per block 0.035 / 0.136 / 0.856; per query 0.035 / 0.098 / 0.853; dense 0.014 / 0.022 / 0.447. The routed arms keep the read's level on previous and new cells; the shared choice's older-revisit cells read the null because their frames weren't fetched.
+
+**What this says:**
+- **The history cells are drowned by the other map cells.** With the same score, the same per-query budget and the same read, one shared choice over the map cells covers only 52% of older-revisit cells (40% at high signal, as the content query sharpens the majority's preference) and loses 28% on them against a choice per block. The redundancy measured earlier (a frame's value depending on the set) is what a shared set looks like when it must serve many consumers; with a choice per block, no sequential selection is needed to reach the rule's coverage.
+- **A choice per block or per query, from the read's own affinity, ties the hand-written entering rule** (+0.2% full, older revisits +3 to 5% with intervals spanning zero) with no nomination and no training to route.
+- **The dense pool is not a valid upper bound:** reading every frame lowers the null everywhere (new cells 0.86 → 0.45) and costs 3.2% (HUD +9%, lighting +10%), the softmax-denominator effect Codex flagged.
+
+**Limits:** frozen weights, so the affinity was never trained to route (the read was trained on entering-rule fetches); the routing score is full-resolution token affinity over the whole pool, not the compact pooled keys a real router would use before gathering (untested); one checkpoint and seed; per-block gathering touches 10–13 frames per drawn frame against 4 (cost not measured); 51 requests excluded for store resets.
+
+Reproduce: `granularity slice | entering | frame | map | block | cell | dense`, then `granularity summary` (`run/granularity.json`).

@@ -1,0 +1,187 @@
+# Cache-free C and the temporal state hypothesis
+
+## C is operational and still trails native prediction
+
+The pilot removes between-frame attention and the temporal K/V cache. The four newest committed observations and four disjoint older donors share one place read with relative time. It reads every periphery cell, including the HUD, as well as the previous fine crop and the lighting payload. The former temporal blocks retain same-frame attention with their native weights. The observation donor IDs, reset boundaries, and sampler's no-cache interface were checked. Streaming and the single-frame chunk agreed exactly in FP32 in the smoke check. The separate glimpse path matched within 8.6e-7.
+
+The score-split world at update 2000 is the native reference. C adapted for 120 updates in 301.3 seconds. In this first run, Mamba's parameters and the observation encoder were fixed. The denoiser, `record_read`, and the full-payload memory read trained. The record network itself is a parameter-free S4D filter and continued to update on every observation. Mamba's hidden state also continued evolving throughout the replay.
+
+| DEV denoising error versus native | Cold C | 60 updates | 120 updates |
+|---|---:|---:|---:|
+| Full percept | +10.31% | +5.79% | +4.68% |
+| Full percept, zero signal | +12.81% | +9.45% | +6.49% |
+| Previous-view cells | +9.04% | +5.52% | +4.40% |
+| Archive-supported revisits | +4.90% | +1.49% | +0.10% |
+| HUD | +37.88% | +8.12% | +9.33% |
+| Glimpse | +11.87% | +6.74% | +4.96% |
+| Lighting | +28.60% | +15.26% | +17.38% |
+
+832 requests from 25 DEV episodes, with matched donor IDs, motion and noise. The 120-update full loss confidence interval is [3.24%, 6.11%] versus native, bootstrapped by episode. The first 60 updates removed 4.52 points of the gap; the next 60 removed 1.11. HUD and lighting moved slightly backward over that interval while the fully noisy group continued to improve. The native control did not receive a new training run. The results show a material residual after this short schedule and do not identify an optimal learning rate.
+
+## Which routes the denoiser uses
+
+Replace incoming state tensors at the target frame only, using a different episode within the matched batch. Hold donor IDs and facts (including the frame scorer's belief input), motion, commands and all targets fixed. 768 requests had an eligible foreign state. Values below are error increases in units of the intact native error, so small baseline differences cannot change the comparison.
+
+| Intervention on the full percept | Native | Cold C | Adapted C |
+|---|---:|---:|---:|
+| Substitute the record | +3,089% | +2,938% | +3,079% |
+| Substitute direct Mamba memory tokens | +21.27% | +22.39% | +21.43% |
+| Disable native temporal window | +10.85% | — | — |
+| Mask the four recent observation values | — | +2.05% | +2.96% |
+| Mask all archived and recent observation values | — | +14.96% | +18.53% |
+| Reverse the four recent age labels | — | 0.00% | +0.04% |
+
+Record substitution is a strong contradictory-input intervention. Its magnitude measures trust or sensitivity and does not quantify error if the record is honestly absent. The record is already the largest direct content route before C. Its overall swap effect grows somewhat from cold C to adapted C and returns to the native scale. The direct belief swap stays on the same scale. The addition from the latest four frames is small on average and larger when the camera moved or a cell re-entered the view. Masking the entire observation read strongly damages archive-supported revisits (+94% in the same normalized units). The age reversal isolates C's new relative-time feature; the inherited frame scorer still receives the original age facts.
+
+C had four recent values and retained the older four when the recent ones were masked. Native window removal and C masking attack different contexts, with the native window spanning up to eight frames across its two layers. The sizes therefore describe the tested routes, not a matched substitution of an identical set of tokens.
+
+## What is already decoded in the fixed state
+
+Ridge readouts trained on 17 episodes and evaluated on 8 other episodes. The same shared linear decoder over the fixed filter modes recovers the preceding four map tokens at R² 0.897–0.935 and HUD tokens at 0.975–0.988. The target is the past percept, not the next frame. These were screen-relative observations and the diagnostic does not establish recovery of moving-camera correspondence or the fine crop. A pooled coarse-record readout predicts the previous lighting latent at R² 0.918, and the Mamba memory tokens alone reach 0.336 under this small linear probe. The record does not receive the lighting latent directly; the probe can recover it from correlated inputs. These results establish useful available information before any state weights are adapted, without establishing sufficiency for future prediction.
+
+## Self-fed dreams
+
+The normal cache-free sampler completed 16-step rollouts with the record and belief updating between generated observations. Each step read its already committed store; no temporal attention or cross-step K/V state was used. Recorded motion, commands, starts and rendering noise match the native panel from the shared-store study.
+
+| Terrain revisit gap | Native | C | Change in points and paired 95% interval |
+|---|---:|---:|---:|
+| 2–16 steps | 84.09% | 87.88% | +3.79 [−1.01, 8.90] |
+| 17–64 steps | 75.45% | 73.18% | −2.27 [−9.21, 1.84] |
+| 65+ steps | 77.27% | 76.89% | −0.38 [−4.24, 1.86] |
+
+The supports by band are 12, 8 and 6 episodes. These intervals leave moderate changes unresolved. The physical trajectory-conditioned terrain read is the measured quantity. C followed supplied movement shifts on 86.5% of the measured steps versus 85.5% for native. Sampled motion, reward and termination fidelity were not the questions in this paired panel.
+
+## Optimization scale
+
+The inherited weights used `1e-5` and newly added reader weights `2e-4`. The relative L2 movement after 120 updates was 0.296% in the backbone blocks, 0.351% in `record_read`, and 0.856% in `mem_out`. The loss trajectory establishes adaptation at these rates. It does not separate a learning-rate bottleneck from architectural or representation limits. Total runtime includes no P1-length training.
+
+## Matched Mamba continuation
+
+Both arms continued C for 48 updates from the same checkpoint, with a fresh matching episode stream. Both trained the denoiser and the projection of Mamba into memory tokens. The plastic arm also trained upstream Mamba at `3e-5`; the control held those weights fixed. Prediction gradients reached the readout in both arms and reached upstream Mamba only in the plastic arm. The upstream parameters moved 0.296% in relative L2 in the plastic arm. Foundational C training took 301.3 seconds; the two additional arms took 159.7 and 133.3 seconds.
+
+| Matched DEV comparison | Full-percept loss change [95% episode interval] |
+|---|---:|
+| Fixed upstream Mamba vs C at 120 | −0.381% [−0.678, −0.079] |
+| Plastic upstream Mamba vs C at 120 | −0.404% [−0.929, +0.135] |
+| Plastic vs fixed continuation | −0.023% [−0.538, +0.537] |
+
+Lighting improved 5.32% relative to the common warm start with fixed upstream Mamba and 6.07% with plastic Mamba. The direct paired advantage of plastic on lighting was −0.80% [−1.89, +0.36]. The extra plasticity did not reduce dependence on recent observations or increase the cost of replacing direct belief tokens. The foreign-state swap became slightly less disruptive (−2.00 percentage points of fixed-arm intact loss, [−3.06, −1.04]). The one-step-old belief substitution showed no clear difference between arms. This short prediction-only comparison gives no evidence that additional temporal work shifted into upstream Mamba. It remains compatible with learning a new belief under the full multi-objective P1 schedule.
+
+## Reproduction
+
+Run with `MAMBA_DETERMINISTIC=1 LOC_DEVICE=cuda JAX_PLATFORMS=cpu PYTHONPATH=$PWD` from the repository root using the repository environment. The module prefix is `artifacts.experiments.20261127_cache_free`.
+
+- `cache_free --updates 120 --cap 520` writes `run/latest.pt`. `audit c cold`, `audit native native`, and `audit c trained --weights …/run/latest.pt` produce the paired DEV conditions. `audit c step60 --weights …/run/c_60.pt --only-intact` supplies the midpoint. `summarize` reads those loss files. `state_probe` reads the native audit's diagnostic bank.
+- `dream c c_dream --weights …/run/latest.pt` and `compare_dream` reproduce the bounded sampler comparison against the native shared-store panel. Raw outputs and paired bootstrap results are in `run/`.
+- `cache_free --focus plastic_mamba` and `cache_free --focus fixed_mamba` both take `--resume …/run/latest.pt --updates 48 --cap 220`. Audit their final checkpoints as `plastic` and `fixed` with `--challenge-mamba`. `compare_plastic` produces `run/plastic_summary.json`.
+- Original denoiser checkpoint SHA-256 `813c97e631dab74ee0f094a0b0b9f261de203335e1eac9a9944cee2e9babb757`. C-120 SHA-256 `e11d51638d8c7324daa081dfba1579af6b6e73da52c292218387c51acf015ee8`.
+
+## Longer C continuation
+
+C-168 with fixed upstream Mamba continued for 240 updates, in 594.7 seconds. The denoiser's reader, backbone and Mamba projection kept the previous rates. The optimizer moments restarted because the supplied checkpoint does not store them. A fresh deterministic stream supplied the observations. The four reserved plus four retrieved donor policy stayed fixed during all training.
+
+| Paired DEV loss versus native | C-168 | C-288 | C-408 |
+|---|---:|---:|---:|
+| Full percept | +4.29% | +4.02% | +2.99% [1.63, 4.22] |
+| Fully noisy target | +6.71% | +5.92% | +4.59% [2.42, 6.54] |
+| Archive-supported revisits | +1.01% | −1.29% | −2.03% [−3.51, −0.72] |
+| HUD | +7.16% | +6.70% | +4.97% [−0.33, 10.35] |
+| Glimpse | +5.11% | +4.83% | +3.34% [1.08, 5.45] |
+| Lighting | +11.15% | +20.53% | +10.50% [5.01, 17.02] |
+
+The 240 additional updates reduce full-percept error by 1.25% relative to C-168, with an episode-bootstrap interval of [0.91%, 1.57%] improvement. The endpoint still trails the frozen native reference overall. The 16-step paired terrain turns with recorded motion measured +0.38 points [−3.42, +3.90], −3.64 [−10.21, +0.74], and 0.00 [−9.59, +5.21] in the three revisit bands. The lower one-step archive error does not establish improved self-fed recall.
+
+## Historical attention and recent-slot guarantees
+
+The 4+4 candidate IDs and ages are identical at all three read checkpoints. The frame nomination rule never trained. At zero target signal, training changes the reader's allocation. Old-frame share of attention that goes to observations falls from 39.36% to 28.27% on previously visible cells when still, and from 32.80% to 23.95% when moving. On revisits last seen more than four steps ago, it stays high, 99.30% cold and 99.03% at C-408. Observation attention excludes the learned null and averages over heads. The reader uses more recent evidence where it is locally helpful and stays historical when a place requires it.
+
+All alternatives below use the same frozen C-408 weights and eight total slots. The older-revisit cohort is defined from the whole available history, independent of the nomination policy. The (4+4) reference means four guaranteed recent observations and four ranked older ones. In the zero-reserve arms, recent observations remain in the candidate pool.
+
+| Policy | Recent frames among eight, mean | Latest frame present | Older-revisit coverage | Full loss vs 4+4 | Older-revisit loss vs 4+4 |
+|---|---:|---:|---:|---:|---:|
+| 4+4 entering rank | 3.99 | 100% | 97.77% | reference | reference |
+| 2+6 entering rank | 3.49 | 100% | 98.29% | +0.07% [−0.07, +0.22] | −0.55% [−2.80, +1.48] |
+| 0+8 entering rank | 2.81 | 60.82% | 98.51% | +1.57% [+1.14, +1.96] | +0.76% [−1.55, +2.95] |
+| 0+8 inherited learned rank | 3.55 | 93.63% | 83.10% | +0.62% [+0.15, +1.17] | +8.61% [−0.03, +20.14] |
+
+With zero guaranteed and entering-based nomination, previous-view loss after motion increases 4.58% [3.60, 5.51] while loss on previously visible cells with a still camera barely changes. Lighting grows 5.73% [3.65, 7.84]. The inherited scorer keeps recent views but misses substantially more older places. This is a test of the inherited rank in C, rather than evidence about a scorer newly trained through C. The tested coverage ranking is a diagnostic. Reducing the guarantee to two leaves eight slots and so does not itself reduce the full read's size.
+
+## Matched compute cost
+
+Full P1 updates on the RTX 3060 laptop GPU use the existing P1 harness, including the active encoder, chooser, three training loss groups and optimizer. Each value is the median of three updates after two warmups. All arms use 16 streams and the same microbatch split within each shape. The native memory arm is the previous map-only reader with temporal attention. C uses the full eight-observation reader with no temporal attention. Both memory arms include the prototype's separate perception and belief prepasses.
+
+| Full update | P1.5 without place memory | Temporal attention + map reader | C |
+|---|---:|---:|---:|
+| 64 steps | 2.251 s | 2.667 s | 2.700 s |
+| 256 steps | 8.608 s | 9.903 s | 9.639 s |
+
+C and the previous memory reader are close. All 256-step updates completed, although both memory arms triggered allocator retries on the 6 GiB card. Median peak allocated GPU memory was 3.69 GiB for C and 3.70 GiB for the prior memory arm at 256 steps. The P1 schedule of 12,500 short and 3,125 long updates projects C at +2.45 hours versus no-place-memory P1.5 and about seven minutes faster than the previous memory prototype. These are throughput projections from a short warmed benchmark. The learned retriever and elimination of duplicated prepasses have not been separately timed.
+
+The steady single-stream streaming microbenchmark uses a fixed synthetic 384-observation history with the actual fetch and sampler calls. Over 30 iterations, C takes 105.09 ms versus 114.62 ms for the temporal model with the map reader, about 8.3% less time. It includes retrieval and the native context write, and excludes the observation-store write, record and belief updates, the agent's decisions, and environment time. The full-payload reader is larger per denoising pass, so a reduction in stage count does not imply the same percentage reduction in total time.
+
+Run `followup.sh world` for the C-408 held-out and budget comparisons and `followup.sh cost` for the cost arms. `summarize_cost` reports the recorded timing ranges and schedule deltas. C-408 checkpoint SHA-256 `6fb4d93ebe0d9a9fc42de3a36c074048f82b417b9c867c3464d337f4b496bcd7`.
+
+## Zero guarantees trained to 800, a matched control, and smaller budgets (Claude's audit, 11-27 night)
+
+C-408 continued for 392 updates with zero guaranteed slots and eight frames (Codex's run, 969.7 s). Added before its endpoint was read (PLAN.md): the latest-frame split (`latest_split.py`), a matched control (the same 392 updates on the same stream seed, groups and rates, with four guaranteed; `no_guarantees.sh control`, 1,100 s cap) and budgets that keep the two latest frames (`no_guarantees.sh budget2`). Same 832 DEV requests from 25 episodes throughout; episode bootstrap.
+
+**The entering rank scores the latest frame zero by construction.** A frame's entering share is the share of the drawn view it shows and the previous frame doesn't (`frames.py`, `FrameMemory.facts`), which for the previous frame itself is empty. Without a guarantee the latest frame enters only on ties, when fewer than eight frames show any entering cell: 60.8% of requests. "All observations compete" doesn't hold under this rank.
+
+**At frozen C-408 the zero-guarantee penalty is withheld information, not an unfamiliar fetch.**
+
+| 0+8 vs 4+4, same weights | All requests | Latest frame fetched (506) | Latest frame missing (326) |
+|---|---:|---:|---:|
+| C-408, full percept | +1.57% [+1.14, +1.97] | +0.09% [−0.01, +0.28] | +3.19% [+2.29, +4.05] |
+| C-408, previous cells after a move | +4.58% | +0.47% | +4.89% |
+| C-408, lighting | +5.73% | −0.05% | +14.46% |
+| C-800 trained zero, full percept | +0.44% [+0.12, +0.73] | +0.08% [+0.00, +0.23] | +0.84% [+0.20, +1.42] |
+| C-800 matched control, full percept | +2.25% [+1.79, +2.68] | +0.08% | +4.63% |
+
+97% of C-408's penalty comes from the requests that lack the latest frame. Training without guarantees taught the denoiser to make up much of it (+3.19% → +0.84% where missing); the reader's own allocation barely moved (previous cells, latest missing: null 0.18 → 0.19, old-frame share 0.61 → 0.59), so the compensation is elsewhere, route not measured.
+
+**The matched comparison: training with guarantees gives the better world.**
+
+| C-800 trained zero (read 0+8) vs C-800 control (read 4+4) | Change |
+|---|---:|
+| Full percept | **+1.00% [+0.48, +1.46]** |
+| Fully noisy target | +0.02% [−3.24, +2.10] |
+| Previous cells after a move | +2.73% [+2.11, +3.35] |
+| Older revisits | +0.16% [−1.52, +1.75] |
+| HUD | +0.79% [−0.90, +2.96] |
+| Lighting | +1.77% [−0.03, +3.61] |
+
+- Read with four guaranteed, the zero-trained model is still +0.56% [+0.14, +0.89] behind the control (older revisits +2.31%).
+- Paired by update on the shared stream, its training loss is +1.42% (updates 10–100), +0.94% (110–200), +1.20% (210–270) above the control's, with no closing trend.
+- The control improves on C-408 by −0.73% [−1.16, −0.30] (older revisits −2.36%, lighting −4.21%) and grows more reliant on its guarantees (+2.25% under 0+8).
+- Against the native temporal world, the zero-trained model under 0+8 is +3.25% [+1.90, +4.50].
+
+**Smaller budgets, frozen, keeping the two latest frames.**
+
+| vs 4+4 on the control's weights | Full | Moved previous | Older revisits | HUD | Lighting | Recent frames fetched | Older-revisit coverage |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4+4 | ref | ref | ref | ref | ref | 3.99 | 97.8% |
+| 2+4 (6 frames) | +0.01% [−0.06, +0.06] | +0.12% | −0.02% | −0.61% | −0.41% | 3.47 | 97.8% |
+| 2+2 (4 frames) | +0.10% [−0.13, +0.28] | +0.24% | +1.08% [−1.53, +3.55] | −0.85% | −1.19% | 3.45 | 97.5% |
+
+With 2+2, the ranked slots take older frames when entering cells need them and otherwise the next newest. Zero-guarantee budgets (0+6, 0+4) behave the same way relative to 0+8 (−0.02%, +0.22%) but carry the missing-latest penalty underneath.
+
+**Cost, same session, full P1 update harness, median of three after two warm-ups:**
+
+| Full update | P1.5 without place memory | C, 8 frames | C, 6 frames | C, 4 frames (2+2) |
+|---|---:|---:|---:|---:|
+| 64 steps | 2.263 s | 2.521 s | 2.417 s | 2.362 s |
+| 256 steps | 8.498 s | 9.456 s | 9.139 s | 9.015 s |
+| P1 schedule (12,500 + 3,125 updates) | 15.23 h | +1.73 h | +1.09 h | +0.79 h |
+
+- About 0.14 s of each 64-step memory update is the prototype's separate perception, belief and memory passes (0.017 + 0.065 + 0.060 s), which do not depend on the budget.
+- Streaming per frame is unchanged by the budget (103.0–104.3 ms; sampling dominates).
+- This session's 8-frame C is faster than the earlier session's (2.521 vs 2.700 s at 64 steps) while P1.5 agrees (2.263 vs 2.251 s); the earlier +2.45 h projection should be read with that in mind.
+
+**What this says:**
+- The frozen zero-guarantee penalty was the entering rank withholding the latest frame, not a reader unfamiliar with the fetch.
+- Training without guarantees adapts the model but leaves it behind a matched control trained with them, by 1.00%, mostly after camera moves.
+- Two guaranteed plus two ranked frames read about as well as four plus four at frozen weights (+0.10%, older revisits unresolved) and cut the P1 schedule by 0.94 h against eight frames.
+
+**Limits:** one seed; the budgets are frozen-weight readings (no arm trained at four frames); the ranked slots are a fixed rule (entering share), so no learned retrieval is tested; self-fed dreams were not run for these arms; the compensating route for the missing latest frame was not measured.
+
+Reproduce with `no_guarantees.sh audit | control | budget2 | cost` and `latest_split`. C-800 zero-trained is `run/unreserved/latest.pt`; the control is `run/reserved_control/latest.pt`. SHA-256: zero-trained `0ab1a0d750b39e3933942294dce485c9103d6081ea58fde68472e01fc562e6e9`, control `03d83b145eae9be60d475bede4d808da5c65a21b1f50292b3f38c1bdd04ddfa5`.

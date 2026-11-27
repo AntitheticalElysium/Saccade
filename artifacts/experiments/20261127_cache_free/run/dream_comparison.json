@@ -1,0 +1,75 @@
+{
+  "recorded_motion_revisits": {
+    "le16": {
+      "episodes": 12,
+      "draw_cells": 264,
+      "native": 0.8409090909090909,
+      "C": 0.8787878787878788,
+      "delta_points": 3.787878787878788,
+      "ci95": [
+        -1.006796149413599,
+        8.897671857794546
+      ]
+    },
+    "17-64": {
+      "episodes": 8,
+      "draw_cells": 220,
+      "native": 0.7545454545454545,
+      "C": 0.7318181818181818,
+      "delta_points": -2.272727272727273,
+      "ci95": [
+        -9.213314005352364,
+        1.8435313193377698
+      ]
+    },
+    "65+": {
+      "episodes": 6,
+      "draw_cells": 264,
+      "native": 0.7727272727272727,
+      "C": 0.7689393939393939,
+      "delta_points": -0.3787878787878788,
+      "ci95": [
+        -4.238498789346247,
+        1.8633540372670807
+      ]
+    }
+  },
+  "motion_tracking": {
+    "native": {
+      "opposite/told_moved": {
+        "share": 0.23076923076923078,
+        "steps": 52
+      },
+      "opposite/told_still": {
+        "share": 0.21,
+        "steps": 200
+      },
+      "recorded/told_moved": {
+        "share": 0.855,
+        "steps": 200
+      },
+      "recorded/told_still": {
+        "share": 0.8653846153846154,
+        "steps": 52
+      }
+    },
+    "c": {
+      "opposite/told_moved": {
+        "share": 0.3269230769230769,
+        "steps": 52
+      },
+      "opposite/told_still": {
+        "share": 0.245,
+        "steps": 200
+      },
+      "recorded/told_moved": {
+        "share": 0.865,
+        "steps": 200
+      },
+      "recorded/told_still": {
+        "share": 0.8461538461538461,
+        "steps": 52
+      }
+    }
+  }
+}

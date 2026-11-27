@@ -1,0 +1,120 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 7 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 8.568167686462402e-07}
+chunk 3 requests 208 33 s
+chunk 4 requests 416 60 s
+chunk 5 requests 624 86 s
+chunk 6 requests 832 112 s
+saved trained 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 7 s
+chunk 3 requests 208 23 s
+chunk 4 requests 416 39 s
+chunk 5 requests 624 56 s
+chunk 6 requests 832 72 s
+saved native 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 7 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 7.152557373046875e-07}
+chunk 3 requests 208 33 s
+chunk 4 requests 416 60 s
+chunk 5 requests 624 87 s
+chunk 6 requests 832 113 s
+saved cold 832 25
+native
+full {'vs_native': 0.0, 'record': 3089.04, 'mamba': 21.27, 'states': 3206.58, 'no_window': 10.85}
+s0_full {'vs_native': 0.0, 'record': 4040.42, 'mamba': 49.85, 'states': 4202.79, 'no_window': 12.96}
+previous {'vs_native': 0.0, 'record': 2486.87, 'mamba': 11.0, 'states': 2632.46, 'no_window': 11.87}
+recent_return {'vs_native': 0.0, 'record': 677.84, 'mamba': 6.14, 'states': 741.73, 'no_window': 5.99}
+archived_return {'vs_native': 0.0, 'record': 216.5, 'mamba': 2.66, 'states': 236.41, 'no_window': 4.25}
+new {'vs_native': 0.0, 'record': 262.28, 'mamba': 2.45, 'states': 272.79, 'no_window': 2.83}
+hud {'vs_native': 0.0, 'record': 27767.28, 'mamba': 263.75, 'states': 27867.88, 'no_window': 8.98}
+glimpse {'vs_native': 0.0, 'record': 2363.16, 'mamba': 20.6, 'states': 2452.86, 'no_window': 10.95}
+lighting {'vs_native': 0.0, 'record': 1920.74, 'mamba': 12.7, 'states': 2196.02, 'no_window': 33.96}
+previous_still {'vs_native': 0.0, 'record': 3022.07, 'mamba': 12.48, 'states': 3246.34, 'no_window': 13.64}
+previous_moved {'vs_native': 0.0, 'record': 1839.0, 'mamba': 9.21, 'states': 1889.35, 'no_window': 9.7}
+cold
+full {'vs_native': 10.31, 'record': 2937.72, 'mamba': 22.39, 'states': 2992.09, 'no_recent': 2.05, 'reverse_recent_age': 0.0, 'no_history': 14.96, 'states_when_recent_masked': 3230.35, 'interaction': 238.26}
+s0_full {'vs_native': 12.81, 'record': 4380.46, 'mamba': 40.63, 'states': 4452.25, 'no_recent': 1.76, 'reverse_recent_age': 0.0, 'no_history': 15.2, 'states_when_recent_masked': 4500.72, 'interaction': 48.47}
+previous {'vs_native': 9.04, 'record': 2313.34, 'mamba': 13.51, 'states': 2370.14, 'no_recent': 2.94, 'reverse_recent_age': 0.0, 'no_history': 13.74, 'states_when_recent_masked': 2674.11, 'interaction': 303.97}
+recent_return {'vs_native': -2.74, 'record': 813.97, 'mamba': 1.79, 'states': 863.09, 'no_recent': 9.16, 'reverse_recent_age': 0.0, 'no_history': 82.52, 'states_when_recent_masked': 962.09, 'interaction': 99.0}
+archived_return {'vs_native': 4.9, 'record': 328.48, 'mamba': 1.07, 'states': 347.1, 'no_recent': 0.12, 'reverse_recent_age': 0.0, 'no_history': 90.28, 'states_when_recent_masked': 357.84, 'interaction': 10.75}
+new {'vs_native': 2.81, 'record': 273.81, 'mamba': 0.95, 'states': 282.77, 'no_recent': -0.03, 'reverse_recent_age': 0.0, 'no_history': 2.16, 'states_when_recent_masked': 299.84, 'interaction': 17.07}
+hud {'vs_native': 37.88, 'record': 26343.44, 'mamba': 264.98, 'states': 26403.13, 'no_recent': -6.88, 'reverse_recent_age': 0.0, 'no_history': -26.45, 'states_when_recent_masked': 26859.35, 'interaction': 456.22}
+glimpse {'vs_native': 11.87, 'record': 2332.39, 'mamba': 17.73, 'states': 2386.5, 'no_recent': 2.09, 'reverse_recent_age': 0.0, 'no_history': 8.37, 'states_when_recent_masked': 2541.36, 'interaction': 154.85}
+lighting {'vs_native': 28.6, 'record': 2946.52, 'mamba': 14.51, 'states': 2921.55, 'no_recent': 4.75, 'reverse_recent_age': 0.0, 'no_history': 30.29, 'states_when_recent_masked': 3129.37, 'interaction': 207.82}
+previous_still {'vs_native': 11.11, 'record': 2854.6, 'mamba': 21.74, 'states': 2920.04, 'no_recent': 2.7, 'reverse_recent_age': 0.0, 'no_history': 15.27, 'states_when_recent_masked': 3198.74, 'interaction': 278.7}
+previous_moved {'vs_native': 6.51, 'record': 1658.14, 'mamba': 3.56, 'states': 1704.48, 'no_recent': 3.22, 'reverse_recent_age': 0.0, 'no_history': 11.87, 'states_when_recent_masked': 2039.04, 'interaction': 334.55}
+trained
+full {'vs_native': 4.68, 'record': 3078.63, 'mamba': 21.43, 'states': 3129.53, 'no_recent': 2.96, 'reverse_recent_age': 0.04, 'no_history': 18.53, 'states_when_recent_masked': 3402.5, 'interaction': 272.97}
+s0_full {'vs_native': 6.49, 'record': 4339.23, 'mamba': 45.41, 'states': 4407.52, 'no_recent': 2.41, 'reverse_recent_age': 0.04, 'no_history': 18.41, 'states_when_recent_masked': 4468.78, 'interaction': 61.26}
+previous {'vs_native': 4.4, 'record': 2446.63, 'mamba': 11.72, 'states': 2500.74, 'no_recent': 3.64, 'reverse_recent_age': 0.04, 'no_history': 15.17, 'states_when_recent_masked': 2850.28, 'interaction': 349.54}
+recent_return {'vs_native': -5.41, 'record': 817.51, 'mamba': 3.42, 'states': 883.9, 'no_recent': 9.25, 'reverse_recent_age': -0.1, 'no_history': 83.89, 'states_when_recent_masked': 992.51, 'interaction': 108.61}
+archived_return {'vs_native': 0.1, 'record': 343.69, 'mamba': 1.96, 'states': 362.76, 'no_recent': 0.61, 'reverse_recent_age': 0.06, 'no_history': 94.18, 'states_when_recent_masked': 381.51, 'interaction': 18.75}
+new {'vs_native': 2.98, 'record': 281.24, 'mamba': 1.22, 'states': 291.91, 'no_recent': -1.72, 'reverse_recent_age': 0.05, 'no_history': 0.46, 'states_when_recent_masked': 316.1, 'interaction': 24.19}
+hud {'vs_native': 9.33, 'record': 27560.97, 'mamba': 272.45, 'states': 27623.87, 'no_recent': 1.94, 'reverse_recent_age': -0.07, 'no_history': 12.48, 'states_when_recent_masked': 28117.19, 'interaction': 493.32}
+glimpse {'vs_native': 4.96, 'record': 2370.87, 'mamba': 17.04, 'states': 2414.38, 'no_recent': 3.71, 'reverse_recent_age': 0.06, 'no_history': 14.93, 'states_when_recent_masked': 2589.77, 'interaction': 175.39}
+lighting {'vs_native': 17.38, 'record': 3216.88, 'mamba': 13.75, 'states': 3226.13, 'no_recent': 6.39, 'reverse_recent_age': 0.02, 'no_history': 20.45, 'states_when_recent_masked': 3501.13, 'interaction': 275.0}
+previous_still {'vs_native': 5.47, 'record': 3063.45, 'mamba': 17.68, 'states': 3124.57, 'no_recent': 2.69, 'reverse_recent_age': 0.02, 'no_history': 15.42, 'states_when_recent_masked': 3450.11, 'interaction': 325.54}
+previous_moved {'vs_native': 3.08, 'record': 1699.95, 'mamba': 4.51, 'states': 1745.57, 'no_recent': 4.8, 'reverse_recent_age': 0.05, 'no_history': 14.87, 'states_when_recent_masked': 2124.18, 'interaction': 378.6}
+{
+  "train_episodes": 17,
+  "test_episodes": 8,
+  "train_rows": 592,
+  "test_rows": 235,
+  "map_record": {
+    "mse": [
+      0.02687358524720854,
+      0.022915972272522987,
+      0.03552775562778597,
+      0.0365364056602379
+    ],
+    "r2_by_age": [
+      0.9245060570965324,
+      0.9345204565907198,
+      0.899604151282021,
+      0.8971668298198423
+    ]
+  },
+  "hud_record": {
+    "mse": [
+      0.004636762349389555,
+      0.004030193041258525,
+      0.007189210573317644,
+      0.00827407943046475
+    ],
+    "r2_by_age": [
+      0.9861765424607237,
+      0.9879837097016452,
+      0.9784502390533655,
+      0.975165541512356
+    ]
+  },
+  "previous_lighting_r2": {
+    "record_pooled": 0.9179194947820422,
+    "mamba": 0.3361296906339929,
+    "record_plus_mamba": 0.9079397181071125
+  }
+}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 7 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 5.960464477539062e-07}
+chunk 3 requests 208 10 s
+chunk 4 requests 416 14 s
+chunk 5 requests 624 18 s
+chunk 6 requests 832 21 s
+saved step60 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+encoded 0/16
+episodes 8 of 16
+episodes 16 of 16
+{"update": 2000, "memory_motion_position_right": 1.0, "agreement": {"memory/le16": {"agree": 0.8787878787878788, "cells": 264}, "empty/le16": {"agree": 0.625, "cells": 264}, "recorded/le16": {"agree": 0.8787878787878788, "cells": 264}, "memory/17-64": {"agree": 0.7318181818181818, "cells": 220}, "empty/17-64": {"agree": 0.4681818181818182, "cells": 220}, "recorded/17-64": {"agree": 0.7318181818181818, "cells": 220}, "memory/65+": {"agree": 0.7689393939393939, "cells": 264}, "empty/65+": {"agree": 0.32196969696969696, "cells": 264}, "recorded/65+": {"agree": 0.7689393939393939, "cells": 264}}, "paired": {"memory_minus_empty/le16": {"mean": 0.2537878787878788, "ci95": [0.16081663645715966, 0.34132283464566926]}, "recorded_minus_memory/le16": {"mean": 0.0, "ci95": [0.0, 0.0]}, "memory_minus_empty/17-64": {"mean": 0.2636363636363636, "ci95": [0.09128408386696969, 0.4188009708737863]}, "recorded_minus_memory/17-64": {"mean": 0.0, "ci95": [0.0, 0.0]}, "memory_minus_empty/65+": {"mean": 0.44696969696969696, "ci95": [0.3611421130952381, 0.5285235969387754]}, "recorded_minus_memory/65+": {"mean": 0.0, "ci95": [0.0, 0.0]}}, "drawn_shift_follows_told": {"opposite/told_moved": {"share": 0.3269230769230769, "steps": 52}, "opposite/told_still": {"share": 0.245, "steps": 200}, "recorded/told_moved": {"share": 0.865, "steps": 200}, "recorded/told_still": {"share": 0.8461538461538461, "steps": 52}}, "by_episode": [["empty", "17-64", 0, 1, 2], ["empty", "17-64", 1, 21, 44], ["empty", "17-64", 2, 6, 16], ["empty", "17-64", 7, 27, 46], ["empty", "17-64", 11, 6, 8], ["empty", "17-64", 18, 2, 4], ["empty", "17-64", 19, 14, 20], ["empty", "17-64", 20, 26, 80], ["empty", "65+", 0, 0, 2], ["empty", "65+", 7, 7, 42], ["empty", "65+", 8, 2, 4], ["empty", "65+", 17, 16, 52], ["empty", "65+", 18, 39, 88], ["empty", "65+", 20, 21, 76], ["empty", "le16", 0, 25, 34], ["empty", "le16", 2, 11, 34], ["empty", "le16", 3, 16, 20], ["empty", "le16", 8, 18, 24], ["empty", "le16", 9, 14, 24], ["empty", "le16", 11, 5, 8], ["empty", "le16", 12, 11, 12], ["empty", "le16", 13, 19, 24], ["empty", "le16", 17, 8, 18], ["empty", "le16", 18, 6, 8], ["empty", "le16", 19, 19, 30], ["empty", "le16", 20, 13, 28], ["memory", "17-64", 0, 2, 2], ["memory", "17-64", 1, 28, 44], ["memory", "17-64", 2, 9, 16], ["memory", "17-64", 7, 30, 46], ["memory", "17-64", 11, 6, 8], ["memory", "17-64", 18, 4, 4], ["memory", "17-64", 19, 16, 20], ["memory", "17-64", 20, 66, 80], ["memory", "65+", 0, 2, 2], ["memory", "65+", 7, 22, 42], ["memory", "65+", 8, 2, 4], ["memory", "65+", 17, 47, 52], ["memory", "65+", 18, 78, 88], ["memory", "65+", 20, 52, 76], ["memory", "le16", 0, 29, 34], ["memory", "le16", 2, 28, 34], ["memory", "le16", 3, 18, 20], ["memory", "le16", 8, 20, 24], ["memory", "le16", 9, 20, 24], ["memory", "le16", 11, 8, 8], ["memory", "le16", 12, 11, 12], ["memory", "le16", 13, 24, 24], ["memory", "le16", 17, 17, 18], ["memory", "le16", 18, 8, 8], ["memory", "le16", 19, 30, 30], ["memory", "le16", 20, 19, 28], ["recorded", "17-64", 0, 2, 2], ["recorded", "17-64", 1, 28, 44], ["recorded", "17-64", 2, 9, 16], ["recorded", "17-64", 7, 30, 46], ["recorded", "17-64", 11, 6, 8], ["recorded", "17-64", 18, 4, 4], ["recorded", "17-64", 19, 16, 20], ["recorded", "17-64", 20, 66, 80], ["recorded", "65+", 0, 2, 2], ["recorded", "65+", 7, 22, 42], ["recorded", "65+", 8, 2, 4], ["recorded", "65+", 17, 47, 52], ["recorded", "65+", 18, 78, 88], ["recorded", "65+", 20, 52, 76], ["recorded", "le16", 0, 29, 34], ["recorded", "le16", 2, 28, 34], ["recorded", "le16", 3, 18, 20], ["recorded", "le16", 8, 20, 24], ["recorded", "le16", 9, 20, 24], ["recorded", "le16", 11, 8, 8], ["recorded", "le16", 12, 11, 12], ["recorded", "le16", 13, 24, 24], ["recorded", "le16", 17, 17, 18], ["recorded", "le16", 18, 8, 8], ["recorded", "le16", 19, 30, 30], ["recorded", "le16", 20, 19, 28]]}

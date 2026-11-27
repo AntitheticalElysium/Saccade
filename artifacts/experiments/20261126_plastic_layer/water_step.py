@@ -17,7 +17,10 @@ episodes, rules and write pass as evaluate.py. For each pair (earlier drink t0, 
 
 Output: run/water_step.json; with STEP_KIND=food, run/food_step.json (the same readings at eat pairs with any gap:
 the write is isolated, so forgetting plays no part; the separating control for whether content transfers where the
-frozen world has a shared direction for the quantity, food's 0.20 against water's 0.03).
+frozen world has a shared direction for the quantity, food's 0.20 against water's 0.03). With STEP_ALPHA1=1 (11-27, the
+capacity question from ATLAS Proposition 1: a matrix memory holds at most O(d_k) independent keys, and every frame
+writes 81 cells into 32-dimensional keys), the trajectory is rerun with forgetting off, and the next event also reads
+the real accumulated state: the isolated write plus every write since the episode began.
 
     MAMBA_DETERMINISTIC=1 JAX_PLATFORMS=cpu PYTHONPATH=$PWD .venv/bin/python -m \
         artifacts.experiments.20261126_plastic_layer.water_step
@@ -39,6 +42,9 @@ GAP = (1, 3) if KIND == "drink" else (1, 10 ** 9)
 CELL = EG.DRINK_CELL if KIND == "drink" else 64  # evaluate.py's counter cells
 IDX = EG.DRINK if KIND == "drink" else EG.FOOD
 NAME = "water_step" if KIND == "drink" else "food_step"
+ALPHA1 = os.environ.get("STEP_ALPHA1") == "1"   # forgetting off along the real trajectory (every frame's writes kept)
+if ALPHA1:
+    NAME += "_alpha1"
 
 
 def frames_of_interest(ts):
@@ -83,7 +89,7 @@ def capture(model, cfg, pl, st, e, keep, T_last, base_seed):
                 if t in keep:
                     out[t] = {"h": h.detach().clone(), "cc": tuple(z.clone() for z in cc), "x0": X0[i].clone(), "wr": Wr[i].clone(),
                               "S": S.clone(), "w": w.clone(), "q": q[0, CELL].clone()}
-                S = alpha[..., None, None] * S + w
+                S = (1.0 if ALPHA1 else alpha[..., None, None]) * S + w
     return out
 
 
@@ -162,10 +168,19 @@ def main(n_eps=20):
             r_next = cell_eval(den, pl, cfg, b, S0 + a["w"])[2] - cell_eval(den, pl, cfg, b, S0)[2]
             row["next_direction"] = float(F.cosine_similarity(r_next, -g1, dim=0))
             row["residual_norm"] = {"self": float(r_self.norm()), "next": float(r_next.norm()), "h": float(a["h"][0, 0, CELL].float().norm())}
+            if ALPHA1:
+                # the real trajectory with forgetting off: t0's write plus every other write since the episode began
+                acc = b["S"] - S0
+                row["trajectory_alpha1"] = {f"x{k}": cell_eval(den, pl, cfg, b, S0 + k * acc)[0] for k in KS}
+                r_tr = cell_eval(den, pl, cfg, b, S0 + acc)[2] - cell_eval(den, pl, cfg, b, S0)[2]
+                row["trajectory_alpha1_direction"] = float(F.cosine_similarity(r_tr, -g1, dim=0))
+                row["trajectory_alpha1_norms"] = {"accumulated": float(acc.norm()), "t0_write": float(a["w"].norm()), "residual": float(r_tr.norm())}
             # draws: the slow world, and S_0 + k * write
             row["draws"] = {"slow": E.draws(model, cfg, R, st, e, t1, IDX, prev)}
             for k in (1, 16):
                 row["draws"][f"x{k}"] = E.draws(model, cfg, R, st, e, t1, IDX, prev, S0 + k * a["w"])
+            if ALPHA1:
+                row["draws"]["trajectory_alpha1_x16"] = E.draws(model, cfg, R, st, e, t1, IDX, prev, S0 + 16 * (b["S"] - S0))
             rows.append(row)
         del st, fr
         torch.cuda.empty_cache()
@@ -191,6 +206,10 @@ def summarise(rows):
     out["changed_drawn"] = {k: m([np.mean(np.array(r["draws"][k]) == r.get("inc", 2)) for r in rows]) for k in rows[0]["draws"]}
     out["own_frame_total_change"] = {k: sum(r["self"][k] for r in rows) / sum(r["self"]["before"] for r in rows) - 1 for k in rows[0]["self"] if k != "before"}
     out["next_total_change_vs_S0"] = {k: sum(r["next"][k] for r in rows) / sum(r["next"]["S0"] for r in rows) - 1 for k in rows[0]["next"] if k.startswith("x")}
+    if "trajectory_alpha1" in rows[0]:
+        out["trajectory_alpha1_total_change_vs_S0"] = {k: sum(r["trajectory_alpha1"][k] for r in rows) / sum(r["next"]["S0"] for r in rows) - 1 for k in rows[0]["trajectory_alpha1"]}
+        out["trajectory_alpha1_direction"] = m([r["trajectory_alpha1_direction"] for r in rows])
+        out["trajectory_alpha1_norms"] = {k: m([r["trajectory_alpha1_norms"][k] for r in rows]) for k in rows[0]["trajectory_alpha1_norms"]}
     out["draws_differ_from_slow"] = {k: m([np.mean(np.array(r["draws"][k]) != np.array(r["draws"]["slow"])) for r in rows]) for k in rows[0]["draws"] if k != "slow"}
     return out
 

@@ -427,6 +427,12 @@ Dreams run the same loop with the motion model's sample, prior only, into an ove
     - all-cell credit loses memory recall (17–64 +0.365 / +0.406);
     - memory-cell credit keeps it (+0.450) and is 1.55% worse on all cells.
   - A better fourth frame exists per request (1.8–3.3%). Mixed sets serve both jobs: −0.66% on all cells.
+- **The solved form, adopted for a rapid test 11-27: CovRAG's coverage-maximizing retrieval** (Joo et al. 2026).
+  - Greedy residual coverage of the drawn view on the learned location code, the previous frame as context, ties to
+    the newest frame. No training.
+  - Panel: shown 1.000, +0.496 / +0.481 / +0.393 / +0.333. It passes the 17–64 bar.
+  - World loss vs the entering top 4: −0.76% on all cells, +1.3% on memory cells.
+  - No measurable cost.
 - The grid localizer (`20261123_located_memory`) is a measured Classic baseline, not the design.
 
 ## Decision 7: the fast channel, adapting in context (undecided; a premise test agreed 11-26)
@@ -565,7 +571,7 @@ event teach the world to read it?
 | 3. How each part learns | Agreed 11-23 | No |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; cause tested 11-27: two jobs (fresh view, memory places) whose value is set-dependent; a per-frame score serves only the job its credit weighs |
+| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; cause tested 11-27 (per-frame scoring of a set-valued fetch); CovRAG coverage-maximizing fetch passes reading 1 (17–64 +0.481), training-free |
 | 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers only isolated (dense writes erase it: capacity) |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

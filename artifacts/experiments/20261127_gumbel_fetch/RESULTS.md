@@ -3,7 +3,9 @@
 The plan and bars are in PLAN.md (commit f8a7f1ed). Training stopped at about update 1400, the user's call: the update
 1000 checkpoint already showed the drift. The readings use `selector_1000.pt`.
 
-**Verdict: fails. Sections 6-7 test the causes; sections 4-5 are the first pass, partly corrected.**
+**Verdict: Gumbel fails. Sections 6-7 test the cause: frames were scored one at a time while the value belongs to the set.
+Section 8 adopts the solved form, CovRAG's coverage-maximizing retrieval, which passes the 17–64 bar with no
+training. Sections 4-5 are the first pass, partly corrected.**
 - **A bug in train.py's log:** its "memory cells shown" line combined the stored frame's cells with the drawn view's
   memory cells, two different index spaces. Its ~1.0 values are meaningless. The panel's coverage is computed
   correctly.
@@ -203,6 +205,54 @@ alternatives; PDist; 30 chunks, about 6,000 credited requests per run):
   it gives up the fresh view.
 - **In every run a better fourth frame exists per request:** the best alternative beats the learner's own fourth by
   1.8% to 3.3% on all cells (chunks 16–30).
+
+## 8. The solved problem, adopted: CovRAG's coverage-maximizing retrieval (`covrag.py`, no training)
+
+**The problem, stated exactly (the user, 11-27):** each frame was scored alone and the top 4 taken, but a fetch's
+value belongs to the set. This is a known problem class:
+- Seq2Slate (Bello et al. 2018): a pointwise ranker's score "will not change if it is placed in a different set";
+- OptiSet (2026): top-k by individual relevance "fails to exploit combinatorial gains among passages and often
+  introduces substantial redundancy".
+
+**The closest application:** CovRAG (Joo et al. 2026, arXiv 2606.02479).
+- It is memory retrieval for an autoregressive diffusion video world model (a Diffusion Forcing backbone).
+- Its section 1 states our failure: "scoring candidates independently and retrieving the top-n can identify
+  individually relevant frames without ensuring that the retrieved set is collectively informative. Multiple frames
+  may redundantly explain the same region".
+- **Its fix (section 4.2, Algorithm 1):** greedily pick the frame with the largest residual coverage gain
+  g_j = sum_v (1 − m_ctx(v)) m_{j→t}(v), then add its coverage to m_ctx.
+- The same operation is the brain's inhibition of return in Itti, Koch & Niebur 1998, section 2.4. Local inhibition
+  at the winner allows "the next most salient location to subsequently become the winner, but it also prevents the
+  FOA from immediately returning to a previously-attended location".
+
+**The adaptation:**
+- Coverage is score_diag's cover (the drawn cells each stored frame shows, from the learned location code), not depth
+  warping. Ties go to the newest frame.
+- The context is tested three ways. The read and its own score (weighting, null) are unchanged. Same world, panel and
+  streams as sections 1-2.
+
+| Fetch | Shown | 2–16 | 17–64 | 65–256 | 257+ | First sightings | World loss vs E4, all cells | Memory cells |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| E4 (entering top 4) | 0.990 | +0.496 | +0.462 | +0.372 | +0.317 | 0.340 | 0 | 0 |
+| **CovRAG, context = previous frame** | **1.000** | +0.496 | **+0.481** | +0.393 | +0.333 | 0.324 | **−0.76%** [−0.93, −0.59] | +1.3% [+0.05, +2.65] |
+| CovRAG, context = nothing | 1.000 | +0.488 | +0.478 | +0.391 | +0.330 | 0.327 | −0.65% [−0.83, −0.47] | +2.6% [+1.0, +4.3] |
+| CovRAG, context = 8-frame window (as written) | 0.908 | +0.443 | +0.483 | +0.394 | +0.334 | 0.323 | +0.29% [+0.02, +0.57] | +14.5% |
+| The read's own score | 0.724 | +0.500 | +0.321 | +0.083 | −0.049 | 0.323 | +1.56% | +31.8% |
+| Codex's counterfactual selector | 0.980 | +0.524 | +0.462 | +0.393 | +0.355 | 0.323 | | |
+
+- **With the previous frame as context, it passes the protocol's 17–64 bar** (+0.481 against +0.469; interval
+  [0.39, 0.56]), the first fetch to do so on this panel. It also beats the fixed mixes of section 5 on the world's
+  loss (−0.66% to −0.70%).
+- **Why it works:** after the places the previous frame doesn't show are covered, every remaining gain is zero, and
+  the ties fill the rest with the newest frames. One rule yields the mix of section 5.
+- **Per level, all cells:** −0.2 / −0.3 / 0.0 / −1.1 / −1.3 / −1.0 / −1.3 / −1.5% at signal levels 0–7.
+- **Memory cells:** +0.9 / +2.1 / +4.9% at levels 0–2, about zero above.
+- **The window context, as written, loses within-window recall** (2–16 +0.443; memory cells +14.5%). The window here
+  isn't place-aligned, as measured on 11-26.
+- **Cost:** 0.82 s per chunk in this harness, against 0.79–0.97 s for score-ranked fetches. The four greedy steps are
+  mask updates, not world passes.
+- **Watch in P1:** the read's null on shown revisits is 0.13 here (E4 0.05). This read and its own score were
+  trained with a drifting fetch and will co-adapt in the full run.
 
 ## What this says (first pass, before sections 6-7)
 

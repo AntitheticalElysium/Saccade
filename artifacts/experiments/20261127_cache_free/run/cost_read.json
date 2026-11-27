@@ -1,0 +1,38 @@
+{
+ "queries_per_chunk": 5824,
+ "sizes": {
+  "180": {
+   "token_topk_32_ms_per_drawn_frame": 1.094593421839818,
+   "token_topk_164_ms_per_drawn_frame": 1.1228945149923675,
+   "frame_cell_ms_per_drawn_frame": 0.7091762654454214,
+   "region_cell_ms_per_drawn_frame": 0.13856121859134873,
+   "region_block_ms_per_drawn_frame": 0.018791733964462765
+  },
+  "379": {
+   "token_topk_32_ms_per_drawn_frame": 2.4028538746279082,
+   "token_topk_164_ms_per_drawn_frame": 2.4161816099876887,
+   "frame_cell_ms_per_drawn_frame": 1.554586046950135,
+   "region_cell_ms_per_drawn_frame": 0.27986153054371243,
+   "region_block_ms_per_drawn_frame": 0.037644578696927056
+  },
+  "1030": {
+   "token_topk_32_ms_per_drawn_frame": 6.431657639950572,
+   "token_topk_164_ms_per_drawn_frame": 6.431999203414307,
+   "frame_cell_ms_per_drawn_frame": 4.241408984853479,
+   "region_cell_ms_per_drawn_frame": 0.7791476409693132,
+   "region_block_ms_per_drawn_frame": 0.10994364038197091
+  },
+  "2140": {
+   "token_topk_32_ms_per_drawn_frame": 13.261723999676178,
+   "token_topk_164_ms_per_drawn_frame": 13.264092015560891,
+   "frame_cell_ms_per_drawn_frame": 8.808998531094403,
+   "region_cell_ms_per_drawn_frame": 1.5807940626473282,
+   "region_block_ms_per_drawn_frame": 0.21357537480071187
+  }
+ },
+ "read": {
+  "read_tokens_32_ms_per_drawn_frame": 0.3940283786505461,
+  "read_tokens_164_ms_per_drawn_frame": 0.737046379072126,
+  "read_frames_2+2_ms_per_drawn_frame": 1.0619053718983196
+ }
+}

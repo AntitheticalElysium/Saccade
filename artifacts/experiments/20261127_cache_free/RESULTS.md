@@ -284,3 +284,47 @@ The same frozen design, per block, with the full-resolution score replaced by co
 - **The test did not test learned routing.** The parameters that define the routing score (`mem_q`, `mem_kv`, `mem_rel`, `mem_place`) are inherited weights at 1e-5 in this recipe, and in 392 updates they did not move the picks. What was measured is the read adapting to a fixed router's picks (with 20% random substitutions) against a read adapting to the rule's. My design error: the router needed a learning rate that moves it (Mixture of Contexts trains 10–20k iterations at 9e-5), and a matched control at the same rates.
 
 **Limits:** one seed; a fine-tune, not P1's from-scratch training; the substitution rate is unsourced; no self-fed dreams were run for these arms.
+
+## Every cell fetching cells, or overlapping windows fetching sightings? (Claude, 11-28)
+
+The user asked whether per-cell retrieval of stored cells fits the brain analogy, or blocks, perhaps overlapping. `token_read.py` (frozen C-800 control, granularity.py's harness: the same 781 poolable requests from 25 DEV episodes, noise and levels, the two recent frames read whole, the null always readable, C's read unchanged with frame score and age bias in every logit). Only what each query may read from the older store changes. `windowid` (the new vote code with each query alone) reproduces granularity's cell arm exactly (max difference 0). Paired, episode bootstrap.
+
+**Who chooses** (whole frames, two older per query, granularity's vote):
+
+| Choice | All vs rule | History cells vs rule | History reach, signal 0 / 6 | Neighbour overlap of older frames |
+|---|---:|---:|---:|---:|
+| Each cell alone | +0.19% [−0.21, +0.72] | +3.3% | 1.00 / 1.00 | 0.45 / 0.71 |
+| Nine fixed blocks | +0.22% [−0.08, +0.60] | +4.9% | 0.96 / 0.93 | |
+| Each cell's 3×3 neighbourhood (overlapping windows) | +0.11% [−0.23, +0.55] | +2.5% | 0.98 / 0.96 | 0.70 / 0.81 |
+
+Windows against single cells: −0.08% [−0.29, +0.10]; against blocks −0.11% [−0.27, +0.05] (lighting −0.56% [−1.10, −0.11]). Who chooses decides little about the loss. Fixed blocks lose reach at their borders, as did Codex's owned blocks with a halo of voters (93.6%).
+
+**What is retrieved.** Map-cell queries only; the HUD, glimpse and lighting queries keep the per-cell frame vote, so these arms isolate the unit retrieved for the place memory. Against the per-cell frame vote:
+
+| Unit retrieved | Older sightings per cell | All | History cells | Moved cells | Lighting |
+|---|---:|---:|---:|---:|---:|
+| 2 whole frames (reference) | 2 | | | | |
+| 18 3×3 patches (≤ 162 tokens), each cell chooses | 16 | +0.44% [+0.04, +0.82] | −6.64% [−11.13, −2.39] | +0.40% | +5.87% [+3.10, +8.68] |
+| 18 3×3 patches, each cell's 3×3 neighbourhood chooses | 15 | +0.25% [−0.07, +0.57] | −6.67% [−11.08, −2.57] | +0.25% | +4.92% [+2.69, +7.17] |
+| 32 single tokens (Memorizing Transformers' k) | 24 | +0.71% [+0.24, +1.18] | −7.16% [−13.51, −1.95] | +0.61% | +7.46% [+4.01, +11.12] |
+| 164 single tokens | 72 | +1.73% [+0.96, +2.67] | −6.37% [−13.11, −0.71] | +0.83% | +8.94% [+4.59, +13.61] |
+
+- Token selection: the dense read's attention probabilities summed over heads (Native Sparse Attention's aggregation), top K among older tokens. Patch selection: the same probabilities summed per patch.
+- Many sightings of a place give the largest history gain measured on this panel. With 32 tokens, 64% of a history cell's tokens are its own place, from about 25 different frames.
+- At a matched budget, chunks beat single tokens: 164 tokens are +1.29% [+0.80, +1.98] worse overall than 18 patches, tied on history (+0.28% [−2.83, +3.23]).
+- Overlapping windows choosing patches beat each cell choosing patches: −0.18% [−0.33, −0.03], lighting −0.89% [−1.74, −0.11], history tied. Against 32 tokens: −0.46% [−0.63, −0.28], lighting −2.36%, history tied.
+- **The cost is coherence with the present.** Lighting worsens with the number of distinct sightings mixed in: against the rule, with all queries routed, +0.5% at 2, +3.6% at 7, +6.7% at 16, +8.1% at 24, +9.7% at 72, +9.9% dense. In the map-only arms the lighting query's own read is unchanged, so the blend reaches the lighting prediction through the map tokens. It follows sightings, not tokens: 32 tokens from 24 frames cost more lighting than 162 tokens from 2 frames.
+- When all queries retrieve tokens, the HUD worsens too (+5.7% at 32 tokens). The map-only arms remove that (−0.1%).
+
+**Cost of the selection** (`cost_read.py`: real read queries and keys from the frame-scorer fixture, one lane's 64-frame chunk of 5,824 queries at once, PyTorch reference without fused kernels, warmed medians, per drawn frame; linear in the store size). Training frames' store sizes: median 180, mean 379, 90th percentile 1,030, 99th 2,140 frames (train split, episodes stop at 2,500). P1 draws 25.6 M frames per pass (12,500 × 16 × 64 + 3,125 × 16 × 256).
+
+| Selection | 180 frames | 379 | 1,030 | 2,140 | P1, one pass at the mean |
+|---|---:|---:|---:|---:|---:|
+| Each cell, every stored token, top K | 1.11 ms | 2.35 ms | 6.16 ms | 12.79 ms | 16.7 h |
+| Each cell, frame vote at full resolution | 0.75 ms | 1.53 ms | 4.11 ms | 8.72 ms | 10.9 h (Codex's fused kernel for this score is about 5× faster) |
+| Each cell, 11 pooled keys per stored frame | 0.14 ms | 0.28 ms | 0.75 ms | 1.53 ms | 2.0 h |
+| One pooled query per block, 11 pooled keys per frame | 0.019 ms | 0.039 ms | 0.10 ms | 0.21 ms | 0.28 h |
+
+A second run reproduced these within 3%. The read of the selection with its gradient (naive einsum, 8 frames per timing, since 64 ran out of memory) costs 0.39 ms per drawn frame for 32 tokens per cell, 0.74 ms for 164, and 1.06 ms for 2+2 frames gathered per block. For per-cell retrieval the selection dominates. Per-cell retrieval over every stored token is withdrawn as a design: its selection costs 60× the region form and scales with every stored token.
+
+**Limits:** frozen weights trained with two whole older frames per query, so the many-sighting arms hand the read a mix it never learned to weigh; one seed; untrained pooled keys were not quality-tested here (Codex: 11 region keys reach 88%).

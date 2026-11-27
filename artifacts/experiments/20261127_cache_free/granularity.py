@@ -232,6 +232,31 @@ def main(mode):
             out = {'rows': rows.cpu().numpy(), 'archived': archived.sum(-1).cpu().numpy(),
                    'archived_covered': (archived & covered).sum(-1).cpu().numpy(),
                    'distinct_frames': allow[:, 0].any(1).sum(-1).cpu().numpy(), 'pool': fok.sum(-1).cpu().numpy()}
+            if 'token_keep' in stash:
+                rel = FR.relations(mem.p)
+                dx = mem.dec(xq)[:, None] - mem.dec(mem.TH[lane[:, None], ids])
+                q = (dx / C.PL.WIDTH).round().long() - rel['lo']
+                inside = (q >= 0).all(-1) & (q < rel['span']).all(-1)
+                safe = torch.minimum(q.clamp_min(0), rel['span']-1)
+                row = rel['lut'][safe[...,0],safe[...,1]]
+                cmap=rel['cmap'][row.clamp_min(0)].masked_fill(~(inside & (row>=0) & fok)[...,None],-1)
+                nW=len(cells)
+                # Invert each view relation to find the matching source token for
+                # each true target cell. The extra output column absorbs invalid mappings.
+                source=torch.full((*ids.shape,nW+1),-1,device=DEV,dtype=torch.long)
+                si=torch.arange(cmap.shape[-1],device=DEV).expand_as(cmap)
+                source.scatter_(-1,torch.where(cmap>=0,cmap,nW),si)
+                source=source[:,:,:nW].transpose(1,2)
+                selected=stash['token_keep'][:,cells].gather(-1,source.clamp_min(0)[...,None]).squeeze(-1)
+                token_hit=((source>=0)&selected).any(-1)
+                out['archived_token_covered']=(archived & token_hit).sum(-1).cpu().numpy()
+                out['old_tokens_per_query']=stash['token_keep'][:,:,2:].sum((2,3)).float().mean(1).cpu().numpy()
+                if stash.get('stress',False):
+                    early=torch.arange(Fm,device=DEV)[None]<(tq[:,None]-2)
+                    eligible=(cov&early[...,None]).any(1)
+                    out['stress_eligible']=eligible.sum(-1).cpu().numpy()
+                    out['stress_frame_covered']=(covered&eligible).sum(-1).cpu().numpy()
+                    out['stress_token_covered']=(token_hit&eligible).sum(-1).cpu().numpy()
             for key, m in fam.items():
                 out['null_' + key] = (nw * m.cpu()).sum(-1).numpy(); out['n_' + key] = m.sum(-1).cpu().numpy()
             out['null_hud'] = null[:, :C.N][:, ~C.PL.tables(mem.p)['world'][:C.N].cpu()].mean(-1).numpy()

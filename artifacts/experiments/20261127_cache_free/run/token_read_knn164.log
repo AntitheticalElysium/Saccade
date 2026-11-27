@@ -1,0 +1,81 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 7 s
+chunk 2 requests 0 7 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 6.556510925292969e-07}
+chunk 3 requests 208 14 s
+chunk 4 requests 416 23 s
+chunk 5 requests 624 30 s
+chunk 6 requests 832 39 s
+saved gran_cell_tok_knn164 832 25
+saved diagnostics cell 832 poolable 781
+{
+ "0": {
+  "all": {
+   "queries": 48422,
+   "old_tokens_per_query": 162.95006402048656,
+   "own_place_share_of_old_tokens": 0.201649656898132,
+   "queries_reading_own_place": 0.9197472223369543,
+   "older_frames_per_query": 72.71723596712238
+  },
+  "history": {
+   "queries": 1255,
+   "old_tokens_per_query": 164.0,
+   "own_place_share_of_old_tokens": 0.19397531823923816,
+   "queries_reading_own_place": 1.0,
+   "older_frames_per_query": 75.21513944223108
+  },
+  "neighbour_jaccard": 0.7617864506737635
+ },
+ "2": {
+  "all": {
+   "queries": 48422,
+   "old_tokens_per_query": 162.95006402048656,
+   "own_place_share_of_old_tokens": 0.201649656898132,
+   "queries_reading_own_place": 0.9197472223369543,
+   "older_frames_per_query": 72.32212630622445
+  },
+  "history": {
+   "queries": 1255,
+   "old_tokens_per_query": 164.0,
+   "own_place_share_of_old_tokens": 0.19397531823923816,
+   "queries_reading_own_place": 1.0,
+   "older_frames_per_query": 74.87171314741036
+  },
+  "neighbour_jaccard": 0.7691912765146762
+ },
+ "4": {
+  "all": {
+   "queries": 48422,
+   "old_tokens_per_query": 162.95006402048656,
+   "own_place_share_of_old_tokens": 0.201649656898132,
+   "queries_reading_own_place": 0.9197472223369543,
+   "older_frames_per_query": 71.89880632770229
+  },
+  "history": {
+   "queries": 1255,
+   "old_tokens_per_query": 164.0,
+   "own_place_share_of_old_tokens": 0.19397531823923816,
+   "queries_reading_own_place": 1.0,
+   "older_frames_per_query": 74.5394422310757
+  },
+  "neighbour_jaccard": 0.7729620969705928
+ },
+ "6": {
+  "all": {
+   "queries": 48422,
+   "old_tokens_per_query": 162.95006402048656,
+   "own_place_share_of_old_tokens": 0.201649656898132,
+   "queries_reading_own_place": 0.9197472223369543,
+   "older_frames_per_query": 71.4792656230639
+  },
+  "history": {
+   "queries": 1255,
+   "old_tokens_per_query": 164.0,
+   "own_place_share_of_old_tokens": 0.19397531823923816,
+   "queries_reading_own_place": 1.0,
+   "older_frames_per_query": 74.0605577689243
+  },
+  "neighbour_jaccard": 0.7736586437362615
+ }
+}

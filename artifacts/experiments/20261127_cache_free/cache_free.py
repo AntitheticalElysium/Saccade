@@ -145,7 +145,19 @@ def install(den, parts):
         # granularity.py (Claude, 11-27): which frames each query may read, from the query's own affinity without the bias
         # column (frame score + age bias, which also set the level against the null); the read itself is unchanged.
         route = getattr(den, 'history_routing', None)
-        allow = pin['allow'] if 'allow' in pin else (None if route is None else route(Q[..., :-1], K[..., :-1], valid))   # [b, t, nq, k]
+        if 'allow' in pin:
+            allow = pin['allow']
+        elif route is None:
+            allow = None
+        elif getattr(route, 'with_frame_score', False):
+            allow = route(Q, K, valid, nk, score)
+        elif getattr(route, 'with_read_logits', False):
+            allow = route(Q, K, valid, nk)
+        else:
+            allow = route(Q[..., :-1], K[..., :-1], valid)
+        token_allow = None
+        if isinstance(allow, tuple):
+            allow, token_allow = allow
         pad = (-E)%8
         Q = F.pad(Q,pad=(0,pad)).flatten(0,1).transpose(1,2).contiguous()
         K = F.pad(K,pad=(0,pad)).flatten(2,3).flatten(0,1).transpose(1,2)
@@ -161,7 +173,9 @@ def install(den, parts):
             trace['null'] = att[..., -1].cpu()
         mask = None
         if allow is not None:                                            # [bt, 1, nq, k n + 1]; the null is always readable
-            mask = torch.cat([allow.flatten(0,1).repeat_interleave(n,-1), allow.new_ones(b*t,nq,1)], -1)[:, None]
+            visible = (allow.flatten(0,1).repeat_interleave(n,-1) if token_allow is None
+                       else token_allow.flatten(0,1).flatten(-2))
+            mask = torch.cat([visible, allow.new_ones(b*t,nq,1)], -1)[:, None]
             diag = getattr(den, 'history_gran_diag', None)
             if diag is not None:
                 with torch.autocast(device_type=tok.device.type, enabled=False):

@@ -27,8 +27,8 @@ LS = HERE.parent / "20261127_learned_selector" / "run"
 EPISODES, STARTS = 16, 12                                                # Codex's panel (its RESULTS.md and eval files)
 
 
-def load_selector(update):
-    st = torch.load(RUN / f"selector_{update}.pt", map_location=DEV, weights_only=False)
+def load_selector(update, prefix="selector"):
+    st = torch.load(RUN / f"{prefix}_{update}.pt", map_location=DEV, weights_only=False)
     s = FR.FrameScore(st["belief_dim"]).to(DEV)
     s.load_state_dict(st["selector"]); s.eval().requires_grad_(False)
     return s
@@ -44,6 +44,9 @@ def panel(arms):
     for arm in arms:
         if arm == "prior_rank":
             sel = lambda f, _: f[..., 0].float()
+        elif arm.startswith("exact"):
+            tag, upd = arm.rsplit("_", 1)
+            sel = load_selector(int(upd), f"{tag}_selector")
         else:
             sel = load_selector(int(arm.split("_")[1]))
         W.RUN = SPLIT

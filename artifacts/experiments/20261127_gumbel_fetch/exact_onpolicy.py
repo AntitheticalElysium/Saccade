@@ -45,7 +45,9 @@ CHUNKS = int(os.environ.get("EO_CHUNKS", 30))
 LEVELS = CA.LEVELS
 GROUP, SUBSET = CA.GROUP, CA.SUBSET
 SAVES = (10, 20, 30)
-LR, STEPS = 2e-3, 4
+LR, STEPS = float(os.environ.get("EO_LR", 2e-3)), 4
+TARGET = os.environ.get("EO_TARGET", "all")                              # "memory": credit from memory cells only
+TAG = os.environ.get("EO_TAG", "")                                       # output name suffix
 
 
 def onpolicy_fetch(mem, sel, gen, stats):
@@ -216,7 +218,7 @@ def main():
         B = torch.cat([r["belief"] for r in bank]).to(DEV)
         Y = torch.cat([r["y"] for r in bank])                            # [N, 6, 2] own, alt0..3, E4
         mcount = torch.cat([r["mcount"] for r in bank])
-        yo = Y[:, :5, 0].to(DEV)                                         # all cells
+        yo = Y[:, :5, 0 if TARGET == "all" else 1].to(DEV)               # the credit's cells
         opts = torch.cat([X[:, 3:4], X[:, 4:8]], 1)                      # [N, 5, NF] the fourth-slot options
         spread = (yo - yo[:, :1]).abs()
         scale = float(spread[:, 1:].quantile(0.7).clamp_min(1e-6))
@@ -237,9 +239,9 @@ def main():
                "prior_weight": float(selector.prior), "out_norm": float(selector.out.weight.norm()), "sec": time.time() - t0}
         log.append(rec)
         print(json.dumps(rec), flush=True)
-        (RUN / "exact_onpolicy_log.json").write_text(json.dumps(log, indent=1) + "\n")
+        (RUN / f"exact_onpolicy{TAG}_log.json").write_text(json.dumps(log, indent=1) + "\n")
         if u in SAVES:
-            torch.save({"selector": selector.state_dict(), "belief_dim": Bd, "update": u}, RUN / f"exact_selector_{u}.pt")
+            torch.save({"selector": selector.state_dict(), "belief_dim": Bd, "update": u}, RUN / f"exact{TAG}_selector_{u}.pt")
 
 
 if __name__ == "__main__":

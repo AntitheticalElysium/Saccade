@@ -41,8 +41,15 @@ def panel(arms):
     scope.update(AUDIT_EPISODES=EPISODES, AUDIT_STARTS=STARTS)
     exec(source.replace("[:8 if smoke else 120]", "[:AUDIT_EPISODES]").replace("6 if smoke else 40", "AUDIT_STARTS"), scope)
     W.LM.panel = scope["panel"]
+    TF = importlib.import_module("artifacts.experiments.20261127_gumbel_fetch.train_fixed")
+    orig_fetch = FR.FrameMemory.fetch
     for arm in arms:
-        if arm == "prior_rank":
+        FR.FrameMemory.fetch = orig_fetch
+        if arm.startswith("fixed"):                                      # 2 newest + 2 chosen (train_fixed.py)
+            fsel = (lambda f, _: f[..., 0].float()) if arm == "fixedrule" else load_selector(int(arm.split("_")[1]), "fixed_selector")
+            FR.FrameMemory.fetch = TF.panel_fetch(fsel)
+            sel = None
+        elif arm == "prior_rank":
             sel = lambda f, _: f[..., 0].float()
         elif arm.startswith("exact"):
             tag, upd = arm.rsplit("_", 1)
@@ -54,12 +61,14 @@ def panel(arms):
 
         def load(update, sel=sel, arm=arm):
             model, cfg, parts = world_load(update)
-            parts["selector"] = sel
+            if sel is not None:
+                parts["selector"] = sel
             W.RUN = RUN / arm
             W.RUN.mkdir(parents=True, exist_ok=True)
             return model, cfg, parts
         W.load_world = load
         W.reading1(2000)
+        FR.FrameMemory.fetch = orig_fetch
         print("done", arm, flush=True)
 
 

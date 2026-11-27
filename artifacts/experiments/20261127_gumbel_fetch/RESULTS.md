@@ -291,6 +291,10 @@ noise, ramp-weighted over levels 0, 2, 4 and 6. Against (cache right, read E4):
   not tested.
 - **The cache and the read are complementary at test time:** cache off +11.2%, read off +14.1%. Most of the read's
   value is memory cells (+139%).
+- **Corrected 11-27 (Codex): the two "2 newest + 2 entering" rows are confounded.** The arm took the newest and the
+  entering frames from independent rankings without removing duplicates. The entering rule breaks ties newest first,
+  and on requests without memory cells (66%) its top frame is the newest about two thirds of the time. So many of
+  those reads held only 2 distinct frames. The other rows stand.
 
 ## What this says (first pass, before sections 6-7)
 

@@ -47,6 +47,7 @@ STEP = 1e-5
 SIGNALS = ('gumbel', 'readlin', 'clara', 'nsa', 'moc_raw', 'moc_sign', 'nsa_raw', 'nsa_sign', 'pooled', 'full')
 SLOT_KEYS = ('content', 'fth', 'facts', 'kok', 'frames', 'fok', 'age')
 FIT = os.environ.get('CC_FIT') == '1'                                  # online fit of a learned coarse key (see Fitter)
+DUMP = os.environ.get('CC_DUMP') == '1'                                # features for coarse_offline.py (run/coarse_dump.pt)
 FITTERS = ('exact', 'gumbel', 'clara', 'nsa')
 
 
@@ -359,7 +360,7 @@ def main():
                 rms = lambda gs: torch.sqrt(sum((g.float() ** 2).sum() for g in gs if g is not None) / sum(g.numel() for g in gs if g is not None)).clamp_min(1e-30)
                 s0 = scores()
                 rL, rJ = rms(gL), rms(gJ)
-                shifts = {} if FIT else {'moc_raw': scores([None if g is None else -STEP * g / rL for g in gL]),
+                shifts = {} if (FIT or DUMP) else {'moc_raw': scores([None if g is None else -STEP * g / rL for g in gL]),
                           'moc_sign': scores([None if g is None else -STEP * g.sign() for g in gL]),
                           'nsa_raw': scores([None if g is None else -STEP * g / rJ for g in gJ]),
                           'nsa_sign': scores([None if g is None else -STEP * g.sign() for g in gJ])}
@@ -404,6 +405,31 @@ def main():
                         sig[key] = (sh[qi, ci] - s0[qi, ci]).tolist()
                     b = [float(benefit[i]) for i, (rj, _) in enumerate(reps) if rj == ri]
                     out_recs.append({'hist': rr['hist'], 'own': rr['own'], 'benefit': b, **sig})
+                    if DUMP:
+                        h_ = lambda t: t.detach().to('cpu', torch.float16)
+                        qv = Q[:, qi]
+                        comp = torch.stack([torch.einsum('he,hcte->hct', qv[:, a_:b_], kt[..., a_:b_]) for a_, b_ in ((0, 16), (16, 80), (80, 99), (99, 100))], -1)
+                        comp = ((comp * tv[None, ..., None]).sum(2) / tv.sum(-1).clamp_min(1)[None, :, None]).mean(0)   # [c, 4]
+                        fid = ids[fr]
+                        lt = mem.light[lane[0], fid].float()
+                        ldist = (lt - mem.light[lane[0], ids[0]].float()).norm(dim=-1)
+                        pc = pool['content'][0, 0][..., :16].float()     # the stored coarse tokens [k, n, 16]
+                        so = src[rr['w']]                                # [k] stored cell showing the owner's place
+                        def tokc(f_):
+                            s_ = so[f_]
+                            return pc[f_, s_.clamp_min(0)] if int(s_) >= 0 else None
+                        base_t = [tokc(j) for j in range(4)]
+                        red = []
+                        for f_ in fr.tolist():
+                            ct = tokc(f_)
+                            sims = [float(F.cosine_similarity(ct, bt_, 0)) for bt_ in base_t if bt_ is not None] if ct is not None else []
+                            red.append(max(sims) if sims else float('nan'))
+                        S.setdefault('dump', []).append({
+                            'q': h_(qv), 'k': h_(kt), 'v': h_(vt), 'tv': tv.cpu(), 'o': h_(o_), 'benefit': torch.tensor(b),
+                            'gumbel': gum.cpu(), 'clara': cl.cpu(), 'nsa': nsa.cpu(), 'readlin': rlin.cpu(), 'comp': comp.cpu(),
+                            'age': (tq[0] - fid).cpu(), 'own': torch.tensor(rr['own']), 'ldist': ldist.cpu(), 'red': torch.tensor(red),
+                            'base_shows': torch.tensor([bt_ is not None for bt_ in base_t]), 'pooled': s0[qi, ci].cpu(), 'full': full.cpu(),
+                            'hist': rr['hist'], 'level': S['level'], 'episode': int(args[5].flatten()[0]), 'lane': int(lane[0]), 'tq': int(tq[0])})
                     if FIT:
                         bt = torch.tensor(b, device=DEV)
                         fit_batch.append((Q[:, qi], kt, tv, {'exact': -bt, 'gumbel': gum, 'clara': cl, 'nsa': nsa}, np.array(b), rr['hist']))
@@ -453,11 +479,15 @@ def main():
     checkpoint0 = C.checkpoint
     C.checkpoint = lambda fn, *a, use_reentrant=False: fn(*a)         # the read without recomputation (exact gradients)
     try:
-        A.audit('c', G.WEIGHTS, 'coarse_fit' if FIT else 'coarse_credit', reserve=2, strategy='entering', total=4)
+        A.audit('c', G.WEIGHTS, 'coarse_dump' if DUMP else ('coarse_fit' if FIT else 'coarse_credit'), reserve=2, strategy='entering', total=4)
     finally:
         A.fixed_fetch, A.interventions, C.load, C.extend_pin = fixed0, inter0, load0, ext0
         F.scaled_dot_product_attention = _sdpa
         C.checkpoint = checkpoint0
+    if DUMP:
+        torch.save(S['dump'], C.OUT / 'coarse_dump.pt')
+        print('saved dump', len(S['dump']), flush=True)
+        return
     if FIT:
         (C.OUT / 'coarse_fit.json').write_text(json.dumps(S['fitter'].log) + '\n')
         print('saved fit log', len(S['fitter'].log), flush=True)

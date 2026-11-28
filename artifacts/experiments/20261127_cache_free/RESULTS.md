@@ -359,3 +359,44 @@ The user asked whether shared projections suffice, as in Mixture of Contexts, or
 **Online fit** (`CC_FIT=1 coarse_credit.py run`). Four copies of a learned coarse key (Native Sparse Attention's form: an MLP over the patch's 9 keys with their positions in the patch, starting as the mean-pooled key), each trained online by one signal: Adam at 1e-3, about 1,900 updates. Each owner's candidates are scored before the update that uses them. In the second half, ρ with benefit is 0.00 ± 0.01 for every trainer, the exact-benefit ceiling included. **Inconclusive:** the pooled scores spread with a within-owner standard deviation of 2.3 against Gumbel Reranking's τ = 0.5, so the relaxed mask was nearly one-hot and the exact, Gumbel and CLaRa trainers got almost no gradient. The coarse-logit trainer (linear in the score) was not saturated and also learned nothing in this run. Whether a coarse key can learn the ranking from any signal is untested.
 
 **Limits:** frozen weights; per-cell owners, not pooled window queries; the base is the rule, not a learned selection; first-order steps, not training; one seed.
+
+## The ceiling, Gumbel's temperature fixed, and the existing keys (Claude, 11-28)
+
+The user: run the ceiling and the fit with Gumbel's temperature fixed, and investigate the existing keys. `coarse_credit.py` with `CC_DUMP=1` saved the read's own keys, values, query and base output for the same 7,684 owners × 24 candidates, with each candidate's exact benefit, the four credits and its properties (`run/coarse_dump.pt`, not committed: 1.4 GB). `coarse_offline.py` fits on five folds by episode, so every number is on episodes the model never saw.
+
+**The temperature.** Gumbel Reranking: κ "modulates the contribution of the reranker score" against the Gumbel noise. Our scores spread with a standard deviation of 2.3, so they are standardised within each candidate pool before κ = 1, τ = 0.5 apply. Fixed, the relaxation trains: the learned key reaches 0.78 of the best top-8 value on its training episodes, against nothing before.
+
+Value captured is the chosen patches' total exact benefit over the best possible, pooled over owners. Random is 0.30 for the top 8 and 0.13 for the top 1.
+
+| Ranking by (held-out episodes) | Top-8 value | Top-1 value | Within-owner ρ | Its training episodes, top-8 |
+|---|---:|---:|---:|---:|
+| The target-aware Gumbel credit itself (references) | 0.99 | 0.97 | 0.90 | |
+| The untrained full-resolution score | 0.52 | 0.42 | 0.01 | |
+| The untrained pooled score | 0.48 | 0.38 | 0.00 | |
+| **Ceiling**, supervised on the exact benefit: NSA's key form | 0.48 | 0.37 | 0.01 | 0.76 |
+| the same, an unconstrained MLP on the query and the patch's keys | 0.41 | 0.34 | 0.01 | 0.73 |
+| + the patch's values | 0.34 | 0.44 | 0.00 | 0.76 |
+| + the cell's base read output | 0.43 | 0.22 | 0.00 | 0.82 |
+| **Signals** training NSA's key form: the exact benefit (relaxed top-8) | 0.32 | 0.34 | 0.01 | 0.81 |
+| Gumbel credit (relaxed top-8) | 0.31 | 0.20 | 0.01 | 0.78 |
+| CLaRa straight-through | 0.32 | 0.20 | 0.00 | 0.42 |
+| NSA coarse-logit gradient | 0.19 | 0.17 | 0.00 | 0.37 |
+
+- Every learned scorer fits its training episodes and fails on new ones, whatever trains it, the exact benefit included. The signal is not the bottleneck: at this data scale, no coarse key built from these inputs generalises a patch's value.
+- The untrained full-resolution score beats every learned one.
+
+**The existing keys.** Each part of the read's own logit, pooled over the patch, used as the ranking:
+
+| Part | Top-8 value | History cells |
+|---|---:|---:|
+| Frame bias (frame score + age bias) | 0.54 | 0.62 |
+| Place (rotary) | 0.50 | 0.57 |
+| Screen + kind | 0.45 | 0.52 |
+| Content + time key | 0.31 | 0.36 |
+| Younger | 0.30 | 0.34 |
+| Same lighting as the previous frame | 0.26 | 0.31 |
+
+- The predictable part of value is already in the place and frame-bias parts. The content part carries none (random is 0.30).
+- **Value is novelty.** Among patches showing the owner's place, the mean benefit is 0.032 when the patch's view of the place differs from the base frames' (cosine < 0.5), 0.0089 at 0.5–0.9, 0.0011 at 0.9–0.99 and 0.0010 at ≥ 0.99. That is a relation between the candidate and what is already read, not between query and key. The target-aware credit sees it through δ·(v − o), which needs the current error.
+
+**Limits:** 25 episodes and about 6,100 training owners per fold, so generalisation at P1's scale is untested; frozen features; per-cell owners; single noise draws (the benefit includes the draw's own error); the candidate mix (8 top-scored, 8 own-place, 8 random).

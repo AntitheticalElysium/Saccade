@@ -1,0 +1,35 @@
+{
+ "unit": "block",
+ "D": 1024,
+ "precision": "fp32sym",
+ "episodes": 256,
+ "steps": 8454,
+ "ms_per_step_write_32_lanes": 6.16835163853228,
+ "ms_per_step_read_32_lanes": 0.4659219898367426,
+ "window_2": {
+  "need_frames": 17072,
+  "exact_frames": 7558,
+  "cells": 118480,
+  "keyed": 86759,
+  "keyed_last": 84387,
+  "written_change": 6000,
+  "written_change_last": 4104,
+  "exact_pose_frames_share": 0.4427132146204311,
+  "keyed_cells_share": 0.7322670492910196,
+  "acc_keyed_vs_last_seen": 0.9726598969559354,
+  "acc_after_written_change": 0.684
+ },
+ "window_8": {
+  "need_frames": 14015,
+  "exact_frames": 5302,
+  "cells": 88193,
+  "keyed": 61315,
+  "keyed_last": 59375,
+  "written_change": 4483,
+  "written_change_last": 2938,
+  "exact_pose_frames_share": 0.3783089546914021,
+  "keyed_cells_share": 0.6952365834023109,
+  "acc_keyed_vs_last_seen": 0.9683601076408709,
+  "acc_after_written_change": 0.6553647111309391
+ }
+}

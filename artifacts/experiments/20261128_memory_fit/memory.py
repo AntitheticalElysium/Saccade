@@ -88,7 +88,8 @@ def episodes(n=EPISODES, seed=20261128):
 def recall(nh, setting, dtype=torch.float32, symmetric=False):
     lanes = 16 if nh >= 4096 else 32
     eps = episodes()
-    stats = {w: dict(n=0, last=0, current=0, changed=0, changed_current=0, unchanged=0, unchanged_last=0) for w in WINDOWS}
+    stats = {w: dict(n=0, last=0, current=0, changed=0, changed_current=0, unchanged=0, unchanged_last=0,
+                     written_change=0, written_change_last=0) for w in WINDOWS}
     write_s = read_s = 0.0
     steps = 0
     max_norm, active, positions = 0.0, 0.0, 0
@@ -105,6 +106,7 @@ def recall(nh, setting, dtype=torch.float32, symmetric=False):
         mem = Memory(nl, nh, NS, dtype, setting, symmetric=symmetric)
         last = torch.full((nl, 64, 64), -1, dtype=torch.long, device=DEV)
         block = torch.zeros((nl, 64, 64), dtype=torch.long, device=DEV)
+        seen_change = torch.zeros((nl, 64, 64), dtype=torch.bool, device=DEV)   # a write here already differed
         li = torch.arange(nl, device=DEV)[:, None]
         for t in range(T):
             r, c = pos[:, t, :1] + KR, pos[:, t, 1:] + KC
@@ -116,7 +118,7 @@ def recall(nh, setting, dtype=torch.float32, symmetric=False):
             torch.cuda.synchronize(); t0 = time.perf_counter()
             pred = mem.read(H).argmax(-1) + 1
             torch.cuda.synchronize(); t1 = time.perf_counter()
-            prev, pb = last[li, rr, cc], block[li, rr, cc]
+            prev, pb, sc = last[li, rr, cc], block[li, rr, cc], seen_change[li, rr, cc]
             gap = t - prev
             for w in WINDOWS:
                 a = ok & (prev >= 0) & (gap > w)
@@ -125,13 +127,17 @@ def recall(nh, setting, dtype=torch.float32, symmetric=False):
                 s["n"] += int(a.sum()); s["last"] += int((a & (pred == pb)).sum()); s["current"] += int((a & (pred == b)).sum())
                 s["changed"] += int(ch.sum()); s["changed_current"] += int((ch & (pred == b)).sum())
                 s["unchanged"] += int((a & ~ch).sum()); s["unchanged_last"] += int((a & ~ch & (pred == pb)).sum())
+                s["written_change"] += int((a & sc).sum()); s["written_change_last"] += int((a & sc & (pred == pb)).sum())
             Y = F.one_hot((b - 1).clamp(0, NS - 1), NS).to(dtype) * ok[..., None]
             torch.cuda.synchronize(); t2 = time.perf_counter()
             mem.write(H, Y)
             torch.cuda.synchronize(); t3 = time.perf_counter()
             write_s += t3 - t2; read_s += t1 - t0; steps += 1
-            last[li, rr, cc] = torch.where(ok, t, last[li, rr, cc])
-            block[li, rr, cc] = torch.where(ok, b, block[li, rr, cc])
+            l_i, k_i = ok.nonzero(as_tuple=True)                           # valid cells only (Codex: clamped
+            r_i, c_i = rr[l_i, k_i], cc[l_i, k_i]                          # out-of-map cells collided with edge cells)
+            seen_change[l_i, r_i, c_i] |= (prev[l_i, k_i] >= 0) & (block[l_i, r_i, c_i] != b[l_i, k_i])
+            last[l_i, r_i, c_i] = t
+            block[l_i, r_i, c_i] = b[l_i, k_i]
         max_norm = max(max_norm, mem.max_norm)
         print("batch", b0 // lanes, "T", T, flush=True)
     out = {"nh": nh, "setting": setting, "dtype": str(dtype), "symmetric": symmetric, "lanes": lanes, "episodes": len(eps), "steps": steps,
@@ -140,7 +146,8 @@ def recall(nh, setting, dtype=torch.float32, symmetric=False):
     for w, s in stats.items():
         out[f"window_{w}"] = s | {"acc_vs_last_seen": s["last"] / max(s["n"], 1), "acc_vs_current": s["current"] / max(s["n"], 1),
                                   "acc_changed_vs_current": s["changed_current"] / max(s["changed"], 1),
-                                  "acc_unchanged": s["unchanged_last"] / max(s["unchanged"], 1)}
+                                  "acc_unchanged": s["unchanged_last"] / max(s["unchanged"], 1),
+                                  "acc_after_written_change": s["written_change_last"] / max(s["written_change"], 1)}
     return out
 
 

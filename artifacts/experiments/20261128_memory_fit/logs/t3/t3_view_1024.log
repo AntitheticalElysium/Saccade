@@ -1,0 +1,17 @@
+window 2 batch 0 T 91
+window 2 batch 1 T 148
+window 2 batch 2 T 186
+window 2 batch 3 T 220
+window 2 batch 4 T 246
+window 2 batch 5 T 297
+window 2 batch 6 T 538
+window 2 batch 7 T 2501
+window 8 batch 0 T 91
+window 8 batch 1 T 148
+window 8 batch 2 T 186
+window 8 batch 3 T 220
+window 8 batch 4 T 246
+window 8 batch 5 T 297
+window 8 batch 6 T 538
+window 8 batch 7 T 2501
+{"unit": "view", "D": 1024, "precision": "fp32sym", "episodes": 256, "steps": 8454, "ms_per_step_write_32_lanes": 6.853608955998328, "ms_per_step_read_32_lanes": 0.6790068047167986, "window_2": {"need_frames": 17072, "exact_frames": 7558, "cells": 118480, "keyed": 60392, "keyed_last": 59471, "written_change": 4085, "written_change_last": 3164, "exact_pose_frames_share": 0.4427132146204311, "keyed_cells_share": 0.5097231600270088, "acc_keyed_vs_last_seen": 0.9847496357133395, "acc_after_written_change": 0.7745410036719707}, "window_8": {"need_frames": 14015, "exact_frames": 5302, "cells": 88193, "keyed": 38803, "keyed_last": 38040, "written_change": 2813, "written_change_last": 2050, "exact_pose_frames_share": 0.3783089546914021, "keyed_cells_share": 0.43997822956470467, "acc_keyed_vs_last_seen": 0.9803365719145427, "acc_after_written_change": 0.728759331674369}}

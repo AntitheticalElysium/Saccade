@@ -431,12 +431,16 @@ Value captured is the chosen patches' total exact benefit over the best possible
 | Its pool of 20, update 1,000 | 0.759 | 0.069 | 0.408 | 0.297 | 34 |
 | Random chunks | 0.175 | 0.012 | 0.156 | 0.100 | 85 |
 
-"Needy groups served": the share of map groups with a cell the recent frames miss that get at least one kept patch showing such a cell.
+"Needy groups served": the share of map groups with a cell the recent frames miss that get at least one kept patch showing such a cell. **Corrected 11-28 (Codex's audit, `/tmp/saccade-gp-pool-audit`, checked against its counts):** this denominator includes cells never seen before, which no retrieval can serve, so 0.40 understates service. Restricted to the 2,140 groups whose missing cell some stored older frame shows, the pool of 20 serves 91.2% (1,951) and the kept top-5 87.8% (1,879) at update 1,000.
 
 - **The retrieval learned real structure.** Its pool beats random chunks by 29% on history cells, and its ranking within the pool beats random by 10%.
-- **It loses to the hand rule on its own weights, at the rule's budget too.** So the deficit is the pool's content, not the budget or the top-5 cut.
-- **The pool rarely holds what history cells need.** 6.9% of its chunks show a place the recent frames miss; the rule's entering frames are built to show such places.
-- **Training moved the selection toward recent sightings of the own place:** kept ≤ 8 frames old 0.47 → 0.55, the training pool's share 0.16 → 0.27 over the last quarter. Service to needy groups stayed at 0.40.
+- **It loses to the hand rule on its own weights, at the rule's budget too.** So the deficit is not the budget.
+- **The deficit is a tail of groups, at both stages** (corrected 11-28; I first wrote that the pool rarely holds what history cells need). The pool misses the archived evidence for 8.8% of the groups that need it (189 groups in 39 requests), and the top-5 cut loses a further 3.4%. Codex's frozen probe on update 1,000, same requests and noise:
+  - one witness patch swapped into those 189 pools, read whole: −7.01% [−12.78, −2.57] on archived revisits, against −0.02% for a patch from the same donor frame;
+  - the witness offered to the learned top-5: 0 of 189 kept, predictions identical;
+  - the witness forced into the fifth slot: −6.64% [−12.14, −2.42], leaving +1.57% [−1.89, +6.25] to the rule.
+  The 6.9% figure above is a share of the pool's chunks, not of the needs.
+- **Training moved the selection toward recent sightings of the own place:** kept ≤ 8 frames old 0.47 → 0.55, the training pool's share 0.16 → 0.27 over the last quarter. Service on the uncorrected measure stayed at 0.40.
 - **Not the control's trigger** (the user: run the control only if this arm is positive).
 - **Read, not tested:**
   - Chunks outside the deterministic top-20 never receive gradient (the dead-route problem Mixture of Contexts addresses with drop-in).

@@ -206,6 +206,18 @@ copies are now views, and the per-bank snapshots are freed once stacked.)
    filled through the training-loss wrapper. Generation with the memory needs the banks written from
    `model.context_pass`; this test is teacher-forced.
 
+5. **GPU memory at launch (11-29, 00:01-00:08; not a numerical change).**
+   - **The cause:** the overlap fix carries 12 pending frames instead of 4, taking the carried state to 382 MB for 16
+     streams. The training loop also held its new copy on the GPU through each micro-batch's forward and backward.
+   - **The failures:** two launches ran out of memory at update 2, with peaks of 4.41-4.47 GiB on a 5.71 GiB card.
+     The second launch already used PyTorch's expandable segments.
+   - **The fix:** the carried state now lives in pinned host memory. Each micro-batch's rows are copied to the GPU,
+     and the new state goes back to the host right after the context pass.
+   - **The check:** a 3-update smoke reproduces update 1's loss terms exactly, and its gradient norms within the
+     run-to-run floor. The peak falls to 4.14 GiB, and the update takes 3.4 s (3.17 before), about 2.8 h for the
+     fine-tune.
+   - **Logs** of the two attempts: `run/logs/train_oom_attempt*.log`.
+
 ## The run (after review)
 
 `run.sh`: train 3,000 updates (saves at 500, 1,000, 2,000, 3,000), then the evaluation of the start and of each save.

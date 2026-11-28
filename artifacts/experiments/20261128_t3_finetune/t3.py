@@ -306,6 +306,8 @@ def install(model, cfg):
             if ctx is not None:
                 ctx['run'] = context_pass(den_, x0, prev_action, memory, fix, episode, valid, ctx['pos'], ctx['state'],
                                           bootstrap, ctx['gen'], diag=ctx.get('diag', False))
+                if ctx.get('to_host'):                                   # off the GPU before the forward and backward
+                    ctx['run']['new_state'] = {k_: v.cpu() for k_, v in ctx['run']['new_state'].items()}
             return inner(den_, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, *a, **kw)
         M.shortcut_loss, M.t3_wrapped, M.t3_inner = wrapped, True, inner
     return den.t3
@@ -373,8 +375,8 @@ def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', 
         d, P = cfg['data'], cfg['data']['context_prefix']
         eps = D.load_split(cfg)['train']
         spos, start = PR.label_positions(eps)
-        state = mem.empty(d['streams'])
-        rows_all = np.array_split(np.arange(d['streams']), micro)
+        state = {k_: v.cpu().pin_memory() for k_, v in mem.empty(d['streams']).items()}   # host-side (11-29: the GPU
+        rows_all = np.array_split(np.arange(d['streams']), micro)                         # held 2 copies; OOM at update 2)
         base, world_seed = saved['state']['update'], saved['world_seed']
         gen = torch.Generator(device=DEV)
         mem_ids = {id(p) for p in new}
@@ -399,8 +401,9 @@ def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', 
                 r = torch.as_tensor(rows, device=DEV)
                 gen.manual_seed(int(1_000_003 * update + 1009 * mi + 17))
                 mem.run = None
-                view = slice(int(rows[0]), int(rows[-1]) + 1)          # contiguous rows: views of the state, no copy
-                den.t3_ctx = {'pos': pos[r], 'state': {k_: v[view] for k_, v in state.items()}, 'gen': gen} if memory_on else None
+                view = slice(int(rows[0]), int(rows[-1]) + 1)          # this micro-batch's rows, copied to the GPU
+                den.t3_ctx = {'pos': pos[r], 'state': {k_: v[view].to(DEV, non_blocking=True) for k_, v in state.items()}, 'gen': gen,
+                              'to_host': True} if memory_on else None
                 terms, c_new, cache_new, rec_new = TR.p1_losses(model, D.select(chunk, rows), M.carry_rows(carry, rows), cache[rows], None,
                                                                 cfg, boot[rows], update, fw[rows], record[rows], TR.gaze_rows(ctrl, rows, steps))
                 if smoke and u == 1:
@@ -412,7 +415,7 @@ def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', 
                           f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.2f} GiB', flush=True)
                 if memory_on:
                     run = den.t3_ctx['run']
-                    put_state(state, view, run['new_state'])                # after the backward that read the old rows
+                    put_state(state, view, run['new_state'])                # host copies, written after the backward
                     for b in run['bank']:
                         wstat.append(b['wts'].detach()[b['wrote']])
                 M.carry_put(carry, rows, c_new)

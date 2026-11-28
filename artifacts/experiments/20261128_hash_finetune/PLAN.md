@@ -31,7 +31,7 @@ Vector-HaSH's memory, one per stream.
 |---|---|---|
 | Grid modules: one-hot phases, path-integrated by velocity | The place of a world cell seen at screen cell c is decision 6's learned code, θ_frame + ψ[c] (the frame's phases from the sensed motion, plus the camera's learned per-cell offset), frozen. Its grid layer is the code's own [cos, sin] embedding | Codex; the agreed location representation (decision 6) |
 | θ = 2.5 (for one-hot g with 4 active entries) | θ = 5.077, giving the original scaffold's mean active count on the same DEV cells (8.61) | g now has 64 continuous entries; matching the published operating point's sparsity |
-| A sensory pattern per place | Per world cell (62 per frame): the clean coarse latent (16), the fine latent where the eye looked (64) and that availability (1) | Codex; our percept is the world's own clean target, detached |
+| A sensory pattern per place | Per world cell (62 per frame): its clean coarse latent (16 channels), observed every frame | Codex's review of e8ba251f: with the fine latent zero-filled where the eye did not look, every admitted write drew the fine recall toward zero (0.9999 → 0.125 after seven writes). The first fine-tune is coarse-only; fine channels will be written only where observed |
 | Writes every observation | Up to 16 cells per frame, those the memory recalls worst at their address, in the world's metric (squared error over the observed channels). Unit weight (Codex) | HaSH's recognition signal ("recall" against "new memory creation", "One-shot robust recognition memory"), in its spatial form (Codex). The budget is a compute limit, checked against writing every cell (below) |
 | No reader | The recall enters every denoiser layer through the T3 run's injection. World-cell tokens get their cell's recall; glimpse tokens get the recall of the cell they show; HUD, the agent's cell and lighting get none | The same read-in as World-T3, so the comparison isolates the memory |
 | Read and write each step | A frame's recall is read before its own write (frames ≤ t − 1). The chunk's prefix keeps the recall it had as new frames, and each frame is written once | Teacher forcing over P1's overlapping chunks |
@@ -90,12 +90,29 @@ At updates 500, 1,000, 2,000 and 3,000, plus the start.
   - recent returns;
   - new cells;
   - HUD, glimpse and lighting.
-- **Recall after an observed change.**
+- **Recall after an observed change, split by admission** (Codex). Archived cells whose latest observed change was
+  admitted before the revisit, against those whose change was never admitted. The labels map each admitted write to
+  its world cell. The T3-comparable label (a change seen early enough) is kept.
 - **The memory's own coarse recall error**, logged during training.
 - **Gate norms and the injection's gradient norm** against the backbone's.
 - **Cost:** the full update with the memory against without, at 64 and 256 steps.
 
+## Choosing the budget on real latents (`hash.py replay`, before the run)
+
+Codex: 16 against 8 differ by 0.1 point on one-hot blocks, so the budget is chosen on real coarse latents.
+
+- **Setup:** P1.5's frozen encoder on the evaluation's DEV streams, with the memory alone (no world, nothing trained).
+- **Budgets:** 8, 16, and every cell (62), as HaSH writes.
+- **Measures:**
+  - recall error at archived revisits, against the zero recall and against the cell's own latest sighting, at exact
+    and unseen poses;
+  - after a change, whether the new content was admitted, and the error either way.
+- **Rule (fixed before the run):** the budget with the lowest archived recall error. Results in `run/replay.json`.
+
 ## Checks before the run
+
+(The numbers below are for the first, 81-channel value. The coarse-only reruns are recorded under "Coarse-only reruns" once
+they are done.)
 
 **Parity** (`run/parity.json`):
 1. **Zero gates.**
@@ -145,7 +162,9 @@ falls as the streams' memories fill: 17.2 → 12.6 → 8.0 per cell over three u
 - **Codex's deferred update is not used.** It keeps the pending factors and consolidates P every 64 slots. It is
   exact, and is the first optimisation if this works.
 
-## The run (after review)
+## The run
 
-`run.sh`: train 3,000 updates, then evaluate the start and each save. It runs after the T3 run, through
-`../20261128_t3_finetune/overnight.sh`, with no other GPU job meanwhile.
+`run.sh`: train 3,000 updates, then evaluate the start and each save.
+- **When:** after the T3 run frees the GPU, once the coarse-only parity, smoke, evaluator smoke and replay pass.
+- **How:** launched on its own. Codex: the combined `overnight.sh` would start HaSH even if T3 failed, and could
+  report success after either failure, so it is not used.

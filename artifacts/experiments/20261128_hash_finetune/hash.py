@@ -16,8 +16,10 @@ hippocampus serves a cortex.
 - the place of a world cell seen at screen cell c from a frame: decision 6's learned code, theta_frame + psi[c]
   (Codex), its grid layer the code's own [cos, sin] embedding (HaSH's is one-hot module phases); theta set to give the
   original scaffold's sparsity (scaffold check);
-- per world cell (62 per frame) the stored pattern is the clean coarse latent, the fine latent where the eye looked
-  and that availability (Codex);
+- per world cell (62 per frame) the stored pattern is the clean coarse latent (16), observed every frame. Codex's
+  review of e8ba251f: with the fine latent zero-filled where the eye did not look, every such admitted write drew the
+  fine recall toward zero (0.9999 -> 0.125 after seven); the first fine-tune is coarse-only, and fine channels will
+  update only where observed;
 - which cells a frame writes: up to the budget, those whose content the memory recalls worst at their address, in the
   world's metric: HaSH's recognition signal ("recall" against "new memory creation") in its spatial form (Codex),
   unit weight (Codex). HaSH itself writes every observation; the budget is checked against that on true blocks;
@@ -51,8 +53,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CFG = yaml.safe_load((HERE / 'config.yaml').read_text())
 OUT = HERE / 'run'
-DV = 16 + 64 + 1                  # a stored cell: coarse latent, fine latent (where observed), availability
-FINE, AVAIL = slice(16, 80), 80
+DV = 16                           # a stored cell: its clean coarse latent (coarse-only first fine-tune, Codex)
 
 
 # ---------------------------------------------------------------- the memory
@@ -137,13 +138,8 @@ class HaSH(nn.Module):
         Pm.copy_(0.5 * (Pm + Pm.mT))
 
     def values(self, x0, fix):
-        """The stored pattern of every world cell of every frame [B, L, nW, DV] (clean percept, detached)."""
-        p, g = x0[0].float(), x0[1].float()
-        B, L = p.shape[:2]
-        win = M.window(fix)[..., None]
-        fine = torch.zeros(B, L, N, 64, device=DEV).scatter(2, win.expand(-1, -1, -1, 64), g)
-        av = torch.zeros(B, L, N, 1, device=DEV).scatter(2, win, 1.0)
-        return torch.cat([p, fine, av], -1)[:, :, self.cells]
+        """The stored pattern of every world cell of every frame [B, L, nW, DV]: its clean coarse latent, detached."""
+        return x0[0].float()[:, :, self.cells]
 
     def tokens(self, r, fix):
         """World-cell recalls [B, L, nW, DV] -> per percept token [B, L, NT, DV]: a world cell's token its recall, a
@@ -176,9 +172,6 @@ class HaSH(nn.Module):
         tops = torch.zeros(B, L, k, dtype=torch.long, device=DEV)
         Wm, Pm, suid = state['W'], state['P'], state['uid']
         eye = torch.eye(self.Nh, device=DEV, dtype=torch.float64) / self.eps2
-        mask = torch.ones(dv, device=DEV)
-        if dv == DV:
-            mask[AVAIL] = 0.0
         for t in range(first, L):
             ok = valid[:, t]
             new = ok & (uid[:, t] != suid)
@@ -195,10 +188,7 @@ class HaSH(nn.Module):
             if replay is not None:
                 top = replay[:, t]
             else:                                                        # recognition: the worst-recalled cells first
-                m = mask.expand_as(s).clone()
-                if dv == DV:
-                    m[..., FINE] = s[..., AVAIL:AVAIL + 1]               # fine channels only where the eye looked
-                top = ((s - r) ** 2 * m).sum(-1).topk(k, -1).indices
+                top = ((s - r) ** 2).sum(-1).topk(k, -1).indices
             tops[:, t] = top
             self.write(Wm, Pm, idx, val, s, r, top, ok)
         if carry_prefix:
@@ -356,6 +346,57 @@ def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', 
         return times
 
 
+def change_times(episodes, rows):
+    """Per DEV episode, frame t and map cell: the latest frame <= t - 1 at which the cell's block was seen different from
+    its previous sighting (-1: none). Simulator labels, for the readings only."""
+    with np.load(W.S.LABELS / 's0_dev_labels.npz') as a:
+        spos, sview = a['s_pos'].astype(np.int64), a['s_view'].reshape(len(a['s_view']), -1).astype(np.int64)
+    out = []
+    for e, s0 in zip(episodes, rows):
+        T = e.T + 1
+        pos, view = spos[s0:s0 + T], sview[s0:s0 + T]
+        blk = np.full((64, 64), -999, np.int64)
+        lchg = np.full((64, 64), -1, np.int64)
+        lc = np.full((T, MAP), -1, np.int64)
+        for t in range(T):
+            r, c = pos[t, 0] + KR, pos[t, 1] + KC
+            inb = (r >= 0) & (r < 64) & (c >= 0) & (c < 64)
+            rr, cc = r[inb], c[inb]
+            lc[t][inb] = lchg[rr, cc]
+            b = view[t][inb]
+            ch = (blk[rr, cc] != -999) & (blk[rr, cc] != b)
+            lchg[rr[ch], cc[ch]] = t
+            blk[rr, cc] = b
+        out.append(lc)
+    return out
+
+
+def record_admissions(adm, tops, ep, ts, valid, labs, cells, first):
+    """Every admitted write's world cell (episode, row, col) -> the frames it was written at (labels' geometry, for the
+    readings only). tops [B, L, k] world-cell indices; ep / ts [B, L] numpy."""
+    tops = tops.cpu().numpy()
+    vv = valid.cpu().numpy()
+    for b in range(tops.shape[0]):
+        for t in range(first, tops.shape[1]):
+            if not vv[b, t] or ep[b, t] < 0:
+                continue
+            e, q = int(ep[b, t]), int(ts[b, t])
+            pos = labs[e]['pos'][q]
+            for w in tops[b, t]:
+                c = int(cells[w])
+                adm.setdefault((e, int(pos[0] + KR[c]), int(pos[1] + KC[c])), []).append(q)
+
+
+def admitted_after_change(adm, lab, lc, e, t):
+    """[MAP] bool: the cell's latest observed change (before t) was followed by an admitted write of it before t."""
+    out = np.zeros(MAP, bool)
+    pos = lab['pos'][t]
+    for k in np.flatnonzero(lc[t] >= 0):
+        f = int(lc[t, k])
+        out[k] = any(f <= a <= t - 1 for a in adm.get((e, int(pos[0] + KR[k]), int(pos[1] + KC[k])), ()))
+    return out
+
+
 # ---------------------------------------------------------------- evaluation (the T3 run's panel, requests and readings)
 
 def load(weights):
@@ -393,6 +434,8 @@ def evaluate(weights, label, chunks=None, model_hook=None):
     streams = PR.PosStreams(episodes, d['streams'], P, seed=E_['seed'], targets_offsets=D.frame_offsets(episodes))
     spos, start = AU.parts_from_dev(episodes)
     labs = T3.label_tables(episodes, start, 1, E_['reach'])            # HaSH reads frames <= t - 1
+    lcs = change_times(episodes, start)
+    adm = {}                                                             # (episode, row, col) -> admitted frames
     carry = model.belief.initial(d['streams'], DEV)
     cache = torch.zeros_like(saved['cache'], device=DEV)
     record = model.record.zero(d['streams'], DEV)
@@ -425,9 +468,12 @@ def evaluate(weights, label, chunks=None, model_hook=None):
             ex = torch.as_tensor(np.array([l_['exact_at'][q] >= 0 for l_, q in zip(lab, tt)]))
             cw = torch.as_tensor(np.stack([l_['changed'][q] for l_, q in zip(lab, tt)]))
             mv = torch.as_tensor(np.array([l_['moved'][q] for l_, q in zip(lab, tt)]))
+            lcm = torch.as_tensor(np.stack([lcs[e][q] >= 0 for e, q in zip(ee, tt)]))
+            aac = torch.as_tensor(np.stack([admitted_after_change(adm, labs[e], lcs[e], e, q) for e, q in zip(ee, tt)]))
             masks = {'previous_still': (kd == 0) & ~mv[:, None], 'previous_moved': (kd == 0) & mv[:, None],
                      'recent_return': kd == 1, 'archived': kd == 2, 'archived_exact_pose': (kd == 2) & ex[:, None],
                      'archived_unseen_pose': (kd == 2) & ~ex[:, None], 'archived_changed_written': (kd == 2) & cw,
+                     'archived_changed_admitted': (kd == 2) & lcm & aac, 'archived_changed_not_admitted': (kd == 2) & lcm & ~aac,
                      'new': kd == 3}
             # supplied evidence: each archived world cell's recall replaced by its pattern at its latest sighting
             orc = get(ctx['reads']).clone()                              # [n, P + 1, nW, DV]
@@ -472,8 +518,9 @@ def evaluate(weights, label, chunks=None, model_hook=None):
         ctx = den_.hash_eval
         with torch.no_grad():
             s_all = mem.values(x0, fix)
-            reads, fr, _ = mem.chunk(s_all, ctx['pos'], episode, valid, ctx['state'], src=ctx['foreign'])
+            reads, fr, tops = mem.chunk(s_all, ctx['pos'], episode, valid, ctx['state'], src=ctx['foreign'])
             ctx.update(reads=reads, foreign_reads=fr)
+            record_admissions(adm, tops, ctx['ep'], ctx['ts'], valid, labs, mem.cells.cpu().numpy(), P)
             for b in range(valid.shape[0]):
                 for t in range(P, valid.shape[1]):
                     if bool(valid[b, t]) and ctx['ep'][b, t] >= 0:
@@ -710,6 +757,106 @@ def scaffold():
     print(json.dumps(res, indent=1), flush=True)
 
 
+@torch.no_grad()
+def replay():
+    """Codex (review of e8ba251f): choose the per-frame budget on real coarse latents, not one-hot blocks. The memory
+    alone (no world, nothing trained) on P1.5's frozen encoder's clean coarse latents, over the evaluation's DEV panel
+    and streams (16 streams, 12 chunks, the first 2 unscored), budgets 8 and 16, and every world cell (62) as HaSH writes:
+    - recall error at archived revisits (squared error over the 16 channels), against the zero recall and against the
+      cell's own latest sighting (an ideal per-cell memory), at exact and unseen poses;
+    - after a change: whether the cell's latest observed change was admitted before the revisit, and the error either way.
+    Decision fixed before the run: the budget with the lowest archived recall error."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    saved = torch.load(ROOT / CFG['start'], map_location='cpu', weights_only=False)
+    cfg = saved['cfg']
+    model = M.M0(cfg).to(DEV)
+    model.load_state_dict(saved['model'])
+    model.eval()
+
+    class Den:
+        W, blocks = 256, [None] * 8
+    mem = HaSH(Den, PL.load()).to(DEV)
+    d, P, E_ = cfg['data'], CTX_P, CFG['eval']
+    episodes, _ = dev_panel()
+    spos, start = AU.parts_from_dev(episodes)
+    labs = T3.label_tables(episodes, start, 1, E_['reach'])
+    lcs = change_times(episodes, start)
+    cells = mem.cells.cpu().numpy()
+    res = {}
+    for admit in (16, 8, mem.nW):
+        t0 = time.time()
+        streams = PR.PosStreams(episodes, d['streams'], P, seed=E_['seed'], targets_offsets=D.frame_offsets(episodes))
+        state = mem.empty(d['streams'])
+        adm, last_val = {}, {}
+        acc = {k: 0.0 for k in ('arch_err', 'arch_zero', 'arch_last', 'arch_n', 'exact_err', 'exact_last', 'exact_n',
+                                'unseen_err', 'unseen_last', 'unseen_n', 'chg_adm_n', 'chg_adm_err', 'chg_not_n', 'chg_not_err',
+                                'chg_adm_last', 'chg_not_last')}
+        for u in range(1, E_['chunks'] + 1):
+            chunk = streams.next(64)
+            tt = TR.tensors(chunk, DEV)
+            with TR.autocast(DEV, cfg):
+                pc = torch.cat([model.perception(tt['frames'][r0:r0 + 8], tt['fixation'][r0:r0 + 8]).p.float()
+                                for r0 in range(0, d['streams'], 8)])
+            s_all = pc[:, :, mem.cells]
+            pos = T3.positions(chunk, spos, start)
+            for rows in np.array_split(np.arange(d['streams']), 2):
+                view = slice(int(rows[0]), int(rows[-1]) + 1)
+                reads, _, tops = mem.chunk(s_all[view], pos[view], tt['episode'][view], tt['valid'][view],
+                                           {k: v[view] for k, v in state.items()}, admit=admit)
+                epi, tsi = chunk['ep_index'][rows], chunk['ts'][rows]
+                record_admissions(adm, tops, epi, tsi, tt['valid'][view], labs, cells, P)
+                err = (reads - s_all[view]).square().sum(-1).cpu().numpy()       # [b, L, nW]
+                sv = s_all[view].cpu().numpy()
+                for b in range(len(rows)):
+                    for t in range(P, reads.shape[1]):
+                        if not bool(tt['valid'][view][b, t]) or epi[b, t] < 0:
+                            continue
+                        e, q = int(epi[b, t]), int(tsi[b, t])
+                        lab = labs[e]
+                        ps = lab['pos'][q]
+                        keys = [(e, int(ps[0] + KR[c]), int(ps[1] + KC[c])) for c in cells]
+                        if u > E_['warm']:
+                            kind = lab['kind'][q][cells]
+                            ex = lab['exact_at'][q] >= 0
+                            chg = lcs[e][q][cells] >= 0
+                            aac = admitted_after_change(adm, lab, lcs[e], e, q)[cells]
+                            for w in np.flatnonzero(kind == 2):
+                                lv = last_val.get(keys[w])
+                                if lv is None:
+                                    continue
+                                el = float(((lv - sv[b, t, w]) ** 2).sum())
+                                acc['arch_err'] += err[b, t, w]; acc['arch_zero'] += float((sv[b, t, w] ** 2).sum())
+                                acc['arch_last'] += el; acc['arch_n'] += 1
+                                g = 'exact' if ex else 'unseen'
+                                acc[g + '_err'] += err[b, t, w]; acc[g + '_last'] += el; acc[g + '_n'] += 1
+                                if chg[w]:
+                                    g = 'chg_adm' if aac[w] else 'chg_not'
+                                    acc[g + '_n'] += 1; acc[g + '_err'] += err[b, t, w]; acc[g + '_last'] += el
+                        for w, kk in enumerate(keys):                    # this frame's sightings, after its reads
+                            last_val[kk] = sv[b, t, w]
+        n = lambda k: max(acc[k], 1)
+        res[f'admit_{admit}'] = {
+            'archived_cells': int(acc['arch_n']),
+            'archived_recall_error': acc['arch_err'] / n('arch_n'),
+            'archived_zero_recall_error': acc['arch_zero'] / n('arch_n'),
+            'archived_latest_sighting_error': acc['arch_last'] / n('arch_n'),
+            'exact_pose': {'cells': int(acc['exact_n']), 'recall_error': acc['exact_err'] / n('exact_n'),
+                           'latest_sighting_error': acc['exact_last'] / n('exact_n')},
+            'unseen_pose': {'cells': int(acc['unseen_n']), 'recall_error': acc['unseen_err'] / n('unseen_n'),
+                            'latest_sighting_error': acc['unseen_last'] / n('unseen_n')},
+            'changed_admitted': {'cells': int(acc['chg_adm_n']), 'recall_error': acc['chg_adm_err'] / n('chg_adm_n'),
+                                 'latest_sighting_error': acc['chg_adm_last'] / n('chg_adm_n')},
+            'changed_not_admitted': {'cells': int(acc['chg_not_n']), 'recall_error': acc['chg_not_err'] / n('chg_not_n'),
+                                     'latest_sighting_error': acc['chg_not_last'] / n('chg_not_n')},
+            'sec': time.time() - t0}
+        print(admit, json.dumps(res[f'admit_{admit}']), flush=True)
+        (OUT / 'replay.json').write_text(json.dumps(res, indent=1) + '\n')
+    best = min((k for k in res if k != f'admit_{mem.nW}'), key=lambda k: res[k]['archived_recall_error'])
+    res['decision'] = {'rule': 'the budget (8 or 16) with the lowest archived recall error', 'chosen': best}
+    (OUT / 'replay.json').write_text(json.dumps(res, indent=1) + '\n')
+    print(json.dumps(res['decision']), flush=True)
+
+
 # ---------------------------------------------------------------- checks
 
 def reference(mem, s_all, pos, uid, valid, st, tops, first):
@@ -871,6 +1018,8 @@ if __name__ == '__main__':
         scaffold()
     elif cmd == 'parity':
         parity()
+    elif cmd == 'replay':
+        replay()
     elif cmd == 'smoke':
         train(updates=3, smoke=True, label='smoke', saves=[])
     elif cmd == 'cost':

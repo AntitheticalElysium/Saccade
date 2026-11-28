@@ -5,6 +5,7 @@ set -euo pipefail
 REPO=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA
 HERE=$REPO/artifacts/experiments/20261128_t3_finetune
 export MAMBA_DETERMINISTIC=1 LOC_DEVICE=cuda JAX_PLATFORMS=cpu OMP_NUM_THREADS=4 PYTHONPATH=$REPO
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # 11-29: fragmentation (0.3 GiB reserved, unused) caused an OOM at update 2
 PY=$REPO/.venv/bin/python
 mkdir -p $HERE/run/logs
 cd $REPO

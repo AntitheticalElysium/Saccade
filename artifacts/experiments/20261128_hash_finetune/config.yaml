@@ -21,10 +21,11 @@ scaffold:
 memory:
   epsilon: 0.01            # HaSH's iterative pseudoinverse, theta0 = I / eps^2 (pseudotrain_3d_iterative_step; Methods).
   write_weight: 1.0        # Codex: every admitted write at unit weight (HaSH's pseudoinverse has none).
-  value: coarse_fine_available
-                           # Codex: per world cell, the clean coarse latent (16), the fine latent where the eye observed
-                           # the cell (64, else 0) and that availability (1): 81 channels. The percept is the world's own
-                           # clean target, detached (HaSH stores the sensory pattern itself).
+  value: coarse           # Per world cell, its clean coarse latent (16 channels), detached (HaSH stores the sensory
+                           # pattern itself). Codex's review of e8ba251f: with the fine latent zero-filled where the eye
+                           # did not look, every admitted write drew the fine recall toward zero (0.9999 -> 0.125 after
+                           # seven); the first fine-tune is coarse-only (Codex), fine channels to update only where
+                           # observed later.
   admit_per_frame: 16      # The compute budget: writes per stream-frame. HaSH writes every observation (run_grid_cells_2d
                            # trains W_sp, W_ps at every step). Which cells: HaSH's recognition signal in its spatial form
                            # (Codex; paper, "One-shot robust recognition memory": novelty decides "recall" against "new
@@ -32,7 +33,9 @@ memory:
                            # metric (squared error over the observed channels), largest first. Checked on true blocks
                            # (run/scaffold.json, 48 DEV episodes, 40,590 archived revisits): writing every world cell
                            # recalls 86.0%, the 16 worst-recalled 89.5%, 8: 89.4%, 4: 86.0% (the original scaffold
-                           # writing every cell: 91.6%). 16 is the best measured.
+                           # writing every cell: 91.6%). Codex: 16 vs 8 differ by 0.1 point there, so the budget is chosen
+                           # on real coarse latents (hash.py replay, the encoder frozen; rule fixed before the run: the
+                           # lowest archived recall error).
 
 inject:                    # the same injection as the T3 run (World-T3 Eq. 6), so the two runs differ in the memory only:
                            # each layer adds gamma (.) W_out r after its attention; gamma starts at zero (the start is P1.5).

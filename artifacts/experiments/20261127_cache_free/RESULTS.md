@@ -328,3 +328,34 @@ Windows against single cells: −0.08% [−0.29, +0.10]; against blocks −0.11%
 A second run reproduced these within 3%. The read of the selection with its gradient (naive einsum, 8 frames per timing, since 64 ran out of memory) costs 0.39 ms per drawn frame for 32 tokens per cell, 0.74 ms for 164, and 1.06 ms for 2+2 frames gathered per block. For per-cell retrieval the selection dominates. Per-cell retrieval over every stored token is withdrawn as a design: its selection costs 60× the region form and scales with every stored token.
 
 **Limits:** frozen weights trained with two whole older frames per query, so the many-sighting arms hand the read a mix it never learned to weigh; one seed; untrained pooled keys were not quality-tested here (Codex: 11 region keys reach 88%).
+
+## How would the coarse retrieval learn? (Claude, 11-28)
+
+The user asked whether shared projections suffice, as in Mixture of Contexts, or whether the coarse read should contribute to prediction, as in Native Sparse Attention, and whether Gumbel Reranking or CLaRa would give pooled-patch selection a cheap, meaningful gradient.
+
+**How the four train their selection** (primary sources):
+- Mixture of Contexts (2508.21058): "while top-k itself is non-differentiable, the model learns indirectly through the attention mechanism on selected chunks". Unselected chunks are reached only by random context drop-in. No ablation isolates whether the router itself improves.
+- Native Sparse Attention (2502.11089): the compressed attention is a gated output branch, and the selection scores are that branch's own attention probabilities (Eq. 8). Each branch has independent keys and values "to prevent shortcut learning". Its auxiliary-loss and parameter-free selectors both trained worse.
+- Gumbel Reranking (2502.11116): a soft mask multiplies the attention weights of every candidate (relaxed top-k, τ = 0.5, κ = 1.0), so training reads all candidates.
+- CLaRa (2511.18659): a straight-through top-k, Z = Z_hard + Z_soft − SG(Z_soft); the gradient substitutes a candidate's embedding into a selected slot.
+
+**Credit fidelity** (`coarse_credit.py run | report`). Frozen C-800 control, granularity's requests, noise and levels; base read = the 2+2 rule. Up to 2 history and 2 other map cells per request (7,684 owners) and 24 candidate 3×3 patches each (8 the dense read weights most, 8 showing the owner's place, 8 random). The exact benefit adds that one patch to that owner's read and measures the world's full loss in fp32 (duplicate base replicas differ by exactly 0; median |benefit| 3.5e-5 of a base loss of 7.7). Each signal's push on the candidate's coarse score is computed from one fp32 backward at the base. Owner-level Spearman, episode bootstrap:
+
+| Signal | ρ with exact benefit | History cells | Top-1 (chance 0.05) |
+|---|---:|---:|---:|
+| Gumbel Reranking's relaxed mask (−dL/dm at m = 0) | 0.896 [0.890, 0.901] | 0.930 | 0.78 |
+| The exact read with the patch added, linearised | 0.897 [0.892, 0.903] | 0.935 | 0.79 |
+| Native Sparse Attention's coarse-logit gradient (mean-pooled keys and values) | 0.292 [0.268, 0.313] | 0.376 | 0.19 |
+| CLaRa's straight-through credit (slots = the owner's selected old patches) | 0.288 [0.275, 0.304] | 0.313 | 0.15 |
+| Mixture of Contexts: pooled-score change after one step of the read's parameters (raw / sign) | −0.001 / +0.001 | −0.032 / −0.017 | 0.11 / 0.10 |
+| Native Sparse Attention through mean-pooled copies of the read's projections (raw / sign) | +0.006 / 0.000 | −0.025 / −0.022 | 0.09 / 0.11 |
+| The untrained pooled score itself | 0.001 | 0.019 | 0.11 |
+| The full-resolution patch score (logsumexp of the owner's logits) | 0.006 | 0.048 | 0.19 |
+
+- The Gumbel credit has the exact benefit's sign on 99.3% of the 65,118 candidates with |benefit| > 1e-4, with a median magnitude ratio of 1.09. The readings are the same at every noise level (0.89–0.90).
+- Attention similarity is not usefulness. Even the full-resolution score ranks candidates by value at chance.
+- Value is heavy-tailed. Patches showing the owner's place are worth 0.0062 on average (0.030 for history cells) against −0.00006 for the others, but only 51% of them help (others 43%), and "shows my place" ranks a cell's candidates at chance (0.017).
+
+**Online fit** (`CC_FIT=1 coarse_credit.py run`). Four copies of a learned coarse key (Native Sparse Attention's form: an MLP over the patch's 9 keys with their positions in the patch, starting as the mean-pooled key), each trained online by one signal: Adam at 1e-3, about 1,900 updates. Each owner's candidates are scored before the update that uses them. In the second half, ρ with benefit is 0.00 ± 0.01 for every trainer, the exact-benefit ceiling included. **Inconclusive:** the pooled scores spread with a within-owner standard deviation of 2.3 against Gumbel Reranking's τ = 0.5, so the relaxed mask was nearly one-hot and the exact, Gumbel and CLaRa trainers got almost no gradient. The coarse-logit trainer (linear in the score) was not saturated and also learned nothing in this run. Whether a coarse key can learn the ranking from any signal is untested.
+
+**Limits:** frozen weights; per-cell owners, not pooled window queries; the base is the rule, not a learned selection; first-order steps, not training; one seed.

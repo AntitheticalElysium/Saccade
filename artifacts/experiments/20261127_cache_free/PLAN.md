@@ -35,3 +35,21 @@ Evaluate C-408 and the endpoint on both 4+4 and 0+8 on identical DEV requests. R
 Additions (Claude, 11-27, before the zero-guarantee endpoint was read). The entering rank scores the latest frame zero by construction: its entering share is the drawn view minus what the previous frame shows, which for the previous frame itself is empty. So without a guarantee the latest frame enters only on ties. Every zero-guarantee loss change is therefore split by whether the fetch held the latest frame (`latest_split.py`): a reader thrown by an unfamiliar fetch would lose where it is present too, while withheld information loses only where it is missing. The matched control (`no_guarantees.sh control`) repeats the same 392 updates from C-408 on the unreserved stream (same seed, same groups and rates) with four guaranteed; without it a zero-guarantee gain cannot be told from ordinary continued training. Smaller budgets are also read with two guaranteed (2+4 and 2+2, `no_guarantees.sh budget2`), so that the budget effect is not the withheld latest frame again.
 
 Use the actual C sampler for recorded-motion dreams, with the same dream-write policy across compared quotas. The full-payload no-reservation diagnostic should allow every committed dreamed observation to enter competition. Keep the real archive immutable. Time the lower total budgets with the full P1 update harness and steady streaming benchmark. A shorter-budget adaptation arm is warranted if a promising budget has a material frozen-model penalty that could reflect distribution shift. It starts after the eight-frame main run and uses a bounded continuation.
+
+## Gumbel-relaxed patch retrieval, full fine-tune of P1.5 (Claude, 11-28; the user: "write it, launch it")
+
+`gumbel_patch.py`: P1.5 checkpoint 10 fine-tuned as a whole into C (temporal attention off) for 1,000 updates.
+- **The read:** every query reads the 2 most recent frames whole, plus its group's candidate 3×3 patches (granularity's 12 groups; 10 chunks per stored frame, the lighting token as one).
+  - Candidates: each group's 20 chunks of frames before t − 2 by the read's own pooled logit, with no parameter added.
+  - Training: Gumbel Reranking's relaxed top-5 mask over the 20 (scores standardised in the pool, κ = 1, τ = 0.5). log M is added to the chunk tokens' logits, so the world's loss trains the score through the read's projections.
+  - Evaluation: the top 5.
+- **The recipe:** `bench_p1.py`'s full P1 update. P1.5's streams, chooser, carried states and AdamW (groups, final rates, moments) for every P1.5 parameter; P1's full objective (harmoniser over all groups, forecast windows, gaze rows); 64-step chunks, 2 micro-batches. New weights at 1e-4, warmed over 100 updates, decay 0.01 (`continued_stage_b.py`).
+- **Episode ends inside a chunk:** a lane's ending episode is copied to a spare lane before the reset, so no drawn frame loses its history (without this, 14–26% did).
+- **Checks passed before launch** (`run/gumbel_patch/`):
+  - Parity against cache_free's read on the C-800 weights, fp32: whole frames 8.0e-6, the candidate path with the 2 entering frames' 20 chunks 9.5e-6 (output scale 2.26; bf16 0.07, rounding).
+  - Smoke: the log-mask gradient is nonzero and grows with the read's output weights; 4.5 s per update, peak 3.65 GB.
+- **Readings, fixed now:**
+  - training curves (every loss term, the pool's age, the share of candidates ≤ 8 frames old, the score spread);
+  - at updates 500 and 1,000 on the DEV panel (granularity's 781 poolable requests), every family's loss with the learned retrieval against the same weights read by the 2+2 rule, with C-800 as context;
+  - the dissection of the picks (age, own place, novelty against the base) and the selection's credit fidelity on the trained weights.
+- **The control** (the user: only if this arm is positive) must run in this harness, with the rule's frames as the candidates.

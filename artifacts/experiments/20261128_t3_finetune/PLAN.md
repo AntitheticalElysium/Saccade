@@ -68,7 +68,7 @@ The readings are all on the same 48 DEV episodes, the same requests, levels and 
 | The gain is 3,000 more updates of the whole model, not the memory | Memory **emptied** (no writes, so the read is the learned base W2⁽⁰⁾ φ(k)) against the memory intact. If that test succeeds, a matched no-memory fine-tune (same updates, same stream) follows as the control, run only after success |
 | The memory helps through its statistics, not its content | A **foreign** memory (another stream's episode, read at this stream's poses) |
 | The read is right where the pose was seen, but cannot align a shifted view | Every cell reading split into **archived cells at an exact written pose** and **at an unseen pose** |
-| A null comes from storage or retrieval, not from uptake | Codex's **supplied evidence**: the target's read replaced, in every bank, by a stored frame's own value in the same latent basis. At an exact pose this is its latest visit; otherwise it is the stored view covering most of the archived cells, shifted onto the target's screen. The labels' geometry is used for this diagnostic only |
+| A null comes from storage or retrieval, not from uptake | Codex's **supplied evidence**: in every bank, each archived cell's slot of the target's read is replaced by the same cell's slot in the latest stored frame that showed it, in the same latent basis. Every other slot keeps the memory's read. The labels' geometry is used for this diagnostic only |
 
 How the supplied-evidence reading resolves a null:
 
@@ -181,6 +181,30 @@ copies are now views, and the per-bank snapshots are freed once stacked.)
 - **Not yet split:** what the context-role pass costs against the eight solves. If the memory works, that split is
   the first optimisation question.
 - **Peak:** 4.24 GiB against P1.5's 3.36 GiB.
+
+## Changes after Codex's review of 0c874965 (11-28 night)
+
+1. **Which observation is written across chunk boundaries (fixed).**
+   - **The bug:** P1's chunks repeat the last P = 8 frames as the next chunk's prefix, and that re-encoding lacks the
+     frames before them. Codex measured the written values changing by up to 3.4% in the overlap.
+   - **The fix:** every frame is now written with the hidden state it had as a new frame, where its temporal context
+     is complete. The carried pending states are the previous chunk's last window + P frames (12), and the prefix is
+     never re-encoded for writing.
+   - **The wrapped check** (parity 6, the real model over two consecutive chunks, gates zero, Mamba / cache / record
+     carried as in training):
+     - the 384 overlap writes of chunk 2 equal their chunk-1 values exactly (relative difference 0.0);
+     - the re-encoded prefix differs from them by 16% (up to 20% for one frame): what the bug would have written;
+     - the synthetic carry check feeds a perturbed prefix to the second chunk: still equal to one chain (4.7e-7).
+2. **The supplied evidence touches archived cells only (fixed).**
+   - **The bug:** it replaced every slot of a stored view (6,248 previous-view cells in the opened smoke), so a null
+     would have been ambiguous.
+   - **The fix:** each archived cell's slot now comes from the latest frame that showed it (written: more than 8
+     frames ago). The count of replaced cells is reported.
+3. **Codex's cost** agrees: 2.34 → 3.17 s at 64 steps, 8.45 → 12.00 s at 256, peak 4.30 GiB, +6.0 h per P1 pass,
+   2.65 h for this fine-tune.
+4. **Streaming T3 is a later check.** The sampler's context pass commits the attention cache, while here the banks are
+   filled through the training-loss wrapper. Generation with the memory needs the banks written from
+   `model.context_pass`; this test is teacher-forced.
 
 ## The run (after review)
 

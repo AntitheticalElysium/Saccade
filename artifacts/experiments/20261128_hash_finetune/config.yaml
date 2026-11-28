@@ -1,0 +1,61 @@
+# Vector-HaSH (Chandra, Sharma, Chaudhuri & Fiete, Nature 2025; FieteLab/multiregion-brain-model, src/VectorHaSH)
+# fine-tuned into P1.5 beside the World-T3 run (20261128_t3_finetune). Every setting carries its source.
+
+start: artifacts/experiments/20261116_p15/run/ckpt_10.pt   # P1.5 update 15,625, as the T3 run
+
+scaffold:
+  address: learned_phase_plus_cell_offset
+                           # Codex (11-28 design review): Saccade's learned location code (decision 6; place.Code:
+                           # a frame's phases W pos from the sensed motion) plus its calibrated camera offset psi[c] per
+                           # screen cell, frozen. HaSH's grid layer is one-hot module phases (gen_gbook_2d); ours is the
+                           # code's own embedding of a phase, [cos, sin] (place.Code.sim is the mean cosine).
+  hippocampal_units: 2048  # Nh. 20261128_memory_fit: 93.4% recall of true blocks at archived revisits at 2,048 (HaSH's
+                           # sparse spatial setting, every cell written); Codex kept 2,048 (hash_selective, hash_stateful).
+  connectivity: 0.1        # gamma, HaSH's spatial setting (Fig. 4; Methods): W_hg Gaussian N(0, 1), a gamma fraction kept.
+  threshold: 5.076507329940796
+                           # theta of h = ReLU(W_hg g - theta). HaSH's 2.5 is set for one-hot g (4 active entries); ours
+                           # has 64 continuous entries, so theta gives the original scaffold's mean number of active units
+                           # on the evaluation's DEV cells: 8.61 (Codex measured 8.61 over all phases), ours 8.61, p99 15,
+                           # max 20 (run/scaffold.json, 11-28).
+  seed: 20261128           # W_hg's draw
+memory:
+  epsilon: 0.01            # HaSH's iterative pseudoinverse, theta0 = I / eps^2 (pseudotrain_3d_iterative_step; Methods).
+  write_weight: 1.0        # Codex: every admitted write at unit weight (HaSH's pseudoinverse has none).
+  value: coarse_fine_available
+                           # Codex: per world cell, the clean coarse latent (16), the fine latent where the eye observed
+                           # the cell (64, else 0) and that availability (1): 81 channels. The percept is the world's own
+                           # clean target, detached (HaSH stores the sensory pattern itself).
+  admit_per_frame: 16      # The compute budget: writes per stream-frame. HaSH writes every observation (run_grid_cells_2d
+                           # trains W_sp, W_ps at every step). Which cells: HaSH's recognition signal in its spatial form
+                           # (Codex; paper, "One-shot robust recognition memory": novelty decides "recall" against "new
+                           # memory creation"): the memory's own recall error at the cell's address, in the world's own
+                           # metric (squared error over the observed channels), largest first. Checked on true blocks
+                           # (run/scaffold.json, 48 DEV episodes, 40,590 archived revisits): writing every world cell
+                           # recalls 86.0%, the 16 worst-recalled 89.5%, 8: 89.4%, 4: 86.0% (the original scaffold
+                           # writing every cell: 91.6%). 16 is the best measured.
+
+inject:                    # the same injection as the T3 run (World-T3 Eq. 6), so the two runs differ in the memory only:
+                           # each layer adds gamma (.) W_out r after its attention; gamma starts at zero (the start is P1.5).
+  layers: all
+
+optim:                     # as the T3 run (its config.yaml has the sources)
+  backbone_lr: 1.0e-5
+  new_lr_multiplier: 15
+  warmup_updates: 100
+  new_lr_floor: 0.1
+  weight_decay: 0.01
+
+train:
+  updates: 3000
+  saves: [500, 1000, 2000, 3000]
+  chunk_steps: 64
+
+eval:                      # the T3 run's panel and readings
+  episodes: 48
+  seed: 66211
+  chunks: 12
+  warm: 2
+  every: 5
+  subset: 48
+  reach: 8
+  bootstrap: 4000

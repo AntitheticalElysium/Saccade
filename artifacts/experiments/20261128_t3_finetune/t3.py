@@ -122,11 +122,11 @@ class Memory(nn.Module):
         return {'P': (torch.eye(Dm, device=DEV, dtype=torch.float64) / self.lam).expand(n, nb, Dm, Dm).contiguous(),   # fp64
                 'Wd': torch.zeros(n, nb, self.dv, Dm, device=DEV),
                 'uid': torch.full((n,), -1, dtype=torch.long, device=DEV),
-                'pend_h': torch.zeros(n, nb, w_, NT, self.width, device=DEV),
-                'pend_fix': torch.ones(n, w_, 2, dtype=torch.long, device=DEV),
-                'pend_pos': torch.zeros(n, w_, 2, dtype=torch.long, device=DEV),
-                'pend_ok': torch.zeros(n, w_, dtype=torch.bool, device=DEV),
-                'pend_uid': torch.full((n, w_), -1, dtype=torch.long, device=DEV)}
+                'pend_h': torch.zeros(n, nb, w_ + CTX_P, NT, self.width, device=DEV),
+                'pend_fix': torch.ones(n, w_ + CTX_P, 2, dtype=torch.long, device=DEV),
+                'pend_pos': torch.zeros(n, w_ + CTX_P, 2, dtype=torch.long, device=DEV),
+                'pend_ok': torch.zeros(n, w_ + CTX_P, dtype=torch.bool, device=DEV),
+                'pend_uid': torch.full((n, w_ + CTX_P), -1, dtype=torch.long, device=DEV)}
 
     def solve(self, i, keys, vals, wts, wrote, euid, uid, valid, st, q, rvalid, js):
         """Bank i over a chunk. Writes in order a = 0..E-1 (the `window` frames pending from the previous chunk, then the
@@ -181,16 +181,20 @@ class Memory(nn.Module):
 
     def layer(self, i, h, run):
         """Bank i inside the context-role pass: write the frames leaving the window (their hidden states h [B, L, NT, W]
-        at this layer, detached), read every frame at its pose. Returns the reads [B, L, dv]."""
-        st, w_, L, js = run['state'], self.window, run['uid'].shape[1], run['js']
-        eh = torch.cat([st['pend_h'][:, i].to(h.dtype), h], 1)
-        efix = torch.cat([st['pend_fix'], run['fix']], 1)
-        epos = torch.cat([st['pend_pos'], run['pos']], 1)
-        eok = torch.cat([st['pend_ok'], run['valid']], 1)
-        euid = torch.cat([st['pend_uid'], run['uid']], 1)
+        at this layer, detached), read every frame at its pose. Returns the reads [B, L, dv].
+        Every frame is written with the state it had as a NEW frame (chunk index >= P), where its temporal context is
+        complete: the previous chunk's last window + P frames come from the carried pending states, never from their
+        re-encoding as this chunk's prefix, which lacks the frames before it (Codex's review of 0c874965: up to 3.4%
+        different values in the overlap). The order of writes is unchanged: ext frame a = chunk frame a - window."""
+        st, w_, L, js, P_ = run['state'], self.window, run['uid'].shape[1], run['js'], CTX_P
+        eh = torch.cat([st['pend_h'][:, i].to(h.dtype), h[:, P_:]], 1)
+        efix = torch.cat([st['pend_fix'], run['fix'][:, P_:]], 1)
+        epos = torch.cat([st['pend_pos'], run['pos'][:, P_:]], 1)
+        eok = torch.cat([st['pend_ok'], run['valid'][:, P_:]], 1)
+        euid = torch.cat([st['pend_uid'], run['uid'][:, P_:]], 1)
         with torch.autocast('cuda', enabled=False):
             keys = self.feature(i, epos)
-            q = keys[:, w_:] if run.get('read_pos') is None else self.feature(i, run['read_pos'])
+            q = self.feature(i, run['pos'] if run.get('read_pos') is None else run['read_pos'])
         vals = self.value(i, eh, efix)                                   # under the run's autocast, as the layer itself
         with torch.autocast('cuda', enabled=False):
             wts = self.weight(i, vals)
@@ -199,13 +203,15 @@ class Memory(nn.Module):
             wrote = eok & (nxt < L)[None] & run['valid'][:, j] & (run['uid'][:, j] == euid)
             stb = {'P': st['P'][:, i], 'Wd': st['Wd'][:, i], 'uid': st['uid']}
             m, snap = self.solve(i, keys, vals, wts, wrote, euid, run['uid'], run['valid'], stb, q, run['rvalid'], js)
-        run['bank'][i] = {'keys': keys, 'vals': vals, 'wts': wts, 'wrote': wrote, 'euid': euid, 'snap': snap,
-                          'pend_h': h[:, js - w_:js].detach().float()}
+        run['bank'][i] = {'keys': keys, 'q': q, 'vals': vals, 'wts': wts, 'wrote': wrote, 'euid': euid, 'snap': snap,
+                          'pend_h': h[:, js - w_:].detach().float()}
+        if run.get('diag'):                                              # parity: the re-encoded prefix's values
+            run['bank'][i]['prefix_reencoded'] = self.value(i, h[:, :P_], run['fix'][:, :P_]).detach()
         return m
 
     def next_state(self, run):
         js, w_ = run['js'], self.window
-        sl = slice(js - w_, js)
+        sl = slice(js - w_, None)                                        # frames js - window .. L - 1: new frames here
         bk = run['bank']
         new = {'P': torch.stack([b['snap']['P'] for b in bk], 1), 'Wd': torch.stack([b['snap']['Wd'] for b in bk], 1),
                'uid': bk[0]['snap']['uid'], 'pend_h': torch.stack([b['pend_h'] for b in bk], 1),
@@ -259,7 +265,7 @@ def patch_block():
     M.Block.forward, M.Block.t3_add, M.Block.t3_patched = ns['forward'], t3_add, True
 
 
-def context_pass(den, x0, prev_action, memory, fix, episode, valid, pos, state, boot, gen, grad=True):
+def context_pass(den, x0, prev_action, memory, fix, episode, valid, pos, state, boot, gen, grad=True, diag=False):
     """The chunk in its context role (the sampler's model.context_pass for every frame: one fresh draw to the context
     signal level, finest step), no gradient into the world; each bank takes its layer's states on the way and computes
     every frame's read (with gradient to the memory's parameters when grad). Returns the run."""
@@ -269,7 +275,7 @@ def context_pass(den, x0, prev_action, memory, fix, episode, valid, pos, state, 
     zc = tuple(((1 - tc / k) * n_ + tc / k * z.float()).to(z.dtype) for n_, z in zip(noise, x0))
     code = torch.full(tuple(valid.shape), M.shortcut_code(tc, k.bit_length() - 1, k), device=DEV, dtype=torch.long)
     run = {'mode': 'clean', 'grad': grad, 'shape': tuple(valid.shape), 'state': state, 'pos': pos, 'fix': fix,
-           'uid': episode, 'valid': valid, 'rvalid': valid, 'js': valid.shape[1] - CTX_P, 'boot': boot,
+           'uid': episode, 'valid': valid, 'rvalid': valid, 'js': valid.shape[1] - CTX_P, 'boot': boot, 'diag': diag,
            'reads': [None] * len(mem.banks), 'bank': [None] * len(mem.banks)}
     mem.run = run
     ck, den.checkpoint = den.checkpoint, False
@@ -299,7 +305,7 @@ def install(model, cfg):
             ctx = getattr(den_, 't3_ctx', None)
             if ctx is not None:
                 ctx['run'] = context_pass(den_, x0, prev_action, memory, fix, episode, valid, ctx['pos'], ctx['state'],
-                                          bootstrap, ctx['gen'])
+                                          bootstrap, ctx['gen'], diag=ctx.get('diag', False))
             return inner(den_, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, *a, **kw)
         M.shortcut_loss, M.t3_wrapped, M.t3_inner = wrapped, True, inner
     return den.t3
@@ -480,11 +486,13 @@ def label_tables(episodes, rows, lag, reach):
         changed = np.zeros((T, MAP), bool)
         moved = np.zeros(T, bool)
         exact_at = np.full(T, -1, np.int64)
+        last_at = np.full((T, MAP), -1, np.int64)
         for t in range(T):
             r, c = pos[t, 0] + KR, pos[t, 1] + KC
             inb = (r >= 0) & (r < 64) & (c >= 0) & (c < 64)
             rr, cc = r[inb], c[inb]
             seen = last[rr, cc] >= 0
+            last_at[t][inb] = last[rr, cc]
             gap = t - last[rr, cc]
             k = np.full(MAP, 3, np.int8)
             k[inb] = np.where(seen & (gap == 1), 0, np.where(seen & (gap <= reach), 1, np.where(seen, 2, 3)))
@@ -502,30 +510,24 @@ def label_tables(episodes, rows, lag, reach):
             last[rr, cc] = t
             blk[rr, cc] = b
             visits.setdefault(p, []).append(t)
-        out.append({'pos': pos, 'kind': kind, 'changed': changed, 'moved': moved, 'exact_at': exact_at})
+        out.append({'pos': pos, 'kind': kind, 'changed': changed, 'moved': moved, 'exact_at': exact_at, 'last_at': last_at})
     return out
 
 
 def oracle_source(lab, t, lag):
-    """Codex's supplied-evidence read: the stored frame (written by t - lag) whose value to supply at frame t, and the
-    slot each target map cell takes from it (-1: keep the memory's read). Exact pose written: its latest visit, slots
-    unshifted. Otherwise the written frame whose view covers most of the frame's archived cells (latest on ties), its
-    view shifted onto the target's screen; the labels' geometry, for this diagnostic only."""
-    pos = lab['pos']
-    if lab['exact_at'][t] >= 0:
-        return int(lab['exact_at'][t]), np.arange(MAP)
-    arch = np.flatnonzero(lab['kind'][t] == 2)
-    if t - lag < 0 or not len(arch):
-        return -1, None
-    cand = pos[:t - lag + 1]
-    wr, wc = pos[t, 0] + KR[arch], pos[t, 1] + KC[arch]
-    cov = ((np.abs(wr[None] - cand[:, :1]) <= 3) & (np.abs(wc[None] - cand[:, 1:]) <= 4)).sum(1)
-    if cov.max() == 0:
-        return -1, None
-    e = int(len(cov) - 1 - np.argmax(cov[::-1]))
-    dr, dc = pos[t, 0] - pos[e, 0] + KR, pos[t, 1] - pos[e, 1] + KC
-    ok = (np.abs(dr) <= 3) & (np.abs(dc) <= 4)
-    return e, np.where(ok, (dr + 3) * 9 + dc + 4, -1)
+    """Codex's supplied-evidence read, archived cells only (Codex's review: replacing every slot also disturbed 6,248
+    cells the previous frame shows): for each map cell of frame t whose kind is archived, the latest earlier frame that
+    showed it (more than the denoiser's reach ago, so written) and the screen slot it occupied there. Returns
+    [(target slot, source frame, source slot)]. The labels' geometry, for this diagnostic only."""
+    pos, out = lab['pos'], []
+    for k in np.flatnonzero(lab['kind'][t] == 2):
+        e = int(lab['last_at'][t, k])
+        if e < 0 or e > t - lag:
+            continue
+        dr, dc = pos[t, 0] - pos[e, 0] + KR[k], pos[t, 1] - pos[e, 1] + KC[k]
+        assert abs(dr) <= 3 and abs(dc) <= 4
+        out.append((int(k), e, int((dr + 3) * 9 + dc + 4)))
+    return out
 
 
 MODES = ('memory', 'empty', 'foreign', 'oracle')
@@ -565,7 +567,7 @@ def evaluate(weights, label):
         reads = {'memory': [run['reads'][i][fix.shape[0]] for i in range(nb)], 'empty': [], 'foreign': []}
         for i in range(nb):
             bk = run['bank'][i]
-            q = bk['keys'][:, mem.window:]
+            q = bk['q']
             reads['empty'].append(mem.tokens((q @ mem.banks[i].W2_0.T * run['valid'][..., None]).unflatten(-1, (SLOTS, mem.c)), fix))
             stb = {'P': run['state']['P'][src, i], 'Wd': run['state']['Wd'][src, i], 'uid': run['state']['uid'][src]}
             mf, _ = mem.solve(i, bk['keys'][src], bk['vals'][src], bk['wts'][src], bk['wrote'][src], bk['euid'][src],
@@ -599,19 +601,21 @@ def evaluate(weights, label):
             orc = [get(r).clone() for r in reads['memory']]
             served = np.zeros(len(ch), bool)
             for n_, (b, t) in enumerate(ch):
-                e_src, slot = oracle_source(lab[n_], tt[n_], lag)
-                if e_src < 0 or (ee[n_], e_src) not in archive:
+                src_cells = [x for x in oracle_source(lab[n_], tt[n_], lag) if (ee[n_], x[1]) in archive]
+                if not src_cells:
                     continue
                 served[n_] = True
-                val = archive[(ee[n_], e_src)].to(DEV).float().unflatten(-1, (SLOTS, mem.c))      # [banks, SLOTS, c]
-                tgt = torch.as_tensor(np.flatnonzero(slot >= 0), device=DEV)
-                srcs = torch.as_tensor(slot[slot >= 0], device=DEV)
+                cur = [run['reads_slots'][i][b, t].clone() for i in range(nb)]                  # [SLOTS, c] per bank
+                for k_, e_src, slot in src_cells:
+                    val = archive[(ee[n_], e_src)].to(DEV).float().unflatten(-1, (SLOTS, mem.c))  # [banks, SLOTS, c]
+                    for i in range(nb):
+                        cur[i][k_] = val[i][slot]
                 for i in range(nb):
-                    cur = run['reads_slots'][i][b, t].clone()                                    # [SLOTS, c]
-                    cur[tgt] = val[i][srcs]
-                    orc[i][n_, -1] = mem.tokens(cur[None, None], fix[b, t][None, None])[0, 0]
+                    orc[i][n_, -1] = mem.tokens(cur[i][None, None], fix[b, t][None, None])[0, 0]
             fdist = np.array([epi[src[b], t] != epi[b, t] for b, t in ch])
+            ocells = np.array([len(oracle_source(lab[n_], tt[n_], lag)) for n_ in range(len(ch))])
             res = {'n': len(ch), 'ep': np.array(ee), 'ts': np.array(tt), 'oracle_served': served, 'foreign_distinct': fdist,
+                   'oracle_cells': ocells,
                    'counts': {kn: mk.sum(-1).numpy() for kn, mk in masks.items()}}
             for s in LEVELS:
                 noise_gen.manual_seed(int(1_000_003 * u + 1009 * mi + 101 * a + s))
@@ -691,6 +695,7 @@ def save_eval(rows, wrows, labs, label):
     kinds = list(rows[0]['counts'])
     out = {'ep': np.concatenate([r['ep'] for r in rows]), 'ts': np.concatenate([r['ts'] for r in rows]),
            'oracle_served': np.concatenate([r['oracle_served'] for r in rows]),
+           'oracle_cells': np.concatenate([r['oracle_cells'] for r in rows]),
            'foreign_distinct': np.concatenate([r['foreign_distinct'] for r in rows])}
     for kn in kinds:
         out['count_' + kn] = np.concatenate([r['counts'][kn] for r in rows])
@@ -731,7 +736,8 @@ def summarise(out, label, other=None):
     kinds = [k[len('memory/'):] for k in out if k.startswith('memory/') and not k.startswith('memory/s0_')]
     s = {'label': label, 'requests': int(len(ep)), 'episodes': n_eps,
          'cells': {k[len('count_'):]: int(out[k].sum()) for k in out if k.startswith('count_')},
-         'oracle_served_requests': int(out['oracle_served'].sum()), 'foreign_distinct_requests': int(out['foreign_distinct'].sum())}
+         'oracle_served_requests': int(out['oracle_served'].sum()), 'oracle_cells_replaced': int(out['oracle_cells'].sum()),
+         'foreign_distinct_requests': int(out['foreign_distinct'].sum())}
     for ref in ('empty', 'foreign'):
         mk = out['foreign_distinct'] if ref == 'foreign' else None
         s[f'memory_vs_{ref}'] = {kn: paired(out[f'memory/{kn}'], out[f'{ref}/{kn}'], ep, draws, mk) for kn in kinds}
@@ -796,9 +802,12 @@ def parity():
     (3) causality: a frame's value reaches reads from frame e + window + 1 on, never earlier;
     (4) carrying the state across two chunks with the prefix overlap equals one chain over both (all eight banks);
     (5) with the gates opened, every memory parameter receives a finite, nonzero gradient through the real model in its
-        training form (activation checkpointing, bootstrap rows), and the bootstrap rows' teacher passes read the memory."""
+        training form (activation checkpointing, bootstrap rows), and the bootstrap rows' teacher passes read the memory;
+    (6) the wrapped model over two consecutive chunks: the overlap frames chunk 2 writes carry their values from chunk 1,
+        where they were new frames (Codex's review: the re-encoded prefix differs)."""
     torch.manual_seed(0)
     res = {}
+    rel = lambda a, b: float((a.double() - b.double()).norm() / b.double().norm().clamp_min(1e-30))
     saved = torch.load(ROOT / CFG['start'], map_location='cpu', weights_only=False)
     cfg = saved['cfg']
     split = D.load_split(cfg)
@@ -866,6 +875,36 @@ def parity():
     res['5_missing'] = [n_ for n_ in names if not good(n_)]
     res['5_injections'] = {str(k_): v for k_, v in sorted(APPLIED.items())}
     res['5_g1_changed'] = t5['g1'] != t_ref['g1']
+    # (6) the wrapped model over two consecutive chunks of one stream set (gates zero, carried Mamba / cache / record
+    # as in training): the overlap frames chunk 2 writes must carry chunk 1's values, where they were new frames
+    with torch.no_grad():
+        for b in mem.banks:
+            b.gate.zero_()
+        st6 = PR.PosStreams(split['train'], n_s, CTX_P, seed=2, targets_offsets=D.frame_offsets(split['train']))
+        ch1, ch2 = st6.next(64), st6.next(64)
+        den = model.denoiser
+        carry = model.belief.initial(n_s, DEV)
+        cache = torch.zeros(n_s, CTX_P + 1, saved['cache'].shape[-1], device=DEV)
+        record = model.record.zero(n_s, DEV)
+        state, runs = den.t3.empty(n_s), []
+        for chk in (ch1, ch2):
+            den.t3_ctx = {'pos': positions(chk, spos, start), 'state': state, 'gen': torch.Generator(device=DEV).manual_seed(6),
+                          'diag': True}
+            _, carry, cache, record = TR.p1_losses(model, chk, carry, cache, None, cfg, np.zeros(n_s, bool), 20000, None, record, None)
+            runs.append(den.t3_ctx['run'])
+            state = runs[-1]['new_state']
+        den.t3_ctx, den.t3.run = None, None
+        js_, wp = 64, mem.window + CTX_P
+        carried = max(rel(runs[1]['bank'][i]['vals'][:, :wp], runs[0]['bank'][i]['vals'][:, js_:]) for i in range(len(mem.banks)))
+        reenc = max(rel(runs[1]['bank'][i]['prefix_reencoded'].flatten(2), runs[0]['bank'][i]['vals'][:, js_ + mem.window:])
+                    for i in range(len(mem.banks)))
+        per_frame = max(float(((runs[1]['bank'][i]['prefix_reencoded'].flatten(2) - runs[0]['bank'][i]['vals'][:, js_ + mem.window:]).norm(dim=-1)
+                               / runs[0]['bank'][i]['vals'][:, js_ + mem.window:].norm(dim=-1).clamp_min(1e-12)).max())
+                        for i in range(len(mem.banks)))
+        res['6_overlap_written_vs_new_frame_rel'] = carried
+        res['6_overlap_reencoded_vs_new_frame_rel'] = reenc
+        res['6_overlap_reencoded_vs_new_frame_max_per_frame'] = per_frame
+        res['6_overlap_frames_written_from_carried'] = int(sum(int(runs[1]['bank'][i]['wrote'][:, :wp].sum()) for i in range(len(mem.banks))))
     del model
     torch.cuda.empty_cache()
     # (2)-(4) on synthetic chunks through the installed module (its weights perturbed so nothing is zero)
@@ -874,7 +913,6 @@ def parity():
         for p in mem.parameters():
             p.add_(0.05 * torch.randn_like(p))
     w_, nB, L = mem.window, 3, 40
-    rel = lambda a, b: float((a.double() - b.double()).norm() / b.double().norm().clamp_min(1e-30))
     params = [mem.banks[0].W1.weight, mem.banks[0].phi_k[0].weight, mem.banks[0].phi_v.weight, mem.banks[0].w_head.weight,
               mem.banks[0].W2_0]
 
@@ -911,16 +949,19 @@ def parity():
                 P = 0.5 * (P + P.transpose(1, 2))
             st['P'][:, 0], st['Wd'][:, 0] = P, Wd
             st['uid'][:2] = 7
-        st['pend_ok'][:2] = True
-        st['pend_uid'][:2] = 7
-        st['pend_pos'][:2] = pos[:2, :w_]
-        st['pend_fix'][:2] = fix[:2, :w_]
-        st['pend_h'][:2, 0] = h[:2, :w_]
-        eh = torch.cat([st['pend_h'][:, 0], h[:, w_:]], 1)
-        efix = torch.cat([st['pend_fix'], fix[:, w_:]], 1)
-        epos = torch.cat([st['pend_pos'], pos[:, w_:]], 1)
-        eok = torch.cat([st['pend_ok'], valid], 1)
-        euid = torch.cat([st['pend_uid'], uid], 1)
+        wp = w_ + CTX_P                                                  # pending: the previous chunk's last window + P
+        st['pend_ok'][:2, :w_] = True                                    # streams 0, 1: carried frames before the chunk
+        st['pend_uid'][:2, :w_] = 7
+        st['pend_ok'][:, w_:] = valid[:, :CTX_P]                         # every stream: its prefix frames (valid ones)
+        st['pend_uid'][:, w_:] = uid[:, :CTX_P]
+        st['pend_pos'][:] = pos[:, :wp]
+        st['pend_fix'][:] = fix[:, :wp]
+        st['pend_h'][:, 0] = h[:, :wp]
+        eh = torch.cat([st['pend_h'][:, 0], h[:, wp:]], 1)
+        efix = torch.cat([st['pend_fix'], fix[:, wp:]], 1)
+        epos = torch.cat([st['pend_pos'], pos[:, wp:]], 1)
+        eok = torch.cat([st['pend_ok'], valid[:, CTX_P:]], 1)
+        euid = torch.cat([st['pend_uid'], uid[:, CTX_P:]], 1)
         stb = {'P': st['P'][:, 0], 'Wd': st['Wd'][:, 0], 'uid': st['uid']}
 
         def batched(eh_):
@@ -930,14 +971,14 @@ def parity():
             nxt = torch.arange(E, device=DEV) + 1
             jx = nxt.clamp(max=Lc - 1)
             wrote = eok & (nxt < Lc)[None] & valid[:, jx] & (uid[:, jx] == euid)
-            m, snap = mem.solve(0, keys, vals, wts, wrote, euid, uid, valid, stb, keys[:, w_:], valid, js)
+            m, snap = mem.solve(0, keys, vals, wts, wrote, euid, uid, valid, stb, mem.feature(0, pos[:, w_:]), valid, js)
             return m, snap, keys, vals, wts
 
         with torch.enable_grad() if grads else torch.no_grad():         # the fp64 reference's graph grows with the
             m_b, snap_b, keys, vals, wts = batched(eh)                   # chunk: gradients only at training length,
             if grads:                                                    # on the GPU (never on the CPU: 11-28 freeze)
                 gb = torch.autograd.grad(m_b.square().sum(), params, retain_graph=True)   # keys / values / weights feed both
-            m_r, snap_r = reference(mem, 0, keys, vals, wts, eok, euid, uid, valid, stb, keys[:, w_:], js)
+            m_r, snap_r = reference(mem, 0, keys, vals, wts, eok, euid, uid, valid, stb, mem.feature(0, pos[:, w_:]), js)
             gr = torch.autograd.grad(m_r.square().sum(), params) if grads else None
         out = {'read_rel_err': rel(m_b, m_r), 'read_rel_err_per_stream': [rel(m_b[i], m_r[i]) for i in range(nB)],
                'state_P_rel_err': rel(snap_b['P'], snap_r['P']), 'state_Wd_rel_err': rel(snap_b['Wd'], snap_r['Wd']),
@@ -964,18 +1005,21 @@ def parity():
         ug = torch.full((nB, Lg), 7, dtype=torch.long, device=DEV)
         vg = torch.ones(nB, Lg, dtype=torch.bool, device=DEV)
 
-        def run_chain(st0, sl):
+        def run_chain(st0, sl, reencode=False):
+            hs = hg[:, sl].clone()
+            if reencode:                                                 # the prefix as the next chunk re-encodes it
+                hs[:, :CTX_P] += 0.5 * torch.randn_like(hs[:, :CTX_P])
             run = {'state': st0, 'pos': pg[:, sl], 'fix': fg[:, sl], 'uid': ug[:, sl], 'valid': vg[:, sl], 'rvalid': vg[:, sl],
                    'js': (sl.stop - sl.start) - CTX_P, 'bank': [None] * len(mem.banks)}
-            outs = [mem.layer(i, hg[:, sl], run) for i in range(len(mem.banks))]
+            outs = [mem.layer(i, hs, run) for i in range(len(mem.banks))]
             return outs, mem.next_state(run)
 
         st0 = mem.empty(nB)
         st0['uid'][:] = 7
         full, _ = run_chain(st0, slice(0, Lg))
         _, mid = run_chain(st0, slice(0, L))
-        second, _ = run_chain(mid, slice(L - CTX_P, Lg))
-        res['4_carry_vs_one_chain_rel_err'] = max(rel(second[i], full[i][:, L - CTX_P:]) for i in range(len(mem.banks)))
+        second, _ = run_chain(mid, slice(L - CTX_P, Lg), reencode=True)
+        res['4_carry_vs_one_chain_rel_err_prefix_reencoded'] = max(rel(second[i], full[i][:, L - CTX_P:]) for i in range(len(mem.banks)))
     (OUT / 'parity.json').write_text(json.dumps(res, indent=1) + '\n')
     print(json.dumps(res, indent=1), flush=True)
     return res

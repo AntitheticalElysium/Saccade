@@ -1,0 +1,16 @@
+batch 0 T 91
+batch 1 T 148
+batch 2 T 186
+batch 3 T 220
+batch 4 T 246
+batch 5 T 297
+Traceback (most recent call last):
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 200, in <module>
+    out = recall(nh, setting, dtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 128, in recall
+    mem.write(H, Y)
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 68, in write
+    K = torch.linalg.solve(S, PH.transpose(1, 2)).transpose(1, 2)    # P H (w^-1 + H^T P H)^-1, S symmetric
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch._C._LinAlgError: torch.linalg.solve: (Batch element 26): The solver failed because the input matrix is singular.

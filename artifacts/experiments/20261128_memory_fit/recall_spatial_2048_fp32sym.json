@@ -1,0 +1,39 @@
+{
+ "nh": 2048,
+ "setting": "spatial",
+ "dtype": "torch.float32",
+ "symmetric": true,
+ "lanes": 32,
+ "episodes": 256,
+ "steps": 4227,
+ "max_w_norm": 1257.879638671875,
+ "active_place_cells_per_position": 8.613042151185953,
+ "ms_per_step_write": 27.57200481298926,
+ "ms_per_step_read": 0.62077617618538,
+ "window_2": {
+  "n": 122306,
+  "last": 114911,
+  "current": 114902,
+  "changed": 16,
+  "changed_current": 0,
+  "unchanged": 122290,
+  "unchanged_last": 114902,
+  "acc_vs_last_seen": 0.939536899252694,
+  "acc_vs_current": 0.9394633133288637,
+  "acc_changed_vs_current": 0.0,
+  "acc_unchanged": 0.9395862294545752
+ },
+ "window_8": {
+  "n": 90761,
+  "last": 84909,
+  "current": 84902,
+  "changed": 14,
+  "changed_current": 0,
+  "unchanged": 90747,
+  "unchanged_last": 84902,
+  "acc_vs_last_seen": 0.9355229669131014,
+  "acc_vs_current": 0.9354458412754377,
+  "acc_changed_vs_current": 0.0,
+  "acc_unchanged": 0.9355901572503774
+ }
+}

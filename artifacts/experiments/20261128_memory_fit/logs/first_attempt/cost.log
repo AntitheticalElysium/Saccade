@@ -1,0 +1,14 @@
+{'nh': 342, 'dtype': 'torch.float32', 'lanes': 32, 'ms_per_step': 2.0321468205656856, 'ms_per_lane_frame': 0.06350458814267768, 'state_gib': 0.017938613891601562, 'peak_gib_above_base': 0.03423357009887695}
+{'nh': 1024, 'dtype': 'torch.float32', 'lanes': 32, 'ms_per_step': 6.381899960106239, 'ms_per_lane_frame': 0.19943437375331996, 'state_gib': 0.136962890625, 'peak_gib_above_base': 0.26659059524536133}
+{'nh': 2048, 'dtype': 'torch.float32', 'lanes': 32, 'ms_per_step': 19.521711819106713, 'ms_per_lane_frame': 0.6100534943470848, 'state_gib': 0.52392578125, 'peak_gib_above_base': 1.0319714546203613}
+Traceback (most recent call last):
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 203, in <module>
+    out, name = cost(), "cost"
+                ^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 161, in cost
+    mem.write(H, Y); mem.read(H)
+    ^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 68, in write
+    K = torch.linalg.solve(S, PH.transpose(1, 2)).transpose(1, 2)    # P H (w^-1 + H^T P H)^-1, S symmetric
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch._C._LinAlgError: torch.linalg.solve: (Batch element 18): The solver failed because the input matrix is singular.

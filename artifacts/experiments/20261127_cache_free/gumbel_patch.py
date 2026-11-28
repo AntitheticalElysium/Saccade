@@ -180,7 +180,12 @@ def install(den, parts, stash):
                 elif stash.get('keep_all'):                              # parity: every candidate, mask 1
                     logm = torch.zeros_like(s).masked_fill(~ok, -torch.inf)
                 else:
-                    top = s.masked_fill(~ok, -torch.inf).topk(min(KEEP, POOL), -1).indices
+                    if stash.get('keep_mode') != 'random':
+                        rank = s
+                    else:                                                # deterministic per candidate (the audit's paths agree)
+                        h_ = pin['c_age'].float() * 12.9898 + pin['c_cell'][..., 0].float() * 78.233 + pin['c_fth'][..., 0].float() * 3.7
+                        rank = (torch.sin(h_) * 43758.5453).frac()
+                    top = rank.masked_fill(~ok, -torch.inf).topk(min(KEEP, POOL), -1).indices
                     keep = torch.zeros_like(ok).scatter_(-1, top, True) & ok
                     logm = torch.zeros_like(s).masked_fill(~keep, -torch.inf)
                 if stash.get('detach_logm'):                             # smoke: the selection path's own gradient
@@ -219,6 +224,25 @@ def install(den, parts, stash):
             if sel is not None:
                 pp = sel.expand(x, pp, i)
             values.append(torch.utils.checkpoint.checkpoint(read, x, pp, i, use_reentrant=False) if torch.is_grad_enabled() else read(x, pp, i))
+            dg = stash.get('diag')
+            if dg is not None and 'diag_last' in stash and i.shape[-1] == GR.NQ:
+                last = stash.pop('diag_last')
+                keep = torch.isfinite(stash['logm']).reshape(last['ok'].shape) & last['ok']
+                for key in ('own', 'unseen'):
+                    dg[key] = dg.get(key, 0) + int((last[key] & keep)[:, :9].sum())
+                dg['kept_map'] = dg.get('kept_map', 0) + int(keep[:, :9].sum())
+                dg['pool_own'] = dg.get('pool_own', 0) + int((last['own'] & last['ok'])[:, :9].sum())
+                dg['pool_unseen'] = dg.get('pool_unseen', 0) + int((last['unseen'] & last['ok'])[:, :9].sum())
+                dg['pool_map'] = dg.get('pool_map', 0) + int(last['ok'][:, :9].sum())
+                ages = last['age'][keep]
+                dg['age_sum'] = dg.get('age_sum', 0.) + float(ages.sum()); dg['kept'] = dg.get('kept', 0) + int(keep.sum())
+                dg['young8'] = dg.get('young8', 0) + int((ages <= 8).sum())
+                hist = dg.setdefault('age_hist', [0] * 8)
+                for j, (lo, hi) in enumerate(((3, 4), (5, 8), (9, 16), (17, 32), (33, 64), (65, 128), (129, 256), (257, 10 ** 9))):
+                    hist[j] += int(((ages >= lo) & (ages <= hi)).sum())
+                need = last['gw_unseen'][:, :9]                          # map groups with a cell the recent frames miss
+                dg['groups_needing'] = dg.get('groups_needing', 0) + int(need.sum())
+                dg['groups_needing_served'] = dg.get('groups_needing_served', 0) + int((need & (last['unseen'] & keep)[:, :9].any(-1)).sum())
         return tok + torch.cat(values, 1)
 
     def embed(x, memory, fix):
@@ -344,6 +368,11 @@ class Selector:
                     + torch.einsum('rghp,fcp->rgfc', gQp[rows], Kp) / nh \
                     + extra[rows][:, :, None] + (score[rows] + tb[rows].mean(-1))[:, None, :, None]
                 S[rows] = lg
+            if st.get('pool_mode') == 'random':                          # dissection: 20 random eligible chunks, hashed
+                hf = (fr[None, None, :, None].float() * 12.9898 + torch.arange(NCH, device=DEV)[None, None, None].float() * 78.233
+                      + tq[:, None, None, None].float() * 3.7 + lane[:, None, None, None].float() * 1.3
+                      + (torch.arange(ng, device=DEV) if nq == GR.NQ else torch.tensor([10], device=DEV))[None, :, None, None] * 0.7)   # the glimpse group's id in both paths
+                S = (torch.sin(hf) * 43758.5453).frac().masked_fill(~torch.isfinite(S), -torch.inf)
             S = S.masked_fill(~cand[:, None, :, None], -torch.inf).flatten(2)
             val, top = S.topk(min(POOL, S.shape[-1]), -1)                # [R, ng, POOL]
             if top.shape[-1] < POOL:
@@ -365,6 +394,28 @@ class Selector:
                'c_facts': c_facts.float().unflatten(1, (ng, POOL)), 'c_age': (tq[:, None] - frame.flatten(1)).clamp_min(0).unflatten(1, (ng, POOL)),
                'c_cell': tok_.unflatten(1, (ng, POOL)), 'c_tokok': c_tokok.unflatten(1, (ng, POOL)), 'c_ok': okc, 'c_gumbel': gum}
         out.update({k: v.reshape(b, t, *v.shape[1:]) for k, v in new.items()})
+        if st.get('diag') is not None and nq == GR.NQ:                    # evaluation: what each candidate shows
+            rel = FR.relations(mem.p)
+            dx = mem.dec(flat['xq'].float())[:, None] - mem.dec(mem.TH[lane[:, None], frame.flatten(1)])
+            qq = (dx / C.PL.WIDTH).round().long() - rel['lo']
+            inside = (qq >= 0).all(-1) & (qq < rel['span']).all(-1)
+            rw = rel['lut'][torch.minimum(qq.clamp_min(0), rel['span'] - 1)[..., 0], torch.minimum(qq.clamp_min(0), rel['span'] - 1)[..., 1]]
+            cm = rel['cmap'][rw.clamp_min(0)].masked_fill(~(inside & (rw >= 0) & okc.flatten(1))[..., None], -1)   # [R, ngP, NCELL]
+            shown = torch.zeros(R, ng * POOL, rel['nW'] + 1, dtype=torch.bool, device=DEV)
+            screen_tok = (tok_ >= 0) & (tok_ < cm.shape[-1])                # the lighting token shows no place
+            vis = cm.gather(2, tok_.clamp(min=0, max=cm.shape[-1] - 1)).masked_fill(~screen_tok, -1)   # drawn world cell each token shows
+            shown.scatter_(2, torch.where(vis >= 0, vis, rel['nW']), True)
+            shown = shown[..., :rel['nW']].unflatten(1, (ng, POOL))     # [R, ng, POOL, nW]
+            gw = member[:, rel['cells']]                                 # [ng, nW] the group's world cells
+            cov, _ = GR.SD.cover_of(mem, lane, tq, flat['xq'].float(), max(int(tq.max()), 1))
+            Fm2 = cov.shape[1]
+            ri = torch.arange(R, device=DEV)
+            rec = torch.zeros(R, rel['nW'], dtype=torch.bool, device=DEV)
+            for lag in (1, 2):
+                tt = (tq - lag).clamp(min=0, max=Fm2 - 1)
+                rec |= cov[ri, tt] & (tq >= lag)[:, None]
+            st['diag_last'] = {'own': (shown & gw[None, :, None]).any(-1), 'unseen': (shown & gw[None, :, None] & ~rec[:, None, None]).any(-1),
+                               'age': (tq[:, None, None] - frame).float(), 'ok': okc, 'gw_unseen': (gw[None] & ~rec[:, None]).any(-1)}
         log = st.setdefault('sel', {'rows': 0, 'fallback': 0, 'age_sum': 0., 'n': 0, 'young8': 0, 'union': 0})
         log['rows'] += R; log['fallback'] += int((~okrow).sum()); log['union'] += int(use_snap.sum())
         ages = (tq[:, None, None] - frame)[okc].float()
@@ -658,12 +709,18 @@ def parity():
 def evaluate(ckpt, mode):
     """The DEV audit (granularity's requests, noise and levels) with this run's weights: the learned retrieval (2 recent
     + each group's top 5) or the 2+2 rule read whole."""
-    stash = {}
-    undo = audit_patch(stash, OUT / ckpt, mode == 'learned')
+    stash = {'diag': {} if mode != 'rule' else None, 'keep_mode': 'random' if mode == 'random_keep' else 'top',
+             'pool_mode': 'random' if mode == 'random_pool' else 'top', 'keep_all': mode == 'pool_all'}
+    stash['noise'] = torch.Generator(device=DEV); stash['noise'].manual_seed(112807)
+    undo = audit_patch(stash, OUT / ckpt, mode != 'rule')
+    label = f'gp_{ckpt.removesuffix(".pt")}_{mode}'
     try:
-        GR.A.audit('c', OUT / ckpt, f'gp_{ckpt.removesuffix(".pt")}_{mode}', reserve=2, strategy='entering', total=2 if mode == 'learned' else 4)
+        GR.A.audit('c', OUT / ckpt, label, reserve=2, strategy='entering', total=4 if mode == 'rule' else 2)
     finally:
         undo()
+    if stash.get('diag'):
+        (C.OUT / f'{label}_picks.json').write_text(json.dumps(stash['diag'], indent=1) + '\n')
+        print('picks', json.dumps(stash['diag']), flush=True)
 
 
 if __name__ == '__main__':

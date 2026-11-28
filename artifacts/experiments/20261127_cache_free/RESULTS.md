@@ -400,3 +400,46 @@ Value captured is the chosen patches' total exact benefit over the best possible
 - **Value is novelty.** Among patches showing the owner's place, the mean benefit is 0.032 when the patch's view of the place differs from the base frames' (cosine < 0.5), 0.0089 at 0.5–0.9, 0.0011 at 0.9–0.99 and 0.0010 at ≥ 0.99. That is a relation between the candidate and what is already read, not between query and key. The target-aware credit sees it through δ·(v − o), which needs the current error.
 
 **Limits:** 25 episodes and about 6,100 training owners per fold, so generalisation at P1's scale is untested; frozen features; per-cell owners; single noise draws (the benefit includes the draw's own error); the candidate mix (8 top-scored, 8 own-place, 8 random).
+
+## Gumbel-relaxed patch retrieval, full fine-tune of P1.5: not positive (Claude, 11-28)
+
+`gumbel_patch.py` (design and checks in PLAN.md): P1.5 checkpoint 10, the whole model fine-tuned into C with Gumbel-relaxed patch retrieval for 1,000 updates.
+- 4.2 s per update, peak 3.77 GB.
+- The read's output weights grew from 0.007 to 1.26, so the world uses it.
+- Mamba's reward forecast worsened by about 10% (0.283 → 0.310).
+
+**DEV panel** (granularity's 781 poolable requests, the same noise and levels, episode bootstrap). Loss changes, first arm against the second:
+
+| Comparison | All | History cells | Moved cells | New | Lighting |
+|---|---:|---:|---:|---:|---:|
+| Learned top-5 vs the same weights read by the 2+2 rule, update 500 | +0.34% [−0.17, +0.90] | **+4.83%** [+1.17, +10.00] | −0.05% | +1.46% | +1.72% |
+| The same, update 1,000 | +0.45% [−0.12, +1.10] | **+8.79%** [+2.36, +17.23] | −0.22% | +0.86% | +1.65% |
+| The pool of 20 read whole vs the rule (20 chunks each: budget matched) | +1.08% [+0.42, +1.82] | **+8.71%** [+2.56, +17.26] | +0.28% | +3.18% | +3.98% |
+| Learned top-5 vs the pool of 20 read whole | −0.62% [−1.00, −0.20] | +0.07% [−2.17, +2.83] | −0.50% | −2.24% | −2.24% |
+| Learned top-5 vs a random 5 of the same pool | −0.40% [−0.90, +0.12] | **−9.84%** [−14.51, −4.51] | −0.06% | +1.38% | +0.82% |
+| Learned top-5 vs a pool of 20 random chunks (top 5 of it) | −2.58% [−3.43, −1.82] | **−28.84%** [−33.86, −23.56] | −0.18% | +1.62% | +3.46% |
+| Learned top-5, update 1,000 vs 500 | −2.79% [−3.72, −1.95] | −15.42% | −1.00% | −2.57% | +3.67% |
+| Learned top-5, update 1,000 vs C-800 (rule-trained C) | +4.75% [+3.51, +6.18] | +25.10% | +3.32% | +4.64% | +13.65% |
+| Learned top-5, update 1,000 vs the native temporal world | +6.95% [+5.83, +8.45] | +22.60% | +4.38% | +5.59% | +17.75% |
+
+**What the selection picks** (map groups, DEV panel):
+
+| | Shows the group's own place | Shows a place the 2 recent frames miss | Needy groups served | ≤ 8 frames old | Mean age |
+|---|---:|---:|---:|---:|---:|
+| Learned top-5, update 500 | 0.865 | 0.088 | 0.395 | 0.466 | 33 |
+| Learned top-5, update 1,000 | 0.899 | 0.085 | 0.395 | 0.549 | 23 |
+| Its pool of 20, update 1,000 | 0.759 | 0.069 | 0.408 | 0.297 | 34 |
+| Random chunks | 0.175 | 0.012 | 0.156 | 0.100 | 85 |
+
+"Needy groups served": the share of map groups with a cell the recent frames miss that get at least one kept patch showing such a cell.
+
+- **The retrieval learned real structure.** Its pool beats random chunks by 29% on history cells, and its ranking within the pool beats random by 10%.
+- **It loses to the hand rule on its own weights, at the rule's budget too.** So the deficit is the pool's content, not the budget or the top-5 cut.
+- **The pool rarely holds what history cells need.** 6.9% of its chunks show a place the recent frames miss; the rule's entering frames are built to show such places.
+- **Training moved the selection toward recent sightings of the own place:** kept ≤ 8 frames old 0.47 → 0.55, the training pool's share 0.16 → 0.27 over the last quarter. Service to needy groups stayed at 0.40.
+- **Not the control's trigger** (the user: run the control only if this arm is positive).
+- **Read, not tested:**
+  - Chunks outside the deterministic top-20 never receive gradient (the dead-route problem Mixture of Contexts addresses with drop-in).
+  - The value of a patch is novelty relative to what is already read, which a per-candidate pooled score cannot express (11-28 frozen study).
+
+**Limits:** one seed; 1,000 updates from a fresh read with the temporal window removed (the whole model still trails C-800 by 4.8%); the eval-time budget differs from training's (5 against 20 soft-masked).

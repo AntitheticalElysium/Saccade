@@ -26,7 +26,13 @@ memory:
                            # did not look, every admitted write drew the fine recall toward zero (0.9999 -> 0.125 after
                            # seven); the first fine-tune is coarse-only (Codex), fine channels to update only where
                            # observed later.
-  admit_per_frame: 16      # The compute budget: writes per stream-frame. HaSH writes every observation (run_grid_cells_2d
+  admit_per_frame: 62      # EVERY world cell, as HaSH writes every observation. The replay on real coarse latents
+                           # (run/replay.json, 11-29, 13,264 archived revisits): recall error 6.13 writing every cell, 6.79
+                           # admitting 16, 9.55 admitting 8. Its pre-fixed rule (lowest of 8 and 16) picks 16; writing every
+                           # cell is better still (-10%), and the user's standing instruction for this test is no quality
+                           # compromise, so the run writes every cell (about +2.6 s per update; 16 is better only on the 6%
+                           # of cells after a change: 5.01 vs 5.46). With every cell written, the ranking below selects all.
+                           # The compute budget: writes per stream-frame. HaSH writes every observation (run_grid_cells_2d
                            # trains W_sp, W_ps at every step). Which cells: HaSH's recognition signal in its spatial form
                            # (Codex; paper, "One-shot robust recognition memory": novelty decides "recall" against "new
                            # memory creation"): the memory's own recall error at the cell's address, in the world's own

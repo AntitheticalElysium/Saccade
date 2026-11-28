@@ -109,6 +109,41 @@ Codex: 16 against 8 differ by 0.1 point on one-hot blocks, so the budget is chos
   - after a change, whether the new content was admitted, and the error either way.
 - **Rule (fixed before the run):** the budget with the lowest archived recall error. Results in `run/replay.json`.
 
+## The replay's result and the budget (11-29)
+
+`run/replay.json`: 13,264 archived revisits; recall error is the squared error over the 16 channels, lower is
+better.
+
+| Writes per frame | Archived | Exact pose | Unseen pose | Changed, admitted |
+|---|---:|---:|---:|---:|
+| 8 | 9.55 | 5.42 | 12.79 | 5.45 |
+| 16 | 6.79 | 4.49 | 8.60 | 5.01 |
+| Every world cell (62) | **6.13** | 4.54 | **7.38** | 5.46 |
+| Zero recall / the cell's latest sighting | 13.32 / 3.43 | | | |
+
+- **The pre-fixed rule** (the lower of 8 and 16) picks 16.
+- **Writing every cell is better still** (−10% overall, −14% at unseen poses). This reverses the one-hot result, where
+  the 16 worst-recalled beat every cell (89.5% against 86.0%); continuous latents gain from averaging more writes.
+- **16 is better only on changed cells** (5.01 against 5.46), 6% of archived cells, where fewer old copies linger.
+- **The run writes every cell,** as HaSH does. The rule only chose between two compromises, and the user's standing
+  instruction for this test is no quality compromise.
+- **The cost:** 7.0 s per update instead of 4.4, about 5.8 h for the fine-tune.
+- **The recognition ranking is inactive in this run,** since every cell is admitted.
+
+## Coarse-only reruns (11-29, the correct environment)
+
+- **Parity** (`run/parity.json`):
+  - zero gates: terms bit-equal, backbone gradients within the floor;
+  - the block write with all 62 cells against the fp64 one-at-a-time pseudoinverse: 4.8e-6;
+  - causality exact, carry exact;
+  - 16 / 16 injection tensors get gradients.
+  - A first rerun passed its environment as one malformed variable (zsh does not split an unquoted `$E`), so it ran
+    without deterministic Mamba. It is kept as `run/parity_badenv.json`, with the same numbers on these checks.
+- **Smoke:** 7.0 s per update, peak 3.65 GiB.
+- **Evaluator smoke** (gates opened):
+  - the supplied evidence replaces exactly the 339 archived cells;
+  - the admission readings work (with every cell written, all 21 changed cells were admitted).
+
 ## Checks before the run
 
 (The numbers below are for the first, 81-channel value. The coarse-only reruns are recorded under "Coarse-only reruns" once

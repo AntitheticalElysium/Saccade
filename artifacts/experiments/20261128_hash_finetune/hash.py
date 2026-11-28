@@ -834,6 +834,7 @@ def replay():
                                     acc[g + '_n'] += 1; acc[g + '_err'] += err[b, t, w]; acc[g + '_last'] += el
                         for w, kk in enumerate(keys):                    # this frame's sightings, after its reads
                             last_val[kk] = sv[b, t, w]
+        acc = {k_: float(v) for k_, v in acc.items()}                      # numpy scalars -> JSON
         n = lambda k: max(acc[k], 1)
         res[f'admit_{admit}'] = {
             'archived_cells': int(acc['arch_n']),

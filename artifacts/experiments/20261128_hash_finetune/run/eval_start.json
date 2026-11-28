@@ -1,0 +1,380 @@
+{
+ "label": "start",
+ "requests": 2080,
+ "episodes": 34,
+ "cells": {
+  "previous_still": 78976,
+  "previous_moved": 44699,
+  "recent_return": 854,
+  "archived": 2769,
+  "archived_exact_pose": 1207,
+  "archived_unseen_pose": 1562,
+  "archived_changed_written": 191,
+  "archived_changed_admitted": 191,
+  "archived_changed_not_admitted": 0,
+  "new": 3742
+ },
+ "oracle_served_requests": 438,
+ "oracle_cells_replaced": 2769,
+ "foreign_distinct_requests": 2080,
+ "memory_vs_empty": {
+  "previous_still": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "previous_moved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "recent_return": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_exact_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_unseen_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_written": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hud": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "glimpse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lighting": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "full": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "memory_vs_empty_s0": {
+  "previous_still": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "previous_moved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "recent_return": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_exact_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_unseen_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_written": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hud": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "glimpse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lighting": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "full": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "memory_vs_foreign": {
+  "previous_still": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "previous_moved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "recent_return": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_exact_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_unseen_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_written": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hud": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "glimpse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lighting": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "full": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "memory_vs_foreign_s0": {
+  "previous_still": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "previous_moved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "recent_return": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_exact_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_unseen_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_written": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hud": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "glimpse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lighting": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "full": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "oracle_vs_memory": {
+  "previous_still": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "previous_moved": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "recent_return": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_exact_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_unseen_pose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_written": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hud": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "glimpse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lighting": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "full": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

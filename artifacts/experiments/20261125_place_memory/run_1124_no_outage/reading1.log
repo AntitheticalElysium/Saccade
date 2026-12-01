@@ -1,0 +1,40 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+encoded 0/120
+/tmp/claude-1000/-home-antithetical-EPITA-PERSO-DynamicHorizons-Mamba-JEPA/9be39331-f260-4956-80ad-aa7aadc09647/scratchpad/oldloc_pkg/oldloc/location.py:340: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1523.)
+  dvec = torch.zeros(len(uniq), 2).index_reduce_(0, inv, dd, "mean", include_self=False)
+batch 0
+episodes 8 of 120
+batch 0
+episodes 16 of 120
+batch 0
+episodes 24 of 120
+batch 0
+episodes 32 of 120
+batch 0
+episodes 40 of 120
+batch 0
+episodes 48 of 120
+batch 0
+episodes 56 of 120
+batch 0
+episodes 64 of 120
+batch 0
+episodes 72 of 120
+batch 0
+episodes 80 of 120
+batch 0
+episodes 88 of 120
+batch 0
+episodes 96 of 120
+batch 0
+episodes 104 of 120
+batch 0
+episodes 112 of 120
+batch 0
+episodes 120 of 120
+correct {"surprising/2-16": {"mean": 0.5205086887405622, "ci95": [0.4980253301482415, 0.5403065983753161]}, "surprising/17-64": {"mean": 0.498885202548747, "ci95": [0.4733234856172563, 0.5241235272325674]}, "surprising/65-256": {"mean": 0.43292616246221466, "ci95": [0.3956917034789524, 0.4695957636790427]}, "surprising/257-1000000000": {"mean": 0.2795998252407127, "ci95": [0.18152720793696403, 0.351323673
+empty {"surprising/2-16": {"mean": -0.0046806234525091734, "ci95": [-0.020128022231151902, 0.009938876905041489]}, "surprising/17-64": {"mean": -0.022337400437303482, "ci95": [-0.03865564266482436, -0.0053029350771941946]}, "surprising/65-256": {"mean": -0.052039649168727685, "ci95": [-0.07561038093854286, -0.02958794875811973]}, "surprising/257-1000000000": {"mean": -0.004500694786732823, "ci95": [-0.0
+wrong {"surprising/2-16": {"mean": -0.015291979256779291, "ci95": [-0.039558592399207206, 0.009772535311474796]}, "surprising/17-64": {"mean": -0.01923897960504195, "ci95": [-0.04817957891109559, 0.007885696071503944]}, "surprising/65-256": {"mean": -0.048404364614313564, "ci95": [-0.09199323988059069, -0.009293468489031105]}, "surprising/257-1000000000": {"mean": 0.028396115163083584, "ci95": [-0.08438
+fine_swap {"surprising/2-16": {"mean": 0.5180978840451493, "ci95": [0.49585166750731674, 0.5382497427182366]}, "surprising/17-64": {"mean": 0.49657917683940106, "ci95": [0.4712103869861459, 0.5218692535549687]}, "surprising/65-256": {"mean": 0.4305474066304157, "ci95": [0.39279887705570893, 0.467182453189375]}, "surprising/257-1000000000": {"mean": 0.2783706859311515, "ci95": [0.18014527689985976, 0.3505815
+{"update": 2000, "identity": {"cells": 3539, "takes_donor_class": {"correct": 0.06138739756993501, "empty": 0.31838089855891494, "wrong": 0.7112884995761515}, "wrong_minus_empty": 0.39290760101723654}, "per_read": {"best_candidate_is_the_cell_share": 0.9727782225780625, "gain_when_right": 0.47242798353909465, "gain_when_wrong": -0.051470588235294115, "cells_wrong": 136}}

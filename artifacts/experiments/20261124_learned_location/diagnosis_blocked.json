@@ -1,0 +1,76 @@
+{
+ "oracle/asleep": {
+  "blocked_steps": 124,
+  "episodes": 11,
+  "evidence_drawn_share": 0.6854838709677419,
+  "p_blocked_from_real_view": 0.9999448445535475,
+  "p_blocked_from_dream_view": 0.7736434067282971,
+  "p_blocked_from_dream_view_when_drawn": 0.9528515039349527,
+  "p_blocked_from_dream_view_when_not_drawn": 0.3830616564060993,
+  "p_blocked_from_real_view_same_rows_when_drawn": 0.999919929223902,
+  "real_reader_shows_asleep_share": 0.9354838709677419,
+  "belief_asleep_when_view_lost_it": 0.0,
+  "belief_asleep_when_view_shows_it": 0.9529411764705882
+ },
+ "oracle/creature": {
+  "blocked_steps": 16,
+  "episodes": 4,
+  "evidence_drawn_share": 0.1875,
+  "p_blocked_from_real_view": 0.9612074196338654,
+  "p_blocked_from_dream_view": 0.211885698268361,
+  "p_blocked_from_dream_view_when_drawn": 0.9993706146876017,
+  "p_blocked_from_dream_view_when_not_drawn": 0.030158409863920845,
+  "p_blocked_from_real_view_same_rows_when_drawn": 0.9995620648066202,
+  "memory_has_target": 1.0,
+  "memory_kind_right": 0.0
+ },
+ "oracle/terrain": {
+  "blocked_steps": 136,
+  "episodes": 15,
+  "evidence_drawn_share": 0.9926470588235294,
+  "p_blocked_from_real_view": 0.9404334389221143,
+  "p_blocked_from_dream_view": 0.7981534579470034,
+  "p_blocked_from_dream_view_when_drawn": 0.7966730070365076,
+  "p_blocked_from_dream_view_when_not_drawn": 0.9980143308639526,
+  "p_blocked_from_real_view_same_rows_when_drawn": 0.9399955045845774,
+  "memory_has_target": 1.0,
+  "memory_kind_right": 0.9852941176470589
+ },
+ "prototypes/asleep": {
+  "blocked_steps": 124,
+  "episodes": 11,
+  "evidence_drawn_share": 0.6854838709677419,
+  "p_blocked_from_real_view": 0.9999448445535475,
+  "p_blocked_from_dream_view": 0.7644563739572658,
+  "p_blocked_from_dream_view_when_drawn": 0.9528526246132648,
+  "p_blocked_from_dream_view_when_not_drawn": 0.3538491609890629,
+  "p_blocked_from_real_view_same_rows_when_drawn": 0.999919929223902,
+  "real_reader_shows_asleep_share": 0.9354838709677419,
+  "belief_asleep_when_view_lost_it": 0.0,
+  "belief_asleep_when_view_shows_it": 0.9529411764705882
+ },
+ "prototypes/creature": {
+  "blocked_steps": 16,
+  "episodes": 4,
+  "evidence_drawn_share": 0.125,
+  "p_blocked_from_real_view": 0.9612074196338654,
+  "p_blocked_from_dream_view": 0.21144450002566373,
+  "p_blocked_from_dream_view_when_drawn": 0.9991084039211273,
+  "p_blocked_from_dream_view_when_not_drawn": 0.09892108518345465,
+  "p_blocked_from_real_view_same_rows_when_drawn": 0.9993801712989807,
+  "memory_has_target": 1.0,
+  "memory_kind_right": 0.0
+ },
+ "prototypes/terrain": {
+  "blocked_steps": 136,
+  "episodes": 15,
+  "evidence_drawn_share": 1.0,
+  "p_blocked_from_real_view": 0.9404334389221143,
+  "p_blocked_from_dream_view": 0.7425844732554063,
+  "p_blocked_from_dream_view_when_drawn": 0.7425844732554063,
+  "p_blocked_from_dream_view_when_not_drawn": null,
+  "p_blocked_from_real_view_same_rows_when_drawn": 0.9404334389221143,
+  "memory_has_target": 1.0,
+  "memory_kind_right": 0.9926470588235294
+ }
+}

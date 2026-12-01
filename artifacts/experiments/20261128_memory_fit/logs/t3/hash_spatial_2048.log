@@ -1,0 +1,9 @@
+batch 0 T 91
+batch 1 T 148
+batch 2 T 186
+batch 3 T 220
+batch 4 T 246
+batch 5 T 297
+batch 6 T 538
+batch 7 T 2501
+{"nh": 2048, "setting": "spatial", "dtype": "torch.float32", "symmetric": true, "lanes": 32, "episodes": 256, "steps": 4227, "max_w_norm": 1257.879638671875, "active_place_cells_per_position": 8.613042151185953, "ms_per_step_write": 27.497565202956004, "ms_per_step_read": 0.6137298418584394, "window_2": {"n": 118480, "last": 111304, "current": 111295, "changed": 16, "changed_current": 0, "unchanged": 118464, "unchanged_last": 111295, "written_change": 7233, "written_change_last": 4521, "acc_vs_last_seen": 0.9394328156650912, "acc_vs_current": 0.9393568534773802, "acc_changed_vs_current": 0.0, "acc_unchanged": 0.9394837250135062, "acc_after_written_change": 0.6250518457071754}, "window_8": {"n": 88193, "last": 82405, "current": 82398, "changed": 14, "changed_current": 0, "unchanged": 88179, "unchanged_last": 82398, "written_change": 5576, "written_change_last": 3425, "acc_vs_last_seen": 0.934371208599322, "acc_vs_current": 0.9342918372206411, "acc_changed_vs_current": 0.0, "acc_unchanged": 0.9344401728302657, "acc_after_written_change": 0.6142395982783357}}

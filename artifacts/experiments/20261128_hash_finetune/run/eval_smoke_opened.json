@@ -1,0 +1,380 @@
+{
+ "label": "smoke_opened",
+ "requests": 208,
+ "episodes": 16,
+ "cells": {
+  "previous_still": 7056,
+  "previous_moved": 5259,
+  "recent_return": 106,
+  "archived": 339,
+  "archived_exact_pose": 176,
+  "archived_unseen_pose": 163,
+  "archived_changed_written": 21,
+  "archived_changed_admitted": 21,
+  "archived_changed_not_admitted": 0,
+  "new": 344
+ },
+ "oracle_served_requests": 55,
+ "oracle_cells_replaced": 339,
+ "foreign_distinct_requests": 208,
+ "memory_vs_empty": {
+  "previous_still": [
+   0.978,
+   0.57,
+   1.353
+  ],
+  "previous_moved": [
+   1.991,
+   0.288,
+   4.856
+  ],
+  "recent_return": [
+   0.51,
+   -0.497,
+   2.213
+  ],
+  "archived": [
+   0.838,
+   0.032,
+   1.656
+  ],
+  "archived_exact_pose": [
+   0.725,
+   -0.544,
+   1.811
+  ],
+  "archived_unseen_pose": [
+   0.946,
+   0.175,
+   2.031
+  ],
+  "archived_changed_written": [
+   2.141,
+   -0.076,
+   4.493
+  ],
+  "archived_changed_admitted": [
+   2.141,
+   -0.076,
+   4.493
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   0.508,
+   -1.017,
+   2.345
+  ],
+  "hud": [
+   0.298,
+   -0.054,
+   0.805
+  ],
+  "glimpse": [
+   0.871,
+   0.237,
+   1.411
+  ],
+  "lighting": [
+   0.726,
+   -0.422,
+   2.113
+  ],
+  "full": [
+   1.115,
+   0.459,
+   1.972
+  ]
+ },
+ "memory_vs_empty_s0": {
+  "previous_still": [
+   -0.156,
+   -1.276,
+   0.802
+  ],
+  "previous_moved": [
+   2.75,
+   0.023,
+   7.104
+  ],
+  "recent_return": [
+   0.292,
+   -0.104,
+   0.812
+  ],
+  "archived": [
+   1.427,
+   0.59,
+   2.451
+  ],
+  "archived_exact_pose": [
+   1.306,
+   0.654,
+   1.797
+  ],
+  "archived_unseen_pose": [
+   1.528,
+   -0.032,
+   3.459
+  ],
+  "archived_changed_written": [
+   0.536,
+   0.294,
+   1.116
+  ],
+  "archived_changed_admitted": [
+   0.536,
+   0.294,
+   1.116
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   0.007,
+   -1.234,
+   1.729
+  ],
+  "hud": [
+   0.642,
+   0.146,
+   1.349
+  ],
+  "glimpse": [
+   0.807,
+   0.03,
+   1.64
+  ],
+  "lighting": [
+   1.044,
+   -0.935,
+   3.277
+  ],
+  "full": [
+   0.819,
+   0.253,
+   1.327
+  ]
+ },
+ "memory_vs_foreign": {
+  "previous_still": [
+   -17.704,
+   -26.336,
+   -8.94
+  ],
+  "previous_moved": [
+   -6.709,
+   -14.679,
+   -2.184
+  ],
+  "recent_return": [
+   -6.263,
+   -17.86,
+   2.412
+  ],
+  "archived": [
+   -0.355,
+   -2.394,
+   1.918
+  ],
+  "archived_exact_pose": [
+   -1.013,
+   -3.692,
+   2.385
+  ],
+  "archived_unseen_pose": [
+   0.284,
+   -2.422,
+   2.68
+  ],
+  "archived_changed_written": [
+   -0.823,
+   -3.564,
+   3.396
+  ],
+  "archived_changed_admitted": [
+   -0.823,
+   -3.564,
+   3.396
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   -1.677,
+   -6.214,
+   1.301
+  ],
+  "hud": [
+   0.509,
+   -0.255,
+   1.406
+  ],
+  "glimpse": [
+   -11.77,
+   -19.663,
+   -5.115
+  ],
+  "lighting": [
+   -1.986,
+   -4.108,
+   0.467
+  ],
+  "full": [
+   -10.113,
+   -16.549,
+   -4.777
+  ]
+ },
+ "memory_vs_foreign_s0": {
+  "previous_still": [
+   -15.571,
+   -29.469,
+   -3.967
+  ],
+  "previous_moved": [
+   -10.956,
+   -24.562,
+   -0.925
+  ],
+  "recent_return": [
+   -3.001,
+   -13.26,
+   2.751
+  ],
+  "archived": [
+   -0.467,
+   -3.301,
+   2.819
+  ],
+  "archived_exact_pose": [
+   -1.777,
+   -7.22,
+   4.445
+  ],
+  "archived_unseen_pose": [
+   0.648,
+   -1.41,
+   2.517
+  ],
+  "archived_changed_written": [
+   2.037,
+   0.806,
+   4.128
+  ],
+  "archived_changed_admitted": [
+   2.037,
+   0.806,
+   4.128
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   -2.209,
+   -9.889,
+   2.446
+  ],
+  "hud": [
+   0.232,
+   -0.978,
+   1.533
+  ],
+  "glimpse": [
+   -8.644,
+   -14.886,
+   -3.448
+  ],
+  "lighting": [
+   1.469,
+   -2.189,
+   5.371
+  ],
+  "full": [
+   -9.195,
+   -17.599,
+   -2.743
+  ]
+ },
+ "oracle_vs_memory": {
+  "previous_still": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "previous_moved": [
+   -0.015,
+   -0.054,
+   0.031
+  ],
+  "recent_return": [
+   -0.009,
+   -0.044,
+   0.018
+  ],
+  "archived": [
+   0.057,
+   -0.133,
+   0.257
+  ],
+  "archived_exact_pose": [
+   0.035,
+   -0.213,
+   0.281
+  ],
+  "archived_unseen_pose": [
+   0.078,
+   -0.211,
+   0.494
+  ],
+  "archived_changed_written": [
+   0.034,
+   -0.449,
+   0.572
+  ],
+  "archived_changed_admitted": [
+   0.034,
+   -0.449,
+   0.572
+  ],
+  "archived_changed_not_admitted": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "new": [
+   -0.016,
+   -0.056,
+   0.034
+  ],
+  "hud": [
+   -0.028,
+   -0.084,
+   0.016
+  ],
+  "glimpse": [
+   -0.025,
+   -0.152,
+   0.097
+  ],
+  "lighting": [
+   0.334,
+   -0.112,
+   0.732
+  ],
+  "full": [
+   -0.006,
+   -0.038,
+   0.026
+  ]
+ }
+}

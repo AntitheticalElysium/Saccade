@@ -1,0 +1,40 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+causal IDs, four recent slots, donor deduplication and no temporal layers/cache: pass
+belief projection grad 0.00020306641107635003 belief upstream grad 0.0006522787978045953
+{"step": 1, "g1": 0.0006005295435898006, "grad_norm": 0.008155769668519497, "seconds": 39.59440395998536} peak GiB 3.079080581665039
+{"step": 10, "g1": 0.0013444164069369435, "grad_norm": 0.007577869109809399, "seconds": 62.46899227699032} peak GiB 3.1862549781799316
+{"step": 20, "g1": 0.001369458856061101, "grad_norm": 0.024363916367292404, "seconds": 87.9087659419747} peak GiB 3.1862549781799316
+{"step": 30, "g1": 0.0014221096644178033, "grad_norm": 0.006380039267241955, "seconds": 113.44361519400263} peak GiB 3.1862549781799316
+{"step": 40, "g1": 0.0009136467124335468, "grad_norm": 0.016590917482972145, "seconds": 139.13302013796056} peak GiB 3.1862549781799316
+{"step": 48, "g1": 0.0013867655070498586, "grad_norm": 0.008425614796578884, "seconds": 159.73151945800055} peak GiB 3.1862549781799316
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+causal IDs, four recent slots, donor deduplication and no temporal layers/cache: pass
+belief projection grad 0.00020297094833725794 belief upstream grad 0.0
+{"step": 1, "g1": 0.0006006143521517515, "grad_norm": 0.008122197352349758, "seconds": 16.94248455099296} peak GiB 2.944995880126953
+{"step": 10, "g1": 0.0013404813362285495, "grad_norm": 0.007296704687178135, "seconds": 39.020094291015994} peak GiB 3.0234017372131348
+{"step": 20, "g1": 0.001348985475488007, "grad_norm": 0.011044686660170555, "seconds": 63.66189049300738} peak GiB 3.0234017372131348
+{"step": 30, "g1": 0.0014217529678717256, "grad_norm": 0.006028210744261742, "seconds": 88.53334613499464} peak GiB 3.0234017372131348
+{"step": 40, "g1": 0.000913659343495965, "grad_norm": 0.016290415078401566, "seconds": 113.38152200198965} peak GiB 3.0234017372131348
+{"step": 48, "g1": 0.0013821180909872055, "grad_norm": 0.009501463733613491, "seconds": 133.2634582159808} peak GiB 3.0234017372131348
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 6 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 4.76837158203125e-07}
+chunk 3 requests 208 20 s
+chunk 4 requests 416 33 s
+chunk 5 requests 624 47 s
+chunk 6 requests 832 60 s
+saved plastic 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 6 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 4.76837158203125e-07}
+chunk 3 requests 208 20 s
+chunk 4 requests 416 33 s
+chunk 5 requests 624 47 s
+chunk 6 requests 832 60 s
+saved fixed 832 25

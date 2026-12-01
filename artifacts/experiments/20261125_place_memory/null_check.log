@@ -1,0 +1,128 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+encoded 0/120
+episodes 8 of 120 91
+episodes 16 of 120 155
+episodes 24 of 120 194
+episodes 32 of 120 252
+episodes 40 of 120 314
+episodes 48 of 120 365
+episodes 56 of 120 418
+episodes 64 of 120 462
+episodes 72 of 120 524
+episodes 80 of 120 595
+episodes 88 of 120 660
+episodes 96 of 120 724
+episodes 104 of 120 790
+episodes 112 of 120 850
+episodes 120 of 120 902
+{
+ "paired_minus_full": {
+  "null/surprising/first": {
+   "mean": -0.007740112994350282,
+   "ci95": [
+    -0.01015172037478668,
+    -0.005223331266458602
+   ],
+   "cells": 4425
+  },
+  "random/surprising/first": {
+   "mean": 0.013615819209039547,
+   "ci95": [
+    0.01073681941327898,
+    0.016751508249056593
+   ],
+   "cells": 4425
+  },
+  "null/surprising/revisit": {
+   "mean": 0.002301841473178543,
+   "ci95": [
+    0.0012369283191999943,
+    0.0034096322946571217
+   ],
+   "cells": 4996
+  },
+  "random/surprising/revisit": {
+   "mean": -0.011659327461969576,
+   "ci95": [
+    -0.01483175966995122,
+    -0.00848839805158013
+   ],
+   "cells": 4996
+  },
+  "null/predictable/first": {
+   "mean": 0.0014030093533956892,
+   "ci95": [
+    0.00032286068189118307,
+    0.002436105375788518
+   ],
+   "cells": 12295
+  },
+  "random/predictable/first": {
+   "mean": -0.0156567710451403,
+   "ci95": [
+    -0.017790341051743805,
+    -0.013712504194245767
+   ],
+   "cells": 12295
+  },
+  "null/predictable/revisit": {
+   "mean": 0.0009476735543332838,
+   "ci95": [
+    0.0005574988243766813,
+    0.001378078262791439
+   ],
+   "cells": 13454
+  },
+  "random/predictable/revisit": {
+   "mean": -0.0034562211981566822,
+   "ci95": [
+    -0.004476345088726705,
+    -0.002531260715794042
+   ],
+   "cells": 13454
+  }
+ },
+ "kept_in_null_arm": {
+  "surprising/first": {
+   "kept_mean": 11.467484474182129,
+   "kept_quantiles": {
+    "0.1": 7.599999904632568,
+    "0.5": 11.5,
+    "0.9": 15.24499797821045
+   },
+   "present_mean": 22.735366821289062,
+   "null_share_mean": 0.02257358655333519
+  },
+  "surprising/revisit": {
+   "kept_mean": 17.152952194213867,
+   "kept_quantiles": {
+    "0.1": 11.287500381469727,
+    "0.5": 17.25,
+    "0.9": 23.0
+   },
+   "present_mean": 23.40472412109375,
+   "null_share_mean": 0.00574974762275815
+  },
+  "predictable/first": {
+   "kept_mean": 11.26138973236084,
+   "kept_quantiles": {
+    "0.1": 7.5,
+    "0.5": 11.262500762939453,
+    "0.9": 14.962499618530273
+   },
+   "present_mean": 22.71224021911621,
+   "null_share_mean": 0.023057863116264343
+  },
+  "predictable/revisit": {
+   "kept_mean": 17.462251663208008,
+   "kept_quantiles": {
+    "0.1": 11.524999618530273,
+    "0.5": 17.6875,
+    "0.9": 23.087499618530273
+   },
+   "present_mean": 23.454883575439453,
+   "null_share_mean": 0.005874750204384327
+  }
+ }
+}

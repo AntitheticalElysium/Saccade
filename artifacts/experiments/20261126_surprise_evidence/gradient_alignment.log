@@ -1,0 +1,158 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+Loading Craftax-Classic textures from cache.
+Textures successfully loaded from cache.
+0 0 71.2 s/episode
+1 1 51.4 s/episode
+2 2 72.9 s/episode
+3 6 69.1 s/episode
+4 7 58.8 s/episode
+5 8 65.7 s/episode
+6 11 57.5 s/episode
+7 17 67.8 s/episode
+8 18 79.7 s/episode
+9 20 79.4 s/episode
+10 21 74.3 s/episode
+11 24 69.6 s/episode
+12 32 66.6 s/episode
+13 33 63.9 s/episode
+14 36 63.3 s/episode
+15 40 62.5 s/episode
+16 41 64.1 s/episode
+17 43 62.0 s/episode
+18 46 60.5 s/episode
+19 51 60.8 s/episode
+{
+ "A": {
+  "pairs": 276,
+  "transfer_cos_median": {
+   "input": 0.21853965020021485,
+   "block0": 0.11221408040992288,
+   "block1": 0.038936951988789464,
+   "block2": 0.01750480632682299,
+   "block3": 0.009521867016770104,
+   "block4": -0.00310989099090031,
+   "block5": -0.0009841100204320157,
+   "block6": -0.012214961904942614,
+   "block7": -0.008971925458754224,
+   "head": -0.004742327115572261,
+   "all": 0.04131152910865696
+  },
+  "block_to_next_event_cos_median": {
+   "input": 0.021340304813684742,
+   "block0": 0.015078239482414237,
+   "block1": 0.0075798103191238,
+   "block2": 0.007345284585329178,
+   "block3": 0.004597597656095891,
+   "block4": 0.005171510528415853,
+   "block5": 0.002573455193256465,
+   "block6": 0.0068975049932516195,
+   "block7": 0.0023259570489169044,
+   "head": 0.005400858965442793,
+   "all": 0.006745613546324302
+  },
+  "block_to_block_cos_median": {
+   "input": 0.1448728297932088,
+   "block0": 0.14079004854807714,
+   "block1": 0.08087828885894154,
+   "block2": 0.08773137230734332,
+   "block3": 0.10956703336768969,
+   "block4": 0.11555286684282706,
+   "block5": 0.16257873880473994,
+   "block6": 0.23239474497677864,
+   "block7": 0.4416459424259529,
+   "head": 0.4711405177647932,
+   "all": 0.3597149900823623
+  },
+  "drink_share_of_block_loss_median": 0.004021007877563976,
+  "transfer_cos_positive_share": 0.6557971014492754,
+  "oracle_step_0.0001": {
+   "next_drink_loss_change_median": -7.150601595640182e-05,
+   "next_drink_loss_falls_share": 0.5144927536231884,
+   "next_other_cells_change_median": 0.00010915696620941162,
+   "next_block_cells_change_median": 7.69557045714464e-05,
+   "next_true_increment_drawn_share": 0.8274456521739131
+  },
+  "oracle_step_0.001": {
+   "next_drink_loss_change_median": 0.10232025012373924,
+   "next_drink_loss_falls_share": 0.14130434782608695,
+   "next_other_cells_change_median": 0.015198079496622085,
+   "next_block_cells_change_median": 0.017565470188856125,
+   "next_true_increment_drawn_share": 0.676177536231884
+  },
+  "oracle_step_0.01": {
+   "next_drink_loss_change_median": 11.342418193817139,
+   "next_drink_loss_falls_share": 0.0,
+   "next_other_cells_change_median": 3.557106590270996,
+   "next_block_cells_change_median": 2.5264257192611694,
+   "next_true_increment_drawn_share": 0.06385869565217392
+  },
+  "no_step_true_increment_drawn_share": 0.8161231884057971
+ },
+ "B": {
+  "pairs": 159,
+  "transfer_cos_median": {
+   "input": 0.038409277531366214,
+   "block0": 0.011480394938572926,
+   "block1": -0.0181126252199916,
+   "block2": -0.003139692417252814,
+   "block3": 0.002127225590763055,
+   "block4": 0.0162792112506965,
+   "block5": 0.05165642164070289,
+   "block6": 0.10904749990564601,
+   "block7": 0.06397565057901704,
+   "head": 0.0890097816052346,
+   "all": 0.026734323025080112
+  },
+  "block_to_next_event_cos_median": {
+   "input": 0.06376752273442157,
+   "block0": 0.06026467325374955,
+   "block1": 0.02462672625205146,
+   "block2": 0.030213657266023937,
+   "block3": 0.029587682720718347,
+   "block4": 0.034385719729652466,
+   "block5": 0.06578558142088144,
+   "block6": 0.12790631801500338,
+   "block7": 0.0833922431582873,
+   "head": 0.07713911312790961,
+   "all": 0.05910655343331658
+  },
+  "block_to_block_cos_median": {
+   "input": 0.10597340958408055,
+   "block0": 0.10222513569241753,
+   "block1": 0.05554661749029637,
+   "block2": 0.06078280231094897,
+   "block3": 0.08432516683476446,
+   "block4": 0.09891898793426898,
+   "block5": 0.12885433912661956,
+   "block6": 0.20865076444799938,
+   "block7": 0.3602444427791822,
+   "head": 0.42288757540578314,
+   "all": 0.2973024345256249
+  },
+  "drink_share_of_block_loss_median": 0.5074209410760883,
+  "transfer_cos_positive_share": 0.5786163522012578,
+  "oracle_step_0.0001": {
+   "next_drink_loss_change_median": -0.014840483665466309,
+   "next_drink_loss_falls_share": 0.5660377358490566,
+   "next_other_cells_change_median": 6.53078779578209e-05,
+   "next_block_cells_change_median": -0.00012587908713612705,
+   "next_true_increment_drawn_share": 0.010220125786163521
+  },
+  "oracle_step_0.001": {
+   "next_drink_loss_change_median": 0.009624630212783813,
+   "next_drink_loss_falls_share": 0.4968553459119497,
+   "next_other_cells_change_median": 0.009264349937438965,
+   "next_block_cells_change_median": 0.009322271682322025,
+   "next_true_increment_drawn_share": 0.05110062893081761
+  },
+  "oracle_step_0.01": {
+   "next_drink_loss_change_median": 4.7752461433410645,
+   "next_drink_loss_falls_share": 0.12578616352201258,
+   "next_other_cells_change_median": 1.0948005676269532,
+   "next_block_cells_change_median": 0.9446527361869812,
+   "next_true_increment_drawn_share": 0.08490566037735849
+  },
+  "no_step_true_increment_drawn_share": 0.013364779874213837
+ }
+}

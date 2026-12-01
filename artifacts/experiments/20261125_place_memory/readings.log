@@ -1,0 +1,51 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+encoded 0/120
+batch 0
+episodes 8 of 120
+batch 0
+episodes 16 of 120
+batch 0
+episodes 24 of 120
+batch 0
+episodes 32 of 120
+batch 0
+episodes 40 of 120
+batch 0
+episodes 48 of 120
+batch 0
+episodes 56 of 120
+batch 0
+episodes 64 of 120
+batch 0
+episodes 72 of 120
+batch 0
+episodes 80 of 120
+batch 0
+episodes 88 of 120
+batch 0
+episodes 96 of 120
+batch 0
+episodes 104 of 120
+batch 0
+episodes 112 of 120
+batch 0
+episodes 120 of 120
+{"update": 2000, "identity": {"cells": 3537, "takes_donor_class": {"correct": 0.1369098105739327, "empty": 0.29721515408538307, "wrong": 0.5629064178682499}, "wrong_minus_empty": 0.26569126378286684}, "per_read": {"best_candidate_is_the_cell_share": 0.9727782225780625, "gain_when_right": 0.3147119341563786, "gain_when_wrong": -0.07904411764705882, "cells_wrong": 136}}
+encoded 0/120
+episodes 8 of 120
+episodes 16 of 120
+episodes 24 of 120
+episodes 32 of 120
+episodes 40 of 120
+episodes 48 of 120
+episodes 56 of 120
+episodes 64 of 120
+episodes 72 of 120
+episodes 80 of 120
+episodes 88 of 120
+episodes 96 of 120
+episodes 104 of 120
+episodes 112 of 120
+episodes 120 of 120
+{"update": 2000, "memory_motion_position_right": 0.7815755208333334, "agreement": {"memory/le16": {"agree": 0.8492493744787323, "cells": 9592}, "empty/le16": {"agree": 0.6337572977481234, "cells": 9592}, "recorded/le16": {"agree": 0.880838198498749, "cells": 9592}, "memory/17-64": {"agree": 0.7855113636363636, "cells": 7744}, "empty/17-64": {"agree": 0.5448088842975206, "cells": 7744}, "recorded/17-64": {"agree": 0.8130165289256198, "cells": 7744}, "memory/65+": {"agree": 0.709417273673257, "cells": 3844}, "empty/65+": {"agree": 0.5400624349635796, "cells": 3844}, "recorded/65+": {"agree": 0.7349115504682622, "cells": 3844}}, "paired": {"memory_minus_empty/le16": {"mean": 0.21549207673060888, "ci95": [0.1856970332474935, 0.24519599998706854]}, "recorded_minus_memory/le16": {"mean": 0.031588824020016726, "ci95": [0.01896236241991605, 0.04646084465702853]}, "memory_minus_empty/17-64": {"mean": 0.24070247933884303, "ci95": [0.20215437077538653, 0.27867837072311996]}, "recorded_minus_memory/17-64": {"mean": 0.027505165289256173, "ci95": [0.016433291240163433, 0.04208828847106281]}, "memory_minus_empty/65+": {"mean": 0.16935483870967738, "ci95": [0.12122331229951279, 0.2211262457098775]}, "recorded_minus_memory/65+": {"mean": 0.025494276795005155, "ci95": [0.008689959096078184, 0.045117213821729917]}}, "drawn_shift_follows_told": {"opposite/told_moved": {"share": 0.25, "steps": 1532}, "opposite/told_still": {"share": 0.24349964862965565, "steps": 5692}, "recorded/told_moved": {"share": 0.882290934645116, "steps": 5692}, "recorded/told_still": {"share": 0.8309399477806788, "steps": 1532}}}

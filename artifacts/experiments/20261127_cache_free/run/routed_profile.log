@@ -1,0 +1,14 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+causal IDs, 2 reserved of 4, donor deduplication and no temporal layers/cache: pass
+belief projection grad 0.00016747296932644547 belief upstream grad 0.0
+{"step": 1, "g1": 0.0005678097950294614, "grad_norm": 0.005323267541825771, "seconds": 18.02815054997336} peak GiB 2.8753232955932617
+{"step": 10, "g1": 0.001447660499252379, "grad_norm": 0.018295858055353165, "seconds": 50.3139133650111} peak GiB 3.012693405151367
+{"step": 12, "g1": 0.001015423913486302, "grad_norm": 0.01204298622906208, "seconds": 57.40691015997436} peak GiB 3.012693405151367
+profile_routed {'median_s_per_update_after_2': 3.565745642525144, 'router_scores_s_per_update': 0.5688998528979331, 'router_expand_s_per_update': 0.7533520363795105}
+causal IDs, 2 reserved of 4, donor deduplication and no temporal layers/cache: pass
+belief projection grad 0.00018155706332897926 belief upstream grad 0.0
+{"step": 1, "g1": 0.0005620583542622626, "grad_norm": 0.005365620367228985, "seconds": 4.563219434989151} peak GiB 3.012693405151367
+{"step": 10, "g1": 0.0013039079494774342, "grad_norm": 0.013126826845109463, "seconds": 24.89153131801868} peak GiB 3.012693405151367
+{"step": 12, "g1": 0.0009833466028794646, "grad_norm": 0.011205706745386124, "seconds": 29.418105810997076} peak GiB 3.012693405151367
+profile_rule {'median_s_per_update_after_2': 2.252038898994215, 'router_scores_s_per_update': 0.0, 'router_expand_s_per_update': 0.0}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261126_surprise_evidence/evidence.py", line 281, in <module>
+    summary()
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261126_surprise_evidence/evidence.py", line 209, in summary
+    dcell = int(np.bincount(cells).argmax())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: attempt to get argmax of an empty sequence

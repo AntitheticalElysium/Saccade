@@ -1,0 +1,52 @@
+{
+ "code": {
+  "closed_loop_max": 0.0,
+  "order_max": 4.76837158203125e-06,
+  "composition_max": 4.76837158203125e-07,
+  "decode_max": 3.5762786865234375e-07,
+  "pass": true
+ },
+ "calibration": {
+  "world_cells": 62,
+  "map_cells_world": 62,
+  "map_cells_expected": 62,
+  "nonmap_flagged_world": 0,
+  "offsets_exact_up_to_constant": 1.0
+ },
+ "spacing": 0.9892478585243225,
+ "width": 0.49462392926216125,
+ "stage_a": {
+  "motion": {
+   "restarts": [
+    {
+     "within_tolerance_loglik": -1.2629908323287964,
+     "movement_right": 0.27225130796432495,
+     "blocked_right": 1.0,
+     "other_right": 1.0,
+     "sampled_horizon_error_median": 3.000846266746521,
+     "sampled_horizon_within_tolerance": 0.027777777777777776,
+     "seed": 0
+    }
+   ],
+   "chosen_seed": 0
+  },
+  "spacing": 0.9892478585243225,
+  "seconds": 4.951015472412109
+ },
+ "reach": {
+  "cells": 1461,
+  "coverage": 0.9698836413415469,
+  "slots": 23.340862422997947
+ },
+ "motion_real": {
+  "one_step_move": 0.19429589807987213,
+  "one_step_blocked": 0.5199999809265137,
+  "pose16": 0.014890646561980247
+ },
+ "gates": {
+  "1_code": true,
+  "2_coverage": true,
+  "3_motion": false
+ },
+ "seconds": 2.232546091079712
+}

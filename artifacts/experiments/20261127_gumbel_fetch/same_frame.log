@@ -1,0 +1,238 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 7 s
+chunk 3 requests 0 7 s
+chunk 4 requests 0 8 s
+chunk 5 requests 199 27 s
+chunk 6 requests 405 47 s
+chunk 7 requests 608 67 s
+chunk 8 requests 809 87 s
+chunk 9 requests 1009 106 s
+{
+ "requests": 1009,
+ "with_memory_cells": {
+  "all": {
+   "F1_value_no_fresh_background": [
+    -0.013136795721948147,
+    [
+     -0.018498528748750687,
+     -0.008266327902674675
+    ]
+   ],
+   "F1_value_fresh_background": [
+    -0.005009178072214127,
+    [
+     -0.009506149217486382,
+     -0.0006643289234489202
+    ]
+   ],
+   "E4_value_entering_background": [
+    0.0015300355153158307,
+    [
+     -0.0015511107631027699,
+     0.004939509555697441
+    ]
+   ],
+   "E4_value_fresh_background": [
+    -0.12616923451423645,
+    [
+     -0.16399230062961578,
+     -0.09526342153549194
+    ]
+   ],
+   "F1_set_dependence(fresh_bg_minus_no_fresh_bg)": [
+    0.00812761764973402,
+    [
+     0.004254485014826059,
+     0.012393970973789692
+    ]
+   ],
+   "E4_set_dependence(fresh_bg_minus_entering_bg)": [
+    -0.12769927084445953,
+    [
+     -0.16565699875354767,
+     -0.09689450263977051
+    ]
+   ]
+  },
+  "memory": {
+   "F1_value_no_fresh_background": [
+    0.0022762196604162455,
+    [
+     -0.01486480887979269,
+     0.018527550622820854
+    ]
+   ],
+   "F1_value_fresh_background": [
+    0.001980770844966173,
+    [
+     -0.01930275186896324,
+     0.02312445268034935
+    ]
+   ],
+   "E4_value_entering_background": [
+    0.003730541793629527,
+    [
+     -0.013854071497917175,
+     0.021602967754006386
+    ]
+   ],
+   "E4_value_fresh_background": [
+    -0.8208938241004944,
+    [
+     -1.0832514762878418,
+     -0.6079095005989075
+    ]
+   ],
+   "F1_set_dependence(fresh_bg_minus_no_fresh_bg)": [
+    -0.00029544931021519005,
+    [
+     -0.006531786639243364,
+     0.006208587903529406
+    ]
+   ],
+   "E4_set_dependence(fresh_bg_minus_entering_bg)": [
+    -0.8246244192123413,
+    [
+     -1.0821692943572998,
+     -0.6149669289588928
+    ]
+   ]
+  }
+ },
+ "sets": {
+  "E123+E4": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "E123+F1": [
+   0,
+   1,
+   2,
+   5
+  ],
+  "E12F2+F1": [
+   0,
+   1,
+   6,
+   5
+  ],
+  "E12F2+E4": [
+   0,
+   1,
+   6,
+   3
+  ],
+  "E123+x": [
+   0,
+   1,
+   2,
+   8
+  ],
+  "F123+E4": [
+   5,
+   6,
+   7,
+   3
+  ],
+  "F123+x": [
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ "all_requests": {
+  "all": {
+   "F1_value_no_fresh_background": [
+    -0.006682091858237982,
+    [
+     -0.009547040797770023,
+     -0.004163993522524834
+    ]
+   ],
+   "F1_value_fresh_background": [
+    -0.0026446529664099216,
+    [
+     -0.004904319532215595,
+     -0.000515407940838486
+    ]
+   ],
+   "E4_value_entering_background": [
+    0.0018186488887295127,
+    [
+     0.00019756591063924134,
+     0.0034867115318775177
+    ]
+   ],
+   "E4_value_fresh_background": [
+    -0.06117852404713631,
+    [
+     -0.07800006866455078,
+     -0.04598134011030197
+    ]
+   ],
+   "F1_set_dependence(fresh_bg_minus_no_fresh_bg)": [
+    0.004037438426166773,
+    [
+     0.0020519187673926353,
+     0.006243309937417507
+    ]
+   ],
+   "E4_set_dependence(fresh_bg_minus_entering_bg)": [
+    -0.06299717724323273,
+    [
+     -0.0796859860420227,
+     -0.04820728674530983
+    ]
+   ]
+  },
+  "memory": {
+   "F1_value_no_fresh_background": [
+    0.002276219194754958,
+    [
+     -0.01445990800857544,
+     0.018148349598050117
+    ]
+   ],
+   "F1_value_fresh_background": [
+    0.001980770379304886,
+    [
+     -0.019000424072146416,
+     0.022187484428286552
+    ]
+   ],
+   "E4_value_entering_background": [
+    0.0037305429577827454,
+    [
+     -0.013644576072692871,
+     0.021691128611564636
+    ]
+   ],
+   "E4_value_fresh_background": [
+    -0.8208939433097839,
+    [
+     -1.0889254808425903,
+     -0.6136573553085327
+    ]
+   ],
+   "F1_set_dependence(fresh_bg_minus_no_fresh_bg)": [
+    -0.00029544916469603777,
+    [
+     -0.006714105140417814,
+     0.0060881697572767735
+    ]
+   ],
+   "E4_set_dependence(fresh_bg_minus_entering_bg)": [
+    -0.8246244192123413,
+    [
+     -1.084504246711731,
+     -0.6229430437088013
+    ]
+   ]
+  }
+ }
+}

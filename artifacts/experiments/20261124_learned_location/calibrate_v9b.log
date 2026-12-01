@@ -1,0 +1,6 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:338: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1523.)
+  dvec = torch.zeros(len(uniq), 2).index_reduce_(0, inv, dd, "mean", include_self=False)
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:805: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  return (float(ab[0]), float(ab[1]))
+commit recalibration {"rows": 308, "right_share": 1.0, "calibrated": true, "max_reachable": 0.9971573352813721, "at_0.5": {"accepted": 308, "right": 1.0}, "at_0.95": {"accepted": 308, "right": 1.0}, "reps": 6, "by_direction": {"forward": 193, "reverse": 115}, "landed_by_direction": {"forward": 193, "reverse": 115}, "seconds": 194.39490342140198}

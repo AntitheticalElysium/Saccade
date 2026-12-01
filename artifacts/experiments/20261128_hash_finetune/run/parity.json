@@ -1,0 +1,60 @@
+{
+ "1_terms_equal_ref_off_mem": [
+  true,
+  true
+ ],
+ "1_backbone_grad_max_abs_diff_ref_off_mem": [
+  1.52587890625e-05,
+  7.62939453125e-06
+ ],
+ "1_injections": {
+  "('train', 0, 2)": 2,
+  "('train', 0, 4)": 2,
+  "('train', 1, 2)": 2,
+  "('train', 1, 4)": 2,
+  "('train', 2, 2)": 2,
+  "('train', 2, 4)": 2,
+  "('train', 3, 2)": 2,
+  "('train', 3, 4)": 2,
+  "('train', 4, 2)": 2,
+  "('train', 4, 4)": 2,
+  "('train', 5, 2)": 2,
+  "('train', 5, 4)": 2,
+  "('train', 6, 2)": 2,
+  "('train', 6, 4)": 2,
+  "('train', 7, 2)": 2,
+  "('train', 7, 4)": 2
+ },
+ "5_new_params": 16,
+ "5_with_finite_nonzero_grad": 16,
+ "5_missing": [],
+ "5_injections": {
+  "('train', 0, 2)": 2,
+  "('train', 0, 4)": 2,
+  "('train', 1, 2)": 2,
+  "('train', 1, 4)": 2,
+  "('train', 2, 2)": 2,
+  "('train', 2, 4)": 2,
+  "('train', 3, 2)": 2,
+  "('train', 3, 4)": 2,
+  "('train', 4, 2)": 2,
+  "('train', 4, 4)": 2,
+  "('train', 5, 2)": 2,
+  "('train', 5, 4)": 2,
+  "('train', 6, 2)": 2,
+  "('train', 6, 4)": 2,
+  "('train', 7, 2)": 2,
+  "('train', 7, 4)": 2
+ },
+ "5_g1_changed": true,
+ "2_recall_rel_err": 4.789445543566653e-06,
+ "2_recall_rel_err_per_stream": [
+  9.195721598165699e-07,
+  4.3348032243673855e-06,
+  5.116026526166562e-06
+ ],
+ "2_admitted_per_frame": 62,
+ "3_first_changed_frame": 31,
+ "3_expected_first_changed": 31,
+ "4_carry_vs_one_chain_rel_err": 0.0
+}

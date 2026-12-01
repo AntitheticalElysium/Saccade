@@ -1,10 +1,11 @@
 """Decision 6's locked design, the world's side: stage B (the read, trained as stage 1 was) and the readings (PLAN.md).
 Everything runs on batch.BatchMemory: training streams and panel episodes step together as lanes on the GPU.
 
-The read: each map cell queries the memory at its place before the frame (batch.BatchMemory.read: the current
-trail's nearest 100 entries, ranked by code similarity, at most 5 per place newest first, 25). Keys and values come
-from an MLP of each candidate's whole entry, with its relative displacement expanded to the code's phases (cosine and
-sine, so the read sees relative position). Cells with no world projection get only the null slot.
+The read: each map cell queries the memory before the frame (batch.BatchMemory.read, associative since 11-24: the
+code, what is seen and recency bring views into reach; each view's best-matching cell is a candidate, with its code
+difference). Keys and values come from an MLP of each candidate's whole entry; the code difference passes through the
+read's learned map, then cosine and sine, so the world's prediction teaches the read's relative code. Cells with no
+world projection get only the null slot.
 
     MAMBA_DETERMINISTIC=1 LOC_DEVICE=cuda JAX_PLATFORMS=cpu .venv/bin/python -m \
         artifacts.experiments.20261124_learned_location.world smoke | train | readings 2000
@@ -22,18 +23,24 @@ LM, PR, S2, D = LOC.LM, LOC.PR, LOC.S2, LOC.D
 M, TR, S, PM, B_ = LM.M, LM.TR, LM.S, LM.PM, LM.B
 HERE, DEV = LOC.HERE, LOC.DEV
 RUN = LOC.RUN
-MAP, NCELL, WIDTH, KC_, FEAT, REL = LM.MAP, LOC.NCELL, LOC.WIDTH, BT.KC_, BT.FEAT, BT.REL
+MAP, NCELL, KC_, FEAT, REL = LM.MAP, LOC.NCELL, BT.KC_, BT.FEAT, BT.REL
 FINE, FPRES = slice(30, 94), 94
 SHIFT = torch.tensor([float(LM.SHIFT[0]), float(LM.SHIFT[1])], device=DEV)
 LANES = 8                                               # panel episodes stepped together in the readings
 
 
-def install(den, code_W):
+def install(den):
     """The world's read (located_memory's): each map cell's input token queries its candidates and a null slot (4 heads
-    of 16); keys and values from an MLP of the whole candidate; absent slots masked; output zero-initialised."""
+    of 16); keys and values from an MLP of the whole candidate; absent slots masked; output zero-initialised. The
+    candidate's code difference passes through a learned map (identity at first), then cosine and sine: the read's
+    relative code, which the world's prediction trains (11-24). The map runs in full precision, since code differences
+    are unwrapped phases."""
     dev = next(den.parameters()).device
-    den.register_buffer("code_W", code_W.detach().clone().to(dev), persistent=False)
-    nin = FEAT - 2 + 2 * code_W.shape[0]
+    nr = REL.stop - REL.start
+    den.mem_rel = nn.Linear(nr, nr, bias=False).to(dev)
+    with torch.no_grad():
+        den.mem_rel.weight.copy_(torch.eye(nr, device=dev))
+    nin = FEAT - nr + 2 * nr
     den.mem_kv = nn.Sequential(nn.Linear(nin, 128), nn.GELU(), nn.Linear(128, 128)).to(dev)
     den.mem_q = nn.Linear(den.W, 64).to(dev)
     den.mem_null = nn.Parameter(torch.zeros(128, device=dev))
@@ -47,7 +54,8 @@ def install(den, code_W):
         pin = den.place_input if den.place_input.shape[0] == tok.shape[0] else den.place_sub
         cell = tok[..., :MAP, :]
         pres = pin[..., 0:1] > 0
-        ph = pin[..., REL].float() @ den.code_W.T
+        with torch.autocast(device_type=pin.device.type, enabled=False):
+            ph = den.mem_rel(pin[..., REL].float())
         z = torch.cat([pin[..., :REL.start], torch.cat([ph.cos(), ph.sin()], -1).to(pin.dtype) * pres, pin[..., REL.stop:]], -1)
         q = den.mem_q(cell).unflatten(-1, (4, 16))
         kv = den.mem_kv(z.to(cell.dtype))
@@ -58,10 +66,27 @@ def install(den, code_W):
         o = torch.einsum("btchn,btcnhd->btchd", att.softmax(-1), v).flatten(-2)
         return torch.cat([cell + den.mem_out(o).to(cell.dtype), tok[..., MAP:, :]], -2), ang
     den.embed = with_memory
+    den.mem_motion = nn.Sequential(nn.Linear(2, 64), nn.GELU(), nn.Linear(64, den.W)).to(dev)
+    nn.init.zeros_(den.mem_motion[-1].weight); nn.init.zeros_(den.mem_motion[-1].bias)
+    den.motion_input, den.motion_sub = None, None
+    cond = den.cond
+
+    def with_motion(code, prev_action):
+        """The committed motion [B, T, 2] (motion units) added to the conditioning beside the command (AGENT.md decision
+        6 point 1, 11-25; Navigation World Models' route). Starts at zero: the world begins as trained."""
+        c = cond(code, prev_action)
+        mi = den.motion_input
+        if mi is None:
+            return c
+        if mi.shape[0] != prev_action.shape[0]:
+            mi = den.motion_sub
+        return c + den.mem_motion(mi.float()).to(c.dtype)
+    den.cond = with_motion
     loss = M.shortcut_loss
 
     def shortcut_loss(d, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, start, levels=None, noise=None):
         d.place_sub = d.place_input[bootstrap]
+        d.motion_sub = d.motion_input[bootstrap] if d.motion_input is not None else None
         return loss(d, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, start, levels, noise)
     M.shortcut_loss = shortcut_loss
 
@@ -81,6 +106,7 @@ class StreamBatch:
         self.out = torch.zeros(n, self.C, dtype=torch.bool, device=DEV)
         self.cache = torch.zeros(n, 16, MAP, KC_, FEAT, device=DEV, dtype=torch.float16)
         self.cache_t = torch.full((n, 16), -1, dtype=torch.long)
+        self.cache_m = torch.zeros(n, 16, 2, device=DEV)
         self.cS, self.cN = {}, {}
         self.withheld = 0; self.steps = 0
 
@@ -93,6 +119,7 @@ class StreamBatch:
         ei, ts, valid = chunk["ep_index"], chunk["ts"], chunk["valid"]
         n, L = ei.shape
         out = torch.zeros(n, L, MAP, KC_, FEAT, device=DEV, dtype=torch.float16)
+        mo = torch.zeros(n, L, 2, device=DEV)                            # each frame's committed motion (11-25)
         pa = torch.as_tensor(chunk["prev_action"], device=DEV)
         fixs = torch.as_tensor(chunk["fixation"], device=DEV)
         P, V, G = Pc.p.float(), Pc.v.float(), Pc.g.float()
@@ -110,7 +137,7 @@ class StreamBatch:
                 if t <= self.last[b]:
                     sl = t % 16
                     assert int(self.cache_t[b, sl]) == t
-                    out[b, j] = self.cache[b, sl]; continue
+                    out[b, j] = self.cache[b, sl]; mo[b, j] = self.cache_m[b, sl]; continue
                 new.append(b); tvec[b] = t
                 if t > 0:
                     dvec[b] = self.spos[self.start[e] + t] - self.spos[self.start[e] + t - 1]
@@ -133,10 +160,11 @@ class StreamBatch:
             out[nl, j] = f[nl].half()
             sl = tt[nl] % 16
             self.cache[nl, sl] = f[nl].half(); self.cache_t[nl.cpu(), sl.cpu()] = tt[nl].cpu()
+            mo[nl, j] = self.mem.motion_used[nl]; self.cache_m[nl, sl] = self.mem.motion_used[nl]
             for b in new:
                 self.last[b] = int(tvec[b])
             self.steps += len(new); self.withheld += int((~sensed[nl]).sum())
-        return out
+        return out, mo
 
 
 def train(updates=2000, saves=(1000, 2000)):
@@ -149,7 +177,7 @@ def train(updates=2000, saves=(1000, 2000)):
     for prm in model.parameters():
         prm.requires_grad_(False)
     den = model.denoiser
-    install(den, parts["code"].W)
+    install(den)
     params = [p for p in den.parameters() if p.requires_grad or True]
     for prm in params:
         prm.requires_grad_(True)
@@ -164,7 +192,9 @@ def train(updates=2000, saves=(1000, 2000)):
     carry, cache, record = ck["carry"], ck["cache"].to(DEV), ck["record"].to(DEV)
     sb = StreamBatch(parts, d["streams"], split["train"], spos, start)
     calib = parts["calib"]
-    base, micro = ck["state"]["update"], d["accumulate_at_64"]
+    base, micro = ck["state"]["update"], int(os.environ.get("STAGEB_MICRO", d["accumulate_at_64"]))   # 11-25: 4 x 4
+                                                                         # streams (the same mean gradient over the 16) after
+                                                                         # an out-of-memory at 2 x 8
     log, t0, losses, tmem = [], time.time(), [], 0.0
     for u in range(1, updates + 1):
         chunk = streams.next(64)
@@ -173,8 +203,12 @@ def train(updates=2000, saves=(1000, 2000)):
         with torch.no_grad(), TR.autocast(DEV, cfg):
             Pc = model.perception(fr, fx)
         torch.cuda.synchronize(); tm0 = time.time()
-        feats = sb.feats(chunk, Pc)
+        feats, motion = sb.feats(chunk, Pc)
+        feats = feats.cpu()                                              # off the GPU while the world trains (memory)
         torch.cuda.synchronize(); tmem += time.time() - tm0
+        torch.cuda.empty_cache()                                         # 11-25: hand the memory phase's freed pages back
+                                                                         # before the backward (update ~530 ran out at 4.60
+                                                                         # GiB allocated with 349 MiB reserved unused)
         if u % 100 == 0:                                                 # the running calibration (option 3)
             sb.flush_calibration(calib); calib.fit()
         boot = TR.bootstrap_rows(cfg, ck["world_seed"], base + u)
@@ -182,7 +216,8 @@ def train(updates=2000, saves=(1000, 2000)):
             grp["lr"] = 1e-4 * min(1.0, u / 100)
         opt.zero_grad(set_to_none=True)
         for rows in np.array_split(np.arange(d["streams"]), micro):
-            den.place_input = feats[rows].float()
+            den.place_input = feats[rows].to(DEV)                       # half precision, as cached
+            den.motion_input = motion[rows]
             terms, c_new, cache_new, rec_new = TR.p1_losses(model, D.select(chunk, rows), M.carry_rows(carry, rows), cache[rows],
                                                             None, cfg, boot[rows], base + u, None, record[rows], None)
             (terms["g1"] / micro).backward()
@@ -197,7 +232,9 @@ def train(updates=2000, saves=(1000, 2000)):
             log.append({"update": u, "g1": float(np.mean(losses[-100 * micro:])), "read_out_norm": float(den.mem_out.weight.norm()),
                         "corrections_applied": sb.mem.applied, "proposals": sb.mem.proposals, "steps": sb.steps,
                         "withheld_share": sb.withheld / max(sb.steps, 1), "calibration": calib.score(),
-                        "memory_sec_per_update": tmem / u, "sec_per_update": (time.time() - t0) / u})
+                        "memory_sec_per_update": tmem / u, "sec_per_update": (time.time() - t0) / u,
+                        "peak_allocated_GiB": torch.cuda.max_memory_allocated() / 2 ** 30,
+                        "peak_reserved_GiB": torch.cuda.max_memory_reserved() / 2 ** 30})
             print(json.dumps(log[-1]), flush=True)
             (RUN / "train_log.json").write_text(json.dumps(log, indent=1) + "\n")
         if u in saves:
@@ -211,7 +248,7 @@ def load_world(update):
     for prm in model.parameters():
         prm.requires_grad_(False)
     parts = LOC.load()
-    install(model.denoiser, parts["code"].W)
+    install(model.denoiser)
     if update:
         st = torch.load(RUN / f"denoiser_{update}.pt", map_location=DEV, weights_only=False)
         model.denoiser.load_state_dict(st["read"], strict=False); parts["calib"].load(st["calib"])
@@ -234,6 +271,7 @@ def capture(parts, eps, mode="full", masks=None, want=None, shifted=None, cur=No
     want, shifted, cur, true_step, snap = E(want), E(shifted), E(cur), E(true_step), E(snap)
     caps = [{"feat": {}, "wrong": {}, "donor": {}, "top": {}, "cur": {}, "true": {}, "snap": {}} for _ in range(B)]
     pos = [torch.as_tensor(e["pos"], dtype=torch.float32, device=DEV) for e in eps]
+    step = lambda m: parts["code"].step(m).detach()                    # a motion as a step of the code
 
     def hook(mem, tt, x, active):
         t = int(tt[0])
@@ -246,17 +284,17 @@ def capture(parts, eps, mode="full", masks=None, want=None, shifted=None, cur=No
                 caps[b]["feat"][t] = f[b].half().cpu(); caps[b]["top"][t] = tuple(z[b].cpu() for z in top) if top else None
         ls = lanes(shifted)
         if ls:
-            f, top = mem.read(tt, x + SHIFT)
+            f, top = mem.read(tt, x + step(SHIFT))
             for b in ls:
                 caps[b]["wrong"][t] = f[b].half().cpu(); caps[b]["donor"][t] = tuple(z[b].cpu() for z in top) if top else None
         lc = lanes(cur)
         if lc:
-            f, _ = mem.read(tt, x, X=mem.X - mem.R)
+            f, _ = mem.read(tt, x, TH=mem.TH - mem.R)
             for b in lc:
                 caps[b]["cur"][t] = f[b].half().cpu()
         lt = lanes(true_step)
         if lt:
-            xt = torch.stack([mem.X[b, t - 1] + (pos[b][t] - pos[b][t - 1]) if t <= len(pos[b]) - 1 else x[b] for b in range(B)])
+            xt = torch.stack([mem.TH[b, t - 1] + step(pos[b][t] - pos[b][t - 1]) if t <= len(pos[b]) - 1 else x[b] for b in range(B)])
             f, _ = mem.read(tt, xt)
             for b in lt:
                 caps[b]["true"][t] = f[b].half().cpu()
@@ -265,7 +303,7 @@ def capture(parts, eps, mode="full", masks=None, want=None, shifted=None, cur=No
         t = int(tt[0])
         for b in range(B):
             if bool(active[b]) and t in snap[b]:
-                caps[b]["snap"][t] = {"X": mem.X[b].clone(), "Xcur": (mem.X[b] - mem.R[b]).clone(), "trail": mem.trail[b].clone(), "cur": int(mem.cur[b])}
+                caps[b]["snap"][t] = {"TH": mem.TH[b].clone(), "THcur": (mem.TH[b] - mem.R[b]).clone(), "trail": mem.trail[b].clone(), "cur": int(mem.cur[b])}
     mem, xpre = BT.run_lanes(parts, eps, mode, masks, hook, keep_log=True, post_hook=post)
     return mem, caps
 
@@ -461,6 +499,8 @@ def reading3(update, smoke=False):
             z = PR.cells(L, so, rows5, dr5[a], rterr)
             m5[a] += z["agree"][z["group"] != "first"].tolist()
         per_event += [dict(ev, e=int(e)) for e in grp for ev in evs_all[e]]
+        for e in grp:                                                    # 11-25: only this group's rows read them (the
+            del cur[e]                                                   # 10 GB cap was hit at episode 32 of 119)
         print("episodes", k0 + len(grp), "of", len(eps_e), flush=True)
     res = {"update": update, "events": len(per_event)}
     for a in arms:
@@ -485,30 +525,36 @@ def reading3(update, smoke=False):
 
 class DreamMemory(BT.BatchMemory):
     """Dream rows as lanes: each a copy of one episode's memory as of the start frame (the snapshot), with room for H
-    dreamed frames, written to an overlay that only adds new places (decision 6's dream flow)."""
+    dreamed frames, written to an overlay that only adds new places (decision 6's dream flow). Dreamed frames carry the
+    view key of what was dreamed, so what is seen keeps bringing memories into reach in imagination."""
 
     def __init__(self, parts, src, b, snap, t, H, rows, repaired):
         super().__init__(parts, rows, t + 1 + H, mode="none", gate=False)
         n = t + 1
-        X = snap["X"] if repaired else snap["Xcur"]
-        self.X[:, :n] = X[:n]
-        for name in ("off", "wm", "tok", "light", "g", "win", "unc", "var"):
+        TH = snap["TH"] if repaired else snap["THcur"]
+        self.TH[:, :n] = TH[:n]
+        for name in ("wm", "tok", "light", "g", "win", "unc", "var", "vkey", "ucode"):   # ucode: the read aligns views (11-25)
             getattr(self, name)[:, :n] = getattr(src, name)[b, :n]
         self.trail[:, :n] = snap["trail"][:n]; self.cur[:] = snap["cur"]; self.trail[:, n:] = snap["cur"]
         self.n[:] = n
 
     def write_dream(self, pose, p, v, g, fix):
-        calib = self.p["calib"]; i = int(self.n[0]); bi = torch.arange(self.B, device=DEV)
-        world = calib.world.to(DEV); off = calib.offset.to(DEV)
-        places = pose[:, None] + off[None]                               # [rows, 81, 2]
+        """A dreamed frame at code pose: its cells are written only where no stored entry is within WIDTH of the same
+        place (codes read back through the transition)."""
+        tab = LOC.pair_tables(self.p); i = int(self.n[0])
+        world = tab["world"]
+        pd = self.dec(self.psi)                                          # [81, 2]: the camera code, read back
+        places = self.dec(pose)[:, None] + pd[None]                      # [rows, 81, 2]
         near = torch.zeros(self.B, NCELL, dtype=torch.bool, device=DEV)
         for a in range(0, i, BT.CH):
             b_ = min(i, a + BT.CH)
-            Pe = (self.X[:, a:b_, None] + self.off[:, a:b_]).reshape(self.B, -1, 2)
+            Pe = (self.dec(self.TH[:, a:b_])[:, :, None] + pd[None, None]).reshape(self.B, -1, 2)
             wv = self.wm[:, a:b_].reshape(self.B, -1)
-            hit = ((Pe[:, None] - places[:, :, None]).abs().max(-1).values < WIDTH) & wv[:, None]
+            hit = ((Pe[:, None] - places[:, :, None]).abs().max(-1).values < LOC.WIDTH) & wv[:, None]
             near |= hit.any(-1)
-        self.X[:, i] = pose; self.off[:, i] = off; self.wm[:, i] = world[None] & ~near
+        self.TH[:, i] = pose; self.wm[:, i] = world[None] & ~near
+        self.vkey[:, i] = self.p["key"](p[:, tab["cells"]], v)
+        self.ucode[:, i] = self.p["cell"](p, v).half()
         self.tok[:, i] = p.half(); self.light[:, i] = v; self.g[:, i] = g.half(); self.win[:, i] = M.window(fix)
         self.unc[:, i] = 0; self.dream[:, i] = True; self.trail[:, i] = self.cur
         self.n += 1
@@ -575,12 +621,13 @@ def reading4(update, smoke=False, H=16, MF=4):
                 with torch.no_grad(), TR.autocast(DEV, cfg):
                     for dt in range(1 - P, 1):
                         den.place_input = ctx(dt)[:, None]
+                        den.motion_input = rep(torch.as_tensor(pos[t + dt] - pos[t + dt - 1], dtype=torch.float32, device=DEV)[None])[:, None]
                         cache = M.context_pass(den, tuple(rep(at(k, dt)).float()[:, None] for k in ("p", "g", "v")),
                                                rep(at("prev_action", dt))[:, None],
                                                S.cond(model.belief.memory(rep(at("bp", dt)).float())[:, None], rep(rin[:, P - 1 + dt])[:, None]),
                                                rep(at("fix", dt))[:, None], cache, cfg, g)
                 mems = {a: DreamMemory(parts, mm[a][0], b, mm[a][1], t, H, MF, mm[a][2]) for a in arms if a != "empty"}
-                pose = torch.stack([(torch.zeros(2, device=DEV) if a == "empty" else mm[a][1]["X" if mm[a][2] else "Xcur"][t].clone())
+                pose = torch.stack([(torch.zeros(LOC.PH, device=DEV) if a == "empty" else mm[a][1]["TH" if mm[a][2] else "THcur"][t].clone())
                                     for a in arms for _ in range(MF)])
                 pose0 = pose.clone()
                 last_p, last_v = en["p"][t][None].to(DEV).float().expand(Bn, -1, -1), en["v"][t][None].to(DEV).float().expand(Bn, -1)
@@ -599,7 +646,7 @@ def reading4(update, smoke=False, H=16, MF=4):
                         step = parts["motion"].sample(last_p, last_v, pa, gm)
                         if arms[0] == "repaired":
                             step = step[:MF].repeat(len(arms), 1)
-                        pose = pose + step
+                        pose = pose + parts["code"].step(step)
                         fj = torch.zeros(Bn, MAP, KC_, FEAT, device=DEV)
                         for ai, a in enumerate(arms):
                             if a in mems:
@@ -609,6 +656,7 @@ def reading4(update, smoke=False, H=16, MF=4):
                     with torch.no_grad(), TR.autocast(DEV, cfg):
                         memc = S.cond(model.belief.memory(bp)[:, None], rs[:, None])
                         den.place_input = fj[:, None]
+                        den.motion_input = step[:, None]                 # the committed (sampled) motion (11-25)
                         out = M.sample(den, dims, pa[:, None], memc, fixj[:, None], cache, cfg, g)
                         out = tuple(x[:, 0].float() for x in out)
                         reads0, _, _ = S.history(model, out[0], state=rm)
@@ -628,7 +676,7 @@ def reading4(update, smoke=False, H=16, MF=4):
                                 mems[a].write_dream(pose[sl], out[0][sl], out[2][sl], out[1][sl], fixj[sl])
                     last_p, last_v = out[0], out[2]
                     te = B_.terrain(R, out[0][:, None], out[2][:, None])[:, 0]
-                    right = (np.abs((pose - pose0).cpu().numpy() - (pos[t + j] - pos[t])) < WIDTH).all(1)
+                    right = (np.abs(parts["code"].dec(pose - pose0).cpu().numpy() - (pos[t + j] - pos[t])) < LOC.WIDTH).all(1)
                     motion.append(float(right[MF:].mean()) if arms[0] == "empty" else float(right.mean()))
                     prev = {(int(pos[t + j - 1][0] + LM.KR[kk]), int(pos[t + j - 1][1] + LM.KC[kk])) for kk in range(MAP)}
                     for kk in range(MAP):
@@ -655,7 +703,7 @@ def smoke():
     global RUN
     import shutil
     RUN = HERE / "run_smoke"; RUN.mkdir(exist_ok=True)
-    shutil.copy(HERE / "run" / "location.pt", RUN / "location.pt")
+    shutil.copy(HERE / "run" / "location_v2.pt", RUN / "location_v2.pt")
     LOC.RUN = RUN
     train(updates=30, saves=(30,))
     reading1(30, smoke=True); reading3(30, smoke=True); reading4(30, smoke=True)

@@ -1,0 +1,227 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:283: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1523.)
+  dvec = torch.zeros(len(uniq), 2).index_reduce_(0, inv, d.reshape(-1, 2), "mean", include_self=False)
+{
+ "code_smoke": {
+  "closed_loop_max": 0.0,
+  "order_max": 0.0,
+  "offset_composition_max": 9.5367431640625e-07,
+  "origin_change": 0.0,
+  "pass": true
+ },
+ "calibration": {
+  "world_cells": 62,
+  "map_cells_world": 62,
+  "map_cells_expected": 62,
+  "nonmap_flagged_world": 0,
+  "offsets_exact_up_to_constant": 1.0
+ },
+ "stage_a": {
+  "gate_rounds": [
+   {
+    "calibration_rows": 33803,
+    "big": 27362,
+    "big_right_share": 0.3272787034511566,
+    "theta": 0.7100000000000002,
+    "operating_point": "met",
+    "curve": {
+     "0.50": {
+      "accepted": 8148,
+      "right": 0.944280743598938
+     },
+     "0.60": {
+      "accepted": 7805,
+      "right": 0.9586162567138672
+     },
+     "0.70": {
+      "accepted": 7511,
+      "right": 0.9689788222312927
+     },
+     "0.80": {
+      "accepted": 7112,
+      "right": 0.9784870743751526
+     },
+     "0.90": {
+      "accepted": 6535,
+      "right": 0.9883703589439392
+     },
+     "0.95": {
+      "accepted": 6065,
+      "right": 0.9932398796081543
+     },
+     "0.99": {
+      "accepted": 4524,
+      "right": 1.0
+     }
+    },
+    "round": 1,
+    "fit_rows": 38389
+   },
+   {
+    "calibration_rows": 33803,
+    "big": 13380,
+    "big_right_share": 0.40582960844039917,
+    "theta": 0.8100000000000003,
+    "operating_point": "met",
+    "curve": {
+     "0.50": {
+      "accepted": 5338,
+      "right": 0.924690842628479
+     },
+     "0.60": {
+      "accepted": 5135,
+      "right": 0.9411879181861877
+     },
+     "0.70": {
+      "accepted": 4931,
+      "right": 0.9559926986694336
+     },
+     "0.80": {
+      "accepted": 4678,
+      "right": 0.9692176580429077
+     },
+     "0.90": {
+      "accepted": 4315,
+      "right": 0.9805330634117126
+     },
+     "0.95": {
+      "accepted": 3941,
+      "right": 0.9908652901649475
+     },
+     "0.99": {
+      "accepted": 3017,
+      "right": 0.9986741542816162
+     }
+    },
+    "round": 2,
+    "fit_rows": 38389
+   }
+  ],
+  "seconds": 1047.5415260791779
+ },
+ "revisit_coverage": 0.9434513211309736,
+ "drifted_returns": {
+  "full": 1729,
+  "panel": 1437
+ },
+ "recall_full": 0.29207634470792365,
+ "recall_no_recognition": 0.018579234972677595,
+ "precision_full": 0.8411527217040234,
+ "accepted_full": 7183,
+ "by_band": {
+  "dark/0.02-0.1": {
+   "n": 66,
+   "recall": 0.030303030303030304,
+   "accepted": 3,
+   "precision": 1.0
+  },
+  "dark/<0.02": {
+   "n": 8,
+   "recall": 0.0,
+   "accepted": 0,
+   "precision": null
+  },
+  "dark/>=0.1": {
+   "n": 486,
+   "recall": 0.15637860082304528,
+   "accepted": 765,
+   "precision": 0.7738562091503268
+  },
+  "day/0.02-0.1": {
+   "n": 231,
+   "recall": 0.4458874458874459,
+   "accepted": 1477,
+   "precision": 0.8510494245091401
+  },
+  "day/<0.02": {
+   "n": 64,
+   "recall": 0.359375,
+   "accepted": 379,
+   "precision": 0.7176781002638523
+  },
+  "day/>=0.1": {
+   "n": 582,
+   "recall": 0.3384879725085911,
+   "accepted": 3087,
+   "precision": 0.8496922578555232
+  }
+ },
+ "operating_point": {
+  "theta": 0.8100000000000003,
+  "note": "met on calibration episodes"
+ },
+ "breakdown_drifted_full": {
+  "proposed": 0.5523423944476576,
+  "proposed16": 0.4742625795257374,
+  "won": 0.44360902255639095,
+  "proposed_rel": 0.5644881434355119,
+  "won_rel": 0.47657605552342397,
+  "ref_proposed16": 0.46905725853094277,
+  "ref_won": 0.37015615962984383,
+  "anchor_available": 0.4875650665124349,
+  "right_anchor_available": 0.46038172353961826,
+  "recovered": 0.29207634470792365,
+  "accepted_right_place_share": 0.8668763102725366
+ },
+ "breakdown_drifted_full_day_dark": {
+  "day": {
+   "proposed": 0.6259977194982896,
+   "proposed16": 0.5530216647662486,
+   "won": 0.5188141391106044,
+   "proposed_rel": 0.6385404789053591,
+   "won_rel": 0.556442417331813,
+   "ref_proposed16": 0.548460661345496,
+   "ref_won": 0.46864310148232613,
+   "anchor_available": 0.5678449258836944,
+   "right_anchor_available": 0.5370581527936146,
+   "recovered": 0.36830102622576966
+  },
+  "dark": {
+   "proposed": 0.42142857142857143,
+   "proposed16": 0.3357142857142857,
+   "won": 0.30357142857142855,
+   "proposed_rel": 0.43392857142857144,
+   "won_rel": 0.34285714285714286,
+   "ref_proposed16": 0.3267857142857143,
+   "ref_won": 0.19285714285714287,
+   "anchor_available": 0.3482142857142857,
+   "right_anchor_available": 0.31785714285714284,
+   "recovered": 0.1392857142857143
+  }
+ },
+ "first_returns": {
+  "drifted_full": 84,
+  "recall_full": 0.7976190476190477,
+  "recall_no_recognition": 0.023809523809523808,
+  "accepted": 1962,
+  "precision": 0.8781855249745159,
+  "breakdown": {
+   "proposed": 0.9880952380952381,
+   "proposed16": 0.9404761904761905,
+   "won": 0.8928571428571429,
+   "proposed_rel": 0.9880952380952381,
+   "won_rel": 0.9047619047619048,
+   "ref_proposed16": 0.9404761904761905,
+   "ref_won": 0.8452380952380952,
+   "anchor_available": 0.9523809523809523,
+   "right_anchor_available": 0.9404761904761905
+  }
+ },
+ "error_after_first_accept_median": 0.0467529296875,
+ "paired_panel": {
+  "control_drifted": 1522,
+  "rescued": 465,
+  "spoiled": 8
+ },
+ "panel_wrong_place_accepts": {
+  "frames": 49458,
+  "accepted_wrong_place": 925,
+  "of_which_code_was_aligned": 46
+ },
+ "gates": {
+  "1_code": true,
+  "2_coverage": false,
+  "3_recognition": false,
+  "4_drifted_returns": true
+ },
+ "seconds": 160.70072865486145
+}

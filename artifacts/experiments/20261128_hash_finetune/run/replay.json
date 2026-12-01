@@ -1,0 +1,87 @@
+{
+ "admit_16": {
+  "archived_cells": 13264,
+  "archived_recall_error": 6.794402965734318,
+  "archived_zero_recall_error": 13.316034210605414,
+  "archived_latest_sighting_error": 3.434829073403335,
+  "exact_pose": {
+   "cells": 5827,
+   "recall_error": 4.490810558606487,
+   "latest_sighting_error": 3.3886734978946826
+  },
+  "unseen_pose": {
+   "cells": 7437,
+   "recall_error": 8.599312873974721,
+   "latest_sighting_error": 3.4709926526004464
+  },
+  "changed_admitted": {
+   "cells": 786,
+   "recall_error": 5.011847032542144,
+   "latest_sighting_error": 3.230329674136669
+  },
+  "changed_not_admitted": {
+   "cells": 19,
+   "recall_error": 5.03205028333162,
+   "latest_sighting_error": 2.477118434457991
+  },
+  "sec": 26.18964147567749
+ },
+ "admit_8": {
+  "archived_cells": 13264,
+  "archived_recall_error": 9.551720705481001,
+  "archived_zero_recall_error": 13.316034210605414,
+  "archived_latest_sighting_error": 3.434829073403335,
+  "exact_pose": {
+   "cells": 5827,
+   "recall_error": 5.415105596790801,
+   "latest_sighting_error": 3.3886734978946826
+  },
+  "unseen_pose": {
+   "cells": 7437,
+   "recall_error": 12.792810651136211,
+   "latest_sighting_error": 3.4709926526004464
+  },
+  "changed_admitted": {
+   "cells": 761,
+   "recall_error": 5.452383274474376,
+   "latest_sighting_error": 3.2504730119107417
+  },
+  "changed_not_admitted": {
+   "cells": 44,
+   "recall_error": 5.506974306973544,
+   "latest_sighting_error": 2.556691183228395
+  },
+  "sec": 24.43251347541809
+ },
+ "admit_62": {
+  "archived_cells": 13264,
+  "archived_recall_error": 6.13390921856152,
+  "archived_zero_recall_error": 13.316034210605414,
+  "archived_latest_sighting_error": 3.434829073403335,
+  "exact_pose": {
+   "cells": 5827,
+   "recall_error": 4.543323376094045,
+   "latest_sighting_error": 3.3886734978946826
+  },
+  "unseen_pose": {
+   "cells": 7437,
+   "recall_error": 7.380135849468872,
+   "latest_sighting_error": 3.4709926526004464
+  },
+  "changed_admitted": {
+   "cells": 805,
+   "recall_error": 5.462846346079193,
+   "latest_sighting_error": 3.2125520175479796
+  },
+  "changed_not_admitted": {
+   "cells": 0,
+   "recall_error": 0.0,
+   "latest_sighting_error": 0.0
+  },
+  "sec": 57.50360655784607
+ },
+ "decision": {
+  "rule": "the budget (8 or 16) with the lowest archived recall error",
+  "chosen": "admit_16"
+ }
+}

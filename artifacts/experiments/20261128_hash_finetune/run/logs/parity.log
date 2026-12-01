@@ -1,0 +1,62 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+{
+ "1_terms_equal_ref_off_mem": [
+  true,
+  true
+ ],
+ "1_backbone_grad_max_abs_diff_ref_off_mem": [
+  1.52587890625e-05,
+  1.52587890625e-05
+ ],
+ "1_injections": {
+  "('train', 0, 2)": 2,
+  "('train', 0, 4)": 2,
+  "('train', 1, 2)": 2,
+  "('train', 1, 4)": 2,
+  "('train', 2, 2)": 2,
+  "('train', 2, 4)": 2,
+  "('train', 3, 2)": 2,
+  "('train', 3, 4)": 2,
+  "('train', 4, 2)": 2,
+  "('train', 4, 4)": 2,
+  "('train', 5, 2)": 2,
+  "('train', 5, 4)": 2,
+  "('train', 6, 2)": 2,
+  "('train', 6, 4)": 2,
+  "('train', 7, 2)": 2,
+  "('train', 7, 4)": 2
+ },
+ "5_new_params": 16,
+ "5_with_finite_nonzero_grad": 16,
+ "5_missing": [],
+ "5_injections": {
+  "('train', 0, 2)": 2,
+  "('train', 0, 4)": 2,
+  "('train', 1, 2)": 2,
+  "('train', 1, 4)": 2,
+  "('train', 2, 2)": 2,
+  "('train', 2, 4)": 2,
+  "('train', 3, 2)": 2,
+  "('train', 3, 4)": 2,
+  "('train', 4, 2)": 2,
+  "('train', 4, 4)": 2,
+  "('train', 5, 2)": 2,
+  "('train', 5, 4)": 2,
+  "('train', 6, 2)": 2,
+  "('train', 6, 4)": 2,
+  "('train', 7, 2)": 2,
+  "('train', 7, 4)": 2
+ },
+ "5_g1_changed": true,
+ "2_recall_rel_err": 2.3650503087730283e-06,
+ "2_recall_rel_err_per_stream": [
+  9.418468051721323e-07,
+  1.9911262520623474e-06,
+  2.511038374007753e-06
+ ],
+ "2_admitted_per_frame": 16,
+ "3_first_changed_frame": 31,
+ "3_expected_first_changed": 31,
+ "4_carry_vs_one_chain_rel_err": 0.0
+}

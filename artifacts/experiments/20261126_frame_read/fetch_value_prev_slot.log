@@ -1,0 +1,37 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+trained_prev_slot 10 1.45 s/chunk
+trained_prev_slot 20 1.18 s/chunk
+trained_prev_slot 30 1.24 s/chunk
+trained_prev_slot 40 1.27 s/chunk
+trained_prev_slot 50 1.29 s/chunk
+trained_prev_slot 60 1.30 s/chunk
+prior_ranking_trained_level_prev_slot 10 0.94 s/chunk
+prior_ranking_trained_level_prev_slot 20 0.96 s/chunk
+prior_ranking_trained_level_prev_slot 30 1.10 s/chunk
+prior_ranking_trained_level_prev_slot 40 1.17 s/chunk
+prior_ranking_trained_level_prev_slot 50 1.20 s/chunk
+prior_ranking_trained_level_prev_slot 60 1.23 s/chunk
+{
+ "chunks": 60,
+ "warm": 20,
+ "trained_prev_slot_minus_trained_g1": {
+  "mean": -4.5568594941869375e-08,
+  "ci95": [
+   -1.3913629118178506e-07,
+   4.525981239567042e-08
+  ],
+  "relative": -2.6550765300659712e-05
+ },
+ "prior_ranking_trained_level_prev_slot_minus_trained_g1": {
+  "mean": -2.7669844712363556e-05,
+  "ci95": [
+   -3.383083213520877e-05,
+   -2.146356526282034e-05
+  ],
+  "relative": -0.01612197070813452
+ }
+}
+trained_prev_slot {"previous": 0.03297254471674813, "memory": 0.13340014186494495, "new": 0.23959236051191216, "hud": 0.008734425175853428}
+prior_ranking_trained_level_prev_slot {"previous": 0.0335728165767588, "memory": 0.08826638590606053, "new": 0.24071632238915674, "hud": 0.00873972509645316}
+trained {"previous": 0.032973487337307344, "memory": 0.13339752625322437, "new": 0.23960199898416776, "hud": 0.008734410978181175}

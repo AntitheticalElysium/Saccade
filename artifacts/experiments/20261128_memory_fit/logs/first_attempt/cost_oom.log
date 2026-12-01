@@ -1,0 +1,17 @@
+{'nh': 342, 'dtype': 'torch.float32', 'lanes': 32, 'ms_per_step': 2.3459546040006294, 'ms_per_lane_frame': 0.07331108137501967, 'state_gib': 0.017938613891601562, 'peak_gib_above_base': 0.03423357009887695}
+{'nh': 1024, 'dtype': 'torch.float32', 'lanes': 32, 'ms_per_step': 8.751829020184232, 'ms_per_lane_frame': 0.27349465688075725, 'state_gib': 0.136962890625, 'peak_gib_above_base': 0.26659059524536133}
+{'nh': 2048, 'dtype': 'torch.float32', 'lanes': 32, 'ms_per_step': 28.996567582604865, 'ms_per_lane_frame': 0.906142736956402, 'state_gib': 0.52392578125, 'peak_gib_above_base': 1.0319714546203613}
+[W1128 18:24:54.671585860 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 62259200, total: 6132858880).
+[W1128 18:24:54.745998103 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 62259200, total: 6132858880).
+[W1128 18:24:54.757195248 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 62259200, total: 6132858880).
+Traceback (most recent call last):
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 205, in <module>
+    out, name = cost(), "cost"
+                ^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 162, in cost
+    mem.write(Hs[i], Y); mem.read(Hs[i])
+    ^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_memory_fit/memory.py", line 71, in write
+    self.P = self.P - K @ PH.transpose(1, 2)
+             ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 GiB. GPU 0 has a total capacity of 5.71 GiB of which 499.38 MiB is free. Process 2348 has 107.84 MiB memory in use. Process 1545 has 12.84 MiB memory in use. Process 1881952 has 114.46 MiB memory in use. Including non-PyTorch memory, this process has 4.57 GiB memory in use. Of the allocated memory 4.37 GiB is allocated by PyTorch, and 72.33 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

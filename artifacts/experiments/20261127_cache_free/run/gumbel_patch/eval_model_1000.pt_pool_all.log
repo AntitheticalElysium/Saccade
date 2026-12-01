@@ -1,0 +1,11 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 7 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 4.76837158203125e-07}
+chunk 3 requests 208 14 s
+chunk 4 requests 416 21 s
+chunk 5 requests 624 28 s
+chunk 6 requests 832 35 s
+saved gp_model_1000_pool_all 832 25
+picks {"own": 3781027, "unseen": 346280, "kept_map": 4982940, "pool_own": 3781027, "pool_unseen": 346280, "pool_map": 4982940, "age_sum": 228237678.0, "kept": 6643920, "young8": 1972104, "age_hist": [832170, 1139934, 1402904, 1308227, 956216, 615460, 351523, 37486], "groups_needing": 63848, "groups_needing_served": 26065}

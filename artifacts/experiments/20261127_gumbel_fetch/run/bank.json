@@ -1,0 +1,64 @@
+{
+ "validation": 374,
+ "episodes": 10,
+ "shared": {
+  "loss": 0.009612496010959148,
+  "relative_to_original_fourth": 0.0,
+  "episode_ci95": [
+   0.0,
+   0.0
+  ],
+  "pick_share": [
+   374,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "codex_counterfactual": {
+  "loss": 0.009255150333046913,
+  "relative_to_original_fourth": -0.037175122648477554,
+  "episode_ci95": [
+   -0.05943052562265352,
+   -0.007958916252791791
+  ],
+  "pick_share": [
+   129,
+   76,
+   111,
+   28,
+   30
+  ]
+ },
+ "entering_share": {
+  "loss": 0.009251158684492111,
+  "relative_to_original_fourth": -0.03759034723043442,
+  "episode_ci95": [
+   -0.060930893890278615,
+   -0.007158984153425413
+  ],
+  "pick_share": [
+   297,
+   77,
+   0,
+   0,
+   0
+  ]
+ },
+ "gumbel_1000": {
+  "loss": 0.00961268786340952,
+  "relative_to_original_fourth": 1.998623883991968e-05,
+  "episode_ci95": [
+   -0.0009421700331220094,
+   0.001424700905196103
+  ],
+  "pick_share": [
+   314,
+   5,
+   51,
+   3,
+   1
+  ]
+ }
+}

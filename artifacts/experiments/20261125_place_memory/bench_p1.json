@@ -1,0 +1,206 @@
+{
+ "64": {
+  "native": {
+   "micro_batches": 2,
+   "updates": [
+    {
+     "total_s": 2.4354033910058206,
+     "gather_and_chooser_s": 0.08131400900310837,
+     "perception_for_memory_s": 0.0,
+     "memory_phase_s": 0.0,
+     "world_update_s": 2.3540893820027122,
+     "peak_allocated_gib": 3.0505661964416504,
+     "peak_reserved_gib": 3.830078125
+    },
+    {
+     "total_s": 2.4397209220041987,
+     "gather_and_chooser_s": 0.08154441601072904,
+     "perception_for_memory_s": 0.0,
+     "memory_phase_s": 0.0,
+     "world_update_s": 2.3581765059934696,
+     "peak_allocated_gib": 3.046858310699463,
+     "peak_reserved_gib": 3.830078125
+    },
+    {
+     "total_s": 2.4551959810050903,
+     "gather_and_chooser_s": 0.08255250799993519,
+     "perception_for_memory_s": 0.0,
+     "memory_phase_s": 0.0,
+     "world_update_s": 2.372643473005155,
+     "peak_allocated_gib": 3.046858787536621,
+     "peak_reserved_gib": 3.830078125
+    },
+    {
+     "total_s": 2.4412422780005727,
+     "gather_and_chooser_s": 0.08152744399558287,
+     "perception_for_memory_s": 0.0,
+     "memory_phase_s": 0.0,
+     "world_update_s": 2.35971483400499,
+     "peak_allocated_gib": 3.0505661964416504,
+     "peak_reserved_gib": 3.830078125
+    },
+    {
+     "total_s": 2.435289756002021,
+     "gather_and_chooser_s": 0.08186603500507772,
+     "perception_for_memory_s": 0.0,
+     "memory_phase_s": 0.0,
+     "world_update_s": 2.3534237209969433,
+     "peak_allocated_gib": 3.052420139312744,
+     "peak_reserved_gib": 3.830078125
+    }
+   ],
+   "median": {
+    "total_s": 2.4397209220041987,
+    "gather_and_chooser_s": 0.08154441601072904,
+    "perception_for_memory_s": 0.0,
+    "memory_phase_s": 0.0,
+    "world_update_s": 2.3581765059934696,
+    "peak_allocated_gib": 3.0505661964416504,
+    "peak_reserved_gib": 3.830078125
+   }
+  },
+  "memory": {
+   "micro_batches": 2,
+   "updates": [
+    {
+     "total_s": 3.2745790550106904,
+     "gather_and_chooser_s": 0.08092317900445778,
+     "perception_for_memory_s": 0.018446746005793102,
+     "memory_phase_s": 0.5187107809906593,
+     "world_update_s": 2.65649834900978,
+     "peak_allocated_gib": 4.073291301727295,
+     "peak_reserved_gib": 4.783203125
+    },
+    {
+     "total_s": 3.1371845529938582,
+     "gather_and_chooser_s": 0.08180618399637751,
+     "perception_for_memory_s": 0.018295330010005273,
+     "memory_phase_s": 0.38380627099832054,
+     "world_update_s": 2.653276767989155,
+     "peak_allocated_gib": 4.069583415985107,
+     "peak_reserved_gib": 4.716796875
+    },
+    {
+     "total_s": 3.144076650001807,
+     "gather_and_chooser_s": 0.08132518600905314,
+     "perception_for_memory_s": 0.018484390995581634,
+     "memory_phase_s": 0.3852860720071476,
+     "world_update_s": 2.6589810009900248,
+     "peak_allocated_gib": 4.098944187164307,
+     "peak_reserved_gib": 4.734375
+    },
+    {
+     "total_s": 3.1454937319940655,
+     "gather_and_chooser_s": 0.08239194599445909,
+     "perception_for_memory_s": 0.01830538600916043,
+     "memory_phase_s": 0.38716892899537925,
+     "world_update_s": 2.6576274709950667,
+     "peak_allocated_gib": 4.047904014587402,
+     "peak_reserved_gib": 4.73828125
+    },
+    {
+     "total_s": 3.1393260979966726,
+     "gather_and_chooser_s": 0.08237567299511284,
+     "perception_for_memory_s": 0.018384238006547093,
+     "memory_phase_s": 0.38138807799259666,
+     "world_update_s": 2.657178109002416,
+     "peak_allocated_gib": 4.046050071716309,
+     "peak_reserved_gib": 4.74609375
+    }
+   ],
+   "median": {
+    "total_s": 3.144076650001807,
+    "gather_and_chooser_s": 0.08180618399637751,
+    "perception_for_memory_s": 0.018384238006547093,
+    "memory_phase_s": 0.3852860720071476,
+    "world_update_s": 2.657178109002416,
+    "peak_allocated_gib": 4.069583415985107,
+    "peak_reserved_gib": 4.73828125
+   }
+  }
+ },
+ "256": {
+  "native": {
+   "micro_batches": 8,
+   "updates": [
+    {
+     "total_s": 9.191501644992968,
+     "gather_and_chooser_s": 0.32012386398855597,
+     "perception_for_memory_s": 0.0,
+     "memory_phase_s": 0.0,
+     "world_update_s": 8.871377781004412,
+     "peak_allocated_gib": 3.166630268096924,
+     "peak_reserved_gib": 3.951171875
+    },
+    {
+     "total_s": 9.198711214005016,
+     "gather_and_chooser_s": 0.32035279500996694,
+     "perception_for_memory_s": 0.0,
+     "memory_phase_s": 0.0,
+     "world_update_s": 8.878358418995049,
+     "peak_allocated_gib": 2.989820957183838,
+     "peak_reserved_gib": 3.955078125
+    },
+    {
+     "total_s": 9.204322881007101,
+     "gather_and_chooser_s": 0.32165009500749875,
+     "perception_for_memory_s": 0.0,
+     "memory_phase_s": 0.0,
+     "world_update_s": 8.882672785999603,
+     "peak_allocated_gib": 2.9879679679870605,
+     "peak_reserved_gib": 3.955078125
+    }
+   ],
+   "median": {
+    "total_s": 9.198711214005016,
+    "gather_and_chooser_s": 0.32035279500996694,
+    "perception_for_memory_s": 0.0,
+    "memory_phase_s": 0.0,
+    "world_update_s": 8.878358418995049,
+    "peak_allocated_gib": 2.989820957183838,
+    "peak_reserved_gib": 3.955078125
+   }
+  },
+  "memory": {
+   "micro_batches": 8,
+   "updates": [
+    {
+     "total_s": 12.609342440991895,
+     "gather_and_chooser_s": 0.31838743298430927,
+     "perception_for_memory_s": 0.06430092200753279,
+     "memory_phase_s": 1.9879193939996185,
+     "world_update_s": 10.238734692000435,
+     "peak_allocated_gib": 4.065907001495361,
+     "peak_reserved_gib": 4.728515625
+    },
+    {
+     "total_s": 12.627261974994326,
+     "gather_and_chooser_s": 0.31922160598332994,
+     "perception_for_memory_s": 0.0654321440088097,
+     "memory_phase_s": 1.9965029129962204,
+     "world_update_s": 10.246105312005966,
+     "peak_allocated_gib": 3.800823211669922,
+     "peak_reserved_gib": 4.7890625
+    },
+    {
+     "total_s": 12.836693012999604,
+     "gather_and_chooser_s": 0.320691059998353,
+     "perception_for_memory_s": 0.06478847999824211,
+     "memory_phase_s": 1.9616706889937632,
+     "world_update_s": 10.489542784009245,
+     "peak_allocated_gib": 3.8008241653442383,
+     "peak_reserved_gib": 4.763671875
+    }
+   ],
+   "median": {
+    "total_s": 12.627261974994326,
+    "gather_and_chooser_s": 0.31922160598332994,
+    "perception_for_memory_s": 0.06478847999824211,
+    "memory_phase_s": 1.9879193939996185,
+    "world_update_s": 10.246105312005966,
+    "peak_allocated_gib": 3.8008241653442383,
+    "peak_reserved_gib": 4.763671875
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "unit": "block",
+ "D": 512,
+ "precision": "fp32sym",
+ "episodes": 256,
+ "steps": 8454,
+ "ms_per_step_write_32_lanes": 1.9169286539026138,
+ "ms_per_step_read_32_lanes": 0.4565307372306397,
+ "window_2": {
+  "need_frames": 17072,
+  "exact_frames": 7558,
+  "cells": 118480,
+  "keyed": 86759,
+  "keyed_last": 81739,
+  "written_change": 6000,
+  "written_change_last": 3922,
+  "exact_pose_frames_share": 0.4427132146204311,
+  "keyed_cells_share": 0.7322670492910196,
+  "acc_keyed_vs_last_seen": 0.9421385677566593,
+  "acc_after_written_change": 0.6536666666666666
+ },
+ "window_8": {
+  "need_frames": 14015,
+  "exact_frames": 5302,
+  "cells": 88193,
+  "keyed": 61315,
+  "keyed_last": 57322,
+  "written_change": 4483,
+  "written_change_last": 2808,
+  "exact_pose_frames_share": 0.3783089546914021,
+  "keyed_cells_share": 0.6952365834023109,
+  "acc_keyed_vs_last_seen": 0.9348772730979369,
+  "acc_after_written_change": 0.6263662725853223
+ }
+}

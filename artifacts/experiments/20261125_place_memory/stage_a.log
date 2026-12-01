@@ -1,0 +1,47 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261125_place_memory/place.py:289: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  print(f"code step {s_} loss {float(loss):.4f} top1 {float((logits.argmax(-1) == 0).float().mean()):.3f}", flush=True)
+code step 0 loss 0.0557 top1 1.000
+code step 500 loss 0.0386 top1 1.000
+code step 1000 loss 0.0258 top1 1.000
+code step 1500 loss 0.0195 top1 1.000
+code step 1999 loss 0.0158 top1 1.000
+code {"spacing": 0.9890439510345459, "width": 0.49452197551727295, "smoke": {"closed_loop_max": 0.0, "order_max": 3.814697265625e-06, "composition_max": 4.76837158203125e-07, "decode_max": 2.384185791015625e-07, "pass": true}}
+motion prototypes {"protos": [[-1.0, 0.0], [0.0, -1.0], [0.0, 0.0], [0.0, 1.0], [1.0, 0.0]], "scale": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]}
+motion pass 0 loss -17.5118
+motion pass 1 loss -18.1229
+motion pass 2 loss -18.3322
+motion pass 3 loss -18.3760
+motion pass 4 loss -18.3888
+motion pass 5 loss -18.3985
+motion pass 6 loss -18.3963
+motion pass 7 loss -18.4067
+motion check {"within_tolerance_loglik": -0.01998981647193432, "movement_right": 0.9836524724960327, "blocked_right": 0.9467641115188599, "other_right": 1.0, "sampled_horizon_error_median": 0.0004630088806152344, "sampled_horizon_within_tolerance": 0.8648760330578512}
+motion prototypes {"protos": [[-1.0, 0.0], [0.0, -1.0], [0.0, 0.0], [0.0, 1.0], [1.0, 0.0]], "scale": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]}
+motion pass 0 loss -17.4881
+motion pass 1 loss -18.0744
+motion pass 2 loss -18.3191
+motion pass 3 loss -18.3798
+motion pass 4 loss -18.3910
+motion pass 5 loss -18.3970
+motion pass 6 loss -18.3996
+motion pass 7 loss -18.4028
+motion check {"within_tolerance_loglik": -0.041072167456150055, "movement_right": 0.9668379426002502, "blocked_right": 0.8799582719802856, "other_right": 0.9994654059410095, "sampled_horizon_error_median": 0.0004957020282745361, "sampled_horizon_within_tolerance": 0.7929752066115703}
+motion prototypes {"protos": [[-1.0, 0.0], [0.0, -1.0], [0.0, 0.0], [0.0, 1.0], [1.0, 0.0]], "scale": [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]}
+motion pass 0 loss -17.5006
+motion pass 1 loss -18.0571
+motion pass 2 loss -18.3344
+motion pass 3 loss -18.3791
+motion pass 4 loss -18.3893
+motion pass 5 loss -18.3984
+motion pass 6 loss -18.4007
+motion pass 7 loss -18.4098
+motion check {"within_tolerance_loglik": -0.01957722194492817, "movement_right": 0.9824848175048828, "blocked_right": 0.9718163013458252, "other_right": 1.0, "sampled_horizon_error_median": 0.00045925378799438477, "sampled_horizon_within_tolerance": 0.8723140495867768}
+view key step 0 loss 4.1384 top-ranked view shares 52.8 cells (best 57.4)
+view key step 500 loss 3.9415 top-ranked view shares 53.0 cells (best 57.1)
+view key step 1000 loss 3.9710 top-ranked view shares 52.9 cells (best 57.1)
+view key step 1500 loss 3.9689 top-ranked view shares 57.0 cells (best 58.6)
+view key step 2000 loss 3.9360 top-ranked view shares 54.6 cells (best 58.4)
+view key step 2500 loss 3.9314 top-ranked view shares 53.9 cells (best 57.8)
+view key step 2999 loss 4.0261 top-ranked view shares 54.2 cells (best 57.3)
+stage A saved {"motion": {"restarts": [{"within_tolerance_loglik": -0.01998981647193432, "movement_right": 0.9836524724960327, "blocked_right": 0.9467641115188599, "other_right": 1.0, "sampled_horizon_error_median": 0.0004630088806152344, "sampled_horizon_within_tolerance": 0.8648760330578512, "seed": 0}, {"within_tolerance_loglik": -0.041072167456150055, "movement_right": 0.9668379426002502, "blocked_right": 0.8799582719802856, "other_right": 0.9994654059410095, "sampled_horizon_error_median": 0.0004957020282745361, "sampled_horizon_within_tolerance": 0.7929752066115703, "seed": 1}, {"within_tolerance_loglik": -0.01957722194492817, "movement_right": 0.9824848175048828, "blocked_right": 0.9718163013458252, "other_right": 1.0, "sampled_horizon_error_median": 0.00045925378799438477, "sampled_horizon_within_tolerance": 0.8723140495867768, "seed": 2}], "chosen_seed": 2}, "spacing": 0.9890439510345459, "seconds": 86.11605834960938}

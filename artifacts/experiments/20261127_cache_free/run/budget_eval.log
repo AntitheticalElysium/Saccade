@@ -1,0 +1,80 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 7 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 4.76837158203125e-07}
+chunk 3 requests 208 10 s
+chunk 4 requests 416 14 s
+chunk 5 requests 624 17 s
+chunk 6 requests 832 21 s
+saved budget_long4 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 7 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 7.152557373046875e-07}
+chunk 3 requests 208 10 s
+chunk 4 requests 416 14 s
+chunk 5 requests 624 17 s
+chunk 6 requests 832 21 s
+saved budget_cold4 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 6 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 8.568167686462402e-07}
+chunk 3 requests 208 10 s
+chunk 4 requests 416 13 s
+chunk 5 requests 624 17 s
+chunk 6 requests 832 20 s
+saved budget_120_4 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 6 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 4.76837158203125e-07}
+chunk 3 requests 208 10 s
+chunk 4 requests 416 13 s
+chunk 5 requests 624 17 s
+chunk 6 requests 832 20 s
+saved budget_long2 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 6 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 6.705522537231445e-07}
+chunk 3 requests 208 10 s
+chunk 4 requests 416 14 s
+chunk 5 requests 624 18 s
+chunk 6 requests 832 21 s
+saved budget_long0 832 25
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 6 s
+chunk 2 requests 0 6 s
+causal/streaming {'streaming_chunk_max_abs': 0.0, 'future_noisy_payload_max_abs': 0.0, 'glimpse_cascade_max_abs': 5.960464477539062e-07}
+chunk 3 requests 208 10 s
+chunk 4 requests 416 14 s
+chunk 5 requests 624 17 s
+chunk 6 requests 832 21 s
+saved budget_learned0 832 25
+budget_cold4 3.985576923076923 4.0 1.0 {'full': 7.109, 's0_full': 7.861, 'previous_still': 6.831, 'previous_moved': 4.75, 'recent_return': 9.204, 'archived_return': 7.117, 'new': 0.73, 'hud': 31.35, 'glimpse': 8.256, 'lighting': 16.387} {'previous_still': 1.0, 'previous_moved': 1.0, 'recent_return': 1.0, 'archived_return': 0.9776619508562919, 'new': 0.0}
+budget_120_4 3.985576923076923 4.0 1.0 {'full': 1.65, 's0_full': 1.819, 'previous_still': 1.414, 'previous_moved': 1.381, 'recent_return': 6.204, 'archived_return': 2.224, 'new': 0.892, 'hud': 4.154, 'glimpse': 1.569, 'lighting': 6.234} {'previous_still': 1.0, 'previous_moved': 1.0, 'recent_return': 1.0, 'archived_return': 0.9776619508562919, 'new': 0.0}
+budget_long4 3.985576923076923 4.0 1.0 {'full': 0.0, 's0_full': 0.0, 'previous_still': 0.0, 'previous_moved': 0.0, 'recent_return': 0.0, 'archived_return': 0.0, 'new': 0.0, 'hud': 0.0, 'glimpse': 0.0, 'lighting': 0.0} {'previous_still': 1.0, 'previous_moved': 1.0, 'recent_return': 1.0, 'archived_return': 0.9776619508562919, 'new': 0.0}
+budget_long2 3.4939903846153846 5.0 1.0 {'full': 0.069, 's0_full': 0.018, 'previous_still': 0.0, 'previous_moved': 0.281, 'recent_return': 0.819, 'archived_return': -0.551, 'new': -0.067, 'hud': 0.012, 'glimpse': 0.095, 'lighting': 0.201} {'previous_still': 1.0, 'previous_moved': 1.0, 'recent_return': 0.9802158273381295, 'archived_return': 0.9828741623231572, 'new': 0.0}
+budget_long0 2.811298076923077 6.0 0.6081730769230769 {'full': 1.567, 's0_full': 1.051, 'previous_still': 0.004, 'previous_moved': 4.584, 'recent_return': 1.202, 'archived_return': 0.764, 'new': -1.118, 'hud': 0.909, 'glimpse': 1.864, 'lighting': 5.732} {'previous_still': 1.0, 'previous_moved': 0.8486384111384111, 'recent_return': 0.9550359712230215, 'archived_return': 0.9851079672375279, 'new': 0.0}
+budget_learned0 3.548076923076923 5.0 0.9362980769230769 {'full': 0.621, 's0_full': 0.851, 'previous_still': 0.009, 'previous_moved': 0.486, 'recent_return': -0.46, 'archived_return': 8.609, 'new': 0.047, 'hud': -1.063, 'glimpse': 0.616, 'lighting': 0.363} {'previous_still': 1.0, 'previous_moved': 0.9983619983619983, 'recent_return': 1.0, 'archived_return': 0.8309754281459419, 'new': 0.0}
+native {'full': 0.0, 's0_full': 0.0, 'previous': 0.0, 'recent_return': 0.0, 'archived_return': 0.0, 'new': 0.0, 'hud': 0.0, 'glimpse': 0.0, 'lighting': 0.0}
+cold {'full': 10.306, 's0_full': 12.807, 'previous': 9.038, 'recent_return': -2.742, 'archived_return': 4.897, 'new': 2.811, 'hud': 37.878, 'glimpse': 11.87, 'lighting': 28.603}
+step60 {'full': 5.791, 's0_full': 9.448, 'previous': 5.522, 'recent_return': -5.376, 'archived_return': 1.489, 'new': 3.513, 'hud': 8.117, 'glimpse': 6.735, 'lighting': 15.257}
+trained {'full': 4.684, 's0_full': 6.488, 'previous': 4.398, 'recent_return': -5.413, 'archived_return': 0.096, 'new': 2.976, 'hud': 9.331, 'glimpse': 4.959, 'lighting': 17.384}
+fixed {'full': 4.285, 's0_full': 6.71, 'previous': 4.026, 'recent_return': -6.627, 'archived_return': 1.01, 'new': 2.141, 'hud': 7.163, 'glimpse': 5.114, 'lighting': 11.145}
+long_mid {'full': 4.021, 's0_full': 5.922, 'previous': 3.865, 'recent_return': -7.592, 'archived_return': -1.288, 'new': 2.619, 'hud': 6.698, 'glimpse': 4.829, 'lighting': 20.53}
+long_final {'full': 2.985, 's0_full': 4.586, 'previous': 2.957, 'recent_return': -10.938, 'archived_return': -2.029, 'new': 2.066, 'hud': 4.97, 'glimpse': 3.338, 'lighting': 10.496}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+encoded 0/16
+episodes 8 of 16
+episodes 16 of 16
+{"update": 2000, "memory_motion_position_right": 1.0, "agreement": {"memory/le16": {"agree": 0.8446969696969697, "cells": 264}, "empty/le16": {"agree": 0.5833333333333334, "cells": 264}, "recorded/le16": {"agree": 0.8446969696969697, "cells": 264}, "memory/17-64": {"agree": 0.7181818181818181, "cells": 220}, "empty/17-64": {"agree": 0.4772727272727273, "cells": 220}, "recorded/17-64": {"agree": 0.7181818181818181, "cells": 220}, "memory/65+": {"agree": 0.7727272727272727, "cells": 264}, "empty/65+": {"agree": 0.3522727272727273, "cells": 264}, "recorded/65+": {"agree": 0.7727272727272727, "cells": 264}}, "paired": {"memory_minus_empty/le16": {"mean": 0.26136363636363635, "ci95": [0.140242628992629, 0.3826732295482293]}, "recorded_minus_memory/le16": {"mean": 0.0, "ci95": [0.0, 0.0]}, "memory_minus_empty/17-64": {"mean": 0.24090909090909085, "ci95": [0.06345021689733524, 0.3841429045092838]}, "recorded_minus_memory/17-64": {"mean": 0.0, "ci95": [0.0, 0.0]}, "memory_minus_empty/65+": {"mean": 0.4204545454545454, "ci95": [0.25, 0.5626588465298141]}, "recorded_minus_memory/65+": {"mean": 0.0, "ci95": [0.0, 0.0]}}, "drawn_shift_follows_told": {"opposite/told_moved": {"share": 0.28846153846153844, "steps": 52}, "opposite/told_still": {"share": 0.265, "steps": 200}, "recorded/told_moved": {"share": 0.85, "steps": 200}, "recorded/told_still": {"share": 0.8269230769230769, "steps": 52}}, "by_episode": [["empty", "17-64", 0, 1, 2], ["empty", "17-64", 1, 17, 44], ["empty", "17-64", 2, 7, 16], ["empty", "17-64", 7, 30, 46], ["empty", "17-64", 11, 7, 8], ["empty", "17-64", 18, 2, 4], ["empty", "17-64", 19, 15, 20], ["empty", "17-64", 20, 26, 80], ["empty", "65+", 0, 0, 2], ["empty", "65+", 7, 9, 42], ["empty", "65+", 8, 2, 4], ["empty", "65+", 17, 15, 52], ["empty", "65+", 18, 46, 88], ["empty", "65+", 20, 21, 76], ["empty", "le16", 0, 24, 34], ["empty", "le16", 2, 7, 34], ["empty", "le16", 3, 16, 20], ["empty", "le16", 8, 18, 24], ["empty", "le16", 9, 5, 24], ["empty", "le16", 11, 5, 8], ["empty", "le16", 12, 11, 12], ["empty", "le16", 13, 20, 24], ["empty", "le16", 17, 10, 18], ["empty", "le16", 18, 6, 8], ["empty", "le16", 19, 19, 30], ["empty", "le16", 20, 13, 28], ["memory", "17-64", 0, 2, 2], ["memory", "17-64", 1, 26, 44], ["memory", "17-64", 2, 9, 16], ["memory", "17-64", 7, 31, 46], ["memory", "17-64", 11, 7, 8], ["memory", "17-64", 18, 4, 4], ["memory", "17-64", 19, 17, 20], ["memory", "17-64", 20, 62, 80], ["memory", "65+", 0, 2, 2], ["memory", "65+", 7, 15, 42], ["memory", "65+", 8, 3, 4], ["memory", "65+", 17, 46, 52], ["memory", "65+", 18, 78, 88], ["memory", "65+", 20, 60, 76], ["memory", "le16", 0, 29, 34], ["memory", "le16", 2, 28, 34], ["memory", "le16", 3, 18, 20], ["memory", "le16", 8, 20, 24], ["memory", "le16", 9, 19, 24], ["memory", "le16", 11, 8, 8], ["memory", "le16", 12, 11, 12], ["memory", "le16", 13, 24, 24], ["memory", "le16", 17, 17, 18], ["memory", "le16", 18, 7, 8], ["memory", "le16", 19, 24, 30], ["memory", "le16", 20, 18, 28], ["recorded", "17-64", 0, 2, 2], ["recorded", "17-64", 1, 26, 44], ["recorded", "17-64", 2, 9, 16], ["recorded", "17-64", 7, 31, 46], ["recorded", "17-64", 11, 7, 8], ["recorded", "17-64", 18, 4, 4], ["recorded", "17-64", 19, 17, 20], ["recorded", "17-64", 20, 62, 80], ["recorded", "65+", 0, 2, 2], ["recorded", "65+", 7, 15, 42], ["recorded", "65+", 8, 3, 4], ["recorded", "65+", 17, 46, 52], ["recorded", "65+", 18, 78, 88], ["recorded", "65+", 20, 60, 76], ["recorded", "le16", 0, 29, 34], ["recorded", "le16", 2, 28, 34], ["recorded", "le16", 3, 18, 20], ["recorded", "le16", 8, 20, 24], ["recorded", "le16", 9, 19, 24], ["recorded", "le16", 11, 8, 8], ["recorded", "le16", 12, 11, 12], ["recorded", "le16", 13, 24, 24], ["recorded", "le16", 17, 17, 18], ["recorded", "le16", 18, 7, 8], ["recorded", "le16", 19, 24, 30], ["recorded", "le16", 20, 18, 28]]}
+artifacts/experiments/20261127_cache_free/followup.sh: line 38: arm: unbound variable

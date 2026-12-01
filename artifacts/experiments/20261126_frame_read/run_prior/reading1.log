@@ -1,0 +1,36 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+score = prior only, weight 1.0481098890304565
+encoded 0/120
+batch 0
+[W1126 12:44:00.708373062 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 77987840, total: 6132858880).
+episodes 8 of 120
+batch 0
+episodes 16 of 120
+batch 0
+episodes 24 of 120
+batch 0
+episodes 32 of 120
+batch 0
+episodes 40 of 120
+batch 0
+episodes 48 of 120
+batch 0
+episodes 56 of 120
+batch 0
+episodes 64 of 120
+batch 0
+episodes 72 of 120
+batch 0
+episodes 80 of 120
+batch 0
+episodes 88 of 120
+batch 0
+episodes 96 of 120
+batch 0
+episodes 104 of 120
+batch 0
+episodes 112 of 120
+batch 0
+episodes 120 of 120
+{"update": 2000, "identity": {"cells": 2293, "takes_donor_class": {"correct": 0.08231574356737897, "empty": 0.34790667248146534, "wrong": 0.8240296554731792}, "wrong_minus_empty": 0.47612298299171385}, "per_read": {"fetched_frames_show_the_place_share": 0.9921937550040032, "gain_when_shown": 0.4820960258220698, "gain_when_not_shown": 0.03205128205128205, "cells_not_shown": 39, "most_weighed_cell_is_the_place_share": 1.0, "gain_when_most_weighed_right": 0.4820960258220698, "gain_when_most_weighed_wrong": null}, "null": {"surprising_first_sightings": 0.002729212144063523, "revisits_shown": 5.238264899050172e-06, "revisits_not_shown": 0.001890443137082725, "predictable_first_sightings": 0.0027313585746637573}, "fetch": {"fetched_frames": 17992, "below_the_null_for_every_cell_share": 0.0, "wide_read_weight_on_the_top4_share": 0.5780825614929199, "wide_read_most_weighed_frame_in_the_top4_share": 0.7923521565140063}}

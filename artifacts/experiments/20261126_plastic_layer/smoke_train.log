@@ -1,0 +1,8 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261126_plastic_layer/plastic.py:161: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  stats["eta"].append(float(eta[on[:, j] > 0].mean())); stats["alpha"].append(float(alpha[on[:, j] > 0].mean()))
+peak GiB 1.076486587524414
+{"update": 3, "g1": 0.001371581070998218, "grad_norm": 7.02828328940086e-05, "out_norm": 0.9217627048492432, "q_norm": 6.5003557205200195, "S0_norm": 1.8116184037353378e-06, "S_norm_mean": 374.891845703125, "err_rms": 3.5842685974785127e-06, "eta_mean": 0.49992776378834, "alpha_mean": 0.9900460757004718, "sec_per_update": 3.9746527671813965}
+{'update': 3, 'g1': 0.001371581070998218, 'grad_norm': 7.02828328940086e-05, 'out_norm': 0.9217627048492432, 'q_norm': 6.5003557205200195, 'S0_norm': 1.8116184037353378e-06, 'S_norm_mean': 374.891845703125, 'err_rms': 3.5842685974785127e-06, 'eta_mean': 0.49992776378834, 'alpha_mean': 0.9900460757004718, 'sec_per_update': 3.9746527671813965}

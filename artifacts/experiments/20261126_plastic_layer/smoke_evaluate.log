@@ -1,0 +1,169 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+Loading Craftax-Classic textures from cache.
+Textures successfully loaded from cache.
+drink 0 1 45 s
+food 17 1 70 s
+{
+ "drink_A": {
+  "episodes": 1,
+  "0": {
+   "events": 1,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 0.0063964128494262695,
+   "event_error_without": 0.004887375049293041,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "1": {
+   "events": 1,
+   "true_drawn_with": 1.0,
+   "true_drawn_without": 1.0,
+   "event_error_with": 0.002847070340067148,
+   "event_error_without": 0.0028397096320986748,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "2+": {
+   "events": 9,
+   "true_drawn_with": 0.7638888888888888,
+   "true_drawn_without": 0.7638888888888888,
+   "event_error_with": 0.19994050269532535,
+   "event_error_without": 0.1962599471702965,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "map_error": {
+   "with": 0.0457540787756443,
+   "without": 0.04549736529588699,
+   "relative": 0.005642381225545738
+  },
+  "hud_error": {
+   "with": 0.00809586513787508,
+   "without": 0.008173350244760513,
+   "relative": -0.009480213690231207
+  },
+  "eta_event_cell_at_events": 0.49977943301200867,
+  "eta_other_cells_at_events": 0.49968934059143066,
+  "eta_event_cell_elsewhere": 0.49977728724479675,
+  "alpha_at_events": 0.9900392185557972,
+  "alpha_elsewhere": 0.9900393512319116
+ },
+ "drink_B": {
+  "episodes": 1,
+  "0": {
+   "events": 1,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 1.9653265476226807,
+   "event_error_without": 1.9604321718215942
+  },
+  "1": {
+   "events": 1,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 0.00431137066334486,
+   "event_error_without": 0.004227077588438988
+  },
+  "2+": {
+   "events": 7,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 1.107593850764845,
+   "event_error_without": 1.1044939780009113
+  },
+  "map_error": {
+   "with": 0.04472034052014351,
+   "without": 0.04427642375230789,
+   "relative": 0.010026030338831917
+  },
+  "hud_error": {
+   "with": 0.007065262645483017,
+   "without": 0.007172562647610903,
+   "relative": -0.014959785978812775
+  },
+  "eta_event_cell_at_events": 0.49976763129234314,
+  "eta_other_cells_at_events": 0.4996926486492157,
+  "eta_event_cell_elsewhere": 0.4997762441635132,
+  "alpha_at_events": 0.9900391300519308,
+  "alpha_elsewhere": 0.9900393246802514
+ },
+ "food_A": {
+  "episodes": 1,
+  "0": {
+   "events": 1,
+   "true_drawn_with": 0.875,
+   "true_drawn_without": 0.875,
+   "event_error_with": 0.07047940045595169,
+   "event_error_without": 0.0679166167974472,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "1": {
+   "events": 1,
+   "true_drawn_with": 0.75,
+   "true_drawn_without": 0.875,
+   "event_error_with": 0.002885259687900543,
+   "event_error_without": 0.001599761308170855,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "2+": {
+   "events": 2,
+   "true_drawn_with": 0.1875,
+   "true_drawn_without": 0.25,
+   "event_error_with": 0.007802867330610752,
+   "event_error_without": 0.005102565512061119,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "map_error": {
+   "with": 0.050569333136081696,
+   "without": 0.050244320183992386,
+   "relative": 0.006468650603672758
+  },
+  "hud_error": {
+   "with": 0.008587170392274857,
+   "without": 0.008624617010354996,
+   "relative": -0.004341829676051647
+  },
+  "eta_event_cell_at_events": 0.4997928738594055,
+  "eta_other_cells_at_events": 0.49969473481178284,
+  "eta_event_cell_elsewhere": 0.4997822344303131,
+  "alpha_at_events": 0.9900396317243576,
+  "alpha_elsewhere": 0.9900393266799086
+ },
+ "food_B": {
+  "episodes": 1,
+  "0": {
+   "events": 1,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 3.718614101409912,
+   "event_error_without": 3.6989946365356445
+  },
+  "1": {
+   "events": 1,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 1.5967531204223633,
+   "event_error_without": 1.5841635465621948
+  },
+  "map_error": {
+   "with": 0.05486133694648743,
+   "without": 0.05374891310930252,
+   "relative": 0.020696675948083026
+  },
+  "hud_error": {
+   "with": 0.008064254187047482,
+   "without": 0.008071689866483212,
+   "relative": -0.0009212047983416467
+  },
+  "eta_event_cell_at_events": 0.49980443716049194,
+  "eta_other_cells_at_events": 0.4997050166130066,
+  "eta_event_cell_elsewhere": 0.49978068470954895,
+  "alpha_at_events": 0.9900398552417755,
+  "alpha_elsewhere": 0.9900393491104953
+ }
+}

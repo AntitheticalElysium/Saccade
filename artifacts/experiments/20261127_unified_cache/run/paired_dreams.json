@@ -1,0 +1,234 @@
+{
+  "agreement": {
+    "native": {
+      "memory/le16": {
+        "agree": 0.8409090909090909,
+        "cells": 264
+      },
+      "empty/le16": {
+        "agree": 0.6401515151515151,
+        "cells": 264
+      },
+      "recorded/le16": {
+        "agree": 0.8409090909090909,
+        "cells": 264
+      },
+      "memory/17-64": {
+        "agree": 0.7545454545454545,
+        "cells": 220
+      },
+      "empty/17-64": {
+        "agree": 0.45454545454545453,
+        "cells": 220
+      },
+      "recorded/17-64": {
+        "agree": 0.7545454545454545,
+        "cells": 220
+      },
+      "memory/65+": {
+        "agree": 0.7727272727272727,
+        "cells": 264
+      },
+      "empty/65+": {
+        "agree": 0.4393939393939394,
+        "cells": 264
+      },
+      "recorded/65+": {
+        "agree": 0.7727272727272727,
+        "cells": 264
+      }
+    },
+    "store": {
+      "memory/le16": {
+        "agree": 0.8560606060606061,
+        "cells": 264
+      },
+      "empty/le16": {
+        "agree": 0.5984848484848485,
+        "cells": 264
+      },
+      "recorded/le16": {
+        "agree": 0.8560606060606061,
+        "cells": 264
+      },
+      "memory/17-64": {
+        "agree": 0.7136363636363636,
+        "cells": 220
+      },
+      "empty/17-64": {
+        "agree": 0.41818181818181815,
+        "cells": 220
+      },
+      "recorded/17-64": {
+        "agree": 0.7136363636363636,
+        "cells": 220
+      },
+      "memory/65+": {
+        "agree": 0.8068181818181818,
+        "cells": 264
+      },
+      "empty/65+": {
+        "agree": 0.3787878787878788,
+        "cells": 264
+      },
+      "recorded/65+": {
+        "agree": 0.8068181818181818,
+        "cells": 264
+      }
+    },
+    "shared_native": {
+      "memory/le16": {
+        "agree": 0.8409090909090909,
+        "cells": 264
+      },
+      "empty/le16": {
+        "agree": 0.6401515151515151,
+        "cells": 264
+      },
+      "recorded/le16": {
+        "agree": 0.8409090909090909,
+        "cells": 264
+      },
+      "memory/17-64": {
+        "agree": 0.7545454545454545,
+        "cells": 220
+      },
+      "empty/17-64": {
+        "agree": 0.45454545454545453,
+        "cells": 220
+      },
+      "recorded/17-64": {
+        "agree": 0.7545454545454545,
+        "cells": 220
+      },
+      "memory/65+": {
+        "agree": 0.7727272727272727,
+        "cells": 264
+      },
+      "empty/65+": {
+        "agree": 0.4393939393939394,
+        "cells": 264
+      },
+      "recorded/65+": {
+        "agree": 0.7727272727272727,
+        "cells": 264
+      }
+    }
+  },
+  "follows_told": {
+    "native": {
+      "opposite/told_moved": {
+        "share": 0.23076923076923078,
+        "steps": 52
+      },
+      "opposite/told_still": {
+        "share": 0.21,
+        "steps": 200
+      },
+      "recorded/told_moved": {
+        "share": 0.855,
+        "steps": 200
+      },
+      "recorded/told_still": {
+        "share": 0.8653846153846154,
+        "steps": 52
+      }
+    },
+    "store": {
+      "opposite/told_moved": {
+        "share": 0.2692307692307692,
+        "steps": 52
+      },
+      "opposite/told_still": {
+        "share": 0.265,
+        "steps": 200
+      },
+      "recorded/told_moved": {
+        "share": 0.88,
+        "steps": 200
+      },
+      "recorded/told_still": {
+        "share": 0.8846153846153846,
+        "steps": 52
+      }
+    },
+    "shared_native": {
+      "opposite/told_moved": {
+        "share": 0.25,
+        "steps": 52
+      },
+      "opposite/told_still": {
+        "share": 0.21,
+        "steps": 200
+      },
+      "recorded/told_moved": {
+        "share": 0.855,
+        "steps": 200
+      },
+      "recorded/told_still": {
+        "share": 0.8653846153846154,
+        "steps": 52
+      }
+    }
+  },
+  "paired_pp": {
+    "shared_native": {
+      "le16": {
+        "cells": 264,
+        "episodes": 12,
+        "pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "17-64": {
+        "cells": 220,
+        "episodes": 8,
+        "pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "65+": {
+        "cells": 264,
+        "episodes": 6,
+        "pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "store": {
+      "le16": {
+        "cells": 264,
+        "episodes": 12,
+        "pp": 1.5151515151515151,
+        "ci95": [
+          -3.4022043932076644,
+          6.049351332398312
+        ]
+      },
+      "17-64": {
+        "cells": 220,
+        "episodes": 8,
+        "pp": -4.090909090909091,
+        "ci95": [
+          -8.51063829787234,
+          3.488662790697673
+        ]
+      },
+      "65+": {
+        "cells": 264,
+        "episodes": 6,
+        "pp": 3.409090909090909,
+        "ci95": [
+          -4.0,
+          12.62135922330097
+        ]
+      }
+    }
+  }
+}

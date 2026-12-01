@@ -1,0 +1,733 @@
+{
+  "requests": 832,
+  "episodes": 25,
+  "arms": {
+    "budget_cold4": {
+      "mean_candidate_age": 12.061657324647781,
+      "median_candidate_age": 4.0,
+      "mean_recent_slots": 3.985576923076923,
+      "latest_available": 1.0,
+      "loss_change": {
+        "full": [
+          7.109044406876362,
+          6.125367471379324,
+          8.289264042665735
+        ],
+        "s0_full": [
+          7.860919683885763,
+          6.364457737106761,
+          9.661602198500537
+        ],
+        "previous_still": [
+          6.8313435797385775,
+          5.374779928313627,
+          8.499141834200884
+        ],
+        "previous_moved": [
+          4.750235708259457,
+          3.652656021326664,
+          5.970614912838502
+        ],
+        "recent_return": [
+          9.20351086701438,
+          1.4537609036595969,
+          19.16280780863409
+        ],
+        "archived_return": [
+          7.117008807436956,
+          4.526958937939993,
+          9.56080708486523
+        ],
+        "new": [
+          0.7299207978132778,
+          -1.0377545201632725,
+          2.458274712442553
+        ],
+        "hud": [
+          31.35009545346496,
+          21.11735497798711,
+          45.43735579299737
+        ],
+        "glimpse": [
+          8.256001266567626,
+          6.462230907517917,
+          10.609120927614601
+        ],
+        "lighting": [
+          16.387052647041255,
+          12.171460758087504,
+          21.377115113416046
+        ]
+      },
+      "attention": {
+        "previous_still": {
+          "recent_nonnull_share": 0.6063535213470459,
+          "old_nonnull_share": 0.3936464190483093,
+          "null_share": 0.0369856171309948,
+          "weighted_age_when_read": 3.913280487060547
+        },
+        "previous_moved": {
+          "recent_nonnull_share": 0.6720099449157715,
+          "old_nonnull_share": 0.32799002528190613,
+          "null_share": 0.022279124706983566,
+          "weighted_age_when_read": 13.426959991455078
+        },
+        "recent_return": {
+          "recent_nonnull_share": 0.4599217474460602,
+          "old_nonnull_share": 0.5400782227516174,
+          "null_share": 0.01818164996802807,
+          "weighted_age_when_read": 15.004050254821777
+        },
+        "archived_return": {
+          "recent_nonnull_share": 0.007022082805633545,
+          "old_nonnull_share": 0.9929778575897217,
+          "null_share": 0.04756021127104759,
+          "weighted_age_when_read": 67.49665832519531
+        },
+        "new": {
+          "recent_nonnull_share": 0.619640588760376,
+          "old_nonnull_share": 0.3803594410419464,
+          "null_share": 0.8298224806785583,
+          "weighted_age_when_read": 8.103379249572754
+        },
+        "hud": {
+          "recent_nonnull_share": 0.5298818945884705,
+          "old_nonnull_share": 0.47011807560920715,
+          "null_share": 0.4555407762527466,
+          "weighted_age_when_read": 11.250883102416992
+        },
+        "glimpse": {
+          "recent_nonnull_share": 0.6002264618873596,
+          "old_nonnull_share": 0.39977356791496277,
+          "null_share": 0.10066264122724533,
+          "weighted_age_when_read": 9.2769136428833
+        },
+        "lighting": {
+          "recent_nonnull_share": 0.5282688140869141,
+          "old_nonnull_share": 0.47173115611076355,
+          "null_share": 0.9520696401596069,
+          "weighted_age_when_read": 9.339475631713867
+        }
+      },
+      "coverage": {
+        "previous_still": 1.0,
+        "previous_moved": 1.0,
+        "recent_return": 1.0,
+        "archived_return": 0.9776619508562919,
+        "new": 0.0
+      }
+    },
+    "budget_120_4": {
+      "mean_candidate_age": 12.061657324647781,
+      "median_candidate_age": 4.0,
+      "mean_recent_slots": 3.985576923076923,
+      "latest_available": 1.0,
+      "loss_change": {
+        "full": [
+          1.6496255359730525,
+          1.3442079418826196,
+          1.9695135657916123
+        ],
+        "s0_full": [
+          1.8194006848344295,
+          0.774601480485877,
+          2.8759443752514997
+        ],
+        "previous_still": [
+          1.4141739916195213,
+          0.9618938260121489,
+          1.9637873058686957
+        ],
+        "previous_moved": [
+          1.3810363104301593,
+          0.9204592512132581,
+          1.91538280076284
+        ],
+        "recent_return": [
+          6.204361379080592,
+          0.5651878968475255,
+          12.47106757539494
+        ],
+        "archived_return": [
+          2.2240212697079853,
+          0.6171914544553654,
+          3.486714540354905
+        ],
+        "new": [
+          0.8915651290547671,
+          -1.0769839531729626,
+          2.892252471331665
+        ],
+        "hud": [
+          4.154020368648879,
+          1.297820363597825,
+          7.398898235396805
+        ],
+        "glimpse": [
+          1.5691281099928294,
+          0.786154506470642,
+          2.4235472852030577
+        ],
+        "lighting": [
+          6.233781452117758,
+          1.0740503924644085,
+          11.829958367378092
+        ]
+      },
+      "attention": {
+        "previous_still": {
+          "recent_nonnull_share": 0.6319150328636169,
+          "old_nonnull_share": 0.36808496713638306,
+          "null_share": 0.038728464394807816,
+          "weighted_age_when_read": 3.7721939086914062
+        },
+        "previous_moved": {
+          "recent_nonnull_share": 0.6925491094589233,
+          "old_nonnull_share": 0.30745089054107666,
+          "null_share": 0.022645335644483566,
+          "weighted_age_when_read": 12.7028169631958
+        },
+        "recent_return": {
+          "recent_nonnull_share": 0.47743117809295654,
+          "old_nonnull_share": 0.5225688219070435,
+          "null_share": 0.01961057074368,
+          "weighted_age_when_read": 14.567299842834473
+        },
+        "archived_return": {
+          "recent_nonnull_share": 0.0073922243900597095,
+          "old_nonnull_share": 0.9926077127456665,
+          "null_share": 0.0513911247253418,
+          "weighted_age_when_read": 67.41059875488281
+        },
+        "new": {
+          "recent_nonnull_share": 0.6496450901031494,
+          "old_nonnull_share": 0.3503548502922058,
+          "null_share": 0.8382970094680786,
+          "weighted_age_when_read": 7.623636722564697
+        },
+        "hud": {
+          "recent_nonnull_share": 0.5492119193077087,
+          "old_nonnull_share": 0.45078808069229126,
+          "null_share": 0.4764217734336853,
+          "weighted_age_when_read": 10.876775741577148
+        },
+        "glimpse": {
+          "recent_nonnull_share": 0.6089982986450195,
+          "old_nonnull_share": 0.39100170135498047,
+          "null_share": 0.10499439388513565,
+          "weighted_age_when_read": 9.118501663208008
+        },
+        "lighting": {
+          "recent_nonnull_share": 0.5384340882301331,
+          "old_nonnull_share": 0.46156591176986694,
+          "null_share": 0.9535254240036011,
+          "weighted_age_when_read": 9.178601264953613
+        }
+      },
+      "coverage": {
+        "previous_still": 1.0,
+        "previous_moved": 1.0,
+        "recent_return": 1.0,
+        "archived_return": 0.9776619508562919,
+        "new": 0.0
+      }
+    },
+    "budget_long4": {
+      "mean_candidate_age": 12.061657324647781,
+      "median_candidate_age": 4.0,
+      "mean_recent_slots": 3.985576923076923,
+      "latest_available": 1.0,
+      "loss_change": {
+        "full": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "s0_full": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "previous_still": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "previous_moved": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "recent_return": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "archived_return": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "new": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hud": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "glimpse": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lighting": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "attention": {
+        "previous_still": {
+          "recent_nonnull_share": 0.7172524929046631,
+          "old_nonnull_share": 0.2827475070953369,
+          "null_share": 0.038885295391082764,
+          "weighted_age_when_read": 3.30728816986084
+        },
+        "previous_moved": {
+          "recent_nonnull_share": 0.7604598999023438,
+          "old_nonnull_share": 0.23954010009765625,
+          "null_share": 0.021393131464719772,
+          "weighted_age_when_read": 10.240300178527832
+        },
+        "recent_return": {
+          "recent_nonnull_share": 0.537799596786499,
+          "old_nonnull_share": 0.46220046281814575,
+          "null_share": 0.02266835793852806,
+          "weighted_age_when_read": 13.039180755615234
+        },
+        "archived_return": {
+          "recent_nonnull_share": 0.009686583653092384,
+          "old_nonnull_share": 0.9903134107589722,
+          "null_share": 0.06272238492965698,
+          "weighted_age_when_read": 66.95208740234375
+        },
+        "new": {
+          "recent_nonnull_share": 0.7426701784133911,
+          "old_nonnull_share": 0.2573298215866089,
+          "null_share": 0.8451805114746094,
+          "weighted_age_when_read": 6.033258438110352
+        },
+        "hud": {
+          "recent_nonnull_share": 0.6159142851829529,
+          "old_nonnull_share": 0.38408568501472473,
+          "null_share": 0.507652759552002,
+          "weighted_age_when_read": 9.549978256225586
+        },
+        "glimpse": {
+          "recent_nonnull_share": 0.6430970430374146,
+          "old_nonnull_share": 0.35690298676490784,
+          "null_share": 0.11101899296045303,
+          "weighted_age_when_read": 8.540306091308594
+        },
+        "lighting": {
+          "recent_nonnull_share": 0.5733404755592346,
+          "old_nonnull_share": 0.426659494638443,
+          "null_share": 0.9568551778793335,
+          "weighted_age_when_read": 8.597476959228516
+        }
+      },
+      "coverage": {
+        "previous_still": 1.0,
+        "previous_moved": 1.0,
+        "recent_return": 1.0,
+        "archived_return": 0.9776619508562919,
+        "new": 0.0
+      }
+    },
+    "budget_long2": {
+      "mean_candidate_age": 15.869716709589456,
+      "median_candidate_age": 5.0,
+      "mean_recent_slots": 3.4939903846153846,
+      "latest_available": 1.0,
+      "loss_change": {
+        "full": [
+          0.06894474425979236,
+          -0.06985371878658479,
+          0.22383690700521489
+        ],
+        "s0_full": [
+          0.017588686247155177,
+          -0.18525050008010374,
+          0.2308831721684323
+        ],
+        "previous_still": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "previous_moved": [
+          0.2807256341309286,
+          0.11029508776995181,
+          0.4820091950704726
+        ],
+        "recent_return": [
+          0.819087108700192,
+          -0.21056310266475264,
+          2.921321500505287
+        ],
+        "archived_return": [
+          -0.5514316904048288,
+          -2.803543399568693,
+          1.4767613227155383
+        ],
+        "new": [
+          -0.06733309086637322,
+          -0.4319804003305096,
+          0.2971991768358233
+        ],
+        "hud": [
+          0.011818570308700593,
+          -0.7160076308428837,
+          0.9267300171574215
+        ],
+        "glimpse": [
+          0.09493290985241809,
+          -0.09923374969775929,
+          0.27640174538736295
+        ],
+        "lighting": [
+          0.20056038881956095,
+          -0.29842779162638483,
+          0.7181010119122399
+        ]
+      },
+      "attention": {
+        "previous_still": {
+          "recent_nonnull_share": 0.7172524929046631,
+          "old_nonnull_share": 0.2827475070953369,
+          "null_share": 0.038885295391082764,
+          "weighted_age_when_read": 3.30728816986084
+        },
+        "previous_moved": {
+          "recent_nonnull_share": 0.6865715980529785,
+          "old_nonnull_share": 0.3134284019470215,
+          "null_share": 0.02368723414838314,
+          "weighted_age_when_read": 14.108821868896484
+        },
+        "recent_return": {
+          "recent_nonnull_share": 0.44873443245887756,
+          "old_nonnull_share": 0.5512655377388,
+          "null_share": 0.03788897395133972,
+          "weighted_age_when_read": 18.667617797851562
+        },
+        "archived_return": {
+          "recent_nonnull_share": 0.005568560678511858,
+          "old_nonnull_share": 0.9944313764572144,
+          "null_share": 0.048917148262262344,
+          "weighted_age_when_read": 69.0290756225586
+        },
+        "new": {
+          "recent_nonnull_share": 0.7004476189613342,
+          "old_nonnull_share": 0.29955241084098816,
+          "null_share": 0.8506097793579102,
+          "weighted_age_when_read": 7.2061848640441895
+        },
+        "hud": {
+          "recent_nonnull_share": 0.5580471158027649,
+          "old_nonnull_share": 0.4419528543949127,
+          "null_share": 0.5105971693992615,
+          "weighted_age_when_read": 12.781135559082031
+        },
+        "glimpse": {
+          "recent_nonnull_share": 0.6024532318115234,
+          "old_nonnull_share": 0.3975467383861542,
+          "null_share": 0.11217457801103592,
+          "weighted_age_when_read": 10.853753089904785
+        },
+        "lighting": {
+          "recent_nonnull_share": 0.5283294916152954,
+          "old_nonnull_share": 0.4716704785823822,
+          "null_share": 0.9571950435638428,
+          "weighted_age_when_read": 10.869563102722168
+        }
+      },
+      "coverage": {
+        "previous_still": 1.0,
+        "previous_moved": 1.0,
+        "recent_return": 0.9802158273381295,
+        "archived_return": 0.9828741623231572,
+        "new": 0.0
+      }
+    },
+    "budget_long0": {
+      "mean_candidate_age": 20.28268444175125,
+      "median_candidate_age": 6.0,
+      "mean_recent_slots": 2.811298076923077,
+      "latest_available": 0.6081730769230769,
+      "loss_change": {
+        "full": [
+          1.5673334134166044,
+          1.1383457015780154,
+          1.958377254584609
+        ],
+        "s0_full": [
+          1.0512660396380915,
+          0.2446133832920699,
+          2.0026027774809236
+        ],
+        "previous_still": [
+          0.00384886775792336,
+          -0.01754724437703523,
+          0.02513766731706894
+        ],
+        "previous_moved": [
+          4.58407234401819,
+          3.5994996468275344,
+          5.507527877479958
+        ],
+        "recent_return": [
+          1.2017359115379025,
+          -0.2597603568282757,
+          2.911108199835195
+        ],
+        "archived_return": [
+          0.7643350608825876,
+          -1.5496034878342977,
+          2.9488547114068338
+        ],
+        "new": [
+          -1.1176417410748076,
+          -2.799958118265882,
+          0.6598229809187202
+        ],
+        "hud": [
+          0.9090570851386071,
+          -0.5372360196461581,
+          2.9528186371748095
+        ],
+        "glimpse": [
+          1.8638776989853358,
+          1.2233357115412455,
+          2.559426571971938
+        ],
+        "lighting": [
+          5.731655549670118,
+          3.644585238925271,
+          7.836835714315597
+        ]
+      },
+      "attention": {
+        "previous_still": {
+          "recent_nonnull_share": 0.7172420620918274,
+          "old_nonnull_share": 0.2827579379081726,
+          "null_share": 0.03888874873518944,
+          "weighted_age_when_read": 3.3073902130126953
+        },
+        "previous_moved": {
+          "recent_nonnull_share": 0.3272723853588104,
+          "old_nonnull_share": 0.6727275848388672,
+          "null_share": 0.16282083094120026,
+          "weighted_age_when_read": 32.029624938964844
+        },
+        "recent_return": {
+          "recent_nonnull_share": 0.35241374373435974,
+          "old_nonnull_share": 0.6475862264633179,
+          "null_share": 0.061282988637685776,
+          "weighted_age_when_read": 23.464967727661133
+        },
+        "archived_return": {
+          "recent_nonnull_share": 0.00037897948641330004,
+          "old_nonnull_share": 0.9996210336685181,
+          "null_share": 0.04303482174873352,
+          "weighted_age_when_read": 71.00979614257812
+        },
+        "new": {
+          "recent_nonnull_share": 0.47114449739456177,
+          "old_nonnull_share": 0.5288554430007935,
+          "null_share": 0.8877195715904236,
+          "weighted_age_when_read": 11.964763641357422
+        },
+        "hud": {
+          "recent_nonnull_share": 0.43942809104919434,
+          "old_nonnull_share": 0.5605719089508057,
+          "null_share": 0.523201048374176,
+          "weighted_age_when_read": 18.475536346435547
+        },
+        "glimpse": {
+          "recent_nonnull_share": 0.48202458024024963,
+          "old_nonnull_share": 0.517975389957428,
+          "null_share": 0.15373261272907257,
+          "weighted_age_when_read": 16.663490295410156
+        },
+        "lighting": {
+          "recent_nonnull_share": 0.454306423664093,
+          "old_nonnull_share": 0.545693576335907,
+          "null_share": 0.9584406614303589,
+          "weighted_age_when_read": 13.862689018249512
+        }
+      },
+      "coverage": {
+        "previous_still": 1.0,
+        "previous_moved": 0.8486384111384111,
+        "recent_return": 0.9550359712230215,
+        "archived_return": 0.9851079672375279,
+        "new": 0.0
+      }
+    },
+    "budget_learned0": {
+      "mean_candidate_age": 10.522799575821844,
+      "median_candidate_age": 5.0,
+      "mean_recent_slots": 3.548076923076923,
+      "latest_available": 0.9362980769230769,
+      "loss_change": {
+        "full": [
+          0.6206995078405549,
+          0.1488226528908518,
+          1.1724927629542068
+        ],
+        "s0_full": [
+          0.8510615917318612,
+          0.07996252067352275,
+          1.6727592565052423
+        ],
+        "previous_still": [
+          0.0094843035370385,
+          -0.1007135812184866,
+          0.14708953382585113
+        ],
+        "previous_moved": [
+          0.4860179124024354,
+          0.13319215349631214,
+          0.9069766372386946
+        ],
+        "recent_return": [
+          -0.45976377775005944,
+          -1.5772686384400163,
+          0.5663454848240492
+        ],
+        "archived_return": [
+          8.609388561141744,
+          -0.03374404454572917,
+          20.141410181969157
+        ],
+        "new": [
+          0.046950332669568565,
+          -0.31394365247798334,
+          0.4092746291723813
+        ],
+        "hud": [
+          -1.0632593637270216,
+          -2.188806820573719,
+          -0.010485854638034814
+        ],
+        "glimpse": [
+          0.6157861325944672,
+          -0.040188318361363835,
+          1.3280510335880091
+        ],
+        "lighting": [
+          0.36260840433036134,
+          -0.4803798504080571,
+          1.182757359224917
+        ]
+      },
+      "attention": {
+        "previous_still": {
+          "recent_nonnull_share": 0.693539023399353,
+          "old_nonnull_share": 0.306460976600647,
+          "null_share": 0.040859404951334,
+          "weighted_age_when_read": 4.096362113952637
+        },
+        "previous_moved": {
+          "recent_nonnull_share": 0.6627727150917053,
+          "old_nonnull_share": 0.3372272551059723,
+          "null_share": 0.023628124967217445,
+          "weighted_age_when_read": 11.223347663879395
+        },
+        "recent_return": {
+          "recent_nonnull_share": 0.4486151337623596,
+          "old_nonnull_share": 0.5513848662376404,
+          "null_share": 0.02060685306787491,
+          "weighted_age_when_read": 12.539338111877441
+        },
+        "archived_return": {
+          "recent_nonnull_share": 0.03065604902803898,
+          "old_nonnull_share": 0.9693439602851868,
+          "null_share": 0.185207337141037,
+          "weighted_age_when_read": 60.40859603881836
+        },
+        "new": {
+          "recent_nonnull_share": 0.7238795161247253,
+          "old_nonnull_share": 0.27612045407295227,
+          "null_share": 0.8439900875091553,
+          "weighted_age_when_read": 4.290046215057373
+        },
+        "hud": {
+          "recent_nonnull_share": 0.5573520064353943,
+          "old_nonnull_share": 0.4426480233669281,
+          "null_share": 0.5073659420013428,
+          "weighted_age_when_read": 9.253515243530273
+        },
+        "glimpse": {
+          "recent_nonnull_share": 0.5853896737098694,
+          "old_nonnull_share": 0.4146103262901306,
+          "null_share": 0.11313176900148392,
+          "weighted_age_when_read": 9.003763198852539
+        },
+        "lighting": {
+          "recent_nonnull_share": 0.5262399315834045,
+          "old_nonnull_share": 0.47376003861427307,
+          "null_share": 0.9564088582992554,
+          "weighted_age_when_read": 8.69614028930664
+        }
+      },
+      "coverage": {
+        "previous_still": 1.0,
+        "previous_moved": 0.9983619983619983,
+        "recent_return": 1.0,
+        "archived_return": 0.8309754281459419,
+        "new": 0.0
+      }
+    }
+  },
+  "trained_minus_cold_old_share_pp": {
+    "previous_still": [
+      -11.08989399388643,
+      -11.349750949313309,
+      -10.721796198301595
+    ],
+    "previous_moved": [
+      -8.844993524101469,
+      -9.25406361094425,
+      -8.442652714754583
+    ],
+    "recent_return": [
+      -7.787780209256351,
+      -8.515608338379037,
+      -7.050314197453672
+    ],
+    "archived_return": [
+      -0.26645010335080155,
+      -0.2979045852063428,
+      -0.23790571071201388
+    ],
+    "hud": [
+      -8.603238604651686,
+      -8.695500769897931,
+      -8.521469500268303
+    ],
+    "glimpse": [
+      -4.287059250029102,
+      -4.424155163834656,
+      -4.143675500874171
+    ],
+    "lighting": [
+      -4.507166403985247,
+      -4.611241553657791,
+      -4.382686126368362
+    ]
+  }
+}

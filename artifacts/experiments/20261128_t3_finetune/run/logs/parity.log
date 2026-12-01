@@ -1,0 +1,200 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_t3_finetune/t3.py:837: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  return {k_: float(v) for k_, v in terms.items()}, grads, mgrads
+{
+ "1_terms_equal_ref_off_mem": [
+  true,
+  true
+ ],
+ "1_backbone_grads_bit_equal_ref_off_mem": [
+  false,
+  false
+ ],
+ "1_backbone_grad_max_abs_diff_ref_off_mem": [
+  1.52587890625e-05,
+  1.52587890625e-05
+ ],
+ "1_terms": {
+  "reference": {
+   "reward_forecast_1": 0.04863365367054939,
+   "reward_forecast_2": 0.21398042142391205,
+   "reward_forecast_3": 0.24100002646446228,
+   "reward_forecast_4": 0.28635701537132263,
+   "reward_forecast_5": 0.3009726405143738,
+   "reward_forecast_6": 0.2991984784603119,
+   "reward_forecast_7": 0.29683393239974976,
+   "reward_forecast_8": 0.29935526847839355,
+   "reward_forecast": 0.32544761896133423,
+   "cont_forecast": 4.181488293397706e-06,
+   "g1": 0.0003801799030043185,
+   "tsp": 0.00013048236723989248,
+   "rec": 4.213775901007466e-05,
+   "reward": 9.435436368221417e-06,
+   "cont": 7.766645601955163e-17,
+   "noise": 2.4182257652282715
+  },
+  "memory": {
+   "reward_forecast_1": 0.04863365367054939,
+   "reward_forecast_2": 0.21398042142391205,
+   "reward_forecast_3": 0.24100002646446228,
+   "reward_forecast_4": 0.28635701537132263,
+   "reward_forecast_5": 0.3009726405143738,
+   "reward_forecast_6": 0.2991984784603119,
+   "reward_forecast_7": 0.29683393239974976,
+   "reward_forecast_8": 0.29935526847839355,
+   "reward_forecast": 0.32544761896133423,
+   "cont_forecast": 4.181488293397706e-06,
+   "g1": 0.0003801799030043185,
+   "tsp": 0.00013048236723989248,
+   "rec": 4.213775901007466e-05,
+   "reward": 9.435436368221417e-06,
+   "cont": 7.766645601955163e-17,
+   "noise": 2.4182257652282715
+  }
+ },
+ "1_injections": {
+  "('clean', 0, 4)": 1,
+  "('clean', 1, 4)": 1,
+  "('clean', 2, 4)": 1,
+  "('clean', 3, 4)": 1,
+  "('clean', 4, 4)": 1,
+  "('clean', 5, 4)": 1,
+  "('clean', 6, 4)": 1,
+  "('clean', 7, 4)": 1,
+  "('train', 0, 2)": 2,
+  "('train', 0, 4)": 2,
+  "('train', 1, 2)": 2,
+  "('train', 1, 4)": 2,
+  "('train', 2, 2)": 2,
+  "('train', 2, 4)": 2,
+  "('train', 3, 2)": 2,
+  "('train', 3, 4)": 2,
+  "('train', 4, 2)": 2,
+  "('train', 4, 4)": 2,
+  "('train', 5, 2)": 2,
+  "('train', 5, 4)": 2,
+  "('train', 6, 2)": 2,
+  "('train', 6, 4)": 2,
+  "('train', 7, 2)": 2,
+  "('train', 7, 4)": 2
+ },
+ "5_memory_params": 96,
+ "5_with_finite_nonzero_grad": 96,
+ "5_missing": [],
+ "5_injections": {
+  "('clean', 0, 4)": 1,
+  "('clean', 1, 4)": 1,
+  "('clean', 2, 4)": 1,
+  "('clean', 3, 4)": 1,
+  "('clean', 4, 4)": 1,
+  "('clean', 5, 4)": 1,
+  "('clean', 6, 4)": 1,
+  "('clean', 7, 4)": 1,
+  "('train', 0, 2)": 2,
+  "('train', 0, 4)": 2,
+  "('train', 1, 2)": 2,
+  "('train', 1, 4)": 2,
+  "('train', 2, 2)": 2,
+  "('train', 2, 4)": 2,
+  "('train', 3, 2)": 2,
+  "('train', 3, 4)": 2,
+  "('train', 4, 2)": 2,
+  "('train', 4, 4)": 2,
+  "('train', 5, 2)": 2,
+  "('train', 5, 4)": 2,
+  "('train', 6, 2)": 2,
+  "('train', 6, 4)": 2,
+  "('train', 7, 2)": 2,
+  "('train', 7, 4)": 2
+ },
+ "5_g1_changed": true,
+ "6_overlap_written_vs_new_frame_rel": 0.0,
+ "6_overlap_reencoded_vs_new_frame_rel": 0.1635253599755062,
+ "6_overlap_reencoded_vs_new_frame_max_per_frame": 0.20213693380355835,
+ "6_overlap_frames_written_from_carried": 384,
+ "2_chunk_40_carry_30": {
+  "read_rel_err": 3.838044366880174e-07,
+  "read_rel_err_per_stream": [
+   4.138390546971268e-07,
+   3.4352800660813797e-07,
+   3.4052929572138803e-07
+  ],
+  "state_P_rel_err": 3.134653488705482e-11,
+  "state_Wd_rel_err": 2.0804626532657005e-07,
+  "state_uid": [
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "grad_rel_err": {
+   "W1": 9.399918134253849e-07,
+   "phi_k0": 1.036695087079617e-06,
+   "phi_v": 2.3574012653644698e-07,
+   "w_head": 2.2834447839033288e-07,
+   "W2_0": 7.033645434682569e-07
+  }
+ },
+ "2_chunk_72_carry_400": {
+  "read_rel_err": 1.2789624719068664e-06,
+  "read_rel_err_per_stream": [
+   1.6463570756466373e-06,
+   1.3264240527314595e-06,
+   3.947787033466088e-07
+  ],
+  "state_P_rel_err": 2.9699071432082403e-10,
+  "state_Wd_rel_err": 6.896073081874108e-07,
+  "state_uid": [
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "grad_rel_err": {
+   "W1": 1.0852145125295389e-06,
+   "phi_k0": 9.597689918718014e-07,
+   "phi_v": 2.5275546611513297e-07,
+   "w_head": 4.747931271209223e-07,
+   "W2_0": 8.120785746545714e-07
+  }
+ },
+ "2_chunk_264_carry_400_no_grad": {
+  "read_rel_err": 1.4911907753613022e-06,
+  "read_rel_err_per_stream": [
+   2.2673372945571082e-06,
+   1.360168211302908e-06,
+   9.295989814087416e-07
+  ],
+  "state_P_rel_err": 1.063500792138845e-09,
+  "state_Wd_rel_err": 7.602148984668931e-07,
+  "state_uid": [
+   [
+    7,
+    8,
+    9
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ]
+ },
+ "3_first_changed_frame": 20,
+ "3_expected_first_changed": 20,
+ "4_carry_vs_one_chain_rel_err_prefix_reencoded": 4.674872093309263e-07
+}

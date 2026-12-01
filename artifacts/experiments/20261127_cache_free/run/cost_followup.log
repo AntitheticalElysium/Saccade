@@ -1,0 +1,90 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+0 {"warmup_s": 31.311732596950606}
+1 {"warmup_s": 2.8047918989905156}
+2 {"total_s": 2.6728565330267884, "gather_and_chooser_s": 0.1358001900371164, "perception_for_memory_s": 0.01885645097354427, "belief_prepass_s": 0.07399384002201259, "memory_phase_s": 0.07342023198725656, "world_update_s": 2.3707858200068586, "peak_allocated_gib": 3.351919651031494, "peak_reserved_gib": 3.6015625}
+3 {"total_s": 2.719114549981896, "gather_and_chooser_s": 0.14284252299694344, "perception_for_memory_s": 0.019180514966137707, "belief_prepass_s": 0.07489486603299156, "memory_phase_s": 0.06887529295636341, "world_update_s": 2.4133213530294597, "peak_allocated_gib": 3.3448143005371094, "peak_reserved_gib": 3.603515625}
+4 {"total_s": 2.7003525990294293, "gather_and_chooser_s": 0.13194486702559516, "perception_for_memory_s": 0.018696163955610245, "belief_prepass_s": 0.07668343902332708, "memory_phase_s": 0.07098136498825625, "world_update_s": 2.4020467640366405, "peak_allocated_gib": 3.341106414794922, "peak_reserved_gib": 3.603515625}
+{"total_s": 2.7003525990294293, "gather_and_chooser_s": 0.1358001900371164, "perception_for_memory_s": 0.01885645097354427, "belief_prepass_s": 0.07489486603299156, "memory_phase_s": 0.07098136498825625, "world_update_s": 2.4020467640366405, "peak_allocated_gib": 3.3448143005371094, "peak_reserved_gib": 3.603515625}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+0 {"warmup_s": 31.412788723013364}
+1 {"warmup_s": 2.8343732860521413}
+2 {"total_s": 3.0144744669669308, "gather_and_chooser_s": 0.08134962391341105, "perception_for_memory_s": 0.018674933002330363, "belief_prepass_s": 0.06847209902480245, "memory_phase_s": 0.08382320200325921, "world_update_s": 2.7621546090231277, "peak_allocated_gib": 3.470583915710449, "peak_reserved_gib": 4.029296875}
+3 {"total_s": 2.6673843049793504, "gather_and_chooser_s": 0.07966120500350371, "perception_for_memory_s": 0.019248470955062658, "belief_prepass_s": 0.0682307270471938, "memory_phase_s": 0.07554593094391748, "world_update_s": 2.4246979710296728, "peak_allocated_gib": 3.465597152709961, "peak_reserved_gib": 4.05078125}
+4 {"total_s": 2.631398447032552, "gather_and_chooser_s": 0.08543095499044284, "perception_for_memory_s": 0.016985744005069137, "belief_prepass_s": 0.0701376810320653, "memory_phase_s": 0.07555759401293471, "world_update_s": 2.38328647299204, "peak_allocated_gib": 3.4618892669677734, "peak_reserved_gib": 4.05078125}
+{"total_s": 2.6673843049793504, "gather_and_chooser_s": 0.08134962391341105, "perception_for_memory_s": 0.018674933002330363, "belief_prepass_s": 0.06847209902480245, "memory_phase_s": 0.07555759401293471, "world_update_s": 2.4246979710296728, "peak_allocated_gib": 3.465597152709961, "peak_reserved_gib": 4.05078125}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+0 {"warmup_s": 29.610917034035083}
+1 {"warmup_s": 2.250952896021772}
+2 {"total_s": 2.257301633944735, "gather_and_chooser_s": 0.081129134981893, "perception_for_memory_s": 0.0, "belief_prepass_s": 0.0, "memory_phase_s": 0.0, "world_update_s": 2.176172498962842, "peak_allocated_gib": 3.0487122535705566, "peak_reserved_gib": 3.828125}
+3 {"total_s": 2.251249726046808, "gather_and_chooser_s": 0.07687208300922066, "perception_for_memory_s": 0.0, "belief_prepass_s": 0.0, "memory_phase_s": 0.0, "world_update_s": 2.1743776430375874, "peak_allocated_gib": 3.0505661964416504, "peak_reserved_gib": 3.830078125}
+4 {"total_s": 2.250642176019028, "gather_and_chooser_s": 0.07673330802936107, "perception_for_memory_s": 0.0, "belief_prepass_s": 0.0, "memory_phase_s": 0.0, "world_update_s": 2.1739088679896668, "peak_allocated_gib": 3.046858310699463, "peak_reserved_gib": 3.830078125}
+{"total_s": 2.251249726046808, "gather_and_chooser_s": 0.07687208300922066, "perception_for_memory_s": 0.0, "belief_prepass_s": 0.0, "memory_phase_s": 0.0, "world_update_s": 2.1743776430375874, "peak_allocated_gib": 3.0487122535705566, "peak_reserved_gib": 3.830078125}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+0 {"warmup_s": 36.61357026302721}
+1 {"warmup_s": 9.79448218998732}
+[W1127 21:31:22.462476416 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 62455808, total: 6132858880).
+2 {"total_s": 9.845415356976446, "gather_and_chooser_s": 0.5110438559786417, "perception_for_memory_s": 0.05994130502222106, "belief_prepass_s": 0.21857326600002125, "memory_phase_s": 0.22561797499656677, "world_update_s": 8.830238954978995, "peak_allocated_gib": 3.6880578994750977, "peak_reserved_gib": 4.408203125}
+[W1127 21:31:35.155847470 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 55246848, total: 6132858880).
+[W1127 21:31:36.263800558 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 46137344, total: 6132858880).
+3 {"total_s": 9.639068507996853, "gather_and_chooser_s": 0.4687790989992209, "perception_for_memory_s": 0.06089541100664064, "belief_prepass_s": 0.16569587599951774, "memory_phase_s": 0.2631162549951114, "world_update_s": 8.680581866996363, "peak_allocated_gib": 4.027740478515625, "peak_reserved_gib": 4.384765625}
+[W1127 21:31:41.917551822 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 65339392, total: 6132858880).
+4 {"total_s": 9.56458076898707, "gather_and_chooser_s": 0.4762502629891969, "perception_for_memory_s": 0.0657880210201256, "belief_prepass_s": 0.20785922301001847, "memory_phase_s": 0.2501642790157348, "world_update_s": 8.564518982951995, "peak_allocated_gib": 3.6843504905700684, "peak_reserved_gib": 4.1953125}
+{"total_s": 9.639068507996853, "gather_and_chooser_s": 0.4762502629891969, "perception_for_memory_s": 0.06089541100664064, "belief_prepass_s": 0.20785922301001847, "memory_phase_s": 0.2501642790157348, "world_update_s": 8.680581866996363, "peak_allocated_gib": 3.6880578994750977, "peak_reserved_gib": 4.384765625}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+[W1127 21:32:32.067238714 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 49545216, total: 6132858880).
+[W1127 21:32:34.304281643 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 58458112, total: 6132858880).
+[W1127 21:32:35.483414817 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 63635456, total: 6132858880).
+[W1127 21:32:36.518774679 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 55246848, total: 6132858880).
+[W1127 21:32:37.625585037 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 58064896, total: 6132858880).
+[W1127 21:32:38.667328906 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 54394880, total: 6132858880).
+[W1127 21:32:39.709176909 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 63111168, total: 6132858880).
+0 {"warmup_s": 37.71146459499141}
+[W1127 21:32:40.944454734 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 62717952, total: 6132858880).
+[W1127 21:32:41.707766790 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 57147392, total: 6132858880).
+[W1127 21:32:42.969738128 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 60489728, total: 6132858880).
+[W1127 21:32:44.221576783 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 52494336, total: 6132858880).
+[W1127 21:32:45.480560161 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 58851328, total: 6132858880).
+[W1127 21:32:46.530677197 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 57540608, total: 6132858880).
+[W1127 21:32:47.574784506 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 59179008, total: 6132858880).
+[W1127 21:32:48.768590487 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 57278464, total: 6132858880).
+[W1127 21:32:49.883949664 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 50724864, total: 6132858880).
+[W1127 21:32:49.976393624 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 67502080, total: 6132858880).
+1 {"warmup_s": 10.112600293010473}
+[W1127 21:32:51.755564737 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 69271552, total: 6132858880).
+[W1127 21:32:52.788840949 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 73924608, total: 6132858880).
+[W1127 21:32:53.045586536 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 53608448, total: 6132858880).
+[W1127 21:32:54.070957732 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 52166656, total: 6132858880).
+[W1127 21:32:55.819012693 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 53149696, total: 6132858880).
+[W1127 21:32:56.382683361 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 61538304, total: 6132858880).
+[W1127 21:32:59.795856844 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 71761920, total: 6132858880).
+2 {"total_s": 9.903459915018175, "gather_and_chooser_s": 0.3055900529725477, "perception_for_memory_s": 0.06072967703221366, "belief_prepass_s": 0.16782604798208922, "memory_phase_s": 0.25969639798859134, "world_update_s": 9.109617739042733, "peak_allocated_gib": 3.7010393142700195, "peak_reserved_gib": 4.4765625}
+[W1127 21:33:02.912157130 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 54788096, total: 6132858880).
+[W1127 21:33:03.983200307 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 55246848, total: 6132858880).
+[W1127 21:33:05.126930804 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 48562176, total: 6132858880).
+3 {"total_s": 9.772137138003018, "gather_and_chooser_s": 0.3162237100186758, "perception_for_memory_s": 0.06050506798783317, "belief_prepass_s": 0.1670950159896165, "memory_phase_s": 0.27884876902680844, "world_update_s": 8.949464574980084, "peak_allocated_gib": 3.901322841644287, "peak_reserved_gib": 4.45703125}
+[W1127 21:33:10.717767170 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 60227584, total: 6132858880).
+[W1127 21:33:12.244199088 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 48562176, total: 6132858880).
+[W1127 21:33:13.827565565 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 60424192, total: 6132858880).
+[W1127 21:33:15.094554538 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 65601536, total: 6132858880).
+[W1127 21:33:19.556715253 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 63438848, total: 6132858880).
+4 {"total_s": 9.961325085023418, "gather_and_chooser_s": 0.30553481000242755, "perception_for_memory_s": 0.060689938021823764, "belief_prepass_s": 0.2177393629681319, "memory_phase_s": 0.28844974999083206, "world_update_s": 9.088911224040203, "peak_allocated_gib": 3.6973319053649902, "peak_reserved_gib": 4.48046875}
+{"total_s": 9.903459915018175, "gather_and_chooser_s": 0.3055900529725477, "perception_for_memory_s": 0.060689938021823764, "belief_prepass_s": 0.16782604798208922, "memory_phase_s": 0.27884876902680844, "world_update_s": 9.088911224040203, "peak_allocated_gib": 3.7010393142700195, "peak_reserved_gib": 4.4765625}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+0 {"warmup_s": 35.16480643703835}
+1 {"warmup_s": 8.731237903994042}
+2 {"total_s": 8.608312448021024, "gather_and_chooser_s": 0.30461011198349297, "perception_for_memory_s": 0.0, "belief_prepass_s": 0.0, "memory_phase_s": 0.0, "world_update_s": 8.303702336037531, "peak_allocated_gib": 2.9916744232177734, "peak_reserved_gib": 3.951171875}
+3 {"total_s": 8.619857691053767, "gather_and_chooser_s": 0.30417807307094336, "perception_for_memory_s": 0.0, "belief_prepass_s": 0.0, "memory_phase_s": 0.0, "world_update_s": 8.315679617982823, "peak_allocated_gib": 3.166630268096924, "peak_reserved_gib": 3.951171875}
+4 {"total_s": 8.559533455991186, "gather_and_chooser_s": 0.3061465570353903, "perception_for_memory_s": 0.0, "belief_prepass_s": 0.0, "memory_phase_s": 0.0, "world_update_s": 8.253386898955796, "peak_allocated_gib": 2.989820957183838, "peak_reserved_gib": 3.955078125}
+{"total_s": 8.608312448021024, "gather_and_chooser_s": 0.30461011198349297, "perception_for_memory_s": 0.0, "belief_prepass_s": 0.0, "memory_phase_s": 0.0, "world_update_s": 8.303702336037531, "peak_allocated_gib": 2.9916744232177734, "peak_reserved_gib": 3.951171875}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+{'fetch': 2.7453315269667655, 'sample_and_context_write': 102.35779703361914, 'total': 105.09439851739444}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+{'fetch': 2.4342929827980697, 'sample_and_context_write': 112.21966950688511, 'total': 114.62190496968105}

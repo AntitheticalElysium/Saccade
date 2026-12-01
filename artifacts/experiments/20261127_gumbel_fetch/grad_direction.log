@@ -1,0 +1,52 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+1.0 5
+1.0 6
+1.0 7
+1.0 8
+1.0 9
+1.0 10
+1.0 11
+1.0 12
+1.0 13
+1.0 14
+1.0 15
+1.0 16
+1.0 {'push_corr_entering': 0.019641922786831856, 'push_corr_view': 0.017557984218001366, 'push_corr_beyond_window': 0.011465598829090595, 'push_corr_age1_older_is_higher': -0.020145170390605927, 'mean_push_top4': 1.2768394674900208e-10, 'mean_push_rest': -4.3595169141319445e-11, 'drawn_frames': 13781}
+40.0 5
+40.0 6
+40.0 7
+40.0 8
+40.0 9
+40.0 10
+40.0 11
+40.0 12
+40.0 13
+40.0 14
+40.0 15
+40.0 16
+40.0 {'push_corr_entering': -0.002623978303745389, 'push_corr_view': 0.016445467248558998, 'push_corr_beyond_window': -0.00418676296249032, 'push_corr_age1_older_is_higher': -0.024303440004587173, 'mean_push_top4': -1.4615890719937852e-08, 'mean_push_rest': 4.990315716213445e-09, 'drawn_frames': 13780}
+{
+ "world": "score split, update 2000",
+ "chunks": 16,
+ "warm": 4,
+ "tau": 0.5,
+ "kappa_1": {
+  "push_corr_entering": 0.019641922786831856,
+  "push_corr_view": 0.017557984218001366,
+  "push_corr_beyond_window": 0.011465598829090595,
+  "push_corr_age1_older_is_higher": -0.020145170390605927,
+  "mean_push_top4": 1.2768394674900208e-10,
+  "mean_push_rest": -4.3595169141319445e-11,
+  "drawn_frames": 13781
+ },
+ "kappa_40": {
+  "push_corr_entering": -0.002623978303745389,
+  "push_corr_view": 0.016445467248558998,
+  "push_corr_beyond_window": -0.00418676296249032,
+  "push_corr_age1_older_is_higher": -0.024303440004587173,
+  "mean_push_top4": -1.4615890719937852e-08,
+  "mean_push_rest": 4.990315716213445e-09,
+  "drawn_frames": 13780
+ }
+}

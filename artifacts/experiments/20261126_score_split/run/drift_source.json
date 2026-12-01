@@ -1,0 +1,94 @@
+{
+ "update": 1000,
+ "chunks": 48,
+ "warm": 16,
+ "samples": 230,
+ "descriptive": {
+  "log_age/sampled": 4.342777806965406,
+  "log_age/top": 1.6817311955842162,
+  "memory_ascent_per_frame/sampled": -2.4856080113886766e-10,
+  "memory_ascent_per_frame/top": 3.500804351081273e-10,
+  "shows_a_memory_place/sampled": 0.13871448293074806,
+  "shows_a_memory_place/top": 0.28066608728040227
+ },
+ "gradient_norm": {
+  "level": 9.601804777048528e-06,
+  "rank_within_top": 1.884703522136988e-07,
+  "rank_within_sampled": 1.6593374141393724e-07,
+  "rank_between": 1.360276428385987e-06
+ },
+ "adam": {
+  "log_age_cov": {
+   "level": -1.7353619420657986,
+   "rank_within_top": -0.16958338038631432,
+   "rank_within_sampled": 0.04942487552686108,
+   "rank_between": -1.6871433697316958,
+   "total": -3.5426637877588685
+  },
+  "share_of_log_age_pull": {
+   "level": 0.48984663689003616,
+   "rank_within_top": 0.04786888921615528,
+   "rank_within_sampled": -0.013951331113508755,
+   "rank_between": 0.4762358131644783
+  },
+  "entering_view_cov": {
+   "level": {
+    "entering": 0.02087719696434721,
+    "view": 0.39292242801292676
+   },
+   "rank_within_top": {
+    "entering": 0.0017783369793901132,
+    "view": 0.023404647897974508
+   },
+   "rank_within_sampled": {
+    "entering": -0.0032173824701771992,
+    "view": -0.028348069789005777
+   },
+   "rank_between": {
+    "entering": 0.024814401327065475,
+    "view": 0.40988683278226984
+   }
+  },
+  "observed_1000_to_2000": {
+   "log_age_cov": -0.04875586438296444,
+   "within_frame_correlation_with_predicted": 0.9952929972208494
+  }
+ },
+ "raw": {
+  "log_age_cov": {
+   "level": 6.295532127223085e-07,
+   "rank_within_top": -3.759413712894175e-08,
+   "rank_within_sampled": -6.042475127078566e-09,
+   "rank_between": -3.2417684456445187e-07,
+   "total": 2.617399315164919e-07
+  },
+  "share_of_log_age_pull": {
+   "level": 2.405262388030544,
+   "rank_within_top": -0.1436316457757344,
+   "rank_within_sampled": -0.02308579776906466,
+   "rank_between": -1.238545615436695
+  },
+  "entering_view_cov": {
+   "level": {
+    "entering": -8.201313953684258e-09,
+    "view": -1.4491390695614077e-07
+   },
+   "rank_within_top": {
+    "entering": 2.2656225270471924e-10,
+    "view": 6.259776841804657e-09
+   },
+   "rank_within_sampled": {
+    "entering": -2.5027772370230203e-10,
+    "view": -1.1896295934492559e-09
+   },
+   "rank_between": {
+    "entering": 3.688716332202975e-09,
+    "view": 7.549978493878125e-08
+   }
+  },
+  "observed_1000_to_2000": {
+   "log_age_cov": -0.04875586438296444,
+   "within_frame_correlation_with_predicted": -0.6383106100000093
+  }
+ }
+}

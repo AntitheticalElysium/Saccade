@@ -1,0 +1,52 @@
+pooled                 {'all': {'spearman': 0.001, 'top1': 0.114, 'value_top1': np.float32(0.377), 'value_top8': np.float32(0.477)}, 'history': {'spearman': 0.019, 'top1': 0.092, 'value_top1': np.float32(0.444), 'value_top8': np.float32(0.539)}}
+full                   {'all': {'spearman': 0.006, 'top1': 0.188, 'value_top1': np.float32(0.423), 'value_top8': np.float32(0.517)}, 'history': {'spearman': 0.048, 'top1': 0.198, 'value_top1': np.float32(0.513), 'value_top8': np.float32(0.602)}}
+gumbel_credit_itself   {'all': {'spearman': 0.896, 'top1': 0.776, 'value_top1': np.float32(0.973), 'value_top8': np.float32(0.986)}, 'history': {'spearman': 0.93, 'top1': 0.808, 'value_top1': np.float32(0.968), 'value_top8': np.float32(0.985)}}
+readlin_credit_itself  {'all': {'spearman': 0.897, 'top1': 0.787, 'value_top1': np.float32(0.982), 'value_top8': np.float32(0.988)}, 'history': {'spearman': 0.935, 'top1': 0.836, 'value_top1': np.float32(0.979), 'value_top8': np.float32(0.987)}}
+own_place              {'all': {'spearman': 0.012, 'top1': 0.09, 'value_top1': np.float32(0.291), 'value_top8': np.float32(0.422)}, 'history': {'spearman': 0.043, 'top1': 0.101, 'value_top1': np.float32(0.325), 'value_top8': np.float32(0.478)}}
+random                 {'all': {'spearman': 0.005, 'top1': 0.057, 'value_top1': np.float32(0.131), 'value_top8': np.float32(0.302)}, 'history': {'spearman': 0.003, 'top1': 0.061, 'value_top1': np.float32(0.144), 'value_top8': np.float32(0.344)}}
+logit_content          {'all': {'spearman': -0.004, 'top1': 0.096, 'value_top1': np.float32(0.183), 'value_top8': np.float32(0.31)}, 'history': {'spearman': -0.008, 'top1': 0.1, 'value_top1': np.float32(0.21), 'value_top8': np.float32(0.364)}}
+logit_place            {'all': {'spearman': 0.008, 'top1': 0.115, 'value_top1': np.float32(0.43), 'value_top8': np.float32(0.499)}, 'history': {'spearman': 0.036, 'top1': 0.105, 'value_top1': np.float32(0.493), 'value_top8': np.float32(0.57)}}
+logit_screen_kind      {'all': {'spearman': -0.006, 'top1': 0.152, 'value_top1': np.float32(0.397), 'value_top8': np.float32(0.451)}, 'history': {'spearman': -0.028, 'top1': 0.153, 'value_top1': np.float32(0.481), 'value_top8': np.float32(0.517)}}
+logit_frame_bias       {'all': {'spearman': 0.009, 'top1': 0.167, 'value_top1': np.float32(0.294), 'value_top8': np.float32(0.537)}, 'history': {'spearman': 0.034, 'top1': 0.148, 'value_top1': np.float32(0.338), 'value_top8': np.float32(0.615)}}
+younger                {'all': {'spearman': -0.001, 'top1': 0.139, 'value_top1': np.float32(0.204), 'value_top8': np.float32(0.296)}, 'history': {'spearman': 0.004, 'top1': 0.078, 'value_top1': np.float32(0.262), 'value_top8': np.float32(0.343)}}
+own_place              {'all': {'spearman': 0.011, 'top1': 0.097, 'value_top1': np.float32(0.311), 'value_top8': np.float32(0.473)}, 'history': {'spearman': 0.039, 'top1': 0.109, 'value_top1': np.float32(0.372), 'value_top8': np.float32(0.54)}}
+lighting_unchanged     {'all': {'spearman': 0.003, 'top1': 0.107, 'value_top1': np.float32(0.209), 'value_top8': np.float32(0.263)}, 'history': {'spearman': 0.031, 'top1': 0.07, 'value_top1': np.float32(0.271), 'value_top8': np.float32(0.313)}}
+redundant_with_base    {'all': {'spearman': -0.015, 'top1': 0.111, 'value_top1': np.float32(0.181), 'value_top8': np.float32(0.36)}, 'history': {'spearman': -0.008, 'top1': 0.088, 'value_top1': np.float32(0.223), 'value_top8': np.float32(0.416)}}
+benefit by redundancy {'cos<0.5': 0.0324784591794014, '0.5-0.9': 0.00887074414640665, '0.9-0.99': 0.001114172744564712, '>=0.99': 0.000995031907223165}
+nsa_key:supervised     {'all': {'spearman': 0.01, 'top1': 0.106, 'value_top1': np.float32(0.368), 'value_top8': np.float32(0.479)}, 'history': {'spearman': 0.017, 'top1': 0.108, 'value_top1': np.float32(0.41), 'value_top8': np.float32(0.546)}, 'train_fit': {'spearman': 0.394, 'top1': 0.38, 'value_top1': np.float32(0.724), 'value_top8': np.float32(0.758)}}
+mlp_k:supervised       {'all': {'spearman': 0.008, 'top1': 0.105, 'value_top1': np.float32(0.343), 'value_top8': np.float32(0.405)}, 'history': {'spearman': 0.025, 'top1': 0.105, 'value_top1': np.float32(0.384), 'value_top8': np.float32(0.451)}, 'train_fit': {'spearman': 0.347, 'top1': 0.355, 'value_top1': np.float32(0.711), 'value_top8': np.float32(0.731)}}
+mlp_kv:supervised      {'all': {'spearman': 0.004, 'top1': 0.097, 'value_top1': np.float32(0.438), 'value_top8': np.float32(0.342)}, 'history': {'spearman': 0.015, 'top1': 0.094, 'value_top1': np.float32(0.508), 'value_top8': np.float32(0.387)}, 'train_fit': {'spearman': 0.38, 'top1': 0.379, 'value_top1': np.float32(0.748), 'value_top8': np.float32(0.757)}}
+mlp_kvo:supervised     {'all': {'spearman': 0.001, 'top1': 0.097, 'value_top1': np.float32(0.217), 'value_top8': np.float32(0.428)}, 'history': {'spearman': 0.024, 'top1': 0.088, 'value_top1': np.float32(0.24), 'value_top8': np.float32(0.483)}, 'train_fit': {'spearman': 0.427, 'top1': 0.401, 'value_top1': np.float32(0.861), 'value_top8': np.float32(0.823)}}
+nsa_key:exact          {'all': {'spearman': 0.013, 'top1': 0.088, 'value_top1': np.float32(0.343), 'value_top8': np.float32(0.317)}, 'history': {'spearman': 0.028, 'top1': 0.105, 'value_top1': np.float32(0.382), 'value_top8': np.float32(0.341)}, 'train_fit': {'spearman': 0.061, 'top1': 0.103, 'value_top1': np.float32(0.76), 'value_top8': np.float32(0.812)}}
+nsa_key:gumbel         {'all': {'spearman': 0.012, 'top1': 0.112, 'value_top1': np.float32(0.2), 'value_top8': np.float32(0.306)}, 'history': {'spearman': 0.026, 'top1': 0.129, 'value_top1': np.float32(0.218), 'value_top8': np.float32(0.331)}, 'train_fit': {'spearman': 0.046, 'top1': 0.128, 'value_top1': np.float32(0.755), 'value_top8': np.float32(0.781)}}
+nsa_key:clara          {'all': {'spearman': 0.003, 'top1': 0.065, 'value_top1': np.float32(0.203), 'value_top8': np.float32(0.317)}, 'history': {'spearman': 0.024, 'top1': 0.073, 'value_top1': np.float32(0.231), 'value_top8': np.float32(0.355)}, 'train_fit': {'spearman': 0.045, 'top1': 0.07, 'value_top1': np.float32(0.315), 'value_top8': np.float32(0.415)}}
+nsa_key:nsa            {'all': {'spearman': -0.001, 'top1': 0.049, 'value_top1': np.float32(0.17), 'value_top8': np.float32(0.191)}, 'history': {'spearman': 0.0, 'top1': 0.058, 'value_top1': np.float32(0.195), 'value_top8': np.float32(0.216)}, 'train_fit': {'spearman': 0.005, 'top1': 0.046, 'value_top1': np.float32(0.158), 'value_top8': np.float32(0.37)}}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261127_cache_free/coarse_offline.py", line 212, in <module>
+    main()
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261127_cache_free/coarse_offline.py", line 208, in main
+    (OUT / 'coarse_offline.json').write_text(json.dumps(out, indent=1) + '\n')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/antithetical/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/antithetical/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/antithetical/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/antithetical/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/antithetical/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  [Previous line repeated 1 more time]
+  File "/home/antithetical/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/antithetical/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type float32 is not JSON serializable

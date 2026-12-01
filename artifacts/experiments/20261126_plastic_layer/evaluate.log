@@ -1,0 +1,214 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+Loading Craftax-Classic textures from cache.
+Textures successfully loaded from cache.
+drink 0 1 46 s
+drink 1 2 62 s
+drink 2 3 114 s
+drink 6 4 140 s
+drink 7 5 150 s
+drink 8 6 194 s
+drink 11 7 201 s
+drink 17 8 265 s
+drink 18 9 342 s
+drink 20 10 378 s
+drink 21 11 392 s
+drink 24 12 402 s
+drink 32 13 418 s
+drink 33 14 432 s
+drink 36 15 456 s
+drink 40 16 481 s
+drink 41 17 522 s
+drink 43 18 536 s
+drink 46 19 551 s
+drink 51 20 580 s
+food 17 1 605 s
+food 18 2 629 s
+food 63 3 650 s
+food 93 4 680 s
+food 95 5 718 s
+food 99 6 738 s
+food 115 7 756 s
+food 116 8 784 s
+food 122 9 803 s
+food 125 10 818 s
+food 131 11 859 s
+food 147 12 884 s
+food 216 13 909 s
+food 264 14 936 s
+food 313 15 958 s
+food 324 16 997 s
+food 332 17 1039 s
+food 354 18 1073 s
+food 373 19 1114 s
+food 374 20 1161 s
+{
+ "drink_A": {
+  "episodes": 20,
+  "0": {
+   "events": 20,
+   "true_drawn_with": 0.81875,
+   "true_drawn_without": 0.81875,
+   "event_error_with": 0.1705181226891,
+   "event_error_without": 0.17082020234083756,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "1": {
+   "events": 20,
+   "true_drawn_with": 0.88125,
+   "true_drawn_without": 0.88125,
+   "event_error_with": 0.024573732068529353,
+   "event_error_without": 0.023987551528261975,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "2+": {
+   "events": 248,
+   "true_drawn_with": 0.8225806451612904,
+   "true_drawn_without": 0.8240927419354839,
+   "event_error_with": 0.11218844845913531,
+   "event_error_without": 0.11178627888993135,
+   "changed_rule_drawn_with": 0.0045362903225806455,
+   "changed_rule_drawn_without": 0.0045362903225806455
+  },
+  "map_error": {
+   "with": 0.046545183279133914,
+   "without": 0.04681172801452552,
+   "relative": -0.005693973427105667
+  },
+  "hud_error": {
+   "with": 0.007744991347893838,
+   "without": 0.008073013257546604,
+   "relative": -0.04063190523639143
+  },
+  "eta_event_cell_at_events": 0.6255394399166108,
+  "eta_other_cells_at_events": 0.5972800552845001,
+  "eta_event_cell_elsewhere": 0.6442325085401535,
+  "alpha_at_events": 0.8920226394845315,
+  "alpha_elsewhere": 0.8803737042673054
+ },
+ "drink_B": {
+  "episodes": 20,
+  "0": {
+   "events": 20,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 1.6089868479641154,
+   "event_error_without": 1.607550175045617
+  },
+  "1": {
+   "events": 20,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 2.8581989225232975,
+   "event_error_without": 2.8560691276099535
+  },
+  "2+": {
+   "events": 139,
+   "true_drawn_with": 0.013489208633093525,
+   "true_drawn_without": 0.015287769784172662,
+   "event_error_with": 1.8610750328818095,
+   "event_error_without": 1.8621359854960051
+  },
+  "map_error": {
+   "with": 0.04602658579342203,
+   "without": 0.046301613384618884,
+   "relative": -0.005939913776054593
+  },
+  "hud_error": {
+   "with": 0.009909662000613583,
+   "without": 0.01023749977222713,
+   "relative": -0.03202322626691767
+  },
+  "eta_event_cell_at_events": 0.6103351354598999,
+  "eta_other_cells_at_events": 0.5976432472467422,
+  "eta_event_cell_elsewhere": 0.6209249883890152,
+  "alpha_at_events": 0.8933845361638916,
+  "alpha_elsewhere": 0.8801371986697621
+ },
+ "food_A": {
+  "episodes": 20,
+  "0": {
+   "events": 20,
+   "true_drawn_with": 0.61875,
+   "true_drawn_without": 0.61875,
+   "event_error_with": 0.6287254164926708,
+   "event_error_without": 0.6263504256610759,
+   "changed_rule_drawn_with": 0.01875,
+   "changed_rule_drawn_without": 0.01875
+  },
+  "1": {
+   "events": 20,
+   "true_drawn_with": 0.4125,
+   "true_drawn_without": 0.4125,
+   "event_error_with": 1.0357011109183076,
+   "event_error_without": 1.0322754974127748,
+   "changed_rule_drawn_with": 0.0,
+   "changed_rule_drawn_without": 0.0
+  },
+  "2+": {
+   "events": 56,
+   "true_drawn_with": 0.3861607142857143,
+   "true_drawn_without": 0.38839285714285715,
+   "event_error_with": 0.6449684457620606,
+   "event_error_without": 0.6408596788907224,
+   "changed_rule_drawn_with": 0.029017857142857144,
+   "changed_rule_drawn_without": 0.03125
+  },
+  "map_error": {
+   "with": 0.0452005382721827,
+   "without": 0.045513996161799235,
+   "relative": -0.006887065870951443
+  },
+  "hud_error": {
+   "with": 0.008972372891286924,
+   "without": 0.009308030657306907,
+   "relative": -0.03606109373484806
+  },
+  "eta_event_cell_at_events": 0.6738244205713272,
+  "eta_other_cells_at_events": 0.6167820364236831,
+  "eta_event_cell_elsewhere": 0.6740991532802582,
+  "alpha_at_events": 0.9049234944262675,
+  "alpha_elsewhere": 0.8889208222634748
+ },
+ "food_B": {
+  "episodes": 20,
+  "0": {
+   "events": 20,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 3.0994142507668583,
+   "event_error_without": 3.0930791212944313
+  },
+  "1": {
+   "events": 20,
+   "true_drawn_with": 0.0,
+   "true_drawn_without": 0.0,
+   "event_error_with": 2.791605739481747,
+   "event_error_without": 2.7868923760950564
+  },
+  "2+": {
+   "events": 14,
+   "true_drawn_with": 0.026785714285714284,
+   "true_drawn_without": 0.008928571428571428,
+   "event_error_with": 3.1243843605209674,
+   "event_error_without": 3.1184898827757155
+  },
+  "map_error": {
+   "with": 0.04478719862737088,
+   "without": 0.04510420200496928,
+   "relative": -0.007028244897525864
+  },
+  "hud_error": {
+   "with": 0.0086050111429987,
+   "without": 0.008944024878199041,
+   "relative": -0.03790393472928309
+  },
+  "eta_event_cell_at_events": 0.6877329081296921,
+  "eta_other_cells_at_events": 0.6240901291370392,
+  "eta_event_cell_elsewhere": 0.67257661819458,
+  "alpha_at_events": 0.9051995959381264,
+  "alpha_elsewhere": 0.8887316443208662
+ }
+}

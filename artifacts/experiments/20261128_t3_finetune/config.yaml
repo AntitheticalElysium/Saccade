@@ -1,0 +1,55 @@
+# World-T3's test-time-training memory (arXiv 2610.17434, Sec. 3.2.2 and App. C.3) fine-tuned into P1.5.
+# Every setting carries its source: World-T3 where it gives one, our measurement or convention where it does not.
+
+start: artifacts/experiments/20261116_p15/run/ckpt_10.pt   # P1.5 update 15,625, the start of every fine-tune since 11-19
+
+memory:
+  banks: 8                 # World-T3 Sec. 3.2.2: "Each transformer layer in the backbone is augmented with a lightweight TTT
+                           # module" (one bank per layer, each with its own phi_K, W1, phi_V, w, W2^(0), W_out, gamma).
+                           # Affordable once the chunk's reads are solved in one factorisation (Codex 11-28,
+                           # 20261128_t3_eight_banks: 4.12 h sequential -> 0.35 h, memory alone).
+  features: 256            # D, the width of phi(k) = gelu(W1 k). Not given by World-T3. 20261128_memory_fit: at exact keys
+                           # views recall 97.3% at D 256 and 98.0% at D 512; D 512 costs 2.7 h per pass at eight banks.
+  lambda: 1.0e-3           # World-T3 Sec. 3.2.2: ridge lambda 1e-3, P0 = I / lambda.
+  key_dim: 64              # phi_K's output, the pose key (not given by World-T3).
+  pose_hidden: 128         # phi_K's hidden width (not given by World-T3).
+  value_source: layer_hidden_context_pass
+                           # World-T3 Eq. 2: v = phi_V(h), h the evicted block's clean hidden state at that layer, cached
+                           # and detached (App. C.3). Ours: each layer's hidden state of the frame in its context role
+                           # (context signal level, finest step: the pass our sampler already runs on every finished frame,
+                           # model.context_pass), taken where the memory is injected (after the layer's attention). P1's
+                           # training forward noises every frame at its own level, so a no-grad context-role pass of the
+                           # chunk computes these states (one extra denoiser forward per micro-batch).
+  value_channels: 16       # ADAPTATION. World-T3's value width is not given. Our view must be redrawn cell by cell, so the
+                           # value keeps the frame's screen layout: 16 channels (the coarse token's width) per screen cell
+                           # (81) plus the lighting token, d_v = 82 x 16 = 1,312; the glimpse tokens' values are added at the
+                           # 9 cells they show, and on reading each glimpse token takes its cell's read. W_out (per layer)
+                           # is applied per token.
+  write_weight_init: 1.0   # World-T3's learned per-write scalar w (Eq. 3), here softplus of a linear map of the written
+                           # value (its parametrisation is not given), started at 1: unweighted least squares.
+  window: 4                # World-T3 writes a block when it leaves the recent window. P1.5's temporal window is 4
+                           # frames (denoiser.temporal_window), so frame t - 5 is written before frame t is read.
+
+optim:
+  backbone_lr: 1.0e-5      # P1.5's continued rate (its final cosine value), kept with its moments (encoder 3e-6).
+  memory_lr_multiplier: 15 # World-T3 App. C.3, Table 3: the memory group at 15x the backbone (7.5e-4 vs 5e-5).
+  warmup_updates: 100      # World-T3 Table 3: 500 of 15,000 iterations (3.3%); 3.3% of 3,000 is 100.
+  memory_lr_floor: 0.1     # World-T3 Table 3 "LR floor / peak 0.1", cosine decay (App. C.3), applied to the memory group.
+                           # The continued groups keep P1.5's final rates (fine-tunes continue the optimizer).
+  weight_decay: 0.01       # World-T3 Table 3 (memory stage) and ours.
+
+train:
+  updates: 3000            # World-T3 trains its memory stage 15,000 iterations; ours is bounded by the GPU (~5 s/update).
+  saves: [500, 1000, 2000, 3000]
+  chunk_steps: 64          # P1's first-phase chunks, 2 micro-batches (the Gumbel fine-tune's recipe).
+
+eval:                      # the cache-free audit's DEV panel: 48 DEV episodes of >= 256 frames, streams seeded 66211
+  episodes: 48
+  seed: 66211
+  chunks: 12               # 12 x 64 frames per stream (the audit used 6): more archived revisits, longer gaps
+  warm: 2                  # requests only after 2 chunks
+  every: 5                 # one request every 5 frames from the 10th chunk frame, as the audit
+  subset: 48               # requests per denoiser call
+  reach: 8                 # the denoiser's own temporal reach (two temporal layers of window 4): "archived" = gap > 8,
+                           # as 20261128_memory_fit
+  bootstrap: 4000          # paired episode resamples

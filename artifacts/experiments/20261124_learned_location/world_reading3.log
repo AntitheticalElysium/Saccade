@@ -1,0 +1,51 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+encoded 0/120
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261124_learned_location/location.py:340: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/TensorAdvancedIndexing.cpp:1523.)
+  dvec = torch.zeros(len(uniq), 2).index_reduce_(0, inv, dd, "mean", include_self=False)
+batch 0
+batch 0
+episodes 8 of 119
+batch 0
+batch 0
+episodes 16 of 119
+batch 0
+batch 0
+episodes 24 of 119
+batch 0
+batch 0
+episodes 32 of 119
+batch 0
+batch 0
+episodes 40 of 119
+batch 0
+batch 0
+episodes 48 of 119
+batch 0
+batch 0
+episodes 56 of 119
+batch 0
+batch 0
+episodes 64 of 119
+batch 0
+batch 0
+episodes 72 of 119
+batch 0
+batch 0
+episodes 80 of 119
+batch 0
+batch 0
+episodes 88 of 119
+batch 0
+batch 0
+episodes 96 of 119
+batch 0
+batch 0
+episodes 104 of 119
+batch 0
+batch 0
+episodes 112 of 119
+batch 0
+batch 0
+episodes 119 of 119
+{"update": 2000, "events": 1000, "none": {"cells": 4436, "agree": 0.7221032461677187, "agree_surprising": 0.38225806451612904}, "current": {"cells": 4436, "agree": 0.7237376014427412, "agree_surprising": 0.3834677419354839}, "repair": {"cells": 4436, "agree": 0.7236812443642922, "agree_surprising": 0.38306451612903225}, "clean": {"cells": 4436, "agree": 0.7221596032461677, "agree_surprising": 0.4}, "empty": {"cells": 4436, "agree": 0.6499661857529305, "agree_surprising": 0.3294354838709677}, "repair_minus_current": -5.635707844908744e-05, "repair_share_of_clean_gain": 28.00000000003743, "repair_minus_current_ci95": [-0.0003424180515815667, 0.0001868198748725569], "reading5": {"predicted": {"cells": 2102, "agree_revisits": 0.8821360608943863}, "true": {"cells": 2102, "agree_revisits": 0.8883206470028544}}}

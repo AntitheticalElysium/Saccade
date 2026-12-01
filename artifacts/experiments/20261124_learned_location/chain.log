@@ -1,0 +1,48 @@
+2026-11-24 15:28:48 start
+2026-11-24 15:42:15 stage-a done
+2026-11-24 15:44:47 gates done, all pass: 0
+2026-11-24 15:44:47 chain stops at the gates (PLAN)
+2026-11-24 16:11:56 start
+2026-11-24 16:29:26 stage-a done
+2026-11-24 16:32:00 gates done, all pass: 0
+2026-11-24 16:32:00 chain stops at the gates (PLAN)
+2026-11-24 17:14:37 start
+2026-11-24 17:32:08 stage-a done
+2026-11-24 17:34:45 gates done, all pass: 0
+2026-11-24 17:34:45 chain stops at the gates (PLAN)
+2026-11-24 18:29:34 replay done (theta 0.64)
+2026-11-24 18:32:26 strict replay done (theta 0.90)
+2026-11-24 18:32:26 start
+2026-11-24 18:50:17 stage-a done
+2026-11-24 18:53:01 gates done, all pass: 0
+2026-11-24 18:53:01 chain stops at the gates (PLAN)
+2026-11-24 19:52:45 start
+2026-11-24 20:11:40 stage-a done
+2026-11-24 20:14:30 gates done, all pass: 0
+2026-11-24 20:14:30 chain stops at the gates (PLAN)
+2026-11-24 20:50:59 start (v7)
+2026-11-24 21:10:13 stage-a done
+2026-11-24 21:13:13 gates done, all pass: 0
+2026-11-24 21:16:05 no-tracking replay done
+2026-11-24 21:16:05 chain stops at the gates (PLAN)
+2026-11-24 21:49:51 start (v8)
+2026-11-24 21:56:15 v8a gates done, all pass: 0
+2026-11-24 22:02:54 v8b gates done, all pass: 0
+2026-11-24 22:02:54 chain stops at the gates (PLAN)
+2026-11-24 23:40:42 start (v9)
+2026-11-25 00:04:21 v9 stage-a done
+2026-11-25 00:11:11 start (v9b)
+2026-11-25 00:14:28 v9b calibration done
+2026-11-25 00:17:40 v9 gates done, all pass: 1
+2026-11-25 00:22:19 world smoke done
+2026-11-25 00:28:50 world train failed
+2026-11-25 00:30:12 start (v9c)
+2026-11-25 01:03:15 world train failed
+2026-11-25 01:05:03 start (v9d)
+2026-11-25 01:13:53 v9d stopped by hand after update 100 (peak reserved 4.97 GiB at update 100, above the last failure); restarting with 4 micro-batches
+2026-11-25 01:14:04 start (v9e)
+2026-11-25 03:23:59 world train done
+2026-11-25 03:47:16 v9e readings killed by the 10 GB memory cap in reading 3 (episode 32 of 119); training and reading 1 complete
+2026-11-25 03:47:17 start (v9f)
+2026-11-25 04:02:54 reading3 done
+2026-11-25 04:23:51 chain exit 0

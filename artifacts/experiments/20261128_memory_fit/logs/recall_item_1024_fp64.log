@@ -1,0 +1,9 @@
+batch 0 T 91
+batch 1 T 148
+batch 2 T 186
+batch 3 T 220
+batch 4 T 246
+batch 5 T 297
+batch 6 T 538
+batch 7 T 2501
+{"nh": 1024, "setting": "item", "dtype": "torch.float64", "symmetric": false, "lanes": 32, "episodes": 256, "steps": 4227, "max_w_norm": 153.18407262920584, "active_place_cells_per_position": 362.9501570469694, "ms_per_step_write": 54.729994734303475, "ms_per_step_read": 1.021877090955166, "window_2": {"n": 122317, "last": 117824, "current": 117815, "changed": 16, "changed_current": 0, "unchanged": 122301, "unchanged_last": 117815, "acc_vs_last_seen": 0.9632675752348406, "acc_vs_current": 0.9631939959286118, "acc_changed_vs_current": 0.0, "acc_unchanged": 0.9633200055600527}, "window_8": {"n": 90756, "last": 87207, "current": 87200, "changed": 14, "changed_current": 0, "unchanged": 90742, "unchanged_last": 87200, "acc_vs_last_seen": 0.9608951474282692, "acc_vs_current": 0.96081801754154, "acc_changed_vs_current": 0.0, "acc_unchanged": 0.9609662559784885}}

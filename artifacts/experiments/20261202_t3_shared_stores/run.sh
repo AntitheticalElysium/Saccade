@@ -64,6 +64,25 @@ elif [[ $1 == main ]]; then
   stage comparisons
   LOC_DEVICE=cpu "$python" -m artifacts.experiments.20261202_t3_shared_stores.compare > "$here/run/compare.log" 2>&1
   stage complete
+elif [[ $1 == stores ]]; then
+  # The store-count controls (12-02): eight and two stores trained like the four-store arm, then paired.
+  [[ -s "$here/comparison.json" ]]
+  for count in 8 2; do
+    [[ ! -f "$here/run/main$count/model_500.pt" ]]
+    run "training$count" train "$count" 64 3000 fp64 "main$count"
+    for update in 500 1000 2000 3000; do
+      run "eval$count-clean-$update" eval "$update" clean "$count"
+    done
+    for update in 1000 3000; do
+      run "eval$count-noisy-$update" eval "$update" noisy "$count"
+    done
+    stage "dream$count"
+    preflight
+    "$python" -m artifacts.experiments.20261202_t3_shared_stores.dream "$count" > "$here/run/dream$count.log" 2>&1
+  done
+  stage store-comparison
+  LOC_DEVICE=cpu "$python" -m artifacts.experiments.20261202_t3_shared_stores.compare stores > "$here/run/compare-stores.log" 2>&1
+  stage stores-complete
 else
   exit 2
 fi

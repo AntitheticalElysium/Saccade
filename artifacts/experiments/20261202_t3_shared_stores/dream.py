@@ -10,7 +10,7 @@ import torch
 ARGS = sys.argv[1:]
 if __name__=='__main__':
     sys.argv = sys.argv[:1]
-from .run import HERE, REFERENCE, T3, install
+from .run import HERE, REFERENCE, T3, arm, install
 
 
 D = importlib.import_module('artifacts.experiments.20261130_t3_integrated.dream')
@@ -40,18 +40,23 @@ class Supported(D.Stream):
         return torch.where(flat,empty,values)
 
 
-if __name__=='__main__':
+if __name__=='__main__':   # [smoke] [stores]
     D.Stream = Supported
-    path = HERE/'run/main/model_3000.pt'
-    if ARGS==['smoke']:
+    smoke = 'smoke' in ARGS
+    stores = int(next((a for a in ARGS if a.isdigit()),4))
+    folder, out = arm(stores)
+    path = HERE/'run'/folder/'model_3000.pt'
+    if smoke:
         D.EPISODES = 6
-        path = HERE/'run/g4-64-value32/model_6.pt'
-    new = D.evaluate(path,'four_store_dream',install_fn=install(4))
-    if ARGS==['smoke']:
+        path = HERE/'run/g4-64-value32/model_6.pt' if stores==4 else 'start'
+    new = D.evaluate(path,f'store{stores}_dream',install_fn=install(stores))
+    if smoke:
         assert all(np.isfinite(v).all() for v in new.values()) and len(np.unique(new['ep']))==6
-        np.savez(HERE/'run/smoke_eval/dream.npz',**new)
+        np.savez(HERE/'run'/('smoke_eval' if stores==4 else f'smoke_eval{stores}')/'dream.npz',**new)
         sys.exit(0)
-    np.savez(HERE/'run/eval/dream.npz',**new)
+    np.savez(HERE/'run'/out/'dream.npz',**new)
+    if stores!=4:   # the store-count readout is compare.py's; the four-store arm keeps its original comparison
+        sys.exit(0)
     with np.load(REFERENCE/'dream.npz') as old:
         for k in ('ep','step','count_archived','count_exact','count_shifted','count_new'):
             np.testing.assert_array_equal(new[k],old[k])

@@ -215,15 +215,22 @@ def train(stores,steps,updates,precision,tag):
     print(json.dumps(clock),flush=True)
 
 
-def evaluate(update,writer='clean',smoke=False):
-    T3.OUT = HERE/'run'/('smoke_eval' if smoke else 'eval')
+def arm(stores):
+    """Run and evaluation folders of a trained store count (four: the original arm's names)."""
+    return ('main','eval') if stores==4 else (f'main{stores}',f'eval{stores}')
+
+
+def evaluate(update,writer='clean',smoke=False,stores=4):
+    T3.OUT = HERE/'run'/(('smoke_eval' if stores==4 else f'smoke_eval{stores}') if smoke else arm(stores)[1])
     if writer=='noisy':
         saved = torch.load(T3.ROOT/T3.CFG['start'],map_location='cpu',mmap=True,weights_only=False)
         T3.context_pass = S.D.N.NoisyContext('ramp',saved)
     if smoke:
         T3.CFG['eval']['chunks'] = T3.CFG['eval']['warm']+1
-    path = HERE/'run'/('g4-64-value32' if smoke else 'main')/f'model_{update}.pt'
-    T3.evaluate(path,f'{writer}_{update}',install_fn=install(4,context=True),controls=('memory','empty'))
+    path = HERE/'run'/('g4-64-value32' if smoke else arm(stores)[0])/f'model_{update}.pt'
+    if smoke and stores!=4:   # no saved pilot weights at this store count: P1.5 with the memory at zero gates
+        path = 'start'
+    T3.evaluate(path,f'{writer}_{update}',install_fn=install(stores,context=True),controls=('memory','empty'))
 
 
 def evaluate_reference(update):
@@ -256,11 +263,11 @@ def pilot_report():
 if __name__=='__main__':
     if ARGS[0]=='train':
         train(*map(int,ARGS[1:4]),*ARGS[4:])
-    elif ARGS[0]=='eval':
-        evaluate(int(ARGS[1]),*ARGS[2:])
+    elif ARGS[0]=='eval':   # eval <update> <writer> [stores]
+        evaluate(int(ARGS[1]),ARGS[2],stores=int(ARGS[3]) if len(ARGS)>3 else 4)
     elif ARGS[0]=='reference':
         evaluate_reference(int(ARGS[1]))
-    elif ARGS[0]=='eval-smoke':
-        evaluate(6,ARGS[1],smoke=True)
+    elif ARGS[0]=='eval-smoke':   # eval-smoke <writer> [stores]
+        evaluate(6,ARGS[1],smoke=True,stores=int(ARGS[2]) if len(ARGS)>2 else 4)
     elif ARGS==['pilot']:
         pilot_report()

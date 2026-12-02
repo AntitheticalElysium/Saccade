@@ -1,0 +1,382 @@
+{
+  "geometry": {
+    "associative": {
+      "counts_eligible_selected_correct": {
+        "all": [
+          128960,
+          115096,
+          115096
+        ],
+        "archived_exact": [
+          1207,
+          1207,
+          1207
+        ],
+        "archived_unwritten": [
+          1562,
+          1562,
+          1562
+        ],
+        "new": [
+          3742,
+          696,
+          696
+        ],
+        "new_in_map": [
+          2922,
+          0,
+          0
+        ]
+      },
+      "donors_median_p90": [
+        5.0,
+        15.0
+      ],
+      "unwritten_donors_median_p90": [
+        14.0,
+        21.0
+      ]
+    },
+    "local_competition": {
+      "counts_eligible_selected_correct": {
+        "all": [
+          128960,
+          35812,
+          35812
+        ],
+        "archived_exact": [
+          1207,
+          1207,
+          1207
+        ],
+        "archived_unwritten": [
+          1562,
+          1562,
+          1562
+        ],
+        "new": [
+          3742,
+          258,
+          258
+        ],
+        "new_in_map": [
+          2922,
+          0,
+          0
+        ]
+      },
+      "donors_median_p90": [
+        1.0,
+        8.0
+      ],
+      "unwritten_donors_median_p90": [
+        9.0,
+        14.0
+      ]
+    }
+  },
+  "native_parity": true,
+  "sparse_read_max_abs": 0.0004208981990814209,
+  "associative_vs_memory": {
+    "archived_exact_pose": [
+      -0.03,
+      -0.074,
+      0.008
+    ],
+    "archived_unseen_pose": [
+      -32.533,
+      -37.023,
+      -28.846
+    ],
+    "s0_archived_unseen_pose": [
+      -31.134,
+      -37.095,
+      -26.497
+    ],
+    "new": [
+      1.014,
+      0.321,
+      1.778
+    ],
+    "previous_still": [
+      -1.0,
+      -1.299,
+      -0.721
+    ],
+    "previous_moved": [
+      -1.107,
+      -1.458,
+      -0.771
+    ],
+    "recent_return": [
+      -20.732,
+      -28.927,
+      -12.883
+    ],
+    "full": [
+      -2.972,
+      -3.476,
+      -2.491
+    ]
+  },
+  "associative_vs_empty": {
+    "archived_exact_pose": [
+      -37.127,
+      -44.105,
+      -31.567
+    ],
+    "archived_unseen_pose": [
+      -32.287,
+      -36.5,
+      -28.905
+    ],
+    "s0_archived_unseen_pose": [
+      -32.091,
+      -38.278,
+      -27.014
+    ],
+    "new": [
+      5.144,
+      3.208,
+      7.111
+    ],
+    "previous_still": [
+      -2.013,
+      -2.284,
+      -1.743
+    ],
+    "previous_moved": [
+      -2.076,
+      -2.655,
+      -1.519
+    ],
+    "recent_return": [
+      -34.194,
+      -41.977,
+      -26.5
+    ],
+    "full": [
+      -5.19,
+      -6.042,
+      -4.361
+    ]
+  },
+  "same_slot_vs_memory": {
+    "archived_exact_pose": [
+      -0.03,
+      -0.074,
+      0.008
+    ],
+    "archived_unseen_pose": [
+      6.951,
+      2.637,
+      12.103
+    ],
+    "s0_archived_unseen_pose": [
+      4.519,
+      0.142,
+      9.72
+    ],
+    "new": [
+      1.061,
+      0.28,
+      1.981
+    ],
+    "previous_still": [
+      0.096,
+      -0.12,
+      0.304
+    ],
+    "previous_moved": [
+      0.032,
+      -0.252,
+      0.299
+    ],
+    "recent_return": [
+      0.122,
+      -3.665,
+      5.411
+    ],
+    "full": [
+      0.622,
+      0.285,
+      1.082
+    ]
+  },
+  "same_slot_vs_empty": {
+    "archived_exact_pose": [
+      -37.127,
+      -44.105,
+      -31.567
+    ],
+    "archived_unseen_pose": [
+      7.34,
+      2.451,
+      12.941
+    ],
+    "s0_archived_unseen_pose": [
+      3.066,
+      -3.309,
+      9.013
+    ],
+    "new": [
+      5.193,
+      3.46,
+      6.945
+    ],
+    "previous_still": [
+      -0.928,
+      -1.264,
+      -0.578
+    ],
+    "previous_moved": [
+      -0.949,
+      -1.441,
+      -0.49
+    ],
+    "recent_return": [
+      -16.882,
+      -23.943,
+      -10.717
+    ],
+    "full": [
+      -1.678,
+      -2.354,
+      -1.044
+    ]
+  },
+  "local_competition_vs_memory": {
+    "archived_exact_pose": [
+      -0.03,
+      -0.074,
+      0.008
+    ],
+    "archived_unseen_pose": [
+      -31.762,
+      -36.246,
+      -28.128
+    ],
+    "s0_archived_unseen_pose": [
+      -29.385,
+      -35.06,
+      -25.009
+    ],
+    "new": [
+      -0.059,
+      -0.315,
+      0.192
+    ],
+    "previous_still": [
+      0.002,
+      -0.0,
+      0.005
+    ],
+    "previous_moved": [
+      -0.236,
+      -0.351,
+      -0.118
+    ],
+    "recent_return": [
+      -6.373,
+      -9.695,
+      -2.774
+    ],
+    "full": [
+      -1.98,
+      -2.408,
+      -1.551
+    ]
+  },
+  "local_competition_vs_empty": {
+    "archived_exact_pose": [
+      -37.127,
+      -44.105,
+      -31.567
+    ],
+    "archived_unseen_pose": [
+      -31.513,
+      -35.982,
+      -28.036
+    ],
+    "s0_archived_unseen_pose": [
+      -30.367,
+      -36.465,
+      -25.42
+    ],
+    "new": [
+      4.027,
+      2.023,
+      5.864
+    ],
+    "previous_still": [
+      -1.021,
+      -1.402,
+      -0.605
+    ],
+    "previous_moved": [
+      -1.214,
+      -1.707,
+      -0.724
+    ],
+    "recent_return": [
+      -22.274,
+      -29.058,
+      -16.411
+    ],
+    "full": [
+      -4.22,
+      -5.054,
+      -3.403
+    ]
+  },
+  "memory_vs_empty": {
+    "archived_exact_pose": [
+      -37.108,
+      -44.087,
+      -31.551
+    ],
+    "archived_unseen_pose": [
+      0.364,
+      -1.902,
+      2.752
+    ],
+    "s0_archived_unseen_pose": [
+      -1.39,
+      -4.554,
+      1.231
+    ],
+    "new": [
+      4.088,
+      2.091,
+      5.854
+    ],
+    "previous_still": [
+      -1.024,
+      -1.404,
+      -0.607
+    ],
+    "previous_moved": [
+      -0.98,
+      -1.442,
+      -0.526
+    ],
+    "recent_return": [
+      -16.983,
+      -25.241,
+      -10.179
+    ],
+    "full": [
+      -2.286,
+      -2.969,
+      -1.675
+    ]
+  },
+  "aligned_vs_same_slot": [
+    -36.918,
+    -42.632,
+    -32.042
+  ],
+  "unwritten_episodes": 32,
+  "associative_improved_episodes": 32,
+  "local_competition_improved_episodes": 32
+}

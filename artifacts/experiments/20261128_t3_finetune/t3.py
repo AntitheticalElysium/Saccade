@@ -32,6 +32,7 @@ error at 256 steps; mixed < 2e-5).
         artifacts.experiments.20261128_t3_finetune.t3 parity | smoke | cost | train [updates] | eval <ckpt|start> <label>
 """
 import collections
+from contextlib import nullcontext
 import importlib
 import inspect
 import json
@@ -98,7 +99,9 @@ class Memory(nn.Module):
 
     def feature(self, i, pos):
         """pos [..., 2] (cells since the episode's first frame) -> phi [..., D] (fp32)."""
-        th = pos.float() @ self.code.T
+        return self.phase_feature(i, pos.float() @ self.code.T)
+
+    def phase_feature(self, i, th):
         b = self.banks[i]
         return F.gelu(b.W1(b.phi_k(torch.cat([th.cos(), th.sin()], -1))))
 
@@ -112,13 +115,17 @@ class Memory(nn.Module):
     def weight(self, i, val):
         return F.softplus(self.banks[i].w_head(val.unflatten(-1, (SLOTS, self.c)).mean(2)))[..., 0] + 1e-4
 
+    def whiten(self, lower, key_rhs, value_rhs):
+        return (torch.linalg.solve_triangular(lower,key_rhs,upper=False),
+                torch.linalg.solve_triangular(lower,value_rhs,upper=False))
+
     def tokens(self, m, fix):
         """Reads in value slots [B, T, SLOTS, c] -> per percept token [B, T, NT, c] (a glimpse token reads its cell)."""
         cells = M.window(fix)[..., None].expand(-1, -1, -1, self.c)
         return torch.cat([m[:, :, :N], m[:, :, :N].gather(2, cells), m[:, :, N:]], 2)
 
     def empty(self, n):
-        nb, Dm, w_ = len(self.banks), self.D, self.window
+        nb, Dm, w_ = getattr(self, 'store_count', len(self.banks)), self.D, self.window
         return {'P': (torch.eye(Dm, device=DEV, dtype=torch.float64) / self.lam).expand(n, nb, Dm, Dm).contiguous(),   # fp64
                 'Wd': torch.zeros(n, nb, self.dv, Dm, device=DEV),
                 'uid': torch.full((n,), -1, dtype=torch.long, device=DEV),
@@ -128,7 +135,7 @@ class Memory(nn.Module):
                 'pend_ok': torch.zeros(n, w_ + CTX_P, dtype=torch.bool, device=DEV),
                 'pend_uid': torch.full((n, w_ + CTX_P), -1, dtype=torch.long, device=DEV)}
 
-    def solve(self, i, keys, vals, wts, wrote, euid, uid, valid, st, q, rvalid, js):
+    def solve(self, i, keys, vals, wts, wrote, euid, uid, valid, st, q, rvalid, js, read_factors=None):
         """Bank i over a chunk. Writes in order a = 0..E-1 (the `window` frames pending from the previous chunk, then the
         chunk's own), write a at step a + 1, made only where `wrote`; frame j reads every write a + 1 <= j of its own
         episode. keys [B, E, D], vals [B, E, dv], wts [B, E], wrote / euid [B, E]; uid / valid [B, L] of the reading
@@ -161,13 +168,15 @@ class Memory(nn.Module):
                                         'P_eig_min': torch.linalg.eigvalsh(Pc[bad].double()).min(-1).values.tolist(),
                                         'uid_carried': st['uid'][bad].tolist(), 'K_nan': bool(K.isnan().any())}, flush=True)
             raise FloatingPointError(f'bank {i}: innovation not positive definite')
-        U = torch.linalg.solve_triangular(Lo, PH.transpose(1, 2), upper=False).transpose(1, 2)   # [B, D, E]
         base = torch.where(cw[..., None], f @ Wc.transpose(1, 2), f @ W0.T)                          # W_base(a) phi_a
-        R = torch.linalg.solve_triangular(Lo, ((vals - base) * wrote[..., None]).double(), upper=False)   # [B, E, dv]
+        U, R = self.whiten(Lo, PH.transpose(1, 2), ((vals - base) * wrote[..., None]).double())
+        U = U.transpose(1, 2)                                                                       # [B, D, E]
         step, ext = torch.arange(L, device=DEV), torch.arange(E, device=DEV)
         vis = (ext[None, :] + 1 <= step[:, None])[None] & wrote[:, None, :] & (euid[:, None, :] == uid[:, :, None])
         m = torch.where(cr[..., None], q @ Wc.transpose(1, 2), q @ W0.T) + ((q @ U.float()) * vis) @ R.float()
         m = m * rvalid[..., None]
+        if read_factors is not None:
+            read_factors.update(base=W0, carried=Wc, use_carry=cr, up=U.float(), residual=R.float(), visible=vis)
         with torch.no_grad():
             s_uid = torch.where(valid[:, js], uid[:, js], st['uid'])
             sel = wrote & (ext[None] + 1 <= js) & (euid == s_uid[:, None])
@@ -187,7 +196,8 @@ class Memory(nn.Module):
         re-encoding as this chunk's prefix, which lacks the frames before it (Codex's review of 0c874965: up to 3.4%
         different values in the overlap). The order of writes is unchanged: ext frame a = chunk frame a - window."""
         st, w_, L, js, P_ = run['state'], self.window, run['uid'].shape[1], run['js'], CTX_P
-        eh = torch.cat([st['pend_h'][:, i].to(h.dtype), h[:, P_:]], 1)
+        slot = self.store_slot(i) if hasattr(self, 'store_slot') else i
+        eh = torch.cat([st['pend_h'][:, slot].to(h.dtype), h[:, P_:]], 1)
         efix = torch.cat([st['pend_fix'], run['fix'][:, P_:]], 1)
         epos = torch.cat([st['pend_pos'], run['pos'][:, P_:]], 1)
         eok = torch.cat([st['pend_ok'], run['valid'][:, P_:]], 1)
@@ -201,10 +211,11 @@ class Memory(nn.Module):
             nxt = torch.arange(eh.shape[1], device=DEV) + 1               # the step that writes ext frame a
             j = nxt.clamp(max=L - 1)
             wrote = eok & (nxt < L)[None] & run['valid'][:, j] & (run['uid'][:, j] == euid)
-            stb = {'P': st['P'][:, i], 'Wd': st['Wd'][:, i], 'uid': st['uid']}
-            m, snap = self.solve(i, keys, vals, wts, wrote, euid, run['uid'], run['valid'], stb, q, run['rvalid'], js)
+            stb = {'P': st['P'][:, slot], 'Wd': st['Wd'][:, slot], 'uid': st['uid']}
+            factors = {} if run.get('capture_read_factors') else None
+            m, snap = self.solve(i, keys, vals, wts, wrote, euid, run['uid'], run['valid'], stb, q, run['rvalid'], js, factors)
         run['bank'][i] = {'keys': keys, 'q': q, 'vals': vals, 'wts': wts, 'wrote': wrote, 'euid': euid, 'snap': snap,
-                          'pend_h': h[:, js - w_:].detach().float()}
+                          'pend_h': h[:, js - w_:].detach().float(), 'read_factors': factors}
         if run.get('diag'):                                              # parity: the re-encoded prefix's values
             run['bank'][i]['prefix_reencoded'] = self.value(i, h[:, :P_], run['fix'][:, :P_]).detach()
         return m
@@ -247,9 +258,20 @@ def t3_add(self, x):
         if r is None or r.shape[1] != x.shape[1]:
             return x
     APPLIED[(run['mode'], i, x.shape[0])] += 1
+    if self.__dict__.get('t3_end_clean') and t3_values_done(self):
+        return x  # The final bank has captured its input, and this pass discards its predictions.
     b = mem.banks[i]
     res = (b.gate * b.out(r.to(x.dtype))).to(x.dtype)
+    if (heads := run.get('target_heads')) is not None:
+        head = heads[i]
+        tail = (head.gate * head.out(r[:, -1:].to(x.dtype))).to(x.dtype)
+        res = torch.cat((res[:, :-1], tail), 1)
     return torch.cat([x[:, :, :NT] + res, x[:, :, NT:]], 2)
+
+
+def t3_values_done(self):
+    run = self.__dict__['t3_mem'][0].run
+    return run is not None and run['mode'] == 'clean'
 
 
 def patch_block():
@@ -259,13 +281,18 @@ def patch_block():
     src = textwrap.dedent(inspect.getsource(M.Block.forward))
     for line in ('    x = x + g1 * a\n', '        x = x + grp(a, lambda t, j: t * pick(2, j))\n'):
         assert src.count(line) == 1, line
-        src = src.replace(line, line + line[:len(line) - len(line.lstrip())] + 'x = self.t3_add(x)\n')
+        pad = line[:len(line) - len(line.lstrip())]
+        src = src.replace(line, line + pad + 'x = self.t3_add(x)\n' +
+                          pad + "if self.__dict__.get('t3_end_clean') and self.t3_values_done():\n" +
+                          pad + '    return x, new\n')
     ns = dict(vars(M))
     exec(compile(src, M.__file__, 'exec'), ns)
     M.Block.forward, M.Block.t3_add, M.Block.t3_patched = ns['forward'], t3_add, True
+    M.Block.t3_values_done = t3_values_done
 
 
-def context_pass(den, x0, prev_action, memory, fix, episode, valid, pos, state, boot, gen, grad=True, diag=False):
+def context_pass(den, x0, prev_action, memory, fix, episode, valid, pos, state, boot, gen, grad=True, diag=False,
+                 capture_read_factors=False):
     """The chunk in its context role (the sampler's model.context_pass for every frame: one fresh draw to the context
     signal level, finest step), no gradient into the world; each bank takes its layer's states on the way and computes
     every frame's read (with gradient to the memory's parameters when grad). Returns the run."""
@@ -276,7 +303,9 @@ def context_pass(den, x0, prev_action, memory, fix, episode, valid, pos, state, 
     code = torch.full(tuple(valid.shape), M.shortcut_code(tc, k.bit_length() - 1, k), device=DEV, dtype=torch.long)
     run = {'mode': 'clean', 'grad': grad, 'shape': tuple(valid.shape), 'state': state, 'pos': pos, 'fix': fix,
            'uid': episode, 'valid': valid, 'rvalid': valid, 'js': valid.shape[1] - CTX_P, 'boot': boot, 'diag': diag,
-           'reads': [None] * len(mem.banks), 'bank': [None] * len(mem.banks)}
+           'reads': [None] * len(mem.banks), 'bank': [None] * len(mem.banks), 'capture_read_factors': capture_read_factors}
+    if hasattr(mem, 'prepare_context'):
+        mem.prepare_context(run)
     mem.run = run
     ck, den.checkpoint = den.checkpoint, False
     try:
@@ -290,12 +319,13 @@ def context_pass(den, x0, prev_action, memory, fix, episode, valid, pos, state, 
     return run
 
 
-def install(model, cfg):
+def install(model, cfg, memory_factory=None):
     """The memory on the denoiser (den.t3), Block patched, M.shortcut_loss wrapped: before the loss, the chunk's
     context-role pass fills the banks and every frame's reads (den.t3_ctx: positions, carried state, noise generator)."""
     den = model.denoiser
     patch_block()
-    den.t3 = Memory(den, PL.load()['code'].W, cfg['edm']['shortcut']).to(DEV)
+    den.t3 = (Memory(den, PL.load()['code'].W, cfg['edm']['shortcut'])
+              if memory_factory is None else memory_factory(den, cfg)).to(DEV)
     for i, blk in enumerate(den.blocks):
         blk.__dict__['t3_mem'] = (den.t3, i)
     if not getattr(M, 't3_wrapped', False):
@@ -303,11 +333,28 @@ def install(model, cfg):
 
         def wrapped(den_, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, *a, **kw):
             ctx = getattr(den_, 't3_ctx', None)
+            if ctx is not None and hasattr(den_.t3, 'shortcut_pass'):
+                return den_.t3.shortcut_pass(inner, den_, ctx, x0, prev_action, memory, fix, episode,
+                                             valid, sc, bootstrap, *a, **kw)
             if ctx is not None:
                 ctx['run'] = context_pass(den_, x0, prev_action, memory, fix, episode, valid, ctx['pos'], ctx['state'],
                                           bootstrap, ctx['gen'], diag=ctx.get('diag', False))
                 if ctx.get('to_host'):                                   # off the GPU before the forward and backward
-                    ctx['run']['new_state'] = {k_: v.cpu() for k_, v in ctx['run']['new_state'].items()}
+                    with ctx.get('profile_section', nullcontext)('carry_out'):
+                        destination = ctx.get('carry_destination')
+                        if destination is None:
+                            ctx['run']['new_state'] = {k_: v.cpu() for k_, v in ctx['run']['new_state'].items()}
+                        else:
+                            for key, value in ctx['run'].pop('new_state').items():
+                                destination[key].copy_(value)
+                if getattr(den_.t3, 'release_training_context', False):
+                    # The loss and its adjoints now own the reads. The
+                    # evaluator's geometry and original carry are dead here.
+                    ctx.pop('state')
+                    ctx['run'].pop('state')
+                    for bank in ctx['run']['bank']:
+                        for key in ('keys', 'q', 'vals', 'euid', 'read_factors'):
+                            bank.pop(key, None)
             return inner(den_, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, *a, **kw)
         M.shortcut_loss, M.t3_wrapped, M.t3_inner = wrapped, True, inner
     return den.t3
@@ -329,7 +376,7 @@ def put_state(state, rows, new):
 
 # ---------------------------------------------------------------- training
 
-def build(saved, cfg, scratch, steps):
+def build(saved, cfg, scratch, steps, install_fn=install):
     """P1.5's full training state (training_perf.initialize: streams, chooser, carried states, AdamW with its moments),
     the memory installed, its parameters in a new group (World-T3's multiplier and schedule)."""
     streams_cls, TP.D.Streams = TP.D.Streams, PR.PosStreams
@@ -338,7 +385,7 @@ def build(saved, cfg, scratch, steps):
     finally:
         TP.D.Streams = streams_cls
     before = {id(p) for p in model.parameters()}
-    install(model, cfg)
+    install_fn(model, cfg)
     new = [p for p in model.parameters() if id(p) not in before]
     lrs = sorted({round(g['lr'], 12) for g in opt.param_groups})
     assert lrs == [round(3.000001850550783e-06, 12), round(1.000000616850261e-05, 12)], lrs   # P1.5's final rates
@@ -360,7 +407,8 @@ def memory_lr(u, updates):
     return peak * (fl + (1 - fl) * 0.5 * (1 + math.cos(math.pi * (u - wu) / max(updates - wu, 1))))
 
 
-def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', saves=None):
+def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', saves=None, install_fn=install,
+          profile_section=nullcontext, route_provider=None, carry_device=False, profile_update=None):
     assert os.environ.get('MAMBA_DETERMINISTIC') == '1'
     OUT.mkdir(parents=True, exist_ok=True)
     updates = updates or CFG['train']['updates']
@@ -370,13 +418,17 @@ def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', 
     cfg = saved['cfg']
     assert cfg['data']['context_prefix'] == CTX_P
     with tempfile.TemporaryDirectory(prefix='t3-', dir=str(OUT)) as scratch:
-        model, opt, stream, ctrl, carry, cache, record, micro, new = build(saved, cfg, scratch, steps)
+        model, opt, stream, ctrl, carry, cache, record, micro, new = build(saved, cfg, scratch, steps, install_fn)
         den, mem = model.denoiser, model.denoiser.t3
         d, P = cfg['data'], cfg['data']['context_prefix']
         eps = D.load_split(cfg)['train']
         spos, start = PR.label_positions(eps)
-        state = {k_: v.cpu().pin_memory() for k_, v in mem.empty(d['streams']).items()}   # host-side (11-29: the GPU
-        rows_all = np.array_split(np.arange(d['streams']), micro)                         # held 2 copies; OOM at update 2)
+        state = mem.empty(d['streams'])
+        if not carry_device:
+            state = {k_: v.cpu().pin_memory() for k_, v in state.items()}
+        rows_all = np.array_split(np.arange(d['streams']), micro)
+        if memory_on and route_provider is not None:
+            route_provider.prepare(mem, stream, steps, updates, rows_all, spos, start)
         base, world_seed = saved['state']['update'], saved['world_seed']
         gen = torch.Generator(device=DEV)
         mem_ids = {id(p) for p in new}
@@ -385,53 +437,74 @@ def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', 
               'memory params', sum(p.numel() for p in new), 'chunk', steps, 'micro', micro, 'memory', memory_on, flush=True)
         for u in range(1, updates + 1):
             torch.cuda.synchronize()
+            if memory_on and hasattr(route_provider, 'before_update'):
+                route_provider.before_update(u)
             tu = time.time()
             update = base + u
-            chunk = stream.next(steps)
-            ctrl.prepare(chunk, stream)
-            pos = positions(chunk, spos, start)
-            for g in opt.param_groups:
-                if not g['continued']:
-                    g['lr'] = memory_lr(u, updates)
-            boot = TR.bootstrap_rows(cfg, world_seed, update)
-            fw = np.random.default_rng([cfg['heads']['forecast']['seed'], world_seed, update]).integers(49, size=(d['streams'], steps))
-            opt.zero_grad(set_to_none=True)
+            with profile_section('data'):
+                chunk = stream.next(steps)
+            with profile_section('chooser_prepare'):
+                ctrl.prepare(chunk, stream)
+            with profile_section('metadata'):
+                pos = positions(chunk, spos, start)
+                for g in opt.param_groups:
+                    if not g['continued']:
+                        g['lr'] = memory_lr(u, updates)
+                boot = TR.bootstrap_rows(cfg, world_seed, update)
+                fw = np.random.default_rng([cfg['heads']['forecast']['seed'], world_seed, update]).integers(49, size=(d['streams'], steps))
+                opt.zero_grad(set_to_none=True)
             logs, wstat = [], []
             for mi, rows in enumerate(rows_all):
                 r = torch.as_tensor(rows, device=DEV)
                 gen.manual_seed(int(1_000_003 * update + 1009 * mi + 17))
                 mem.run = None
                 view = slice(int(rows[0]), int(rows[-1]) + 1)          # this micro-batch's rows, copied to the GPU
-                den.t3_ctx = {'pos': pos[r], 'state': {k_: v[view].to(DEV, non_blocking=True) for k_, v in state.items()}, 'gen': gen,
-                              'to_host': True} if memory_on else None
-                terms, c_new, cache_new, rec_new = TR.p1_losses(model, D.select(chunk, rows), M.carry_rows(carry, rows), cache[rows], None,
-                                                                cfg, boot[rows], update, fw[rows], record[rows], TR.gaze_rows(ctrl, rows, steps))
+                with profile_section('carry_in'):
+                    den.t3_ctx = {'pos': pos[r], 'state': {k_: v[view].clone() if carry_device else v[view].to(DEV, non_blocking=True)
+                                                         for k_, v in state.items()}, 'gen': gen,
+                                  'to_host': True, 'profile_section': profile_section} if memory_on else None
+                if memory_on and route_provider is not None:
+                    with profile_section('route'):
+                        den.t3_ctx['route'] = route_provider.lookup(chunk, rows)
+                if memory_on and getattr(mem, 'direct_carry_copy', False):
+                    den.t3_ctx['carry_destination'] = {k_: v[view] for k_, v in state.items()}
+                with profile_section('loss_forward'):
+                    terms, c_new, cache_new, rec_new = TR.p1_losses(model, D.select(chunk, rows), M.carry_rows(carry, rows), cache[rows], None,
+                                                                    cfg, boot[rows], update, fw[rows], record[rows], TR.gaze_rows(ctrl, rows, steps))
                 if smoke and u == 1:
                     print('memory after forward, micro-batch', mi, f'{torch.cuda.memory_allocated() / 2 ** 30:.2f} GiB,',
                           f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.2f} GiB', flush=True)
-                ((model.harmoniser(TR.groups(terms)) + terms['noise']) / micro).backward()
+                with profile_section('backward'):
+                    ((model.harmoniser(TR.groups(terms)) + terms['noise']) / micro).backward()
                 if smoke and u == 1:
                     print('memory after backward, micro-batch', mi, f'{torch.cuda.memory_allocated() / 2 ** 30:.2f} GiB,',
                           f'peak {torch.cuda.max_memory_allocated() / 2 ** 30:.2f} GiB', flush=True)
-                if memory_on:
-                    run = den.t3_ctx['run']
-                    put_state(state, view, run['new_state'])                # host copies, written after the backward
-                    for b in run['bank']:
-                        wstat.append(b['wts'].detach()[b['wrote']])
-                M.carry_put(carry, rows, c_new)
-                cache[rows], record[rows] = cache_new, rec_new
-                logs.append({k_: float(v.detach()) for k_, v in terms.items()})
-                mem.run, den.t3_ctx = None, None
-            gm = [p.grad for p in model.parameters() if p.grad is not None and id(p) in mem_ids]
-            gb = [p.grad for p in model.parameters() if p.grad is not None and id(p) not in mem_ids]
-            norm = lambda gs: float(torch.linalg.vector_norm(torch.stack([torch.linalg.vector_norm(g_) for g_ in gs]))) if gs else 0.0
-            g_mem, g_back = norm(gm), norm(gb)
-            gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg['optimizer']['grad_clip'], error_if_nonfinite=True))
-            grads = {n_: float(p.grad.norm()) for n_, p in mem.named_parameters() if p.grad is not None} if smoke else None
-            opt.step()
-            ctrl.learn(int(chunk['valid'][:, P:].sum()))
+                with profile_section('bookkeeping'):
+                    if memory_on:
+                        run = den.t3_ctx['run']
+                        if 'new_state' in run:
+                            put_state(state, view, run['new_state'])        # host copies, written after the backward
+                        for b in run['bank']:
+                            wstat.append(b['wts'].detach()[b['wrote']])
+                    M.carry_put(carry, rows, c_new)
+                    cache[rows], record[rows] = cache_new, rec_new
+                    logs.append({k_: float(v.detach()) for k_, v in terms.items()})
+                    mem.run, den.t3_ctx = None, None
+            with profile_section('grad_checks'):
+                gm = [p.grad for p in model.parameters() if p.grad is not None and id(p) in mem_ids]
+                gb = [p.grad for p in model.parameters() if p.grad is not None and id(p) not in mem_ids]
+                norm = lambda gs: float(torch.linalg.vector_norm(torch.stack([torch.linalg.vector_norm(g_) for g_ in gs]))) if gs else 0.0
+                g_mem, g_back = norm(gm), norm(gb)
+                gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg['optimizer']['grad_clip'], error_if_nonfinite=True))
+                grads = {n_: float(p.grad.norm()) for n_, p in mem.named_parameters() if p.grad is not None} if smoke else None
+            with profile_section('optimizer'):
+                opt.step()
+            with profile_section('chooser_learn'):
+                ctrl.learn(int(chunk['valid'][:, P:].sum()))
             torch.cuda.synchronize()
             times.append(time.time() - tu)
+            if profile_update is not None:
+                profile_update(u)
             if u == 1 or u % 10 == 0 or u == updates or smoke:
                 ws = torch.cat(wstat).float() if wstat else torch.zeros(2, device=DEV)
                 rec = {'update': u, 'grad_norm': gn, 'grad_norm_memory': g_mem, 'grad_norm_backbone': g_back,
@@ -447,22 +520,29 @@ def train(updates=None, smoke=False, memory_on=True, steps=None, label='train', 
                     rec['memory_grads'] = grads
                 log.append(rec)
                 print(json.dumps(rec), flush=True)
-                (OUT / f'{label}_log.json').write_text(json.dumps(log, indent=1) + '\n')
+                path = OUT / f'{label}_log.json'
+                staged = path.with_suffix('.json.tmp')
+                staged.write_text(json.dumps(log, indent=1) + '\n')
+                staged.replace(path)
             if u in saves:
-                torch.save({'model': model.state_dict(), 'update': u}, OUT / f'model_{u}.pt')
+                path = OUT / f'model_{u}.pt'
+                staged = path.with_suffix('.pt.tmp')
+                torch.save({'model': model.state_dict(), 'update': u}, staged)
+                staged.replace(path)
+                print(f'checkpoint saved {path} at update {u}', flush=True)
         return times
 
 
 # ---------------------------------------------------------------- evaluation (DEV requests, the cache-free audit's panel)
 
-def load(weights):
+def load(weights, install_fn=install):
     """P1.5 with the memory installed; weights: a fine-tuned state ('start' = P1.5 exactly, gates at zero)."""
     saved = torch.load(ROOT / CFG['start'], map_location='cpu', weights_only=False)
     cfg = saved['cfg']
     torch.manual_seed(0)
     model = M.M0(cfg).to(DEV)
     model.load_state_dict(saved['model'])
-    install(model, cfg)
+    install_fn(model, cfg)
     if weights != 'start':
         model.load_state_dict(torch.load(weights, map_location=DEV, weights_only=False)['model'])
     model.eval()
@@ -536,23 +616,27 @@ def oracle_source(lab, t, lag):
 MODES = ('memory', 'empty', 'foreign', 'oracle')
 
 
-def evaluate(weights, label):
+def evaluate(weights, label, read_probe=None, install_fn=install, controls=MODES):
     assert os.environ.get('MAMBA_DETERMINISTIC') == '1'
     OUT.mkdir(parents=True, exist_ok=True)
-    model, cfg, saved = load(weights)
+    model, cfg, saved = load(weights, install_fn)
     den, mem = model.denoiser, model.denoiser.t3
     d, P = cfg['data'], cfg['data']['context_prefix']
     E_ = CFG['eval']
+    modes = controls if read_probe is None else controls + read_probe.modes
+    needs_oracle = 'oracle' in modes
+    needs_foreign = 'foreign' in modes
+    capture = getattr(read_probe, 'capture', None)
     sc = cfg['edm']['shortcut']
     k = sc['k_max']
     step = k.bit_length() - 1
     lag = mem.window + 1
     split = D.load_split(cfg)
-    episodes = [e for e in split['dev'] if e.T >= 256]
+    episodes = [e for e in split['train' if capture else 'dev'] if e.T >= 256]
     episodes = [episodes[i] for i in np.random.default_rng(E_['seed']).choice(len(episodes), size=E_['episodes'], replace=False)]
     streams = PR.PosStreams(episodes, d['streams'], P, seed=E_['seed'], targets_offsets=D.frame_offsets(episodes))
-    spos, start = AU.parts_from_dev(episodes)
-    labs = label_tables(episodes, start, lag, E_['reach'])
+    spos, start = PR.label_positions(episodes) if capture else AU.parts_from_dev(episodes)
+    labs = None if capture else label_tables(episodes, start, lag, E_['reach'])
     carry = model.belief.initial(d['streams'], DEV)
     cache = torch.zeros_like(saved['cache'], device=DEV)
     record = model.record.zero(d['streams'], DEV)
@@ -566,12 +650,16 @@ def evaluate(weights, label):
 
     def mode_reads(run, fix):
         """Every frame's tokens per bank for the memory, emptied and foreign modes; the oracle is built per request."""
+        if hasattr(mem, 'comparison_reads'):
+            return mem.comparison_reads(run, fix)
         src = run['foreign']
         reads = {'memory': [run['reads'][i][fix.shape[0]] for i in range(nb)], 'empty': [], 'foreign': []}
         for i in range(nb):
             bk = run['bank'][i]
             q = bk['q']
             reads['empty'].append(mem.tokens((q @ mem.banks[i].W2_0.T * run['valid'][..., None]).unflatten(-1, (SLOTS, mem.c)), fix))
+            if not needs_foreign:
+                continue
             stb = {'P': run['state']['P'][src, i], 'Wd': run['state']['Wd'][src, i], 'uid': run['state']['uid'][src]}
             mf, _ = mem.solve(i, bk['keys'][src], bk['vals'][src], bk['wts'][src], bk['wrote'][src], bk['euid'][src],
                               run['uid'][src], run['valid'][src], stb, q, run['valid'], run['js'])
@@ -582,6 +670,9 @@ def evaluate(weights, label):
         epi, ts, src = run['ep'], run['ts'], run['foreign'].cpu().numpy()
         nB, L = valid.shape
         choices = [(b, t) for b in range(nB) for t in range(P + 2, L, E_['every']) if bool(valid[b, t]) and epi[b, t] >= 0]
+        if read_probe is not None:
+            run['empty_reads'] = reads.get('empty')
+        extra = {} if read_probe is None else read_probe(mem, run, archive, labs, choices)
         for a in range(0, len(choices), E_['subset']):
             ch = choices[a:a + E_['subset']]
             b_, t_ = (torch.tensor(z, device=DEV) for z in zip(*ch))
@@ -590,6 +681,11 @@ def evaluate(weights, label):
             xw = [get(z) for z in x0]
             mem_ = tuple(get(z) for z in memory) if isinstance(memory, tuple) else get(memory)
             aux = (get(prev_action), mem_, get(fix), get(episode), get(valid))
+            if capture is not None:
+                native = [get(r) for r in reads['memory']]
+                aligned = [torch.cat((r[:, :-1], p[b_, t_][:, None]), 1) for r, p in zip(native, extra['world_write'])]
+                capture(den, cfg, xw, aux, aligned)
+                continue
             ee, tt = [int(epi[b, t]) for b, t in ch], [int(ts[b, t]) for b, t in ch]
             lab = [labs[e] for e in ee]
             kd = torch.as_tensor(np.stack([l_['kind'][q] for l_, q in zip(lab, tt)]))
@@ -601,22 +697,25 @@ def evaluate(weights, label):
                      'archived_unseen_pose': (kd == 2) & ~ex[:, None], 'archived_changed_written': (kd == 2) & cw,
                      'new': kd == 3}
             # the oracle: the target frame's read in every bank replaced by a stored frame's value (same basis)
-            orc = [get(r).clone() for r in reads['memory']]
             served = np.zeros(len(ch), bool)
-            for n_, (b, t) in enumerate(ch):
-                src_cells = [x for x in oracle_source(lab[n_], tt[n_], lag) if (ee[n_], x[1]) in archive]
-                if not src_cells:
-                    continue
-                served[n_] = True
-                cur = [run['reads_slots'][i][b, t].clone() for i in range(nb)]                  # [SLOTS, c] per bank
-                for k_, e_src, slot in src_cells:
-                    val = archive[(ee[n_], e_src)].to(DEV).float().unflatten(-1, (SLOTS, mem.c))  # [banks, SLOTS, c]
+            ocells = np.zeros(len(ch), dtype=np.int32)
+            if needs_oracle:
+                orc = [get(r).clone() for r in reads['memory']]
+                for n_, (b, t) in enumerate(ch):
+                    visits = oracle_source(lab[n_], tt[n_], lag)
+                    ocells[n_] = len(visits)
+                    src_cells = [x for x in visits if (ee[n_], x[1]) in archive]
+                    if not src_cells:
+                        continue
+                    served[n_] = True
+                    cur = [run['reads_slots'][i][b, t].clone() for i in range(nb)]              # [SLOTS, c] per bank
+                    for k_, e_src, slot in src_cells:
+                        val = archive[(ee[n_], e_src)].to(DEV).float().unflatten(-1, (SLOTS, mem.c))
+                        for i in range(nb):
+                            cur[i][k_] = val[i][slot]
                     for i in range(nb):
-                        cur[i][k_] = val[i][slot]
-                for i in range(nb):
-                    orc[i][n_, -1] = mem.tokens(cur[i][None, None], fix[b, t][None, None])[0, 0]
-            fdist = np.array([epi[src[b], t] != epi[b, t] for b, t in ch])
-            ocells = np.array([len(oracle_source(lab[n_], tt[n_], lag)) for n_ in range(len(ch))])
+                        orc[i][n_, -1] = mem.tokens(cur[i][None, None], fix[b, t][None, None])[0, 0]
+            fdist = (np.array([epi[src[b], t] != epi[b, t] for b, t in ch]) if needs_foreign else np.zeros(len(ch), bool))
             res = {'n': len(ch), 'ep': np.array(ee), 'ts': np.array(tt), 'oracle_served': served, 'foreign_distinct': fdist,
                    'oracle_cells': ocells,
                    'counts': {kn: mk.sum(-1).numpy() for kn, mk in masks.items()}}
@@ -629,9 +728,21 @@ def evaluate(weights, label):
                 zn = tuple(((1 - bc(frac, a_)) * v + bc(frac, a_) * a_.float()).to(a_.dtype) for a_, v in zip(xw, noise))
                 code = M.shortcut_code(sig, torch.full_like(sig, step), k)
                 errs = {}
-                for mode in MODES:
-                    rd = orc if mode == 'oracle' else [get(r) for r in reads[mode]]
+                for mode in modes:
+                    if callable(extra.get(mode)):
+                        rd = extra[mode](b_, t_, get)
+                    elif mode in extra:
+                        if mode in getattr(read_probe, 'whole_window', ()):
+                            rd = [get(r) for r in extra[mode]]
+                        else:
+                            # Each target-only arm keeps the earlier native reads.
+                            rd = [torch.cat((get(r)[:, :-1], p[b_, t_][:, None]), 1)
+                                  for r, p in zip(reads['memory'], extra[mode])]
+                    else:
+                        rd = orc if mode == 'oracle' else [get(r) for r in reads[mode]]
                     mem.run = {'mode': 'eval', 'reads': [{len(ch): r} for r in rd]}
+                    if (head_source := getattr(read_probe, 'target_heads', None)) is not None:
+                        mem.run['target_heads'] = head_source(mode, mem)
                     with torch.no_grad(), TR.autocast(DEV, cfg):
                         out = den(zn, (code, code), *aux)
                     mem.run = None
@@ -648,22 +759,31 @@ def evaluate(weights, label):
     def evaluator(den_, x0, prev_action, memory, fix, episode, valid, *a, **kw):
         ctx = den_.t3_eval
         with torch.no_grad():
-            run = context_pass(den_, x0, prev_action, memory, fix, episode, valid, ctx['pos'], ctx['state'], None, gen, grad=False)
-            run.update(foreign=ctx['foreign'], ep=ctx['ep'], ts=ctx['ts'])
+            run = context_pass(den_, x0, prev_action, memory, fix, episode, valid, ctx['pos'], ctx['state'], None, gen, grad=False,
+                               capture_read_factors=ctx['score'] and getattr(read_probe, 'capture_read_factors', False))
+            run.update(foreign=ctx['foreign'], ep=ctx['ep'], ts=ctx['ts'], microbatch=ctx['mi'])
+            if hasattr(read_probe, 'observe'):
+                read_probe.observe(mem, run)
             run['reads_slots'] = []
             for i in range(nb):                                         # the reads again in slot form, for the oracle
                 tok = run['reads'][i][valid.shape[0]]
                 run['reads_slots'].append(torch.cat([tok[:, :, :N], tok[:, :, NT - 1:NT]], 2))
             w_ = mem.window
-            for b in range(valid.shape[0]):                              # archive this chunk's new frames' values
-                for t in range(P, valid.shape[1]):
-                    if bool(valid[b, t]) and ctx['ep'][b, t] >= 0:
-                        key = (int(ctx['ep'][b, t]), int(ctx['ts'][b, t]))
+            if capture is None:
+                use = valid[:, P:].cpu().numpy() & (ctx['ep'][:, P:] >= 0)
+                weights = torch.stack([bank['wts'][:, w_ + P:] for bank in run['bank']], -1).float().cpu().numpy()
+                for b, offset in zip(*np.nonzero(use)):
+                    t = P + offset
+                    key = (int(ctx['ep'][b, t]), int(ctx['ts'][b, t]))
+                    if needs_oracle:
                         archive[key] = torch.stack([run['bank'][i]['vals'][b, w_ + t] for i in range(nb)]).half().cpu()
-                        wrows.append((*key, [float(run['bank'][i]['wts'][b, w_ + t]) for i in range(nb)]))
+                    wrows.append((*key, weights[b, offset]))
             ctx['new_state'] = run['new_state']
-            if ctx['score']:
-                requests(run, mode_reads(run, fix), x0, prev_action, memory, fix, episode, valid, ctx['u'], ctx['mi'])
+            if ctx['score'] or (capture is None and hasattr(mem, 'comparison_reads')):
+                reads = mode_reads(run, fix) if capture is None else {
+                    'memory': [r[fix.shape[0]] for r in run['reads']]}
+                if ctx['score']:
+                    requests(run, reads, x0, prev_action, memory, fix, episode, valid, ctx['u'], ctx['mi'])
         mem.run = None
         return torch.zeros_like(valid, dtype=torch.float32)
 
@@ -691,10 +811,11 @@ def evaluate(weights, label):
             M.carry_put(carry, rows, c_new)
             cache[rows], record[rows] = cache_new, rec_new
         print('chunk', u, 'requests', sum(x['n'] for x in rows_out), f'{time.time() - t0:.0f} s', flush=True)
-    save_eval(rows_out, wrows, labs, label)
+    if capture is None:
+        save_eval(rows_out, wrows, labs, label, modes)
 
 
-def save_eval(rows, wrows, labs, label):
+def save_eval(rows, wrows, labs, label, modes=MODES):
     kinds = list(rows[0]['counts'])
     out = {'ep': np.concatenate([r['ep'] for r in rows]), 'ts': np.concatenate([r['ts'] for r in rows]),
            'oracle_served': np.concatenate([r['oracle_served'] for r in rows]),
@@ -702,7 +823,7 @@ def save_eval(rows, wrows, labs, label):
            'foreign_distinct': np.concatenate([r['foreign_distinct'] for r in rows])}
     for kn in kinds:
         out['count_' + kn] = np.concatenate([r['counts'][kn] for r in rows])
-    for mode in MODES:
+    for mode in modes:
         for kn in (*kinds, 'hud', 'glimpse', 'lighting', 'full'):
             out[f'{mode}/{kn}'] = np.concatenate([sum(r[s]['ramp'] * r[s]['errs'][mode][kn] for s in LEVELS) for r in rows])
             out[f'{mode}/s0_{kn}'] = np.concatenate([r[0]['errs'][mode][kn] for r in rows])
@@ -742,15 +863,19 @@ def summarise(out, label, other=None):
          'oracle_served_requests': int(out['oracle_served'].sum()), 'oracle_cells_replaced': int(out['oracle_cells'].sum()),
          'foreign_distinct_requests': int(out['foreign_distinct'].sum())}
     for ref in ('empty', 'foreign'):
+        if f'{ref}/full' not in out:
+            continue
         mk = out['foreign_distinct'] if ref == 'foreign' else None
         s[f'memory_vs_{ref}'] = {kn: paired(out[f'memory/{kn}'], out[f'{ref}/{kn}'], ep, draws, mk) for kn in kinds}
         s[f'memory_vs_{ref}_s0'] = {kn: paired(out[f'memory/s0_{kn}'], out[f'{ref}/s0_{kn}'], ep, draws, mk) for kn in kinds}
-    s['oracle_vs_memory'] = {kn: paired(out[f'oracle/{kn}'], out[f'memory/{kn}'], ep, draws) for kn in kinds}
+    if 'oracle/full' in out:
+        s['oracle_vs_memory'] = {kn: paired(out[f'oracle/{kn}'], out[f'memory/{kn}'], ep, draws) for kn in kinds}
     if other is not None:
         assert np.array_equal(other['ep'], ep) and np.array_equal(other['ts'], out['ts'])
         s['memory_vs_start'] = {kn: paired(out[f'memory/{kn}'], other[f'memory/{kn}'], ep, draws) for kn in kinds}
         s['memory_vs_start_s0'] = {kn: paired(out[f'memory/s0_{kn}'], other[f'memory/s0_{kn}'], ep, draws) for kn in kinds}
-        s['oracle_vs_start'] = {kn: paired(out[f'oracle/{kn}'], other[f'memory/{kn}'], ep, draws) for kn in kinds}
+        if 'oracle/full' in out:
+            s['oracle_vs_start'] = {kn: paired(out[f'oracle/{kn}'], other[f'memory/{kn}'], ep, draws) for kn in kinds}
     w = out['w']
     bins = {'no_new_cells': out['w_new_cells'] == 0, '1_3_new_cells': (out['w_new_cells'] >= 1) & (out['w_new_cells'] <= 3),
             '4plus_new_cells': out['w_new_cells'] >= 4, 'pose_revisit': out['w_pose_revisit'], 'pose_first_visit': ~out['w_pose_revisit']}

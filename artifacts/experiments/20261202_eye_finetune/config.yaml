@@ -1,0 +1,64 @@
+# The learned eye fine-tuned into P1.5 (PLAN.md). Every setting carries its source; "open" marks a value no source gives.
+
+start: artifacts/experiments/20261116_p15/run/ckpt_10.pt   # P1.5 update 15,625, the start of every fine-tune since 11-19
+
+look:
+  tokens: 1                # Dreamer 4 (2509.24527) §3.3: agent tokens inside the world transformer; one look decision per frame
+                           # (AGENT.md decision 1: look tokens in the pass's physical half, before the crop).
+  attention: physical_and_self
+                           # Dreamer 4 §3.3: "the agent tokens attend to themselves and all other modalities, no other
+                           # modalities can attend back". In the look's pass the frame's modalities are the physical tokens
+                           # (periphery, lighting, belief tokens with the record read) of this frame and of the temporal
+                           # window's committed frames; the glimpse doesn't exist yet (AGENT.md decision 1).
+  init_std: 0.02           # nicklashansen/dreamer4 model.py TaskEmbedder.agent_base: normal(std 0.02).
+  head_hidden: 256         # Dreamer 4 §3.3: "small MLP heads" on the agent token; width = the denoiser's (256).
+  head_zero_init: true     # AGENT.md decision 3.6: "The eye starts near-uniform" (zero final layer: uniform logits).
+  uniform_floor: 0.2       # AGENT.md decision 3.4: "a 0.2 / 49 uniform floor"; the chooser's own formula
+                           # (m0.yaml fixation.chooser.uniform_floor): pi = 0.8 softmax + 0.2 / 49.
+  init_seed: 120201        # the look module's own draws (every other parameter keeps P1.5's)
+  gaze_seed: 120202        # window draws
+  context_seed: 120203     # the look pass's context-role noise draws
+
+drive:                     # AGENT.md decision 3.4, information drive
+  distance: l2_corrected_belief
+                           # 20261123_look_information (the 2.4x / 2.2x creature result): ||b_t(real crop) - b_t(the same
+                           # window at the periphery's acuity)||, b_t the corrected belief (Mamba's output after the
+                           # percept token) from the same carried state.
+  rate: 0.01               # DreamerV3 configs.yaml retnorm rate 0.01 (embodied Normalize EMA), for the baseline and both
+                           # percentiles.
+  percentiles: [5, 95]     # DreamerV3 retnorm perclo 5, perchi 95; AGENT.md: "its running 5th-95th percentile range".
+  debias: true             # embodied Normalize's default; DreamerV3's retnorm turns it off because its floor of 1 guards the
+                           # start, and AGENT.md drops that floor ("without its floor of 1, which assumes reward units").
+  limit: 1.0e-8            # embodied Normalize's default limit (the floor AGENT.md removes is retnorm's limit 1.0).
+  clip: null               # OPEN. AGENT.md says "and clipped" but no value exists in AGENT.md (current or 11-23 history),
+                           # the design log, or DreamerV3's code (which doesn't clip advantages). Unclipped until reviewed.
+  loss: reinforce          # AGENT.md 3.4: magnitude kept ("a bounded auxiliary reward, not a sign"); DreamerV3 agent.py
+                           # imag_loss: -logpi * sg(advantage). The executed policy (with its floor) is the one scored.
+  entropy: 0.0             # The floor is AGENT.md's exploration; DreamerV3's actent 3e-4 is not part of the eye design.
+  weight: 1.0              # DreamerV3 loss_scales policy 1.0; the only drive here (AGENT.md: one weight between the two drives
+                           # once relevance exists).
+
+gradients:                 # agreed with the user 12-02
+  look_loss_trains: [look_token, look_head, shared_block_weights_through_the_look_path]
+  world_keys_values: detached   # the look reads the world's keys / values without gradient: it can't reshape what the world
+                                # represents; the world learns only from its P1 losses.
+
+optim:                     # the memory fine-tunes' new-group recipe (20261128_t3_finetune/config.yaml), kept for comparability.
+  backbone_lr: 1.0e-5      # P1.5's continued rate, with its moments (encoder 3e-6).
+  new_lr_multiplier: 15    # OPEN for the eye: World-T3 App. C.3's memory multiplier, our fine-tune convention, not an eye source.
+  warmup_updates: 100
+  new_lr_floor: 0.1
+  weight_decay: 0.01
+
+train:
+  updates: 2000            # bounded by tonight's GPU window (about 4.4 s / update projected for the eye arm)
+  saves: [500, 1000, 2000]
+  chunk_steps: 64          # P1's first-phase chunks, 2 micro-batches (the memory fine-tunes' recipe)
+  profile_every: 50        # a CUDA-synchronised per-component timing of the look pass every 50 updates
+
+eval:
+  monitor_windows: 2000    # the fixed P1 monitor (train.monitor): its own fixed fixations, so it reads the world, not the gaze
+  readout_episodes: 48     # labelled DEV episodes of >= 256 frames, seeded, first 256 frames each
+  readout_frames: 256
+  readout_seed: 120204
+  readout_skip: 8          # frames before the window is scored (the context prefix's reach)

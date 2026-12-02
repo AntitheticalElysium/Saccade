@@ -8,5 +8,8 @@
   "denoiser.look"
  ],
  "gradient_outside_blocks_and_look": [],
- "grouped_streaming_vs_chunked_max_abs": 5.066394805908203e-06
+ "grouped_vs_alone_logits_max_abs": 5.21540641784668e-07,
+ "fast_world_logits_bit_equal": true,
+ "fast_world_physical_kv_bit_equal": true,
+ "fast_world_look_gradient_bit_equal": true
 }

@@ -24,18 +24,25 @@ preflight() {
 }
 run() { local tag=$1; shift; preflight; stage "$tag"; "$python" -m "$eye" "$@" > "$here/run/logs/$tag.log" 2>&1; }
 
+run preflight preflight
 run smoke-eye train eye 3 smoke
 run smoke-chooser train chooser 2 smoke
 run smoke-readout readout start start smoke
+run smoke-habituation habituation start start smoke
 run smoke-monitor monitor start start smoke
-run train-eye train eye 2000
-run readout-eye-2000 readout "$here/run/eye/model_2000.pt" eye_2000
-run monitor-eye-2000 monitor "$here/run/eye/model_2000.pt" eye_2000
+run train-eye train eye 3000
+run readout-eye-3000 readout "$here/run/eye/model_3000.pt" eye_3000
+run habituation-eye-3000 habituation "$here/run/eye/model_3000.pt" eye_3000
+run monitor-eye-3000 monitor "$here/run/eye/model_3000.pt" eye_3000
 run monitor-start monitor start start
-run readout-eye-500 readout "$here/run/eye/model_500.pt" eye_500
-run readout-eye-1000 readout "$here/run/eye/model_1000.pt" eye_1000
-run train-chooser train chooser 2000
-run monitor-chooser-2000 monitor "$here/run/chooser/model_2000.pt" chooser_2000
-run monitor-eye-1000 monitor "$here/run/eye/model_1000.pt" eye_1000
-run monitor-chooser-1000 monitor "$here/run/chooser/model_1000.pt" chooser_1000
+run train-chooser train chooser 3000
+run readout-chooser-3000 readout "$here/run/chooser/model_3000.pt" chooser_3000
+run monitor-chooser-3000 monitor "$here/run/chooser/model_3000.pt" chooser_3000
+for u in 500 1000 2000; do
+  run "readout-eye-$u" readout "$here/run/eye/model_$u.pt" "eye_$u"
+  run "monitor-eye-$u" monitor "$here/run/eye/model_$u.pt" "eye_$u"
+  run "readout-chooser-$u" readout "$here/run/chooser/model_$u.pt" "chooser_$u"
+  run "monitor-chooser-$u" monitor "$here/run/chooser/model_$u.pt" "chooser_$u"
+done
+run habituation-eye-1000 habituation "$here/run/eye/model_1000.pt" eye_1000
 stage complete

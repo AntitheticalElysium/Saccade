@@ -203,53 +203,104 @@ class Loop:
         return out
 
 
+def trace_loop(loop, gen):
+    """The state after a Loop frame, cloned (graph outputs are overwritten by the next replay)."""
+    p, v = loop.coarse_out
+    row = dict(p=p, g=loop.fine_out, v=v, fix=loop.fix, reward=loop.reward, done=loop.done, bp=loop.bp, st=loop.st)
+    for i, (k, v_) in enumerate(loop.kv):
+        row[f'k{i}'], row[f'v{i}'] = k, v_
+    for i, c in enumerate(loop.carry):
+        for name, x in vars(c).items():
+            row[f'carry{i}_{name}'] = x
+    return {k: x.detach().clone() for k, x in row.items()}
+
+
+def trace_native(state, z, fix, reward, done):
+    cache, carry, bp, st = state
+    row = dict(p=z[0], g=z[1], v=z[2], fix=fix, reward=reward, done=done, bp=bp, st=st)
+    for i, (k, v_) in enumerate(cache['kv']):
+        row[f'k{i}'], row[f'v{i}'] = k, v_
+    for i, c in enumerate(carry):
+        for name, x in vars(c).items():
+            row[f'carry{i}_{name}'] = x
+    return {k: x.detach().clone() for k, x in row.items()}
+
+
 @torch.no_grad()
 def main(steps_list=(1, 2, 4, 8), warm=20, timed=300, parity=64):
+    """Parity first (Codex, 12-02): every sampled percept, fixation, reward, termination, temporal K/V, Mamba carry,
+    belief, record state and the generator's state must equal the native eager loop's, frame by frame, before a mode
+    is timed. Then native eager, split eager and graph replay are timed from the same start, each frame ending in a
+    synchronisation after its state copies."""
+    from .probe import Clock as PClock, step as native_step
     model, cfg = load()
     _, chunk = prefix(cfg)
     original = (M.Denoiser.step, M.Denoiser.glimpse_step, M.FunctionalMamba3.forward)
-    report = {'gpu': torch.cuda.get_device_name(), 'checkpoint': str(CKPT.relative_to(ROOT)), 'torch': torch.__version__}
+    report = {'gpu': torch.cuda.get_device_name(), 'checkpoint': str(CKPT.relative_to(ROOT)), 'torch': torch.__version__,
+              'parity_frames': parity, 'warm': warm, 'timed': timed}
     for K in steps_list:
         c = dict(cfg, edm=dict(cfg['edm'], sampler=dict(cfg['edm']['sampler'], steps=K)))
-        cache, carry, bp, st, dims, _, _ = warm_state(model, c, chunk, PREFIX)
+        start = warm_state(model, c, chunk, PREFIX)
+        cache, carry, bp, st, dims, _, _ = start
         assert cache['kv'][0][0].shape[1] == model.denoiser.window, 'the real start fills the temporal window'
+        c['_dims'] = dims
         actions = torch.as_tensor(np.random.default_rng(K).integers(17, size=(warm + max(timed, parity), 1, 1)), device=DEV)
         res = {}
-        # 1. the native eager loop (probe.step) as the reference trajectory
-        c['_dims'] = dims
-        from .probe import Clock as PClock, step as native_step
-        state, pa = [cache, carry, bp, st], torch.zeros(1, 1, dtype=torch.long, device=DEV)
-        gen = torch.Generator(device=DEV).manual_seed(1000 + K)
-        native = []
-        for i in range(parity):
-            state, image, _ = native_step(model, c, state, actions[i], pa, gen, PClock(False))
-            native.append(image[0])
-            pa = actions[i]
-        # 2. the split loop, eager, with the substitutions: must equal the native loop
+
+        def run_native(n, seed, record=False, clock=False):
+            state, pa = [cache, carry, bp, st], torch.zeros(1, 1, dtype=torch.long, device=DEV)
+            gen = torch.Generator(device=DEV).manual_seed(seed)
+            rows, times = [], []
+            for i in range(n):
+                tick = time.perf_counter()
+                state, _, (z, fix, reward, done) = native_step(model, c, state, actions[i], pa, gen, PClock(False))
+                torch.cuda.synchronize()
+                times.append(time.perf_counter() - tick)
+                pa = actions[i]
+                if record:
+                    rows.append(trace_native(state, z, fix, reward, done))
+            return rows, times, gen.get_state()
+
+        reference, _, ref_rng = run_native(parity, 1000 + K, record=True)
+        _, times, _ = run_native(warm + timed, 7 + K)
+        t_ = np.array(times[warm:])
+        res['native_eager'] = {'median_ms': 1000 * float(np.median(t_)), 'p95_ms': 1000 * float(np.percentile(t_, 95)),
+                               'fps_median': 1 / float(np.median(t_))}
         M.Denoiser.step, M.Denoiser.glimpse_step = step_tensor_t, glimpse_tensor_t
         M.FunctionalMamba3.forward = SP.fixed_forward
         try:
             for mode in ('split_eager', 'cuda_graphs'):
                 loop = Loop(model, c, (cache, carry, bp, st), dims, graphs=(mode == 'cuda_graphs'))
                 gen = torch.Generator(device=DEV).manual_seed(1000 + K)
-                images = [loop.frame(actions[i], gen) for i in range(parity)]
-                res[f'{mode}_frames_bit_equal_to_native'] = int(sum(np.array_equal(a, b) for a, b in zip(images, native)))
-                res[f'{mode}_max_abs_pixel_vs_native'] = int(max(np.abs(a.astype(int) - b.astype(int)).max() for a, b in zip(images, native)))
-                gen = torch.Generator(device=DEV).manual_seed(7 + K)
-                times = []
-                for i in range(warm + timed):
-                    torch.cuda.synchronize()
-                    tick = time.perf_counter()
-                    loop.frame(actions[i % len(actions)], gen)
-                    times.append(time.perf_counter() - tick)
-                times = np.array(times[warm:])
-                res[mode] = {'median_ms': 1000 * float(np.median(times)), 'p95_ms': 1000 * float(np.percentile(times, 95)),
-                             'fps_median': 1 / float(np.median(times))}
+                mismatches = {}
+                for i in range(parity):
+                    loop.frame(actions[i], gen)
+                    row = trace_loop(loop, gen)
+                    for key, x in reference[i].items():
+                        y = row[key].reshape(x.shape) if key in ('fix', 'reward', 'done', 'bp') else row[key]
+                        if not torch.equal(x, y.to(x.dtype)):
+                            mismatches.setdefault(key, []).append(i)
+                rng_equal = bool(torch.equal(gen.get_state(), ref_rng))
+                exact = not mismatches and rng_equal
+                res[mode] = {'parity_exact': exact, 'rng_state_equal': rng_equal,
+                             'mismatched_fields_first_frame': {k: v[0] for k, v in mismatches.items()}}
+                if exact:                                                # timed only when it computes the same thing
+                    del loop
+                    loop = Loop(model, c, (cache, carry, bp, st), dims, graphs=(mode == 'cuda_graphs'))
+                    gen = torch.Generator(device=DEV).manual_seed(7 + K)
+                    times = []
+                    for i in range(warm + timed):
+                        tick = time.perf_counter()
+                        loop.frame(actions[i], gen)
+                        torch.cuda.synchronize()
+                        times.append(time.perf_counter() - tick)
+                    t_ = np.array(times[warm:])
+                    res[mode].update(median_ms=1000 * float(np.median(t_)), p95_ms=1000 * float(np.percentile(t_, 95)),
+                                     fps_median=1 / float(np.median(t_)))
                 del loop
                 torch.cuda.empty_cache()
         finally:
             M.Denoiser.step, M.Denoiser.glimpse_step, M.FunctionalMamba3.forward = original
-        res['parity_frames'] = parity
         res['peak_gib'] = torch.cuda.max_memory_allocated() / 2 ** 30
         report[f'K{K}'] = res
         print(K, json.dumps(res), flush=True)

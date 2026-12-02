@@ -30,8 +30,10 @@ drive:                     # AGENT.md decision 3.4, information drive
   debias: true             # embodied Normalize's default; DreamerV3's retnorm turns it off because its floor of 1 guards the
                            # start, and AGENT.md drops that floor ("without its floor of 1, which assumes reward units").
   limit: 1.0e-8            # embodied Normalize's default limit (the floor AGENT.md removes is retnorm's limit 1.0).
-  clip: null               # OPEN. AGENT.md says "and clipped" but no value exists in AGENT.md (current or 11-23 history),
-                           # the design log, or DreamerV3's code (which doesn't clip advantages). Unclipped until reviewed.
+  clip: 3.0                # AGENT.md says "and clipped" but gives no value (nor its history, the design log, or DreamerV3).
+                           # Codex's call (12-02 review): +-3 on the normalised drive clips 3 of the 5,659 frozen-world
+                           # measurements (20261123_look_information); a Saccade pilot choice, its rate logged. Statistics:
+                           # the first batch initialises them, later batches use the earlier batches' (Codex).
   loss: reinforce          # AGENT.md 3.4: magnitude kept ("a bounded auxiliary reward, not a sign"); DreamerV3 agent.py
                            # imag_loss: -logpi * sg(advantage). The executed policy (with its floor) is the one scored.
   entropy: 0.0             # The floor is AGENT.md's exploration; DreamerV3's actent 3e-4 is not part of the eye design.
@@ -45,14 +47,15 @@ gradients:                 # agreed with the user 12-02
 
 optim:                     # the memory fine-tunes' new-group recipe (20261128_t3_finetune/config.yaml), kept for comparability.
   backbone_lr: 1.0e-5      # P1.5's continued rate, with its moments (encoder 3e-6).
-  new_lr_multiplier: 15    # OPEN for the eye: World-T3 App. C.3's memory multiplier, our fine-tune convention, not an eye source.
+  new_lr_multiplier: 15    # World-T3 App. C.3's memory multiplier, our fine-tune convention; reviewed (Codex 12-02): look head
+                           # peak 1.5e-4 while the shared blocks stay at 1e-5.
   warmup_updates: 100
   new_lr_floor: 0.1
   weight_decay: 0.01
 
 train:
-  updates: 2000            # bounded by tonight's GPU window (about 4.4 s / update projected for the eye arm)
-  saves: [500, 1000, 2000]
+  updates: 3000            # the memory fine-tunes' length (the user, 12-02): both arms
+  saves: [500, 1000, 2000, 3000]
   chunk_steps: 64          # P1's first-phase chunks, 2 micro-batches (the memory fine-tunes' recipe)
   profile_every: 50        # a CUDA-synchronised per-component timing of the look pass every 50 updates
 

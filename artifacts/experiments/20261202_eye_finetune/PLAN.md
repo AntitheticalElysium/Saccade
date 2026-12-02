@@ -154,3 +154,75 @@ backward, in eager PyTorch at 16 streams. It is the quality ceiling: nothing is 
 
 **Approximate ones only after the ceiling is shown:** a lagged policy over 64-stream look batches (11-23: −44% per
 update against −122%).
+
+## Revision after Codex's review (12-03, the user's go-ahead; Claude)
+
+**What the comparison measures.** The eye arm differs from the chooser arm in three ways:
+- the fixations;
+- the look loss's gradient into the shared blocks, inside the same global clip;
+- the gaze-forecast teacher.
+
+So the monitor reads the effect of **switching to the integrated eye as a whole**. A G1 change alone doesn't say which
+crops caused it.
+- The gaze and world gradient norms are now logged separately before the clip. The gaze norm is snapshotted after the
+  look backward; the world norm is the difference after the world backward.
+
+**Settled values:**
+- **Clip ±3** on the normalised drive (Codex: it clips 3 of the 5,659 frozen-world measurements). The clip rate is
+  logged.
+- **Statistics:** the first batch initialises them; later batches are normalised with the earlier batches' statistics,
+  then update them.
+- **The look group's multiplier stays 15×.**
+- **Length:** both arms run 3,000 updates (the user), with checkpoints at 500, 1,000, 2,000 and 3,000.
+
+**The chooser arm is also the missing matched control of the memory fine-tunes.** No earlier run continued P1.5 with
+its chooser for 3,000 updates on this recipe.
+- The frame-read continuations were a stage-B recipe of 2,000 updates that saved only the denoiser.
+- The chooser arm shares the memory fine-tunes' start, stream, schedule, 64-step chunks, micro-batches and global
+  random draws.
+- Its checkpoints now carry the chooser's state, so its gaze is scored on the same held-out frames as the eye's.
+
+**Optimisations, behind a paired GPU preflight (`preflight`).** All are exact on the CPU (`run/check.json`):
+1. **The world step stops where the eye has what it needs (Codex).**
+   - One conditioning for both groups, no glimpse-query attention, and the last block stops after its keys and values.
+   - The native token layout is kept.
+   - CPU: logits, physical keys / values and look gradients are bit-equal over frames with rollover and an episode
+     start.
+2. **Only the crops the pass uses are encoded.**
+   - Periphery and lighting are computed once.
+   - The selected real crop and its nine cells at the periphery's acuity are encoded; no prefix glimpses, since glimpse
+     keys are never read in this pass.
+3. **Mamba's fixed two-token layout.**
+   - This is `20261123_step_costs.streaming_perf.fixed_forward`, with its FP32 angle carry.
+   - A lane at an episode start has its carry zeroed instead of a segment index.
+- **The preflight:** on one real chunk with an episode start and an opened gaze head, each optimisation alone and all
+  together are compared with native.
+  - Compared: fixations, both drive branches' corrected beliefs, the carried belief, the policy, the look loss's
+    gradients, the world's gradients and the clip norm.
+  - A native repeat measures the noise floor.
+- **Rule, declared before running:**
+  - An optimisation is used iff its fixations are identical and every quantity is within max(1e-3 relative, twice the
+    native repeat).
+  - If several pass alone but fail together, none is used.
+  - The result is recorded in `run/preflight.json` and in each arm's `fast.json`.
+- **Not in this pilot:**
+  - Codex's BF16 weight-storage reuse: it saves memory, and at 64-frame chunks memory isn't binding. It is needed for
+    AP1's 256-frame chunks.
+  - CUDA-graph capture of the training pass and tiled look backward: they follow once this run shows what is left.
+
+**The habituation diagnostic (the user).** Does the eye lose interest in what it has just acquired?
+- **The probes:** every 8th frame from frame 16 on the readout panel.
+- **The fork:** the eye's state is forked before its act. Branch A takes the eye's own window w; branch B takes a window
+  sharing no cell with w.
+- **At frame t + 1, in each branch:**
+  - the policy's mass on w;
+  - the drive if w were looked at again (one more fork).
+- **Habituation:** mass_B − mass_A > 0. Information already taken: drive_B − drive_A > 0.
+- **What is kept:** frames where the player didn't move. Craftax's camera follows the player, so w shows the same world
+  cells.
+- **Splits:** by w's category and by whether w's creature content changed. Episode-bootstrap intervals.
+- **Read at 3,000 and 1,000.** The chooser has no belief-dependent state, so it can't habituate by construction.
+
+**Recorded for AP1, not run here:** Codex's paired next-frame forecast after the true crop against the same crop at
+peripheral acuity, both made before the next frame is revealed. Unlike selectivity, it reads whether the detail
+survives in belief and improves prediction.

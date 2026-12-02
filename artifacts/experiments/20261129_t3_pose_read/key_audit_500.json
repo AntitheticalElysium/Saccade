@@ -1,0 +1,562 @@
+{
+  "exact": {
+    "requests": 158,
+    "episodes": 30,
+    "cells": 1207,
+    "geometry": {
+      "best_cover": 1.0,
+      "near_cover": 1.0,
+      "near_oracle_cover": 1.0,
+      "raw_cover": 1.0,
+      "learned_slot_hits": 1.0
+    },
+    "oracle_donor_correspondence": 1.0,
+    "max_cosine_supported_min": 1.0,
+    "max_cosine_unsupported_max": -1.0,
+    "matching_slot_cos": 0.9988820430302856,
+    "p50_p90_pose_distances": {
+      "nearest_distance": [
+        0.0,
+        0.0
+      ],
+      "raw_top_distance": [
+        0.0,
+        0.0
+      ],
+      "best_cover_distance": [
+        0.0,
+        0.0
+      ]
+    },
+    "projected": [
+      {
+        "bank": 0,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 1.0,
+        "abs_mass_on_cover": 0.7411962256178097,
+        "mean_signed_sum": 0.9975015666224634,
+        "mean_sum_abs": 1.6903516963610774,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9867439933719967,
+        "donor_same_slots": 0.9867439933719967,
+        "donor_aligned": 0.9867439933719967,
+        "mix_aligned": 0.9867439933719967
+      },
+      {
+        "bank": 1,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 1.0,
+        "abs_mass_on_cover": 0.7606718245250305,
+        "mean_signed_sum": 0.9966578172526455,
+        "mean_sum_abs": 1.6385580015364452,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9859154929577465,
+        "donor_same_slots": 0.9859154929577465,
+        "donor_aligned": 0.9859154929577465,
+        "mix_aligned": 0.9867439933719967
+      },
+      {
+        "bank": 2,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 1.0,
+        "abs_mass_on_cover": 0.7449258863878171,
+        "mean_signed_sum": 1.0003394764358464,
+        "mean_sum_abs": 1.6868192063814091,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9867439933719967,
+        "donor_same_slots": 0.9867439933719967,
+        "donor_aligned": 0.9867439933719967,
+        "mix_aligned": 0.9867439933719967
+      },
+      {
+        "bank": 3,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 1.0,
+        "abs_mass_on_cover": 0.743372207645889,
+        "mean_signed_sum": 1.0000383173358476,
+        "mean_sum_abs": 1.6870729344964677,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9867439933719967,
+        "donor_same_slots": 0.9867439933719967,
+        "donor_aligned": 0.9867439933719967,
+        "mix_aligned": 0.9867439933719967
+      },
+      {
+        "bank": 4,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 1.0,
+        "abs_mass_on_cover": 0.750371790719329,
+        "mean_signed_sum": 0.9993117830596251,
+        "mean_sum_abs": 1.682340794081439,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9867439933719967,
+        "donor_same_slots": 0.9867439933719967,
+        "donor_aligned": 0.9867439933719967,
+        "mix_aligned": 0.9867439933719967
+      },
+      {
+        "bank": 5,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 1.0,
+        "abs_mass_on_cover": 0.7745355753967592,
+        "mean_signed_sum": 1.0007001375167912,
+        "mean_sum_abs": 1.5698592831429201,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9867439933719967,
+        "donor_same_slots": 0.9867439933719967,
+        "donor_aligned": 0.9867439933719967,
+        "mix_aligned": 0.9867439933719967
+      },
+      {
+        "bank": 6,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 1.0,
+        "abs_mass_on_cover": 0.7933301380188119,
+        "mean_signed_sum": 0.9977947422342391,
+        "mean_sum_abs": 1.5223477551500104,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9867439933719967,
+        "donor_same_slots": 0.9867439933719967,
+        "donor_aligned": 0.9867439933719967,
+        "mix_aligned": 0.9867439933719967
+      },
+      {
+        "bank": 7,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 1.0,
+        "abs_mass_on_cover": 0.7824755214135457,
+        "mean_signed_sum": 0.9992586765149792,
+        "mean_sum_abs": 1.542741351414098,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9867439933719967,
+        "donor_same_slots": 0.9867439933719967,
+        "donor_aligned": 0.9867439933719967,
+        "mix_aligned": 0.9867439933719967
+      }
+    ],
+    "phase": [
+      {
+        "bank": 0,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 0.9743164871582436,
+        "abs_mass_on_cover": 0.611020454559123,
+        "mean_signed_sum": 0.8651350005305841,
+        "mean_sum_abs": 2.667354329206922,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9469759734879868,
+        "donor_same_slots": 0.9469759734879868,
+        "donor_aligned": 0.9469759734879868,
+        "mix_aligned": 0.9850869925434963
+      },
+      {
+        "bank": 1,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 0.9668599834299917,
+        "abs_mass_on_cover": 0.6184335083627547,
+        "mean_signed_sum": 0.8698764987076801,
+        "mean_sum_abs": 2.6414406083532307,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9444904722452361,
+        "donor_same_slots": 0.9444904722452361,
+        "donor_aligned": 0.9444904722452361,
+        "mix_aligned": 0.9842584921292461
+      },
+      {
+        "bank": 2,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 0.9668599834299917,
+        "abs_mass_on_cover": 0.6166846372701881,
+        "mean_signed_sum": 0.8707400214778396,
+        "mean_sum_abs": 2.643782378912365,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9486329743164872,
+        "donor_same_slots": 0.9486329743164872,
+        "donor_aligned": 0.9486329743164872,
+        "mix_aligned": 0.9842584921292461
+      },
+      {
+        "bank": 3,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 0.9668599834299917,
+        "abs_mass_on_cover": 0.6157846997723588,
+        "mean_signed_sum": 0.8711763489577945,
+        "mean_sum_abs": 2.6442362593030873,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9461474730737366,
+        "donor_same_slots": 0.9461474730737366,
+        "donor_aligned": 0.9461474730737366,
+        "mix_aligned": 0.9817729908864954
+      },
+      {
+        "bank": 4,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 0.9668599834299917,
+        "abs_mass_on_cover": 0.6224137023342237,
+        "mean_signed_sum": 0.875668690199469,
+        "mean_sum_abs": 2.6381348962040163,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.947804473902237,
+        "donor_same_slots": 0.947804473902237,
+        "donor_aligned": 0.947804473902237,
+        "mix_aligned": 0.9826014913007457
+      },
+      {
+        "bank": 5,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 0.9569179784589892,
+        "abs_mass_on_cover": 0.6224400477001106,
+        "mean_signed_sum": 0.8565713890118855,
+        "mean_sum_abs": 2.6536581119156706,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.947804473902237,
+        "donor_same_slots": 0.947804473902237,
+        "donor_aligned": 0.947804473902237,
+        "mix_aligned": 0.9850869925434963
+      },
+      {
+        "bank": 6,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 0.9618889809444905,
+        "abs_mass_on_cover": 0.6318763533841996,
+        "mean_signed_sum": 0.8616146327314587,
+        "mean_sum_abs": 2.6523121974224537,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.9461474730737366,
+        "donor_same_slots": 0.9461474730737366,
+        "donor_aligned": 0.9461474730737366,
+        "mix_aligned": 0.9850869925434963
+      },
+      {
+        "bank": 7,
+        "projected_top_cover": 1.0,
+        "effective_top_cover": 0.9635459817729909,
+        "abs_mass_on_cover": 0.6249095555727271,
+        "mean_signed_sum": 0.8696657244507011,
+        "mean_sum_abs": 2.6548745173428623,
+        "p50_projected_top_distance": 0.0,
+        "p50_effective_top_distance": 0.0,
+        "direct": 0.947804473902237,
+        "donor_same_slots": 0.947804473902237,
+        "donor_aligned": 0.947804473902237,
+        "mix_aligned": 0.9826014913007457
+      }
+    ],
+    "episode_bootstrap": {
+      "donor_same_slots_minus_direct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "donor_aligned_minus_direct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mix_aligned_minus_direct": [
+        0.00010356255178127589,
+        0.0,
+        0.0003211303789338471
+      ],
+      "donor_aligned_minus_same_slots": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "unwritten": {
+    "requests": 280,
+    "episodes": 32,
+    "cells": 1562,
+    "geometry": {
+      "best_cover": 0.9782330345710627,
+      "near_cover": 0.3501920614596671,
+      "near_oracle_cover": 0.5793854033290653,
+      "raw_cover": 0.2906530089628681,
+      "learned_slot_hits": 1.0
+    },
+    "oracle_donor_correspondence": 1.0,
+    "max_cosine_supported_min": 0.9900826037107608,
+    "max_cosine_unsupported_max": 0.5306515710920887,
+    "matching_slot_cos": 0.9968879987916056,
+    "p50_p90_pose_distances": {
+      "nearest_distance": [
+        2.0,
+        4.0
+      ],
+      "raw_top_distance": [
+        11.0,
+        31.099999999999994
+      ],
+      "best_cover_distance": [
+        3.0,
+        8.0
+      ]
+    },
+    "projected": [
+      {
+        "bank": 0,
+        "projected_top_cover": 0.2234314980793854,
+        "effective_top_cover": 0.24199743918053776,
+        "abs_mass_on_cover": 0.14460148181902965,
+        "mean_signed_sum": 0.9151564715170001,
+        "mean_sum_abs": 10.802073198896636,
+        "p50_projected_top_distance": 11.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.3880890052356021,
+        "donor_same_slots": 0.5215968586387435,
+        "donor_aligned": 0.974476439790576,
+        "mix_aligned": 0.6210732984293194
+      },
+      {
+        "bank": 1,
+        "projected_top_cover": 0.22919334186939821,
+        "effective_top_cover": 0.2573623559539053,
+        "abs_mass_on_cover": 0.14455683445103434,
+        "mean_signed_sum": 0.9532305072576231,
+        "mean_sum_abs": 10.754297011718656,
+        "p50_projected_top_distance": 11.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.4031413612565445,
+        "donor_same_slots": 0.5229057591623036,
+        "donor_aligned": 0.9764397905759162,
+        "mix_aligned": 0.6034031413612565
+      },
+      {
+        "bank": 2,
+        "projected_top_cover": 0.22407170294494239,
+        "effective_top_cover": 0.24903969270166454,
+        "abs_mass_on_cover": 0.1445460703628812,
+        "mean_signed_sum": 0.9445931279924994,
+        "mean_sum_abs": 10.950637689138391,
+        "p50_projected_top_distance": 11.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.3959424083769634,
+        "donor_same_slots": 0.5222513089005235,
+        "donor_aligned": 0.975130890052356,
+        "mix_aligned": 0.6282722513089005
+      },
+      {
+        "bank": 3,
+        "projected_top_cover": 0.2323943661971831,
+        "effective_top_cover": 0.26568501920614596,
+        "abs_mass_on_cover": 0.14571812537174014,
+        "mean_signed_sum": 0.9475866010316528,
+        "mean_sum_abs": 10.820310390205703,
+        "p50_projected_top_distance": 11.0,
+        "p50_effective_top_distance": 9.0,
+        "direct": 0.3776178010471204,
+        "donor_same_slots": 0.5215968586387435,
+        "donor_aligned": 0.9757853403141361,
+        "mix_aligned": 0.6276178010471204
+      },
+      {
+        "bank": 4,
+        "projected_top_cover": 0.2176696542893726,
+        "effective_top_cover": 0.2087067861715749,
+        "abs_mass_on_cover": 0.14106516714812264,
+        "mean_signed_sum": 0.9614580345748511,
+        "mean_sum_abs": 10.835735352910337,
+        "p50_projected_top_distance": 12.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.38612565445026176,
+        "donor_same_slots": 0.5222513089005235,
+        "donor_aligned": 0.9764397905759162,
+        "mix_aligned": 0.5929319371727748
+      },
+      {
+        "bank": 5,
+        "projected_top_cover": 0.21382842509603073,
+        "effective_top_cover": 0.2599231754161332,
+        "abs_mass_on_cover": 0.1413825845494117,
+        "mean_signed_sum": 0.9514259005272013,
+        "mean_sum_abs": 11.230098334819901,
+        "p50_projected_top_distance": 10.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.3887434554973822,
+        "donor_same_slots": 0.5196335078534031,
+        "donor_aligned": 0.9738219895287958,
+        "mix_aligned": 0.5968586387434555
+      },
+      {
+        "bank": 6,
+        "projected_top_cover": 0.21254801536491677,
+        "effective_top_cover": 0.27848911651728553,
+        "abs_mass_on_cover": 0.1430892089187709,
+        "mean_signed_sum": 0.9903869417108461,
+        "mean_sum_abs": 11.35701888275475,
+        "p50_projected_top_distance": 12.0,
+        "p50_effective_top_distance": 9.5,
+        "direct": 0.3776178010471204,
+        "donor_same_slots": 0.5222513089005235,
+        "donor_aligned": 0.9738219895287958,
+        "mix_aligned": 0.6269633507853403
+      },
+      {
+        "bank": 7,
+        "projected_top_cover": 0.235595390524968,
+        "effective_top_cover": 0.24199743918053776,
+        "abs_mass_on_cover": 0.1441068774965272,
+        "mean_signed_sum": 0.9723244722475031,
+        "mean_sum_abs": 11.251139597787601,
+        "p50_projected_top_distance": 12.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.40575916230366493,
+        "donor_same_slots": 0.5209424083769634,
+        "donor_aligned": 0.9731675392670157,
+        "mix_aligned": 0.6564136125654451
+      }
+    ],
+    "phase": [
+      {
+        "bank": 0,
+        "projected_top_cover": 0.2234314980793854,
+        "effective_top_cover": 0.25032010243277847,
+        "abs_mass_on_cover": 0.14882986326433362,
+        "mean_signed_sum": -0.20734709171364937,
+        "mean_sum_abs": 17.43069866949408,
+        "p50_projected_top_distance": 11.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.287303664921466,
+        "donor_same_slots": 0.5039267015706806,
+        "donor_aligned": 0.9240837696335078,
+        "mix_aligned": 0.49214659685863876
+      },
+      {
+        "bank": 1,
+        "projected_top_cover": 0.22919334186939821,
+        "effective_top_cover": 0.24583866837387963,
+        "abs_mass_on_cover": 0.14956078624364644,
+        "mean_signed_sum": -0.20675579328452173,
+        "mean_sum_abs": 17.689473826171557,
+        "p50_projected_top_distance": 11.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.28861256544502617,
+        "donor_same_slots": 0.5052356020942408,
+        "donor_aligned": 0.9201570680628273,
+        "mix_aligned": 0.4993455497382199
+      },
+      {
+        "bank": 2,
+        "projected_top_cover": 0.22407170294494239,
+        "effective_top_cover": 0.2560819462227913,
+        "abs_mass_on_cover": 0.14971780266968324,
+        "mean_signed_sum": -0.20650651318357283,
+        "mean_sum_abs": 17.568287449232198,
+        "p50_projected_top_distance": 11.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.2912303664921466,
+        "donor_same_slots": 0.506544502617801,
+        "donor_aligned": 0.9221204188481675,
+        "mix_aligned": 0.4954188481675393
+      },
+      {
+        "bank": 3,
+        "projected_top_cover": 0.2323943661971831,
+        "effective_top_cover": 0.23943661971830985,
+        "abs_mass_on_cover": 0.14906231125818753,
+        "mean_signed_sum": -0.20521318733301291,
+        "mean_sum_abs": 17.55346797217654,
+        "p50_projected_top_distance": 11.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.28861256544502617,
+        "donor_same_slots": 0.5058900523560209,
+        "donor_aligned": 0.9214659685863874,
+        "mix_aligned": 0.4973821989528796
+      },
+      {
+        "bank": 4,
+        "projected_top_cover": 0.2176696542893726,
+        "effective_top_cover": 0.2573623559539053,
+        "abs_mass_on_cover": 0.14967828308939488,
+        "mean_signed_sum": -0.2018123843475898,
+        "mean_sum_abs": 17.549189461261815,
+        "p50_projected_top_distance": 12.0,
+        "p50_effective_top_distance": 10.0,
+        "direct": 0.2925392670157068,
+        "donor_same_slots": 0.5045811518324608,
+        "donor_aligned": 0.9208115183246073,
+        "mix_aligned": 0.4993455497382199
+      },
+      {
+        "bank": 5,
+        "projected_top_cover": 0.21382842509603073,
+        "effective_top_cover": 0.23943661971830985,
+        "abs_mass_on_cover": 0.14812531678362534,
+        "mean_signed_sum": -0.20914410664555055,
+        "mean_sum_abs": 19.083842422401986,
+        "p50_projected_top_distance": 10.0,
+        "p50_effective_top_distance": 10.5,
+        "direct": 0.2892670157068063,
+        "donor_same_slots": 0.5032722513089005,
+        "donor_aligned": 0.9208115183246073,
+        "mix_aligned": 0.4954188481675393
+      },
+      {
+        "bank": 6,
+        "projected_top_cover": 0.21254801536491677,
+        "effective_top_cover": 0.2330345710627401,
+        "abs_mass_on_cover": 0.14777429798416028,
+        "mean_signed_sum": -0.19723070879219565,
+        "mean_sum_abs": 20.041393709988828,
+        "p50_projected_top_distance": 12.0,
+        "p50_effective_top_distance": 11.0,
+        "direct": 0.2931937172774869,
+        "donor_same_slots": 0.5013089005235603,
+        "donor_aligned": 0.9136125654450262,
+        "mix_aligned": 0.49018324607329844
+      },
+      {
+        "bank": 7,
+        "projected_top_cover": 0.235595390524968,
+        "effective_top_cover": 0.23751600512163892,
+        "abs_mass_on_cover": 0.14762232315102783,
+        "mean_signed_sum": -0.2092617897687063,
+        "mean_sum_abs": 19.7849591622292,
+        "p50_projected_top_distance": 12.0,
+        "p50_effective_top_distance": 11.0,
+        "direct": 0.2951570680628272,
+        "donor_same_slots": 0.5013089005235603,
+        "donor_aligned": 0.9142670157068062,
+        "mix_aligned": 0.4862565445026178
+      }
+    ],
+    "episode_bootstrap": {
+      "donor_same_slots_minus_direct": [
+        0.1312990837696335,
+        0.09598231785280315,
+        0.16529338500500917
+      ],
+      "donor_aligned_minus_direct": [
+        0.584505890052356,
+        0.5374326560643197,
+        0.6255261175704392
+      ],
+      "mix_aligned_minus_direct": [
+        0.22881217277486912,
+        0.18609030642017835,
+        0.2680864403929583
+      ],
+      "donor_aligned_minus_same_slots": [
+        0.45320680628272253,
+        0.4049074322568068,
+        0.4968689827157152
+      ]
+    }
+  }
+}

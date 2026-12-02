@@ -762,15 +762,15 @@ def readout(weights, label, smoke=False):
     sub, eps, grids, so, n = readout_panel(cfg, smoke)
     keys = ('creature_mass', 'creature_share', 'free_mass', 'free_share', 'hud_mass', 'argmax_creature', 'night',
             'entropy', 'reward', 'chosen_cat')
-    rows, ep_rows = {k: [] for k in keys}, []
+    rows, ep_rows, pis, wins = {k: [] for k in keys}, [], [], []
     chooser = 'controller' in extra
     if chooser:
         scratch = tempfile.mkdtemp(prefix='readout-', dir=str(OUT))
         ctrl = C.Controller(model, cfg, scratch, DEV)
         ctrl.head.load_state_dict(extra['controller']['head'])
     P = cfg['data']['context_prefix']
-    for a in range(0, len(eps), 16):
-        batch = list(range(a, min(a + 16, len(eps))))
+    for a in range(0, len(eps), CFG['eval']['readout_batch']):
+        batch = list(range(a, min(a + CFG['eval']['readout_batch'], len(eps))))
         chunk = D.gather(eps, [[(j, j + 1, t, 4, 4) for t in range(n)] for j in batch])
         B = len(batch)
         if chooser:                                                      # its policy rows: eligible frames t >= P
@@ -791,8 +791,10 @@ def readout(weights, label, smoke=False):
                 if np.isnan(pi[bi, t]).any():
                     continue
                 creature, free, hud = policy_rows(rows, pi[bi, t], grids[j]['grid'][t], sub['s_light'][so[j] + t] < 0.5)
+                pis.append(pi[bi, t])
                 if chosen is not None:
                     w = chosen[bi, t]
+                    wins.append(w)
                     rows['chosen_cat'].append(0 if creature[w] else 2 if hud[w] else 1)
                     rows['reward'].append(rew[bi, t])
                 else:
@@ -801,6 +803,13 @@ def readout(weights, label, smoke=False):
     if chooser:
         rows.pop('reward'), rows.pop('chosen_cat')
     out = summarise(rows, ep_rows)
+    night, pis = np.asarray(rows['night']), np.asarray(pis)            # by window (12-03): which windows, and their drive
+    for period, m in (('day', night == 0), ('night', night == 1)):
+        out[period]['mass_by_window'] = pis[m].mean(0).tolist() if m.any() else None
+        if wins and m.any():
+            w, r = np.asarray(wins)[m], np.asarray(rows['reward'])[m]
+            out[period]['chosen_by_window'] = np.bincount(w, minlength=49).tolist()
+            out[period]['drive_by_window'] = [float(r[w == k].mean()) if (w == k).any() else None for k in range(49)]
     out['policy'] = 'continued chooser' if chooser else 'eye'
     (OUT / 'eval').mkdir(parents=True, exist_ok=True)
     (OUT / 'eval' / f'readout_{label}.json').write_text(json.dumps(out, indent=1) + '\n')
@@ -813,15 +822,17 @@ def habituation(weights, label, smoke=False, every=8, bootstrap=2000):
     the eye's state is forked before its act: branch A takes the eye's own window w, branch B a window sharing no cell
     with w (uniform among those). Both then see the same real frame t + 1. Read in each branch: the policy's mass on w at
     t + 1, and the drive if w were looked at again at t + 1 (one more fork per branch). Habituation: mass_B - mass_A > 0,
-    and the remaining information drive_B - drive_A > 0. Kept for analysis: the player didn't move between t and t + 1
+    and the remaining information drive_B - drive_A > 0. Also w's log-odds under the learned softmax, B - A > 0 =
+    habituation (12-03: a saturated softmax leaves the floored mass at 0.8041 or 0.0041, blind to graded change).
+    Kept for analysis: the player didn't move between t and t + 1
     (Craftax's camera follows the player, so w shows the same world cells), split by w's category and by whether w's
     creature content changed. Episode-bootstrap 95% intervals."""
     model, cfg, _ = load(weights)
     sub, eps, grids, so, n = readout_panel(cfg, smoke)
     win = C.WIN.numpy()
     rows = []
-    for a in range(0, len(eps), 16):
-        batch = list(range(a, min(a + 16, len(eps))))
+    for a in range(0, len(eps), CFG['eval']['readout_batch']):
+        batch = list(range(a, min(a + CFG['eval']['readout_batch'], len(eps))))
         chunk = D.gather(eps, [[(j, j + 1, t, 4, 4) for t in range(n)] for j in batch])
         B = len(batch)
         carry, cache_b, record = model.belief.initial(B, DEV), torch.zeros(B, 1, cfg['belief']['width'], device=DEV), \
@@ -846,6 +857,8 @@ def habituation(weights, label, smoke=False, every=8, bootstrap=2000):
             ra = a_branch.act(la, forced=choice)[2]
             rb = b_branch.act(lb, forced=choice)[2]
             ma, mb = executed(la).gather(1, choice[:, None])[:, 0], executed(lb).gather(1, choice[:, None])[:, 0]
+            odds = lambda lg: lg.float().gather(1, choice[:, None])[:, 0] - \
+                lg.float().scatter(1, choice[:, None], float('-inf')).logsumexp(1)   # w's log-odds, learned softmax
             for bi, j in enumerate(batch):
                 pos = sub['s_pos'][so[j] + t: so[j] + t + 2]
                 creature_t, _, hud = categories(grids[j]['grid'][t])
@@ -855,7 +868,8 @@ def habituation(weights, label, smoke=False, every=8, bootstrap=2000):
                 rows.append(dict(ep=j, t=t, static=bool((pos[0] == pos[1]).all()),
                                  category='creature' if creature_t[w[bi]] else 'hud' if hud[w[bi]] else 'free',
                                  changed=bool((cells_t[wc] != cells_u[wc]).any()),
-                                 mass_a=float(ma[bi]), mass_b=float(mb[bi]), drive_a=float(ra[bi]), drive_b=float(rb[bi])))
+                                 mass_a=float(ma[bi]), mass_b=float(mb[bi]), drive_a=float(ra[bi]), drive_b=float(rb[bi]),
+                                 odds_a=float(odds(la)[bi]), odds_b=float(odds(lb)[bi])))
     frame = {k: np.asarray([r[k] for r in rows]) for k in rows[0]}
     eps_u = np.unique(frame['ep'])
     boot = np.random.default_rng(1203).integers(len(eps_u), size=(bootstrap, len(eps_u)))
@@ -875,7 +889,8 @@ def habituation(weights, label, smoke=False, every=8, bootstrap=2000):
                        ('static_changed', frame['static'] & frame['changed']),
                        *[(f'static_{c}', frame['static'] & (frame['category'] == c)) for c in ('creature', 'free', 'hud')],
                        ('moved_all', ~frame['static'])):
-        out[name] = {'policy_mass_on_w': stat(mask, 'mass'), 'drive_at_w': stat(mask, 'drive')}
+        out[name] = {'policy_mass_on_w': stat(mask, 'mass'), 'drive_at_w': stat(mask, 'drive'),
+                     'log_odds_of_w': stat(mask, 'odds')}
     out['probes'] = len(rows)
     (OUT / 'eval').mkdir(parents=True, exist_ok=True)
     (OUT / 'eval' / f'habituation_{label}.json').write_text(json.dumps(out, indent=1) + '\n')
@@ -1045,11 +1060,11 @@ if __name__ == '__main__':
     elif ARGS[0] == 'train':
         train(ARGS[1], int(ARGS[2]), smoke='smoke' in ARGS)
     elif ARGS[0] == 'monitor':
-        monitor(ARGS[1] if ARGS[1] == 'start' else Path(ARGS[1]), ARGS[2], smoke='smoke' in ARGS)
+        monitor(ARGS[1] if ARGS[1] == 'start' else Path(ARGS[1]), 'smoke_' * ('smoke' in ARGS) + ARGS[2], smoke='smoke' in ARGS)
     elif ARGS[0] == 'readout':
-        readout(ARGS[1] if ARGS[1] == 'start' else Path(ARGS[1]), ARGS[2], smoke='smoke' in ARGS)
+        readout(ARGS[1] if ARGS[1] == 'start' else Path(ARGS[1]), 'smoke_' * ('smoke' in ARGS) + ARGS[2], smoke='smoke' in ARGS)
     elif ARGS[0] == 'habituation':
-        habituation(ARGS[1] if ARGS[1] == 'start' else Path(ARGS[1]), ARGS[2], smoke='smoke' in ARGS)
+        habituation(ARGS[1] if ARGS[1] == 'start' else Path(ARGS[1]), 'smoke_' * ('smoke' in ARGS) + ARGS[2], smoke='smoke' in ARGS)
     elif ARGS[0] == 'preflight':
         preflight()
     else:

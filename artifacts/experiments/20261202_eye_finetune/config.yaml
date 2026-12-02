@@ -65,3 +65,5 @@ eval:
   readout_frames: 256
   readout_seed: 120204
   readout_skip: 8          # frames before the window is scored (the context prefix's reach)
+  readout_batch: 4         # episodes per pass: 4 x 256 frames = a training micro-batch's 16 x 64; 16 x 256 ran out of the
+                           # 6 GB in the record scan (12-03, readout-eye-3000)

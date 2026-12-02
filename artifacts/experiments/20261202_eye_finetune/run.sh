@@ -22,7 +22,9 @@ preflight() {
   available=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
   (( used <= 1350 && available >= 12582912 ))
 }
-run() { local tag=$1; shift; preflight; stage "$tag"; "$python" -m "$eye" "$@" > "$here/run/logs/$tag.log" 2>&1; }
+from=${1:-preflight}                                     # resume: skip the stages before this one
+run() { local tag=$1; shift; [[ $tag == "$from" ]] && from=; [[ -z $from ]] || return 0
+        preflight; stage "$tag"; "$python" -m "$eye" "$@" > "$here/run/logs/$tag.log" 2>&1; }
 
 run preflight preflight
 run smoke-eye train eye 3 smoke
@@ -35,6 +37,10 @@ run readout-eye-3000 readout "$here/run/eye/model_3000.pt" eye_3000
 run habituation-eye-3000 habituation "$here/run/eye/model_3000.pt" eye_3000
 run monitor-eye-3000 monitor "$here/run/eye/model_3000.pt" eye_3000
 run monitor-start monitor start start
+run readout-start readout start start                     # the untrained eye on the full panel: the drive by category
+run habituation-start habituation start start             # and the drive B - A before training (the mass is uniform)
+run readout-eye-3000-windows readout "$here/run/eye/model_3000.pt" eye_3000      # 12-03: + per-window fields
+run habituation-eye-3000-odds habituation "$here/run/eye/model_3000.pt" eye_3000  # 12-03: + log-odds
 run train-chooser train chooser 3000
 run readout-chooser-3000 readout "$here/run/chooser/model_3000.pt" chooser_3000
 run monitor-chooser-3000 monitor "$here/run/chooser/model_3000.pt" chooser_3000

@@ -1,0 +1,21 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+chunk 1 requests 0 9 s
+chunk 2 requests 0 10 s
+chunk 3 requests 0 11 s
+chunk 4 requests 0 14 s
+chunk 5 requests 0 16 s
+chunk 6 requests 0 20 s
+chunk 7 requests 0 21 s
+chunk 8 requests 0 23 s
+Captured 1248 TRAIN requests on disk
+read-in fit {'step': 1, 'denoising_loss': 3.4201691150665283, 'head_gradient_norm': 1.23130464553833}
+read-in fit {'step': 21, 'denoising_loss': 4.835846424102783, 'head_gradient_norm': 10.27013111114502}
+read-in fit {'step': 41, 'denoising_loss': 5.559018135070801, 'head_gradient_norm': 3.7289700508117676}
+read-in fit {'step': 61, 'denoising_loss': 4.8500237464904785, 'head_gradient_norm': 5.747844696044922}
+read-in fit {'step': 81, 'denoising_loss': 4.219628810882568, 'head_gradient_norm': 7.5389580726623535}
+read-in fit {'step': 101, 'denoising_loss': 4.711241722106934, 'head_gradient_norm': 5.880889892578125}
+read-in fit {'step': 121, 'denoising_loss': 6.230358123779297, 'head_gradient_norm': 3.089240550994873}
+read-in fit {'step': 141, 'denoising_loss': 2.682217597961426, 'head_gradient_norm': 1.5342273712158203}
+read-in fit {'step': 160, 'denoising_loss': 2.945688247680664, 'head_gradient_norm': 3.1446139812469482}
+fit {"training_requests": 1248, "steps": 160, "batch": 16, "log": [{"step": 1, "denoising_loss": 3.4201691150665283, "head_gradient_norm": 1.23130464553833}, {"step": 21, "denoising_loss": 4.835846424102783, "head_gradient_norm": 10.27013111114502}, {"step": 41, "denoising_loss": 5.559018135070801, "head_gradient_norm": 3.7289700508117676}, {"step": 61, "denoising_loss": 4.8500237464904785, "head_gradient_norm": 5.747844696044922}, {"step": 81, "denoising_loss": 4.219628810882568, "head_gradient_norm": 7.5389580726623535}, {"step": 101, "denoising_loss": 4.711241722106934, "head_gradient_norm": 5.880889892578125}, {"step": 121, "denoising_loss": 6.230358123779297, "head_gradient_norm": 3.089240550994873}, {"step": 141, "denoising_loss": 2.682217597961426, "head_gradient_norm": 1.5342273712158203}, {"step": 160, "denoising_loss": 2.945688247680664, "head_gradient_norm": 3.1446139812469482}]}

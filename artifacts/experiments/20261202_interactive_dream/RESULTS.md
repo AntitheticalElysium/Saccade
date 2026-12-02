@@ -112,3 +112,37 @@ From their own pages:
 | DQN Replay (`google-research/batch_rl`) | 50 M steps per game, frame-skip 4, sticky actions 0.25, legacy atari-py ROMs. TorchRL's loader shows observations of shape [84, 84] uint8. |
 
 The installed ALE runs every one of these games locally, with any action mix.
+
+## 5. The same loop with CUDA graphs (12-03, `graphs.py`)
+
+**The setup:**
+- **Graphs:** each deterministic stage of the batch-1 loop is captured once (coarse ladder, glimpse cascade, context
+  commit, record + embedding + outcome features, belief step, display decode) and replayed on static buffers.
+- **Random draws:** they stay outside the graphs, in `probe.step`'s order.
+- **Two substitutions:** the temporal position becomes a device tensor, and Mamba-3 uses the fixed one-segment layout
+  of `20261123_step_costs`.
+- **Parity was a condition for timing (Codex's review):** over 64 frames, every percept, fixation, reward,
+  termination, temporal K/V, Mamba carry, belief and record state, plus the generator's final state, had to equal the
+  native eager loop's bit for bit.
+- **Timing:** all three loops were timed from the same real start, 20 warm and 300 timed frames, each frame ending in a
+  synchronisation after its state copies.
+
+| Sampler steps | Native eager | Split eager | CUDA graphs | Graphs, frames per second | Parity, split / graphs |
+|---:|---:|---:|---:|---:|---|
+| 1 | 51.0 ms | 49.2 ms | **7.13 ms** | **140** | exact / exact |
+| 2 | 71.4 ms | 70.0 ms | **9.86 ms** | **101** | exact / exact |
+| 4 (trained) | 110.1 ms | 108.7 ms | **15.28 ms** | **65** | exact / exact |
+| 8 | 186.3 ms | 185.6 ms | **26.12 ms** | **38** | exact / exact |
+
+**What it shows:**
+- **Same computation, 7× faster:** the captured loop computes exactly what the native loop computes (every state and
+  the generator, 64 frames, all four step counts) at about one seventh of the time.
+- **Stable timing:** p95 is within 0.2% of the median under graphs (native eager: within 3%).
+- **Memory:** peak allocation 0.35–0.58 GiB.
+
+**Limits:**
+- Batch 1, P1.5, inference only.
+- A training capture needs its own check: saved tensors across frames, backward.
+- The keyboard and display loop around it is not included.
+
+[Raw results](run/graphs.json) · [Log](run/graphs.log)

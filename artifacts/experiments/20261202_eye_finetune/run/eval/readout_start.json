@@ -1,0 +1,37 @@
+{
+ "day": {
+  "frames": 112,
+  "frames_with_creature": 72,
+  "creature_mass_when_in_view": 0.1558956923480663,
+  "creature_uniform_when_in_view": 0.15589569160997732,
+  "creature_lift": 0.9999999981632247,
+  "free_lift": 0.9999999444927479,
+  "hud_lift": 1.0000000447034836,
+  "argmax_on_creature_when_in_view": 0.05555555555555555,
+  "entropy": 3.8918204307556152,
+  "entropy_uniform": 3.8918202981106265,
+  "drive_by_chosen_category": {
+   "creature": 0.8940102351563317,
+   "free": 0.5577386306489215,
+   "hud": 0.6322464401523272
+  }
+ },
+ "night": {
+  "frames": 0,
+  "frames_with_creature": 0,
+  "creature_mass_when_in_view": NaN,
+  "creature_uniform_when_in_view": NaN,
+  "creature_lift": NaN,
+  "free_lift": NaN,
+  "hud_lift": NaN,
+  "argmax_on_creature_when_in_view": NaN,
+  "entropy": NaN,
+  "entropy_uniform": 3.8918202981106265,
+  "drive_by_chosen_category": {
+   "creature": NaN,
+   "free": NaN,
+   "hud": NaN
+  }
+ },
+ "policy": "eye"
+}

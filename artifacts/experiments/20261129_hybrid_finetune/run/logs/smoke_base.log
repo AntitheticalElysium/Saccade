@@ -1,0 +1,11 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+optimizer [(3.000001850550783e-06, 0.01, 11, True), (3.000001850550783e-06, 0.0, 11, True), (1.000000616850261e-05, 0.01, 105, True), (1.000000616850261e-05, 0.0, 148, True), (0.0, 0.01, 32, False)] memory params 67712 chunk 64 micro 2 memory False
+memory after forward, micro-batch 0 1.92 GiB, peak 2.61 GiB
+memory after backward, micro-batch 0 0.49 GiB, peak 3.00 GiB
+memory after forward, micro-batch 1 1.98 GiB, peak 3.00 GiB
+memory after backward, micro-batch 1 0.49 GiB, peak 3.05 GiB
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_t3_finetune/t3.py:454: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  'gate_norm': [round(float(b.gate.norm()), 6) for b in mem.banks],
+{"update": 1, "grad_norm": 3.6177802085876465, "grad_norm_memory": 0.0, "grad_norm_backbone": 3.6177802085876465, "reward_forecast_1": 0.08122999221086502, "reward_forecast_2": 0.21872633695602417, "reward_forecast_3": 0.23380981385707855, "reward_forecast_4": 0.2529818117618561, "reward_forecast_5": 0.27039484679698944, "reward_forecast_6": 0.27827824652194977, "reward_forecast_7": 0.287275105714798, "reward_forecast_8": 0.2993518263101578, "reward_forecast": 0.34420399367809296, "cont_forecast": 0.002990337088704109, "gaze_forecast": 3.6096111536026, "g1": 0.001815158932004124, "tsp": 0.001077699416782707, "rec": 0.0007682526484131813, "reward": 0.0006060801606508903, "cont": 1.70555028433661e-10, "noise": 4.205748558044434, "sigma": [0.03900282829999924, 0.03860333189368248, 0.039966385811567307, 0.7213255167007446, 4.35900354385376], "memory_lr": 1.5e-06, "gate_norm": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "write_weight_mean_std_p05_p50_p95": [0.0, 0.0, 0.0, 0.0, 0.0], "sec_per_update": 32.24435472488403, "sec_last": 32.23751378059387, "peak_gib": 3.050957202911377, "memory_grads": {}}

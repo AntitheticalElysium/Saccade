@@ -1,0 +1,8 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+dream starts [1, 3, 4, 5, 6, 9, 10, 12, 15, 16, 17, 18, 19, 22, 23, 26]
+four_store_dream completed starts 4
+four_store_dream completed starts 8
+four_store_dream completed starts 12
+four_store_dream completed starts 16
+{"four_vs_eight": {"full": [34.943, -28.26, 192.311], "archived": [-13.757, -65.696, 89.625], "exact": [16.609, -62.109, 195.115], "shifted": [-35.377, -74.278, 73.879], "new": [-1.807, -15.97, 12.542]}, "four_vs_empty": {"full": [-32.493, -57.234, -14.183], "archived": [-80.597, -91.051, -59.591], "exact": [-83.246, -92.871, -61.002], "shifted": [-75.649, -91.68, -50.704], "new": [-21.133, -54.583, 10.677]}, "starts": 16, "horizon": 8}

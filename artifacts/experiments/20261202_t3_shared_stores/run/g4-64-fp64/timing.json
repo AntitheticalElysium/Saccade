@@ -1,0 +1,39 @@
+{
+  "stores": 4,
+  "steps": 64,
+  "updates": 6,
+  "precision": "fp64",
+  "warm_mean": 2.7858481407165527,
+  "peak_gib": 3.4511942863464355,
+  "state_bytes": 155329088,
+  "solves": 48,
+  "cold_gates": 8,
+  "compiled_seconds": 1.021519188000184,
+  "gradient_checks": [
+    {
+      "update": 2,
+      "parameter_gradients": 56,
+      "read_sites": 8
+    },
+    {
+      "update": 6,
+      "parameter_gradients": 56,
+      "read_sites": 8
+    }
+  ],
+  "phases": {
+    "data": 0.009376844787597656,
+    "chooser_prepare": 0.05302205429077148,
+    "metadata": 0.0005921023964881897,
+    "carry_in": 0.023574489402770998,
+    "route": 0.0011597823977470398,
+    "carry_out": 0.023763142204284667,
+    "loss_forward": 0.9590712341308594,
+    "backward": 1.7066278930664063,
+    "bookkeeping": 0.004478316760063172,
+    "grad_checks": 0.00738154239654541,
+    "optimizer": 0.00537199354171753,
+    "chooser_learn": 0.01466132469177246,
+    "bank_layer_forward": 0.07648069705963134
+  }
+}

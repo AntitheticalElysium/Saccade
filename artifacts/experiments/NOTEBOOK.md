@@ -15600,3 +15600,771 @@ eight-draw, 48-frame sleep rollout. Original banks and sampler settings retained
 CPU checks verified the pair banks, reproduced the archived F4 sleep summary and
 exercised queue order and resume. All 60 original pins still match. The new GPU
 readouts were deferred to the queued handoff.
+
+## 2026-11-13 — Independent review of token forecast round 2
+
+Reviewed `20261113_token_forecast_gate/RESULTS.md`, gate2.py, d1.py, sharing.py and saved per-pair data.
+At checkpoint 2, the fitted categorical head's +6/255 foil beats energy in 32/32 pairs versus 0/32 for
+plain MSE, but its oracle target-distance diagnostic gives 0/32. The fitted-head nuisance defect holds.
+The matched “unit update” is a directional derivative and uses a reward probability difference on recovery
+versus a decoded token projection on energy. The nominal ~200x ratio is not an empirical training-rate ratio.
+Paired CPU reanalysis: energy attenuation minus original cosine at checkpoint 1 is -.086 [−.158, −.010];
+at checkpoint 2 it is -.033 [−.085,+.020]. Hunger amplification minus the equal-added-norm sham has
+intervals spanning zero at all three checkpoints. This rejects a simple gain repair on those checkpoints.
+It does not clear the input route. Frozen head sharing demonstrably trades reactive precision for better
+forecast rendering of health, with joint-world effects unmeasured.
+
+CPU actor relevance check on 24 DEV backgrounds from distinct episodes, selected with seed 6153 from
+awake, drink=1, health>=4, food/energy>=3, water faced with no occupying mob, no zombie/skeleton
+within six cells and no live arrows, previously earned drink achievement, t>=9. Branches differ only
+in simulator thirst counter (20 versus 12), and renders at the fork were byte-identical. DO to drink vs
+NOOP first, then all NOOP. Four fresh common random key sequences per scene (36104 + DEV episode,
+32-step horizon), rewards zero after each branch terminates. Effect is change in the DO-minus-NOOP
+undiscounted return gap between the two phases. Source bootstrap with 10k draws, seed 8: at H8,
++.029 [.013,.046]; H16, +.036 [.017,.056]; H24, +.051 [.032,.070]; H32, +.064 [.038,.085].
+At H16 drinking helps by .054 vs .018 in the due and later phases respectively. This is a conditional
+action-value gap for a constructed low-resource cohort and fixed continuation. It does not measure
+a policy rank reversal, observable-history learnability, or a gain on natural play. No model updates.
+
+## 2026-11-14 — F6 denoiser teaching audit
+
+`20261114_f6_teaching_audit/RESULTS.md`. Frozen native route audit with matched last-eight
+visual histories and common random numbers, swapping cached past Mamba outputs and current
+Mamba outputs independently. Recovery native .46582/.00000; crossed due cache / delayed
+current .00000, delayed cache / due current .28125. Cached beliefs add .18457
+[.13181,.23926] given due current belief and no effect under delayed current belief.
+Hunger remains flat in all four conditions. The recent visual history is shared but the
+cache contains history-dependent Mamba. Third-pass event MSE reduction is not timing;
+asleep energy rises show .163/.063 true/swapped MSE lift, with timing still unestablished.
+Flow-ramp .271 relative to weight-one arithmetic corresponds to 1.82x for flat equal-mean.
+WAKE_UP already earned in 1,978/2,995 transitions out of sleep in DEV. In the sleep
+bank's 25 unearned starts, awake by12 is .46 F6 vs1 simulator. No world updates.
+
+## 2026-11-14 — Independent check of the longer reward forecast
+
+Reused the currency EDA's DEV modulo-five episode split, simulator-feature baseline,
+reward buckets including the out-of-episode class, and LightGBM fit at H4/H8. On the
+10,545 held-out asleep rows, split by whether WAKE_UP was already earned at the
+forecast origin. With unearned and earned counts of 2,829 / 7,716, fatigue gains
+in nats/row were .14989 / .00986 at H4 and .14653 / .00779 at H8. The unearned
+cohort accounted for 84.8% / 87.3% of the summed gain. A history-derived phase
+(age since entering sleep or the last energy rise while asleep, zero-based)
+matched negative simulator fatigue on 96.78% of all asleep rows and gave overall
+gains .04404 / .04395. This is an oracle reader of visible state history, not a
+trained-model or eight-frame reader. Episode bootstrap: 5,000 draws, seed 192.
+At H4 with energy 8 and WAKE_UP already earned at origin, 221/230 cases at
+fatigue -8 vs 48/2527 other phases first woke exactly four steps later; the
+corresponding counts before earning it were 165/167 vs 18/1772. No events or
+actions filtered at the forecast origin. This stratification is descriptive,
+with out-of-episode futures contributing no observed wake.
+
+Code-loss audit: share_codes.py estimates a stay/change heuristic with a
+pooled new-code distribution per cell, stratifies by some future frame facts,
+and charges the NLL on rows with any food/drink/energy digit change. The
+change-destination distribution does not exclude the current code before
+scoring. The 0.9% calculation leaves the numerator fixed and drops the moved
+denominator contribution. These values do not estimate conditional entropy,
+the cost of perfectly transporting the frame, or a bound for other scores.
+No model updates.
+
+## 2026-11-15 — Adversarial audit of the gaze-phase oracle
+
+Reviewed the oracle at 04934b0c. The before-frame counter index, episode split,
+shared initialization and minibatch order are correct. The joint refit finds
+0.02105 nats/frame of held-out KL gain on 58,103 frames. The single-counter
+test-time corruptions sum to 0.04474 nats/frame, including recovery. Scaling
+the terms to the joint gain gives no identified allocation to individual clocks.
+On the held-out eligible asleep rows, 6,739/10,153 already have sleep onset or
+an energy rise visible within the eight-frame history (counted only with the
+transition's earlier frame present). The original joint permutation supplies
+the wrong fatigue phase on 90.8% of those rows.
+
+Independent CPU fits reuse F6 checkpoint 10's frozen perception and final
+chooser, full 49-window gaze probabilities and the DEV episode fold. The
+sleep study samples up to 48 asleep, energy-under-9 origins per episode,
+from 300 fit and 150 held-out episodes (9,036/4,488 rows). All heads get
+achievement availability. The additional phase is either exact fatigue,
+steps since visible sleep onset or energy rise from the full prefix, or
+fatigue shuffled within split, achievement status, current energy and
+whether the eight recent frames all show sleep and the same energy.
+Each head starts identically and trains for 12 epochs with the same draws.
+Intervals resample held-out episodes (10,000 draws, seed 215).
+
+On already-paid sleeps (2,834 rows), true and history-derived phases save
+0.01124 and 0.01092 nats per origin against shuffle. On the stricter 909
+repeat-sleep rows (99 episodes, eight asleep frames with constant energy),
+the gains are 0.03724 [0.02741, 0.04739] and 0.03641 [0.02664, 0.04644].
+History gain there is 0.11805 on 213 rises and 0.01142 [0.00770, 0.01509]
+on 696 non-rises. A separate identical head with the phase input held at
+zero has KL 0.25164 versus 0.24922 for shuffle on the strict cohort.
+History gain against zero is 0.03883. These are sampled cohort means, not
+corpus-level loss weights or training-seed intervals. No Saccade updates.
+CPU scripts and JSON: /tmp/saccade_gaze_phase_sleep_audit.py,
+/tmp/saccade_gaze_sleep_zero_control.py, /tmp/saccade_gaze_sleep_audit_v1.json,
+/tmp/saccade_gaze_sleep_zero_control.json.
+
+Second matched refit: sample up to 48 awake origins with food or drink >0
+from 260 fit and 130 held-out episodes (12,406/6,170 rows). Each arm sees the
+same short history and gaze target. Keep one true phase at a time, against
+a refitted arm with both shuffled within split, own digit, recent digit/sleep
+stability, light band and DO vs other. Match initialization, draw order and
+10-epoch budget. Hunger and thirst independently improve held-out gaze KL by
+0.00468 [0.00221, 0.00714] and 0.00765 [0.00547, 0.00988] nats per sampled
+awake frame. With eight awake frames and an unchanged eligible digit,
+the gains are 0.00553 [0.00199, 0.00908] (3,880 food rows) and 0.00973
+[0.00677, 0.01290] (3,436 drink rows). On non-drops in these strict cohorts:
+food 0.00139 [-0.00081, 0.00366], drink 0.00640 [0.00418, 0.00869].
+These compare independent refits. The improvements cannot be added as a
+joint loss budget. As in the sleep fit the bootstrap is by held-out episode
+and covers evaluation sampling, not retraining variability.
+
+A separate CPU rule observer using the rendered state labels through the
+origin (initial counters zero, sleep-conditioned increments and visible
+intake rises) exactly reconstructs fatigue and recovery on all held-out
+origins, and hunger and thirst on 95.4% and 97.1%. Hidden intake resets at
+a full digit can still defeat the simple observer. This is evidence of
+history availability, not a learning or rollout result.
+CPU script and JSON: /tmp/saccade_gaze_phase_needs_audit.py,
+/tmp/saccade_gaze_needs_audit_v1.json. Run scripts from repository root with
+PYTHONPATH set to the root, OMP_NUM_THREADS=2, JAX_PLATFORMS=cpu,
+CUDA_VISIBLE_DEVICES empty and MAMBA_DETERMINISTIC=1. F6.1 was untouched.
+
+## 2026-11-15 — Gaze forecast and the awake resource clocks
+
+Reused F6 ckpt 10 and its frozen final chooser. First read: archived F6
+due/delayed energy (32 pairs), hunger (24), recovery reference (32) and
+natural thirst witness (one pair). The script asserts equality of the
+last eight raw frames, actions, outcomes and actual chooser inputs
+within each pair. Every target frame differs only inside the relevant
+digit cell. No gaze or model training in this read. Probability that a
+chosen crop covers the digit, due/delayed: energy .5026/.1333, hunger
+.5526/.1014, recovery .3808/.0745 and thirst .5938/.0355. Pair-bootstrap
+95% intervals for the due-minus-delayed difference: energy [.3043,.4326],
+hunger [.3488,.5473], recovery [.1985,.4163]. One natural thirst witness
+gives no interval. Mean KL to the best common forecast for the equally
+weighted branches (the Jensen-Shannon divergence) is .1296, .2010,
+.1328 and .2656 respectively, in nats per branch. This is signal in
+these selected scenes, not the expected loss gain at the corpus event
+frequency. CPU script/output: /tmp/saccade_gaze_exact_pairs.py and .json.
+
+Second read: matched complete 49-window forecast fits on the same cached
+sample as the prior needs audit, separate episode folds, one training
+seed, 10 epochs per arm. The baseline's extra input is held at zero.
+Replace it with only one phase reconstructed from past rendered HUD
+state and sleep observations, never a future state. Energy reconstruction
+matches replay fatigue exactly on every cached origin. Food and drink
+match on 95.49% and 98.75% of their strict test cohorts. Food and drink
+reconstruct from episode start, sleep and visible intake rises. Hunger
+and thirst can be reset by an intake at a full digit that this observer
+cannot see. The energy fits share an ever-slept bit, and have both the
+phase-dropped and phase-shuffled baseline. Shuffle within split,
+current energy, ever-slept, eight-frame stability, day/night and
+NOOP vs other. Action/digit/episode metadata match the cached rows.
+
+Held-out nats per origin saved against zero, full gaze KL and Bernoulli
+KL of the total probability of crops covering the relevant digit.
+Episode bootstrap 95% intervals, 10,000 draws, seed 215:
+
+| Eight awake inputs, same positive digit | N | Drops | Full KL gain | Digit coverage KL gain |
+| --- | ---: | ---: | ---: | ---: |
+| Food | 3880 | 178 | .00459 [.00138,.00788] | .00669 [.00406,.00946] |
+| Drink | 3436 | 224 | .00791 [.00513,.01080] | .00861 [.00650,.01086] |
+| Energy | 4339 | 136 | .00378 [.00135,.00626] | .00358 [.00242,.00482] |
+
+All sampled eligible awake origins: energy .00227 [.00053,.00405]
+(6164), food .00403 [.00172,.00633] and drink .00550 [.00361,.00742]
+(6170 shared rows for the latter two arms, selected with food or drink
+positive). Non-drops in the strict groups retain positive local gain
+for food .00163 [.00067,.00262], drink .00420 [.00316,.00524] and energy
+.00098 [.00044,.00155]. Full KL gains on those non-drop rows are
+.00038 [-.00152,.00221], .00457 [.00276,.00643] and
+.00178 [-.00057,.00412]. Full-distribution and marginal-coverage KL
+can move in opposite directions since the full score also includes
+placement conditional on whether a crop covers the digit.
+
+Energy before any sleep (1651 strict rows): full gain .01097
+[.00588,.01658], digit .00672 [.00426,.00937]. After sleep (2688 rows):
+full -.00064 [-.00296,.00173], digit .00165 [.00074,.00268]. Among
+88 actual drops after sleep, energy-crop probability is .1854 teacher,
+.0779 phase-dropped, .1280 history; full gain .05431 [.01940,.09496].
+On 2600 non-drops after sleep full gain -.00250 [-.00468,-.00030],
+with local -.00020 [-.00062,.00023]. This bounds the post-sleep
+claim to event/coverage gains. Over all strict energy rows the gain
+against the independently trained shuffled control is .00572
+[.00319,.00833]. Intervals describe test episodes, not retraining
+variability. These diagnostics qualify the gaze forecast target only.
+CPU scripts and results: /tmp/saccade_gaze_awake_energy_audit.py and
+.json, /tmp/saccade_gaze_visible_needs.py and .json. No world model
+updates or F6.1 changes. Before the successful runs I corrected an
+energy crop-count assertion that ignored the screen edge, the pair
+reader's input dtype and the natural-thirst origin/target slice.
+
+## 2026-11-15 — Review of gaze-only learnability before launch
+
+Reviewed 8b3e3614. CPU intervention with two real DEV windows (start and
+mid-episode, reference scan): edited only the final target's image, arrival
+reward and outgoing action. Both corresponding teacher targets changed.
+The student short history, post-action beliefs and preceding teacher
+targets stayed bitwise identical. No code or F6.1 changes.
+
+Adversarial DEV control: LightGBM on episode step and previous-frame
+lighting scalar only (31 leaves, learning rate .06, min leaf 50, 200
+rounds, folds 0–3 fit, 4 held out). No counter, action, resource digit
+or recurrent belief input. The proposed “shortcut_free” mask was used
+for both fitting and evaluation. Natural / shortcut-cohort AP: food
+.3289/.2132 (23,838 eligible, 1,176 drops in the latter), drink
+.3585/.2413 (19,526/1,305), awake energy .2426/.0432 (26,585/981),
+sleep rise .0970/.2543 (2,510/609; cohort base rate .2426).
+The corresponding natural promotion bars are .0798/.0852/.1892/.3673.
+Checksums aside, the cohorts remove particular visible reset cues
+and much of the energy episode-start shortcut. They leave other
+correlations with elapsed time. Adding every tested period modulo
+to that control did not materially increase the natural APs.
+Script and output in /tmp/saccade_gaze_learnability_review_time_light.py
+and /tmp/saccade_gaze_learnability_time_light.json.
+
+Pair gate in gaze.py uses the trained due-minus-delayed interval against
+zero, even if the fitted frozen arm already has that contrast. Compare
+the two contrasts pair by pair and score both forecasts against the real
+gaze target. Awake energy and hunger have genuine exact aliases. Repeat
+sleep and thirst currently have only observational cohort bars. The
+norm comparison measures a shared-batch objective gradient, not the
+direction of change on matched clock phase. A5 is a historical negative
+reference with a different window/carry/optimizer contract. Treat the
+1500-update quarter-label bars as screening thresholds, and bound any
+null to the continuation and tested budget. No GPU test or launch.
+
+## 2026-11-15 — Gaze-only result and the F6.1 sleep gap
+
+Reviewed gaze learnability result 15398258 and the archived F6.1 dissection.
+The official gaze-only verdict is event readability beyond time and light
+for the asleep rise. The exact energy/food banks stay flat. Recovery AP
+.541 -> .156 on the adapted belief. Clause “phase taught” would require an
+exact-history phase check, which the gaze experiment has no sleep bank for.
+
+Repeat-sleep comparison on CPU: same 2,510 DEV rows from 123 held-out
+episodes, same cross-fit event offset, same probe and paired episode
+bootstrap (10,000 draws seed 215). Relative to their own archived F6
+control, final gaze-only and final F6.1 improve loss by .02616 and .01188
+nats/origin. Difference of gains .01428 [.00397,.02503]. Adding previous
+HUD levels and direction to time+light gives .02652 versus .01168, paired
+difference .01484 [.00527,.02528]. The archived F6 control arrays differ
+(GPU/bf16 gaze path vs CPU/reference dissection, mean abs .00855), so each
+arm is differenced against its corresponding F6 readout. The figures
+describe these two representations, without holding the training recipe
+or seed variance fixed. CPU script /tmp/saccade_compare_sleep_teachers.py.
+
+Sleep hazard CPU check: require continuous survival, sleep and exactly
+energy 8 before query. Earlier code used energy <9. Ignore the initial
+simulator-prefix prediction as in the archived belief probe. Quiet bank:
+11/210 at the due step, .0524 scene-bootstrap 95% [.020,.091] using
+10,000 draws, seed 66. Repeat: 13/307, .0423 [.0207,.0669]. The DEV-trained
+probe averages .6167/.3815 in those cohorts at due, versus .0486/.1394
+before. On actual drawn events at due its AP is .062/.067 (base .052/.042).
+It reads simulator timing on generated beliefs. Its sigmoid outputs do
+not calibrate a native event probability. The F6.1 memory_out linear map
+is full column rank in fp64 (1024 x 256, min/max singular value .538/3.147).
+This rules out an exact nullspace at that projection, not loss of useful
+conditioning after the projection. CPU script /tmp/saccade_review_sleep_f61.py.
+No training, GPU calls, or job changes.
+
+## 2026-11-15 — Awake timing from explicit observation duration
+
+See `20261115_awake_duration/RESULTS.md` and the CPU instruments. One
+label-free classifier predicts next-frame patch change across all cells.
+The only matched feature difference is capped eight-frame duration
+versus full elapsed duration of local appearance. Normalized-key
+AP after sleep rises .128 -> .603 food, .151 -> .675 thirst,
+.039 -> .954 awake energy. On exact-input hunger/energy banks, the
+full key separates 24/24 and 32/32 respectively. An older +3/255
+brightness pulse erases the discrimination with an exact RGB
+key and leaves the normalized key's predictions unchanged. Uses
+real coarse observations, with latent matching and denoiser uptake
+still untested. No canonical code, GPU or job changes.
+
+## 2026-11-15 — Reuse of Mamba's state for slow visual traces
+
+See `20261115_mamba_timescales/RESULTS.md`. Frozen nonlinear F6
+readers still separate recovery but neither food nor energy on
+recent-equal paired histories. Matched compact Mamba2 trained with
+retrospective trace supervision does not improve awake timing.
+Continuous state-space traces of visual features, with no matcher
+or reset state, move post-sleep AP from .050/.065/.037 to
+.423/.394/.437 in the one-scalar, two-timescale raw trace with no
+absolute step input. With actual frozen F6 periphery and a write
+grounded to observed shape, shared short/full predictor AP moves
+.049/.069/.038 to .113/.214/.064. Exact food contrast .163/.025,
+energy .015/.008. The reference selective scan fits the two
+81-feature EMAs in F6's unexpanded carry and agrees with SciPy to
+1.88e-7. None of these are native denoiser uptake measurements.
+CPU only and canonical code untouched.
+
+## 2026-11-16 — CPU audit of the raw S4D record at 4,000 updates
+
+Claude's Test 2 (`20261116_temporal_memory/record_ft.py`) remains live.
+It freezes F6.1 perception and Mamba, and adapts G1 with a fixed
+per-location S4D-Lin record of raw coarse tokens. The 4,000-update
+generation read on the original energy bank is .0244 due / .0000
+delayed against exact recency .704 /.000 at the same budget.
+
+Reused Measurement 4's episode split, per-episode fit rows and
+label-free target (next token change >1). Froze the raw record and
+the 4,000-update denoiser input map. Compared fitted readers on the
+same natural DEV cohort and on both banks of 32 exact-history energy
+pairs. All natural APs evaluate true drops. Pair scores are means
+from a visual-change classifier and do not calibrate native event
+probability on the constructed banks.
+
+| CPU reader | Natural energy AP | Original due / delayed | On-schedule due / delayed |
+| --- | ---: | ---: | ---: |
+| Raw record, linear | .8041 | .000025 / .00404 | .34305 / .98826 |
+| 4k projected record, linear | .4415 | .00274 / .01586 | .00939 / .05299 |
+| Raw record, trees | .9604 | .00379 / .000053 | .99753 / .00015 |
+| 4k projected record, trees | .9382 | .07793 / .000098 | .96808 / .00022 |
+| Exact recency, linear | .9437 | .83596 / .01124 | .83596 / .01124 |
+
+The two linear record readers rank the wrong branch in all 32 pairs
+of both banks. The tree readers rank the right branch in every pair.
+The large confidence difference between old and on-schedule banks
+persists with the same tree, so a native on-schedule read of the
+completed denoiser is the separating follow-up. The learned map
+lowers measured linear readability without eliminating the timing
+information that the fitted nonlinear reader uses. Its measured
+natural food AP falls from .3437 raw to .1196 projected with the
+linear reader. Subtracting the finite-window response to a constant
+latest token leaves natural energy AP .7826 and still orders both
+energy banks incorrectly. A DC-offset explanation alone is unsupported.
+
+CPU chunk/restart fixture with episode resets matched the unsplit
+state bitwise. Independent SciPy complex filtering matched the
+runtime feature order and values to 5.67e-7 max absolute. Editing
+an observation leaves all causal preceding records unchanged,
+including the input used to predict the edited frame. This checks
+the recurrence and feature alignment in the fixture, without
+validating every GPU training path.
+
+Scripts /tmp/saccade_record_route_audit.py, /tmp/saccade_record_route_extended.py,
+and /tmp/saccade_record_route_centered.py. Numeric outputs in
+/tmp/saccade_record_route_audit/. No job, checkpoint or canonical
+model changes.
+
+## 2026-11-16 — Comparing spatial record readouts on the same pairs
+
+CPU comparison on the prior readout audit's fit episodes, rows and
+label-free next-token-change target. Actual frozen F6.1 periphery
+tokens, exact recent-history energy banks (32 original, 32
+on-schedule). True drop labels measure the natural-frame AP only.
+
+| Record and input | Natural energy AP linear / trees | On-schedule pairs ordered correctly linear / trees |
+| --- | ---: | ---: |
+| S4D-Lin 64, raw token | .804 / .960 | 0/32 / 32/32 |
+| LegT 16, raw token | .335 / .981 | 0/32 / 32/32 |
+| LegT 64, raw token | .837 / .983 | 19/32 / 32/32 |
+| Exact recency, thresholded event | .944 / .95 | 32/32 / not re-read |
+| LegT 16, thresholded event | .730 / .93 | 32/32 / 32/32 |
+| LegT 64, thresholded event | .913 / .93 | 32/32 / not re-read |
+| S4D-Lin 64, thresholded event | .899 / .94 | 32/32 / 32/32 |
+| CogRNN 80 k8, thresholded event | .266 / .939 | 32/32 / 32/32 |
+| LegT 64, graded change | .627 / .97 | 32/32 / not re-read |
+| S4D-Lin 64, graded change | .521 / .90 | 32/32 / not re-read |
+
+Tree APs for controls marked not re-read are from earlier
+Measurements 1/2/4 on their shared fit and holdout. The newly fitted
+raw token nonlinear readers order both energy banks correctly. Their
+due scores on the original bank remain low, so ordering alone is
+insufficient evidence of predictive confidence or native use.
+Raw LegT64 linear orders 18/32 on the original bank with mean
+gap .000101, and 19/32 on schedule with gap .0192. Raw LegT16
+orders 0/32 in both. LegT64 graded change has .130/.020 mean
+scores on the on-schedule bank, versus .097/.040 for S4D graded
+and .754/.007 for LegT64 with thresholded events. Compact LegT16
+on raw food/drink tokens also relies heavily on the reader
+(.106/.131 linear, .867/.848 trees). These are fitted visual
+change scores, not calibrated native event probabilities.
+
+CPU only. No changes to the running job or code. Scripts
+/tmp/saccade_spatial_candidate_reads.py,
+/tmp/saccade_spatial_candidate_energy.py and
+/tmp/saccade_spatial_candidate_graded.py. JSON outputs under
+/tmp/saccade_spatial_candidate_reads/.
+
+## 2026-11-19 — P1.5 increment regressions
+
+The six recipe traces from F4 through P1.5 have identical observed frame and episode rows across 25.6M frames. Actual visits include 89,210 stone 2→3 and 26,829 coal 1→2 events. The same factual histories localize the failures to copying HUD digits despite clearing the faced tile. On 48 matched training histories per cohort, P1.5 remains at 68.0% stone 2→3 and 17.2% coal 1→2, against 60.7% and 12.8% on matched DEV. Moving from four to eight shortcut steps adds at most 0.52 points on the tested rows. On copied first-unlock futures a real next-digit transplant restores the existing reward head to 99.8% wood, 98.6% coal and 98.1% iron. P1.5 regresses slightly on iron-pickaxe appearance but improves joint tool-plus-cost coherence from 14.5% to 59.7%. Full protocol, code and output in [the increment audit](20261119_p15_increment_audit/RESULTS.md).
+
+## 2026-11-19 — Locating the coal copy regression
+
+The F4 → HUD-Change jump predates the record. Hash-matched source and seeded initialization confirm a changed full-frame grounding package and all ten outcome parameters starting differently. At checkpoint 5 the paired first-call coal digit response is 0.852 of the true step in F4 and 0.023 in HUD-Change, beside 0.817 and 0.789 for the faced tile. Both use the same active shortcut recipe. The target teacher labels every true coal 1→2 training digit change, and the training cause among grounding, outcome initialization and downstream gaze remains unresolved. In frozen P1.5, halving the direct record contribution while preserving its zero-input baseline raises exact coal increments from 10/64 to 25/64, with zero observed NOOP errors in both arms. Setting that contribution to zero yields 58/64 false NOOP changes. The record can reinforce an already-existing failure. [CPU localization and controls](20261119_increment_localization/RESULTS.md).
+
+## 2026-11-22 — Matched evidence for the water-rule change
+
+Frozen P1.5 checkpoint 10, 56 paired histories, eight common sampler draws per history. After the alternative +1 or +2 drink, the histories share their subsequent frames through the query. The +2 draw rates under +1 versus +2 evidence are 1.04% versus 3.13% at lag 1–7, 0% versus 0% at 9–32, and 0.63% versus 1.25% at 33–96. At lag 9–96, recent periphery tokens are identical while the drink-cell record read and predicted belief still differ. The differences show sensitivity to history and leave semantic recovery of the rule open. In the original training labels, all 41,530 positive drink changes are +1, while the observed uninterrupted decay interval switches between 21 awake frames and 41 asleep frames. [Protocol, results and raw outputs](20261122_rule_change/RESULTS.md#matched-history-and-natural-variation-eda).
+
+## 2026-11-22 — Observability of Classic rule variants
+
+CPU EDA for choosing a hidden-rule benchmark. A pixel-statistics observer distinguishes 300- versus 450-step days at 79.5% after eight elapsed frames in 768 phase-matched pairs across 24 held-out-fold scenes. The first frames are identical and scenes stay fixed. On the shared phase grid, only 3 of 87 daylight starts disagree on crossing into night within 16 steps. Zombie spawn-rate changes give less immediate evidence. On DEV, zero of 8,421 inactive-to-active zombie slots on non-DO steps enter view at activation. All 260 in-view activations overall follow DO with positive prior slot health, and three exact replays reproduce the known reactivation path. Even a perfect opportunity observer distinguishes the stock from doubled spawn rates only 56.5% in daylight and 68.0% in full dark after eight eligible trials. These measurements bound evidence availability and leave native Saccade adaptation and policy value open. [Protocol and results](20261122_rule_change/RESULTS.md#how-much-evidence-the-native-parameter-variants-provide).
+
+## 2026-11-22 — Evidence and shortcuts in a clock curriculum
+
+CPU audit on 1,009 DEV episodes and 96 stock/shorter-thirst paired replays. Clean awake intervals occur in 930/860/682 episodes for thirst/hunger/fatigue. A third uninterrupted drop by step 128 occurs in 477/147/80. For 21 versus 15 awake steps per thirst drop, stock replay matches the saved trace fields. The shorter variant terminates earlier in 31 of 96 replays and changes a tracked field beyond drink in 62. A table using elapsed age and one current drink digit identifies the regime at 81.8% over shared steps 21–64, with source episodes held out. That motivates a matched-history inference gate before expanding the rule family. [Protocol and results](20261122_rule_change/RESULTS.md#clock-curriculum-and-replay-coverage).
+
+## 2026-11-22 — First-action return on the saved S2b hold pairs
+
+CPU reanalysis of 764 paired DO/NOOP forks from 355 DEV episodes. The model chooses from eight archived P1.5 rollouts. A finite-sample reference chooses from eight simulator draws. Both score on the independent simulator half. At one step, 73.6% of the model preferences tie and favoring DO on ties matches always DO. At 16 steps the model choice gives +0.1727 over always NOOP and −0.0113 over always DO. With DO on ties it trails always DO by −0.0095 [−0.0196, −0.0003], while the simulator reference gains +0.0079 [0.0025, 0.0136]. These are collectable roots with the same random continuation after the first action, so the check audits the decision value of the forecasts and leaves actor training untested. [Protocol and scores](20261119_s2/RESULTS.md#first-action-return-audit-on-the-saved-hold-pairs-11-22).
+
+## 2026-11-22 — Passive gaze and one-step dream outcomes
+
+On frozen P1.5 checkpoint 10, held the physical draw and action fixed at 72 held-out real-history starts, with 16 paired stage-two crops at both map and HUD centre. Average absolute within-branch change in positive-reward probability was 0.122 pp, with a maximum of 5.016 pp (episode 546, frame 61, split halves +4.94 and +5.09 pp). Maximum termination change was 0.0000114 pp in a panel with only three recorded terminal transitions. The marginal reward inconsistency is localized to some starts in this panel. Policy exposure and effects under self-feeding are unmeasured. [Protocol and scores](20261119_s2/RESULTS.md#passive-gaze-and-outcome-consistency-11-22).
+
+## 2026-11-22 — Pre-look outcomes on recorded frames
+
+On frozen P1.5 checkpoint 10, matched probes trained on 39,039 transitions and scored on 42,955 transitions from disjoint DEV episodes. Before the crop, recorded periphery, lighting, the predicted belief and previous action, and the record read gave AP 0.9749/0.9665/0.9999 for positive reward, negative reward and termination. The matched after-crop probe gave 0.9743/0.9609/1.0000. Using a quarter-heart tolerance instead of rounding to whole reward units on saved S2 trajectories raises reward–health contradictions from 0.360%/0.340% (model/reader-matched simulator) to 0.817%/0.563% overall and 17.33%/8.25% among read health drops. The HUD reader sees periphery and lighting only. The check leaves outcome calibration on generated frames and agreement with the actual fine crop unmeasured. [Protocol and results](20261119_s2/RESULTS.md#pre-look-outcome-information-and-health-consistency-11-22).
+
+## 2026-11-23 — Archived chooser coverage versus uniform windows
+
+CPU reanalysis of 40,000 first-step P1.5 draws from 5,000 real starts. On the same sampled coarse frames, the archived chooser covers visible entities in 56.1% versus 19.7% of eligible draws from random-play histories and 47.8% versus 19.4% from competent histories with random action plans. On health drops identified by the coarse reader, the chooser covers the health cell in 38.4% and 31.0%, against 4.1% for uniform windows. Marginal entropy reaches 5.57 of 5.61 bits in both panels. The check measures conditional coverage. Decision value and the effect of uniform gaze on world pretraining are open. [Protocol and results](20261119_s2/RESULTS.md#archived-chooser-coverage-versus-uniform-windows-11-23).
+
+## 2026-11-23 — Return-order reliability and expert-label coverage
+
+On 337 of 764 archived `DO`/`NOOP` starts where two simulator halves agree on a strict depth-15 expected-return ordering, one P1.5 draw per action agrees/opposes/ties in 45.1%/19.9%/35.1% of pairings. The mean of eight draws per action gives 64.7%/27.0%/8.3%. This is an action-ordering check with random continuations, not a PMPO training result. Of 2,558,440 TRAIN transitions, 1,817,747 use the expert branch. Among complete eight-action windows starting with expert action, 17.2% of later targets use the random branch and 35.7% have all eight expert labels. [Protocol and results](20261119_s2/RESULTS.md#return-order-reliability-and-imitation-target-coverage-11-23).
+
+## 2026-11-23 — Sensor static and positive-only replay credit
+
+Frozen P1.5's TSP likelihood on matched physical states with four sensor-noise repeats per state. With periphery re-encoded per render, the highest-NLL window switches on 31/48 repeat pairs across eight dark scenes, and 0/48 pairs at night onset. On 250 saved DO/NOOP simulator starts with consistent depth-15 ordering and held-out action means straddling an independent baseline, 14.45% of individual returns for the lower-return action still exceed that baseline, accounting for 3.50% of its combined positive-only weight with the better action. These measure sensor-noise sensitivity and lucky returns, with learned gaze or motor effects open. [Static control](20261123_eye_drives/RESULTS.md#fixed-state-static-control-11-23), [Positive replay credit](20261119_s2/RESULTS.md#positive-replay-credit-on-real-simulator-forks-11-23).
+
+## 2026-11-23 — Belief-change reward under fixed-scene static
+
+On frozen P1.5 with recorded periphery and history held fixed, tested Claude's full-resolution versus blurred-crop belief bonus on four renderer repeats each at eight dark scenes and eight near night onset. Static alone moves corrected belief by 0.253 L2 on average in the dark panel, with a mean fine-minus-blur bonus of 0.517. The highest-bonus window changes in 11/48 dark repeat pairs, compared with 26/48 for pixel NLL under the matching fixed-periphery control. At night onset neither score changes its highest-ranked window. This measures realized score sensitivity, not a learned fixation policy. [Protocol and results](20261123_look_information/RESULTS.md#fixed-state-static-control-of-the-belief-change-bonus-11-23).
+
+## 2026-11-23 — Rebuild cost and the initial replay mixture
+
+On six long DEV episodes, frozen P1.5 needs median 42.2/167.1/336.8 ms to rebuild perception, record and Mamba from preloaded prefixes of 256/1,024/2,048 frames. The last 256 frames take about 42 ms and change the native positive-reward forecast by up to 1.83 pp at frame 2,048. The timing excludes the denoiser context cache, disk, and new agent tokens. At replay ratio 16, a single priority replay plus uniform mixing with the 2.56M-transition corpus gives an expected live-training fraction of 6.6% at 10k real steps and 9.8% at 100k. [Protocol and results](20261119_switching/STALENESS.md#cost-and-accuracy-of-rebuilding-at-policy-adoption-11-23).
+
+## 2026-11-23 — Watching runtime with a recurrent eye
+
+Matched frozen P1.5 timing on the 6 GB RTX 3060 Laptop GPU. At 16 streams, fixed-shape Mamba and CUDA graph capture reduced the old eye-work proxy from 37.32 to 10.94 ms, with identical checked outputs. At 64 streams, the captured proxy took 35.44 ms, the stateful physical/crop split took 30.48 ms, and the recurrent Mamba/periphery eye with sampled crops took 4.86 ms. Real-update timing put the retiring chooser at about 0.46 h of the original 15.31 h. Retaining one block's activations gave inconsistent timings at 256 steps; broader checkpoint removal and doubling the microbatch exhausted memory. At 25.6M frames the measured eye proxies project to about 18.24 h for the split and 15.39 h for the light eye before new training heads. The split agrees closely in common FP32 math but changes bf16 outputs. Learned gaze quality, end-to-end build cost and resident graph memory during backward remain open. [Methods and projections](20261123_step_costs/RESULTS.md#p15-training-and-three-eye-paths-on-the-6-gb-rtx-3060-laptop-gpu-11-23).
+
+## 2026-11-23 — Full-eye reuse and whole-world kernels
+
+Preparing gaze-independent coarse and record work saved about 0.06 h in projection after charging its batch pass at 64 streams; this changed bf16 outputs. Memoizing the record projection within a dream preserved sampled frames and cache exactly and trimmed eager sampler-plus-context time by 0.6–1.5%. Fusing the fixed record scan preserves state within 4.2e-7 and reduces 41.47 ms to 1.21 ms at the long training shape. Combined with mask-preserving temporal FlexAttention in P1.5 real-update timing, median updates fall 2.237→2.068 s at 64 frames and 8.438→8.242 s at 256, with a long-update outlier. Reserved memory at 256 falls 3.93→3.19 GiB. The projected full-eye watch is 17.48 h at 25.6M frames before unbuilt heads; bf16 gradient drift and actual rollout/eye parity require validation. [Protocol and results](20261123_step_costs/RESULTS.md#full-eye-reuse-and-whole-world-kernels-11-23).
+
+## 2026-11-23 — Place keys and what a single crop leaves in belief
+
+On 8,000 archived real-rendered simulator forks, the existing shift reader addresses 86.65% of 25,371 known revisits correctly, with 11.97% wrong-place reads. Rejecting shifts incompatible with the recorded action gives 97.20% correct and 1.82% wrong-place reads; step-16 pose accuracy rises from 80.37% to 95.96%. The test scores cell identity and leaves generated odometry open. In a separate P1.5 intervention with shared recorded suffixes, the dark-panel fine-versus-blur belief difference falls from 0.219 L2 to 0.082 at +16, while static alone goes from 0.135 to 0.080. The residual demonstrates influence and leaves semantic recall and any decision gain unmeasured. [Protocol and results](20261123_place_memory/RESULTS.md#sensitivity-of-revisit-lookup-to-inferred-motion-11-23).
+
+## 2026-11-23 — Comparing payloads for world-addressed terrain
+
+Frozen P1.5 tokens with shared oracle addresses. Readouts fit 20,185 revisit cells from 48 TRAIN episodes and score 22,497 from 64 DEV episodes. Last-seen, compact EMA, paused S4D, and elapsed S4D terrain accuracy is 98.09/97.93/98.12/93.65%. The paused-minus-last interval is [−0.27, +0.34] pp. On 6,026 cells with a different inward neighbour, the same accuracies are 96.83/96.71/96.61/87.82%. The 16-value last token matches the 1,024-value paused trace on this diagnostic, and physical-time decay degrades the readout. This leaves dynamic and fine evidence, the trained world’s use of memory and navigation open. [Protocol and results](20261123_place_memory/RESULTS.md#which-features-to-keep-at-a-world-address-11-23).
+
+## 2026-11-23 — Coarse route coverage and unsupported dream writes
+
+Two CPU reanalyses. In 1,540 thirsty snapshots without visible water, 1,275 admit a known 32-move route to remembered water using the full coarse layout. Coarse writes limited to the archived P1.5 chooser retain 89.59% of those routes [84.48, 94.14]; giving the same sampled targets the full route layout raises retention to 96.75%. Exact labelled observations and poses are shared, and route feasibility ignores dynamic entities. In a separate edit-free prefix of saved S2 forecasts, P1.5's terrain reading disagrees with the real place anchor on 32.22% of re-entries versus 1.58% on real-rendered continuations through the same reader and action-constrained motion. The write check leaves pose/reader contributions and a future store-trained world's performance open. [Route coverage](20261123_place_memory/RESULTS.md#coarse-map-coverage-and-routes-to-off-screen-water-11-23), [Dream writes](20261123_place_memory/RESULTS.md#unconditional-writes-from-dream-renders-11-23).
+
+## 2026-11-23 — Place-address precision, write credit, and contextual salience
+
+With action-constrained visual poses, widening exact lookup to a one-cell neighbourhood increases correct identity recall from 97.20% to 97.81% on 25,371 revisits and includes a wrong-place candidate in every query. A radius of three gives no further gain in this panel. Uniform chunk-phase estimates from 84,901 revisit events put prior coarse writes in the same chunk 52.46%/77.97% of the time at 64/256 frames. With archived-chooser fixation histories the fine-write coverage over all coarse revisits is 31.09%/56.83%. Hidden mob direction labels differ from the same identity's last observed direction in 12.98% (zombies) and 21.27% (cows) of the belief-probe test examples. On the off-screen water routing panel, 216 snapshots have a pivotal remembered path or grass cell while their chosen water cell is redundant. [Keys, labels and chunks](20261123_place_memory/RESULTS.md#address-precision-and-how-often-reads-can-teach-their-writes-11-23), [Entry deletion](20261123_place_memory/RESULTS.md#context-dependent-value-of-a-single-place-entry-11-23).
+
+## 2026-11-23 — Coarse-pixel motion estimation and integration drift
+
+A CPU baseline on 48 DEV episodes compares staying with the commanded step using prior and current coarse RGB. It gets 84.89% of 5,422 movement commands and 65.96% of 10,148 rolling 16-transition displacements right, against 82.07% and 32.75% for command-only integration. At light < 0.5, single-step accuracy is 71.73% versus 81.23% for command only. The archived learned shift reader used a separate forked panel. Generated motion, calibration and map recovery remain open. [Protocol and results](20261123_place_memory/RESULTS.md#two-hypothesis-coarse-pixel-odometry-11-23).
+
+## 2026-11-28 — Selective HaSH at full place width
+
+[Exact update study](20261128_hash_selective/RESULTS.md). At 2,048 sparse place
+units and two supplied write slots, sparse products and deferred covariance
+materialization reduce isolated forward cost from 4.99 to 0.52 h per P1 pass.
+The 32 long DEV traces preserve 99.83% of archived read classifications with
+the same write mask. A batched causal prefix solve projects to 0.42 h including
+write-weight backward across the native 64/256-step mixture when the writes
+and weights are available. An explicitly memory-conditioned weight head
+still projects to 3.33 h with captured sequential backward. Actual gate
+density and integrated P1.5 timing are open.
+
+## 2026-11-28 — Memory-conditioned HaSH gate
+
+[Stateful update study](20261128_hash_stateful/RESULTS.md). With the
+same two accepted slots and a learned weight head reading current HaSH,
+tiled observation-space backward projects to 1.62 h over P1. Charging
+a causal hard selector that reads all 63 cells plus differentiable
+replay projects to 2.53 h versus 3.32 h for direct unrolling. The
+hard choices agree exactly. Sparse FP64 projection and mixed solves
+agree with the carried-state FP64 reference within 3.4e-6 across
+tested reads, terminal state and gradients. Integrated timing and
+actual gate quality remain open.
+
+## 2026-11-29 — World-T3 shifted-view read
+
+On the frozen update-3,000 panel, Saccade's location code and camera offsets
+identify every source slot given its historical view. One written donor per
+request can supply 1,528 of 1,562 unseen-pose archived cells. Querying that
+donor at its old pose and injecting into unchanged screen slots raises the
+error by 6.04%. Aligning the exact same recovered values lowers error by
+30.15% [−34.64, −26.34] against native T3, including −27.27% at pure noise.
+Supplying aligned observed values from the same donor gives −31.70%.
+Original evaluator rows reproduce bit for bit. The frozen key replay also
+shows weak donor coverage for whole-view affinity and native ridge
+coefficients. The result isolates the need for correspondence at the read
+and leaves learned donor selection, inferred motion and dreams open.
+[Source and runs](20261129_t3_pose_read/RESULTS.md).
+
+## 2026-11-29 — T3 with associative placement
+
+On the frozen update-3,000 panel, each cell queries the historical addresses
+from Saccade's learned phase transition and camera offsets. The winning
+address selects both the pose used to query the T3 bank and the source value
+slot. A null threshold is fitted on unlabelled TRAIN similarities. No donor
+or alignment oracle is used by the route. With local-window competition,
+unwritten-pose archive error falls 31.76% [−36.25, −28.13] and full loss
+falls 1.98% versus native T3, with a flat new-cell guard. The same donor
+selection with unchanged slots raises unseen-pose error 6.95%.
+All 1,562 shifted archive cells are placed correctly. Recorded displacement,
+the growing pose index, and the frozen teacher-forced evaluator remain scope
+limits. [Probe and results](20261129_t3_associative_read/RESULTS.md).
+
+## 2026-11-29 — Shared covariance and directly addressed T3 values
+
+One frozen HaSH place scaffold and shared covariance store all eight
+trained T3 value streams, with unit weights and every calibrated cell
+written at T3's delay. The direct read improves unwritten-pose archive
+loss 27.56% on the frozen panel without donor search, but full loss
+worsens 29.46%. New and already visible cells account for most of the
+regression. Native control arrays are bit-identical. The shared inverse
+matches eight independent same-key, same-weight solves, including
+gradients. All-cell bank forward costs 4.75 ms per stream-frame. The final
+coarse HaSH training configuration projects +34.57 h over P1 at the
+matched two shapes. Joint uptake, confidence and efficient writes remain
+open. [Probe and results](20261129_shared_place_bank/RESULTS.md).
+
+## 2026-11-29 — All-write bank cost and learned read adaptation
+
+Fused sparse projection, split integer covariance products, identical-key
+consolidation, and compact active support cut the frozen direct-bank replay
+from 4.748 to 0.400 ms per stream-frame. All 62 writes remain. The change
+in unwritten archived loss is +0.0245 points of native and the full loss
+change is −0.00222 points. Lighting misses the strict groupwise parity
+requirement. At 256 steps, sixteen-way bank packing on identical inputs
+achieves 0.252 ms vs 1.051 ms with two-way work, with 5.88e-6 relative
+read error. Mixed shape projection is 2.32 h forward-bank work, before
+end-to-end integration. Fitting just the existing read-in for 160 updates
+shrinks the frozen transplant's full regression from +29.46% to +5.27%.
+The fitted read cuts archived loss 16.52% against the same fitted heads
+with zero world-cell memory, while full loss is 2.81% worse on that
+control. The disk-backed 6 GiB-capped retry completed after a host OOM
+and reboot. [Proof, recovery and timings](20261129_fast_place_bank/RESULTS.md).
+
+## 2026-11-29 — Schedule the all-write bank once per chunk
+
+Plan resets, key changes and compact widths from chunk geometry.
+Reuse the previous read's factorization when committing its group.
+This removes per-frame host synchronization and saves 15–17% on
+matched sixteen-stream tests at both chunk lengths, with bit-equal
+reads and carried state. On the paired real-value panel, every bank
+chunk and denoising loss row is bit-equal. Bank time drops from 0.377
+to 0.290 ms per stream-frame. Mixed-shape forward-bank work projects
+from 2.18 to 1.73 h per P1 pass. Integrated training remains unmeasured.
+[Proof and controls](20261129_fast_place_bank/RESULTS.md#scheduling-the-compact-bank-once-per-chunk).
+
+## 2026-11-29 — Joint hybrid fine-tune launched
+
+The shared place-addressed bank learns eight layer-specific payloads
+through the causal value scan. It starts from the same P1.5 checkpoint
+and optimizer as T3, with the same 3,000 updates, save points and DEV
+panel. The dense reference agrees with the compiled value adjoint
+(6.64e-7 relative). Preflight matches initial P1.5 losses, exercises all
+eight value projections, and scores the first 208 matched requests.
+The 6 GiB-capped service reached live update 10 at 4.20 s/update.
+[Plan and launch record](20261129_hybrid_finetune/PLAN.md).
+
+## 2026-11-29 — Hybrid update-2,000 regression diagnosed
+
+The run was stopped by request after the saved update-2,000 checkpoint.
+The hybrid's full loss trails matched T3 by 1.26%, with a 44.37% exact-pose
+archive deficit and a 6.63% shifted-view gain. With both injections off,
+full losses agree within the paired interval. The hybrid's exact-pose loss
+remains 39.80% higher with T3 set to unit weights and spatial slots at inference.
+The hybrid's exact same-pose archived payload oracle gains 0.82%.
+Its recurrence agrees with the prior scheduled bank on realized values
+within 4.72e-6 relative read error and identical covariance. The regression
+is concentrated in the realized repeat-view memory benefit, with
+individual training-time causes unresolved.
+[Matched results and controls](20261129_hybrid_diagnosis/RESULTS.md).
+
+## 2026-11-30 — T3 alignment, indexing and writer noise
+
+On frozen T3, staged alignment preserves all 35,812 selected donor
+cells. Against native T3 it reduces unwritten-pose archive loss
+31.76% and full loss 1.98%, with the exact-pose benefit intact.
+Memoized scores plus the original bank read give bit-equal losses.
+Grouped bank reads retain the result and take 0.026 ms/stream-frame.
+A learned-footprint view tree preserves the gain and removes about
+4% of staged search time. A cell tree runs slower despite pruning to
+13.7 phase candidates/query. Motion is recorded in this replay.
+[Staged replay](20261129_t3_aligned_cost/RESULTS.md) ·
+[Index controls](20261130_t3_alignment_index/RESULTS.md).
+
+With ordinary shortcut-forcing noise on historical writes, T3 still
+recalls exact written poses. Its same-weights exact-pose gain falls
+from 37.11% to 25.76% against empty memory. Multiplying the existing
+write weight by the loss ramp restores it to 27.42%; it remains
+15.41% higher loss than the 7/8-signal writer. This is a frozen
+compatibility check. It does not measure joint one-pass training,
+aligned noisy writes, or self-fed T3 dreams.
+[Matched writer replay](20261130_t3_writer_noise/RESULTS.md).
+
+## 2026-11-30 — T3 training and dream timing
+
+Compact eight-bank training projects to +6.16 h across native P1
+shapes: 2.91 h extra context work, 1.10 h bank forward, 1.47 h
+estimated bank backward, 0.41 h carry, 0.27 h residual. Alignment
+adds a separately projected 1.19 h. Native P1.5 dream generation
+already commits the finished frame in one full denoiser pass. That
+pass accounts for about 13% of measured denoiser-only latency. A
+matched-input prototype reuses physical keys and commits just the
+glimpse in about 7.1 ms versus 11.4 ms. Its cache is numerically
+different and self-fed quality is unmeasured.
+[Timing and limitations](20261130_t3_writer_noise/RESULTS.md#matched-training-cost).
+
+## 2026-11-30 — Exact compiled routes and trained one-pass writes
+
+At fixed geometry and recorded motion, compile the staged score
+once into donor times, channel slots and phase keys. CSR lookup
+preserves all 173,300 routes on 10,240 frames. Routing falls from
+141.22 to 5.93 µs/frame plus the unchanged bank read. The 25.6M-frame
+projection is 2.53 min of lookup and about 6.85 min once to compile
+the 2.56M unique frames. The dynamic address index needs 13.07 µs
+for build and route, but its shifted-archive loss is +2.63% versus
+staged under recorded motion.
+[Index, exact plan and timings](20261130_t3_direct_index/RESULTS.md).
+
+One-pass T3 writes from the scored shortcut input, with the same
+eight banks and existing scalar write head multiplied by the ramp.
+Full-block checkpointing reuses the read. Causal prefix, loss and
+carry checks are exact and all 96 bank parameters get gradients.
+At 160 updates, aligned archive loss falls 4.23% under ordinary
+noise and 5.08% under the deployment writer against the frozen
+start. Full loss changes are unresolved. New-cell loss rises
+1.66%/3.07%, and the archive noise gap remains. Timing and quality
+are demonstrated separately from integration of the compiled route.
+[One-pass writer proof and paired evaluation](20261130_t3_one_pass/RESULTS.md).
+
+## 2026-11-30 — Integrated compiled read and one-pass T3
+
+Both native training shapes pass with compiled routes and all eight
+banks. The 128-update integrated arm averages 3.084 s/64-step update.
+Live-scored and compiled reads give bit-identical DEV loss arrays.
+Against an equal-update native-read continuation, archives improve
+9.53% with the high-signal writer and 7.02% with noisy writes, with
+full loss lower 0.48%/0.72%. New-cell loss rises 5.37%/3.34%.
+The same-weight native-reader comparison localizes the new-cell
+penalty away from compilation. The integrated model's high-signal
+full loss remains 0.87% above original aligned T3.
+
+In controlled 8-step self-fed replay over 16 starts, the integrated
+arm cuts archive error 69.60% versus empty reads and 17.56% versus
+the equal-update control. Full comparison with original T3 remains
+unresolved. The largest outlier appears in both 128-update arms,
+including empty reads, and was absent at the earlier checkpoint.
+
+The isolated FP64 bank solve accounts for about 2.13 h of projected
+P1 overhead. One FP32 triangular solve for values cuts captured
+solve time 28–37% with identical covariance on the same input and
+at most 8.27e-6 relative gradient deviation. Frozen DEV comparisons
+remain within 0.1% on the reported aggregate cuts. GPU-resident
+carry removes most transfer time and saves no wall time on four
+update smokes. Keep the exact default solver and pinned carry;
+the faster value solve is an opt-in candidate. Full integrated
+timings project a 0.33–0.69 h saving with the value solve.
+[Integrated results, self-fed audit and solver timings](20261130_t3_integrated/RESULTS.md).
+
+## 2026-11-30 — Follow-up on training length and geometry sharing
+
+Original T3's new-cell cost versus empty memory is +4.42, +4.96,
++5.67 and +4.09% at updates 500/1,000/2,000/3,000. HaSH's persists
+to +2.95%, and the hybrid has +4.01% at its last paired update
+2,000. The integrated 128-update effect is real on those weights,
+with persistence open. A full matched integrated comparison needs
+the P1.5 parent, the same schedule, all eight banks and route
+compilation in bounded shards.
+
+Raw key Gram alignment is 0.69 median across layer pairs. A balanced
+four-group frozen screen on the integrated checkpoint changes
+historical donor coefficients 5.8% at the median, and native
+unwritten-pose coefficients 125.5%. This is an operator screen,
+not a denoising comparison. The one-group hybrid changed several
+other memory mechanisms alongside covariance sharing.
+
+The 256-step host/device/host profile measures −91.5 ms of carry
+copies, +109.5 ms forward, +78.7 ms backward and +117.0 ms wall
+time for GPU residency. Resident state adds 296 MiB and triggers
+13 allocator retries and global stream syncs in five warm updates;
+both pinned controls have zero. Retain pinned carry on this GPU.
+[Trajectory, sharing screen and timed phases](20261130_t3_followup/RESULTS.md).
+
+## 2026-11-30 — Matched integrated T3 run launched
+
+Original P1.5 parent and 3,000-update schedule, with the integrated
+one-pass writer and compiled alignment, eight independent FP64
+banks, and pinned carry. Bounded compilation of 64-update shards
+preserves 135,023 real routes bit-for-bit in the preflight, including
+6,533 entries crossing shard boundaries. All 17 initial losses
+agree with the no-memory control and all 96 bank tensors receive
+finite, nonzero gradients in smoke. The capped run reaches update
+10 at 3.02 s/update. Checkpoints at 500/1,000/2,000/3,000 are
+followed by the paired DEV and controlled self-fed queue.
+[Matched plan and launch record](20261130_t3_matched/PLAN.md).
+
+## 2026-11-30 — Matched integrated T3 at 3,000 updates
+
+Training and evaluation finished at 18:56 AEDT. Against original
+T3 with alignment, archived DEV loss falls 22.95% and shifted
+archive loss 21.43%, with full loss −0.40% [−0.92, +0.14] and
+new-cell loss +9.90%. Own-memory versus empty new-cell loss is
+still +14.97% at 3,000. Native pose read has almost the same
+first-sighting penalty, and the two empty models agree there.
+In the matched eight-step conditional dreams archive loss falls
+47.19% versus original T3 and full loss remains unresolved.
+Training including route compilation takes about 12 minutes less
+than the original T3 3,000-update run.
+[Matched results and attribution](20261130_t3_matched/RESULTS.md).
+
+## 2026-12-01 — First-sighting cost traced to native historical payload
+
+The aligned fetch supplies none of the 2,922 first in-map cells.
+The native whole-view RLS query still injects historical payloads
+at those screen slots. Emptying only the new target slots reduces
+the +14.97% new-cell cost to +0.05% while retaining the −49.37%
+archive gain. Emptying past reads alone leaves +15.16%. Keeping
+the historical payload on unmatched new slots retains the penalty;
+keeping the learned empty-prior correction alone removes it.
+Noisy writes and original T3 show the same pathway at lower cost.
+Aligning all past writes and context reads preserves the diagnosis.
+All masks are simulator-labelled interventions on frozen weights.
+The effect of joint learning from scratch remains untested.
+[Interventions and controls](20261201_t3_first_sighting/RESULTS.md).
+
+## 2026-12-01 — Support-conditioned reads pass frozen validation
+
+Using only the learned phase key, write delay and aligned donor
+decision, the support rule suppresses 2,921 of 2,922 first in-map
+cells and no archive reads in the target probe. With the rule active
+through writing and full context, full loss improves 2.29%/1.36%
+under high-signal/noisy writes. First-sighting loss versus empty
+is +0.11%/−0.07%, and archives improve slightly versus the active
+reference. The fixed-motion self-fed replay retains archive loss
+within +0.18% point estimate, with broad full and new intervals.
+No weights changed; keep the eight-bank reference. DeepSeek's
+CSA2/CED suggests separately testing four writers with eight
+read sites, after preserving the proved support semantics.
+[Support test and paper comparison](20261201_t3_supported_read/RESULTS.md).
+
+## 2026-12-02 — Shared stores and independent readers
+
+All eight readers train with 8/4/2 FP64 stores at both native
+update shapes. Warm timesteps take 3.023/2.786/2.654 s at 64
+steps and 11.799/10.595/10.275 s at 256. Persistent carry is
+296.26/148.13/74.07 MiB. The four-store FP32 value-side pilot
+saves 27 ms and 284 ms per update at the two shapes. Keep FP64
+for the matched quality run. The four-store 3,000-update run
+starts from P1.5 with the support rule in training and reaches
+update 10 after causal, evaluator and self-fed smoke checks.
+[Pilot and launch](20261202_t3_shared_stores/RESULTS.md).

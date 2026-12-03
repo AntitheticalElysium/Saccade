@@ -316,8 +316,11 @@ supersedes the frame read below (11-26), kept as history.
 4. **The read, cell by cell (the learned correspondence and the support rule):**
    - **Aligned:** each world cell of the drawn view takes its best match among earlier sightings. The candidates are
      every pose first seen at least window + 1 frames earlier, and each of that pose's world cells. If the best score
-     passes the null and beats every sighting of the last 8 frames (which the temporal attention already holds), the
-     cell reads the store at that pose, in that cell's slot.
+     passes the null and is at least as good as every sighting of the last 8 frames, the cell reads the store at that
+     pose, in that cell's slot. A recent sighting that matches strictly better wins: the temporal attention holds it.
+     **Ties route** (the user, 12-03, `20261203_tie_rule`): on the four-store weights, routing exact ties lowered the
+     error at those cells by 2.0% [1.4, 2.7] and on the whole frame by 0.86%. The gain is about 4x larger when the
+     recent sighting is 5–8 frames back, reachable only through both temporal layers.
    - **Native:** at the frame's own pose, only where that pose was first seen at least window + 1 frames earlier.
    - **Otherwise empty:** the store's prior W2^(0) at the frame's pose, which is what an empty store reads.
    - **Cells that aren't world cells** (the status rows, lighting) always take the native read.

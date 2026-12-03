@@ -856,7 +856,8 @@ class PlaceMemory(nn.Module):
         stream's sightings since its store's start, seen [B, E, 4] (episode, time, position; episode -1 = none). Returns
         whether each frame's own pose was first seen at least window + 1 frames earlier (the native read is supported)
         [B, L], and the aligned reads (Aligned, or None): every world cell whose best match among the poses first seen in
-        time and their world cells passes the null and beats every sighting of the last `recent` frames."""
+        time and their world cells passes the null and is at least as good as every sighting of the last `recent`
+        frames (exact ties route: 20261203_tie_rule)."""
         loc, lag, dev = self.location, self.window + 1, seen.device
         cells = loc.world.nonzero()[:, 0]
         supported, found = torch.zeros_like(valid), []
@@ -881,7 +882,7 @@ class PlaceMemory(nn.Module):
             val, src = torch.cat(val, -1), torch.cat(src, -1)            # [Q, w, U]: the best world cell of each pose
             best, donor = val.masked_fill(~old[has, None], -math.inf).max(-1)
             rival = val.masked_fill(~recent[has, None], -math.inf).amax(-1)
-            i, d = ((best.double() > self.null) & (best > rival)).nonzero(as_tuple=True)
+            i, d = ((best.double() > self.null) & (best >= rival)).nonzero(as_tuple=True)
             if not len(i):
                 continue
             u = donor[i, d]

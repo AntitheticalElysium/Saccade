@@ -84,7 +84,10 @@ earlier pose is itself a recent sighting, the two maxima are the same number: a 
   2,810 of the experiment-only cells are exact ties. 0–2 cells per microbatch each way are near-threshold rounding.
 - **The diagnostic's own carry** (`route_ties.py`) after update 1 is not the model's and isn't used.
 
-**What follows:**
+**Decided 12-03 (the user):** ties route. The canonical rule is now "at least as good as every recent sighting"
+(`20261203_tie_rule`: −2.0% at tie cells, −0.86% on the whole frame).
+
+**What followed, before that decision:**
 - **AP1, from scratch:** it trains with the declared rule, consistently.
 - **The four-store checkpoint run under canonical code:** it sees fewer aligned reads than it trained with. Training
   G1 differs by 0.10–0.88% per microbatch.

@@ -81,7 +81,7 @@ def reference_route(mem, uid, ts, pos, valid):
             score = lambda ps: max((sim(q, code(torch.tensor(p), k)), p, k) for p in ps for k in cells)
             best = score(old)
             rival = score(recent)[0] if recent else -1e9
-            if best[0] > mem.null and best[0] > rival:
+            if best[0] > mem.null and best[0] >= rival:
                 rows.add((b, t, d, best[2], best[1]))
     return supported, rows
 

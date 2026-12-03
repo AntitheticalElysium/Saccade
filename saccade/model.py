@@ -108,9 +108,10 @@ class Perception(nn.Module):
             h = F.gelu(layer(h)) * (1 + gain) + shift
         p = out_map(self.p_out(h), self.s)
         c = crop(f, fix.reshape(-1, 2)).permute(0, 3, 1, 2).float() / 127.5 - 1
-        if self.piece and torch.is_grad_enabled():                       # activation checkpointing in pieces of frames:
-            g = torch.cat([checkpoint(self.fovea, x, use_reentrant=False) for x in c.split(self.piece)])   # 32 px cells
-        else:                                                            # (Pac-Man) hold ~4.7 MB per frame (AP1-P PLAN)
+        if self.piece:                                                   # in pieces of frames, recomputed in backward:
+            grad = torch.is_grad_enabled()                               # 32 px cells (Pac-Man) hold ~4.7 MB per frame
+            g = torch.cat([checkpoint(self.fovea, x, use_reentrant=False) if grad else self.fovea(x) for x in c.split(self.piece)])
+        else:
             g = self.fovea(c)
         g = out_map(g.flatten(2).transpose(1, 2), self.s)
         return Percept(p.reshape(*lead, N, -1), g.reshape(*lead, G, -1), v.reshape(*lead, -1), fix)

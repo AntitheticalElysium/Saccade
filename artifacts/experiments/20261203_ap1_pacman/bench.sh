@@ -19,7 +19,10 @@ idle() { (( $(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits) 
 from=${1:-checkpoint}
 run() { local tag=$1; shift; [[ $tag == "$from" ]] && from=; [[ -z $from ]] || return 0
         idle; rm -rf "$out/$tag"; echo "$tag $(date +%T)" >> "$out/stages"
-        /usr/bin/time -v $py "$out/$tag" "$@" > "$out/$tag.log" 2>&1 || echo "$tag failed $?" >> "$out/stages"; }
+        $py "$out/$tag" "$@" > "$out/$tag.log" 2>&1 & local pid=$! peak=0 r
+        while kill -0 $pid 2>/dev/null; do                             # the host's peak resident memory (KiB)
+          r=$(ps -o rss= -p $pid 2>/dev/null || echo 0); (( ${r:-0} > peak )) && peak=$r; sleep 2; done
+        wait $pid && echo "$tag ok $(date +%T) peak_rss_kib $peak" >> "$out/stages" || echo "$tag failed $? $(date +%T)" >> "$out/stages"; }
 
 run checkpoint --steps 64 --updates 3 --frames 25600         # checkpoint 1 after update 3: save, diagnostics, monitor
 run speed64 --steps 64 --updates 50 --no-checkpoints --bootstrap-now

@@ -317,12 +317,15 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
         ep = episodes[i]
         recs = [[(i, 1, t, *D.fixation_prior(np.random.default_rng([m["fixed_fixation_seed"], int(i), t]), ()))
                  for t in range(ep.T + 1)]]
-        c = D.gather(episodes, recs, sensor=place and cfg["memory"]["sensor"])
-        frames, c = torch.as_tensor(c.pop("frames")), tensors(c, dev)   # frames stay on the host: a long Pac-Man game's
-        with autocast(dev, cfg):                                         # are 3.4 GB (13,903 x 288 x 288 x 3)
-            Pe = M.Percept(*(torch.cat(z_, 1) for z_ in zip(*[
-                model.perception(frames[:, a:a + 512].to(dev), c["fixation"][:, a:a + 512]).parts()
-                for a in range(0, ep.T + 1, 512)])), c["fixation"])
+        parts, pes = [], []                                              # gathered and perceived 512 frames at a time: a
+        for a in range(0, ep.T + 1, 512):                                # long Pac-Man game's frames are 3.4 GB
+            g = D.gather(episodes, [recs[0][a:a + 512]], sensor=place and cfg["memory"]["sensor"])
+            with autocast(dev, cfg):
+                pes.append(model.perception(torch.as_tensor(g.pop("frames")).to(dev), torch.as_tensor(g["fixation"], device=dev)).parts())
+            parts.append(g)
+        c = tensors({k: np.concatenate([g[k] for g in parts], 1) for k in parts[0]}, dev)
+        with autocast(dev, cfg):
+            Pe = M.Percept(*(torch.cat(z_, 1) for z_ in zip(*pes)), c["fixation"])
             toks.append(Pe.p[0, ::8].reshape(-1, Pe.p.shape[-1]).float())
             rin = None                                                   # P1.5: the spatial history from the episode's start,
             if model.record is None:                                     # scanned in 256-frame pieces (P1.6's 2,048-dim record
@@ -335,7 +338,9 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                 for a in range(0, ep.T + 1, 256):
                     ri, rs = model.record.scan(xr[:, a:a + 256], start[:, a:a + 256], state)
                     embs.append(model.belief.percept_embed(M.Percept(*(z[:, a:a + 256] for z in Pe.parts()), Pe.fix[:, a:a + 256]), rs))
-                    rin.update({u: ri[:, u - a].clone() for u in need if a <= u < a + 256})   # copies: a view keeps its chunk (Codex)
+                    ri = ri.cpu()                                        # on the host: with the memory every frame's read is
+                    rin.update({u: ri[:, u - a].clone() for u in need if a <= u < a + 256})   # kept (331 KB each: a Pac-Man
+                                                                         # game's 3.7 GB); copies: a view keeps its chunk (Codex)
                     state = rs[:, -1]
                 emb = torch.cat(embs, 1)
             x = model.belief.tokens(emb, c["reward"], c["terminated"], c["action"])
@@ -352,7 +357,7 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                     mc = model.belief.memory(get(b_pred))
                     run = place.run(st, get(c["position"]), get(c["ts"]), get(c["fixation"]), get(c["episode"]), ok, P)
                     M.place_context(model.denoiser, tuple(get(z) for z in Pe.parts()), get(c["prev_action"]),
-                                    mc if rin is None else (mc, torch.stack([rin[u] for u in j.tolist()], 1)),
+                                    mc if rin is None else (mc, torch.stack([rin[u] for u in j.tolist()], 1).to(dev)),
                                     get(c["fixation"]), get(c["episode"]), ok, run, cfg, gc)
                     for s_, r in run.reads.items():
                         reads.setdefault(s_, []).append(r[:, P:])
@@ -369,7 +374,7 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                 sg[:, -1] = levels
                 lv = [(sg, torch.full_like(sg, k.bit_length() - 1))] * 2
                 mem = model.belief.memory(rep(b_pred))
-                rw = None if rin is None else torch.stack([rin[u] for u in range(sl.start, sl.stop)], 1).expand(len(levels), -1, -1, -1)
+                rw = None if rin is None else torch.stack([rin[u] for u in range(sl.start, sl.stop)], 1).to(dev).expand(len(levels), -1, -1, -1)
                 l = M.shortcut_loss(model.denoiser, x0, rep(c["prev_action"]), mem if rin is None else (mem, rw),
                                     rep(c["fixation"]), rep(c["episode"]), rep(c["valid"]), e["shortcut"],
                                     torch.zeros(len(levels), dtype=torch.bool, device=dev), False, lv, noise,

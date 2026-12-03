@@ -1,0 +1,233 @@
+{
+ "train": {
+  "games": 331,
+  "frames": 1089837,
+  "play_frames": 788353,
+  "game_length": {
+   "median": 2457.0,
+   "max": 12523
+  },
+  "state_shares": [
+   0.7236,
+   0.1362,
+   0.1135,
+   0.0206,
+   0.0,
+   0.0061
+  ],
+  "levels_seen": [
+   0,
+   473659,
+   181503,
+   126208,
+   74103,
+   37507,
+   52090,
+   49519,
+   31509,
+   24037,
+   30732,
+   6414,
+   2225
+  ],
+  "events": {
+   "dot_frames": 101062,
+   "energizers": 1612,
+   "ghosts": 1002,
+   "fruit": 489,
+   "deaths": 1026,
+   "level_clears": 207,
+   "score_changes": 103873,
+   "max_reward": 3000
+  },
+  "control_in_play": {
+   "action_shares": [
+    0.0141,
+    0.2554,
+    0.2642,
+    0.2015,
+    0.2648
+   ],
+   "stick_changes_per_frame": 0.0811,
+   "releases_per_1000": 1.83,
+   "reversals_per_1000": 19.18,
+   "hold_frames": {
+    "median": 10.0,
+    "p90": 24.0
+   }
+  }
+ },
+ "monitor": {
+  "games": 23,
+  "frames": 88181,
+  "play_frames": 64608,
+  "game_length": {
+   "median": 2507.0,
+   "max": 11180
+  },
+  "state_shares": [
+   0.7329,
+   0.1311,
+   0.1011,
+   0.0271,
+   0.0,
+   0.0079
+  ],
+  "levels_seen": [
+   0,
+   29928,
+   12697,
+   14890,
+   6842,
+   5614,
+   7964,
+   4359,
+   1796,
+   1813,
+   2255
+  ],
+  "events": {
+   "dot_frames": 8770,
+   "energizers": 145,
+   "ghosts": 103,
+   "fruit": 40,
+   "deaths": 74,
+   "level_clears": 22,
+   "score_changes": 9022,
+   "max_reward": 2000
+  },
+  "control_in_play": {
+   "action_shares": [
+    0.0016,
+    0.2533,
+    0.2677,
+    0.2024,
+    0.275
+   ],
+   "stick_changes_per_frame": 0.0774,
+   "releases_per_1000": 0.19,
+   "reversals_per_1000": 19.39,
+   "hold_frames": {
+    "median": 10.0,
+    "p90": 25.0
+   }
+  }
+ },
+ "dev": {
+  "games": 51,
+  "frames": 134540,
+  "play_frames": 91925,
+  "game_length": {
+   "median": 2171.0,
+   "max": 5732
+  },
+  "state_shares": [
+   0.6835,
+   0.1566,
+   0.1388,
+   0.0161,
+   0.0,
+   0.0049
+  ],
+  "levels_seen": [
+   0,
+   64085,
+   23207,
+   6991,
+   4111,
+   0,
+   10914,
+   3344,
+   5034,
+   2316,
+   9635,
+   4852
+  ],
+  "events": {
+   "dot_frames": 11264,
+   "energizers": 172,
+   "ghosts": 87,
+   "fruit": 44,
+   "deaths": 155,
+   "level_clears": 20,
+   "score_changes": 11549,
+   "max_reward": 3000
+  },
+  "control_in_play": {
+   "action_shares": [
+    0.0155,
+    0.2532,
+    0.263,
+    0.2035,
+    0.2649
+   ],
+   "stick_changes_per_frame": 0.0913,
+   "releases_per_1000": 1.95,
+   "reversals_per_1000": 18.88,
+   "hold_frames": {
+    "median": 9.0,
+    "p90": 22.0
+   }
+  }
+ },
+ "final": {
+  "games": 45,
+  "frames": 156149,
+  "play_frames": 113021,
+  "game_length": {
+   "median": 2532.0,
+   "max": 13903
+  },
+  "state_shares": [
+   0.724,
+   0.1357,
+   0.1088,
+   0.0243,
+   0.0,
+   0.0071
+  ],
+  "levels_seen": [
+   0,
+   54166,
+   30300,
+   17311,
+   11091,
+   9999,
+   2991,
+   8082,
+   8109,
+   4097,
+   6750,
+   2610,
+   598
+  ],
+  "events": {
+   "dot_frames": 14827,
+   "energizers": 234,
+   "ghosts": 146,
+   "fruit": 86,
+   "deaths": 141,
+   "level_clears": 35,
+   "score_changes": 15258,
+   "max_reward": 3000
+  },
+  "control_in_play": {
+   "action_shares": [
+    0.0071,
+    0.2532,
+    0.269,
+    0.2051,
+    0.2656
+   ],
+   "stick_changes_per_frame": 0.0785,
+   "releases_per_1000": 0.87,
+   "reversals_per_1000": 19.03,
+   "hold_frames": {
+    "median": 10.0,
+    "p90": 24.0
+   }
+  }
+ },
+ "passes_at_12800000": 11.7,
+ "passes_at_25600000": 23.5
+}

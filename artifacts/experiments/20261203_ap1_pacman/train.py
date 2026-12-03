@@ -17,7 +17,7 @@ from saccade import train as TR
 HERE = Path(__file__).resolve().parent
 P15 = importlib.import_module("artifacts.experiments.20261116_p15.train")
 WORLD_SEED = P15.WORLD_SEED
-FRAMES = 25_600_000                       # PLAN.md "Budget": P1's 25.6 M until the benchmark sets the night's budget
+FRAMES = 12_800_000                       # PLAN.md "Budget" (proposed, the user decides): 11.7 passes, ~13.3 h measured
 PIECE = 64                                # PLAN.md "The fovea at 32 px": frames per recomputed fovea piece
 
 
@@ -26,7 +26,9 @@ def recipe():
     m0 = TR.load_cfg()
     cfg["denoiser"]["past_glimpses"] = m0["denoiser"]["past_glimpses"]  # AGENT.md decision 1 (the user, 12-03)
     cfg["memory"] = dict(m0["memory"], sensor="artifacts/pacman_v1/sensor")   # decision 6 (four stores, 12-03); the
-    cfg["data"].update(corpus="artifacts/pacman_v1", actions=5)         # sensor: a fixed camera's zero motion
+    cfg["data"].update(corpus="artifacts/pacman_v1", actions=5,         # sensor: a fixed camera's zero motion
+                       accumulate_at_64=4, accumulate_at_256=16)        # memory only (P1-F4's rule for the 6 GB card): at
+                                                                        # 32 px, 576 frames per microbatch ran out of memory
     cfg["perception"]["cell"] = 32                                      # 288 x 288 = 9 x 9 cells of 32 px (pacman PLAN 2)
     cfg["perception"]["fovea"]["checkpoint"] = PIECE                    # the user 12-03: checkpointing, not a new stem
     cfg["heads"]["reward"]["support"] = [-0.9, 5010.0]                  # the corpus: 10 .. 5,000 (key) + 10 (a dot)
@@ -40,7 +42,7 @@ def check_recipe(cfg):
     base, same = P15.recipe(), copy.deepcopy(cfg)
     same["denoiser"].pop("past_glimpses"), same.pop("memory"), same["perception"].pop("cell")
     same["perception"]["fovea"].pop("checkpoint")
-    for k in ("corpus", "actions"):
+    for k in ("corpus", "actions", "accumulate_at_64", "accumulate_at_256"):
         same["data"][k] = base["data"][k]
     same["heads"]["reward"]["support"] = base["heads"]["reward"]["support"]
     same["fixation"]["chooser"]["encoding_batch"] = base["fixation"]["chooser"]["encoding_batch"]

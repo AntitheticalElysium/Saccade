@@ -31,7 +31,10 @@
 - **Square at native resolution:** padded with black to 288 × 288, which is 9 × 9 cells of exactly 32 px. No
   resampling at all. The two padding columns are constant black (18 of the 81 cells).
 - **Through the senses** (`sheets/senses_live_288.png`): the 3 × 3 periphery keeps Pac-Man, the ghosts and the
-  energizers as coloured blobs. Pellets and score digits vanish, and walls are faint. A glimpse shows a 96 × 96 window
+  energizers as coloured blobs. Pellets and score digits vanish, and walls are faint.
+  - **Corrected 12-03 evening** (`periphery_info/`): they vanish to the human eye, not from the periphery's input.
+    Erasing a pellet shifts the rounded 3 × 3 input by 5–17 levels. The score line's view determines the score in
+    nearly every frame (16,700 views, 38 shared). Whether they're lost depends on the learned 16-number code. A glimpse shows a 96 × 96 window
   at full resolution.
 
 ## 3. What Saccade needs changed (canonical code, for review)
@@ -86,7 +89,8 @@ frames were the "READY!" pause or the death animation.
 - **How often the score changes:** in 24–31% of playing frames, almost all +10 (dots) and a few +50 (energizers).
 - **Carries:** about 10% of changes carry into a second digit, about 1% into a third. A million frames gives about
   25,000 carries.
-- **The digits are invisible to the periphery,** so the belief must carry the score and the decoders draw it.
+- **The digits are invisible to the human eye at the periphery's acuity, but not to its input** (corrected 12-03
+  evening, `periphery_info/`): the rounded 3 × 3 view of the score line determines the score in nearly every frame.
 - **Fallback:** the demo screen can also show the sum of predicted rewards.
 - **One risk to weigh:** the eye fine-tune fixated Craftax's counters (`20261202_eye_finetune`). A score changing every
   few frames may be an even stronger attractor for the information drive. Codex's eye work should check this on Pac-Man

@@ -15,9 +15,12 @@ belief, the gain is small and concentrated in a few probes. Readings only; the d
 - **The readout's zero:** P1.5 with the route off gives a route-alone change of exactly 0 on every reading (coarse,
   drawn, native sampler, habituation). With the route switched on untrained, the differences are nonzero, so the
   route is connected.
-- **Training gaze:** the chooser arm keeps P1.5's chooser. At its update 3,000 it puts 4.0× the uniform share on
-  creature windows by day and 1.7× at night; the HUD gets 1.05× (`20261202_eye_finetune/run/eval/readout_chooser_3000.json`).
-  So the route trained on glimpses that mostly showed creatures, not the HUD.
+- **Training gaze:** the route arm keeps P1.5's chooser. The matched route-off chooser arm, at its update 3,000, puts
+  4.0× the uniform share on creature windows by day and 1.7× at night; the HUD gets 1.05×
+  (`20261202_eye_finetune/run/eval/readout_chooser_3000.json`). The route arm's own policy wasn't read.
+  - **Corrected after Codex's review:** these numbers count opportunities to look at a creature. They don't count looks
+    whose fine crop resolves something the periphery and history leave open, so they don't show the route had ample
+    useful glimpses.
 - **Cost (measured before training):** 2.355 → 2.399 s per update (+1.9%, the size of run-to-run spread). Peak memory
   3.05 GiB either way. The credit's extra no-gradient pass: +0.35 s per microbatch, an upper bound.
 
@@ -55,6 +58,12 @@ episode-bootstrap intervals over the 48 DEV episodes. **Route alone** holds the 
   before energy reaches 9 and two before waking (`s_sleep`, `s_body`). Blurring the HUD there takes the next frame's
   map error from 0.003 to 0.71 at 3,000 (0.40 untrained). The top 5 probes carry 99–101% of the whole-map total;
   without them it is +0.006% untrained and −0.016% at 3,000.
+  - **Codex's review (`20261203_past_glimpse_review`) located it:**
+    - The energy digit is in cell 66, outside the crop.
+    - Blurring the crop's health/food/drink row alone reproduces the jump through the belief. Blurring the terrain or
+      inventory row barely changes it.
+    - The sharp crop wins on all 16 fresh noise draws.
+    - Which digit, and how the model reads it, stays open.
 - **The night-creature total:** untrained, 3 probes carry it (−0.03% without them). At 3,000 they carry about half
   (+0.60% without them).
 - **This arm can't attribute the growth from 0.47% to 1.17% to the route.** The route alone is zero, and the
@@ -123,7 +132,19 @@ route's use.
   denoiser didn't learn to use it.
 - **3:** one more branch in this readout, about 7 minutes per checkpoint.
 
-Neither is run.
+Neither is run here.
+
+**Codex's review ran both (`20261203_past_glimpse_review/RESULTS.md`):**
+- **Redundancy (3), closed on this panel:** with the belief blurred, sharpening the past glimpse in the route gives
+  +0.030% [−0.206, +0.269] on night creatures.
+- **The direct coarse reader:** fine tokens cut its error by +0.92% [0.52, 1.33] and +0.83% [0.42, 1.25] (two seeds) on
+  the 1,440 uniform windows. On the night-creature subset sharpening makes it worse, by 24% in both seeds.
+  - **So:** fine evidence for the coarse target exists in the corpus.
+  - **But it doesn't size the world's possible gain:** the reader's own error is 0.068–0.070, against the world's
+    0.0127 on the same windows. It's about 5.5× weaker than the world, so its relative gain isn't a bound on the
+    world's.
+- **The whole route toggled off at the trained weights** worsens night-creature coarse error by 0.58% [0.17, 1.03]. The
+  toggle also changes attention normalisation, so this reads the route as a whole, not the value of acuity.
 
 ## Files
 

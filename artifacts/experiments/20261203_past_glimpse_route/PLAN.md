@@ -70,6 +70,18 @@ sharp or blurred at t+1.
    - the occupied, unmoved creature cells of night creature windows;
    - uniform windows' own cells;
    - the whole map, per k.
+   - **1b, added 12-03 (the user, before any readout ran):** the same readings on reading C. C is TSP's
+     full-resolution drawing of every cell from the forecast coarse frame, scored against the real frame. It is in nats
+     per RGB value, as in Codex's `20261203_predictive_eye`. Reading 2 is also reported on C.
+     - **It complements B:** B can't see what the coarse codes don't carry (digits, identity beyond a blob). C is
+       measured with TSP unchanged, so it shows how much of the glimpse reaches the drawing through the route, the
+       coarse codes and the belief.
+     - **Its ceiling:** TSP from the real coarse frame. There the route alone is exactly zero, because the belief is
+       held and the coarse codes are real.
+     - **The gap that leaves for the route:** forecast minus real, on the sharp branch.
+     - **Read as paired differences:** the forecast is the first denoising call's estimate. Drawing it is a paired
+       comparison, not the quality of a dream's frame (the smoke test: about +2 nats per value against the real coarse
+       frame).
 2. **Does the credit habituate?** As defined above, overall, on night creatures, and on pixel-identical HUD repeats.
 3. **How the credit ranks windows:** the route-alone gain over all 81 cells and k = 1..4, by window kind, day and
    night.

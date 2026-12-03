@@ -158,7 +158,10 @@ def batch(model, cfg, ep, rows, repeat):
         shapes = [obs.p.shape[2:], obs.g.shape[2:], obs.v.shape[2:]]
         cells = torch.as_tensor(WIN, device=DEV)[w]
         pix = M.cell_pixels(crops[1]).float() / 127.5 - 1               # the probe's window at t + 1
-        errs_p, errs_v, native = [], [], []
+        allc, side = torch.arange(M.N, device=DEV).expand(n, -1), c['frames'].shape[-2] // 9
+        full = lambda j: one(c['frames'], j).reshape(n, 9, side, 9, side, 3).transpose(2, 3).reshape(n, M.N, -1)
+        drawn_nll = lambda bp, p, v, j: M.pixel_nll(*model.pixels(model.tsp.predict(bp, p, v, allc), v, allc), full(j)).mean(-1)
+        errs_p, errs_v, native, errs_d, errs_r = [], [], [], [], []
         for name in names:
             g, mem = gl[name], mems[name]
             memory = lambda j: (at(mem[0], j), at(mem[1], j))
@@ -167,7 +170,7 @@ def batch(model, cfg, ep, rows, repeat):
             cache = den.new_cache()
             for j in range(-8, 1):
                 cache = M.context_pass(den, frame(j), at(c['prev_action'], j), memory(j), at(fixn, j), cache, cfg, gen)
-            ep_, ev_ = [], []
+            ep_, ev_, ed_, er_ = [], [], [], []
             for j in range(1, K_AHEAD + 1 + repeat):
                 noise = (torch.randn((n, 1, *shapes[0]), device=DEV, generator=gen),
                          torch.zeros((n, 1, *shapes[1]), device=DEV),
@@ -182,10 +185,15 @@ def batch(model, cfg, ep, rows, repeat):
                 out, _ = den.step(noise, code, at(c['prev_action'], j), memory(j), at(fixn, j), cache)
                 ep_.append((out[0][:, 0].float() - at(obs.p, j)[:, 0].float()).square().mean(-1))
                 ev_.append((out[2][:, 0].float() - at(obs.v, j)[:, 0].float()).square().mean(-1))
+                bpj = at(mem[2], j)[:, 0]                                # C: TSP's full-resolution drawing of every
+                ed_.append(drawn_nll(bpj, out[0][:, 0], out[2][:, 0], j))  # cell from the forecast coarse frame, and
+                er_.append(drawn_nll(bpj, at(obs.p, j)[:, 0], at(obs.v, j)[:, 0], j))   # from the real one (the ceiling)
                 cache = M.context_pass(den, frame(j), at(c['prev_action'], j), memory(j), at(fixn, j), cache, cfg, gen)
             errs_p.append(torch.stack(ep_, 1))
             errs_v.append(torch.stack(ev_, 1))
-    res = dict(p=torch.stack(errs_p, 1).cpu().numpy(), v=torch.stack(errs_v, 1).cpu().numpy())
+            errs_d.append(torch.stack(ed_, 1))
+            errs_r.append(torch.stack(er_, 1))
+    res = {k: torch.stack(v, 1).cpu().numpy() for k, v in (('p', errs_p), ('v', errs_v), ('tsp', errs_d), ('tsp_real', errs_r))}
     if native:
         res['native'] = torch.stack(native).reshape(len(names), 2, n, 2).mean(1).transpose(0, 1).cpu().numpy()
     return res
@@ -231,44 +239,51 @@ def readout(weights, label, on, smoke=False):
         np.savez(OUT / 'eval' / f'readout_{label}{"_repeat" if repeat else ""}.npz', **z)
     summary = summarise(label)
     (OUT / 'eval' / f'readout_{label}.json').write_text(json.dumps(summary, indent=1) + '\n')
-    print(label, json.dumps(summary['route_used']), flush=True)
+    print(label, json.dumps(summary['coarse']['route_used']), flush=True)
 
 
 def summarise(label):
-    """PLAN's readings 1-3 from the saved per-probe errors (paired, episode bootstrap)."""
+    """PLAN's readings 1-3 from the saved per-probe errors (paired, episode bootstrap), for the coarse frame (B: the
+    periphery codes' squared error) and TSP's full-resolution drawing of every cell from it (C: nats per RGB value)."""
     with np.load(OUT / 'eval' / f'readout_{label}.npz') as f:
         z = dict(f)
     with np.load(OUT / 'eval' / f'readout_{label}_repeat.npz') as f:
         r = dict(f)
-    panel = A.Panel(z['ep'])
+    panel, pr = A.Panel(z['ep']), A.Panel(r['ep'])
     cellmean = lambda x, m: np.where(m.any(-1), (x * m).sum(-1) / np.maximum(m.sum(-1), 1), np.nan)
-    win = np.zeros((len(z['w']), 81), bool)
-    win[np.arange(len(z['w']))[:, None], WIN[z['w']]] = True
+    window = lambda w: np.eye(81, dtype=bool)[WIN[w]].any(1)
+    win, rwin = window(z['w']), window(r['w'])
     mapc = np.r_[np.ones(63, bool), np.zeros(18, bool)]
-    out = {'route_used': {}, 'credit': {}, 'native': {}, 'habituation': {}}
-    for br, j in (('route', 1), ('total', 2)):
-        for k in range(K_AHEAD):
-            f_, b_ = z['p'][:, 0, k], z['p'][:, j, k]
-            groups = {'night_creature_cells': (cellmean(f_, z['occ'][:, k]), cellmean(b_, z['occ'][:, k]), (z['kind'] == 2) & z['night']),
-                      'uniform_window_cells': (cellmean(f_, win), cellmean(b_, win), z['kind'] == 0),
-                      'hud_window_cells_unchanged': (cellmean(f_, win), cellmean(b_, win), (z['kind'] == 1) & z['same'][:, k]),
-                      'map_all_probes': (f_[:, mapc].mean(-1), b_[:, mapc].mean(-1), np.ones(len(f_), bool))}
-            out['route_used'][f'{br}_k{k + 1}'] = {g: panel.paired(a, b, m) for g, (a, b, m) in groups.items()}
-        fs, bs = z['p'][:, 0].mean((-1, -2)), z['p'][:, j].mean((-1, -2))             # all 81 cells, k = 1..4
-        out['credit'][br] = {f'{name}_{period}': panel.paired(fs, bs, (z['kind'] == kind) & (z['night'] == (period == 'night')))
-                             for kind, name in enumerate(('uniform', 'hud', 'creature')) for period in ('day', 'night')}
-        out['native'][br] = {'map': panel.paired(z['native'][:, 0, 0], z['native'][:, j, 0], np.ones(len(fs), bool)),
-                             'drawn_window_night_creature': panel.paired(z['native'][:, 0, 1], z['native'][:, j, 1],
-                                                                         (z['kind'] == 2) & z['night'])}
-    pr = A.Panel(r['ep'])
-    after = lambda x, y: (r['p'][:, x, 1:] - r['p'][:, y, 1:]).mean((-1, -2))        # frames t + 2..t + 5, all cells
-    credit_f, credit_b = after(1, 0), after(3, 2)                                  # t + 1's look after sharp / blurred t
-    rwin = np.zeros((len(r['w']), 81), bool)
-    rwin[np.arange(len(r['w']))[:, None], WIN[r['w']]] = True
-    wcred = lambda x, y: cellmean((r['p'][:, x, 1:] - r['p'][:, y, 1:]).mean(1), rwin)
-    for g, m in {'all': np.ones(len(credit_f), bool), 'uniform': r['kind'] == 0, 'creature_night': (r['kind'] == 2) & r['night'],
-                 'hud_unchanged': (r['kind'] == 1) & r['same'][:, 0]}.items():
-        out['habituation'][g] = {'all_cells': pr.paired(credit_f, credit_b, m), 'window_cells': pr.paired(wcred(1, 0), wcred(3, 2), m)}
+    out = {}
+    for metric, name_ in (('p', 'coarse'), ('tsp', 'drawn')):
+        x, y, o = z[metric], r[metric], {'route_used': {}, 'credit': {}, 'habituation': {}}
+        for br, j in (('route', 1), ('total', 2)):
+            for k in range(K_AHEAD):
+                f_, b_ = x[:, 0, k], x[:, j, k]
+                groups = {'night_creature_cells': (cellmean(f_, z['occ'][:, k]), cellmean(b_, z['occ'][:, k]), (z['kind'] == 2) & z['night']),
+                          'uniform_window_cells': (cellmean(f_, win), cellmean(b_, win), z['kind'] == 0),
+                          'hud_window_cells_unchanged': (cellmean(f_, win), cellmean(b_, win), (z['kind'] == 1) & z['same'][:, k]),
+                          'map_all_probes': (f_[:, mapc].mean(-1), b_[:, mapc].mean(-1), np.ones(len(f_), bool))}
+                o['route_used'][f'{br}_k{k + 1}'] = {g: panel.paired(a, b, m) for g, (a, b, m) in groups.items()}
+            fs, bs = x[:, 0].mean((-1, -2)), x[:, j].mean((-1, -2))         # all 81 cells, k = 1..4
+            o['credit'][br] = {f'{kn}_{period}': panel.paired(fs, bs, (z['kind'] == kind) & (z['night'] == (period == 'night')))
+                               for kind, kn in enumerate(('uniform', 'hud', 'creature')) for period in ('day', 'night')}
+        after = lambda a, b: (y[:, a, 1:] - y[:, b, 1:]).mean((-1, -2))       # frames t + 2..t + 5, all cells
+        wcred = lambda a, b: cellmean((y[:, a, 1:] - y[:, b, 1:]).mean(1), rwin)
+        for g, m in {'all': np.ones(len(y), bool), 'uniform': r['kind'] == 0, 'creature_night': (r['kind'] == 2) & r['night'],
+                     'hud_unchanged': (r['kind'] == 1) & r['same'][:, 0]}.items():   # t + 1's look after sharp / blurred t
+            o['habituation'][g] = {'all_cells': pr.paired(after(1, 0), after(3, 2), m),
+                                   'window_cells': pr.paired(wcred(1, 0), wcred(3, 2), m)}
+        out[name_] = o
+    every = np.ones(len(z['ep']), bool)
+    out['native'] = {br: {'map': panel.paired(z['native'][:, 0, 0], z['native'][:, j, 0], every),
+                          'drawn_window_night_creature': panel.paired(z['native'][:, 0, 1], z['native'][:, j, 1],
+                                                                      (z['kind'] == 2) & z['night'])}
+                     for br, j in (('route', 1), ('total', 2))}
+    out['drawn_ceiling'] = {                                             # TSP from the real coarse frame
+        'route_with_real_coarse': panel.paired(z['tsp_real'][:, 0].mean((-1, -2)), z['tsp_real'][:, 1].mean((-1, -2)), every),
+        'total_with_real_coarse': panel.paired(z['tsp_real'][:, 0].mean((-1, -2)), z['tsp_real'][:, 2].mean((-1, -2)), every),
+        'forecast_minus_real_coarse_sharp': panel.paired(z['tsp_real'][:, 0].mean((-1, -2)), z['tsp'][:, 0].mean((-1, -2)), every)}
     return out
 
 

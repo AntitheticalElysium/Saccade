@@ -190,7 +190,51 @@ Episode-bootstrap 95% intervals.
 - **Separating measurement:** the distance between the two branches' beliefs at t + 1 before the look, against the
   drive.
 
-**Remaining in the queue:**
-- the chooser arm (3,000 updates, from 09:06), its readout and monitor;
-- both arms at 500, 1,000 and 2,000;
-- habituation at 1,000.
+## The chooser control and the checkpoints (12-03 09:06–11:29; `summary.json`)
+
+The queue completed. It stopped once at 11:15, when a stage's free-memory preflight failed while a CPU job of mine
+was running. No output was lost, and the queue resumed at the next stage (`saccade-eye-resume3-1203`). These are
+readings, not verdicts.
+
+**The chooser arm trained:** 3,000 updates, 2.30 s per update (the eye arm took 5.66 s), peak 3.06 GiB.
+
+**The fixed P1 monitor by checkpoint** (2,000 held-out windows, the monitor's own fixations and noise):
+
+| Update | Eye arm | Chooser arm | Eye vs chooser |
+|---:|---:|---:|---:|
+| 0 (P1.5) | 0.0017525 | 0.0017525 | |
+| 500 | 0.0017496 | 0.0017832 | −1.9% |
+| 1,000 | 0.0017319 | 0.0017693 | −2.1% |
+| 2,000 | 0.0017301 | 0.0017705 | −2.3% |
+| 3,000 | 0.0017146 | 0.0017675 | −3.0% |
+
+- **Direction:** the eye arm falls with training: −2.2% from the start at 3,000. The chooser arm rises: +1.0% at
+  1,000, +0.9% at 3,000.
+- **No interval:** the monitor saves only its mean and per-level means, not per-window losses, so these differences
+  have no confidence interval.
+- **Training G1 isn't comparable across arms:** each arm scores its own glimpses. The eye mostly looks at the HUD
+  window, the chooser at creatures.
+
+**Where the gaze goes, by checkpoint:**
+- **The eye arm** is one-hot on window (7, 1) from update 500 on: HUD lift 3.00, entropy 1.25–1.26 at every
+  checkpoint.
+- **The chooser arm** is stable from 500 to 3,000:
+  - by day, 0.43 of its mass on creature windows (uniform 0.148; lift 4.0), argmax on a creature 0.64;
+  - by night, lift 1.7, argmax on a creature 0.47;
+  - entropy 3.02 by day and 3.52 at night.
+
+**Habituation at 1,000:**
+- **The eye's interest:** its log-odds at w don't change after it looks there (B − A 0.000).
+- **The drive:** having just looked lowers the drive at w by 0.0104 [0.0033, 0.0174] on 852 static probes, against a
+  drive of 1.629. That is about 0.6%, and its interval excludes 0 (at 3,000 it doesn't: +0.0043 [−0.0028, +0.0119]).
+
+**Competing readings for the monitor gap (for discussion, no verdict):**
+- **Training gaze vs the monitor's fixations:** the two arms trained the world on different glimpse distributions
+  (eye: 0.8 one-hot plus 0.2 uniform; chooser: creature-heavy), and the monitor's fixations are uniform.
+  - **Separating measurement:** the monitor's windows scored under each arm's own fixations as well as the uniform
+    ones.
+- **The eye's loss in the shared blocks:** the eye arm also trained the shared blocks through the look token's path,
+  which might regularise the world.
+  - **Separating measurement:** an arm with the eye's executed fixations replayed but no look loss.
+- **Noise:** with no per-window losses saved, a paired bootstrap over windows needs the monitor re-run with
+  per-window output, on the saved checkpoints.

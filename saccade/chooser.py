@@ -201,10 +201,10 @@ class Controller:
     def prepare(self, chunk, streams):
         from saccade import train as TR                                  # train imports this module
         prefix, H = self.cfg["data"]["context_prefix"], self.policy["history"]; original = chunk["fixation"].copy()
-        fr = torch.as_tensor(chunk["frames"], device=self.device); parts = []
-        flat = fr.flatten(0, 1)
+        fr = torch.as_tensor(chunk["frames"]); parts = []               # on the host, moved piece by piece (32 px cells:
+        flat = fr.flatten(0, 1)                                          # a 256-step chunk's frames are 1.05 GB)
         for x in flat.split(self.policy["encoding_batch"]):
-            with TR.autocast(self.device, self.cfg): parts.append(coarse(self.model.perception, x))
+            with TR.autocast(self.device, self.cfg): parts.append(coarse(self.model.perception, x.to(self.device)))
         p = torch.cat([x[0] for x in parts]).reshape(*fr.shape[:2], 81, 16)
         v = torch.cat([x[1] for x in parts]).reshape(*fr.shape[:2], 8)
         xx, y = inputs(p, v, chunk, prefix, H)

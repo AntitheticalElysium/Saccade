@@ -82,6 +82,7 @@ class Perception(nn.Module):
         super().__init__()
         pp, pl, pf = (cfg["perception"][k] for k in ("periphery", "lighting", "fovea"))
         self.acuity, self.s, self.cell = pp["acuity"], pp["tanh_clamp"], cfg["perception"].get("cell", CELL)
+        self.piece = pf.get("checkpoint")                                # frames per recomputed fovea piece (None: stored)
         h = pp["hidden"]
         self.light = mlp([6, *pl["hidden"], pl["dim"]])
         self.p_layers = nn.ModuleList([nn.Linear(3 * self.acuity ** 2, h[0]), nn.Linear(h[0], h[1])])
@@ -107,7 +108,11 @@ class Perception(nn.Module):
             h = F.gelu(layer(h)) * (1 + gain) + shift
         p = out_map(self.p_out(h), self.s)
         c = crop(f, fix.reshape(-1, 2)).permute(0, 3, 1, 2).float() / 127.5 - 1
-        g = out_map(self.fovea(c).flatten(2).transpose(1, 2), self.s)
+        if self.piece and torch.is_grad_enabled():                       # activation checkpointing in pieces of frames:
+            g = torch.cat([checkpoint(self.fovea, x, use_reentrant=False) for x in c.split(self.piece)])   # 32 px cells
+        else:                                                            # (Pac-Man) hold ~4.7 MB per frame (AP1-P PLAN)
+            g = self.fovea(c)
+        g = out_map(g.flatten(2).transpose(1, 2), self.s)
         return Percept(p.reshape(*lead, N, -1), g.reshape(*lead, G, -1), v.reshape(*lead, -1), fix)
 
 

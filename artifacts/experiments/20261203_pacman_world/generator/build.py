@@ -2,7 +2,7 @@
 collected by parallel headless workers (worker.js), packed into the support-v2 store format (torch shards of episodes,
 read by artifacts/eda/replay.py-style code) with a manifest, and a coverage report.
 
-    python build.py pilot | corpus N_EPISODES WORKERS
+    python build.py pilot | corpus N_EPISODES WORKERS | repack | sensor
 """
 import hashlib
 import zlib
@@ -25,7 +25,10 @@ K = 2                                                   # arcade updates per fra
 H, W_ = 288, 224                                        # the arcade screen
 MAX_FRAMES = 30_000
 MIX = {'planner': 0.55, 'human': 0.30, 'walker': 0.15}      # the remake's own autoplay barely moves (pilot): dropped
-CODEC = 'zlib6'                                         # per frame, lossless: 6.6 KB against 189 KB raw, 0.3 ms decode
+CODEC = 'zlib6_packed'                                  # per frame, lossless: 6.6 KB against 189 KB raw, 0.3 ms decode; an
+                                                        # episode's frames concatenated into one uint8 tensor + offsets, so
+                                                        # torch.load(mmap=True) maps them (a list of bytes cost 0.36 GiB RSS
+                                                        # per 0.22 GiB shard: the whole corpus ~23 GiB of a 31 GiB host)
 GHOST = (200, 400, 800, 1600)
 FRUIT = (100, 300, 500, 700, 1000, 2000, 3000, 5000)
 
@@ -75,13 +78,57 @@ def episode(path, pool=None):
     over = rec[1:, 4] == 4
     seed = meta['job']['seed']
     h = int(hashlib.sha256(f'pacman:{seed}'.encode()).hexdigest(), 16) % 10
-    obs = torch.from_numpy(frames) if pool is None else list(pool.map(lambda f: zlib.compress(f.tobytes(), 6), frames))
-    return {'observations': obs, 'actions_taken': torch.from_numpy(rec[1:, 0]),
+    obs = torch.from_numpy(frames) if pool is None else packed(list(pool.map(lambda f: zlib.compress(f.tobytes(), 6), frames)))
+    return {**({'observations': obs} if pool is None else obs), 'actions_taken': torch.from_numpy(rec[1:, 0]),
             'rewards': torch.from_numpy(np.diff(rec[:, 1]).astype(np.float32)), 'terminated': torch.from_numpy(over),
             'truncated': torch.from_numpy(np.arange(T) == T - 1) & ~torch.from_numpy(over),
             'lives': torch.from_numpy(rec[:, 2]), 'level': torch.from_numpy(rec[:, 3]),
             'game_state': torch.from_numpy(rec[:, 4]), 'split': 'train' if h < 8 else ('dev' if h == 8 else 'final'),
             'episode_id': f'pacman-{seed}', 'job': meta['job']}
+
+
+def packed(z):
+    """Compressed frames (bytes) -> {observations: their concatenation as uint8, frame_offsets [T + 2]}."""
+    return {'observations': torch.frombuffer(bytearray(b''.join(z)), dtype=torch.uint8),
+            'frame_offsets': torch.from_numpy(np.r_[0, np.cumsum([len(x) for x in z])].astype(np.int64))}
+
+
+def repack(store=ROOT / 'artifacts/pacman_v1'):
+    """The 12-03 corpus (frames as lists of bytes) to CODEC, shard by shard in place: each new shard is written,
+    reloaded and checked byte for byte against the old one (every frame's compressed bytes and the other fields)
+    before it replaces it; then the manifest's codec."""
+    man = json.loads((store / 'manifest.json').read_text())
+    for sh in man['shards']:
+        old = torch.load(store / sh['file'], weights_only=False)
+        if 'frame_offsets' in old['episodes'][0]:
+            continue
+        new = {'episodes': [{**{k: v for k, v in e.items() if k != 'observations'}, **packed(e['observations'])}
+                            for e in old['episodes']], 'codec': CODEC}
+        tmp = store / (sh['file'] + '.tmp')
+        torch.save(new, tmp)
+        back = torch.load(tmp, weights_only=False, mmap=True)
+        for a, b in zip(old['episodes'], back['episodes']):
+            z, at = b['observations'].numpy(), b['frame_offsets'].numpy()
+            assert len(at) == len(a['observations']) + 1 and all(z[at[t]:at[t + 1]].tobytes() == x for t, x in enumerate(a['observations']))
+            assert all(torch.equal(a[k], b[k]) if torch.is_tensor(a[k]) else a[k] == b[k] for k in a if k != 'observations')
+        os.replace(tmp, store / sh['file'])
+        print(sh['file'], 'packed', flush=True)
+    man['codec'] = CODEC
+    (store / 'manifest.json').write_text(json.dumps(man, indent=1) + '\n')
+
+
+def sensor(store=ROOT / 'artifacts/pacman_v1'):
+    """The place memory's motion sensor for a fixed camera (AP1-P PLAN): the S0 label files saccade.data.position
+    reads (ep_shard, ep_slot, ep_T, s_pos), with every displacement zero. TRAIN (monitor included) and the rest."""
+    man, rows = json.loads((store / 'manifest.json').read_text()), {'train': [], 'dev': []}
+    for i, sh in enumerate(man['shards']):
+        for j, e in enumerate(torch.load(store / sh['file'], weights_only=False, mmap=True)['episodes']):
+            rows['train' if e['split'] == 'train' else 'dev'].append((i, j, len(e['actions_taken'])))
+    (store / 'sensor').mkdir(exist_ok=True)
+    for name, r in rows.items():
+        a = np.array(r, np.int64).reshape(-1, 3)
+        np.savez(store / 'sensor' / f's0_{name}_labels.npz', ep_shard=a[:, 0], ep_slot=a[:, 1], ep_T=a[:, 2],
+                 s_pos=np.zeros((int((a[:, 2] + 1).sum()), 2), np.int64))
 
 
 def stats(ep):
@@ -175,7 +222,7 @@ def corpus(n, workers, store=ROOT / 'artifacts/pacman_v1', shard_frames=20_000):
                 rows.append({'seed': ep['job']['seed'], 'player': ep['job']['player'], 'start_level': ep['job']['start_level'],
                              'split': ep['split'], **stats({**ep, 'observations': None})})
                 cur.append(ep)
-                frames += len(ep['observations'])
+                frames += len(ep['lives'])
                 path.unlink(), meta.unlink()
                 done.add(meta)
                 if frames >= shard_frames:
@@ -213,3 +260,7 @@ if __name__ == '__main__':
         print(json.dumps(report, indent=1))
     elif mode == 'corpus':
         corpus(int(sys.argv[2]), int(sys.argv[3]))
+    elif mode == 'repack':                                # the 12-03 corpus to CODEC (AP1-P: host memory)
+        repack()
+    elif mode == 'sensor':                                # the fixed camera's motion sensor (AP1-P)
+        sensor()

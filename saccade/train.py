@@ -317,10 +317,11 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
         ep = episodes[i]
         recs = [[(i, 1, t, *D.fixation_prior(np.random.default_rng([m["fixed_fixation_seed"], int(i), t]), ()))
                  for t in range(ep.T + 1)]]
-        c = tensors(D.gather(episodes, recs, sensor=place and cfg["memory"]["sensor"]), dev)
-        with autocast(dev, cfg):
+        c = D.gather(episodes, recs, sensor=place and cfg["memory"]["sensor"])
+        frames, c = torch.as_tensor(c.pop("frames")), tensors(c, dev)   # frames stay on the host: a long Pac-Man game's
+        with autocast(dev, cfg):                                         # are 3.4 GB (13,903 x 288 x 288 x 3)
             Pe = M.Percept(*(torch.cat(z_, 1) for z_ in zip(*[
-                model.perception(c["frames"][:, a:a + 512], c["fixation"][:, a:a + 512]).parts()
+                model.perception(frames[:, a:a + 512].to(dev), c["fixation"][:, a:a + 512]).parts()
                 for a in range(0, ep.T + 1, 512)])), c["fixation"])
             toks.append(Pe.p[0, ::8].reshape(-1, Pe.p.shape[-1]).float())
             rin = None                                                   # P1.5: the spatial history from the episode's start,

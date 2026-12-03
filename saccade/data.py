@@ -72,14 +72,17 @@ def frame_side(ep: Episode) -> int:
 
 
 def frames_of(ep: Episode, a: int, b: int) -> np.ndarray:
-    """Frames a..b of an episode, uint8 [n, S, S, 3]. A compressed corpus (zlib per frame, manifest "codec") is decoded
-    and its frames padded to a square on black, centred (the Pac-Man screen: 224 x 288 -> 288 x 288)."""
-    o = episode_fields(ep)["observations"]
-    if not isinstance(o, list):
-        return o[a:b + 1].numpy()
+    """Frames a..b of an episode, uint8 [n, S, S, 3]. A compressed corpus (manifest codec zlib6_packed: each frame
+    zlib-compressed, an episode's frames concatenated into one memory-mapped uint8 tensor, frame_offsets [T + 2]) is
+    decoded and its frames padded to a square on black, centred (the Pac-Man screen: 224 x 288 -> 288 x 288)."""
+    f = episode_fields(ep)
+    if "frame_offsets" not in f:
+        return f["observations"][a:b + 1].numpy()
     h, w, _ = _manifest(ep.store)["frame"]
-    assert _manifest(ep.store)["codec"] == "zlib6"
-    f = np.stack(list(_DECODE.map(lambda z: np.frombuffer(zlib.decompress(z), np.uint8), o[a:b + 1]))).reshape(-1, h, w, 3)
+    assert _manifest(ep.store)["codec"] == "zlib6_packed"
+    z, at = f["observations"].numpy(), f["frame_offsets"].numpy()
+    f = np.stack(list(_DECODE.map(lambda t: np.frombuffer(zlib.decompress(z[at[t]:at[t + 1]]), np.uint8),
+                                  range(a, b + 1)))).reshape(-1, h, w, 3)
     s = max(h, w)
     return np.pad(f, ((0, 0), ((s - h) // 2, s - h - (s - h) // 2), ((s - w) // 2, s - w - (s - w) // 2), (0, 0)))
 

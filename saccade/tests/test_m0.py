@@ -90,6 +90,26 @@ def test_perception_is_causal_frame_local_and_bounded(cfg):
     assert max(float(t.abs().max()) for t in P.parts()) < 3.0
 
 
+def test_fovea_checkpoint_pieces_equal_stored_activations(cfg):
+    """AP1-P (32 px cells): the fovea recomputed in pieces of frames gives the stored path's tokens and gradients."""
+    c = copy.deepcopy(cfg)
+    c["perception"]["cell"] = 32
+    torch.manual_seed(0)
+    per = M.Perception(c)
+    frames = torch.randint(0, 256, (2, 3, 288, 288, 3), dtype=torch.uint8)
+    fix = torch.randint(1, 8, (2, 3, 2))
+    out = {}
+    for piece in (None, 4):
+        per.piece = piece
+        per.zero_grad()
+        g = per(frames, fix).g
+        g.square().sum().backward()
+        out[piece] = g.detach(), [p.grad.clone() for p in per.fovea.parameters()]
+    assert torch.equal(out[None][0], out[4][0])
+    for a, b in zip(out[None][1], out[4][1]):                         # weight gradients summed piece by piece: fp32
+        assert torch.allclose(a, b, rtol=1e-4, atol=1e-5)                # addition order only
+
+
 def test_periphery_is_equivariant_to_whole_cell_shifts(cfg):
     torch.manual_seed(0)
     per = M.Perception(cfg).eval()

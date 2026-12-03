@@ -341,10 +341,12 @@ supersedes the frame read below (11-26), kept as history.
      scaled by the loss ramp at that level (Codex's one-pass writer, `20261130_t3_one_pass`).
    - **In life and dreams:** from the context pass the sampler already runs on each finished frame, unscaled.
 6. **Dreams:** the same read. Dreamed frames write into a copy of the stream's store, never the real one.
-7. **Learning:** a fine-tune gives the memory its own group at 15x the backbone rate, with warm-up and cosine to 0.1
-   (World-T3 App. C.3); the rest continues its optimizer.
+7. **Learning:**
+   - **From scratch (AP1):** the memory trains at the shared rate, as every module new to a recipe has (the user, 12-03).
+   - **A fine-tune** gives the memory its own group at 15x the backbone rate, with warm-up and cosine to 0.1 (World-T3
+     App. C.3), and the rest continues its optimizer. That 15x is World-T3's memory stage: new modules added to a
+     trained backbone running at its fine-tuning rate.
 8. **Open:**
-   - the memory's rate when AP1 trains from scratch;
    - motion in dreams (every result so far uses recorded motion);
    - an FP32 value solve (kept FP64);
    - the cost of the aligned read as poses accumulate (it scores every earlier pose of the episode).

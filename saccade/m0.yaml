@@ -119,9 +119,10 @@ memory:                                       # AP1: the place memory (AGENT.md 
   pose_hidden: 128                            # phi_K's hidden width (not given by World-T3)
   value_channels: 16                          # per screen cell (the coarse token's width) and lighting: d_v = 82 x 16
   write_weight_init: 1.0                      # World-T3's learned per-write w (Eq. 3) starts at 1: unweighted ridge
-  lr_scale: 15                                # World-T3 App. C.3 Table 3: the memory stage at 15x the backbone, as
-                                              # fine-tuned (with its own warm-up and cosine to 0.1, 20261128_t3_finetune);
-                                              # the rate for AP1 from scratch is open (AGENT.md decision 6 item 8)
+  lr_scale: 1                                 # from scratch, the shared rate (the user, 12-03), as every module new to a
+                                              # recipe has trained (P1.5's record). World-T3's 15x (App. C.3 Table 3) is
+                                              # its memory stage: new modules into a trained backbone at its fine-tuning
+                                              # rate (7.5e-4 vs 5e-5); fine-tunes set their own (20261128_t3_finetune)
   weight_decay: 0.01                          # World-T3 Table 3, on every memory parameter (as fine-tuned)
   init_seed: 1203                             # its own draws; the gates start at zero (the world without memory)
 

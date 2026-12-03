@@ -1,19 +1,31 @@
 # AP1-P, the Pac-Man demo world: plan (12-03, for review; launch tonight)
 
-**What it is (the user, 12-03):** the demo run. It includes everything built for AP1. The eye stays as it is, because
-which eye we'll use is still open. No Pac-Man-specific additions: "it's just a demo".
+**What it is (the user, 12-03):** the demo run. It uses AP1's design where it applies. No Pac-Man-specific
+additions: "it's just a demo".
+
+**Revised 12-03 23:00 (the user):**
+- **Uniform looks**, not P1.5's chooser.
+- **The place memory off.**
+- **The memory's from-scratch rate in m0.yaml is the shared rate.**
+
+The first version (P1.5's chooser plus the four-store memory) was benchmarked; its figures are kept below for
+reference.
 
 ## The recipe (`train.py`; `check_recipe` refuses anything undeclared)
 
-**P1.5's recipe, unchanged** (`20261116_p15/train.py`, equal to its checkpoint's configuration): F6.1 plus the spatial
-history (record), route by role, the harmoniser at its fixed point, the gaze forecast and Mamba-3.
+**P1.5's recipe** (`20261116_p15/train.py`, equal to its checkpoint's configuration): F6.1 plus the spatial history
+(record), route by role, the harmoniser at its fixed point, and Mamba-3. Its gaze forecast goes with the chooser (below).
 
-**AP1's built parts, as m0.yaml has them:**
-- **The past-glimpse route** (AGENT.md decision 1, the user 12-03).
-- **The place memory** (decision 6, current form 12-03): four stores, the learned correspondence, the support rule,
-  ties route.
+**The past-glimpse route** (AGENT.md decision 1, the user 12-03), as m0.yaml has it.
 
-**The eye:** P1.5's chooser, 0.8 softmax + 0.2 / 49 floor (the user: keep it the same).
+**The eye: uniform looks** (AGENT.md decision 1, 11-23: "the separate chooser and the P1.6 world-eye retire: the world
+pretrains under uniform looks").
+- Every frame keeps its stream's uniform draw over the 49 windows.
+- P1.5's gaze forecast and its group G5 go too: they learned the chooser's distribution.
+- The trainer now runs without a chooser when none is configured.
+
+**No place memory.** The camera is fixed, so the memory's job (places beyond the frame) doesn't arise. Its location
+code and world cells are Craftax-shaped. This was already the Pac-Man plan's choice (`20261203_pacman_world` PLAN 3).
 
 **For Pac-Man:**
 
@@ -24,8 +36,8 @@ history (record), route by role, the harmoniser at its fixed point, the gaze for
 | `perception.cell` | 32 | 288 × 288 = 9 × 9 cells (pacman PLAN 2) |
 | `perception.fovea.checkpoint` | 64 frames per piece | the user: checkpoint the fovea rather than a new stem |
 | `heads.reward.support` | [−0.9, 5,010] | the corpus: rewards 10 .. 5,000 (key) + 10 (a dot in the same frame) |
-| `memory.sensor` | `artifacts/pacman_v1/sensor` | the fixed camera's motion: zero (S0 label format) |
-| `fixation.chooser.encoding_batch` | 128 | memory only |
+| `fixation` | no chooser | uniform looks |
+| `heads.gaze_forecast`, group G5 | removed | nothing to forecast without a chooser |
 | `data.accumulate_at_64` / `_at_256` | 4 / 16 | memory only: 576 frames per microbatch ran out at 32 px |
 | `p1.frames` | 12.8 M (proposed) | Budget below |
 
@@ -45,6 +57,8 @@ history (record), route by role, the harmoniser at its fixed point, the gaze for
   - Its reading on P1.5's checkpoint is bit-equal to the committed monitor's.
 - **The fovea's pieces bound memory without gradients too** (the monitor, the context prefix).
 - **The recipe's microbatch split:** 4 microbatches at 64 steps, 16 at 256 (memory only; see Benchmarks).
+- **`train.p1` runs without a chooser** when `fixation` names none: every frame keeps its stream's uniform draw. It
+  refuses a gaze forecast without one.
 
 ## The corpus (`corpus.py`, `run/corpus.json`)
 
@@ -78,7 +92,7 @@ history (record), route by role, the harmoniser at its fixed point, the gaze for
 - Every event is seen hundreds to thousands of times.
 - More data costs about 70 minutes per million frames (8 workers), if a later reading asks for it.
 
-## Benchmarks (`bench.sh`, measured 12-03 21:48–22:05; `run/bench/`)
+## Benchmarks (`bench.sh`, 12-03; `run/bench/`)
 
 **What the first attempts found (all fixed, memory-only):**
 - **576 frames per microbatch didn't fit at 32 px.** The pixel heads' fp32 loss intermediates are about 57 MB each per
@@ -94,57 +108,70 @@ history (record), route by role, the harmoniser at its fixed point, the gaze for
   - Storing the read in bf16 changed that reading, so it isn't done.
 
 **Measured** (self-consistency rows on from update 0, as in the run's later phase; seconds per update averaged over
-updates 2–25 or 26–50):
+updates 2–25 or 26–50).
+
+The recipe as revised (uniform looks, no memory; `run/bench/`, 22:43–22:56):
 
 | Stage | Seconds per update | Per frame | Peak GPU | Peak host |
 |---|---|---|---|---|
-| 64 steps, fovea checkpointed (the recipe) | 3.67 | 3.58 ms | 2.82 GiB | 4.3 GB |
+| 64 steps, fovea checkpointed (the recipe) | 3.10 | 3.02 ms | 2.34 GiB | 3.9 GB |
+| 64 steps, fovea stored | 2.97 | 2.90 ms | 3.45 GiB | 3.9 GB |
+| 256 steps, fovea checkpointed | 11.77 | 2.87 ms | 2.28 GiB | 5.6 GB |
+| Checkpoint: save (2 × 264 MB), diagnostics, monitor (2,000 windows, 23 games) | about 1.7 min | | | 5.0 GB |
+
+The first version (P1.5's chooser and the four-store memory; `run/bench_chooser_memory/`):
+
+| Stage | Seconds per update | Per frame | Peak GPU | Peak host |
+|---|---|---|---|---|
+| 64 steps, fovea checkpointed | 3.67 | 3.58 ms | 2.82 GiB | 4.3 GB |
 | 64 steps, fovea stored | 3.56 | 3.48 ms | 3.93 GiB | 4.2 GB |
 | 256 steps, fovea checkpointed | 14.63 | 3.57 ms | 2.78 GiB | 6.0 GB |
-| Checkpoint: save (2 × 440 MB), diagnostics, monitor (2,000 windows, 23 games) | about 3 min | | | 8.4 GB |
+| Checkpoint and monitor | about 3 min | | | 8.4 GB |
 
-- **Checkpointing the fovea** costs 3% in time and saves 1.1 GiB of the card's 5.7.
-- **Against P1.5:** 25.6 M frames took 15.3 h there (2.15 ms per frame). Here a frame costs 1.67×.
+- **The revision** saves 16% at 64 steps and 20% at 256. The monitor no longer keeps every frame's record read.
+- **Checkpointing the fovea** costs 4% in time and saves 1.1 GiB of the card's 5.7.
+- **Against P1.5:** 25.6 M frames took 15.3 h there (2.15 ms per frame). Here a frame costs about 1.4×.
 
 ## Budget (proposed; the user decides)
 
-| Frames | Passes over TRAIN | Projected | If launched 23:00 |
+| Frames | Passes over TRAIN | Projected | If launched 23:30 |
 |---|---|---|---|
-| **12.8 M (proposed, in `train.py`)** | 11.7 | 12.7 h + 0.5 h of monitors ≈ 13.3 h | done Friday about 12:20 |
-| 25.6 M (P1's budget) | 23.5 | about 26 h | done Saturday about 01:00 |
+| **12.8 M (proposed, in `train.py`)** | 11.7 | 10.5 h + 0.3 h of monitors ≈ 10.8 h | done Friday about 10:15 |
+| 25.6 M (P1's budget) | 23.5 | about 21 h | done Friday about 20:45 |
+
+The first 5,000 updates run without self-consistency rows, so these figures are upper bounds.
 
 **Why 12.8 M:**
 - 11.7 passes is about P1.5's 10 over a far richer world.
-- It lands tomorrow midday, leaving room for a second run before Tuesday if a reading asks for one.
+- It lands tomorrow morning, leaving room for a second run before Tuesday if a reading asks for one.
 - The cosine schedule follows the budget, so it can't simply be extended later.
-- Every 10% leaves a checkpoint and a monitor reading.
+- Every 10% leaves a checkpoint and a monitor reading, which shows whether G1 is still falling at the end.
 
-## Design calls for the review
+## Decisions (12-03, 23:00)
 
-1. **The eye:** P1.5's chooser, unchanged (my reading of "keep things the same there").
-   - The look token is not in the run, since its drive is undecided.
-   - It can be added later as a fine-tune, as Codex's `20261202_eye_finetune` did on P1.5.
-2. **The place memory under a fixed camera:**
-   - The sensed motion is zero, so every frame has the same pose.
-   - From frame 5 on, each cell reads the stores' regression over all the game's earlier writes at one key: a running,
-     write-weighted average of that cell, with no forgetting.
-   - It runs as built; its job here is small (the whole maze is always in view).
-3. **The memory's learning rate from scratch:** 15× the backbone, World-T3's fine-tuning stage, as in m0.yaml.
-   AGENT.md decision 6 item 8 lists the from-scratch rate as open.
+1. **The eye: uniform looks** (the user).
+   - The chooser carries nothing from Craftax: its head starts from its own seed in every run and learns online from
+     the run's own percepts.
+   - Uniform looks are AGENT.md's agreed start (decision 1, 11-23). The chooser's formula is what decision 3 retired.
+   - Measured on Craftax (P1-F2 against P1-F1.6, single seeds, both read under random gaze), the chooser's world was
+     mixed: coal +6.9, iron +3.7, cow +3.4, skeleton +4.1 points; wood −6.1, stone −7.1, zombie −6.3, wake −9.8;
+     false drink 5.5% → 22.5%.
+   - The look token is not in the run; it can be added later as a fine-tune, as Codex's `20261202_eye_finetune` did.
+2. **No place memory** (the user; the Pac-Man plan's choice): reasons in "The recipe".
+3. **The memory's rate from scratch: the shared rate** (the user). Written into m0.yaml and AGENT.md decision 6 item 7.
+   - World-T3's 15× is its memory stage: new modules added to a trained backbone running at a fine-tuning rate.
+   - Every module new to a recipe has trained at the shared rate from scratch (P1.5's record).
 4. **The reward support's upper end:** 5,010, from the corpus.
 5. **The budget:** above.
 6. **"No input" is rare** (1.4%): the demo app's key mapping, later.
 
 ## Risks for the night
 
-- **Host memory:**
-  - `/tmp` is RAM-backed and holds 13 GB: pytest's kept directories (3.5 GB) and about 150 `tmp.*` git object stores
-    of 0.26–0.41 GB, still being created at 21:34. They aren't AP1-P's; they look like another agent's worktree
-    snapshots.
-  - The run peaks at about 8.4 GB on the host during monitors, with about 11 GB available now.
-  - The user's `/tmp` quota filled at 22:06 and failed two tests (EDQUOT). I removed pytest's old directories
-    (3.9 GB, regenerated by every run), and `/tmp` went from 13 GB to 8.7 GB.
-  - The `tmp.*` stores (7.7 GB) remain; they're not mine to delete.
+- **Host memory:** `/tmp` is RAM-backed, with a per-user quota that filled at 22:06 (EDQUOT failed two tests).
+  - Cleared, with the user's leave: pytest's old directories (3.9 GB) and 385 `tmp.*` git object stores (11 GB).
+  - These don't come from AP1-P; they look like another agent's worktree snapshots.
+  - `/tmp` went to 1.1 GB, and available RAM from 11 to 23 GB. The run peaks at 5.0 GB on the host.
+  - The stores reappear at about 0.3 GB each.
 - **Restarts:** the unit restarts on failure and resumes from the latest checkpoint, losing at most 10% (`run.sh`).
   - A resume checks the sources' hashes, so `saccade/*.py` and `m0.yaml` must not change until the run ends.
 - **The GPU:** another job's idle check (under 1,000 MiB) keeps it from starting while this runs.

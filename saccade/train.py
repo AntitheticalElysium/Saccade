@@ -411,7 +411,9 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
         set_location(model, cfg)
     o = cfg["optimizer"]
     opt = torch.optim.AdamW(model.param_groups(), lr=o["lr"], betas=tuple(o["betas"]), eps=o["eps"])
-    controller = C.Controller(model, cfg, out_dir, dev)
+    controller = C.Controller(model, cfg, out_dir, dev) if cfg["fixation"].get("chooser") else None   # without a chooser
+    assert controller or model.gaze_forecast is None, "the gaze forecast learns the chooser's distribution"   # every frame
+                                                                         # keeps its streams' uniform draw (AGENT.md decision 1)
     W = cfg["belief"]["width"]
     st = {"frames": 0, "update": 0, "next_ckpt": 1}
     carry = model.belief.initial(d["streams"], dev)
@@ -425,7 +427,8 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
         model.load_state_dict(ck["model"]), opt.load_state_dict(ck["opt"]), streams.load_state(ck["streams"])
         carry, cache, st, record, place = ck["carry"], ck["cache"], ck["state"], ck.get("record"), ck.get("place")
         torch.set_rng_state(ck["rng"]["cpu"].cpu()), torch.cuda.set_rng_state(ck["rng"]["cuda"].cpu())
-        controller.load_state(ck["fixation_controller"])
+        if controller:
+            controller.load_state(ck["fixation_controller"])
         print(f"resumed at update {st['update']}, frames {st['frames']}", flush=True)
     total, every = cfg["p1"]["frames"], cfg["p1"]["frames"] * cfg["p1"]["checkpoint_every_fraction"]
     done = {r["checkpoint"] for r in map(json.loads, (out_dir / "log.jsonl").read_text().splitlines()) if "monitor" in r} \
@@ -446,7 +449,8 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
         S = steps or (d["chunk_steps"][0] if st["frames"] < total / 2 else d["chunk_steps"][1])
         micro = d["accumulate_at_64"] if S == d["chunk_steps"][0] else d["accumulate_at_256"]
         chunk = streams.next(S)
-        controller.prepare(chunk, streams)
+        if controller:
+            controller.prepare(chunk, streams)
         at_checkpoint = checkpoints and st["frames"] + int(chunk["valid"][:, P:].sum()) >= st["next_ckpt"] * every
         f = lr_factor(st["frames"], cfg)
         for g in opt.param_groups:
@@ -486,7 +490,8 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
                                               fw, diagnostic_record, diagnostic_gaze, diagnostic_place)
         gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), o["grad_clip"], error_if_nonfinite=True))
         opt.step()
-        controller.learn(int(chunk["valid"][:, P:].sum()))
+        if controller:
+            controller.learn(int(chunk["valid"][:, P:].sum()))
         st["frames"] += int(chunk["valid"][:, P:].sum())
         st["update"] += 1
         if st["update"] % log_every == 0 or st["update"] == 1:
@@ -508,7 +513,7 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
                   "cache": cache, "record": record, "place": place, "state": dict(st, next_ckpt=st["next_ckpt"] + 1), "cfg": cfg, "world_seed": world_seed,
                   "provenance": provenance,
                   "rng": {"cpu": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state()}}
-            ck["fixation_controller"] = controller.state()
+            ck["fixation_controller"] = controller.state() if controller else None
             torch.save(ck, out_dir / f"ckpt_{st['next_ckpt']:02d}.pt")
             torch.save(ck, latest)
             mon = monitor(model, cfg, split["monitor"])
@@ -516,7 +521,8 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
                                   "monitor": mon, "encoder_grad_norms": route_norms}) + "\n"), log.flush()
             print("monitor", json.dumps(mon), flush=True)
             st["next_ckpt"] += 1
-    controller.close()
+    if controller:
+        controller.close()
     return model
 
 

@@ -76,6 +76,10 @@ keep improving over its life, carrying what it learns into new tasks.
       [+0.00165, +0.00333].
     - The physical marginal still never depends on the current look. The cost is a mask change: the keys are already
       in the window.
+    - Fine-tuned into P1.5 for 3,000 updates (`20261203_past_glimpse_route`, 12-03): unused. The route alone moved the
+      coarse forecast and TSP's drawing by under ±0.2%, with no trend over training, the same as untrained. The world
+      loss matched the route-off arm. Open: whether the coarse target holds fine evidence to use (a direct coarse
+      reader), and a from-scratch run.
   - Look tokens sit in the pass's physical half, before the crop. Motor tokens come after it, so the glimpse informs
     the action.
 - **What retires.** The separate chooser and the P1.6 world-eye.

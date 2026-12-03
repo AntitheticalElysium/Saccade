@@ -394,7 +394,7 @@ class Block(nn.Module):
 
     def __init__(self, W, H, hidden, temporal):
         super().__init__()
-        self.temporal = temporal
+        self.temporal, self.past = temporal, False                    # past: earlier frames' glimpse keys (Denoiser)
         self.n1, self.n2 = nn.RMSNorm(W, elementwise_affine=False), nn.RMSNorm(W, elementwise_affine=False)
         self.attn = Attention(W, H)
         self.gate_up, self.down = nn.Linear(W, 2 * hidden, bias=False), nn.Linear(hidden, W, bias=False)
@@ -448,7 +448,8 @@ class Block(nn.Module):
         """Dense temporal attention (P1-F4): Dreamer 4's long-context layers before its "time factorized long context"
         step (2509.24527 Table 2, FVD 71 -> 91 when factorised): every token of a frame attends every token of its own
         frame and of the window's earlier frames, with 1D RoPE over frame positions; physical queries read physical keys
-        only (decision 1, as in the spatial layers). h [B, T, n, W], ang [B, T, hd/2]. Chunked: win = (frame index
+        only (decision 1, as in the spatial layers), or with self.past every key of the earlier frames and the physical
+        keys of their own frame (TEACHING 10a's strictly-past route; AGENT.md decision 1, 12-03). h [B, T, n, W], ang [B, T, hd/2]. Chunked: win = (frame index
         [T, w + 1] oldest first, allowed [B, T, w + 1]). Streaming (T = 1): cache = this layer's (k, v) of the committed
         frames [B, F, H, n, hd] (or None); this frame's (k, v) is returned to commit. Glimpse-only pass (h = the 9
         glimpse tokens): cur = this frame's full (k, v) from the full step, its glimpse rows replaced. Chunked with ctx
@@ -483,6 +484,8 @@ class Block(nn.Module):
         if cur is not None:                                              # glimpse-only pass: its queries read every key
             return attend(qh, allowed), new
         physical = torch.zeros(n, dtype=torch.bool, device=h.device).index_fill(0, phys, True).repeat(kw.shape[-2] // n)
+        if self.past:                                                    # the frame's own slot is the last n keys
+            physical[:-n] = True
         ap = attend(qh.index_select(-2, phys), physical if allowed is None else allowed & physical)
         ag = attend(qh[..., N:N + G, :], allowed)
         return torch.cat([ap[:, :, :N], ag, ap[:, :, N:]], 2), new
@@ -492,7 +495,8 @@ class Denoiser(nn.Module):
     """Tokens per frame: 81 periphery (at their cells), 9 glimpse (at their fixation's cells), 1 lighting, K memory
     (the predicted belief). Positions: learned absolute 2D + axial 2D RoPE for cell tokens (Heo et al.), none for
     lighting and memory; 1D RoPE over frames in the dense temporal layers. Factorised (decision 1, TEACHING 10 / 10a):
-    physical tokens never attend to glimpse tokens, and the two groups have their own noise levels and adaLN
+    physical tokens never attend to their frame's glimpse tokens (with denoiser.past_glimpses they read the earlier
+    frames' in the temporal layers; without it none), and the two groups have their own noise levels and adaLN
     conditioning (UniDiffuser). Conditioning per frame and group: discrete embeddings of the shortcut signal level and
     step size (Dreamer 4) plus the previous action's embedding (zero at an episode's first frame), projected, by
     adaLN-Zero."""
@@ -513,6 +517,8 @@ class Denoiser(nn.Module):
         self.action = nn.Embedding(cfg["data"]["actions"], nf)          # draw keeps every later initial draw, and F4's
         self.cond_proj = nn.Sequential(nn.Linear(nf, W), nn.SiLU(), nn.Linear(W, W))   # checkpoints load unchanged
         self.blocks = nn.ModuleList([Block(W, H, d["mlp_hidden"], (i + 1) % d["temporal_every"] == 0) for i in range(d["layers"])])
+        for blk in self.blocks:
+            blk.past = blk.temporal and d.get("past_glimpses", False)
         self.final_norm = nn.RMSNorm(W, elementwise_affine=False)
         self.final_mod = nn.Linear(W, 2 * W)
         self.out = nn.ModuleList([nn.Linear(W, k) for k in dims])

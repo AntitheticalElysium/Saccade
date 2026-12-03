@@ -90,6 +90,11 @@ denoiser:                                     # D4-style factorised space-time t
                                               # to glimpse tokens; per-group noise levels and adaLN (UniDiffuser)
   temporal_attention: dense                   # P1-F4: every token attends every token of its frame and of the window's
                                               # earlier frames (D4 Table 2, before its "time factorized long context")
+  past_glimpses: true                         # AGENT.md decision 1 (the user, 12-03): in the temporal layers physical
+                                              # tokens also read the earlier frames' glimpse keys, never their own
+                                              # frame's (TEACHING 10a's strictly-past route; its bet, fine evidence
+                                              # through the belief, failed: 20261203_predictive_eye). Absent = off
+                                              # (every checkpoint before 12-03).
 
 memory:                                       # AP1: the place memory (AGENT.md decision 6, current form 12-03). Every
                                               # value as fine-tuned into P1.5 in artifacts/experiments/

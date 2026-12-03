@@ -67,7 +67,15 @@ keep improving over its life, carrying what it learns into new tasks.
   - A mob's cell is 0.99 from the frame against 0.116 from the belief.
   - Perceiving and imagining share one substrate in the brain (Dijkstra et al. 2019).
 - **Look, then act, inside one split pass.**
-  - Physical tokens never read glimpse keys.
+  - Physical tokens never read the current frame's glimpse keys. In the temporal layers they read the earlier frames'
+    glimpse keys (the user, 12-03; config `denoiser.past_glimpses`).
+    - This is TEACHING 10a's strictly-past route. 10a kept the cut as a bet: past fine evidence would reach physical
+      prediction through the belief.
+    - Its standing reading came back negative (`20261203_predictive_eye`, Codex): on stationary night creatures the
+      gain through the belief was −0.00122 nats [−0.00313, +0.00047]; reading the crop directly gave +0.00244
+      [+0.00165, +0.00333].
+    - The physical marginal still never depends on the current look. The cost is a mask change: the keys are already
+      in the window.
   - Look tokens sit in the pass's physical half, before the crop. Motor tokens come after it, so the glimpse informs
     the action.
 - **What retires.** The separate chooser and the P1.6 world-eye.
@@ -621,7 +629,7 @@ event teach the world to read it?
 
 | Decision | Status | Built |
 |---|---|---|
-| 1. The choice faculty | Agreed 11-22 | No |
+| 1. The choice faculty | Agreed 11-22; physical tokens read earlier frames' glimpses 12-03 | The past-glimpse route only (`20261203_past_glimpse_route`) |
 | 2. Dreaming | Agreed 11-22 / 11-23 | No |
 | 3. How each part learns | Agreed 11-23 | No |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |

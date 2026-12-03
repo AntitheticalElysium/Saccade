@@ -8,7 +8,8 @@ records are not implemented in M0. P1 is implemented; P2/P3 remain contracts, no
 
 P1-F1.5 completed 25.6M frames. It uses uniform fixation, faithful TSP/fovea reconstruction and decision 1's
 factorized denoiser (GENERATOR v3 amendment; TEACHING 10a): physical periphery/lighting cannot read the current or
-past glimpse stream directly; past fine evidence reaches physical prediction through the belief. Sampling is
+past glimpse stream directly; past fine evidence reaches physical prediction through the belief (until 12-03: AGENT.md
+decision 1 now lets them read the earlier frames' glimpses, never their own frame's). Sampling is
 physical first, then the conditional glimpse, with one context commit per completed frame. Shared parameters
 still receive both physical and glimpse losses. This changes routing, not the number of G1 target coordinates.
 

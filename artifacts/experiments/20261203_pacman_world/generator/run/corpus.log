@@ -1,0 +1,190 @@
+59 s: 10 episodes, 22478 frames
+98 s: 17 episodes, 44554 frames
+157 s: 24 episodes, 65335 frames
+254 s: 30 episodes, 88425 frames
+301 s: 39 episodes, 112000 frames
+465 s: 44 episodes, 135539 frames
+638 s: 49 episodes, 157371 frames
+754 s: 57 episodes, 180457 frames
+777 s: 59 episodes, 201350 frames
+952 s: 66 episodes, 221844 frames
+1117 s: 74 episodes, 242667 frames
+1298 s: 81 episodes, 263692 frames
+1412 s: 87 episodes, 286626 frames
+1561 s: 96 episodes, 308478 frames
+1737 s: 105 episodes, 328530 frames
+1949 s: 112 episodes, 355149 frames
+2131 s: 121 episodes, 379813 frames
+2330 s: 130 episodes, 404333 frames
+2509 s: 135 episodes, 424880 frames
+2712 s: 141 episodes, 447660 frames
+2889 s: 148 episodes, 470614 frames
+3072 s: 155 episodes, 492286 frames
+3243 s: 162 episodes, 512933 frames
+3433 s: 167 episodes, 534448 frames
+3644 s: 172 episodes, 558482 frames
+3870 s: 181 episodes, 586135 frames
+3960 s: 185 episodes, 610223 frames
+4147 s: 193 episodes, 631050 frames
+4335 s: 202 episodes, 652121 frames
+4510 s: 211 episodes, 672439 frames
+4722 s: 216 episodes, 698549 frames
+4897 s: 222 episodes, 719408 frames
+5072 s: 227 episodes, 740577 frames
+5216 s: 233 episodes, 761608 frames
+5349 s: 241 episodes, 782418 frames
+5393 s: 245 episodes, 808714 frames
+5405 s: 253 episodes, 829192 frames
+5419 s: 262 episodes, 850847 frames
+5436 s: 271 episodes, 878189 frames
+5449 s: 278 episodes, 898385 frames
+5463 s: 287 episodes, 921914 frames
+5501 s: 295 episodes, 944993 frames
+5526 s: 302 episodes, 969104 frames
+5543 s: 309 episodes, 989984 frames
+5556 s: 314 episodes, 1011665 frames
+5582 s: 319 episodes, 1038942 frames
+5602 s: 326 episodes, 1064910 frames
+5621 s: 333 episodes, 1088962 frames
+5633 s: 341 episodes, 1109119 frames
+5647 s: 346 episodes, 1133216 frames
+5658 s: 353 episodes, 1154102 frames
+5673 s: 360 episodes, 1180954 frames
+5686 s: 370 episodes, 1202000 frames
+5701 s: 376 episodes, 1229772 frames
+5713 s: 384 episodes, 1250962 frames
+5727 s: 389 episodes, 1272039 frames
+5745 s: 394 episodes, 1294606 frames
+5767 s: 402 episodes, 1315585 frames
+5789 s: 407 episodes, 1341815 frames
+5808 s: 417 episodes, 1364153 frames
+5832 s: 423 episodes, 1389527 frames
+5850 s: 432 episodes, 1411544 frames
+5864 s: 437 episodes, 1434002 frames
+5883 s: 445 episodes, 1457204 frames
+{
+ "seconds": 5895,
+ "frames": 1468707,
+ "coverage": {
+  "all": {
+   "episodes": 450,
+   "frames": 1468707,
+   "mean_score": 4881,
+   "max_score": 32570,
+   "deaths": 1396,
+   "level_clears": 284,
+   "ghosts_eaten": 1338,
+   "energizers": 2163,
+   "fruit": 659,
+   "score_change_rate_in_play": 0.132,
+   "carries2": 13928,
+   "carries3plus": 1357,
+   "games_over": 450,
+   "state_shares": [
+    0.72,
+    0.138,
+    0.115,
+    0.021,
+    0.0,
+    0.006
+   ],
+   "action_shares": [
+    0.013,
+    0.221,
+    0.324,
+    0.18,
+    0.261
+   ]
+  },
+  "planner": {
+   "episodes": 250,
+   "frames": 916177,
+   "mean_score": 6026,
+   "max_score": 32570,
+   "deaths": 789,
+   "level_clears": 207,
+   "ghosts_eaten": 934,
+   "energizers": 1459,
+   "fruit": 455,
+   "score_change_rate_in_play": 0.139,
+   "carries2": 9299,
+   "carries3plus": 945,
+   "games_over": 250,
+   "state_shares": [
+    0.733,
+    0.131,
+    0.104,
+    0.025,
+    0.0,
+    0.007
+   ],
+   "action_shares": [
+    0.0,
+    0.228,
+    0.32,
+    0.186,
+    0.266
+   ]
+  },
+  "human": {
+   "episodes": 127,
+   "frames": 422294,
+   "mean_score": 4885,
+   "max_score": 16620,
+   "deaths": 388,
+   "level_clears": 77,
+   "ghosts_eaten": 393,
+   "energizers": 636,
+   "fruit": 200,
+   "score_change_rate_in_play": 0.131,
+   "carries2": 4037,
+   "carries3plus": 393,
+   "games_over": 127,
+   "state_shares": [
+    0.731,
+    0.133,
+    0.111,
+    0.02,
+    0.0,
+    0.006
+   ],
+   "action_shares": [
+    0.044,
+    0.213,
+    0.307,
+    0.176,
+    0.259
+   ]
+  },
+  "walker": {
+   "episodes": 73,
+   "frames": 130236,
+   "mean_score": 950,
+   "max_score": 3230,
+   "deaths": 219,
+   "level_clears": 0,
+   "ghosts_eaten": 11,
+   "energizers": 68,
+   "fruit": 4,
+   "score_change_rate_in_play": 0.079,
+   "carries2": 592,
+   "carries3plus": 19,
+   "games_over": 73,
+   "state_shares": [
+    0.594,
+    0.202,
+    0.203,
+    0.0,
+    0.001,
+    0.001
+   ],
+   "action_shares": [
+    0.0,
+    0.203,
+    0.41,
+    0.153,
+    0.235
+   ]
+  }
+ }
+}

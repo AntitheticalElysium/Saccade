@@ -91,6 +91,35 @@ denoiser:                                     # D4-style factorised space-time t
   temporal_attention: dense                   # P1-F4: every token attends every token of its frame and of the window's
                                               # earlier frames (D4 Table 2, before its "time factorized long context")
 
+memory:                                       # AP1: the place memory (AGENT.md decision 6, current form 12-03). Every
+                                              # value as fine-tuned into P1.5 in artifacts/experiments/
+                                              # 20261202_t3_shared_stores (four-store arm); World-T3 = arXiv 2610.17434
+  location: artifacts/experiments/20261125_place_memory/run/place.pt   # stage A's learned location code and camera
+                                              # calibration (frozen; every stored key is made with it)
+  sensor: artifacts/eda/s0                    # the motion sensor's record: the S0 labels' player positions, read only as
+                                              # displacements since the episode's first frame (20261125_place_memory)
+  phases: 32                                  # the location code's size (stage A, 20261125_place_memory/config.yaml)
+  null_score: 0.7047429257582584              # match / no-match score: 2-means over 59,148 unlabelled TRAIN sighting
+                                              # scores (20261129_t3_associative_read/null_fit.json)
+  recent: 8                                   # the aligned read must beat the last 8 frames' sightings: the denoiser's own
+                                              # temporal reach (two temporal layers of window 4; 20261128_memory_fit)
+  stores: 4                                   # the user 12-03: four stores, each written by the first of two consecutive
+                                              # layers and read by both (vs eight: archived +3.6%, full +0.55% at 3,000)
+  window: 4                                   # World-T3: a frame is written when it leaves the temporal window (=
+                                              # denoiser.temporal_window)
+  features: 256                               # D, phi = gelu(W1 k) (not given by World-T3; 20261128_memory_fit: views
+                                              # recall 97.3% at 256, 98.0% at 512)
+  lambda: 1.0e-3                              # World-T3 Sec. 3.2.2: ridge lambda, P0 = I / lambda
+  key_dim: 64                                 # phi_K's output (not given by World-T3)
+  pose_hidden: 128                            # phi_K's hidden width (not given by World-T3)
+  value_channels: 16                          # per screen cell (the coarse token's width) and lighting: d_v = 82 x 16
+  write_weight_init: 1.0                      # World-T3's learned per-write w (Eq. 3) starts at 1: unweighted ridge
+  lr_scale: 15                                # World-T3 App. C.3 Table 3: the memory stage at 15x the backbone, as
+                                              # fine-tuned (with its own warm-up and cosine to 0.1, 20261128_t3_finetune);
+                                              # the rate for AP1 from scratch is open (AGENT.md decision 6 item 8)
+  weight_decay: 0.01                          # World-T3 Table 3, on every memory parameter (as fine-tuned)
+  init_seed: 1203                             # its own draws; the gates start at zero (the world without memory)
+
 edm:                                          # section name kept so the P1-F4 checkpoints' configurations read unchanged
   objective: shortcut_forcing                 # D4 eq. 6-8, as both D4 reimplementations (P1-F4)
   prediction: x                               # D4 (x-prediction; JEDI)

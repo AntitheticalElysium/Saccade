@@ -9,7 +9,7 @@ none: its output is never used, the next frame starts a new episode from the zer
 Usage (project venv): python -m saccade.data targets OUT_DIR   (refit the observation-derived teacher, write full-frame targets;
 needs lightgbm on PYTHONPATH)
 """
-import hashlib, json, sys
+import functools, hashlib, json, sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -73,13 +73,35 @@ def fixation_prior(rng, shape) -> np.ndarray:
     return rng.integers(1, GRID - 1, size=(*shape, 2))
 
 
+@functools.cache
+def _sensor(directory: str):
+    """The S0 labels' player positions (TRAIN, monitor and DEV episodes) and each episode's first row."""
+    rows, pos, n = {}, [], 0
+    for name in ("s0_train_labels.npz", "s0_dev_labels.npz"):
+        with np.load(ROOT / directory / name) as a:
+            first = n + np.r_[0, np.cumsum(a["ep_T"] + 1)][:-1]
+            rows.update({(int(s), int(l)): int(f) for s, l, f in zip(a["ep_shard"], a["ep_slot"], first)})
+            pos.append(a["s_pos"].astype(np.int64))
+            n += len(pos[-1])
+    return rows, np.concatenate(pos)
+
+
+def position(sensor: str, ep: Episode, ts) -> np.ndarray:
+    """The place memory's motion sensor (AGENT.md decision 6): the integrated displacement of frames ts since the
+    episode's first frame [len(ts), 2], from the S0 labels' positions (their differences only; 20261125_place_memory)."""
+    rows, pos = _sensor(sensor)
+    first = rows[ep.shard, ep.slot]
+    return pos[first + np.asarray(ts)] - pos[first]
+
+
 class Streams:
     """n episode streams. A finished episode is followed by the next one of a shared queue, reshuffled at each pass
     (no padding). A fixation is drawn once per emitted frame and kept with it, so a frame reused as context keeps
-    the glimpse its memory was computed with. Deterministic given the seed and the call sequence."""
+    the glimpse its memory was computed with. Deterministic given the seed and the call sequence. sensor: the motion
+    sensor's labels (position)."""
 
-    def __init__(self, episodes, n, prefix, seed, targets_offsets=None):
-        self.eps, self.prefix, self.offsets = episodes, prefix, targets_offsets
+    def __init__(self, episodes, n, prefix, seed, targets_offsets=None, sensor=None):
+        self.eps, self.prefix, self.offsets, self.sensor = episodes, prefix, targets_offsets, sensor
         self.rng, self.queue, self.uid = np.random.default_rng(seed), [], 0
         self.cur = [self._pull() for _ in range(n)]
         self.t = [0] * n
@@ -115,16 +137,20 @@ class Streams:
             pad = [None] * (self.prefix - len(self.hist[i]))
             recs.append(pad + self.hist[i] + new)
             self.hist[i] = (self.hist[i] + new)[-self.prefix:]
-        return gather(self.eps, recs, self.offsets)
+        return gather(self.eps, recs, self.offsets, self.sensor)
 
 
-def gather(episodes, recs, offsets=None) -> dict:
-    """Records (episode index, uid, t, fixation row, fixation col) or None (no frame) -> chunk arrays."""
+def gather(episodes, recs, offsets=None, sensor=None) -> dict:
+    """Records (episode index, uid, t, fixation row, fixation col) or None (no frame) -> chunk arrays; ts = each frame's
+    time in its episode; with the motion sensor's labels (sensor), its position (position)."""
     n, L = len(recs), len(recs[0])
     c = {"frames": np.zeros((n, L, 63, 63, 3), np.uint8), "action": np.zeros((n, L), np.int64),
          "prev_action": np.full((n, L), -1, np.int64), "reward": np.zeros((n, L), np.float32),
          "terminated": np.zeros((n, L), bool), "first": np.zeros((n, L), bool), "episode": np.zeros((n, L), np.int64),
-         "valid": np.zeros((n, L), bool), "fixation": np.ones((n, L, 2), np.int64), "target": np.full((n, L), -1, np.int64)}
+         "valid": np.zeros((n, L), bool), "fixation": np.ones((n, L, 2), np.int64), "target": np.full((n, L), -1, np.int64),
+         "ts": np.zeros((n, L), np.int64)}
+    if sensor:
+        c["position"] = np.zeros((n, L, 2), np.int64)
     for i, row in enumerate(recs):
         j = 0
         while j < L:
@@ -149,6 +175,9 @@ def gather(episodes, recs, offsets=None) -> dict:
             c["episode"][i, j:k + 1] = uid
             c["valid"][i, j:k + 1] = True
             c["fixation"][i, j:k + 1] = [r[3:5] for r in row[j:k + 1]]
+            c["ts"][i, j:k + 1] = ts
+            if sensor:
+                c["position"][i, j:k + 1] = position(sensor, ep, ts)
             if offsets is not None:
                 c["target"][i, j:k + 1] = np.where(has_prev, offsets[e] + ts, -1)
             j = k + 1

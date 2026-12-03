@@ -276,7 +276,7 @@ track; they don't shape this design (the user, 11-22).
 - **Never:** raw prediction error (the noisy TV: our pixel surprise fell for night static), Mamba's Δ, or the decoder's
   scale.
 
-## Decision 6: memory beyond the frame and the episode (agreed 11-23; locked 11-24; simplified 11-25; read revised 11-26)
+## Decision 6: memory beyond the frame and the episode (agreed 11-23; locked 11-24; simplified 11-25; read revised 11-26; current form 12-03)
 
 **Its jobs:**
 - **Places beyond the frame.** The world redraws what it has seen, in life and in dreams. P1.5 recalls nothing: revisits
@@ -289,7 +289,52 @@ track; they don't shape this design (the user, 11-22).
 form (Whittington et al. 2020) in its attention version, TEM-t. Nothing in it is a grid, an integer address or a
 Craftax fact.
 
-**The loop P1 builds (simplified 11-25).** In Classic the motion sense is exact and always present.
+**The current form: what AP1 builds** (the user: T3 with the learned correspondence 12-02, four stores 12-03; Codex's
+line 11-29..12-02, `20261202_t3_shared_stores` four-store arm; canonical in `saccade/model.py` since 12-03). It
+supersedes the frame read below (11-26), kept as history.
+1. **Location:** stage A's learned code (`20261125_place_memory`), frozen.
+   - A frame's phases are W x, where x is the integrated sensed motion since the episode's start.
+   - The camera is a learned offset psi per screen cell, plus the calibration's world cells.
+   - Two sightings match by the mean cosine of their phase differences. The null score separating matches from
+     non-matches (0.705) was fitted without labels (`20261129_t3_associative_read`).
+2. **Stores: World-T3's test-time-training memory** (arXiv 2610.17434 Sec. 3.2.2, Eq. 2-6).
+   - **The write:** a frame leaving the temporal window (4 frames) is written as one key-value pair.
+     - Key: gelu(W1 phi_K(phases)).
+     - Value: phi_V of the frame's hidden state at the store's layer, laid out by screen cell (16 channels per cell
+       plus lighting; the glimpse's values added at its cells).
+     - A learned write weight.
+   - **The read:** the weighted ridge regression over every write so far, evaluated at a key. It is solved exactly,
+     in one factorisation per chunk.
+   - **Episodes:** a store starts empty with its episode. A stream that starts mid-episode starts empty too.
+3. **Four shared stores, eight readers** (12-03; DeepSeek CSA2-like sharing).
+   - Consecutive layers pair up; each pair's first layer writes the store.
+   - Both layers read the same value through their own read-in and per-channel gate: h <- h + gamma * W_out m, after
+     the layer's attention (Eq. 6).
+   - **Against eight stores trained the same way, at 3,000 updates:** archived cells +3.6% [+2.1, +5.2], full loss
+     +0.55%; 2.83 s against 2.89 s per update at 64 steps.
+   - **Against its own emptied memory:** archived −59.8%, full −8.0%.
+4. **The read, cell by cell (the learned correspondence and the support rule):**
+   - **Aligned:** each world cell of the drawn view takes its best match among earlier sightings. The candidates are
+     every pose first seen at least window + 1 frames earlier, and each of that pose's world cells. If the best score
+     passes the null and beats every sighting of the last 8 frames (which the temporal attention already holds), the
+     cell reads the store at that pose, in that cell's slot.
+   - **Native:** at the frame's own pose, only where that pose was first seen at least window + 1 frames earlier.
+   - **Otherwise empty:** the store's prior W2^(0) at the frame's pose, which is what an empty store reads.
+   - **Cells that aren't world cells** (the status rows, lighting) always take the native read.
+5. **Writes:**
+   - **In training:** from the scored pass, each frame's hidden state at its own noise level, with the write weight
+     scaled by the loss ramp at that level (Codex's one-pass writer, `20261130_t3_one_pass`).
+   - **In life and dreams:** from the context pass the sampler already runs on each finished frame, unscaled.
+6. **Dreams:** the same read. Dreamed frames write into a copy of the stream's store, never the real one.
+7. **Learning:** a fine-tune gives the memory its own group at 15x the backbone rate, with warm-up and cosine to 0.1
+   (World-T3 App. C.3); the rest continues its optimizer.
+8. **Open:**
+   - the memory's rate when AP1 trains from scratch;
+   - motion in dreams (every result so far uses recorded motion);
+   - an FP32 value solve (kept FP64);
+   - the cost of the aligned read as poses accumulate (it scores every earlier pose of the episode).
+
+**History: the loop P1 was to build (simplified 11-25; superseded by the current form above).** In Classic the motion sense is exact and always present.
 1. **Move:** the location code takes the step of the sensed motion.
 2. **Recall:** the world's read fetches earlier frames.
 3. **Imagine:** the world draws the frame, told the command and the committed motion.
@@ -578,7 +623,7 @@ event teach the world to read it?
 | 3. How each part learns | Agreed 11-23 | No |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; read revised 11-26 (score split) | P1-scale prototypes; cause tested 11-27 (per-frame scoring of a set-valued fetch); CovRAG coverage-maximizing fetch passes reading 1 (17–64 +0.481), training-free |
+| 6. Place memory | Locked 11-24; simplified 11-25; current form 12-03: World-T3 stores with the learned correspondence and the support rule, four shared stores | Fine-tuned into P1.5 (`20261202_t3_shared_stores`); canonical in `saccade/model.py` 12-03 |
 | 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers only isolated (dense writes erase it: capacity) |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

@@ -44,17 +44,20 @@ def window(fix: Tensor) -> Tensor:
 
 
 def crop(frames: Tensor, fix: Tensor) -> Tensor:
-    """uint8 frames [..., 63, 63, 3] -> the full-resolution 3 x 3-cell crop at the fixation [..., 21, 21, 3]."""
-    lead, f, x = frames.shape[:-3], frames.reshape(-1, 63, 63, 3), fix.reshape(-1, 2)
-    a = torch.arange(3 * CELL, device=frames.device)
-    r, c = (x[:, 0, None] - 1) * CELL + a, (x[:, 1, None] - 1) * CELL + a
-    return f[torch.arange(len(f), device=f.device)[:, None, None], r[:, :, None], c[:, None, :]].reshape(*lead, 21, 21, 3)
+    """uint8 frames [..., S, S, 3] (S = 9 cells; 63 in Craftax) -> the full-resolution 3 x 3-cell crop at the fixation
+    [..., 3 S / 9, 3 S / 9, 3]."""
+    n = frames.shape[-2] // GRID
+    lead, f, x = frames.shape[:-3], frames.reshape(-1, *frames.shape[-3:]), fix.reshape(-1, 2)
+    a = torch.arange(3 * n, device=frames.device)
+    r, c = (x[:, 0, None] - 1) * n + a, (x[:, 1, None] - 1) * n + a
+    return f[torch.arange(len(f), device=f.device)[:, None, None], r[:, :, None], c[:, None, :]].reshape(*lead, 3 * n, 3 * n, 3)
 
 
 def cell_pixels(crop_: Tensor) -> Tensor:
-    """[..., 21, 21, 3] -> per cell of the window [..., 9, 147] (7 x 7 x 3 each, cells row-major)."""
-    x = crop_.reshape(*crop_.shape[:-3], 3, CELL, 3, CELL, 3).transpose(-4, -3)
-    return x.reshape(*crop_.shape[:-3], G, CELL * CELL * 3)
+    """[..., 3 n, 3 n, 3] -> per cell of the window [..., 9, n n 3] (Craftax: 7 x 7 x 3 = 147; cells row-major)."""
+    n = crop_.shape[-2] // 3
+    x = crop_.reshape(*crop_.shape[:-3], 3, n, 3, n, 3).transpose(-4, -3)
+    return x.reshape(*crop_.shape[:-3], G, n * n * 3)
 
 
 @dataclass
@@ -78,7 +81,7 @@ class Perception(nn.Module):
     def __init__(self, cfg):
         super().__init__()
         pp, pl, pf = (cfg["perception"][k] for k in ("periphery", "lighting", "fovea"))
-        self.acuity, self.s = pp["acuity"], pp["tanh_clamp"]
+        self.acuity, self.s, self.cell = pp["acuity"], pp["tanh_clamp"], cfg["perception"].get("cell", CELL)
         h = pp["hidden"]
         self.light = mlp([6, *pl["hidden"], pl["dim"]])
         self.p_layers = nn.ModuleList([nn.Linear(3 * self.acuity ** 2, h[0]), nn.Linear(h[0], h[1])])
@@ -88,16 +91,16 @@ class Perception(nn.Module):
             nn.init.zeros_(f.weight), nn.init.zeros_(f.bias)
         ch = pf["channels"]
         self.fovea = nn.Sequential(nn.Conv2d(3, ch, 3, padding=1), nn.GELU(), nn.Conv2d(ch, ch, 3, padding=1), nn.GELU(),
-                                   nn.Conv2d(ch, ch, CELL, stride=CELL), nn.GELU(),
+                                   nn.Conv2d(ch, ch, self.cell, stride=self.cell), nn.GELU(),
                                    nn.Conv2d(ch, pf["token_dim"], 3, padding=1))
 
     def forward(self, frames: Tensor, fix: Tensor) -> Percept:
         lead = frames.shape[:-3]
-        f = frames.reshape(-1, 63, 63, 3)
+        f, n = frames.reshape(-1, *frames.shape[-3:]), self.cell
         x = f.float() / 255
         v = out_map(self.light(torch.cat([x.mean((1, 2)), x.std((1, 2))], -1)), self.s)
-        cells = f.reshape(-1, GRID, CELL, GRID, CELL, 3).permute(0, 1, 3, 5, 2, 4).reshape(-1, 3, CELL, CELL).float()
-        cells = torch.round(F.adaptive_avg_pool2d(cells, self.acuity)) if self.acuity < CELL else cells
+        cells = f.reshape(-1, GRID, n, GRID, n, 3).permute(0, 1, 3, 5, 2, 4).reshape(-1, 3, n, n).float()
+        cells = torch.round(F.adaptive_avg_pool2d(cells, self.acuity)) if self.acuity < n else cells
         h = cells.reshape(len(f), N, -1) / 127.5 - 1
         for layer, film in zip(self.p_layers, self.film):
             gain, shift = film(v).unsqueeze(1).chunk(2, -1)
@@ -1253,8 +1256,9 @@ class PixelDecoder(nn.Module):
         super().__init__()
         h, dv = cfg["heads"]["pixel_decoder"], cfg["perception"]["lighting"]["dim"]
         self.cell = nn.Embedding(N, h["position_dim"])
-        self.mean = mlp([h["hidden"], h["hidden"], CELL * CELL * 3])
-        self.scale = mlp([dv + h["position_dim"], h["hidden"], CELL * CELL * 3])
+        n = cfg["perception"].get("cell", CELL)                          # cell size in px (Craftax 7)
+        self.mean = mlp([h["hidden"], h["hidden"], n * n * 3])
+        self.scale = mlp([dv + h["position_dim"], h["hidden"], n * n * 3])
 
     def forward(self, feat: Tensor, v: Tensor, cells: Tensor):
         vv = v.unsqueeze(-2).expand(*cells.shape, v.shape[-1])

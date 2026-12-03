@@ -1,0 +1,168 @@
+{
+ "worker_exit_codes": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "collect_seconds": 141.6,
+ "pack_seconds": 136.7,
+ "frames": 72794,
+ "coverage": {
+  "all": {
+   "episodes": 24,
+   "frames": 72794,
+   "mean_score": 3955,
+   "max_score": 23890,
+   "deaths": 73,
+   "level_clears": 15,
+   "ghosts_eaten": 62,
+   "energizers": 113,
+   "fruit": 1,
+   "score_change_rate_in_play": 0.142,
+   "carries2": 716,
+   "carries3plus": 71,
+   "games_over": 24,
+   "state_shares": [
+    0.704,
+    0.145,
+    0.121,
+    0.022,
+    0.0,
+    0.007
+   ],
+   "action_shares": [
+    0.013,
+    0.218,
+    0.335,
+    0.189,
+    0.244
+   ]
+  },
+  "planner": {
+   "episodes": 9,
+   "frames": 33401,
+   "mean_score": 5513,
+   "max_score": 23890,
+   "deaths": 28,
+   "level_clears": 8,
+   "ghosts_eaten": 33,
+   "energizers": 60,
+   "fruit": 1,
+   "score_change_rate_in_play": 0.154,
+   "carries2": 374,
+   "carries3plus": 37,
+   "games_over": 9,
+   "state_shares": [
+    0.735,
+    0.13,
+    0.101,
+    0.026,
+    0.0,
+    0.008
+   ],
+   "action_shares": [
+    0.0,
+    0.237,
+    0.322,
+    0.177,
+    0.264
+   ]
+  },
+  "human": {
+   "episodes": 8,
+   "frames": 28329,
+   "mean_score": 5166,
+   "max_score": 9030,
+   "deaths": 24,
+   "level_clears": 7,
+   "ghosts_eaten": 29,
+   "energizers": 50,
+   "fruit": 0,
+   "score_change_rate_in_play": 0.151,
+   "carries2": 306,
+   "carries3plus": 34,
+   "games_over": 8,
+   "state_shares": [
+    0.731,
+    0.131,
+    0.102,
+    0.027,
+    0.0,
+    0.008
+   ],
+   "action_shares": [
+    0.034,
+    0.217,
+    0.324,
+    0.176,
+    0.249
+   ]
+  },
+  "walker": {
+   "episodes": 5,
+   "frames": 8674,
+   "mean_score": 766,
+   "max_score": 840,
+   "deaths": 15,
+   "level_clears": 0,
+   "ghosts_eaten": 0,
+   "energizers": 3,
+   "fruit": 0,
+   "score_change_rate_in_play": 0.073,
+   "carries2": 36,
+   "carries3plus": 0,
+   "games_over": 5,
+   "state_shares": [
+    0.582,
+    0.208,
+    0.209,
+    0.0,
+    0.001,
+    0.001
+   ],
+   "action_shares": [
+    0.0,
+    0.213,
+    0.412,
+    0.155,
+    0.22
+   ]
+  },
+  "autoplay": {
+   "episodes": 2,
+   "frames": 2390,
+   "mean_score": 70,
+   "max_score": 70,
+   "deaths": 6,
+   "level_clears": 0,
+   "ghosts_eaten": 0,
+   "energizers": 0,
+   "fruit": 0,
+   "score_change_rate_in_play": 0.015,
+   "carries2": 0,
+   "carries3plus": 0,
+   "games_over": 2,
+   "state_shares": [
+    0.393,
+    0.301,
+    0.304,
+    0.0,
+    0.001,
+    0.001
+   ],
+   "action_shares": [
+    0.0,
+    0.0,
+    0.358,
+    0.642,
+    0.0
+   ]
+  }
+ },
+ "frames_per_second": 514
+}

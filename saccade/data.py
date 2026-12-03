@@ -9,7 +9,8 @@ none: its output is never used, the next frame starts a new episode from the zer
 Usage (project venv): python -m saccade.data targets OUT_DIR   (refit the observation-derived teacher, write full-frame targets;
 needs lightgbm on PYTHONPATH)
 """
-import functools, hashlib, json, sys
+import functools, hashlib, json, sys, zlib
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -45,18 +46,55 @@ class Episode:
     slot: int
     T: int                                                               # actions; frames 0..T
     key: str
+    store: str = ""                                                      # its corpus; "" = Craftax support-v2 (RP)
+
+
+@functools.cache
+def _manifest(store: str) -> dict:
+    return json.loads((ROOT / store / "manifest.json").read_text())
+
+
+@functools.cache
+def _shard(store: str, i: int):
+    import torch
+    return torch.load(ROOT / store / _manifest(store)["shards"][i]["file"], weights_only=False, mmap=True)
+
+
+def episode_fields(ep: Episode) -> dict:
+    return RP.episode_fields(ep.shard, ep.slot) if not ep.store else _shard(ep.store, ep.shard)["episodes"][ep.slot]
+
+
+_DECODE = ThreadPoolExecutor(8)                                          # zlib releases the GIL
+
+
+def frame_side(ep: Episode) -> int:
+    return 63 if not ep.store else max(_manifest(ep.store)["frame"][:2])
+
+
+def frames_of(ep: Episode, a: int, b: int) -> np.ndarray:
+    """Frames a..b of an episode, uint8 [n, S, S, 3]. A compressed corpus (zlib per frame, manifest "codec") is decoded
+    and its frames padded to a square on black, centred (the Pac-Man screen: 224 x 288 -> 288 x 288)."""
+    o = episode_fields(ep)["observations"]
+    if not isinstance(o, list):
+        return o[a:b + 1].numpy()
+    h, w, _ = _manifest(ep.store)["frame"]
+    assert _manifest(ep.store)["codec"] == "zlib6"
+    f = np.stack(list(_DECODE.map(lambda z: np.frombuffer(zlib.decompress(z), np.uint8), o[a:b + 1]))).reshape(-1, h, w, 3)
+    s = max(h, w)
+    return np.pad(f, ((0, 0), ((s - h) // 2, s - h - (s - h) // 2), ((s - w) // 2, s - w - (s - w) // 2), (0, 0)))
 
 
 def load_split(cfg) -> dict:
     """train / monitor / dev / final episode lists in manifest order. Monitor = a fixed fraction of train episodes chosen
-    by the sha256 of the episode id: the same for every arm and seed (CURRICULUM, Budgets)."""
-    if (ROOT / cfg["data"]["corpus"]).resolve() != RP.STORE.resolve():
-        raise ValueError("Configured corpus differs from the replay store")
+    by the sha256 of the episode id: the same for every arm and seed (CURRICULUM, Budgets). The corpus is
+    data.corpus: the Craftax support-v2 store (read through RP) or another store in its format."""
+    store = cfg["data"]["corpus"]
+    craftax = (ROOT / store).resolve() == RP.STORE.resolve()
     frac = cfg["data"]["monitor_fraction"]
     out = {"train": [], "monitor": [], "dev": [], "final": []}
-    for sh in range(len(RP.manifest()["shards"])):
-        for slot, e in enumerate(RP._shard(sh)["episodes"]):
-            ep, split = Episode(sh, slot, len(e["actions_taken"]), e["episode_id"]), e["split"]
+    for sh in range(len((RP.manifest() if craftax else _manifest(store))["shards"])):
+        for slot, e in enumerate((RP._shard(sh) if craftax else _shard(store, sh))["episodes"]):
+            ep, split = Episode(sh, slot, len(e["actions_taken"]), e["episode_id"], "" if craftax else store), e["split"]
             if split == "train" and int(hashlib.sha256(ep.key.encode()).hexdigest(), 16) % 10_000 < frac * 10_000:
                 split = "monitor"
             out[split].append(ep)
@@ -144,7 +182,8 @@ def gather(episodes, recs, offsets=None, sensor=None) -> dict:
     """Records (episode index, uid, t, fixation row, fixation col) or None (no frame) -> chunk arrays; ts = each frame's
     time in its episode; with the motion sensor's labels (sensor), its position (position)."""
     n, L = len(recs), len(recs[0])
-    c = {"frames": np.zeros((n, L, 63, 63, 3), np.uint8), "action": np.zeros((n, L), np.int64),
+    s = frame_side(episodes[next(r for row in recs for r in row if r is not None)[0]])
+    c = {"frames": np.zeros((n, L, s, s, 3), np.uint8), "action": np.zeros((n, L), np.int64),
          "prev_action": np.full((n, L), -1, np.int64), "reward": np.zeros((n, L), np.float32),
          "terminated": np.zeros((n, L), bool), "first": np.zeros((n, L), bool), "episode": np.zeros((n, L), np.int64),
          "valid": np.zeros((n, L), bool), "fixation": np.ones((n, L, 2), np.int64), "target": np.full((n, L), -1, np.int64),
@@ -163,9 +202,9 @@ def gather(episodes, recs, offsets=None, sensor=None) -> dict:
                 k += 1
             ts = np.array([r[2] for r in row[j:k + 1]])
             ep = episodes[e]
-            f = RP.episode_fields(ep.shard, ep.slot)
+            f = episode_fields(ep)
             acts, rew, term = (f[x].numpy() for x in ("actions_taken", "rewards", "terminated"))
-            c["frames"][i, j:k + 1] = f["observations"][ts[0]:ts[-1] + 1].numpy()
+            c["frames"][i, j:k + 1] = frames_of(ep, ts[0], ts[-1])
             c["action"][i, j:k + 1] = np.where(ts < ep.T, acts[np.minimum(ts, ep.T - 1)], 0)
             has_prev = ts > 0
             c["prev_action"][i, j:k + 1] = np.where(has_prev, acts[np.maximum(ts - 1, 0)], -1)

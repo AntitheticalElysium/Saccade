@@ -100,7 +100,7 @@ def bootstrap_rows(cfg, world_seed, update) -> np.ndarray:
 
 def set_reward_values(model: M.M0, episodes):
     """LOSSES G3: a sampled bin decodes to the mean of the train-split rewards falling in it (bin centre if none)."""
-    r = torch.as_tensor(np.concatenate([D.RP.episode_fields(e.shard, e.slot)["rewards"].numpy() for e in episodes]))
+    r = torch.as_tensor(np.concatenate([D.episode_fields(e)["rewards"].numpy() for e in episodes]))
     out = model.outcome
     k = out.bin_of(r.to(out.edges.device))
     total = torch.zeros(out.bins, dtype=torch.float64, device=k.device).index_add_(0, k, r.double().to(k.device))

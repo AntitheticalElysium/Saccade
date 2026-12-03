@@ -72,10 +72,10 @@ class Head(nn.Module):
 
 def coarse(perception, frames):
     """The world's own periphery / lighting operations; never computes a fine crop."""
-    lead = frames.shape[:-3]; f = frames.reshape(-1, 63, 63, 3); x = f.float() / 255
+    lead = frames.shape[:-3]; f = frames.reshape(-1, *frames.shape[-3:]); x = f.float() / 255; n = perception.cell
     v = M.out_map(perception.light(torch.cat([x.mean((1, 2)), x.std((1, 2))], -1)), perception.s)
-    cells = f.reshape(-1, 9, 7, 9, 7, 3).permute(0, 1, 3, 5, 2, 4).reshape(-1, 3, 7, 7).float()
-    cells = torch.round(F.adaptive_avg_pool2d(cells, perception.acuity)) if perception.acuity < 7 else cells
+    cells = f.reshape(-1, 9, n, 9, n, 3).permute(0, 1, 3, 5, 2, 4).reshape(-1, 3, n, n).float()
+    cells = torch.round(F.adaptive_avg_pool2d(cells, perception.acuity)) if perception.acuity < n else cells
     h = cells.reshape(len(f), 81, -1) / 127.5 - 1
     for layer, film in zip(perception.p_layers, perception.film):
         gain, shift = film(v).unsqueeze(1).chunk(2, -1); h = F.gelu(layer(h)) * (1 + gain) + shift

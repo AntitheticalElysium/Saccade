@@ -413,7 +413,7 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
     opt = torch.optim.AdamW(model.param_groups(), lr=o["lr"], betas=tuple(o["betas"]), eps=o["eps"])
     controller = C.Controller(model, cfg, out_dir, dev) if cfg["fixation"].get("chooser") else None   # without a chooser
     assert controller or model.gaze_forecast is None, "the gaze forecast learns the chooser's distribution"   # every frame
-                                                                         # keeps its streams' uniform draw (AGENT.md decision 1)
+                                                                         # keeps its streams' uniform draw (D.fixation_prior)
     W = cfg["belief"]["width"]
     st = {"frames": 0, "update": 0, "next_ckpt": 1}
     carry = model.belief.initial(d["streams"], dev)

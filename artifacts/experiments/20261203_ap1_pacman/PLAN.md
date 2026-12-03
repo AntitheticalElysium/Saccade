@@ -18,8 +18,10 @@ reference.
 
 **The past-glimpse route** (AGENT.md decision 1, the user 12-03), as m0.yaml has it.
 
-**The eye: uniform looks** (AGENT.md decision 1, 11-23: "the separate chooser and the P1.6 world-eye retire: the world
-pretrains under uniform looks").
+**The eye: uniform looks** (the user, 12-03), as a stand-in while the eye's drive is undecided.
+- AP1's own eye is the look token, trained by its drives from the first update (AGENT.md decision 3). Uniform
+  pretraining belonged to the retired world-eye design (corrected by the user, 12-03).
+- P1.5's chooser, which AGENT.md retires, is not used.
 - Every frame keeps its stream's uniform draw over the 49 windows.
 - P1.5's gaze forecast and its group G5 go too: they learned the chooser's distribution.
 - The trainer now runs without a chooser when none is configured.
@@ -152,7 +154,9 @@ The first 5,000 updates run without self-consistency rows, so these figures are 
 1. **The eye: uniform looks** (the user).
    - The chooser carries nothing from Craftax: its head starts from its own seed in every run and learns online from
      the run's own percepts.
-   - Uniform looks are AGENT.md's agreed start (decision 1, 11-23). The chooser's formula is what decision 3 retired.
+   - Uniform is a stand-in while the eye's drive is undecided, not AP1's design: AP1 trains the look token by its
+     drives from the first update (decision 3). The uniform-pretraining line came from the retired world-eye design
+     (the user's correction). The chooser's formula is what decision 3 retired.
    - Measured on Craftax (P1-F2 against P1-F1.6, single seeds, both read under random gaze), the chooser's world was
      mixed: coal +6.9, iron +3.7, cow +3.4, skeleton +4.1 points; wood −6.1, stone −7.1, zombie −6.3, wake −9.8;
      false drink 5.5% → 22.5%.

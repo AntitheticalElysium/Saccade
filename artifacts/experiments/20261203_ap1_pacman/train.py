@@ -1,6 +1,7 @@
 """AP1-P, the Pac-Man demo world (PLAN.md): P1.5's recipe plus the past-glimpse route (AGENT.md decision 1), on the
-Pac-Man corpus at 32 px cells, under uniform looks (decision 1: the separate chooser retires and the world pretrains
-under uniform looks; with it goes P1.5's gaze forecast). The place memory is off: a fixed camera has one pose (the
+Pac-Man corpus at 32 px cells, under uniform looks (the user, 12-03): a stand-in while the eye's drive is undecided.
+AP1's eye is the look token trained by its drives from the start (AGENT.md decision 3), not uniform pretraining; the
+chooser AGENT.md retired is not used, and P1.5's gaze forecast goes with it. The place memory is off: a fixed camera has one pose (the
 user, 12-03, as in 20261203_pacman_world PLAN 3). From scratch; resumable; --updates stops early,
 --steps fixes the chunk length; benchmarks only: --bootstrap-now starts the self-consistency rows at update 0,
 --no-fovea-checkpoint stores the fovea's activations, --frames sets the budget (and so where checkpoints fall).

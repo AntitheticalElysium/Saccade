@@ -18,6 +18,7 @@ compress) and run/<arm>.npz: keys, looks, sampled reward / termination, and the 
     python -m artifacts.experiments.20261204_ap1p_world_test.dream ARM [HORIZON]
 """
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -30,8 +31,9 @@ from . import judge as J
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUT = HERE / 'run'
-CKPT = ROOT / 'artifacts/experiments/20261203_ap1_pacman/run/world/ckpt_10.pt'   # update 7,813, 12.8 M frames
+WORLD = os.environ.get('WORLD', '20261203_ap1_pacman')                 # the run read: AP1-P, or 20261204_ap1_pacman_v2
+CKPT = ROOT / 'artifacts/experiments' / WORLD / 'run/world/ckpt_10.pt'   # update 7,813, 12.8 M frames
+OUT = HERE / 'run' if WORLD == '20261203_ap1_pacman' else CKPT.parents[1]   # another world's readings: in its own run
 DEV = torch.device('cuda')
 CONTEXT = 16
 HORIZON = 2048

@@ -170,9 +170,12 @@ They read the world's state without the pixel heads.
 
 | Frames ahead | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
 |---|---|---|---|---|---|---|---|
-| K = 4, median px | 1.7 | 2.0 | 3.4 | 7.9 | 22 | 47 | 72 |
+| K = 4, median px | 1.7 | 2.0 | 3.4 | 7.9 | 22 | 45 | 70 |
 | K = 1 | 1.5 | 2.2 | 3.1 | 8.3 | 22 | 47 | 76 |
 | K = 8 | 1.8 | 2.2 | 3.6 | 9.1 | 23 | 42 | 63 |
+
+(12-05: distances now wrap through the tunnel. Only K = 4 at 32 and 64 frames moved, from 47 and 72 px. Section 5's
+ckpt_05 / ckpt_10 table predates the wrap, its two columns alike.)
 
 - **Straight motion is right for 8 frames:** the dream's displacement over 8 frames is 0.96–0.97 of the real one,
   with a direction cosine of 0.96–0.98.

@@ -101,8 +101,23 @@ when the user brings the final version. As of 12-04 evening:
 
 ## After the run
 
+**The run ended 12-05 09:48:** 12.8 M frames in 10 h 26 min, no restarts.
+
 - **The world test again, at k = 6:** the open loop, held keys against the game rule, and events. Held keys need
   re-scaling: 16 frames at k = 6 is 96 updates, several junctions.
+  - **The port (12-05):** the world test's `diagnose.py` with `WORLD=20261204_ap1_pacman_v2`, readings in `run/diagnose/`.
+  - **Horizons:** each of AP1-P's horizons is taken at equal game time (×1/3 in frames). The mid-game start is ≥ 200
+    frames, the death lead 13 frames with a 67-frame rollout, and the energizer lead 2 frames with frightened ghosts
+    sought in frames 2-13.
+  - **Rollout lengths:** the open loop's 64 frames and the held keys' 16 stay in frames.
+  - **The held keys** are read at 30 game updates (v2 frame 5; AP1-P frame 15, re-read from its own rollouts) and
+    at frame 16.
+  - **The game rule's speed and direction** come from the last frame (6 updates; AP1-P: 2 frames, 4 updates). The
+    rule steps twice per game update, and its floor is re-measured on v2's real stretches at both horizons.
+  - **The readers** are fitted on TRAIN games up to AP1-P's 73,707 frames (88 games), and at most 152 open starts are
+    taken (AP1-P's count).
+  - **At k = 2 the code gives AP1-P's readings back:** its held keys at frame 16 exactly, and the rule's floor at
+    6.5 px. Distances now wrap through the tunnel, so two open-loop medians moved: 47 → 45 and 72 → 70.5 px.
 - **The display renderer** fitted on the frozen world (decoder.py's procedure). Its form is open; width alone is not
   enough (the world test, section 5).
 

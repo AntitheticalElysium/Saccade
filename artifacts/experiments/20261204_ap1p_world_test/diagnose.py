@@ -16,6 +16,11 @@ us more; their hypotheses: resolution, and data that carries little per transiti
   report    readings, each beside its floor (the trackers on real tokens) or control
 
     python -m artifacts.experiments.20261204_ap1p_world_test.diagnose tokens|fit|rollouts|report
+
+Another world: WORLD=<its experiment> (dream.py), e.g. 20261204_ap1_pacman_v2 (corpus v2, 6 game updates per frame
+against v1's 2), its readings in its own run/diagnose. Every horizon above is AP1-P's in frames, taken at equal game time
+(f below: 40 frames at k = 2 are 13 at k = 6); the rollouts' own lengths (open 64, held keys 16) stay in frames, and the
+held keys are read at 30 game updates (v1 frame 15, v2 frame 5) and at frame 16.
 """
 import json
 import sys
@@ -31,7 +36,7 @@ from . import dream as W
 from .dream import CONTEXT, DEV, HERE, load, stack
 
 TAG = sys.argv[2] if len(sys.argv) > 2 else 'ckpt_10'                  # the checkpoint read (ckpt_10: the run's end)
-OUT = HERE / 'run' / ('diagnose' if TAG == 'ckpt_10' else f'diagnose_{TAG}')
+OUT = W.OUT / ('diagnose' if TAG == 'ckpt_10' else f'diagnose_{TAG}')
 W.CKPT = W.CKPT.parent / f'{TAG}.pt'
 REF = HERE / 'run' / 'reference.npz'
 GRID = 9
@@ -72,8 +77,14 @@ def _cfg():
     global _CFG
     if _CFG is None:
         import importlib
-        _CFG = importlib.import_module('artifacts.experiments.20261203_ap1_pacman.train').recipe()
+        _CFG = importlib.import_module(f'artifacts.experiments.{W.WORLD}.train').recipe()
     return _CFG
+
+
+KU = json.loads((W.ROOT / _cfg()['data']['corpus'] / 'manifest.json').read_text())['k_updates_per_frame']   # game updates
+f = lambda n: max(1, round(n * 2 / KU))                 # per frame; AP1-P's n frames (k = 2) here, at equal game time
+gap = lambda a, b: np.hypot((a[..., 0] - b[..., 0] + 112) % 224 - 112, a[..., 1] - b[..., 1])   # px; the tunnel wraps
+                                                                                              # x (the maze: 224 px)
 
 
 # ---- teacher-forced passes ----
@@ -255,12 +266,14 @@ def apply(net, P, kind):
 # ---- stages ----
 
 def tokens():
-    """Teacher-forced tokens and labels: 25 TRAIN games (fitting), every DEV game (checking, starts)."""
+    """Teacher-forced tokens and labels: TRAIN games up to AP1-P's 25 games' 73,707 frames (fitting; corpus v2's games
+    are 3.5x shorter), every DEV game (checking, starts)."""
     model, cfg = load()
     S = D.load_split(cfg)
     OUT.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(20261204)
-    for split, games in (('train', S['train'][:25]), ('dev', S['dev'])):
+    n = int(np.searchsorted(np.cumsum([g.T + 1 for g in S['train']]), 73707)) + 1
+    for split, games in (('train', S['train'][:n]), ('dev', S['dev'])):
         eps = S[split] if split == 'dev' else S['train']
         P = [game_pass(model, cfg, eps, i, rng, scan=False)[0] for i in range(len(games))]
         with ThreadPoolExecutor(6) as pool:                              # threads: a forked worker inherits data.py's
@@ -279,7 +292,7 @@ def fit():
     r = apply(trk, dv['P'], 'tracker')
     has = np.isfinite(dv['pos'][:, 0])
     found = np.isfinite(r[:, 0])
-    err = np.hypot(*(r[has & found, :2] - dv['pos'][has & found]).T)
+    err = gap(r[has & found, :2], dv['pos'][has & found])
     s = apply(sc, dv['P'], 'scared')
     out = {'pacman': {'present_found': float(found[has].mean()), 'absent_found': float(found[~has].mean()),
                       'median_px': float(np.median(err)), 'within_4px': float((err <= 4).mean()), 'within_8px': float((err <= 8).mean())},
@@ -290,21 +303,27 @@ def fit():
 
 
 def starts_of(eps, rng):
-    """DEV starting frames: open (play for the next 64 frames, no death, Pac-Man seen), deaths (40 frames before a
-    death's onset), energizers (6 frames before), controls (play, no death in 200 and no energizer in 60)."""
+    """DEV starting frames, at least 600 frames in: open (play for the next 64 frames, no death, Pac-Man seen), deaths
+    (40 frames before a death's onset), energizers (6 frames before), controls (play, no death in 200 and no energizer in
+    60). Horizons in AP1-P's frames (f); at most 152 open starts (AP1-P's count), a random subset in game order."""
     out = {'open': [], 'deaths': [], 'energizer': [], 'control': []}
     for i, ep in enumerate(eps):
-        f = D.episode_fields(ep)
-        st, r = f['game_state'].numpy(), np.r_[0, f['rewards'].numpy()]
+        fl = D.episode_fields(ep)
+        st, r = fl['game_state'].numpy(), np.r_[0, fl['rewards'].numpy()]
         onset = np.flatnonzero((st[1:] == 2) & (st[:-1] == 0)) + 1
         energ = np.flatnonzero((r % 100 == 50) & (st == 0))
-        ok = lambda s, n: s >= 600 and s + n <= ep.T and (st[s:s + n] == 0).all()
-        cand = [s for s in range(600, ep.T - 64, 97) if ok(s, 64)]
+        ok = lambda s, n: s >= f(600) and s + n <= ep.T and (st[s:s + n] == 0).all()
+        cand = [s for s in range(f(600), ep.T - 64, f(97)) if ok(s, 64)]
         out['open'] += [(i, int(s)) for s in rng.permutation(cand)[:3]]
-        out['deaths'] += [(i, int(s - 40)) for s in onset if s - 40 >= 600 and s + 160 <= ep.T and (st[s - 40:s] == 0).all()]
-        out['energizer'] += [(i, int(s - 6)) for s in energ if s - 6 >= 600 and s + 54 <= ep.T and (st[s - 6:s] == 0).all()]
-        ctl = [s for s in range(600, ep.T - 200, 131) if (st[s:s + 200] == 0).all() and not np.isin(np.arange(s, s + 60), energ).any()]
+        out['deaths'] += [(i, int(s - f(40))) for s in onset
+                          if s - f(40) >= f(600) and s + f(160) <= ep.T and (st[s - f(40):s] == 0).all()]
+        out['energizer'] += [(i, int(s - f(6))) for s in energ
+                             if s - f(6) >= f(600) and s + f(54) <= ep.T and (st[s - f(6):s] == 0).all()]
+        ctl = [s for s in range(f(600), ep.T - f(200), f(131))
+               if (st[s:s + f(200)] == 0).all() and not np.isin(np.arange(s, s + f(60)), energ).any()]
         out['control'] += [(i, int(s)) for s in rng.permutation(ctl)[:2]]
+    if len(out['open']) > 152:
+        out['open'] = [out['open'][j] for j in np.sort(rng.permutation(len(out['open']))[:152])]
     for k in ('deaths', 'energizer'):
         out[k] = [out[k][j] for j in rng.permutation(len(out[k]))[:80]]
     return out
@@ -341,9 +360,9 @@ def rollouts():
     ks = [x for x in S['open'][:60] for _ in range(10)]
     held = np.repeat(np.tile(np.repeat(np.arange(5), 2), 60)[:, None], 16, 1)
     run('keys', ks, held, 4, 100)
-    run('deaths', S['deaths'], rec(S['deaths'], 200), 4, 200)
-    run('control', S['control'], rec(S['control'], 200), 4, 300)
-    run('energizer', S['energizer'], rec(S['energizer'], 60), 4, 400)
+    run('deaths', S['deaths'], rec(S['deaths'], f(200)), 4, 200)
+    run('control', S['control'], rec(S['control'], f(200)), 4, 300)
+    run('energizer', S['energizer'], rec(S['energizer'], f(60)), 4, 400)
     np.savez(OUT / 'rollouts.npz', **{f'{k}_tokens': v[0] for k, v in res.items()}, **{f'{k}_ready': v[1] for k, v in res.items()},
              **{f'starts_{k}': np.array(v) for k, v in S.items()}, keys_held=held)
 
@@ -355,13 +374,13 @@ def dir_of(d, thr=1.0):
 
 
 def simulate(p0, cur, key, v, n=16):
-    """The game's rule (the remake's Player.steer / step) in frame px at a continuous speed v px per frame, 4 sub-steps
-    per frame: a held key turns him at once when the next tile that way is floor; otherwise he keeps his direction and
-    stops at mid-tile facing a wall; released, a stopped Pac-Man takes the remembered direction. Matches real
-    constant-key stretches of 16 frames to a median 6.5 px (held_keys_engine_rule.json)."""
+    """The game's rule (the remake's Player.steer / step) in frame px at a continuous speed v px per frame, 2 sub-steps
+    per game update: a held key turns him at once when the next tile that way is floor; otherwise he keeps his direction
+    and stops at mid-tile facing a wall; released, a stopped Pac-Man takes the remembered direction. Matches real
+    constant-key stretches of 16 frames to a median 6.5 px on AP1-P's corpus (held_keys_engine_rule.json; rule_on_real)."""
     x, y = float(p0[0]) - J.PAD, float(p0[1])
     d, nxt, stopped = cur, cur, cur is None
-    for _ in range(n * 4):
+    for _ in range(n * 2 * KU):
         tx, ty = int(x // 8), int(y // 8)
         if key in J.DIRS and J.floor(tx + J.DIRS[key][0], ty + J.DIRS[key][1]):
             d, stopped = key, False
@@ -376,7 +395,7 @@ def simulate(p0, cur, key, v, n=16):
             if key == 0 and nxt != d and nxt in J.DIRS and J.floor(tx + J.DIRS[nxt][0], ty + J.DIRS[nxt][1]):
                 d, stopped = nxt, False
             continue
-        s = v / 4
+        s = v / (2 * KU)
         x, y = x + dx * s, y + dy * s
         if dx:
             y += np.clip(my - y, -s, s)
@@ -386,20 +405,29 @@ def simulate(p0, cur, key, v, n=16):
     return np.array([x + J.PAD, y])
 
 
-def held_readings(end, starts, pos):
-    """Held-key endpoints [60 * 10, 2] (5 keys x 2 samples per start) -> distance from the game rule's endpoint, and the
-    endpoint variance split into the key's part and the sampling part (unbiased, 2 samples per key)."""
+def motion(pos, e, s):
+    """Pac-Man's last position before frame s, his speed (px per frame) and direction over the last f(2) frames (AP1-P:
+    2 frames, 4 game updates; v2: 1 frame, 6), or None if he wasn't seen."""
+    p0, pm = pos(e, s - 1), pos(e, s - 1 - f(2))
+    if not (np.isfinite(p0).all() and np.isfinite(pm).all()):
+        return None
+    return p0, np.hypot(*(p0 - pm)) / f(2), dir_of(p0 - pm, KU * f(2) / 4)
+
+
+def held_readings(end, starts, pos, n=16):
+    """Held-key endpoints at frame n [60 * 10, 2] (5 keys x 2 samples per start) -> distance from the game rule's
+    endpoint, and the endpoint variance split into the key's part and the sampling part (unbiased, 2 samples per key)."""
     de, vk, vn, vg, pair = [], [], [], [], []
     for j in range(len(end) // 10):
         e, s = starts[j * 10]
-        p0, pm = pos(e, s - 1), pos(e, s - 3)
-        if not (np.isfinite(p0).all() and np.isfinite(pm).all()):
+        if (m := motion(pos, e, s)) is None:
             continue
-        v, cur = np.clip(np.hypot(*(p0 - pm)) / 2, 1.5, 3.5), dir_of(p0 - pm)
+        p0, v, cur = m
+        v = np.clip(v, 0.75 * KU, 1.75 * KU)
         E = end[j * 10:(j + 1) * 10].reshape(5, 2, 2)
-        sims = np.stack([simulate(p0, cur, k, v) for k in range(5)])
-        de += [np.hypot(*(q - sims[k])) for k in range(5) for q in E[k] if np.isfinite(q).all()]
-        pair += [np.hypot(*(E[k, 0] - E[k, 1])) for k in range(5) if np.isfinite(E[k]).all()]
+        sims = np.stack([simulate(p0, cur, k, v, n) for k in range(5)])
+        de += [gap(q, sims[k]) for k in range(5) for q in E[k] if np.isfinite(q).all()]
+        pair += [gap(E[k, 0], E[k, 1]) for k in range(5) if np.isfinite(E[k]).all()]
         if np.isfinite(E).all():
             w = ((E[:, 0] - E[:, 1]) ** 2).sum(-1).mean() / 2
             m = E.mean(1)
@@ -410,6 +438,25 @@ def held_readings(end, starts, pos):
             'same_key_pair_distance_median_px': round(float(np.median(pair)), 1),
             'key_share': round(k / (k + n), 3), 'key_rms_px': round(k ** 0.5, 1), 'sampling_rms_px': round(n ** 0.5, 1),
             'game_rule_key_rms_px': round(float(np.mean(vg)) ** 0.5, 1), 'starts': len(vk), 'endpoints': len(de)}
+
+
+def rule_on_real(eps, pos, n):
+    """The game rule's own floor: real DEV stretches of n frames under one key (in play, Pac-Man seen at both ends,
+    moving 0.5-2 px per game update), its endpoint against the real one (held_keys_engine_rule.json's check)."""
+    err = []
+    for e, ep in enumerate(eps):
+        fl = D.episode_fields(ep)
+        st, a = fl['game_state'].numpy(), fl['actions_taken'].numpy()
+        for s in range(f(600), ep.T - n - 4, f(37)):
+            if not ((st[s - 1 - f(2):s + n + 1] == 0).all() and (a[s:s + n] == a[s]).all()):
+                continue
+            if (m := motion(pos, e, s)) is None or not np.isfinite(pn := pos(e, s + n - 1)).all():
+                continue
+            p0, v, cur = m
+            if KU / 2 <= v <= 2 * KU:
+                err.append(gap(simulate(p0, cur, int(a[s]), v, n), pn))
+    err = np.array(err)
+    return {'n': len(err), 'median_px': round(float(np.median(err)), 1), 'within_8px': round(float((err <= 8).mean()), 3)}
 
 
 def checks():
@@ -485,7 +532,7 @@ def report():
     eps = D.load_split(_cfg())['dev']
     real_pos = lambda e, t: dv['pos'][off[e] + t]
     real_tok = lambda e, t: dv['P'][off[e] + t]
-    out = {'readers_on_real': json.loads((OUT / 'readers.json').read_text())}
+    out = {'world': W.WORLD, 'game_updates_per_frame': KU, 'readers_on_real': json.loads((OUT / 'readers.json').read_text())}
     track = lambda tok: apply(trk, tok.reshape(-1, 81, 16), 'tracker').reshape(*tok.shape[:2], 3)
     # 1. open loop: error against the real Pac-Man by horizon, displacement, one-step token signal / error
     starts = R['starts_open']
@@ -493,13 +540,13 @@ def report():
     rp0 = np.stack([real_pos(e, s - 1) for e, s in starts])
     for K in (1, 4, 8):
         tr = track(R[f'open_K{K}_tokens'])
-        err = np.hypot(*(tr[..., :2] - rp).transpose(2, 0, 1))
-        row = {}
+        err = gap(tr[..., :2], rp)
+        row = {'median_px_by_frame': [round(float(np.nanmedian(err[:, n])), 1) for n in range(64)]}
         for n in (1, 2, 4, 8, 16, 32, 64):
             v = err[:, n - 1][np.isfinite(err[:, n - 1])]
             row[f'n{n}'] = {'median_px': round(float(np.median(v)), 1), 'within_8px': round(float((v <= 8).mean()), 3),
                             'found': round(float(np.isfinite(tr[:, n - 1, 0]).mean()), 3)}
-        for n in (8, 16, 32):
+        for n in (f(8), f(16), f(32)):
             dd, dr = tr[:, n - 1, :2] - rp0, rp[:, n - 1] - rp0
             ok = np.isfinite(dd).all(1) & np.isfinite(dr).all(1) & (np.hypot(*dr.T) > 4)
             cos = (dd[ok] * dr[ok]).sum(1) / (np.hypot(*dd[ok].T) * np.hypot(*dr[ok].T) + 1e-9)
@@ -519,18 +566,18 @@ def report():
     out['one_step_token_in_pacman_cell'] = {'real_change_median': round(float(np.median(sig)), 3),
                                             'dream_error_median': round(float(np.median(noise)), 3),
                                             'dream_change_median': round(float(np.median(rel)), 3), 'n': len(sig)}
-    # 2. held keys: endpoint after 16 frames against the maze rule (Player.steer: a held key turns him at once when the
-    #    next tile that way is floor; otherwise he keeps his direction)
+    # 2. held keys: endpoint after f(16) frames against the maze rule (Player.steer: a held key turns him at once when
+    #    the next tile that way is floor; otherwise he keeps his direction)
     kstarts = np.repeat(R['starts_open'][:60], 10, 0)
-    end = track(R['keys_tokens'])[:, 15, :2]
+    held = track(R['keys_tokens'])
+    end = held[:, f(16) - 1, :2]
     comply, eff_between, eff_within, speed, moved = [], [], [], [], []
     for j in range(60):
         e, s = kstarts[j * 10]
-        p0, pm = real_pos(e, s - 1), real_pos(e, s - 3)
+        p0, pm = real_pos(e, s - 1), real_pos(e, s - 1 - f(2))
         if not (np.isfinite(p0).all() and np.isfinite(pm).all()):
             continue
-        cur = p0 - pm
-        cdir = None if np.abs(cur).max() < 1.5 else ((1 if cur[1] < 0 else 3) if abs(cur[1]) > abs(cur[0]) else (2 if cur[0] < 0 else 4))
+        cdir = dir_of(p0 - pm, 1.5 * KU * f(2) / 4)
         col, row_ = J.tile_of(*p0)
         ends = end[j * 10:(j + 1) * 10]
         for k in range(5):
@@ -543,34 +590,39 @@ def report():
                 if exp is not None:
                     comply.append(got == exp)
                 moved.append(got is not None)
-                speed.append(np.hypot(*d) / 16)
+                speed.append(np.hypot(*d) / f(16))
         means = [np.nanmean(ends[2 * k:2 * k + 2], 0) for k in range(5)]
         eff_between.append(np.nanmean([np.hypot(*(a - b)) for i, a in enumerate(means) for b in means[i + 1:]]))
         eff_within.append(np.nanmean([np.hypot(*(ends[2 * k] - ends[2 * k + 1])) for k in range(5)]))
     out['held_keys'] = {'moves_where_the_rule_says': round(float(np.mean(comply)), 3), 'n': len(comply),
-                        'moved_8px_in_16_frames': round(float(np.mean(moved)), 3),
-                        'speed_px_per_frame_median': round(float(np.nanmedian(speed)), 2), 'real_speed_px_per_frame': 2.5,
+                        f'moved_8px_in_{f(16)}_frames': round(float(np.mean(moved)), 3),
+                        'speed_px_per_frame_median': round(float(np.nanmedian(speed)), 2), 'real_speed_px_per_frame': 1.25 * KU,
                         'endpoint_spread_between_keys_px': round(float(np.nanmedian(eff_between)), 1),
                         'endpoint_spread_same_key_px': round(float(np.nanmedian(eff_within)), 1)}
+    out['held_keys_game_rule'] = {f'frame_{n}': {**held_readings(held[:, n - 1, :2], kstarts, real_pos, n),     # 30 game
+                                                 'game_rule_on_real': rule_on_real(eps, real_pos, n)}           # updates,
+                                  for n in sorted({f(15), 16})}                                                 # frame 16
     # 3. deaths and energizers against controls
     def onset(x):
         return int(np.argmax(x)) if x.any() else None
     d_ready, c_ready = R['deaths_ready'], R['control_ready']
     dreal = []
     for e, s in R['starts_deaths']:
-        st = D.episode_fields(eps[e])['game_state'].numpy()[s:s + 200]
+        st = D.episode_fields(eps[e])['game_state'].numpy()[s:s + f(200)]
         dreal.append(onset(st == 1))
-    out['deaths'] = {'dream_ready_within_200': round(float(d_ready.any(1).mean()), 3), 'control_ready_within_200': round(float(c_ready.any(1).mean()), 3),
+    out['deaths'] = {f'dream_ready_within_{f(200)}': round(float(d_ready.any(1).mean()), 3),
+                     f'control_ready_within_{f(200)}': round(float(c_ready.any(1).mean()), 3),
                      'dream_ready_onset_median': float(np.median([onset(x) for x in d_ready if x.any()])) if d_ready.any() else None,
                      'real_ready_onset_median': float(np.median([x for x in dreal if x is not None])),
                      'n': len(d_ready), 'controls': len(c_ready)}
     pr = lambda tok: apply(sc, tok.reshape(-1, 81, 16), 'scared').reshape(tok.shape[:2])
-    es, cs = pr(R['energizer_tokens']), pr(R['control_tokens'][:, :60])
-    real_sc = lambda starts: np.stack([dv['scared'][off[e] + s + 6:off[e] + s + 40] for e, s in starts]).any(1).mean()
-    out['energizer'] = {'dream_frightened_within_frames_6_40': round(float((es[:, 6:40] > 0.5).any(1).mean()), 3),
-                        'control_frightened_within_frames_6_40': round(float((cs[:, 6:40] > 0.5).any(1).mean()), 3),
-                        'real_energizer_frightened_6_40': round(float(real_sc(R['starts_energizer'])), 3),
-                        'real_control_frightened_6_40': round(float(real_sc(R['starts_control'])), 3),
+    es, cs = pr(R['energizer_tokens']), pr(R['control_tokens'][:, :f(60)])
+    a, b = f(6), f(40)
+    real_sc = lambda starts: np.stack([dv['scared'][off[e] + s + a:off[e] + s + b] for e, s in starts]).any(1).mean()
+    out['energizer'] = {f'dream_frightened_within_frames_{a}_{b}': round(float((es[:, a:b] > 0.5).any(1).mean()), 3),
+                        f'control_frightened_within_frames_{a}_{b}': round(float((cs[:, a:b] > 0.5).any(1).mean()), 3),
+                        f'real_energizer_frightened_{a}_{b}': round(float(real_sc(R['starts_energizer'])), 3),
+                        f'real_control_frightened_{a}_{b}': round(float(real_sc(R['starts_control'])), 3),
                         'n': len(es), 'controls': len(cs)}
     (OUT / 'report.json').write_text(json.dumps(out, indent=1) + '\n')
     print(json.dumps(out, indent=1))

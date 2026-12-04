@@ -1,4 +1,4 @@
-# AP1-P v2: plan (12-04, for review; not launched: the user holds it for the eye)
+# AP1-P v2: plan (12-04; launched 23:25 with uniform looks throughout: the user's option A)
 
 **What it is:** the Pac-Man demo world retrained on corpus v2 (`20261204_pacman_corpus_v2`).
 
@@ -12,6 +12,11 @@ held key, the key explains 14% of where he ends up after 16 frames. Three other 
 - the corpus as scoped;
 - the display as a renderer fitted afterwards on the frozen world, outside the recipe;
 - hold the run: the eye is likely integrated into it tonight.
+- **23:20, option A:** uniform looks for the whole run. The 8-block eye (Codex's `20261204_eye_depth`, the `d8_native`
+  path) can't be dropped in: its head was fitted on a frozen Craftax world's tokens, and a Pac-Man world trained
+  from scratch has none to teach it on. So the eye is fine-tuned on this run's frozen world tomorrow (taught, then a
+  fine-tune with the eye in the loop). Its joint-training schedule (the user's preference: cleaner, closer to
+  AGENT.md decision 3's "pretraining: the world and the eye") is worked out for the next overnight run.
 
 ## The recipe (`train.py`; `check_recipe` refuses anything else)
 
@@ -68,7 +73,7 @@ windows).
 - Pac-Man has the same 9 × 9 grid and 49 windows, but its cells are 32 px against Craftax's 7 (`model.py:1271`).
 - So each sharp crop holds about 21× the pixels, and the cost on Pac-Man is unknown until the ported eye is timed.
 
-## The eye (the one open slot)
+## The eye (after this run: option A)
 
 AP1's eye (the look token, trained by its drives from the first update: `saccade/design/AGENT.md` decision 3) replaces the uniform looks
 when the user brings the final version. As of 12-04 evening:
@@ -98,7 +103,7 @@ when the user brings the final version. As of 12-04 evening:
 - **The display renderer** fitted on the frozen world (decoder.py's procedure). Its form is open; width alone is not
   enough (the world test, section 5).
 
-## Launch (after review and the eye; not now)
+## Launch (12-04 23:25, the user's go; /tmp's 13 GB of tool leftovers cleared first, with the user's leave)
 
 ```bash
 systemd-run --user --unit=saccade-ap1p-v2 --same-dir -p MemoryMax=20G -p Restart=on-failure -p RestartSec=120 \

@@ -1,0 +1,187 @@
+reproduce {'seed': 10005, 'frames': 1515, 'frames_equal': 1515, 'frames_equal_outside_high_score': 1515, 'fields_equal': {'actions_taken': True, 'rewards': True, 'terminated': True, 'lives': True, 'level': True, 'game_state': True}, 'lengths': [1515, 1515]}
+v2 {"corpus": {"transitions": 917623, "given_direction": 0.389, "given_tile_direction": 0.278, "given_tile_direction_key_shuffled": 0.006, "given_tile_direction_even_odd_games": [0.279, 0.28]}, "planner": {"transitions": 498826, "given_direction": 0.436, "given_tile_direction": 0.261, "given_tile_direction_key_shuffled": 0.008, "given_tile_direction_even_odd_games": [0.262, 0.264]}, "human": {"transitions": 333031, "given_direction": 0.368, "given_tile_direction": 0.287, "given_tile_direction_key_shuffled": 0.011, "given_tile_direction_even_odd_games": [0.288, 0.288]}, "walker": {"transitions": 85766, "given_direction": 0.283, "given_tile_direction": 0.243, "given_tile_direction_key_shuffled": 0.02, "given_tile_direction_even_odd_games": [0.243, 0.243]}}
+v1 {"corpus": {"transitions": 975669, "given_direction": 0.322, "given_tile_direction": 0.222, "given_tile_direction_key_shuffled": 0.005, "given_tile_direction_even_odd_games": [0.22, 0.225]}, "planner": {"transitions": 614585, "given_direction": 0.327, "given_tile_direction": 0.212, "given_tile_direction_key_shuffled": 0.006, "given_tile_direction_even_odd_games": [0.209, 0.215]}, "human": {"transitions": 285633, "given_direction": 0.328, "given_tile_direction": 0.237, "given_tile_direction_key_shuffled": 0.012, "given_tile_direction_even_odd_games": [0.235, 0.237]}, "walker": {"transitions": 75451, "given_direction": 0.301, "given_tile_direction": 0.215, "given_tile_direction_key_shuffled": 0.023, "given_tile_direction_even_odd_games": [0.216, 0.217]}}
+{
+ "manifest": {
+  "episodes": 1500,
+  "transitions": 1406680,
+  "k_updates_per_frame": 6,
+  "player_mix": {
+   "planner": 0.45,
+   "human": 0.4,
+   "walker": 0.15
+  },
+  "lookahead_tiles": 2,
+  "seeds": [
+   10000,
+   11500
+  ],
+  "remake_commit": "7407174c1d6a38be8cd230577489e39e0873145b",
+  "worker_exit_codes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "seconds": 21281
+ },
+ "splits": {
+  "train": [
+   1129,
+   1064280
+  ],
+  "monitor": [
+   57,
+   53234
+  ],
+  "dev": [
+   167,
+   155907
+  ],
+  "final": [
+   147,
+   134759
+  ]
+ },
+ "reproduce": {
+  "seed": 10005,
+  "frames": 1515,
+  "frames_equal": 1515,
+  "frames_equal_outside_high_score": 1515,
+  "fields_equal": {
+   "actions_taken": true,
+   "rewards": true,
+   "terminated": true,
+   "lives": true,
+   "level": true,
+   "game_state": true
+  },
+  "lengths": [
+   1515,
+   1515
+  ]
+ },
+ "max_reward_per_frame": 3000.0,
+ "by_player": {
+  "human": {
+   "games": 600,
+   "frames": 513445,
+   "deaths_per_game_minute": 3.05,
+   "clears": 151,
+   "ghosts_per_game_minute": 1.71,
+   "score_per_game_minute": 3211,
+   "no_input_share": 0.0504,
+   "bits_key_per_transition": 0.368
+  },
+  "planner": {
+   "games": 661,
+   "frames": 746555,
+   "deaths_per_game_minute": 2.27,
+   "clears": 442,
+   "ghosts_per_game_minute": 2.3,
+   "score_per_game_minute": 3739,
+   "no_input_share": 0.0,
+   "bits_key_per_transition": 0.436
+  },
+  "walker": {
+   "games": 239,
+   "frames": 148180,
+   "deaths_per_game_minute": 4.77,
+   "clears": 0,
+   "ghosts_per_game_minute": 0.85,
+   "score_per_game_minute": 2076,
+   "no_input_share": 0.0,
+   "bits_key_per_transition": 0.283
+  }
+ },
+ "bits": {
+  "v2": {
+   "corpus": {
+    "transitions": 917623,
+    "given_direction": 0.389,
+    "given_tile_direction": 0.278,
+    "given_tile_direction_key_shuffled": 0.006,
+    "given_tile_direction_even_odd_games": [
+     0.279,
+     0.28
+    ]
+   },
+   "planner": {
+    "transitions": 498826,
+    "given_direction": 0.436,
+    "given_tile_direction": 0.261,
+    "given_tile_direction_key_shuffled": 0.008,
+    "given_tile_direction_even_odd_games": [
+     0.262,
+     0.264
+    ]
+   },
+   "human": {
+    "transitions": 333031,
+    "given_direction": 0.368,
+    "given_tile_direction": 0.287,
+    "given_tile_direction_key_shuffled": 0.011,
+    "given_tile_direction_even_odd_games": [
+     0.288,
+     0.288
+    ]
+   },
+   "walker": {
+    "transitions": 85766,
+    "given_direction": 0.283,
+    "given_tile_direction": 0.243,
+    "given_tile_direction_key_shuffled": 0.02,
+    "given_tile_direction_even_odd_games": [
+     0.243,
+     0.243
+    ]
+   }
+  },
+  "v1": {
+   "corpus": {
+    "transitions": 975669,
+    "given_direction": 0.322,
+    "given_tile_direction": 0.222,
+    "given_tile_direction_key_shuffled": 0.005,
+    "given_tile_direction_even_odd_games": [
+     0.22,
+     0.225
+    ]
+   },
+   "planner": {
+    "transitions": 614585,
+    "given_direction": 0.327,
+    "given_tile_direction": 0.212,
+    "given_tile_direction_key_shuffled": 0.006,
+    "given_tile_direction_even_odd_games": [
+     0.209,
+     0.215
+    ]
+   },
+   "human": {
+    "transitions": 285633,
+    "given_direction": 0.328,
+    "given_tile_direction": 0.237,
+    "given_tile_direction_key_shuffled": 0.012,
+    "given_tile_direction_even_odd_games": [
+     0.235,
+     0.237
+    ]
+   },
+   "walker": {
+    "transitions": 75451,
+    "given_direction": 0.301,
+    "given_tile_direction": 0.215,
+    "given_tile_direction_key_shuffled": 0.023,
+    "given_tile_direction_even_odd_games": [
+     0.216,
+     0.217
+    ]
+   }
+  }
+ }
+}

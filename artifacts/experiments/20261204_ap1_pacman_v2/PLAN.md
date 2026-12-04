@@ -37,7 +37,8 @@ AP1-P's recipe (`20261203_ap1_pacman/train.py`, itself checked against P1.5's), 
 - 26.9% of frames carry a reward, against 9.5% in v1.
 - Games are shorter than v1's, about 940 frames against 3,260. Training streams them back to back, so short games are
   not dropped; the belief resets 3.5× as often.
-- The key's information per transition, against v1 by the same rule: [the full measurement, pending].
+- The key's information about Pac-Man's next move, given his tile and direction: 0.278 bits per transition
+  against v1's 0.222 (+25%; per training frame +23%), every game of both corpora, 50× the shuffled floor.
 
 ## Smoke test (12-04, 22:13-22:22; scratch output, no checkpoints)
 
@@ -81,7 +82,11 @@ when the user brings the final version. As of 12-04 evening:
   - `recipe()` gains the eye's keys. AP1-P removed `fixation.chooser`, `heads.gaze_forecast` and loss group G5 for
     the uniform looks.
   - `check_recipe` declares the eye's keys as the second change.
-  - `train.py` calls the eye's training entry instead of `TR.p1`, if the eye comes as an adapter.
+  - **The hook.** `TR.p1` already has a look-chooser slot (`saccade/train.py:414-525`): the controller's `prepare`
+    (looks for the chunk), `learn`, `refresh`, `state` (in checkpoints, so restarts resume it) and `close`. P1.5's
+    chooser used it. Codex's eye currently plugs into its own pilot trainer instead (`20261204_eye_adaptation/train.py`,
+    `live_looks`, as `20261204_eye_runtime/update_bench.py` does). Either the eye enters `TR.p1` through that slot,
+    or `train.py` calls the eye's trainer; that is the integration's first choice.
 - **Before launch with the eye:**
   - the smoke test again: 4 updates, then 30 for time and memory;
   - its timing goes into the cost table.

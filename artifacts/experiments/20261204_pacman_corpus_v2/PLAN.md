@@ -22,16 +22,16 @@ Training on the same data helps slowly: the endpoint error went from 31.5 to 25.
 
    | Updates per frame | 2 (v1) | 4 | 6 |
    |---|---|---|---|
-   | Key bits per transition given his direction (4 and 6: pilot, 16 games; 2: v1 corpus, 20 games per player) | 0.29-0.35 by player | 0.34 | 0.41 |
-   | Pac-Man's move per frame (mean, pilot) | ~2.5 px | 3.7 px | 5.5 px |
+   | Key bits per transition given his direction (4 and 6: pilot, 16 games; 2: v1, every game) | 0.32 | 0.34 | 0.41 (v2, every game: 0.39) |
+   | Pac-Man's move per frame (4 and 6: pilot; 2: v1, every game) | 2.08 px | 3.7 px | 5.5 px (v2, every game: 5.49) |
    | Frames per game second | 30 | 15 | 10 |
    | Demo at the dream's 9.2 frames per second | 0.31× arcade speed | 0.61× | 0.92× |
    | Events per frame (deaths, ghosts, clears, fruit) | 1× | 2× | 3× |
 
-   **Correction (12-04 evening):** v1's key bits were first given here as "~0.23", an estimate I never measured. By
-   the pilot's own rule, v1 carries 0.34 (planner), 0.35 (human-like) and 0.29 (walker), so k = 6 raises the key's
-   information per transition far less than this table first said. "Collection" below has the measurement on every
-   game, given Pac-Man's tile as well as his direction.
+   **Correction (12-04 evening):** v1's key bits were first given here as "~0.23", an estimate I never measured, and
+   its move per frame as "~2.5 px", from another rule. Measured by the pilot's rule on every game, they are 0.32 bits
+   and 2.08 px. So k = 6 raises the key's information per transition by about a fifth, not the near-doubling this
+   table first showed. "Collection" below has the full measurement.
 
 2. **Players press the next turn early** (`worker.js` `ahead`, 2 tiles). Between joystick readings Pac-Man now crosses
    about a tile, so the planner presses its path's next turn. The game turns him at the first update where that way is
@@ -110,6 +110,35 @@ lives, levels and game states.
 - Per frame, events are denser: 26.9% of v2's frames carry a reward, against 9.5% of v1's.
 - The largest per-frame reward is 3,000 (a bell) in both corpora. AP1-P's reward support [−0.9, 5,010] (the game's
   fruit range) holds v2 unchanged.
+
+**The key's information about Pac-Man's next move** (every game of both corpora; `check.json` "bits"):
+- The rule is the pilot's: Pac-Man found by judge.py on every frame, his direction over two frames.
+- Contexts:
+  - his direction (the pilot's measure);
+  - his tile and direction (the key decides at junctions).
+- Controls:
+  - the key shuffled within each context (the estimator's floor);
+  - even and odd games separately.
+
+| Bits per transition | v1 (k = 2) | v2 (k = 6) | Change |
+|---|---|---|---|
+| Given his direction | 0.322 | 0.389 | +21% |
+| Given his tile and direction | 0.222 | 0.278 | +25% |
+| Same, key shuffled (floor) | 0.005 | 0.006 | |
+| Same, even / odd games | 0.220 / 0.225 | 0.279 / 0.280 | |
+
+- **By player** (tile and direction): planner 0.212 → 0.261, human-like 0.237 → 0.287, walker 0.215 → 0.243.
+- **Per training frame:** 0.148 → 0.181 bits (+23%), counting only frames where Pac-Man is tracked in play.
+- **Over the whole corpus:** +18% (v2 has 4% fewer frames).
+- **Reading:**
+  - v2 carries about a quarter more key information per training frame. The gain is real: about 50× the shuffled
+    floor, and the same on both halves of the games.
+  - It is far smaller than the pilot's apparent 0.23 → 0.41.
+  - v2's other changes are larger:
+    - 2.8× the rewarded frames (26.9% against 9.5%);
+    - 2.6× Pac-Man's movement per frame (2.08 → 5.49 px);
+    - 3× the game time per frame;
+    - 3.3× the games.
 
 **Two collection incidents, fixed in `build.py` and `worker.js`:**
 - The packer read a game's json while the worker was still writing it, and crashed at 1,114 games. The worker now

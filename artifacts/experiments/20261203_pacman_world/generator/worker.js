@@ -13,7 +13,10 @@ window.P = (function() {
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   var D = [[0, -1, DIR_UP], [-1, 0, DIR_LEFT], [0, 1, DIR_DOWN], [1, 0, DIR_RIGHT]];
   var o = { kind: 'planner', smin: 3, eps: 0.02, chase: 1, fruit: 1, react: 1, release: 0, wrong: 0, held: 0, heldDir: -1,
-            last: -1, wait: 0 };
+            last: -1, wait: 0, ahead: 0, turnAt: '', turnDir: -1 };
+  // ahead (tiles, v2): with several updates per frame Pac-Man crosses about a tile between joystick readings, so the
+  // players press the next turn early; a held key turns him at the first update where its way is open (Player.steer).
+  // ahead 0 is v1 exactly (no extra random draws).
   var W = function() { return map.numCols; };
   var wrap = function(x) { return ((x % W()) + W()) % W(); };
   var open = function(x, y) { return map.isFloorTile(wrap(x), y); };
@@ -54,15 +57,42 @@ window.P = (function() {
       for (var j = 0; j < 4; j++) { var nx = wrap(sx + D[j][0]), ny = sy + D[j][1];
         if (!open(nx, ny)) continue; var v = sd(nx + ',' + ny) + rnd() * 0.5; if (v > bd) { bd = v; best = D[j][2]; } }
       return best >= 0 ? best : Math.floor(rnd() * 4); }
-    var cur = goal;
+    var cur = goal, path = [goal];
     while (prev[cur[0] + ',' + cur[1]] && !(prev[cur[0] + ',' + cur[1]][0] == sx && prev[cur[0] + ',' + cur[1]][1] == sy))
-      cur = prev[cur[0] + ',' + cur[1]];
-    for (var j = 0; j < 4; j++) if (wrap(sx + D[j][0]) == cur[0] && sy + D[j][1] == cur[1]) return D[j][2];
+      { cur = prev[cur[0] + ',' + cur[1]]; path.unshift(cur); }
+    path.unshift([sx, sy]);
+    var step = function(a, b) { for (var j = 0; j < 4; j++) if (wrap(a[0] + D[j][0]) == b[0] && a[1] + D[j][1] == b[1]) return j; return -1; };
+    var first = step(path[0], path[1]);
+    if (o.ahead > 0 && first >= 0 && D[first][2] == pacman.dirEnum)    // on the path already: press its next turn early,
+      for (var i = 1; i < Math.min(path.length - 1, o.ahead + 1); i++) {  // unless that way opens before the turn's tile
+        var d = step(path[i], path[i + 1]);
+        if (d == first) continue;
+        for (var m = 0; m < i; m++) if (open(path[m][0] + D[d][0], path[m][1] + D[d][1])) return D[first][2];
+        return D[d][2];
+      }
+    if (first >= 0) return D[first][2];
     return pacman.dirEnum; };
   var walk = function() {                                        // random turns at junctions, rarely reversing
     var t = pacman.tile, opts = [];
     for (var j = 0; j < 4; j++) if (open(t.x + D[j][0], t.y + D[j][1])) opts.push(D[j][2]);
     var ahead = opts.indexOf(pacman.dirEnum) >= 0;
+    if (o.ahead > 0 && ahead && opts.length <= 2) {                      // v2: decide the next junction's turn early
+      var d = pacman.dirEnum, x = t.x, y = t.y, seen = [[x, y]];
+      for (var i = 0; i < o.ahead; i++) {
+        x = wrap(x + D[d][0]); y += D[d][1];
+        var jo = []; for (var j = 0; j < 4; j++) if (open(x + D[j][0], y + D[j][1])) jo.push(D[j][2]);
+        if (jo.length > 2 || jo.indexOf(d) < 0) {
+          if (o.turnAt != x + ',' + y) {
+            var pool2 = jo.filter(function(q) { return q != (d + 2) % 4 || rnd() < 0.1; });
+            o.turnAt = x + ',' + y; o.turnDir = (pool2.length ? pool2 : jo)[Math.floor(rnd() * (pool2.length ? pool2.length : jo.length))];
+          }
+          for (var m = 0; m < seen.length; m++) if (o.turnDir != d && open(seen[m][0] + D[o.turnDir][0], seen[m][1] + D[o.turnDir][1])) return d;
+          return o.turnDir;
+        }
+        seen.push([x, y]);
+      }
+      return d;
+    }
     if (ahead && opts.length <= 2 && rnd() < 0.97) return pacman.dirEnum;
     var rev = (pacman.dirEnum + 2) % 4, pool = opts.filter(function(d) { return d != rev || rnd() < 0.1; });
     return (pool.length ? pool : opts)[Math.floor(rnd() * (pool.length ? pool.length : opts.length))]; };

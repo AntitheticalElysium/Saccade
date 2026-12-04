@@ -213,6 +213,60 @@ per transition, against 1.41 in Craftax.
 **Not separated here:** the look's own randomness. Each stream draws its own uniform looks, and the belief reads the
 glimpses. A rerun with the same look sequence across samples would isolate the denoiser's randomness.
 
+## 5. Follow-up checks and the decoder-width test (12-04 afternoon)
+
+**The look's randomness** (`run/diagnose/compare.json`). The held keys were rerun with one look sequence shared by a
+start's 10 streams:
+
+| Held keys, 16 frames, final checkpoint | Independent looks | Shared looks |
+|---|---|---|
+| Distance from the game rule's endpoint (median) | 25.9 px | 28.0 px |
+| Same key and state, distance apart (median) | 18.7 px | 22.4 px |
+| Share of the endpoint the key explains | 14% | 15% |
+
+The turns' randomness is the world's own, not the look's.
+
+**Training trend** (`ckpt_05`, 50% of frames, against `ckpt_10`; readers refitted on `ckpt_05`'s tokens: 0.64 px on real
+DEV):
+
+| | ckpt_05 | ckpt_10 |
+|---|---|---|
+| Open-loop error at 1 / 4 / 8 / 16 / 32 / 64 frames | 2.1 / 4.3 / 9.7 / 28 / 49 / 77 px | 1.7 / 3.4 / 7.9 / 22 / 47 / 72 px |
+| Distance from the game rule's endpoint | 31.5 px | 25.9 px |
+| Key's effect (RMS) / share of the endpoint | 35 px / 36% | 21 px / 14% |
+| The game's key effect (RMS) | 28 px | 27 px |
+
+- ckpt_05 over-reacted to the key (35 px against the game's 28).
+- The second half of training improved short horizons by about 20% and long ones by about 7%. The gap to the game (26
+  px against the simulator's 6.5 px floor) is much larger than that gain.
+
+**Decoder width** (`decoder.py`, `run/decoder/read.json`, `heads_sheet.png`):
+- The setup: AP1-P's frozen world, teacher-forced. Fresh pixel heads (the recipe's TSP MLP and PixelDecoder mean, the
+  recipe's mean loss) are fitted on 25 TRAIN games and read by the judge on 8 DEV games.
+- The cells give the share of frames with the sprite drawn within 8 px of the truth.
+
+| Head | Pac-Man | Blinky | Pinky | Inky | Clyde | Frightened | Score read | Pixel MSE |
+|---|---|---|---|---|---|---|---|---|
+| The run's own (256) | 0.16 | 0.21 | 0.31 | 0.24 | 0.33 | 0.00 | 0.005 | 0.0087 |
+| 256, refitted alone | 0.16 | 0.21 | 0.32 | 0.24 | 0.39 | 0.00 | 0.05 | 0.0071 |
+| 512 | 0.17 | 0.21 | 0.41 | 0.32 | 0.52 | 0.00 | 0.07 | 0.0058 |
+| 1024 | 0.29 | 0.22 | 0.64 | 0.37 | 0.65 | 0.00 | 0.10 | 0.0046 |
+| 256, decoding 216 px | 0.16 | 0.21 | 0.35 | 0.23 | 0.39 | 0.00 | 0.01 | — |
+| 1024, decoding 216 px | 0.31 | 0.22 | 0.70 | 0.37 | 0.66 | 0.01 | 0.10 | — |
+| A perfect 216 px frame (the judge's ceiling at 216) | 0.99 | 0.99 | 0.99 | 0.98 | 1.00 | 0.38 | 1.00 | — |
+
+- **Width helps but doesn't solve it.** At 1024 Pac-Man is detected twice as often, the ghosts up to twice, and pixel
+  MSE falls 47%.
+- **The sprites become right-coloured blobs in the right place,** not sprites. Frightened ghosts and the score stay
+  undrawn.
+- **The frame size and the head's width are not tied:** decoding 216 px matches 288 px at both widths. (The pellet
+  reading fails on resized frames, so it is left out at 216.)
+- **What a per-cell head still can't do** from its own cell's 16-dim token, the belief and the cell's position: draw a
+  sprite at any sub-cell position and phase, often straddling cells. The tokens hold the position (section 1), but this
+  head's mean loss blurs whatever it can't pin down.
+- **A display head is fitted in about 40 s on a frozen world.** So the demo's renderer can be built after the world's
+  run, outside the canonical recipe.
+
 ## Not concluded
 
 - **Why Pac-Man doesn't follow the keys.** Candidates: a weak or wrong response to the key, accumulated position drift

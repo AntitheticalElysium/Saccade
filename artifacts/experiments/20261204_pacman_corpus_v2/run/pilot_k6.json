@@ -1,0 +1,55 @@
+{
+ "k": 6,
+ "worker_exit_codes": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "seconds": 37.5,
+ "frames": 16886,
+ "frames_per_second": 450.1,
+ "by_player": {
+  "walker": {
+   "games": 4,
+   "play_frames": 1556,
+   "bits_key_per_transition": 0.265,
+   "px_per_frame": 4.76,
+   "deaths_per_1000_play": 7.71,
+   "deaths_per_game_minute": 4.63,
+   "clears": 0,
+   "ghosts_per_game_minute": 0.77,
+   "score_per_game_minute": 1735,
+   "key_changes_per_1000_play": 200.5
+  },
+  "planner": {
+   "games": 8,
+   "play_frames": 7785,
+   "bits_key_per_transition": 0.447,
+   "px_per_frame": 5.53,
+   "deaths_per_1000_play": 3.21,
+   "deaths_per_game_minute": 1.93,
+   "clears": 6,
+   "ghosts_per_game_minute": 2.47,
+   "score_per_game_minute": 3518,
+   "key_changes_per_1000_play": 178.8
+  },
+  "human": {
+   "games": 4,
+   "play_frames": 2802,
+   "bits_key_per_transition": 0.466,
+   "px_per_frame": 5.48,
+   "deaths_per_1000_play": 4.28,
+   "deaths_per_game_minute": 2.57,
+   "clears": 3,
+   "ghosts_per_game_minute": 2.36,
+   "score_per_game_minute": 3323,
+   "key_changes_per_1000_play": 150.2
+  }
+ },
+ "bits_key_per_transition_all": 0.406
+}

@@ -27,9 +27,12 @@ import torch.nn.functional as F
 
 from saccade import data as D, model as M, train as TR
 from . import judge as J
+from . import dream as W
 from .dream import CONTEXT, DEV, HERE, load, stack
 
-OUT = HERE / 'run' / 'diagnose'
+TAG = sys.argv[2] if len(sys.argv) > 2 else 'ckpt_10'                  # the checkpoint read (ckpt_10: the run's end)
+OUT = HERE / 'run' / ('diagnose' if TAG == 'ckpt_10' else f'diagnose_{TAG}')
+W.CKPT = W.CKPT.parent / f'{TAG}.pt'
 REF = HERE / 'run' / 'reference.npz'
 GRID = 9
 
@@ -139,7 +142,7 @@ def ready_cells(model, bp, p, v):
 
 
 @torch.no_grad()
-def rollout(model, cfg, warms, keys, K, seed):
+def rollout(model, cfg, warms, keys, K, seed, groups=None):
     """Warm states (one per stream) and keys [B, N] -> per step the periphery tokens [B, N, 81, 16] fp16 and READY!
     shown [B, N]: dream.py's loop without the full display."""
     cfg = dict(cfg, edm=dict(cfg['edm'], sampler=dict(cfg['edm']['sampler'], steps=K)))
@@ -152,7 +155,8 @@ def rollout(model, cfg, warms, keys, K, seed):
     toks, ready = np.zeros((B, N, 81, 16), np.float16), np.zeros((B, N), bool)
     den = model.denoiser
     for t in range(N):
-        look = torch.as_tensor(D.fixation_prior(rng, (B, 1)), device=DEV)
+        look = D.fixation_prior(rng, (B, 1)) if groups is None else D.fixation_prior(rng, (groups.max() + 1, 1))[groups]
+        look = torch.as_tensor(look, device=DEV)
         with TR.autocast(DEV, cfg):
             cond = (model.belief.memory(bp), st[:, None])
             z, fix = M.sample(den, dims, pa, cond, look, cache, cfg, gen, choose=lambda p, v: look)
@@ -344,6 +348,132 @@ def rollouts():
              **{f'starts_{k}': np.array(v) for k, v in S.items()}, keys_held=held)
 
 
+def dir_of(d, thr=1.0):
+    if not np.isfinite(d).all() or np.abs(d).max() < thr:
+        return None
+    return (1 if d[1] < 0 else 3) if abs(d[1]) > abs(d[0]) else (2 if d[0] < 0 else 4)
+
+
+def simulate(p0, cur, key, v, n=16):
+    """The game's rule (the remake's Player.steer / step) in frame px at a continuous speed v px per frame, 4 sub-steps
+    per frame: a held key turns him at once when the next tile that way is floor; otherwise he keeps his direction and
+    stops at mid-tile facing a wall; released, a stopped Pac-Man takes the remembered direction. Matches real
+    constant-key stretches of 16 frames to a median 6.5 px (held_keys_engine_rule.json)."""
+    x, y = float(p0[0]) - J.PAD, float(p0[1])
+    d, nxt, stopped = cur, cur, cur is None
+    for _ in range(n * 4):
+        tx, ty = int(x // 8), int(y // 8)
+        if key in J.DIRS and J.floor(tx + J.DIRS[key][0], ty + J.DIRS[key][1]):
+            d, stopped = key, False
+        elif key in J.DIRS and not stopped:
+            nxt = key
+        if d is None:
+            continue
+        dx, dy = J.DIRS[d]
+        mx, my = tx * 8 + 3.5, ty * 8 + 3.5
+        if (x - mx) * dx + (y - my) * dy >= 0 and not J.floor(tx + dx, ty + dy):
+            stopped = True
+            if key == 0 and nxt != d and nxt in J.DIRS and J.floor(tx + J.DIRS[nxt][0], ty + J.DIRS[nxt][1]):
+                d, stopped = nxt, False
+            continue
+        s = v / 4
+        x, y = x + dx * s, y + dy * s
+        if dx:
+            y += np.clip(my - y, -s, s)
+        else:
+            x += np.clip(mx - x, -s, s)
+        x %= 224
+    return np.array([x + J.PAD, y])
+
+
+def held_readings(end, starts, pos):
+    """Held-key endpoints [60 * 10, 2] (5 keys x 2 samples per start) -> distance from the game rule's endpoint, and the
+    endpoint variance split into the key's part and the sampling part (unbiased, 2 samples per key)."""
+    de, vk, vn, vg, pair = [], [], [], [], []
+    for j in range(len(end) // 10):
+        e, s = starts[j * 10]
+        p0, pm = pos(e, s - 1), pos(e, s - 3)
+        if not (np.isfinite(p0).all() and np.isfinite(pm).all()):
+            continue
+        v, cur = np.clip(np.hypot(*(p0 - pm)) / 2, 1.5, 3.5), dir_of(p0 - pm)
+        E = end[j * 10:(j + 1) * 10].reshape(5, 2, 2)
+        sims = np.stack([simulate(p0, cur, k, v) for k in range(5)])
+        de += [np.hypot(*(q - sims[k])) for k in range(5) for q in E[k] if np.isfinite(q).all()]
+        pair += [np.hypot(*(E[k, 0] - E[k, 1])) for k in range(5) if np.isfinite(E[k]).all()]
+        if np.isfinite(E).all():
+            w = ((E[:, 0] - E[:, 1]) ** 2).sum(-1).mean() / 2
+            m = E.mean(1)
+            vk.append(max(((m - m.mean(0)) ** 2).sum(-1).mean() * 5 / 4 - w / 2, 0)), vn.append(w)
+            vg.append(((sims - sims.mean(0)) ** 2).sum(-1).mean() * 5 / 4)
+    de, k, n = np.array(de), float(np.mean(vk)), float(np.mean(vn))
+    return {'from_game_rule_median_px': round(float(np.median(de)), 1), 'within_8px': round(float((de <= 8).mean()), 3),
+            'same_key_pair_distance_median_px': round(float(np.median(pair)), 1),
+            'key_share': round(k / (k + n), 3), 'key_rms_px': round(k ** 0.5, 1), 'sampling_rms_px': round(n ** 0.5, 1),
+            'game_rule_key_rms_px': round(float(np.mean(vg)) ** 0.5, 1), 'starts': len(vk), 'endpoints': len(de)}
+
+
+def checks():
+    """ckpt_10: the held keys again with one look sequence shared by a start's 10 streams (the look's own randomness
+    out). Other tags: open loop (K = 4) and held keys from the same starts (readers fitted on that checkpoint's tokens)."""
+    model, cfg = load()
+    eps = D.load_split(cfg)['dev']
+    main = np.load(HERE / 'run' / 'diagnose' / 'rollouts.npz')
+    rng = np.random.default_rng(1204)
+    acts = [D.episode_fields(e)['actions_taken'].numpy() for e in eps]
+    opens = [tuple(x) for x in main['starts_open']]
+    warm = {}
+    for e in sorted({e for e, _ in opens}):
+        _, w = game_pass(model, cfg, eps, e, rng, sorted(s for g, s in opens if g == e))
+        warm.update({(e, s): (*x, int(acts[e][s - 1])) for s, x in w.items()})
+    ks = [opens[j] for j in range(60) for _ in range(10)]
+    held = main['keys_held']
+    out = {}
+    if TAG == 'ckpt_10':
+        T = [rollout(model, cfg, [warm[x] for x in ks[a:a + 200]], held[a:a + 200], 4, 500 + a, np.arange(200) // 10)[0]
+             for a in range(0, 600, 200)]
+        out['keys_shared_looks_tokens'] = np.concatenate(T)
+    else:
+        out['open_K4_tokens'] = rollout(model, cfg, [warm[x] for x in opens], np.stack([acts[e][s:s + 64] for e, s in opens]), 4, 14)[0]
+        out['keys_tokens'] = np.concatenate([rollout(model, cfg, [warm[x] for x in ks[a:a + 200]], held[a:a + 200], 4, 100 + a)[0]
+                                             for a in range(0, 600, 200)])
+    np.savez(OUT / 'checks.npz', **out)
+    print('checks', TAG, list(out), flush=True)
+
+
+def compare():
+    """The checks' readings beside the main bundle's (CPU)."""
+    main, dv = np.load(HERE / 'run' / 'diagnose' / 'rollouts.npz'), np.load(HERE / 'run' / 'diagnose' / 'tokens_dev.npz')
+    off = dv['offsets']
+    pos = lambda e, t: dv['pos'][off[e] + t]
+    starts = np.repeat(main['starts_open'][:60], 10, 0)
+    def reader(tag):
+        d = HERE / 'run' / ('diagnose' if tag == 'ckpt_10' else f'diagnose_{tag}')
+        t = Tracker().to(DEV)
+        t.load_state_dict(torch.load(d / 'readers.pt', map_location=DEV)['tracker'])
+        return t.eval(), json.loads((d / 'readers.json').read_text())['pacman']
+    out = {}
+    t10, r10 = reader('ckpt_10')
+    end = lambda t, tok: apply(t, tok[:, 15].astype(np.float32), 'tracker')[:, :2]
+    out['ckpt_10_independent_looks'] = held_readings(end(t10, main['keys_tokens']), starts, pos)
+    c10 = HERE / 'run' / 'diagnose' / 'checks.npz'
+    if c10.exists():
+        out['ckpt_10_shared_looks'] = held_readings(end(t10, np.load(c10)['keys_shared_looks_tokens']), starts, pos)
+    c05 = HERE / 'run' / 'diagnose_ckpt_05' / 'checks.npz'
+    if c05.exists():
+        t05, r05 = reader('ckpt_05')
+        C = np.load(c05)
+        out['ckpt_05_readers_on_real'] = r05
+        out['ckpt_05_held_keys'] = held_readings(end(t05, C['keys_tokens']), starts, pos)
+        so = main['starts_open']
+        rp = np.stack([[pos(e, s + t) for t in range(64)] for e, s in so])
+        for tag, t, tok in (('ckpt_05', t05, C['open_K4_tokens']), ('ckpt_10', t10, main['open_K4_tokens'])):
+            tr = apply(t, tok.reshape(-1, 81, 16).astype(np.float32), 'tracker').reshape(*tok.shape[:2], 3)
+            err = np.hypot(*(tr[..., :2] - rp).transpose(2, 0, 1))
+            out[f'{tag}_open_K4_median_px'] = {f'n{n}': round(float(np.nanmedian(err[:, n - 1])), 1) for n in (1, 4, 8, 16, 32, 64)}
+    (OUT / 'compare.json').write_text(json.dumps(out, indent=1) + '\n')
+    print(json.dumps(out, indent=1))
+
+
 def report():
     """Readings from rollouts.npz with the readers fitted on TRAIN (each beside the readers on DEV real tokens)."""
     R, dv = np.load(OUT / 'rollouts.npz'), np.load(OUT / 'tokens_dev.npz')
@@ -447,4 +577,4 @@ def report():
 
 
 if __name__ == '__main__':
-    {'tokens': tokens, 'fit': fit, 'rollouts': rollouts, 'report': report}[sys.argv[1]]()
+    {'tokens': tokens, 'fit': fit, 'rollouts': rollouts, 'report': report, 'checks': checks, 'compare': compare}[sys.argv[1]]()

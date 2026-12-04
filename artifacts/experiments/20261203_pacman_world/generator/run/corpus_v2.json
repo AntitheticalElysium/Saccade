@@ -1,0 +1,126 @@
+{
+ "seconds": 21281,
+ "frames": 1408180,
+ "coverage": {
+  "all": {
+   "episodes": 1500,
+   "frames": 1408180,
+   "mean_score": 3725,
+   "max_score": 26860,
+   "deaths": 4574,
+   "level_clears": 593,
+   "ghosts_eaten": 3217,
+   "energizers": 5864,
+   "fruit": 1692,
+   "score_change_rate_in_play": 0.384,
+   "carries2": 37883,
+   "carries3plus": 3466,
+   "games_over": 1500,
+   "state_shares": [
+    0.701,
+    0.147,
+    0.13,
+    0.015,
+    0.001,
+    0.005
+   ],
+   "action_shares": [
+    0.018,
+    0.241,
+    0.304,
+    0.18,
+    0.257
+   ]
+  },
+  "planner": {
+   "episodes": 661,
+   "frames": 746555,
+   "mean_score": 5111,
+   "max_score": 26860,
+   "deaths": 2054,
+   "level_clears": 442,
+   "ghosts_eaten": 2079,
+   "energizers": 3428,
+   "fruit": 1098,
+   "score_change_rate_in_play": 0.403,
+   "carries2": 22026,
+   "carries3plus": 2096,
+   "games_over": 661,
+   "state_shares": [
+    0.726,
+    0.134,
+    0.11,
+    0.021,
+    0.001,
+    0.007
+   ],
+   "action_shares": [
+    0.0,
+    0.236,
+    0.312,
+    0.191,
+    0.261
+   ]
+  },
+  "human": {
+   "episodes": 600,
+   "frames": 513445,
+   "mean_score": 3162,
+   "max_score": 12780,
+   "deaths": 1803,
+   "level_clears": 151,
+   "ghosts_eaten": 1011,
+   "energizers": 2095,
+   "fruit": 572,
+   "score_change_rate_in_play": 0.382,
+   "carries2": 13400,
+   "carries3plus": 1202,
+   "games_over": 600,
+   "state_shares": [
+    0.69,
+    0.153,
+    0.141,
+    0.011,
+    0.001,
+    0.004
+   ],
+   "action_shares": [
+    0.051,
+    0.234,
+    0.292,
+    0.169,
+    0.255
+   ]
+  },
+  "walker": {
+   "episodes": 239,
+   "frames": 148180,
+   "mean_score": 1304,
+   "max_score": 3520,
+   "deaths": 717,
+   "level_clears": 0,
+   "ghosts_eaten": 127,
+   "energizers": 341,
+   "fruit": 22,
+   "score_change_rate_in_play": 0.278,
+   "carries2": 2457,
+   "carries3plus": 168,
+   "games_over": 239,
+   "state_shares": [
+    0.608,
+    0.194,
+    0.195,
+    0.0,
+    0.002,
+    0.002
+   ],
+   "action_shares": [
+    0.0,
+    0.288,
+    0.311,
+    0.161,
+    0.241
+   ]
+  }
+ }
+}

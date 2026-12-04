@@ -174,7 +174,8 @@ window.start = function(seed, level, mode, params) {
     }
     fs.closeSync(fd);
     fs.renameSync(name + '.u8.part', name + '.u8');
-    fs.writeFileSync(name + '.json', JSON.stringify({ job, records: recs }));
+    fs.writeFileSync(name + '.json.part', JSON.stringify({ job, records: recs }));   // atomic: the packer reads .json
+    fs.renameSync(name + '.json.part', name + '.json');
     process.stdout.write(`${job.seed} ${recs.length}\n`);
   }
   await browser.close();

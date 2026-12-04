@@ -2,7 +2,7 @@
 collected by parallel headless workers (worker.js), packed into the support-v2 store format (torch shards of episodes,
 read by artifacts/eda/replay.py-style code) with a manifest, and a coverage report.
 
-    python build.py pilot | corpus N_EPISODES WORKERS | repack | sensor
+    python build.py pilot | corpus N_EPISODES WORKERS | corpus_v2 N_EPISODES WORKERS | repack | sensor
 """
 import hashlib
 import zlib
@@ -29,30 +29,36 @@ CODEC = 'zlib6_packed'                                  # per frame, lossless: 6
                                                         # episode's frames concatenated into one uint8 tensor + offsets, so
                                                         # torch.load(mmap=True) maps them (a list of bytes cost 0.36 GiB RSS
                                                         # per 0.22 GiB shard: the whole corpus ~23 GiB of a 31 GiB host)
+V2 = {'k': 6, 'ahead': 2, 'mix': {'planner': 0.45, 'human': 0.40, 'walker': 0.15}, 'max_frames': 10_000}
+                                                        # corpus v2 (20261204_pacman_corpus_v2/PLAN.md, the user 12-04): 6
+                                                        # updates per frame, players pressing the next turn 2 tiles ahead,
+                                                        # v1's game time per episode, seeds from 10,000
 GHOST = (200, 400, 800, 1600)
 FRUIT = (100, 300, 500, 700, 1000, 2000, 3000, 5000)
 
 
-def job(seed):
-    """One episode's player and start level, drawn from its seed."""
+def job(seed, k=K, ahead=0, mix=MIX, max_frames=MAX_FRAMES):
+    """One episode's player and start level, drawn from its seed (v1 by default)."""
     rng = np.random.default_rng([20261203, seed])
-    kind = rng.choice(list(MIX), p=list(MIX.values()))
+    kind = rng.choice(list(mix), p=list(mix.values()))
     params = {'smin': int(rng.integers(2, 6)), 'eps': float(rng.choice([0.0, 0.01, 0.03, 0.08])),
               'chase': int(rng.random() < 0.8), 'fruit': int(rng.random() < 0.8), 'react': 1, 'release': 0.0, 'wrong': 0.0}
     if kind == 'human':
         params.update(react=int(rng.integers(2, 5)), release=float(rng.choice([0.0, 0.02, 0.05])),
                       wrong=float(rng.choice([0.0, 0.01, 0.03])))
     level = 1 if rng.random() < 0.6 else int(rng.integers(2, 11))
-    return {'seed': int(seed), 'start_level': level, 'player': str(kind), 'params': params, 'k': K,
-            'max_frames': MAX_FRAMES}
+    if ahead:
+        params['ahead'] = ahead
+    return {'seed': int(seed), 'start_level': level, 'player': str(kind), 'params': params, 'k': k,
+            'max_frames': max_frames}
 
 
-def collect(seeds, out, workers, wait=True):
+def collect(seeds, out, workers, wait=True, **jobkw):
     """Run the workers in parallel on interleaved seeds; with wait, returns their exit codes when all finished."""
     out.mkdir(parents=True, exist_ok=True)
     procs = []
     for w in range(workers):
-        jobs = [job(s) for s in seeds[w::workers]]
+        jobs = [job(s, **jobkw) for s in seeds[w::workers]]
         f = out / f'jobs_{w}.json'
         f.write_text(json.dumps(jobs))
         procs.append(subprocess.Popen(['node', str(HERE / 'worker.js'), str(GAME), str(f), str(out)],
@@ -196,14 +202,23 @@ def coverage(rows):
     return out
 
 
-def corpus(n, workers, store=ROOT / 'artifacts/pacman_v1', shard_frames=20_000):
-    """n episodes (seeds 0..n-1) packed as they finish: frames compressed per frame (CODEC), raw files deleted, shards
-    of about shard_frames frames, then the manifest and coverage."""
-    raw = HERE / 'run/corpus_raw'
+def corpus(n, workers, store=ROOT / 'artifacts/pacman_v1', shard_frames=20_000, first_seed=0, name='v1', **jobkw):
+    """n episodes (seeds first_seed..) packed as they finish: frames compressed per frame (CODEC), raw files deleted,
+    shards of about shard_frames frames, then the manifest and coverage. jobkw: job()'s settings (v1 by default)."""
+    raw = HERE / ('run/corpus_raw' if name == 'v1' else f'run/corpus_{name}_raw')
     store.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    procs = collect(list(range(n)), raw, workers, wait=False)
     shards, cur, frames, rows, done = [], [], 0, [], set()
+    for f in sorted(store.glob('shard-*.pt')):                           # resume: the packed shards stay, their seeds
+        eps_ = torch.load(f, weights_only=False, mmap=True)['episodes']  # are not run again
+        shards.append({'file': f.name, 'episodes': len(eps_), 'transitions': int(sum(len(e['actions_taken']) for e in eps_))})
+        rows += [{'seed': e['job']['seed'], 'player': e['job']['player'], 'start_level': e['job']['start_level'],
+                  'split': e['split'], **stats({**e, 'observations': None})} for e in eps_]
+    for p in raw.glob('ep_*'):                                           # unpacked games, partial or whole: their seeds
+        p.unlink()                                                       # run again (12-04: kept whole ones were packed
+                                                                         # and run again, the loop never ended)
+    packed_seeds = {r['seed'] for r in rows}
+    procs = collect([s for s in range(first_seed, first_seed + n) if s not in packed_seeds], raw, workers, wait=False, **jobkw)
     def flush():
         nonlocal cur, frames
         if cur:
@@ -214,9 +229,8 @@ def corpus(n, workers, store=ROOT / 'artifacts/pacman_v1', shard_frames=20_000):
     with ThreadPoolExecutor(6) as pool:
         while True:
             alive = any(p.poll() is None for p in procs)
-            for meta in sorted(raw.glob('ep_*.json')):
-                if meta in done:
-                    continue
+            for meta in sorted(raw.glob('ep_*.json')):                   # whole: worker.js renames the .u8, then the .json
+                assert meta not in done, f'{meta}: packed already, written again'
                 path = meta.with_suffix('.u8')
                 ep = episode(path, pool)
                 rows.append({'seed': ep['job']['seed'], 'player': ep['job']['player'], 'start_level': ep['job']['start_level'],
@@ -232,16 +246,18 @@ def corpus(n, workers, store=ROOT / 'artifacts/pacman_v1', shard_frames=20_000):
                 break
             time.sleep(2)
     flush()
-    manifest = {'format': 'd4mj_episode_store_v1', 'kind': 'pacman_arcade_v1', 'complete': True, 'episodes': len(rows),
+    manifest = {'format': 'd4mj_episode_store_v1', 'kind': f'pacman_arcade_{name}', 'complete': True, 'episodes': len(rows),
                 'transitions': int(sum(s['transitions'] for s in shards)), 'shards': shards, 'codec': CODEC,
-                'k_updates_per_frame': K, 'frame': [H, W_, 3], 'actions': ['none', 'up', 'left', 'down', 'right'],
-                'player_mix': MIX, 'worker_exit_codes': [p.returncode for p in procs], 'seconds': round(time.time() - t0),
+                'k_updates_per_frame': jobkw.get('k', K), 'frame': [H, W_, 3], 'actions': ['none', 'up', 'left', 'down', 'right'],
+                'player_mix': jobkw.get('mix', MIX), 'lookahead_tiles': jobkw.get('ahead', 0), 'seeds': [first_seed, first_seed + n],
+                'remake_commit': subprocess.run(['git', '-C', str(GAME), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(),
+                'worker_exit_codes': [p.returncode for p in procs], 'seconds': round(time.time() - t0),
                 'game': 'Shaun Williams, arcade Pac-Man remake (masonicGIT/pacman, GPL-3), Pac-Man mode, cutscenes skipped',
                 'split_rule': 'sha256(pacman:seed) % 10: 0-7 train, 8 dev, 9 final'}
     (store / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
     (store / 'episodes.json').write_text(json.dumps(rows) + '\n')
     report = {'seconds': manifest['seconds'], 'frames': int(sum(r['frames'] for r in rows)), 'coverage': coverage(rows)}
-    (HERE / 'run/corpus.json').write_text(json.dumps(report, indent=1) + '\n')
+    (HERE / ('run/corpus.json' if name == 'v1' else f'run/corpus_{name}.json')).write_text(json.dumps(report, indent=1) + '\n')
     print(json.dumps(report, indent=1))
 
 
@@ -260,6 +276,8 @@ if __name__ == '__main__':
         print(json.dumps(report, indent=1))
     elif mode == 'corpus':
         corpus(int(sys.argv[2]), int(sys.argv[3]))
+    elif mode == 'corpus_v2':                             # 20261204_pacman_corpus_v2/PLAN.md
+        corpus(int(sys.argv[2]), int(sys.argv[3]), store=ROOT / 'artifacts/pacman_v2', first_seed=10_000, name='v2', **V2)
     elif mode == 'repack':                                # the 12-03 corpus to CODEC (AP1-P: host memory)
         repack()
     elif mode == 'sensor':                                # the fixed camera's motion sensor (AP1-P)

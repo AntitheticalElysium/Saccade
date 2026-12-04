@@ -1,0 +1,28 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+256 frames, 31 s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261204_ap1p_world_test/dream.py", line 249, in <module>
+    main(sys.argv[1], *(int(x) for x in sys.argv[2:]))
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261204_ap1p_world_test/dream.py", line 224, in main
+    return fps(model, cfg, eps)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261204_ap1p_world_test/dream.py", line 211, in fps
+    dream(model, c, eps, games, keys, 5, frames + 50, np.zeros((1, frames + 50, 288, 288, 3), np.uint8))
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261204_ap1p_world_test/dream.py", line 142, in dream
+    store.flush()
+    ^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'flush'
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+256 frames, 32 s
+4 {'median_ms': 109.07353499987948, 'p95_ms': 114.51907329978894, 'fps': 9.168126805472152}
+256 frames, 18 s
+2 {'median_ms': 69.11721799997395, 'p95_ms': 70.63955230000829, 'fps': 14.468174919892999}
+256 frames, 13 s
+1 {'median_ms': 50.539204999950016, 'p95_ms': 51.741202400035036, 'fps': 19.786619120759596}

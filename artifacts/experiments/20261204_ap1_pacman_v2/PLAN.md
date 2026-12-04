@@ -1,4 +1,4 @@
-# AP1-P v2: plan (12-04; launched 23:25 with uniform looks throughout: the user's option A)
+# AP1-P v2: plan (12-04; launched 23:22 with uniform looks throughout: the user's option A)
 
 **What it is:** the Pac-Man demo world retrained on corpus v2 (`20261204_pacman_corpus_v2`).
 
@@ -52,8 +52,11 @@ AP1-P's recipe (`20261203_ap1_pacman/train.py`, itself checked against P1.5's), 
 - **30 updates, the machine otherwise idle:**
   - 3.12 s per update at update 25, against AP1-P's 2.81 (12-03; 2.85 median over updates 25-500), so about +10%;
   - peak memory 2.34 GiB, as AP1-P's.
-- **The +10%: cause not separated.** The candidates are tonight's machine and v2's 3.5× more frequent game switches.
-  The control, AP1-P's recipe timed now, was blocked: Codex's eye timing took the GPU at 22:22.
+- **The +10%: gone in the run.** The candidates were tonight's machine and v2's 3.5× more frequent game switches.
+  - The control, AP1-P's recipe timed in the same conditions, was blocked: Codex's eye timing took the GPU at 22:22.
+  - The run itself, launched after `/tmp`'s 13 GB of RAM-backed leftovers were cleared, gave 2.808 s at update 25,
+    AP1-P's 2.81.
+  - So host memory pressure fits; v2's data doesn't. Not a controlled test.
 
 ## Cost
 
@@ -103,7 +106,7 @@ when the user brings the final version. As of 12-04 evening:
 - **The display renderer** fitted on the frozen world (decoder.py's procedure). Its form is open; width alone is not
   enough (the world test, section 5).
 
-## Launch (12-04 23:25, the user's go; /tmp's 13 GB of tool leftovers cleared first, with the user's leave)
+## Launch (12-04 23:22, the user's go; /tmp's 13 GB of tool leftovers cleared first, with the user's leave)
 
 ```bash
 systemd-run --user --unit=saccade-ap1p-v2 --same-dir -p MemoryMax=20G -p Restart=on-failure -p RestartSec=120 \

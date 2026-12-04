@@ -152,6 +152,67 @@ dream, against 43–60% for the decoder floor, so he doesn't vanish.
 
 These match P1.5's on Craftax (12-02): the loop is launch-bound at batch 1, so the 32 px decode costs little.
 
+## 4. Why Pac-Man leaves the path: read at the token level (`diagnose.py`, `run/diagnose/`)
+
+The user, 12-04: run the counterfactual-key test, and bundle anything else that tells us more. Their hypotheses:
+resolution, and data that carries little per transition.
+
+**Readers fitted on TRAIN tokens and checked on DEV real tokens** (`readers.json`):
+
+| Reader | On real DEV tokens |
+|---|---|
+| Pac-Man's position from the 81 periphery tokens | found in 99.4% of frames; median error 0.75 px; 95.6% within 4 px |
+| "Ghosts frightened" | 99.5% accurate; recall 96.9%; false alarms 0.08% |
+
+They read the world's state without the pixel heads.
+
+**Open loop under recorded keys** (152 DEV play states; Pac-Man's error against the real one; `report.json`):
+
+| Frames ahead | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|---|---|
+| K = 4, median px | 1.7 | 2.0 | 3.4 | 7.9 | 22 | 47 | 72 |
+| K = 1 | 1.5 | 2.2 | 3.1 | 8.3 | 22 | 47 | 76 |
+| K = 8 | 1.8 | 2.2 | 3.6 | 9.1 | 23 | 42 | 63 |
+
+- **Straight motion is right for 8 frames:** the dream's displacement over 8 frames is 0.96–0.97 of the real one,
+  with a direction cosine of 0.96–0.98.
+- **Then the turns go wrong:** the cosine falls to 0.70–0.80 at 16 frames and 0.57–0.69 at 32.
+- **The sampler's step count doesn't matter** (K = 1, 4 and 8 alike), so this isn't sampling precision.
+- **Pac-Man persists:** the reader finds him in 84–97% of dreamed frames.
+
+**One step in Pac-Man's cell** (token norm, 148 states):
+- The real token change per frame has median 0.95. The dream's one-step error is 0.81, and its own change 0.92.
+- In position the one-step error is 1.5–1.8 px against a 2.5 px move, yet it doesn't accumulate on straight runs.
+- **So resolution (motion below the dynamics' precision) does not explain the failure.**
+
+**Held keys** (60 states × 5 keys × 2 samples, 16 frames, K = 4; `held_keys_engine_rule.json`). The reference is a
+simulator of the game's rule (Player.steer / step): it matches real constant-key stretches to a median 6.5 px.
+- **Distance from where the game would put him:** median 26 px (14% within 8 px), similar for every key.
+- **The key's effect:** its RMS on the endpoint is 21 px, against 27 px in the game rule. So the dream responds to the
+  key, at about the right size.
+- **Sampling spread:** the same state and key give endpoints 52 px apart (RMS). The key explains only 14% of the
+  endpoint's variance; in the game it explains all of it.
+
+**The dream's Pac-Man is a random process at decision points.** Straight runs are faithful; turns are drawn with
+uncertainty rather than set by the key. This is what the data reading predicts: in Pac-Man the key carries 0.32 bits
+per transition, against 1.41 in Craftax.
+
+**Events** (real states just before each event, recorded keys; against control states):
+
+| Reading | Dream | Control | Real |
+|---|---|---|---|
+| "READY!" returns within 200 frames, starting 40 frames before a real death | 10% | 3% | 100% |
+| Ghosts frightened within frames 6–40, starting 6 frames before a real energizer | 53% | 28% | 99% (control 32%) |
+
+- **When the dream does die,** its death sequence takes the right time: "READY!" returns at a median 154 frames,
+  against 160 real.
+- **Caveat on deaths:** the dream's path departs within about 16 frames, so part of the 40-frame lead may be legitimate
+  escape. The energizer test (6 frames ahead) is cleaner: the dream produces the frightened state in about 37% of the
+  cases the game does.
+
+**Not separated here:** the look's own randomness. Each stream draws its own uniform looks, and the belief reads the
+glimpses. A rerun with the same look sequence across samples would isolate the denoiser's randomness.
+
 ## Not concluded
 
 - **Why Pac-Man doesn't follow the keys.** Candidates: a weak or wrong response to the key, accumulated position drift

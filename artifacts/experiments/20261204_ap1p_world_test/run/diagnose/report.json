@@ -1,0 +1,204 @@
+{
+ "readers_on_real": {
+  "pacman": {
+   "present_found": 0.9937893871586446,
+   "absent_found": 0.2617544854974824,
+   "median_px": 0.7512462139129639,
+   "within_4px": 0.9561788271465691,
+   "within_8px": 0.9758628468305888
+  },
+  "scared": {
+   "auc_proxy_accuracy": 0.9945592388880631,
+   "share_true": 0.15362717407462465,
+   "recall": 0.9687454642217814,
+   "false_rate": 0.0007552405792519605
+  }
+ },
+ "open_K1": {
+  "n1": {
+   "median_px": 1.5,
+   "within_8px": 0.89,
+   "found": 0.967
+  },
+  "n2": {
+   "median_px": 2.2,
+   "within_8px": 0.854,
+   "found": 0.954
+  },
+  "n4": {
+   "median_px": 3.1,
+   "within_8px": 0.741,
+   "found": 0.921
+  },
+  "n8": {
+   "median_px": 8.3,
+   "within_8px": 0.497,
+   "found": 0.961
+  },
+  "n16": {
+   "median_px": 22.0,
+   "within_8px": 0.173,
+   "found": 0.928
+  },
+  "n32": {
+   "median_px": 47.2,
+   "within_8px": 0.076,
+   "found": 0.901
+  },
+  "n64": {
+   "median_px": 76.1,
+   "within_8px": 0.036,
+   "found": 0.928
+  },
+  "displacement_n8": {
+   "dream_over_real_median": 0.97,
+   "direction_cosine_median": 0.98,
+   "n": 132
+  },
+  "displacement_n16": {
+   "dream_over_real_median": 1.01,
+   "direction_cosine_median": 0.72,
+   "n": 131
+  },
+  "displacement_n32": {
+   "dream_over_real_median": 1.18,
+   "direction_cosine_median": 0.69,
+   "n": 128
+  }
+ },
+ "open_K4": {
+  "n1": {
+   "median_px": 1.7,
+   "within_8px": 0.877,
+   "found": 0.961
+  },
+  "n2": {
+   "median_px": 2.0,
+   "within_8px": 0.895,
+   "found": 0.941
+  },
+  "n4": {
+   "median_px": 3.4,
+   "within_8px": 0.768,
+   "found": 0.941
+  },
+  "n8": {
+   "median_px": 7.9,
+   "within_8px": 0.517,
+   "found": 0.961
+  },
+  "n16": {
+   "median_px": 22.1,
+   "within_8px": 0.296,
+   "found": 0.901
+  },
+  "n32": {
+   "median_px": 46.6,
+   "within_8px": 0.102,
+   "found": 0.875
+  },
+  "n64": {
+   "median_px": 71.6,
+   "within_8px": 0.04,
+   "found": 0.836
+  },
+  "displacement_n8": {
+   "dream_over_real_median": 0.97,
+   "direction_cosine_median": 0.98,
+   "n": 133
+  },
+  "displacement_n16": {
+   "dream_over_real_median": 1.02,
+   "direction_cosine_median": 0.8,
+   "n": 129
+  },
+  "displacement_n32": {
+   "dream_over_real_median": 1.06,
+   "direction_cosine_median": 0.57,
+   "n": 124
+  }
+ },
+ "open_K8": {
+  "n1": {
+   "median_px": 1.8,
+   "within_8px": 0.911,
+   "found": 0.967
+  },
+  "n2": {
+   "median_px": 2.2,
+   "within_8px": 0.877,
+   "found": 0.967
+  },
+  "n4": {
+   "median_px": 3.6,
+   "within_8px": 0.761,
+   "found": 0.941
+  },
+  "n8": {
+   "median_px": 9.1,
+   "within_8px": 0.437,
+   "found": 0.941
+  },
+  "n16": {
+   "median_px": 23.1,
+   "within_8px": 0.209,
+   "found": 0.895
+  },
+  "n32": {
+   "median_px": 42.3,
+   "within_8px": 0.094,
+   "found": 0.875
+  },
+  "n64": {
+   "median_px": 63.1,
+   "within_8px": 0.039,
+   "found": 0.862
+  },
+  "displacement_n8": {
+   "dream_over_real_median": 0.96,
+   "direction_cosine_median": 0.96,
+   "n": 131
+  },
+  "displacement_n16": {
+   "dream_over_real_median": 0.9,
+   "direction_cosine_median": 0.7,
+   "n": 128
+  },
+  "displacement_n32": {
+   "dream_over_real_median": 0.79,
+   "direction_cosine_median": 0.64,
+   "n": 125
+  }
+ },
+ "one_step_token_in_pacman_cell": {
+  "real_change_median": 0.949,
+  "dream_error_median": 0.812,
+  "dream_change_median": 0.918,
+  "n": 148
+ },
+ "held_keys": {
+  "moves_where_the_rule_says": 0.382,
+  "n": 518,
+  "moved_8px_in_16_frames": 0.79,
+  "speed_px_per_frame_median": 1.32,
+  "real_speed_px_per_frame": 2.5,
+  "endpoint_spread_between_keys_px": 38.8,
+  "endpoint_spread_same_key_px": 42.1
+ },
+ "deaths": {
+  "dream_ready_within_200": 0.104,
+  "control_ready_within_200": 0.033,
+  "dream_ready_onset_median": 154.0,
+  "real_ready_onset_median": 160.0,
+  "n": 77,
+  "controls": 90
+ },
+ "energizer": {
+  "dream_frightened_within_frames_6_40": 0.525,
+  "control_frightened_within_frames_6_40": 0.278,
+  "real_energizer_frightened_6_40": 0.988,
+  "real_control_frightened_6_40": 0.322,
+  "n": 80,
+  "controls": 90
+ }
+}

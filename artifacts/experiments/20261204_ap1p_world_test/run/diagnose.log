@@ -1,0 +1,271 @@
+start 2026-12-04 12:55:28
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+start 2026-12-04 13:50:02
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+train tokens 73707
+dev tokens 134540
+{"pacman": {"present_found": 0.9937893871586446, "absent_found": 0.2617544854974824, "median_px": 0.7512462139129639, "within_4px": 0.9561788271465691, "within_8px": 0.9758628468305888}, "scared": {"auc_proxy_accuracy": 0.9945592388880631, "share_true": 0.15362717407462465, "recall": 0.9687454642217814, "false_rate": 0.0007552405792519605}}
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+{'open': 152, 'deaths': 77, 'energizer': 80, 'control': 90}
+[W1204 13:56:29.746341145 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 67436544, total: 6099369984).
+[W1204 13:56:30.152022385 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 67436544, total: 6099369984).
+[W1204 13:56:30.168559425 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 71630848, total: 6099369984).
+[W1204 13:56:30.234464463 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 54853632, total: 6099369984).
+[W1204 13:56:32.807690396 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 65011712, total: 6099369984).
+[W1204 13:56:32.949918195 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 54525952, total: 6099369984).
+[W1204 13:56:35.388302155 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 56754176, total: 6099369984).
+[W1204 13:56:35.413297927 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 67239936, total: 6099369984).
+[W1204 13:56:35.506245588 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 54657024, total: 6099369984).
+[W1204 13:56:35.777576610 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 63045632, total: 6099369984).
+[W1204 13:56:35.046187369 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 63045632, total: 6099369984).
+[W1204 13:56:35.063609093 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 67239936, total: 6099369984).
+[W1204 13:56:36.127213267 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 54657024, total: 6099369984).
+[W1204 13:56:36.355660321 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 69337088, total: 6099369984).
+[W1204 13:56:36.368758566 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 67239936, total: 6099369984).
+[W1204 13:56:36.417184122 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 54657024, total: 6099369984).
+[W1204 13:56:36.534323398 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 56754176, total: 6099369984).
+[W1204 13:56:36.542533076 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 67239936, total: 6099369984).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261204_ap1p_world_test/diagnose.py", line 441, in <module>
+    {'tokens': tokens, 'fit': fit, 'rollouts': rollouts, 'report': report}[sys.argv[1]]()
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261204_ap1p_world_test/diagnose.py", line 313, in rollouts
+    _, w = game_pass(model, cfg, eps, e, rng, sorted(ss))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261204_ap1p_world_test/diagnose.py", line 95, in game_pass
+    obs = model.perception(c['frames'], c['fixation'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py", line 101, in forward
+    x = f.float() / 255
+        ~~~~~~~~~~^~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 270.00 MiB. GPU 0 has a total capacity of 5.68 GiB of which 284.12 MiB is free. Process 2689 has 83.78 MiB memory in use. Including non-PyTorch memory, this process has 4.94 GiB memory in use. Of the allocated memory 4.30 GiB is allocated by PyTorch, and 434.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+{'open': 152, 'deaths': 77, 'energizer': 80, 'control': 90}
+warm states 398
+open_K1
+open_K4
+open_K8
+keys
+deaths
+control
+energizer
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261204_ap1p_world_test/diagnose.py:417: RuntimeWarning: Mean of empty slice
+  means = [np.nanmean(ends[2 * k:2 * k + 2], 0) for k in range(5)]
+{
+ "readers_on_real": {
+  "pacman": {
+   "present_found": 0.9937893871586446,
+   "absent_found": 0.2617544854974824,
+   "median_px": 0.7512462139129639,
+   "within_4px": 0.9561788271465691,
+   "within_8px": 0.9758628468305888
+  },
+  "scared": {
+   "auc_proxy_accuracy": 0.9945592388880631,
+   "share_true": 0.15362717407462465,
+   "recall": 0.9687454642217814,
+   "false_rate": 0.0007552405792519605
+  }
+ },
+ "open_K1": {
+  "n1": {
+   "median_px": 1.5,
+   "within_8px": 0.89,
+   "found": 0.967
+  },
+  "n2": {
+   "median_px": 2.2,
+   "within_8px": 0.854,
+   "found": 0.954
+  },
+  "n4": {
+   "median_px": 3.1,
+   "within_8px": 0.741,
+   "found": 0.921
+  },
+  "n8": {
+   "median_px": 8.3,
+   "within_8px": 0.497,
+   "found": 0.961
+  },
+  "n16": {
+   "median_px": 22.0,
+   "within_8px": 0.173,
+   "found": 0.928
+  },
+  "n32": {
+   "median_px": 47.2,
+   "within_8px": 0.076,
+   "found": 0.901
+  },
+  "n64": {
+   "median_px": 76.1,
+   "within_8px": 0.036,
+   "found": 0.928
+  },
+  "displacement_n8": {
+   "dream_over_real_median": 0.97,
+   "direction_cosine_median": 0.98,
+   "n": 132
+  },
+  "displacement_n16": {
+   "dream_over_real_median": 1.01,
+   "direction_cosine_median": 0.72,
+   "n": 131
+  },
+  "displacement_n32": {
+   "dream_over_real_median": 1.18,
+   "direction_cosine_median": 0.69,
+   "n": 128
+  }
+ },
+ "open_K4": {
+  "n1": {
+   "median_px": 1.7,
+   "within_8px": 0.877,
+   "found": 0.961
+  },
+  "n2": {
+   "median_px": 2.0,
+   "within_8px": 0.895,
+   "found": 0.941
+  },
+  "n4": {
+   "median_px": 3.4,
+   "within_8px": 0.768,
+   "found": 0.941
+  },
+  "n8": {
+   "median_px": 7.9,
+   "within_8px": 0.517,
+   "found": 0.961
+  },
+  "n16": {
+   "median_px": 22.1,
+   "within_8px": 0.296,
+   "found": 0.901
+  },
+  "n32": {
+   "median_px": 46.6,
+   "within_8px": 0.102,
+   "found": 0.875
+  },
+  "n64": {
+   "median_px": 71.6,
+   "within_8px": 0.04,
+   "found": 0.836
+  },
+  "displacement_n8": {
+   "dream_over_real_median": 0.97,
+   "direction_cosine_median": 0.98,
+   "n": 133
+  },
+  "displacement_n16": {
+   "dream_over_real_median": 1.02,
+   "direction_cosine_median": 0.8,
+   "n": 129
+  },
+  "displacement_n32": {
+   "dream_over_real_median": 1.06,
+   "direction_cosine_median": 0.57,
+   "n": 124
+  }
+ },
+ "open_K8": {
+  "n1": {
+   "median_px": 1.8,
+   "within_8px": 0.911,
+   "found": 0.967
+  },
+  "n2": {
+   "median_px": 2.2,
+   "within_8px": 0.877,
+   "found": 0.967
+  },
+  "n4": {
+   "median_px": 3.6,
+   "within_8px": 0.761,
+   "found": 0.941
+  },
+  "n8": {
+   "median_px": 9.1,
+   "within_8px": 0.437,
+   "found": 0.941
+  },
+  "n16": {
+   "median_px": 23.1,
+   "within_8px": 0.209,
+   "found": 0.895
+  },
+  "n32": {
+   "median_px": 42.3,
+   "within_8px": 0.094,
+   "found": 0.875
+  },
+  "n64": {
+   "median_px": 63.1,
+   "within_8px": 0.039,
+   "found": 0.862
+  },
+  "displacement_n8": {
+   "dream_over_real_median": 0.96,
+   "direction_cosine_median": 0.96,
+   "n": 131
+  },
+  "displacement_n16": {
+   "dream_over_real_median": 0.9,
+   "direction_cosine_median": 0.7,
+   "n": 128
+  },
+  "displacement_n32": {
+   "dream_over_real_median": 0.79,
+   "direction_cosine_median": 0.64,
+   "n": 125
+  }
+ },
+ "one_step_token_in_pacman_cell": {
+  "real_change_median": 0.949,
+  "dream_error_median": 0.812,
+  "dream_change_median": 0.918,
+  "n": 148
+ },
+ "held_keys": {
+  "moves_where_the_rule_says": 0.382,
+  "n": 518,
+  "moved_8px_in_16_frames": 0.79,
+  "speed_px_per_frame_median": 1.32,
+  "real_speed_px_per_frame": 2.5,
+  "endpoint_spread_between_keys_px": 38.8,
+  "endpoint_spread_same_key_px": 42.1
+ },
+ "deaths": {
+  "dream_ready_within_200": 0.104,
+  "control_ready_within_200": 0.033,
+  "dream_ready_onset_median": 154.0,
+  "real_ready_onset_median": 160.0,
+  "n": 77,
+  "controls": 90
+ },
+ "energizer": {
+  "dream_frightened_within_frames_6_40": 0.525,
+  "control_frightened_within_frames_6_40": 0.278,
+  "real_energizer_frightened_6_40": 0.988,
+  "real_control_frightened_6_40": 0.322,
+  "n": 80,
+  "controls": 90
+ }
+}

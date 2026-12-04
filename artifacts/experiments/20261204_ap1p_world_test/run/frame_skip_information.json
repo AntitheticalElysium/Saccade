@@ -1,0 +1,34 @@
+{
+ "k=2": {
+  "transitions": 64381,
+  "bits_key": 0.424,
+  "H_next_given_current": 1.573,
+  "cell_fraction_per_frame": 0.078,
+  "frames_per_game_second": 30.0,
+  "dream_game_speed_at_9.2fps": 0.31
+ },
+ "k=4": {
+  "transitions": 31926,
+  "bits_key": 0.588,
+  "H_next_given_current": 1.588,
+  "cell_fraction_per_frame": 0.156,
+  "frames_per_game_second": 15.0,
+  "dream_game_speed_at_9.2fps": 0.61
+ },
+ "k=6": {
+  "transitions": 21146,
+  "bits_key": 0.66,
+  "H_next_given_current": 1.379,
+  "cell_fraction_per_frame": 0.234,
+  "frames_per_game_second": 10.0,
+  "dream_game_speed_at_9.2fps": 0.92
+ },
+ "k=8": {
+  "transitions": 15737,
+  "bits_key": 0.708,
+  "H_next_given_current": 1.475,
+  "cell_fraction_per_frame": 0.312,
+  "frames_per_game_second": 7.5,
+  "dream_game_speed_at_9.2fps": 1.23
+ }
+}

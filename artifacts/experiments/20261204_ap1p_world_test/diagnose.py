@@ -13,7 +13,8 @@ us more; their hypotheses: resolution, and data that carries little per transiti
             keys      each of the 5 keys held 16 frames, 2 samples each, K = 4 (the response to the key, its speed)
             deaths    from 40 frames before a real death, recorded keys, 200 frames; controls with no death in 200
             energizer from 6 frames before a real energizer, recorded keys, 60 frames; controls with none in 60
-  report    readings, each beside its floor (the trackers on real tokens) or control
+  report    readings, each beside its floor (the trackers on real tokens), the game rule (from the same starts with the
+            recorded keys and with none: what the keys add over dead reckoning) or control
 
     python -m artifacts.experiments.20261204_ap1p_world_test.diagnose tokens|fit|rollouts|report
 
@@ -373,36 +374,40 @@ def dir_of(d, thr=1.0):
     return (1 if d[1] < 0 else 3) if abs(d[1]) > abs(d[0]) else (2 if d[0] < 0 else 4)
 
 
-def simulate(p0, cur, key, v, n=16):
+def simulate(p0, cur, keys, v):
     """The game's rule (the remake's Player.steer / step) in frame px at a continuous speed v px per frame, 2 sub-steps
-    per game update: a held key turns him at once when the next tile that way is floor; otherwise he keeps his direction
-    and stops at mid-tile facing a wall; released, a stopped Pac-Man takes the remembered direction. Matches real
-    constant-key stretches of 16 frames to a median 6.5 px on AP1-P's corpus (held_keys_engine_rule.json; rule_on_real)."""
+    per game update, one key per frame -> his position at each frame's end [n, 2]: a held key turns him at once when the
+    next tile that way is floor; otherwise he keeps his direction and stops at mid-tile facing a wall; released, a
+    stopped Pac-Man takes the remembered direction. Matches real constant-key stretches of 16 frames to a median 6.5 px
+    on AP1-P's corpus (held_keys_engine_rule.json; rule_on_real)."""
     x, y = float(p0[0]) - J.PAD, float(p0[1])
     d, nxt, stopped = cur, cur, cur is None
-    for _ in range(n * 2 * KU):
+    out = []
+    for i in range(len(keys) * 2 * KU):
+        key = int(keys[i // (2 * KU)])
         tx, ty = int(x // 8), int(y // 8)
         if key in J.DIRS and J.floor(tx + J.DIRS[key][0], ty + J.DIRS[key][1]):
             d, stopped = key, False
         elif key in J.DIRS and not stopped:
             nxt = key
-        if d is None:
-            continue
-        dx, dy = J.DIRS[d]
-        mx, my = tx * 8 + 3.5, ty * 8 + 3.5
-        if (x - mx) * dx + (y - my) * dy >= 0 and not J.floor(tx + dx, ty + dy):
-            stopped = True
-            if key == 0 and nxt != d and nxt in J.DIRS and J.floor(tx + J.DIRS[nxt][0], ty + J.DIRS[nxt][1]):
-                d, stopped = nxt, False
-            continue
-        s = v / (2 * KU)
-        x, y = x + dx * s, y + dy * s
-        if dx:
-            y += np.clip(my - y, -s, s)
-        else:
-            x += np.clip(mx - x, -s, s)
-        x %= 224
-    return np.array([x + J.PAD, y])
+        if d is not None:
+            dx, dy = J.DIRS[d]
+            mx, my = tx * 8 + 3.5, ty * 8 + 3.5
+            if (x - mx) * dx + (y - my) * dy >= 0 and not J.floor(tx + dx, ty + dy):
+                stopped = True
+                if key == 0 and nxt != d and nxt in J.DIRS and J.floor(tx + J.DIRS[nxt][0], ty + J.DIRS[nxt][1]):
+                    d, stopped = nxt, False
+            else:
+                s = v / (2 * KU)
+                x, y = x + dx * s, y + dy * s
+                if dx:
+                    y += np.clip(my - y, -s, s)
+                else:
+                    x += np.clip(mx - x, -s, s)
+                x %= 224
+        if (i + 1) % (2 * KU) == 0:
+            out.append((x + J.PAD, y))
+    return np.array(out)
 
 
 def motion(pos, e, s):
@@ -416,8 +421,11 @@ def motion(pos, e, s):
 
 def held_readings(end, starts, pos, n=16):
     """Held-key endpoints at frame n [60 * 10, 2] (5 keys x 2 samples per start) -> distance from the game rule's
-    endpoint, and the endpoint variance split into the key's part and the sampling part (unbiased, 2 samples per key)."""
+    endpoint, and the endpoint variance split into the key's part and the sampling part (unbiased, 2 samples per key).
+    Where a key moves the rule's endpoint more than 16 px from no key's: is the dream nearer the keyed endpoint than the
+    no-key one, against the same start's no-key samples judged alike (the control)."""
     de, vk, vn, vg, pair = [], [], [], [], []
+    near, hit, ctl, lost = [], [], [], 0
     for j in range(len(end) // 10):
         e, s = starts[j * 10]
         if (m := motion(pos, e, s)) is None:
@@ -425,8 +433,14 @@ def held_readings(end, starts, pos, n=16):
         p0, v, cur = m
         v = np.clip(v, 0.75 * KU, 1.75 * KU)
         E = end[j * 10:(j + 1) * 10].reshape(5, 2, 2)
-        sims = np.stack([simulate(p0, cur, k, v, n) for k in range(5)])
+        sims = np.stack([simulate(p0, cur, np.full(n, k), v)[-1] for k in range(5)])
         de += [gap(q, sims[k]) for k in range(5) for q in E[k] if np.isfinite(q).all()]
+        for k in range(1, 5):
+            if gap(sims[k], sims[0]) > 16:
+                lost += int((~np.isfinite(E[k]).all(1)).sum())
+                near += [gap(q, sims[k]) < gap(q, sims[0]) for q in E[k] if np.isfinite(q).all()]
+                hit += [gap(q, sims[k]) <= 8 for q in E[k] if np.isfinite(q).all()]
+                ctl += [gap(q, sims[k]) < gap(q, sims[0]) for q in E[0] if np.isfinite(q).all()]
         pair += [gap(E[k, 0], E[k, 1]) for k in range(5) if np.isfinite(E[k]).all()]
         if np.isfinite(E).all():
             w = ((E[:, 0] - E[:, 1]) ** 2).sum(-1).mean() / 2
@@ -437,7 +451,11 @@ def held_readings(end, starts, pos, n=16):
     return {'from_game_rule_median_px': round(float(np.median(de)), 1), 'within_8px': round(float((de <= 8).mean()), 3),
             'same_key_pair_distance_median_px': round(float(np.median(pair)), 1),
             'key_share': round(k / (k + n), 3), 'key_rms_px': round(k ** 0.5, 1), 'sampling_rms_px': round(n ** 0.5, 1),
-            'game_rule_key_rms_px': round(float(np.mean(vg)) ** 0.5, 1), 'starts': len(vk), 'endpoints': len(de)}
+            'game_rule_key_rms_px': round(float(np.mean(vg)) ** 0.5, 1), 'starts': len(vk), 'endpoints': len(de),
+            'where_the_key_moves_the_rule': {'nearer_keyed_endpoint': round(float(np.mean(near)), 3),
+                                             'control_no_key_samples': round(float(np.mean(ctl)), 3),
+                                             'within_8px_of_keyed_endpoint': round(float(np.mean(hit)), 3),
+                                             'samples': len(near) + lost, 'lost': lost, 'control_samples': len(ctl)}}
 
 
 def rule_on_real(eps, pos, n):
@@ -454,7 +472,7 @@ def rule_on_real(eps, pos, n):
                 continue
             p0, v, cur = m
             if KU / 2 <= v <= 2 * KU:
-                err.append(gap(simulate(p0, cur, int(a[s]), v, n), pn))
+                err.append(gap(simulate(p0, cur, a[s:s + n], v)[-1], pn))
     err = np.array(err)
     return {'n': len(err), 'median_px': round(float(np.median(err)), 1), 'within_8px': round(float((err <= 8).mean()), 3)}
 
@@ -534,14 +552,31 @@ def report():
     real_tok = lambda e, t: dv['P'][off[e] + t]
     out = {'world': W.WORLD, 'game_updates_per_frame': KU, 'readers_on_real': json.loads((OUT / 'readers.json').read_text())}
     track = lambda tok: apply(trk, tok.reshape(-1, 81, 16), 'tracker').reshape(*tok.shape[:2], 3)
-    # 1. open loop: error against the real Pac-Man by horizon, displacement, one-step token signal / error
+    # 1. open loop: error against the real Pac-Man by horizon (by frame, a lost Pac-Man a miss), beside the game rule
+    #    from the same starts with the recorded keys and with none (what the keys add over dead reckoning);
+    #    displacement; one-step token signal / error
     starts = R['starts_open']
     rp = np.stack([[real_pos(e, s + t) for t in range(64)] for e, s in starts])                     # [B, 64, 2]
     rp0 = np.stack([real_pos(e, s - 1) for e, s in starts])
+    present = np.isfinite(rp[..., 0])
+    within8 = lambda err, ok: [round(float((err[:, n][ok[:, n]] <= 8).mean()), 3) for n in range(64)]
+    acts = [D.episode_fields(x)['actions_taken'].numpy() for x in eps]
+    rule = {'recorded_keys': np.full((len(starts), 64, 2), np.nan), 'no_key': np.full((len(starts), 64, 2), np.nan)}
+    for b, (e, s) in enumerate(starts):
+        if (m := motion(real_pos, e, s)) is not None:
+            p0, v, cur = m
+            v = np.clip(v, 0.75 * KU, 1.75 * KU)
+            rule['recorded_keys'][b], rule['no_key'][b] = simulate(p0, cur, acts[e][s:s + 64], v), simulate(p0, cur, np.zeros(64), v)
+    out['open_game_rule'] = {}
+    for k, x in rule.items():                                            # starts where the rule has his motion
+        err, ok = gap(x, rp), present & np.isfinite(x[..., 0])
+        out['open_game_rule'][k] = {'median_px_by_frame': [round(float(np.median(err[:, n][ok[:, n]])), 1) for n in range(64)],
+                                    'within_8px_by_frame': within8(err, ok), 'starts': int(np.isfinite(x[:, 0, 0]).sum())}
     for K in (1, 4, 8):
         tr = track(R[f'open_K{K}_tokens'])
         err = gap(tr[..., :2], rp)
-        row = {'median_px_by_frame': [round(float(np.nanmedian(err[:, n])), 1) for n in range(64)]}
+        row = {'median_px_by_frame': [round(float(np.nanmedian(err[:, n])), 1) for n in range(64)],
+               'within_8px_by_frame': within8(np.where(np.isfinite(tr[..., 0]), err, np.inf), present)}
         for n in (1, 2, 4, 8, 16, 32, 64):
             v = err[:, n - 1][np.isfinite(err[:, n - 1])]
             row[f'n{n}'] = {'median_px': round(float(np.median(v)), 1), 'within_8px': round(float((v <= 8).mean()), 3),

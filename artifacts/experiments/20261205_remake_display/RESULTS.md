@@ -47,6 +47,40 @@ judged against the real frame with the world test's pixel judge.
 - **With the readers' own decisions instead of Codex's 95%-precision thresholds:** Pac-Man 98.9%, ghosts 85–96%,
   more false appearances, and frightened ghosts worse overall. Not adopted.
 
+## The ghost refit (12-05 night, the user; `ghosts.py`, `run/ghosts.json`, `run/factual_ghosts.json`)
+
+**The reader** (`readers.GhostReader`): one small transformer over the 81 tokens of the current frame. It gives each
+ghost by colour (a cell or absent, plus an offset) and the frightened ghosts (a tile heatmap with offsets, 3 × 3
+peaks). It reads the current frame only, so a ghost the dream drops is not carried over.
+
+**The fit:**
+- 59,028 frames from 70 TRAIN games;
+- thresholds chosen to minimise misses plus false appearances on 15,120 frames of 18 other TRAIN games;
+- labels from the world test's pixel judge.
+
+**It replaces Codex's ghost readers in `display_ghosts.pt`.** The rest of `display_detail.pt` is unchanged.
+
+**Read directly** (37,265 frames from 40 DEV games):
+- each named ghost is missed on 0.3–0.9% of its frames, shown falsely on 0.6–1.1% of the others, and misplaced by
+  more than 8 px on 0.5–2.2%;
+- the frightened count agrees on 95.8% of frames that have frightened ghosts.
+
+**Through the display:** the same 16 segments as above, rendered then judged.
+
+| | Codex's readers | Refit |
+|---|---|---|
+| Blinky / Pinky / Inky / Clyde shown when on screen | 85 / 84 / 89 / 88% | 99.6 / 99.2 / 99.3 / 94.2% |
+| Shown where none is | 3.6 / 2.2 / 3.8 / 1.4% | 1.2 / 0.7 / 0.0 / 0.1% |
+| Frightened count right, frames that have them | 38% | 93% |
+| Screen pixels within 24 levels | 98.6% | 98.9% |
+
+**Flicker, as appear/vanish events per frame over 64-frame windows:**
+- **Real DEV windows:** Codex's readers 0.31, the refit 0.10.
+- **The world test's 152 archived dreams:** 0.48 and 0.50. Both readers see about five times the real flicker.
+- **This is the dream, not the reader.** On dream tokens, ghost presence falls between 0.2 and 0.8 on 7.1% of
+  ghost-frames, against 0.6% on real ones. Ghosts are also confidently absent more often (40.5% against 32.7%).
+- So the world drops ghosts and draws half-formed ones. A reader of the current frame shows that faithfully.
+
 ## Dreams in the remake's look (`dream.py`; CPU, the game's recorded keys)
 
 - **`run/dream_pacman-11152_96.mp4`** (96 real frames, 300 dreamed):
@@ -60,6 +94,8 @@ judged against the real frame with the world test's pixel judge.
 - **Codex's loop on CPU is not the cause.** From 8 of the world test's archived starts it finds Pac-Man on
   97 / 91 / 67 / 78% of frames per 8-frame block. The archived GPU dreams give 97 / 92 / 95 / 86%. The early blocks
   match; the later ones are within noise on 8 starts.
+
+`run/dream_pacman-10089_1032.mp4` is re-rendered with the refit; the dream itself is unchanged (identical tokens).
 
 **Speed:** 125 ms per world step on 6 CPU threads with the persistent-context run on the GPU. Reading and drawing add
 about 9 ms, so the CPU plays at roughly 0.75× game speed. The GPU is not measured: it is busy with that run.

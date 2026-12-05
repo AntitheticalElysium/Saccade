@@ -23,7 +23,7 @@ from .remake import Remake
 from .state import Scene
 from .world import WorldSession, load_world
 
-READER = EXPERIMENTS / "20261205_state_display" / "run" / "display_detail.pt"
+READER = EXPERIMENTS / "20261205_remake_display" / "run" / "display_ghosts.pt"   # display_detail.pt + the ghost refit
 KEYS = {pg.K_UP: 1, pg.K_w: 1, pg.K_LEFT: 2, pg.K_a: 2, pg.K_DOWN: 3, pg.K_s: 3, pg.K_RIGHT: 4, pg.K_d: 4}
 SCALE = 3
 

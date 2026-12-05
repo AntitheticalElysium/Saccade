@@ -16,7 +16,7 @@ from saccade.demo_display.state import PAD, Scene
 from saccade.demo_display.world import WorldSession, load_world
 
 HERE = Path(__file__).resolve().parent
-READER = HERE.parent / "20261205_state_display" / "run" / "display_detail.pt"
+READER = HERE / "run" / "display_ghosts.pt"                             # the ghost refit (ghosts.py)
 
 
 def main():

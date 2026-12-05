@@ -1,0 +1,87 @@
+{
+ "thresholds": {
+  "named": [
+   0.0,
+   0.44999998807907104,
+   0.0,
+   0.6499999761581421
+  ],
+  "frightened": 0.6000000000000001
+ },
+ "cal": {
+  "blinky": {
+   "on_screen": 10302,
+   "missed": 0.00145602795573675,
+   "false": 0.00684931506849315,
+   "misplaced": 0.022325761987963502,
+   "errors_per_frame": 0.018386243386243385
+  },
+  "pinky": {
+   "on_screen": 10130,
+   "missed": 0.0013820335636722605,
+   "false": 0.011422845691382766,
+   "misplaced": 0.006219151036525173,
+   "errors_per_frame": 0.008862433862433862
+  },
+  "inky": {
+   "on_screen": 10131,
+   "missed": 0.003257328990228013,
+   "false": 0.0012026458208057728,
+   "misplaced": 0.005132760833086566,
+   "errors_per_frame": 0.0060185185185185185
+  },
+  "clyde": {
+   "on_screen": 10044,
+   "missed": 0.004978096375945838,
+   "false": 0.008668242710795903,
+   "misplaced": 0.006969334926324173,
+   "errors_per_frame": 0.010846560846560847
+  },
+  "frightened": {
+   "frames_with": 2465,
+   "count_agrees": 0.9947089947089947,
+   "count_agrees_when_present": 0.9679513184584179,
+   "shown_where_none": 7.902015013828527e-05,
+   "shown_within_8px": 0.9906731549067316
+  },
+  "errors_per_frame": 0.0494047619047619
+ },
+ "dev": {
+  "blinky": {
+   "on_screen": 25338,
+   "missed": 0.002959981056121241,
+   "false": 0.010983482854028675,
+   "misplaced": 0.0219433262293788,
+   "errors_per_frame": 0.02044814168791091
+  },
+  "pinky": {
+   "on_screen": 25267,
+   "missed": 0.0044326591997467055,
+   "false": 0.011335222537089514,
+   "misplaced": 0.008904895713776863,
+   "errors_per_frame": 0.012692875352207166
+  },
+  "inky": {
+   "on_screen": 24761,
+   "missed": 0.0024635515528452,
+   "false": 0.005678182981445937,
+   "misplaced": 0.004765558741569404,
+   "errors_per_frame": 0.0067087079028579095
+  },
+  "clyde": {
+   "on_screen": 24743,
+   "missed": 0.009174311926605505,
+   "false": 0.005510301868711069,
+   "misplaced": 0.012811704320413854,
+   "errors_per_frame": 0.016449751777807595
+  },
+  "frightened": {
+   "frames_with": 6142,
+   "count_agrees": 0.9929424392861935,
+   "count_agrees_when_present": 0.9581569521328558,
+   "shown_where_none": 0.00019278347203033127,
+   "shown_within_8px": 0.988765874308043
+  },
+  "errors_per_frame": 0.0633570374345901
+ }
+}

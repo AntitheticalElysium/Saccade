@@ -15,7 +15,8 @@ from saccade.demo_display.state import Scene
 
 J = importlib.import_module("artifacts.experiments.20261204_ap1p_world_test.judge")
 HERE = Path(__file__).resolve().parent
-READER = HERE.parent / "20261205_state_display" / "run" / "display_detail.pt"
+READER = HERE / "run" / "display_ghosts.pt"                             # the refit (ghosts.py); before it, the state
+                                                                        # display's display_detail.pt (run/factual.json)
 CFG = {"data": {"corpus": "artifacts/pacman_v2", "monitor_fraction": .05}}
 
 
@@ -46,7 +47,7 @@ def compare(real, shown):
     return out
 
 
-def main(n=16, length=150, seed=1205):
+def main(n=16, length=150, seed=1205, tag="factual_ghosts"):
     eps = D.load_split(CFG)["dev"]
     with np.load(ARCHIVE / "tokens_dev.npz") as z:
         P, offsets = z["P"], z["offsets"]
@@ -89,9 +90,9 @@ def main(n=16, length=150, seed=1205):
     sc = np.array([r["scared"] for r in rows])
     report["frightened"] = {"frames_with_real": int((sc[:, 0] > 0).sum()), "count_agree": float((sc[:, 0] == sc[:, 1]).mean()),
                             "count_agree_when_real": float((sc[sc[:, 0] > 0, 0] == sc[sc[:, 0] > 0, 1]).mean())}
-    (HERE / "run" / "factual.json").write_text(json.dumps(report, indent=1) + "\n")
+    (HERE / "run" / f"{tag}.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report, indent=1))
-    imageio.mimwrite(HERE / "run" / "factual_side_by_side.mp4",
+    imageio.mimwrite(HERE / "run" / f"{tag}_side_by_side.mp4",
                      [np.kron(v, np.ones((2, 2, 1), np.uint8)) for v in video], fps=10, quality=9, macro_block_size=8)
 
 

@@ -653,40 +653,6 @@ class Denoiser(nn.Module):
                 tc, tq = blk(tc, cc, ang, None, None, self.phys)[0], blk(tq, cq, ang, None, None, self.phys)[0]
         return self.head(tq, cq)
 
-    def context_bank(self, x, code, prev_action, memory, fix, episode, valid):
-        """Temporal keys from the separately committed, fixed-signal context stream."""
-        tok,ang=self.embed(x,memory,fix)
-        cond=self.conds(code,prev_action)
-        win,time=self._window(tok.shape[1],episode,valid,tok.device)
-        time=time.expand(tok.shape[0],-1,-1)
-        bank=[]
-        last=max((i for i,b in enumerate(self.blocks) if b.temporal),default=-1)
-        for i,block in enumerate(self.blocks[:last+1]):
-            a=(time,win,None,self.phys) if block.temporal else (ang,None,None,self.phys)
-            if self.checkpoint and self.training and torch.is_grad_enabled():
-                tok,kv=checkpoint(lambda z,b=block,args=a:b(z,cond,*args),tok,use_reentrant=False)
-            else:
-                tok,kv=block(tok,cond,*a)
-            if block.temporal:
-                bank.append(kv)
-        return bank
-
-    def query_context(self, x, code, prev_action, memory, fix, episode, valid, bank):
-        """Denoise each query with its own current keys and the bank's earlier keys."""
-        tok,ang=self.embed(x,memory,fix)
-        cond=self.conds(code,prev_action)
-        win,time=self._window(tok.shape[1],episode,valid,tok.device)
-        time=time.expand(tok.shape[0],-1,-1)
-        keys=iter(bank)
-        for block in self.blocks:
-            a=(time,win,None,self.phys) if block.temporal else (ang,None,None,self.phys)
-            ctx=next(keys) if block.temporal else None
-            if self.checkpoint and self.training and torch.is_grad_enabled():
-                tok=checkpoint(lambda z,key,b=block,args=a:b(z,cond,*args,ctx=key)[0],tok,ctx,use_reentrant=False)
-            else:
-                tok=block(tok,cond,*a,ctx=ctx)[0]
-        return self.head(tok,cond)
-
     def step(self, x, code, prev_action, memory, fix, cache: dict, keep=None, place=None):
         """Streaming form for one frame per stream (T = 1) at frame position cache["t"]; cache["kv"] holds, per temporal
         layer, the keys / values of the previous <= `window` committed frames. Returns (outputs, kv of this frame);
@@ -1182,7 +1148,7 @@ def shortcut_levels(shape, k_max, bootstrap, device, gen=None):
 
 
 def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, start, levels=None, noise=None,
-                  place=None, shared_context=None):
+                  place=None):
     """LOSSES G1, shortcut forcing, per frame [B, T] (mean over each frame's percept scalars, every scalar equal; ramp
     weight w(tau) = 0.9 tau + 0.1 per element at its group's level). Rows `bootstrap` [B] bool train the self-consistency
     (bootstrap) term at a coarser step, the others the flow term at the finest step; before the bootstrap start (start
@@ -1200,13 +1166,7 @@ def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, s
     w = [sc["ramp"][0] * t + sc["ramp"][1] for t in tau]
     if place is not None:
         place.scale = w[0]
-    if shared_context is None:
-        bank=None
-        out=den(zt,code(*zip(*levels)),prev_action,memory,fix,episode,valid,*([] if place is None else [place]))
-    else:
-        cc=torch.full_like(prev_action,shortcut_code(sc["context_signal"],k.bit_length()-1,k))
-        bank=den.context_bank(shared_context,cc,prev_action,memory,fix,episode,valid)
-        out=den.query_context(zt,code(*zip(*levels)),prev_action,memory,fix,episode,valid,bank)
+    out = den(zt, code(*zip(*levels)), prev_action, memory, fix, episode, valid, *([] if place is None else [place]))
     per_frame = lambda terms: sum(e.flatten(2).sum(-1) for e in terms) / sum(t[0, 0].numel() for t in x0)
     flow = per_frame([_bcast(wt, x) * (o.float() - x) ** 2 for o, x, wt in zip(out, x0, w)])
     loss = torch.where(bootstrap[:, None], torch.zeros_like(flow), flow)
@@ -1216,20 +1176,14 @@ def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, s
         zr, tr, wr = tuple(sub(z).float() for z in zt), [sub(t) for t in tau], [sub(t) for t in w]
         half = [(sub(l[0]), sub(l[1]) + 1) for l in levels]               # d / 2: the next finer step
         plus = [(s_ + k // 2 ** e_, e_) for s_, e_ in half]                # tau + d / 2 on that grid
-        teacher_place=[] if place is None else [place.teacher(r)]
-        m=tuple(sub(x).detach() for x in memory) if isinstance(memory,tuple) else sub(memory).detach()
-        args=(sub(prev_action),m,sub(fix),sub(episode),sub(valid),*teacher_place)
+        mem = tuple(sub(m).detach() for m in memory) if isinstance(memory, tuple) else sub(memory).detach()
+        args = (sub(prev_action), mem, sub(fix), sub(episode), sub(valid), *([] if place is None else [place.teacher(r)]))
         with torch.no_grad():
-            predict=den
-            extra=()
-            if bank is not None:
-                predict=den.query_context
-                extra=([tuple(sub(t).detach() for t in kv) for kv in bank],)
-            h1=predict(tuple(z.to(t.dtype) for z,t in zip(zr,zt)),code(*zip(*half)),*args,*extra)
+            h1 = den(tuple(z.to(t.dtype) for z, t in zip(zr, zt)), code(*zip(*half)), *args)
             b1 = tuple((h.float() - z) / _bcast(1 - t, z) for h, z, t in zip(h1, zr, tr))
             dh = _parts(tuple(2.0 ** -(l[1].float()) for l in half))     # d / 2 per part
             z1 = tuple(z + b * _bcast(d, z) for z, b, d in zip(zr, b1, dh))
-            h2=predict(tuple(z.to(t.dtype) for z, t in zip(z1, zt)),code(*zip(*plus)),*args,*extra)
+            h2 = den(tuple(z.to(t.dtype) for z, t in zip(z1, zt)), code(*zip(*plus)), *args)
             b2 = tuple((h.float() - z) / _bcast(1 - t - d, z) for h, z, t, d in zip(h2, z1, tr, dh))
             target = tuple((a + b) / 2 for a, b in zip(b1, b2))
         vhat = tuple((sub(o).float() - z) / _bcast(1 - t, z) for o, z, t in zip(out, zr, tr))
@@ -1284,20 +1238,19 @@ def sample(den: Denoiser, shapes, prev_action, memory, fix, cache, cfg, gen=None
     return (p, g, v) if chosen is None else ((p, g, v), fix)
 
 
-def context_noise(parts,tau,gen=None):
-    return tuple((1-tau)*torch.randn(x.shape,device=x.device,generator=gen)+tau*x for x in parts)
+def context_noise(parts, tau, gen=None):
+    """Dreamer 4's slightly corrupted past input: one fresh draw at signal level tau per part."""
+    return tuple((1 - tau) * torch.randn(x.shape, device=x.device, generator=gen) + tau * x for x in parts)
 
 
-def context_pass(den: Denoiser, x, prev_action, memory, fix, cache, cfg, gen=None, place=None, noisy_coarse=None,
-                 prepared=None):
+def context_pass(den: Denoiser, x, prev_action, memory, fix, cache, cfg, gen=None, place=None, prepared=None):
     """Enter a finished frame into the context once (STEP_SPEC 7): Dreamer 4's past inputs "slightly corrupted", one
     fresh draw to the context signal level, labelled at the finest step; one pass in its context role writes its keys
-    / values. Returns the new cache. place (PlaceStream): the pass also gives the frame's pending place-memory write."""
+    / values. Returns the new cache. place (PlaceStream): the pass also gives the frame's pending place-memory write.
+    prepared: that draw, made by a caller that needs it too (an arm's denoiser record reads the same sample)."""
     k = den.k_max
     tau = cfg["edm"]["shortcut"]["context_signal"] / k
-    xs=context_noise(x,tau,gen) if prepared is None else prepared
-    if noisy_coarse is not None:
-        noisy_coarse.append(xs[0])
+    xs = context_noise(x, tau, gen) if prepared is None else prepared
     code = torch.full((x[0].shape[0], 1), shortcut_code(cfg["edm"]["shortcut"]["context_signal"], k.bit_length() - 1, k),
                       device=x[0].device)
     if place is not None:

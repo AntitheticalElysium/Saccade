@@ -24,7 +24,7 @@ def load_world(path, device, expected_digest=None):
     checkpoint = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
     cfg = checkpoint["cfg"]
     if cfg["data"]["corpus"] != "artifacts/pacman_v2" or cfg.get("memory"):
-        raise ValueError("This display supports native and persistent-context AP1-P v2 checkpoints")
+        raise ValueError("This display supports AP1-P v2 and v3 checkpoints")
     if cfg.get("fixation", {}).get("predictive_eye"):
         raise ValueError("The checkpoint requires the learned-eye driver")
     model = M.M0(cfg).to(device).eval().requires_grad_(False)
@@ -45,7 +45,7 @@ class WorldSession:
     def __init__(self, model, cfg, episodes, episode, prefix, seed):
         self.model, self.cfg = model, cfg
         self.device = next(model.parameters()).device
-        self.persistent = cfg["record"].get("denoiser_persistent_context", False)
+        self.noisy = cfg["record"].get("noisy_denoiser", False)    # v3: the denoiser's record reads the noisy history
         self.rng = np.random.default_rng(seed)
         self.gen = torch.Generator(device=self.device).manual_seed(seed)
         self.cache = model.denoiser.new_cache()
@@ -65,9 +65,8 @@ class WorldSession:
             records, states = model.record.scan(model.record.input(obs.p, obs.g, obs.fix), packed["first"], zero)
             self.record = states[:, -1].clone()
             context = None
-            if self.persistent:                                         # Codex's candidate (20261205_pacman_canonical)
-                from saccade.persistent_context import make_context
-                context = make_context(obs.parts(), cfg["edm"]["shortcut"], self.gen)
+            if self.noisy:                                         # the committed draws, shared with the cache
+                context = M.context_noise(obs.parts(), cfg["edm"]["shortcut"]["context_signal"] / model.denoiser.k_max, self.gen)
                 records, noisy_states = model.record.scan(model.record.input(*context[:2], obs.fix), packed["first"], zero)
                 self.noisy_record = noisy_states[:, -1].clone()
             embedding = model.belief.percept_embed(obs, states)
@@ -95,18 +94,17 @@ class WorldSession:
         with T.autocast(self.device, cfg):
             belief, self.carry = model.belief(model.belief.tokens(*self.pending, action), self.carry)
             predicted = belief[:, -1:]
-            record = self.noisy_record if self.persistent else self.record
+            record = self.noisy_record if self.noisy else self.record
             memory = model.belief.memory(predicted), record[:, None]
             parts = M.sample(model.denoiser, self.shapes, action, memory, look, self.cache, cfg, self.gen)
             context = None
-            if self.persistent:
-                from saccade.persistent_context import make_context
-                context = make_context(parts, cfg["edm"]["shortcut"], self.gen)
+            if self.noisy:
+                context = M.context_noise(parts, cfg["edm"]["shortcut"]["context_signal"] / model.denoiser.k_max, self.gen)
             self.cache = M.context_pass(model.denoiser, parts, action, memory, look, self.cache, cfg, self.gen,
                                         **({} if context is None else {"prepared": context}))
             _, states = model.record.scan(model.record.input(*parts[:2], look), self.first, self.record)
             self.record = states[:, 0]
-            if self.persistent:
+            if self.noisy:
                 _, states_noisy = model.record.scan(model.record.input(*context[:2], look), self.first, self.noisy_record)
                 self.noisy_record = states_noisy[:, 0]
             embedding = model.belief.percept_embed(M.Percept(*parts, look), states)

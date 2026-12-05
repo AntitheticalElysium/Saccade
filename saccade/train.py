@@ -33,8 +33,6 @@ def run_provenance(cfg) -> dict:
     sources = ("saccade/model.py", "saccade/train.py", "saccade/data.py", "saccade/chooser.py", "saccade/m0.yaml")
     if cfg["fixation"].get("predictive_eye"):
         sources += ("saccade/predictive_eye.py", "saccade/gaze_rollout.py", "saccade/gaze_credit.py")
-    if (cfg.get("record") or {}).get("denoiser_persistent_context"):
-        sources += ("saccade/persistent_context.py",)
     return {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "source_sha256": {p: file_sha256(ROOT / p) for p in sources},
             "manifest_sha256": file_sha256(ROOT / cfg["data"]["corpus"] / "manifest.json"),
@@ -156,16 +154,14 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
     t = tensors(chunk, dev)
     first, fix = t["first"], t["fixation"]
     L = first.shape[1]
-    persistent=(cfg.get("record") or {}).get("denoiser_persistent_context")
     with autocast(dev, cfg):
         Pc = model.perception(t["frames"][:, P:], fix[:, P:])
         with torch.no_grad():
             Pp = model.perception(t["frames"][:, :P], fix[:, :P])
         rin = rst = new_record = None
         if model.record is not None:
-            raw=record["raw"] if persistent else record
             rin, rst = model.record.scan(torch.cat([model.record.input(Pp.p, Pp.g, Pp.fix),       # P1.6: with the glimpse
-                                                    model.record.input(Pc.p, Pc.g, Pc.fix).detach()], 1), first, raw)
+                                                    model.record.input(Pc.p, Pc.g, Pc.fix).detach()], 1), first, record)
             new_record, rst = rst[:, L - P - 1], rst[:, P:]              # carried; Mamba reads the state after each new frame
         emb = model.belief.percept_embed(Pc, rst)
         x = model.belief.tokens(emb, t["reward"][:, P:], t["terminated"][:, P:], t["action"][:, P:])
@@ -184,21 +180,10 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
         sc = cfg["edm"]["shortcut"]                                      # Dreamer 4's shortcut forcing (P1-F4)
         memory = model.belief.memory(b_pred) if rin is None else (model.belief.memory(b_pred), rin)
         run = None if place is None else model.denoiser.place.run(place, t["position"], t["ts"], fix, t["episode"], t["valid"], P)
-        g1_memory=memory
-        shared_context=None
-        if persistent:
-            from saccade.persistent_context import advance
-
-            with torch.random.fork_rng(devices=[dev.index if dev.index is not None else torch.cuda.current_device()]
-                                       if dev.type=="cuda" else []):
-                shared_context,noisy_reads,new_state=advance(model,x0,fix,first,P,record,sc)
-            g1_memory=(memory[0],noisy_reads)
-            new_record={"raw":new_record,**new_state}
-        g1 = M.shortcut_loss(model.denoiser, x0, t["prev_action"], g1_memory, fix, t["episode"], t["valid"], sc,
-                             torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run,
-                             shared_context=shared_context)[:, P:].mean()
+        g1 = M.shortcut_loss(model.denoiser, x0, t["prev_action"], memory, fix, t["episode"], t["valid"], sc,
+                             torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run)[:, P:].mean()
         if gaze_credit is not None:
-            gaze_credit(x0, t["prev_action"], g1_memory, fix, run)
+            gaze_credit(x0, t["prev_action"], memory, fix, run)
         bp, cells = b_pred[:, P:], M.window(fix[:, P:])
         bpd = b_pred_d[:, P:]
         pix = M.cell_pixels(M.crop(t["frames"][:, P:], fix[:, P:]))
@@ -331,7 +316,6 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
     ep_of = np.searchsorted(off, picks, side="right") - 1
     k = e["shortcut"]["k_max"]
     levels = torch.arange(k, device=dev)
-    persistent=(cfg.get("record") or {}).get("denoiser_persistent_context")
     losses, toks = [], []
     for i in np.unique(ep_of):
         ep = episodes[i]
@@ -346,13 +330,6 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
         c = tensors({k: np.concatenate([g[k] for g in parts], 1) for k in parts[0]}, dev)
         with autocast(dev, cfg):
             Pe = M.Percept(*(torch.cat(z_, 1) for z_ in zip(*pes)), c["fixation"])
-            context=None
-            if persistent:
-                from saccade.persistent_context import make_context
-
-                gen=torch.Generator(device=dev).manual_seed(m["fixed_noise_seed"]*1_000_003+int(i)*4099+5)
-                context=make_context(Pe.parts(),e["shortcut"],gen)
-                noisy_state=model.record.zero(1,dev)
             toks.append(Pe.p[0, ::8].reshape(-1, Pe.p.shape[-1]).float())
             rin = None                                                   # P1.5: the spatial history from the episode's start,
             if model.record is None:                                     # scanned in 256-frame pieces (P1.6's 2,048-dim record
@@ -365,11 +342,6 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                 for a in range(0, ep.T + 1, 256):
                     ri, rs = model.record.scan(xr[:, a:a + 256], start[:, a:a + 256], state)
                     embs.append(model.belief.percept_embed(M.Percept(*(z[:, a:a + 256] for z in Pe.parts()), Pe.fix[:, a:a + 256]), rs))
-                    if context is not None:
-                        sl=slice(a,a+256)
-                        seen=model.record.input(*(z[:,sl] for z in context[:2]),Pe.fix[:,sl])
-                        ri,noisy_after=model.record.scan(seen,start[:,sl],noisy_state)
-                        noisy_state=noisy_after[:,-1]
                     ri = ri.cpu()                                        # on the host: with the memory every frame's read is
                     rin.update({u: ri[:, u - a].clone() for u in need if a <= u < a + 256})   # kept (331 KB each: a Pac-Man
                                                                          # game's 3.7 GB); copies: a view keeps its chunk (Codex)
@@ -410,8 +382,7 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                 l = M.shortcut_loss(model.denoiser, x0, rep(c["prev_action"]), mem if rin is None else (mem, rw),
                                     rep(c["fixation"]), rep(c["episode"]), rep(c["valid"]), e["shortcut"],
                                     torch.zeros(len(levels), dtype=torch.bool, device=dev), False, lv, noise,
-                                    place=M.PlaceReads(place, {s_: rep(r) for s_, r in reads.items()}) if place else None,
-                                    shared_context=None if context is None else tuple(rep(z) for z in context))
+                                    place=M.PlaceReads(place, {s_: rep(r) for s_, r in reads.items()}) if place else None)
                 losses.append(l[:, -1].float().cpu())
     L = torch.stack(losses)                                              # [windows, levels]
     tok = torch.cat(toks)
@@ -422,9 +393,16 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
 
 
 def atomic_checkpoint(state, path):
-    partial=path.with_suffix(".pt.partial")
-    torch.save(state,partial)
-    os.replace(partial,path)
+    """A crash mid-save leaves the previous file whole (Codex, 12-05)."""
+    partial = path.with_suffix(".pt.partial")
+    torch.save(state, partial)
+    os.replace(partial, path)
+
+
+def initial_record(model, streams, prefix, device):
+    """The carried spatial-history state at the streams' start: a tensor, or a dict of per-stream tensors for an arm
+    that carries more (rows are taken and put back per key)."""
+    return model.record.zero(streams, device) if model.record is not None else None
 
 
 def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None, checkpoints=True, log_every=25,
@@ -465,13 +443,7 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
     st = {"frames": 0, "update": 0, "next_ckpt": 1}
     carry = model.belief.initial(d["streams"], dev)
     cache = torch.zeros(d["streams"], P + 1, W, device=dev)
-    record = model.record.zero(d["streams"], dev) if model.record is not None else None   # P1.5: spatial history
-    if (cfg.get("record") or {}).get("denoiser_persistent_context"):
-        from saccade.persistent_context import empty
-
-        if record is None or mem or controller:
-            raise ValueError("Persistent context requires the ordinary spatial record and uniform gaze without place stores")
-        record=empty(model,d["streams"],P,dev)
+    record = initial_record(model, d["streams"], P, dev)                 # P1.5: spatial history
     place = model.denoiser.place.empty(d["streams"], P, dev) if mem else None
     latest = out_dir / "latest.pt"
     if latest.exists():
@@ -500,8 +472,8 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
         del ck_k, keep
     t0, u0 = time.time(), st["update"]
     def record_rows(rows):
-        if isinstance(record,dict):
-            return {k:v[rows] for k,v in record.items()}
+        if isinstance(record, dict):
+            return {k: v[rows] for k, v in record.items()}
         return None if record is None else record[rows]
 
     while st["frames"] < total and (updates is None or st["update"] < updates):

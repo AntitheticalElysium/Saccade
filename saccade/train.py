@@ -33,12 +33,6 @@ def run_provenance(cfg) -> dict:
     sources = ("saccade/model.py", "saccade/train.py", "saccade/data.py", "saccade/chooser.py", "saccade/m0.yaml")
     if cfg["fixation"].get("predictive_eye"):
         sources += ("saccade/predictive_eye.py", "saccade/gaze_rollout.py", "saccade/gaze_credit.py")
-    if (cfg.get("record") or {}).get("feedback_training"):
-        sources += ("saccade/record_feedback.py",)
-    if (cfg.get("record") or {}).get("denoiser_older_only"):
-        sources += ("saccade/record_history.py",)
-    if (cfg.get("record") or {}).get("denoiser_latest_context") and "saccade/record_feedback.py" not in sources:
-        sources += ("saccade/record_feedback.py",)
     if (cfg.get("record") or {}).get("denoiser_persistent_context"):
         sources += ("saccade/persistent_context.py",)
     return {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -191,25 +185,6 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
         memory = model.belief.memory(b_pred) if rin is None else (model.belief.memory(b_pred), rin)
         run = None if place is None else model.denoiser.place.run(place, t["position"], t["ts"], fix, t["episode"], t["valid"], P)
         g1_memory=memory
-        if (cfg.get("record") or {}).get("denoiser_older_only"):
-            from saccade.record_history import older_reads
-
-            reads=model.denoiser.window
-            depth=sum(b.temporal for b in model.denoiser.blocks)
-            if P<reads*(depth+1):
-                raise ValueError("Older-only record requires prefix for the full temporal receptive field")
-            g1_memory=(memory[0],older_reads(model.record,rin,t["episode"],t["valid"],reads))
-        if (cfg.get("record") or {}).get("feedback_training"):
-            from saccade.record_feedback import training_record
-
-            # Separate augmentation RNG so the paired arms share the shortcut draws.
-            with torch.random.fork_rng(devices=[dev.index if dev.index is not None else torch.cuda.current_device()]):
-                g1_memory=(memory[0],training_record(model,x0,t,memory,cfg))
-        record_context=None
-        if (cfg.get("record") or {}).get("denoiser_latest_context"):
-            if model.record.fovea or run is not None or g1_memory is not memory:
-                raise ValueError("Latest-context pilot expects an ordinary coarse record without place stores")
-            record_context=(model.record,first)
         shared_context=None
         if persistent:
             from saccade.persistent_context import advance
@@ -221,7 +196,7 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
             new_record={"raw":new_record,**new_state}
         g1 = M.shortcut_loss(model.denoiser, x0, t["prev_action"], g1_memory, fix, t["episode"], t["valid"], sc,
                              torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run,
-                             record_context=record_context,shared_context=shared_context)[:, P:].mean()
+                             shared_context=shared_context)[:, P:].mean()
         if gaze_credit is not None:
             gaze_credit(x0, t["prev_action"], g1_memory, fix, run)
         bp, cells = b_pred[:, P:], M.window(fix[:, P:])
@@ -432,12 +407,11 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                 lv = [(sg, torch.full_like(sg, k.bit_length() - 1))] * 2
                 mem = model.belief.memory(rep(b_pred))
                 rw = None if rin is None else torch.stack([rin[u] for u in range(sl.start, sl.stop)], 1).to(dev).expand(len(levels), -1, -1, -1)
-                rc=(model.record,rep(c["first"])) if (cfg.get("record") or {}).get("denoiser_latest_context") else None
                 l = M.shortcut_loss(model.denoiser, x0, rep(c["prev_action"]), mem if rin is None else (mem, rw),
                                     rep(c["fixation"]), rep(c["episode"]), rep(c["valid"]), e["shortcut"],
                                     torch.zeros(len(levels), dtype=torch.bool, device=dev), False, lv, noise,
                                     place=M.PlaceReads(place, {s_: rep(r) for s_, r in reads.items()}) if place else None,
-                                    record_context=rc,shared_context=None if context is None else tuple(rep(z) for z in context))
+                                    shared_context=None if context is None else tuple(rep(z) for z in context))
                 losses.append(l[:, -1].float().cpu())
     L = torch.stack(losses)                                              # [windows, levels]
     tok = torch.cat(toks)
@@ -495,8 +469,7 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
     if (cfg.get("record") or {}).get("denoiser_persistent_context"):
         from saccade.persistent_context import empty
 
-        flags=("feedback_training","denoiser_older_only","denoiser_latest_context")
-        if record is None or mem or controller or any(cfg["record"].get(k) for k in flags):
+        if record is None or mem or controller:
             raise ValueError("Persistent context requires the ordinary spatial record and uniform gaze without place stores")
         record=empty(model,d["streams"],P,dev)
     place = model.denoiser.place.empty(d["streams"], P, dev) if mem else None

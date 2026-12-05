@@ -23,7 +23,7 @@ def load_world(path, device, expected_digest=None):
         raise ValueError("The state reader was fitted to a different checkpoint")
     checkpoint = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
     cfg = checkpoint["cfg"]
-    if cfg["data"]["corpus"] != "artifacts/pacman_v2" or cfg.get("memory") or cfg["record"].get("denoiser_latest_context"):
+    if cfg["data"]["corpus"] != "artifacts/pacman_v2" or cfg.get("memory"):
         raise ValueError("This display supports native and persistent-context AP1-P v2 checkpoints")
     if cfg.get("fixation", {}).get("predictive_eye"):
         raise ValueError("The checkpoint requires the learned-eye driver")

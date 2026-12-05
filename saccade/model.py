@@ -1182,7 +1182,7 @@ def shortcut_levels(shape, k_max, bootstrap, device, gen=None):
 
 
 def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, start, levels=None, noise=None,
-                  place=None, record_context=None, shared_context=None):
+                  place=None, shared_context=None):
     """LOSSES G1, shortcut forcing, per frame [B, T] (mean over each frame's percept scalars, every scalar equal; ramp
     weight w(tau) = 0.9 tau + 0.1 per element at its group's level). Rows `bootstrap` [B] bool train the self-consistency
     (bootstrap) term at a coarser step, the others the flow term at the finest step; before the bootstrap start (start
@@ -1200,20 +1200,9 @@ def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, s
     w = [sc["ramp"][0] * t + sc["ramp"][1] for t in tau]
     if place is not None:
         place.scale = w[0]
-    def with_context(p,idx=slice(None)):
-        if record_context is None:
-            return tuple(m[idx] for m in memory) if isinstance(memory,tuple) else memory[idx]
-        from saccade.record_feedback import replace_latest
-
-        rec,first=record_context
-        ok=valid[idx]
-        change=p.detach().float()-x0[0][idx].float()
-        return memory[0][idx],replace_latest(rec,memory[1][idx],change,first[idx],ok,episode[idx],ok[:,1:])
-
-    conditioned=memory if record_context is None else with_context(zt[0])
     if shared_context is None:
         bank=None
-        out=den(zt,code(*zip(*levels)),prev_action,conditioned,fix,episode,valid,*([] if place is None else [place]))
+        out=den(zt,code(*zip(*levels)),prev_action,memory,fix,episode,valid,*([] if place is None else [place]))
     else:
         cc=torch.full_like(prev_action,shortcut_code(sc["context_signal"],k.bit_length()-1,k))
         bank=den.context_bank(shared_context,cc,prev_action,memory,fix,episode,valid)
@@ -1228,22 +1217,19 @@ def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, s
         half = [(sub(l[0]), sub(l[1]) + 1) for l in levels]               # d / 2: the next finer step
         plus = [(s_ + k // 2 ** e_, e_) for s_, e_ in half]                # tau + d / 2 on that grid
         teacher_place=[] if place is None else [place.teacher(r)]
-        def teacher_args(p):
-            m=with_context(p,r)
-            m=tuple(x.detach() for x in m) if isinstance(m,tuple) else m.detach()
-            return sub(prev_action),m,sub(fix),sub(episode),sub(valid),*teacher_place
+        m=tuple(sub(x).detach() for x in memory) if isinstance(memory,tuple) else sub(memory).detach()
+        args=(sub(prev_action),m,sub(fix),sub(episode),sub(valid),*teacher_place)
         with torch.no_grad():
             predict=den
             extra=()
             if bank is not None:
                 predict=den.query_context
                 extra=([tuple(sub(t).detach() for t in kv) for kv in bank],)
-            h1=predict(tuple(z.to(t.dtype) for z,t in zip(zr,zt)),code(*zip(*half)),*teacher_args(zr[0]),*extra)
+            h1=predict(tuple(z.to(t.dtype) for z,t in zip(zr,zt)),code(*zip(*half)),*args,*extra)
             b1 = tuple((h.float() - z) / _bcast(1 - t, z) for h, z, t in zip(h1, zr, tr))
             dh = _parts(tuple(2.0 ** -(l[1].float()) for l in half))     # d / 2 per part
             z1 = tuple(z + b * _bcast(d, z) for z, b, d in zip(zr, b1, dh))
-            target_input=tuple(z.to(t.dtype) for z, t in zip(z1, zt))
-            h2=predict(target_input,code(*zip(*plus)),*teacher_args(target_input[0]),*extra)
+            h2=predict(tuple(z.to(t.dtype) for z, t in zip(z1, zt)),code(*zip(*plus)),*args,*extra)
             b2 = tuple((h.float() - z) / _bcast(1 - t - d, z) for h, z, t, d in zip(h2, z1, tr, dh))
             target = tuple((a + b) / 2 for a, b in zip(b1, b2))
         vhat = tuple((sub(o).float() - z) / _bcast(1 - t, z) for o, z, t in zip(out, zr, tr))

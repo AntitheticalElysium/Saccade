@@ -163,3 +163,37 @@ v2's tracker and scored by Codex's scorer. The native G1 monitor runs on 400 hel
 - Our Dreamer 4 ramp weights full noise at 0.1.
 - **Action tokens against adaLN, elsewhere:** mixed. UWM found adaLN better; ACWM-Phys found cross-attention better
   only for high-dimensional actions. Ours is 5 keys.
+
+## Does it generalize? Craftax (12-06 evening; `craftax.py`)
+
+**The test:** matched 500-update continuations of P1.5 (Craftax), with P1.5's chooser, constant learning rate 5e-5
+and 64-step chunks.
+- Control: the native loss.
+- CAER in the paper's form (`caer_paper`: ρ on kept streams, 1 on the 10% dropped).
+- **Judge:** the increment audit's own banks and machinery (48 DEV histories per cohort, 8 K = 4 draws, digit readers
+  fitted per world). Plus matched negatives: the same faced coal or stone with the tool and a non-DO action, count
+  unchanged.
+- Intervals resample parent episodes.
+
+| Cohort (exact digit) | Control | CAER | Difference |
+|---|---|---|---|
+| Coal 1→2 | 0.091 | 0.221 | **+0.130** [+0.096, +0.169] |
+| First iron | 0.365 | 0.562 | **+0.198** [+0.148, +0.247] |
+| Stone 1→2 | 0.914 | 0.958 | +0.044 [+0.018, +0.081] |
+| First coal | 0.740 | 0.776 | +0.036 [−0.005, +0.081] |
+| First wood | 0.974 | 0.969 | −0.005 [−0.021, +0.010] |
+| Stone 2→3 | 0.544 | 0.370 | **−0.174** [−0.233, −0.117] |
+| False stone change, non-DO | 0.052 | 0.133 | **+0.081** [+0.033, +0.143] |
+| False coal change, non-DO | 0.000 | 0.005 | +0.005 [0, +0.014] |
+
+**Reading:**
+- **The mechanism generalizes.** The rare increments Craftax failed on improve a lot, label-free.
+- **Stone 2→3 gets worse.** The first estimate moves further toward the increment (+0.19), but sampled futures copy
+  the digit more: 236 vs 173 of 384 draws.
+- **False changes rise.** On the negatives the extra false changes are mostly decrements (33 vs 8 of 384), plausibly
+  a placed stone that the engine did not place.
+- So CAER is not free in this form. E14's lesson holds: a focused dose needs its negatives.
+- **The control continuation alone moves P1.5 a lot** (stone 2→3's first estimate 0.64 → 0.33), so only the matched
+  difference is meaningful.
+- The soft form (+0.099 on Pac-Man) was not run on Craftax.
+- The paper form on Pac-Man was cut by the 18:30 reboot.

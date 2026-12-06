@@ -3,9 +3,11 @@
   one seed per root shared by arms and worlds), scored by Codex's scorer (first-frame direction); v2's tracker reads all
   (the pilots share v2's perception up to 500 updates; its factual reading checked below)
 - monitor: the native fixed G1 monitor (TR.monitor, v2's recipe) on 400 held-out windows
-PYTHONPATH=. MAMBA_DETERMINISTIC=1 .venv/bin/python -m artifacts.experiments.20261206_steering_culprit.behaviour"""
+PYTHONPATH=. MAMBA_DETERMINISTIC=1 .venv/bin/python -m artifacts.experiments.20261206_steering_culprit.behaviour [NAME ...]
+(names given: only those worlds, merged into run/behaviour.json)"""
 import importlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -20,7 +22,9 @@ DEV = torch.device("cuda")
 SCORE = importlib.import_module("artifacts.experiments.20261205_pacman_v3_data.score")
 DIAG = importlib.import_module("artifacts.experiments.20261204_ap1p_world_test.diagnose")
 WORLDS = {"control": HERE / "run" / "pilot_control" / "pilot_control.pt", "caer": HERE / "run" / "pilot_caer" / "pilot_caer.pt",
-          "dose": HERE / "run" / "pilot_dose" / "pilot_dose.pt", "noise": HERE / "run" / "pilot_noise" / "pilot_noise.pt"}
+          "dose": HERE / "run" / "pilot_dose" / "pilot_dose.pt", "noise": HERE / "run" / "pilot_noise" / "pilot_noise.pt",
+          "frames": HERE / "run" / "pilot_frames" / "pilot_frames.pt",
+          "caer_paper": HERE / "run" / "pilot_caer_paper" / "pilot_caer_paper.pt"}
 
 
 @torch.inference_mode()
@@ -29,8 +33,11 @@ def main():
     track = DIAG.Tracker().to(DEV).eval()
     track.load_state_dict(torch.load(EXP / "20261204_ap1_pacman_v2" / "run" / "diagnose" / "readers.pt", map_location=DEV,
                                      weights_only=True)["tracker"])
-    out = {}
+    target = HERE / "run" / "behaviour.json"
+    out = json.loads(target.read_text()) if sys.argv[1:] and target.exists() else {}
     for name, path in WORLDS.items():
+        if sys.argv[1:] and name not in sys.argv[1:]:
+            continue
         model, cfg = load_world(path, DEV)
         eps = D.load_split(cfg)["dev"]
         tracks = {a: np.full((96, 16, 2), np.nan) for a in ("turn", "straight")}
@@ -51,7 +58,7 @@ def main():
         print(name, json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in out[name].items() if k != "monitor_g1_by_level"}), flush=True)
         del model
         torch.cuda.empty_cache()
-    (HERE / "run" / "behaviour.json").write_text(json.dumps(out, indent=1) + "\n")
+        target.write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":

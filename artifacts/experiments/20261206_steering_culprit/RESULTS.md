@@ -53,11 +53,22 @@ chunks at a constant learning rate of 5e-5. All arms use the same copy of the sh
 | dose: Pac-Man's cells ×4 on play frames (labels; diagnostic) | 0.729 | 0.202 | 0.527 |
 | noise: high-noise allocation | 0.666 | 0.227 | 0.439 |
 | caer: CAER's action-effect weights (no labels) | 0.702 | 0.200 | 0.502 |
+| frames: whole decision frames ×4 (the data-frequency analogue) | 0.681 | 0.272 | 0.409 |
 
 **The arms:**
 - **noise:** flow rows' signal level drawn with SD3's shift (s = 3), and the ramp weight 0.9τ + 0.1 replaced by 1
   ("Most of the Way There", 2611.34435 §3.3).
 - **caer:** CAER's reweighting (2608.30897 §2.2–2.3), with the model's own zero action embedding as the null.
+  - **Correction (12-06 evening):** this arm is softer than the paper.
+    - The paper uses ρ itself on samples that keep the action and 1 on dropped samples. Its floor (1 − p)ρ + p is
+      only the average over dropout (Eq. 5).
+    - The arm applied 0.9ρ + 0.1 on top of the dropout, an effective 0.81ρ + 0.19.
+    - The paper-faithful arm is `caer_paper`.
+- **frames:** the whole loss (flow and bootstrap) of decision frames ×4, the allocation within a frame unchanged.
+  - Decision frames: the key held on the step into frame t perpendicular to Pac-Man's motion at t−1, turn or
+    straight outcome. They are 24% of play frames.
+  - This gives the key's cells on decision frames about 13.5% of the loss, against 14.5% under the dose.
+  - The arm stands in for a turn-rich corpus: the same frames weighted more, but no new histories.
 
 **Paired gap against the control** (same 96 roots and noise; bootstrap 95% interval; roots improved):
 
@@ -66,6 +77,7 @@ chunks at a constant learning rate of 5e-5. All arms use the same copy of the sh
 | dose | **+0.125** | [+0.109, +0.141] | 94 / 96 |
 | caer | **+0.099** | [+0.073, +0.123] | 81 / 96 |
 | noise | +0.037 | [+0.024, +0.050] | 73 / 96 |
+| frames | +0.007 | [−0.003, +0.017] | 58 / 96 |
 | v2 ckpt_10, no further training | −0.006 | [−0.019, +0.006] | 45 / 96 |
 
 **Reading:**
@@ -73,6 +85,12 @@ chunks at a constant learning rate of 5e-5. All arms use the same copy of the sh
   changes does, within 4% of a run.
 - **The label-free form (CAER) gets 80% of the label dose's gain.**
 - **Allocating training toward high noise helps less.**
+- **Weighting the decision frames does nothing.** The key's cells there get the same share of the loss as under the
+  dose, but the extra weight on the frames' other 79 cells steers the update elsewhere.
+  - Both keys drift toward turning (0.646 → 0.681 and 0.244 → 0.272). The world learns the frames' turn rate, not
+    the key's effect.
+  - So more exposure to the same decisions does not fix steering; allocation within the frame does.
+  - New histories (coverage) are a separate question: `familiar.py` compares TRAIN and DEV turns.
 
 ## The culprit
 
@@ -112,8 +130,22 @@ v2's tracker and scored by Codex's scorer. The native G1 monitor runs on 400 hel
 
 **Literature (read 12-06):**
 - **CAER:** reweights the per-token loss by the norm of the prediction change when the action is removed, at
-  τ_S = 0.5, with no gradient. Weights are normalised to mean 1 per sample with a floor of 0.1, and 10% of samples
-  drop the action. On Wan 2.2 it beats uniform MSE on camera control (0.641 → 0.661) and on LIBERO (57.7 → 61.8).
+  τ_S = 0.5, with no gradient (Eq. 2).
+  - Weights are normalised to mean 1 per sample (Eq. 4). 10% of samples drop the action and take weight 1, which
+    trains the null branch; averaged over dropout, the floor is 0.1 (Eq. 5).
+  - On Wan 2.2 it beats uniform MSE on camera control (0.641 → 0.661), LIBERO (57.7 → 61.8), RoboTwin (62.35 →
+    63.13) and PoseAnything (0.742 → 0.775).
+  - Table 5: dropout 10% and τ_S 0.5 are best of the values tried.
+  - **Only fine-tuning is shown** (§3.1: a pretrained Wan 2.2 5B, 1k–20k steps). There is no from-scratch run.
+    Uniform MSE leads at the earliest checkpoints, and CAER overtakes later (§3.4, Fig. 4).
+  - Robot actions enter through "MLP-based DiT modulation", the adaLN family that Saccade uses.
+- **Dreamer 4** (2509.24527):
+  - Actions are interleaved tokens, each component embedded and summed (§3.2).
+  - The loss is uniform latent MSE with the ramp w(τ) = 0.9τ + 0.1 (Eq. 8), which gives high noise the least
+    weight. There is no spatial reweighting.
+  - Minecraft is first person, so most actions move the whole frame. It trains on 2,541 h (about 183 M frames,
+    against our 12.8 M).
+  - It reports the residue: "inventory items are sometimes unclear or change over time" (§4.2).
 - **"Most of the Way There":** "action consequences are decided largely at high noise levels". It shifts training
   toward high noise with uniform weighting. With adaLN, high-noise training gave 52.7 → 61.2; separate action tokens
   then added nothing (−0.4).

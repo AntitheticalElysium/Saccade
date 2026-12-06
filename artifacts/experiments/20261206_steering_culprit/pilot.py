@@ -9,9 +9,16 @@ chunks at a constant learning rate 5e-5 (half the peak), both through the same c
 - caer:    CAER (2608.30897 sec. 2.2-2.3, Eq. 2-7): per periphery cell the norm of the x-prediction change when the
            action is removed (prev_action -1, the model's zero action embedding), at tau_S 0.5 with shared noise, no
            gradient; normalised to mean 1 per stream, recall floor 0.9 rho + 0.1; actions dropped on 10% of streams
-           (weight 1 there).
+           (weight 1 there). Softer than the paper: its floor is only the average over dropout (Eq. 5).
+- caer_paper: CAER as the paper writes it (sec. 2.3, Eq. 4-5): rho itself on streams that keep the action, 1 on
+           dropped streams (the floor (1 - p) rho + p is the average over dropout, not applied twice).
+- frames:  the frequency analogue of a turn-rich corpus: the whole loss of decision frames (the key held on the step
+           into frame t perpendicular to Pac-Man's motion at t-1, turn or straight outcome, as info_probe) x4; the
+           allocation within a frame unchanged. Data or allocation? (the user, 12-06)
 Judged by probe_key.py on the sealed panel (the conditional mean's turn-straight projection under each key).
-PYTHONPATH=. MAMBA_DETERMINISTIC=1 .venv/bin/python -m artifacts.experiments.20261206_steering_culprit.pilot ARM"""
+SOURCE p15: the same continuation of Craftax's P1.5 (ckpt_10, its chooser), control and caer only (label-free), judged
+by craftax.py. Does the culprit generalize? (the user, 12-06)
+PYTHONPATH=. MAMBA_DETERMINISTIC=1 .venv/bin/python -m artifacts.experiments.20261206_steering_culprit.pilot ARM [SOURCE]"""
 import copy
 import shutil
 import sys
@@ -23,13 +30,17 @@ import torch
 from saccade import data as D, model as M, train as T
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE.parent / "20261204_ap1_pacman_v2" / "run" / "world"
+SOURCE = sys.argv[2] if len(sys.argv) > 2 else "v2"
+SRC = {"v2": HERE.parent / "20261204_ap1_pacman_v2" / "run" / "world", "p15": HERE.parent / "20261116_p15" / "run"}[SOURCE]
 POS = dict(np.load(HERE.parent / "20261204_pacman_corpus_v2" / "run" / "positions_v2.npz"))   # in memory: an npz
                                                                          # re-reads an array on every access
 OFF = np.r_[0, np.cumsum(POS["lengths"])]
 KIX = {str(k): i for i, k in enumerate(POS["keys"])}
 ARM = sys.argv[1]
-WEIGHT = {"control": 1.0, "dose": 4.0, "noise": 1.0, "caer": 1.0}[ARM]
+WEIGHT = {"control": 1.0, "dose": 4.0, "noise": 1.0, "caer": 1.0, "caer_paper": 1.0, "frames": 1.0}[ARM]
+FRAME_WEIGHT = 4.0 if ARM == "frames" else 1.0
+ACTS = {}                                                                # actions_taken per episode key
+DIRS = np.array([[0, -1], [-1, 0], [0, 1], [1, 0]], float)
 SHIFT = torch.tensor([2., 2., 1., 1., 1., 0., 1., 0.]) / 8              # j = 0..7 (tau = j / 8) under SD3's shift s = 3
 NOW = {}
 GATHER = D.gather
@@ -40,6 +51,7 @@ def gather(episodes, recs, offsets=None, sensor=None):
     """saccade's gather, plus Pac-Man's cells per frame (t-1 and t) on play frames: [n, L, 81] bool."""
     c = GATHER(episodes, recs, offsets, sensor)
     cells = np.zeros((len(recs), len(recs[0]), 81), bool)
+    decision = np.zeros((len(recs), len(recs[0])), bool)
     for i, row in enumerate(recs):
         for j, r in enumerate(row):
             if r is None:
@@ -47,18 +59,27 @@ def gather(episodes, recs, offsets=None, sensor=None):
             ep, t = episodes[r[0]], r[2]
             if t < 1 or not ep.store.endswith("pacman_v2"):
                 continue
+            if t >= 2:
+                q = POS["pos"][OFF[KIX[ep.key]] + t - 2:OFF[KIX[ep.key]] + t]
+                key = int(ACTS.setdefault(ep.key, D.episode_fields(ep)["actions_taken"].numpy())[t - 1])
+                g2 = STATES.setdefault(ep.key, D.episode_fields(ep)["game_state"].numpy())
+                if key and np.isfinite(q).all() and (g2[t - 2:t + 1] == 0).all():
+                    v1 = q[1] - q[0]
+                    v1[0] = (v1[0] + 112) % 224 - 112
+                    decision[i, j] = np.linalg.norm(v1) >= 2 and abs(DIRS[key - 1] @ v1) <= 0.3 * np.linalg.norm(v1)
             p = POS["pos"][OFF[KIX[ep.key]] + t - 1:OFF[KIX[ep.key]] + t + 1]
             gs = STATES.setdefault(ep.key, D.episode_fields(ep)["game_state"].numpy())
             if not np.isfinite(p).all() or gs[t] != 0:
                 continue
             for q in p:
                 cells[i, j, int(q[1] // 32) * 9 + int(q[0] // 32)] = True
-    c["pacman_cells"] = cells
+    c["pacman_cells"], c["decision_frame"] = cells, decision
     return c
 
 
 def p1_losses(model, chunk, *args, **kw):
     NOW["cells"] = torch.as_tensor(chunk["pacman_cells"], device=next(model.parameters()).device)
+    NOW["frames"] = torch.as_tensor(chunk["decision_frame"], device=next(model.parameters()).device)
     return ORIGINAL(model, chunk, *args, **kw)
 
 
@@ -77,7 +98,7 @@ def shortcut_loss(den, x0, prev_action, memory, fix, episode, valid, sc, bootstr
     zt = tuple((1 - M._bcast(t, x)) * n + M._bcast(t, x) * x for x, n, t in zip(x0, noise, tau))
     w = [torch.ones_like(t) if ARM == "noise" else sc["ramp"][0] * t + sc["ramp"][1] for t in tau]
     cellw = (1 + (WEIGHT - 1) * NOW["cells"].float())[..., None] if "cells" in NOW else 1.0
-    if ARM == "caer":
+    if ARM.startswith("caer"):
         with torch.no_grad():
             zs = tuple(0.5 * torch.randn_like(x) + 0.5 * x for x in x0)  # tau_S = 0.5, shared noise
             cs = torch.full_like(prev_action, M.shortcut_code(k // 2, k.bit_length() - 1, k))
@@ -86,12 +107,15 @@ def shortcut_loss(den, x0, prev_action, memory, fix, episode, valid, sc, bootstr
             S = (with_a - without).norm(dim=-1)                          # [B, T, 81]
             rho = S / S.mean((1, 2), keepdim=True).clamp(min=1e-6)
             dropped = torch.rand(B, device=S.device) < 0.1
-            cellw = torch.where(dropped[:, None, None], torch.ones_like(rho), 0.9 * rho + 0.1)[..., None]
+            kept = rho if ARM == "caer_paper" else 0.9 * rho + 0.1
+            cellw = torch.where(dropped[:, None, None], torch.ones_like(rho), kept)[..., None]
         prev_action = torch.where(dropped[:, None], torch.full_like(prev_action, -1), prev_action)
     scale = [cellw, 1.0, 1.0]
     out = den(zt, code(*zip(*levels)), prev_action, memory, fix, episode, valid)
     per_frame = lambda terms: sum(e.flatten(2).sum(-1) for e in terms) / sum(t[0, 0].numel() for t in x0)
     flow = per_frame([M._bcast(wt, x) * (o.float() - x) ** 2 * s for o, x, wt, s in zip(out, x0, w, scale)])
+    fw = 1 + (FRAME_WEIGHT - 1) * NOW["frames"].float() if "frames" in NOW else 1.0
+    flow = flow * fw
     loss = torch.where(bootstrap[:, None], torch.zeros_like(flow), flow)
     if start and bootstrap.any():
         r = bootstrap
@@ -112,6 +136,7 @@ def shortcut_loss(den, x0, prev_action, memory, fix, episode, valid, sc, bootstr
         vhat = tuple((sub(o).float() - z) / M._bcast(1 - t, z) for o, z, t in zip(out, zr, tr))
         sb = [sub(cellw) if torch.is_tensor(cellw) else 1.0, 1.0, 1.0]
         boot = per_frame([M._bcast(wt * (1 - t) ** 2, z) * (v - g) ** 2 * s for v, g, z, t, wt, s in zip(vhat, target, zr, tr, wr, sb)])
+        boot = boot * (sub(fw) if torch.is_tensor(fw) else 1.0)
         loss = loss.index_put((r.nonzero()[:, 0],), boot)
     return loss
 
@@ -121,7 +146,8 @@ ORIGINAL = T.p1_losses
 
 def main():
     arm = sys.argv[1]
-    out = HERE / "run" / f"pilot_{arm}"
+    name = f"pilot_{arm}" if SOURCE == "v2" else f"{SOURCE}_{arm}"
+    out = HERE / "run" / name
     out.mkdir(parents=True, exist_ok=True)
     if not (out / "latest.pt").exists():
         shutil.copy(SRC / "ckpt_10.pt", out / "latest.pt")
@@ -130,13 +156,15 @@ def main():
     cfg, seed, start = ck["cfg"], ck["world_seed"], ck["state"]["update"]
     cfg = copy.deepcopy(cfg)
     cfg["p1"]["frames"] = 40_000_000                                     # no checkpoint inside the 500 updates
-    D.gather, M.shortcut_loss, T.p1_losses = gather, shortcut_loss, p1_losses
+    M.shortcut_loss = shortcut_loss
+    if SOURCE == "v2":                                                  # Pac-Man's labels (dose, frames)
+        D.gather, T.p1_losses = gather, p1_losses
     T.validate_resume = lambda *a: None                                  # the budget key differs on purpose
     T.lr_factor = lambda frames, cfg: 0.5
     model = T.p1(cfg, seed, out, updates=start + 500, steps=64, checkpoints=False, log_every=50)
-    torch.save({"model": model.state_dict(), "cfg": ck["cfg"], "world_seed": seed}, out / f"pilot_{arm}.pt")
+    torch.save({"model": model.state_dict(), "cfg": ck["cfg"], "world_seed": seed}, out / f"{name}.pt")
     (out / "latest.pt").unlink()
-    print("saved", out / f"pilot_{arm}.pt", flush=True)
+    print("saved", out / f"{name}.pt", flush=True)
 
 
 if __name__ == "__main__":

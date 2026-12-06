@@ -6,7 +6,8 @@ seed, 8 production draws each at K = 4, its digit readers fit on each world's ow
 - first_move: the first clean estimate's projection on the recorded digit change (0 copy, 1 successor)
 - false:      the generated digit differs from the previous one (negatives: a drawn increment that did not happen)
 Paired across worlds: the same histories and base noise.
-PYTHONPATH=. MAMBA_DETERMINISTIC=1 JAX_PLATFORMS=cpu .venv/bin/python -m artifacts.experiments.20261206_steering_culprit.craftax NAME CKPT"""
+PYTHONPATH=. MAMBA_DETERMINISTIC=1 JAX_PLATFORMS=cpu .venv/bin/python -m artifacts.experiments.20261206_steering_culprit.craftax NAME CKPT
+  ... craftax compare A B: B - A per cohort and measure, paired by history, intervals resampling parent episodes"""
 import copy
 import importlib
 import json
@@ -57,7 +58,23 @@ def draw(model, cfg, cached, labels, starts, cell, reader):
     return {k: np.asarray(x).reshape(len(starts), FZ.K) for k, x in out.items()}
 
 
+def compare(a, b):
+    A, B = (json.loads((HERE / "run" / f"craftax_{n}.json").read_text())["cohorts"] for n in (a, b))
+    out = {}
+    for cohort, row in A.items():
+        assert B[cohort]["j"] == row["j"], cohort
+        for key in ("exact", "first_move", "false"):
+            if key in row:
+                d = np.asarray(B[cohort][key]) - np.asarray(row[key])
+                out[f"{cohort}.{key}"] = [float(np.mean(row[key])), float(np.mean(B[cohort][key])), *FZ.interval(d, np.asarray(row["episodes"]))]
+                print(f"{cohort:12s} {key:10s} {a} {out[f'{cohort}.{key}'][0]:.3f}  {b} {out[f'{cohort}.{key}'][1]:.3f}  "
+                      f"diff {out[f'{cohort}.{key}'][2]:+.3f} [{out[f'{cohort}.{key}'][3]:+.3f}, {out[f'{cohort}.{key}'][4]:+.3f}]")
+    (HERE / "run" / f"craftax_compare_{a}_vs_{b}.json").write_text(json.dumps(out, indent=1) + "\n")
+
+
 def main():
+    if sys.argv[1] == "compare":
+        return compare(sys.argv[2], sys.argv[3])
     name, path = sys.argv[1], Path(sys.argv[2]).resolve()
     model, cfg = CV.IF.load(path)
     model.requires_grad_(False)

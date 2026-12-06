@@ -183,7 +183,8 @@ def evaluate(model, controller, episodes):
     - Score: the candidate's look distribution against uniform. Expected next-reward and future-visual log-score
       gains per site, with 95% lower bounds by bootstrap over games.
       - visual_lower: over all sites;
-      - rare_reward_lower: over sites whose next reward is not in the zero-reward bin."""
+      - rare_reward_lower: over sites whose next reward is not in the zero-reward bin (Codex's "changed reward" role,
+        20261206_pacman_eye_cpu/measure.py; his "uncommon" role, the top reward decile, would leave far fewer sites)."""
     cfg, dev = controller.cfg, controller.device
     P, n = cfg["data"]["context_prefix"], EVAL["streams"]
     streams = D.Streams(episodes, n, P, seed=EVAL["seed"], targets_offsets=D.frame_offsets(episodes))

@@ -93,7 +93,9 @@ none ("No automatic production qualification evaluator is installed", `20261205_
 - **Score:** the candidate's look distribution against uniform. Expected next-reward and future-visual log-score gains
   per site, with 95% lower bounds by bootstrap over games.
   - `visual_lower`: over all sites;
-  - `rare_reward_lower`: over sites whose next reward is outside the zero bin.
+  - `rare_reward_lower`: over sites whose next reward is outside the zero bin. That is Codex's "changed reward" role
+    (`20261206_pacman_eye_cpu/measure.py`). His "uncommon" role, the top reward decile, would leave far fewer sites
+    and a wider interval. This is a question for his review.
 - **The gate:** `publish` itself, untouched: visual_lower > 0 and rare_reward_lower ≥ 0 (the recipe's margin).
   Results go to `run/world/eye_evaluations.jsonl`.
 - **Caveat:** Codex's own release checks often failed the rare-reward bound. If no check passes, looks stay uniform

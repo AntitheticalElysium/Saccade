@@ -85,11 +85,29 @@ The same failure was diagnosed on Craftax on 10-29 (single-cell consequences und
 then that only a selective dose with matching negatives worked. CAER is that dose, made general: the weights come from
 the model's own with-action / without-action difference.
 
-**Not yet measured:**
-- whether the sharper conditional mean turns into sampled turns (`behaviour.py`: the sealed panel's first frames);
-- what the weighting costs elsewhere (the native monitor G1);
+## Sampled behaviour and cost (`behaviour.py`, run/behaviour.json)
+
+The sealed panel's first frames are dreamed by each pilot (K = 4, one sample per root, seeds shared). They are read by
+v2's tracker and scored by Codex's scorer. The native G1 monitor runs on 400 held-out windows.
+
+| Pilot | Turn arm right | Turn arm straight | Straight arm right | Both right | Monitor G1 |
+|---|---|---|---|---|---|
+| control | 52 | 16 | 61 | 33 | 0.00204 |
+| caer | **59** | 14 | 63 | **42** | 0.00206 |
+| dose | 61 | 11 | 66 | 45 | 0.00212 |
+| noise | 53 | 13 | 57 | 32 | 0.00208 |
+
+**Reading:**
+- **The sharper conditional means show up in sampled turns:** both commands right at the same root, 33 → 42 (CAER) and
+  45 (dose), with one sample per root.
+- **The rest of the frame costs little:** monitor G1 +1% (CAER), +4% (dose).
+- **Noise allocation does not change sampled behaviour.**
+
+**Not measured:**
 - the trend beyond 500 updates;
-- CAER combined with noise allocation.
+- 256-step chunks (the pilots ran 64);
+- CAER combined with noise allocation;
+- long rollouts and events.
 
 
 **Literature (read 12-06):**

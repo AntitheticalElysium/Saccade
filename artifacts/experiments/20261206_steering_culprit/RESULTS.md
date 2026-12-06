@@ -197,3 +197,21 @@ and 64-step chunks.
   difference is meaningful.
 - The soft form (+0.099 on Pac-Man) was not run on Craftax.
 - The paper form on Pac-Man was cut by the 18:30 reboot.
+
+## CAER's two forms on Pac-Man (12-07 morning)
+
+The paper-faithful arm (`caer_paper`), cut by the 18:30 reboot, rerun on the same matched v2 continuation.
+
+| Arm | Gap vs control | Both commands right (sampled, of 96) | Monitor G1 |
+|---|---|---|---|
+| control | 0 | 33 | 0.002039 |
+| caer (soft: 0.9ρ + 0.1 on kept streams) | +0.099 [+0.074, +0.124] | 42 | 0.002060 |
+| caer_paper (ρ on kept streams) | +0.091 [+0.066, +0.116] | 41 | 0.002072 |
+| dose (labels) | +0.125 [+0.109, +0.141] | 45 | 0.002120 |
+
+**Paper minus soft:** −0.008 [−0.013, −0.003] on the probe.
+
+**Reading:**
+- On Pac-Man the two forms are equivalent in practice.
+- On Craftax, the paper form showed false changes (above). The soft form was not run there.
+- Codex's guards on the soft form: ghost misses 26.7 → 17.1%; reversal and release not significant.

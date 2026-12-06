@@ -92,6 +92,17 @@ chunks at a constant learning rate of 5e-5. All arms use the same copy of the sh
   - So more exposure to the same decisions does not fix steering; allocation within the frame does.
   - New histories (coverage) are a separate question: `familiar.py` compares TRAIN and DEV turns.
 
+**Coverage does not separate them either** (`familiar.py`, run/familiar_ckpt_10.json).
+- **The test:** 128 natural decisive turns each from TRAIN (each TRAIN transition visited about 12 times by v2) and
+  DEV, drawn by the same rule.
+- **The method:** v2 is warmed on the real history, then predicts the turn frame at τ = 0 under the factual key and
+  under the straight-on key, with shared noise.
+- **The score, g:** how far the factual key moves the prediction toward the true frame, over Pac-Man's 3 × 3 cells.
+- **TRAIN 0.365, DEV 0.351:** the difference is +0.014 [−0.059, +0.089].
+- **Reading:** the world under-learns the key on the junctions it trained on as much as on held-out ones. That is an
+  under-fitted learning signal, not missing coverage. The Craftax audit's familiar test found the same for coal and
+  stone on P1.5.
+
 ## The culprit
 
 The world under-learns the key's effect because its loss is spread uniformly over the frame. The key's consequence

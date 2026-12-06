@@ -91,85 +91,61 @@ gap = lambda a, b: np.hypot((a[..., 0] - b[..., 0] + 112) % 224 - 112, a[..., 1]
 # ---- teacher-forced passes ----
 
 @torch.no_grad()
-def game_pass(model, cfg, eps, e, rng, starts=(), scan=True, older_only=False, latest_context=False,
-              fixed_context=False, persistent_context=False):
+def game_pass(model, cfg, eps, e, rng, starts=(), scan=True):
     """One game's real frames 0..L-1 (L = T + 1, or max(starts) with starts) through perception (uniform looks) and,
     with scan, the record and belief in pieces split at every start. Returns periphery tokens [L, 81, 16] fp16 (host)
-    and, per start, dream.warm's state (cache, carry, predicted belief, record state, dims)."""
+    and, per start, dream.warm's state (cache, carry, predicted belief, record state, dims). AP1-P v3 (record.
+    noisy_denoiser): every frame is also drawn once at the context signal level; the denoiser's record scans those
+    draws and the warm's context passes commit the same draws; the record state is then (raw, noisy) stacked."""
     ep = eps[e]
     L = max(starts) if starts else ep.T + 1
     looks = D.fixation_prior(rng, (L,))
     bounds = sorted({0, L, *range(512, L, 512), *starts})
-    delayed=model.denoiser.window if older_only else 0
-    need = {t for s in starts for t in range(s - CONTEXT - delayed, s)}
-    st = carry = last = None
+    need = {t for s in starts for t in range(s - CONTEXT, s)}
+    noisy_on = bool(cfg["record"].get("noisy_denoiser"))
+    signal = cfg["edm"]["shortcut"]["context_signal"] / model.denoiser.k_max
+    ctx_gen = torch.Generator(device=DEV).manual_seed(int(rng.integers(1 << 30))) if noisy_on else None
+    st = carry = last = noisy = None
     if scan:
         st, carry = model.record.zero(1, DEV), model.belief.initial(1, DEV)
+        noisy = model.record.zero(1, DEV) if noisy_on else None
     toks, keep, snaps, dims = [], {}, {}, None
-    context_keep,noisy_snaps={},{}
-    context_gen=None
-    if fixed_context or persistent_context:
-        from saccade.persistent_context import make_context
-
-        context_gen=torch.Generator(device=DEV).manual_seed(int(rng.integers(1<<30)))
-        noisy_state=model.record.zero(1,DEV)
     for a, b in zip(bounds[:-1], bounds[1:]):
         c = TR.tensors(D.gather(eps, [[(e, 1, t, *looks[t]) for t in range(a, b)]]), DEV)
         with TR.autocast(DEV, cfg):
             obs = model.perception(c['frames'], c['fixation'])
-            if context_gen is not None:
-                context=make_context(obs.parts(),cfg["edm"]["shortcut"],context_gen)
-                context_keep.update({t:tuple(x[:,t-a:t-a+1].clone() for x in context)
-                                     for t in range(a,b) if t in need})
             dims = [tuple(x.shape[2:]) for x in obs.parts()]
             toks.append(obs.p[0].half().cpu())
             if scan:
                 rin, states = model.record.scan(model.record.input(*obs.parts()[:2], c['fixation']), c['first'], st)
                 y, carry = model.belief(model.belief.tokens(model.belief.percept_embed(obs, states), c['reward'],
                                                             c['terminated'], c['action']), carry)
-                if persistent_context:
-                    rin,noisy_after=model.record.scan(model.record.input(*context[:2],c["fixation"]),c["first"],noisy_state)
-                    noisy_state=noisy_after[:,-1]
-                    if b in starts:
-                        noisy_snaps[b]=noisy_state.cpu()
+                drawn = None
+                if noisy_on:
+                    drawn = M.context_noise(obs.parts(), signal, ctx_gen)
+                    rin, after = model.record.scan(model.record.input(*drawn[:2], c['fixation']), c['first'], noisy)
+                    noisy = after[:, -1]
                 pred = torch.cat([y[:, :1] * 0 if last is None else last, y[:, 1::2][:, :-1]], 1)
                 for j, t in enumerate(range(a, b)):
                     if t in need:
                         keep[t] = (tuple(x[:, j:j + 1].clone() for x in obs.parts()), rin[:, j:j + 1].clone(),   # copies: a
                                    pred[:, j:j + 1].clone(), c['prev_action'][:, j:j + 1].clone(),          # slice keeps its
-                                   c['fixation'][:, j:j + 1].clone())                                       # whole chunk alive
+                                   c['fixation'][:, j:j + 1].clone(),                                       # whole chunk alive
+                                   None if drawn is None else tuple(x[:, j:j + 1].clone() for x in drawn))
                 st, last = states[:, -1], y[:, -1:]
                 if b in starts:
-                    snaps[b] = (st, carry, last)
+                    snaps[b] = (st if noisy is None else torch.stack([st, noisy], 1), carry, last)
     warm = {}
     for s in starts:
         st_, carry_, last_ = snaps[s]
         cache = model.denoiser.new_cache()
         gen = torch.Generator(device=DEV).manual_seed(int(rng.integers(1 << 30)))
-        difference=torch.zeros_like(st_)
         with TR.autocast(DEV, cfg):
             for t in range(s - CONTEXT, s):
-                parts, rin, pred, pa, fix = keep[t]
-                if older_only:
-                    from saccade.record_history import age_record
-
-                    rin=age_record(model.record,keep[t-delayed][1],delayed)
-                captured=[] if latest_context else None
-                if latest_context:
-                    rin=rin+difference[:,None]
+                parts, rin, pred, pa, fix, drawn = keep[t]
                 cache = M.context_pass(model.denoiser, parts, pa, (model.belief.memory(pred), rin), fix, cache, cfg, gen,
-                                       noisy_coarse=captured,prepared=context_keep.get(t))
-                if latest_context:
-                    from saccade.record_feedback import write_difference
-
-                    difference=write_difference(model.record,(captured[0]-parts[0])[:,0])
+                                       **({} if drawn is None else {"prepared": drawn}))
         warm[s] = move((cache, carry_, last_, st_, dims), 'cpu')
-        if older_only:
-            warm[s]=warm[s],tuple(keep[t][1][:,0].cpu() for t in range(s-delayed,s))
-        if latest_context:
-            warm[s]=warm[s],difference.cpu()
-        if persistent_context:
-            warm[s]=warm[s],noisy_snaps[s]
     torch.cuda.empty_cache()
     return torch.cat(toks).numpy(), warm
 
@@ -203,14 +179,20 @@ def rollout(model, cfg, warms, keys, K, seed, groups=None):
     first = torch.zeros(B, 1, dtype=torch.bool, device=DEV)
     toks, ready = np.zeros((B, N, 81, 16), np.float16), np.zeros((B, N), bool)
     den = model.denoiser
+    noisy_on = bool(cfg["record"].get("noisy_denoiser"))              # v3: st is (raw, noisy); the denoiser reads noisy
+    signal = cfg["edm"]["shortcut"]["context_signal"] / den.k_max
     for t in range(N):
         look = D.fixation_prior(rng, (B, 1)) if groups is None else D.fixation_prior(rng, (groups.max() + 1, 1))[groups]
         look = torch.as_tensor(look, device=DEV)
         with TR.autocast(DEV, cfg):
-            cond = (model.belief.memory(bp), st[:, None])
+            raw, noisy = (st[:, 0], st[:, 1]) if noisy_on else (st, None)
+            cond = (model.belief.memory(bp), (raw if noisy is None else noisy)[:, None])
             z, fix = M.sample(den, dims, pa, cond, look, cache, cfg, gen, choose=lambda p, v: look)
-            cache = M.context_pass(den, z, pa, cond, fix, cache, cfg, gen)
-            _, st_ = model.record.scan(model.record.input(z[0], z[1], fix), first, st)
+            drawn = M.context_noise(z, signal, gen) if noisy_on else None   # one committed draw, cache and record
+            cache = M.context_pass(den, z, pa, cond, fix, cache, cfg, gen, **({} if drawn is None else {"prepared": drawn}))
+            _, st_ = model.record.scan(model.record.input(z[0], z[1], fix), first, raw)
+            if noisy_on:
+                _, nst = model.record.scan(model.record.input(drawn[0], drawn[1], fix), first, noisy)
             e_z = model.belief.percept_embed(M.Percept(*z, fix), st_)
             h = model.outcome.features(bp[:, 0], e_z[:, 0]).float()
             reward = model.outcome.sample_reward(h, gen)
@@ -219,7 +201,8 @@ def rollout(model, cfg, warms, keys, K, seed, groups=None):
             act = torch.as_tensor(keys[:, t], device=DEV)[:, None]
             b_new, carry = model.belief(model.belief.tokens(e_z, reward[:, None], done[:, None], act), carry)
         toks[:, t] = z[0][:, 0].half().cpu().numpy()
-        bp, st, pa = b_new[:, 1:2], st_[:, 0], act
+        bp, pa = b_new[:, 1:2], act
+        st = torch.stack([st_[:, 0], nst[:, 0]], 1) if noisy_on else st_[:, 0]
     return toks, ready
 
 

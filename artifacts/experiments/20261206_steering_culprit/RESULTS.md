@@ -1,0 +1,71 @@
+# Why the Pac-Man world under-uses the key (12-06, in progress; for review)
+
+**The question (the user, 12-06):** find the culprit of the weak steering before another overnight run. v2 is the
+reference world: v3 regressed, and the frozen eye left steering unchanged (Codex, `20261206_v3_result_audit`).
+
+## Established
+
+**1. The decision is in the data and in the tokens.**
+- On 21,398 DEV decision frames (play, Pac-Man moving, the held key perpendicular to his motion, turn rate 54%), the
+  game's steering rule (the world test's simulator) predicts the turn from:
+  - exact positions and the key: **93.2%**;
+  - **positions read from v2's real tokens** by its tracker (median error 0.79 px) and the key: **87.7%**. P(turn)
+    is 0.90 when he turned and 0.15 when he went straight.
+- A small MLP trained end to end on the tokens of t-1 and t-2 plus the key reaches 76% (0.76 / 0.28). The key and
+  motion alone give chance. (`info_probe.py`, run/info_probe.json.)
+
+**2. The world uses the key weakly, through the denoiser's adaLN only.**
+- **The probe** (teacher-forced, from real history; `probe_key.py`): the denoiser's x-prediction of the next frame
+  from pure noise, projected on the engine's turn-minus-straight frames, on Codex's 96 sealed right-angle roots.
+  1 = turn, 0 = straight.
+- **v2 final:** turn key 0.64, straight key 0.24, both routes.
+  - Through the denoiser's adaLN action alone: 0.63 / 0.24.
+  - Through Mamba's action token alone: 0.24 / 0.24 (the key's effect through it is nil).
+- **The learning curve, turn-straight gap:** 0.07 (ckpt_02), 0.32 (ckpt_05), 0.40 (ckpt_10). The second half added
+  0.08 as the learning rate decayed.
+- **v3 final:** 0.52 / 0.28, gap 0.24.
+- **Timing is not involved:** every sealed turn starts at the frame boundary, with Pac-Man within 1 px of the
+  junction centre at the last real frame. The key alone decides there.
+
+**3. Not the cause (measured):**
+- the key's alignment (training gives the denoiser the key that produced the frame);
+- sampler steps (K = 1 / 4 / 8 give the same turns);
+- self-feeding (after a correct first turn, self-fed and oracle continuations are equal);
+- the record contract (Codex: the clean record at inference does not rescue v3; v3's noisy record is worse);
+- the eye (Codex: the frozen learned eye leaves both-command success at 13 → 14 / 96).
+
+**4. The decision's training signal:** v2 TRAIN windows, flow rows, `accounting.py`.
+- **Pac-Man's two cells (t-1, t):** 20% of G1 on play frames and 23% on decision frames.
+- **The decision frames' Pac-Man cells:** 5.8% of all G1.
+- **Their gradient into the denoiser:** cosine 0.05–0.10 to the total, norm 5% of the total, at every checkpoint.
+- So the share is not tiny, unlike Craftax's single-cell consequences (0.31%, 10-29). But the update barely aims at
+  it.
+
+## Matched continuations of v2 (`pilot.py`; probe at tau 0, turn key / straight key)
+
+Every arm resumes v2's ckpt_10 (weights, optimizer moments, streams, carried states) and runs 500 updates of 64-step
+chunks at a constant learning rate of 5e-5. All arms use the same copy of the shortcut loss.
+
+| Arm | Turn key | Straight key | Gap |
+|---|---|---|---|
+| v2 ckpt_10 (start) | 0.639 | 0.243 | 0.396 |
+| control: native loss | 0.646 | 0.244 | 0.402 |
+
+- **More training at a working learning rate does not move the gap at this scale.**
+- **Running:**
+  - **dose:** Pac-Man's cells ×4 on play frames (labels; diagnostic);
+  - **noise:** training allocated to high noise. Flow rows' signal level is drawn with SD3's shift (s = 3), and the
+    ramp weight 0.9τ + 0.1 is replaced by 1 ("Most of the Way There", 2611.34435 §3.3);
+  - **caer:** CAER's action-effect reweighting (2608.30897 §2.2–2.3), with the model's own zero action embedding as
+    the null.
+
+**Literature (read 12-06):**
+- **CAER:** reweights the per-token loss by the norm of the prediction change when the action is removed, at
+  τ_S = 0.5, with no gradient. Weights are normalised to mean 1 per sample with a floor of 0.1, and 10% of samples
+  drop the action. On Wan 2.2 it beats uniform MSE on camera control (0.641 → 0.661) and on LIBERO (57.7 → 61.8).
+- **"Most of the Way There":** "action consequences are decided largely at high noise levels". It shifts training
+  toward high noise with uniform weighting. With adaLN, high-noise training gave 52.7 → 61.2; separate action tokens
+  then added nothing (−0.4).
+- Our Dreamer 4 ramp weights full noise at 0.1.
+- **Action tokens against adaLN, elsewhere:** mixed. UWM found adaLN better; ACWM-Phys found cross-attention better
+  only for high-dimensional actions. Ours is 5 keys.

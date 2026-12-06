@@ -91,7 +91,8 @@ gap = lambda a, b: np.hypot((a[..., 0] - b[..., 0] + 112) % 224 - 112, a[..., 1]
 # ---- teacher-forced passes ----
 
 @torch.no_grad()
-def game_pass(model, cfg, eps, e, rng, starts=(), scan=True):
+def game_pass(model, cfg, eps, e, rng, starts=(), scan=True, older_only=False, latest_context=False,
+              fixed_context=False, persistent_context=False):
     """One game's real frames 0..L-1 (L = T + 1, or max(starts) with starts) through perception (uniform looks) and,
     with scan, the record and belief in pieces split at every start. Returns periphery tokens [L, 81, 16] fp16 (host)
     and, per start, dream.warm's state (cache, carry, predicted belief, record state, dims)."""
@@ -99,21 +100,38 @@ def game_pass(model, cfg, eps, e, rng, starts=(), scan=True):
     L = max(starts) if starts else ep.T + 1
     looks = D.fixation_prior(rng, (L,))
     bounds = sorted({0, L, *range(512, L, 512), *starts})
-    need = {t for s in starts for t in range(s - CONTEXT, s)}
+    delayed=model.denoiser.window if older_only else 0
+    need = {t for s in starts for t in range(s - CONTEXT - delayed, s)}
     st = carry = last = None
     if scan:
         st, carry = model.record.zero(1, DEV), model.belief.initial(1, DEV)
     toks, keep, snaps, dims = [], {}, {}, None
+    context_keep,noisy_snaps={},{}
+    context_gen=None
+    if fixed_context or persistent_context:
+        from saccade.persistent_context import make_context
+
+        context_gen=torch.Generator(device=DEV).manual_seed(int(rng.integers(1<<30)))
+        noisy_state=model.record.zero(1,DEV)
     for a, b in zip(bounds[:-1], bounds[1:]):
         c = TR.tensors(D.gather(eps, [[(e, 1, t, *looks[t]) for t in range(a, b)]]), DEV)
         with TR.autocast(DEV, cfg):
             obs = model.perception(c['frames'], c['fixation'])
+            if context_gen is not None:
+                context=make_context(obs.parts(),cfg["edm"]["shortcut"],context_gen)
+                context_keep.update({t:tuple(x[:,t-a:t-a+1].clone() for x in context)
+                                     for t in range(a,b) if t in need})
             dims = [tuple(x.shape[2:]) for x in obs.parts()]
             toks.append(obs.p[0].half().cpu())
             if scan:
                 rin, states = model.record.scan(model.record.input(*obs.parts()[:2], c['fixation']), c['first'], st)
                 y, carry = model.belief(model.belief.tokens(model.belief.percept_embed(obs, states), c['reward'],
                                                             c['terminated'], c['action']), carry)
+                if persistent_context:
+                    rin,noisy_after=model.record.scan(model.record.input(*context[:2],c["fixation"]),c["first"],noisy_state)
+                    noisy_state=noisy_after[:,-1]
+                    if b in starts:
+                        noisy_snaps[b]=noisy_state.cpu()
                 pred = torch.cat([y[:, :1] * 0 if last is None else last, y[:, 1::2][:, :-1]], 1)
                 for j, t in enumerate(range(a, b)):
                     if t in need:
@@ -128,11 +146,30 @@ def game_pass(model, cfg, eps, e, rng, starts=(), scan=True):
         st_, carry_, last_ = snaps[s]
         cache = model.denoiser.new_cache()
         gen = torch.Generator(device=DEV).manual_seed(int(rng.integers(1 << 30)))
+        difference=torch.zeros_like(st_)
         with TR.autocast(DEV, cfg):
             for t in range(s - CONTEXT, s):
                 parts, rin, pred, pa, fix = keep[t]
-                cache = M.context_pass(model.denoiser, parts, pa, (model.belief.memory(pred), rin), fix, cache, cfg, gen)
+                if older_only:
+                    from saccade.record_history import age_record
+
+                    rin=age_record(model.record,keep[t-delayed][1],delayed)
+                captured=[] if latest_context else None
+                if latest_context:
+                    rin=rin+difference[:,None]
+                cache = M.context_pass(model.denoiser, parts, pa, (model.belief.memory(pred), rin), fix, cache, cfg, gen,
+                                       noisy_coarse=captured,prepared=context_keep.get(t))
+                if latest_context:
+                    from saccade.record_feedback import write_difference
+
+                    difference=write_difference(model.record,(captured[0]-parts[0])[:,0])
         warm[s] = move((cache, carry_, last_, st_, dims), 'cpu')
+        if older_only:
+            warm[s]=warm[s],tuple(keep[t][1][:,0].cpu() for t in range(s-delayed,s))
+        if latest_context:
+            warm[s]=warm[s],difference.cpu()
+        if persistent_context:
+            warm[s]=warm[s],noisy_snaps[s]
     torch.cuda.empty_cache()
     return torch.cat(toks).numpy(), warm
 

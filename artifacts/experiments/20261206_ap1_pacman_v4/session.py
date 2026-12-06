@@ -59,4 +59,8 @@ def load(path, device):
     assert cfg["data"]["corpus"] == "artifacts/pacman_support_v4" and "denoiser_noise" in cfg["record"], "not AP1-P4"
     model = M.M0(cfg).to(device).eval().requires_grad_(False)
     model.load_state_dict(checkpoint["model"])
+    if device.type == "cpu":                                             # load_world's CPU path (Mamba-3's reference)
+        ref = importlib.import_module("artifacts.experiments.20261119_increment_localization.localize")
+        for mixer in model.belief.mixers:
+            mixer.forward = W.MethodType(ref.mamba3_cpu, mixer)
     return model, cfg

@@ -154,5 +154,10 @@ readers refitted on v4.
   - peak 2.54 GiB.
 - **Estimate:** about 11–11.5 h with monitors.
 
-**Not yet run:** `session.py` (the dream law) on a v4 checkpoint. It is needed for the evaluators tomorrow, not by the
-training run.
+**`session.py` (the dream law), checked on CPU with the smoke checkpoint** (off the training GPU):
+- The draw object gives the cache the full draw and gives the denoiser's record the write x + ½(drawn − x).
+- At c = 0 the denoiser's record equals the clean record bit for bit, after a 40-frame warm-up and a step.
+- At c = 1/16 they differ (RMS 0.0096).
+- The patch is removed after each call.
+
+**Launched 12-06 19:40** (`saccade-ap1p-v4`).

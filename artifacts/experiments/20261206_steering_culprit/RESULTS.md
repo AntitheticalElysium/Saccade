@@ -1,4 +1,4 @@
-# Why the Pac-Man world under-uses the key (12-06, in progress; for review)
+# Why the Pac-Man world under-uses the key (12-06; for review)
 
 **The question (the user, 12-06):** find the culprit of the weak steering before another overnight run. v2 is the
 reference world: v3 regressed, and the frozen eye left steering unchanged (Codex, `20261206_v3_result_audit`).
@@ -50,14 +50,47 @@ chunks at a constant learning rate of 5e-5. All arms use the same copy of the sh
 |---|---|---|---|
 | v2 ckpt_10 (start) | 0.639 | 0.243 | 0.396 |
 | control: native loss | 0.646 | 0.244 | 0.402 |
+| dose: Pac-Man's cells ×4 on play frames (labels; diagnostic) | 0.729 | 0.202 | 0.527 |
+| noise: high-noise allocation | 0.666 | 0.227 | 0.439 |
+| caer: CAER's action-effect weights (no labels) | 0.702 | 0.200 | 0.502 |
 
-- **More training at a working learning rate does not move the gap at this scale.**
-- **Running:**
-  - **dose:** Pac-Man's cells ×4 on play frames (labels; diagnostic);
-  - **noise:** training allocated to high noise. Flow rows' signal level is drawn with SD3's shift (s = 3), and the
-    ramp weight 0.9τ + 0.1 is replaced by 1 ("Most of the Way There", 2611.34435 §3.3);
-  - **caer:** CAER's action-effect reweighting (2608.30897 §2.2–2.3), with the model's own zero action embedding as
-    the null.
+**The arms:**
+- **noise:** flow rows' signal level drawn with SD3's shift (s = 3), and the ramp weight 0.9τ + 0.1 replaced by 1
+  ("Most of the Way There", 2611.34435 §3.3).
+- **caer:** CAER's reweighting (2608.30897 §2.2–2.3), with the model's own zero action embedding as the null.
+
+**Paired gap against the control** (same 96 roots and noise; bootstrap 95% interval; roots improved):
+
+| Arm | Gain | Interval | Roots improved |
+|---|---|---|---|
+| dose | **+0.125** | [+0.109, +0.141] | 94 / 96 |
+| caer | **+0.099** | [+0.073, +0.123] | 81 / 96 |
+| noise | +0.037 | [+0.024, +0.050] | 73 / 96 |
+| v2 ckpt_10, no further training | −0.006 | [−0.019, +0.006] | 45 / 96 |
+
+**Reading:**
+- **More training at a working learning rate does not move the gap.** Weighting the loss toward the cells the action
+  changes does, within 4% of a run.
+- **The label-free form (CAER) gets 80% of the label dose's gain.**
+- **Allocating training toward high noise helps less.**
+
+## The culprit
+
+The world under-learns the key's effect because its loss is spread uniformly over the frame. The key's consequence
+is a few cells. Their gradient is nearly orthogonal to the total update (cosine 0.1), and plain training stops
+sharpening it (the control). Directing the loss at the action-dependent cells sharpens it at once, with or without
+labels.
+
+The same failure was diagnosed on Craftax on 10-29 (single-cell consequences under the uniform loss), and E14 found
+then that only a selective dose with matching negatives worked. CAER is that dose, made general: the weights come from
+the model's own with-action / without-action difference.
+
+**Not yet measured:**
+- whether the sharper conditional mean turns into sampled turns (`behaviour.py`: the sealed panel's first frames);
+- what the weighting costs elsewhere (the native monitor G1);
+- the trend beyond 500 updates;
+- CAER combined with noise allocation.
+
 
 **Literature (read 12-06):**
 - **CAER:** reweights the per-token loss by the norm of the prediction change when the action is removed, at

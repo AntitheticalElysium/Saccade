@@ -1,0 +1,145 @@
+{
+  "visual": {
+    "train": {
+      "frames": 1063151,
+      "active": 738826,
+      "trackable": 608962,
+      "key_changes": 130033,
+      "apparent_right_angles": 20050,
+      "apparent_reversals": 15486
+    },
+    "train/human": {
+      "frames": 380418,
+      "active": 260595,
+      "trackable": 211322,
+      "key_changes": 39853,
+      "apparent_right_angles": 6252,
+      "apparent_reversals": 4853
+    },
+    "train/planner": {
+      "frames": 567624,
+      "active": 409497,
+      "trackable": 339842,
+      "key_changes": 74785,
+      "apparent_right_angles": 12276,
+      "apparent_reversals": 9280
+    },
+    "train/walker": {
+      "frames": 115109,
+      "active": 68734,
+      "trackable": 57798,
+      "key_changes": 15395,
+      "apparent_right_angles": 1522,
+      "apparent_reversals": 1353
+    },
+    "monitor": {
+      "frames": 53177,
+      "active": 36680,
+      "trackable": 30206,
+      "key_changes": 6362,
+      "apparent_right_angles": 1025,
+      "apparent_reversals": 780
+    },
+    "dev": {
+      "frames": 155740,
+      "active": 107595,
+      "trackable": 88527,
+      "key_changes": 18491,
+      "apparent_right_angles": 2857,
+      "apparent_reversals": 2147
+    },
+    "final": {
+      "frames": 134612,
+      "active": 93260,
+      "trackable": 74942,
+      "key_changes": 15731,
+      "apparent_right_angles": 2391,
+      "apparent_reversals": 1884
+    }
+  },
+  "exact": {
+    "train": {
+      "episodes": 87,
+      "active_with_heading": 49035,
+      "right_angles": 6367,
+      "reversals": 1567,
+      "turn_key_matches": 6366,
+      "turn_key_already_held": 2472,
+      "turn_key_pressed_this_step": 3894,
+      "turn_without_current_key": 1,
+      "turn_with_other_key": 0,
+      "open_candidates": 210
+    },
+    "train/human": {
+      "episodes": 32,
+      "active_with_heading": 18074,
+      "right_angles": 2036,
+      "reversals": 544,
+      "turn_key_matches": 2035,
+      "turn_key_already_held": 423,
+      "turn_key_pressed_this_step": 1612,
+      "turn_without_current_key": 1,
+      "turn_with_other_key": 0
+    },
+    "train/planner": {
+      "episodes": 36,
+      "active_with_heading": 23881,
+      "right_angles": 2964,
+      "reversals": 974,
+      "turn_key_matches": 2964,
+      "turn_key_already_held": 1104,
+      "turn_key_pressed_this_step": 1860,
+      "turn_without_current_key": 0,
+      "turn_with_other_key": 0
+    },
+    "train/walker": {
+      "episodes": 19,
+      "active_with_heading": 7080,
+      "right_angles": 1367,
+      "reversals": 49,
+      "turn_key_matches": 1367,
+      "turn_key_already_held": 945,
+      "turn_key_pressed_this_step": 422,
+      "turn_without_current_key": 0,
+      "turn_with_other_key": 0
+    },
+    "dev": {
+      "episodes": 40,
+      "active_with_heading": 31282,
+      "right_angles": 4112,
+      "reversals": 976,
+      "turn_key_matches": 4110,
+      "turn_key_already_held": 1528,
+      "turn_key_pressed_this_step": 2582,
+      "turn_without_current_key": 2,
+      "turn_with_other_key": 0
+    }
+  },
+  "proxy": {
+    "physical_right_angles": 8940,
+    "proxy_right_angles": 2158,
+    "true_positive": 1678,
+    "eligible": 65928
+  },
+  "open_train": {
+    "episodes": 64,
+    "candidates": 210
+  },
+  "branch_dose": {
+    "train_five_commands": {
+      "roots": 128,
+      "right_angle_at_first_frame": 25,
+      "right_angle_and_straight_at_first_frame": 4,
+      "right_angle_vs_straight_pairs": 12
+    },
+    "train_captured_pairs": {
+      "roots": 114,
+      "right_angle_at_first_frame": 17,
+      "right_angle_and_straight_at_first_frame": 0,
+      "right_angle_vs_straight_pairs": 0,
+      "first_separation_at_least_4px": 101,
+      "separation_30_at_least_16px": 114,
+      "late_only_4px_then_16px": 13
+    }
+  }
+}

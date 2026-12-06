@@ -1,0 +1,146 @@
+[
+  {
+    "variant": "graph",
+    "kind": "warm",
+    "chunk": 0,
+    "resets": 2,
+    "wall_s": [
+      1.2995990850031376,
+      1.2988748919997306,
+      1.3009906020015478
+    ],
+    "profile": {
+      "transfer": 0.002380800008773804,
+      "periphery_record": 0.040019966125488284,
+      "prefix_crop": 0.000707584023475647,
+      "source_noise": 0.003447103999555111,
+      "prefix_commit": 0.09985110473632812,
+      "eye_graph": 0.9112990036010742,
+      "physical_look": 0.14798233413696288,
+      "readout_sample": 0.0034887680113315583,
+      "crop_encode": 0.0050903040766716,
+      "encode_belief": 0.07289968013763427,
+      "glimpse_commit": 0.1722798080444336
+    },
+    "parity": {
+      "changed_choices": 0,
+      "total": 1024,
+      "policy": 0.0,
+      "kv": 0.0,
+      "recurrent": 0.0,
+      "predicted_belief": 0.0,
+      "record": 0.0,
+      "next_map": 0.0
+    },
+    "graph_steps": 56,
+    "capture_s": 0.15645332100029918
+  },
+  {
+    "variant": "graph",
+    "kind": "warm",
+    "chunk": 1,
+    "resets": 6,
+    "wall_s": [
+      1.7862165530023049,
+      1.8128890919979312,
+      1.8340064209987759
+    ],
+    "profile": {
+      "transfer": 0.0024557759761810304,
+      "periphery_record": 0.039175167083740234,
+      "prefix_crop": 0.0006656000018119813,
+      "source_noise": 0.004761023990809917,
+      "prefix_commit": 0.10211532783508301,
+      "eye_graph": 0.6348200330734253,
+      "physical_look": 0.3964190368652344,
+      "readout_sample": 0.00815513601899147,
+      "crop_encode": 0.011791296124458313,
+      "encode_belief": 0.16455065631866456,
+      "glimpse_commit": 0.45870387268066404
+    },
+    "parity": {
+      "changed_choices": 0,
+      "total": 1024,
+      "policy": 0.0,
+      "kv": 0.0,
+      "recurrent": 0.0,
+      "predicted_belief": 0.0,
+      "record": 0.0,
+      "next_map": 0.0
+    },
+    "graph_steps": 47,
+    "capture_s": 0.15645332100029918
+  },
+  {
+    "variant": "graph",
+    "kind": "warm",
+    "chunk": 2,
+    "resets": 1,
+    "wall_s": [
+      1.1842127189993334,
+      1.175663252000959,
+      1.1727191419995506
+    ],
+    "profile": {
+      "transfer": 0.0024403839111328124,
+      "periphery_record": 0.04000460815429688,
+      "prefix_crop": 0.0007138559818267822,
+      "source_noise": 0.003000607987865806,
+      "prefix_commit": 0.10302668762207032,
+      "eye_graph": 0.8152256660461425,
+      "physical_look": 0.07292620849609376,
+      "readout_sample": 0.001751039981842041,
+      "crop_encode": 0.002491392016410828,
+      "encode_belief": 0.03548262405395508,
+      "glimpse_commit": 0.08653516960144043
+    },
+    "parity": {
+      "changed_choices": 0,
+      "total": 1024,
+      "policy": 0.0,
+      "kv": 0.0,
+      "recurrent": 0.0,
+      "predicted_belief": 0.0,
+      "record": 0.0,
+      "next_map": 0.0
+    },
+    "graph_steps": 60,
+    "capture_s": 0.15645332100029918
+  },
+  {
+    "variant": "graph",
+    "kind": "reset_heavy",
+    "chunk": 3,
+    "resets": 29,
+    "wall_s": [
+      2.3037757929996587,
+      2.223394961001759,
+      2.23559643200133
+    ],
+    "profile": {
+      "transfer": 0.0024242880344390867,
+      "periphery_record": 0.04025446319580078,
+      "prefix_crop": 0.0007557119727134705,
+      "source_noise": 0.006154144013300538,
+      "prefix_commit": 0.10857471942901611,
+      "physical_look": 0.6645350332260131,
+      "readout_sample": 0.013515775859355926,
+      "crop_encode": 0.019583776116371156,
+      "encode_belief": 0.2704840316772461,
+      "glimpse_commit": 0.7664066543579101,
+      "eye_graph": 0.5003542747497559
+    },
+    "parity": {
+      "changed_choices": 0,
+      "total": 1024,
+      "policy": 0.0,
+      "kv": 0.0,
+      "recurrent": 0.0,
+      "predicted_belief": 0.0,
+      "record": 0.0,
+      "next_map": 0.0
+    },
+    "graph_steps": 37,
+    "capture_s": 0.15645332100029918
+  }
+]

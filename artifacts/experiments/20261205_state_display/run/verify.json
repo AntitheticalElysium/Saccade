@@ -1,0 +1,422 @@
+{
+  "paired_frames": 40,
+  "archive_frames": 64,
+  "first_action_counterfactual_mse": 0.0001734262623358518,
+  "cpu_world": {
+    "median_ms": 165.59777250222396,
+    "p95_ms": 174.1672544078028
+  },
+  "cpu_readout": {
+    "median_ms": 1.8993384946952574,
+    "p95_ms": 2.4439164924842767
+  },
+  "cpu_compositor": {
+    "median_ms": 1.444426496163942,
+    "p95_ms": 1.8325590994209044
+  },
+  "score_from": 340,
+  "score_to": 630,
+  "matched_world_checkpoint": "faf5f5b90ccfdd07e7dee2a61a747faab7cdc169caaa8573e260d12eb18890b9",
+  "trace": [
+    {
+      "t": 1,
+      "key": 4,
+      "reward": 10.0,
+      "score": 350,
+      "done": false,
+      "markers": 4,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 2,
+      "key": 4,
+      "reward": 0.0,
+      "score": 350,
+      "done": false,
+      "markers": 5,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 3,
+      "key": 4,
+      "reward": 10.0,
+      "score": 360,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 4,
+      "key": 4,
+      "reward": 10.0,
+      "score": 370,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 5,
+      "key": 4,
+      "reward": 10.0,
+      "score": 380,
+      "done": false,
+      "markers": 5,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 6,
+      "key": 4,
+      "reward": 0.0,
+      "score": 380,
+      "done": false,
+      "markers": 3,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 7,
+      "key": 4,
+      "reward": 0.0,
+      "score": 380,
+      "done": false,
+      "markers": 3,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 8,
+      "key": 4,
+      "reward": 0.0,
+      "score": 380,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 9,
+      "key": 1,
+      "reward": 10.0,
+      "score": 390,
+      "done": false,
+      "markers": 2,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 10,
+      "key": 1,
+      "reward": 10.0,
+      "score": 400,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 11,
+      "key": 1,
+      "reward": 0.0,
+      "score": 400,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 12,
+      "key": 1,
+      "reward": 10.0,
+      "score": 410,
+      "done": false,
+      "markers": 4,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 13,
+      "key": 1,
+      "reward": 10.0,
+      "score": 420,
+      "done": false,
+      "markers": 4,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 14,
+      "key": 1,
+      "reward": 10.0,
+      "score": 430,
+      "done": false,
+      "markers": 3,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 15,
+      "key": 1,
+      "reward": 10.0,
+      "score": 440,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 16,
+      "key": 1,
+      "reward": 0.0,
+      "score": 440,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 17,
+      "key": 2,
+      "reward": 10.0,
+      "score": 450,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 18,
+      "key": 2,
+      "reward": 10.0,
+      "score": 460,
+      "done": false,
+      "markers": 2,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 19,
+      "key": 2,
+      "reward": 10.0,
+      "score": 470,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 20,
+      "key": 2,
+      "reward": 10.0,
+      "score": 480,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 21,
+      "key": 2,
+      "reward": 10.0,
+      "score": 490,
+      "done": false,
+      "markers": 3,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 22,
+      "key": 2,
+      "reward": 0.0,
+      "score": 490,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 23,
+      "key": 2,
+      "reward": 10.0,
+      "score": 500,
+      "done": false,
+      "markers": 1,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 24,
+      "key": 2,
+      "reward": 10.0,
+      "score": 510,
+      "done": false,
+      "markers": 0,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 25,
+      "key": 3,
+      "reward": 10.0,
+      "score": 520,
+      "done": false,
+      "markers": 1,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 26,
+      "key": 3,
+      "reward": 10.0,
+      "score": 530,
+      "done": false,
+      "markers": 3,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 27,
+      "key": 3,
+      "reward": 0.0,
+      "score": 530,
+      "done": false,
+      "markers": 1,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 28,
+      "key": 3,
+      "reward": 10.0,
+      "score": 540,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 29,
+      "key": 3,
+      "reward": 10.0,
+      "score": 550,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 30,
+      "key": 3,
+      "reward": 10.0,
+      "score": 560,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 31,
+      "key": 3,
+      "reward": 0.0,
+      "score": 560,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 32,
+      "key": 3,
+      "reward": 10.0,
+      "score": 570,
+      "done": false,
+      "markers": 3,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 33,
+      "key": 0,
+      "reward": 10.0,
+      "score": 580,
+      "done": false,
+      "markers": 2,
+      "phase": "Unknown",
+      "lives": 2
+    },
+    {
+      "t": 34,
+      "key": 0,
+      "reward": 10.0,
+      "score": 590,
+      "done": false,
+      "markers": 0,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 35,
+      "key": 0,
+      "reward": 0.0,
+      "score": 590,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 36,
+      "key": 0,
+      "reward": 10.0,
+      "score": 600,
+      "done": false,
+      "markers": 1,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 37,
+      "key": 0,
+      "reward": 10.0,
+      "score": 610,
+      "done": false,
+      "markers": 3,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 38,
+      "key": 0,
+      "reward": 10.0,
+      "score": 620,
+      "done": false,
+      "markers": 5,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 39,
+      "key": 0,
+      "reward": 0.0,
+      "score": 620,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    },
+    {
+      "t": 40,
+      "key": 0,
+      "reward": 10.0,
+      "score": 630,
+      "done": false,
+      "markers": 2,
+      "phase": "Active",
+      "lives": 2
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "v1_x1": {
+    "count": 983511,
+    "heldout": 87026,
+    "actions": {
+      "4": 262742,
+      "3": 194861,
+      "2": 259491,
+      "1": 253740,
+      "0": 12677
+    },
+    "players": {
+      "planner": 619974,
+      "human": 287786,
+      "walker": 75751
+    },
+    "held_within": 1.0,
+    "changed_at_start": 0.08335849827810772,
+    "nonzero_key": 0.9871104644482879,
+    "turn_or_stop": 0.14246205685549018,
+    "direction_turn": 0.05845994605042547,
+    "action_gain_bits": {
+      "first": 0.18316476559783998,
+      "last": 0.18316476559783998,
+      "previous": 0.21348145781311692,
+      "future_diagnostic": 0.1212430457992955
+    },
+    "gain_beyond_previous": 0.04806900296762616,
+    "gain_changing_key": 0.36201795492142447
+  },
+  "v1_x3": {
+    "count": 326689,
+    "heldout": 28869,
+    "actions": {
+      "4": 87392,
+      "3": 64886,
+      "2": 85999,
+      "1": 84226,
+      "0": 4186
+    },
+    "players": {
+      "planner": 206182,
+      "human": 95452,
+      "walker": 25055
+    },
+    "held_within": 0.8414057406279367,
+    "changed_at_start": 0.08341266464435594,
+    "nonzero_key": 0.9871865903045404,
+    "turn_or_stop": 0.23109134375506982,
+    "direction_turn": 0.15425680081055682,
+    "action_gain_bits": {
+      "first": 0.3536545055180783,
+      "last": 0.29407936789811145,
+      "previous": 0.19400077014341324,
+      "future_diagnostic": 0.23947219727777694,
+      "sequence": 0.4008164101366252
+    },
+    "gain_beyond_previous": 0.15770226127597084,
+    "gain_changing_key": 1.2153271910353889
+  },
+  "v2_x1": {
+    "count": 923721,
+    "heldout": 102166,
+    "actions": {
+      "2": 242314,
+      "1": 239719,
+      "3": 180273,
+      "4": 244594,
+      "0": 16821
+    },
+    "players": {
+      "human": 335529,
+      "planner": 501731,
+      "walker": 86461
+    },
+    "held_within": 1.0,
+    "changed_at_start": 0.17777878818387804,
+    "nonzero_key": 0.9817899560581604,
+    "turn_or_stop": 0.1973766970762817,
+    "direction_turn": 0.13382504024483582,
+    "action_gain_bits": {
+      "first": 0.39803425668575504,
+      "last": 0.39803425668575504,
+      "previous": 0.09847110788287315,
+      "future_diagnostic": 0.2113976663626868
+    },
+    "gain_beyond_previous": 0.3096232290675212,
+    "gain_changing_key": 1.2101804384236947
+  },
+  "v2_x2": {
+    "count": 457961,
+    "heldout": 50595,
+    "actions": {
+      "2": 119544,
+      "1": 119126,
+      "3": 89723,
+      "4": 121308,
+      "0": 8260
+    },
+    "players": {
+      "human": 165889,
+      "planner": 249399,
+      "walker": 42673
+    },
+    "held_within": 0.8253301045285516,
+    "changed_at_start": 0.183273248158686,
+    "nonzero_key": 0.9819635296455375,
+    "turn_or_stop": 0.3782942215603512,
+    "direction_turn": 0.24934000930210215,
+    "action_gain_bits": {
+      "first": 0.4936236612736535,
+      "last": 0.41723910281912563,
+      "previous": 0.15717255535959831,
+      "future_diagnostic": 0.257799031595864,
+      "sequence": 0.6163259207301227
+    },
+    "gain_beyond_previous": 0.3407040764302385,
+    "gain_changing_key": 1.2846257500783462
+  },
+  "craftax_movement": {
+    "count": 2728336,
+    "heldout": 303889,
+    "changed_at_start": 0.8305919798734467,
+    "action_gain_bits": 1.0060089302227566,
+    "gain_beyond_previous": 0.6790154772909585
+  }
+}

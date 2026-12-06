@@ -1,0 +1,17 @@
+# Shared random history with one student pass
+
+Use the existing per-frame shortcut samples as the history samples. Their coarse tokens also enter the spatial record. Save the actual noised prefix tokens and their physical and glance signal and step codes as they cross the chunk boundary. Resets still clear the record. Mamba uses the raw record. Inference can retain its existing fixed context corruption and share that input with the noisy record. The fixed-history checkpoint training separately uses 7/8 signal in its context bank. The random-history proposal is a different training distribution.
+
+In a reduced-width FP32 CPU test with the real eight-block implementation, the ordinary forward is exactly equal to separate context and query passes with the same random samples, codes, and projected memory. Student execution is 8 blocks versus 16 before backward. Temporal keys are bit-exact, and the maximum parameter-gradient difference is 2.24e-8. Causal S4 reads stay bit-exact at prefix replay and episode reset. This is mechanism parity and a block count. It does not measure GPU runtime.
+
+Both existing shortcut bootstrap evaluations can reuse the detached keys produced by the ordinary student pass. Their new current-frame inputs and step codes affect only the current query. Against causal reference passes replacing only the latest frame, each teacher agrees within 5.96e-7. The original full-chunk teacher changes its previous-frame conditioning as well. Its second-stage output visibly differs on the test, with maximum absolute difference 0.142. Holding the context constant therefore changes the legacy bootstrap target, and does not require another context forward.
+
+Native random sample levels can be much lower than the 7/8 signal used in dreams. At `Kmax=8`, the mean finest-grid signal is 0.4375, and the mean coarse-grid signal is about 0.2083 when averaging over the three shortcut levels. History with persistent random noise is not experimentally interchangeable with the current history contract. Any behavioral equivalence or throughput claim at real batch size requires a separate experiment.
+
+## First committed turn and speed qualification
+
+The 47-site held-key selector picks the command whose trajectory separates most from release. The currently selected exact branches contain 32 clear first-frame reversals and zero near-right-angle first-frame turns under the separate geometry checks. The earlier loose cutoff selected 31 turns with the visual anchor, but all have negative direction cosine and none is close to orthogonal. Across the full 96 archived sites and every exact held command, there are eight first-frame right-angle alternatives from six unique episodes. The scheduled rollout does not score those alternatives.
+
+The archived full-budget v2 rows put seven of 32 reversals in the correct direction, while 15 continue, eight stop, one moves elsewhere, and one loses the player. The first tracked displacement has a 2.75 px median versus 4.47 px for the engine on the same eligible frames, with 45 of 46 readable and a median per-frame ratio of 0.535. These are full-budget historical reference readings. The running experiment is scored at its own matched 6.4M-frame midpoint, and the same readout will compare its two freshly evaluated arms.
+
+[CPU mechanism outputs](proof.json) · [Historical exact-turn readout](oracle_baseline.json) · [Paired evaluator source](../20261205_pacman_canonical/scratch_score.py).

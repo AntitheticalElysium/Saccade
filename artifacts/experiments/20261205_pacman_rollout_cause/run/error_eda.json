@@ -1,0 +1,38 @@
+{
+  "all": {
+    "n": 40,
+    "native_hit": 12,
+    "record_hit": 36,
+    "native_missing": 5,
+    "record_missing": 1,
+    "native_present_but_wrong": 23
+  },
+  "turn": {
+    "n": 31,
+    "native_hit": 9,
+    "record_hit": 28,
+    "native_missing": 3,
+    "record_missing": 0,
+    "native_present_but_wrong": 19
+  },
+  "no_observed_turn": {
+    "n": 9,
+    "native_hit": 3,
+    "record_hit": 8,
+    "native_missing": 2,
+    "record_missing": 1,
+    "native_present_but_wrong": 4
+  },
+  "missing_by_step": [
+    0,
+    0,
+    0,
+    2,
+    4,
+    4,
+    4,
+    5,
+    6,
+    5
+  ]
+}

@@ -1,0 +1,11 @@
+# Steering data readiness audit
+
+Keep the stopped trainer and previous corpus immutable. Count factual direction changes and key timing with exact telemetry wherever collector replay has verified the episode, and check the visual proxy for the full v2 corpus. Classify right-angle direction changes and reversals separately. Estimate action timing and policy differences on TRAIN, and report DEV and FINAL separately.
+
+Audit the 128 archived TRAIN roots with five exact held-key trajectories each. Score the captured fork pilot on the first transition separately from 30 game updates. Count roots with a perpendicular direction and a straight alternative from the same anchor. Measure visible and native latent differences between actual paired continuations in the archived TRAIN set. This estimates where supervision differs. It does not price a new training run or measure gradients.
+
+If the old fork sample is poorly matched to first-step cornering, use the factual census to propose a bounded batch of TRAIN-only turn and continue pairs stratified by configuration and command timing. Seal the comparison group's exact engine trajectories before training. Keep live-data provenance and curriculum caps explicit. Existing checkpoint and GPU state checks are read-only.
+
+The telemetry sample supplies 210 rough open-turn candidates across 64 TRAIN games. Take one root per game and replay recorded input, the new heading held, the old heading held, release, and a one-frame delay on the existing exact worker. Verify the recorded branch's score, lives, level, phase and position against the archived corpus. Classify true turn versus straight branches on frame one with a four-pixel separation floor. This reads collection yield before spending on a production corpus. It generates telemetry only.
+
+The successful roots all pressed a new key at the factual turn. On up to 32 with a stable approach heading, move the decision anchor two observations earlier and replay early, on-time, late, and continue branches. Measure the first frame of a four-pixel difference. This checks whether early keys need distinct training examples that demonstrate both waiting through the approach and turning later.

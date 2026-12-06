@@ -155,3 +155,195 @@ one process).** Paired change in mobs per frame against free running, at steps 4
 The denoiser's own read of the record of its generated frames carries the whole self-feeding loss; Mamba's read of the
 same record carries none (free running: 0.94 / 0.83 / 0.71 / 0.55 mobs per frame at steps 1 / 4 / 8 / 16). By the rule
 fixed in PLAN.md, the switching rerun trains the denoiser alone.
+
+## First-action return audit on the saved hold pairs (11-22)
+
+CPU audit on the 764 DO/NOOP pairs from 355 source episodes. A pair shares the complete start and the 15 random
+actions after the first action. The saved simulator draws use independent keys for each start/action row. The model
+choice maximizes the mean discounted return of its eight archived futures. The simulator reference chooses from
+the first eight draws of each simulator alternative. Both selectors are evaluated on the independent second eight
+draws. The discount is the P3 setting, 0.997. Return includes the terminal step reward and zeroes later rewards.
+There is no learned value bootstrap. Main selectors split ties evenly, with DO-on-ties reported separately.
+
+| Horizon | Model choice minus always NOOP | Model choice minus always DO | Model choice minus always DO, DO on ties | Simulator A choice minus always DO |
+|---|---:|---:|---:|---:|
+| 1 | +0.1898 | −0.0196 | 0.0000 | +0.0001 |
+| 4 | +0.1824 | −0.0181 | −0.0082 | +0.0020 |
+| 8 | +0.1624 | −0.0185 | −0.0117 | +0.0062 |
+| 16 | +0.1727 | −0.0113 | −0.0095 | +0.0079 |
+
+At 16 steps, the episode-paired bootstrap interval for the DO-on-ties variant versus always DO is
+[−0.0196, −0.0003]. The simulator A selector improves on always DO by +0.0079 [0.0025, 0.0136], providing a
+finite-sample reference for the potential benefit of choosing. Excluding the 14 diamond pairs, the model selector's
+16-step deficit is −0.0061 [−0.0154, +0.0023]. At one step the model ties on 73.6% of starts. Favoring DO on ties
+erases the one-step deficit in this cohort, so a short horizon with an appropriate fallback is worth distinguishing
+from deeper model-driven overrides.
+
+Scope: these starts are admitted for collectability, making always DO a strong local default. The score only
+changes the first action, keeps the archived random continuation and model gaze controller, and scores the result
+on simulator labels. It measures the decision value of these saved rollout scores. P3 policy learning, matched BC
+improvement and performance across the full action set remain unmeasured.
+
+Reproduce with `.venv/bin/python -m artifacts.experiments.20261119_s2.first_action_returns --out artifacts/experiments/20261119_s2/first_action_returns.json`.
+
+## Passive gaze and outcome consistency (11-22)
+
+Frozen P1.5 checkpoint 10. Sampled one four-step physical successor per held-out episode after an
+eight-frame recorded context, with the recorded previous action and the real belief and record at
+the branch. The 72 episodes are disjoint across 24 positive recorded rewards, 24 recorded damage
+events near an adjacent zombie, and 24 quiet transitions. Candidate times were capped at 512.
+With coarse tokens and lighting fixed, generated 16 crops each at map centre (3, 4) and HUD centre
+(7, 4), pairing stage-two noise across looks. The outcome head sees the resulting crop and its
+location. Averaged its full reward distribution over crops and integrated termination over both
+the crop and reward draws. Values below are absolute within-branch changes after averaging crops.
+
+| Outcome | Mean | 90th percentile | Largest |
+|---|---:|---:|---:|
+| Expected reward | 0.00130 | 0.00129 | 0.05016 |
+| Probability of reward above 0.5 | 0.122 pp | 0.041 pp | 5.016 pp |
+| Probability of reward below -0.025 | 0.0066 pp | 0.0236 pp | 0.178 pp |
+| Termination probability | <0.000001 pp | <0.000001 pp | 0.0000114 pp |
+
+Episode 546, frame 61, accounts for the largest change, from 71.61% to 76.63% probability of
+positive reward. HUD-minus-map changes are +4.94 and +5.09 pp in the two halves of the crop draws.
+Changes have both signs across branches. The average total variation distance between the marginal
+reward distributions is 0.00201. Only three recorded transitions in the panel terminate.
+
+This isolates an outcome inconsistency for two passive looks on a one-step dream, holding its
+physical draw fixed. It tests neither a policy's ability to exploit the difference nor gaze effects
+after self-feeding. An outcome head that uses sensory evidence can satisfy the contract if its
+crop-marginal prediction agrees between looks. A branch-level outcome draw is another option
+provided that the observations remain consistent with the outcome and that calibration holds.
+
+Reproduce with `JAX_PLATFORMS=cpu MAMBA_DETERMINISTIC=1 .venv/bin/python -m artifacts.experiments.20261119_s2.gaze_outcome_check`.
+Per-branch draws, cohort summaries and episode-bootstrap intervals are in `gaze_outcome_check.json`.
+
+## Pre-look outcome information and health consistency (11-22)
+
+**Recorded-frame test.** Frozen P1.5 checkpoint 10. Two matched MLP probes with two hidden layers were fitted
+on 39,039 transitions from 128 randomly selected train episodes, then scored on 42,955 transitions
+from 160 disjoint DEV episodes. Before-crop features are the predicted belief (after the previous
+action and before the current observation), the previous action, the current recorded peripheral
+and lighting tokens, and the projected record read after those peripheral tokens. The after-crop
+probe also sees the current fine tokens and fixation. Both use the same initialization, dimensions,
+minibatch order and 16 epochs of unweighted binary cross entropy. The matched feature positions
+occupied by the crop are held at zero for the before-crop probe. The two native heads on the
+same frames are references, scored with continuation integrated over their reward bins.
+
+| Average precision | Reward > 0.5 (1,564) | Reward < -0.025 (923) | Termination (160) |
+|---|---:|---:|---:|
+| Native belief forecast, before the current percept | 0.9427 | 0.8212 | 0.8709 |
+| Matched probe before the crop | 0.9749 | 0.9665 | 0.9999 |
+| Matched probe after the crop | 0.9743 | 0.9609 | 1.0000 |
+| Native reactive head, full percept | 0.9959 | 1.0000 | 1.0000 |
+
+Before-/after-crop Brier scores are 0.00457/0.00489, 0.00256/0.00296 and 0.000028/0.000022.
+The coarse route carries substantial outcome information in these recorded successor frames.
+This pair of fits does not establish crop equivalence, and the native reactive head is stronger
+than either probe. Real percepts are the available inputs here. A head fitted on real coarse
+tokens still has to be checked on the sampled coarse tokens deployed in dreams.
+
+**Existing consistency gate.** Recomputed from the saved terminal-inclusive bank
+(`model.npz`, oracle B in `oracle.npz`), up to and including first termination. The original
+metric rounds reward minus 0.1 times the read health change, then tests membership in {0, 1}.
+That rounds away a one-heart discrepancy. A tighter check flags residuals more than 0.025 reward
+units (one quarter of the reward for one health point) from the nearest integer achievement
+increment. The original HUD reader gets only peripheral and lighting tokens.
+
+| Scope | Model, original | Simulator through reader, original | Model, tighter | Simulator through reader, tighter |
+|---|---:|---:|---:|---:|
+| All live transitions (488,688 / 487,215) | 0.360% | 0.340% | 0.817% | 0.563% |
+| First dreamed transition (32,000 / 32,000) | 0.413% | 0.291% | 0.841% | 0.578% |
+| Read health drops (10,755 / 13,146) | 0.158% | 0.114% | 17.33% | 8.25% |
+
+Direct simulator health labels have zero residual mismatches under both checks. The simulator
+reader has appreciable error in the health-drop stratum, and the stratum is chosen separately in
+each arm by the read health change. These are descriptive comparisons of existing rollouts. They
+cannot locate signal loss to the outcome head or coarse renderer, and do not test crop agreement
+or a new pre-look outcome sampler.
+
+Reproduce with `JAX_PLATFORMS=cpu OMP_NUM_THREADS=1 MAMBA_DETERMINISTIC=1 .venv/bin/python -m artifacts.experiments.20261119_s2.dream_outcome_audit`.
+Split episode indices, full probe scores and the consistency counts are in `dream_outcome_audit.json`.
+
+## Archived chooser coverage versus uniform windows (11-23)
+
+Used only the first generated frame of each frozen P1.5 rollout. The chooser sees the sampled
+coarse frame before deciding where to look, so its saved fixation can be compared with the exact
+chance of covering the same target under all 49 uniformly weighted windows on that frame.
+Targets are from the coarse readers. The competent-history panel uses the 1,000 random-plan
+starts and excludes the 764 pairs constructed around collection actions.
+
+| Panel and target | Eligible draws | Chooser | Uniform | Difference, pp (episode bootstrap 95%) |
+|---|---:|---:|---:|---:|
+| Random-play histories, any visible entity | 18,901 | 56.06% | 19.68% | +36.38 [35.16, 37.55] |
+| Random-play histories, any adjacent zombie | 3,193 | 29.47% | 18.77% | +10.70 [8.33, 13.09] |
+| Random-play histories, health cell on read drops | 765 | 38.43% | 4.08% | +34.35 [28.08, 40.86] |
+| Competent histories, any visible entity | 5,031 | 47.82% | 19.35% | +28.47 [26.36, 30.56] |
+| Competent histories, any adjacent zombie | 772 | 26.68% | 18.86% | +7.82 [3.40, 12.42] |
+| Competent histories, health cell on read drops | 274 | 31.02% | 4.08% | +26.94 [18.51, 36.14] |
+
+Marginal fixation entropy was 5.572 and 5.573 bits over 32,000 and 8,000 draws, near 5.615 bits for
+uniform windows. Without selecting frames by read health drops, the health cell was covered
+6.63% and 6.53% under the chooser. Equal window probability gives an interior cell up to 9/49
+inclusion, compared with 1/49 at a corner and 2/49 for the health cell.
+
+The archived chooser is broad across frames and selectively covers entities and changed health
+within these panels. This compares geometry on shared coarse samples. Decision value, evidence
+available only in the fine crop, and the effect of uniform gaze on world pretraining require
+different tests.
+
+Reproduce with `.venv/bin/python -m artifacts.experiments.20261119_s2.fixation_coverage`.
+
+## Return-order reliability and imitation target coverage (11-23)
+
+Used the archived 764 `DO`/`NOOP` starts. Each first action has eight P1.5 dreams and sixteen
+simulator futures. Continuation actions match within a pair. At each depth, restricted the sign
+comparison to starts where the two independent eight-future simulator halves agree on a strict
+expected discounted return ordering. The discount is 0.997, including reward on the terminal
+step. Compared all 8 × 8 one-draw-per-action combinations, then the mean of eight per action.
+Percentages are averaged by start. No critic, policy update, or return bootstrap is used.
+
+| Depth | Simulator-consensus starts | Single comparison agrees / opposes / ties | Mean of eight agrees / opposes / ties |
+|---:|---:|---:|---:|
+| 1 | 161 | 53.72% / 0.08% / 46.21% | 80.75% / 0.00% / 19.25% |
+| 4 | 206 | 48.77% / 5.93% / 45.30% | 75.24% / 11.17% / 13.59% |
+| 15 | 337 | 45.06% / 19.89% / 35.05% | 64.69% / 27.00% / 8.31% |
+
+The episode-bootstrap 95% interval for the single-comparison opposite-sign rate at depth 15 is
+17.19–22.60%. Consensus sets differ by depth. They contain one, 23, and 89 starts that favour
+`NOOP`, respectively. This tests pairwise action ordering of archived rollouts, not PMPO's
+advantages against a fitted critic or the effect of its KL term. The data use a collection-stratified
+cohort with random continuations and P1.5's old outcome head.
+
+The same script censused all 2,558,440 labelled TRAIN transitions. Of these, 1,817,747 (71.05%)
+come from the expert branch. Within the 1,790,343 complete eight-action windows starting on
+an expert-labelled action, 17.22% of subsequent targets came from the random branch. Only
+35.72% of these windows have expert labels for all eight actions, falling to 0.84% at epsilon 0.5.
+Filtering whole windows would substantially change the state distribution. Masking each target
+uses the recorded intervention history and retains the expert labels that follow it.
+
+Reproduce with `.venv/bin/python -m artifacts.experiments.20261119_s2.decision_learning_audit`.
+
+## Positive replay credit on real simulator forks (11-23)
+
+Used the same 764 logged-history `DO`/`NOOP` forks, each with eight independent simulator
+futures in half A and eight in half B per action. At each depth, take the mean return of
+the two actions in A as the value estimate of an equal-mixture action policy. Include
+starts where both halves agree on strict action ordering and the B action means straddle
+the independent A baseline. Test positive-only self-imitation credit `max(return - V, 0)`
+on the B outcomes. Returns are discounted at 0.997 through the first terminal reward.
+
+| Depth | Starts | Lower-return action draws getting positive credit | Starts with at least one such draw | Share of clipped positive weight on the lower-return action |
+|---:|---:|---:|---:|---:|
+| 1 | 160 | 0.0% | 0.0% | 0.0% |
+| 4 | 191 | 4.58% | 10.47% | 0.62% |
+| 15 | 250 | 14.45% | 28.00% | 3.50% |
+
+The mean B advantage of the lower-return action at 15 steps was −0.314, and the better
+action's was +0.315. This is a finite-sample check on lucky returns under random
+continuations, with two candidate actions equally weighted for the illustrative baseline.
+The result demonstrates positive credit on some lower-return actions. The effect on a
+trained agent or on the distribution of real choices requires policy training and evaluation.
+
+Reproduce on CPU with
+`.venv/bin/python -m artifacts.experiments.20261123_eye_drives.drive_credit_audit --replay-only --out /tmp/saccade-positive-replay.json`.

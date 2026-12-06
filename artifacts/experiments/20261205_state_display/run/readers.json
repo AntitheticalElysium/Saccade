@@ -1,0 +1,64 @@
+{
+  "frames": 3072,
+  "actors_neighboring_bin": {
+    "ember": {
+      "truth": 2104,
+      "shown": 1947,
+      "precision": 0.668721079826355,
+      "recall": 0.6188212633132935
+    },
+    "rose": {
+      "truth": 2081,
+      "shown": 2233,
+      "precision": 0.8186296224594116,
+      "recall": 0.878423810005188
+    },
+    "tide": {
+      "truth": 2083,
+      "shown": 1957,
+      "precision": 0.803781270980835,
+      "recall": 0.7551608085632324
+    },
+    "gold": {
+      "truth": 2046,
+      "shown": 1380,
+      "precision": 0.9688405990600586,
+      "recall": 0.6534701585769653
+    },
+    "vulnerable": {
+      "truth": 1623,
+      "shown": 1976,
+      "precision": 0.6725708246231079,
+      "recall": 0.807763397693634
+    }
+  },
+  "player_within_8px": 0.9704055786132812,
+  "player_false_positive": 0.1970149278640747,
+  "field_mae": [
+    0.0007840241285793287,
+    0.024287950413700004
+  ],
+  "phase": {
+    "coverage": 0.7490234375,
+    "exact_when_shown": 0.9782702922821045
+  },
+  "lives": {
+    "coverage": 1.0,
+    "exact_when_shown": 0.9986979365348816
+  },
+  "fit_frames": 10353,
+  "calibration_frames": 2640,
+  "seconds": 223.33952837600373,
+  "world_sha256": "faf5f5b90ccfdd07e7dee2a61a747faab7cdc169caaa8573e260d12eb18890b9",
+  "actor_thresholds": [
+    0.9600000381469727,
+    0.9000000357627869,
+    0.9600000381469727,
+    0.9900000095367432,
+    0.9300000071525574
+  ],
+  "status_thresholds": [
+    0.9000000357627869,
+    0.30000001192092896
+  ]
+}

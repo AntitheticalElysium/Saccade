@@ -1,0 +1,35 @@
+{
+  "n": 47,
+  "n_surrogate": 46,
+  "recorded_first_command_agrees": 3,
+  "recorded_all_first_five_agree": 3,
+  "horizons": {
+    "6": {
+      "engine_separation_median": 9.0,
+      "approximate_endpoint_median_error": 2.549509756796448,
+      "approximate_endpoint_within8": 1.0,
+      "native_exact": 0.782608695652174,
+      "native_surrogate": 0.5869565217391305,
+      "surrogate_false_pass": 0,
+      "surrogate_false_fail": 9
+    },
+    "30": {
+      "engine_separation_median": 37.0,
+      "approximate_endpoint_median_error": 2.386303510546596,
+      "approximate_endpoint_within8": 0.782608695652174,
+      "native_exact": 0.30434782608695654,
+      "native_surrogate": 0.15217391304347827,
+      "surrogate_false_pass": 0,
+      "surrogate_false_fail": 7
+    },
+    "60": {
+      "engine_separation_median": 66.0,
+      "approximate_endpoint_median_error": 0.9476373297743,
+      "approximate_endpoint_within8": 0.7608695652173914,
+      "native_exact": 0.17391304347826086,
+      "native_surrogate": 0.08695652173913043,
+      "surrogate_false_pass": 1,
+      "surrogate_false_fail": 5
+    }
+  }
+}

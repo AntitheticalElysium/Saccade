@@ -1,0 +1,88 @@
+{
+  "direct": {
+    "deaths": {
+      "episodes": 72,
+      "n": 80,
+      "uniform": 0.2125,
+      "learned": 0.15,
+      "learned_minus_uniform": [
+        -0.0625,
+        -0.1625,
+        0.02631578947368421
+      ]
+    },
+    "energizer": {
+      "episodes": 56,
+      "n": 80,
+      "uniform": 0.625,
+      "learned": 0.6125,
+      "learned_minus_uniform": [
+        -0.0125,
+        -0.07960526315789473,
+        0.04819277108433735
+      ]
+    },
+    "control_ready": {
+      "episodes": 161,
+      "n": 302,
+      "uniform": 0.046357615894039736,
+      "learned": 0.04304635761589404,
+      "learned_minus_uniform": [
+        -0.0033112582781456954,
+        -0.017064846416382253,
+        0.010135135135135136
+      ]
+    },
+    "control_fright": {
+      "episodes": 161,
+      "n": 302,
+      "uniform": 0.2814569536423841,
+      "learned": 0.2847682119205298,
+      "learned_minus_uniform": [
+        0.0033112582781456954,
+        -0.010033444816053512,
+        0.01692767979844251
+      ]
+    }
+  },
+  "contrast": {
+    "deaths": {
+      "event_hits": {
+        "uniform": 17,
+        "learned": 12
+      },
+      "control_hits": {
+        "uniform": 14,
+        "learned": 13
+      },
+      "event_selectivity": {
+        "uniform": 0.16614238410596027,
+        "learned": 0.10695364238410596
+      },
+      "corrected_difference": [
+        -0.0591887417218543,
+        -0.1613647145412814,
+        0.033878052155556206
+      ]
+    },
+    "energizer": {
+      "event_hits": {
+        "uniform": 50,
+        "learned": 49
+      },
+      "control_hits": {
+        "uniform": 85,
+        "learned": 86
+      },
+      "event_selectivity": {
+        "uniform": 0.3435430463576159,
+        "learned": 0.32773178807947023
+      },
+      "corrected_difference": [
+        -0.015811258278145696,
+        -0.08458292978208233,
+        0.05119819328197902
+      ]
+    }
+  }
+}

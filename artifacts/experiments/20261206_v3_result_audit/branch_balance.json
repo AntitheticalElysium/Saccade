@@ -1,0 +1,36 @@
+{
+  "roots": 1000,
+  "episodes": 5000,
+  "arms": {
+    "turn": {
+      "turn_heading": 1000,
+      "turn_command": 1000,
+      "same_predecision_history": 1000,
+      "same_observed_states_before_pivot": 1000
+    },
+    "straight": {
+      "straight_heading": 1000,
+      "turn_command": 0,
+      "same_predecision_history": 1000,
+      "same_observed_states_before_pivot": 1000
+    },
+    "release": {
+      "straight_heading": 1000,
+      "turn_command": 0,
+      "same_predecision_history": 1000,
+      "same_observed_states_before_pivot": 1000
+    },
+    "early": {
+      "turn_heading": 1000,
+      "turn_command": 1000,
+      "same_predecision_history": 0,
+      "same_observed_states_before_pivot": 3
+    },
+    "late": {
+      "straight_heading": 1000,
+      "turn_command": 0,
+      "same_predecision_history": 1000,
+      "same_observed_states_before_pivot": 1000
+    }
+  }
+}

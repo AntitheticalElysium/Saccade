@@ -1,0 +1,91 @@
+{
+  "headless_same_fixation_parity": true,
+  "sites": 4,
+  "steps": 8,
+  "arms": {
+    "uniform": {
+      "median_cpu_world_ms": 143.63865200721193,
+      "within_8px": [
+        0.75,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.25
+      ],
+      "detected": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.75,
+        0.5
+      ],
+      "mean_look": [
+        3.6875,
+        4.28125
+      ],
+      "steps_committed": 32
+    },
+    "pacman_refit": {
+      "median_cpu_world_ms": 158.0642685003113,
+      "within_8px": [
+        0.75,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "detected": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.75,
+        0.5
+      ],
+      "mean_look": [
+        4.0625,
+        4.78125
+      ],
+      "steps_committed": 32
+    },
+    "craftax_candidate": {
+      "median_cpu_world_ms": 158.00940799817909,
+      "within_8px": [
+        0.75,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.25
+      ],
+      "detected": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.75,
+        0.5
+      ],
+      "mean_look": [
+        3.78125,
+        2.84375
+      ],
+      "steps_committed": 32
+    }
+  }
+}

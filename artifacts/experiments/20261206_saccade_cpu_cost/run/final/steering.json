@@ -1,0 +1,218 @@
+{
+  "world_sha256": "a6423a9b22aac1118c42547b452157b7d66f804112683c45b96d1e65ce63c5be",
+  "panel_sha256": "4896352eb0c92da60bee4eeac9650e7c5eb1497454de565c1006f52c884e0ae1",
+  "smoke": false,
+  "rollin": 12,
+  "native_generation": true,
+  "steer": {
+    "uniform": {
+      "roots": 96,
+      "model_frames": 16,
+      "arms": {
+        "turn": {
+          "first_direction_correct": 35,
+          "first_speed_px": 4.145514282905597,
+          "first_engine_speed_px": 5.0990195135927845,
+          "first_relative_speed": 0.8130022393235862,
+          "first_detected": 89,
+          "first_speed_comparable": 89,
+          "first_stopped": 6,
+          "first_alternate_direction": 24,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 24,
+          "within_8px": {
+            "1": 78,
+            "5": 40,
+            "10": 23,
+            "16": 21
+          }
+        },
+        "straight": {
+          "first_direction_correct": 55,
+          "first_speed_px": 4.545970556089881,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.7525906703062097,
+          "first_detected": 92,
+          "first_speed_comparable": 92,
+          "first_stopped": 9,
+          "first_alternate_direction": 9,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 19,
+          "within_8px": {
+            "1": 79,
+            "5": 61,
+            "10": 42,
+            "16": 35
+          }
+        },
+        "release": {
+          "first_direction_correct": 43,
+          "first_speed_px": 3.842797816619334,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.640466302769889,
+          "first_detected": 90,
+          "first_speed_comparable": 90,
+          "first_stopped": 10,
+          "first_alternate_direction": 15,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 22,
+          "within_8px": {
+            "1": 71,
+            "5": 33,
+            "10": 20,
+            "16": 12
+          }
+        },
+        "late": {
+          "first_direction_correct": 55,
+          "first_speed_px": 4.545970556089881,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.7525906703062097,
+          "first_detected": 92,
+          "first_speed_comparable": 92,
+          "first_stopped": 9,
+          "first_alternate_direction": 9,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 19,
+          "within_8px": {
+            "1": 79,
+            "5": 34,
+            "10": 19,
+            "16": 20
+          }
+        }
+      },
+      "both_first_directions_correct": 13,
+      "copy_previous_position_8px_at_first_turn": 96
+    },
+    "learned": {
+      "roots": 96,
+      "model_frames": 16,
+      "arms": {
+        "turn": {
+          "first_direction_correct": 33,
+          "first_speed_px": 4.142105223096968,
+          "first_engine_speed_px": 5.0990195135927845,
+          "first_relative_speed": 0.8067093876003403,
+          "first_detected": 89,
+          "first_speed_comparable": 89,
+          "first_stopped": 6,
+          "first_alternate_direction": 24,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 26,
+          "within_8px": {
+            "1": 76,
+            "5": 38,
+            "10": 22,
+            "16": 17
+          }
+        },
+        "straight": {
+          "first_direction_correct": 53,
+          "first_speed_px": 4.3723171471249795,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.7287195245208299,
+          "first_detected": 91,
+          "first_speed_comparable": 91,
+          "first_stopped": 10,
+          "first_alternate_direction": 9,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 19,
+          "within_8px": {
+            "1": 76,
+            "5": 60,
+            "10": 39,
+            "16": 33
+          }
+        },
+        "release": {
+          "first_direction_correct": 43,
+          "first_speed_px": 3.7579029249944593,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.6129625250534554,
+          "first_detected": 90,
+          "first_speed_comparable": 90,
+          "first_stopped": 9,
+          "first_alternate_direction": 14,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 24,
+          "within_8px": {
+            "1": 72,
+            "5": 39,
+            "10": 21,
+            "16": 10
+          }
+        },
+        "late": {
+          "first_direction_correct": 53,
+          "first_speed_px": 4.3723171471249795,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.7287195245208299,
+          "first_detected": 91,
+          "first_speed_comparable": 91,
+          "first_stopped": 10,
+          "first_alternate_direction": 9,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 19,
+          "within_8px": {
+            "1": 76,
+            "5": 39,
+            "10": 23,
+            "16": 23
+          }
+        }
+      },
+      "both_first_directions_correct": 14,
+      "copy_previous_position_8px_at_first_turn": 96
+    }
+  },
+  "events": {},
+  "timing": {
+    "uniform": 62.43180217481855,
+    "learned": 69.19801895801925
+  },
+  "wall_seconds": 1129.9874042840092,
+  "paired": {
+    "turn": {
+      "episodes": 96,
+      "n": 96,
+      "uniform": 0.3645833333333333,
+      "learned": 0.34375,
+      "learned_minus_uniform": [
+        -0.020833333333333332,
+        -0.0625,
+        0.020833333333333332
+      ]
+    },
+    "straight": {
+      "episodes": 96,
+      "n": 96,
+      "uniform": 0.5729166666666666,
+      "learned": 0.5520833333333334,
+      "learned_minus_uniform": [
+        -0.020833333333333332,
+        -0.0625,
+        0.020833333333333332
+      ]
+    },
+    "both": {
+      "episodes": 96,
+      "n": 96,
+      "uniform": 0.13541666666666666,
+      "learned": 0.14583333333333334,
+      "learned_minus_uniform": [
+        0.010416666666666666,
+        -0.020833333333333332,
+        0.052083333333333336
+      ]
+    }
+  }
+}

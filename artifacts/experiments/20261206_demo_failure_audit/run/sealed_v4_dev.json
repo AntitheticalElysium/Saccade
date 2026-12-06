@@ -1,0 +1,5207 @@
+{
+  "split": "dev",
+  "horizon": 1,
+  "corpus": "artifacts/pacman_support_v4",
+  "trials": [
+    {
+      "root": "pc4-24400037-p186",
+      "strict": true,
+      "anchor": [
+        43,
+        67,
+        1360,
+        2,
+        3,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              49,
+              68,
+              1360,
+              2,
+              3,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 100
+        },
+        "straight": {
+          "states": [
+            [
+              43,
+              73,
+              1370,
+              2,
+              3,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 101
+        }
+      },
+      "frame": 48,
+      "source_index": 100,
+      "key": "pc4-dev-000100-0"
+    },
+    {
+      "root": "pc4-24400047-p671",
+      "strict": true,
+      "anchor": [
+        43,
+        67,
+        3920,
+        0,
+        1,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              48,
+              68,
+              3930,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 102
+        },
+        "straight": {
+          "states": [
+            [
+              43,
+              73,
+              3930,
+              0,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 103
+        }
+      },
+      "frame": 48,
+      "source_index": 102,
+      "key": "pc4-dev-000101-0"
+    },
+    {
+      "root": "pc4-24400086-p103",
+      "strict": true,
+      "anchor": [
+        43,
+        67,
+        420,
+        2,
+        1,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              48,
+              68,
+              430,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 104
+        },
+        "straight": {
+          "states": [
+            [
+              43,
+              73,
+              430,
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 105
+        }
+      },
+      "frame": 48,
+      "source_index": 104,
+      "key": "pc4-dev-000102-0"
+    },
+    {
+      "root": "pc4-24400096-p103",
+      "strict": true,
+      "anchor": [
+        43,
+        67,
+        420,
+        2,
+        1,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              48,
+              68,
+              430,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 106
+        },
+        "straight": {
+          "states": [
+            [
+              43,
+              73,
+              430,
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 107
+        }
+      },
+      "frame": 48,
+      "source_index": 106,
+      "key": "pc4-dev-000103-0"
+    },
+    {
+      "root": "pc4-24400028-p320",
+      "strict": true,
+      "anchor": [
+        58,
+        236,
+        4100,
+        1,
+        11,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              59,
+              231,
+              4110,
+              1,
+              11,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 108
+        },
+        "straight": {
+          "states": [
+            [
+              53,
+              236,
+              4110,
+              1,
+              11,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 109
+        }
+      },
+      "frame": 48,
+      "source_index": 108,
+      "key": "pc4-dev-000104-0"
+    },
+    {
+      "root": "pc4-24400044-p438",
+      "strict": true,
+      "anchor": [
+        60,
+        236,
+        2040,
+        0,
+        5,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              59,
+              230,
+              2050,
+              0,
+              5,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 110
+        },
+        "straight": {
+          "states": [
+            [
+              54,
+              236,
+              2050,
+              0,
+              5,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 111
+        }
+      },
+      "frame": 48,
+      "source_index": 110,
+      "key": "pc4-dev-000105-0"
+    },
+    {
+      "root": "pc4-24400058-p320",
+      "strict": true,
+      "anchor": [
+        58,
+        236,
+        4100,
+        1,
+        11,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              59,
+              231,
+              4110,
+              1,
+              11,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 112
+        },
+        "straight": {
+          "states": [
+            [
+              53,
+              236,
+              4110,
+              1,
+              11,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 113
+        }
+      },
+      "frame": 48,
+      "source_index": 112,
+      "key": "pc4-dev-000106-0"
+    },
+    {
+      "root": "pc4-24400068-p320",
+      "strict": true,
+      "anchor": [
+        60,
+        236,
+        6100,
+        1,
+        14,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              59,
+              230,
+              6110,
+              1,
+              14,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 114
+        },
+        "straight": {
+          "states": [
+            [
+              54,
+              236,
+              6110,
+              1,
+              14,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 115
+        }
+      },
+      "frame": 48,
+      "source_index": 114,
+      "key": "pc4-dev-000107-0"
+    },
+    {
+      "root": "pc4-24400074-p931",
+      "strict": true,
+      "anchor": [
+        60,
+        236,
+        2920,
+        0,
+        2,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              59,
+              231,
+              2930,
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 116
+        },
+        "straight": {
+          "states": [
+            [
+              54,
+              236,
+              2930,
+              0,
+              2,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 117
+        }
+      },
+      "frame": 48,
+      "source_index": 116,
+      "key": "pc4-dev-000108-0"
+    },
+    {
+      "root": "pc4-24400088-p1131",
+      "strict": true,
+      "anchor": [
+        58,
+        236,
+        20910,
+        0,
+        15,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              59,
+              231,
+              20920,
+              0,
+              15,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 118
+        },
+        "straight": {
+          "states": [
+            [
+              53,
+              236,
+              20920,
+              0,
+              15,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 119
+        }
+      },
+      "frame": 48,
+      "source_index": 118,
+      "key": "pc4-dev-000109-0"
+    },
+    {
+      "root": "pc4-24400024-p164",
+      "strict": true,
+      "anchor": [
+        83,
+        36,
+        740,
+        2,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              41,
+              740,
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 120
+        },
+        "straight": {
+          "states": [
+            [
+              77,
+              36,
+              740,
+              2,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 121
+        }
+      },
+      "frame": 48,
+      "source_index": 120,
+      "key": "pc4-dev-000110-0"
+    },
+    {
+      "root": "pc4-24400033-p329",
+      "strict": true,
+      "anchor": [
+        84,
+        36,
+        1300,
+        1,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              40,
+              1310,
+              1,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 122
+        },
+        "straight": {
+          "states": [
+            [
+              79,
+              36,
+              1310,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 123
+        }
+      },
+      "frame": 48,
+      "source_index": 122,
+      "key": "pc4-dev-000111-0"
+    },
+    {
+      "root": "pc4-24400080-p1367",
+      "strict": true,
+      "anchor": [
+        84,
+        36,
+        7370,
+        0,
+        2,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              41,
+              7380,
+              0,
+              2,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 124
+        },
+        "straight": {
+          "states": [
+            [
+              78,
+              36,
+              7380,
+              0,
+              2,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 125
+        }
+      },
+      "frame": 48,
+      "source_index": 124,
+      "key": "pc4-dev-000112-0"
+    },
+    {
+      "root": "pc4-24400085-p188",
+      "strict": true,
+      "anchor": [
+        83,
+        36,
+        940,
+        2,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              41,
+              940,
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 126
+        },
+        "straight": {
+          "states": [
+            [
+              77,
+              36,
+              940,
+              2,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 127
+        }
+      },
+      "frame": 48,
+      "source_index": 126,
+      "key": "pc4-dev-000113-0"
+    },
+    {
+      "root": "pc4-24400093-p477",
+      "strict": true,
+      "anchor": [
+        84,
+        36,
+        3260,
+        1,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              40,
+              3270,
+              1,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 128
+        },
+        "straight": {
+          "states": [
+            [
+              79,
+              36,
+              3270,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 129
+        }
+      },
+      "frame": 48,
+      "source_index": 128,
+      "key": "pc4-dev-000114-0"
+    },
+    {
+      "root": "pc4-24400001-p191",
+      "strict": true,
+      "anchor": [
+        86,
+        37,
+        940,
+        2,
+        1,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              80,
+              36,
+              940,
+              2,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 130
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              43,
+              940,
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 131
+        }
+      },
+      "frame": 48,
+      "source_index": 130,
+      "key": "pc4-dev-000115-0"
+    },
+    {
+      "root": "pc4-24400063-p636",
+      "strict": true,
+      "anchor": [
+        84,
+        36,
+        2980,
+        0,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              41,
+              2990,
+              0,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 132
+        },
+        "straight": {
+          "states": [
+            [
+              90,
+              36,
+              2990,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 133
+        }
+      },
+      "frame": 48,
+      "source_index": 132,
+      "key": "pc4-dev-000116-0"
+    },
+    {
+      "root": "pc4-24400036-p521",
+      "strict": true,
+      "anchor": [
+        83,
+        67,
+        2940,
+        1,
+        1,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              89,
+              68,
+              2940,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 134
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              60,
+              2940,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 135
+        }
+      },
+      "frame": 48,
+      "source_index": 134,
+      "key": "pc4-dev-000117-0"
+    },
+    {
+      "root": "pc4-24400084-p164",
+      "strict": true,
+      "anchor": [
+        83,
+        68,
+        790,
+        2,
+        11,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              89,
+              68,
+              790,
+              2,
+              11,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 136
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              61,
+              790,
+              2,
+              11,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 137
+        }
+      },
+      "frame": 48,
+      "source_index": 136,
+      "key": "pc4-dev-000118-0"
+    },
+    {
+      "root": "pc4-24400099-p164",
+      "strict": true,
+      "anchor": [
+        83,
+        68,
+        790,
+        2,
+        11,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              89,
+              68,
+              790,
+              2,
+              11,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 138
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              61,
+              790,
+              2,
+              11,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 139
+        }
+      },
+      "frame": 48,
+      "source_index": 138,
+      "key": "pc4-dev-000119-0"
+    },
+    {
+      "root": "pc4-24400052-p591",
+      "strict": true,
+      "anchor": [
+        84,
+        68,
+        3730,
+        1,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              63,
+              3740,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 140
+        },
+        "straight": {
+          "states": [
+            [
+              78,
+              68,
+              3740,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 141
+        }
+      },
+      "frame": 48,
+      "source_index": 140,
+      "key": "pc4-dev-000120-0"
+    },
+    {
+      "root": "pc4-24400000-p476",
+      "strict": true,
+      "anchor": [
+        83,
+        68,
+        1490,
+        0,
+        2,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              73,
+              1500,
+              0,
+              2,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 142
+        },
+        "straight": {
+          "states": [
+            [
+              78,
+              68,
+              1500,
+              0,
+              2,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 143
+        }
+      },
+      "frame": 48,
+      "source_index": 142,
+      "key": "pc4-dev-000121-0"
+    },
+    {
+      "root": "pc4-24400017-p908",
+      "strict": true,
+      "anchor": [
+        83,
+        69,
+        7480,
+        0,
+        1,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              89,
+              68,
+              7480,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 144
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              76,
+              7480,
+              0,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 145
+        }
+      },
+      "frame": 48,
+      "source_index": 144,
+      "key": "pc4-dev-000122-0"
+    },
+    {
+      "root": "pc4-24400002-p673",
+      "strict": true,
+      "anchor": [
+        84,
+        68,
+        4780,
+        1,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              73,
+              4780,
+              1,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 146
+        },
+        "straight": {
+          "states": [
+            [
+              90,
+              68,
+              4780,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 147
+        }
+      },
+      "frame": 48,
+      "source_index": 146,
+      "key": "pc4-dev-000123-0"
+    },
+    {
+      "root": "pc4-24400083-p108",
+      "strict": true,
+      "anchor": [
+        83,
+        68,
+        500,
+        2,
+        9,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              74,
+              500,
+              2,
+              9,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 148
+        },
+        "straight": {
+          "states": [
+            [
+              89,
+              68,
+              510,
+              2,
+              9,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 149
+        }
+      },
+      "frame": 48,
+      "source_index": 148,
+      "key": "pc4-dev-000124-0"
+    },
+    {
+      "root": "pc4-24400020-p82",
+      "strict": true,
+      "anchor": [
+        83,
+        93,
+        220,
+        2,
+        1,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              79,
+              92,
+              230,
+              2,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 150
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              87,
+              230,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 151
+        }
+      },
+      "frame": 48,
+      "source_index": 150,
+      "key": "pc4-dev-000125-0"
+    },
+    {
+      "root": "pc4-24400040-p243",
+      "strict": true,
+      "anchor": [
+        83,
+        92,
+        760,
+        1,
+        16,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              78,
+              92,
+              770,
+              1,
+              16,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 152
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              99,
+              760,
+              1,
+              16,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 153
+        }
+      },
+      "frame": 48,
+      "source_index": 152,
+      "key": "pc4-dev-000126-0"
+    },
+    {
+      "root": "pc4-24400050-p161",
+      "strict": true,
+      "anchor": [
+        83,
+        139,
+        820,
+        2,
+        1,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              77,
+              140,
+              820,
+              2,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 154
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              133,
+              830,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 155
+        }
+      },
+      "frame": 48,
+      "source_index": 154,
+      "key": "pc4-dev-000127-0"
+    },
+    {
+      "root": "pc4-24400045-p226",
+      "strict": true,
+      "anchor": [
+        83,
+        141,
+        940,
+        2,
+        1,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              88,
+              140,
+              940,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 156
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              135,
+              940,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 157
+        }
+      },
+      "frame": 48,
+      "source_index": 156,
+      "key": "pc4-dev-000128-0"
+    },
+    {
+      "root": "pc4-24400043-p549",
+      "strict": true,
+      "anchor": [
+        84,
+        140,
+        1910,
+        0,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              135,
+              1920,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 158
+        },
+        "straight": {
+          "states": [
+            [
+              78,
+              140,
+              1910,
+              0,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 159
+        }
+      },
+      "frame": 48,
+      "source_index": 158,
+      "key": "pc4-dev-000129-0"
+    },
+    {
+      "root": "pc4-24400051-p830",
+      "strict": true,
+      "anchor": [
+        84,
+        140,
+        3540,
+        0,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              135,
+              3540,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 160
+        },
+        "straight": {
+          "states": [
+            [
+              78,
+              140,
+              3540,
+              0,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 161
+        }
+      },
+      "frame": 48,
+      "source_index": 160,
+      "key": "pc4-dev-000130-0"
+    },
+    {
+      "root": "pc4-24400072-p587",
+      "strict": true,
+      "anchor": [
+        84,
+        140,
+        2330,
+        0,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              135,
+              2340,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 162
+        },
+        "straight": {
+          "states": [
+            [
+              78,
+              140,
+              2330,
+              0,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 163
+        }
+      },
+      "frame": 48,
+      "source_index": 162,
+      "key": "pc4-dev-000131-0"
+    },
+    {
+      "root": "pc4-24400011-p823",
+      "strict": true,
+      "anchor": [
+        82,
+        140,
+        3700,
+        0,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              145,
+              3700,
+              0,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 164
+        },
+        "straight": {
+          "states": [
+            [
+              88,
+              140,
+              3700,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 165
+        }
+      },
+      "frame": 48,
+      "source_index": 164,
+      "key": "pc4-dev-000132-0"
+    },
+    {
+      "root": "pc4-24400008-p233",
+      "strict": true,
+      "anchor": [
+        83,
+        188,
+        830,
+        1,
+        17,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              89,
+              188,
+              830,
+              1,
+              17,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 166
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              181,
+              830,
+              1,
+              17,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 167
+        }
+      },
+      "frame": 48,
+      "source_index": 166,
+      "key": "pc4-dev-000133-0"
+    },
+    {
+      "root": "pc4-24400009-p233",
+      "strict": true,
+      "anchor": [
+        83,
+        187,
+        830,
+        1,
+        13,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              90,
+              188,
+              830,
+              1,
+              13,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 168
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              179,
+              830,
+              1,
+              13,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 169
+        }
+      },
+      "frame": 48,
+      "source_index": 168,
+      "key": "pc4-dev-000134-0"
+    },
+    {
+      "root": "pc4-24400022-p146",
+      "strict": true,
+      "anchor": [
+        83,
+        187,
+        670,
+        2,
+        1,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              88,
+              188,
+              670,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 170
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              181,
+              670,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 171
+        }
+      },
+      "frame": 48,
+      "source_index": 170,
+      "key": "pc4-dev-000135-0"
+    },
+    {
+      "root": "pc4-24400053-p146",
+      "strict": true,
+      "anchor": [
+        83,
+        187,
+        670,
+        2,
+        1,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              88,
+              188,
+              670,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 172
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              181,
+              670,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 173
+        }
+      },
+      "frame": 48,
+      "source_index": 172,
+      "key": "pc4-dev-000136-0"
+    },
+    {
+      "root": "pc4-24400079-p247",
+      "strict": true,
+      "anchor": [
+        83,
+        187,
+        830,
+        1,
+        13,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              90,
+              188,
+              830,
+              1,
+              13,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 174
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              179,
+              830,
+              1,
+              13,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 175
+        }
+      },
+      "frame": 48,
+      "source_index": 174,
+      "key": "pc4-dev-000137-0"
+    },
+    {
+      "root": "pc4-24400077-p334",
+      "strict": true,
+      "anchor": [
+        81,
+        188,
+        2170,
+        1,
+        5,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              181,
+              2170,
+              1,
+              5,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 176
+        },
+        "straight": {
+          "states": [
+            [
+              73,
+              188,
+              2170,
+              1,
+              5,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 177
+        }
+      },
+      "frame": 48,
+      "source_index": 176,
+      "key": "pc4-dev-000138-0"
+    },
+    {
+      "root": "pc4-24400087-p1028",
+      "strict": true,
+      "anchor": [
+        84,
+        188,
+        5900,
+        0,
+        4,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              183,
+              5910,
+              0,
+              4,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 178
+        },
+        "straight": {
+          "states": [
+            [
+              78,
+              188,
+              5910,
+              0,
+              4,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 179
+        }
+      },
+      "frame": 48,
+      "source_index": 178,
+      "key": "pc4-dev-000139-0"
+    },
+    {
+      "root": "pc4-24400098-p835",
+      "strict": true,
+      "anchor": [
+        82,
+        188,
+        10100,
+        1,
+        12,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              183,
+              10110,
+              1,
+              12,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 180
+        },
+        "straight": {
+          "states": [
+            [
+              77,
+              188,
+              10110,
+              1,
+              12,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 181
+        }
+      },
+      "frame": 48,
+      "source_index": 180,
+      "key": "pc4-dev-000140-0"
+    },
+    {
+      "root": "pc4-24400021-p992",
+      "strict": true,
+      "anchor": [
+        84,
+        188,
+        4100,
+        1,
+        2,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              193,
+              4110,
+              1,
+              2,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 182
+        },
+        "straight": {
+          "states": [
+            [
+              78,
+              188,
+              4110,
+              1,
+              2,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 183
+        }
+      },
+      "frame": 48,
+      "source_index": 182,
+      "key": "pc4-dev-000141-0"
+    },
+    {
+      "root": "pc4-24400010-p300",
+      "strict": true,
+      "anchor": [
+        84,
+        214,
+        810,
+        1,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              208,
+              810,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 184
+        },
+        "straight": {
+          "states": [
+            [
+              90,
+              212,
+              810,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 185
+        }
+      },
+      "frame": 48,
+      "source_index": 184,
+      "key": "pc4-dev-000142-0"
+    },
+    {
+      "root": "pc4-24400015-p119",
+      "strict": true,
+      "anchor": [
+        107,
+        68,
+        560,
+        2,
+        11,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              107,
+              73,
+              570,
+              2,
+              11,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 186
+        },
+        "straight": {
+          "states": [
+            [
+              113,
+              68,
+              570,
+              2,
+              11,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 187
+        }
+      },
+      "frame": 48,
+      "source_index": 186,
+      "key": "pc4-dev-000143-0"
+    },
+    {
+      "root": "pc4-24400059-p119",
+      "strict": true,
+      "anchor": [
+        107,
+        68,
+        560,
+        2,
+        11,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              107,
+              73,
+              570,
+              2,
+              11,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 188
+        },
+        "straight": {
+          "states": [
+            [
+              113,
+              68,
+              570,
+              2,
+              11,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 189
+        }
+      },
+      "frame": 48,
+      "source_index": 188,
+      "key": "pc4-dev-000144-0"
+    },
+    {
+      "root": "pc4-24400062-p119",
+      "strict": true,
+      "anchor": [
+        107,
+        68,
+        560,
+        2,
+        11,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              107,
+              73,
+              570,
+              2,
+              11,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 190
+        },
+        "straight": {
+          "states": [
+            [
+              113,
+              68,
+              570,
+              2,
+              11,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 191
+        }
+      },
+      "frame": 48,
+      "source_index": 190,
+      "key": "pc4-dev-000145-0"
+    },
+    {
+      "root": "pc4-24400060-p173",
+      "strict": true,
+      "anchor": [
+        107,
+        140,
+        740,
+        2,
+        1,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              102,
+              140,
+              740,
+              2,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 192
+        },
+        "straight": {
+          "states": [
+            [
+              107,
+              145,
+              740,
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 193
+        }
+      },
+      "frame": 48,
+      "source_index": 192,
+      "key": "pc4-dev-000146-0"
+    },
+    {
+      "root": "pc4-24400004-p191",
+      "strict": true,
+      "anchor": [
+        107,
+        163,
+        740,
+        2,
+        1,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              112,
+              164,
+              740,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 194
+        },
+        "straight": {
+          "states": [
+            [
+              107,
+              169,
+              740,
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 195
+        }
+      },
+      "frame": 48,
+      "source_index": 194,
+      "key": "pc4-dev-000147-0"
+    },
+    {
+      "root": "pc4-24400041-p125",
+      "strict": true,
+      "anchor": [
+        106,
+        212,
+        560,
+        2,
+        7,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              107,
+              219,
+              560,
+              2,
+              7,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 196
+        },
+        "straight": {
+          "states": [
+            [
+              98,
+              212,
+              560,
+              2,
+              7,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 197
+        }
+      },
+      "frame": 48,
+      "source_index": 196,
+      "key": "pc4-dev-000148-0"
+    },
+    {
+      "root": "pc4-24400091-p488",
+      "strict": true,
+      "anchor": [
+        106,
+        212,
+        3020,
+        0,
+        7,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              107,
+              219,
+              3020,
+              0,
+              7,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 198
+        },
+        "straight": {
+          "states": [
+            [
+              99,
+              212,
+              3030,
+              0,
+              7,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 199
+        }
+      },
+      "frame": 48,
+      "source_index": 198,
+      "key": "pc4-dev-000149-0"
+    },
+    {
+      "root": "pc4-24400082-p402",
+      "strict": true,
+      "anchor": [
+        132,
+        68,
+        1930,
+        1,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              63,
+              1940,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 200
+        },
+        "straight": {
+          "states": [
+            [
+              126,
+              68,
+              1940,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 201
+        }
+      },
+      "frame": 48,
+      "source_index": 200,
+      "key": "pc4-dev-000150-0"
+    },
+    {
+      "root": "pc4-24400030-p853",
+      "strict": true,
+      "anchor": [
+        131,
+        68,
+        3080,
+        0,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              62,
+              3080,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 202
+        },
+        "straight": {
+          "states": [
+            [
+              137,
+              68,
+              3090,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 203
+        }
+      },
+      "frame": 48,
+      "source_index": 202,
+      "key": "pc4-dev-000151-0"
+    },
+    {
+      "root": "pc4-24400035-p157",
+      "strict": true,
+      "anchor": [
+        130,
+        68,
+        850,
+        2,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              63,
+              860,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 204
+        },
+        "straight": {
+          "states": [
+            [
+              136,
+              68,
+              860,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 205
+        }
+      },
+      "frame": 48,
+      "source_index": 204,
+      "key": "pc4-dev-000152-0"
+    },
+    {
+      "root": "pc4-24400065-p157",
+      "strict": true,
+      "anchor": [
+        130,
+        68,
+        850,
+        2,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              63,
+              860,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 206
+        },
+        "straight": {
+          "states": [
+            [
+              136,
+              68,
+              860,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 207
+        }
+      },
+      "frame": 48,
+      "source_index": 206,
+      "key": "pc4-dev-000153-0"
+    },
+    {
+      "root": "pc4-24400090-p635",
+      "strict": true,
+      "anchor": [
+        131,
+        68,
+        2770,
+        1,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              63,
+              2780,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 208
+        },
+        "straight": {
+          "states": [
+            [
+              137,
+              68,
+              2780,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 209
+        }
+      },
+      "frame": 48,
+      "source_index": 208,
+      "key": "pc4-dev-000154-0"
+    },
+    {
+      "root": "pc4-24400095-p157",
+      "strict": true,
+      "anchor": [
+        130,
+        68,
+        850,
+        2,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              63,
+              860,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 210
+        },
+        "straight": {
+          "states": [
+            [
+              136,
+              68,
+              860,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 211
+        }
+      },
+      "frame": 48,
+      "source_index": 210,
+      "key": "pc4-dev-000155-0"
+    },
+    {
+      "root": "pc4-24400097-p581",
+      "strict": true,
+      "anchor": [
+        131,
+        116,
+        3460,
+        0,
+        2,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              109,
+              3460,
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 212
+        },
+        "straight": {
+          "states": [
+            [
+              123,
+              116,
+              3460,
+              0,
+              2,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 213
+        }
+      },
+      "frame": 48,
+      "source_index": 212,
+      "key": "pc4-dev-000156-0"
+    },
+    {
+      "root": "pc4-24400029-p626",
+      "strict": true,
+      "anchor": [
+        132,
+        257,
+        5170,
+        0,
+        9,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              124,
+              260,
+              5170,
+              0,
+              9,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 214
+        },
+        "straight": {
+          "states": [
+            [
+              131,
+              249,
+              5170,
+              0,
+              9,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 215
+        }
+      },
+      "frame": 48,
+      "source_index": 214,
+      "key": "pc4-dev-000157-0"
+    },
+    {
+      "root": "pc4-24400014-p244",
+      "strict": true,
+      "anchor": [
+        132,
+        260,
+        1460,
+        2,
+        2,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              1470,
+              2,
+              2,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 216
+        },
+        "straight": {
+          "states": [
+            [
+              126,
+              260,
+              1470,
+              2,
+              2,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 217
+        }
+      },
+      "frame": 48,
+      "source_index": 216,
+      "key": "pc4-dev-000158-0"
+    },
+    {
+      "root": "pc4-24400019-p282",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        6050,
+        1,
+        16,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              6060,
+              1,
+              16,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 218
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              6060,
+              1,
+              16,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 219
+        }
+      },
+      "frame": 48,
+      "source_index": 218,
+      "key": "pc4-dev-000159-0"
+    },
+    {
+      "root": "pc4-24400025-p282",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        6050,
+        1,
+        13,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              6060,
+              1,
+              13,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 220
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              6060,
+              1,
+              13,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 221
+        }
+      },
+      "frame": 48,
+      "source_index": 220,
+      "key": "pc4-dev-000160-0"
+    },
+    {
+      "root": "pc4-24400038-p282",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        6050,
+        1,
+        13,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              6060,
+              1,
+              13,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 222
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              6060,
+              1,
+              13,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 223
+        }
+      },
+      "frame": 48,
+      "source_index": 222,
+      "key": "pc4-dev-000161-0"
+    },
+    {
+      "root": "pc4-24400048-p282",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        4050,
+        1,
+        12,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              4060,
+              1,
+              12,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 224
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              4060,
+              1,
+              12,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 225
+        }
+      },
+      "frame": 48,
+      "source_index": 224,
+      "key": "pc4-dev-000162-0"
+    },
+    {
+      "root": "pc4-24400056-p489",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        1650,
+        0,
+        5,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              1660,
+              0,
+              5,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 226
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              1660,
+              0,
+              5,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 227
+        }
+      },
+      "frame": 48,
+      "source_index": 226,
+      "key": "pc4-dev-000163-0"
+    },
+    {
+      "root": "pc4-24400066-p559",
+      "strict": true,
+      "anchor": [
+        132,
+        260,
+        4500,
+        1,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              4510,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 228
+        },
+        "straight": {
+          "states": [
+            [
+              127,
+              260,
+              4510,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 229
+        }
+      },
+      "frame": 48,
+      "source_index": 228,
+      "key": "pc4-dev-000164-0"
+    },
+    {
+      "root": "pc4-24400069-p282",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        4050,
+        1,
+        12,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              4060,
+              1,
+              12,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 230
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              4060,
+              1,
+              12,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 231
+        }
+      },
+      "frame": 48,
+      "source_index": 230,
+      "key": "pc4-dev-000165-0"
+    },
+    {
+      "root": "pc4-24400078-p282",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        4050,
+        1,
+        12,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              4060,
+              1,
+              12,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 232
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              4060,
+              1,
+              12,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 233
+        }
+      },
+      "frame": 48,
+      "source_index": 232,
+      "key": "pc4-dev-000166-0"
+    },
+    {
+      "root": "pc4-24400089-p282",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        6050,
+        1,
+        13,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              6060,
+              1,
+              13,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 234
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              6060,
+              1,
+              13,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 235
+        }
+      },
+      "frame": 48,
+      "source_index": 234,
+      "key": "pc4-dev-000167-0"
+    },
+    {
+      "root": "pc4-24400094-p282",
+      "strict": true,
+      "anchor": [
+        130,
+        260,
+        6050,
+        1,
+        16,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              6060,
+              1,
+              16,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 236
+        },
+        "straight": {
+          "states": [
+            [
+              125,
+              260,
+              6060,
+              1,
+              16,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 237
+        }
+      },
+      "frame": 48,
+      "source_index": 236,
+      "key": "pc4-dev-000168-0"
+    },
+    {
+      "root": "pc4-24400005-p1026",
+      "strict": true,
+      "anchor": [
+        132,
+        260,
+        4550,
+        0,
+        2,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              4560,
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 238
+        },
+        "straight": {
+          "states": [
+            [
+              138,
+              260,
+              4560,
+              0,
+              2,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 239
+        }
+      },
+      "frame": 48,
+      "source_index": 238,
+      "key": "pc4-dev-000169-0"
+    },
+    {
+      "root": "pc4-24400013-p108",
+      "strict": true,
+      "anchor": [
+        131,
+        260,
+        480,
+        2,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              490,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 240
+        },
+        "straight": {
+          "states": [
+            [
+              137,
+              260,
+              490,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 241
+        }
+      },
+      "frame": 48,
+      "source_index": 240,
+      "key": "pc4-dev-000170-0"
+    },
+    {
+      "root": "pc4-24400023-p108",
+      "strict": true,
+      "anchor": [
+        131,
+        260,
+        480,
+        2,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              490,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 242
+        },
+        "straight": {
+          "states": [
+            [
+              137,
+              260,
+              490,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 243
+        }
+      },
+      "frame": 48,
+      "source_index": 242,
+      "key": "pc4-dev-000171-0"
+    },
+    {
+      "root": "pc4-24400032-p108",
+      "strict": true,
+      "anchor": [
+        131,
+        260,
+        480,
+        2,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              490,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 244
+        },
+        "straight": {
+          "states": [
+            [
+              137,
+              260,
+              490,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 245
+        }
+      },
+      "frame": 48,
+      "source_index": 244,
+      "key": "pc4-dev-000172-0"
+    },
+    {
+      "root": "pc4-24400042-p107",
+      "strict": true,
+      "anchor": [
+        132,
+        260,
+        470,
+        2,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              480,
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 246
+        },
+        "straight": {
+          "states": [
+            [
+              138,
+              260,
+              480,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 247
+        }
+      },
+      "frame": 48,
+      "source_index": 246,
+      "key": "pc4-dev-000173-0"
+    },
+    {
+      "root": "pc4-24400064-p358",
+      "strict": true,
+      "anchor": [
+        132,
+        260,
+        1350,
+        1,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              255,
+              1360,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 248
+        },
+        "straight": {
+          "states": [
+            [
+              138,
+              260,
+              1360,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 249
+        }
+      },
+      "frame": 48,
+      "source_index": 248,
+      "key": "pc4-dev-000174-0"
+    },
+    {
+      "root": "pc4-24400070-p99",
+      "strict": true,
+      "anchor": [
+        132,
+        260,
+        270,
+        2,
+        13,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              131,
+              253,
+              270,
+              2,
+              13,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 250
+        },
+        "straight": {
+          "states": [
+            [
+              139,
+              260,
+              280,
+              2,
+              13,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 251
+        }
+      },
+      "frame": 48,
+      "source_index": 250,
+      "key": "pc4-dev-000175-0"
+    },
+    {
+      "root": "pc4-24400027-p141",
+      "strict": true,
+      "anchor": [
+        156,
+        68,
+        1180,
+        2,
+        3,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              155,
+              63,
+              1190,
+              2,
+              3,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 252
+        },
+        "straight": {
+          "states": [
+            [
+              162,
+              68,
+              1190,
+              2,
+              3,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 253
+        }
+      },
+      "frame": 48,
+      "source_index": 252,
+      "key": "pc4-dev-000176-0"
+    },
+    {
+      "root": "pc4-24400067-p141",
+      "strict": true,
+      "anchor": [
+        156,
+        68,
+        1180,
+        2,
+        3,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              155,
+              63,
+              1190,
+              2,
+              3,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 254
+        },
+        "straight": {
+          "states": [
+            [
+              162,
+              68,
+              1190,
+              2,
+              3,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 255
+        }
+      },
+      "frame": 48,
+      "source_index": 254,
+      "key": "pc4-dev-000177-0"
+    },
+    {
+      "root": "pc4-24400031-p507",
+      "strict": true,
+      "anchor": [
+        154,
+        212,
+        1340,
+        0,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              155,
+              207,
+              1340,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 256
+        },
+        "straight": {
+          "states": [
+            [
+              160,
+              212,
+              1340,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 257
+        }
+      },
+      "frame": 48,
+      "source_index": 256,
+      "key": "pc4-dev-000178-0"
+    },
+    {
+      "root": "pc4-24400057-p1447",
+      "strict": true,
+      "anchor": [
+        156,
+        212,
+        12010,
+        0,
+        2,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              155,
+              206,
+              12010,
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 258
+        },
+        "straight": {
+          "states": [
+            [
+              163,
+              212,
+              12010,
+              0,
+              2,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 259
+        }
+      },
+      "frame": 48,
+      "source_index": 258,
+      "key": "pc4-dev-000179-0"
+    },
+    {
+      "root": "pc4-24400026-p396",
+      "strict": true,
+      "anchor": [
+        155,
+        260,
+        2230,
+        1,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              155,
+              254,
+              2230,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 260
+        },
+        "straight": {
+          "states": [
+            [
+              161,
+              260,
+              2240,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 261
+        }
+      },
+      "frame": 48,
+      "source_index": 260,
+      "key": "pc4-dev-000180-0"
+    },
+    {
+      "root": "pc4-24400055-p322",
+      "strict": true,
+      "anchor": [
+        155,
+        260,
+        1180,
+        1,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              155,
+              255,
+              1190,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 262
+        },
+        "straight": {
+          "states": [
+            [
+              160,
+              260,
+              1190,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 263
+        }
+      },
+      "frame": 48,
+      "source_index": 262,
+      "key": "pc4-dev-000181-0"
+    },
+    {
+      "root": "pc4-24400061-p516",
+      "strict": true,
+      "anchor": [
+        179,
+        163,
+        2530,
+        1,
+        1,
+        0,
+        3
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              174,
+              164,
+              2530,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 264
+        },
+        "straight": {
+          "states": [
+            [
+              179,
+              169,
+              2530,
+              1,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 265
+        }
+      },
+      "frame": 48,
+      "source_index": 264,
+      "key": "pc4-dev-000182-0"
+    },
+    {
+      "root": "pc4-24400034-p608",
+      "strict": true,
+      "anchor": [
+        178,
+        188,
+        1980,
+        0,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              179,
+              183,
+              1980,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 266
+        },
+        "straight": {
+          "states": [
+            [
+              184,
+              188,
+              1980,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 267
+        }
+      },
+      "frame": 48,
+      "source_index": 266,
+      "key": "pc4-dev-000183-0"
+    },
+    {
+      "root": "pc4-24400003-p344",
+      "strict": true,
+      "anchor": [
+        178,
+        212,
+        2810,
+        0,
+        9,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              179,
+              218,
+              2820,
+              0,
+              9,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 268
+        },
+        "straight": {
+          "states": [
+            [
+              184,
+              212,
+              2820,
+              0,
+              9,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 269
+        }
+      },
+      "frame": 48,
+      "source_index": 268,
+      "key": "pc4-dev-000184-0"
+    },
+    {
+      "root": "pc4-24400012-p286",
+      "strict": true,
+      "anchor": [
+        178,
+        212,
+        940,
+        1,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              179,
+              216,
+              950,
+              1,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 270
+        },
+        "straight": {
+          "states": [
+            [
+              184,
+              212,
+              950,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 271
+        }
+      },
+      "frame": 48,
+      "source_index": 270,
+      "key": "pc4-dev-000185-0"
+    },
+    {
+      "root": "pc4-24400054-p312",
+      "strict": true,
+      "anchor": [
+        178,
+        212,
+        1540,
+        1,
+        3,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              179,
+              217,
+              1550,
+              1,
+              3,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 272
+        },
+        "straight": {
+          "states": [
+            [
+              184,
+              212,
+              1550,
+              1,
+              3,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 273
+        }
+      },
+      "frame": 48,
+      "source_index": 272,
+      "key": "pc4-dev-000186-0"
+    },
+    {
+      "root": "pc4-24400075-p291",
+      "strict": true,
+      "anchor": [
+        180,
+        212,
+        1150,
+        2,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              179,
+              216,
+              1160,
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 274
+        },
+        "straight": {
+          "states": [
+            [
+              185,
+              212,
+              1160,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 275
+        }
+      },
+      "frame": 48,
+      "source_index": 274,
+      "key": "pc4-dev-000187-0"
+    },
+    {
+      "root": "pc4-24400092-p283",
+      "strict": true,
+      "anchor": [
+        180,
+        212,
+        1450,
+        1,
+        3,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              179,
+              216,
+              1460,
+              1,
+              3,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 276
+        },
+        "straight": {
+          "states": [
+            [
+              185,
+              212,
+              1460,
+              1,
+              3,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 277
+        }
+      },
+      "frame": 48,
+      "source_index": 276,
+      "key": "pc4-dev-000188-0"
+    },
+    {
+      "root": "pc4-24400006-p647",
+      "strict": true,
+      "anchor": [
+        202,
+        36,
+        2670,
+        0,
+        1,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              203,
+              41,
+              2670,
+              0,
+              1,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 278
+        },
+        "straight": {
+          "states": [
+            [
+              208,
+              36,
+              2680,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 279
+        }
+      },
+      "frame": 48,
+      "source_index": 278,
+      "key": "pc4-dev-000189-0"
+    },
+    {
+      "root": "pc4-24400049-p476",
+      "strict": true,
+      "anchor": [
+        202,
+        36,
+        4720,
+        0,
+        11,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              203,
+              42,
+              4730,
+              0,
+              11,
+              0,
+              3
+            ]
+          ],
+          "keys": [
+            3
+          ],
+          "source_index": 280
+        },
+        "straight": {
+          "states": [
+            [
+              208,
+              36,
+              4730,
+              0,
+              11,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 281
+        }
+      },
+      "frame": 48,
+      "source_index": 280,
+      "key": "pc4-dev-000190-0"
+    },
+    {
+      "root": "pc4-24400081-p678",
+      "strict": true,
+      "anchor": [
+        203,
+        68,
+        4230,
+        0,
+        7,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              208,
+              68,
+              4240,
+              0,
+              7,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 282
+        },
+        "straight": {
+          "states": [
+            [
+              203,
+              61,
+              4230,
+              0,
+              7,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 283
+        }
+      },
+      "frame": 48,
+      "source_index": 282,
+      "key": "pc4-dev-000191-0"
+    },
+    {
+      "root": "pc4-24400016-p971",
+      "strict": true,
+      "anchor": [
+        204,
+        68,
+        9270,
+        0,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              203,
+              62,
+              9270,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 284
+        },
+        "straight": {
+          "states": [
+            [
+              197,
+              68,
+              9270,
+              0,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 285
+        }
+      },
+      "frame": 48,
+      "source_index": 284,
+      "key": "pc4-dev-000192-0"
+    },
+    {
+      "root": "pc4-24400071-p750",
+      "strict": true,
+      "anchor": [
+        203,
+        91,
+        5130,
+        0,
+        1,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              208,
+              92,
+              5140,
+              0,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 286
+        },
+        "straight": {
+          "states": [
+            [
+              203,
+              86,
+              5140,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 287
+        }
+      },
+      "frame": 48,
+      "source_index": 286,
+      "key": "pc4-dev-000193-0"
+    },
+    {
+      "root": "pc4-24400018-p338",
+      "strict": true,
+      "anchor": [
+        203,
+        188,
+        930,
+        0,
+        17,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              203,
+              182,
+              940,
+              0,
+              17,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 288
+        },
+        "straight": {
+          "states": [
+            [
+              209,
+              188,
+              940,
+              0,
+              17,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 289
+        }
+      },
+      "frame": 48,
+      "source_index": 288,
+      "key": "pc4-dev-000194-0"
+    },
+    {
+      "root": "pc4-24400039-p338",
+      "strict": true,
+      "anchor": [
+        203,
+        188,
+        930,
+        0,
+        17,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              203,
+              182,
+              940,
+              0,
+              17,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 290
+        },
+        "straight": {
+          "states": [
+            [
+              209,
+              188,
+              940,
+              0,
+              17,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 291
+        }
+      },
+      "frame": 48,
+      "source_index": 290,
+      "key": "pc4-dev-000195-0"
+    },
+    {
+      "root": "pc4-24400076-p420",
+      "strict": true,
+      "anchor": [
+        202,
+        188,
+        1490,
+        0,
+        5,
+        0,
+        4
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              203,
+              183,
+              1500,
+              0,
+              5,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 292
+        },
+        "straight": {
+          "states": [
+            [
+              208,
+              188,
+              1500,
+              0,
+              5,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 293
+        }
+      },
+      "frame": 48,
+      "source_index": 292,
+      "key": "pc4-dev-000196-0"
+    },
+    {
+      "root": "pc4-24400007-p404",
+      "strict": false,
+      "anchor": [
+        83,
+        138,
+        3100,
+        1,
+        1,
+        0,
+        1
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              89,
+              140,
+              3100,
+              1,
+              1,
+              0,
+              4
+            ]
+          ],
+          "keys": [
+            4
+          ],
+          "source_index": 294
+        },
+        "straight": {
+          "states": [
+            [
+              83,
+              131,
+              3100,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 295
+        }
+      },
+      "frame": 48,
+      "source_index": 294,
+      "key": "pc4-dev-000197-0"
+    },
+    {
+      "root": "pc4-24400046-p882",
+      "strict": false,
+      "anchor": [
+        81,
+        140,
+        4230,
+        0,
+        1,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              134,
+              4230,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 296
+        },
+        "straight": {
+          "states": [
+            [
+              74,
+              140,
+              4230,
+              0,
+              1,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 297
+        }
+      },
+      "frame": 48,
+      "source_index": 296,
+      "key": "pc4-dev-000198-0"
+    },
+    {
+      "root": "pc4-24400073-p855",
+      "strict": false,
+      "anchor": [
+        85,
+        188,
+        4200,
+        0,
+        2,
+        0,
+        2
+      ],
+      "branches": {
+        "turn": {
+          "states": [
+            [
+              83,
+              183,
+              4210,
+              0,
+              2,
+              0,
+              1
+            ]
+          ],
+          "keys": [
+            1
+          ],
+          "source_index": 298
+        },
+        "straight": {
+          "states": [
+            [
+              79,
+              188,
+              4210,
+              0,
+              2,
+              0,
+              2
+            ]
+          ],
+          "keys": [
+            2
+          ],
+          "source_index": 299
+        }
+      },
+      "frame": 48,
+      "source_index": 298,
+      "key": "pc4-dev-000199-0"
+    }
+  ]
+}

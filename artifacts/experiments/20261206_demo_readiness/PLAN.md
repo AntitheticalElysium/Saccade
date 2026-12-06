@@ -1,0 +1,7 @@
+# Bounded demo readiness checks
+
+Keep world checkpoints frozen. Test the actual v2 CLI and the pinned renderer with its matching detailed bundle. Screen a small set of existing sealed starting states as demo rehearsals, not as a new unbiased steering estimate. Take the first ten roots where the archived v2 output steered both ways correctly, using the saved order. Rehearse both exact commands on the real CPU demo path and a second seed, inspect what the display reader sees, then use the best verified start for a renderer check. A chosen start is a technical rehearsal, not a guarantee about arbitrary input.
+
+Independently fill the missing held-reversal and natural open-junction readings with one bounded CPU pass, using a near-branch-age 48-frame factual warm and the exact four-step sampler. Use all deduplicated held roots and all open-junction roots. Compare the matched commands, full 10-step held continuations, immediate directions, and paired key versus no-key on natural turns. This is secondary to the full-history sealed steering comparison. Preserve the exact engine paths and account for missing positions.
+
+The release path consumes keyboard state once per generated frame. Test a fast press/release arriving between ticks. Any input-only fix must preserve deliberate holds, key priority, focus loss and restart, and feed commands only to the model. Do not add display-driven motion or train any world.

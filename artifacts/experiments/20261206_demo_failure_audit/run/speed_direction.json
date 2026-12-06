@@ -1,0 +1,116 @@
+{
+  "v2": {
+    "turn": {
+      "draws": 192,
+      "missing": 7,
+      "stopped": 14,
+      "direction_correct": 91,
+      "all_readable_median_speed": 0.8154099765014543,
+      "correct_median_speed": 0.9408685008676432
+    },
+    "straight": {
+      "draws": 192,
+      "missing": 8,
+      "stopped": 20,
+      "direction_correct": 120,
+      "all_readable_median_speed": 0.7510361604680953,
+      "correct_median_speed": 0.8168414123671951
+    }
+  },
+  "v3": {
+    "turn": {
+      "draws": 192,
+      "missing": 5,
+      "stopped": 30,
+      "direction_correct": 67,
+      "all_readable_median_speed": 0.7240863215613539,
+      "correct_median_speed": 1.0381918682429365
+    },
+    "straight": {
+      "draws": 192,
+      "missing": 6,
+      "stopped": 19,
+      "direction_correct": 105,
+      "all_readable_median_speed": 0.6507529037618334,
+      "correct_median_speed": 0.7227623149578261
+    }
+  },
+  "v3_raw": {
+    "turn": {
+      "draws": 192,
+      "missing": 5,
+      "stopped": 32,
+      "direction_correct": 63,
+      "all_readable_median_speed": 0.6923716163066287,
+      "correct_median_speed": 1.028124202229949
+    },
+    "straight": {
+      "draws": 192,
+      "missing": 5,
+      "stopped": 21,
+      "direction_correct": 108,
+      "all_readable_median_speed": 0.6451416134721507,
+      "correct_median_speed": 0.7805693645269283
+    }
+  },
+  "control": {
+    "turn": {
+      "draws": 192,
+      "missing": 12,
+      "stopped": 13,
+      "direction_correct": 91,
+      "all_readable_median_speed": 0.9312995874092429,
+      "correct_median_speed": 1.0667257879313703
+    },
+    "straight": {
+      "draws": 192,
+      "missing": 12,
+      "stopped": 11,
+      "direction_correct": 119,
+      "all_readable_median_speed": 0.8458399497037965,
+      "correct_median_speed": 0.8720167655140031
+    }
+  },
+  "dose": {
+    "turn": {
+      "draws": 192,
+      "missing": 4,
+      "stopped": 10,
+      "direction_correct": 114,
+      "all_readable_median_speed": 0.9398538709023727,
+      "correct_median_speed": 1.0564898928461512
+    },
+    "straight": {
+      "draws": 192,
+      "missing": 4,
+      "stopped": 9,
+      "direction_correct": 135,
+      "all_readable_median_speed": 0.8746836758188719,
+      "correct_median_speed": 0.8932102671748247
+    }
+  },
+  "both_correct_v3": {
+    "turn": {
+      "n": 49,
+      "reference": 1.0267750247628373,
+      "test": 1.0728203401973906
+    },
+    "straight": {
+      "n": 91,
+      "reference": 0.8651922335437078,
+      "test": 0.7227623149578261
+    }
+  },
+  "both_correct_dose": {
+    "turn": {
+      "n": 88,
+      "reference": 1.0782818158031238,
+      "test": 1.1425865444382768
+    },
+    "straight": {
+      "n": 115,
+      "reference": 0.889142809832623,
+      "test": 0.9327147315069909
+    }
+  }
+}

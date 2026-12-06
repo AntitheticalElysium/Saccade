@@ -288,3 +288,33 @@ either class. It is a counterexample to evaluating learned salience by a fixed
 class ordering. The diagnostic uses exact observations and ignores creatures.
 
 Reproduce with `.venv/bin/python -m artifacts.experiments.20261123_place_memory.path_entry_value`.
+
+## Two-hypothesis coarse-pixel odometry (11-23)
+
+On 48 DEV episodes sampled with seed 20261123 from the non-random episodes of
+at least 64 transitions, score the first 256 transitions per episode. For each
+movement command, compare staying with moving one cell in the commanded direction.
+Use 3×3 RGB pooling per map cell, the common overlap of the two alignments, and
+the lowest 80% of per-cell residuals after excluding the player. The estimate uses
+only the command and consecutive coarse observations. Simulator labels score
+realized motion and define the light strata. Integrating the commanded displacement
+is the comparison.
+
+| Panel | N | Coarse-pixel alignment | Command only |
+|---|---:|---:|---:|
+| All transitions | 10,868 | 92.46% | 91.06% |
+| Movement commands | 5,422 | 84.89% | 82.07% |
+| Movement commands that moved | 4,450 | 82.22% | 100.00% |
+| Blocked movement commands | 972 | 97.12% | 0.00% |
+| Movement commands at light < 0.5 | 2,232 | 71.73% | 81.23% |
+| Exact displacement over rolling 16-transition windows | 10,148 | 65.96% | 32.75% |
+
+Accuracy in the lowest decile of residual margins is 62.98% on 543 movement
+commands. This is a confidence diagnostic from the same panel. Pooling and
+alignment took 0.178 CPU ms per transition on preloaded frames, excluding I/O.
+This baseline is feasible to compute, but disagreement after integration makes it
+unsafe as the sole address writer. The earlier action-constrained visual reader
+was measured on a different, forked panel. Neither result verifies generated
+motion, calibration, or recovery after writing at the wrong address.
+
+Reproduce with `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 JAX_PLATFORMS=cpu .venv/bin/python -m artifacts.experiments.20261123_place_memory.coarse_odometry_audit`.

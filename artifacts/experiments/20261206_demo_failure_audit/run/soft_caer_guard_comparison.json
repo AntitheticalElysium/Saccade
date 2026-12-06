@@ -1,0 +1,52 @@
+{
+  "open": {
+    "missing": [
+      -0.09544737153215638,
+      -0.184093079723811,
+      -0.02546820639017744
+    ],
+    "flicker": [
+      -0.1375,
+      -0.27083333333333337,
+      -0.008229166666666272
+    ]
+  },
+  "events": {
+    "ready": {
+      "control": {
+        "ready_phase": 0,
+        "factual_ready_phase": 16,
+        "fright": 0
+      },
+      "caer": {
+        "ready_phase": 0,
+        "factual_ready_phase": 14,
+        "fright": 0
+      }
+    },
+    "energizer": {
+      "control": {
+        "ready_phase": 0,
+        "factual_ready_phase": 0,
+        "fright": 13
+      },
+      "caer": {
+        "ready_phase": 0,
+        "factual_ready_phase": 0,
+        "fright": 13
+      }
+    },
+    "play": {
+      "control": {
+        "ready_phase": 0,
+        "factual_ready_phase": 0,
+        "fright": 3
+      },
+      "caer": {
+        "ready_phase": 0,
+        "factual_ready_phase": 0,
+        "fright": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "train_frames": 1920,
+  "dev_frames": 1024,
+  "dev_episodes": 64,
+  "coarse": {
+    "digit_accuracy": 0.8703961968421936,
+    "exact": 314,
+    "exact_fraction": 0.306640625,
+    "novel_value_cases": 117,
+    "exact_novel_values": 15,
+    "digit_accuracy_by_place": [
+      1.0,
+      1.0,
+      0.9970703125,
+      0.9091796875,
+      0.4375,
+      0.7490234375,
+      1.0
+    ]
+  },
+  "sharp": {
+    "digit_accuracy": 0.98828125,
+    "exact": 954,
+    "exact_fraction": 0.931640625,
+    "novel_value_cases": 117,
+    "exact_novel_values": 94,
+    "digit_accuracy_by_place": [
+      1.0,
+      1.0,
+      1.0,
+      0.970703125,
+      0.9755859375,
+      0.9716796875,
+      1.0
+    ]
+  }
+}

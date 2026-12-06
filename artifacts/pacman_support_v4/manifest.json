@@ -1,0 +1,975 @@
+{
+  "format": "d4mj_episode_store_v1",
+  "kind": "pacman_support_v4",
+  "complete": true,
+  "episodes": 32510,
+  "transitions": 2208233,
+  "observations": 2240743,
+  "codec": "zlib6_packed",
+  "k_updates_per_frame": 6,
+  "frame": [
+    288,
+    224,
+    3
+  ],
+  "actions": [
+    "none",
+    "up",
+    "left",
+    "down",
+    "right"
+  ],
+  "engine_revision": "7407174c1d6a38be8cd230577489e39e0873145b",
+  "split_counts": {
+    "train": 31818,
+    "monitor": 32,
+    "dev": 300,
+    "final": 360
+  },
+  "episode_plan_sha256": {
+    "train_episodes.jsonl": "f5f59fdf703e466c0005a8e559dc7ab63c876ed45dff04a4924f3b256d5a3c48",
+    "monitor_episodes.jsonl": "0338204931bc02cf5d2f6c6b559932d7976b9267cc933e72e8c66da4a2cc525a",
+    "dev_episodes.jsonl": "d7ef8c9e2b026718a53720b43b857d88a10022477cfc789fcad43484ecbe4a93",
+    "final_episodes.jsonl": "c3f41f03bd928f3167215524f37ba846c9fd2b8a80dec3b01ac23ee5994a4087"
+  },
+  "monitor_fraction": 0.0,
+  "shards": [
+    {
+      "file": "shard-000000.pt",
+      "sha256": "2f2c1613b9c9816beada839f77a01caee4d53d5ba7983daf37709a05966dea04",
+      "episodes": 14,
+      "transitions": 15693
+    },
+    {
+      "file": "shard-000001.pt",
+      "sha256": "50433a9db8628d0376bd094fb9645460d2edade201baaee01a9c5f7bc8355321",
+      "episodes": 16,
+      "transitions": 14544
+    },
+    {
+      "file": "shard-000002.pt",
+      "sha256": "4f12dc4a82d621e8ea489bc1ef7a74fd775ae97d31b0c8b2c544af9508345a2c",
+      "episodes": 17,
+      "transitions": 14425
+    },
+    {
+      "file": "shard-000003.pt",
+      "sha256": "bbe5d74d789f8ab56e67384771a8827e424be53ce3268523e303eb68f507039a",
+      "episodes": 16,
+      "transitions": 14737
+    },
+    {
+      "file": "shard-000004.pt",
+      "sha256": "391a74cc13e516d162ddfd30adb653589e7bff636cc34b666b7d99a63cce063b",
+      "episodes": 16,
+      "transitions": 14547
+    },
+    {
+      "file": "shard-000005.pt",
+      "sha256": "b9941abba923233ae715f281694c6e226c4cf503f1dabb25acaec03cc9a0c589",
+      "episodes": 16,
+      "transitions": 14739
+    },
+    {
+      "file": "shard-000006.pt",
+      "sha256": "3d1fa191b5a07917bd9d1c08ad9c1c00a9124a0ed0eaeb06c882409c0ee05ba0",
+      "episodes": 12,
+      "transitions": 14766
+    },
+    {
+      "file": "shard-000007.pt",
+      "sha256": "47be153573c13326a0ac90a37666748370bba3c9385275eaeda8258669fd600c",
+      "episodes": 16,
+      "transitions": 14725
+    },
+    {
+      "file": "shard-000008.pt",
+      "sha256": "6406b9afce4332056745627ac77b3fa86e37fbafe45030051e1e4683e3f32fad",
+      "episodes": 17,
+      "transitions": 14382
+    },
+    {
+      "file": "shard-000009.pt",
+      "sha256": "7ab1494ebfc35839e658bc16bc2a74b3ae2dd826eedc5aab28c08aad73574f8b",
+      "episodes": 15,
+      "transitions": 14575
+    },
+    {
+      "file": "shard-000010.pt",
+      "sha256": "219b918cd578583a5d0319fe4bea864196b76e1e13012d24f2c5d2bc55218172",
+      "episodes": 15,
+      "transitions": 14755
+    },
+    {
+      "file": "shard-000011.pt",
+      "sha256": "2fe0199e09230dde917e55796379c93d721069999d13ed82f63b26cedb347b2f",
+      "episodes": 16,
+      "transitions": 13661
+    },
+    {
+      "file": "shard-000012.pt",
+      "sha256": "ee8449db5d633501567c78665614a9d8968dffa6887415399b25047ae25c9a5a",
+      "episodes": 15,
+      "transitions": 16638
+    },
+    {
+      "file": "shard-000013.pt",
+      "sha256": "3ba72c9e73f6e0b1d09ebbc26cfb41e45d1f25b60b24d347f34550aa448ee7f2",
+      "episodes": 16,
+      "transitions": 15911
+    },
+    {
+      "file": "shard-000014.pt",
+      "sha256": "56918e71b0d71cd027f7f7fa55fb302414a29715e3c0ebdd3370b8405c434964",
+      "episodes": 15,
+      "transitions": 14600
+    },
+    {
+      "file": "shard-000015.pt",
+      "sha256": "c2be2cc7a8e313fd4b98957ed52567d806d1bd67b354867328a17fe3eb2bc175",
+      "episodes": 14,
+      "transitions": 14383
+    },
+    {
+      "file": "shard-000016.pt",
+      "sha256": "63748fc191a14e6541c8714a4a43ea8cc2153bf144c3334f68e72f597fbcb07f",
+      "episodes": 13,
+      "transitions": 15379
+    },
+    {
+      "file": "shard-000017.pt",
+      "sha256": "55bba92d71540aad62150540c983b64ecc88ba210c2b23ced9c2e954c3159532",
+      "episodes": 14,
+      "transitions": 14403
+    },
+    {
+      "file": "shard-000018.pt",
+      "sha256": "e0c2ab77503697c0a902d61ffd6c8476dbbe48a60c459a65b7b003dbc37158b8",
+      "episodes": 14,
+      "transitions": 14894
+    },
+    {
+      "file": "shard-000019.pt",
+      "sha256": "d2171c522163d28dabce2b2e30f542ed204776855a6fe524fc2924fb7d6f497d",
+      "episodes": 12,
+      "transitions": 14528
+    },
+    {
+      "file": "shard-000020.pt",
+      "sha256": "993e8af4c799e4f44f5ddcbeaaf71c39d6393d24e43620b6fe1f9804ec586e74",
+      "episodes": 15,
+      "transitions": 14119
+    },
+    {
+      "file": "shard-000021.pt",
+      "sha256": "2c32b4305c32be114e659903054d95d60b8e41135c70d331cc53a98eb0fd0af9",
+      "episodes": 16,
+      "transitions": 15061
+    },
+    {
+      "file": "shard-000022.pt",
+      "sha256": "072ae2583543ce75be4088d149c998259dc5c196c194e8b7a719c43cf71988a9",
+      "episodes": 15,
+      "transitions": 16309
+    },
+    {
+      "file": "shard-000023.pt",
+      "sha256": "a4a780cda66b9a162e95ab9f0ef54e2c606778a4e793a65ab696e68b1f1b9b7f",
+      "episodes": 13,
+      "transitions": 14607
+    },
+    {
+      "file": "shard-000024.pt",
+      "sha256": "b38a6976c15b61a5e7110d66e5355ba5e1e1c67768938fe1d1f40ef393c05b5e",
+      "episodes": 17,
+      "transitions": 14592
+    },
+    {
+      "file": "shard-000025.pt",
+      "sha256": "da51c1d0ea2cf60ba356ed970d23fa4e47378c1a80223e8ee2a61d02341608f0",
+      "episodes": 16,
+      "transitions": 14022
+    },
+    {
+      "file": "shard-000026.pt",
+      "sha256": "cf219fea3ed7941ddef2974ea32266764e7f492a27fa4906d9e4ab9069e3c993",
+      "episodes": 15,
+      "transitions": 14713
+    },
+    {
+      "file": "shard-000027.pt",
+      "sha256": "f03607bda1f41d839cca84cb8e35cf1b6f500822fc56340e2ac38a2f9ff1bca3",
+      "episodes": 15,
+      "transitions": 14245
+    },
+    {
+      "file": "shard-000028.pt",
+      "sha256": "a57b0968304ec4bda8a6822ff841a4c59ec422a8519e9c99a77e7c173fa9ab9f",
+      "episodes": 15,
+      "transitions": 14845
+    },
+    {
+      "file": "shard-000029.pt",
+      "sha256": "c42150eab0755819a74de68ad827ba4fb012aac4009287afd6a24c87afacd73b",
+      "episodes": 16,
+      "transitions": 14140
+    },
+    {
+      "file": "shard-000030.pt",
+      "sha256": "3e7670937495900863918e9fd30dad5c3bedd6c508030b75d010909647f5c0f9",
+      "episodes": 17,
+      "transitions": 14834
+    },
+    {
+      "file": "shard-000031.pt",
+      "sha256": "9d1b3c9e4cabfd1cc7dd817b20bc28a25805902ebc82576f0d96530a12b279dd",
+      "episodes": 17,
+      "transitions": 14393
+    },
+    {
+      "file": "shard-000032.pt",
+      "sha256": "fd7f11772f64555e0c579952a43d4bfc8848a683a5cb9634f6a6a409a16abe8e",
+      "episodes": 15,
+      "transitions": 15225
+    },
+    {
+      "file": "shard-000033.pt",
+      "sha256": "9df01b5338e99ee0ea982dead36df6c24edf26a427a3ef4f23f8de792fa9e3ad",
+      "episodes": 15,
+      "transitions": 13992
+    },
+    {
+      "file": "shard-000034.pt",
+      "sha256": "32435412bd85929381174c59a3e271eca32ef85dd9bba5b1a548d30de1968b8c",
+      "episodes": 11,
+      "transitions": 14129
+    },
+    {
+      "file": "shard-000035.pt",
+      "sha256": "1233f8ca824b794bc809df975544c60a84163d637ce6ff39e915ecf6de18aa5d",
+      "episodes": 14,
+      "transitions": 13066
+    },
+    {
+      "file": "shard-000036.pt",
+      "sha256": "f4ba118d7b221bc163de683f2c3255f7c83ad8ffb235d5afe66a3eccc6ce14b5",
+      "episodes": 15,
+      "transitions": 13529
+    },
+    {
+      "file": "shard-000037.pt",
+      "sha256": "d16b4d6134d4eb28a6ba5bc8b9cd88b0925c2fab6c748e5a4e5481d95f759344",
+      "episodes": 15,
+      "transitions": 15329
+    },
+    {
+      "file": "shard-000038.pt",
+      "sha256": "50c52ae41bd47c17a8dd3c4100ebb252bba83e47bb701d07150abf9f445526a4",
+      "episodes": 10,
+      "transitions": 14452
+    },
+    {
+      "file": "shard-000039.pt",
+      "sha256": "a77a61eb8debfd172229c6ef96d619b9e8a8ff7839869015da6a8866b8b96a6d",
+      "episodes": 13,
+      "transitions": 14340
+    },
+    {
+      "file": "shard-000040.pt",
+      "sha256": "319737a512ad04c896217bca8b846ae586b74eb028a945bbf65f594d558cc607",
+      "episodes": 11,
+      "transitions": 14133
+    },
+    {
+      "file": "shard-000041.pt",
+      "sha256": "bd918dc8624b2d68f2b2fb6e1d6ba99c160fb07b16fb5fc8186792c31cab041b",
+      "episodes": 13,
+      "transitions": 14502
+    },
+    {
+      "file": "shard-000042.pt",
+      "sha256": "b78c26ed0bc0f46e55f77b4d336d38f1e8a03c5cb18b57477761bcefb501c456",
+      "episodes": 11,
+      "transitions": 14067
+    },
+    {
+      "file": "shard-000043.pt",
+      "sha256": "b4299e58558db40f72431cf5f3c6dae5e8f3b5d71e9629178532301993c63069",
+      "episodes": 11,
+      "transitions": 13505
+    },
+    {
+      "file": "shard-000044.pt",
+      "sha256": "844f0e79a76f4c26c0deab778ee187113e08d5eabdc81902dba8677e589b032b",
+      "episodes": 11,
+      "transitions": 15503
+    },
+    {
+      "file": "shard-000045.pt",
+      "sha256": "0eb817abda66035be542ffea41be5b5a2c83a2972d8a46b5c2d3c9b85a61783e",
+      "episodes": 10,
+      "transitions": 15503
+    },
+    {
+      "file": "shard-000046.pt",
+      "sha256": "a4cae877413f0f3895b53546fa085f01957b12f7ed69b67c8d3ffe1133c9974b",
+      "episodes": 10,
+      "transitions": 15047
+    },
+    {
+      "file": "shard-000047.pt",
+      "sha256": "5df5bec368ef12243f5e65e92f83c508bb35aa6f31a7e0b9226c1ea9e75914a3",
+      "episodes": 15,
+      "transitions": 13752
+    },
+    {
+      "file": "shard-000048.pt",
+      "sha256": "a4ebb6ef753f8fd1a77fe0a02518d67c3f232ba4efba8dca64fc7264a7423402",
+      "episodes": 14,
+      "transitions": 15341
+    },
+    {
+      "file": "shard-000049.pt",
+      "sha256": "8076e55cf254c2c382fe24df73eebcebb7a21de640fd0a27c73f6632f71b9f85",
+      "episodes": 13,
+      "transitions": 13797
+    },
+    {
+      "file": "shard-000050.pt",
+      "sha256": "bbb62181883c287e9d239ecec60edafe7db5d510a6f5c19132ff416d142f0973",
+      "episodes": 22,
+      "transitions": 13530
+    },
+    {
+      "file": "shard-000051.pt",
+      "sha256": "fd3d7e30803e353950d831a422de2c258bbc9659ecf3318b623af1a1a9f0516a",
+      "episodes": 23,
+      "transitions": 14733
+    },
+    {
+      "file": "shard-000052.pt",
+      "sha256": "83530d757625436e7f02da477aeae06fa432a871d5df2ad98eb1fecd3aed4074",
+      "episodes": 24,
+      "transitions": 14263
+    },
+    {
+      "file": "shard-000053.pt",
+      "sha256": "ccda95c404e9bbfafa74a550fe3f133ff33b0e6835917f8f035cfdc945b34513",
+      "episodes": 20,
+      "transitions": 14231
+    },
+    {
+      "file": "shard-000054.pt",
+      "sha256": "b481c681501bc551a2929844463fc9d9555f0ac5e34d3b3d4311891772799772",
+      "episodes": 23,
+      "transitions": 13584
+    },
+    {
+      "file": "shard-000055.pt",
+      "sha256": "83ebb5406d982a2b41290efadb4fd7969e35c7fb78671f6631359eff6c68bf69",
+      "episodes": 24,
+      "transitions": 14414
+    },
+    {
+      "file": "shard-000056.pt",
+      "sha256": "3ef969e29b5d35f410c2af6aab08cf739198996d271af5660f7933c516916301",
+      "episodes": 22,
+      "transitions": 14231
+    },
+    {
+      "file": "shard-000057.pt",
+      "sha256": "9bcd6473693209447d7186b0bf4658d9ddee40cd69609b64bfadbb7b43d04c44",
+      "episodes": 24,
+      "transitions": 13707
+    },
+    {
+      "file": "shard-000058.pt",
+      "sha256": "dc2c6aa0749e09addbf2d8de207bdf26081d327a9365d088db9e814ed236f650",
+      "episodes": 20,
+      "transitions": 14037
+    },
+    {
+      "file": "shard-000059.pt",
+      "sha256": "586ab8f98140a5462e579b82c316fe3ab405bbaf43d0f05d1f870afdbe2cf63e",
+      "episodes": 24,
+      "transitions": 14446
+    },
+    {
+      "file": "shard-000060.pt",
+      "sha256": "fc2c65a53c3c74a08b6c767641a612822c3497606ecd1e7388955901652ae203",
+      "episodes": 18,
+      "transitions": 14900
+    },
+    {
+      "file": "shard-000061.pt",
+      "sha256": "7124e09942e9ffce4f0dc9d15df2e45d4c3ca641d8ac118b326211be814966bb",
+      "episodes": 22,
+      "transitions": 14052
+    },
+    {
+      "file": "shard-000062.pt",
+      "sha256": "9ae5ea202676fa983ca86638fdf3b44ddd311e742bb69485ea5e4685770bcb88",
+      "episodes": 24,
+      "transitions": 14081
+    },
+    {
+      "file": "shard-000063.pt",
+      "sha256": "4252139a970987961088481ba9fa240137bc78d5efcea793c2dcb9b2783425bc",
+      "episodes": 20,
+      "transitions": 14369
+    },
+    {
+      "file": "shard-000064.pt",
+      "sha256": "ea61e0cbf6b9cfec44add75302e6688b700e06ac3f5878f991d3bd0b53145eda",
+      "episodes": 17,
+      "transitions": 13951
+    },
+    {
+      "file": "shard-000065.pt",
+      "sha256": "9417da00535ca8e1137f0d17c7cd0e6f4c155781f915fd429c431b724bc2023f",
+      "episodes": 17,
+      "transitions": 14982
+    },
+    {
+      "file": "shard-000066.pt",
+      "sha256": "6203f065fa7bfbadc3a2dabe54b55fe457dbb577b71fc399ce23988115ff8b0e",
+      "episodes": 19,
+      "transitions": 14464
+    },
+    {
+      "file": "shard-000067.pt",
+      "sha256": "2c8577e0655bdb3cd2f7f4e819f099d6c512c4bf87b90e3e411a0da29c0cb6a0",
+      "episodes": 19,
+      "transitions": 13544
+    },
+    {
+      "file": "shard-000068.pt",
+      "sha256": "ea829b93351ae18f6365cd69debd768739d088123f900987d761e3d631738fd6",
+      "episodes": 21,
+      "transitions": 14216
+    },
+    {
+      "file": "shard-000069.pt",
+      "sha256": "6b8f1dc295b22546489712bdff6932a26321c3a047277d90664146c9dafa9a9c",
+      "episodes": 21,
+      "transitions": 14265
+    },
+    {
+      "file": "shard-000070.pt",
+      "sha256": "f0a1e57279c94f661bbc656660ab2d060fdc69ee7166cc00d28928d591946877",
+      "episodes": 20,
+      "transitions": 14020
+    },
+    {
+      "file": "shard-000071.pt",
+      "sha256": "9a78af30faa9f8f1f0451a1c60765b012fce021e843b306909ffc6581e263ff9",
+      "episodes": 21,
+      "transitions": 14381
+    },
+    {
+      "file": "shard-000072.pt",
+      "sha256": "f937cdab3ae3aecdbf8d4818de5b65d1cfe338c5b8c27f107ddc5b3ff1b3d874",
+      "episodes": 22,
+      "transitions": 14269
+    },
+    {
+      "file": "shard-000073.pt",
+      "sha256": "fb72ee9b6560fa25d8180d149c8bb7b35647a00c937276305cf13224c97122b4",
+      "episodes": 20,
+      "transitions": 14622
+    },
+    {
+      "file": "shard-000074.pt",
+      "sha256": "3ef05213a9655c39b115b8ad3763cc374c3bf1d52a4997dd239eb7449a9abc08",
+      "episodes": 21,
+      "transitions": 14525
+    },
+    {
+      "file": "shard-000075.pt",
+      "sha256": "f992102f3eec452f72f2fadc57e30006b3a058716608cdad326bf8483bf69ac6",
+      "episodes": 21,
+      "transitions": 14187
+    },
+    {
+      "file": "shard-000076.pt",
+      "sha256": "5aa6a65729ab56d03b8ca11fcac32a341e7453cdc988cfc8a34f0520e80e8921",
+      "episodes": 22,
+      "transitions": 14334
+    },
+    {
+      "file": "shard-000077.pt",
+      "sha256": "74f618bac3c5467de9dcdd72b180ac13476b3a7c1f235577338d0e07b671f677",
+      "episodes": 20,
+      "transitions": 13947
+    },
+    {
+      "file": "shard-000078.pt",
+      "sha256": "f5e8e78d8362ed92b5fe40b1fe6923dcb1551b061b8aec8a9d0a908225c026f2",
+      "episodes": 21,
+      "transitions": 14292
+    },
+    {
+      "file": "shard-000079.pt",
+      "sha256": "9ad4416e0d01a75616c55b666c2595b50467bb815697d8e94cd5f54ac743b5a1",
+      "episodes": 22,
+      "transitions": 14317
+    },
+    {
+      "file": "shard-000080.pt",
+      "sha256": "0d53ddf24cb7a5f90784014fe14969b4e34ec3a834c7119113a91daf9c70cf04",
+      "episodes": 20,
+      "transitions": 14197
+    },
+    {
+      "file": "shard-000081.pt",
+      "sha256": "4532873b89058d8f3a63c3d86f205bcb4178eb666fbe211757951f2e933cc4be",
+      "episodes": 23,
+      "transitions": 14438
+    },
+    {
+      "file": "shard-000082.pt",
+      "sha256": "6c574155e7af69843fb0fbbd234ace03ff08ab511bc27cf652b41a708945f6ac",
+      "episodes": 21,
+      "transitions": 14711
+    },
+    {
+      "file": "shard-000083.pt",
+      "sha256": "743303dc79f0f8b64f3f1220f6e45fef6cc6d4ed01a21ff15af3cc48f1da3aeb",
+      "episodes": 21,
+      "transitions": 14179
+    },
+    {
+      "file": "shard-000084.pt",
+      "sha256": "c26e4c9baca79b747de4758f912a3d00be641d6d878ad8fa2af1955c98f1860d",
+      "episodes": 360,
+      "transitions": 13820
+    },
+    {
+      "file": "shard-000085.pt",
+      "sha256": "0da3f5fa151232e7ad3dd91f94838ce850a948091c79f5f98787b3a10e0e071c",
+      "episodes": 492,
+      "transitions": 13740
+    },
+    {
+      "file": "shard-000086.pt",
+      "sha256": "bd6b952f6ad6fc771835a61bce7050e54abeaf87c9918dcdf80d220d20e5d197",
+      "episodes": 490,
+      "transitions": 13882
+    },
+    {
+      "file": "shard-000087.pt",
+      "sha256": "8858097061a462da81f6f5db6a609765cdfb27bda62a4d18f10405034050c396",
+      "episodes": 485,
+      "transitions": 13807
+    },
+    {
+      "file": "shard-000088.pt",
+      "sha256": "7f06acd32df99532b3b63c32d32f66b0b0052572251565c55067090896ba8a1c",
+      "episodes": 563,
+      "transitions": 13673
+    },
+    {
+      "file": "shard-000089.pt",
+      "sha256": "524f64ce16796e8469cc92afe6ae60f097206fb234ed66fb2f0c336b93944ba3",
+      "episodes": 674,
+      "transitions": 13378
+    },
+    {
+      "file": "shard-000090.pt",
+      "sha256": "d0ebcf5fee675a5db2e262946c33e858664cee98ed7eb9cdc5d138ee58a40840",
+      "episodes": 687,
+      "transitions": 13489
+    },
+    {
+      "file": "shard-000091.pt",
+      "sha256": "5ad5c16337f736e6a313f2c9bb83ce07fba3c0f2287737c9fe8862262d508132",
+      "episodes": 691,
+      "transitions": 13425
+    },
+    {
+      "file": "shard-000092.pt",
+      "sha256": "83319abd13e6d5c042a536c05732bcad366fd3470fe6435d3d10be95bb74dcf0",
+      "episodes": 661,
+      "transitions": 13327
+    },
+    {
+      "file": "shard-000093.pt",
+      "sha256": "a9b3ff2e8cd9d6ce6c2eadedcdd0136ffcea759dcfe19b136de6139b740300ef",
+      "episodes": 671,
+      "transitions": 13625
+    },
+    {
+      "file": "shard-000094.pt",
+      "sha256": "69d4eb517e33b10c6ae433e76035b0aac8705bf8647ed04af4b014baa3f50dfc",
+      "episodes": 657,
+      "transitions": 13273
+    },
+    {
+      "file": "shard-000095.pt",
+      "sha256": "47b53152e38593f33596a411bcb946b9f84ab457f81c26482d51f3d144040430",
+      "episodes": 668,
+      "transitions": 13354
+    },
+    {
+      "file": "shard-000096.pt",
+      "sha256": "5744d0076f835b608f808d3ec269186cbbeaea62a0f0a4b903621bc38e636b0d",
+      "episodes": 676,
+      "transitions": 13516
+    },
+    {
+      "file": "shard-000097.pt",
+      "sha256": "114450a40295e6c79bf7ef7548fab18fba030b22947d163f60d69f3fd1c19847",
+      "episodes": 692,
+      "transitions": 13368
+    },
+    {
+      "file": "shard-000098.pt",
+      "sha256": "605092b0c75018b2089291df72cd51fe3e9ae129d48f8efb2fb85789959b83f8",
+      "episodes": 680,
+      "transitions": 13438
+    },
+    {
+      "file": "shard-000099.pt",
+      "sha256": "f5b0f7815a4238ca879f4077e97a4eace5055e0c1d10e43717d2f443b1f7b750",
+      "episodes": 674,
+      "transitions": 13316
+    },
+    {
+      "file": "shard-000100.pt",
+      "sha256": "23a26be4754b4f19689fb15b6a4c7d6db16eeb273ab66f765bf64ff112c6f7d9",
+      "episodes": 674,
+      "transitions": 13550
+    },
+    {
+      "file": "shard-000101.pt",
+      "sha256": "6d24cf7ad2e491a489485b3ab8bad8d2c5bf472db3432d2b8d61e39786baf4fb",
+      "episodes": 667,
+      "transitions": 13357
+    },
+    {
+      "file": "shard-000102.pt",
+      "sha256": "f8c1e8a599d39c890a06915e9499afe8c92ae350f55e3180169150acf57dda98",
+      "episodes": 670,
+      "transitions": 13370
+    },
+    {
+      "file": "shard-000103.pt",
+      "sha256": "d90c6f6f91afdd934a4e7465ee633e5c9ca4b4e047ec2b72f368390dc8c657cf",
+      "episodes": 689,
+      "transitions": 13547
+    },
+    {
+      "file": "shard-000104.pt",
+      "sha256": "ef3dff4ca1052c3de25982e5ae14b11bdb94eccc48e1f31a0e94d615945df3b4",
+      "episodes": 666,
+      "transitions": 13238
+    },
+    {
+      "file": "shard-000105.pt",
+      "sha256": "c8f611ab9f39944a939406f7280dcabfe3688468c3c231c1e2b31d680c32057d",
+      "episodes": 679,
+      "transitions": 13529
+    },
+    {
+      "file": "shard-000106.pt",
+      "sha256": "abfe3af1745522022fd9a72436303d212a39d84cc487295e214aaa914cc42c40",
+      "episodes": 653,
+      "transitions": 13211
+    },
+    {
+      "file": "shard-000107.pt",
+      "sha256": "ce3fdab3a7763b7035226a21d0cc2a060bcfda5f92f7f60a3d8a11094d1d4b6c",
+      "episodes": 675,
+      "transitions": 13513
+    },
+    {
+      "file": "shard-000108.pt",
+      "sha256": "1890fe1b4e0d819744dd9266ca21d241da1fc5f6b2842c806197c3b223cce3c2",
+      "episodes": 664,
+      "transitions": 13240
+    },
+    {
+      "file": "shard-000109.pt",
+      "sha256": "12ae689f3b6dd22c0c06eefc0d1afe6df99f37c4123144ccba1cd648c8e9e5ba",
+      "episodes": 665,
+      "transitions": 13475
+    },
+    {
+      "file": "shard-000110.pt",
+      "sha256": "364e79d7f78a5845b2bdfe25d6039c4cab373bcc3900664571a1a5b0469ab3e0",
+      "episodes": 683,
+      "transitions": 13505
+    },
+    {
+      "file": "shard-000111.pt",
+      "sha256": "0d2785d2aa394b565b9819d3956c484c687d1e8417563fb3e789903ca61884c7",
+      "episodes": 683,
+      "transitions": 13343
+    },
+    {
+      "file": "shard-000112.pt",
+      "sha256": "c2b61aa18674ac1a00e6b61785c79bdc99e2eed40fa135ae65d84f3da2da1dcb",
+      "episodes": 668,
+      "transitions": 13418
+    },
+    {
+      "file": "shard-000113.pt",
+      "sha256": "0ac5387f77c4c681e48d99f4776c30250b8d580b20cf997fdf8dc7b5fead8401",
+      "episodes": 673,
+      "transitions": 13443
+    },
+    {
+      "file": "shard-000114.pt",
+      "sha256": "b64ab405117c9001698b1d28bd6b6c3122a5e73c6a605e9f6bd7597fc9633565",
+      "episodes": 681,
+      "transitions": 13503
+    },
+    {
+      "file": "shard-000115.pt",
+      "sha256": "8ca056d4a81a53b882d6633329e5754f207f1620756ea6183e3af1d266841b9e",
+      "episodes": 666,
+      "transitions": 13360
+    },
+    {
+      "file": "shard-000116.pt",
+      "sha256": "13ae1685584ba57dc61bf2196d69622b5ba2a759e6ddc8f9598723ef9764575a",
+      "episodes": 680,
+      "transitions": 13386
+    },
+    {
+      "file": "shard-000117.pt",
+      "sha256": "a5c5f99410f9b62816aa386e9c82b0f8ab4c128b22fab9f38646f82b1c0f6bb9",
+      "episodes": 668,
+      "transitions": 13330
+    },
+    {
+      "file": "shard-000118.pt",
+      "sha256": "caa422574c0009bf92ab086b114eeab6d9926ff90c2a5d03f8e9a9a4746aac17",
+      "episodes": 675,
+      "transitions": 13475
+    },
+    {
+      "file": "shard-000119.pt",
+      "sha256": "45c42079550644b13453abda05660ce578262482f998d0c7efc9a4571e8bf7e6",
+      "episodes": 683,
+      "transitions": 13473
+    },
+    {
+      "file": "shard-000120.pt",
+      "sha256": "ab228024974c9731a62bba48a911071fadbfbcf8963aa3970fc936cadf431431",
+      "episodes": 669,
+      "transitions": 13539
+    },
+    {
+      "file": "shard-000121.pt",
+      "sha256": "b89c5028834c2b733678753aa80ae985fc8cb994aaee81d1a2021ab00903178e",
+      "episodes": 665,
+      "transitions": 13335
+    },
+    {
+      "file": "shard-000122.pt",
+      "sha256": "3653966fecf3027579ec63afe5ddf92adba2ffe25254db71658f1a32d4f14d2b",
+      "episodes": 669,
+      "transitions": 13387
+    },
+    {
+      "file": "shard-000123.pt",
+      "sha256": "e721ebca56a80f20d7b3fe6e20385ae4702fa54d7f17ad687892495c38743b9c",
+      "episodes": 683,
+      "transitions": 13461
+    },
+    {
+      "file": "shard-000124.pt",
+      "sha256": "4effa4b8ad94bb937ceb7c604d0e054e8341d23853e267f954b1b50a9275cbda",
+      "episodes": 233,
+      "transitions": 14575
+    },
+    {
+      "file": "shard-000125.pt",
+      "sha256": "9ed3ca21d448946b604b61b03a81c65b009782309d28de9b660ea7c53523b76c",
+      "episodes": 114,
+      "transitions": 14982
+    },
+    {
+      "file": "shard-000126.pt",
+      "sha256": "acf13f8d19e63146d4a598bff9d19bdf2acc19c57766ea51e6893cd51debc9c1",
+      "episodes": 110,
+      "transitions": 14550
+    },
+    {
+      "file": "shard-000127.pt",
+      "sha256": "48efdddba8b5fa06c491642da73e2a5fce4645981e2cb4730b211928efa2f66d",
+      "episodes": 110,
+      "transitions": 14894
+    },
+    {
+      "file": "shard-000128.pt",
+      "sha256": "d69987061593d211714e381551dee0e9a4d670aa802c61c0a46545ea5fe24cd8",
+      "episodes": 358,
+      "transitions": 14590
+    },
+    {
+      "file": "shard-000129.pt",
+      "sha256": "4ecb842ecbba80e39c63235a485fc09ef7e95d0d68234491235842431dfbad57",
+      "episodes": 432,
+      "transitions": 14242
+    },
+    {
+      "file": "shard-000130.pt",
+      "sha256": "397727f60414730007b0b6fcbf4126bdea4dd447d895df109e2a2f3fa8fd90f1",
+      "episodes": 416,
+      "transitions": 14072
+    },
+    {
+      "file": "shard-000131.pt",
+      "sha256": "87dd59850c36faeb820598836ea416572576325c471438ee814a29381e30fcf9",
+      "episodes": 405,
+      "transitions": 13794
+    },
+    {
+      "file": "shard-000132.pt",
+      "sha256": "9ea1c28d06ba0957b2837e8f6000a182734a485865fc356027ed5d7fcedefc3b",
+      "episodes": 400,
+      "transitions": 13518
+    },
+    {
+      "file": "shard-000133.pt",
+      "sha256": "86744d5b49f88361b38a6e6dd01867ede0927593be7b41e6a41edd45ffb364de",
+      "episodes": 397,
+      "transitions": 13608
+    },
+    {
+      "file": "shard-000134.pt",
+      "sha256": "0c826a0b935c0affdf2adc74c8e90df69a5f8bb1aab976618c55eeceb27581e7",
+      "episodes": 398,
+      "transitions": 13576
+    },
+    {
+      "file": "shard-000135.pt",
+      "sha256": "4ac59e167784dfde330cd59f2551dcfb40dbe45a9a47e1a2062f84b435ce56a5",
+      "episodes": 403,
+      "transitions": 13626
+    },
+    {
+      "file": "shard-000136.pt",
+      "sha256": "d857232af1871902945595a616bbf97ae37312fcfcd472527d387e67db99c045",
+      "episodes": 131,
+      "transitions": 14018
+    },
+    {
+      "file": "shard-000137.pt",
+      "sha256": "efbb9fbc1e0616431ed7e74f490f836b29b1fe02e0d5e0eda1a8d9f2f0e1cd7b",
+      "episodes": 238,
+      "transitions": 13934
+    },
+    {
+      "file": "shard-000138.pt",
+      "sha256": "3a14cea9bea1c53f68bb2ce81228a1d13361550c86842e0666f151b21024cf97",
+      "episodes": 223,
+      "transitions": 13073
+    },
+    {
+      "file": "shard-000139.pt",
+      "sha256": "80a8014f9dd9edd231885c898926e2a4a198b259a54862d57b28fbeb1db5510f",
+      "episodes": 60,
+      "transitions": 14314
+    },
+    {
+      "file": "shard-000140.pt",
+      "sha256": "22426041c025f5dd27ea5c34bdba3eac33de037a5c10286f80894484749edf48",
+      "episodes": 15,
+      "transitions": 14217
+    },
+    {
+      "file": "shard-000141.pt",
+      "sha256": "1b722da95924f2594acdcdf7f503e45045343dd3b0b86d5e15c7cd84becad16e",
+      "episodes": 20,
+      "transitions": 14585
+    },
+    {
+      "file": "shard-000142.pt",
+      "sha256": "e3c65d3974b82e5677677d708dc73366576976d683dcbc9e8329d0391ca16877",
+      "episodes": 17,
+      "transitions": 15343
+    },
+    {
+      "file": "shard-000143.pt",
+      "sha256": "3364d5aa37e305da93f715f80f7057a9a81376113072ab778e3271ff8581677c",
+      "episodes": 20,
+      "transitions": 14238
+    },
+    {
+      "file": "shard-000144.pt",
+      "sha256": "672c08d12f6016742e0479419004bb52422e532a7f4f24b7ffc7ff0f21112acb",
+      "episodes": 15,
+      "transitions": 15387
+    },
+    {
+      "file": "shard-000145.pt",
+      "sha256": "d05c9b3b59e55377806d143a54d20143e0e25a27efc2733f463104ad1b6da016",
+      "episodes": 17,
+      "transitions": 14266
+    },
+    {
+      "file": "shard-000146.pt",
+      "sha256": "87249899d4e7debf9751730c46ae7e7ec9177f37a617fcba128ca780610d47a9",
+      "episodes": 15,
+      "transitions": 14175
+    },
+    {
+      "file": "shard-000147.pt",
+      "sha256": "f5e020aa35aaac27c3452c307f62b91e6d18ab8404e50e65fe7cc32782b55363",
+      "episodes": 201,
+      "transitions": 13336
+    },
+    {
+      "file": "shard-000148.pt",
+      "sha256": "8ddf83825378a435b4d0843d4a5c4a9e822122159e42e8e12184c510fe8bb222",
+      "episodes": 18,
+      "transitions": 14924
+    },
+    {
+      "file": "shard-000149.pt",
+      "sha256": "323e67089ab0be3777ab3314c9dc34eaf90c0a0ca073d1737e84a64c30a61cdf",
+      "episodes": 17,
+      "transitions": 14408
+    },
+    {
+      "file": "shard-000150.pt",
+      "sha256": "f975a510025ee5317649944f4a5a310344f9c39e0173c9661e417f3c540c272d",
+      "episodes": 15,
+      "transitions": 14227
+    },
+    {
+      "file": "shard-000151.pt",
+      "sha256": "4eadab4a0c76b8bfb6ae38370fd209b690e9314f03f2803b7c1402674d6a4920",
+      "episodes": 18,
+      "transitions": 14311
+    },
+    {
+      "file": "shard-000152.pt",
+      "sha256": "f6656c0f261ee334f647bbb45f35223a25e27310f759a6e5a36d6c6d7a842faf",
+      "episodes": 20,
+      "transitions": 15043
+    },
+    {
+      "file": "shard-000153.pt",
+      "sha256": "d7f53c5a68f08325eb54ab45e1ad6399463fe435550674260ea38d634174f26f",
+      "episodes": 19,
+      "transitions": 14159
+    },
+    {
+      "file": "shard-000154.pt",
+      "sha256": "99a2c4fb11c84a59eaf2189ad560c7096723bfc638e096088f82512e3f54a0d0",
+      "episodes": 40,
+      "transitions": 13783
+    },
+    {
+      "file": "shard-000155.pt",
+      "sha256": "c95b0a2509bcb2ddd99b6023f4543bd5bad7d2175ac2e808f089c36ee0ec331a",
+      "episodes": 214,
+      "transitions": 12250
+    }
+  ],
+  "training_coverage_passed": true
+}

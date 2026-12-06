@@ -1,0 +1,444 @@
+{
+  "manifest_sha256": "a87ae28635e111fc47afe5e598a838943c0f951af1d2080d67b312eeb6b30574",
+  "episodes": 7672,
+  "optimizer_transitions": 2432119,
+  "budget": 25600000,
+  "target_visits": 25519470,
+  "events": {
+    "wood_positive": {
+      "unique_transitions": 64952,
+      "actual_target_visits": 681902,
+      "distinct_episodes": 6671
+    },
+    "wood_plus_one": {
+      "unique_transitions": 64952,
+      "actual_target_visits": 681902,
+      "distinct_episodes": 6671
+    },
+    "wood_exact_mining": {
+      "unique_transitions": 64952,
+      "actual_target_visits": 681902,
+      "distinct_episodes": 6671
+    },
+    "wood_0_to_1": {
+      "unique_transitions": 16173,
+      "actual_target_visits": 169861,
+      "distinct_episodes": 6671
+    },
+    "wood_1_to_2": {
+      "unique_transitions": 17405,
+      "actual_target_visits": 182798,
+      "distinct_episodes": 5988
+    },
+    "wood_2_to_3": {
+      "unique_transitions": 15084,
+      "actual_target_visits": 158377,
+      "distinct_episodes": 5549
+    },
+    "wood_3_to_4": {
+      "unique_transitions": 11273,
+      "actual_target_visits": 118348,
+      "distinct_episodes": 4913
+    },
+    "wood_4_to_5": {
+      "unique_transitions": 3494,
+      "actual_target_visits": 36611,
+      "distinct_episodes": 2220
+    },
+    "wood_5_to_6": {
+      "unique_transitions": 956,
+      "actual_target_visits": 9982,
+      "distinct_episodes": 685
+    },
+    "wood_6_to_7": {
+      "unique_transitions": 354,
+      "actual_target_visits": 3694,
+      "distinct_episodes": 271
+    },
+    "wood_7_to_8": {
+      "unique_transitions": 154,
+      "actual_target_visits": 1612,
+      "distinct_episodes": 126
+    },
+    "wood_8_to_9": {
+      "unique_transitions": 59,
+      "actual_target_visits": 619,
+      "distinct_episodes": 54
+    },
+    "stone_positive": {
+      "unique_transitions": 88495,
+      "actual_target_visits": 928734,
+      "distinct_episodes": 4750
+    },
+    "stone_plus_one": {
+      "unique_transitions": 88495,
+      "actual_target_visits": 928734,
+      "distinct_episodes": 4750
+    },
+    "stone_exact_mining": {
+      "unique_transitions": 88495,
+      "actual_target_visits": 928734,
+      "distinct_episodes": 4750
+    },
+    "stone_0_to_1": {
+      "unique_transitions": 15565,
+      "actual_target_visits": 163411,
+      "distinct_episodes": 4750
+    },
+    "stone_1_to_2": {
+      "unique_transitions": 9429,
+      "actual_target_visits": 99089,
+      "distinct_episodes": 4199
+    },
+    "stone_2_to_3": {
+      "unique_transitions": 8496,
+      "actual_target_visits": 89210,
+      "distinct_episodes": 3726
+    },
+    "stone_3_to_4": {
+      "unique_transitions": 7661,
+      "actual_target_visits": 80448,
+      "distinct_episodes": 3296
+    },
+    "stone_4_to_5": {
+      "unique_transitions": 7590,
+      "actual_target_visits": 79662,
+      "distinct_episodes": 2981
+    },
+    "stone_5_to_6": {
+      "unique_transitions": 7821,
+      "actual_target_visits": 82090,
+      "distinct_episodes": 2729
+    },
+    "stone_6_to_7": {
+      "unique_transitions": 8777,
+      "actual_target_visits": 92181,
+      "distinct_episodes": 2488
+    },
+    "stone_7_to_8": {
+      "unique_transitions": 9980,
+      "actual_target_visits": 104629,
+      "distinct_episodes": 2268
+    },
+    "stone_8_to_9": {
+      "unique_transitions": 13176,
+      "actual_target_visits": 138014,
+      "distinct_episodes": 2061
+    },
+    "coal_positive": {
+      "unique_transitions": 9727,
+      "actual_target_visits": 102137,
+      "distinct_episodes": 3398
+    },
+    "coal_plus_one": {
+      "unique_transitions": 9727,
+      "actual_target_visits": 102137,
+      "distinct_episodes": 3398
+    },
+    "coal_exact_mining": {
+      "unique_transitions": 9727,
+      "actual_target_visits": 102137,
+      "distinct_episodes": 3398
+    },
+    "coal_0_to_1": {
+      "unique_transitions": 3861,
+      "actual_target_visits": 40537,
+      "distinct_episodes": 3398
+    },
+    "coal_1_to_2": {
+      "unique_transitions": 2555,
+      "actual_target_visits": 26829,
+      "distinct_episodes": 2178
+    },
+    "coal_2_to_3": {
+      "unique_transitions": 1541,
+      "actual_target_visits": 16190,
+      "distinct_episodes": 1284
+    },
+    "coal_3_to_4": {
+      "unique_transitions": 878,
+      "actual_target_visits": 9210,
+      "distinct_episodes": 729
+    },
+    "coal_4_to_5": {
+      "unique_transitions": 447,
+      "actual_target_visits": 4685,
+      "distinct_episodes": 378
+    },
+    "coal_5_to_6": {
+      "unique_transitions": 235,
+      "actual_target_visits": 2482,
+      "distinct_episodes": 202
+    },
+    "coal_6_to_7": {
+      "unique_transitions": 116,
+      "actual_target_visits": 1219,
+      "distinct_episodes": 97
+    },
+    "coal_7_to_8": {
+      "unique_transitions": 64,
+      "actual_target_visits": 672,
+      "distinct_episodes": 55
+    },
+    "coal_8_to_9": {
+      "unique_transitions": 30,
+      "actual_target_visits": 313,
+      "distinct_episodes": 27
+    },
+    "iron_positive": {
+      "unique_transitions": 5981,
+      "actual_target_visits": 62755,
+      "distinct_episodes": 2249
+    },
+    "iron_plus_one": {
+      "unique_transitions": 5981,
+      "actual_target_visits": 62755,
+      "distinct_episodes": 2249
+    },
+    "iron_exact_mining": {
+      "unique_transitions": 5981,
+      "actual_target_visits": 62755,
+      "distinct_episodes": 2249
+    },
+    "iron_0_to_1": {
+      "unique_transitions": 2993,
+      "actual_target_visits": 31433,
+      "distinct_episodes": 2249
+    },
+    "iron_1_to_2": {
+      "unique_transitions": 1718,
+      "actual_target_visits": 18028,
+      "distinct_episodes": 1256
+    },
+    "iron_2_to_3": {
+      "unique_transitions": 757,
+      "actual_target_visits": 7921,
+      "distinct_episodes": 581
+    },
+    "iron_3_to_4": {
+      "unique_transitions": 308,
+      "actual_target_visits": 3229,
+      "distinct_episodes": 248
+    },
+    "iron_4_to_5": {
+      "unique_transitions": 128,
+      "actual_target_visits": 1343,
+      "distinct_episodes": 104
+    },
+    "iron_5_to_6": {
+      "unique_transitions": 53,
+      "actual_target_visits": 552,
+      "distinct_episodes": 45
+    },
+    "iron_6_to_7": {
+      "unique_transitions": 20,
+      "actual_target_visits": 208,
+      "distinct_episodes": 18
+    },
+    "iron_7_to_8": {
+      "unique_transitions": 4,
+      "actual_target_visits": 41,
+      "distinct_episodes": 4
+    },
+    "iron_8_to_9": {
+      "unique_transitions": 0,
+      "actual_target_visits": 0,
+      "distinct_episodes": 0
+    },
+    "diamond_positive": {
+      "unique_transitions": 212,
+      "actual_target_visits": 2208,
+      "distinct_episodes": 187
+    },
+    "diamond_plus_one": {
+      "unique_transitions": 212,
+      "actual_target_visits": 2208,
+      "distinct_episodes": 187
+    },
+    "diamond_exact_mining": {
+      "unique_transitions": 212,
+      "actual_target_visits": 2208,
+      "distinct_episodes": 187
+    },
+    "diamond_0_to_1": {
+      "unique_transitions": 187,
+      "actual_target_visits": 1953,
+      "distinct_episodes": 187
+    },
+    "diamond_1_to_2": {
+      "unique_transitions": 21,
+      "actual_target_visits": 214,
+      "distinct_episodes": 21
+    },
+    "diamond_2_to_3": {
+      "unique_transitions": 4,
+      "actual_target_visits": 41,
+      "distinct_episodes": 4
+    },
+    "diamond_3_to_4": {
+      "unique_transitions": 0,
+      "actual_target_visits": 0,
+      "distinct_episodes": 0
+    },
+    "diamond_4_to_5": {
+      "unique_transitions": 0,
+      "actual_target_visits": 0,
+      "distinct_episodes": 0
+    },
+    "diamond_5_to_6": {
+      "unique_transitions": 0,
+      "actual_target_visits": 0,
+      "distinct_episodes": 0
+    },
+    "diamond_6_to_7": {
+      "unique_transitions": 0,
+      "actual_target_visits": 0,
+      "distinct_episodes": 0
+    },
+    "diamond_7_to_8": {
+      "unique_transitions": 0,
+      "actual_target_visits": 0,
+      "distinct_episodes": 0
+    },
+    "diamond_8_to_9": {
+      "unique_transitions": 0,
+      "actual_target_visits": 0,
+      "distinct_episodes": 0
+    },
+    "collect_wood_first": {
+      "unique_transitions": 6671,
+      "actual_target_visits": 70027,
+      "distinct_episodes": 6671
+    },
+    "place_table_first": {
+      "unique_transitions": 5804,
+      "actual_target_visits": 60939,
+      "distinct_episodes": 5804
+    },
+    "eat_cow_first": {
+      "unique_transitions": 4466,
+      "actual_target_visits": 46909,
+      "distinct_episodes": 4466
+    },
+    "collect_sapling_first": {
+      "unique_transitions": 4868,
+      "actual_target_visits": 51120,
+      "distinct_episodes": 4868
+    },
+    "collect_drink_first": {
+      "unique_transitions": 4105,
+      "actual_target_visits": 43084,
+      "distinct_episodes": 4105
+    },
+    "make_wood_pickaxe_first": {
+      "unique_transitions": 5102,
+      "actual_target_visits": 53596,
+      "distinct_episodes": 5102
+    },
+    "make_wood_sword_first": {
+      "unique_transitions": 3976,
+      "actual_target_visits": 41759,
+      "distinct_episodes": 3976
+    },
+    "place_plant_first": {
+      "unique_transitions": 4507,
+      "actual_target_visits": 47337,
+      "distinct_episodes": 4507
+    },
+    "defeat_zombie_first": {
+      "unique_transitions": 4300,
+      "actual_target_visits": 45154,
+      "distinct_episodes": 4300
+    },
+    "collect_stone_first": {
+      "unique_transitions": 4750,
+      "actual_target_visits": 49880,
+      "distinct_episodes": 4750
+    },
+    "place_stone_first": {
+      "unique_transitions": 4466,
+      "actual_target_visits": 46904,
+      "distinct_episodes": 4466
+    },
+    "eat_plant_first": {
+      "unique_transitions": 184,
+      "actual_target_visits": 1931,
+      "distinct_episodes": 184
+    },
+    "defeat_skeleton_first": {
+      "unique_transitions": 2509,
+      "actual_target_visits": 26327,
+      "distinct_episodes": 2509
+    },
+    "make_stone_pickaxe_first": {
+      "unique_transitions": 3047,
+      "actual_target_visits": 32010,
+      "distinct_episodes": 3047
+    },
+    "make_stone_sword_first": {
+      "unique_transitions": 2986,
+      "actual_target_visits": 31379,
+      "distinct_episodes": 2986
+    },
+    "wake_up_first": {
+      "unique_transitions": 7416,
+      "actual_target_visits": 77836,
+      "distinct_episodes": 7416
+    },
+    "place_furnace_first": {
+      "unique_transitions": 4169,
+      "actual_target_visits": 43777,
+      "distinct_episodes": 4169
+    },
+    "collect_coal_first": {
+      "unique_transitions": 3398,
+      "actual_target_visits": 35683,
+      "distinct_episodes": 3398
+    },
+    "collect_iron_first": {
+      "unique_transitions": 2249,
+      "actual_target_visits": 23634,
+      "distinct_episodes": 2249
+    },
+    "collect_diamond_first": {
+      "unique_transitions": 187,
+      "actual_target_visits": 1953,
+      "distinct_episodes": 187
+    },
+    "make_iron_pickaxe_first": {
+      "unique_transitions": 1045,
+      "actual_target_visits": 10960,
+      "distinct_episodes": 1045
+    },
+    "make_iron_sword_first": {
+      "unique_transitions": 1096,
+      "actual_target_visits": 11518,
+      "distinct_episodes": 1096
+    },
+    "wake": {
+      "unique_transitions": 23046,
+      "actual_target_visits": 241829,
+      "distinct_episodes": 7453
+    },
+    "health_drop": {
+      "unique_transitions": 47618,
+      "actual_target_visits": 499533,
+      "distinct_episodes": 7672
+    },
+    "terminal": {
+      "unique_transitions": 7621,
+      "actual_target_visits": 79980,
+      "distinct_episodes": 7621
+    },
+    "positive_reward": {
+      "unique_transitions": 121550,
+      "actual_target_visits": 1275940,
+      "distinct_episodes": 7661
+    },
+    "move_or_do_or_place": {
+      "unique_transitions": 2288528,
+      "actual_target_visits": 24013025,
+      "distinct_episodes": 7672
+    }
+  }
+}

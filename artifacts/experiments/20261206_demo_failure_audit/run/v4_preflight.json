@@ -1,0 +1,33 @@
+{
+  "world_seed": 1,
+  "frames_budget": 12800000,
+  "only_config_changes": [
+    "data.corpus",
+    "data.monitor_fraction",
+    "p1.out_dir"
+  ],
+  "splits": {
+    "train": 31818,
+    "monitor": 32,
+    "dev": 300,
+    "final": 360
+  },
+  "v4_dev_episode": "pc4-dev-000000-0",
+  "demo_step_smoke_with_v2_weights": [
+    {
+      "key": 4,
+      "terminal": false,
+      "reward": 0.0
+    },
+    {
+      "key": 3,
+      "terminal": false,
+      "reward": 0.0
+    },
+    {
+      "key": 4,
+      "terminal": false,
+      "reward": 0.0
+    }
+  ]
+}

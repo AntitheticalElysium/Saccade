@@ -16368,3 +16368,570 @@ for the matched quality run. The four-store 3,000-update run
 starts from P1.5 with the support rule in training and reaches
 update 10 after causal, evaluator and self-fed smoke checks.
 [Pilot and launch](20261202_t3_shared_stores/RESULTS.md).
+
+## 2026-12-03 — Sharp fixation allocation on the frozen Craftax world
+
+Holding replay, actions, targets and noise fixed, the continued
+chooser's sharp window gives +0.013% next-map MSE gain over two
+disjoint sharp controls, with a 95% episode interval crossing zero.
+On a 192-site night bank enriched for impending harm, looking at a
+nearby threat improves native next-reward NLL by 0.06338 nats.
+Blurred location accounts for 0.02207 nats of the contrast and the
+extra sharpness benefit at the threat location accounts for 0.04131.
+The result survives excluding comparison crops that touch the HUD.
+Next-map and three-step reward gains remain unresolved. The CPU
+49-window control reproduces the effect and shows +0.02952 nats
+over scene-shuffled gaze frequencies, but +0.01465 nats over a
+cross-validated fixed look has an interval crossing zero. This
+gives a measurable consequence forecast for gaze credit while
+leaving the learned policy's ability to beat a good default open.
+[Matched replay and controls](20261203_sharp_allocation/RESULTS.md).
+
+## 2026-12-03 — Fine-route uptake under stronger evidence
+
+On 96 held-out cells selected by two fine readers, sharpening
+improves their local next-coarse MSE by 22–23%. The frozen
+world already predicts better using blur. Its direct route's
+gain is only +0.062% [−0.147, +0.272]. Boosting source attention
+odds 16-fold increases sensitivity and worsens the absolute sharp
+forecast. Blurring the whole prior gaze history reveals only a
+small gain. The original glimpse sampler, with the map route off,
+does use prior sharp crops for a small conditional pixel benefit
+on stable night threats (+0.00325 nats per RGB value).
+[Frozen CPU audit](20261203_fine_route_need/RESULTS.md).
+
+## 2026-12-04 — A learned eye from paired prediction scores
+
+Fit a shared pre-look spatial scorer from actual next-reward and
+independent next-crop scores. In both seeds it improves the full
+conditional glimpse sampler over the old chooser and a shuffle
+of its own gaze frequencies, by about 0.001 nat/RGB against the
+chooser. The fixed-look comparison and ordinary reward gain
+remain unresolved. On a common-frame tracking tape, the joint
+scorer cedes broad entity coverage but raises visible hostile
+coverage from 29.75% to 41.44–44.38%. Reacquiring a world-moving
+hostile after it leaves a common previous crop rises from 32.99%
+to 45.24–48.88%. Entity labels were evaluation only. Two fixed
+teacher samples per scene are weaker and less reproducible.
+[Prediction and following tests](20261203_predictive_look/RESULTS.md).
+
+## 2026-12-04 — Eye replay with its own gathered history
+
+On 64 fresh 128-step clips, both joint heads keep the native
+conditional fine forecast gain over the old chooser. Both lose
+0.0012 nats/RGB to the independent-calibrated center with
+spatially balanced future scores. Hostile reacquisition improves
+from 35.8% to 58.5–61.5%. An illumination-preserving phase shift
+retains 97.7% of adjacent gaze pairs and falls to 13.9%, so
+following depends on alignment with the scene. Ordinary reward
+is unresolved, with a replicated gain on naturally occurring
+negative rewards against the chooser and wider intervals in a
+separate event bank. No fine-tune was launched.
+[Own-history replay and adversarial controls](20261204_eye_closed_replay/RESULTS.md).
+
+## 2026-12-04 — Matched fine-tune of the world under three eyes
+
+128 updates per arm with learned, old-chooser and center looks
+match all 131,072 physical steps and preserve following. The
+natural learned-vs-center conditional fine-score gap moves from
+−0.00153 to +0.00256 nats/RGB, with the final interval crossing
+zero. Event clips favor the learned-trained world by +0.03377,
+including +0.03339 when both worlds see identical center looks.
+The specialization contrast is unresolved. Natural reward stays
+unresolved and the conditional negative-outcome advantage shrinks.
+The learned selection pass raises steady update time to 5.91 s
+versus 2.5 s for the controls. No longer continuation was launched.
+[Checkpoint matrix and decision](20261204_eye_adaptation/RESULTS.md).
+
+## 2026-12-04 — Non-entity following and exact eye runtime
+
+Without visible mobs, the eye reacquires water after camera
+motion at 31.2% versus chooser 10.1% and the time-shifted eye
+9.2%. Screen-cell and illumination matching preserves that
+specific advantage. Broad terrain, changed counters and new
+edges are not better tracked. Native-layout reuse and CUDA
+graph replay cut a warmed look pass from 2.99 to 1.43 s and the
+normal world update from 5.45 to 3.71 s on the tested shape.
+The chosen path matches 4,096 frozen choices and the carried
+state bitwise, plus a live weight-change check. AP1 with place
+memory has not yet been certified.
+[Behavior, timing and the pilot design](20261204_eye_runtime/RESULTS.md).
+
+## 2026-12-04 — Timing ceiling of the exact eye
+
+Matched chooser updates cost 2.250–2.487 s and the exact graph
+eye 3.988 s. Resident inputs and grouped copies give no gain,
+masking and narrower projections alter choices, overlap loses
+time, and batched fixed-point verification converges slower
+to a different trajectory. An early spatial readout gives
+2.646 s with the real crop and full world loss. It preserves
+water following and conditional fine score on the own-history
+replay but loses 5.61 points natural and 3.90 points event
+hostile reacquisition versus the full eye. Graphing eight
+early frames preserves its choices and does not save whole
+update time. Keep the exact graph as the quality reference.
+[Cost and paired behavior checks](20261204_eye_overhead/RESULTS.md).
+
+### 2026-12-04 — Predictive-eye depth, previous views and head learning
+
+The short causal eye improved steadily from block 1 to block 4. At the
+matched 64-step training shape, a cache-free four-block eye cost 2.833 s
+against 2.499–2.527 s for the chooser, and recovered most of the early eye's
+hostile following gap. Explicit previous-field input at block 2 added little.
+The original eight-block head bypassing direct past-frame attention for gaze
+was the closest fast candidate, at 2.941 s per update and 85.8% same-draw
+agreement on matched states. Its measured hostile-following cost was
+0.24 percentage points on both replay panels. Longer frozen-feature fitting
+helped the four-block head imitate the full eye without changing its runtime
+shape, and did not reliably improve every downstream behavior.
+
+[Depth, temporal controls, neural readout learning and timings](20261204_eye_depth/RESULTS.md).
+
+### 2026-12-05 — AP1 predictive-eye supervision budget
+
+Four randomized sharp alternatives retain the regular visual gain on the
+frozen eight-block gaze tape. At the same 512 training states, keeping rare
+negative examples changes the four-alternative negative-reward gain by
++0.040 nats [+0.012, +0.072]. A sparse batch of 16 four-look labels takes
+114 ms on the resident P1.5 teacher. The proposed controller starts under
+uniform fixation and trains one persistent head from fresh batches of
+paired predictive gain. Its release test and scoring cost with AP1 place
+memory remain to be measured.
+
+[Supervision, GPU pricing and training schedule](20261205_ap1_eye_schedule/RESULTS.md).
+
+### 2026-12-05 — AP1 gaze handoff checkpoint validation
+
+A 20/40/60/80% learned mixture reduced the largest fixation spikes during
+roll-in. It did not consistently improve final behavior over the abrupt
+switch. Narrow fresh-only supervision depressed rare-outcome prediction on
+the mature checkpoint. Retained labels recovered the visual gain, and the
+broader-bootstrap follow-up narrowed the reward gap with uncertainty.
+Sharing the first two place reads is causal at one step. Tiling the gaze
+record rescued the 256-step path with bit-equal 64-step parity. Real
+memory-enabled updates cost +16.6% at 64 and +21.2% at 256, projecting
++18.8% over both halves. AP1 launch is still gated by the head's held-out
+outcome performance and production integration.
+
+[Checkpoint handoff, place isolation and update timing](20261205_ap1_eye_validation/RESULTS.md).
+
+### 2026-12-05 — Opt-in gaze integration and Pac-Man steering audit
+
+The opt-in predictive controller ran through P1 with four place stores and
+resumed across the 64-to-256 schedule transition. Its complete fixation
+trace, controller, RNG and carried world state were bit-equal; GPU world
+weights differed by less than 5e-7, including between cold restarts from
+the same snapshot. The 192-episode rare guard found a −0.111 nats deficit
+versus the original eye, keeping learned publication blocked and the
+default recipe unchanged.
+
+Pac-Man v2 uses the recorded key on real-prefix turns, with the direct
+denoiser route carrying the measured effect. On 48 starts at 60 game
+updates, recorded-key accuracy within 8 px was 35%, versus 15% without new
+keys and 90% with factual-history refresh. Craftax changes the command in
+83% of representative transitions, versus 18% for Pac-Man v2. Grouping
+v2 frames into 12 updates hides a key change in 17.5% of grouped steps.
+
+[Staged AP1 preflight](20261205_ap1_canonical_preflight/RESULTS.md) · [Pac-Man action and rollout audit](20261205_pacman_dynamics_audit/RESULTS.md).
+
+### 2026-12-05 — Rare gaze credit and the Pac-Man spatial-record feedback path
+
+Four alternatives expose about 48% of the best negative-outcome fixation gain
+on the archived full-choice tape. Increasing label density restores the fixed
+fit. After matched live updates, the dense candidate loses 0.0184 reward nats
+on the original eye's exact histories. The original head on the candidate's
+histories changes by only +0.0008 nats. Split heads and prediction-space
+anchoring fail to clear both outcomes. The opt-in controller now labels all 49
+windows for the bootstrap, holds that exact candidate until independently
+qualified, and keeps subsequent sparse updates in shadow. The real 64-to-256
+restart fixture preserved all 7,168 fixation records and the complete controller
+state. AP1's default remains unchanged and the new eye has no live release.
+
+On forty v2 holdouts, passing the factual periphery only into the spatial
+record raises recorded-key tracking at 60 game updates from 30% to 90%. The
+denoiser is the record consumer that carries this effect. The intervention
+rescues turns and some straight travel. The oracle edit near the player accounts
+for most of the gain. Cleaning record-read features alone, fitting the reader on
+real next-token targets, and exposing its first consumer to closed-path errors
+all fail to improve the native rollout. The AP1 comparison now distinguishes
+competence on clean observation histories from competence with generated
+conditioning. Death, energizers and exact held-key branches remain separate.
+
+Reusing the clean estimate from the existing context pass improves the initial
+40 games by ten points. On 96 untouched recorded-key games and 64 naturally
+held-key turns it loses 3.1 points at each declared horizon. A matched full
+denoiser continuation using ordinary diffusion noise on real record inputs
+also misses the original world. No rollout change was adopted.
+
+[Gaze credit study](20261205_eye_rare_credit/RESULTS.md) · [Pac-Man causal interventions and matched repairs](20261205_pacman_rollout_cause/RESULTS.md).
+
+### 2026-12-05 — Gaze teaching budget and the newest record write
+
+At an equal budget of 1,960 labels, 490×4 and 196×10 train better on the
+negative-outcome tape than 40×49. The same pattern holds when measuring the
+budget in GPU query milliseconds. Denser labels help when keeping the 40 scenes
+fixed. Four head updates barely move the old eye. Longer fits generally lose
+rare value or visual score. The scale-corrected split and anchor fits,
+consolidated refits and score calibration leave the real release guard open.
+All 49 reward-only labels cost 20 ms on six-scene batches versus 41 ms for
+four joint labels. Reusing their features for four visual labels brings the
+combined query from 61 to 47 ms, with batch-shape-dependent bf16 differences.
+
+On 96 fresh Pac-Man starts, correcting the single newest S4 write at every
+read gives 81.25% tracking versus 31.25% native. Correcting the newest three
+gives the same score. Correcting older generated writes alone gives 27.08%.
+A local learned correction and a trained one-frame lag both regress. The older
+record remains essential evidence for the separate Craftax clock tests. The
+results localize a fragile current observation input, and neither test
+qualifies for a change to the canonical world.
+
+[Gaze budget, optimizer and teacher timings](20261205_eye_budget/RESULTS.md) · [Record age and repair tests](20261205_record_robustness/RESULTS.md).
+
+### 2026-12-05 — Sealed eye qualification and dynamic record feedback
+
+The conservative eye update uses a single incumbent head with its last reward
+row fitted to relative benefit from actual sharp counterfactuals. Training had
+1,009 scenes, including 391 negatives. The update gains 0.000390 rare log-score
+nats on the incumbent's exact history with a positive lower interval. With its
+own acquisitions the gain is 0.001885 [−0.000439, +0.004174], and the ordinary
+visual delta is −0.000009 [−0.000705, +0.000689]. The existing release test
+fails. The fixation check and full AP1 timing remain behind that test.
+
+Two 128-update Pac-Man pilots augment only the newest record contribution in
+ordinary AP1 training, with a causal current-source teacher. Real targets,
+older record contributions and Mamba's factual state are preserved. The
+source-denoising teacher ties the matched continuation at 21.9% at 60 game
+updates versus 25.0% native. Generating the trainer's alternative from pure
+noise on factual earlier context gives 15.6%. The changes train without a new
+runtime component. A dynamic inference control selecting the whole sample
+nearest the mean of three predictions goes 25.0% to 37.5% on the first panel
+and 27.1% to 33.3% on a new recorded-key panel, with a paired lower bound of
+−3.1 points on the latter. On the independent held-turn panel the 30-update
+gain is +1.6 points [−9.4, +10.9]. The candidate does not qualify at either
+independent endpoint. The test does not change the default world recipe.
+
+[Sealed eye result](20261205_eye_release/RESULTS.md) · [Dynamic record results](20261205_dynamic_record/RESULTS.md).
+
+### 2026-12-05 — Long P1.5 eye fit, exact held keys and shared recent-write failure
+
+The frozen-world 49-reward/four-visual eye reached 800 updates on 3,481
+fresh sites from 384 episodes. On the separate acquired-history test, the
+selected dense head gains 0.00517 rare nats relative to the original and the
+matched four-reward control gains 0.00544. Their paired rare difference is
+−0.00027 [−0.00740, +0.00608]. Neither clears the visual and rare-outcome
+release bounds. The 800-update test addresses a longer head fit with new
+evidence throughout. The world remained frozen.
+
+Exact replay reproduces the held panel's engine state fields. On 47 games the
+native model hits 29.8% of true held-key targets at 30 game updates. Correcting
+only the generated newest record contribution raises it to 85.1%, matching
+the full factual refresh. At 60 game updates the rates are 17.0%, 87.2% and
+85.1% respectively. The newest-only correction also matches the full-record
+mob-count gain in a separate Craftax test. The age-separated warm pilot
+loses first-frame control, hitting 4.3% after 400 updates versus 27.7% in
+its matched normal-route continuation. The confirmed failure is the recent
+raw-write feedback route, rather than the approximate movement judge alone.
+
+Sharing the latest noisy input between the record and cache reaches 12.8%
+held-key tracking at 30 updates after 400 warm updates, versus 27.7% in its
+matched continuation. Real alternate-action training reaches 38.3% versus
+34.0% in its 128-update matched continuation, with a paired interval crossing
+zero and no gain at 60. The experiment from initialization now runs to the
+matched 6.4M-frame v2 midpoint, with one coupled-input change and a subsequent
+exact held-key comparison using refitted factual position readers. No current
+configuration has been promoted.
+
+[Long eye fit](20261205_eye_long/RESULTS.md) · [Exact held-key and cross-domain record test](20261205_pacman_canonical/RESULTS.md).
+
+### 2026-12-05 — Persistent shared context launched
+
+The newest-only noise process stopped with its verified 1.28M-frame checkpoint
+and pinned source saved. The replacement from initialization uses one committed
+noisy context per frame. Its temporal keys and denoiser S4 record share that
+write. The raw record still drives Mamba. Prefix tokens and the noisy state
+carry across chunks and checkpoints. The training queries and their two
+shortcut teachers share the same earlier keys. Trainer smoke passed restart
+across 64- and 256-step chunks and exact-engine rollout. The new job stops at
+6.4M frames and scores held-key control against the native midpoint.
+
+[Persistent run contract and checks](20261205_pacman_canonical/RESULTS.md#persistent-shared-context-from-initialization).
+
+### 2026-12-05 — Frozen demo rendering and events audit
+
+AP1-P v2's factual tokens locate the player to 0.62 px median when detected.
+The current tilewise RGB renderer had poor sprite and score readings on factual
+v1 inputs, even when widened. Two v2 CPU token readers detect every factual
+ready frame on DEV. Both detect the cue in only 15 of 80 saved pre-death dreams,
+versus 12 with the existing pixel detector. A v2 HUD probe reads the exact
+nonzero score on 11.6% of factual DEV frames. The correct reward bin represents
+41,867 out of 41,870 scoring increments exactly after integer rounding, leaving
+reward and visible-event agreement to test in generation. A frozen-world display
+readout remains viable. The exact steering, event and live cadence tests each
+measure a different aspect of demonstration readiness.
+
+[CPU audit, controls and proposal](20261205_demo_render_audit/RESULTS.md).
+
+### 2026-12-05 — Shared neural display diagnostic
+
+AP1-P’s existing display already tiles TSP and replaces the gaze crop with
+foveal reconstruction. The older width sweep improves the player read from
+16% to 29%. A matched CPU test of a common small spatial display architecture
+on frozen v1 and P1.5 percepts lowers v1 total MSE by 17.8% against its tilewise
+fit but raises changed-pixel error by 11.4%. Reweighting by actual frame
+differences lowers changed-pixel error below native TSP while recovering only
+one of 676 visible players. Craftax favors the tilewise baseline at this fit
+budget. The demo state readout and a generic learned full-frame display have
+different evidence. These are factual-only targets, one seed, and separate
+weights for the two domains.
+
+[Matched display readings and literature](20261205_shared_display/RESULTS.md).
+
+### 2026-12-05 — Optional state-based world display
+
+The standalone schematic reads committed tokens, rewards and terminal outcomes
+from AP1-P v2. The final reader places the visible player within eight pixels
+on 97.4% of factual DEV frames. The identifiable threat readouts now have
+95.6–98.5% location precision and 85.0–92.0% recall under the same distance.
+The extra vulnerable-presence read reduces false appearance on absence frames
+from 24.9% to 0.36%. A 40-step pair is bit-equal with the compositor on and off,
+including world cache, record, belief and RNG. Display readout and drawing are
+1.90 and 1.44 ms median on CPU, respectively. The persistent architecture's CPU
+smoke runs; the main checkpoint is still training and needs its own matching
+reader and live qualification. The trainer was left untouched.
+
+[Implementation and proof](20261205_state_display/RESULTS.md).
+
+### 2026-12-05 — Detailed playfield display
+
+Pinned corpus replays qualified the optional display heads for pellets, power
+pellets, player heading, and bonus fruit. 127 of 128 episodes matched their
+archived tape and playfield hashes. On DEV, ordinary pellet precision / recall
+is 95.0% / 96.2%. Causal displacement lifts visible heading accuracy from
+72.0% to 93.5%, with 81.5% coverage. Fruit localization precision / recall is
+84.9% / 95.3%. The original arcade-style presentation groups pellets within
+coarse cells. Forty paired live CPU steps preserve the world trajectory,
+cache, record, reward, and RNG exactly. The main record trainer kept running.
+
+[Detailed display readings and replay](20261205_state_display/DETAIL_RESULTS.md).
+
+### 2026-12-05 — Fixed-context run stopped and steering data audited
+
+The fixed-context trainer stopped after its update-3,325 log. Update 2,500 at
+2.56M frames is the verified recoverable checkpoint, with matching pinned
+sources archived. The original TRAIN fork pilot had 0/114 strict first-frame
+right-angle versus continued-straight pairs. A targeted census and exact
+collector replay yield 61/61 verified command-axis contrasts, 47 of which
+also pass the strict angular test used for the old pilot. Early and late
+action timing creates distinct outcomes in the checked replay. The data
+recommendation is a deliberately sampled junction branch mix with ordinary
+play retained, alongside the proposed one-pass random shared history.
+
+[Verified stop and data evidence](20261205_steering_data/RESULTS.md).
+
+### 2026-12-06 — v3 TRAIN branches and exact right-angle DEV gate
+
+The publishable trainer store has 1,000 roots from 639 original TRAIN games,
+5,000 exact continuations, and 80,000 post-prefix observations. Recorded
+replay parity and identical factual prefixes were checked before packing. A
+5:3 native-to-branch episode-list repeat gives 15.28% branch observations and
+3.82% alternate suffix observations. The sealed panel has 96 strict right-angle
+first transitions from independent DEV episodes. Copying the previous position
+satisfies all their first-frame 8 px bars and none of their paired directional
+bars. All shards and the mixed native/branch stream loader passed validation.
+
+[Collection results and interface](20261205_pacman_v3_data/RESULTS.md).
+
+### 2026-12-06 — Pac-Man eye transfer and frozen-v3 preparation
+
+On native frozen Pac-Man v2, neither the borrowed conservative Craftax head
+nor the long 49/4 Craftax head gives a clear predictive advantage. Fitting the
+same domain-neutral head with 512 fresh episodes raises visible-player and
+nearby-ghost coverage to 22.0% and 26.8%, from 13.9% and 17.0% under uniform.
+Own-history visual score rises +0.000151 nats, while reward's estimate falls
+−0.00946 with an interval crossing zero. Crossed final choices attribute that
+negative point estimate to the earlier gaze history. The 20% learned-gaze
+sensitivity is inconclusive and helps choose the first rung to test on v3.
+All training in this diagnostic is eye-head-only and CPU. The v3 history-route
+smoke uses the v2 checkpoint with the deployment flag enabled.
+
+[Eye evidence and frozen-v3 command sequence](20261206_pacman_eye_cpu/RESULTS.md).
+
+### 2026-12-06 — Frozen v3 eye dose, adaptation and scoreboard
+
+The real v3 checkpoint 08 passes the noisy-denoiser/raw-belief credit check.
+The 512-episode 49-reward/four-visual refit gives +0.01665 reward nats on 64
+common-history episodes, but does not beat the CAL-fixed look. On 48 paired
+own-history replays, 60% and 80% learned gaze raise visual log score over
+uniform. All rate-wise reward intervals cross zero. Updating on 64 fresh
+learned-history anchors gains +0.00761 reward over the bootstrap on a separate
+36-episode panel, only +0.00122 with an interval crossing zero against a
+compute-matched uniform-history update. AP1's 20% is a guarded release rung.
+Frozen teaching uses the full comparison budget independently of that rung.
+
+Score-window gaze is 3.1% versus 4.1% under uniform. A factual sharp-token
+reader recovers exact scores on 93.2% of its held-out frames against 30.7%
+from coarse tokens. The native decoder yields exact next scores on 1/64 in
+both forced-look branches. Current reward credit measures the next increment
+and the scoreboard occupies 0.24% of expected future-crop pixel weight.
+
+[Schedule and HUD experiments](20261206_eye_schedule_hud/RESULTS.md).
+
+### 2026-12-06 — CPU eye and denoiser cost audit
+
+On v3 checkpoint 08, reusing exact reward-branch sharp features and belief
+cuts the 49-reward/four-visual teacher kernel from 1,184 to 1,007 ms per
+three requests. Sharing the physical K/V across fine alternatives helps
+dense validation (5.57 to 3.25 s at 49 visual looks), with no reward score
+difference and visual max error below 9e-7. The exact causal cache tail
+cuts prefill from 963 to 289 ms. Native CPU replay is 158 ms per frame
+uniform and 168 ms learned on the matched short tape. Overlapping temporal
+K/V views cut allocation by nearly 5× at 256 steps, but the isolated
+whole-loss and backward timing is essentially tied. Current v3 training
+and canonical Saccade files stayed untouched. The final 80% versus uniform
+sealed qualification is queued on checkpoint 10 and uses twelve acquired
+factual looks before native self-fed scoring. No world fine-tune is queued.
+
+[Benchmarks and final comparison](20261206_saccade_cpu_cost/RESULTS.md).
+
+### 2026-12-06 — Final Pac-Man v3 and frozen eye verdict
+
+At the shared 12.8M frame budget, v3 regresses on exact first-turn steering
+(31/96 versus 49/96, paired −18.8 points). Both first directions are right
+on 10/96 versus 32/96. Factual readers get both on 86/96 for both worlds.
+Two independent full-history CPU draws reproduce the paired deficit
+(−20.8 points [−28.6, −13.5]). Later release and late-key endpoints improve,
+while later turn direction at the engine's decision frame does not.
+Swapping only the direct v3 record to clean at inference fails to rescue
+the deficit. Short factual histories also leave the world comparison
+negative. The branch store has 1 keyed turn and 3 straight outcomes at
+the same predecision history, with the early-turn arm already diverged.
+The midpoint short-prefix screen improves in both worlds by the finish.
+
+CAL selected the frozen v3 176-episode fit (49 reward and four visual
+comparisons per scene). At 80% learned gaze, both directions score 14/96
+versus 13/96 uniform, and the eye covers the dreamed actor much more often.
+READY! is 12/80 vs 17/80 uniform and frightening is 49/80 vs 50/80.
+Event-minus-control intervals include zero. The wall-clock CPU queue and
+controls are complete, and no additional world training was started.
+
+[Paired verdict, artifacts and causal limits](20261206_v3_result_audit/RESULTS.md).
+
+### 2026-12-06 — Pac-Man full engine coverage and record noise dose
+
+Replayed all 1,500 native games, 5,000 actual branch suffixes, and the 1,000
+reused factual prefixes against archived score, lives, level and phase.
+Native TRAIN has 1,129 games, 1,063,151 transitions, 97,793 right angles,
+24,463 reversals, 16,824 legal open-junction perpendicular key requests,
+3,441 deaths, 4,430 energizers, 2,471 captures, 1,313 fruit eats, and 54
+extra lives. The exact branch suffixes are 3.82% of the nominal mix.
+Native-to-v3 rates per observation change +1.75% for right angles, +6.35%
+for completed open-junction key turns, −3.42% for reversals, and −14.07%
+for READY! restarts. Full event and geometric coverage tables saved.
+
+The native v3 training dose puts pure noise into 23.96% of record writes.
+On 1,336 held-out motion anchors from 167 episodes, a calibrated decoder
+recovers heading 94.4% clean, 1.3% under the full training dose, 87.2% at
+deployed 7/8 signal, and 92.5% with a 1/16 noise cap. Gain-only and
+additive-only corruption individually drop to 27.9% and 29.3%. Capped
+write parity preserves temporal inputs and overlap carry. These results
+measure available evidence, not steering after training. The clean
+data-only and v3 dose-only experiments are proposed; no world launched.
+
+[Coverage, dose tests and separating comparisons](20261206_pacman_census/RESULTS.md).
+
+### 2026-12-06 — Pac-Man has a causal steering gain from the spatial loss dose
+
+At fixed v2 data and architecture, the 500-update 4× actor-cell loss dose
+raises the teacher-forced key gap from 0.403 to 0.527 versus the matched
+continuation. Two native four-step CPU draws with full factual history
+improve both-command agreement 58/192 to 82/192 (+12.5 points [6.8, 18.8]).
+The 48-frame replay and separate FINAL reversal panel improve too; the
+release guard trends down. This proves an objective-package effect, with
+the spatial and total G1 scale effects still bundled. The high-noise and
+CAER label-free pilots have their own behavioral qualification pending.
+
+On matched factual histories the v2 action-null contrast puts 6.4% of raw
+weight on the engine's shifted cells; one random different valid key
+puts 39.5% there. This is map fidelity, not a trained gain. The noise
+pilot shifts both its objective and the earlier attention inputs, with
+zero direct student draws at 5/8 and 7/8 from discretizing the old grid.
+
+For the bounded record write, c=1/16 roughly matches the first native v2
+error scale (0.085 vs 0.087 RMS) and real errors later become correlated
+and actor-heavy. The CPU v3 loss path stays at one student, two bootstrap
+queries and two record scans, 4.206 vs 4.211 s. Cap=1 recovers v3 loss and
+carry exactly. The archived fixed-context run took 4.777 s per 64-step
+GPU update because it separately constructed the context bank. Real v3
+was 2.930 s. No new world training launched. Keep v2's clean record for
+the steering objective comparison; a bounded write remains a distinct
+v3 repair to qualify before introducing it.
+
+[Matched rollout, source audit and record cost](20261206_steering_decision/RESULTS.md).
+
+### 2026-12-06 — Fresh Pac-Man support corpus evidence and preflight
+
+On the actual Craftax P1.5 optimizer split, 64,952 distinct wood and 88,495
+distinct stone increments give 681,902 and 928,734 actual visits. Matched
+Craftax recipes with identical exposure differ strongly, so coverage is
+necessary evidence, not a standalone guarantee. Reproducing the old
+Pac-Man stream cursors exactly gives 169,153/179,948 completed open-junction
+keyed turns in v2/v3 and 27,813/23,884 READY! restarts at equal 12.8M budget.
+V3 paid 11.45% reused branch prefix and 3.82% new suffix.
+
+A new 24-seed, 96-game paired telemetry pilot measures a 3.46× v2
+open-junction completion rate in the maneuver policy. Pooling all three
+new complete-game policies still lowers maze clears. A balanced event
+window pilot and exact fork replay identify useful targeted strata, but an
+illustrative 60%-complete-game mix lifts the worst measured endpoint only
+1.31×. The fresh rendered 14-episode preview contains 1,234 observations;
+48 factual frames match byte-for-byte across its verified fork, and
+Saccade's normal stream loader passes. No bulk dataset or world training
+was launched. Old data remains a baseline; fresh production must pass
+independent aggregate and per-stratum density measurements.
+
+[Exact comparison and staged redesign](20261206_pacman_redesign/RESULTS.md).
+
+### 2026-12-06 — Pac-Man production corpus coverage
+
+The fresh selection has 2,000,026 TRAIN observations from 6,081 parent games.
+It reserves 1,219,836 observations for 1,436 complete games and includes 12,000
+engine-matched turn/straight decisions (6,353 strict, 1,835 parents, 216
+geometries). At the original 12,802,048-observation budget it supplies 511,426
+successful open-junction turns and 593,016 reversals, 3.02× and 2.02× v2. The
+train loader receives no event labels or matching metadata as inputs.
+
+Before final packing, exact stream exposure caught the draft tunnel-wrap miss.
+The deeper action-tape check then found too few releases and too little sustained
+release, so both are now held to separate floors. All fixed quotas clear in the
+physical selection and the v2/v3 seed-1 schedule. They also clear in secondary
+replays at seeds 2 through 5. DEV and FINAL hold 100 and 120 exact decisions
+from fully separate parents. The completed store is `artifacts/pacman_support_v4`.
+Its 156 lossless shards pass the native loader's 64- and 256-step checks on
+all four splits. Packing verified 12,220 byte-identical branch anchors.
+No model-training schedule was launched.
+
+[Targets, audit and exact old/new event counts](20261206_pacman_production/RESULTS.md).
+
+### 2026-12-06 — Pac-Man demo failure and launch audit
+
+On v2, fourfold whole-frame weighting of old decisions adds +0.007 to action
+separation, against +0.125 for spatial label dose and +0.099 for softened
+CAER. This isolates an objective lever on the old distribution. The full v4
+corpus supplies new matched alternatives, so its from-scratch effect is open.
+Soft CAER's reversal result is 11/66 vs 9/66, and release 46/62 vs 48/62.
+
+The paired speed comparison puts correct turns near real speed and leaves a
+straight-speed deficit. In 24 play clips from v2, ghost flicker is 0.036 per
+factual observation, 0.478 from predictions with factual feedback and 0.517
+self-fed. Later ghost omissions rise from 6.3% with factual feedback to 31.5%
+self-fed. At exact death-to-READY boundaries, phase reads 24/24 on factual
+frames and 8/24 from factual-prefix predictions. The renderer cannot recover
+either latent failure on its own.
+
+The reboot interrupted the Craftax CAER continuation before saving new weights.
+Its retained checkpoint is byte-identical to the baseline. The isolated v4
+smoke with the saved v2 recipe passed the initial update at both 64 and 256
+steps. The launch helper and display edits from that audit were withdrawn.
+The overnight arm and its display qualification are separate.
+
+[Matched findings, launcher, evaluator and refit preflight](20261206_demo_failure_audit/RESULTS.md).

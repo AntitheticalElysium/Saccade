@@ -1,0 +1,179 @@
+{
+  "pacman": {
+    "train_frames": 3600,
+    "dev_frames": 768,
+    "dev_episodes": 8,
+    "resized_target": {
+      "mse": 0.0,
+      "changed_mse": 0.0,
+      "edge_mae": 0.0,
+      "player_visible": 676,
+      "player_found": 0.9970414201183432,
+      "player_within_8px": 0.9911242603550295,
+      "per_episode_hits": [
+        80,
+        87,
+        84,
+        84,
+        81,
+        90,
+        74,
+        90
+      ],
+      "per_episode_visible": [
+        81,
+        87,
+        84,
+        84,
+        85,
+        90,
+        75,
+        90
+      ]
+    },
+    "native_tsp": {
+      "mse": 0.0024899838026612997,
+      "changed_mse": 0.08512755483388901,
+      "edge_mae": 0.015006459318101406,
+      "player_visible": 676,
+      "player_found": 0.16124260355029585,
+      "player_within_8px": 0.16124260355029585,
+      "per_episode_hits": [
+        13,
+        10,
+        9,
+        14,
+        21,
+        8,
+        20,
+        14
+      ],
+      "per_episode_visible": [
+        81,
+        87,
+        84,
+        84,
+        85,
+        90,
+        75,
+        90
+      ]
+    },
+    "tile_mse": {
+      "params": 195072,
+      "seconds": 19.20713162100583,
+      "mse": 0.0035770151298493147,
+      "changed_mse": 0.09734873473644257,
+      "edge_mae": 0.021312961354851723,
+      "player_visible": 676,
+      "player_found": 0.0,
+      "player_within_8px": 0.0,
+      "per_episode_hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode_visible": [
+        81,
+        87,
+        84,
+        84,
+        85,
+        90,
+        75,
+        90
+      ]
+    },
+    "spatial_mse": {
+      "params": 196992,
+      "seconds": 17.173129524002434,
+      "mse": 0.002941291546449065,
+      "changed_mse": 0.10840540379285812,
+      "edge_mae": 0.019417304545640945,
+      "player_visible": 676,
+      "player_found": 0.028106508875739646,
+      "player_within_8px": 0.028106508875739646,
+      "per_episode_hits": [
+        3,
+        1,
+        1,
+        4,
+        4,
+        0,
+        3,
+        3
+      ],
+      "per_episode_visible": [
+        81,
+        87,
+        84,
+        84,
+        85,
+        90,
+        75,
+        90
+      ]
+    },
+    "spatial_edges": {
+      "params": 196992,
+      "seconds": 27.03980995299935,
+      "mse": 0.007204548455774784,
+      "changed_mse": 0.14891783893108368,
+      "edge_mae": 0.02299565076828003,
+      "player_visible": 676,
+      "player_found": 0.0,
+      "player_within_8px": 0.0,
+      "per_episode_hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode_visible": [
+        81,
+        87,
+        84,
+        84,
+        85,
+        90,
+        75,
+        90
+      ]
+    }
+  },
+  "craftax": {
+    "train_frames": 6866,
+    "dev_frames": 1536,
+    "dev_episodes": 16,
+    "tile_mse": {
+      "params": 41715,
+      "seconds": 4.146248691002256,
+      "mse": 0.0009205069509334862,
+      "changed_mse": 0.001559909200295806,
+      "edge_mae": 0.020616086199879646
+    },
+    "spatial_mse": {
+      "params": 43635,
+      "seconds": 4.773230745006003,
+      "mse": 0.0021933484822511673,
+      "changed_mse": 0.003322986187413335,
+      "edge_mae": 0.03226928412914276
+    },
+    "spatial_edges": {
+      "params": 43635,
+      "seconds": 5.394234990002587,
+      "mse": 0.004422927740961313,
+      "changed_mse": 0.0047341762110590935,
+      "edge_mae": 0.03202984482049942
+    }
+  }
+}

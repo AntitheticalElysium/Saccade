@@ -1,0 +1,65 @@
+{
+  "rejected": [
+    "pacman-10031"
+  ],
+  "accepted": {
+    "train": 87,
+    "dev": 40
+  },
+  "fit_frames": 12309,
+  "calibration_frames": 2304,
+  "dev_frames": 5120,
+  "thresholds": [
+    0.6,
+    0.9,
+    0.6,
+    0.6
+  ],
+  "results": {
+    "pellets": {
+      "precision": 0.949807737333431,
+      "recall": 0.9617476801349739,
+      "f1": 0.9557404191445831,
+      "positive": 687540,
+      "shown": 696183
+    },
+    "power_pellets": {
+      "precision": 0.9953810623556582,
+      "recall": 0.998218421521468,
+      "f1": 0.9967977228251201,
+      "positive": 11226,
+      "shown": 11258
+    },
+    "pellet_count_mae": 0.173004612326622,
+    "heading": {
+      "precision": 0.5827597509013438,
+      "recall": 0.5188211263495769,
+      "f1": 0.548934856437172,
+      "positive": 3427,
+      "shown": 3051
+    },
+    "heading_active_accuracy": 0.724236249923706,
+    "fruit": {
+      "precision": 0.8149466192170819,
+      "recall": 0.9807280513918629,
+      "f1": 0.8901846452866862,
+      "positive": 467,
+      "shown": 562
+    },
+    "static_prior_pellets": {
+      "precision": 0.6573263729847099,
+      "recall": 0.820298455362597,
+      "f1": 0.7298250517779189,
+      "positive": 687540,
+      "shown": 858003
+    },
+    "static_prior_count_mae": 1.7614730596542358,
+    "empty_site_accuracy": 0.9418388605117798,
+    "static_prior_empty_site_accuracy": 0.4465579092502594,
+    "heading_disagrees_with_key": {
+      "frames": 344,
+      "shown": 250,
+      "accuracy": 0.6759999990463257
+    }
+  }
+}

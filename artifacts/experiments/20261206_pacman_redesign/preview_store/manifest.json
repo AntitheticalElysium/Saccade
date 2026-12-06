@@ -1,0 +1,30 @@
+{
+  "format": "d4mj_episode_store_v1",
+  "kind": "pacman_redesign_preview",
+  "preview_only": true,
+  "complete": true,
+  "episodes": 14,
+  "transitions": 1220,
+  "codec": "zlib6_packed",
+  "k_updates_per_frame": 6,
+  "frame": [
+    288,
+    224,
+    3
+  ],
+  "actions": [
+    "none",
+    "up",
+    "left",
+    "down",
+    "right"
+  ],
+  "shards": [
+    {
+      "file": "shard-000000.pt",
+      "sha256": "4923a295231867e05cdc7a245d133bfc48c6ce648c74c071d6028e4a9de0a4c9",
+      "episodes": 14,
+      "transitions": 1220
+    }
+  ]
+}

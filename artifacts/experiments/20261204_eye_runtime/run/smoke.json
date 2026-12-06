@@ -1,0 +1,250 @@
+[
+  {
+    "variant": "native",
+    "kind": "warm",
+    "chunk": 0,
+    "resets": 2,
+    "wall_s": [
+      2.8502881149979657
+    ],
+    "profile": {
+      "transfer": 0.002357248067855835,
+      "periphery_record": 0.040032257080078126,
+      "prefix_crop": 0.0006983680129051209,
+      "source_noise": 0.010072799868881703,
+      "prefix_commit": 0.1003539514541626,
+      "physical_look": 0.9141768035888672,
+      "readout_sample": 0.02920924788713455,
+      "crop_encode": 0.040044416069984434,
+      "encode_belief": 0.7967497596740722,
+      "glimpse_commit": 0.9221570558547973
+    },
+    "parity": {
+      "changed_choices": 0,
+      "total": 1024,
+      "policy": 0.0,
+      "kv": 0.0,
+      "recurrent": 0.0,
+      "predicted_belief": 0.0,
+      "record": 0.0,
+      "next_map": 0.0
+    }
+  },
+  {
+    "variant": "native",
+    "kind": "reset_heavy",
+    "chunk": 1,
+    "resets": 29,
+    "wall_s": [
+      3.8420491570032027
+    ],
+    "profile": {
+      "transfer": 0.0024308478832244873,
+      "periphery_record": 0.03893862533569336,
+      "prefix_crop": 0.0006850559711456299,
+      "source_noise": 0.01096009599417448,
+      "prefix_commit": 0.1029375991821289,
+      "physical_look": 1.3589450569152832,
+      "readout_sample": 0.03357273596525192,
+      "crop_encode": 0.044104640185832975,
+      "encode_belief": 0.8630453424453736,
+      "glimpse_commit": 1.3599538583755493
+    },
+    "parity": {
+      "changed_choices": 0,
+      "total": 1024,
+      "policy": 0.0,
+      "kv": 0.0,
+      "recurrent": 0.0,
+      "predicted_belief": 0.0,
+      "record": 0.0,
+      "next_map": 0.0
+    }
+  },
+  {
+    "variant": "split",
+    "kind": "warm",
+    "chunk": 0,
+    "resets": 2,
+    "wall_s": [
+      2.6203233010019176
+    ],
+    "profile": {
+      "transfer": 0.002426016092300415,
+      "periphery_record": 0.04050227355957031,
+      "prefix_crop": 0.0007127040028572083,
+      "source_noise": 0.010790911965072154,
+      "prefix_commit": 0.10326323127746583,
+      "physical_look": 0.9229350681304932,
+      "readout_sample": 0.03324415999650955,
+      "crop_encode": 0.04333327996730804,
+      "encode_belief": 0.8574781408309936,
+      "glimpse_commit": 0.5855865588188172
+    },
+    "parity": {
+      "changed_choices": 13,
+      "total": 1024,
+      "policy": 0.005910992622375488,
+      "kv": 0.09375,
+      "recurrent": 6.281495094299316,
+      "predicted_belief": 0.04336810111999512,
+      "record": 0.0,
+      "next_map": 0.0390625
+    }
+  },
+  {
+    "variant": "split",
+    "kind": "reset_heavy",
+    "chunk": 1,
+    "resets": 29,
+    "wall_s": [
+      3.3264385590009624
+    ],
+    "profile": {
+      "transfer": 0.002424799919128418,
+      "periphery_record": 0.0435230712890625,
+      "prefix_crop": 0.0006993920207023621,
+      "source_noise": 0.011902976006269455,
+      "prefix_commit": 0.11023769569396973,
+      "physical_look": 1.3806284408569336,
+      "readout_sample": 0.03788368010520935,
+      "crop_encode": 0.04704527997970581,
+      "encode_belief": 0.9266145238876343,
+      "glimpse_commit": 0.8499189090728759
+    },
+    "parity": {
+      "changed_choices": 18,
+      "total": 1024,
+      "policy": 0.008334934711456299,
+      "kv": 0.125,
+      "recurrent": 6.283119201660156,
+      "predicted_belief": 0.0652042031288147,
+      "record": 0.0,
+      "next_map": 0.015625
+    }
+  },
+  {
+    "variant": "fast",
+    "kind": "warm",
+    "chunk": 0,
+    "resets": 2,
+    "wall_s": [
+      1.9905272659998445
+    ],
+    "profile": {
+      "transfer": 0.0024299840927124025,
+      "periphery_record": 0.041201663970947267,
+      "prefix_crop": 0.0007731199860572815,
+      "source_noise": 0.01074585597217083,
+      "prefix_commit": 0.1059368953704834,
+      "physical_look": 0.6929797096252441,
+      "readout_sample": 0.03281408005952835,
+      "crop_encode": 0.04290143996477127,
+      "encode_belief": 0.6101536312103272,
+      "glimpse_commit": 0.5461094369888305
+    },
+    "parity": {
+      "changed_choices": 13,
+      "total": 1024,
+      "policy": 0.005910992622375488,
+      "kv": 0.09375,
+      "recurrent": 6.281495094299316,
+      "predicted_belief": 0.04336810111999512,
+      "record": 0.0,
+      "next_map": 0.0390625
+    }
+  },
+  {
+    "variant": "fast",
+    "kind": "reset_heavy",
+    "chunk": 1,
+    "resets": 29,
+    "wall_s": [
+      2.524458481999318
+    ],
+    "profile": {
+      "transfer": 0.002407263994216919,
+      "periphery_record": 0.03892531204223633,
+      "prefix_crop": 0.0006983680129051209,
+      "source_noise": 0.010964223958551884,
+      "prefix_commit": 0.10158284950256348,
+      "physical_look": 1.014704483985901,
+      "readout_sample": 0.03333407971262932,
+      "crop_encode": 0.04386815994977951,
+      "encode_belief": 0.6128935060501098,
+      "glimpse_commit": 0.7931918087005615
+    },
+    "parity": {
+      "changed_choices": 18,
+      "total": 1024,
+      "policy": 0.008334934711456299,
+      "kv": 0.125,
+      "recurrent": 6.283119201660156,
+      "predicted_belief": 0.0652042031288147,
+      "record": 0.0,
+      "next_map": 0.015625
+    }
+  },
+  {
+    "variant": "masked",
+    "kind": "warm",
+    "chunk": 0,
+    "resets": 2,
+    "wall_s": [
+      1.9033905520009284
+    ],
+    "profile": {
+      "transfer": 0.0024146881103515624,
+      "periphery_record": 0.04038246536254883,
+      "prefix_crop": 0.0007239680290222168,
+      "source_noise": 0.010525759980082513,
+      "prefix_commit": 0.1040394229888916,
+      "physical_look": 0.6174460802078247,
+      "readout_sample": 0.03249452775716782,
+      "crop_encode": 0.04296089607477188,
+      "encode_belief": 0.6091161947250366,
+      "glimpse_commit": 0.4996350402832031
+    },
+    "parity": {
+      "changed_choices": 11,
+      "total": 1024,
+      "policy": 0.009442508220672607,
+      "kv": 0.125,
+      "recurrent": 6.280111789703369,
+      "predicted_belief": 0.052884697914123535,
+      "record": 0.0,
+      "next_map": 0.015625
+    }
+  },
+  {
+    "variant": "masked",
+    "kind": "reset_heavy",
+    "chunk": 1,
+    "resets": 29,
+    "wall_s": [
+      1.9306933640000352
+    ],
+    "profile": {
+      "transfer": 0.0024028799533843993,
+      "periphery_record": 0.03892531204223633,
+      "prefix_crop": 0.0006748160123825073,
+      "source_noise": 0.010852127999067306,
+      "prefix_commit": 0.10362163257598878,
+      "physical_look": 0.617908224105835,
+      "readout_sample": 0.03193843200802803,
+      "crop_encode": 0.042175487995147705,
+      "encode_belief": 0.6019612464904786,
+      "glimpse_commit": 0.4968488965034485
+    },
+    "parity": {
+      "changed_choices": 21,
+      "total": 1024,
+      "policy": 0.009343266487121582,
+      "kv": 0.1015625,
+      "recurrent": 6.27548885345459,
+      "predicted_belief": 0.26053836941719055,
+      "record": 0.0,
+      "next_map": 0.0401611328125
+    }
+  }
+]

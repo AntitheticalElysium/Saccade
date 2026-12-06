@@ -2,9 +2,11 @@
 
 Run after the unchanged checkpoint rule. Each command has a separate log and a
 persistent status; --dry-run prints the exact queue without touching its outputs.
-Only the existing CPU uptake stage overlaps GPU work; its child is reaped on failure.
+Recovery is stage-resumable. CPU uptake runs last, without overlapping another
+reader: the previous overlap caused a global host-memory OOM on this machine.
 """
 import json
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -58,12 +60,54 @@ def save(path, value):
     temp.write_text(json.dumps(value, indent=2)+'\n'); temp.replace(path)
 
 
-def main():
-    checkpoint = Path(sys.argv[1]).resolve()
+def validate_sources(here):
+    # Keep the supervisor light: run.py also imports torch/JAX in a process
+    # which only waits, retaining hundreds of MB beside the actual reader.
+    pin = json.loads((here/'SOURCE_PINS.json').read_text())
+    for relative, sha in pin['files'].items():
+        with open(ROOT/relative, 'rb') as stream:
+            current = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if current != sha:
+            raise RuntimeError(f'Pinned source changed: {relative}')
+
+
+def completed_step(status, name, command, checkpoint):
+    """Skip only a successful stage with the identical command/checkpoint.
+
+    The three pre-recovery completed stages verify their saved checkpoint
+    identity; subsequent entries also record the successful child return code.
+    Partial files or stale 'running' entries never qualify.
+    """
+    old = status.get('steps', {}).get(name, {})
+    if old.get('phase') != 'complete':
+        return False
+    if old.get('command') != command:
+        raise RuntimeError(f'Completed command changed: {name}')
+    ck = json.loads((HERE/'run/selection.json').read_text())
+    if Path(ck['checkpoint_path']).resolve() != checkpoint:
+        raise RuntimeError('Selected checkpoint changed')
+    outputs = {
+        's1': checkpoint.parent/'s1/results.json',
+        'interface_random': HERE/'readings/interface_random.json',
+        'interface_guided': HERE/'readings/interface_guided.json',
+    }
+    if name in outputs:
+        result = json.loads(outputs[name].read_text())
+        sha = result['checkpoint_sha256'] if name == 's1' else result['checkpoints']['p1f21']['sha256']
+        if sha != ck['checkpoint_sha256']:
+            raise RuntimeError(f'Completed output belongs to another checkpoint: {name}')
+        if name == 's1' and not outputs[name].with_suffix('.reader.pt').is_file():
+            raise FileNotFoundError('Completed S1 has no frozen reader')
+    elif old.get('returncode') != 0:
+        raise RuntimeError(f'No successful return code for completed stage: {name}')
+    return True
+
+
+def main(checkpoint=None, resume=False):
+    checkpoint = Path(checkpoint or sys.argv[1]).resolve()
     queue = commands(checkpoint)
     if '--dry-run' in sys.argv:
         print(json.dumps(queue, indent=2)); return
-    from .run import validate_sources
     validate_sources(HERE)
     r = HERE/'readings'; logs = r/'logs'
     logs.mkdir(parents=True, exist_ok=True)
@@ -82,34 +126,44 @@ def main():
         dest = locus/f'{name}.npz'
         if not dest.exists():dest.symlink_to(src.resolve())
         assert dest.resolve() == src.resolve()
-    status = dict(checkpoint=str(checkpoint), phase='evaluation', steps={})
     path = r/'STATUS.json'
-    uptake = None
+    if resume and path.exists():
+        status = json.loads(path.read_text())
+        if Path(status['checkpoint']).resolve() != checkpoint:
+            raise RuntimeError('Cannot resume evaluations for another checkpoint')
+    elif path.exists():
+        raise RuntimeError('Existing queue status; use the manual resume worker')
+    else:
+        status = dict(checkpoint=str(checkpoint), phase='evaluation', steps={})
+    status.update(phase='evaluation', execution='serial; CPU uptake last')
+    for old in status['steps'].values():
+        if old.get('phase') == 'running':
+            old.update(phase='interrupted', interrupted_at=datetime.now(timezone.utc).isoformat())
+            if 'pid' in old:
+                old['interrupted_pid'] = old.pop('pid')
+    # Independent subprocess order does not change data, RNG, threads or metrics.
+    queue = [s for s in queue if s[0] != 'uptake'] + [s for s in queue if s[0] == 'uptake']
     try:
         for name, command, cpu in queue:
             validate_sources(HERE)
+            if completed_step(status, name, command, checkpoint):
+                print('resume: keeping completed', name, flush=True)
+                continue
             status['current'] = name
+            old = status['steps'].get(name)
+            if old:
+                status.setdefault('interrupted_attempts', []).append(dict(stage=name, **old))
             status['steps'][name] = dict(started_at=datetime.now(timezone.utc).isoformat(), phase='running', command=command)
             save(path, status)
             env = dict(os.environ, OMP_NUM_THREADS='4', MKL_NUM_THREADS='4')
             if cpu:env['CUDA_VISIBLE_DEVICES'] = ''
             with open(logs/f'{name}.log', 'a') as log:
-                if name == 'uptake':
-                    uptake = subprocess.Popen(['nice', '-n', '10', *command], cwd=ROOT, env=env,
-                                              stdout=log, stderr=subprocess.STDOUT)
-                    status['steps'][name]['pid'] = uptake.pid
-                    save(path, status)
-                    continue
-                subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-            status['steps'][name].update(phase='complete', completed_at=datetime.now(timezone.utc).isoformat())
+                actual = ['nice', '-n', '10', *command] if cpu else command
+                subprocess.run(actual, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+            status['steps'][name].update(phase='complete', returncode=0, completed_at=datetime.now(timezone.utc).isoformat())
             save(path, status)
-        status['current'] = 'uptake'; save(path, status)
-        if uptake.wait() != 0:raise RuntimeError('CPU uptake failed; see readings/logs/uptake.log')
-        status['steps']['uptake'].update(phase='complete', completed_at=datetime.now(timezone.utc).isoformat())
         status.update(phase='complete', completed_at=datetime.now(timezone.utc).isoformat())
     except BaseException as e:
-        if uptake is not None and uptake.poll() is None:
-            uptake.terminate(); uptake.wait()
         status.update(phase='failed', error=repr(e), failed_at=datetime.now(timezone.utc).isoformat())
         if 'current' in status:status['steps'][status['current']]['phase'] = 'failed'
         raise

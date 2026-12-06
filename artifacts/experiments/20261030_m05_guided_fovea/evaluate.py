@@ -344,8 +344,13 @@ def s1_readings(model, cfg, full, out_dir, label, e0, L, Ltr):
     tr, dv = S.cell_table(enc_tr, Ltr), S.cell_table(e0, L)
     reader, kp, _ = S.token_probe(tr, dv, 0)
     saved = S.save_reader(reader, out_dir / f"{label}_s1_reader.pt", full, 1, cfg)
-    out = {"s1_reader": saved, "reader_retention": S.retention(dv, kp), "entity_counts": EV.entity_counts(model, e0, cfg, reader)}
-    del tr, dv, reader
+    out = {"s1_reader": saved, "reader_retention": S.retention(dv, kp)}
+    del tr, dv, kp
+    import gc, ctypes
+    gc.collect()
+    ctypes.CDLL(None).malloc_trim(0)
+    out["entity_counts"] = EV.entity_counts(model, e0, cfg, reader)
+    del reader
     first = lambda enc: np.concatenate([np.r_[True, np.zeros(len(r["p"]) - 1, bool)] for r in enc])
     ep = lambda enc: np.concatenate([np.full(len(r["p"]), e) for e, r in enumerate(enc)])
     out["belief_probe"] = S.belief_probe(torch.cat([r["b"] for r in enc_tr]), S.belief_targets(Ltr), ep(enc_tr),
@@ -432,6 +437,12 @@ def main():
                                            for g, m in groups(kind, a["start"]).items()}
             np.savez_compressed(out_dir / f"{label}_routing_{kind}.npz", **{f"{v}_{k}": x for v, d in ar.items() for k, x in d.items()})
         if label == "base" or label.endswith("_1500"):
+            # Guided acquisition has finished all its readings above; the S1
+            # regression panel and class losses consume only e0 (periphery).
+            del enc["guided"]
+            import gc, ctypes
+            gc.collect()
+            ctypes.CDLL(None).malloc_trim(0)
             row["s1"] = s1_readings(model, cfg, full, out_dir, label, e0, L, Ltr)
         row["class_losses"] = EV.class_losses(model, e0, L, cfg)
         res["checkpoints"][label] = row

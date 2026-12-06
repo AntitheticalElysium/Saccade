@@ -283,6 +283,63 @@ The same frozen design, per block, with the full-resolution score replaced by co
 - In this regime the routed read falls further behind the rule (+0.65% → +1.22%), and the routed-trained read is worse even under the rule (lighting +5%).
 - **The test did not test learned routing.** The parameters that define the routing score (`mem_q`, `mem_kv`, `mem_rel`, `mem_place`) are inherited weights at 1e-5 in this recipe, and in 392 updates they did not move the picks. What was measured is the read adapting to a fixed router's picks (with 20% random substitutions) against a read adapting to the rule's. My design error: the router needed a learning rate that moves it (Mixture of Contexts trains 10–20k iterations at 9e-5), and a matched control at the same rates.
 
+## Conditional historical evidence and small payloads (Codex, 11-28)
+
+These probes reuse the frozen C-800 control, the fully causal history pool, the same 781 poolable requests from 25 DEV episodes, the same noise draws and two recent anchors. All old selectors take at most two frames per query block. The original router normalized each query's affinity over only the archive before adding the votes, so a query with abundant recent evidence still cast a full historical vote. In the conditional probe, each candidate's frame log mass competes against the learned null and the two recent frames. After choosing the first older donor, its mass joins the comparison for the second pick. The frame log mass preserves the reader's learned bias. This estimates conditional attention uptake, not measured marginal downstream utility.
+
+| Frozen route | Full loss vs rule | Older-revisit loss vs rule | Older-revisit frame reach, signal 0 / 6 | Mean gathered frame union |
+|---|---:|---:|---:|---:|
+| 2+2 entering rule | ref | ref | 97.61% / 97.61% | 3.98 |
+| Exact archive-only votes | +0.22% | +4.91% | 95.70% / 92.83% | 12.86 |
+| Exact archive-only votes with native frame bias | +0.20% | +5.27% | 95.30% / 91.00% | 7.40 |
+| Exact conditional block routing | −0.10% [−0.36, +0.22] | −0.78% [−6.51, +5.78] | 99.92% / 99.92% | 7.85 |
+| Exact conditional shared across frame | +0.69% | +13.57% | 85.74% / 85.10% | 3.98 |
+| Conditional, shortlist eight per block | +0.05% [−0.20, +0.40] | +1.87% [−2.89, +8.61] | 96.25% / 93.31% | 7.90 |
+| Conditional, shortlist twelve per block | +0.05% [−0.20, +0.38] | +1.91% [−2.66, +8.45] | 97.13% / 94.26% | 7.90 |
+| Conditional shortlist eight, eight tokens per old donor | +0.03% [−0.23, +0.38] | +1.85% [−2.93, +8.71] | 96.25% / 93.31% before token pruning | 7.90 |
+
+The exact conditional arm is −0.32% [−0.50, −0.18] in full loss and −5.42% [−8.77, −2.72] in older-revisit loss directly against the exact archive-only block score. Restoring the frame bias on its own accounts for much of the smaller union. It does not provide the observed reach gain. Against that bias-only arm, the conditional point estimates are −0.30% full and −5.75% older, with intervals including zero. The conditional score still needs block-specific choices. Comparing fully noisy and level-six would preserve only 51.5% of complete map-block sets for the original region router, and 61.9% for the conditional shortlist eight. Freezing the picks across passes would therefore be a separate approximation to validate.
+
+The shortlist probes use pooled projected keys and one query summary per block to propose candidates, followed by native token-level reranking only among those candidates. The conditional query summary weights cells by the null's share given recent evidence. The narrowed-payload arm keeps the two full recent observations and up to eight exact high-attention tokens from each chosen old frame. This brings the attempted historical payload from 164 to 16 tokens per block. The oracle token selection still scores the previously nominated frames at full resolution, and the evaluation uses the dense masked harness. These measurements establish the effect on held-out prediction, without establishing a cheap token search or a runtime speedup. The final column counts the union of nominated frames rather than the number of accessible tokens after narrowing.
+
+The independent BF16 read microbenchmark (`packed_read_probe.py`) uses real group choices and synthetic Q/K/V at a representative shape (64 targets, 12 groups, 16-frame padded union, mean union 7.89). A naive explicit gather into four full frames per group matches the dense masked read to 1.9e-8 FP32 maximum error. It is slower on the RTX 3060: 8.27 ms versus 1.47 ms forward, 26.96 ms versus 5.53 ms forward plus backward. Copying shared keys into every group is an expensive way to obtain a sparse attention shape. This measures the read kernel plus gather, not archive scoring or a full P1 update. A usable sparse read needs shared recent values and indexed access to the small set of historical cells, rather than copies of full observations per group.
+
+All checks ran with frozen weights and the same data. Training the proposer, actually fetching only the selected historical tokens, full-update timing, and self-fed recall under the new route remain unmeasured. Reproduce the arms with `routing_probe.py conditional`, `bias_vote`, `shared_conditional`, `conditional_shortlist --cap 8` or `--cap 12`, and `conditional_patch --cap 8 --tokens 8`. `routing_probe.py report` writes `run/routing_probe_summary.json`.
+
+## Block size, overlap, and reuse of the existing scorer
+
+All frozen read comparisons use the preceding C-800 control and 781 paired requests from 25 DEV episodes. The image is a 9×9 token grid with 7×7-pixel periphery tokens. The calibrated map query blocks have 5, 6 or 9 owned queries. There are separate groups for screen-relative fields, the glimpse and lighting. The shortlist budget counts candidate frames before exact reranking to two older donors. The payload budget counts tokens physically made visible to a block from each selected older donor, with both recent donor frames kept whole except for the stress test.
+
+**Ordinary observations.** The fixed four, fixed eight, block-size and fixed sixteen payloads keep identical aligned-token reach on the older-revisit cohort, 96.25% at signal zero and 93.31% at level six. This is actual reach after masking source tokens, using the learned view relation to match source and target cells. In these 781 requests, 535 map blocks need at least one old cell, all between one and three. This panel rarely requires a complete old block's footprint. Four tokens versus eight changes older-revisit loss by only +0.08% [−0.10, +0.28], so four cannot be ruled out for this restricted distribution.
+
+**Stress test.** Withhold both recent donors from the reader while keeping the record, belief, archive, noise, and older-frame selection procedure fixed across caps. Score aligned reach on 44,536 map-cell observations with some eligible historical donor. This is a controlled broader-need test, with more than the one-cell frontier to account for. The full old payload uses the same selected frames as the pruned arms.
+
+| Tokens per selected old donor | Aligned token reach, signal 0 | Aligned token reach, signal 6 | Full loss relative to unpruned stress arm |
+|---|---:|---:|---:|
+| 4 | 91.09% | 88.39% | +2.38% [1.76, 3.14] |
+| 8 | 99.25% | 98.68% | +0.07% [−0.02, 0.15] |
+| Owned block size | 99.44% | 98.95% | −0.004% [−0.03, 0.02] |
+| Full selected frames | 99.44% | 98.95% | reference |
+
+The block-size payload retains the same available reach and makes about 19.5 historical tokens visible per query on average, versus 163 with the full payload in the stress arm. The four-token arm also raises older-revisit loss by 13.10% [8.52, 18.85] against the same unpruned stress arm. The block-size result is empirical, not a general guarantee that a top-token ranking always finds all aligned cells.
+
+**Query geometry and shortlist.** A one-token halo expands the voters but keeps each query owned by the same block and keeps the read budget fixed. Older token reach drops to 93.55%/86.93% at signal 0/6, from 96.25%/93.31% without the halo. A single map-wide vote, which covers the calibrated map within the 9×9 token view, with full exact scores and no payload pruning, reaches 88.69%/89.80%. Its older loss is +14.04% [5.98, 22.84] versus exact local-block routing. The smaller shortlist of four instead of eight, with the same payload cap, adds +2.49% [0.65, 4.80] older loss. Shortlist width is a measurement of candidate recall and cost, separate from the spatial extent of a block.
+
+**Existing rank as shortlist.** Keep the two recent anchors and propose eight candidates using the existing frame rank, followed by the same exact conditional block reranker and eight-token payload. The inherited learned frame score gives 89.24%/89.00% older-token reach. Its overall loss is +0.03% vs the 2+2 rule, with older loss +2.09%. The project's existing entering-coverage rank gives 98.49%/98.49% token reach, −0.075% overall loss and +0.24% older loss in this fixture. The latter is a strong Craftax control. It remains a coverage-based nomination rule. The compact learned-key shortlist similarly uses the reader's existing projections and contains no separate trainable frame scorer.
+
+**Efficient exact reuse.** `fused_frame_scorer.py` keeps the original dot products, the masked log-sum-exp over each frame's native tokens, and the same two conditional block selections. It fuses the dot product with the token reduction, then selects both donors in a grouped GPU kernel. The frame dimension is dynamic. It introduces no learned parameters. In the full frozen reader it matches all 9,372 block-pair choices at each of the four signal levels, and the saved per-request losses are equal. Future-payload, streaming and glimpse-cascade checks pass.
+
+| Candidate frames | Exact Torch score + two picks | Fused exact score + two picks | Complete picks matched |
+|---|---:|---:|---:|
+| 64 | 5.33 ms | 0.38 ms | 48/48 |
+| 192 | 5.70 ms | 0.89 ms | 48/48 |
+| 322 | 8.81 ms | 1.49 ms | 48/48 |
+| 1,024, repeated bank for timing | 26.02 ms | 4.79 ms | 48/48 |
+
+The timers use four real requests' already-resident Q/K tensors on the RTX 3060 laptop GPU, 91 queries and four heads. The large case repeats the real bank for a shape stress test. Timings are warmed GPU-synchronized medians. At 322 frames the scorer alone is 7.53 ms in the Torch FP32 reference, 5.38 ms in Torch BF16, and 1.57 ms fused. The fused score's maximum error against FP32 is 6.6e-6 on these fixtures. These timings exclude projecting and assembling archive keys, reading picked values, and the forward/backward of the rest of P1. The integration still uses the preexisting dense read harness, so it supplies quality equivalence and a kernel-level cost measurement without certifying deployment cost.
+
+Reproduce the frozen arms with `routing_geometry_probe` followed by the case name and its `report` mode. The exact kernel arm is `fused_exact`. The probe saves selected real score tensors to `run/frame_scorer_fixture.pt`. `fused_frame_scorer` benchmarks those tensors and records `run/fused_frame_scorer.json`.
+
 **Limits:** one seed; a fine-tune, not P1's from-scratch training; the substitution rate is unsourced; no self-fed dreams were run for these arms.
 
 ## Every cell fetching cells, or overlapping windows fetching sightings? (Claude, 11-28)

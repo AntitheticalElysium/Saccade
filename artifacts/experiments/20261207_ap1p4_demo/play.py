@@ -26,6 +26,7 @@ from .temporal_noise import PhysicalNoise
 from .actor_bridge import ActorBridge
 from .actor_evidence import Capture, Supplement
 from .player_track import ActorTracks, actor_choices
+from .presented import DisplayContinuity
 
 OVERLAY = importlib.import_module("artifacts.experiments.20261207_ap1p4_review.look_overlay")
 REFIT = importlib.import_module("artifacts.experiments.20261207_ap1p4_2500.readers")
@@ -176,7 +177,7 @@ class Acquisition(Session):
 
 class Display:
     def __init__(self, reader, remake, level, temporal=None, pellets=None, bridge=None, supplement=None, tracks=None,
-                 lifecycle=None, identity=None, fine_cue=None):
+                 lifecycle=None, identity=None, fine_cue=None, continuity=None):
         self.reader, self.remake, self.level, self.temporal = reader, remake, level, temporal
         self.pellets = pellets
         self.bridge = bridge
@@ -184,6 +185,7 @@ class Display:
         self.tracks = tracks
         self.lifecycle = lifecycle
         self.identity, self.fine_cue = identity, fine_cue
+        self.continuity = continuity
         self.scene, self.read, self.frame, self.fix = None, None, None, None
         self.last_fix, self.fix_since = None, 0.
 
@@ -198,6 +200,8 @@ class Display:
                 self.pellets.reset()
             self.read["pellets"] = self.pellets.step(tokens)
         state = self.read if self.supplement is None else self.supplement.step(self.read, physical)
+        if self.continuity is not None:
+            state = self.continuity.phase_evidence(state)
         evidence = None
 
         def candidates():
@@ -218,6 +222,8 @@ class Display:
         if self.identity is not None:
             cue=(lambda:self.fine_cue.read(tokens,physical,glimpse,fine_hidden,self.fix)) if self.fine_cue is not None else None
             state=self.identity.apply(state,candidates,cue)
+        if self.continuity is not None:
+            state=self.continuity.step(state,candidates)
         self.frame = self.remake.draw(self.scene.step(state, reward))
 
     def reset(self, world):
@@ -237,6 +243,8 @@ class Display:
             self.lifecycle.reset()
         if self.identity is not None:
             self.identity.reset()
+        if self.continuity is not None:
+            self.continuity.reset()
         self.render(world.initial_tokens)
 
     def advance(self, obs, fix):

@@ -1,0 +1,1809 @@
+{
+  "0": {
+    "frames": 658,
+    "baseline": {
+      "opportunities": [
+        423,
+        1276
+      ],
+      "missing": [
+        20,
+        96
+      ],
+      "switches": [
+        13,
+        17
+      ],
+      "jumps": [
+        2,
+        3
+      ],
+      "moving": [
+        342,
+        965
+      ],
+      "returns": [
+        6,
+        23
+      ],
+      "long_returns": [
+        4,
+        17
+      ],
+      "large": [
+        2,
+        4
+      ],
+      "real": [
+        437,
+        1246
+      ],
+      "correct": [
+        404,
+        1168
+      ],
+      "false": [
+        10,
+        5
+      ],
+      "absent": [
+        7,
+        8
+      ],
+      "death": [
+        3,
+        1,
+        15
+      ],
+      "phase_correct": 591
+    },
+    "attribution": [
+      {
+        "absent": 20,
+        "no_peak": 11,
+        "jumps": 2,
+        "raw_phase_bypass": 2,
+        "fright_bypass": 0,
+        "track_phase": 1,
+        "near0": 2,
+        "destination1": 2,
+        "track_alternate": 1,
+        "missed_local": 3
+      },
+      {
+        "absent": 96,
+        "no_peak": 89,
+        "missed_local": 2,
+        "jumps": 3,
+        "raw_phase_bypass": 3,
+        "fright_bypass": 0,
+        "track_phase": 3,
+        "near0": 2,
+        "destination1": 3,
+        "near1": 1
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        423,
+        1276
+      ],
+      "missing": [
+        19,
+        97
+      ],
+      "switches": [
+        11,
+        16
+      ],
+      "jumps": [
+        4,
+        5
+      ],
+      "moving": [
+        347,
+        966
+      ],
+      "returns": [
+        5,
+        23
+      ],
+      "long_returns": [
+        4,
+        17
+      ],
+      "large": [
+        4,
+        4
+      ],
+      "real": [
+        437,
+        1246
+      ],
+      "correct": [
+        424,
+        1233
+      ],
+      "false": [
+        1,
+        3
+      ],
+      "absent": [
+        7,
+        2
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        454,
+        1400
+      ],
+      "missing": [
+        11,
+        100
+      ],
+      "switches": [
+        3,
+        14
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        385,
+        1104
+      ],
+      "returns": [
+        0,
+        0
+      ],
+      "long_returns": [
+        3,
+        15
+      ],
+      "large": [
+        0,
+        0
+      ],
+      "real": [
+        437,
+        1246
+      ],
+      "correct": [
+        414,
+        1220
+      ],
+      "false": [
+        10,
+        5
+      ],
+      "absent": [
+        0,
+        3
+      ],
+      "death": [
+        3,
+        1,
+        6
+      ],
+      "phase_correct": 614
+    }
+  },
+  "1": {
+    "frames": 420,
+    "baseline": {
+      "opportunities": [
+        388,
+        964
+      ],
+      "missing": [
+        17,
+        139
+      ],
+      "switches": [
+        10,
+        27
+      ],
+      "jumps": [
+        1,
+        1
+      ],
+      "moving": [
+        341,
+        742
+      ],
+      "returns": [
+        5,
+        9
+      ],
+      "long_returns": [
+        2,
+        13
+      ],
+      "large": [
+        1,
+        1
+      ],
+      "real": [
+        391,
+        884
+      ],
+      "correct": [
+        362,
+        831
+      ],
+      "false": [
+        18,
+        23
+      ],
+      "absent": [
+        5,
+        14
+      ],
+      "death": [
+        0,
+        0,
+        6
+      ],
+      "phase_correct": 388
+    },
+    "attribution": [
+      {
+        "absent": 17,
+        "jumps": 1,
+        "raw_phase_bypass": 1,
+        "fright_bypass": 0,
+        "track_phase": 1,
+        "near0": 1,
+        "destination1": 1,
+        "missed_local": 1,
+        "no_peak": 10
+      },
+      {
+        "absent": 139,
+        "no_peak": 130,
+        "jumps": 1,
+        "raw_phase_bypass": 1,
+        "fright_bypass": 0,
+        "track_phase": 1,
+        "near0": 1,
+        "destination1": 1
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        388,
+        964
+      ],
+      "missing": [
+        23,
+        134
+      ],
+      "switches": [
+        18,
+        17
+      ],
+      "jumps": [
+        7,
+        10
+      ],
+      "moving": [
+        332,
+        751
+      ],
+      "returns": [
+        3,
+        5
+      ],
+      "long_returns": [
+        2,
+        13
+      ],
+      "large": [
+        5,
+        1
+      ],
+      "real": [
+        391,
+        884
+      ],
+      "correct": [
+        373,
+        870
+      ],
+      "false": [
+        4,
+        12
+      ],
+      "absent": [
+        7,
+        1
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        403,
+        1024
+      ],
+      "missing": [
+        17,
+        144
+      ],
+      "switches": [
+        4,
+        16
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        355,
+        805
+      ],
+      "returns": [
+        0,
+        1
+      ],
+      "long_returns": [
+        1,
+        9
+      ],
+      "large": [
+        0,
+        1
+      ],
+      "real": [
+        391,
+        884
+      ],
+      "correct": [
+        361,
+        853
+      ],
+      "false": [
+        20,
+        17
+      ],
+      "absent": [
+        7,
+        14
+      ],
+      "death": [
+        0,
+        0,
+        3
+      ],
+      "phase_correct": 403
+    }
+  },
+  "2": {
+    "frames": 420,
+    "baseline": {
+      "opportunities": [
+        265,
+        812
+      ],
+      "missing": [
+        20,
+        108
+      ],
+      "switches": [
+        14,
+        25
+      ],
+      "jumps": [
+        1,
+        0
+      ],
+      "moving": [
+        196,
+        588
+      ],
+      "returns": [
+        10,
+        17
+      ],
+      "long_returns": [
+        4,
+        12
+      ],
+      "large": [
+        2,
+        3
+      ],
+      "real": [
+        309,
+        808
+      ],
+      "correct": [
+        248,
+        680
+      ],
+      "false": [
+        28,
+        1
+      ],
+      "absent": [
+        8,
+        18
+      ],
+      "death": [
+        1,
+        0,
+        13
+      ],
+      "phase_correct": 323
+    },
+    "attribution": [
+      {
+        "absent": 20,
+        "no_peak": 3,
+        "jumps": 1,
+        "raw_phase_bypass": 1,
+        "fright_bypass": 0,
+        "track_phase": 1,
+        "near0": 1,
+        "destination1": 1
+      },
+      {
+        "absent": 108,
+        "no_peak": 88,
+        "missed_local": 2
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        265,
+        812
+      ],
+      "missing": [
+        6,
+        95
+      ],
+      "switches": [
+        9,
+        16
+      ],
+      "jumps": [
+        8,
+        6
+      ],
+      "moving": [
+        202,
+        604
+      ],
+      "returns": [
+        7,
+        11
+      ],
+      "long_returns": [
+        3,
+        12
+      ],
+      "large": [
+        8,
+        6
+      ],
+      "real": [
+        309,
+        808
+      ],
+      "correct": [
+        295,
+        789
+      ],
+      "false": [
+        1,
+        13
+      ],
+      "absent": [
+        3,
+        8
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        299,
+        948
+      ],
+      "missing": [
+        20,
+        114
+      ],
+      "switches": [
+        10,
+        17
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        219,
+        716
+      ],
+      "returns": [
+        2,
+        0
+      ],
+      "long_returns": [
+        2,
+        11
+      ],
+      "large": [
+        2,
+        0
+      ],
+      "real": [
+        309,
+        808
+      ],
+      "correct": [
+        238,
+        759
+      ],
+      "false": [
+        28,
+        17
+      ],
+      "absent": [
+        11,
+        18
+      ],
+      "death": [
+        1,
+        0,
+        9
+      ],
+      "phase_correct": 357
+    }
+  },
+  "3": {
+    "frames": 181,
+    "baseline": {
+      "opportunities": [
+        105,
+        288
+      ],
+      "missing": [
+        25,
+        44
+      ],
+      "switches": [
+        9,
+        15
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        69,
+        183
+      ],
+      "returns": [
+        0,
+        3
+      ],
+      "long_returns": [
+        1,
+        1
+      ],
+      "large": [
+        0,
+        1
+      ],
+      "real": [
+        87,
+        223
+      ],
+      "correct": [
+        72,
+        214
+      ],
+      "false": [
+        10,
+        4
+      ],
+      "absent": [
+        5,
+        5
+      ],
+      "death": [
+        1,
+        0,
+        2
+      ],
+      "phase_correct": 157
+    },
+    "attribution": [
+      {
+        "absent": 25,
+        "no_peak": 10
+      },
+      {
+        "absent": 44,
+        "no_peak": 38,
+        "missed_local": 1
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        105,
+        288
+      ],
+      "missing": [
+        12,
+        45
+      ],
+      "switches": [
+        5,
+        18
+      ],
+      "jumps": [
+        9,
+        2
+      ],
+      "moving": [
+        67,
+        184
+      ],
+      "returns": [
+        1,
+        2
+      ],
+      "long_returns": [
+        1,
+        1
+      ],
+      "large": [
+        10,
+        1
+      ],
+      "real": [
+        87,
+        223
+      ],
+      "correct": [
+        80,
+        213
+      ],
+      "false": [
+        0,
+        1
+      ],
+      "absent": [
+        1,
+        3
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        105,
+        288
+      ],
+      "missing": [
+        21,
+        42
+      ],
+      "switches": [
+        7,
+        10
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        64,
+        182
+      ],
+      "returns": [
+        1,
+        1
+      ],
+      "long_returns": [
+        0,
+        1
+      ],
+      "large": [
+        1,
+        1
+      ],
+      "real": [
+        87,
+        223
+      ],
+      "correct": [
+        66,
+        211
+      ],
+      "false": [
+        10,
+        4
+      ],
+      "absent": [
+        4,
+        3
+      ],
+      "death": [
+        1,
+        0,
+        2
+      ],
+      "phase_correct": 157
+    }
+  },
+  "4": {
+    "frames": 394,
+    "baseline": {
+      "opportunities": [
+        242,
+        616
+      ],
+      "missing": [
+        9,
+        97
+      ],
+      "switches": [
+        2,
+        14
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        210,
+        388
+      ],
+      "returns": [
+        2,
+        5
+      ],
+      "long_returns": [
+        2,
+        10
+      ],
+      "large": [
+        0,
+        0
+      ],
+      "real": [
+        224,
+        494
+      ],
+      "correct": [
+        220,
+        484
+      ],
+      "false": [
+        1,
+        0
+      ],
+      "absent": [
+        0,
+        1
+      ],
+      "death": [
+        2,
+        1,
+        5
+      ],
+      "phase_correct": 369
+    },
+    "attribution": [
+      {
+        "absent": 9,
+        "no_peak": 9
+      },
+      {
+        "absent": 97,
+        "no_peak": 95
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        242,
+        616
+      ],
+      "missing": [
+        22,
+        96
+      ],
+      "switches": [
+        6,
+        12
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        206,
+        391
+      ],
+      "returns": [
+        2,
+        4
+      ],
+      "long_returns": [
+        2,
+        10
+      ],
+      "large": [
+        0,
+        0
+      ],
+      "real": [
+        224,
+        494
+      ],
+      "correct": [
+        223,
+        493
+      ],
+      "false": [
+        0,
+        0
+      ],
+      "absent": [
+        1,
+        0
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        248,
+        640
+      ],
+      "missing": [
+        9,
+        96
+      ],
+      "switches": [
+        2,
+        12
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        219,
+        423
+      ],
+      "returns": [
+        0,
+        0
+      ],
+      "long_returns": [
+        2,
+        9
+      ],
+      "large": [
+        0,
+        0
+      ],
+      "real": [
+        224,
+        494
+      ],
+      "correct": [
+        224,
+        492
+      ],
+      "false": [
+        1,
+        0
+      ],
+      "absent": [
+        0,
+        0
+      ],
+      "death": [
+        2,
+        1,
+        2
+      ],
+      "phase_correct": 375
+    }
+  },
+  "5": {
+    "frames": 420,
+    "baseline": {
+      "opportunities": [
+        300,
+        1104
+      ],
+      "missing": [
+        30,
+        174
+      ],
+      "switches": [
+        23,
+        58
+      ],
+      "jumps": [
+        0,
+        1
+      ],
+      "moving": [
+        218,
+        771
+      ],
+      "returns": [
+        13,
+        35
+      ],
+      "long_returns": [
+        4,
+        16
+      ],
+      "large": [
+        3,
+        8
+      ],
+      "real": [
+        308,
+        990
+      ],
+      "correct": [
+        242,
+        884
+      ],
+      "false": [
+        23,
+        36
+      ],
+      "absent": [
+        21,
+        37
+      ],
+      "death": [
+        1,
+        0,
+        13
+      ],
+      "phase_correct": 358
+    },
+    "attribution": [
+      {
+        "absent": 30,
+        "no_peak": 12
+      },
+      {
+        "absent": 170,
+        "no_peak": 126,
+        "missed_local": 4,
+        "jumps": 1,
+        "raw_phase_bypass": 1,
+        "fright_bypass": 0,
+        "track_phase": 1,
+        "near0": 1,
+        "destination1": 1
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        300,
+        1104
+      ],
+      "missing": [
+        20,
+        162
+      ],
+      "switches": [
+        18,
+        51
+      ],
+      "jumps": [
+        21,
+        15
+      ],
+      "moving": [
+        213,
+        781
+      ],
+      "returns": [
+        11,
+        31
+      ],
+      "long_returns": [
+        2,
+        16
+      ],
+      "large": [
+        18,
+        15
+      ],
+      "real": [
+        308,
+        990
+      ],
+      "correct": [
+        273,
+        951
+      ],
+      "false": [
+        2,
+        14
+      ],
+      "absent": [
+        13,
+        17
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        319,
+        1180
+      ],
+      "missing": [
+        23,
+        174
+      ],
+      "switches": [
+        12,
+        40
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        242,
+        855
+      ],
+      "returns": [
+        2,
+        4
+      ],
+      "long_returns": [
+        1,
+        16
+      ],
+      "large": [
+        2,
+        4
+      ],
+      "real": [
+        308,
+        990
+      ],
+      "correct": [
+        240,
+        905
+      ],
+      "false": [
+        23,
+        34
+      ],
+      "absent": [
+        14,
+        21
+      ],
+      "death": [
+        1,
+        0,
+        7
+      ],
+      "phase_correct": 377
+    }
+  },
+  "6": {
+    "frames": 420,
+    "baseline": {
+      "opportunities": [
+        309,
+        972
+      ],
+      "missing": [
+        20,
+        89
+      ],
+      "switches": [
+        6,
+        20
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        259,
+        719
+      ],
+      "returns": [
+        6,
+        32
+      ],
+      "long_returns": [
+        2,
+        9
+      ],
+      "large": [
+        1,
+        1
+      ],
+      "real": [
+        317,
+        972
+      ],
+      "correct": [
+        285,
+        874
+      ],
+      "false": [
+        5,
+        18
+      ],
+      "absent": [
+        0,
+        6
+      ],
+      "death": [
+        1,
+        0,
+        11
+      ],
+      "phase_correct": 366
+    },
+    "attribution": [
+      {
+        "absent": 20,
+        "no_peak": 10
+      },
+      {
+        "absent": 89,
+        "no_peak": 78
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        309,
+        972
+      ],
+      "missing": [
+        27,
+        87
+      ],
+      "switches": [
+        12,
+        18
+      ],
+      "jumps": [
+        4,
+        3
+      ],
+      "moving": [
+        249,
+        723
+      ],
+      "returns": [
+        6,
+        28
+      ],
+      "long_returns": [
+        2,
+        9
+      ],
+      "large": [
+        5,
+        3
+      ],
+      "real": [
+        317,
+        972
+      ],
+      "correct": [
+        309,
+        952
+      ],
+      "false": [
+        4,
+        6
+      ],
+      "absent": [
+        7,
+        6
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        338,
+        1084
+      ],
+      "missing": [
+        16,
+        83
+      ],
+      "switches": [
+        4,
+        10
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        296,
+        861
+      ],
+      "returns": [
+        0,
+        0
+      ],
+      "long_returns": [
+        1,
+        8
+      ],
+      "large": [
+        0,
+        0
+      ],
+      "real": [
+        317,
+        972
+      ],
+      "correct": [
+        301,
+        947
+      ],
+      "false": [
+        8,
+        5
+      ],
+      "absent": [
+        0,
+        0
+      ],
+      "death": [
+        1,
+        0,
+        3
+      ],
+      "phase_correct": 395
+    }
+  },
+  "7": {
+    "frames": 420,
+    "baseline": {
+      "opportunities": [
+        315,
+        728
+      ],
+      "missing": [
+        16,
+        114
+      ],
+      "switches": [
+        11,
+        17
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        263,
+        490
+      ],
+      "returns": [
+        6,
+        8
+      ],
+      "long_returns": [
+        2,
+        12
+      ],
+      "large": [
+        1,
+        0
+      ],
+      "real": [
+        311,
+        668
+      ],
+      "correct": [
+        294,
+        644
+      ],
+      "false": [
+        19,
+        3
+      ],
+      "absent": [
+        5,
+        5
+      ],
+      "death": [
+        1,
+        0,
+        8
+      ],
+      "phase_correct": 372
+    },
+    "attribution": [
+      {
+        "absent": 16,
+        "no_peak": 11
+      },
+      {
+        "absent": 114,
+        "no_peak": 106
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        315,
+        728
+      ],
+      "missing": [
+        28,
+        114
+      ],
+      "switches": [
+        12,
+        17
+      ],
+      "jumps": [
+        0,
+        2
+      ],
+      "moving": [
+        262,
+        491
+      ],
+      "returns": [
+        4,
+        6
+      ],
+      "long_returns": [
+        2,
+        12
+      ],
+      "large": [
+        0,
+        0
+      ],
+      "real": [
+        311,
+        668
+      ],
+      "correct": [
+        305,
+        658
+      ],
+      "false": [
+        0,
+        2
+      ],
+      "absent": [
+        6,
+        4
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        325,
+        768
+      ],
+      "missing": [
+        15,
+        112
+      ],
+      "switches": [
+        7,
+        13
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        274,
+        539
+      ],
+      "returns": [
+        1,
+        0
+      ],
+      "long_returns": [
+        1,
+        12
+      ],
+      "large": [
+        1,
+        0
+      ],
+      "real": [
+        311,
+        668
+      ],
+      "correct": [
+        294,
+        656
+      ],
+      "false": [
+        20,
+        3
+      ],
+      "absent": [
+        5,
+        3
+      ],
+      "death": [
+        1,
+        0,
+        5
+      ],
+      "phase_correct": 382
+    }
+  },
+  "8": {
+    "frames": 420,
+    "baseline": {
+      "opportunities": [
+        287,
+        576
+      ],
+      "missing": [
+        12,
+        120
+      ],
+      "switches": [
+        7,
+        18
+      ],
+      "jumps": [
+        0,
+        1
+      ],
+      "moving": [
+        238,
+        361
+      ],
+      "returns": [
+        7,
+        24
+      ],
+      "long_returns": [
+        3,
+        18
+      ],
+      "large": [
+        0,
+        1
+      ],
+      "real": [
+        326,
+        618
+      ],
+      "correct": [
+        284,
+        520
+      ],
+      "false": [
+        5,
+        8
+      ],
+      "absent": [
+        3,
+        9
+      ],
+      "death": [
+        1,
+        1,
+        13
+      ],
+      "phase_correct": 367
+    },
+    "attribution": [
+      {
+        "absent": 12,
+        "no_peak": 9
+      },
+      {
+        "absent": 120,
+        "no_peak": 113,
+        "missed_local": 2,
+        "jumps": 1,
+        "raw_phase_bypass": 1,
+        "fright_bypass": 0,
+        "track_phase": 1,
+        "near0": 1,
+        "destination1": 1
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        287,
+        576
+      ],
+      "missing": [
+        17,
+        120
+      ],
+      "switches": [
+        12,
+        17
+      ],
+      "jumps": [
+        3,
+        2
+      ],
+      "moving": [
+        231,
+        364
+      ],
+      "returns": [
+        7,
+        23
+      ],
+      "long_returns": [
+        4,
+        18
+      ],
+      "large": [
+        4,
+        1
+      ],
+      "real": [
+        326,
+        618
+      ],
+      "correct": [
+        316,
+        607
+      ],
+      "false": [
+        2,
+        2
+      ],
+      "absent": [
+        6,
+        7
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        324,
+        724
+      ],
+      "missing": [
+        13,
+        121
+      ],
+      "switches": [
+        4,
+        14
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        275,
+        532
+      ],
+      "returns": [
+        1,
+        1
+      ],
+      "long_returns": [
+        1,
+        13
+      ],
+      "large": [
+        1,
+        0
+      ],
+      "real": [
+        326,
+        618
+      ],
+      "correct": [
+        302,
+        595
+      ],
+      "false": [
+        5,
+        4
+      ],
+      "absent": [
+        4,
+        6
+      ],
+      "death": [
+        1,
+        1,
+        3
+      ],
+      "phase_correct": 402
+    }
+  },
+  "9": {
+    "frames": 420,
+    "baseline": {
+      "opportunities": [
+        351,
+        596
+      ],
+      "missing": [
+        64,
+        138
+      ],
+      "switches": [
+        15,
+        14
+      ],
+      "jumps": [
+        1,
+        0
+      ],
+      "moving": [
+        244,
+        329
+      ],
+      "returns": [
+        0,
+        2
+      ],
+      "long_returns": [
+        1,
+        12
+      ],
+      "large": [
+        0,
+        1
+      ],
+      "real": [
+        274,
+        493
+      ],
+      "correct": [
+        268,
+        482
+      ],
+      "false": [
+        6,
+        5
+      ],
+      "absent": [
+        3,
+        7
+      ],
+      "death": [
+        1,
+        0,
+        1
+      ],
+      "phase_correct": 407
+    },
+    "attribution": [
+      {
+        "absent": 64,
+        "no_peak": 37,
+        "jumps": 1,
+        "raw_phase_bypass": 1,
+        "fright_bypass": 0,
+        "track_phase": 1,
+        "near0": 1,
+        "destination1": 1
+      },
+      {
+        "absent": 138,
+        "no_peak": 123
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        351,
+        596
+      ],
+      "missing": [
+        69,
+        152
+      ],
+      "switches": [
+        15,
+        19
+      ],
+      "jumps": [
+        4,
+        1
+      ],
+      "moving": [
+        244,
+        326
+      ],
+      "returns": [
+        1,
+        1
+      ],
+      "long_returns": [
+        1,
+        12
+      ],
+      "large": [
+        2,
+        1
+      ],
+      "real": [
+        274,
+        493
+      ],
+      "correct": [
+        267,
+        480
+      ],
+      "false": [
+        0,
+        3
+      ],
+      "absent": [
+        3,
+        8
+      ]
+    },
+    "supported": {
+      "opportunities": [
+        351,
+        596
+      ],
+      "missing": [
+        57,
+        137
+      ],
+      "switches": [
+        13,
+        12
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        247,
+        330
+      ],
+      "returns": [
+        0,
+        1
+      ],
+      "long_returns": [
+        1,
+        10
+      ],
+      "large": [
+        0,
+        1
+      ],
+      "real": [
+        274,
+        493
+      ],
+      "correct": [
+        268,
+        479
+      ],
+      "false": [
+        12,
+        5
+      ],
+      "absent": [
+        3,
+        6
+      ],
+      "death": [
+        1,
+        0,
+        1
+      ],
+      "phase_correct": 407
+    }
+  }
+}

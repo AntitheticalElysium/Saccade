@@ -46,7 +46,8 @@ def display_class(lifecycle, phase_reader, identity_handoff, glimpse_reader):
             if glimpse_reader:
                 fine_module=importlib.import_module("artifacts.experiments.20261207_demo_identity_eye.fine_cue")
                 fine=fine_module.FineCue()
-            super().__init__(reader,*pos,**kw,lifecycle=phase,identity=identity,fine_cue=fine)
+            continuity = PLAY.DisplayContinuity() if phase_reader is not None and identity_handoff else None
+            super().__init__(reader,*pos,**kw,lifecycle=phase,identity=identity,fine_cue=fine,continuity=continuity)
 
     return Display
 
@@ -74,7 +75,10 @@ def main():
         if reader is None:
             reader=PLAY.load_reader(options.reader)
         options.phase_reader=args.phase_reader
-        return make_world(args.proposal_mode,model,cfg,episodes,options,reader,eye,args.glimpse_reader)
+        world=make_world(args.proposal_mode,model,cfg,episodes,options,reader,eye,args.glimpse_reader)
+        if args.identity_handoff and args.phase_reader is not None:
+            world.title="Saccade imagination (continuous tracking)"
+        return world
 
     display=display_class(args.lifecycle,args.phase_reader,args.identity_handoff,args.glimpse_reader)
     load_eye=qualified_eye if args.qualified_eye else PLAY.OVERLAY.get_eye

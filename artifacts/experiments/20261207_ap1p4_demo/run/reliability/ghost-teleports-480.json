@@ -1,0 +1,1660 @@
+{
+  "stable": {
+    "raw": {
+      "jumps": [
+        36,
+        14,
+        11,
+        0
+      ],
+      "comparable": [
+        390,
+        378,
+        419,
+        458
+      ],
+      "pac_jumps": 32,
+      "pac_large": 28,
+      "leap_to_player": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "swaps": 1,
+      "duplicate_pac": [
+        13,
+        0,
+        0,
+        1
+      ],
+      "miss": [
+        106,
+        113,
+        145,
+        107,
+        51
+      ],
+      "false": [
+        60,
+        41,
+        72,
+        70,
+        53
+      ],
+      "within8": [
+        227,
+        178,
+        170,
+        157,
+        396
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0
+    },
+    "current": {
+      "jumps": [
+        64,
+        50,
+        13,
+        7
+      ],
+      "comparable": [
+        482,
+        494,
+        442,
+        483
+      ],
+      "pac_jumps": 40,
+      "pac_large": 34,
+      "leap_to_player": [
+        10,
+        3,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        9,
+        1,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "swaps": 1,
+      "duplicate_pac": [
+        18,
+        0,
+        0,
+        3
+      ],
+      "miss": [
+        88,
+        44,
+        52,
+        86,
+        34
+      ],
+      "false": [
+        62,
+        54,
+        82,
+        71,
+        58
+      ],
+      "within8": [
+        231,
+        184,
+        178,
+        160,
+        398
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0
+    },
+    "gate": {
+      "jumps": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "comparable": [
+        403,
+        438,
+        466,
+        492
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        15,
+        0,
+        0,
+        2
+      ],
+      "miss": [
+        119,
+        106,
+        90,
+        62,
+        31
+      ],
+      "false": [
+        53,
+        48,
+        72,
+        71,
+        61
+      ],
+      "within8": [
+        240,
+        184,
+        174,
+        171,
+        400
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 0
+    },
+    "tracks": {
+      "jumps": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "comparable": [
+        403,
+        438,
+        466,
+        492
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        15,
+        0,
+        0,
+        2
+      ],
+      "miss": [
+        119,
+        106,
+        90,
+        62,
+        31
+      ],
+      "false": [
+        53,
+        48,
+        72,
+        71,
+        61
+      ],
+      "within8": [
+        240,
+        184,
+        174,
+        171,
+        400
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 2
+    },
+    "confirm3": {
+      "jumps": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "comparable": [
+        400,
+        432,
+        464,
+        492
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        15,
+        0,
+        0,
+        2
+      ],
+      "miss": [
+        130,
+        110,
+        98,
+        63,
+        31
+      ],
+      "false": [
+        56,
+        48,
+        72,
+        70,
+        60
+      ],
+      "within8": [
+        240,
+        184,
+        174,
+        170,
+        400
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 2
+    },
+    "origin": {
+      "red:raw\u2192hidden": 6,
+      "nearby_alternative": 8,
+      "hidden_agrees": 10,
+      "pink:hidden\u2192hidden": 1,
+      "red:raw\u2192raw": 4,
+      "pink:raw\u2192raw": 1,
+      "pink:hidden\u2192raw": 1
+    }
+  },
+  "focused": {
+    "raw": {
+      "jumps": [
+        49,
+        35,
+        18,
+        0
+      ],
+      "comparable": [
+        346,
+        448,
+        430,
+        479
+      ],
+      "pac_jumps": 44,
+      "pac_large": 36,
+      "leap_to_player": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 1,
+      "duplicate_pac": [
+        19,
+        2,
+        0,
+        0
+      ],
+      "miss": [
+        77,
+        162,
+        104,
+        122,
+        71
+      ],
+      "false": [
+        63,
+        76,
+        107,
+        75,
+        134
+      ],
+      "within8": [
+        155,
+        108,
+        141,
+        156,
+        384
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0
+    },
+    "current": {
+      "jumps": [
+        91,
+        53,
+        21,
+        15
+      ],
+      "comparable": [
+        513,
+        524,
+        439,
+        518
+      ],
+      "pac_jumps": 50,
+      "pac_large": 40,
+      "leap_to_player": [
+        17,
+        1,
+        0,
+        1
+      ],
+      "ghost_only_leap": [
+        15,
+        0,
+        0,
+        1
+      ],
+      "late_reappear_close": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "swaps": 1,
+      "duplicate_pac": [
+        42,
+        3,
+        0,
+        0
+      ],
+      "miss": [
+        48,
+        53,
+        65,
+        114,
+        52
+      ],
+      "false": [
+        65,
+        120,
+        136,
+        78,
+        148
+      ],
+      "within8": [
+        161,
+        116,
+        148,
+        156,
+        388
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0
+    },
+    "gate": {
+      "jumps": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "comparable": [
+        386,
+        471,
+        438,
+        515
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        33,
+        4,
+        0,
+        0
+      ],
+      "miss": [
+        85,
+        137,
+        91,
+        122,
+        50
+      ],
+      "false": [
+        57,
+        95,
+        120,
+        86,
+        142
+      ],
+      "within8": [
+        169,
+        120,
+        144,
+        158,
+        392
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 0
+    },
+    "tracks": {
+      "jumps": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "comparable": [
+        386,
+        471,
+        438,
+        515
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        33,
+        4,
+        0,
+        0
+      ],
+      "miss": [
+        85,
+        137,
+        91,
+        122,
+        50
+      ],
+      "false": [
+        57,
+        95,
+        120,
+        86,
+        142
+      ],
+      "within8": [
+        169,
+        120,
+        144,
+        158,
+        392
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 0
+    },
+    "confirm3": {
+      "jumps": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "comparable": [
+        374,
+        481,
+        426,
+        510
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        36,
+        4,
+        0,
+        0
+      ],
+      "miss": [
+        87,
+        147,
+        85,
+        122,
+        55
+      ],
+      "false": [
+        57,
+        93,
+        124,
+        73,
+        139
+      ],
+      "within8": [
+        169,
+        119,
+        144,
+        158,
+        392
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 3
+    },
+    "origin": {
+      "red:raw\u2192raw": 5,
+      "hidden_agrees": 17,
+      "red:hidden\u2192hidden": 3,
+      "nearby_alternative": 10,
+      "red:raw\u2192hidden": 7,
+      "pink:raw\u2192raw": 1,
+      "red:hidden\u2192raw": 2,
+      "orange:hidden\u2192hidden": 1
+    }
+  },
+  "burst": {
+    "raw": {
+      "jumps": [
+        64,
+        22,
+        14,
+        1
+      ],
+      "comparable": [
+        358,
+        420,
+        427,
+        450
+      ],
+      "pac_jumps": 35,
+      "pac_large": 29,
+      "leap_to_player": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 2,
+      "duplicate_pac": [
+        11,
+        0,
+        0,
+        0
+      ],
+      "miss": [
+        104,
+        152,
+        123,
+        99,
+        72
+      ],
+      "false": [
+        64,
+        71,
+        87,
+        78,
+        98
+      ],
+      "within8": [
+        182,
+        108,
+        127,
+        156,
+        387
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0
+    },
+    "current": {
+      "jumps": [
+        111,
+        43,
+        17,
+        9
+      ],
+      "comparable": [
+        489,
+        492,
+        439,
+        483
+      ],
+      "pac_jumps": 55,
+      "pac_large": 45,
+      "leap_to_player": [
+        18,
+        1,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        17,
+        1,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        5,
+        0,
+        0,
+        1
+      ],
+      "swaps": 2,
+      "duplicate_pac": [
+        31,
+        3,
+        0,
+        0
+      ],
+      "miss": [
+        57,
+        61,
+        80,
+        93,
+        54
+      ],
+      "false": [
+        70,
+        105,
+        105,
+        82,
+        106
+      ],
+      "within8": [
+        190,
+        113,
+        135,
+        158,
+        398
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0
+    },
+    "gate": {
+      "jumps": [
+        3,
+        0,
+        3,
+        2
+      ],
+      "comparable": [
+        401,
+        447,
+        454,
+        498
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        30,
+        2,
+        0,
+        1
+      ],
+      "miss": [
+        80,
+        116,
+        94,
+        84,
+        45
+      ],
+      "false": [
+        59,
+        89,
+        85,
+        89,
+        107
+      ],
+      "within8": [
+        200,
+        135,
+        132,
+        154,
+        403
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 0
+    },
+    "tracks": {
+      "jumps": [
+        3,
+        0,
+        3,
+        2
+      ],
+      "comparable": [
+        402,
+        449,
+        454,
+        498
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        29,
+        4,
+        0,
+        1
+      ],
+      "miss": [
+        80,
+        116,
+        93,
+        84,
+        45
+      ],
+      "false": [
+        59,
+        89,
+        85,
+        89,
+        107
+      ],
+      "within8": [
+        200,
+        135,
+        132,
+        154,
+        403
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 8
+    },
+    "confirm3": {
+      "jumps": [
+        3,
+        0,
+        3,
+        2
+      ],
+      "comparable": [
+        394,
+        445,
+        453,
+        498
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        29,
+        4,
+        0,
+        1
+      ],
+      "miss": [
+        84,
+        127,
+        97,
+        84,
+        45
+      ],
+      "false": [
+        57,
+        89,
+        85,
+        88,
+        107
+      ],
+      "within8": [
+        200,
+        135,
+        132,
+        154,
+        403
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 8
+    },
+    "origin": {
+      "red:raw\u2192hidden": 9,
+      "nearby_alternative": 11,
+      "hidden_agrees": 13,
+      "red:hidden\u2192raw": 2,
+      "red:raw\u2192raw": 5,
+      "pink:raw\u2192raw": 1,
+      "red:hidden\u2192hidden": 2
+    }
+  },
+  "eye20": {
+    "raw": {
+      "jumps": [
+        31,
+        15,
+        10,
+        0
+      ],
+      "comparable": [
+        365,
+        394,
+        400,
+        444
+      ],
+      "pac_jumps": 45,
+      "pac_large": 41,
+      "leap_to_player": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swaps": 4,
+      "duplicate_pac": [
+        16,
+        0,
+        0,
+        0
+      ],
+      "miss": [
+        62,
+        134,
+        104,
+        90,
+        64
+      ],
+      "false": [
+        62,
+        53,
+        44,
+        37,
+        57
+      ],
+      "within8": [
+        231,
+        179,
+        171,
+        157,
+        389
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0
+    },
+    "current": {
+      "jumps": [
+        32,
+        17,
+        12,
+        2
+      ],
+      "comparable": [
+        391,
+        404,
+        417,
+        456
+      ],
+      "pac_jumps": 49,
+      "pac_large": 45,
+      "leap_to_player": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swaps": 4,
+      "duplicate_pac": [
+        18,
+        0,
+        0,
+        0
+      ],
+      "miss": [
+        52,
+        115,
+        98,
+        79,
+        58
+      ],
+      "false": [
+        65,
+        55,
+        46,
+        38,
+        59
+      ],
+      "within8": [
+        232,
+        182,
+        172,
+        158,
+        391
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0
+    },
+    "gate": {
+      "jumps": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "comparable": [
+        328,
+        387,
+        409,
+        467
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "miss": [
+        128,
+        157,
+        96,
+        83,
+        52
+      ],
+      "false": [
+        36,
+        44,
+        27,
+        37,
+        61
+      ],
+      "within8": [
+        242,
+        176,
+        177,
+        156,
+        394
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 0
+    },
+    "tracks": {
+      "jumps": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "comparable": [
+        328,
+        390,
+        405,
+        467
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        4,
+        1,
+        0,
+        0
+      ],
+      "miss": [
+        128,
+        157,
+        93,
+        88,
+        52
+      ],
+      "false": [
+        36,
+        44,
+        27,
+        37,
+        61
+      ],
+      "within8": [
+        242,
+        176,
+        177,
+        153,
+        394
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 3
+    },
+    "confirm3": {
+      "jumps": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "comparable": [
+        326,
+        386,
+        402,
+        467
+      ],
+      "pac_jumps": 0,
+      "pac_large": 0,
+      "leap_to_player": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "miss": [
+        154,
+        160,
+        95,
+        91,
+        52
+      ],
+      "false": [
+        38,
+        43,
+        25,
+        37,
+        61
+      ],
+      "within8": [
+        240,
+        176,
+        177,
+        153,
+        394
+      ],
+      "factual_contacts": 3,
+      "supported_contacts": 0,
+      "swaps_reassigned": 3
+    },
+    "origin": {
+      "red:raw\u2192raw": 5,
+      "nearby_alternative": 3
+    }
+  },
+  "real_contact_windows": {
+    "raw": {
+      "jumps": [
+        52,
+        16,
+        3,
+        18
+      ],
+      "comparable": [
+        1023,
+        1024,
+        976,
+        963
+      ],
+      "pac_jumps": 46,
+      "pac_large": 32,
+      "leap_to_player": [
+        14,
+        1,
+        0,
+        2
+      ],
+      "ghost_only_leap": [
+        14,
+        1,
+        0,
+        2
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        24,
+        0,
+        2,
+        9
+      ],
+      "miss": [
+        91,
+        8,
+        22,
+        15,
+        38
+      ],
+      "false": [
+        161,
+        2,
+        4,
+        5,
+        53
+      ],
+      "within8": [
+        1713,
+        1378,
+        1432,
+        1388,
+        1384
+      ],
+      "factual_contacts": 24,
+      "supported_contacts": 13
+    },
+    "current": {
+      "jumps": [
+        52,
+        19,
+        3,
+        24
+      ],
+      "comparable": [
+        1031,
+        1031,
+        980,
+        994
+      ],
+      "pac_jumps": 50,
+      "pac_large": 34,
+      "leap_to_player": [
+        14,
+        1,
+        0,
+        3
+      ],
+      "ghost_only_leap": [
+        14,
+        1,
+        0,
+        2
+      ],
+      "late_reappear_close": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        24,
+        0,
+        2,
+        9
+      ],
+      "miss": [
+        74,
+        4,
+        19,
+        14,
+        22
+      ],
+      "false": [
+        168,
+        2,
+        6,
+        8,
+        56
+      ],
+      "within8": [
+        1726,
+        1380,
+        1434,
+        1389,
+        1397
+      ],
+      "factual_contacts": 24,
+      "supported_contacts": 14
+    },
+    "gate": {
+      "jumps": [
+        18,
+        4,
+        3,
+        1
+      ],
+      "comparable": [
+        988,
+        1009,
+        966,
+        977
+      ],
+      "pac_jumps": 10,
+      "pac_large": 6,
+      "leap_to_player": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        17,
+        2,
+        3,
+        3
+      ],
+      "miss": [
+        83,
+        28,
+        28,
+        36,
+        38
+      ],
+      "false": [
+        174,
+        3,
+        4,
+        8,
+        63
+      ],
+      "within8": [
+        1703,
+        1384,
+        1419,
+        1374,
+        1380
+      ],
+      "factual_contacts": 24,
+      "supported_contacts": 14,
+      "swaps_reassigned": 0
+    },
+    "tracks": {
+      "jumps": [
+        18,
+        4,
+        3,
+        1
+      ],
+      "comparable": [
+        988,
+        1009,
+        966,
+        977
+      ],
+      "pac_jumps": 10,
+      "pac_large": 6,
+      "leap_to_player": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        17,
+        2,
+        3,
+        3
+      ],
+      "miss": [
+        83,
+        28,
+        28,
+        36,
+        38
+      ],
+      "false": [
+        174,
+        3,
+        4,
+        8,
+        63
+      ],
+      "within8": [
+        1703,
+        1384,
+        1419,
+        1374,
+        1380
+      ],
+      "factual_contacts": 24,
+      "supported_contacts": 14,
+      "swaps_reassigned": 0
+    },
+    "confirm3": {
+      "jumps": [
+        18,
+        4,
+        3,
+        1
+      ],
+      "comparable": [
+        988,
+        1009,
+        966,
+        973
+      ],
+      "pac_jumps": 10,
+      "pac_large": 6,
+      "leap_to_player": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "ghost_only_leap": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "late_reappear_close": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "swaps": 0,
+      "duplicate_pac": [
+        17,
+        2,
+        3,
+        3
+      ],
+      "miss": [
+        89,
+        28,
+        28,
+        36,
+        42
+      ],
+      "false": [
+        171,
+        3,
+        4,
+        8,
+        63
+      ],
+      "within8": [
+        1697,
+        1384,
+        1419,
+        1374,
+        1376
+      ],
+      "factual_contacts": 24,
+      "supported_contacts": 14,
+      "swaps_reassigned": 0
+    }
+  },
+  "real_contact_count": 40
+}

@@ -1,0 +1,204 @@
+{
+  "baseline": [
+    {
+      "frames": 495,
+      "real_active": 335,
+      "active_when_expected": 155,
+      "pac_visible": 114,
+      "pac_expected": 332,
+      "tracked_ghosts": 565,
+      "ghost_expected": 1069,
+      "missing": [
+        221,
+        169,
+        167,
+        189,
+        158
+      ],
+      "raw_missing": [
+        271,
+        216,
+        217,
+        234,
+        193
+      ],
+      "within8": [
+        26,
+        23,
+        37,
+        2,
+        79
+      ],
+      "false": [
+        3,
+        43,
+        45,
+        45,
+        46
+      ],
+      "ghost_gap": 82,
+      "pac_gap": 97,
+      "moving": 58,
+      "path": 247.16710889996335,
+      "jump": 0,
+      "predicted_phase": [
+        235,
+        0,
+        260,
+        0,
+        0,
+        0
+      ],
+      "case": "episode_46",
+      "episode": "pc4-dev-000046-0",
+      "index": 46,
+      "prefix": 42,
+      "seed": 5359631,
+      "end": true,
+      "reward": 390.0,
+      "p50_ms": 108.31656500522513,
+      "p95_ms": 170.65809459891167,
+      "selected": [
+        495
+      ]
+    }
+  ],
+  "steer": [
+    {
+      "frames": 720,
+      "real_active": 560,
+      "active_when_expected": 326,
+      "pac_visible": 486,
+      "pac_expected": 522,
+      "tracked_ghosts": 1218,
+      "ghost_expected": 1481,
+      "missing": [
+        72,
+        156,
+        161,
+        115,
+        160
+      ],
+      "raw_missing": [
+        48,
+        217,
+        182,
+        112,
+        192
+      ],
+      "within8": [
+        26,
+        25,
+        50,
+        32,
+        104
+      ],
+      "false": [
+        36,
+        77,
+        81,
+        80,
+        91
+      ],
+      "ghost_gap": 77,
+      "pac_gap": 22,
+      "moving": 227,
+      "path": 1032.8859920647653,
+      "jump": 0,
+      "predicted_phase": [
+        458,
+        44,
+        218,
+        0,
+        0,
+        0
+      ],
+      "case": "episode_46",
+      "episode": "pc4-dev-000046-0",
+      "index": 46,
+      "prefix": 42,
+      "seed": 5359631,
+      "end": false,
+      "reward": 4830.0,
+      "p50_ms": 118.3006280043628,
+      "p95_ms": 131.56082214263733,
+      "selected": [
+        169,
+        169,
+        186,
+        196
+      ]
+    }
+  ],
+  "expanded": [
+    {
+      "frames": 720,
+      "real_active": 560,
+      "active_when_expected": 356,
+      "pac_visible": 366,
+      "pac_expected": 522,
+      "tracked_ghosts": 1110,
+      "ghost_expected": 1481,
+      "missing": [
+        183,
+        182,
+        165,
+        167,
+        145
+      ],
+      "raw_missing": [
+        118,
+        150,
+        210,
+        146,
+        162
+      ],
+      "within8": [
+        34,
+        43,
+        69,
+        29,
+        133
+      ],
+      "false": [
+        27,
+        65,
+        59,
+        94,
+        70
+      ],
+      "ghost_gap": 56,
+      "pac_gap": 48,
+      "moving": 205,
+      "path": 999.6732709811317,
+      "jump": 0,
+      "predicted_phase": [
+        438,
+        11,
+        271,
+        0,
+        0,
+        0
+      ],
+      "case": "episode_46",
+      "episode": "pc4-dev-000046-0",
+      "index": 46,
+      "prefix": 42,
+      "seed": 5359631,
+      "end": false,
+      "reward": 2210.0,
+      "p50_ms": 108.50967049918836,
+      "p95_ms": 121.95377295283832,
+      "selected": [
+        80,
+        98,
+        84,
+        81,
+        117,
+        91,
+        83,
+        86
+      ]
+    }
+  ]
+}

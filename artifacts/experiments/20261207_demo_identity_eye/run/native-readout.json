@@ -1,0 +1,104 @@
+{
+  "uniform": {
+    "frames": 384,
+    "end": false,
+    "reward": 1500.0,
+    "median_ms": 110.9411875004298,
+    "eye": {
+      "switch_rate": 0.9817232375979112,
+      "distance": 3.663682205181674,
+      "covers": {
+        "pacman": [
+          57,
+          360
+        ],
+        "red": [
+          45,
+          257
+        ],
+        "any_ghost": [
+          103,
+          323
+        ]
+      }
+    },
+    "readers": {
+      "current": {
+        "visible": 360,
+        "correct8": 34,
+        "jumps": 3
+      },
+      "temporal": {
+        "visible": 360,
+        "correct8": 34,
+        "jumps": 3
+      },
+      "fine": {
+        "visible": 360,
+        "correct8": 34,
+        "jumps": 3
+      }
+    },
+    "overrides": {
+      "temporal": {
+        "direct": 384
+      },
+      "fine": {
+        "direct": 384
+      }
+    }
+  },
+  "deliberate": {
+    "frames": 384,
+    "end": false,
+    "reward": 1240.0,
+    "median_ms": 117.70757799968123,
+    "eye": {
+      "switch_rate": 0.2819843342036554,
+      "distance": 0.5939417324857399,
+      "covers": {
+        "pacman": [
+          140,
+          350
+        ],
+        "red": [
+          102,
+          219
+        ],
+        "any_ghost": [
+          271,
+          371
+        ]
+      }
+    },
+    "readers": {
+      "current": {
+        "visible": 350,
+        "correct8": 35,
+        "jumps": 6,
+        "red_jumps": 1,
+        "after_gap": 1
+      },
+      "temporal": {
+        "visible": 346,
+        "correct8": 35,
+        "jumps": 6
+      },
+      "fine": {
+        "visible": 346,
+        "correct8": 35,
+        "jumps": 6
+      }
+    },
+    "overrides": {
+      "temporal": {
+        "direct": 380,
+        "withheld": 4
+      },
+      "fine": {
+        "direct": 380,
+        "withheld": 4
+      }
+    }
+  }
+}

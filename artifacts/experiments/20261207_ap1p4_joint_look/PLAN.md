@@ -29,9 +29,24 @@ ckpt="$arm/run/look/ckpt_28.pt"
 
 The old comparator is `20261207_ap1p4_finetune/run/regraded/ckpt_28.pt` at the same global update. Run the same judges with a reader refitted to that file if its current bundle differs.
 
+To isolate the look token after world adaptation, compare against the separate `window` arm through the same 1,500 updates. Both arms use the same teacher, data, sampler, CAER and publication guard. The old checkpoint also differs in teaching signals and release history. Report exposure alongside gameplay: if both candidates are still in shadow, their world results have no learned-gaze intervention to compare. Use the actual paired gameplay and acquired-history measures, rather than training loss or bootstrap fit alone, to choose a head.
+
 ## Preflight
 
 The real [staging check](checks/stage.json) preserved all source world weights exactly and staged the run at global 7,813. The [frozen GPU check](checks/preflight.json) scored 16 sites with all 49 looks, fitted the new token, and round-tripped its candidate, published head, optimizer and gaze history through the checkpoint. With a test fixture promotion, the first resumed chunk chose the same 1,024 windows and reproduced their probabilities. The real grader also scored a small held-out reward slice and two terminal roots with paired draws. The fixture is a save-and-load test and makes no qualification claim. It made zero world-weight updates. The [demo check](checks/demo.json) passed all 12 scripted directional inputs with the published eye.
+
+## Matched prelaunch head comparison
+
+The historical Dec 2 look token trained for 3,000 updates on Craftax and collapsed to one bottom-left HUD window. It used a different token placement and information-gain objective. The small later look-query prototype also used a different head and compared it against mean pooling. The direct test here used the exact production token and plain window scorer. Both saw the same 600 native V4 training sites from 185 episodes, including 20 terminal sites, with all 49 alternatives. The frozen collection took labels each chunk to shorten the test. Both were fitted with the same canonical targets, optimizer recipe and fit budget, over three paired initialization seeds. The world received zero updates.
+
+Across 192 held-out common-history sites at 20% learned looks, the all-site look-minus-window joint outcome means ranged from −0.000104 to +0.000001 nats. Visual differences were below 0.00001 nats per scalar in magnitude. The common-history tape has only four terminals, so the separate terminal bank is the important check.
+
+| Terminal continuation at 20% on acquired histories | Look vs uniform | Window vs uniform | Paired look minus window |
+|---|---:|---:|---:|
+| Monitor, 32 roots | −0.00429 | −0.00523 | +0.00094, lower bound −0.00848 |
+| DEV, 64 roots | +0.00381 | +0.00694 | −0.00312, lower bound −0.01062 |
+
+One-sided episode-clustered 95% lower bounds versus uniform on the monitor were −0.01248 for the token and −0.01224 for the scorer. Both fall short of the production terminal margin of −0.01005 in this frozen test. This check used one fitted seed for the acquired-terminal replay and 64 DEV roots rather than the production bank's 100. It does not qualify either head. There is no reliable token advantage yet. The guard stays in place, and the joint-window arm remains the exact architecture control. [Paired data and measurements](checks/paired_eye/comparison.json)
 
 ## Commands after approval
 

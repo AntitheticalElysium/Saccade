@@ -219,6 +219,7 @@ def main():
     p.add_argument("--source", type=Path, default=RUN, help="Directory holding the checkpoint-bound replay bundle")
     p.add_argument("--reader", type=Path, help="Detailed reader to fit against instead of the replay directory's reader")
     p.add_argument("--output", type=Path, help="Output directory for the fitted detector and qualification scores")
+    p.add_argument("--modes", nargs="+", default=("uniform", "eye20"), help="Replay modes to score")
     a=p.parse_args()
     torch.set_num_threads(2)
     reader=load_reader(a.reader or (a.source/a.label/"reader.pt"))
@@ -238,7 +239,7 @@ def main():
     models, mu, scale=fit(train,("frame","smooth","causal"))
     caps,val=calibrate(cal,models,mu,scale)
     result={"calibration":val,"cuts":caps,"dev":evaluate(dev,models,mu,scale,caps)}
-    for m in ("uniform","eye20"):
+    for m in a.modes:
         result[m]=evaluate(replay(reader,encoder,eps["dev"],a.source/a.label,m),models,mu,scale,caps)
     out = a.output or RUN/a.label
     out.mkdir(exist_ok=True, parents=True)

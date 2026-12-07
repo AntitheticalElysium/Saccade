@@ -2,6 +2,7 @@
 import argparse
 import importlib
 import json
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -21,19 +22,26 @@ def main():
     parser.add_argument("modes",nargs="+",choices=MODES)
     parser.add_argument("--roots",type=int,default=100)
     parser.add_argument("--draws",type=int,default=2)
+    parser.add_argument("--checkpoint",type=Path,default=DEMO.STOP)
+    parser.add_argument("--reader",type=Path,default=DEMO.FULL_READER)
+    parser.add_argument("--hidden-reader",type=Path,default=DEMO.OUT/"hidden-reader-480.pt")
+    parser.add_argument("--phase-reader",type=Path)
+    parser.add_argument("--output",type=Path)
     args=parser.parse_args()
     torch.set_num_threads(2)
     device=torch.device("cuda")
-    model,cfg=DEMO.AUDIT.V4.load(DEMO.STOP,device)
+    model,cfg=DEMO.AUDIT.V4.load(args.checkpoint,device)
     eps=D.load_split(cfg)["dev"]
-    reader=PLAY.load_reader(DEMO.FULL_READER)
+    reader=PLAY.load_reader(args.reader)
+    if reader.world_sha256 != T.file_sha256(args.checkpoint):
+        raise ValueError("The display reader belongs to another checkpoint")
     panel=json.loads((P4.PANEL.HERE/"run/sealed_v4_dev.json").read_text())
     panel["trials"]=panel["trials"][:args.roots]
     draws=(26641,26643)[:args.draws]
     result={k:{a:[] for a in P4.PANEL.ARMS} for k in args.modes}
     candidates={k:{a:[] for a in P4.PANEL.ARMS} for k in args.modes}
-    judge={k:Judge(reader,DEMO.OUT/"hidden-reader-480.pt",device,MODES[k][1],MARGINS.get(k,0.),LIFECYCLE.get(k,0.),
-                   k in DUAL,k=="constrained")
+    judge={k:Judge(reader,args.hidden_reader,device,MODES[k][1],MARGINS.get(k,0.),LIFECYCLE.get(k,0.),
+                   k in DUAL,k=="constrained",args.phase_reader)
            if MODES[k][0]>1 else None for k in args.modes}
     for j,row in enumerate(panel["trials"]):
         i,p=row["source_index"],row["frame"]
@@ -85,7 +93,8 @@ def main():
                            both=int((successes["turn"]&successes["straight"]).sum()),
                            oracle_turn=int(possible["turn"].sum()),oracle_straight=int(possible["straight"].sum()),
                            oracle_both=int((possible["turn"]&possible["straight"]).sum()),n=len(anchor)*len(draws))
-    (RUN/("keys-"+"-".join(args.modes)+".json")).write_text(json.dumps(records,indent=2)+"\n")
+    out=args.output or RUN/("keys-"+"-".join(args.modes)+".json")
+    out.write_text(json.dumps(records,indent=2)+"\n")
     print(records,flush=True)
 
 

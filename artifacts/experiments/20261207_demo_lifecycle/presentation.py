@@ -11,8 +11,10 @@ ACTIVE, READY, DEATH, LEVEL_END, GAME_OVER, UNKNOWN=range(6)
 class Lifecycle:
     """Keep a death animation coherent across isolated contradictory display reads."""
 
-    def __init__(self, supplement=False):
-        self.hidden=PHASE.PhaseRead().net if supplement else None
+    def __init__(self, supplement=False, phase_reader=None, reader=None):
+        self.hidden=None
+        if supplement:
+            self.hidden=(PHASE.PhaseRead(phase_reader, reader) if phase_reader else PHASE.PhaseRead()).net
         self.reset()
 
     def reset(self):

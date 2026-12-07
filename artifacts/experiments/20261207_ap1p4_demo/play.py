@@ -37,6 +37,16 @@ GAZE_GLIDE = .080
 PLAY_RATES = (5, 6, 8, 10)
 
 
+def draw_gaze(frame, fix):
+    row, col = fix
+    cell = frame.shape[0] // M.GRID
+    pad = (frame.shape[0] - frame.shape[1]) // 2
+    x, y = round((col - 1) * cell - pad), round((row - 1) * cell)
+    result = frame.copy()
+    cv2.rectangle(result, (x, y), (x + 3*cell - 1, y + 3*cell - 1), (60, 245, 108), 1)
+    return result
+
+
 @dataclass(frozen=True)
 class DisplayObservation(Observation):
     physical: torch.Tensor
@@ -248,15 +258,7 @@ class Display:
 
     def pixels(self, gaze, *, animate=False):
         fix = self.gaze_at(perf_counter()) if animate else self.fix
-        if gaze and fix is not None:
-            row, col = fix
-            cell = self.frame.shape[0] // M.GRID
-            pad = (self.frame.shape[0] - self.frame.shape[1]) // 2
-            x, y = round((col - 1) * cell - pad), round((row - 1) * cell)
-            result = self.frame.copy()
-            cv2.rectangle(result, (x, y), (x + 3*cell - 1, y + 3*cell - 1), (60, 245, 108), 1)
-            return result
-        return self.frame
+        return draw_gaze(self.frame, fix) if gaze and fix is not None else self.frame
 
 
 class Loop:

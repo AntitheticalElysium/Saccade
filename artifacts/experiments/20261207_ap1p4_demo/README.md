@@ -1,17 +1,21 @@
 # AP1-P4 playable demo
 
-The launcher loads the checkpoint's native v4 dream session and a reader fitted to that checkpoint. The original remake renderer draws the decoded state. The renderer and its readers do not feed frames, state, or actions back into the world.
+The launcher loads the checkpoint's native v4 dream session and readers fitted to that checkpoint. The proposal selector chooses a model-generated observation. The remake renderer draws the decoded state.
 
-Use the sustained demo launcher for the stopped 4,000-update build. It serves the checkpoint's published canonical eye policy automatically. The default starting point is the first playable frame of a recorded level-one game after its READY prefix.
+The sustained demo uses the 5,000-update world and its final qualified look-token head. The default starting point is the first playable frame of a recorded level-one game after its READY prefix. The launch below uses the 100% learned-look policy and starts paused.
 
 ```bash
-.venv/bin/python -m artifacts.experiments.20261207_demo_rollout_stability.viewer \
-  --proposal-mode constrained --lifecycle latent \
-  --checkpoint artifacts/experiments/20261207_ap1p4_finetune/run/regraded/ckpt_33.pt \
-  --reader artifacts/experiments/20261207_display_bundle/run/ft4000/display_ghosts.pt \
-  --hidden-reader artifacts/experiments/20261207_ap1p4_demo/run/reliability/hidden-reader-480.pt \
+mkdir -p /dev/shm/pacdemo5k
+TMPDIR=/dev/shm/pacdemo5k .venv/bin/python -m artifacts.experiments.20261207_demo_rollout_stability.viewer \
+  --proposal-mode constrained --lifecycle latent --qualified-eye --eye-share 1 \
+  --checkpoint artifacts/experiments/20261207_ap1p4_joint_look/run/look_scheduled/ckpt_35.pt \
+  --reader artifacts/experiments/20261207_display_bundle/run/jointlook5000/display_ghosts.pt \
+  --hidden-reader artifacts/experiments/20261207_ap1p4_joint_look/run/demo_5000/hidden-reader.pt \
+  --phase-reader artifacts/experiments/20261207_ap1p4_joint_look/run/demo_5000/phase-reader.pt \
   --device cuda --track-actors --scale 2 --fps 6 --paused --gaze --identity-handoff
 ```
+
+Set `--eye-share 0.8` to play with the qualified 80% mixture. At 100%, the eye samples every crop from its learned distribution. See the [matched playback](../20261207_ap1p4_joint_look/run/demo_5000/qualified-eye-comparison.mp4) and [actor measurements](../20261207_ap1p4_joint_look/run/demo_5000/paired_replay.json).
 
 The earlier 2,500-update CPU command is a research replay.
 

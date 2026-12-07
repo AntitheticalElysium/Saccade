@@ -35,8 +35,11 @@ class PhysicalPhase(nn.Module):
 
 
 class PhaseRead:
-    def __init__(self,path=RUN/"phase.pt"):
+    def __init__(self,path=RUN/"phase.pt", reader=None):
         state=torch.load(path,weights_only=True,map_location="cpu")
+        if reader is not None and (state.get("reader_sha256"), state.get("world_sha256")) != (
+                reader.bundle_sha256, reader.world_sha256):
+            raise ValueError("The phase supplement belongs to another checkpoint or reader")
         self.net=PhysicalPhase(state["net"]["mean"].numel()//2)
         self.net.load_state_dict(state["net"])
         self.net.eval().requires_grad_(False)
@@ -52,6 +55,31 @@ class PhaseRead:
             return read
         phase=int(self.classify(torch.as_tensor(read["phase"]),h))
         return {**read,"phase":phase}
+
+
+def fit_phase(h, y, cal, cy, dev, dy, reader):
+    torch.manual_seed(6723)
+    net=PhysicalPhase(h.shape[-1]); opt=torch.optim.AdamW(net.parameters(),lr=.002)
+    pooled=net.pool(h)
+    net.mean.copy_(pooled.mean(0)); net.std.copy_(pooled.std(0).clamp_min(1e-4))
+    for _ in range(300):
+        idx=torch.randint(len(h),(32,))
+        loss=nn.functional.cross_entropy(net(h[idx]),y[idx]); opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
+    with torch.no_grad():
+        pc,pd=[reader.heads(TRACK.mapped(reader,d[1]))[-1][:,:6].argmax(-1) for d in (cal,dev)]
+        qc,candc=net(cal[0]).softmax(-1).max(-1); qd,candd=net(dev[0]).softmax(-1).max(-1)
+        chosen=.95
+        scores={}
+        for cut in (.65,.75,.85,.90,.95):
+            p=torch.where((qc>=cut)&(pc<3),candc,pc)
+            scores[cut]=int((p==cy).sum())
+        accepted=[c for c in scores if ((torch.where((qc>=c)&(pc<3),candc,pc)==cy)&(cy==0)).sum()>=((pc==cy)&(cy==0)).sum()]
+        if accepted:
+            chosen=max(accepted,key=lambda c:(scores[c],c))
+        selected=torch.where((qd>=chosen)&(pd<3),candd,pd)
+    report=dict(cut=chosen,calibration=scores,raw=stats(pd,dy),direct=stats(candd,dy),guarded=stats(selected,dy))
+    return {"net":net.state_dict(),"cut":chosen,"reader_sha256":reader.bundle_sha256,
+            "world_sha256":reader.world_sha256}, report
 
 
 def main():
@@ -70,31 +98,11 @@ def main():
         assert source[3]==[eps[split][i].key for i,t in cases]
         return torch.tensor([int(D.episode_fields(eps[split][i])["game_state"][t]) for i,t in cases])
 
-    y=torch.cat((labels(old,first,"train"),labels(extra,second,"train")))
-    cy,dy=labels(cal,calibration,"train"),labels(dev,held,"dev")
     h=torch.cat((old[0],extra[0]))
-    torch.manual_seed(6723)
-    net=PhysicalPhase(h.shape[-1]); opt=torch.optim.AdamW(net.parameters(),lr=.002)
-    pooled=net.pool(h)
-    net.mean.copy_(pooled.mean(0)); net.std.copy_(pooled.std(0).clamp_min(1e-4))
-    for _ in range(300):
-        idx=torch.randint(len(h),(32,))
-        loss=nn.functional.cross_entropy(net(h[idx]),y[idx]); opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
+    y=torch.cat((labels(old,first,"train"),labels(extra,second,"train")))
     reader=PLAY.load_reader(DEMO.FULL_READER)
-    with torch.no_grad():
-        pc,pd=[reader.heads(TRACK.mapped(reader,d[1]))[-1][:,:6].argmax(-1) for d in (cal,dev)]
-        qc,candc=net(cal[0]).softmax(-1).max(-1); qd,candd=net(dev[0]).softmax(-1).max(-1)
-        chosen=.95
-        scores={}
-        for cut in (.65,.75,.85,.90,.95):
-            p=torch.where((qc>=cut)&(pc<3),candc,pc)
-            scores[cut]=int((p==cy).sum())
-        accepted=[c for c in scores if ((torch.where((qc>=c)&(pc<3),candc,pc)==cy)&(cy==0)).sum()>=((pc==cy)&(cy==0)).sum()]
-        if accepted:
-            chosen=max(accepted,key=lambda c:(scores[c],c))
-        selected=torch.where((qd>=chosen)&(pd<3),candd,pd)
-    report=dict(cut=chosen,calibration=scores,raw=stats(pd,dy),direct=stats(candd,dy),guarded=stats(selected,dy))
-    torch.save({"net":net.state_dict(),"cut":chosen},RUN/"phase.pt")
+    state,report=fit_phase(h,y,cal,labels(cal,calibration,"train"),dev,labels(dev,held,"dev"),reader)
+    torch.save(state,RUN/"phase.pt")
     (RUN/"phase.json").write_text(json.dumps(report,indent=2)+"\n")
     print(report,flush=True)
 

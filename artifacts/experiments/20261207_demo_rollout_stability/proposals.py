@@ -29,7 +29,8 @@ def displacement(x, y):
 
 
 class Judge:
-    def __init__(self, reader, path, device, control=0., margin=0., lifecycle=0., dual=False, preserve_player=False):
+    def __init__(self, reader, path, device, control=0., margin=0., lifecycle=0., dual=False, preserve_player=False,
+                 phase_reader=None):
         self.player = deepcopy(reader.player).to(device)
         self.ghost = deepcopy(reader.ghosts).to(device)
         self.matrix = getattr(reader,"matrix",None)
@@ -51,7 +52,7 @@ class Judge:
             from .phase_transition import PhaseTransition
             self.transition=PhaseTransition().to(device).eval()
             self.transition.load_state_dict(torch.load(RUN/"phase-transition.pt",weights_only=True,map_location=device))
-            self.phase_net=PhaseRead().net.to(device)
+            self.phase_net=(PhaseRead(phase_reader, reader) if phase_reader else PhaseRead()).net.to(device)
             self.phase=torch.zeros((),dtype=torch.long,device=device)
             self.age=torch.zeros((),device=device)
         self.weight = torch.tensor((1.,.21,.21,.21,.21),device=device)
@@ -261,13 +262,15 @@ class Session(PLAY.Session):
     def __init__(self, model,cfg,episodes,args,reader,count,control=0.,rho=.96,margin=0.,lifecycle=0.,eye=None,
                  branch_guidance=0.,dual=False,preserve_player=False):
         super().__init__(model,cfg,episodes,args.episode,args.prefix,args.seed)
-        path=Path(PLAY.__file__).parent/"run/reliability/hidden-reader-480.pt"
-        judge=Judge(reader,path,self.device,control,margin,lifecycle,dual,preserve_player) if count>1 else None
+        path=getattr(args,"hidden_reader",None) or Path(PLAY.__file__).parent/"run/reliability/hidden-reader-480.pt"
+        phase_reader=getattr(args,"phase_reader",None)
+        judge=Judge(reader,path,self.device,control,margin,lifecycle,dual,preserve_player,phase_reader) if count>1 else None
         if judge is not None:
             judge.begin(self.initial_tokens.to(self.device))
         self.proposals=Proposals(judge,count,self.device,args.seed,rho,branch_guidance)
         self.learned_eye, self.learned_share = None, 0.
         self.eye_enabled = getattr(args,"published_eye",False)
+        self.learned_look = False
         self.mixture_rng = np.random.default_rng(args.seed+42291)
         self.fine = None
         if eye is not None:
@@ -284,7 +287,8 @@ class Session(PLAY.Session):
         t=perf_counter()
         self.proposals.command=command
         picked=self.learned_eye is not None and self.mixture_rng.random()<self.learned_share
-        self.eye=self.learned_eye if picked and self.eye_enabled else None
+        self.learned_look=picked and self.eye_enabled
+        self.eye=self.learned_eye if self.learned_look else None
         with patch.object(M,"sample",self.proposals.sample):
             obs=self.step(command)
         full=PLAY.DisplayObservation(obs.tick,obs.periphery,obs.reward,obs.terminal,self.proposals.hidden.float().cpu(),

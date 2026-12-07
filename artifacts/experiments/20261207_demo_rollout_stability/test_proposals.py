@@ -1,4 +1,7 @@
 """Check proposal batching, the fine-pass boundary and the native random stream."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import torch
@@ -6,6 +9,7 @@ import torch
 from saccade import model as M
 
 from .proposals import Proposals
+from .viewer import qualified_eye
 
 
 class Denoiser:
@@ -88,6 +92,24 @@ class ProposalTest(unittest.TestCase):
         result=trial.sample(model,*setup(),torch.Generator().manual_seed(179))
         self.assertEqual(model.calls,[5]*4+[1]*4)
         self.assertEqual([len(t) for t in result],[1,1,1])
+
+    def test_viewer_selects_only_the_exact_qualified_candidate(self):
+        with TemporaryDirectory() as folder:
+            checkpoint=Path(folder)/"checkpoint.pt"
+            empty=torch.zeros(2)
+            eye=dict(candidate={"query":torch.ones(2)},published={"query":empty},version=12,
+                     mean=empty,std=torch.ones(2),settings={"temperature":.125})
+            torch.save(dict(state={"frames":500},fixation_controller=eye),checkpoint)
+            report=checkpoint.with_name("eye_qualification.jsonl")
+            row=dict(accepted=True,frames=500,version=11,fraction_tested=.8)
+            report.write_text(json.dumps(row)+"\n")
+            with self.assertRaisesRegex(ValueError,"exact version"):
+                qualified_eye(checkpoint)
+            row["version"]=12
+            report.write_text(json.dumps(row)+"\n")
+            chosen,*_,fraction=qualified_eye(checkpoint)
+            torch.testing.assert_close(chosen["query"],eye["candidate"]["query"])
+            self.assertEqual(fraction,.8)
 
 
 if __name__=="__main__":

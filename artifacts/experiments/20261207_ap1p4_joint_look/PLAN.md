@@ -1,0 +1,55 @@
+# AP1-P4 joint eye and look token
+
+This arm starts from V4's `ckpt_10.pt`, at global **7,813** and 12,802,048 frames. It carries forward the world weights, Adam state, streams, RNG, recurrent carry, belief cache and capped and clean records. It keeps the original corpus, 64-step chunks, soft CAER, and the previous fixed 5e-5 world learning rate. The checkpoint source digest is pinned in the runner.
+
+## Look token
+
+One learned AP1 look token attends to the 49 overlapping windows of the shared, pre-crop physical features. Those features already depend on the predicted belief and spatial record. The token supplies scene context to each candidate window's joint-outcome and future-visual predictions. It reads a one-way branch off the physical stream and no world token reads it back. Its training reuses the cached counterfactual credit examples and the eye's own optimizer. This implements the read-only look decision at the physical boundary. The earlier Dec 2 token traversed the blocks with their physical keys and values. The readout placement here preserves the current streaming path and gives the token a direct supervised label. The motor policy is a later integration. [Dreamer 4, §3.3](https://arxiv.org/html/2509.24527#S3.SS3)
+
+The previous reward-only label buffer is replaced. We bootstrap with the canonical 49-look teacher for equal normalized joint-outcome and visual credit, and use four looks in ordinary online teaching after bootstrap. Half the sites retain uniform sampling. The other half stratifies by the observed next reward bin and continuation. In the matched site-budget replay that raised terminal opportunities from 12 to 557 by update 3,500. The confirmed terminal bank from the prior regraded run and its independent acquired-history guards stay in use. At 500-update checkpoints the eye can advance one rung through 20, 40, 60 and 80 percent if the guards pass.
+
+Keep the world corpus fixed for a comparable run. Extra event coverage comes from the eye's teacher sites and the terminal judge. The sampler enriches game-over sites and rare rewards. A life loss with zero reward and continued play stays in the ordinary joint bin, which is why death and READY are judged separately. Test world-corpus changes if those failures persist at the review. The separate `window` fallback starts from the same V4 checkpoint with joint credit, the same sampler and the same qualification, and changes only the eye readout.
+
+## Review and resume
+
+The full planned budget is **5,000** additional updates. The first approval starts only **1,500** of those updates. The trainer stops at global **9,313** and 14,338,048 frames after publishing the numbered checkpoint, `latest.pt`, and its monitor. The full recipe and LR schedule are already set at launch. The review receipt checks the saved world optimizer, streams, RNG, carry, both records, eye optimizer, label history and gaze trace. Resume uses the same directory and full budget and preserves the source state.
+
+For review, compare the matching old 1,500-update checkpoint and evaluate the held-out steering forks, acquired reward and terminal guards, actual death and READY behavior, late actors and uninterrupted play. Report the served gaze rung and its actual exposure. That makes a shadow-only run visible. Use the result to decide whether to finish. The old run improved latent loss late, while steering was nearly level between 2,500 and 4,000. Choose 5,000 initially. A 6,000 budget is available before starting a new directory and costs about another 1.6 hours at the measured rate. The existing evidence does not justify that extra budget upfront.
+
+The review checkpoint is `run/look/ckpt_28.pt`. The runner emits `through_1500.json` with the exact saved digest and frame counts by served mixture. Refit the checkpoint's reader and run the existing judges in a separate review directory after the pause:
+
+~~~sh
+arm=artifacts/experiments/20261207_ap1p4_joint_look
+ckpt="$arm/run/look/ckpt_28.pt"
+.venv/bin/python -m artifacts.experiments.20261207_display_bundle.bundle "$ckpt" jointlook1500
+.venv/bin/python -m artifacts.experiments.20261207_ap1p4_joint_look.review \
+  "$ckpt" artifacts/experiments/20261207_display_bundle/run/jointlook1500/display_ghosts.pt \
+  "$arm/run/look/review_1500"
+~~~
+
+The old comparator is `20261207_ap1p4_finetune/run/regraded/ckpt_28.pt` at the same global update. Run the same judges with a reader refitted to that file if its current bundle differs.
+
+## Preflight
+
+The real [staging check](checks/stage.json) preserved all source world weights exactly and staged the run at global 7,813. The [frozen GPU check](checks/preflight.json) scored 16 sites with all 49 looks, fitted the new token, and round-tripped its candidate, published head, optimizer and gaze history through the checkpoint. With a test fixture promotion, the first resumed chunk chose the same 1,024 windows and reproduced their probabilities. The real grader also scored a small held-out reward slice and two terminal roots with paired draws. The fixture is a save-and-load test and makes no qualification claim. It made zero world-weight updates. The [demo check](checks/demo.json) passed all 12 scripted directional inputs with the published eye.
+
+## Commands after approval
+
+~~~sh
+# Inspect the exact recipe without staging a checkpoint or loading CUDA.
+.venv/bin/python -m artifacts.experiments.20261207_ap1p4_joint_look.train --describe
+
+# First approved segment. This stops at the review boundary.
+systemd-run --user --unit=saccade-ap1p4-joint-look-review --same-dir \
+  -p MemoryMax=22G -p Restart=on-failure -p RestartSec=120 \
+  -p StartLimitBurst=3 -p StartLimitIntervalSec=12h \
+  bash artifacts/experiments/20261207_ap1p4_joint_look/run.sh review look 5000
+
+# Separate approval after the review. This resumes the same state.
+systemd-run --user --unit=saccade-ap1p4-joint-look-finish --same-dir \
+  -p MemoryMax=22G -p Restart=on-failure -p RestartSec=120 \
+  -p StartLimitBurst=3 -p StartLimitIntervalSec=12h \
+  bash artifacts/experiments/20261207_ap1p4_joint_look/run.sh finish look 5000
+~~~
+
+Use `review window 5000` in a separate unit for the joint-eye fallback. The launcher shares the previous fine-tune's GPU lock and exits if the GPU is occupied. Neither launch is scheduled by this setup.

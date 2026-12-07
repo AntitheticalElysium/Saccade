@@ -27,6 +27,7 @@ from .actor_bridge import ActorBridge
 from .actor_evidence import Capture, Supplement
 from .player_track import ActorTracks, actor_choices
 from .presented import DisplayContinuity
+from .reappearance import Reappearance
 
 OVERLAY = importlib.import_module("artifacts.experiments.20261207_ap1p4_review.look_overlay")
 REFIT = importlib.import_module("artifacts.experiments.20261207_ap1p4_2500.readers")
@@ -187,6 +188,7 @@ class Display:
         self.identity, self.fine_cue = identity, fine_cue
         self.continuity = continuity
         self.response = response
+        self.reappearance = Reappearance() if continuity is not None or response is not None else None
         self.scene, self.read, self.frame, self.fix = None, None, None, None
         self.last_fix, self.fix_since = None, 0.
 
@@ -214,7 +216,7 @@ class Display:
 
         if self.response is not None:
             state = self.response.step(state, tokens, physical, terminal, candidates)
-            self.frame = self.remake.draw(self.scene.step(state, reward))
+            self.draw_state(state, reward)
             return
         if self.tracks is not None:
             state = self.tracks.step(state, candidates)
@@ -229,7 +231,13 @@ class Display:
             state=self.identity.apply(state,candidates,cue)
         if self.continuity is not None:
             state=self.continuity.step(state,candidates)
-        self.frame = self.remake.draw(self.scene.step(state, reward))
+        self.draw_state(state, reward)
+
+    def draw_state(self, state, reward):
+        scene = self.scene.step(state, reward)
+        if self.reappearance is not None:
+            scene = self.reappearance.apply(state, scene)
+        self.frame = self.remake.draw(scene)
 
     def reset(self, world):
         high = self.scene.high if self.scene is not None else 0
@@ -250,6 +258,8 @@ class Display:
             self.identity.reset()
         if self.continuity is not None:
             self.continuity.reset()
+        if self.reappearance is not None:
+            self.reappearance.reset()
         if self.response is not None:
             self.response.reset(getattr(world, "response_prefix", None))
         self.render(world.initial_tokens)
@@ -292,6 +302,9 @@ class Loop:
         self.last_sent_at, self.last_paint = 0., 0.
         self.eye_enabled = None
         self.assist_enabled = None
+        self.step_mode = False
+        self.steps_left = 0
+        self.step_input = None
         if not pg.font.get_init():
             pg.font.init()
         self.font = pg.font.Font(None, 20)
@@ -322,8 +335,26 @@ class Loop:
                 if event.key == pg.K_r:
                     self.reset = True
                     self.controls = Controls()
+                    self.steps_left = 0
+                    self.step_input = None
                 elif event.key == pg.K_SPACE:
+                    self.step_mode = False
+                    self.steps_left = 0
+                    self.step_input = None
                     self.paused = not self.paused
+                    self.due = perf_counter()
+                elif event.key == pg.K_TAB and not getattr(event, "repeat", False):
+                    self.step_mode = not self.step_mode
+                    self.paused = self.step_mode
+                    self.steps_left = 0
+                    self.step_input = None
+                    self.due = perf_counter()
+                elif (event.key in (pg.K_PERIOD, pg.K_GREATER) and self.step_mode
+                      and not self.steps_left and self.future is None and self.world is not None
+                      and not self.world.terminal and not getattr(event, "repeat", False)):
+                    self.step_input = self.controls.take()
+                    self.steps_left = 6 if event.key == pg.K_GREATER or getattr(event, "mod", 0) & pg.KMOD_SHIFT else 1
+                    self.due = perf_counter()
                 elif event.key == pg.K_g:
                     self.gaze = not self.gaze
                     self.dirty = self.display.frame is not None
@@ -350,7 +381,8 @@ class Loop:
         self.screen.blit(pg.transform.scale(surface, rect.size), rect.topleft)
         eye_status = "" if self.eye_enabled is None else ("  ·  Eye" if self.eye_enabled else "  ·  Uniform")
         assist_status = "  ·  Assist" if self.assist_enabled else ""
-        status = self.font.render(f"{self.state}  ·  {1/self.period:g} Hz{eye_status}{assist_status}  ·  Space / R / G / [ ]",
+        keys = ". +1 · Shift+. +6 · Tab live" if self.step_mode else "Space / Tab / R / G / [ ]"
+        status = self.font.render(f"{self.state}  ·  {1/self.period:g} Hz{eye_status}{assist_status}  ·  {keys}",
                                   True, (226, 231, 243))
         self.screen.blit(status, (max(6, rect.left), self.screen.get_height() - STATUS_HEIGHT + 4))
         pg.display.flip()
@@ -410,8 +442,15 @@ class Loop:
                         self.world = None
                         self.task = "reset", perf_counter(), None
                         self.future = worker.submit(self.create)
-                    elif not self.paused and not self.world.terminal and self.ready_to_step(perf_counter()):
-                        cmd, when = self.controls.take()
+                    elif not self.world.terminal and (
+                            (self.step_mode and self.steps_left and perf_counter() >= self.due)
+                            or (not self.paused and self.ready_to_step(perf_counter()))):
+                        if self.step_mode:
+                            cmd, when = self.step_input
+                            self.step_input = (cmd, None)
+                            self.steps_left -= 1
+                        else:
+                            cmd, when = self.controls.take()
                         self.last_command = cmd
                         self.sent.append(cmd)
                         started = perf_counter()
@@ -427,6 +466,7 @@ class Loop:
                 status = ("Starting dream…" if self.world is None else
                           "Game over — R to restart" if self.world.terminal and life is not None else
                           "Dream ended — R to restart" if self.world.terminal else
+                          "Step mode" if self.step_mode else
                           "Paused" if self.paused else
                           "Waiting for READY" if life is not None and life.phase == 2 and life.phase_frames >= 40 else
                           "Dying…" if life is not None and life.phase == 2 else

@@ -30,6 +30,8 @@ The earlier 2,500-update CPU command is a research replay.
 
 - Arrow keys or WASD steer. A quick tap is queued for the next generated frame. Holding a direction keeps sending it. Releasing the keys lets Pac-Man continue in his current direction when the world predicts momentum. Focus loss clears held and queued input. The status strip reports the direction sent to Saccade.
 - **Space** pauses, **R** restarts, **G** toggles the actual crop and **Esc** exits. Restart preserves pause. The new starting frame is shown as soon as the world is ready. **[** and **]** switch between 5, 6, 8 and 10 steps per second.
+- **Tab** toggles manual stepping. In this mode, a direction queues the next action. **.** advances one model frame and **Shift+.** applies the same action for six model frames. Each frame is presented with its own gaze. A direction received during a burst queues the next step. The recorded corpus uses six engine updates per model frame.
+- After a distant reappearance, the tracked sprite fades in at its observed location. No route is reconstructed across the gap.
 - The demo outline glides between the canonical policy's actual crops. The research launcher retains the historical eye and steering ablations.
 - If the reader's directory has a fitted `pellet-qualified.pt`, the launcher enables it automatically. The 2,500, 3,000 and 4,000 bundles have this file. `--raw-pellets` restores the original display for comparison.
 - `--headless 32 --timing path.json --record path.mp4` runs the recorded keys and saves the shown frames. Interactive timing also reports the delay from consumed input events to presentation.

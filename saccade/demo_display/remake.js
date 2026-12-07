@@ -17,14 +17,28 @@ executive.stop();
     for (var i = 0; i < rgb.length; i += 32768) s += String.fromCharCode.apply(null, rgb.subarray(i, i + 32768));
     return btoa(s); };
   // drawActors' order (states.js), with a player or ghost the dream doesn't show left out
+  var withAlpha = function(alpha, draw) {
+    if (alpha === undefined || alpha === 1) { draw(); return; }
+    renderer.renderFunc(function(ctx) {
+      var old = ctx.globalAlpha;
+      try { ctx.globalAlpha *= alpha; draw(); }
+      finally { ctx.globalAlpha = old; }
+    });
+  };
   var actors = function(s) {
     var i;
+    var alpha = s.actor_alpha || [];
+    var player = function() { if (s.pac) withAlpha(alpha[0], function() { renderer.drawPlayer(); }); };
+    var ghost = function(j) {
+      if (ghosts[j].mode == GHOST_OUTSIDE)
+        withAlpha(ghosts[j].scared ? 1 : alpha[j+1], function() { renderer.drawGhost(ghosts[j]); });
+    };
     if (s.frightened.length) {
-      for (i = 0; i < 4; i++) if (ghosts[i].mode == GHOST_OUTSIDE) renderer.drawGhost(ghosts[i]);
-      if (s.pac) renderer.drawPlayer();
+      for (i = 0; i < 4; i++) ghost(i);
+      player();
     } else {
-      if (s.pac) renderer.drawPlayer();
-      for (i = 3; i >= 0; i--) if (ghosts[i].mode == GHOST_OUTSIDE) renderer.drawGhost(ghosts[i]);
+      player();
+      for (i = 3; i >= 0; i--) ghost(i);
     } };
   var play = function(s) {                                          // playState.draw
     renderer.blitMap(); renderer.drawScore(); renderer.beginMapClip(); renderer.drawFruit(); actors(s);

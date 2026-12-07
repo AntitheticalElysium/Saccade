@@ -57,6 +57,10 @@ def test_remake_draws_exactly_the_state():
                      steps=3, ghosts=[[60, 92, RIGHT], None, None, [180, 236, UP]], frightened=[], frames=12, fruit=None)
         a, b = r.draw(state), r.draw(state)
         assert np.array_equal(a, b)                                     # drawing never advances the game
+        dim = r.draw(dict(state, actor_alpha=[.36,.36,1,1,1]))
+        assert (dim[202:222,102:123] != a[202:222,102:123]).any()
+        assert (dim[82:102,50:71] != a[82:102,50:71]).any()
+        assert np.array_equal(r.draw(state), a)                        # alpha is scoped to one actor and draw
         f = np.pad(a, ((0, 0), (PAD, PAD), (0, 0)))
         x, y, _ = J.pacman(f)
         assert abs(x - PAD - 112) <= 1 and abs(y - 212) <= 1

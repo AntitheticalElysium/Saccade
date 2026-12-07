@@ -102,6 +102,75 @@ class ControlsTest(unittest.TestCase):
         with patch.object(play.D, "episode_fields", lambda ep: fields[0 if ep is episodes[0] else 1]):
             self.assertEqual(opening_episode(episodes), (1, 4))
 
+    def test_manual_single_step_and_six_step_burst(self):
+        calls,shown=[],[]
+
+        class World:
+            terminal=False
+
+            def advance(self, command):
+                calls.append(command)
+                return None,(2,3),.01
+
+        class Display:
+            frame=np.zeros((288,224,3),np.uint8)
+
+            def reset(self, world):
+                pass
+
+            def advance(self, obs, fix):
+                shown.append(fix)
+
+            def pixels(self, gaze):
+                return self.frame
+
+        class Replay(Loop):
+            stage=0
+
+            def poll(self):
+                def press(key, mod=0):
+                    pg.event.post(pg.event.Event(pg.KEYDOWN,key=key,mod=mod))
+
+                if self.world is not None and self.stage==0:
+                    press(pg.K_TAB)
+                    press(pg.K_LEFT)
+                    self.stage=1
+                elif self.stage==1:
+                    assert not calls
+                    press(pg.K_PERIOD)
+                    self.stage=2
+                elif self.stage==2 and self.tick==1:
+                    press(pg.K_UP)
+                    press(pg.K_PERIOD,pg.KMOD_SHIFT)
+                    self.stage=3
+                elif self.stage==3 and self.tick==7:
+                    pg.event.post(pg.event.Event(pg.QUIT))
+                    self.stage=4
+                super().poll()
+
+        app=Replay(World,Display(),self.screen,600,True,paused=True)
+        app.live()
+        self.assertEqual(calls,[2]+[1]*6)
+        self.assertEqual(shown,[(2,3)]*7)
+        self.assertEqual(app.steps_left,0)
+
+    def test_only_distant_returns_fade_and_reset_clears_history(self):
+        from .reappearance import Reappearance
+
+        view=Reappearance()
+        def scene(pac, ghost=(90,100), phase=0):
+            return view.apply(dict(pac=pac,ghosts=[ghost,None,None,None],phase=phase),{})
+
+        self.assertEqual(scene((80,100)),{})
+        self.assertEqual(scene(None),{})
+        self.assertEqual(scene((95,100)),{})
+        self.assertEqual(scene(None),{})
+        self.assertEqual(scene((200,100))["actor_alpha"],[.36,1.,1.,1.,1.])
+        self.assertEqual(scene((203,100))["actor_alpha"],[.70,1.,1.,1.,1.])
+        self.assertEqual(scene((207,100)),{})
+        view.reset()
+        self.assertEqual(scene((60,100)),{})
+
     def test_paused_restart_and_gaze_while_step_in_flight(self):
         release = Event()
         in_flight = Event()

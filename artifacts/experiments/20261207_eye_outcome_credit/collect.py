@@ -135,7 +135,7 @@ def outcome_horizon(model, state, clean, horizon):
 
 
 @torch.inference_mode()
-def snapshot(model,cfg,episodes,roots,seed,visual=False,check_joint=False,horizon=1):
+def snapshot(model,cfg,episodes,roots,seed,visual=False,check_joint=False,horizon=1,visual_windows=None):
     n=len(roots)
     eps=[episodes[i] for i,_,_ in roots]
     chosen=D.fixation_prior(np.random.default_rng(seed),(n,WARM+horizon+1))
@@ -184,6 +184,8 @@ def snapshot(model,cfg,episodes,roots,seed,visual=False,check_joint=False,horizo
     mem=(memory[:,bounds],read[:,bounds])
     predictions=[]
     comparison=torch.arange(len(C.CENTRES)).expand(n,-1)
+    if visual_windows is not None:
+        comparison=visual_windows
     if check_joint:
         comparison=comparison[:,:4]
     for windows in comparison.split(4,dim=1):

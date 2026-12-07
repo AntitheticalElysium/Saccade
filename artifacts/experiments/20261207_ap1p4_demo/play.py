@@ -177,7 +177,7 @@ class Acquisition(Session):
 
 class Display:
     def __init__(self, reader, remake, level, temporal=None, pellets=None, bridge=None, supplement=None, tracks=None,
-                 lifecycle=None, identity=None, fine_cue=None, continuity=None):
+                 lifecycle=None, identity=None, fine_cue=None, continuity=None, response=None):
         self.reader, self.remake, self.level, self.temporal = reader, remake, level, temporal
         self.pellets = pellets
         self.bridge = bridge
@@ -186,6 +186,7 @@ class Display:
         self.lifecycle = lifecycle
         self.identity, self.fine_cue = identity, fine_cue
         self.continuity = continuity
+        self.response = response
         self.scene, self.read, self.frame, self.fix = None, None, None, None
         self.last_fix, self.fix_since = None, 0.
 
@@ -211,6 +212,10 @@ class Display:
                                          None if physical is None else physical[None])[0]
             return evidence
 
+        if self.response is not None:
+            state = self.response.step(state, tokens, physical, terminal, candidates)
+            self.frame = self.remake.draw(self.scene.step(state, reward))
+            return
         if self.tracks is not None:
             state = self.tracks.step(state, candidates)
             if self.tracks.tracks[0].status in ("alternate", "held", "reacquired"):
@@ -245,6 +250,8 @@ class Display:
             self.identity.reset()
         if self.continuity is not None:
             self.continuity.reset()
+        if self.response is not None:
+            self.response.reset(getattr(world, "response_prefix", None))
         self.render(world.initial_tokens)
 
     def advance(self, obs, fix):

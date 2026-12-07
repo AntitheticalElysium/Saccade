@@ -12,10 +12,13 @@ TMPDIR=/dev/shm/pacdemo5k .venv/bin/python -m artifacts.experiments.20261207_dem
   --reader artifacts/experiments/20261207_display_bundle/run/jointlook5000/display_ghosts.pt \
   --hidden-reader artifacts/experiments/20261207_ap1p4_joint_look/run/demo_5000/hidden-reader.pt \
   --phase-reader artifacts/experiments/20261207_ap1p4_joint_look/run/demo_5000/phase-reader.pt \
+  --response-reader artifacts/experiments/20261208_display_response/run/response.pt \
   --device cuda --track-actors --scale 2 --fps 6 --paused --gaze --identity-handoff
 ```
 
 Set `--eye-share 0.8` to play with the qualified 80% mixture. At 100%, the eye samples every crop from its learned distribution. See the [matched playback](../20261207_ap1p4_joint_look/run/demo_5000/qualified-eye-comparison.mp4) and [actor measurements](../20261207_ap1p4_joint_look/run/demo_5000/paired_replay.json).
+
+The [temporal reader](../20261208_display_response/RESULTS.md) checks movement and contact evidence over recent observations. Its event decision controls presentation only. Omitting `--response-reader` selects the earlier continuous tracker for comparisons.
 
 The earlier 2,500-update CPU command is a research replay.
 

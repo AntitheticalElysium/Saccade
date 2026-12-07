@@ -68,8 +68,10 @@ class Lifecycle:
             self.life_count=0
         return max(0,self.lives-self.unconfirmed_losses)
 
-    def update(self,read,physical=None,terminal=False):
+    def update(self,read,physical=None,terminal=False,*,confirm_death=False):
         requested,confirmed=self.phase_hint(read["phase"],physical)
+        if requested==DEATH and confirm_death:
+            confirmed=True
         if requested==GAME_OVER and not terminal:
             requested=self.phase if self.phase is not None else UNKNOWN
         if self.waiting_after_death and requested in (DEATH,UNKNOWN):

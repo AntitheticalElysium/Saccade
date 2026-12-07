@@ -68,3 +68,11 @@ systemd-run --user --unit=saccade-ap1p4-joint-look-finish --same-dir \
 ~~~
 
 Use `review window 5000` in a separate unit for the joint-eye fallback. The launcher shares the previous fine-tune's GPU lock and exits if the GPU is occupied. Neither launch is scheduled by this setup.
+
+## Authorized overnight handoff
+
+The first segment still stops at the durable 1,500-update review checkpoint. The separate handoff waits for that service to exit and verifies an actual no-op restore at the same cutoff. It then stages a new continuation directory, `run/look_scheduled`, with the same weights, optimizers, recurrent state, RNG, stream cursors and exposure history. The exact source review checkpoint is preserved.
+
+If 20` did not qualify by update 1,000, the continuation serves 20` from update 1,500, 40` from 2,500, 60` from 3,500 and 80` from 4,500. If it qualified by 1,000, the remaining boundaries are 2,000, 3,000 and 4,000. Any higher already-qualified share at the handoff is retained. Holds between the scheduled boundaries keep the same served candidate. The release diagnostics still run. `eye_schedule.jsonl` distinguishes changes backed by a passing guard from changes mandated by the exposure schedule. The continuation stops at 5,000 total additional updates.
+
+The one-off runner for this authorization is `after_review.sh`. Its progress, resume-check output and training diagnostics are in `run/look_scheduled.log`. It refuses to continue from a missing or invalid review checkpoint.

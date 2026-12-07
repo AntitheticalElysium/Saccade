@@ -1,0 +1,41 @@
+{
+  "counts": [
+    {
+      "updates": 500,
+      "sites": 2000,
+      "nonzero_rewards": 1088,
+      "terminal_targets": 2,
+      "terminal_window_24": 34
+    },
+    {
+      "updates": 1000,
+      "sites": 4000,
+      "nonzero_rewards": 2108,
+      "terminal_targets": 3,
+      "terminal_window_24": 83
+    }
+  ],
+  "terminal_targets": [
+    {
+      "update": 314,
+      "game": "pc4-train-000451-0",
+      "frame": 700,
+      "reward": 0.0,
+      "phase": 4
+    },
+    {
+      "update": 498,
+      "game": "pc4-train-000570-0",
+      "frame": 1744,
+      "reward": 0.0,
+      "phase": 4
+    },
+    {
+      "update": 894,
+      "game": "pc4-train-016205-0",
+      "frame": 30,
+      "reward": 0.0,
+      "phase": 4
+    }
+  ]
+}

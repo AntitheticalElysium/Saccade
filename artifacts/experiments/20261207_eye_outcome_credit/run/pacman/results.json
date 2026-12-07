@@ -1,0 +1,4349 @@
+{
+  "reference_version": 501,
+  "world_sha256": "4ed8cc48b19c0cf6cbb6ad4afe2287603ab5310049a9fffe77ec25a9c753dc76",
+  "splits": [
+    {
+      "terminal": 44,
+      "near_terminal": 44,
+      "ordinary": 44,
+      "changed_reward": 44,
+      "all": 176
+    },
+    {
+      "terminal": 18,
+      "near_terminal": 18,
+      "ordinary": 14,
+      "changed_reward": 18,
+      "all": 68
+    },
+    {
+      "terminal": 26,
+      "near_terminal": 26,
+      "ordinary": 26,
+      "changed_reward": 26,
+      "all": 104
+    }
+  ],
+  "incumbent": {
+    "0.4": {
+      "versus_uniform": {
+        "terminal": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 1.651475400876734e-08,
+            "interval": [
+              -9.355438379133628e-07,
+              9.065921799534544e-07
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0037842090241611004,
+            "interval": [
+              0.00012138525713593341,
+              0.008103838691469991
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0037842255551368,
+            "interval": [
+              0.00012234390585665376,
+              0.008103341538438906
+            ]
+          }
+        },
+        "near_terminal": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 8.901339469957747e-07,
+            "interval": [
+              -4.807718404856806e-07,
+              3.2675755183056215e-06
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": -5.3653544455301017e-05,
+            "interval": [
+              -0.00015447600763630694,
+              5.003467781900911e-05
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": -5.276340743876062e-05,
+            "interval": [
+              -0.00015366834418328014,
+              5.0701857564879787e-05
+            ]
+          }
+        },
+        "ordinary": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.004540780559182167,
+            "interval": [
+              -0.012569726638808076,
+              0.0002621711686879493
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 5.4319549747106066e-08,
+            "interval": [
+              -1.8133525125384363e-11,
+              1.6275741301435056e-07
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.004540726076811552,
+            "interval": [
+              -0.012569725048873546,
+              0.00026228093696681917
+            ]
+          }
+        },
+        "changed_reward": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.0011188803473487496,
+            "interval": [
+              -0.0023034418750805447,
+              -0.00017341591303822782
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 8.473875823256094e-08,
+            "interval": [
+              -1.1651802528663448e-12,
+              2.5421747192936026e-07
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.0011187955969944596,
+            "interval": [
+              -0.002303272392701781,
+              -0.0001732550478768994
+            ]
+          }
+        },
+        "all": {
+          "reward": {
+            "games": 78,
+            "frames": 104,
+            "mean": -0.0014146885368973017,
+            "interval": [
+              -0.0036153607968029498,
+              -0.00010501441361962182
+            ]
+          },
+          "continuation": {
+            "games": 78,
+            "frames": 104,
+            "mean": 0.000932673632632941,
+            "interval": [
+              3.3854214637927946e-05,
+              0.002018869254875703
+            ]
+          },
+          "joint": {
+            "games": 78,
+            "frames": 104,
+            "mean": -0.0004820149624720216,
+            "interval": [
+              -0.002845970561725349,
+              0.0013380893230151363
+            ]
+          }
+        }
+      },
+      "versus_incumbent": {
+        "terminal": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "near_terminal": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ordinary": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "changed_reward": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "all": {
+          "reward": {
+            "games": 78,
+            "frames": 104,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 78,
+            "frames": 104,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 78,
+            "frames": 104,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "0.8": {
+      "versus_uniform": {
+        "terminal": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 3.3033284552175246e-08,
+            "interval": [
+              -1.8710838456461086e-06,
+              1.8131883740224443e-06
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.007568476255983114,
+            "interval": [
+              0.00024284714779171807,
+              0.016207742405374734
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.007568508852273226,
+            "interval": [
+              0.00024476444741594605,
+              0.016206748099368534
+            ]
+          }
+        },
+        "near_terminal": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 1.7802686897994136e-06,
+            "interval": [
+              -9.615425741575751e-07,
+              6.535151496161589e-06
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.00010730685607995838,
+            "interval": [
+              -0.0003089519578415215,
+              0.00010006926054116475
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.00010552658204687759,
+            "interval": [
+              -0.0003073361568344633,
+              0.0001014037017958239
+            ]
+          }
+        },
+        "ordinary": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.00908154621720314,
+            "interval": [
+              -0.025139418423759927,
+              0.0005243425803544043
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 1.0863910659963949e-07,
+            "interval": [
+              -3.626697889211931e-11,
+              3.2551485274085586e-07
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.00908143725246191,
+            "interval": [
+              -0.02513941524389043,
+              0.0005245621169475619
+            ]
+          }
+        },
+        "changed_reward": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.002237757435068488,
+            "interval": [
+              -0.00460688026372957,
+              -0.0003468300958640105
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 1.6947443270964868e-07,
+            "interval": [
+              -2.3303600910794644e-12,
+              5.084257089894487e-07
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": -0.002237587934359908,
+            "interval": [
+              -0.004606541316882092,
+              -0.0003465092489007632
+            ]
+          }
+        },
+        "all": {
+          "reward": {
+            "games": 78,
+            "frames": 104,
+            "mean": -0.0028293728828430176,
+            "interval": [
+              -0.0072307111364620594,
+              -0.00021002664656527472
+            ]
+          },
+          "continuation": {
+            "games": 78,
+            "frames": 104,
+            "mean": 0.001865362050011754,
+            "interval": [
+              6.77269205208169e-05,
+              0.004037753520018786
+            ]
+          },
+          "joint": {
+            "games": 78,
+            "frames": 104,
+            "mean": -0.0009640108328312635,
+            "interval": [
+              -0.005691914253058896,
+              0.002676188650435762
+            ]
+          }
+        }
+      },
+      "versus_incumbent": {
+        "terminal": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "near_terminal": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "ordinary": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "changed_reward": {
+          "reward": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 26,
+            "frames": 26,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "all": {
+          "reward": {
+            "games": 78,
+            "frames": 104,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "continuation": {
+            "games": 78,
+            "frames": 104,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "joint": {
+            "games": 78,
+            "frames": 104,
+            "mean": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "calibration": {
+    "reward_only": {
+      "selected": {
+        "alpha": 1.0,
+        "eligible": true,
+        "scores": {
+          "terminal": {
+            "reward": -6.019575721438741e-06,
+            "continuation": 0.01702991873025894,
+            "reward_uniform": -5.003132628189633e-06,
+            "continuation_uniform": 0.019302789121866226
+          },
+          "near_terminal": {
+            "reward": -1.153944594989298e-06,
+            "continuation": -0.00150297733489424,
+            "reward_uniform": -8.029180662560975e-07,
+            "continuation_uniform": -0.0012758616358041763
+          },
+          "ordinary": {
+            "reward": 0.0019793438259512186,
+            "continuation": 1.0248165163706524e-11,
+            "reward_uniform": 0.0006654016324318945,
+            "continuation_uniform": 7.887523967298193e-11
+          },
+          "changed_reward": {
+            "reward": -0.0025466829538345337,
+            "continuation": 7.379977840860433e-15,
+            "reward_uniform": 0.0006715765921398997,
+            "continuation_uniform": 1.12635066746615e-13
+          },
+          "all": {
+            "reward": -0.00026850891299545765,
+            "continuation": 0.004110072739422321,
+            "reward_uniform": 0.00031322785071097314,
+            "continuation_uniform": 0.004771833773702383
+          }
+        },
+        "merit": 0.015526941395364702
+      },
+      "grid": [
+        {
+          "alpha": 0.0,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 1.016441729007056e-06,
+              "continuation_uniform": 0.0022728757467120886
+            },
+            "near_terminal": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 3.510260739858495e-07,
+              "continuation_uniform": 0.0002271160192321986
+            },
+            "ordinary": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": -0.0013139622751623392,
+              "continuation_uniform": 6.86270901217867e-11
+            },
+            "changed_reward": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 0.003218248952180147,
+              "continuation_uniform": 1.0525511939894067e-13
+            },
+            "all": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 0.0005817297496832907,
+              "continuation_uniform": 0.0006617625476792455
+            }
+          },
+          "merit": 0.0
+        },
+        {
+          "alpha": 0.001,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -2.8842117583138815e-09,
+              "continuation": 9.693229912954848e-06,
+              "reward_uniform": 1.0135573802472209e-06,
+              "continuation_uniform": 0.0022825743071734905
+            },
+            "near_terminal": {
+              "reward": -6.142332753533708e-10,
+              "continuation": -7.949044515953574e-07,
+              "reward_uniform": 3.504116250496736e-07,
+              "continuation_uniform": 0.0002263208298245445
+            },
+            "ordinary": {
+              "reward": 1.046970282914117e-06,
+              "continuation": 4.8062296059258464e-14,
+              "reward_uniform": -0.0013128991704434156,
+              "continuation_uniform": 6.867519747322248e-11
+            },
+            "changed_reward": {
+              "reward": -3.983206795510341e-07,
+              "continuation": 3.1097408451400297e-17,
+              "reward_uniform": 0.00321785407140851,
+              "continuation_uniform": 1.05286236001291e-13
+            },
+            "all": {
+              "reward": 1.0918874693288672e-07,
+              "continuation": 2.355438937229337e-06,
+              "reward_uniform": 0.000581843254622072,
+              "continuation_uniform": 0.0006641193758696318
+            }
+          },
+          "merit": 8.898325461359491e-06
+        },
+        {
+          "alpha": 0.003,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -8.66667182464198e-09,
+              "continuation": 2.912566196755506e-05,
+              "reward_uniform": 1.0077752676806995e-06,
+              "continuation_uniform": 0.0023020135704427958
+            },
+            "near_terminal": {
+              "reward": -1.8461412398806942e-09,
+              "continuation": -2.391383532085456e-06,
+              "reward_uniform": 3.4917968605441274e-07,
+              "continuation_uniform": 0.0002247248194180429
+            },
+            "ordinary": {
+              "reward": 3.1319809750129934e-06,
+              "continuation": 1.4430938269447552e-13,
+              "reward_uniform": -0.0013108240673318505,
+              "continuation_uniform": 6.877139135941235e-11
+            },
+            "changed_reward": {
+              "reward": -1.221425918629393e-06,
+              "continuation": 9.297325458383309e-17,
+              "reward_uniform": 0.0032170338090509176,
+              "continuation_uniform": 1.0534810328775845e-13
+            },
+            "all": {
+              "reward": 3.187180084296415e-07,
+              "continuation": 7.076721885823645e-06,
+              "reward_uniform": 0.0005820513470098376,
+              "continuation_uniform": 0.0006688425200991333
+            }
+          },
+          "merit": 2.6734278435469605e-05
+        },
+        {
+          "alpha": 0.01,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -2.9084636921083984e-08,
+              "continuation": 9.748370212037116e-05,
+              "reward_uniform": 9.873568842522218e-07,
+              "continuation_uniform": 0.0023703547194600105
+            },
+            "near_terminal": {
+              "reward": -6.185490786236869e-09,
+              "continuation": -8.011227691895328e-06,
+              "reward_uniform": 3.4484051525396353e-07,
+              "continuation_uniform": 0.00021910447685513645
+            },
+            "ordinary": {
+              "reward": 1.0533302884141449e-05,
+              "continuation": 4.816621277173305e-13,
+              "reward_uniform": -0.0013034235453233123,
+              "continuation_uniform": 6.91087326254447e-11
+            },
+            "changed_reward": {
+              "reward": -4.3382551666582e-06,
+              "continuation": 3.0691150935817943e-16,
+              "reward_uniform": 0.003213912947103381,
+              "continuation_uniform": 1.0556199604759911e-13
+            },
+            "all": {
+              "reward": 1.0109228014698601e-06,
+              "continuation": 2.3683889594394714e-05,
+              "reward_uniform": 0.0005827422137372196,
+              "continuation_uniform": 0.0006854450912214816
+            }
+          },
+          "merit": 8.947247442847583e-05
+        },
+        {
+          "alpha": 0.03,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -8.891723268789065e-08,
+              "continuation": 0.00029607422766275704,
+              "reward_uniform": 9.275246384277125e-07,
+              "continuation_uniform": 0.002568945288658142
+            },
+            "near_terminal": {
+              "reward": -1.8832553294600984e-08,
+              "continuation": -2.439935451548081e-05,
+              "reward_uniform": 3.3219305350939976e-07,
+              "continuation_uniform": 0.00020271609537303448
+            },
+            "ordinary": {
+              "reward": 3.2536951039219275e-05,
+              "continuation": 1.4460724284681703e-12,
+              "reward_uniform": -0.001281427452340722,
+              "continuation_uniform": 7.007321112251219e-11
+            },
+            "changed_reward": {
+              "reward": -1.526040978205856e-05,
+              "continuation": 8.99515955699124e-16,
+              "reward_uniform": 0.0032029871363192797,
+              "continuation_uniform": 1.0615460740255253e-13
+            },
+            "all": {
+              "reward": 2.6307418465876253e-06,
+              "continuation": 7.19139352440834e-05,
+              "reward_uniform": 0.000584359688218683,
+              "continuation_uniform": 0.0007336751441471279
+            }
+          },
+          "merit": 0.00027167487314727623
+        },
+        {
+          "alpha": 0.1,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -3.1674693445893354e-07,
+              "continuation": 0.0010325144976377487,
+              "reward_uniform": 6.996950219217979e-07,
+              "continuation_uniform": 0.00330538023263216
+            },
+            "near_terminal": {
+              "reward": -6.615876912974272e-08,
+              "continuation": -8.579107816331089e-05,
+              "reward_uniform": 2.848679230282869e-07,
+              "continuation_uniform": 0.00014132520300336182
+            },
+            "ordinary": {
+              "reward": 0.00012023997987853363,
+              "continuation": 4.808746283113674e-12,
+              "reward_uniform": -0.001193716423586011,
+              "continuation_uniform": 7.343586155839077e-11
+            },
+            "changed_reward": {
+              "reward": -7.996714703040197e-05,
+              "continuation": 2.8259651275287052e-15,
+              "reward_uniform": 0.0031382767483592033,
+              "continuation_uniform": 1.0808109236152413e-13
+            },
+            "all": {
+              "reward": 3.486154355414328e-06,
+              "continuation": 0.00025060327607207,
+              "reward_uniform": 0.0005852158647030592,
+              "continuation_uniform": 0.0009123631753027439
+            }
+          },
+          "merit": 0.0009467234194744378
+        },
+        {
+          "alpha": 0.3,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -1.1482005675134133e-06,
+              "continuation": 0.0035537502262741327,
+              "reward_uniform": -1.3175893798234029e-07,
+              "continuation_uniform": 0.005826624110341072
+            },
+            "near_terminal": {
+              "reward": -2.3101827650862106e-07,
+              "continuation": -0.0003006260085385293,
+              "reward_uniform": 1.2000776905551902e-07,
+              "continuation_uniform": -7.350998930633068e-05
+            },
+            "ordinary": {
+              "reward": 0.0004750685184262693,
+              "continuation": 1.357123007722505e-11,
+              "reward_uniform": -0.0008388815331272781,
+              "continuation_uniform": 8.219842861922899e-11
+            },
+            "changed_reward": {
+              "reward": -0.0005356441251933575,
+              "continuation": 7.90864837269152e-15,
+              "reward_uniform": 0.0026826004032045603,
+              "continuation_uniform": 1.1316373727844609e-13
+            },
+            "all": {
+              "reward": -4.434500806382857e-05,
+              "continuation": 0.0008611210505478084,
+              "reward_uniform": 0.0005373860476538539,
+              "continuation_uniform": 0.001522882841527462
+            }
+          },
+          "merit": 0.0032531242177356035
+        },
+        {
+          "alpha": 1.0,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -6.019575721438741e-06,
+              "continuation": 0.01702991873025894,
+              "reward_uniform": -5.003132628189633e-06,
+              "continuation_uniform": 0.019302789121866226
+            },
+            "near_terminal": {
+              "reward": -1.153944594989298e-06,
+              "continuation": -0.00150297733489424,
+              "reward_uniform": -8.029180662560975e-07,
+              "continuation_uniform": -0.0012758616358041763
+            },
+            "ordinary": {
+              "reward": 0.0019793438259512186,
+              "continuation": 1.0248165163706524e-11,
+              "reward_uniform": 0.0006654016324318945,
+              "continuation_uniform": 7.887523967298193e-11
+            },
+            "changed_reward": {
+              "reward": -0.0025466829538345337,
+              "continuation": 7.379977840860433e-15,
+              "reward_uniform": 0.0006715765921398997,
+              "continuation_uniform": 1.12635066746615e-13
+            },
+            "all": {
+              "reward": -0.00026850891299545765,
+              "continuation": 0.004110072739422321,
+              "reward_uniform": 0.00031322785071097314,
+              "continuation_uniform": 0.004771833773702383
+            }
+          },
+          "merit": 0.015526941395364702
+        }
+      ]
+    },
+    "visual_plus_joint": {
+      "selected": {
+        "alpha": 1.0,
+        "eligible": true,
+        "scores": {
+          "terminal": {
+            "reward": -1.214525218529161e-05,
+            "continuation": 0.0687229335308075,
+            "reward_uniform": -1.1128813639516011e-05,
+            "continuation_uniform": 0.07099584490060806
+          },
+          "near_terminal": {
+            "reward": -4.307333711039973e-06,
+            "continuation": -0.0044026607647538185,
+            "reward_uniform": -3.956309683417203e-06,
+            "continuation_uniform": -0.00417554285377264
+          },
+          "ordinary": {
+            "reward": 0.0023150399792939425,
+            "continuation": -5.196263211382224e-11,
+            "reward_uniform": 0.0010010910918936133,
+            "continuation_uniform": 1.666454300941478e-11
+          },
+          "changed_reward": {
+            "reward": -0.002000458538532257,
+            "continuation": -1.7536618621279924e-15,
+            "reward_uniform": 0.0012177831958979368,
+            "continuation_uniform": 1.0350143593747252e-13
+          },
+          "all": {
+            "reward": -5.726239032810554e-05,
+            "continuation": 0.017025956884026527,
+            "reward_uniform": 0.0005244683125056326,
+            "continuation_uniform": 0.01768772304058075
+          }
+        },
+        "merit": 0.06432027276605368
+      },
+      "grid": [
+        {
+          "alpha": 0.0,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 1.016441729007056e-06,
+              "continuation_uniform": 0.0022728757467120886
+            },
+            "near_terminal": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 3.510260739858495e-07,
+              "continuation_uniform": 0.0002271160192321986
+            },
+            "ordinary": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": -0.0013139622751623392,
+              "continuation_uniform": 6.86270901217867e-11
+            },
+            "changed_reward": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 0.003218248952180147,
+              "continuation_uniform": 1.0525511939894067e-13
+            },
+            "all": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 0.0005817297496832907,
+              "continuation_uniform": 0.0006617625476792455
+            }
+          },
+          "merit": 0.0
+        },
+        {
+          "alpha": 0.001,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -1.0337771527701989e-08,
+              "continuation": 7.483806984964758e-05,
+              "reward_uniform": 1.0061038437925163e-06,
+              "continuation_uniform": 0.002347719855606556
+            },
+            "near_terminal": {
+              "reward": -3.855187280521477e-09,
+              "continuation": -3.3528058338561095e-06,
+              "reward_uniform": 3.4717101016212837e-07,
+              "continuation_uniform": 0.00022376318520400673
+            },
+            "ordinary": {
+              "reward": 5.322918354977446e-07,
+              "continuation": 9.850369082691976e-14,
+              "reward_uniform": -0.0013134090695530176,
+              "continuation_uniform": 6.872562935411608e-11
+            },
+            "changed_reward": {
+              "reward": 5.866992864866916e-07,
+              "continuation": 7.999088813474606e-18,
+              "reward_uniform": 0.0032188361510634422,
+              "continuation_uniform": 1.0526308150864486e-13
+            },
+            "all": {
+              "reward": 2.611352840631298e-07,
+              "continuation": 1.8922568415291607e-05,
+              "reward_uniform": 0.000581995234824717,
+              "continuation_uniform": 0.0006806866731494665
+            }
+          },
+          "merit": 7.148526401579147e-05
+        },
+        {
+          "alpha": 0.003,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -3.111299662350575e-08,
+              "continuation": 0.00022482735221274197,
+              "reward_uniform": 9.853281426330796e-07,
+              "continuation_uniform": 0.0024977042339742184
+            },
+            "near_terminal": {
+              "reward": -1.1585169268357731e-08,
+              "continuation": -1.0081545042339712e-05,
+              "reward_uniform": 3.394408167878282e-07,
+              "continuation_uniform": 0.0002170343796024099
+            },
+            "ordinary": {
+              "reward": 1.5896713421170716e-06,
+              "continuation": 2.9431760305807797e-13,
+              "reward_uniform": -0.001312373555265367,
+              "continuation_uniform": 6.892143106229653e-11
+            },
+            "changed_reward": {
+              "reward": 1.735470732455724e-06,
+              "continuation": 2.2976347720701684e-17,
+              "reward_uniform": 0.003219980513677001,
+              "continuation_uniform": 1.0527798251225295e-13
+            },
+            "all": {
+              "reward": 7.753719160064065e-07,
+              "continuation": 5.684447751264088e-05,
+              "reward_uniform": 0.0005825039115734398,
+              "continuation_uniform": 0.000718607276212424
+            }
+          },
+          "merit": 0.00021474580717040226
+        },
+        {
+          "alpha": 0.01,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -1.0483088885848701e-07,
+              "continuation": 0.0007534497417509556,
+              "reward_uniform": 9.116104138229275e-07,
+              "continuation_uniform": 0.003026328980922699
+            },
+            "near_terminal": {
+              "reward": -3.88506293802493e-08,
+              "continuation": -3.387458127690479e-05,
+              "reward_uniform": 3.1217530249705305e-07,
+              "continuation_uniform": 0.00019324164895806462
+            },
+            "ordinary": {
+              "reward": 5.4817646741867065e-06,
+              "continuation": 9.664677912135655e-13,
+              "reward_uniform": -0.0013084718957543373,
+              "continuation_uniform": 6.959357395919241e-11
+            },
+            "changed_reward": {
+              "reward": 5.577092906605685e-06,
+              "continuation": 6.58310300836898e-17,
+              "reward_uniform": 0.0032238266430795193,
+              "continuation_uniform": 1.0532093047081054e-13
+            },
+            "all": {
+              "reward": 2.566854391261586e-06,
+              "continuation": 0.00019047576643060893,
+              "reward_uniform": 0.0005842986283823848,
+              "continuation_uniform": 0.0008522392599843442
+            }
+          },
+          "merit": 0.0007195751604740508
+        },
+        {
+          "alpha": 0.03,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -3.243072228542587e-07,
+              "continuation": 0.002295232377946377,
+              "reward_uniform": 6.921343924659595e-07,
+              "continuation_uniform": 0.004568104166537523
+            },
+            "near_terminal": {
+              "reward": -1.185690905458614e-07,
+              "continuation": -0.00010401079634902999,
+              "reward_uniform": 2.3245684133144096e-07,
+              "continuation_uniform": 0.0001231054193340242
+            },
+            "ordinary": {
+              "reward": 1.7919965102919377e-05,
+              "continuation": 2.7705914819320387e-12,
+              "reward_uniform": -0.0012960296589881182,
+              "continuation_uniform": 7.139770719089e-11
+            },
+            "changed_reward": {
+              "reward": 1.479283491789829e-05,
+              "continuation": 1.081044724825716e-16,
+              "reward_uniform": 0.003233041614294052,
+              "continuation_uniform": 1.05363173697956e-13
+            },
+            "all": {
+              "reward": 7.4879244493786246e-06,
+              "continuation": 0.0005800293292850256,
+              "reward_uniform": 0.0005892202025279403,
+              "continuation_uniform": 0.0012417908292263746
+            }
+          },
+          "merit": 0.002191221581597347
+        },
+        {
+          "alpha": 0.1,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -1.2021733937217505e-06,
+              "continuation": 0.008061249740421772,
+              "reward_uniform": -1.8573180682324164e-07,
+              "continuation_uniform": 0.010334119200706482
+            },
+            "near_terminal": {
+              "reward": -4.193810809738352e-07,
+              "continuation": -0.0003767840680666268,
+              "reward_uniform": -6.835517041281491e-08,
+              "continuation_uniform": -0.00014966809249017388
+            },
+            "ordinary": {
+              "reward": 7.892112625995651e-05,
+              "continuation": 7.550702250946895e-12,
+              "reward_uniform": -0.001235029543749988,
+              "continuation_uniform": 7.617776548451971e-11
+            },
+            "changed_reward": {
+              "reward": 2.1553012629738078e-05,
+              "continuation": -5.207656497903965e-16,
+              "reward_uniform": 0.0032398009207099676,
+              "continuation_uniform": 1.0473431610912368e-13
+            },
+            "all": {
+              "reward": 2.152443994418718e-05,
+              "continuation": 0.0020341232884675264,
+              "reward_uniform": 0.0006032563396729529,
+              "continuation_uniform": 0.002695884322747588
+            }
+          },
+          "merit": 0.007684465672355145
+        },
+        {
+          "alpha": 0.3,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -4.610006726579741e-06,
+              "continuation": 0.027186645194888115,
+              "reward_uniform": -3.5935654523200355e-06,
+              "continuation_uniform": 0.029459526762366295
+            },
+            "near_terminal": {
+              "reward": -1.4520612694468582e-06,
+              "continuation": -0.001407033298164606,
+              "reward_uniform": -1.1010356502083596e-06,
+              "continuation_uniform": -0.0011799182975664735
+            },
+            "ordinary": {
+              "reward": 0.0004577553481794894,
+              "continuation": 6.440868671742095e-12,
+              "reward_uniform": -0.0008562009898014367,
+              "continuation_uniform": 7.506802124357392e-11
+            },
+            "changed_reward": {
+              "reward": -0.0002979851560667157,
+              "continuation": -4.2604520578788316e-15,
+              "reward_uniform": 0.0029202646110206842,
+              "continuation_uniform": 1.009946182131509e-13
+            },
+            "all": {
+              "reward": 1.3760648471361492e-05,
+              "continuation": 0.006824015639722347,
+              "reward_uniform": 0.0005954918451607227,
+              "continuation_uniform": 0.007485778070986271
+            }
+          },
+          "merit": 0.02577961189672351
+        },
+        {
+          "alpha": 1.0,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -1.214525218529161e-05,
+              "continuation": 0.0687229335308075,
+              "reward_uniform": -1.1128813639516011e-05,
+              "continuation_uniform": 0.07099584490060806
+            },
+            "near_terminal": {
+              "reward": -4.307333711039973e-06,
+              "continuation": -0.0044026607647538185,
+              "reward_uniform": -3.956309683417203e-06,
+              "continuation_uniform": -0.00417554285377264
+            },
+            "ordinary": {
+              "reward": 0.0023150399792939425,
+              "continuation": -5.196263211382224e-11,
+              "reward_uniform": 0.0010010910918936133,
+              "continuation_uniform": 1.666454300941478e-11
+            },
+            "changed_reward": {
+              "reward": -0.002000458538532257,
+              "continuation": -1.7536618621279924e-15,
+              "reward_uniform": 0.0012177831958979368,
+              "continuation_uniform": 1.0350143593747252e-13
+            },
+            "all": {
+              "reward": -5.726239032810554e-05,
+              "continuation": 0.017025956884026527,
+              "reward_uniform": 0.0005244683125056326,
+              "continuation_uniform": 0.01768772304058075
+            }
+          },
+          "merit": 0.06432027276605368
+        }
+      ]
+    },
+    "append_continuation": {
+      "selected": {
+        "alpha": 1.0,
+        "eligible": true,
+        "scores": {
+          "terminal": {
+            "reward": -8.477272785967216e-06,
+            "continuation": 0.05687497556209564,
+            "reward_uniform": -7.460831511707511e-06,
+            "continuation_uniform": 0.059147853404283524
+          },
+          "near_terminal": {
+            "reward": -3.1493927963310853e-06,
+            "continuation": -0.00308434572070837,
+            "reward_uniform": -2.7983664949715603e-06,
+            "continuation_uniform": -0.002857229206711054
+          },
+          "ordinary": {
+            "reward": 0.00014152513176668435,
+            "continuation": -1.6685436018959443e-11,
+            "reward_uniform": -0.001172430464066565,
+            "continuation_uniform": 5.1941815432110516e-11
+          },
+          "changed_reward": {
+            "reward": 0.0009340988472104073,
+            "continuation": -5.0103167735559076e-14,
+            "reward_uniform": 0.004152345005422831,
+            "continuation_uniform": 5.51519787684359e-14
+          },
+          "all": {
+            "reward": 0.0002733213477768004,
+            "continuation": 0.014238694682717323,
+            "reward_uniform": 0.0008550517959520221,
+            "continuation_uniform": 0.01490045990794897
+          }
+        },
+        "merit": 0.05379062984138727
+      },
+      "grid": [
+        {
+          "alpha": 0.0,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 1.016441729007056e-06,
+              "continuation_uniform": 0.0022728757467120886
+            },
+            "near_terminal": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 3.510260739858495e-07,
+              "continuation_uniform": 0.0002271160192321986
+            },
+            "ordinary": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": -0.0013139622751623392,
+              "continuation_uniform": 6.86270901217867e-11
+            },
+            "changed_reward": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 0.003218248952180147,
+              "continuation_uniform": 1.0525511939894067e-13
+            },
+            "all": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 0.0005817297496832907,
+              "continuation_uniform": 0.0006617625476792455
+            }
+          },
+          "merit": 0.0
+        },
+        {
+          "alpha": 0.001,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -7.446760985629908e-09,
+              "continuation": 6.511012907139957e-05,
+              "reward_uniform": 1.008994900075777e-06,
+              "continuation_uniform": 0.002337976358830929
+            },
+            "near_terminal": {
+              "reward": -3.2389289028600388e-09,
+              "continuation": -2.5550675673002843e-06,
+              "reward_uniform": 3.4778702229232294e-07,
+              "continuation_uniform": 0.00022456016449723393
+            },
+            "ordinary": {
+              "reward": -5.087607632958679e-07,
+              "continuation": 5.040858748754824e-14,
+              "reward_uniform": -0.001314461580477655,
+              "continuation_uniform": 6.867755669714981e-11
+            },
+            "changed_reward": {
+              "reward": 9.933087312674616e-07,
+              "continuation": -2.2839230953642444e-17,
+              "reward_uniform": 0.0032192443031817675,
+              "continuation_uniform": 1.0523221562804691e-13
+            },
+            "all": {
+              "reward": 1.553612918314684e-07,
+              "continuation": 1.655869527894538e-05,
+              "reward_uniform": 0.0005818875506520271,
+              "continuation_uniform": 0.0006783184944652021
+            }
+          },
+          "merit": 6.255506150409929e-05
+        },
+        {
+          "alpha": 0.003,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -2.2368421781493453e-08,
+              "continuation": 0.00019545818213373423,
+              "reward_uniform": 9.940736163116526e-07,
+              "continuation_uniform": 0.0024683421943336725
+            },
+            "near_terminal": {
+              "reward": -9.723267524464063e-09,
+              "continuation": -7.670170816709287e-06,
+              "reward_uniform": 3.4130303561141773e-07,
+              "continuation_uniform": 0.00021944547188468277
+            },
+            "ordinary": {
+              "reward": -1.5298919606721029e-06,
+              "continuation": 1.5099928956947145e-13,
+              "reward_uniform": -0.0013154781190678477,
+              "continuation_uniform": 6.877810820871133e-11
+            },
+            "changed_reward": {
+              "reward": 2.953839839392458e-06,
+              "continuation": -6.902078410948208e-17,
+              "reward_uniform": 0.0032212056685239077,
+              "continuation_uniform": 1.0518610315439839e-13
+            },
+            "all": {
+              "reward": 4.5842620011171675e-07,
+              "continuation": 4.970859663444571e-05,
+              "reward_uniform": 0.0005821918603032827,
+              "continuation_uniform": 0.0007114732288755476
+            }
+          },
+          "merit": 0.00018778801131702494
+        },
+        {
+          "alpha": 0.01,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -7.489636999480354e-08,
+              "continuation": 0.0006528922822326422,
+              "reward_uniform": 9.415446697857988e-07,
+              "continuation_uniform": 0.0029257775750011206
+            },
+            "near_terminal": {
+              "reward": -3.2488248535855746e-08,
+              "continuation": -2.5643026674515568e-05,
+              "reward_uniform": 3.1853812743065646e-07,
+              "continuation_uniform": 0.0002014727215282619
+            },
+            "ordinary": {
+              "reward": -5.047955255577108e-06,
+              "continuation": 4.993794006785679e-13,
+              "reward_uniform": -0.0013189924648031592,
+              "continuation_uniform": 6.912651701052042e-11
+            },
+            "changed_reward": {
+              "reward": 9.78513799054781e-06,
+              "continuation": -2.320920038662434e-16,
+              "reward_uniform": 0.003228031797334552,
+              "continuation_uniform": 1.0502299171381152e-13
+            },
+            "all": {
+              "reward": 1.522473212389741e-06,
+              "continuation": 0.000166036537848413,
+              "reward_uniform": 0.00058325519785285,
+              "continuation_uniform": 0.0008278015884570777
+            }
+          },
+          "merit": 0.0006272492555581266
+        },
+        {
+          "alpha": 0.03,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -2.2753985717827163e-07,
+              "continuation": 0.0019707800820469856,
+              "reward_uniform": 7.889015023465618e-07,
+              "continuation_uniform": 0.004243647214025259
+            },
+            "near_terminal": {
+              "reward": -9.810397472165278e-08,
+              "continuation": -7.756958802929148e-05,
+              "reward_uniform": 2.529221205804788e-07,
+              "continuation_uniform": 0.00014954629295971245
+            },
+            "ordinary": {
+              "reward": -1.4565936908184085e-05,
+              "continuation": 1.458824922841162e-12,
+              "reward_uniform": -0.0013285201275721192,
+              "continuation_uniform": 7.008597174840148e-11
+            },
+            "changed_reward": {
+              "reward": 2.89064810203854e-05,
+              "continuation": -7.130958624697141e-16,
+              "reward_uniform": 0.0032471574377268553,
+              "continuation_uniform": 1.045419921962519e-13
+            },
+            "all": {
+              "reward": 4.566647476167418e-06,
+              "continuation": 0.000501143978908658,
+              "reward_uniform": 0.0005862985271960497,
+              "continuation_uniform": 0.001162904198281467
+            }
+          },
+          "merit": 0.0018932104940176941
+        },
+        {
+          "alpha": 0.1,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -7.910186354820326e-07,
+              "continuation": 0.006694719195365906,
+              "reward_uniform": 2.254235198506649e-07,
+              "continuation_uniform": 0.008967583067715168
+            },
+            "near_terminal": {
+              "reward": -3.3379109254383366e-07,
+              "continuation": -0.0002662434126250446,
+              "reward_uniform": 1.7235448623864613e-08,
+              "continuation_uniform": -3.912795000360347e-05
+            },
+            "ordinary": {
+              "reward": -4.195931614958681e-05,
+              "continuation": 4.3117709923323755e-12,
+              "reward_uniform": -0.0013559197541326284,
+              "continuation_uniform": 7.293891879367465e-11
+            },
+            "changed_reward": {
+              "reward": 9.2525158834178e-05,
+              "continuation": -2.591406457840939e-15,
+              "reward_uniform": 0.0033107732888311148,
+              "continuation_uniform": 1.0266374068142875e-13
+            },
+            "all": {
+              "reward": 1.5555526260868646e-05,
+              "continuation": 0.0017016555648297071,
+              "reward_uniform": 0.0005972855724394321,
+              "continuation_uniform": 0.002363414503633976
+            }
+          },
+          "merit": 0.006428475782740861
+        },
+        {
+          "alpha": 0.3,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -2.6156512831221335e-06,
+              "continuation": 0.02065533958375454,
+              "reward_uniform": -1.5992094404282398e-06,
+              "continuation_uniform": 0.02292822115123272
+            },
+            "near_terminal": {
+              "reward": -1.0392301419415162e-06,
+              "continuation": -0.000864615140017122,
+              "reward_uniform": -6.882038974254101e-07,
+              "continuation_uniform": -0.0006374985678121448
+            },
+            "ordinary": {
+              "reward": -7.105858094291762e-05,
+              "continuation": 6.900721747499228e-12,
+              "reward_uniform": -0.0013850026298314333,
+              "continuation_uniform": 7.552788255926757e-11
+            },
+            "changed_reward": {
+              "reward": 0.0002711188280954957,
+              "continuation": -9.92494931725818e-15,
+              "reward_uniform": 0.0034893692936748266,
+              "continuation_uniform": 9.533006843772882e-14
+            },
+            "all": {
+              "reward": 5.616956332232803e-05,
+              "continuation": 0.005238721612840891,
+              "reward_uniform": 0.000637903343886137,
+              "continuation_uniform": 0.0059004854410886765
+            }
+          },
+          "merit": 0.019790724443737417
+        },
+        {
+          "alpha": 1.0,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -8.477272785967216e-06,
+              "continuation": 0.05687497556209564,
+              "reward_uniform": -7.460831511707511e-06,
+              "continuation_uniform": 0.059147853404283524
+            },
+            "near_terminal": {
+              "reward": -3.1493927963310853e-06,
+              "continuation": -0.00308434572070837,
+              "reward_uniform": -2.7983664949715603e-06,
+              "continuation_uniform": -0.002857229206711054
+            },
+            "ordinary": {
+              "reward": 0.00014152513176668435,
+              "continuation": -1.6685436018959443e-11,
+              "reward_uniform": -0.001172430464066565,
+              "continuation_uniform": 5.1941815432110516e-11
+            },
+            "changed_reward": {
+              "reward": 0.0009340988472104073,
+              "continuation": -5.0103167735559076e-14,
+              "reward_uniform": 0.004152345005422831,
+              "continuation_uniform": 5.51519787684359e-14
+            },
+            "all": {
+              "reward": 0.0002733213477768004,
+              "continuation": 0.014238694682717323,
+              "reward_uniform": 0.0008550517959520221,
+              "continuation_uniform": 0.01490045990794897
+            }
+          },
+          "merit": 0.05379062984138727
+        }
+      ]
+    },
+    "shuffled_continuation": {
+      "selected": {
+        "alpha": 1.0,
+        "eligible": true,
+        "scores": {
+          "terminal": {
+            "reward": -3.872108663927065e-06,
+            "continuation": 0.014187940396368504,
+            "reward_uniform": -2.8556660254253075e-06,
+            "continuation_uniform": 0.016460828483104706
+          },
+          "near_terminal": {
+            "reward": -9.038805046657217e-07,
+            "continuation": -0.0014309933176264167,
+            "reward_uniform": -5.528542033061967e-07,
+            "continuation_uniform": -0.0012038769200444221
+          },
+          "ordinary": {
+            "reward": 0.00205619796179235,
+            "continuation": 2.8142823141341644e-11,
+            "reward_uniform": 0.0007422399939969182,
+            "continuation_uniform": 9.676992540619267e-11
+          },
+          "changed_reward": {
+            "reward": -0.0025096083991229534,
+            "continuation": -7.466385789392212e-16,
+            "reward_uniform": 0.0007086379337124527,
+            "continuation_uniform": 1.0450851067791284e-13
+          },
+          "all": {
+            "reward": -0.00024223755463026464,
+            "continuation": 0.003376839216798544,
+            "reward_uniform": 0.00033949248609133065,
+            "continuation_uniform": 0.004038604907691479
+          }
+        },
+        "merit": 0.012756947078742087
+      },
+      "grid": [
+        {
+          "alpha": 0.0,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 1.016441729007056e-06,
+              "continuation_uniform": 0.0022728757467120886
+            },
+            "near_terminal": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 3.510260739858495e-07,
+              "continuation_uniform": 0.0002271160192321986
+            },
+            "ordinary": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": -0.0013139622751623392,
+              "continuation_uniform": 6.86270901217867e-11
+            },
+            "changed_reward": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 0.003218248952180147,
+              "continuation_uniform": 1.0525511939894067e-13
+            },
+            "all": {
+              "reward": 0.0,
+              "continuation": 0.0,
+              "reward_uniform": 0.0005817297496832907,
+              "continuation_uniform": 0.0006617625476792455
+            }
+          },
+          "merit": 0.0
+        },
+        {
+          "alpha": 0.001,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -2.3994846110042545e-09,
+              "continuation": 8.34700585983228e-06,
+              "reward_uniform": 1.014042481983779e-06,
+              "continuation_uniform": 0.002281214576214552
+            },
+            "near_terminal": {
+              "reward": -6.329395341175825e-10,
+              "continuation": -9.638500841901987e-07,
+              "reward_uniform": 3.5039289514315897e-07,
+              "continuation_uniform": 0.00022615183843299747
+            },
+            "ordinary": {
+              "reward": 1.1258056247243076e-06,
+              "continuation": 5.71389927018183e-14,
+              "reward_uniform": -0.0013128194259479642,
+              "continuation_uniform": 6.868423191308537e-11
+            },
+            "changed_reward": {
+              "reward": -7.832991855138971e-07,
+              "continuation": 3.199065763383916e-17,
+              "reward_uniform": 0.0032174650114029646,
+              "continuation_uniform": 1.0528711691555614e-13
+            },
+            "all": {
+              "reward": 2.3636971491214354e-08,
+              "continuation": 1.9543649614206515e-06,
+              "reward_uniform": 0.0005817566416226327,
+              "continuation_uniform": 0.0006637147162109613
+            }
+          },
+          "merit": 7.383155775642081e-06
+        },
+        {
+          "alpha": 0.003,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -7.2112604776464195e-09,
+              "continuation": 2.514199513825588e-05,
+              "reward_uniform": 1.0092304592035362e-06,
+              "continuation_uniform": 0.0022980186622589827
+            },
+            "near_terminal": {
+              "reward": -1.903233792788228e-09,
+              "continuation": -2.8963759177713655e-06,
+              "reward_uniform": 3.491228994789708e-07,
+              "continuation_uniform": 0.00022421963512897491
+            },
+            "ordinary": {
+              "reward": 3.4192312341474462e-06,
+              "continuation": 1.718093169903595e-13,
+              "reward_uniform": -0.001310541294515133,
+              "continuation_uniform": 6.879894570710476e-11
+            },
+            "changed_reward": {
+              "reward": -2.3852489903219976e-06,
+              "continuation": 9.562889477937744e-17,
+              "reward_uniform": 0.0032158636022359133,
+              "continuation_uniform": 1.0535068504418169e-13
+            },
+            "all": {
+              "reward": 7.015727732095911e-08,
+              "continuation": 5.88854709349107e-06,
+              "reward_uniform": 0.0005818004719913006,
+              "continuation_uniform": 0.0006676513585262001
+            }
+          },
+          "merit": 2.2245619220484514e-05
+        },
+        {
+          "alpha": 0.01,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -2.4208064886011016e-08,
+              "continuation": 8.432727190665901e-05,
+              "reward_uniform": 9.92233708529966e-07,
+              "continuation_uniform": 0.002357211895287037
+            },
+            "near_terminal": {
+              "reward": -6.373715777385769e-09,
+              "continuation": -9.701852832222357e-06,
+              "reward_uniform": 3.4465256248950027e-07,
+              "continuation_uniform": 0.00021741417003795505
+            },
+            "ordinary": {
+              "reward": 1.1564743545022793e-05,
+              "continuation": 5.751272396693763e-13,
+              "reward_uniform": -0.001302387216128409,
+              "continuation_uniform": 6.920228973195108e-11
+            },
+            "changed_reward": {
+              "reward": -8.28585234557977e-06,
+              "continuation": 3.1612942481601316e-16,
+              "reward_uniform": 0.0032099648378789425,
+              "continuation_uniform": 1.0557130663375533e-13
+            },
+            "all": {
+              "reward": 1.7956689646325685e-07,
+              "continuation": 1.9753790184040554e-05,
+              "reward_uniform": 0.0005819119978696108,
+              "continuation_uniform": 0.0006815186352469027
+            }
+          },
+          "merit": 7.462541907443665e-05
+        },
+        {
+          "alpha": 0.03,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -7.402221058327996e-08,
+              "continuation": 0.0002580382861196995,
+              "reward_uniform": 9.424190352547157e-07,
+              "continuation_uniform": 0.0025309224147349596
+            },
+            "near_terminal": {
+              "reward": -1.9388252781027404e-08,
+              "continuation": -2.9508299121516757e-05,
+              "reward_uniform": 3.3163817647619e-07,
+              "continuation_uniform": 0.00019760796567425132
+            },
+            "ordinary": {
+              "reward": 3.600460695452057e-05,
+              "continuation": 1.748163029266503e-12,
+              "reward_uniform": -0.0012779439566656947,
+              "continuation_uniform": 7.03753166853005e-11
+            },
+            "changed_reward": {
+              "reward": -2.767633668554481e-05,
+              "continuation": 9.2991469762666e-16,
+              "reward_uniform": 0.003190574934706092,
+              "continuation_uniform": 1.0618495151085497e-13
+            },
+            "all": {
+              "reward": 6.189921464283543e-08,
+              "continuation": 6.049322837498039e-05,
+              "reward_uniform": 0.0005817951750941575,
+              "continuation_uniform": 0.0007222580607049167
+            }
+          },
+          "merit": 0.00022852998699818272
+        },
+        {
+          "alpha": 0.1,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -2.630814606163767e-07,
+              "continuation": 0.0009199695196002722,
+              "reward_uniform": 7.533602115472604e-07,
+              "continuation_uniform": 0.0031928434036672115
+            },
+            "near_terminal": {
+              "reward": -6.770409299861058e-08,
+              "continuation": -0.00010310815559932962,
+              "reward_uniform": 2.8332200940894836e-07,
+              "continuation_uniform": 0.0001240077253896743
+            },
+            "ordinary": {
+              "reward": 0.00013675974332727492,
+              "continuation": 6.054258656906786e-12,
+              "reward_uniform": -0.0011771928984671831,
+              "continuation_uniform": 7.468138607524821e-11
+            },
+            "changed_reward": {
+              "reward": -0.00012895429972559214,
+              "continuation": 2.924439272152359e-15,
+              "reward_uniform": 0.003089294070377946,
+              "continuation_uniform": 1.0817965989153022e-13
+            },
+            "all": {
+              "reward": -6.0661004681605846e-06,
+              "continuation": 0.0002162280143238604,
+              "reward_uniform": 0.0005756652099080384,
+              "continuation_uniform": 0.0008779900381341577
+            }
+          },
+          "merit": 0.0008168613640009426
+        },
+        {
+          "alpha": 0.3,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -9.241436487172905e-07,
+              "continuation": 0.003264421597123146,
+              "reward_uniform": 9.229734843074766e-08,
+              "continuation_uniform": 0.0055372947826981544
+            },
+            "near_terminal": {
+              "reward": -2.277022872476664e-07,
+              "continuation": -0.00034894669079221785,
+              "reward_uniform": 1.233236730513454e-07,
+              "continuation_uniform": -0.0001218309480464086
+            },
+            "ordinary": {
+              "reward": 0.0005755684687756002,
+              "continuation": 1.889445370995002e-11,
+              "reward_uniform": -0.0007383907795883715,
+              "continuation_uniform": 8.75215663831419e-11
+            },
+            "changed_reward": {
+              "reward": -0.0007526299450546503,
+              "continuation": 7.35756958424082e-15,
+              "reward_uniform": 0.002465617610141635,
+              "continuation_uniform": 1.126126373141717e-13
+            },
+            "all": {
+              "reward": -8.103108120849356e-05,
+              "continuation": 0.000771743303630501,
+              "reward_uniform": 0.0005006989813409746,
+              "continuation_uniform": 0.0014335050946101546
+            }
+          },
+          "merit": 0.002915474906330928
+        },
+        {
+          "alpha": 1.0,
+          "eligible": true,
+          "scores": {
+            "terminal": {
+              "reward": -3.872108663927065e-06,
+              "continuation": 0.014187940396368504,
+              "reward_uniform": -2.8556660254253075e-06,
+              "continuation_uniform": 0.016460828483104706
+            },
+            "near_terminal": {
+              "reward": -9.038805046657217e-07,
+              "continuation": -0.0014309933176264167,
+              "reward_uniform": -5.528542033061967e-07,
+              "continuation_uniform": -0.0012038769200444221
+            },
+            "ordinary": {
+              "reward": 0.00205619796179235,
+              "continuation": 2.8142823141341644e-11,
+              "reward_uniform": 0.0007422399939969182,
+              "continuation_uniform": 9.676992540619267e-11
+            },
+            "changed_reward": {
+              "reward": -0.0025096083991229534,
+              "continuation": -7.466385789392212e-16,
+              "reward_uniform": 0.0007086379337124527,
+              "continuation_uniform": 1.0450851067791284e-13
+            },
+            "all": {
+              "reward": -0.00024223755463026464,
+              "continuation": 0.003376839216798544,
+              "reward_uniform": 0.00033949248609133065,
+              "continuation_uniform": 0.004038604907691479
+            }
+          },
+          "merit": 0.012756947078742087
+        }
+      ]
+    }
+  },
+  "models": {
+    "reward_only": {
+      "0.4": {
+        "versus_uniform": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.1083033086833893e-06,
+              "interval": [
+                -1.6395281814578327e-06,
+                -6.200781426785468e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.013733487576246262,
+              "interval": [
+                0.008421291362789745,
+                0.020096840128490633
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.013732378371059895,
+              "interval": [
+                0.008420106703964009,
+                0.020095740130217074
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -5.517779300134862e-07,
+              "interval": [
+                -1.159095512357147e-06,
+                -1.1236013268518728e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0002575111575424671,
+              "interval": [
+                -0.00041693023026606,
+                -0.00011973650393167869
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.00025806293706409633,
+              "interval": [
+                -0.00041734566836529785,
+                -0.00012022788048493721
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0020487988367676735,
+              "interval": [
+                -0.010777144488471672,
+                0.003983457479705766
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.9786330085480586e-07,
+              "interval": [
+                -5.94258995231986e-07,
+                6.633501763998923e-10
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0020489965099841356,
+              "interval": [
+                -0.010777728611897757,
+                0.003983061535270237
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0019261515699326992,
+              "interval": [
+                -0.0014830926106034561,
+                0.007941994214752194
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -3.63860317520448e-06,
+              "interval": [
+                -1.0915808915185211e-05,
+                1.9863132641469772e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0019225131254643202,
+              "interval": [
+                -0.001488293908012012,
+                0.00793969975723981
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": -3.107681914116256e-05,
+              "interval": [
+                -0.0025892273141790764,
+                0.002216917522844009
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.003368034726008773,
+              "interval": [
+                0.0018318416580614583,
+                0.005113511883531748
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.00333695812150836,
+              "interval": [
+                0.0003206924523788818,
+                0.006041269391619522
+              ]
+            }
+          }
+        },
+        "versus_incumbent": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.124818368225533e-06,
+              "interval": [
+                -2.1663753959485413e-06,
+                -2.485140438255837e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.009949273429811,
+              "interval": [
+                0.003203583620219993,
+                0.0181578644741631
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.009948150254786015,
+              "interval": [
+                0.0032028706601592532,
+                0.018156987275981987
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.441911877009261e-06,
+              "interval": [
+                -4.315352387736974e-06,
+                1.2761652524130896e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.00020385757670737803,
+              "interval": [
+                -0.00037506173899041296,
+                -5.704235751234314e-05
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.00020529949688352644,
+              "interval": [
+                -0.00037601970339190636,
+                -5.9063128802650884e-05
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0024919796269387007,
+              "interval": [
+                -0.0007355414513440905,
+                0.008129377569647397
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.521829003399034e-07,
+              "interval": [
+                -7.565753050172445e-07,
+                2.964759740844421e-11
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0024917274713516235,
+              "interval": [
+                -0.0007357999524354743,
+                0.008128902895311103
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0030450376216322184,
+              "interval": [
+                -0.00014204136610980703,
+                0.009072075740963796
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -3.723335339600453e-06,
+              "interval": [
+                -1.117000673782873e-05,
+                6.442206203628494e-13
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0030413141939789057,
+              "interval": [
+                -0.00014820808748236932,
+                0.009072075740963796
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0013836126308888197,
+              "interval": [
+                -7.678316607745729e-05,
+                0.003597779717845397
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.00243536033667624,
+              "interval": [
+                0.0007027465509333407,
+                0.004459778193884082
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.003818973433226347,
+              "interval": [
+                0.0014558986678594918,
+                0.006602598315526791
+              ]
+            }
+          }
+        }
+      },
+      "0.8": {
+        "versus_uniform": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.216603661508998e-06,
+              "interval": [
+                -3.2790530531529453e-06,
+                -1.2401524728580592e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.027467016130685806,
+              "interval": [
+                0.01684264202396242,
+                0.04019375934775991
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.027464797720313072,
+              "interval": [
+                0.016840272706310944,
+                0.040191502182334755
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.103555177905946e-06,
+              "interval": [
+                -2.318189557593852e-06,
+                -2.2471992379061862e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0005150215001776814,
+              "interval": [
+                -0.0008338591149250891,
+                -0.000239471775365329
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0005161250592209399,
+              "interval": [
+                -0.0008346906561310054,
+                -0.0002404550408321882
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.00409759022295475,
+              "interval": [
+                -0.021554277450982578,
+                0.007966923673835806
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -3.957265732879023e-07,
+              "interval": [
+                -1.188517885511925e-06,
+                1.3267009767708347e-09
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.004097985569387674,
+              "interval": [
+                -0.02155544569783475,
+                0.007966131784964747
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.003852316876873374,
+              "interval": [
+                -0.0029661535418426866,
+                0.015884003133824254
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -7.277197710209293e-06,
+              "interval": [
+                -2.183159264436302e-05,
+                3.972632790382994e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.003845039987936616,
+              "interval": [
+                -0.002976577937187895,
+                0.015879414170756303
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": -6.214833410922438e-05,
+              "interval": [
+                -0.0051784471053120075,
+                0.004433841486286044
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.006736081559211016,
+              "interval": [
+                0.003663694815868284,
+                0.01022703832333683
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.006673932541161776,
+              "interval": [
+                0.0006414059273086745,
+                0.01208256066990137
+              ]
+            }
+          }
+        },
+        "versus_incumbent": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.2496374185720924e-06,
+              "interval": [
+                -4.3327515507020675e-06,
+                -4.970274100393545e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.019898543134331703,
+              "interval": [
+                0.006407178389893558,
+                0.036315719193617736
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.019896291196346283,
+              "interval": [
+                0.006405752469772079,
+                0.03631396479725551
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.883824890886899e-06,
+              "interval": [
+                -8.630707319442404e-06,
+                2.552329853996362e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.00040771561907604337,
+              "interval": [
+                -0.0007501239407509694,
+                -0.00011408529439226926
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0004105994594283402,
+              "interval": [
+                -0.0007520405152098201,
+                -0.00011812627905778941
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0049839564599096775,
+              "interval": [
+                -0.0014710800220123805,
+                0.016258743337848082
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -5.043658006798069e-07,
+              "interval": [
+                -1.5131506099659342e-06,
+                5.929529773524208e-11
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.004983452148735523,
+              "interval": [
+                -0.001471597024195148,
+                0.016257794078644194
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.006090078037232161,
+              "interval": [
+                -0.0002840797164185898,
+                0.01814416016659499
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -7.446674317179713e-06,
+              "interval": [
+                -2.2340025229127445e-05,
+                1.2884412687391817e-12
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0060826316475868225,
+              "interval": [
+                -0.0002964180812661801,
+                0.01814416016659499
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0027672252617776394,
+              "interval": [
+                -0.0001535660633051108,
+                0.007195559597205774
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.004870718345046043,
+              "interval": [
+                0.0014054903707744742,
+                0.008919556491581944
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.007637943606823683,
+              "interval": [
+                0.0029117970660916884,
+                0.013205194170845187
+              ]
+            }
+          }
+        }
+      }
+    },
+    "visual_plus_joint": {
+      "0.4": {
+        "versus_uniform": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -9.769962161954027e-06,
+              "interval": [
+                -1.562916700537952e-05,
+                -5.381150497996146e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.06940174102783203,
+              "interval": [
+                0.04897608212911739,
+                0.0908975193474012
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.06939197331666946,
+              "interval": [
+                0.04896999751116919,
+                0.09088513460027081
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -4.9705217861628626e-06,
+              "interval": [
+                -9.719141943848468e-06,
+                -1.9131339154654377e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0014389540301635861,
+              "interval": [
+                -0.0024547419894751406,
+                -0.0006143391514307531
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0014439246151596308,
+              "interval": [
+                -0.0024583243307284,
+                -0.0006195701600907243
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0019907800015062094,
+              "interval": [
+                -0.011000960256527227,
+                0.004095528314396628
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.5574462370059337e-07,
+              "interval": [
+                -7.680079442804356e-07,
+                6.611916564266467e-10
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0019910361152142286,
+              "interval": [
+                -0.011000966639390779,
+                0.004094779746936083
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.005062393378466368,
+              "interval": [
+                -0.0013383950850967407,
+                0.01715616414032297
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -4.8300071284756996e-06,
+              "interval": [
+                -1.4490022121374641e-05,
+                2.7102734607877845e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0050575630739331245,
+              "interval": [
+                -0.0013432467588708836,
+                0.01714902394673371
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.000764218217227608,
+              "interval": [
+                -0.002420150197569859,
+                0.004644202642485591
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.01698942482471466,
+              "interval": [
+                0.010581261879520597,
+                0.023552169767391034
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.017753643915057182,
+              "interval": [
+                0.010593984203577888,
+                0.024965213375129535
+              ]
+            }
+          }
+        },
+        "versus_incumbent": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -9.78647221927531e-06,
+              "interval": [
+                -1.6231553375388987e-05,
+                -5.080460479662136e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.06561753898859024,
+              "interval": [
+                0.04475987558544148,
+                0.08797247325777649
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.06560775637626648,
+              "interval": [
+                0.044748281509740855,
+                0.08796163387238405
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -5.860655164724449e-06,
+              "interval": [
+                -1.2902021668418448e-05,
+                -1.7331782637178086e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0013852993724867702,
+              "interval": [
+                -0.0023623349753702444,
+                -0.0005885009043679121
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0013911599526181817,
+              "interval": [
+                -0.002370475847785022,
+                -0.0005960148350464608
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0025499931070953608,
+              "interval": [
+                -0.0009486335543758337,
+                0.008296986193664571
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -3.1006405265543435e-07,
+              "interval": [
+                -9.303392962094313e-07,
+                1.1850028903249334e-10
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0025496832095086575,
+              "interval": [
+                -0.0009492382786056635,
+                0.008296978513219352
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0061812689527869225,
+              "interval": [
+                -1.90482823092872e-05,
+                0.018280089709731526
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -4.91475339003955e-06,
+              "interval": [
+                -1.474426130862023e-05,
+                9.564547673496537e-13
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.006176353432238102,
+              "interval": [
+                -2.513328359736552e-05,
+                0.01827510149263247
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0021789036691188812,
+              "interval": [
+                -6.135975950081885e-05,
+                0.005970119120386858
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.01605675369501114,
+              "interval": [
+                0.009679546527347226,
+                0.02264949608264971
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.01823565736413002,
+              "interval": [
+                0.011487478821369657,
+                0.02522484188476535
+              ]
+            }
+          }
+        }
+      },
+      "0.8": {
+        "versus_uniform": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.9539924323908053e-05,
+              "interval": [
+                -3.1258329729247146e-05,
+                -1.076229852204646e-05
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.13880354166030884,
+              "interval": [
+                0.09795221780390981,
+                0.18179509836034133
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.1387840062379837,
+              "interval": [
+                0.09794004856801342,
+                0.1817702930674736
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -9.941042662831023e-06,
+              "interval": [
+                -1.9438279827655746e-05,
+                -3.826267036434782e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.002877906896173954,
+              "interval": [
+                -0.004909483645878346,
+                -0.0012286751506989137
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.002887847600504756,
+              "interval": [
+                -0.004916648329194117,
+                -0.001239137166208612
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.003981549758464098,
+              "interval": [
+                -0.02200190548720389,
+                0.008191072115655975
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -5.114890200275113e-07,
+              "interval": [
+                -1.5360152589014928e-06,
+                1.3223831200880755e-09
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.003982061520218849,
+              "interval": [
+                -0.022001918252923996,
+                0.00818957498155343
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.010124782100319862,
+              "interval": [
+                -0.002676812491078915,
+                0.03431232863094132
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -9.660011528467294e-06,
+              "interval": [
+                -2.8980034168345352e-05,
+                5.4205465957677523e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.010115121491253376,
+              "interval": [
+                -0.0026865295950660065,
+                0.03429804805052929
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0015284375986084342,
+              "interval": [
+                -0.00484029336767019,
+                0.009288406669789261
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.033978864550590515,
+              "interval": [
+                0.021162529925068233,
+                0.04710434733675984
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.03550730645656586,
+              "interval": [
+                0.021187992864194365,
+                0.04993045186470318
+              ]
+            }
+          }
+        },
+        "versus_incumbent": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.9572940800571814e-05,
+              "interval": [
+                -3.246310213678673e-05,
+                -1.0160923949124132e-05
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.1312350630760193,
+              "interval": [
+                0.08951975372933353,
+                0.17594495105754152
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.13121549785137177,
+              "interval": [
+                0.08949656557793227,
+                0.17592327228675667
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.1721304872480687e-05,
+              "interval": [
+                -2.580403553305534e-05,
+                -3.4663538139275663e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0027705985121428967,
+              "interval": [
+                -0.004724670436899732,
+                -0.001177001574063317
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.002782320138067007,
+              "interval": [
+                -0.004740951609190893,
+                -0.0011920297197985559
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.005099986679852009,
+              "interval": [
+                -0.0018972681654848712,
+                0.01659397263867456
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -6.201281053108687e-07,
+              "interval": [
+                -1.8606785924224923e-06,
+                2.370001674008107e-10
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.005099366419017315,
+              "interval": [
+                -0.0018984776139445304,
+                0.01659395727778413
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.012362545356154442,
+              "interval": [
+                -3.8091460969597466e-05,
+                0.036560184200808754
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -9.8295067800791e-06,
+              "interval": [
+                -2.9488522617240448e-05,
+                1.9129107548948693e-12
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.012352715246379375,
+              "interval": [
+                -5.025013951445511e-05,
+                0.036550219522497575
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.004357809666544199,
+              "interval": [
+                -0.00012271606267505474,
+                0.011940239869886153
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.03211350739002228,
+              "interval": [
+                0.019359101877278594,
+                0.04529898971933555
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.03647131472826004,
+              "interval": [
+                0.02297495761455378,
+                0.050449678334817755
+              ]
+            }
+          }
+        }
+      }
+    },
+    "append_continuation": {
+      "0.4": {
+        "versus_uniform": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -8.293720384244807e-06,
+              "interval": [
+                -1.2836020458287032e-05,
+                -4.689664044067198e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.05844932422041893,
+              "interval": [
+                0.041769156731271115,
+                0.07585908814351286
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.058441027998924255,
+              "interval": [
+                0.04176339001670175,
+                0.07584646057545724
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -4.069880105816992e-06,
+              "interval": [
+                -7.241552257998871e-06,
+                -1.7229212729192183e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.001136508770287037,
+              "interval": [
+                -0.0019478474355712303,
+                -0.0004607544687867352
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0011405785335227847,
+              "interval": [
+                -0.0019518955785761485,
+                -0.0004663320423256548
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.003222069703042507,
+              "interval": [
+                -0.011369807264407847,
+                0.0014066280890620395
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.078580424973552e-07,
+              "interval": [
+                -3.2456350003891617e-07,
+                9.399085303597824e-10
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0032221777364611626,
+              "interval": [
+                -0.011370123659469739,
+                0.0014065199322715756
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.002394209150224924,
+              "interval": [
+                -0.0010733741101835047,
+                0.008404499391112753
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.0011711967526935e-06,
+              "interval": [
+                -6.0035130223022495e-06,
+                -6.13269656306546e-15
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.002392207970842719,
+              "interval": [
+                -0.0010740327408856186,
+                0.008402208297033226
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": -0.00021005615417379886,
+              "interval": [
+                -0.002823803989967343,
+                0.002056290147081337
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.01432767603546381,
+              "interval": [
+                0.009010281084962468,
+                0.019787284208841377
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.014117619022727013,
+              "interval": [
+                0.008129093026920603,
+                0.019873037607623524
+              ]
+            }
+          }
+        },
+        "versus_incumbent": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -8.310238627018407e-06,
+              "interval": [
+                -1.3420960705090579e-05,
+                -4.4065838828544225e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.05466514453291893,
+              "interval": [
+                0.03761426024385191,
+                0.07298746917535585
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.05465683713555336,
+              "interval": [
+                0.03760714838706637,
+                0.07297943245883708
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -4.960013484378578e-06,
+              "interval": [
+                -1.0395646234055807e-05,
+                -1.5539184607231526e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0010828550439327955,
+              "interval": [
+                -0.0018587571102349407,
+                -0.0004545349354427614
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.001087815035134554,
+              "interval": [
+                -0.0018662125675118746,
+                -0.00046057225533297397
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0013187070144340396,
+              "interval": [
+                -0.0011903302420019776,
+                0.005128663874049129
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.6217761356074334e-07,
+              "interval": [
+                -4.868679499749215e-07,
+                2.911560007198381e-10
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0013185448478907347,
+              "interval": [
+                -0.0011904963532804057,
+                0.00512866000232592
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0035130870528519154,
+              "interval": [
+                -2.100423141961563e-05,
+                0.009967910272345976
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.0859126834693598e-06,
+              "interval": [
+                -6.257738108308803e-06,
+                1.066040437159157e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.003511001355946064,
+              "interval": [
+                -2.216821602560187e-05,
+                0.009963738448693084
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0012046309420838952,
+              "interval": [
+                -0.00010579105404610989,
+                0.003186889427419453
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.01339501142501831,
+              "interval": [
+                0.008151231847818506,
+                0.018826279748609537
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.014599641785025597,
+              "interval": [
+                0.009359736170487083,
+                0.020110065719372416
+              ]
+            }
+          }
+        }
+      },
+      "0.8": {
+        "versus_uniform": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.658743894950021e-05,
+              "interval": [
+                -2.567203715725642e-05,
+                -9.37932738524366e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.11689870804548264,
+              "interval": [
+                0.0835384011017875,
+                0.1517182694568943
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.11688213050365448,
+              "interval": [
+                0.08352686767264877,
+                0.15169301432078305
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -8.13975839264458e-06,
+              "interval": [
+                -1.448310500670949e-05,
+                -3.4458423284123593e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0022730163764208555,
+              "interval": [
+                -0.003895694317162242,
+                -0.0009215086012948004
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.002281155902892351,
+              "interval": [
+                -0.0039037896233751848,
+                -0.0009326628945167135
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.006444134283810854,
+              "interval": [
+                -0.022739606948807004,
+                0.0028132625905112267
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.157159855187274e-07,
+              "interval": [
+                -6.49126685236633e-07,
+                1.879817284069044e-09
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0064443498849868774,
+              "interval": [
+                -0.02274023973852151,
+                0.002813046277070221
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.004788438323885202,
+              "interval": [
+                -0.002146727994513334,
+                0.016809038005127463
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -4.002346940978896e-06,
+              "interval": [
+                -1.2007039477140822e-05,
+                -1.2265352791069484e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.004784435965120792,
+              "interval": [
+                -0.0021480633181303467,
+                0.016804473429165183
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": -0.0004201057890895754,
+              "interval": [
+                -0.0056475998457670325,
+                0.004112587717344478
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.028655368834733963,
+              "interval": [
+                0.018020575876935785,
+                0.03957459210113167
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.028235265985131264,
+              "interval": [
+                0.016258209050992303,
+                0.0397460988874886
+              ]
+            }
+          }
+        },
+        "versus_incumbent": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.6620477254036814e-05,
+              "interval": [
+                -2.6841919007890823e-05,
+                -8.813168634101381e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.10933025181293488,
+              "interval": [
+                0.07522848469491762,
+                0.1459749026277747
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.10931364446878433,
+              "interval": [
+                0.07521426098134656,
+                0.14595882919473716
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -9.920026968757156e-06,
+              "interval": [
+                -2.079129469432399e-05,
+                -3.1078360620175373e-06
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0021657096222043037,
+              "interval": [
+                -0.0037175151630259723,
+                -0.00090906768487866
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0021756296046078205,
+              "interval": [
+                -0.0037324264787685023,
+                -0.0009211438318212342
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0026374123990535736,
+              "interval": [
+                -0.0023806597325167957,
+                0.010257321821387074
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -3.243552555431961e-07,
+              "interval": [
+                -9.73736004902712e-07,
+                5.82311844267343e-10
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0026370882987976074,
+              "interval": [
+                -0.002380991955109507,
+                0.010257314077939781
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.007026187609881163,
+              "interval": [
+                -4.200880295198973e-05,
+                0.01993585478629777
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -4.17182582168607e-06,
+              "interval": [
+                -1.2515477895683314e-05,
+                2.1320824736845696e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.007022015750408173,
+              "interval": [
+                -4.4336855045820846e-05,
+                0.019927511138991987
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.002409264910966158,
+              "interval": [
+                -0.0002115821430787342,
+                0.006373787610009263
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.026790013536810875,
+              "interval": [
+                0.016302461623640487,
+                0.037652543915922446
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.029199276119470596,
+              "interval": [
+                0.01871946705608407,
+                0.040220112614044005
+              ]
+            }
+          }
+        }
+      }
+    },
+    "shuffled_continuation": {
+      "0.4": {
+        "versus_uniform": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.0524971685299533e-06,
+              "interval": [
+                -1.612608060501504e-06,
+                -4.937847293444541e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.01437461469322443,
+              "interval": [
+                0.00952964597650302,
+                0.019779150214834278
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.014373564161360264,
+              "interval": [
+                0.009528920705983742,
+                0.019778054653523627
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -5.03085061609454e-07,
+              "interval": [
+                -1.4398600152040111e-06,
+                2.1958437989620328e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0003711874014697969,
+              "interval": [
+                -0.0006561166182307305,
+                -0.00015551548258383284
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.000371690490283072,
+              "interval": [
+                -0.0006572623095176657,
+                -0.00015597028071578762
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0022971434518694878,
+              "interval": [
+                -0.011386556840018285,
+                0.004029412056647582
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.2669276233955316e-07,
+              "interval": [
+                -6.807135304396392e-07,
+                6.371652055688186e-10
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.002297369996085763,
+              "interval": [
+                -0.011386788980744291,
+                0.004029406774124282
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0007258206023834646,
+              "interval": [
+                -0.0015659021264254464,
+                0.004511985924784439
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -3.635367193055572e-06,
+              "interval": [
+                -1.0906101444343933e-05,
+                2.7344096761445664e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0007221853011287749,
+              "interval": [
+                -0.0015686755537580245,
+                0.004508420540346617
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": -0.00039321943768300116,
+              "interval": [
+                -0.0028864905750268666,
+                0.001405331543297487
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0034998913761228323,
+              "interval": [
+                0.0020361495184444355,
+                0.0050725787050037606
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0031066720839589834,
+              "interval": [
+                0.00018195924853748908,
+                0.005471388957945964
+              ]
+            }
+          }
+        },
+        "versus_incumbent": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.0690121143852593e-06,
+              "interval": [
+                -1.9162711546757328e-06,
+                -2.849609424358485e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.01059042103588581,
+              "interval": [
+                0.004500863919327877,
+                0.017635402950187333
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.010589351877570152,
+              "interval": [
+                0.004500169777636005,
+                0.017634842177470158
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.3932198044130928e-06,
+              "interval": [
+                -4.570067829269019e-06,
+                4.205384885419121e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0003175342280883342,
+              "interval": [
+                -0.0005562677382271248,
+                -0.00012321653032238637
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.00031892742845229805,
+              "interval": [
+                -0.0005580621942907709,
+                -0.00012507775669978226
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0022436301223933697,
+              "interval": [
+                -0.0012962319261384018,
+                0.008099010160771112
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.810122339269583e-07,
+              "interval": [
+                -8.430355748258588e-07,
+                1.200887110823428e-11
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.002243348862975836,
+              "interval": [
+                -0.001296253008210722,
+                0.00809899610108524
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0018446972826495767,
+              "interval": [
+                -0.00012052016496988052,
+                0.005540513155012569
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -3.720113681993098e-06,
+              "interval": [
+                -1.1160342020940012e-05,
+                5.541511547455759e-13
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0018409771146252751,
+              "interval": [
+                -0.00012598788336985167,
+                0.005538122012061071
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0010214661015197635,
+              "interval": [
+                -0.00018368010288539696,
+                0.002883677164699217
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.0025672216434031725,
+              "interval": [
+                0.0010164678307443943,
+                0.0043203429330637335
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.003588687861338258,
+              "interval": [
+                0.0015633840626351329,
+                0.005906922192635246
+              ]
+            }
+          }
+        }
+      },
+      "0.8": {
+        "versus_uniform": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.1049922906968277e-06,
+              "interval": [
+                -3.2252133095493737e-06,
+                -9.87568199497866e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.02874930389225483,
+              "interval": [
+                0.019059376718583872,
+                0.039558371254959354
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.02874719351530075,
+              "interval": [
+                0.019057926177545318,
+                0.039556180132338054
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -1.0061686452900176e-06,
+              "interval": [
+                -2.8797191748462474e-06,
+                4.3917073489624773e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0007423745119012892,
+              "interval": [
+                -0.0013122327286160165,
+                -0.0003110312195679819
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0007433806895278394,
+              "interval": [
+                -0.001314524111104403,
+                -0.0003119408185238646
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.004594276659190655,
+              "interval": [
+                -0.022773099808266403,
+                0.008058840401862543
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -4.53385439413978e-07,
+              "interval": [
+                -1.3614268509614525e-06,
+                1.2743311531902398e-09
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.004594729281961918,
+              "interval": [
+                -0.02277356408968256,
+                0.008058829836816815
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0014516582014039159,
+              "interval": [
+                -0.003131778065464302,
+                0.00902398947001997
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -7.270738933584653e-06,
+              "interval": [
+                -2.1812216321223904e-05,
+                5.468828522679792e-14
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.0014443873660638928,
+              "interval": [
+                -0.003137323136893691,
+                0.00901685870004419
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": -0.0007864321232773364,
+              "interval": [
+                -0.005772969460162589,
+                0.002810674367961989
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.006999800447374582,
+              "interval": [
+                0.004072310814066864,
+                0.01014518212727284
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.006213368847966194,
+              "interval": [
+                0.0003639434658386402,
+                0.010942802056665611
+              ]
+            }
+          }
+        },
+        "versus_incumbent": {
+          "terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.1380255930125713e-06,
+              "interval": [
+                -3.832544981285934e-06,
+                -5.69923589607195e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.021180830895900726,
+              "interval": [
+                0.00900174269325082,
+                0.03527077162770392
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.02117869257926941,
+              "interval": [
+                0.009000354409867075,
+                0.035269650082269566
+              ]
+            }
+          },
+          "near_terminal": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": -2.7864396088261856e-06,
+              "interval": [
+                -9.140135249771002e-06,
+                8.410774091962896e-07
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0006350684561766684,
+              "interval": [
+                -0.001112535436830342,
+                -0.0002464330894255795
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": -0.0006378548569045961,
+              "interval": [
+                -0.0011161243666543022,
+                -0.0002501556155552775
+              ]
+            }
+          },
+          "ordinary": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.004487258847802877,
+              "interval": [
+                -0.0025924631295634543,
+                0.016198016313992213
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -5.620244678539166e-07,
+              "interval": [
+                -1.6860711497568808e-06,
+                2.4017739730473517e-11
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.004486696794629097,
+              "interval": [
+                -0.002592505293708095,
+                0.01619798819462047
+              ]
+            }
+          },
+          "changed_reward": {
+            "reward": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.003689405508339405,
+              "interval": [
+                -0.00024103852678933894,
+                0.011081052390930232
+              ]
+            },
+            "continuation": {
+              "games": 26,
+              "frames": 26,
+              "mean": -7.440225999744143e-06,
+              "interval": [
+                -2.232067900467857e-05,
+                1.1083023119796595e-12
+              ]
+            },
+            "joint": {
+              "games": 26,
+              "frames": 26,
+              "mean": 0.003681965172290802,
+              "interval": [
+                -0.00025197300476214387,
+                0.011076269575668526
+              ]
+            }
+          },
+          "all": {
+            "reward": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.002042934997007251,
+              "interval": [
+                -0.00036735978569839327,
+                0.0057673566317013505
+              ]
+            },
+            "continuation": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.005134440492838621,
+              "interval": [
+                0.002032937109216245,
+                0.008640682288780725
+              ]
+            },
+            "joint": {
+              "games": 78,
+              "frames": 104,
+              "mean": 0.007177375722676516,
+              "interval": [
+                0.0031267675747690053,
+                0.011813844075193786
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,65 +1,52 @@
-"""GPU smoke of the fine-tune arm through the real entry point (PLAN.md, before launch).
-  start:  the start checkpoint from v4's ckpt_10, then N updates of the recipe (the eye fitting in shadow, CAER on),
-          per-update losses, seconds and peak memory
-  cycle:  a smoke-only eye (bootstrap after 32 sites, a checkpoint after 12 updates): its head fits, the checkpoint
-          runs the evaluator and publishes if the evidence allows (otherwise a smoke-only forced publication exercises
-          the active rung), then active updates, then an interrupted run resumed from latest.pt
-MAMBA_DETERMINISTIC=1 JAX_PLATFORMS=cpu PYTHONPATH=. .venv/bin/python -m artifacts.experiments.20261207_ap1p4_finetune.smoke MODE OUT"""
+"""Run a short checkpoint/resume smoke of the shadow-only steering continuation."""
 import argparse
-import copy
 import importlib
-import json
 from pathlib import Path
 
+import numpy as np
 import torch
 
-from saccade import predictive_eye as PE, train as TR
+from saccade import predictive_eye as PE
 
 FT = importlib.import_module("artifacts.experiments.20261207_ap1p4_finetune.train")
-CE = FT.CE
+
+
+def checkpoint(out, relative):
+    state = torch.load(out / "latest.pt", map_location="cpu", weights_only=False, mmap=True)
+    assert state["state"]["frames"] == FT.SOURCE_FRAMES + relative * FT.FRAMES_PER_UPDATE
+    assert state["state"]["update"] == FT.SOURCE_UPDATE + relative
+    eye = state["fixation_controller"]
+    assert eye["initialized"] and eye["rung"] == eye["served_version"] == 0
+    assert eye["trace_rows"] == relative * FT.FRAMES_PER_UPDATE
+    trace = np.fromfile(out / "predictive_gaze.bin", dtype=PE.TRACE)
+    assert len(trace) == eye["trace_rows"] and np.allclose(trace["probability"], 1 / 49)
+    assert set(state["record"]) == {"raw", "capped"}
+    return eye["labelled"], eye["version"]
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("mode", choices=("start", "cycle"))
     ap.add_argument("out", type=Path)
-    ap.add_argument("--updates", type=int, default=8)
+    ap.add_argument("--updates", type=int, default=4)
     args = ap.parse_args()
-    cfg = FT.check_recipe(FT.recipe())
-    CE.install(FT.SOURCES, cfg["record"]["denoiser_noise"])
-    TR.lr_factor = FT.lr_factor
-    args.out.mkdir(parents=True, exist_ok=True)
-    if args.mode == "start":
-        FT.start(cfg, args.out)
-        TR.p1(cfg, FT.WORLD_SEED, args.out, updates=7813 + args.updates, steps=FT.STEPS, checkpoints=False, log_every=1,
-              evaluate_eye=CE.evaluate)
-        return
-    cfg = copy.deepcopy(cfg)
-    cfg["fixation"]["predictive_eye"].update(bootstrap_sites=32, replay_sites=64, bootstrap_steps=50)
-    cfg["p1"]["checkpoint_every_fraction"] = 12 * FT.FRAMES_PER_UPDATE / cfg["p1"]["frames"]
+    if args.mode == "cycle" and args.updates < 4:
+        ap.error("The cycle needs a checkpoint at update two and at least two more updates")
+    if args.out.exists() and any(args.out.iterdir()):
+        ap.error("Supply a fresh smoke output directory")
+    cfg = FT.check_recipe(FT.recipe(args.updates, 2))
     cfg["p1"]["monitor"]["windows"] = 6
-    FT.start(cfg, args.out)
-    forced = {"n": 0}
-
-    def evaluate(model, controller, episodes):
-        bounds = CE.evaluate(model, controller, episodes)
-        if bounds["visual_lower"] <= 0 or bounds["rare_reward_lower"] < 0:   # smoke only: exercise the active rung
-            forced["n"] += 1
-            print("smoke: evidence", bounds, "insufficient; forcing publication to exercise the active path", flush=True)
-            return {"visual_lower": 1.0, "rare_reward_lower": 1.0}
-        return bounds
-    every = 12 * FT.FRAMES_PER_UPDATE                                    # checkpoints at multiples of 12,288 frames:
-    first = 7813 + (12802048 // every + 2) * every // FT.FRAMES_PER_UPDATE - 12802048 // FT.FRAMES_PER_UPDATE   # the second
-    TR.p1(cfg, FT.WORLD_SEED, args.out, updates=first + 4, steps=FT.STEPS, log_every=1, evaluate_eye=evaluate)
-    ck = torch.load(args.out / "latest.pt", map_location="cpu", weights_only=False)
-    eye = ck["fixation_controller"]
-    print("after the checkpoint:", {k: eye[k] for k in ("initialized", "rung", "version", "served_version", "labelled", "updates")},
-          "state", ck["state"], "forced", forced["n"], flush=True)
-    assert eye["initialized"] and eye["rung"] >= 1 and set(ck["record"]) == {"raw", "capped"}
-    TR.p1(cfg, FT.WORLD_SEED, args.out, updates=first + 6, steps=FT.STEPS, log_every=1, evaluate_eye=evaluate)
-    rows = [json.loads(l) for l in (args.out / "predictive_gaze.jsonl").read_text().splitlines()]
-    print("eye log tail", rows[-3:], flush=True)
-    print("cycle passed", flush=True)
+    FT.install(cfg)
+    FT.run(cfg, args.out, stop_after=2, evaluate=False)
+    labels, version = checkpoint(args.out, 2)
+    assert labels > 608 and version > 1
+    print("first checkpoint", labels, version, flush=True)
+    if args.mode == "cycle":
+        torch.cuda.empty_cache()
+        FT.run(cfg, args.out, evaluate=False)
+        labels, version = checkpoint(args.out, args.updates)
+        print("resumed checkpoint", labels, version, flush=True)
+    print(args.mode, "passed", flush=True)
 
 
 if __name__ == "__main__":

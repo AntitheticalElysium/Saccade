@@ -1,0 +1,725 @@
+{
+  "checkpoint_sha256": "b52157fa370bdd44e340e40f2727fe24d831a11a5b3832acce0f166534aa6ece",
+  "version": 126,
+  "shift": 0,
+  "metadata": {
+    "live_terminal_roots": [
+      [
+        "pc4-monitor-000021-0",
+        519,
+        4
+      ],
+      [
+        "pc4-monitor-000012-0",
+        582,
+        4
+      ],
+      [
+        "pc4-monitor-000016-0",
+        619,
+        4
+      ],
+      [
+        "pc4-monitor-000010-0",
+        611,
+        4
+      ],
+      [
+        "pc4-monitor-000031-0",
+        735,
+        4
+      ],
+      [
+        "pc4-monitor-000028-0",
+        720,
+        4
+      ]
+    ],
+    "monitor": {
+      "games": 32,
+      "terminals": 32,
+      "term_phase4": 32,
+      "early": 0
+    },
+    "dev": {
+      "games": 300,
+      "terminals": 100,
+      "term_phase4": 100,
+      "early": 0
+    }
+  },
+  "rows": [
+    {
+      "game": "pc4-monitor-000025-0",
+      "split": "monitor",
+      "index": 25,
+      "tick": 2552,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.027663230895996094,
+          "base_p": 0.052338242530822754,
+          "eye_p": 0.053806304931640625,
+          "changed_looks": 22
+        },
+        {
+          "delta": 0.29068827629089355,
+          "base_p": 0.0461324118077755,
+          "eye_p": 0.061695072799921036,
+          "changed_looks": 20
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000013-0",
+      "split": "monitor",
+      "index": 13,
+      "tick": 1305,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.012435197830200195,
+          "base_p": 0.32831689715385437,
+          "eye_p": 0.32425951957702637,
+          "changed_looks": 20
+        },
+        {
+          "delta": -0.03131997585296631,
+          "base_p": 0.33632609248161316,
+          "eye_p": 0.32595565915107727,
+          "changed_looks": 19
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000015-0",
+      "split": "monitor",
+      "index": 15,
+      "tick": 1109,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.45181965827941895,
+          "base_p": 0.11645159125328064,
+          "eye_p": 0.07411782443523407,
+          "changed_looks": 21
+        },
+        {
+          "delta": -0.15058279037475586,
+          "base_p": 0.07352475821971893,
+          "eye_p": 0.0632464811205864,
+          "changed_looks": 20
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000027-0",
+      "split": "monitor",
+      "index": 27,
+      "tick": 728,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.3823697566986084,
+          "base_p": 0.023988356813788414,
+          "eye_p": 0.03516102582216263,
+          "changed_looks": 21
+        },
+        {
+          "delta": -0.6610598564147949,
+          "base_p": 0.030404025688767433,
+          "eye_p": 0.015697717666625977,
+          "changed_looks": 21
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000031-0",
+      "split": "monitor",
+      "index": 31,
+      "tick": 735,
+      "live_panel": true,
+      "result": [
+        {
+          "delta": 0.004479765892028809,
+          "base_p": 0.13828562200069427,
+          "eye_p": 0.13890650868415833,
+          "changed_looks": 17
+        },
+        {
+          "delta": -0.15086603164672852,
+          "base_p": 0.2527613639831543,
+          "eye_p": 0.21736536920070648,
+          "changed_looks": 19
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000017-0",
+      "split": "monitor",
+      "index": 17,
+      "tick": 1231,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.12567615509033203,
+          "base_p": 0.03388606384396553,
+          "eye_p": 0.029884135350584984,
+          "changed_looks": 23
+        },
+        {
+          "delta": -0.12836909294128418,
+          "base_p": 0.07193811237812042,
+          "eye_p": 0.06327163428068161,
+          "changed_looks": 20
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000020-0",
+      "split": "monitor",
+      "index": 20,
+      "tick": 497,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.036606431007385254,
+          "base_p": 0.4477231502532959,
+          "eye_p": 0.46441638469696045,
+          "changed_looks": 21
+        },
+        {
+          "delta": 0.3280835747718811,
+          "base_p": 0.34152311086654663,
+          "eye_p": 0.4741382896900177,
+          "changed_looks": 20
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000010-0",
+      "split": "monitor",
+      "index": 10,
+      "tick": 611,
+      "live_panel": true,
+      "result": [
+        {
+          "delta": -0.12047743797302246,
+          "base_p": 0.052988748997449875,
+          "eye_p": 0.04697437584400177,
+          "changed_looks": 21
+        },
+        {
+          "delta": -0.13718533515930176,
+          "base_p": 0.056446705013513565,
+          "eye_p": 0.049210723489522934,
+          "changed_looks": 22
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000014-0",
+      "split": "monitor",
+      "index": 14,
+      "tick": 1752,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.004078865051269531,
+          "base_p": 0.05393628776073456,
+          "eye_p": 0.05371672287583351,
+          "changed_looks": 19
+        },
+        {
+          "delta": 0.22033405303955078,
+          "base_p": 0.03475489467382431,
+          "eye_p": 0.04332173615694046,
+          "changed_looks": 17
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000029-0",
+      "split": "monitor",
+      "index": 29,
+      "tick": 466,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.26340818405151367,
+          "base_p": 0.007452819030731916,
+          "eye_p": 0.005726957228034735,
+          "changed_looks": 21
+        },
+        {
+          "delta": 0.6318254470825195,
+          "base_p": 0.005940514616668224,
+          "eye_p": 0.011174352839589119,
+          "changed_looks": 17
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000022-0",
+      "split": "monitor",
+      "index": 22,
+      "tick": 556,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.07446622848510742,
+          "base_p": 0.0368400476872921,
+          "eye_p": 0.0396881066262722,
+          "changed_looks": 19
+        },
+        {
+          "delta": 0.0006778240203857422,
+          "base_p": 0.03919534757733345,
+          "eye_p": 0.039221927523612976,
+          "changed_looks": 23
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000019-0",
+      "split": "monitor",
+      "index": 19,
+      "tick": 635,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.19666123390197754,
+          "base_p": 0.02553943172097206,
+          "eye_p": 0.02097984589636326,
+          "changed_looks": 19
+        },
+        {
+          "delta": 0.1377255916595459,
+          "base_p": 0.01953125186264515,
+          "eye_p": 0.022415246814489365,
+          "changed_looks": 18
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000023-0",
+      "split": "monitor",
+      "index": 23,
+      "tick": 551,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.08720803260803223,
+          "base_p": 0.047427307814359665,
+          "eye_p": 0.04346649348735809,
+          "changed_looks": 14
+        },
+        {
+          "delta": -0.1987621784210205,
+          "base_p": 0.045893773436546326,
+          "eye_p": 0.03762117773294449,
+          "changed_looks": 15
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000002-0",
+      "split": "monitor",
+      "index": 2,
+      "tick": 1063,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.34264492988586426,
+          "base_p": 0.0266883485019207,
+          "eye_p": 0.03759503737092018,
+          "changed_looks": 20
+        },
+        {
+          "delta": 0.07040262222290039,
+          "base_p": 0.03222600743174553,
+          "eye_p": 0.03457656875252724,
+          "changed_looks": 18
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000024-0",
+      "split": "monitor",
+      "index": 24,
+      "tick": 1042,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.2648196220397949,
+          "base_p": 0.03182974085211754,
+          "eye_p": 0.024424366652965546,
+          "changed_looks": 18
+        },
+        {
+          "delta": 0.2716858386993408,
+          "base_p": 0.029116377234458923,
+          "eye_p": 0.03820577636361122,
+          "changed_looks": 17
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000030-0",
+      "split": "monitor",
+      "index": 30,
+      "tick": 786,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.030919551849365234,
+          "base_p": 0.09121648222208023,
+          "eye_p": 0.08843927085399628,
+          "changed_looks": 17
+        },
+        {
+          "delta": -0.06385350227355957,
+          "base_p": 0.08980543911457062,
+          "eye_p": 0.08425029367208481,
+          "changed_looks": 16
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000026-0",
+      "split": "monitor",
+      "index": 26,
+      "tick": 682,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.09962344169616699,
+          "base_p": 0.10311700403690338,
+          "eye_p": 0.09333924949169159,
+          "changed_looks": 20
+        },
+        {
+          "delta": 0.020110368728637695,
+          "base_p": 0.10444056987762451,
+          "eye_p": 0.10656215995550156,
+          "changed_looks": 18
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000012-0",
+      "split": "monitor",
+      "index": 12,
+      "tick": 582,
+      "live_panel": true,
+      "result": [
+        {
+          "delta": -0.13737797737121582,
+          "base_p": 0.08125492930412292,
+          "eye_p": 0.07082509994506836,
+          "changed_looks": 21
+        },
+        {
+          "delta": -0.08495974540710449,
+          "base_p": 0.0763416737318039,
+          "eye_p": 0.0701235979795456,
+          "changed_looks": 17
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000000-0",
+      "split": "monitor",
+      "index": 0,
+      "tick": 1224,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.12494158744812012,
+          "base_p": 0.027436513453722,
+          "eye_p": 0.031087830662727356,
+          "changed_looks": 19
+        },
+        {
+          "delta": -0.10647082328796387,
+          "base_p": 0.03645709156990051,
+          "eye_p": 0.032774969935417175,
+          "changed_looks": 21
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000007-0",
+      "split": "monitor",
+      "index": 7,
+      "tick": 948,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.13136696815490723,
+          "base_p": 0.02616339921951294,
+          "eye_p": 0.02294258028268814,
+          "changed_looks": 20
+        },
+        {
+          "delta": 0.012293338775634766,
+          "base_p": 0.026130331680178642,
+          "eye_p": 0.026453539729118347,
+          "changed_looks": 20
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000006-0",
+      "split": "monitor",
+      "index": 6,
+      "tick": 861,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.044730424880981445,
+          "base_p": 0.04164562374353409,
+          "eye_p": 0.04355073720216751,
+          "changed_looks": 23
+        },
+        {
+          "delta": 0.4819517135620117,
+          "base_p": 0.03061179257929325,
+          "eye_p": 0.04956759139895439,
+          "changed_looks": 17
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000016-0",
+      "split": "monitor",
+      "index": 16,
+      "tick": 619,
+      "live_panel": true,
+      "result": [
+        {
+          "delta": -0.02142047882080078,
+          "base_p": 0.08884620666503906,
+          "eye_p": 0.08696333318948746,
+          "changed_looks": 22
+        },
+        {
+          "delta": 0.012114763259887695,
+          "base_p": 0.08041328936815262,
+          "eye_p": 0.08139340579509735,
+          "changed_looks": 17
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000008-0",
+      "split": "monitor",
+      "index": 8,
+      "tick": 559,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.21498394012451172,
+          "base_p": 0.05759280174970627,
+          "eye_p": 0.07140596956014633,
+          "changed_looks": 12
+        },
+        {
+          "delta": -0.17751765251159668,
+          "base_p": 0.06825612485408783,
+          "eye_p": 0.05715401470661163,
+          "changed_looks": 19
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000009-0",
+      "split": "monitor",
+      "index": 9,
+      "tick": 1040,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.012100696563720703,
+          "base_p": 0.14791156351566315,
+          "eye_p": 0.14971227943897247,
+          "changed_looks": 13
+        },
+        {
+          "delta": 0.024942517280578613,
+          "base_p": 0.14343677461147308,
+          "eye_p": 0.14705945551395416,
+          "changed_looks": 20
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000005-0",
+      "split": "monitor",
+      "index": 5,
+      "tick": 1349,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.04578399658203125,
+          "base_p": 0.1161867007613182,
+          "eye_p": 0.12162985652685165,
+          "changed_looks": 19
+        },
+        {
+          "delta": -0.5126693248748779,
+          "base_p": 0.1677330583333969,
+          "eye_p": 0.10045444220304489,
+          "changed_looks": 17
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000004-0",
+      "split": "monitor",
+      "index": 4,
+      "tick": 1144,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.10997319221496582,
+          "base_p": 0.08964712172746658,
+          "eye_p": 0.08031108975410461,
+          "changed_looks": 20
+        },
+        {
+          "delta": -0.0931084156036377,
+          "base_p": 0.11497051268815994,
+          "eye_p": 0.10474903881549835,
+          "changed_looks": 22
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000003-0",
+      "split": "monitor",
+      "index": 3,
+      "tick": 1249,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.20327138900756836,
+          "base_p": 0.009258801117539406,
+          "eye_p": 0.007555707357823849,
+          "changed_looks": 21
+        },
+        {
+          "delta": 0.060373783111572266,
+          "base_p": 0.008246839046478271,
+          "eye_p": 0.008760066702961922,
+          "changed_looks": 21
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000011-0",
+      "split": "monitor",
+      "index": 11,
+      "tick": 679,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": -0.1656336784362793,
+          "base_p": 0.01134000439196825,
+          "eye_p": 0.009609025903046131,
+          "changed_looks": 18
+        },
+        {
+          "delta": 0.45212221145629883,
+          "base_p": 0.008752207271754742,
+          "eye_p": 0.013755349442362785,
+          "changed_looks": 22
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000028-0",
+      "split": "monitor",
+      "index": 28,
+      "tick": 720,
+      "live_panel": true,
+      "result": [
+        {
+          "delta": -0.06568479537963867,
+          "base_p": 0.09108216315507889,
+          "eye_p": 0.08529171347618103,
+          "changed_looks": 21
+        },
+        {
+          "delta": 0.016698837280273438,
+          "base_p": 0.07208181917667389,
+          "eye_p": 0.07329560816287994,
+          "changed_looks": 17
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000021-0",
+      "split": "monitor",
+      "index": 21,
+      "tick": 519,
+      "live_panel": true,
+      "result": [
+        {
+          "delta": -0.320728063583374,
+          "base_p": 0.020420925691723824,
+          "eye_p": 0.01481784600764513,
+          "changed_looks": 19
+        },
+        {
+          "delta": -0.11446714401245117,
+          "base_p": 0.02601379156112671,
+          "eye_p": 0.023200171068310738,
+          "changed_looks": 16
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000001-0",
+      "split": "monitor",
+      "index": 1,
+      "tick": 1325,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.020935535430908203,
+          "base_p": 0.03332105278968811,
+          "eye_p": 0.03402600437402725,
+          "changed_looks": 21
+        },
+        {
+          "delta": -0.16495251655578613,
+          "base_p": 0.02998841181397438,
+          "eye_p": 0.02542819269001484,
+          "changed_looks": 20
+        }
+      ]
+    },
+    {
+      "game": "pc4-monitor-000018-0",
+      "split": "monitor",
+      "index": 18,
+      "tick": 588,
+      "live_panel": false,
+      "result": [
+        {
+          "delta": 0.012487173080444336,
+          "base_p": 0.10369999706745148,
+          "eye_p": 0.10500302910804749,
+          "changed_looks": 21
+        },
+        {
+          "delta": 0.035224199295043945,
+          "base_p": 0.09687662124633789,
+          "eye_p": 0.10034984350204468,
+          "changed_looks": 20
+        }
+      ]
+    }
+  ]
+}

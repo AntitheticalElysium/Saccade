@@ -11,7 +11,7 @@ import numpy as np
 import torch
 
 from saccade import chooser as C
-from saccade.gaze_credit import Credit
+from saccade.gaze_credit import CREDIT_TARGETS, Credit
 from saccade.gaze_rollout import Head, Rollout
 
 RAMP=(0.0,.2,.4,.6,.8)
@@ -119,12 +119,14 @@ class Controller:
             raise RuntimeError("The predictive eye can checkpoint only between completed chunks")
         return dict(settings=self.settings,candidate=self.candidate.state_dict(),published=self.published.state_dict(),
                     optimizer=self.opt.state_dict(),mean=self.mean,std=self.std,scale=self.scale,
-                    buffer=self.buffer,anchor=self.anchor,
+                    credit_targets=CREDIT_TARGETS,buffer=self.buffer,anchor=self.anchor,
                     rung=self.rung,updates=self.updates,labelled=self.labelled,version=self.version,
                     served_version=self.served_version,initialized=self.initialized,last_validation_frame=self.last_validation_frame,
                     trace_rows=self.trace_rows,log_bytes=self.log.stat().st_size if self.log.exists() else 0)
 
     def load_state(self,state):
+        if state.get("credit_targets") != CREDIT_TARGETS:
+            raise ValueError("Predictive gaze credit targets differ on resume")
         if state["settings"]!=self.settings:
             raise ValueError("Predictive gaze recipe differs on resume")
         self.candidate.load_state_dict(state["candidate"])
@@ -221,6 +223,7 @@ class Controller:
                                     head_updates=self.updates,loss=loss))+"\n")
 
     def fit(self,rows,steps,gen,initialize=False,replay=None):
+        """Fit normalized joint outcome and future visual credit with equal weight."""
         def tensors(cohort):
             x,y=(z.to(self.device).float() for z in cohort)
             return x,y-y.mean(1,keepdim=True)

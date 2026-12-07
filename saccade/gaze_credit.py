@@ -2,8 +2,11 @@
 
 import numpy as np
 import torch
+from torch.nn import functional as F
 
 from saccade import chooser as C, model as M
+
+CREDIT_TARGETS = ("joint_outcome", "future_visual")
 
 
 def subset_cache(cache, row, repeat):
@@ -38,7 +41,12 @@ def scores(model,cfg,obs,data,ri,rs,rows,t,windows,probe,seed,inputs,memory,cach
     tok=model.belief.percept_embed(cur,rs[r,tt])
     tok=model.belief.tokens(tok[:,None],*(data[q][r,tt,None] for q in ("reward","terminated","action")))
     y,_=model.belief(tok,M.carry_rows(carry,r))
-    rew=model.outcome.reward_logp(model.outcome.features(y[:,1],None),data["reward"][r,tt+1])
+    forecast = model.outcome.features(y[:, 1], None)
+    reward = data["reward"][r, tt + 1]
+    alive = ~data["terminated"][r, tt + 1]
+    reward_logp = model.outcome.reward_logp(forecast, reward)
+    continue_logit = model.outcome.cont_logit(forecast, reward).float()
+    outcome = reward_logp + F.logsigmoid(torch.where(alive, continue_logit, -continue_logit))
     ctx=subset_cache(cache,rows,spread)
     now=place_now(focus[:,None]) if place_now is not None else None
     _,kv=den.step((spread(inputs[0]),spread(inputs[1])+(tc/k)*g[:,None],spread(inputs[2])),
@@ -62,7 +70,7 @@ def scores(model,cfg,obs,data,ri,rs,rows,t,windows,probe,seed,inputs,memory,cach
     cells=M.window(targetfix[:,0])
     truth=spread(M.cell_pixels(M.crop(data["frames"][rows,t+1],target)))
     visual=-M.pixel_nll(*model.pixels(model.tsp.reconstruct(pred[:,0],v,cells),v,cells),truth).mean((-1,-2))
-    return torch.stack((rew,visual),-1).reshape(len(rows),n,2)
+    return torch.stack((outcome,visual),-1).reshape(len(rows),n,2)
 
 
 def prefix_cache(den,history,code,pa,mem,fix,reads):

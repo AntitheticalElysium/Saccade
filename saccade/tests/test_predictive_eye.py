@@ -2,8 +2,15 @@ import pytest
 import torch
 
 from saccade import model as M, train as TR
+from saccade.gaze_credit import CREDIT_TARGETS
 from saccade.gaze_rollout import current_tokens, physical_base
 from saccade.predictive_eye import Controller
+
+
+def test_predictive_eye_rejects_reward_only_checkpoint_labels():
+    eye = object.__new__(Controller)
+    with pytest.raises(ValueError, match="credit targets differ"):
+        eye.load_state({"credit_targets": ("reward", CREDIT_TARGETS[1])})
 
 
 def test_gaze_physical_tokens_match_native_current_frame():

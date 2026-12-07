@@ -9,7 +9,7 @@ from saccade import chooser as C, model as M
 
 
 class Head(nn.Module):
-    """Shared reward and future-fine prediction credit for each window."""
+    """Shared joint-outcome and future-fine prediction credit for each window."""
     def __init__(self, width):
         super().__init__()
         self.net=nn.Sequential(nn.Linear(width,96),nn.GELU(),nn.Linear(96,2))

@@ -43,7 +43,7 @@ keep improving over its life, carrying what it learns into new tasks.
 
 | Faculty | In Saccade | What teaches it |
 |---|---|---|
-| Senses | Periphery and lighting, always on; the eye, a 3x3-cell full-resolution crop where the agent looks | Predicting what the eye will see; reconstruction; the reward heads |
+| Senses | Periphery and lighting, always on; the eye, a 3x3-cell full-resolution crop where the agent looks | Prediction and reconstruction. The gaze teacher equally weights future visual credit and the joint outcome of reward and continuation |
 | Imagination and understanding | Denoiser and record, with an 8-frame window | Predicting everything perceived, from real experience |
 | What matters | The belief (Mamba) | Reward and continuation, now and forecast |
 | Place memory | Every real frame stored at a learned location code, read by the world (decision 6) | The world's prediction, through its read |
@@ -82,6 +82,9 @@ keep improving over its life, carrying what it learns into new tasks.
       reader), and a from-scratch run.
   - Look tokens sit in the pass's physical half, before the crop. Motor tokens come after it, so the glimpse informs
     the action.
+  - The predictive-eye teacher gives equal weight to its two normalized targets, future visual likelihood and
+    joint next-outcome likelihood. It adds the log-probabilities of the observed reward and of continuation
+    conditioned on that reward. Both use the belief after the hypothetical crop, before the target observation.
 - **What retires.** The separate chooser and the P1.6 world-eye.
 - **The full eye stays.** The user, 11-23: no cut without proven equivalence. The whole system is optimised instead:
   - a fused record kernel and temporal FlexAttention, measured: with them the watching run projects to about 17.5 h;

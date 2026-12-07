@@ -2,10 +2,11 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import torch
 
-from .scheduled_continue import ScheduledController, arm, desired_rung, initial_policy, schedule, stage
+from .scheduled_continue import ScheduledController, arm, desired_rung, initial_policy, schedule, stage, verified_review_receipt
 
 
 def frame(update):
@@ -83,6 +84,18 @@ class ScheduleTest(unittest.TestCase):
             self.assertEqual(ckpt["state"], source["state"])
             self.assertEqual((out / "predictive_gaze.bin").read_bytes(), trace)
             self.assertEqual(source["fixation_controller"]["rung"], 0)
+
+    def test_receipt_compares_json_values_and_checks_digest(self):
+        with TemporaryDirectory() as path:
+            source = Path(path)
+            receipt = source / "through_1500.json"
+            actual = {"credit_targets": ("joint_outcome", "future_visual"), "latest_sha256": "original"}
+            receipt.write_text(json.dumps(actual))
+            with patch.object(arm, "verify_latest", return_value=actual):
+                self.assertEqual(verified_review_receipt(source, {})["latest_sha256"], "original")
+                receipt.write_text(json.dumps(dict(actual, latest_sha256="changed")))
+                with self.assertRaisesRegex(RuntimeError, "does not match"):
+                    verified_review_receipt(source, {})
 
 
 if __name__=="__main__":

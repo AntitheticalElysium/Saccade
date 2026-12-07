@@ -98,12 +98,21 @@ def initial_policy(source_dir, eye):
                 initial_rung=eye["rung"], stages=schedule(by_1000))
 
 
+def verified_review_receipt(source_dir, recipe):
+    receipt = arm.verify_latest(source_dir, recipe, arm.REVIEW)
+    saved = json.loads((source_dir / "through_1500.json").read_text())
+    # The verifier uses a tuple for the credit targets, while the receipt stores a JSON array.
+    if saved != json.loads(json.dumps(receipt)):
+        raise RuntimeError("The durable review checkpoint does not match its receipt")
+    return saved
+
+
 def stage(source, source_dir, cfg, out, receipt, provenance):
     if out.exists():
         raise FileExistsError(out)
     with TemporaryDirectory(prefix=".scheduled-", dir=out.parent) as temp:
         work = Path(temp)
-        for name in ("log.jsonl", "predictive_gaze.bin", "predictive_gaze.jsonl",
+        for name in ("log.jsonl", "predictive_gaze.bin", "predictive_gaze.jsonl", "eye_evaluations.jsonl",
                      "eye_qualification.jsonl", "eye_qualification_failures.jsonl"):
             origin = source_dir / name
             if origin.exists():
@@ -131,9 +140,7 @@ def main():
     if args.source.resolve() == args.out.resolve():
         raise ValueError("The review and continuation directories must be separate")
     prior = arm.recipe(5000, "look")
-    receipt = arm.verify_latest(args.source, prior, arm.REVIEW)
-    if receipt != json.loads((args.source / "through_1500.json").read_text()):
-        raise RuntimeError("The durable review checkpoint does not match its receipt")
+    receipt = verified_review_receipt(args.source, prior)
     ck = torch.load(args.source/"latest.pt", map_location="cpu", weights_only=False, mmap=True)
     arm.install(prior)
     TR.validate_resume(ck, prior, arm.FT.WORLD_SEED, TR.run_provenance(prior))

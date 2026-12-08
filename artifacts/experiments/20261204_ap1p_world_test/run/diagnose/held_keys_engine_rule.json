@@ -1,0 +1,27 @@
+{
+ "simulator_on_real_constant_key_16_frames": {
+  "n": 366,
+  "median_px": 6.5,
+  "within_8px": 0.549
+ },
+ "dream_held_key_endpoint_vs_simulator": {
+  "n": 538,
+  "median_px": 25.9,
+  "within_8px": 0.139,
+  "within_16px": 0.305,
+  "median_by_key(none,up,left,down,right)": [
+   24.1,
+   26.7,
+   31.1,
+   28.3,
+   20.9
+  ]
+ },
+ "dream_endpoint_variance": {
+  "key_share": 0.138,
+  "key_rms_px": 20.6,
+  "sampling_rms_px": 51.5,
+  "game_rule_key_rms_px": 26.6,
+  "starts": 32
+ }
+}

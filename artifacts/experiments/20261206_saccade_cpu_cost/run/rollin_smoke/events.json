@@ -1,0 +1,58 @@
+{
+  "world_sha256": "2a86a59a9369c4c2f7cf92ade0374985f028fab6210e802ae656c115acb824a3",
+  "panel_sha256": "9ed3b4abd145b3478d588deac262d147f65b0467ffedb339fc26dbb890d86392",
+  "smoke": true,
+  "rollin": 12,
+  "steer": {},
+  "events": {
+    "deaths": {
+      "episodes": 2,
+      "n": 2,
+      "uniform": 0.0,
+      "learned": 0.0,
+      "learned_minus_uniform": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "energizer": {
+      "episodes": 2,
+      "n": 2,
+      "uniform": 0.0,
+      "learned": 0.0,
+      "learned_minus_uniform": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "control_ready": {
+      "episodes": 2,
+      "n": 2,
+      "uniform": 0.0,
+      "learned": 0.0,
+      "learned_minus_uniform": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "control_fright": {
+      "episodes": 2,
+      "n": 2,
+      "uniform": 0.0,
+      "learned": 0.0,
+      "learned_minus_uniform": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "timing": {
+    "uniform": 202.3061462775028,
+    "learned": 209.49461894633714
+  },
+  "wall_seconds": 65.35509801999433
+}

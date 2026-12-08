@@ -1,0 +1,117 @@
+[
+ {
+  "update": 1,
+  "experiment_rows": 4019,
+  "canonical_rows": 1959,
+  "extra": 2060,
+  "extra_exact_tie": 2060,
+  "extra_best_pose_is_recent": 2060,
+  "extra_best_minus_recent_max": 0.0,
+  "extra_best_minus_recent_min": 0.0,
+  "extra_no_old": 0,
+  "no_old_examples": []
+ },
+ {
+  "update": 1,
+  "experiment_rows": 2254,
+  "canonical_rows": 995,
+  "extra": 1259,
+  "extra_exact_tie": 1259,
+  "extra_best_pose_is_recent": 1259,
+  "extra_best_minus_recent_max": 0.0,
+  "extra_best_minus_recent_min": 0.0,
+  "extra_no_old": 0,
+  "no_old_examples": []
+ },
+ {
+  "update": 2,
+  "experiment_rows": 6951,
+  "canonical_rows": 3111,
+  "extra": 3840,
+  "extra_exact_tie": 3839,
+  "extra_best_pose_is_recent": 3839,
+  "extra_best_minus_recent_max": 1.1920928955078125e-07,
+  "extra_best_minus_recent_min": 0.0,
+  "extra_no_old": 0,
+  "no_old_examples": []
+ },
+ {
+  "update": 2,
+  "experiment_rows": 6604,
+  "canonical_rows": 1452,
+  "extra": 5152,
+  "extra_exact_tie": 3886,
+  "extra_best_pose_is_recent": 4213,
+  "extra_best_minus_recent_max": 0.07113265991210938,
+  "extra_best_minus_recent_min": -0.8617116808891296,
+  "extra_no_old": 858,
+  "no_old_examples": [
+   {
+    "lane": 3,
+    "t": 0,
+    "ts": 1080,
+    "sightings": 64,
+    "first_ts": 1088,
+    "valid_from": 0,
+    "ts_row": [
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091
+    ]
+   },
+   {
+    "lane": 3,
+    "t": 0,
+    "ts": 1080,
+    "sightings": 64,
+    "first_ts": 1088,
+    "valid_from": 0,
+    "ts_row": [
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091
+    ]
+   },
+   {
+    "lane": 3,
+    "t": 0,
+    "ts": 1080,
+    "sightings": 64,
+    "first_ts": 1088,
+    "valid_from": 0,
+    "ts_row": [
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091
+    ]
+   }
+  ]
+ }
+]

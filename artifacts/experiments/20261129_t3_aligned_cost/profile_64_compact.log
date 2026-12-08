@@ -1,0 +1,63 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+optimizer [(3.000001850550783e-06, 0.01, 11, True), (3.000001850550783e-06, 0.0, 11, True), (1.000000616850261e-05, 0.01, 105, True), (1.000000616850261e-05, 0.0, 148, True), (0.0, 0.01, 96, False)] memory params 3018504 chunk 64 micro 2 memory True
+[W1129 19:37:58.321580873 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 71041024, total: 6132858880).
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_t3_finetune/t3.py:473: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  'gate_norm': [round(float(b.gate.norm()), 6) for b in mem.banks],
+{"update": 1, "grad_norm": 3.6175639629364014, "grad_norm_memory": 0.0010160652454942465, "grad_norm_backbone": 3.6175639629364014, "reward_forecast_1": 0.08122999221086502, "reward_forecast_2": 0.21872633695602417, "reward_forecast_3": 0.23380981385707855, "reward_forecast_4": 0.2529818117618561, "reward_forecast_5": 0.27039484679698944, "reward_forecast_6": 0.27827824652194977, "reward_forecast_7": 0.287275105714798, "reward_forecast_8": 0.2993518263101578, "reward_forecast": 0.34420399367809296, "cont_forecast": 0.002990337088704109, "gaze_forecast": 3.6096111536026, "g1": 0.001815158932004124, "tsp": 0.001077699416782707, "rec": 0.0007682526484131813, "reward": 0.0006060801606508903, "cont": 1.70555028433661e-10, "noise": 4.205748558044434, "sigma": [0.03900282829999924, 0.03860333189368248, 0.039966385811567307, 0.7213255167007446, 4.35900354385376], "memory_lr": 1.5e-06, "gate_norm": [2.4e-05, 2.4e-05, 2.4e-05, 2.4e-05, 2.4e-05, 2.4e-05, 2.4e-05, 2.4e-05], "write_weight_mean_std_p05_p50_p95": [1.000100016593933, 0.0, 1.000100016593933, 1.000100016593933, 1.000100016593933], "sec_per_update": 29.76069688796997, "sec_last": 29.751874685287476, "peak_gib": 3.9828944206237793}
+[W1129 19:38:00.080684420 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 77004800, total: 6132858880).
+[W1129 19:38:00.115706628 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72810496, total: 6132858880).
+[W1129 19:38:00.128162597 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72810496, total: 6132858880).
+[W1129 19:38:00.181063066 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 73007104, total: 6132858880).
+[W1129 19:38:00.287762027 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72744960, total: 6132858880).
+[W1129 19:38:02.741899872 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 71696384, total: 6132858880).
+[W1129 19:38:02.772510186 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 75890688, total: 6132858880).
+[W1129 19:38:02.782882152 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 75890688, total: 6132858880).
+[W1129 19:38:02.784288692 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 75890688, total: 6132858880).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261129_t3_aligned_cost/train_cost.py", line 109, in <module>
+    main(int(ARGS[0]), ARGS[1])
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261129_t3_aligned_cost/train_cost.py", line 96, in main
+    values = T3.train(updates=n, steps=steps, saves=[], label=label, memory_on=enabled,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261128_t3_finetune/t3.py", line 443, in train
+    ((model.harmoniser(TR.groups(terms)) + terms['noise']) / micro).backward()
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 979, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/utils/checkpoint.py", line 1183, in unpack_hook
+    _run_fn_with_dynamo_disabled(frame.recompute_fn, *args)
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1446, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/utils/checkpoint.py", line 1150, in _run_fn_with_dynamo_disabled
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/utils/checkpoint.py", line 1688, in recompute_fn
+    fn(*args, **kwargs)
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py", line 580, in <lambda>
+    tok = checkpoint(lambda z, b=blk, a=a: b(z, c, *a)[0], tok, use_reentrant=False)
+                                           ^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py", line 36, in forward
+    return layer
+                 
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py", line 403, in mlp
+    return self.down(F.silu(a) * b)
+                     ~~~~~~~~~~^~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 72.00 MiB. GPU 0 has a total capacity of 5.71 GiB of which 92.38 MiB is free. Process 3866 has 318.21 MiB memory in use. Process 1597 has 13.09 MiB memory in use. Including non-PyTorch memory, this process has 4.73 GiB memory in use. Of the allocated memory 3.97 GiB is allocated by PyTorch, and 377.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

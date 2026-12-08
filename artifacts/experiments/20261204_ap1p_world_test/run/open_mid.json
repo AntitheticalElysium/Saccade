@@ -1,0 +1,90 @@
+{
+ "arm": "open_mid",
+ "checkpoint": "artifacts/experiments/20261203_ap1_pacman/run/world/ckpt_10.pt",
+ "horizon": 2048,
+ "context": 16,
+ "games": [
+  [
+   2,
+   1455,
+   "pacman-30"
+  ],
+  [
+   5,
+   1522,
+   "pacman-65"
+  ],
+  [
+   7,
+   635,
+   "pacman-85"
+  ],
+  [
+   16,
+   1724,
+   "pacman-163"
+  ],
+  [
+   19,
+   1331,
+   "pacman-187"
+  ],
+  [
+   21,
+   1058,
+   "pacman-204"
+  ],
+  [
+   28,
+   1913,
+   "pacman-275"
+  ],
+  [
+   29,
+   833,
+   "pacman-279"
+  ],
+  [
+   33,
+   683,
+   "pacman-293"
+  ],
+  [
+   34,
+   1418,
+   "pacman-294"
+  ],
+  [
+   35,
+   600,
+   "pacman-306"
+  ],
+  [
+   36,
+   879,
+   "pacman-308"
+  ],
+  [
+   39,
+   2139,
+   "pacman-330"
+  ],
+  [
+   40,
+   1707,
+   "pacman-337"
+  ],
+  [
+   42,
+   2466,
+   "pacman-357"
+  ],
+  [
+   49,
+   606,
+   "pacman-432"
+  ]
+ ],
+ "seconds": 269.60824155807495,
+ "sampler_steps": 4
+}

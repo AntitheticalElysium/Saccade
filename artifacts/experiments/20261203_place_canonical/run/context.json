@@ -1,0 +1,1148 @@
+{
+ "chunks": [
+  {
+   "chunk": 1,
+   "microbatch": 0,
+   "reads_equal": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "reads_rel": [
+    0.18811333202204727,
+    0.18811333202204727,
+    0.1868991719266755,
+    0.1868991719266755,
+    0.18763894761251157,
+    0.18763894761251157,
+    0.19166320546854007,
+    0.19166320546854007
+   ],
+   "reads_max_abs": [
+    6.929083347320557,
+    6.929083347320557,
+    28.36077880859375,
+    28.36077880859375,
+    57.42430114746094,
+    57.42430114746094,
+    167.9410400390625,
+    167.9410400390625
+   ],
+   "state": {
+    "P": {
+     "equal": false,
+     "rel": 1.0664702067871219e-06
+    },
+    "Wd": {
+     "equal": false,
+     "rel": 0.015017146916759845
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": false,
+     "rel": 0.015148166517328036
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "given_route_reads_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "given_route_reads_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "given_route_empty_slots_equal": true,
+   "given_route_state": {
+    "P": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "Wd": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "route": {
+    "experiment_rows": 4592,
+    "canonical_rows": 2347,
+    "shared": 2346,
+    "donor_phase_max_gap": 0.0,
+    "empty_slots_equal": false,
+    "empty_slots": [
+     18613,
+     19105
+    ],
+    "supported_given_experiment": null
+   }
+  },
+  {
+   "chunk": 1,
+   "microbatch": 1,
+   "reads_equal": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "reads_rel": [
+    0.16695151412422815,
+    0.16695151412422815,
+    0.16851082049621405,
+    0.16851082049621405,
+    0.16793932859032043,
+    0.16793932859032043,
+    0.17299804775158178,
+    0.17299804775158178
+   ],
+   "reads_max_abs": [
+    6.016887187957764,
+    6.016887187957764,
+    28.108400344848633,
+    28.108400344848633,
+    57.44130325317383,
+    57.44130325317383,
+    152.55172729492188,
+    152.55172729492188
+   ],
+   "state": {
+    "P": {
+     "equal": false,
+     "rel": 7.833312721782086e-07
+    },
+    "Wd": {
+     "equal": false,
+     "rel": 0.012083101336314198
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": false,
+     "rel": 0.010332070114045456
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "given_route_reads_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "given_route_reads_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "given_route_empty_slots_equal": true,
+   "given_route_state": {
+    "P": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "Wd": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "route": {
+    "experiment_rows": 3834,
+    "canonical_rows": 1884,
+    "shared": 1882,
+    "donor_phase_max_gap": 0.0,
+    "empty_slots_equal": false,
+    "empty_slots": [
+     20087,
+     20436
+    ],
+    "supported_given_experiment": null
+   }
+  },
+  {
+   "chunk": 2,
+   "microbatch": 0,
+   "reads_equal": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "reads_rel": [
+    0.24471289870265375,
+    0.24471289870265375,
+    0.2623119169077417,
+    0.2623119169077417,
+    0.2430545508290244,
+    0.2430545508290244,
+    0.25831104138559197,
+    0.25831104138559197
+   ],
+   "reads_max_abs": [
+    6.820873260498047,
+    6.820873260498047,
+    30.477710723876953,
+    30.477710723876953,
+    65.99015045166016,
+    65.99015045166016,
+    163.97567749023438,
+    163.97567749023438
+   ],
+   "state": {
+    "P": {
+     "equal": false,
+     "rel": 5.798261945003628e-06
+    },
+    "Wd": {
+     "equal": false,
+     "rel": 0.017348726695590806
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": false,
+     "rel": 0.01229933427550676
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "given_route_reads_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "given_route_reads_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "given_route_empty_slots_equal": true,
+   "given_route_state": {
+    "P": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "Wd": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "route": {
+    "experiment_rows": 8249,
+    "canonical_rows": 3641,
+    "shared": 3640,
+    "donor_phase_max_gap": 0.0,
+    "empty_slots_equal": false,
+    "empty_slots": [
+     20244,
+     21159
+    ],
+    "supported_given_experiment": null
+   }
+  },
+  {
+   "chunk": 2,
+   "microbatch": 1,
+   "reads_equal": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "reads_rel": [
+    0.2398290560141725,
+    0.2398290560141725,
+    0.2535656441070631,
+    0.2535656441070631,
+    0.2525843057598056,
+    0.2525843057598056,
+    0.256358167946706,
+    0.256358167946706
+   ],
+   "reads_max_abs": [
+    6.706212520599365,
+    6.706212520599365,
+    27.689193725585938,
+    27.689193725585938,
+    52.20344161987305,
+    52.20344161987305,
+    173.90980529785156,
+    173.90980529785156
+   ],
+   "state": {
+    "P": {
+     "equal": false,
+     "rel": 8.893731951351905e-06
+    },
+    "Wd": {
+     "equal": false,
+     "rel": 0.013278334738582115
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": false,
+     "rel": 0.014307672037716756
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "given_route_reads_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "given_route_reads_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "given_route_empty_slots_equal": true,
+   "given_route_state": {
+    "P": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "Wd": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "route": {
+    "experiment_rows": 8349,
+    "canonical_rows": 5539,
+    "shared": 5539,
+    "donor_phase_max_gap": 0.0,
+    "empty_slots_equal": false,
+    "empty_slots": [
+     23718,
+     24593
+    ],
+    "supported_given_experiment": null
+   }
+  },
+  {
+   "chunk": 3,
+   "microbatch": 0,
+   "reads_equal": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "reads_rel": [
+    0.1529209965768685,
+    0.1529209965768685,
+    0.16724007450001133,
+    0.16724007450001133,
+    0.15574320023103305,
+    0.15574320023103305,
+    0.15735774890943083,
+    0.15735774890943083
+   ],
+   "reads_max_abs": [
+    6.127275466918945,
+    6.127275466918945,
+    30.141714096069336,
+    30.141714096069336,
+    60.0084114074707,
+    60.0084114074707,
+    141.91470336914062,
+    141.91470336914062
+   ],
+   "state": {
+    "P": {
+     "equal": false,
+     "rel": 1.3362054635411258e-05
+    },
+    "Wd": {
+     "equal": false,
+     "rel": 0.01625738746103133
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": false,
+     "rel": 0.010496936044853503
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "given_route_reads_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "given_route_reads_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "given_route_empty_slots_equal": true,
+   "given_route_state": {
+    "P": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "Wd": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "route": {
+    "experiment_rows": 11184,
+    "canonical_rows": 4764,
+    "shared": 4764,
+    "donor_phase_max_gap": 0.0,
+    "empty_slots_equal": false,
+    "empty_slots": [
+     13708,
+     14208
+    ],
+    "supported_given_experiment": null
+   }
+  },
+  {
+   "chunk": 3,
+   "microbatch": 1,
+   "reads_equal": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "reads_rel": [
+    0.20046664718041632,
+    0.20046664718041632,
+    0.2271539137718069,
+    0.2271539137718069,
+    0.24624884555620644,
+    0.24624884555620644,
+    0.24400104990686458,
+    0.24400104990686458
+   ],
+   "reads_max_abs": [
+    6.230677604675293,
+    6.230677604675293,
+    29.697601318359375,
+    29.697601318359375,
+    63.411495208740234,
+    63.411495208740234,
+    169.91348266601562,
+    169.91348266601562
+   ],
+   "state": {
+    "P": {
+     "equal": false,
+     "rel": 2.925039782804674e-05
+    },
+    "Wd": {
+     "equal": false,
+     "rel": 0.014452198247930195
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": false,
+     "rel": 0.012097198052572875
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "given_route_reads_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "given_route_reads_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "given_route_empty_slots_equal": true,
+   "given_route_state": {
+    "P": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "Wd": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "route": {
+    "experiment_rows": 9064,
+    "canonical_rows": 6472,
+    "shared": 6472,
+    "donor_phase_max_gap": 0.0,
+    "empty_slots_equal": false,
+    "empty_slots": [
+     23310,
+     24094
+    ],
+    "supported_given_experiment": null
+   }
+  },
+  {
+   "chunk": 4,
+   "microbatch": 0,
+   "reads_equal": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "reads_rel": [
+    0.14461139044149932,
+    0.14461139044149932,
+    0.1618466544171519,
+    0.1618466544171519,
+    0.17345710352897212,
+    0.17345710352897212,
+    0.1735429987202268,
+    0.1735429987202268
+   ],
+   "reads_max_abs": [
+    4.803651809692383,
+    4.803651809692383,
+    24.68984031677246,
+    24.68984031677246,
+    48.93058395385742,
+    48.93058395385742,
+    146.64649963378906,
+    146.64649963378906
+   ],
+   "state": {
+    "P": {
+     "equal": false,
+     "rel": 2.4715806943556537e-05
+    },
+    "Wd": {
+     "equal": false,
+     "rel": 0.017888147333381628
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": false,
+     "rel": 0.013933089252568566
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "given_route_reads_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "given_route_reads_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "given_route_empty_slots_equal": true,
+   "given_route_state": {
+    "P": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "Wd": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "route": {
+    "experiment_rows": 10874,
+    "canonical_rows": 6407,
+    "shared": 6407,
+    "donor_phase_max_gap": 0.0,
+    "empty_slots_equal": false,
+    "empty_slots": [
+     17721,
+     18517
+    ],
+    "supported_given_experiment": null
+   }
+  },
+  {
+   "chunk": 4,
+   "microbatch": 1,
+   "reads_equal": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "reads_rel": [
+    0.16514734999807038,
+    0.16514734999807038,
+    0.18368665602896073,
+    0.18368665602896073,
+    0.20453779362191607,
+    0.20453779362191607,
+    0.20487028691597198,
+    0.20487028691597198
+   ],
+   "reads_max_abs": [
+    6.707660675048828,
+    6.707660675048828,
+    26.94788932800293,
+    26.94788932800293,
+    53.44094467163086,
+    53.44094467163086,
+    126.35801696777344,
+    126.35801696777344
+   ],
+   "state": {
+    "P": {
+     "equal": false,
+     "rel": 6.081752418226252e-05
+    },
+    "Wd": {
+     "equal": false,
+     "rel": 0.016156544223536663
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": false,
+     "rel": 0.011779234941388873
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "given_route_reads_equal": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "given_route_reads_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "given_route_empty_slots_equal": true,
+   "given_route_state": {
+    "P": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "Wd": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_h": {
+     "equal": true,
+     "rel": 0.0
+    },
+    "pend_fix": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_pos": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_ok": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_uid": {
+     "equal": true,
+     "rel": null
+    },
+    "pend_scale": {
+     "equal": true,
+     "rel": 0.0
+    }
+   },
+   "route": {
+    "experiment_rows": 8142,
+    "canonical_rows": 5314,
+    "shared": 5314,
+    "donor_phase_max_gap": 0.0,
+    "empty_slots_equal": false,
+    "empty_slots": [
+     24192,
+     25004
+    ],
+    "supported_given_experiment": null
+   }
+  }
+ ]
+}

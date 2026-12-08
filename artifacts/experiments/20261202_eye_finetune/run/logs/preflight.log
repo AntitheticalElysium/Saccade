@@ -1,0 +1,122 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+[W1203 03:58:36.349530051 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 65667072, total: 6099369984).
+[W1203 03:58:41.582848109 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 74055680, total: 6099369984).
+[W1203 03:58:46.745091399 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55181312, total: 6099369984).
+[W1203 03:58:47.575127833 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72548352, total: 6099369984).
+[W1203 03:58:52.687946995 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:58:54.815767743 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+[W1203 03:58:58.677875268 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:00.845284416 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 62193664, total: 6099369984).
+[W1203 03:59:03.457595998 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:05.467378986 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 62193664, total: 6099369984).
+[W1203 03:59:10.063858293 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:12.731812873 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+[W1203 03:59:16.920297452 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:18.912918762 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+[W1203 03:59:22.933344670 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:24.095442278 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+[W1203 03:59:28.323279595 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:30.527409287 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+[W1203 03:59:34.370951131 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:36.336604802 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+[W1203 03:59:40.058632459 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:42.152660765 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+[W1203 03:59:46.006456931 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:48.977217683 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+[W1203 03:59:51.594486474 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 55902208, total: 6099369984).
+[W1203 03:59:54.846905546 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 72679424, total: 6099369984).
+{
+ "chunk_has_reset": true,
+ "comparisons": {
+  "native_repeat": {
+   "fixations_identical": true,
+   "fixation_mismatches": 0,
+   "reward": 0.0,
+   "beliefs": 0.0,
+   "carry": 0.0,
+   "policy": 0.0,
+   "gaze_gradient": 0.00010557025234447792,
+   "total_gradient": 0.012149261310696602,
+   "clip_norm": 0.0039047866632004853
+  },
+  "world": {
+   "fixations_identical": true,
+   "fixation_mismatches": 0,
+   "reward": 0.0,
+   "beliefs": 0.0,
+   "carry": 0.0,
+   "policy": 0.0,
+   "gaze_gradient": 0.0001480973733123392,
+   "total_gradient": 0.011793057434260845,
+   "clip_norm": 0.0052475986695196
+  },
+  "crops": {
+   "fixations_identical": true,
+   "fixation_mismatches": 0,
+   "reward": 0.0,
+   "beliefs": 0.0,
+   "carry": 0.0,
+   "policy": 0.0,
+   "gaze_gradient": 0.00014269286475609988,
+   "total_gradient": 0.016783282160758972,
+   "clip_norm": 0.009541997453689817
+  },
+  "mamba": {
+   "fixations_identical": true,
+   "fixation_mismatches": 0,
+   "reward": 0.0,
+   "beliefs": 0.0,
+   "carry": 0.0,
+   "policy": 0.0,
+   "gaze_gradient": 0.00015464583702851087,
+   "total_gradient": 0.015363657847046852,
+   "clip_norm": 0.010468312214067809
+  },
+  "all": {
+   "fixations_identical": true,
+   "fixation_mismatches": 0,
+   "reward": 0.0,
+   "beliefs": 0.0,
+   "carry": 0.0,
+   "policy": 0.0,
+   "gaze_gradient": 0.00016564317047595978,
+   "total_gradient": 0.0163861270993948,
+   "clip_norm": 0.011462284169105214
+  }
+ },
+ "tolerance": {
+  "reward": 0.001,
+  "beliefs": 0.001,
+  "carry": 0.001,
+  "policy": 0.001,
+  "gaze_gradient": 0.001,
+  "total_gradient": 0.024298522621393204,
+  "clip_norm": 0.007809573326400971
+ },
+ "passed": {
+  "native_repeat": true,
+  "world": true,
+  "crops": false,
+  "mamba": false,
+  "all": false
+ },
+ "use": {
+  "world": true,
+  "crops": false,
+  "mamba": false
+ },
+ "whole_update_seconds": {
+  "native": [
+   6.148857355117798,
+   6.155569076538086,
+   6.403012990951538
+  ],
+  "chosen": [
+   5.792703628540039,
+   5.796666383743286,
+   5.832736968994141
+  ]
+ },
+ "peak_gib": 3.364621639251709
+}

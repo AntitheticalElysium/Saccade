@@ -1,0 +1,126 @@
+{
+ "seconds": 5895,
+ "frames": 1468707,
+ "coverage": {
+  "all": {
+   "episodes": 450,
+   "frames": 1468707,
+   "mean_score": 4881,
+   "max_score": 32570,
+   "deaths": 1396,
+   "level_clears": 284,
+   "ghosts_eaten": 1338,
+   "energizers": 2163,
+   "fruit": 659,
+   "score_change_rate_in_play": 0.132,
+   "carries2": 13928,
+   "carries3plus": 1357,
+   "games_over": 450,
+   "state_shares": [
+    0.72,
+    0.138,
+    0.115,
+    0.021,
+    0.0,
+    0.006
+   ],
+   "action_shares": [
+    0.013,
+    0.221,
+    0.324,
+    0.18,
+    0.261
+   ]
+  },
+  "planner": {
+   "episodes": 250,
+   "frames": 916177,
+   "mean_score": 6026,
+   "max_score": 32570,
+   "deaths": 789,
+   "level_clears": 207,
+   "ghosts_eaten": 934,
+   "energizers": 1459,
+   "fruit": 455,
+   "score_change_rate_in_play": 0.139,
+   "carries2": 9299,
+   "carries3plus": 945,
+   "games_over": 250,
+   "state_shares": [
+    0.733,
+    0.131,
+    0.104,
+    0.025,
+    0.0,
+    0.007
+   ],
+   "action_shares": [
+    0.0,
+    0.228,
+    0.32,
+    0.186,
+    0.266
+   ]
+  },
+  "human": {
+   "episodes": 127,
+   "frames": 422294,
+   "mean_score": 4885,
+   "max_score": 16620,
+   "deaths": 388,
+   "level_clears": 77,
+   "ghosts_eaten": 393,
+   "energizers": 636,
+   "fruit": 200,
+   "score_change_rate_in_play": 0.131,
+   "carries2": 4037,
+   "carries3plus": 393,
+   "games_over": 127,
+   "state_shares": [
+    0.731,
+    0.133,
+    0.111,
+    0.02,
+    0.0,
+    0.006
+   ],
+   "action_shares": [
+    0.044,
+    0.213,
+    0.307,
+    0.176,
+    0.259
+   ]
+  },
+  "walker": {
+   "episodes": 73,
+   "frames": 130236,
+   "mean_score": 950,
+   "max_score": 3230,
+   "deaths": 219,
+   "level_clears": 0,
+   "ghosts_eaten": 11,
+   "energizers": 68,
+   "fruit": 4,
+   "score_change_rate_in_play": 0.079,
+   "carries2": 592,
+   "carries3plus": 19,
+   "games_over": 73,
+   "state_shares": [
+    0.594,
+    0.202,
+    0.203,
+    0.0,
+    0.001,
+    0.001
+   ],
+   "action_shares": [
+    0.0,
+    0.203,
+    0.41,
+    0.153,
+    0.235
+   ]
+  }
+ }
+}

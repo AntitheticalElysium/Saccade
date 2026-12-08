@@ -1,0 +1,141 @@
+{
+  "world_sha256": "93537b5853b414bb2707717849f739bde170b9a1b8fb9f5d56a6e4ddeab1a456",
+  "panel_split": "dev",
+  "draws": [
+    {
+      "roots": 100,
+      "model_frames": 1,
+      "arms": {
+        "turn": {
+          "first_direction_correct": 53,
+          "first_speed_px": 6.208564293560704,
+          "first_engine_speed_px": 5.0990195135927845,
+          "first_relative_speed": 1.125687974113449,
+          "first_detected": 92,
+          "first_speed_comparable": 92,
+          "first_stopped": 9,
+          "first_alternate_direction": 18,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 12,
+          "within_8px": {
+            "1": 68
+          }
+        },
+        "straight": {
+          "first_direction_correct": 48,
+          "first_speed_px": 4.846742186621886,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.7999731539497189,
+          "first_detected": 87,
+          "first_speed_comparable": 87,
+          "first_stopped": 8,
+          "first_alternate_direction": 19,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 12,
+          "within_8px": {
+            "1": 70
+          }
+        }
+      },
+      "both_first_directions_correct": 26,
+      "copy_previous_position_8px_at_first_turn": 99
+    },
+    {
+      "roots": 100,
+      "model_frames": 1,
+      "arms": {
+        "turn": {
+          "first_direction_correct": 45,
+          "first_speed_px": 5.156687104078939,
+          "first_engine_speed_px": 5.0990195135927845,
+          "first_relative_speed": 0.9520191986830129,
+          "first_detected": 87,
+          "first_speed_comparable": 87,
+          "first_stopped": 8,
+          "first_alternate_direction": 14,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 20,
+          "within_8px": {
+            "1": 70
+          }
+        },
+        "straight": {
+          "first_direction_correct": 47,
+          "first_speed_px": 5.250513474936018,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.875085579156003,
+          "first_detected": 87,
+          "first_speed_comparable": 87,
+          "first_stopped": 7,
+          "first_alternate_direction": 17,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 16,
+          "within_8px": {
+            "1": 68
+          }
+        }
+      },
+      "both_first_directions_correct": 19,
+      "copy_previous_position_8px_at_first_turn": 99
+    }
+  ],
+  "factual_reader_floor": {
+    "roots": 100,
+    "model_frames": 1,
+    "arms": {
+      "turn": {
+        "first_direction_correct": 72,
+        "first_speed_px": 5.271258068973282,
+        "first_engine_speed_px": 5.0990195135927845,
+        "first_relative_speed": 0.9667640201348823,
+        "first_detected": 89,
+        "first_speed_comparable": 89,
+        "first_stopped": 3,
+        "first_alternate_direction": 4,
+        "first_engine_stopped": 0,
+        "first_correctly_stopped": 0,
+        "first_off_axis": 10,
+        "within_8px": {
+          "1": 87
+        }
+      },
+      "straight": {
+        "first_direction_correct": 83,
+        "first_speed_px": 5.1317560390294545,
+        "first_engine_speed_px": 6.0,
+        "first_relative_speed": 0.8388975131872709,
+        "first_detected": 93,
+        "first_speed_comparable": 93,
+        "first_stopped": 7,
+        "first_alternate_direction": 0,
+        "first_engine_stopped": 0,
+        "first_correctly_stopped": 0,
+        "first_off_axis": 3,
+        "within_8px": {
+          "1": 91
+        }
+      }
+    },
+    "both_first_directions_correct": 64,
+    "copy_previous_position_8px_at_first_turn": 99
+  },
+  "paired_vs_v2": {
+    "v2_both": [
+      25,
+      17
+    ],
+    "v4_both": [
+      26,
+      19
+    ],
+    "mean_diff_per_root": 0.015,
+    "ci95": [
+      -0.055,
+      0.085
+    ]
+  }
+}

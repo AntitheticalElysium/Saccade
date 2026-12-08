@@ -1,0 +1,49 @@
+{
+  "pacman": {
+    "train_frames": 3600,
+    "dev_frames": 768,
+    "dev_episodes": 8,
+    "spatial_motion": {
+      "params": 196992,
+      "seconds": 25.670892080001067,
+      "mse": 0.00975974090397358,
+      "changed_mse": 0.0736442506313324,
+      "edge_mae": 0.04039932042360306,
+      "player_visible": 676,
+      "player_found": 0.0014792899408284023,
+      "player_within_8px": 0.0014792899408284023,
+      "per_episode_hits": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode_visible": [
+        81,
+        87,
+        84,
+        84,
+        85,
+        90,
+        75,
+        90
+      ]
+    }
+  },
+  "craftax": {
+    "train_frames": 6866,
+    "dev_frames": 1536,
+    "dev_episodes": 16,
+    "spatial_motion": {
+      "params": 43635,
+      "seconds": 5.163158324998221,
+      "mse": 0.0037002903409302235,
+      "changed_mse": 0.0031585877295583487,
+      "edge_mae": 0.04038150608539581
+    }
+  }
+}

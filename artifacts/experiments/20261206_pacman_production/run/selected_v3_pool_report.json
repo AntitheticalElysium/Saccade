@@ -1,0 +1,64 @@
+{
+  "capacity": {
+    "packets": 37577,
+    "total_observations": 5672610,
+    "fork_roots": 19684,
+    "strict_roots": 10179,
+    "seed_families": 1920,
+    "geometry": 216,
+    "possible_complete_observations": 3886170
+  },
+  "packing_shortfalls": {
+    "rate_pellet": {
+      "actual": -63.84250225713549,
+      "threshold": 0.0
+    },
+    "rate_energizer_eaten": {
+      "actual": -2.278615061590216,
+      "threshold": 0.0
+    },
+    "rate_fright_start": {
+      "actual": -2.6227676896696153,
+      "threshold": 0.0
+    },
+    "rate_ghost_eaten_clyde": {
+      "actual": -0.3421926091825327,
+      "threshold": 0.0
+    },
+    "rate_fruit_eaten_orange": {
+      "actual": -0.7100616251399927,
+      "threshold": 0.0
+    },
+    "rate_fruit_eaten_apple": {
+      "actual": -0.24876681480960405,
+      "threshold": 0.0
+    },
+    "rate_fruit_timeout": {
+      "actual": -1.1152099839026306,
+      "threshold": 0.0
+    },
+    "rate_ready_new_level": {
+      "actual": -0.7184873495240183,
+      "threshold": 0.0
+    },
+    "rate_player_tunnel_wrap": {
+      "actual": -1.4773102253640786,
+      "threshold": 0.0
+    },
+    "rate_open_junction_legal_turn_executed": {
+      "actual": -52.60405509868542,
+      "threshold": 0.0
+    },
+    "rate_reversal_frame": {
+      "actual": -17.469653905364794,
+      "threshold": 0.0
+    }
+  },
+  "scale": 1.0,
+  "waves": [
+    "train1",
+    "train2",
+    "train3"
+  ],
+  "compact_forks": true
+}

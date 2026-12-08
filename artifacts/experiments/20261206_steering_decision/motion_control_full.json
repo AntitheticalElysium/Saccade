@@ -1,0 +1,142 @@
+{
+  "arm": "control",
+  "prefix": "full",
+  "world_sha256": "0ce8e2a427bfaf0eb4918457a6622aeb7fa6eb4fa6b5e8b7e99f2192ae9cb645",
+  "vs_v2": {
+    "turn": {
+      "n": 96,
+      "ref_correct": [
+        47,
+        44
+      ],
+      "pilot_correct": [
+        48,
+        43
+      ],
+      "diff": [
+        0.0,
+        -0.046875,
+        0.046875
+      ],
+      "ref_speed_median": 0.8139821212136173,
+      "pilot_speed_median": 0.9312995874092429,
+      "close8_diff": [
+        -0.026041666666666668,
+        -0.06770833333333333,
+        0.015625
+      ]
+    },
+    "straight": {
+      "n": 96,
+      "ref_correct": [
+        55,
+        65
+      ],
+      "pilot_correct": [
+        57,
+        62
+      ],
+      "diff": [
+        -0.005208333333333333,
+        -0.036458333333333336,
+        0.026041666666666668
+      ],
+      "ref_speed_median": 0.7473804599275898,
+      "pilot_speed_median": 0.8557175456150361,
+      "close8_diff": [
+        -0.041666666666666664,
+        -0.08333333333333333,
+        -0.005208333333333333
+      ]
+    },
+    "both": {
+      "n": 96,
+      "ref_correct": [
+        29,
+        32
+      ],
+      "pilot_correct": [
+        29,
+        29
+      ],
+      "diff": [
+        -0.015625,
+        -0.06770833333333333,
+        0.041666666666666664
+      ]
+    }
+  },
+  "factual_readout": {
+    "roots": 96,
+    "model_frames": 1,
+    "arms": {
+      "turn": {
+        "first_direction_correct": 87,
+        "first_speed_px": 4.8993362536913505,
+        "first_engine_speed_px": 5.0990195135927845,
+        "first_relative_speed": 0.9276155446326605,
+        "first_detected": 95,
+        "first_speed_comparable": 95,
+        "first_stopped": 2,
+        "first_alternate_direction": 1,
+        "first_engine_stopped": 0,
+        "first_correctly_stopped": 0,
+        "first_off_axis": 5,
+        "within_8px": {
+          "1": 94
+        }
+      },
+      "straight": {
+        "first_direction_correct": 91,
+        "first_speed_px": 5.396412593189204,
+        "first_engine_speed_px": 6.0,
+        "first_relative_speed": 0.8816425694786207,
+        "first_detected": 94,
+        "first_speed_comparable": 94,
+        "first_stopped": 0,
+        "first_alternate_direction": 0,
+        "first_engine_stopped": 0,
+        "first_correctly_stopped": 0,
+        "first_off_axis": 3,
+        "within_8px": {
+          "1": 92
+        }
+      },
+      "release": {
+        "first_direction_correct": 91,
+        "first_speed_px": 5.396412593189204,
+        "first_engine_speed_px": 6.0,
+        "first_relative_speed": 0.8816425694786207,
+        "first_detected": 94,
+        "first_speed_comparable": 94,
+        "first_stopped": 0,
+        "first_alternate_direction": 0,
+        "first_engine_stopped": 0,
+        "first_correctly_stopped": 0,
+        "first_off_axis": 3,
+        "within_8px": {
+          "1": 92
+        }
+      },
+      "late": {
+        "first_direction_correct": 91,
+        "first_speed_px": 5.396412593189204,
+        "first_engine_speed_px": 6.0,
+        "first_relative_speed": 0.8816425694786207,
+        "first_detected": 94,
+        "first_speed_comparable": 94,
+        "first_stopped": 0,
+        "first_alternate_direction": 0,
+        "first_engine_stopped": 0,
+        "first_correctly_stopped": 0,
+        "first_off_axis": 3,
+        "within_8px": {
+          "1": 92
+        }
+      }
+    },
+    "both_first_directions_correct": 85,
+    "copy_previous_position_8px_at_first_turn": 96
+  },
+  "seconds": 518.7728634520026
+}

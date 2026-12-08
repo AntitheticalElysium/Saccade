@@ -1,0 +1,27 @@
+{
+  "reference": {
+    "ms_per_stream_frame": 4.5790588656245745,
+    "hours_at_P1_volume": 32.56219637777475
+  },
+  "fused64": {
+    "ms_per_stream_frame": 4.081963172916403,
+    "hours_at_P1_volume": 29.027293674072194,
+    "reads_relative_error": 3.9972496779228095e-06,
+    "carried_values_relative_error": 4.72741430712631e-06,
+    "covariance_relative_error": 5.252335685117874e-14
+  },
+  "tensor32": {
+    "ms_per_stream_frame": 0.6681951062546432,
+    "hours_at_P1_volume": 4.751609644477463,
+    "reads_relative_error": 0.01613338105380535,
+    "carried_values_relative_error": 0.022774631157517433,
+    "covariance_relative_error": 0.00018451789791437784
+  },
+  "split5": {
+    "ms_per_stream_frame": 1.1509891239635786,
+    "hours_at_P1_volume": 8.184811548185447,
+    "reads_relative_error": 2.0130439224885777e-05,
+    "carried_values_relative_error": 3.632388688856736e-05,
+    "covariance_relative_error": 9.94922044613783e-08
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "world_sha256": "93537b5853b414bb2707717849f739bde170b9a1b8fb9f5d56a6e4ddeab1a456",
+  "panel_split": "dev",
+  "draws": [
+    {
+      "roots": 100,
+      "model_frames": 1,
+      "arms": {
+        "turn": {
+          "first_direction_correct": 51,
+          "first_speed_px": 5.007656930320849,
+          "first_engine_speed_px": 5.0990195135927845,
+          "first_relative_speed": 0.9000784912907779,
+          "first_detected": 93,
+          "first_speed_comparable": 93,
+          "first_stopped": 3,
+          "first_alternate_direction": 21,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 18,
+          "within_8px": {
+            "1": 73
+          }
+        },
+        "straight": {
+          "first_direction_correct": 64,
+          "first_speed_px": 4.753313802886568,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.7852127046933738,
+          "first_detected": 95,
+          "first_speed_comparable": 95,
+          "first_stopped": 7,
+          "first_alternate_direction": 13,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 11,
+          "within_8px": {
+            "1": 82
+          }
+        }
+      },
+      "both_first_directions_correct": 29,
+      "copy_previous_position_8px_at_first_turn": 99
+    },
+    {
+      "roots": 100,
+      "model_frames": 1,
+      "arms": {
+        "turn": {
+          "first_direction_correct": 51,
+          "first_speed_px": 5.119180739070086,
+          "first_engine_speed_px": 5.0990195135927845,
+          "first_relative_speed": 0.9677607128263476,
+          "first_detected": 93,
+          "first_speed_comparable": 93,
+          "first_stopped": 7,
+          "first_alternate_direction": 20,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 15,
+          "within_8px": {
+            "1": 76
+          }
+        },
+        "straight": {
+          "first_direction_correct": 53,
+          "first_speed_px": 4.850350767391245,
+          "first_engine_speed_px": 6.0,
+          "first_relative_speed": 0.8016651088509198,
+          "first_detected": 93,
+          "first_speed_comparable": 93,
+          "first_stopped": 6,
+          "first_alternate_direction": 16,
+          "first_engine_stopped": 0,
+          "first_correctly_stopped": 0,
+          "first_off_axis": 18,
+          "within_8px": {
+            "1": 75
+          }
+        }
+      },
+      "both_first_directions_correct": 24,
+      "copy_previous_position_8px_at_first_turn": 99
+    }
+  ],
+  "factual_reader_floor": {
+    "roots": 100,
+    "model_frames": 1,
+    "arms": {
+      "turn": {
+        "first_direction_correct": 91,
+        "first_speed_px": 4.79446209659548,
+        "first_engine_speed_px": 5.0990195135927845,
+        "first_relative_speed": 0.9069918756123607,
+        "first_detected": 99,
+        "first_speed_comparable": 99,
+        "first_stopped": 0,
+        "first_alternate_direction": 3,
+        "first_engine_stopped": 0,
+        "first_correctly_stopped": 0,
+        "first_off_axis": 5,
+        "within_8px": {
+          "1": 99
+        }
+      },
+      "straight": {
+        "first_direction_correct": 97,
+        "first_speed_px": 5.491865546291462,
+        "first_engine_speed_px": 6.0,
+        "first_relative_speed": 0.9153109243819103,
+        "first_detected": 99,
+        "first_speed_comparable": 99,
+        "first_stopped": 0,
+        "first_alternate_direction": 0,
+        "first_engine_stopped": 0,
+        "first_correctly_stopped": 0,
+        "first_off_axis": 2,
+        "within_8px": {
+          "1": 99
+        }
+      }
+    },
+    "both_first_directions_correct": 90,
+    "copy_previous_position_8px_at_first_turn": 99
+  },
+  "paired_vs_v2": {
+    "v2_both": [
+      25,
+      17
+    ],
+    "v4_both": [
+      29,
+      24
+    ],
+    "mean_diff_per_root": 0.055,
+    "ci95": [
+      -0.02,
+      0.125
+    ]
+  }
+}

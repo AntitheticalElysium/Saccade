@@ -1,0 +1,26 @@
+{
+  "1": {
+    "sample_ms_per_batch_frame": 76.91827011108398,
+    "commit_ms_per_batch_frame": 11.412992000579834,
+    "commit_fraction": 0.12920671263761768,
+    "matched_inputs_full_commit_ms": 11.333120346069336,
+    "matched_inputs_glimpse_commit_ms": 7.106047868728638,
+    "matched_inputs_cache_max_difference": 0.046875,
+    "matched_inputs_exact_cache_steps": [
+      0,
+      24
+    ]
+  },
+  "16": {
+    "sample_ms_per_batch_frame": 77.99705505371094,
+    "commit_ms_per_batch_frame": 11.466239929199219,
+    "commit_fraction": 0.12816697542147953,
+    "matched_inputs_full_commit_ms": 11.494911670684814,
+    "matched_inputs_glimpse_commit_ms": 7.068672180175781,
+    "matched_inputs_cache_max_difference": 0.0625,
+    "matched_inputs_exact_cache_steps": [
+      0,
+      24
+    ]
+  }
+}

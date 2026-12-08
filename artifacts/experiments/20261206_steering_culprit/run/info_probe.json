@@ -1,0 +1,27 @@
+{
+ "sites": {
+  "train": 10859,
+  "dev": 21398
+ },
+ "base": {
+  "accuracy": 0.5442564725675296,
+  "log_loss": 0.6878289957205673,
+  "turn_rate": 0.5400037386671651,
+  "p_turn_when_turned": 0.49615737795829773,
+  "p_turn_when_straight": 0.48075616359710693
+ },
+ "oracle": {
+  "accuracy": 0.6524908869987849,
+  "log_loss": 0.616434427681152,
+  "turn_rate": 0.5400037386671651,
+  "p_turn_when_turned": 0.541806161403656,
+  "p_turn_when_straight": 0.37891873717308044
+ },
+ "tokens": {
+  "accuracy": 0.756192167492289,
+  "log_loss": 0.890650933660067,
+  "turn_rate": 0.5400037386671651,
+  "p_turn_when_turned": 0.7605988383293152,
+  "p_turn_when_straight": 0.27798834443092346
+ }
+}

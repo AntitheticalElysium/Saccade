@@ -1,0 +1,15 @@
+{
+ "look_vs_reference_max_abs": 4.76837158203125e-07,
+ "world_vs_reference_max_abs": 4.112720489501953e-06,
+ "look_logits_glimpse_swap_bit_equal": true,
+ "world_outputs_bit_equal_after_look_change": true,
+ "gradient_reaches": [
+  "denoiser.blocks",
+  "denoiser.look"
+ ],
+ "gradient_outside_blocks_and_look": [],
+ "grouped_vs_alone_logits_max_abs": 5.21540641784668e-07,
+ "fast_world_logits_bit_equal": true,
+ "fast_world_physical_kv_bit_equal": true,
+ "fast_world_look_gradient_bit_equal": true
+}

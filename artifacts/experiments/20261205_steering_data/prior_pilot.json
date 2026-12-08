@@ -1,0 +1,150 @@
+{
+  "sites": 47,
+  "turn_panels": {
+    "near_right_angle": 0,
+    "reversal": 32
+  },
+  "arms": {
+    "native": {
+      "turns": {
+        "near_right_angle": {
+          "turned": 0,
+          "continued": 0,
+          "stopped": 0,
+          "other": 0,
+          "lost": 0
+        },
+        "reversal": {
+          "turned": 7,
+          "continued": 15,
+          "stopped": 8,
+          "other": 1,
+          "lost": 1
+        }
+      },
+      "hit_8px_at_game_updates_6_30_60": [
+        0.7872340425531915,
+        0.2978723404255319,
+        0.1702127659574468
+      ],
+      "speed_first": {
+        "valid": 45,
+        "possible": 46,
+        "median_px": 2.75,
+        "engine_median_px_same_frames": 4.47213595499958,
+        "median_step_ratio": 0.5349138365194903,
+        "over_20px": 2
+      },
+      "speed_next_three": {
+        "valid": 102,
+        "possible": 113,
+        "median_px": 4.287526243886272,
+        "engine_median_px_same_frames": 6.0,
+        "median_step_ratio": 0.6752558251774881,
+        "over_20px": 13
+      },
+      "speed_first_on_reversals": {
+        "valid": 31,
+        "possible": 32,
+        "median_px": 2.8777161083053344,
+        "engine_median_px_same_frames": 4.0,
+        "median_step_ratio": 0.6323367660501679,
+        "over_20px": 2
+      }
+    },
+    "fork_control": {
+      "turns": {
+        "near_right_angle": {
+          "turned": 0,
+          "continued": 0,
+          "stopped": 0,
+          "other": 0,
+          "lost": 0
+        },
+        "reversal": {
+          "turned": 7,
+          "continued": 13,
+          "stopped": 8,
+          "other": 3,
+          "lost": 1
+        }
+      },
+      "hit_8px_at_game_updates_6_30_60": [
+        0.8085106382978723,
+        0.3404255319148936,
+        0.2127659574468085
+      ],
+      "speed_first": {
+        "valid": 45,
+        "possible": 46,
+        "median_px": 3.132491021535417,
+        "engine_median_px_same_frames": 4.0,
+        "median_step_ratio": 0.5692174609014896,
+        "over_20px": 2
+      },
+      "speed_next_three": {
+        "valid": 109,
+        "possible": 113,
+        "median_px": 5.821167093300535,
+        "engine_median_px_same_frames": 6.0,
+        "median_step_ratio": 0.9672676281881951,
+        "over_20px": 17
+      },
+      "speed_first_on_reversals": {
+        "valid": 31,
+        "possible": 32,
+        "median_px": 3.252402957814422,
+        "engine_median_px_same_frames": 4.0,
+        "median_step_ratio": 0.7691563966450516,
+        "over_20px": 2
+      }
+    },
+    "fork_data": {
+      "turns": {
+        "near_right_angle": {
+          "turned": 0,
+          "continued": 0,
+          "stopped": 0,
+          "other": 0,
+          "lost": 0
+        },
+        "reversal": {
+          "turned": 7,
+          "continued": 12,
+          "stopped": 8,
+          "other": 4,
+          "lost": 1
+        }
+      },
+      "hit_8px_at_game_updates_6_30_60": [
+        0.7872340425531915,
+        0.3829787234042553,
+        0.1702127659574468
+      ],
+      "speed_first": {
+        "valid": 45,
+        "possible": 46,
+        "median_px": 2.8353671086166248,
+        "engine_median_px_same_frames": 4.0,
+        "median_step_ratio": 0.6296993142882517,
+        "over_20px": 2
+      },
+      "speed_next_three": {
+        "valid": 108,
+        "possible": 113,
+        "median_px": 5.296344074337526,
+        "engine_median_px_same_frames": 6.0,
+        "median_step_ratio": 0.8618016291629356,
+        "over_20px": 15
+      },
+      "speed_first_on_reversals": {
+        "valid": 31,
+        "possible": 32,
+        "median_px": 3.271003346165363,
+        "engine_median_px_same_frames": 4.0,
+        "median_step_ratio": 0.6882098607982887,
+        "over_20px": 2
+      }
+    }
+  }
+}

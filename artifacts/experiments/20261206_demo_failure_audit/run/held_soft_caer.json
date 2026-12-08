@@ -1,0 +1,52 @@
+{
+  "roots": 47,
+  "reversals": 33,
+  "arms": {
+    "control": {
+      "held": {
+        "n": 33,
+        "counts": [
+          5,
+          4
+        ]
+      },
+      "release": {
+        "n": 31,
+        "counts": [
+          23,
+          25
+        ]
+      },
+      "sha256": "0ce8e2a427bfaf0eb4918457a6622aeb7fa6eb4fa6b5e8b7e99f2192ae9cb645"
+    },
+    "caer": {
+      "held": {
+        "n": 33,
+        "counts": [
+          6,
+          5
+        ]
+      },
+      "release": {
+        "n": 31,
+        "counts": [
+          21,
+          25
+        ]
+      },
+      "sha256": "f813082269ecae4bfe6e063a9374c6445be07f55381f886906ec06f62e889fdc"
+    }
+  },
+  "paired": {
+    "caer_minus_control_held": [
+      0.030303030303030304,
+      -0.030303030303030304,
+      0.09090909090909091
+    ],
+    "caer_minus_control_release": [
+      -0.03225806451612903,
+      -0.11290322580645161,
+      0.04838709677419355
+    ]
+  }
+}

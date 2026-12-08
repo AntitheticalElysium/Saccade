@@ -1,0 +1,12 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+open_start 29 games [(0, 16), (1, 16), (2, 16), (5, 16), (6, 16), (7, 16), (8, 16), (10, 16), (12, 16), (16, 16), (17, 16), (18, 16), (19, 16), (21, 16), (25, 16), (27, 16), (28, 16), (29, 16), (33, 16), (34, 16), (35, 16), (36, 16), (38, 16), (39, 16), (40, 16), (41, 16), (42, 16), (45, 16), (49, 16)]
+256 frames, 34 s
+512 frames, 65 s
+768 frames, 97 s
+1024 frames, 129 s
+1280 frames, 160 s
+1536 frames, 190 s
+1792 frames, 220 s
+2048 frames, 251 s
+{"arm": "open_start", "checkpoint": "artifacts/experiments/20261203_ap1_pacman/run/world/ckpt_10.pt", "horizon": 2048, "context": 16, "games": [[0, 16, "pacman-7"], [1, 16, "pacman-19"], [2, 16, "pacman-30"], [5, 16, "pacman-65"], [6, 16, "pacman-73"], [7, 16, "pacman-85"], [8, 16, "pacman-104"], [10, 16, "pacman-75"], [12, 16, "pacman-115"], [16, 16, "pacman-163"], [17, 16, "pacman-171"], [18, 16, "pacman-175"], [19, 16, "pacman-187"], [21, 16, "pacman-204"], [25, 16, "pacman-255"], [27, 16, "pacman-271"], [28, 16, "pacman-275"], [29, 16, "pacman-279"], [33, 16, "pacman-293"], [34, 16, "pacman-294"], [35, 16, "pacman-306"], [36, 16, "pacman-308"], [38, 16, "pacman-329"], [39, 16, "pacman-330"], [40, 16, "pacman-337"], [41, 16, "pacman-353"], [42, 16, "pacman-357"], [45, 16, "pacman-372"], [49, 16, "pacman-432"]], "seconds": 290.9595410823822, "sampler_steps": 4}

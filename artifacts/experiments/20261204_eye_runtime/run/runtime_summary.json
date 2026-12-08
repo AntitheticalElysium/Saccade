@@ -1,0 +1,176 @@
+{
+  "replay": {
+    "native": {
+      "warm_s": 2.993427076333319,
+      "resets_s": 3.779208716001449,
+      "graph_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "capture_s": 0.0,
+      "tested_choices": 4096,
+      "stage_intervals_s": {
+        "transfer": 0.0024705920219421384,
+        "periphery_record": 0.039259136199951174,
+        "prefix_crop": 0.0006735040148099263,
+        "source_noise": 0.010494826632241407,
+        "prefix_commit": 0.10368204816182454,
+        "physical_look": 0.9946657625834148,
+        "readout_sample": 0.028115178644657134,
+        "crop_encode": 0.041145791987578076,
+        "encode_belief": 0.8205051851272583,
+        "glimpse_commit": 0.9936779206593831
+      }
+    },
+    "safe": {
+      "warm_s": 2.4490605133335825,
+      "resets_s": 3.0484548220010765,
+      "graph_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "capture_s": 0.0,
+      "tested_choices": 4096,
+      "stage_intervals_s": {
+        "transfer": 0.0024744960467020668,
+        "periphery_record": 0.039452671051025394,
+        "prefix_crop": 0.0006935893297195434,
+        "source_noise": 0.010634026647855838,
+        "prefix_commit": 0.10229443168640136,
+        "physical_look": 0.7223717975616455,
+        "readout_sample": 0.028923146630326906,
+        "crop_encode": 0.04163402664661407,
+        "encode_belief": 0.5910476586023966,
+        "glimpse_commit": 1.0077067944208782
+      }
+    },
+    "layout": {
+      "warm_s": 2.3596700353349056,
+      "resets_s": 2.896564516999206,
+      "graph_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "capture_s": 0.0,
+      "tested_choices": 4096,
+      "stage_intervals_s": {
+        "transfer": 0.002446698586146037,
+        "periphery_record": 0.03905809148152669,
+        "prefix_crop": 0.0006772053440411886,
+        "source_noise": 0.010820981331169604,
+        "prefix_commit": 0.10345506127675375,
+        "physical_look": 0.7403567905426025,
+        "readout_sample": 0.02976978139082591,
+        "crop_encode": 0.042728341241677605,
+        "encode_belief": 0.6023715724945068,
+        "glimpse_commit": 0.8704080533981323
+      }
+    },
+    "graph": {
+      "warm_s": 1.4293838096673426,
+      "resets_s": 2.23559643200133,
+      "graph_steps": [
+        56,
+        47,
+        60,
+        37
+      ],
+      "capture_s": 0.15645332100029918,
+      "tested_choices": 4096,
+      "stage_intervals_s": {
+        "transfer": 0.002425653298695882,
+        "periphery_record": 0.03973324712117513,
+        "prefix_crop": 0.0006956800023714702,
+        "source_noise": 0.0037362453260769445,
+        "prefix_commit": 0.10166437339782715,
+        "eye_graph": 0.7871149009068806,
+        "physical_look": 0.20577585983276367,
+        "readout_sample": 0.004464981337388357,
+        "crop_encode": 0.00645766407251358,
+        "encode_belief": 0.09097765350341797,
+        "glimpse_commit": 0.23917295010884604
+      }
+    },
+    "live_weights": {
+      "native_policy_changed": 0.010411858558654785,
+      "parity": {
+        "changed_choices": 0,
+        "total": 1024,
+        "policy": 0.0,
+        "kv": 0.0,
+        "recurrent": 0.0,
+        "predicted_belief": 0.0,
+        "record": 0.0,
+        "next_map": 0.0
+      }
+    }
+  },
+  "updates": {
+    "native": {
+      "warmed_seconds": 5.45252702200105,
+      "selector_seconds": 3.2846407855004145,
+      "max_gib": 3.0687155723571777,
+      "histogram_l1_vs_native": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "histogram_l1_vs_previous": [
+        0,
+        30,
+        36,
+        30,
+        40
+      ],
+      "max_g1_delta": 0.0
+    },
+    "layout": {
+      "warmed_seconds": 4.754763395999362,
+      "selector_seconds": 2.5766278957507893,
+      "max_gib": 3.0687193870544434,
+      "histogram_l1_vs_native": [
+        0,
+        40,
+        34,
+        38,
+        34
+      ],
+      "histogram_l1_vs_previous": [
+        0,
+        28,
+        24,
+        34,
+        22
+      ],
+      "max_g1_delta": 2.105953171849251e-06
+    },
+    "graph": {
+      "warmed_seconds": 3.709492322249389,
+      "selector_seconds": 1.5234268734993748,
+      "max_gib": 3.1417317390441895,
+      "histogram_l1_vs_native": [
+        0,
+        28,
+        32,
+        22,
+        30
+      ],
+      "histogram_l1_vs_previous": [
+        0,
+        32,
+        24,
+        28,
+        32
+      ],
+      "max_g1_delta": 1.189415343105793e-06
+    }
+  }
+}

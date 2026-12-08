@@ -1,0 +1,40 @@
+{
+  "ms_per_stream_frame": {
+    "active": 0.3767240214842941,
+    "scheduled": 0.29024243465909777
+  },
+  "frames": 12288,
+  "resets": 34,
+  "chunks": 24,
+  "bit_equal_read_chunks": 24,
+  "max_read_abs": 0.0,
+  "relative_read_error": 0.0,
+  "loss_bit_equal": true,
+  "loss_difference_pp": {
+    "previous_still": 0.0,
+    "s0_previous_still": 0.0,
+    "previous_moved": 0.0,
+    "s0_previous_moved": 0.0,
+    "recent_return": 0.0,
+    "s0_recent_return": 0.0,
+    "archived": 0.0,
+    "s0_archived": 0.0,
+    "archived_exact_pose": 0.0,
+    "s0_archived_exact_pose": 0.0,
+    "archived_unseen_pose": 0.0,
+    "s0_archived_unseen_pose": 0.0,
+    "archived_changed_written": 0.0,
+    "s0_archived_changed_written": 0.0,
+    "new": 0.0,
+    "s0_new": 0.0,
+    "hud": 0.0,
+    "s0_hud": 0.0,
+    "glimpse": 0.0,
+    "s0_glimpse": 0.0,
+    "lighting": 0.0,
+    "s0_lighting": 0.0,
+    "full": 0.0,
+    "s0_full": 0.0
+  },
+  "strict_parity_passed": true
+}

@@ -1,0 +1,29 @@
+{
+ "pacman": {
+  "transitions": 64201,
+  "bits_key_about_next_motion": 0.3191,
+  "bits_next_motion_uncertainty_given_current": 0.5768,
+  "share_of_uncertainty_the_key_explains": 0.553,
+  "motion_changes_per_frame": 0.0907,
+  "key_differs_from_current_motion": 0.1977,
+  "changes_where_next_motion_equals_key": 0.752,
+  "speed_px_per_frame_median": 2.5,
+  "cell_fraction_per_frame": 0.0781,
+  "frames_to_cross_a_cell": 12.8
+ },
+ "craftax": {
+  "transitions": 303889,
+  "bits_action_about_next_motion_and_facing": 1.4142,
+  "bits_uncertainty_given_current": 1.7544,
+  "share_of_uncertainty_the_action_explains": 0.806,
+  "player_moves_per_frame": 0.3539,
+  "cell_fraction_per_move": 1.0,
+  "motion_or_facing_changes_per_frame": 0.4329
+ },
+ "cells_changed_per_transition": {
+  "pacman_median": 8.0,
+  "pacman_mean": 6.9,
+  "craftax_median": 63.0,
+  "craftax_mean": 52.5
+ }
+}

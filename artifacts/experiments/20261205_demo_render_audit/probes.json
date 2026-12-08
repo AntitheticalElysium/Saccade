@@ -1,0 +1,100 @@
+{
+  "fit_episodes": 70,
+  "calibration_episodes": 18,
+  "dev_episodes": 167,
+  "ready": {
+    "central": {
+      "threshold": -10.203553199768066,
+      "positives": 23179,
+      "negatives": 132728,
+      "recall": 1.0,
+      "false_rate": 0.005371888373214393
+    },
+    "whole": {
+      "threshold": -5.402460098266602,
+      "positives": 23179,
+      "negatives": 132728,
+      "recall": 1.0,
+      "false_rate": 0.0038123078777650534
+    }
+  },
+  "rollout": {
+    "deaths": {
+      "frames": 67,
+      "factual_ready": 80,
+      "pixel": {
+        "n": 80,
+        "episodes": 72,
+        "any": 12,
+        "two_consecutive": 10,
+        "while_factual_ready": 12
+      },
+      "central": {
+        "n": 80,
+        "episodes": 72,
+        "any": 15,
+        "two_consecutive": 13,
+        "while_factual_ready": 13
+      },
+      "whole": {
+        "n": 80,
+        "episodes": 72,
+        "any": 15,
+        "two_consecutive": 13,
+        "while_factual_ready": 13
+      }
+    },
+    "control": {
+      "frames": 67,
+      "factual_ready": 0,
+      "pixel": {
+        "n": 302,
+        "episodes": 161,
+        "any": 7,
+        "two_consecutive": 6,
+        "while_factual_ready": 0
+      },
+      "central": {
+        "n": 302,
+        "episodes": 161,
+        "any": 20,
+        "two_consecutive": 13,
+        "while_factual_ready": 0
+      },
+      "whole": {
+        "n": 302,
+        "episodes": 161,
+        "any": 14,
+        "two_consecutive": 11,
+        "while_factual_ready": 0
+      }
+    }
+  },
+  "score": {
+    "nonzero": {
+      "n": 148886,
+      "exact": 0.11563881090230109,
+      "median_error": 270.0,
+      "mean_error": 1258.5129562215386
+    },
+    "score_change": {
+      "n": 41870,
+      "exact": 0.10718891807977071,
+      "median_error": 280.0,
+      "mean_error": 1320.6627657033675
+    },
+    "unseen_score": {
+      "n": 10178,
+      "exact": 0.0002947533896639811,
+      "median_error": 9215.0,
+      "mean_error": 9401.63195126744
+    }
+  },
+  "reward_bin_ceiling": {
+    "n": 155740,
+    "n_scoring": 41870,
+    "exact_rounded": 0.9999807476997375,
+    "exact_rounded_scoring": 0.99992835521698,
+    "mixed_bins": []
+  }
+}

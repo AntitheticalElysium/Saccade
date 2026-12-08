@@ -1,0 +1,296 @@
+{
+  "long_stress": {
+    "baseline": {
+      "episode_46": {
+        "old": {
+          "starts": 3,
+          "single_frame_interruptions": 0,
+          "max_death": 157,
+          "finishes_animation": 2,
+          "death_pixels_moved": 1,
+          "ready_after_death": 0,
+          "last": 2,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "stable": {
+          "starts": 3,
+          "single_frame_interruptions": 0,
+          "max_death": 155,
+          "finishes_animation": 2,
+          "death_pixels_moved": 0,
+          "ready_after_death": 0,
+          "last": 4,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "latent": {
+          "starts": 3,
+          "single_frame_interruptions": 0,
+          "max_death": 35,
+          "finishes_animation": 2,
+          "death_pixels_moved": 0,
+          "ready_after_death": 2,
+          "last": 4,
+          "lost_lives": 2,
+          "gained_lives": 0
+        }
+      }
+    },
+    "steer": {
+      "episode_46": {
+        "old": {
+          "starts": 16,
+          "single_frame_interruptions": 3,
+          "max_death": 110,
+          "finishes_animation": 2,
+          "death_pixels_moved": 175,
+          "ready_after_death": 0,
+          "last": 2,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "stable": {
+          "starts": 11,
+          "single_frame_interruptions": 0,
+          "max_death": 121,
+          "finishes_animation": 2,
+          "death_pixels_moved": 0,
+          "ready_after_death": 1,
+          "last": 2,
+          "lost_lives": 1,
+          "gained_lives": 0
+        },
+        "latent": {
+          "starts": 11,
+          "single_frame_interruptions": 1,
+          "max_death": 46,
+          "finishes_animation": 2,
+          "death_pixels_moved": 0,
+          "ready_after_death": 2,
+          "last": 2,
+          "lost_lives": 2,
+          "gained_lives": 0
+        }
+      }
+    },
+    "expanded": {
+      "episode_46": {
+        "old": {
+          "starts": 11,
+          "single_frame_interruptions": 1,
+          "max_death": 95,
+          "finishes_animation": 3,
+          "death_pixels_moved": 104,
+          "ready_after_death": 1,
+          "last": 1,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "stable": {
+          "starts": 6,
+          "single_frame_interruptions": 0,
+          "max_death": 95,
+          "finishes_animation": 3,
+          "death_pixels_moved": 0,
+          "ready_after_death": 1,
+          "last": 1,
+          "lost_lives": 1,
+          "gained_lives": 0
+        },
+        "latent": {
+          "starts": 7,
+          "single_frame_interruptions": 0,
+          "max_death": 95,
+          "finishes_animation": 3,
+          "death_pixels_moved": 0,
+          "ready_after_death": 3,
+          "last": 1,
+          "lost_lives": 2,
+          "gained_lives": 0
+        }
+      }
+    }
+  },
+  "long_actor_priority": {
+    "constrained": {
+      "episode_46": {
+        "old": {
+          "starts": 17,
+          "single_frame_interruptions": 1,
+          "max_death": 81,
+          "finishes_animation": 2,
+          "death_pixels_moved": 120,
+          "ready_after_death": 1,
+          "last": 0,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "stable": {
+          "starts": 12,
+          "single_frame_interruptions": 0,
+          "max_death": 81,
+          "finishes_animation": 2,
+          "death_pixels_moved": 0,
+          "ready_after_death": 1,
+          "last": 0,
+          "lost_lives": 1,
+          "gained_lives": 0
+        },
+        "latent": {
+          "starts": 14,
+          "single_frame_interruptions": 0,
+          "max_death": 35,
+          "finishes_animation": 2,
+          "death_pixels_moved": 0,
+          "ready_after_death": 2,
+          "last": 0,
+          "lost_lives": 2,
+          "gained_lives": 0
+        }
+      }
+    }
+  },
+  "long_qualification": {
+    "constrained": {
+      "episode_46": {
+        "old": {
+          "starts": 7,
+          "single_frame_interruptions": 0,
+          "max_death": 8,
+          "finishes_animation": 0,
+          "death_pixels_moved": 8,
+          "ready_after_death": 1,
+          "last": 0,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "stable": {
+          "starts": 4,
+          "single_frame_interruptions": 0,
+          "max_death": 8,
+          "finishes_animation": 0,
+          "death_pixels_moved": 0,
+          "ready_after_death": 1,
+          "last": 0,
+          "lost_lives": 1,
+          "gained_lives": 0
+        },
+        "latent": {
+          "starts": 4,
+          "single_frame_interruptions": 0,
+          "max_death": 8,
+          "finishes_animation": 0,
+          "death_pixels_moved": 0,
+          "ready_after_death": 1,
+          "last": 0,
+          "lost_lives": 1,
+          "gained_lives": 0
+        }
+      },
+      "episode_13": {
+        "old": {
+          "starts": 11,
+          "single_frame_interruptions": 1,
+          "max_death": 31,
+          "finishes_animation": 0,
+          "death_pixels_moved": 29,
+          "ready_after_death": 0,
+          "last": 2,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "stable": {
+          "starts": 8,
+          "single_frame_interruptions": 0,
+          "max_death": 45,
+          "finishes_animation": 1,
+          "death_pixels_moved": 0,
+          "ready_after_death": 0,
+          "last": 0,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "latent": {
+          "starts": 8,
+          "single_frame_interruptions": 0,
+          "max_death": 41,
+          "finishes_animation": 1,
+          "death_pixels_moved": 0,
+          "ready_after_death": 1,
+          "last": 0,
+          "lost_lives": 1,
+          "gained_lives": 0
+        }
+      },
+      "episode_45": {
+        "old": {
+          "starts": 4,
+          "single_frame_interruptions": 0,
+          "max_death": 118,
+          "finishes_animation": 1,
+          "death_pixels_moved": 54,
+          "ready_after_death": 0,
+          "last": 2,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "stable": {
+          "starts": 4,
+          "single_frame_interruptions": 0,
+          "max_death": 118,
+          "finishes_animation": 1,
+          "death_pixels_moved": 0,
+          "ready_after_death": 0,
+          "last": 2,
+          "lost_lives": 0,
+          "gained_lives": 0
+        },
+        "latent": {
+          "starts": 4,
+          "single_frame_interruptions": 0,
+          "max_death": 36,
+          "finishes_animation": 1,
+          "death_pixels_moved": 0,
+          "ready_after_death": 1,
+          "last": 2,
+          "lost_lives": 1,
+          "gained_lives": 0
+        }
+      }
+    }
+  },
+  "factual": {
+    "count": 40,
+    "median_nominal_duration": 40.0,
+    "stats": {
+      "old": {
+        "die2": 16,
+        "die8": 16,
+        "ready2": 40,
+        "ready8": 40,
+        "false_death": 145,
+        "lives_ready_by3": 40,
+        "death_pose_motion": 191
+      },
+      "stable": {
+        "die2": 17,
+        "die8": 17,
+        "ready2": 40,
+        "ready8": 40,
+        "false_death": 132,
+        "lives_ready_by3": 40,
+        "death_pose_motion": 0
+      },
+      "latent": {
+        "die2": 17,
+        "die8": 17,
+        "ready2": 40,
+        "ready8": 40,
+        "false_death": 132,
+        "lives_ready_by3": 40,
+        "death_pose_motion": 0
+      }
+    }
+  }
+}

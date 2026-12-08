@@ -1,0 +1,282 @@
+{
+  "steps": 256,
+  "warm_mean_ms": 11364.568328857422,
+  "rows": [
+    {
+      "update": 1,
+      "cuda_ms": {
+        "data": 34.795745849609375,
+        "chooser_prepare": 228.5924835205078,
+        "metadata": 0.7541760206222534,
+        "carry_in": 47.80032014846802,
+        "route": 4.316960036754608,
+        "carry_out": 49.553215980529785,
+        "loss_forward": 4030.5570678710938,
+        "backward": 6950.188049316406,
+        "bookkeeping": 17.470847964286804,
+        "grad_checks": 7.787583827972412,
+        "optimizer": 6.21676778793335,
+        "chooser_learn": 58.787391662597656
+      },
+      "cpu_ms": {
+        "data": 34.722623000561725,
+        "chooser_prepare": 228.54459399968619,
+        "metadata": 0.7273299997905269,
+        "carry_in": 1.4989370065450203,
+        "route": 50.032305993227055,
+        "carry_out": 125.41003000296769,
+        "loss_forward": 4019.473123997159,
+        "backward": 6850.126190998708,
+        "bookkeeping": 126.9737820039154,
+        "grad_checks": 7.761138997011585,
+        "optimizer": 5.5187380021379795,
+        "chooser_learn": 59.40378100058297
+      },
+      "memory_events": {
+        "num_alloc_retries": 0,
+        "num_sync_all_streams": 0,
+        "num_device_alloc": 300,
+        "num_device_free": 0
+      },
+      "allocated_mib": 516.9833984375,
+      "reserved_mib": 4254.0,
+      "wall_ms": 11388.756036758423
+    },
+    {
+      "update": 2,
+      "cuda_ms": {
+        "data": 35.058815002441406,
+        "chooser_prepare": 215.46316528320312,
+        "metadata": 0.7360960245132446,
+        "carry_in": 47.9334397315979,
+        "route": 3.722527951002121,
+        "carry_out": 49.282368183135986,
+        "loss_forward": 4016.8956604003906,
+        "backward": 6931.689514160156,
+        "bookkeeping": 15.864416122436523,
+        "grad_checks": 9.0763521194458,
+        "optimizer": 6.6545281410217285,
+        "chooser_learn": 56.136959075927734
+      },
+      "cpu_ms": {
+        "data": 34.983202000148594,
+        "chooser_prepare": 215.41201199943316,
+        "metadata": 0.7151770005293656,
+        "carry_in": 1.4094030047999695,
+        "route": 49.71773699799087,
+        "carry_out": 126.70419300411595,
+        "loss_forward": 4007.2530939978606,
+        "backward": 6834.154141994077,
+        "bookkeeping": 121.39295599990874,
+        "grad_checks": 9.050973003468243,
+        "optimizer": 4.4701369988615625,
+        "chooser_learn": 58.23107100150082
+      },
+      "memory_events": {
+        "num_alloc_retries": 0,
+        "num_sync_all_streams": 0,
+        "num_device_alloc": 21,
+        "num_device_free": 0
+      },
+      "allocated_mib": 505.3974609375,
+      "reserved_mib": 4334.0,
+      "wall_ms": 11340.676546096802
+    },
+    {
+      "update": 3,
+      "cuda_ms": {
+        "data": 34.47507095336914,
+        "chooser_prepare": 216.59616088867188,
+        "metadata": 0.7859200239181519,
+        "carry_in": 48.26617622375488,
+        "route": 4.436768054962158,
+        "carry_out": 48.65817642211914,
+        "loss_forward": 4058.271453857422,
+        "backward": 6951.137268066406,
+        "bookkeeping": 16.59763193130493,
+        "grad_checks": 9.178943634033203,
+        "optimizer": 5.8970561027526855,
+        "chooser_learn": 57.58156967163086
+      },
+      "cpu_ms": {
+        "data": 34.41015200223774,
+        "chooser_prepare": 216.5477760026988,
+        "metadata": 0.7517049998568837,
+        "carry_in": 1.4513080022879876,
+        "route": 50.64048600252136,
+        "carry_out": 134.4249630055856,
+        "loss_forward": 4047.9564610031957,
+        "backward": 6851.653080997494,
+        "bookkeeping": 124.76665200301795,
+        "grad_checks": 9.135830998275196,
+        "optimizer": 4.07273899691063,
+        "chooser_learn": 59.31696799962083
+      },
+      "memory_events": {
+        "num_alloc_retries": 0,
+        "num_sync_all_streams": 0,
+        "num_device_alloc": 10,
+        "num_device_free": 0
+      },
+      "allocated_mib": 505.39697265625,
+      "reserved_mib": 4392.0,
+      "wall_ms": 11404.760599136353
+    },
+    {
+      "update": 4,
+      "cuda_ms": {
+        "data": 35.19571304321289,
+        "chooser_prepare": 216.27561950683594,
+        "metadata": 0.8108800053596497,
+        "carry_in": 47.60985612869263,
+        "route": 3.8893120288848877,
+        "carry_out": 48.81334400177002,
+        "loss_forward": 4014.279052734375,
+        "backward": 6924.156921386719,
+        "bookkeeping": 18.115327954292297,
+        "grad_checks": 7.981791973114014,
+        "optimizer": 5.869279861450195,
+        "chooser_learn": 58.07436752319336
+      },
+      "cpu_ms": {
+        "data": 35.13105699676089,
+        "chooser_prepare": 216.22950799792306,
+        "metadata": 0.7799900013196748,
+        "carry_in": 1.4101709966780618,
+        "route": 49.602151000726735,
+        "carry_out": 126.5691920016252,
+        "loss_forward": 4002.8166320043965,
+        "backward": 6822.760067992931,
+        "bookkeeping": 129.44163300198852,
+        "grad_checks": 7.95914099944639,
+        "optimizer": 3.9125920011429116,
+        "chooser_learn": 59.938207999948645
+      },
+      "memory_events": {
+        "num_alloc_retries": 0,
+        "num_sync_all_streams": 0,
+        "num_device_alloc": 2,
+        "num_device_free": 0
+      },
+      "allocated_mib": 505.40185546875,
+      "reserved_mib": 4396.0,
+      "wall_ms": 11333.908081054688
+    },
+    {
+      "update": 5,
+      "cuda_ms": {
+        "data": 35.24086380004883,
+        "chooser_prepare": 225.59046936035156,
+        "metadata": 0.7737280130386353,
+        "carry_in": 47.56377601623535,
+        "route": 3.909215956926346,
+        "carry_out": 49.30115270614624,
+        "loss_forward": 4039.5198364257812,
+        "backward": 6887.826416015625,
+        "bookkeeping": 15.166176080703735,
+        "grad_checks": 9.520768165588379,
+        "optimizer": 5.866943836212158,
+        "chooser_learn": 56.28211212158203
+      },
+      "cpu_ms": {
+        "data": 35.1645800001279,
+        "chooser_prepare": 225.539174000005,
+        "metadata": 0.7457679967046715,
+        "carry_in": 1.4064679999137297,
+        "route": 49.57798898976762,
+        "carry_out": 130.16749599410105,
+        "loss_forward": 4027.408394002123,
+        "backward": 6790.061738000077,
+        "bookkeeping": 123.62320599640952,
+        "grad_checks": 9.483989997534081,
+        "optimizer": 3.9947260011103936,
+        "chooser_learn": 58.06778199985274
+      },
+      "memory_events": {
+        "num_alloc_retries": 0,
+        "num_sync_all_streams": 0,
+        "num_device_alloc": 1,
+        "num_device_free": 0
+      },
+      "allocated_mib": 505.4013671875,
+      "reserved_mib": 4416.0,
+      "wall_ms": 11328.677892684937
+    },
+    {
+      "update": 6,
+      "cuda_ms": {
+        "data": 33.99635314941406,
+        "chooser_prepare": 216.088134765625,
+        "metadata": 0.781823992729187,
+        "carry_in": 47.56172800064087,
+        "route": 4.321503967046738,
+        "carry_out": 48.82265567779541,
+        "loss_forward": 4057.8133850097656,
+        "backward": 6960.281555175781,
+        "bookkeeping": 16.54147183895111,
+        "grad_checks": 8.93990421295166,
+        "optimizer": 5.803264141082764,
+        "chooser_learn": 61.151710510253906
+      },
+      "cpu_ms": {
+        "data": 33.928594002645696,
+        "chooser_prepare": 216.0377239997615,
+        "metadata": 0.755544999265112,
+        "carry_in": 1.516959000582574,
+        "route": 49.804342997958884,
+        "carry_out": 126.66955199892982,
+        "loss_forward": 4047.1645410107158,
+        "backward": 6854.808122996474,
+        "bookkeeping": 131.01159999496303,
+        "grad_checks": 8.899555999960285,
+        "optimizer": 3.9229289977811277,
+        "chooser_learn": 62.94355899808579
+      },
+      "memory_events": {
+        "num_alloc_retries": 0,
+        "num_sync_all_streams": 0,
+        "num_device_alloc": 0,
+        "num_device_free": 0
+      },
+      "allocated_mib": 505.40625,
+      "reserved_mib": 4416.0,
+      "wall_ms": 11414.818525314331
+    }
+  ],
+  "peak_alloc_mib": 3879.0908203125,
+  "peak_reserved_mib": 4416.0,
+  "warm_events": {
+    "num_alloc_retries": 0,
+    "num_sync_all_streams": 0,
+    "num_device_alloc": 34,
+    "num_device_free": 0
+  },
+  "warm_mean_gpu_ms": {
+    "data": 34.79336318969727,
+    "chooser_prepare": 218.0027099609375,
+    "metadata": 0.7776896119117737,
+    "carry_in": 47.78699522018432,
+    "route": 4.05586559176445,
+    "carry_out": 48.97553939819336,
+    "loss_forward": 4037.355877685547,
+    "backward": 6931.018334960938,
+    "bookkeeping": 16.45700478553772,
+    "grad_checks": 8.93955202102661,
+    "optimizer": 6.018214416503906,
+    "chooser_learn": 57.84534378051758
+  },
+  "warm_mean_host_ms": {
+    "data": 34.72351700038416,
+    "chooser_prepare": 217.9532387999643,
+    "metadata": 0.7496369995351415,
+    "carry_in": 1.4388618008524645,
+    "route": 49.86854119779309,
+    "carry_out": 128.90707920087152,
+    "loss_forward": 4026.5198244036583,
+    "backward": 6830.68743039621,
+    "bookkeeping": 126.04720939925755,
+    "grad_checks": 8.90589819973684,
+    "optimizer": 4.074624599161325,
+    "chooser_learn": 59.699517599801766
+  }
+}

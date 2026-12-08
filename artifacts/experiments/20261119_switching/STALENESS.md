@@ -58,3 +58,31 @@ error against checkpoint k + 1's tokens; fresh error = checkpoint k + 1's own.
   checkpoint 2).
 - **As a P2 fine-tune (encoder frozen) a cache would be nearly free of staleness**, but a 2,000-6,000-update fine-tune
   does not need one.
+
+## Cost and accuracy of rebuilding at policy adoption (11-23)
+
+`snapshot_rebuild_audit.py` uses frozen P1.5 checkpoint 10 on six randomly selected DEV
+episodes with at least 2,049 actions. It replays the same stored frames, actions, outcomes
+and seeded fixations, beginning either at episode start or 256 frames before the endpoint.
+Full timings are the median of three synchronized runs per episode after warmup. They include
+host-to-device transfer of preloaded arrays, perception, the record and Mamba. Disk I/O,
+the denoiser context cache and future agent tokens are outside the timing.
+
+| Frames since episode start | Median full (ms) | Median recent 256 (ms) | Predicted-belief RMS difference, median | Largest change in native positive-reward forecast |
+|---:|---:|---:|---:|---:|
+| 256 | 42.2 | 41.7 | 0 | 0 pp |
+| 1,024 | 167.1 | 41.7 | 0.155 | 0.023 pp |
+| 2,048 | 336.8 | 41.8 | 0.153 | 1.832 pp |
+
+These are same-weights history-length comparisons, neither a cross-version state-drift test
+nor proof of a sufficient window for motor choice, gaze, and full world rollouts.
+
+The companion replay calculation uses the labelled 2,558,440-transition corpus. Assuming
+uniform transition-level sampling plus one priority replay of each incoming frame, at
+10,000 real steps the expected live fraction is 0.389% in the uniform stream and 6.615%
+overall at replay ratio 16. At 100,000 real steps the two fractions are 3.762% and 9.777%.
+These are mixture expectations; log the actual source fractions separately for the world,
+value, and dream starts once stream sampling and queue semantics are implemented.
+
+Reproduce with
+`JAX_PLATFORMS=cpu OMP_NUM_THREADS=1 MAMBA_DETERMINISTIC=1 .venv/bin/python -m artifacts.experiments.20261119_switching.snapshot_rebuild_audit`.

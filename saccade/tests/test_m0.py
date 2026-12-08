@@ -90,6 +90,28 @@ def test_perception_is_causal_frame_local_and_bounded(cfg):
     assert max(float(t.abs().max()) for t in P.parts()) < 3.0
 
 
+def test_fovea_checkpoint_pieces_equal_stored_activations(cfg):
+    """AP1-P (32 px cells): the fovea recomputed in pieces of frames gives the stored path's tokens and gradients."""
+    c = copy.deepcopy(cfg)
+    c["perception"]["cell"] = 32
+    torch.manual_seed(0)
+    per = M.Perception(c)
+    frames = torch.randint(0, 256, (2, 3, 288, 288, 3), dtype=torch.uint8)
+    fix = torch.randint(1, 8, (2, 3, 2))
+    out = {}
+    for piece in (None, 4):
+        per.piece = piece
+        per.zero_grad()
+        g = per(frames, fix).g
+        g.square().sum().backward()
+        out[piece] = g.detach(), [p.grad.clone() for p in per.fovea.parameters()]
+    assert torch.equal(out[None][0], out[4][0])
+    with torch.no_grad():                                                 # without gradients: pieces, no recomputation
+        assert torch.equal(per(frames, fix).g, out[None][0])
+    for a, b in zip(out[None][1], out[4][1]):                         # weight gradients summed piece by piece: fp32
+        assert torch.allclose(a, b, rtol=1e-4, atol=1e-5)                # addition order only
+
+
 def test_periphery_is_equivariant_to_whole_cell_shifts(cfg):
     torch.manual_seed(0)
     per = M.Perception(cfg).eval()
@@ -461,21 +483,34 @@ def test_dense_streaming_equals_chunked(cfg):
                     assert torch.allclose(o[0, 0], r[b, t], atol=1e-4), (b, t)
 
 
-def test_dense_physical_outputs_ignore_glimpse_and_fixation(cfg):
-    """Decision 1 holds with dense temporal layers: periphery and lighting outputs depend on neither the glimpse inputs
-    (any frame), nor the glimpse code, nor the fixation; glimpse outputs do."""
-    c, den = _f4(cfg)
-    B, T = 2, 7
+@pytest.mark.parametrize("past", [False, True])
+def test_dense_physical_outputs_ignore_glimpse_and_fixation(cfg, past):
+    """Decision 1 holds with dense temporal layers: periphery and lighting outputs depend on neither their frame's
+    glimpse input, glimpse code nor fixation; glimpse outputs do. Earlier frames' glimpses: never read without
+    past_glimpses; with it (12-03) read by every later frame of the window, and never by earlier ones."""
+    c = copy.deepcopy(cfg)
+    c["denoiser"]["past_glimpses"] = past
+    c, den = _f4(c)
+    B, T, s = 2, 7, 3
     x, mem, _, act, fix, _ = _den_inputs(c, B, T)
     episode, valid = torch.zeros(B, T, dtype=torch.long), torch.ones(B, T, dtype=torch.bool)
     g2 = torch.Generator().manual_seed(9)
     x2 = (x[0], torch.randn(x[1].shape, generator=g2), x[2])
     fix2 = torch.randint(1, 8, fix.shape, generator=g2)
+    code, code2 = (_codes(B, T, 1), _codes(B, T, 2)), (_codes(B, T, 1), _codes(B, T, 3))
+    at = lambda new, old, j: torch.cat([old[:, :j], new[:, j:j + 1], old[:, j + 1:]], 1)   # frame j's from new
     with torch.no_grad():
-        a = den(x, (_codes(B, T, 1), _codes(B, T, 2)), act, mem, fix, episode, valid)
-        b = den(x2, (_codes(B, T, 1), _codes(B, T, 3)), act, mem, fix2, episode, valid)
-    assert torch.equal(a[0], b[0]) and torch.equal(a[2], b[2])
+        a = den(x, code, act, mem, fix, episode, valid)
+        b = den(x2, code2, act, mem, fix2, episode, valid)
+        one = den((x[0], at(x2[1], x[1], s), x[2]), (code[0], at(code2[1], code[1], s)), act, mem, at(fix2, fix, s),
+                  episode, valid)
     assert not torch.allclose(a[1], b[1])
+    for i in (0, 2):
+        assert torch.equal(a[i][:, :s + 1], one[i][:, :s + 1])           # frame s and earlier: never its glimpse
+        if past:
+            assert not torch.allclose(a[i][:, s + 1], one[i][:, s + 1])  # the next frame reads it
+        else:
+            assert torch.equal(a[i], b[i])
 
 
 def test_dense_glimpse_step_equals_full_step(cfg):

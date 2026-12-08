@@ -173,7 +173,10 @@ class FrameMemory(PL.PlaceMemory):
         on the score). Returns the pin rows {content, fth, facts, kok, xq, belief, frames, fok} [Q, ...]."""
         Fm = max(int(t.max()), 1)
         f_, ok, mc = self.facts(b, t, xq, Fm, unc_now, memcell=True)
-        s = score(f_, belief).masked_fill(~ok, -float("inf"))
+        # A separately trained selector owns the fetch only. The caller's
+        # score is still the denoiser's within-read weighting and null gate.
+        selector = self.p.get("selector", score)
+        s = selector(f_, belief).masked_fill(~ok, -float("inf"))
         sv, si = s.flip(-1).sort(dim=-1, descending=True, stable=True)
         si = Fm - 1 - si
         K = k + explore

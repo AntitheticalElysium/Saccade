@@ -72,10 +72,10 @@ class Head(nn.Module):
 
 def coarse(perception, frames):
     """The world's own periphery / lighting operations; never computes a fine crop."""
-    lead = frames.shape[:-3]; f = frames.reshape(-1, 63, 63, 3); x = f.float() / 255
+    lead = frames.shape[:-3]; f = frames.reshape(-1, *frames.shape[-3:]); x = f.float() / 255; n = perception.cell
     v = M.out_map(perception.light(torch.cat([x.mean((1, 2)), x.std((1, 2))], -1)), perception.s)
-    cells = f.reshape(-1, 9, 7, 9, 7, 3).permute(0, 1, 3, 5, 2, 4).reshape(-1, 3, 7, 7).float()
-    cells = torch.round(F.adaptive_avg_pool2d(cells, perception.acuity)) if perception.acuity < 7 else cells
+    cells = f.reshape(-1, 9, n, 9, n, 3).permute(0, 1, 3, 5, 2, 4).reshape(-1, 3, n, n).float()
+    cells = torch.round(F.adaptive_avg_pool2d(cells, perception.acuity)) if perception.acuity < n else cells
     h = cells.reshape(len(f), 81, -1) / 127.5 - 1
     for layer, film in zip(perception.p_layers, perception.film):
         gain, shift = film(v).unsqueeze(1).chunk(2, -1); h = F.gelu(layer(h)) * (1 + gain) + shift
@@ -201,10 +201,10 @@ class Controller:
     def prepare(self, chunk, streams):
         from saccade import train as TR                                  # train imports this module
         prefix, H = self.cfg["data"]["context_prefix"], self.policy["history"]; original = chunk["fixation"].copy()
-        fr = torch.as_tensor(chunk["frames"], device=self.device); parts = []
-        flat = fr.flatten(0, 1)
+        fr = torch.as_tensor(chunk["frames"]); parts = []               # on the host, moved piece by piece (32 px cells:
+        flat = fr.flatten(0, 1)                                          # a 256-step chunk's frames are 1.05 GB)
         for x in flat.split(self.policy["encoding_batch"]):
-            with TR.autocast(self.device, self.cfg): parts.append(coarse(self.model.perception, x))
+            with TR.autocast(self.device, self.cfg): parts.append(coarse(self.model.perception, x.to(self.device)))
         p = torch.cat([x[0] for x in parts]).reshape(*fr.shape[:2], 81, 16)
         v = torch.cat([x[1] for x in parts]).reshape(*fr.shape[:2], 8)
         xx, y = inputs(p, v, chunk, prefix, H)

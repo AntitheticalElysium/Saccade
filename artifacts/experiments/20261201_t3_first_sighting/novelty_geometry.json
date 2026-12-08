@@ -1,0 +1,55 @@
+{
+  "inmap_only": {
+    "requests": 473,
+    "cells": 2904,
+    "episodes": 34,
+    "new_memory_effect": [
+      15.369,
+      11.404,
+      19.816
+    ]
+  },
+  "out_of_map_only": {
+    "requests": 64,
+    "cells": 788,
+    "episodes": 5,
+    "new_memory_effect": [
+      5.7,
+      -8.705,
+      17.282
+    ]
+  },
+  "both": {
+    "requests": 4,
+    "cells": 50,
+    "episodes": 3,
+    "new_memory_effect": [
+      14.155,
+      7.702,
+      24.043
+    ]
+  },
+  "distance_one": {
+    "requests": 158,
+    "cells": 820,
+    "episodes": 33,
+    "new_memory_effect": [
+      11.186,
+      5.8,
+      18.114
+    ]
+  },
+  "distance_two_plus": {
+    "requests": 314,
+    "cells": 2041,
+    "episodes": 34,
+    "new_memory_effect": [
+      18.358,
+      13.468,
+      23.358
+    ]
+  },
+  "positive_penalty_ep": 31,
+  "novel_ep": 34,
+  "largest_episode_share_of_net": 0.10824707093824368
+}

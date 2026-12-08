@@ -1,0 +1,142 @@
+{
+  "quality": {
+    "staged_align": {
+      "full": [
+        -1.982,
+        -2.418,
+        -1.564
+      ],
+      "archived": [
+        -21.802,
+        -25.487,
+        -18.657
+      ],
+      "archived_exact_pose": [
+        -0.03,
+        -0.084,
+        0.01
+      ],
+      "archived_unseen_pose": [
+        -31.757,
+        -36.086,
+        -27.964
+      ],
+      "s0_archived_unseen_pose": [
+        -29.371,
+        -35.122,
+        -24.797
+      ],
+      "new": [
+        -0.06,
+        -0.309,
+        0.19
+      ]
+    },
+    "view_tree": {
+      "full": [
+        -0.006,
+        -0.034,
+        0.008
+      ],
+      "archived": [
+        -0.001,
+        -0.002,
+        0.0
+      ],
+      "archived_exact_pose": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "archived_unseen_pose": [
+        -0.001,
+        -0.003,
+        0.0
+      ],
+      "s0_archived_unseen_pose": [
+        -0.002,
+        -0.008,
+        0.0
+      ],
+      "new": [
+        0.009,
+        -0.03,
+        0.051
+      ]
+    },
+    "cell_tree": {
+      "full": [
+        0.104,
+        0.011,
+        0.219
+      ],
+      "archived": [
+        0.117,
+        -0.009,
+        0.314
+      ],
+      "archived_exact_pose": [
+        0.002,
+        -0.017,
+        0.028
+      ],
+      "archived_unseen_pose": [
+        0.195,
+        -0.014,
+        0.507
+      ],
+      "s0_archived_unseen_pose": [
+        0.225,
+        -0.126,
+        0.708
+      ],
+      "new": [
+        -0.083,
+        -0.239,
+        0.058
+      ]
+    }
+  },
+  "ms_per_request": {
+    "cell_tree_all_read": 0.025740830175724483,
+    "cell_tree_all_route": 0.278823191894606,
+    "cell_tree_sampled_route": 0.6581575942308203,
+    "only_memo_all_read": 0.026296638378875414,
+    "only_memo_all_route": 0.0709251110351472,
+    "only_memo_sampled_route": 0.08419161298084313,
+    "staged_align_all_read": 0.026636843457072956,
+    "staged_align_all_route": 0.13842767773437625,
+    "staged_align_sampled_route": 0.2378458149037827,
+    "view_tree_all_read": 0.026461700585933556,
+    "view_tree_all_route": 0.1326517484375067,
+    "view_tree_sampled_route": 0.22709426346129755
+  },
+  "selected_archived_correct": {
+    "staged_align": [
+      35812,
+      2769,
+      2769
+    ],
+    "view_tree": [
+      35717,
+      2769,
+      2769
+    ],
+    "cell_tree": [
+      17701,
+      2769,
+      2769
+    ],
+    "only_memo": [
+      35812,
+      2769,
+      2769
+    ]
+  },
+  "mean_cell_candidates": 13.692737192612897,
+  "radius": 0.49452197551727295,
+  "footprint": [
+    6.50236701965332,
+    8.51485824584961
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": "d4mj_episode_store_v1",
+  "kind": "pacman_support_v4",
+  "complete": true,
+  "episodes": 5,
+  "transitions": 2514,
+  "observations": 2519,
+  "codec": "zlib6_packed",
+  "k_updates_per_frame": 6,
+  "frame": [
+    288,
+    224,
+    3
+  ],
+  "actions": [
+    "none",
+    "up",
+    "left",
+    "down",
+    "right"
+  ],
+  "engine_revision": "7407174c1d6a38be8cd230577489e39e0873145b",
+  "split_counts": {
+    "dev": 5
+  },
+  "episode_plan_sha256": {
+    "released_wire_episodes.jsonl": "83f4a3ca8c34226baeaec9cdd08346a87c7cc0836172e7d0c8f6b292bfe67680"
+  },
+  "monitor_fraction": 0.0,
+  "shards": [
+    {
+      "file": "shard-000000.pt",
+      "sha256": "93bd92e32cccbd7c59c95969e43e9c63ce250265b6a3442c196cf33b27e60e51",
+      "episodes": 5,
+      "transitions": 2514
+    }
+  ]
+}

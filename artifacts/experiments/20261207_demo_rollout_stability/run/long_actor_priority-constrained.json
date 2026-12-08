@@ -1,0 +1,73 @@
+{
+  "constrained": [
+    {
+      "frames": 720,
+      "real_active": 560,
+      "active_when_expected": 422,
+      "pac_visible": 447,
+      "pac_expected": 522,
+      "tracked_ghosts": 1535,
+      "ghost_expected": 1481,
+      "missing": [
+        102,
+        105,
+        131,
+        117,
+        154
+      ],
+      "raw_missing": [
+        42,
+        130,
+        183,
+        124,
+        190
+      ],
+      "within8": [
+        23,
+        25,
+        28,
+        13,
+        131
+      ],
+      "false": [
+        27,
+        137,
+        135,
+        147,
+        142
+      ],
+      "ghost_gap": 49,
+      "pac_gap": 17,
+      "moving": 252,
+      "path": 1187.2256670318948,
+      "jump": 0,
+      "predicted_phase": [
+        507,
+        41,
+        172,
+        0,
+        0,
+        0
+      ],
+      "case": "episode_46",
+      "episode": "pc4-dev-000046-0",
+      "index": 46,
+      "prefix": 42,
+      "seed": 5359631,
+      "end": false,
+      "reward": 2970.0,
+      "p50_ms": 109.18091350322356,
+      "p95_ms": 119.3186579948815,
+      "selected": [
+        59,
+        69,
+        86,
+        86,
+        92,
+        102,
+        112,
+        114
+      ]
+    }
+  ]
+}

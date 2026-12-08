@@ -1,0 +1,52 @@
+{
+  "v4_ckpt_10": {
+    "path": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261206_ap1_pacman_v4/run/world/ckpt_10.pt",
+    "update": 7813,
+    "frames": 12802048,
+    "credit_targets": null
+  },
+  "global_10313": {
+    "path": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261207_ap1p4_finetune/run/regraded/ckpt_30.pt",
+    "update": 10313,
+    "frames": 15362048,
+    "credit_targets": null
+  },
+  "stopped_4000": {
+    "path": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261207_ap1p4_finetune/run/regraded/ckpt_33.pt",
+    "update": 11813,
+    "frames": 16898048,
+    "credit_targets": null
+  },
+  "old_frozen_head": {
+    "sites": 608,
+    "targets": null,
+    "canonical_targets": [
+      "joint_outcome",
+      "future_visual"
+    ],
+    "reusable_credit": false
+  },
+  "monitor": {
+    "8813": 0.0020723154302686453,
+    "9313": 0.002073566662147641,
+    "9813": 0.0019008078379556537,
+    "10313": 0.0018271086737513542,
+    "10813": 0.0017987843602895737,
+    "11313": 0.0017870566807687283,
+    "11813": 0.001750436145812273
+  },
+  "last_wall_seconds_per_update": 5.91439162794749,
+  "frozen_smoke": {
+    "kind": "16-site frozen bootstrap smoke",
+    "world_updates": 0,
+    "labels": 16,
+    "alternatives": 49,
+    "read_chunks": 2,
+    "seconds": 68.97597862000111,
+    "peak_gib": 2.954220771789551,
+    "targets": [
+      "joint_outcome",
+      "future_visual"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "capacity": {
+    "packets": 21243,
+    "total_observations": 4217922,
+    "fork_roots": 9834,
+    "strict_roots": 5051,
+    "seed_families": 926,
+    "geometry": 209,
+    "possible_complete_observations": 3196102
+  },
+  "error": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+  "normalized_gate_shortfalls": {
+    "fork_roots": 0.0024,
+    "rate_ready_restart": 0.0341,
+    "rate_open_junction_legal_turn_executed": 0.019
+  },
+  "scale": 0.7,
+  "waves": [
+    "train1",
+    "train2"
+  ],
+  "compact_forks": true
+}

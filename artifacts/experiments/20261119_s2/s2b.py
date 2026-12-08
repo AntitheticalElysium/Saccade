@@ -186,6 +186,10 @@ def rollout(model, cfg, R, head, pol, enc, sub, grids, rows, plans, mode="free",
         bp, rs = rep(torch.cat(bps)), rep(torch.cat(rl))
         rm = rs                                                          # Mamba's record state (scan never writes in place)
         split = mode in ("dread_real", "mread_real")
+        record_age_test=mode in ("dread_newest","dread_older")
+        if record_age_test:
+            factual_record=rs
+            newest_difference=torch.zeros_like(rs)
         rin = S.window(model, enc, rr, P - 1)
         g = torch.Generator(device=DEV).manual_seed(20261119 + seed + bi); gg = torch.Generator(device=DEV).manual_seed(30261119 + seed + bi)
         cache = model.denoiser.new_cache()
@@ -220,7 +224,12 @@ def rollout(model, cfg, R, head, pol, enc, sub, grids, rows, plans, mode="free",
                 u = torch.rand(Bn, 1, device=DEV, generator=gg, dtype=torch.float64)
                 return centres[torch.searchsorted(prob.double().cumsum(-1), u).squeeze(-1).clamp(max=48)][:, None]
             with TR.autocast(DEV, cfg):
-                mem = S.cond(model.belief.memory(bp)[:, None], rs[:, None])
+                record_query=rs
+                if mode=="dread_newest":
+                    record_query=rs+newest_difference
+                elif mode=="dread_older":
+                    record_query=factual_record-newest_difference
+                mem = S.cond(model.belief.memory(bp)[:, None], record_query[:, None])
                 if gaze == "chooser":
                     parts, fx = M.sample(model.denoiser, dims, pa[:, None], mem, fix[:, None], cache, cfg, g, choose=choose)
                     fix = fx[:, 0]
@@ -242,6 +251,11 @@ def rollout(model, cfg, R, head, pol, enc, sub, grids, rows, plans, mode="free",
                 r_in, d_in = r, done
                 reads, _, next_rm = S.history(model, mrec_ev[0], state=rm)
                 next_rs = S.history(model, rec_ev[0], state=rs)[2] if split else next_rm
+                if record_age_test:
+                    fact=mix(real)[0]
+                    factual_record=S.history(model,fact,state=factual_record)[2]
+                    delta=(fact-parts[0])[...,None]*model.record.b
+                    newest_difference=torch.cat((delta.real.flatten(-2),delta.imag.flatten(-2)),-1)
                 emb = S.embed(model, M.Percept(*mam_ev, fix), reads)
                 nxt = plan[:, j] if j < H else torch.zeros_like(pa)
                 yy, carry = model.belief(model.belief.tokens(emb[:, None], r_in[:, None], d_in[:, None], nxt[:, None]), carry)

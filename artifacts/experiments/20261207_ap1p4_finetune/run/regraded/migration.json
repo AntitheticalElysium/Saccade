@@ -1,0 +1,51 @@
+{
+  "source_sha256": "14b7b58338db7a7f8f9c56a207cfd49434e72c569975655825c6b18979cbed2a",
+  "previous_sha256": "85739e56ee0c9cf085f554403b96c1b4dbbbd92dc9511a9b73a0d42b1ddb798d",
+  "state": {
+    "frames": 14338048,
+    "update": 9313,
+    "next_ckpt": 29
+  },
+  "old_grader_source": {
+    "saccade/model.py": "4ce738a51e84ebd0064a2e096be586f927dddc874c85906aa3aea36e0555f21d",
+    "saccade/train.py": "eea64965aebc6d950c7e7d2682fcce83c4bff3dcd7f12d4e37e63962a65c937f",
+    "saccade/data.py": "45883300934b4859eb9795fe313c78fd5395acec7ef7cef7f4d053f4e83f1fcc",
+    "saccade/chooser.py": "8e7c772b68d6dd1e44329959d8f8f5bf0e024c9eae3462e32f23e09fa468a6b0",
+    "saccade/m0.yaml": "61953c7452d390debd820948ecc065cddbc70cd604245e8d6013c083ad074489",
+    "saccade/predictive_eye.py": "3f55f9109ef84e5d5e9ca8f287c3bd790dbed567b32dabef5fc345e4989a9a3c",
+    "saccade/gaze_rollout.py": "76c91315bae6ea71ee894f6cb266a6b7240eede38351bf1b6998da9df55b920a",
+    "saccade/gaze_credit.py": "027bd9edd768411ca4471e660429e83fc6b51acd38a85742df9e39a99d2f0847",
+    "artifacts/experiments/20261207_ap1p4_finetune/caer_eye.py": "bcc3371edec519b2adc9e95d0bfc0eac5b9b4a8b6a6ecc433d51943f4e3a393d",
+    "artifacts/experiments/20261207_ap1p4_finetune/train.py": "f05c0edb554c4f19d1e597129ebc302977bb75dba5b7cf54196de643ee0a0831",
+    "artifacts/experiments/20261206_ap1_pacman_v4/capped_record.py": "1125c9e5d461c352ae950ec423bad4196946052099a6390b39a2ffd9a984a9b5",
+    "artifacts/experiments/20261207_ap1p4_finetune/continue_full.py": "52c9bb0cc02536e0a085ba61a507b8c3dffc40d5089154c8b37edf26ead03a20",
+    "artifacts/experiments/20261207_ap1p4_finetune/eye_qualification.py": "ece6748454a60878691bd7095a76d23b5718e2fd4716b08a2a9c385bae3b2bfb"
+  },
+  "old_eye": {
+    "rung": 0,
+    "served_version": 0,
+    "last_validation_frame": 14338048
+  },
+  "old_version": 0,
+  "retained_rung": 0,
+  "retained_served_version": 0,
+  "new_grader": "shared_coin_terminal_bank_v2",
+  "new_sources": {
+    "saccade/model.py": "4ce738a51e84ebd0064a2e096be586f927dddc874c85906aa3aea36e0555f21d",
+    "saccade/train.py": "eea64965aebc6d950c7e7d2682fcce83c4bff3dcd7f12d4e37e63962a65c937f",
+    "saccade/data.py": "45883300934b4859eb9795fe313c78fd5395acec7ef7cef7f4d053f4e83f1fcc",
+    "saccade/chooser.py": "8e7c772b68d6dd1e44329959d8f8f5bf0e024c9eae3462e32f23e09fa468a6b0",
+    "saccade/m0.yaml": "61953c7452d390debd820948ecc065cddbc70cd604245e8d6013c083ad074489",
+    "saccade/predictive_eye.py": "3f55f9109ef84e5d5e9ca8f287c3bd790dbed567b32dabef5fc345e4989a9a3c",
+    "saccade/gaze_rollout.py": "76c91315bae6ea71ee894f6cb266a6b7240eede38351bf1b6998da9df55b920a",
+    "saccade/gaze_credit.py": "027bd9edd768411ca4471e660429e83fc6b51acd38a85742df9e39a99d2f0847",
+    "artifacts/experiments/20261207_ap1p4_finetune/caer_eye.py": "bcc3371edec519b2adc9e95d0bfc0eac5b9b4a8b6a6ecc433d51943f4e3a393d",
+    "artifacts/experiments/20261207_ap1p4_finetune/train.py": "f05c0edb554c4f19d1e597129ebc302977bb75dba5b7cf54196de643ee0a0831",
+    "artifacts/experiments/20261206_ap1_pacman_v4/capped_record.py": "1125c9e5d461c352ae950ec423bad4196946052099a6390b39a2ffd9a984a9b5",
+    "artifacts/experiments/20261207_ap1p4_finetune/continue_full.py": "52c9bb0cc02536e0a085ba61a507b8c3dffc40d5089154c8b37edf26ead03a20",
+    "artifacts/experiments/20261207_ap1p4_finetune/eye_qualification.py": "ece6748454a60878691bd7095a76d23b5718e2fd4716b08a2a9c385bae3b2bfb",
+    "artifacts/experiments/20261207_eye_terminal_audit/resume_regraded.py": "a9b721fc005f698ded73c195fd19a0caa7f8789c237508d7a18303041fa40d55",
+    "artifacts/experiments/20261207_eye_terminal_audit/grader_v2.py": "8755d366289543f016e7c838e4a8b864c59495a4e7b0839b8f67e7c8474aaed6",
+    "artifacts/experiments/20261207_eye_terminal_audit/terminal.py": "482913ea8a129467b0a8c4504dc7ba421ff5ba5817ce67875255cfeed0e8cf81"
+  }
+}

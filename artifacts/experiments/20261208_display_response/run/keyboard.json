@@ -1,0 +1,62 @@
+{
+  "world_sha256": "7e862b02a7599be6a9b648ea3bd577abf555634203a76dee5475ad185d218216",
+  "eye_share": 1.0,
+  "stable_sampling": false,
+  "action_guidance": 1.0,
+  "action_burst": 0,
+  "fps_cap": 6,
+  "actor_bridge": false,
+  "actor_tracking": true,
+  "episode": "pc4-dev-000001-0",
+  "prefix": 42,
+  "commands": {
+    "Release": 9,
+    "Up": 7,
+    "Left": 7,
+    "Down": 5,
+    "Right": 7
+  },
+  "pellet_reader": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261207_display_bundle/run/jointlook5000/pellet-qualified.pt",
+  "threads": 2,
+  "device": "cuda",
+  "world": {
+    "frames": 35,
+    "p50_ms": 119.83991900342517,
+    "p95_ms": 124.42134920565877
+  },
+  "step_to_display": {
+    "frames": 35,
+    "p50_ms": 136.90137001685798,
+    "p95_ms": 142.60021658847108
+  },
+  "non_world": {
+    "frames": 35,
+    "p50_ms": 17.02394601306878,
+    "p95_ms": 18.737472980865277
+  },
+  "input_to_display": {
+    "frames": 12,
+    "p50_ms": 227.55813898402266,
+    "p95_ms": 273.51904996758094
+  },
+  "frame_interval": {
+    "frames": 34,
+    "p50_ms": 164.57461500249337,
+    "p95_ms": 172.04412205464905
+  },
+  "rendered_fps_uncapped": 4.35267190575871,
+  "keys": [
+    4,
+    1,
+    2,
+    3,
+    4,
+    1,
+    2,
+    3,
+    4,
+    1,
+    2,
+    3
+  ]
+}

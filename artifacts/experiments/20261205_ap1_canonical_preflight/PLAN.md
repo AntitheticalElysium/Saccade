@@ -1,0 +1,5 @@
+# Staged AP1 controller preflight
+
+Keep the current default recipe. Wire the opt-in candidate through the real P1 trainer with separate candidate and served weights, bounded retrospective four-look supervision, and the publication ramp. A candidate receives no control before a held-out qualification. Check the exact predictor against its validated prototype, current and successor writes, and crash-safe snapshots.
+
+Run a fresh world from the pinned Craftax P1.5 recipe plus the canonical four stores and strictly past fine attention. Compare uninterrupted execution to a process split at the 64-to-256 step schedule boundary. The short run uses a synthetic, deterministic validation fixture solely to exercise shadow, declined promotion and live changes, including resume at a nonzero mixture. Verify stream, record, belief, memory, world and head optimizer/RNG state, as well as gaze traces and log truncation. Do not publish a learned real run based on the fixture, and do not switch the default configuration.

@@ -1,0 +1,9 @@
+# Finer state readouts for the demo
+
+The published viewer uses an original schematic. Retain an original playfield and symbols. Bring the display closer to the source footage's framing, scale, and contrast. The upstream renderer serves only for task supervision and validation.
+
+Read heading and bonus presence and position from the pinned collector's factual replays. Verify recorded actions, score, lives, level and phase against the archived episodes. Check two playfield hashes per replay and exclude any episode whose factual controls or hashes disagree. Derive pellet labels from the existing per-site pixel judge, keeping hidden sites out of the loss. The display only needs the count of confident pellets per observation cell and separate power-pellet indications. The fine lattice receives no source-map mask at inference.
+
+Fit the detail heads to archived frozen v2 periphery tokens. Calibrate on held-out TRAIN episodes. Report pellet precision, recall and count error on unoccluded cells, with a static-prior baseline. Report arrow accuracy and coverage, and bonus presence precision, recall and successful localization. Carry the trained detail reader in a separate optional bundle, guarded by the native checkpoint hash. Compare fixed-input live trajectories with rendering enabled and bypassed. Run on CPU and leave the record trainer alone.
+
+The first fit found weaker heading accuracy and too many false fruit appearances. Fit a head on the original heading logits plus displacement between the current and immediately preceding model-read player positions. It never sees input keys. Calibrate for 94% heading accuracy on at least half of the eligible frames, and for 95% fruit localization precision with at least 80% recall. If these are unreachable on calibration, select the published fallback objectives in the script and report performance on DEV.

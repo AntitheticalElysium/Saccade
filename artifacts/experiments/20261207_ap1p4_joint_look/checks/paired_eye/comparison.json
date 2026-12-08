@@ -1,0 +1,456 @@
+{
+  "source": 7813,
+  "world_weight_updates": 0,
+  "train_rows": 600,
+  "train_terminal": 20,
+  "distinct_train_episodes": 185,
+  "eval_rows": 192,
+  "eval_terminal": 4,
+  "common_history": [
+    {
+      "look": {
+        "all": {
+          "joint_outcome": {
+            "mean": 0.0009094777633436024,
+            "lower": 0.000291020345997817,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": -3.438193232341291e-07,
+            "lower": -1.6496182525503354e-05,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": 0.0013484945520758629,
+            "lower": 0.0003281260261246467,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": 5.1053034439974e-06,
+            "lower": -2.0263502723963816e-05,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": 0.004811609163880348,
+            "lower": 0.002521251328289509,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": 3.6263372749090195e-05,
+            "lower": 1.9425060600042343e-05,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      },
+      "window": {
+        "all": {
+          "joint_outcome": {
+            "mean": 0.0009613738511689007,
+            "lower": 0.00035964134689400474,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": 8.431327842117753e-06,
+            "lower": -7.701695636186474e-06,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": 0.0014785538660362363,
+            "lower": 0.0004930533804231217,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": 9.9250764833414e-06,
+            "lower": -1.53298729233767e-05,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": 0.003485481720417738,
+            "lower": 0.001722856191918254,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": 3.2401818316429853e-05,
+            "lower": 1.5322701074182987e-05,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      },
+      "look_minus_window": {
+        "all": {
+          "joint_outcome": {
+            "mean": -5.18960841873195e-05,
+            "lower": -0.00018627452183524578,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": -8.775146852713078e-06,
+            "lower": -1.5873241820084246e-05,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": -0.0001300592557527125,
+            "lower": -0.00034344579194559347,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": -4.819773039344e-06,
+            "lower": -1.4750943359389317e-05,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": 0.0013261270942166448,
+            "lower": 0.0005073084030300379,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": 3.861554432660341e-06,
+            "lower": 2.7016503736376762e-06,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      }
+    },
+    {
+      "look": {
+        "all": {
+          "joint_outcome": {
+            "mean": 0.0009640860371291637,
+            "lower": 0.0003631343247505687,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": 1.0089126590173692e-05,
+            "lower": -5.56544910755712e-06,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": 0.0014277761802077293,
+            "lower": 0.0004028120360264828,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": 1.2260836228961125e-05,
+            "lower": -1.1256379690192597e-05,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": 0.005373638588935137,
+            "lower": 0.0033663325011730194,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": 5.288282409310341e-05,
+            "lower": 1.9398517906665802e-05,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      },
+      "window": {
+        "all": {
+          "joint_outcome": {
+            "mean": 0.0010678920662030578,
+            "lower": 0.00045186204136619723,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": 8.683863597980235e-06,
+            "lower": -5.67133266900905e-06,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": 0.001590241095982492,
+            "lower": 0.000559792824946361,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": 7.886170351412147e-06,
+            "lower": -1.3971628729907405e-05,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": 0.0057496437802910805,
+            "lower": 0.0029261810705065727,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": 6.347754970192909e-05,
+            "lower": 2.183392643928528e-05,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      },
+      "look_minus_window": {
+        "all": {
+          "joint_outcome": {
+            "mean": -0.0001038060654536821,
+            "lower": -0.0002308856842204065,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": 1.40526333325397e-06,
+            "lower": -4.963517867288697e-06,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": -0.0001624649448785931,
+            "lower": -0.0003641267212886108,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": 4.374665877548978e-06,
+            "lower": -4.462162098322009e-06,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": -0.0003760051913559437,
+            "lower": -0.00117490254342556,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": -1.0594725608825684e-05,
+            "lower": -2.0178034901618958e-05,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      }
+    },
+    {
+      "look": {
+        "all": {
+          "joint_outcome": {
+            "mean": 0.0008921229164116085,
+            "lower": 0.00028140836072342517,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": 5.62478317078785e-06,
+            "lower": -1.8967136707568873e-05,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": 0.0013967654667794704,
+            "lower": 0.00040281644864969965,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": 1.459706800233107e-05,
+            "lower": -2.247407045777435e-05,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": 0.0026534413918852806,
+            "lower": 0.0009910892695188522,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": 5.114491796121001e-05,
+            "lower": 2.049654722213745e-05,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      },
+      "window": {
+        "all": {
+          "joint_outcome": {
+            "mean": 0.0008907003211788833,
+            "lower": 0.0003023966533460718,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": 6.341119387798244e-06,
+            "lower": -1.3143603115203083e-05,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": 0.0013362549943849444,
+            "lower": 0.0003687065591891411,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": 1.2072679965058342e-05,
+            "lower": -1.7541870168385613e-05,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": 0.0045861853286623955,
+            "lower": 0.002359773265197873,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": 6.963231135159731e-05,
+            "lower": 2.6563415303826332e-05,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      },
+      "look_minus_window": {
+        "all": {
+          "joint_outcome": {
+            "mean": 1.422580680809915e-06,
+            "lower": -6.760502057184903e-05,
+            "games": 40,
+            "rows": 192
+          },
+          "future_visual": {
+            "mean": -7.163362170103937e-07,
+            "lower": -1.0515424746250899e-05,
+            "games": 40,
+            "rows": 192
+          }
+        },
+        "reward_changed": {
+          "joint_outcome": {
+            "mean": 6.051071977708489e-05,
+            "lower": -2.3583815570115865e-05,
+            "games": 35,
+            "rows": 116
+          },
+          "future_visual": {
+            "mean": 2.524388037272729e-06,
+            "lower": -1.0379853983869445e-05,
+            "games": 35,
+            "rows": 116
+          }
+        },
+        "terminal": {
+          "joint_outcome": {
+            "mean": -0.0019327437039464712,
+            "lower": -0.0026274733245372772,
+            "games": 4,
+            "rows": 4
+          },
+          "future_visual": {
+            "mean": -1.8487393390387297e-05,
+            "lower": -3.944692434743047e-05,
+            "games": 4,
+            "rows": 4
+          }
+        }
+      }
+    }
+  ],
+  "acquired_terminal": {
+    "monitor": {
+      "look": {
+        "mean": -0.004291488789021969,
+        "lower": -0.0124792639631778,
+        "games": 32,
+        "rows": 32
+      },
+      "window": {
+        "mean": -0.005230382084846497,
+        "lower": -0.012244629953056575,
+        "games": 32,
+        "rows": 32
+      },
+      "look_minus_window": {
+        "mean": 0.0009388932958245277,
+        "lower": -0.008476054621860385,
+        "games": 32,
+        "rows": 32
+      }
+    },
+    "dev": {
+      "look": {
+        "mean": 0.003811633912846446,
+        "lower": -0.0044312560115940865,
+        "games": 64,
+        "rows": 64
+      },
+      "window": {
+        "mean": 0.006935038371011615,
+        "lower": -0.002216327656060457,
+        "games": 64,
+        "rows": 64
+      },
+      "look_minus_window": {
+        "mean": -0.0031234044581651688,
+        "lower": -0.010623703012242913,
+        "games": 64,
+        "rows": 64
+      }
+    }
+  },
+  "seconds": 285.35516569200263
+}

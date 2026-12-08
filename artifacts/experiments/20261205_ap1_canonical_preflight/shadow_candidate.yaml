@@ -1,0 +1,297 @@
+# Opt-in AP1 preflight recipe. Without an independent evaluator it trains the eye in shadow.
+seed:
+  world:
+  - 1
+  - 2
+data:
+  corpus: artifacts/craftax_support_v2
+  monitor_fraction: 0.05
+  streams: 16
+  chunk_steps:
+  - 64
+  - 256
+  accumulate_at_64: 2
+  accumulate_at_256: 8
+  context_prefix: 8
+  actions: 17
+perception:
+  periphery:
+    acuity: 3
+    hidden:
+    - 256
+    - 256
+    token_dim: 16
+    tanh_clamp: 3.0
+    normalise: layernorm_no_affine_per_token
+    film_from_lighting: true
+  lighting:
+    dim: 8
+    hidden:
+    - 64
+    normalise: layernorm_no_affine_per_token
+    inputs: frame_pooled_statistics
+  fovea:
+    crop_cells: 3
+    token_dim: 64
+    channels: 64
+    tanh_clamp: 3.0
+    normalise: layernorm_no_affine_per_token
+  fixation_prior: uniform_49_centres
+belief:
+  layers: 6
+  width: 256
+  d_state: 64
+  headdim: 64
+  expand: 1
+  d_conv: 4
+  chunk_size: 256
+  A_init_range:
+  - 1.0
+  - 16.0
+  dt_range:
+  - 0.001
+  - 0.1
+  dt_init_floor: 0.0001
+  ngroups: 1
+  norm_before_gate: false
+  bias: false
+  conv_bias: true
+  norm_eps: 1.0e-05
+  backend: triton
+  inputs: interleaved
+  percept_projection: flatten_linear
+  glimpse_placement: canvas_at_fixation_cells
+  spatial_fusion:
+    kind: joint_fine
+    hidden: 128
+    init_seed: 611901
+  mixer: mamba3
+  mamba3:
+    chunk_size: 64
+denoiser:
+  layers: 8
+  width: 256
+  heads: 4
+  mlp: swiglu
+  mlp_hidden: 688
+  temporal_every: 4
+  temporal_window: 4
+  memory_tokens: 4
+  positions:
+    spatial: rope_2d_axial_plus_absolute
+    temporal: rope_1d
+  rope_theta_space: 100.0
+  rope_theta_time: 10000.0
+  cond_channels: 256
+  qk_norm: true
+  conditioning: adaln_zero
+  type_embeddings:
+  - periphery
+  - glimpse
+  - lighting
+  - memory
+  factorised: true
+  temporal_attention: dense
+  past_glimpses: true
+edm:
+  objective: shortcut_forcing
+  prediction: x
+  training_form: diffusion_forcing
+  loss_reduction: mean_over_percept_elements
+  shortcut:
+    k_max: 8
+    self_fraction: 0.25
+    bootstrap_start: 5000
+    ramp:
+    - 0.9
+    - 0.1
+    context_signal: 7
+    init_seed: 1106
+  sampler:
+    steps: 4
+    output_map: range_clamp
+heads:
+  tsp:
+    likelihood: discretised_logistic
+    mean_from:
+    - belief
+    - periphery
+    - lighting
+    scale_from:
+    - lighting
+    - pixel_position
+  fovea_reconstruction:
+    likelihood: discretised_logistic
+    mean_from:
+    - glimpse
+    - lighting
+    decoder: shared_with_tsp
+  pixel_decoder:
+    hidden: 256
+    position_dim: 32
+    belief_dim: 128
+    log_scale_floor: -7
+    mean_loss: faithful
+  change_map: null
+  outcome:
+    hidden: 256
+  reward:
+    density: categorical
+    space: symlog
+    bins: 256
+    support:
+    - -0.9
+    - 1.1
+    support_space: raw
+    sampled_value: train_bin_mean
+  continuation:
+    likelihood: bernoulli
+    conditioned_on:
+    - predicted_belief
+    - percept
+    - reward
+  forecast:
+    seed: 615001
+    tsp: false
+    reward_distances: 8
+    reward_init_seed: 615003
+    reward_ahead_reduction: mean
+losses:
+  harmoniser: harmonydream
+  harmoniser_init_sigma: 1.0
+  groups:
+  - G1
+  - G2
+  - G3
+  - G4
+  sigreg: null
+  stop_gradient:
+  - denoiser_frame_inputs
+  - denoiser_targets
+  episode_start: dreamerv3_reset
+  route_by_role: true
+  harmoniser_fixed_point_rate: 0.01
+optimizer:
+  name: adamw
+  lr: 0.0001
+  eps: 1.0e-08
+  weight_decay: 0.01
+  grad_clip: 1.0
+  encoder_lr_scale: 0.3
+  warmup_frames: 1024000
+  schedule: cosine_by_frames
+  min_lr_ratio: 0.1
+  betas:
+  - 0.9
+  - 0.999
+  weight_decay_on: linear_and_conv_weights
+p1:
+  frames: 25600000
+  checkpoint_every_fraction: 0.1
+  precision: bf16_autocast
+  activation_checkpointing: true
+  out_dir: artifacts/experiments/20261205_ap1_canonical_preflight/run/shadow_candidate
+  monitor:
+    windows: 2000
+    fixed_noise_seed: 0
+    fixed_fixation_seed: 0
+    objective: shortcut_flow_term
+fixation:
+  predictive_eye:
+    label_after_frames: 786432
+    release_after_frames: 1024000
+    label_interval: 4096
+    sites: 16
+    bootstrap_sites: 600
+    replay_sites: 1024
+    bootstrap_steps: 700
+    bootstrap_alternatives: 49
+    head_steps: 4
+    lr: 0.0002
+    temperature: 0.125
+    record_tile: 32
+    rare_loss_margin: 0.0
+p2:
+  updates: 6000
+  horizons:
+  - 2
+  - 4
+  - 8
+  - 16
+  windows_per_update: 16
+  rollouts_per_window: 2
+  one_step_streams: 8
+  one_step_groups:
+  - G1
+  - G3
+  grad_last_steps: 2
+  summary:
+    patch: padded_3x3_on_11x11_centres
+    global: full_trajectory
+    scale_windows: 10000
+p3:
+  updates: 2500
+  batch: 64
+  horizon: 16
+  gamma: 0.997
+  lambda: 0.95
+  policy_objective:
+    name: pmpo
+    alpha: 0.5
+    prior_kl_beta: 0.3
+    prior_kl: reverse
+  value:
+    output: symexp_twohot
+    bins: 255
+    slow_target_rate: 0.02
+  mlp:
+    layers: 3
+    units: 256
+  seeds:
+    actor: 3
+    bc: 3
+  eval_env_seeds: 512
+  bc_data: expert_branch_steps
+  features: corrected_belief
+  fixation: random_prior
+  bc:
+    optimizer:
+      name: adamw
+      lr: 0.0001
+      weight_decay: 0.01
+      grad_clip: 1.0
+      warmup_updates: 250
+    batch:
+      streams: 16
+      steps: 64
+    stop:
+      eval_every: 1000
+      patience: 3
+      max_updates: 20000
+  actor_init: bc_same_seed
+  prior: frozen_bc_copy
+  value_init: fresh
+record:
+  basis: s4d_lin
+  modes: 32
+  dt: 0.03125
+  init_seed: 711601
+  read_init_seed: 711603
+  read: mlp
+memory:
+  location: artifacts/experiments/20261125_place_memory/run/place.pt
+  sensor: artifacts/eda/s0
+  phases: 32
+  null_score: 0.7047429257582584
+  recent: 8
+  stores: 4
+  window: 4
+  features: 256
+  lambda: 0.001
+  key_dim: 64
+  pose_hidden: 128
+  value_channels: 16
+  write_weight_init: 1.0
+  lr_scale: 1
+  weight_decay: 0.01
+  init_seed: 1203

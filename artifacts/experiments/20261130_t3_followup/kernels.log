@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261130_t3_followup/kernels.py", line 121, in <module>
+    screen(ARGS[0] if ARGS else 'integrated')
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261130_t3_followup/kernels.py", line 59, in screen
+    f = keys(model,pos)
+        ^^^^^^^^^^^^^^^
+  File "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261130_t3_followup/kernels.py", line 30, in keys
+    project = F.linear(x,state[p+'phi_k.weight'],state.get(p+'phi_k.bias'))
+                         ~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'denoiser.t3.banks.0.phi_k.weight'

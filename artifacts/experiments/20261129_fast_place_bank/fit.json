@@ -1,0 +1,52 @@
+{
+  "training_requests": 1248,
+  "steps": 160,
+  "batch": 16,
+  "log": [
+    {
+      "step": 1,
+      "denoising_loss": 3.4201691150665283,
+      "head_gradient_norm": 1.23130464553833
+    },
+    {
+      "step": 21,
+      "denoising_loss": 4.835846424102783,
+      "head_gradient_norm": 10.27013111114502
+    },
+    {
+      "step": 41,
+      "denoising_loss": 5.559018135070801,
+      "head_gradient_norm": 3.7289700508117676
+    },
+    {
+      "step": 61,
+      "denoising_loss": 4.8500237464904785,
+      "head_gradient_norm": 5.747844696044922
+    },
+    {
+      "step": 81,
+      "denoising_loss": 4.219628810882568,
+      "head_gradient_norm": 7.5389580726623535
+    },
+    {
+      "step": 101,
+      "denoising_loss": 4.711241722106934,
+      "head_gradient_norm": 5.880889892578125
+    },
+    {
+      "step": 121,
+      "denoising_loss": 6.230358123779297,
+      "head_gradient_norm": 3.089240550994873
+    },
+    {
+      "step": 141,
+      "denoising_loss": 2.682217597961426,
+      "head_gradient_norm": 1.5342273712158203
+    },
+    {
+      "step": 160,
+      "denoising_loss": 2.945688247680664,
+      "head_gradient_norm": 3.1446139812469482
+    }
+  ]
+}

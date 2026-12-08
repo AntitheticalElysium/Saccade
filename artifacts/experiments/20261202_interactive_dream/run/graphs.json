@@ -1,0 +1,104 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "checkpoint": "artifacts/experiments/20261116_p15/run/ckpt_10.pt",
+ "torch": "2.13.0+cu130",
+ "parity_frames": 64,
+ "warm": 20,
+ "timed": 300,
+ "K1": {
+  "native_eager": {
+   "median_ms": 50.99867250100942,
+   "p95_ms": 52.05687610323366,
+   "fps_median": 19.60835353077488
+  },
+  "split_eager": {
+   "parity_exact": true,
+   "rng_state_equal": true,
+   "mismatched_fields_first_frame": {},
+   "median_ms": 49.16012850299012,
+   "p95_ms": 50.59288940174156,
+   "fps_median": 20.3416880803958
+  },
+  "cuda_graphs": {
+   "parity_exact": true,
+   "rng_state_equal": true,
+   "mismatched_fields_first_frame": {},
+   "median_ms": 7.1297029935522005,
+   "p95_ms": 7.1602484487812035,
+   "fps_median": 140.2582970012015
+  },
+  "peak_gib": 0.34929370880126953
+ },
+ "K2": {
+  "native_eager": {
+   "median_ms": 71.38778849548544,
+   "p95_ms": 74.39974774970324,
+   "fps_median": 14.007998021443681
+  },
+  "split_eager": {
+   "parity_exact": true,
+   "rng_state_equal": true,
+   "mismatched_fields_first_frame": {},
+   "median_ms": 69.99654350147466,
+   "p95_ms": 72.09762400125328,
+   "fps_median": 14.286419728410337
+  },
+  "cuda_graphs": {
+   "parity_exact": true,
+   "rng_state_equal": true,
+   "mismatched_fields_first_frame": {},
+   "median_ms": 9.864067997114034,
+   "p95_ms": 10.032068502914626,
+   "fps_median": 101.37805216798724
+  },
+  "peak_gib": 0.4302983283996582
+ },
+ "K4": {
+  "native_eager": {
+   "median_ms": 110.07740599961835,
+   "p95_ms": 112.91035099857254,
+   "fps_median": 9.08451639933691
+  },
+  "split_eager": {
+   "parity_exact": true,
+   "rng_state_equal": true,
+   "mismatched_fields_first_frame": {},
+   "median_ms": 108.69359749631258,
+   "p95_ms": 116.52062590037532,
+   "fps_median": 9.200173911199553
+  },
+  "cuda_graphs": {
+   "parity_exact": true,
+   "rng_state_equal": true,
+   "mismatched_fields_first_frame": {},
+   "median_ms": 15.276367001206381,
+   "p95_ms": 15.304623897463898,
+   "fps_median": 65.46059019929474
+  },
+  "peak_gib": 0.5233950614929199
+ },
+ "K8": {
+  "native_eager": {
+   "median_ms": 186.29161149510765,
+   "p95_ms": 189.11440990304982,
+   "fps_median": 5.367928228084826
+  },
+  "split_eager": {
+   "parity_exact": true,
+   "rng_state_equal": true,
+   "mismatched_fields_first_frame": {},
+   "median_ms": 185.5767390006804,
+   "p95_ms": 191.64590389409568,
+   "fps_median": 5.38860638130048
+  },
+  "cuda_graphs": {
+   "parity_exact": true,
+   "rng_state_equal": true,
+   "mismatched_fields_first_frame": {},
+   "median_ms": 26.122438503080048,
+   "p95_ms": 26.155305997963296,
+   "fps_median": 38.28126535285333
+  },
+  "peak_gib": 0.5789370536804199
+ }
+}

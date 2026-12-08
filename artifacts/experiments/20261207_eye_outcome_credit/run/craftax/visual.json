@@ -1,0 +1,206 @@
+{
+  "0.4": {
+    "reference": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0008535062079317868,
+        "interval": [
+          -0.0005423783014218013,
+          0.002231211401522159
+        ]
+      }
+    },
+    "reward_only": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.00016170988965313882,
+        "interval": [
+          -0.0005485905955235164,
+          0.001065547267595926
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0010152161121368408,
+        "interval": [
+          0.00016495970388253527,
+          0.001988194324076175
+        ]
+      }
+    },
+    "visual_plus_joint": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": -5.143383987160632e-06,
+        "interval": [
+          -0.0011867002273599307,
+          0.0015180535614490508
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.000848362862598151,
+        "interval": [
+          0.0001393195241689682,
+          0.0016564184799790378
+        ]
+      }
+    },
+    "append_continuation": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": 4.7810375690460205e-05,
+        "interval": [
+          -3.523882478475571e-05,
+          0.00013341090331474932
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.000901316583622247,
+        "interval": [
+          -0.0004736227293809255,
+          0.002248446643352508
+        ]
+      }
+    },
+    "uniform": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": -0.0008535062079317868,
+        "interval": [
+          -0.0022312114015221596,
+          0.0005423783014217988
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "0.8": {
+    "reference": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0017069081077352166,
+        "interval": [
+          -0.0010849245513478917,
+          0.004462328615287939
+        ]
+      }
+    },
+    "reward_only": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.00032352408743463457,
+        "interval": [
+          -0.0010972136010726293,
+          0.002131174070139724
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0020304322242736816,
+        "interval": [
+          0.0003300674259662628,
+          0.003976395664115746
+        ]
+      }
+    },
+    "visual_plus_joint": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": -1.0132789611816406e-05,
+        "interval": [
+          -0.002373314214249452,
+          0.00303628450880448
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0016967753181234002,
+        "interval": [
+          0.00027877526978651684,
+          0.003312758170068263
+        ]
+      }
+    },
+    "append_continuation": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": 9.566297376295552e-05,
+        "interval": [
+          -7.036508371432622e-05,
+          0.000266765182216962
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0018025711178779602,
+        "interval": [
+          -0.000947287492454052,
+          0.0044968177874883004
+        ]
+      }
+    },
+    "uniform": {
+      "against_reference": {
+        "games": 24,
+        "frames": 24,
+        "mean": -0.0017069081077352166,
+        "interval": [
+          -0.00446232861528794,
+          0.0010849245513478867
+        ]
+      },
+      "against_uniform": {
+        "games": 24,
+        "frames": 24,
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

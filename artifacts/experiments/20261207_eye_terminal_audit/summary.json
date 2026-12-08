@@ -1,0 +1,555 @@
+{
+  "step500": {
+    "live_gate_roots": {
+      "games": 6,
+      "mean": -0.09332280357678731,
+      "median": -0.092180997133255,
+      "lower": -0.1432450314362844,
+      "between_game_std": 0.07749667720590415,
+      "p95": -0.046678514778614254,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.8665417129190897,
+      "negative_games": 6,
+      "uniform_mean_terminal_prob": 0.08641143655404449,
+      "eye_mean_terminal_prob": 0.07986397940355043,
+      "uniform_median_terminal_prob": 0.0801901463419199,
+      "eye_median_terminal_prob": 0.07488400489091873,
+      "median_absolute_terminal_prob_difference": 0.00541676371358335,
+      "average_changed_looks": 19.083333333333332,
+      "largest_losses": [
+        [
+          "pc4-monitor-000021-0",
+          -0.2175976037979126
+        ],
+        [
+          "pc4-monitor-000010-0",
+          -0.1288313865661621
+        ],
+        [
+          "pc4-monitor-000012-0",
+          -0.11116886138916016
+        ],
+        [
+          "pc4-monitor-000031-0",
+          -0.07319313287734985
+        ],
+        [
+          "pc4-monitor-000028-0",
+          -0.024492979049682617
+        ]
+      ]
+    },
+    "monitor": {
+      "games": 32,
+      "mean": -0.01839499454945326,
+      "median": -0.02698040008544922,
+      "lower": -0.05584434485062957,
+      "between_game_std": 0.13216441512966634,
+      "p95": 0.0202931361272931,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.9456863253809328,
+      "negative_games": 19,
+      "uniform_mean_terminal_prob": 0.08062664129101904,
+      "eye_mean_terminal_prob": 0.07987630792922573,
+      "uniform_median_terminal_prob": 0.05107370764017105,
+      "eye_median_terminal_prob": 0.04830588959157467,
+      "median_absolute_terminal_prob_difference": 0.003997130319476128,
+      "average_changed_looks": 19.203125,
+      "largest_losses": [
+        [
+          "pc4-monitor-000015-0",
+          -0.3012012243270874
+        ],
+        [
+          "pc4-monitor-000005-0",
+          -0.23344266414642334
+        ],
+        [
+          "pc4-monitor-000021-0",
+          -0.2175976037979126
+        ],
+        [
+          "pc4-monitor-000023-0",
+          -0.14298510551452637
+        ],
+        [
+          "pc4-monitor-000027-0",
+          -0.13934504985809326
+        ]
+      ]
+    },
+    "additional_monitor": {
+      "games": 26,
+      "mean": -0.0011039616969915538,
+      "median": -0.009222239255905151,
+      "lower": -0.04509138212754176,
+      "between_game_std": 0.1371135590516477,
+      "p95": 0.04211609741816153,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.9559101247407847,
+      "negative_games": 13,
+      "uniform_mean_terminal_prob": 0.07929168853801317,
+      "eye_mean_terminal_prob": 0.07987915297361234,
+      "uniform_median_terminal_prob": 0.045503065921366215,
+      "eye_median_terminal_prob": 0.046568524558097124,
+      "median_absolute_terminal_prob_difference": 0.003269890323281288,
+      "average_changed_looks": 19.23076923076923,
+      "largest_losses": [
+        [
+          "pc4-monitor-000015-0",
+          -0.3012012243270874
+        ],
+        [
+          "pc4-monitor-000005-0",
+          -0.23344266414642334
+        ],
+        [
+          "pc4-monitor-000023-0",
+          -0.14298510551452637
+        ],
+        [
+          "pc4-monitor-000027-0",
+          -0.13934504985809326
+        ],
+        [
+          "pc4-monitor-000017-0",
+          -0.1270226240158081
+        ]
+      ]
+    },
+    "independent_dev": null,
+    "pooled": {
+      "games": 32,
+      "mean": -0.01839499454945326,
+      "median": -0.02698040008544922,
+      "lower": -0.05584434485062957,
+      "between_game_std": 0.13216441512966634,
+      "p95": 0.0202931361272931,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.9456863253809328,
+      "negative_games": 19,
+      "uniform_mean_terminal_prob": 0.08062664129101904,
+      "eye_mean_terminal_prob": 0.07987630792922573,
+      "uniform_median_terminal_prob": 0.05107370764017105,
+      "eye_median_terminal_prob": 0.04830588959157467,
+      "median_absolute_terminal_prob_difference": 0.003997130319476128,
+      "average_changed_looks": 19.203125,
+      "largest_losses": [
+        [
+          "pc4-monitor-000015-0",
+          -0.3012012243270874
+        ],
+        [
+          "pc4-monitor-000005-0",
+          -0.23344266414642334
+        ],
+        [
+          "pc4-monitor-000021-0",
+          -0.2175976037979126
+        ],
+        [
+          "pc4-monitor-000023-0",
+          -0.14298510551452637
+        ],
+        [
+          "pc4-monitor-000027-0",
+          -0.13934504985809326
+        ]
+      ]
+    }
+  },
+  "step1000": {
+    "live_gate_roots": {
+      "games": 6,
+      "mean": -0.012964387734731039,
+      "median": -0.04323628544807434,
+      "lower": -0.05522488554318746,
+      "between_game_std": 0.07622756906725803,
+      "p95": 0.03868853052457174,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.9462723210586104,
+      "negative_games": 4,
+      "uniform_mean_terminal_prob": 0.09908714983612299,
+      "eye_mean_terminal_prob": 0.09457943091789882,
+      "uniform_median_terminal_prob": 0.08918335568159819,
+      "eye_median_terminal_prob": 0.08372500631958246,
+      "median_absolute_terminal_prob_difference": 0.004156272858381271,
+      "average_changed_looks": 19.666666666666668,
+      "largest_losses": [
+        [
+          "pc4-monitor-000028-0",
+          -0.08273673057556152
+        ],
+        [
+          "pc4-monitor-000012-0",
+          -0.044955313205718994
+        ],
+        [
+          "pc4-monitor-000031-0",
+          -0.043958842754364014
+        ],
+        [
+          "pc4-monitor-000010-0",
+          -0.04251372814178467
+        ],
+        [
+          "pc4-monitor-000016-0",
+          0.0043299198150634766
+        ]
+      ]
+    },
+    "monitor": {
+      "games": 32,
+      "mean": 0.0026834700256586075,
+      "median": -0.003339827060699463,
+      "lower": -0.018178552389144897,
+      "between_game_std": 0.07527299229277208,
+      "p95": 0.024965607840567824,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.9819856808146326,
+      "negative_games": 16,
+      "uniform_mean_terminal_prob": 0.06495919663575478,
+      "eye_mean_terminal_prob": 0.06580800293886568,
+      "uniform_median_terminal_prob": 0.047180578112602234,
+      "eye_median_terminal_prob": 0.04505512677133083,
+      "median_absolute_terminal_prob_difference": 0.001784496009349823,
+      "average_changed_looks": 20.296875,
+      "largest_losses": [
+        [
+          "pc4-monitor-000014-0",
+          -0.12047946453094482
+        ],
+        [
+          "pc4-monitor-000025-0",
+          -0.10690867900848389
+        ],
+        [
+          "pc4-monitor-000007-0",
+          -0.0993877649307251
+        ],
+        [
+          "pc4-monitor-000028-0",
+          -0.08273673057556152
+        ],
+        [
+          "pc4-monitor-000002-0",
+          -0.06729555130004883
+        ]
+      ]
+    },
+    "additional_monitor": {
+      "games": 26,
+      "mean": 0.006294514124210064,
+      "median": 0.005673110485076904,
+      "lower": -0.017199138838511246,
+      "between_game_std": 0.07610134024022479,
+      "p95": 0.03080948442220687,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.982947922036077,
+      "negative_games": 12,
+      "uniform_mean_terminal_prob": 0.0570835151279775,
+      "eye_mean_terminal_prob": 0.059168442636011884,
+      "uniform_median_terminal_prob": 0.04363769572228193,
+      "eye_median_terminal_prob": 0.04144394304603338,
+      "median_absolute_terminal_prob_difference": 0.001784496009349823,
+      "average_changed_looks": 20.442307692307693,
+      "largest_losses": [
+        [
+          "pc4-monitor-000014-0",
+          -0.12047946453094482
+        ],
+        [
+          "pc4-monitor-000025-0",
+          -0.10690867900848389
+        ],
+        [
+          "pc4-monitor-000007-0",
+          -0.0993877649307251
+        ],
+        [
+          "pc4-monitor-000002-0",
+          -0.06729555130004883
+        ],
+        [
+          "pc4-monitor-000024-0",
+          -0.06142103672027588
+        ]
+      ]
+    },
+    "independent_dev": {
+      "games": 40,
+      "mean": -0.03416244834661484,
+      "median": -0.022031426429748535,
+      "lower": -0.059568846821784975,
+      "between_game_std": 0.09459379455400714,
+      "p95": -0.010609907507896425,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.9421706659023622,
+      "negative_games": 25,
+      "uniform_mean_terminal_prob": 0.07061258636240382,
+      "eye_mean_terminal_prob": 0.068344881660596,
+      "uniform_median_terminal_prob": 0.05718072969466448,
+      "eye_median_terminal_prob": 0.05435424204915762,
+      "median_absolute_terminal_prob_difference": 0.002254103310406208,
+      "average_changed_looks": 19.7875,
+      "largest_losses": [
+        [
+          "pc4-dev-000034-0",
+          -0.3412829637527466
+        ],
+        [
+          "pc4-dev-000087-0",
+          -0.22321593761444092
+        ],
+        [
+          "pc4-dev-000015-0",
+          -0.20157325267791748
+        ],
+        [
+          "pc4-dev-000048-0",
+          -0.19120728969573975
+        ],
+        [
+          "pc4-dev-000043-0",
+          -0.12269103527069092
+        ]
+      ]
+    },
+    "pooled": {
+      "games": 72,
+      "mean": -0.017786484625604417,
+      "median": -0.014764189720153809,
+      "lower": -0.034848029621773295,
+      "between_game_std": 0.08791430479254476,
+      "p95": -0.0010392302440272447,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.9657521708287843,
+      "negative_games": 41,
+      "uniform_mean_terminal_prob": 0.06809996870611536,
+      "eye_mean_terminal_prob": 0.06721738000649363,
+      "uniform_median_terminal_prob": 0.05154667608439922,
+      "eye_median_terminal_prob": 0.050275277346372604,
+      "median_absolute_terminal_prob_difference": 0.0021030642092227936,
+      "average_changed_looks": 20.01388888888889,
+      "largest_losses": [
+        [
+          "pc4-dev-000034-0",
+          -0.3412829637527466
+        ],
+        [
+          "pc4-dev-000087-0",
+          -0.22321593761444092
+        ],
+        [
+          "pc4-dev-000015-0",
+          -0.20157325267791748
+        ],
+        [
+          "pc4-dev-000048-0",
+          -0.19120728969573975
+        ],
+        [
+          "pc4-dev-000043-0",
+          -0.12269103527069092
+        ]
+      ]
+    }
+  },
+  "step1000_mixture": {
+    "live_gate_roots": {
+      "games": 6,
+      "mean": 0.012146761020024618,
+      "median": 0.012042343616485596,
+      "lower": -0.00815129280090332,
+      "between_game_std": 0.03335767970323083,
+      "p95": 0.03289135297139486,
+      "above_noninferiority_bound": true,
+      "lower_geomean_ratio": 0.9918818389030699,
+      "negative_games": 2,
+      "uniform_mean_terminal_prob": 0.09908714983612299,
+      "eye_mean_terminal_prob": 0.09985157311894,
+      "uniform_median_terminal_prob": 0.08918335568159819,
+      "eye_median_terminal_prob": 0.09248995408415794,
+      "median_absolute_terminal_prob_difference": 0.0019242530688643456,
+      "average_changed_looks": 5.0,
+      "largest_losses": [
+        [
+          "pc4-monitor-000010-0",
+          -0.029831290245056152
+        ],
+        [
+          "pc4-monitor-000012-0",
+          -0.017254531383514404
+        ],
+        [
+          "pc4-monitor-000031-0",
+          0.007583260536193848
+        ],
+        [
+          "pc4-monitor-000021-0",
+          0.016501426696777344
+        ],
+        [
+          "pc4-monitor-000028-0",
+          0.035001397132873535
+        ]
+      ]
+    },
+    "monitor": {
+      "games": 32,
+      "mean": 0.015535406768321991,
+      "median": 0.010491013526916504,
+      "lower": -0.005036219395697116,
+      "between_game_std": 0.07435267654952374,
+      "p95": 0.037554305791854856,
+      "above_noninferiority_bound": true,
+      "lower_geomean_ratio": 0.9949764410946179,
+      "negative_games": 13,
+      "uniform_mean_terminal_prob": 0.06495919663575478,
+      "eye_mean_terminal_prob": 0.06644886008871254,
+      "uniform_median_terminal_prob": 0.047180578112602234,
+      "eye_median_terminal_prob": 0.04787798132747412,
+      "median_absolute_terminal_prob_difference": 0.0010451250709593296,
+      "average_changed_looks": 5.046875,
+      "largest_losses": [
+        [
+          "pc4-monitor-000005-0",
+          -0.1479206085205078
+        ],
+        [
+          "pc4-monitor-000002-0",
+          -0.07565927505493164
+        ],
+        [
+          "pc4-monitor-000003-0",
+          -0.06872081756591797
+        ],
+        [
+          "pc4-monitor-000017-0",
+          -0.04580485820770264
+        ],
+        [
+          "pc4-monitor-000029-0",
+          -0.03464460372924805
+        ]
+      ]
+    },
+    "additional_monitor": {
+      "games": 26,
+      "mean": 0.016317401941006,
+      "median": 0.010491013526916504,
+      "lower": -0.008202833854235135,
+      "between_game_std": 0.08141976784264543,
+      "p95": 0.04290414269153888,
+      "above_noninferiority_bound": true,
+      "lower_geomean_ratio": 0.9918307175857467,
+      "negative_games": 11,
+      "uniform_mean_terminal_prob": 0.0570835151279775,
+      "eye_mean_terminal_prob": 0.05874054169712158,
+      "uniform_median_terminal_prob": 0.04363769572228193,
+      "eye_median_terminal_prob": 0.0437984149903059,
+      "median_absolute_terminal_prob_difference": 0.0010351333767175674,
+      "average_changed_looks": 5.0576923076923075,
+      "largest_losses": [
+        [
+          "pc4-monitor-000005-0",
+          -0.1479206085205078
+        ],
+        [
+          "pc4-monitor-000002-0",
+          -0.07565927505493164
+        ],
+        [
+          "pc4-monitor-000003-0",
+          -0.06872081756591797
+        ],
+        [
+          "pc4-monitor-000017-0",
+          -0.04580485820770264
+        ],
+        [
+          "pc4-monitor-000029-0",
+          -0.03464460372924805
+        ]
+      ]
+    },
+    "independent_dev": {
+      "games": 100,
+      "mean": -0.003658839464187622,
+      "median": -0.00212019681930542,
+      "lower": -0.012441894531249999,
+      "between_game_std": 0.052385210155673434,
+      "p95": 0.004702981412410734,
+      "above_noninferiority_bound": false,
+      "lower_geomean_ratio": 0.9876351858320911,
+      "negative_games": 54,
+      "uniform_mean_terminal_prob": 0.059459972564072816,
+      "eye_mean_terminal_prob": 0.05918498264683876,
+      "uniform_median_terminal_prob": 0.04842176381498575,
+      "eye_median_terminal_prob": 0.04723663814365864,
+      "median_absolute_terminal_prob_difference": 0.0009695384651422501,
+      "average_changed_looks": 4.835,
+      "largest_losses": [
+        [
+          "pc4-dev-000094-0",
+          -0.28210127353668213
+        ],
+        [
+          "pc4-dev-000039-0",
+          -0.1381378173828125
+        ],
+        [
+          "pc4-dev-000005-0",
+          -0.09455657005310059
+        ],
+        [
+          "pc4-dev-000071-0",
+          -0.07927346229553223
+        ],
+        [
+          "pc4-dev-000066-0",
+          -0.07625973224639893
+        ]
+      ]
+    },
+    "pooled": {
+      "games": 132,
+      "mean": 0.0009943111376328902,
+      "median": -0.001162111759185791,
+      "lower": -0.007453494880235556,
+      "between_game_std": 0.058739047815631544,
+      "p95": 0.009432389519431374,
+      "above_noninferiority_bound": true,
+      "lower_geomean_ratio": 0.9925742135284972,
+      "negative_games": 67,
+      "uniform_mean_terminal_prob": 0.06079311779357147,
+      "eye_mean_terminal_prob": 0.060945922632747555,
+      "uniform_median_terminal_prob": 0.04802705813199282,
+      "eye_median_terminal_prob": 0.04723663814365864,
+      "median_absolute_terminal_prob_difference": 0.0010031498968601227,
+      "average_changed_looks": 4.886363636363637,
+      "largest_losses": [
+        [
+          "pc4-dev-000094-0",
+          -0.28210127353668213
+        ],
+        [
+          "pc4-monitor-000005-0",
+          -0.1479206085205078
+        ],
+        [
+          "pc4-dev-000039-0",
+          -0.1381378173828125
+        ],
+        [
+          "pc4-dev-000005-0",
+          -0.09455657005310059
+        ],
+        [
+          "pc4-dev-000071-0",
+          -0.07927346229553223
+        ]
+      ]
+    }
+  }
+}

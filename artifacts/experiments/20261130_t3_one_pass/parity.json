@@ -1,0 +1,14 @@
+{
+  "identical_loss": true,
+  "identical_carry": true,
+  "causal": true,
+  "zero_gate_native_loss_exact": true,
+  "max_gradient_difference": 0.0001220703125,
+  "bank_parameter_gradients": 96,
+  "max_bank_relative_l2": 0.0156843401491642,
+  "max_bank_absolute": 7.62939453125e-06,
+  "total_relative_l2": 0.001807265118251721,
+  "fp32_max_gradient_difference": 5.587935447692871e-09,
+  "solves_per_call": 8,
+  "all_bootstrap": true
+}

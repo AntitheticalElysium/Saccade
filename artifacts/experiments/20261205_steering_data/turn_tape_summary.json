@@ -1,0 +1,34 @@
+{
+  "engine_parity": {
+    "all": 64,
+    "verified": 61,
+    "mismatching_facts": 3
+  },
+  "results": {
+    "natural": {
+      "verified": 61,
+      "turn_with_own_key": 61,
+      "turn_with_hold": 61,
+      "straight_with_held_prior": 61,
+      "straight_with_release": 61,
+      "turn_with_release": 0,
+      "turn_and_continue_pair": 61,
+      "strict_right_angle_and_straight_pair": 47,
+      "turn_and_release_pair": 61,
+      "timing_changes_first_step": 61
+    },
+    "early_or_held": {},
+    "pressed_this_frame": {
+      "verified": 61,
+      "turn_with_own_key": 61,
+      "turn_with_hold": 61,
+      "straight_with_held_prior": 61,
+      "straight_with_release": 61,
+      "turn_with_release": 0,
+      "turn_and_continue_pair": 61,
+      "strict_right_angle_and_straight_pair": 47,
+      "turn_and_release_pair": 61,
+      "timing_changes_first_step": 61
+    }
+  }
+}

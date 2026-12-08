@@ -1,0 +1,259 @@
+{
+  "integrated_vs_native": {
+    "full": [
+      -0.481,
+      -0.793,
+      -0.144
+    ],
+    "archived": [
+      -9.528,
+      -11.656,
+      -7.602
+    ],
+    "archived_exact_pose": [
+      -11.27,
+      -14.943,
+      -8.62
+    ],
+    "archived_unseen_pose": [
+      -8.358,
+      -10.892,
+      -5.835
+    ],
+    "s0_archived_unseen_pose": [
+      -12.668,
+      -16.154,
+      -9.646
+    ],
+    "new": [
+      5.365,
+      3.924,
+      6.868
+    ]
+  },
+  "integrated_vs_start": {
+    "full": [
+      0.613,
+      0.102,
+      1.052
+    ],
+    "archived": [
+      -11.706,
+      -14.262,
+      -9.36
+    ],
+    "archived_exact_pose": [
+      -13.694,
+      -18.21,
+      -10.44
+    ],
+    "archived_unseen_pose": [
+      -10.364,
+      -13.257,
+      -7.312
+    ],
+    "s0_archived_unseen_pose": [
+      -14.242,
+      -18.921,
+      -10.477
+    ],
+    "new": [
+      6.503,
+      4.358,
+      8.651
+    ]
+  },
+  "integrated_vs_original_T3": {
+    "full": [
+      0.874,
+      0.301,
+      1.451
+    ],
+    "archived": [
+      -16.19,
+      -19.549,
+      -12.84
+    ],
+    "archived_exact_pose": [
+      -17.68,
+      -22.962,
+      -13.558
+    ],
+    "archived_unseen_pose": [
+      -15.191,
+      -19.547,
+      -10.63
+    ],
+    "s0_archived_unseen_pose": [
+      -22.459,
+      -29.132,
+      -16.714
+    ],
+    "new": [
+      9.77,
+      6.619,
+      13.053
+    ]
+  },
+  "integrated_vs_empty": {
+    "full": [
+      -4.201,
+      -5.378,
+      -3.049
+    ],
+    "archived": [
+      -44.715,
+      -50.103,
+      -40.117
+    ],
+    "archived_exact_pose": [
+      -49.105,
+      -56.781,
+      -42.642
+    ],
+    "archived_unseen_pose": [
+      -41.431,
+      -46.794,
+      -36.306
+    ],
+    "s0_archived_unseen_pose": [
+      -44.708,
+      -52.112,
+      -38.355
+    ],
+    "new": [
+      13.935,
+      9.787,
+      18.516
+    ]
+  },
+  "native_vs_empty": {
+    "full": [
+      -4.093,
+      -5.137,
+      -3.113
+    ],
+    "archived": [
+      -38.632,
+      -43.65,
+      -34.431
+    ],
+    "archived_exact_pose": [
+      -42.251,
+      -49.386,
+      -36.153
+    ],
+    "archived_unseen_pose": [
+      -35.935,
+      -40.626,
+      -31.844
+    ],
+    "s0_archived_unseen_pose": [
+      -36.962,
+      -44.062,
+      -30.987
+    ],
+    "new": [
+      7.835,
+      4.844,
+      11.029
+    ]
+  },
+  "empty_integrated_vs_empty_native": {
+    "full": [
+      -0.368,
+      -0.554,
+      -0.162
+    ],
+    "archived": [
+      0.428,
+      -0.358,
+      1.082
+    ],
+    "archived_exact_pose": [
+      0.679,
+      -0.966,
+      2.17
+    ],
+    "archived_unseen_pose": [
+      0.241,
+      -0.652,
+      1.253
+    ],
+    "s0_archived_unseen_pose": [
+      -0.433,
+      -2.003,
+      0.876
+    ],
+    "new": [
+      -0.276,
+      -0.959,
+      0.291
+    ]
+  },
+  "compiled_vs_native_read": {
+    "full": [
+      -2.787,
+      -3.408,
+      -2.174
+    ],
+    "archived": [
+      -32.645,
+      -38.28,
+      -27.718
+    ],
+    "archived_exact_pose": [
+      -0.007,
+      -0.042,
+      0.034
+    ],
+    "archived_unseen_pose": [
+      -44.438,
+      -50.384,
+      -38.835
+    ],
+    "s0_archived_unseen_pose": [
+      -46.446,
+      -53.984,
+      -40.259
+    ],
+    "new": [
+      0.007,
+      -0.343,
+      0.351
+    ]
+  },
+  "compiled_vs_staged": {
+    "full": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "archived": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "archived_exact_pose": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "archived_unseen_pose": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "s0_archived_unseen_pose": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "new": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "compiled_loss_arrays_exact": true
+}

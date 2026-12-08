@@ -1,0 +1,49 @@
+{
+ "frames": 2400,
+ "segments": 16,
+ "screen_pixels_within_24": 0.9890106750165345,
+ "maze_pixels_within_24": 0.9898471852198539,
+ "pellet_sites_agree": 0.9541230348019983,
+ "phase_agree": 0.9008333333333334,
+ "lives_agree": 0.99875,
+ "pacman": {
+  "real_present": 2199,
+  "shown_when_real": 0.9713506139154161,
+  "shown_when_real_absent": 0.34328358208955223,
+  "median_px": 1.0,
+  "within_4px": 0.9573970037453183
+ },
+ "blinky": {
+  "real_present": 1561,
+  "shown_when_real": 0.9961563100576554,
+  "shown_when_real_absent": 0.011918951132300357,
+  "median_px": 0.0,
+  "within_4px": 0.9331189710610932
+ },
+ "pinky": {
+  "real_present": 1574,
+  "shown_when_real": 0.9923761118170267,
+  "shown_when_real_absent": 0.007263922518159807,
+  "median_px": 0.0,
+  "within_4px": 0.9750320102432779
+ },
+ "inky": {
+  "real_present": 1549,
+  "shown_when_real": 0.9928986442866365,
+  "shown_when_real_absent": 0.0,
+  "median_px": 0.0,
+  "within_4px": 0.976592977893368
+ },
+ "clyde": {
+  "real_present": 1598,
+  "shown_when_real": 0.94180225281602,
+  "shown_when_real_absent": 0.0012468827930174563,
+  "median_px": 0.0,
+  "within_4px": 0.9694352159468439
+ },
+ "frightened": {
+  "frames_with_real": 471,
+  "count_agree": 0.9854166666666667,
+  "count_agree_when_real": 0.9256900212314225
+ }
+}

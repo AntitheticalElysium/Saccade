@@ -1,0 +1,217 @@
+{
+  "panel": {
+    "episodes": 34,
+    "requests": 2080
+  },
+  "effects": {
+    "cached_align_vs_reference_align": {
+      "archived_exact_pose": [
+        -0.013,
+        -0.065,
+        0.032
+      ],
+      "archived_unseen_pose": [
+        -0.011,
+        -0.048,
+        0.019
+      ],
+      "s0_archived_unseen_pose": [
+        0.008,
+        -0.036,
+        0.051
+      ],
+      "new": [
+        0.003,
+        -0.01,
+        0.017
+      ],
+      "full": [
+        -0.002,
+        -0.008,
+        0.002
+      ],
+      "lighting": [
+        -0.09,
+        -0.25,
+        0.078
+      ]
+    },
+    "cached_align_vs_memory": {
+      "archived_exact_pose": [
+        -0.03,
+        -0.085,
+        0.01
+      ],
+      "archived_unseen_pose": [
+        -31.757,
+        -36.216,
+        -28.16
+      ],
+      "s0_archived_unseen_pose": [
+        -29.371,
+        -35.026,
+        -24.876
+      ],
+      "new": [
+        -0.06,
+        -0.312,
+        0.18
+      ],
+      "full": [
+        -1.982,
+        -2.414,
+        -1.568
+      ],
+      "lighting": [
+        -0.364,
+        -0.701,
+        -0.04
+      ]
+    },
+    "reference_align_vs_memory": {
+      "archived_exact_pose": [
+        -0.017,
+        -0.061,
+        0.023
+      ],
+      "archived_unseen_pose": [
+        -31.75,
+        -36.23,
+        -28.15
+      ],
+      "s0_archived_unseen_pose": [
+        -29.376,
+        -35.022,
+        -24.884
+      ],
+      "new": [
+        -0.062,
+        -0.316,
+        0.179
+      ],
+      "full": [
+        -1.98,
+        -2.412,
+        -1.567
+      ],
+      "lighting": [
+        -0.274,
+        -0.647,
+        0.078
+      ]
+    },
+    "only_memo_vs_reference_align": {
+      "archived_exact_pose": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "archived_unseen_pose": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "s0_archived_unseen_pose": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "new": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lighting": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "reproduced_proof": {
+      "archived_exact_pose": [
+        0.013,
+        -0.014,
+        0.044
+      ],
+      "archived_unseen_pose": [
+        0.018,
+        -0.007,
+        0.051
+      ],
+      "s0_archived_unseen_pose": [
+        0.012,
+        -0.007,
+        0.035
+      ],
+      "new": [
+        -0.003,
+        -0.015,
+        0.007
+      ],
+      "full": [
+        -0.0,
+        -0.002,
+        0.002
+      ],
+      "lighting": [
+        0.075,
+        -0.056,
+        0.203
+      ]
+    }
+  },
+  "timings": {
+    "all_memo_read": {
+      "ms_per_request": 0.21698615166059199,
+      "requests": 10240
+    },
+    "all_read": {
+      "ms_per_request": 0.02631243378843351,
+      "requests": 10240
+    },
+    "all_route": {
+      "ms_per_request": 0.160111642187033,
+      "requests": 10240
+    },
+    "cached_read": {
+      "ms_per_request": 0.12448728317010066,
+      "requests": 2080
+    },
+    "cached_route": {
+      "ms_per_request": 0.21589897740236316,
+      "requests": 2080
+    },
+    "memo_read": {
+      "ms_per_request": 0.2533444649018817,
+      "requests": 2080
+    },
+    "reference_read": {
+      "ms_per_request": 0.2573329889401066,
+      "requests": 2080
+    },
+    "reference_route": {
+      "ms_per_request": 1.3548329956777776,
+      "requests": 2080
+    }
+  },
+  "route_counts": [
+    35812,
+    35812,
+    35812
+  ],
+  "cache": {
+    "sampled": [
+      100,
+      3283
+    ],
+    "all": [
+      264,
+      11528
+    ]
+  }
+}

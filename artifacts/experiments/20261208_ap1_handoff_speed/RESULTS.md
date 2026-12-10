@@ -1,5 +1,7 @@
 # AP1 gaze handoff and runtime experiments
 
+The [10 December follow-up](EYE_AND_MEMORY_20261210.md) tests the learned eye at 100%, identifies a sampling confound in the earlier tail comparison, and measures the optimized trainer with populated, trained four-store memory. The earlier recommendation to cap the first AP1 eye at 40% used the coupled tail counts below. The independent uniform control and actual pure-policy rollouts provide the updated comparison. The original results are retained for provenance.
+
 ## Matched handoff
 
 The original warmed eye comes from the frozen Craftax P1.5 past-glimpse run at 1,500 × 1,024 frames. It had seen 6,000 labelled sites under uniform acquisition. The fresh 608-site bootstrap used every crop; later updates compared four. The architecture, AdamW moments, normalizers, replay buffer, recurrent state, and TRAIN stream are restored from that one checkpoint. Each schedule continues for 64 updates in four blocks, refreshing the serving weights at block boundaries. That gives every branch the same 65,536 real frames, 256 new sites and 64 head updates. The uniform control also keeps teaching. Training uses the original mixture sampler. Evaluation shares the uniform choice, exposure coin, learned draw, teacher noise, and recorded action between branches.

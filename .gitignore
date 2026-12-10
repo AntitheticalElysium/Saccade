@@ -241,6 +241,7 @@ m3_hjwm_reference.zip
 third_party/sources/
 third_party/Drama/
 third_party/vjepa2/
+third_party/refs/
 
 # Support corpus and run outputs: large artifacts, reproduced by artifacts/*.py
 artifacts/*.pt
@@ -317,3 +318,8 @@ artifacts/experiments/20261029_fovea_probes/run/*.npz
 *.done
 .pytest_tmp/
 **/mpl/
+# Run-time locks and probes left by experiment scripts
+artifacts/**/*.lock
+artifacts/**/lock
+artifacts/**/.quota_probe
+artifacts/**/*.flag

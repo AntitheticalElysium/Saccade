@@ -323,3 +323,6 @@ artifacts/**/*.lock
 artifacts/**/lock
 artifacts/**/.quota_probe
 artifacts/**/*.flag
+
+# --- Not part of this project (the user's other sites) ---
+sites/

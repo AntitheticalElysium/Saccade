@@ -307,3 +307,13 @@ artifacts/saccade_m0/**/*.log
 artifacts/experiments/20261026_saccade_review/*.npz
 artifacts/experiments/20261029_generation_diagnosis/**/*.npz
 artifacts/experiments/20261029_fovea_probes/run/*.npz
+
+# --- Bulk experiment data and scratch (never tracked; 12-10 clean-up) ---
+*.deflate
+*.rgb
+*.u8
+*.bin
+*.part
+*.done
+.pytest_tmp/
+**/mpl/

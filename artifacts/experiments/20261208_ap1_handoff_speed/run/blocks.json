@@ -1,0 +1,404 @@
+{
+  "0_point": {
+    "output": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "input": {
+      "relative": 2.0243072995640432e-08,
+      "maximum": 3.045797348022461e-05,
+      "exact": false
+    },
+    "physical": {
+      "relative": 2.1089903384563513e-05,
+      "maximum": 0.000244140625,
+      "exact": false
+    },
+    "glimpse": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.qkv.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.out.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.out.bias": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.qn.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.kn.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "gate_up.weight": {
+      "relative": 4.32442493547569e-06,
+      "maximum": 0.001953125,
+      "exact": false
+    },
+    "down.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "mod.weight": {
+      "relative": 3.944641139241867e-05,
+      "maximum": 0.0625,
+      "exact": false
+    },
+    "mod.bias": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    }
+  },
+  "0_all": {
+    "output": {
+      "relative": 4.123166092995234e-07,
+      "maximum": 0.000244140625,
+      "exact": false
+    },
+    "input": {
+      "relative": 1.0453750292072073e-06,
+      "maximum": 0.00014477968215942383,
+      "exact": false
+    },
+    "physical": {
+      "relative": 0.0005572105874307454,
+      "maximum": 0.001953125,
+      "exact": false
+    },
+    "glimpse": {
+      "relative": 0.00013960673823021352,
+      "maximum": 0.000244140625,
+      "exact": false
+    },
+    "attn.qkv.weight": {
+      "relative": 0.0005261313053779304,
+      "maximum": 0.0078125,
+      "exact": false
+    },
+    "attn.out.weight": {
+      "relative": 0.00042628453229554,
+      "maximum": 0.015625,
+      "exact": false
+    },
+    "attn.out.bias": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.qn.weight": {
+      "relative": 5.8126555813942105e-05,
+      "maximum": 9.521842002868652e-05,
+      "exact": false
+    },
+    "attn.kn.weight": {
+      "relative": 9.886780026135966e-05,
+      "maximum": 0.0002173781394958496,
+      "exact": false
+    },
+    "gate_up.weight": {
+      "relative": 0.0001435303274774924,
+      "maximum": 0.015625,
+      "exact": false
+    },
+    "down.weight": {
+      "relative": 0.0001807089283829555,
+      "maximum": 0.03125,
+      "exact": false
+    },
+    "mod.weight": {
+      "relative": 0.0005333290318958461,
+      "maximum": 0.125,
+      "exact": false
+    },
+    "mod.bias": {
+      "relative": 0.0006153262802399695,
+      "maximum": 0.0625,
+      "exact": false
+    }
+  },
+  "0_loose": {
+    "output": {
+      "relative": 4.123166092995234e-07,
+      "maximum": 0.000244140625,
+      "exact": false
+    },
+    "input": {
+      "relative": 9.541377949062735e-06,
+      "maximum": 0.00026929378509521484,
+      "exact": false
+    },
+    "physical": {
+      "relative": 0.0010466550011187792,
+      "maximum": 0.001953125,
+      "exact": false
+    },
+    "glimpse": {
+      "relative": 0.00014884446864016354,
+      "maximum": 0.000244140625,
+      "exact": false
+    },
+    "attn.qkv.weight": {
+      "relative": 0.0019442500779405236,
+      "maximum": 0.0078125,
+      "exact": false
+    },
+    "attn.out.weight": {
+      "relative": 0.003688640194013715,
+      "maximum": 0.03125,
+      "exact": false
+    },
+    "attn.out.bias": {
+      "relative": 0.004011907149106264,
+      "maximum": 0.125,
+      "exact": false
+    },
+    "attn.qn.weight": {
+      "relative": 6.391411443473771e-05,
+      "maximum": 0.00010287761688232422,
+      "exact": false
+    },
+    "attn.kn.weight": {
+      "relative": 0.0018108420772477984,
+      "maximum": 0.0030961036682128906,
+      "exact": false
+    },
+    "gate_up.weight": {
+      "relative": 0.0001435303274774924,
+      "maximum": 0.015625,
+      "exact": false
+    },
+    "down.weight": {
+      "relative": 0.0001807089283829555,
+      "maximum": 0.03125,
+      "exact": false
+    },
+    "mod.weight": {
+      "relative": 0.000610864779446274,
+      "maximum": 0.125,
+      "exact": false
+    },
+    "mod.bias": {
+      "relative": 0.0006872281664982438,
+      "maximum": 0.0625,
+      "exact": false
+    }
+  },
+  "3_point": {
+    "output": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "input": {
+      "relative": 5.824677486998553e-07,
+      "maximum": 0.00012969970703125,
+      "exact": false
+    },
+    "physical": {
+      "relative": 0.00021343266416806728,
+      "maximum": 0.0009765625,
+      "exact": false
+    },
+    "glimpse": {
+      "relative": 0.00010838359594345093,
+      "maximum": 0.000244140625,
+      "exact": false
+    },
+    "attn.qkv.weight": {
+      "relative": 0.00021374956122599542,
+      "maximum": 0.015625,
+      "exact": false
+    },
+    "attn.out.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.out.bias": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.qn.weight": {
+      "relative": 3.6888184695271775e-05,
+      "maximum": 0.00015342235565185547,
+      "exact": false
+    },
+    "attn.kn.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "gate_up.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "down.weight": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "mod.weight": {
+      "relative": 7.08905718056485e-05,
+      "maximum": 0.03125,
+      "exact": false
+    },
+    "mod.bias": {
+      "relative": 7.012021524133161e-05,
+      "maximum": 0.0078125,
+      "exact": false
+    }
+  },
+  "3_all": {
+    "output": {
+      "relative": 1.4977882756284089e-06,
+      "maximum": 0.0003662109375,
+      "exact": false
+    },
+    "input": {
+      "relative": 4.2971000766556244e-06,
+      "maximum": 0.0006070137023925781,
+      "exact": false
+    },
+    "physical": {
+      "relative": 0.0007817540317773819,
+      "maximum": 0.00390625,
+      "exact": false
+    },
+    "glimpse": {
+      "relative": 0.00048366060946136713,
+      "maximum": 0.00048828125,
+      "exact": false
+    },
+    "attn.qkv.weight": {
+      "relative": 0.0008594048558734357,
+      "maximum": 0.015625,
+      "exact": false
+    },
+    "attn.out.weight": {
+      "relative": 0.00045558795682154596,
+      "maximum": 0.015625,
+      "exact": false
+    },
+    "attn.out.bias": {
+      "relative": 0.0,
+      "maximum": 0.0,
+      "exact": true
+    },
+    "attn.qn.weight": {
+      "relative": 0.000127095976495184,
+      "maximum": 0.0002835988998413086,
+      "exact": false
+    },
+    "attn.kn.weight": {
+      "relative": 0.00019047432579100132,
+      "maximum": 0.0005147457122802734,
+      "exact": false
+    },
+    "gate_up.weight": {
+      "relative": 0.0003282138204667717,
+      "maximum": 0.03125,
+      "exact": false
+    },
+    "down.weight": {
+      "relative": 0.00039219335303641856,
+      "maximum": 0.0625,
+      "exact": false
+    },
+    "mod.weight": {
+      "relative": 0.000790610327385366,
+      "maximum": 0.25,
+      "exact": false
+    },
+    "mod.bias": {
+      "relative": 0.0011590042850002646,
+      "maximum": 0.125,
+      "exact": false
+    }
+  },
+  "3_loose": {
+    "output": {
+      "relative": 1.4977882756284089e-06,
+      "maximum": 0.0003662109375,
+      "exact": false
+    },
+    "input": {
+      "relative": 1.9998204152216204e-05,
+      "maximum": 0.0006708502769470215,
+      "exact": false
+    },
+    "physical": {
+      "relative": 0.0012103654444217682,
+      "maximum": 0.00390625,
+      "exact": false
+    },
+    "glimpse": {
+      "relative": 0.0008655592100694776,
+      "maximum": 0.0009765625,
+      "exact": false
+    },
+    "attn.qkv.weight": {
+      "relative": 0.0026341017801314592,
+      "maximum": 0.015625,
+      "exact": false
+    },
+    "attn.out.weight": {
+      "relative": 0.003691932652145624,
+      "maximum": 0.03125,
+      "exact": false
+    },
+    "attn.out.bias": {
+      "relative": 0.0027914398815482855,
+      "maximum": 0.125,
+      "exact": false
+    },
+    "attn.qn.weight": {
+      "relative": 0.00013492566358763725,
+      "maximum": 0.0003515183925628662,
+      "exact": false
+    },
+    "attn.kn.weight": {
+      "relative": 0.002676602452993393,
+      "maximum": 0.006118059158325195,
+      "exact": false
+    },
+    "gate_up.weight": {
+      "relative": 0.0003282138204667717,
+      "maximum": 0.03125,
+      "exact": false
+    },
+    "down.weight": {
+      "relative": 0.00039219335303641856,
+      "maximum": 0.0625,
+      "exact": false
+    },
+    "mod.weight": {
+      "relative": 0.0008820999646559358,
+      "maximum": 0.25,
+      "exact": false
+    },
+    "mod.bias": {
+      "relative": 0.00123741221614182,
+      "maximum": 0.125,
+      "exact": false
+    }
+  }
+}

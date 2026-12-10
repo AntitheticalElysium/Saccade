@@ -1,0 +1,3653 @@
+{
+  "checkpoint_sha256": "7e862b02a7599be6a9b648ea3bd577abf555634203a76dee5475ad185d218216",
+  "reader_sha256": "e442c991a01b5dc8dfb9910c8877abb96379f5095ed162336cc1c0fde20b8eb3",
+  "eye_version": 1213,
+  "proposal": "constrained",
+  "cases": [
+    {
+      "case": "opening",
+      "episode": "pc4-dev-000001-0",
+      "prefix": 42,
+      "seed": 1205,
+      "expected": 120,
+      "modes": {
+        "0.8": {
+          "frames": 120,
+          "ended": false,
+          "learned_looks": 104,
+          "median_world_ms": 114.92813698714599,
+          "distinct_crops": 44,
+          "raw": {
+            "frames": 120,
+            "actual_active": 120,
+            "visible": [
+              120,
+              75,
+              75,
+              75,
+              75
+            ],
+            "misses": [
+              9,
+              14,
+              18,
+              5,
+              9
+            ],
+            "within_8px": [
+              12,
+              22,
+              19,
+              19,
+              61
+            ],
+            "longest_pacman_miss": 3,
+            "ghost_switches": 59,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 61,
+            "present_actor_switches": [
+              1,
+              5,
+              1,
+              2,
+              3
+            ],
+            "actor_jumps": [
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            "late": {
+              "frames": 60,
+              "actual_active": 60,
+              "visible": [
+                60,
+                15,
+                15,
+                15,
+                15
+              ],
+              "misses": [
+                3,
+                7,
+                6,
+                1,
+                9
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "longest_pacman_miss": 2,
+              "ghost_switches": 38,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              1,
+              5,
+              10,
+              12,
+              16,
+              21,
+              23,
+              42,
+              53,
+              54,
+              56,
+              61,
+              67,
+              70,
+              71,
+              72,
+              87,
+              95,
+              102,
+              105,
+              109,
+              110,
+              111,
+              114,
+              115,
+              116,
+              117,
+              118
+            ],
+            "turn_anchored": [
+              1,
+              5,
+              10
+            ],
+            "turn_right": [
+              1,
+              5
+            ]
+          },
+          "displayed": {
+            "frames": 120,
+            "actual_active": 120,
+            "visible": [
+              120,
+              75,
+              75,
+              75,
+              75
+            ],
+            "misses": [
+              23,
+              3,
+              2,
+              1,
+              4
+            ],
+            "within_8px": [
+              15,
+              24,
+              19,
+              18,
+              63
+            ],
+            "longest_pacman_miss": 12,
+            "ghost_switches": 23,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 64,
+            "present_actor_switches": [
+              2,
+              1,
+              4,
+              2,
+              3
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 60,
+              "actual_active": 60,
+              "visible": [
+                60,
+                15,
+                15,
+                15,
+                15
+              ],
+              "misses": [
+                12,
+                3,
+                2,
+                1,
+                4
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                3
+              ],
+              "longest_pacman_miss": 12,
+              "ghost_switches": 23,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 34
+            },
+            "turn_sites": [
+              1,
+              5,
+              10,
+              12,
+              16,
+              21,
+              23,
+              42,
+              53,
+              54,
+              56,
+              61,
+              67,
+              70,
+              71,
+              72,
+              87,
+              95,
+              102,
+              105,
+              109,
+              110,
+              111,
+              114,
+              115,
+              116,
+              117,
+              118
+            ],
+            "turn_anchored": [
+              1,
+              5,
+              10
+            ],
+            "turn_right": [
+              1,
+              5
+            ]
+          }
+        },
+        "1.0": {
+          "frames": 120,
+          "ended": false,
+          "learned_looks": 120,
+          "median_world_ms": 115.6759990262799,
+          "distinct_crops": 44,
+          "raw": {
+            "frames": 120,
+            "actual_active": 120,
+            "visible": [
+              120,
+              75,
+              75,
+              75,
+              75
+            ],
+            "misses": [
+              9,
+              25,
+              23,
+              4,
+              11
+            ],
+            "within_8px": [
+              12,
+              22,
+              19,
+              18,
+              51
+            ],
+            "longest_pacman_miss": 7,
+            "ghost_switches": 47,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 62,
+            "present_actor_switches": [
+              3,
+              4,
+              1,
+              0,
+              5
+            ],
+            "actor_jumps": [
+              1,
+              0,
+              0,
+              2,
+              0
+            ],
+            "late": {
+              "frames": 60,
+              "actual_active": 60,
+              "visible": [
+                60,
+                15,
+                15,
+                15,
+                15
+              ],
+              "misses": [
+                1,
+                8,
+                1,
+                3,
+                7
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 1,
+              "ghost_switches": 31,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 40
+            },
+            "turn_sites": [
+              1,
+              5,
+              10,
+              12,
+              16,
+              21,
+              23,
+              42,
+              53,
+              54,
+              56,
+              61,
+              67,
+              70,
+              71,
+              72,
+              87,
+              95,
+              102,
+              105,
+              109,
+              110,
+              111,
+              114,
+              115,
+              116,
+              117,
+              118
+            ],
+            "turn_anchored": [
+              1,
+              5,
+              10
+            ],
+            "turn_right": [
+              1,
+              5
+            ]
+          },
+          "displayed": {
+            "frames": 120,
+            "actual_active": 120,
+            "visible": [
+              120,
+              75,
+              75,
+              75,
+              75
+            ],
+            "misses": [
+              10,
+              1,
+              14,
+              0,
+              1
+            ],
+            "within_8px": [
+              16,
+              24,
+              19,
+              18,
+              53
+            ],
+            "longest_pacman_miss": 4,
+            "ghost_switches": 22,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 62,
+            "present_actor_switches": [
+              3,
+              2,
+              2,
+              0,
+              2
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "late": {
+              "frames": 60,
+              "actual_active": 60,
+              "visible": [
+                60,
+                15,
+                15,
+                15,
+                15
+              ],
+              "misses": [
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              "within_8px": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 18,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 40
+            },
+            "turn_sites": [
+              1,
+              5,
+              10,
+              12,
+              16,
+              21,
+              23,
+              42,
+              53,
+              54,
+              56,
+              61,
+              67,
+              70,
+              71,
+              72,
+              87,
+              95,
+              102,
+              105,
+              109,
+              110,
+              111,
+              114,
+              115,
+              116,
+              117,
+              118
+            ],
+            "turn_anchored": [
+              1,
+              5,
+              10
+            ],
+            "turn_right": [
+              1,
+              5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-1",
+      "episode": "pc4-dev-000002-0",
+      "prefix": 224,
+      "seed": 46416885,
+      "expected": 64,
+      "modes": {
+        "0.8": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 54,
+          "median_world_ms": 117.06046501058154,
+          "distinct_crops": 31,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              63,
+              64,
+              35,
+              64,
+              63
+            ],
+            "misses": [
+              31,
+              42,
+              30,
+              35,
+              2
+            ],
+            "within_8px": [
+              1,
+              2,
+              0,
+              2,
+              29
+            ],
+            "longest_pacman_miss": 18,
+            "ghost_switches": 29,
+            "factual_ghost_switches": 5,
+            "phase_non_play_when_actual_play": 64,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                31,
+                32,
+                31,
+                32,
+                31
+              ],
+              "misses": [
+                24,
+                30,
+                28,
+                32,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 11,
+              "ghost_switches": 5,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              1,
+              5,
+              23,
+              28,
+              32,
+              33,
+              34,
+              38,
+              40,
+              46,
+              57,
+              60
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              63,
+              64,
+              35,
+              64,
+              63
+            ],
+            "misses": [
+              18,
+              24,
+              35,
+              26,
+              0
+            ],
+            "within_8px": [
+              6,
+              1,
+              0,
+              1,
+              30
+            ],
+            "longest_pacman_miss": 9,
+            "ghost_switches": 4,
+            "factual_ghost_switches": 5,
+            "phase_non_play_when_actual_play": 64,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                31,
+                32,
+                31,
+                32,
+                31
+              ],
+              "misses": [
+                18,
+                24,
+                31,
+                26,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 9,
+              "ghost_switches": 4,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              1,
+              5,
+              23,
+              28,
+              32,
+              33,
+              34,
+              38,
+              40,
+              46,
+              57,
+              60
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          }
+        },
+        "1.0": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 64,
+          "median_world_ms": 113.8543959823437,
+          "distinct_crops": 28,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              63,
+              64,
+              35,
+              64,
+              63
+            ],
+            "misses": [
+              17,
+              40,
+              28,
+              35,
+              7
+            ],
+            "within_8px": [
+              1,
+              2,
+              0,
+              2,
+              29
+            ],
+            "longest_pacman_miss": 10,
+            "ghost_switches": 32,
+            "factual_ghost_switches": 5,
+            "phase_non_play_when_actual_play": 64,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                31,
+                32,
+                31,
+                32,
+                31
+              ],
+              "misses": [
+                14,
+                29,
+                28,
+                29,
+                6
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 9,
+              "ghost_switches": 9,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              1,
+              5,
+              23,
+              28,
+              32,
+              33,
+              34,
+              38,
+              40,
+              46,
+              57,
+              60
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              63,
+              64,
+              35,
+              64,
+              63
+            ],
+            "misses": [
+              2,
+              14,
+              35,
+              14,
+              4
+            ],
+            "within_8px": [
+              6,
+              1,
+              0,
+              1,
+              30
+            ],
+            "longest_pacman_miss": 2,
+            "ghost_switches": 3,
+            "factual_ghost_switches": 5,
+            "phase_non_play_when_actual_play": 64,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                31,
+                32,
+                31,
+                32,
+                31
+              ],
+              "misses": [
+                2,
+                14,
+                31,
+                14,
+                4
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 2,
+              "ghost_switches": 3,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              1,
+              5,
+              23,
+              28,
+              32,
+              33,
+              34,
+              38,
+              40,
+              46,
+              57,
+              60
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-2",
+      "episode": "pc4-dev-000052-0",
+      "prefix": 128,
+      "seed": 48935469,
+      "expected": 64,
+      "modes": {
+        "0.8": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 53,
+          "median_world_ms": 114.58633400616236,
+          "distinct_crops": 29,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              53,
+              52,
+              53,
+              53
+            ],
+            "misses": [
+              2,
+              24,
+              22,
+              13,
+              0
+            ],
+            "within_8px": [
+              25,
+              1,
+              1,
+              2,
+              53
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 28,
+            "factual_ghost_switches": 6,
+            "phase_non_play_when_actual_play": 45,
+            "present_actor_switches": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                1,
+                23,
+                18,
+                13,
+                0
+              ],
+              "within_8px": [
+                3,
+                0,
+                0,
+                0,
+                32
+              ],
+              "longest_pacman_miss": 1,
+              "ghost_switches": 13,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              5,
+              7,
+              10,
+              25,
+              26,
+              28,
+              36,
+              44,
+              47,
+              51,
+              62
+            ],
+            "turn_anchored": [
+              5,
+              7,
+              10,
+              26,
+              28
+            ],
+            "turn_right": [
+              5,
+              7,
+              10,
+              26,
+              28
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              53,
+              52,
+              53,
+              53
+            ],
+            "misses": [
+              0,
+              0,
+              35,
+              0,
+              0
+            ],
+            "within_8px": [
+              23,
+              0,
+              0,
+              2,
+              53
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 15,
+            "factual_ghost_switches": 6,
+            "phase_non_play_when_actual_play": 43,
+            "present_actor_switches": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                0,
+                32,
+                0,
+                0
+              ],
+              "within_8px": [
+                5,
+                0,
+                0,
+                0,
+                32
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 0,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              5,
+              7,
+              10,
+              25,
+              26,
+              28,
+              36,
+              44,
+              47,
+              51,
+              62
+            ],
+            "turn_anchored": [
+              5,
+              7,
+              10,
+              26,
+              28
+            ],
+            "turn_right": [
+              5,
+              7,
+              10,
+              26,
+              28
+            ]
+          }
+        },
+        "1.0": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 64,
+          "median_world_ms": 113.06218599202111,
+          "distinct_crops": 29,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              53,
+              52,
+              53,
+              53
+            ],
+            "misses": [
+              1,
+              34,
+              26,
+              2,
+              0
+            ],
+            "within_8px": [
+              29,
+              0,
+              0,
+              8,
+              53
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 29,
+            "factual_ghost_switches": 6,
+            "phase_non_play_when_actual_play": 43,
+            "present_actor_switches": [
+              0,
+              1,
+              3,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                1,
+                22,
+                22,
+                2,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                7,
+                32
+              ],
+              "longest_pacman_miss": 1,
+              "ghost_switches": 8,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              5,
+              7,
+              10,
+              25,
+              26,
+              28,
+              36,
+              44,
+              47,
+              51,
+              62
+            ],
+            "turn_anchored": [
+              5,
+              7,
+              10
+            ],
+            "turn_right": [
+              5,
+              7,
+              10
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              53,
+              52,
+              53,
+              53
+            ],
+            "misses": [
+              0,
+              4,
+              3,
+              0,
+              0
+            ],
+            "within_8px": [
+              23,
+              0,
+              0,
+              2,
+              53
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 16,
+            "factual_ghost_switches": 6,
+            "phase_non_play_when_actual_play": 42,
+            "present_actor_switches": [
+              0,
+              2,
+              2,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                32
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 0,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              5,
+              7,
+              10,
+              25,
+              26,
+              28,
+              36,
+              44,
+              47,
+              51,
+              62
+            ],
+            "turn_anchored": [
+              5,
+              7,
+              10
+            ],
+            "turn_right": [
+              5,
+              7,
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-3",
+      "episode": "pc4-dev-000031-0",
+      "prefix": 256,
+      "seed": 17021325,
+      "expected": 64,
+      "modes": {
+        "0.8": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 51,
+          "median_world_ms": 116.21105502126738,
+          "distinct_crops": 29,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              21,
+              21,
+              21,
+              21
+            ],
+            "misses": [
+              1,
+              2,
+              16,
+              5,
+              10
+            ],
+            "within_8px": [
+              27,
+              0,
+              0,
+              0,
+              0
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 60,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 43,
+            "present_actor_switches": [
+              0,
+              0,
+              5,
+              3,
+              3
+            ],
+            "actor_jumps": [
+              0,
+              2,
+              0,
+              0,
+              1
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                21,
+                21,
+                21,
+                21
+              ],
+              "misses": [
+                1,
+                2,
+                16,
+                5,
+                10
+              ],
+              "within_8px": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 1,
+              "ghost_switches": 35,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 19
+            },
+            "turn_sites": [
+              11,
+              12,
+              13,
+              17,
+              18,
+              22,
+              23,
+              24,
+              28,
+              31,
+              49,
+              51,
+              52,
+              55,
+              59
+            ],
+            "turn_anchored": [
+              24,
+              28
+            ],
+            "turn_right": [
+              24
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              21,
+              21,
+              21,
+              21
+            ],
+            "misses": [
+              0,
+              0,
+              15,
+              14,
+              13
+            ],
+            "within_8px": [
+              14,
+              0,
+              0,
+              0,
+              0
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 16,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 43,
+            "present_actor_switches": [
+              0,
+              0,
+              3,
+              2,
+              2
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                21,
+                21,
+                21,
+                21
+              ],
+              "misses": [
+                0,
+                0,
+                15,
+                14,
+                13
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 12,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 18
+            },
+            "turn_sites": [
+              11,
+              12,
+              13,
+              17,
+              18,
+              22,
+              23,
+              24,
+              28,
+              31,
+              49,
+              51,
+              52,
+              55,
+              59
+            ],
+            "turn_anchored": [
+              28
+            ],
+            "turn_right": []
+          }
+        },
+        "1.0": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 64,
+          "median_world_ms": 114.24641599296592,
+          "distinct_crops": 27,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              21,
+              21,
+              21,
+              21
+            ],
+            "misses": [
+              2,
+              6,
+              15,
+              5,
+              16
+            ],
+            "within_8px": [
+              19,
+              0,
+              0,
+              0,
+              0
+            ],
+            "longest_pacman_miss": 2,
+            "ghost_switches": 40,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 59,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                21,
+                21,
+                21,
+                21
+              ],
+              "misses": [
+                2,
+                6,
+                15,
+                5,
+                16
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 2,
+              "ghost_switches": 17,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 28
+            },
+            "turn_sites": [
+              11,
+              12,
+              13,
+              17,
+              18,
+              22,
+              23,
+              24,
+              28,
+              31,
+              49,
+              51,
+              52,
+              55,
+              59
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              21,
+              21,
+              21,
+              21
+            ],
+            "misses": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "within_8px": [
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 4,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 61,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                21,
+                21,
+                21,
+                21
+              ],
+              "misses": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 4,
+              "factual_ghost_switches": 4,
+              "phase_non_play_when_actual_play": 29
+            },
+            "turn_sites": [
+              11,
+              12,
+              13,
+              17,
+              18,
+              22,
+              23,
+              24,
+              28,
+              31,
+              49,
+              51,
+              52,
+              55,
+              59
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-4",
+      "episode": "pc4-dev-000014-0",
+      "prefix": 256,
+      "seed": 51708294,
+      "expected": 64,
+      "modes": {
+        "0.8": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 48,
+          "median_world_ms": 114.98785298317671,
+          "distinct_crops": 34,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              44,
+              17,
+              17,
+              17,
+              17
+            ],
+            "misses": [
+              4,
+              2,
+              14,
+              0,
+              1
+            ],
+            "within_8px": [
+              21,
+              2,
+              1,
+              1,
+              8
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 48,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 46,
+            "present_actor_switches": [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              4,
+              3,
+              5,
+              4,
+              2
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                12,
+                0,
+                0,
+                0,
+                0
+              ],
+              "misses": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 1,
+              "ghost_switches": 22,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 16
+            },
+            "turn_sites": [
+              3,
+              7,
+              13,
+              18,
+              20,
+              24,
+              27,
+              31
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              44,
+              17,
+              17,
+              17,
+              17
+            ],
+            "misses": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "within_8px": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 10,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 46,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                12,
+                0,
+                0,
+                0,
+                0
+              ],
+              "misses": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 10,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 15
+            },
+            "turn_sites": [
+              3,
+              7,
+              13,
+              18,
+              20,
+              24,
+              27,
+              31
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          }
+        },
+        "1.0": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 64,
+          "median_world_ms": 113.3824779826682,
+          "distinct_crops": 34,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              44,
+              17,
+              17,
+              17,
+              17
+            ],
+            "misses": [
+              1,
+              1,
+              15,
+              0,
+              2
+            ],
+            "within_8px": [
+              9,
+              2,
+              1,
+              1,
+              8
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 46,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 64,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                12,
+                0,
+                0,
+                0,
+                0
+              ],
+              "misses": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 17,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              3,
+              7,
+              13,
+              18,
+              20,
+              24,
+              27,
+              31
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              44,
+              17,
+              17,
+              17,
+              17
+            ],
+            "misses": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "within_8px": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 0,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 64,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                12,
+                0,
+                0,
+                0,
+                0
+              ],
+              "misses": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 0,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              3,
+              7,
+              13,
+              18,
+              20,
+              24,
+              27,
+              31
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-5",
+      "episode": "pc4-dev-000045-0",
+      "prefix": 160,
+      "seed": 69494859,
+      "expected": 64,
+      "modes": {
+        "0.8": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 52,
+          "median_world_ms": 114.47759199654683,
+          "distinct_crops": 38,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              55,
+              41,
+              55,
+              55
+            ],
+            "misses": [
+              2,
+              41,
+              20,
+              22,
+              43
+            ],
+            "within_8px": [
+              4,
+              0,
+              7,
+              22,
+              0
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 43,
+            "factual_ghost_switches": 5,
+            "phase_non_play_when_actual_play": 62,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                19,
+                32,
+                32
+              ],
+              "misses": [
+                1,
+                20,
+                15,
+                21,
+                31
+              ],
+              "within_8px": [
+                1,
+                0,
+                0,
+                8,
+                0
+              ],
+              "longest_pacman_miss": 1,
+              "ghost_switches": 17,
+              "factual_ghost_switches": 1,
+              "phase_non_play_when_actual_play": 30
+            },
+            "turn_sites": [
+              2,
+              10,
+              12,
+              13,
+              31,
+              34,
+              38,
+              43,
+              48,
+              52,
+              57
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              55,
+              41,
+              55,
+              55
+            ],
+            "misses": [
+              0,
+              54,
+              41,
+              55,
+              55
+            ],
+            "within_8px": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 2,
+            "factual_ghost_switches": 5,
+            "phase_non_play_when_actual_play": 61,
+            "present_actor_switches": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                19,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                31,
+                19,
+                32,
+                32
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 2,
+              "factual_ghost_switches": 1,
+              "phase_non_play_when_actual_play": 30
+            },
+            "turn_sites": [
+              2,
+              10,
+              12,
+              13,
+              31,
+              34,
+              38,
+              43,
+              48,
+              52,
+              57
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          }
+        },
+        "1.0": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 64,
+          "median_world_ms": 113.90880399267189,
+          "distinct_crops": 30,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              55,
+              41,
+              55,
+              55
+            ],
+            "misses": [
+              13,
+              23,
+              35,
+              13,
+              16
+            ],
+            "within_8px": [
+              3,
+              0,
+              0,
+              7,
+              30
+            ],
+            "longest_pacman_miss": 8,
+            "ghost_switches": 31,
+            "factual_ghost_switches": 5,
+            "phase_non_play_when_actual_play": 55,
+            "present_actor_switches": [
+              4,
+              3,
+              1,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                19,
+                32,
+                32
+              ],
+              "misses": [
+                11,
+                15,
+                16,
+                13,
+                16
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                7
+              ],
+              "longest_pacman_miss": 8,
+              "ghost_switches": 17,
+              "factual_ghost_switches": 1,
+              "phase_non_play_when_actual_play": 23
+            },
+            "turn_sites": [
+              2,
+              10,
+              12,
+              13,
+              31,
+              34,
+              38,
+              43,
+              48,
+              52,
+              57
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              55,
+              41,
+              55,
+              55
+            ],
+            "misses": [
+              2,
+              52,
+              40,
+              55,
+              55
+            ],
+            "within_8px": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "longest_pacman_miss": 2,
+            "ghost_switches": 6,
+            "factual_ghost_switches": 5,
+            "phase_non_play_when_actual_play": 55,
+            "present_actor_switches": [
+              1,
+              3,
+              1,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                19,
+                32,
+                32
+              ],
+              "misses": [
+                2,
+                29,
+                18,
+                32,
+                32
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "longest_pacman_miss": 2,
+              "ghost_switches": 6,
+              "factual_ghost_switches": 1,
+              "phase_non_play_when_actual_play": 24
+            },
+            "turn_sites": [
+              2,
+              10,
+              12,
+              13,
+              31,
+              34,
+              38,
+              43,
+              48,
+              52,
+              57
+            ],
+            "turn_anchored": [],
+            "turn_right": []
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-6",
+      "episode": "pc4-dev-000025-0",
+      "prefix": 224,
+      "seed": 45459332,
+      "expected": 64,
+      "modes": {
+        "0.8": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 51,
+          "median_world_ms": 114.28566800896078,
+          "distinct_crops": 31,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              64,
+              63,
+              64,
+              64
+            ],
+            "misses": [
+              1,
+              16,
+              26,
+              1,
+              0
+            ],
+            "within_8px": [
+              20,
+              24,
+              14,
+              8,
+              36
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 19,
+            "factual_ghost_switches": 2,
+            "phase_non_play_when_actual_play": 38,
+            "present_actor_switches": [
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              2,
+              3,
+              2,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                16,
+                19,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 12,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              1,
+              8,
+              12,
+              14,
+              18,
+              19,
+              26,
+              29,
+              33,
+              37,
+              41,
+              45,
+              49,
+              53,
+              57,
+              61
+            ],
+            "turn_anchored": [
+              1,
+              8,
+              12,
+              14,
+              19
+            ],
+            "turn_right": [
+              1,
+              8,
+              19
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              64,
+              63,
+              64,
+              64
+            ],
+            "misses": [
+              0,
+              6,
+              50,
+              1,
+              0
+            ],
+            "within_8px": [
+              20,
+              19,
+              8,
+              7,
+              36
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 11,
+            "factual_ghost_switches": 2,
+            "phase_non_play_when_actual_play": 36,
+            "present_actor_switches": [
+              0,
+              4,
+              5,
+              2,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                0,
+                32,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 0,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              1,
+              8,
+              12,
+              14,
+              18,
+              19,
+              26,
+              29,
+              33,
+              37,
+              41,
+              45,
+              49,
+              53,
+              57,
+              61
+            ],
+            "turn_anchored": [
+              1,
+              8,
+              12,
+              14,
+              19
+            ],
+            "turn_right": [
+              1,
+              8,
+              19
+            ]
+          }
+        },
+        "1.0": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 64,
+          "median_world_ms": 113.77303200424649,
+          "distinct_crops": 31,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              64,
+              63,
+              64,
+              64
+            ],
+            "misses": [
+              0,
+              17,
+              8,
+              20,
+              0
+            ],
+            "within_8px": [
+              61,
+              13,
+              11,
+              7,
+              36
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 43,
+            "factual_ghost_switches": 2,
+            "phase_non_play_when_actual_play": 44,
+            "present_actor_switches": [
+              0,
+              2,
+              1,
+              1,
+              0
+            ],
+            "actor_jumps": [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                13,
+                6,
+                17,
+                0
+              ],
+              "within_8px": [
+                30,
+                0,
+                0,
+                0,
+                4
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 30,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 30
+            },
+            "turn_sites": [
+              1,
+              8,
+              12,
+              14,
+              18,
+              19,
+              26,
+              29,
+              33,
+              37,
+              41,
+              45,
+              49,
+              53,
+              57,
+              61
+            ],
+            "turn_anchored": [
+              1,
+              8,
+              12,
+              14,
+              18,
+              19,
+              49,
+              57
+            ],
+            "turn_right": [
+              1,
+              8,
+              12,
+              19
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              64,
+              63,
+              64,
+              64
+            ],
+            "misses": [
+              1,
+              0,
+              3,
+              1,
+              0
+            ],
+            "within_8px": [
+              18,
+              14,
+              10,
+              8,
+              36
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 8,
+            "factual_ghost_switches": 2,
+            "phase_non_play_when_actual_play": 46,
+            "present_actor_switches": [
+              2,
+              0,
+              5,
+              2,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                4
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 0,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              1,
+              8,
+              12,
+              14,
+              18,
+              19,
+              26,
+              29,
+              33,
+              37,
+              41,
+              45,
+              49,
+              53,
+              57,
+              61
+            ],
+            "turn_anchored": [
+              1,
+              8,
+              14,
+              18,
+              19
+            ],
+            "turn_right": [
+              1,
+              8,
+              14,
+              19
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-7",
+      "episode": "pc4-dev-000090-0",
+      "prefix": 128,
+      "seed": 67275250,
+      "expected": 64,
+      "modes": {
+        "0.8": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 54,
+          "median_world_ms": 115.07899599382654,
+          "distinct_crops": 34,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              54,
+              54,
+              54,
+              54
+            ],
+            "misses": [
+              18,
+              27,
+              9,
+              25,
+              0
+            ],
+            "within_8px": [
+              19,
+              3,
+              0,
+              0,
+              54
+            ],
+            "longest_pacman_miss": 17,
+            "ghost_switches": 27,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 55,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                17,
+                26,
+                8,
+                25,
+                0
+              ],
+              "within_8px": [
+                4,
+                0,
+                0,
+                0,
+                32
+              ],
+              "longest_pacman_miss": 17,
+              "ghost_switches": 10,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              3,
+              10,
+              13,
+              19,
+              23,
+              24,
+              25,
+              28,
+              35,
+              38,
+              39,
+              40,
+              50,
+              52,
+              57,
+              61
+            ],
+            "turn_anchored": [
+              3
+            ],
+            "turn_right": [
+              3
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              54,
+              54,
+              54,
+              54
+            ],
+            "misses": [
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            "within_8px": [
+              10,
+              0,
+              4,
+              6,
+              51
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 12,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 56,
+            "present_actor_switches": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                4,
+                6,
+                30
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 0,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 32
+            },
+            "turn_sites": [
+              3,
+              10,
+              13,
+              19,
+              23,
+              24,
+              25,
+              28,
+              35,
+              38,
+              39,
+              40,
+              50,
+              52,
+              57,
+              61
+            ],
+            "turn_anchored": [
+              3
+            ],
+            "turn_right": [
+              3
+            ]
+          }
+        },
+        "1.0": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 64,
+          "median_world_ms": 114.41068397834897,
+          "distinct_crops": 26,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              54,
+              54,
+              54,
+              54
+            ],
+            "misses": [
+              0,
+              28,
+              3,
+              1,
+              4
+            ],
+            "within_8px": [
+              22,
+              1,
+              0,
+              2,
+              40
+            ],
+            "longest_pacman_miss": 0,
+            "ghost_switches": 26,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 28,
+            "present_actor_switches": [
+              0,
+              0,
+              3,
+              0,
+              1
+            ],
+            "actor_jumps": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                0,
+                27,
+                2,
+                0,
+                4
+              ],
+              "within_8px": [
+                5,
+                0,
+                0,
+                2,
+                18
+              ],
+              "longest_pacman_miss": 0,
+              "ghost_switches": 10,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 14
+            },
+            "turn_sites": [
+              3,
+              10,
+              13,
+              19,
+              23,
+              24,
+              25,
+              28,
+              35,
+              38,
+              39,
+              40,
+              50,
+              52,
+              57,
+              61
+            ],
+            "turn_anchored": [
+              3,
+              52
+            ],
+            "turn_right": [
+              3,
+              52
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              54,
+              54,
+              54,
+              54
+            ],
+            "misses": [
+              5,
+              19,
+              0,
+              0,
+              1
+            ],
+            "within_8px": [
+              22,
+              0,
+              0,
+              3,
+              40
+            ],
+            "longest_pacman_miss": 3,
+            "ghost_switches": 22,
+            "factual_ghost_switches": 4,
+            "phase_non_play_when_actual_play": 29,
+            "present_actor_switches": [
+              1,
+              7,
+              0,
+              0,
+              1
+            ],
+            "actor_jumps": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                5,
+                9,
+                0,
+                0,
+                1
+              ],
+              "within_8px": [
+                9,
+                0,
+                0,
+                3,
+                18
+              ],
+              "longest_pacman_miss": 3,
+              "ghost_switches": 8,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 15
+            },
+            "turn_sites": [
+              3,
+              10,
+              13,
+              19,
+              23,
+              24,
+              25,
+              28,
+              35,
+              38,
+              39,
+              40,
+              50,
+              52,
+              57,
+              61
+            ],
+            "turn_anchored": [
+              3,
+              52
+            ],
+            "turn_right": [
+              3,
+              52
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "dev-8",
+      "episode": "pc4-dev-000015-0",
+      "prefix": 256,
+      "seed": 65970595,
+      "expected": 64,
+      "modes": {
+        "0.8": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 54,
+          "median_world_ms": 114.94587900233455,
+          "distinct_crops": 30,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "misses": [
+              4,
+              0,
+              17,
+              1,
+              7
+            ],
+            "within_8px": [
+              6,
+              7,
+              5,
+              24,
+              34
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 14,
+            "factual_ghost_switches": 0,
+            "phase_non_play_when_actual_play": 13,
+            "present_actor_switches": [
+              4,
+              0,
+              4,
+              2,
+              5
+            ],
+            "actor_jumps": [
+              4,
+              11,
+              1,
+              1,
+              1
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                3,
+                0,
+                16,
+                1,
+                2
+              ],
+              "within_8px": [
+                0,
+                0,
+                2,
+                2,
+                7
+              ],
+              "longest_pacman_miss": 1,
+              "ghost_switches": 10,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 8
+            },
+            "turn_sites": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              13,
+              17,
+              21,
+              25,
+              29,
+              33,
+              37,
+              41,
+              45,
+              49,
+              53,
+              56,
+              59
+            ],
+            "turn_anchored": [
+              1,
+              2
+            ],
+            "turn_right": [
+              2
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "misses": [
+              8,
+              7,
+              14,
+              2,
+              3
+            ],
+            "within_8px": [
+              6,
+              5,
+              5,
+              22,
+              38
+            ],
+            "longest_pacman_miss": 7,
+            "ghost_switches": 18,
+            "factual_ghost_switches": 0,
+            "phase_non_play_when_actual_play": 11,
+            "present_actor_switches": [
+              3,
+              7,
+              6,
+              1,
+              1
+            ],
+            "actor_jumps": [
+              1,
+              2,
+              0,
+              0,
+              2
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                8,
+                5,
+                11,
+                2,
+                0
+              ],
+              "within_8px": [
+                0,
+                0,
+                2,
+                0,
+                9
+              ],
+              "longest_pacman_miss": 7,
+              "ghost_switches": 12,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 7
+            },
+            "turn_sites": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              13,
+              17,
+              21,
+              25,
+              29,
+              33,
+              37,
+              41,
+              45,
+              49,
+              53,
+              56,
+              59
+            ],
+            "turn_anchored": [
+              1,
+              2,
+              3
+            ],
+            "turn_right": [
+              2
+            ]
+          }
+        },
+        "1.0": {
+          "frames": 64,
+          "ended": false,
+          "learned_looks": 64,
+          "median_world_ms": 114.38351700780913,
+          "distinct_crops": 35,
+          "raw": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "misses": [
+              1,
+              15,
+              25,
+              0,
+              11
+            ],
+            "within_8px": [
+              6,
+              8,
+              3,
+              22,
+              40
+            ],
+            "longest_pacman_miss": 1,
+            "ghost_switches": 23,
+            "factual_ghost_switches": 0,
+            "phase_non_play_when_actual_play": 30,
+            "present_actor_switches": [
+              0,
+              0,
+              5,
+              0,
+              3
+            ],
+            "actor_jumps": [
+              4,
+              7,
+              1,
+              1,
+              1
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                1,
+                15,
+                20,
+                0,
+                11
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                8
+              ],
+              "longest_pacman_miss": 1,
+              "ghost_switches": 18,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 22
+            },
+            "turn_sites": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              13,
+              17,
+              21,
+              25,
+              29,
+              33,
+              37,
+              41,
+              45,
+              49,
+              53,
+              56,
+              59
+            ],
+            "turn_anchored": [
+              1,
+              2
+            ],
+            "turn_right": [
+              2
+            ]
+          },
+          "displayed": {
+            "frames": 64,
+            "actual_active": 64,
+            "visible": [
+              64,
+              64,
+              64,
+              64,
+              64
+            ],
+            "misses": [
+              4,
+              0,
+              16,
+              0,
+              3
+            ],
+            "within_8px": [
+              6,
+              6,
+              3,
+              22,
+              42
+            ],
+            "longest_pacman_miss": 4,
+            "ghost_switches": 4,
+            "factual_ghost_switches": 0,
+            "phase_non_play_when_actual_play": 30,
+            "present_actor_switches": [
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "actor_jumps": [
+              2,
+              2,
+              1,
+              1,
+              0
+            ],
+            "late": {
+              "frames": 32,
+              "actual_active": 32,
+              "visible": [
+                32,
+                32,
+                32,
+                32,
+                32
+              ],
+              "misses": [
+                4,
+                0,
+                16,
+                0,
+                3
+              ],
+              "within_8px": [
+                0,
+                0,
+                0,
+                0,
+                10
+              ],
+              "longest_pacman_miss": 4,
+              "ghost_switches": 4,
+              "factual_ghost_switches": 0,
+              "phase_non_play_when_actual_play": 22
+            },
+            "turn_sites": [
+              1,
+              2,
+              3,
+              4,
+              10,
+              13,
+              17,
+              21,
+              25,
+              29,
+              33,
+              37,
+              41,
+              45,
+              49,
+              53,
+              56,
+              59
+            ],
+            "turn_anchored": [
+              1,
+              2,
+              3
+            ],
+            "turn_right": [
+              2
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

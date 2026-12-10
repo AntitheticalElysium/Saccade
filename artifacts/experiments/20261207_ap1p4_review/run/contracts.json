@@ -1,0 +1,63 @@
+{
+  "source_state": {
+    "frames": 12802048,
+    "update": 7813,
+    "next_ckpt": 11
+  },
+  "checkpoint_relative_updates": {
+    "26": 498,
+    "27": 998,
+    "28": 1498,
+    "29": 1998,
+    "30": 2498,
+    "31": 2998,
+    "32": 3498,
+    "33": 3998,
+    "34": 4498,
+    "35": 4998
+  },
+  "final_update_budget": 5000,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "lr_zero_shadow_updates": 150,
+  "old_moment_multipliers": [
+    1.368914790585889e-07,
+    0.8606433826830363
+  ],
+  "gate": {
+    "monitor_games": 32,
+    "sampled_games": 25,
+    "sampled_stream_occurrences": 25,
+    "reward_sites": 140,
+    "n_sites": 256,
+    "reward_hist": {
+      "10": 66,
+      "200": 11,
+      "50": 15,
+      "210": 9,
+      "100": 7,
+      "5000": 3,
+      "20": 5,
+      "1000": 1,
+      "3000": 2,
+      "800": 4,
+      "400": 6,
+      "410": 4,
+      "300": 4,
+      "500": 2,
+      "810": 1
+    },
+    "nonzero_rewards": 140,
+    "parent_games": 25,
+    "event_sites": {
+      "ready_restart": 2,
+      "death": 1,
+      "game_over": 0,
+      "fruit_eaten": 19,
+      "energizer_eaten": 15,
+      "pellet": 85
+    }
+  }
+}

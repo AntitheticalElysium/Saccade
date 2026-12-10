@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "matched": 163,
+    "total": 163,
+    "max_abs": 0.0,
+    "ops": {
+      "aten._scaled_dot_product_flash_attention_for_cpu.default": 64,
+      "aten._scaled_dot_product_flash_attention_for_cpu_backward.default": 16
+    }
+  },
+  "temporal": {
+    "matched": 163,
+    "total": 163,
+    "max_abs": 0.0,
+    "ops": {
+      "aten._scaled_dot_product_flash_attention_for_cpu.default": 60,
+      "aten._scaled_dot_product_flash_attention_for_cpu_backward.default": 16
+    }
+  },
+  "all": {
+    "matched": 163,
+    "total": 163,
+    "max_abs": 0.0,
+    "ops": {
+      "aten._scaled_dot_product_flash_attention_for_cpu.default": 48,
+      "aten._scaled_dot_product_flash_attention_for_cpu_backward.default": 16
+    }
+  }
+}

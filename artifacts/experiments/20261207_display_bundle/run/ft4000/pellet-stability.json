@@ -1,0 +1,159 @@
+{
+  "calibration": {
+    "raw": {
+      "sites": 294686,
+      "missed": 5443,
+      "false": 8398,
+      "returns": 3931,
+      "removals": 389,
+      "on_reveal": 95,
+      "absent_on_reveal": 116
+    },
+    "frame": {
+      "sites": 294686,
+      "missed": 4165,
+      "false": 6085,
+      "returns": 2645,
+      "removals": 389,
+      "on_reveal": 123,
+      "absent_on_reveal": 297
+    },
+    "smooth": {
+      "sites": 294686,
+      "missed": 3120,
+      "false": 5157,
+      "returns": 1367,
+      "removals": 389,
+      "on_reveal": 117,
+      "absent_on_reveal": 147
+    },
+    "causal": {
+      "sites": 294686,
+      "missed": 4149,
+      "false": 5485,
+      "returns": 2076,
+      "removals": 389,
+      "on_reveal": 206,
+      "absent_on_reveal": 349
+    }
+  },
+  "cuts": {
+    "frame": -0.5,
+    "smooth": -0.25,
+    "causal": -0.25
+  },
+  "dev": {
+    "raw": {
+      "sites": 367054,
+      "missed": 8933,
+      "false": 10005,
+      "returns": 4798,
+      "removals": 472,
+      "on_reveal": 139,
+      "absent_on_reveal": 173
+    },
+    "frame": {
+      "sites": 367054,
+      "missed": 6683,
+      "false": 7488,
+      "returns": 3210,
+      "removals": 472,
+      "on_reveal": 154,
+      "absent_on_reveal": 380
+    },
+    "smooth": {
+      "sites": 367054,
+      "missed": 5930,
+      "false": 6280,
+      "returns": 1825,
+      "removals": 472,
+      "on_reveal": 134,
+      "absent_on_reveal": 180
+    },
+    "causal": {
+      "sites": 367054,
+      "missed": 6752,
+      "false": 5822,
+      "returns": 2376,
+      "removals": 472,
+      "on_reveal": 231,
+      "absent_on_reveal": 420
+    }
+  },
+  "uniform": {
+    "raw": {
+      "sites": 57164,
+      "missed": 823,
+      "false": 3166,
+      "returns": 461,
+      "removals": 60,
+      "on_reveal": 9,
+      "absent_on_reveal": 13
+    },
+    "frame": {
+      "sites": 57164,
+      "missed": 1058,
+      "false": 2688,
+      "returns": 383,
+      "removals": 60,
+      "on_reveal": 7,
+      "absent_on_reveal": 15
+    },
+    "smooth": {
+      "sites": 57164,
+      "missed": 728,
+      "false": 2676,
+      "returns": 180,
+      "removals": 60,
+      "on_reveal": 2,
+      "absent_on_reveal": 7
+    },
+    "causal": {
+      "sites": 57164,
+      "missed": 789,
+      "false": 2755,
+      "returns": 206,
+      "removals": 60,
+      "on_reveal": 9,
+      "absent_on_reveal": 15
+    }
+  },
+  "eye20": {
+    "raw": {
+      "sites": 57164,
+      "missed": 879,
+      "false": 3483,
+      "returns": 496,
+      "removals": 60,
+      "on_reveal": 9,
+      "absent_on_reveal": 13
+    },
+    "frame": {
+      "sites": 57164,
+      "missed": 1010,
+      "false": 2844,
+      "returns": 422,
+      "removals": 60,
+      "on_reveal": 7,
+      "absent_on_reveal": 15
+    },
+    "smooth": {
+      "sites": 57164,
+      "missed": 660,
+      "false": 2947,
+      "returns": 201,
+      "removals": 60,
+      "on_reveal": 3,
+      "absent_on_reveal": 7
+    },
+    "causal": {
+      "sites": 57164,
+      "missed": 739,
+      "false": 2963,
+      "returns": 273,
+      "removals": 60,
+      "on_reveal": 9,
+      "absent_on_reveal": 14
+    }
+  }
+}

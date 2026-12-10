@@ -1,0 +1,43 @@
+{
+  "appearance_only": {
+    "accuracy": 0.6562115621156211,
+    "coverage": 0.9647943037974683,
+    "shown": 4878,
+    "labeled": 5056
+  },
+  "appearance_and_motion": {
+    "accuracy": 0.9398934821202131,
+    "coverage": 0.7798655063291139,
+    "shown": 3943,
+    "labeled": 5056
+  },
+  "calibration": {
+    "accuracy": 0.9436705027256208,
+    "coverage": 0.7714953271028038,
+    "shown": 1651,
+    "labeled": 2140
+  },
+  "heading_threshold": 0.75,
+  "fruit_before": {
+    "precision": 0.8269581056466302,
+    "recall": 0.9721627408993576,
+    "f1": 0.8937007874015748,
+    "positive": 467,
+    "shown": 549
+  },
+  "fruit_after": {
+    "precision": 0.8269581056466302,
+    "recall": 0.9721627408993576,
+    "f1": 0.8937007874015748,
+    "positive": 467,
+    "shown": 549
+  },
+  "fruit_threshold": 0.6,
+  "fruit_calibration": {
+    "precision": 0.8996539792387543,
+    "recall": 0.9454545454545454,
+    "f1": 0.9219858156028369,
+    "positive": 275,
+    "shown": 289
+  }
+}

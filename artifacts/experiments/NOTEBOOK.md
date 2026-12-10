@@ -16934,4 +16934,87 @@ smoke with the saved v2 recipe passed the initial update at both 64 and 256
 steps. The launch helper and display edits from that audit were withdrawn.
 The overnight arm and its display qualification are separate.
 
-[Matched findings, launcher, evaluator and refit preflight](20261206_demo_failure_audit/RESULTS.md).
+[Earlier diagnostic evidence](20261206_demo_failure_audit/RESULTS.md).
+
+### 2026-12-06 — Clock and visual-transition localization
+
+The display and its fitters were restored, and the separate audit launcher was
+withdrawn. The overnight arm remains a separate experiment. Frozen v2 probes
+localize READY timing to the Mamba belief by reciprocal conditioned swaps.
+The same model crosses the READY boundary unreliably from factual history and
+almost always predicts READY again after seeing one real READY observation.
+Clipping the death onset increases early READY scores while leaving the
+transition-frame mean similar. V4 has 3,141 distinct complete restart clocks to
+v2's 2,312, with 20,123 vs 27,813 intact-clock exposures at the matched budget.
+
+On 24 true game-over boundaries and their matched pre-terminal frames, the
+continuation head separates the event accurately under real observations.
+Conditioning on generated observations puts termination probability around
+0.13–0.14 at both times. Extra sampler steps leave ghost localization at
+49/64 from factual history. V4 and v2 have similar raw ghost-persistence rates.
+On continuous same-key movement in v2 the predicted median speed is near real
+speed while a lower tail still stalls or moves incorrectly. The major lag in
+the previous sealed study is concentrated at the junction decision frame.
+
+[Controlled interventions and v2/v4 coverage](20261206_pacman_failure_localization/RESULTS.md).
+
+### 2026-12-06 — Paired transition fidelity across Craftax and Pac-Man
+
+Paper-CAER strengthens Craftax stone 2→3 at the first sampling call and weakens
+it at the last. On 12 exact DO/NOOP pairs the CAER contrast moves 0.420→0.322
+along the true digit step. It reaches 0.925 with the oracle-noised future,
+assessing a different input distribution. CAER's half-signal forecast is also
+weaker than the control on the matched teacher-noised paths. Coal retains the
+gain, and the due/delayed energy contrast improves with identical NOOP commands.
+
+Pac-Man v2 recovers late ghost persistence when only the denoiser reads the
+real-frame spatial record. Named-ghost misses fall from 21.5% to 5.6%, compared
+with 5.3% for full factual feedback. Cache and belief-record replacements have
+little effect. This reproduces the main Craftax S2 feedback route. Bitwise
+identical first frames keep this result separate from one-step prediction.
+
+Freezing the representation and cross-fitting the existing output matrix with
+actual paired differences sometimes helps and sometimes harms held-out branches
+or quiet regions. In the last-call screen, native-state paired fitting improves
+stone 2→3 assignment, while an easier stone transition loses some fidelity.
+No recipe is promoted. Keep absolute successor supervision, test signed effects
+on matched action and timed-state pairs, keep quiet controls, and assess both
+initial and final sampler calls. AP1-P4 continued on its own GPU run throughout
+this separate CPU audit.
+
+[Paired effects, solver stages and ghost route reproduction](20261206_transition_contrast/RESULTS.md).
+
+### 2026-12-06 — Shared transition and record failures across Craftax and Pac-Man
+
+Same-history Craftax pairs separate the effects of paper CAER on the first
+prediction and the complete sample. Coal's increased action contrast survives.
+On stone 2→3 the CAER-minus-control contrast goes from +0.166 at the first call
+to −0.094 at the last, with a weaker half-signal estimate even on the matched
+teacher-noised path. Exact due/delayed energy with the same NOOP also improves,
+from a final contrast of 0.809 to 1.006, without a false delayed midpoint call
+on this small bank. This makes a blanket account in terms of key gain too narrow.
+
+Pac-Man's direct denoiser record oracle lowers late ghost misses from 21.5% to
+5.6%, close to 5.3% with full factual feedback. Cache and belief-side oracles
+have little effect. The first frames are identical. This reproduces the main
+feedback route from Craftax S2 and leaves the first-frame failures separate.
+
+A frozen output-layer screen gives some support to paired change supervision
+with an absolute anchor and some benefit from fitting native intermediate
+states. It also worsens other controls. No full-model fix is qualified. AP1-P4
+continued on the GPU with no changes to its run or the canonical model.
+
+[Audit, paired contrasts and proposed acceptance checks](20261206_transition_contrast/RESULTS.md).
+
+### 2026-12-08 · Craftax eye handoff and AP1 throughput
+
+On 736 held-out episodes, a direct 40% learned share after shadow teaching
+improved ordinary visual and nonzero-reward forecasts relative to uniform.
+The short ramp helped terminal continuation relative to direct 40%. The
+first release time for a world trained from scratch remains untested.
+Fused training projected to 14.96 h including ten monitors for world and
+eye. This excludes motor training and several startup and evaluation costs.
+Repeated 16-update trials showed small loss differences and measurable
+gradient drift. Canonical training was left unchanged.
+
+[Schedule comparisons, repeat checks and cost model](20261208_ap1_handoff_speed/RESULTS.md).

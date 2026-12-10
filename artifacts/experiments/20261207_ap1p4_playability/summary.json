@@ -1,0 +1,102 @@
+{
+  "v4": {
+    "long_replay": {
+      "pacman_missing": [
+        88,
+        117
+      ],
+      "pacman_within8": 8,
+      "longest_gap": 49,
+      "named_ghost_missing": [
+        199,
+        227
+      ],
+      "ghost_switches": 26,
+      "factual_ghost_switches": 14,
+      "factual_pacman_missing": 2,
+      "factual_ghost_missing": 0,
+      "factual_phase_false": [
+        7,
+        117
+      ],
+      "gaze_jumps": [
+        146,
+        149
+      ]
+    },
+    "short_replays": {
+      "pacman_missing": [
+        48,
+        79
+      ],
+      "pacman_within8": 3,
+      "longest_gap": 14,
+      "named_ghost_missing": [
+        61,
+        79
+      ],
+      "ghost_switches": 26,
+      "factual_ghost_switches": 3,
+      "factual_pacman_missing": 2,
+      "factual_ghost_missing": 2,
+      "factual_phase_false": [
+        13,
+        96
+      ],
+      "gaze_jumps": [
+        90,
+        90
+      ]
+    }
+  },
+  "step500": {
+    "long_replay": {
+      "pacman_missing": [
+        3,
+        117
+      ],
+      "pacman_within8": 27,
+      "longest_gap": 2,
+      "named_ghost_missing": [
+        61,
+        227
+      ],
+      "ghost_switches": 38,
+      "factual_ghost_switches": 14,
+      "factual_pacman_missing": 4,
+      "factual_ghost_missing": 1,
+      "factual_phase_false": [
+        101,
+        117
+      ],
+      "gaze_jumps": [
+        146,
+        149
+      ]
+    },
+    "short_replays": {
+      "pacman_missing": [
+        27,
+        79
+      ],
+      "pacman_within8": 17,
+      "longest_gap": 10,
+      "named_ghost_missing": [
+        46,
+        79
+      ],
+      "ghost_switches": 35,
+      "factual_ghost_switches": 3,
+      "factual_pacman_missing": 3,
+      "factual_ghost_missing": 1,
+      "factual_phase_false": [
+        88,
+        96
+      ],
+      "gaze_jumps": [
+        90,
+        90
+      ]
+    }
+  }
+}

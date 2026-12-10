@@ -54,8 +54,10 @@ def display_class(lifecycle, phase_reader, identity_handoff, glimpse_reader, res
         def __init__(self,reader,*pos,**kw):
             if response_reader is not None:
                 online=importlib.import_module("artifacts.experiments.20261208_display_response.online")
+                recovery=importlib.import_module("artifacts.experiments.20261208_display_response.display_recovery")
                 response=online.OnlineReader(reader,phase_reader,response_reader)
-                super().__init__(reader,*pos,**kw,lifecycle=response.presentation.life,response=response)
+                super().__init__(reader,*pos,**kw,lifecycle=response.presentation.life,response=response,
+                                 recovery=recovery.Recovery())
                 return
             phase=None if lifecycle=="off" else module.Lifecycle(lifecycle=="latent",phase_reader,reader)
             identity=fine=None

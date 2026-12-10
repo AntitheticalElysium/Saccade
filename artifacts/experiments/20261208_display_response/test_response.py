@@ -57,6 +57,7 @@ class TestResponse(unittest.TestCase):
         display=T.VIEW.display_class("latent",self.phase,True,False,self.package)(
             self.reader,Sink(),1,supplement=T.PLAY.Supplement(self.reader,T.SUP/"hidden-reader.pt"),
             tracks=T.PLAY.ActorTracks())
+        display.recovery = None
         world=SimpleNamespace(score=0,initial_tokens=torch.from_numpy(tape["initial"]).reshape(81,16))
         display.reset(world)
         positions=[]

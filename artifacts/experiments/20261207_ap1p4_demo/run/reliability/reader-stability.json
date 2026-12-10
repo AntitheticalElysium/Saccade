@@ -1,0 +1,121 @@
+{
+  "selected": {
+    "phase_override": 0.6,
+    "ghost_ratio": 0.33,
+    "ghost_speed": 8.0
+  },
+  "cal": {
+    "raw": {
+      "frames": 1044,
+      "phase_wrong": 128,
+      "phase_switch": 64,
+      "false_nonplay": 25,
+      "true_switches": 44,
+      "caught_by_one": 35,
+      "missed_ghosts": 27,
+      "false_ghosts": 6,
+      "within8": 3074,
+      "ghost_toggles": 17,
+      "true_ghosts": 3127
+    },
+    "filtered": {
+      "frames": 1044,
+      "phase_wrong": 125,
+      "phase_switch": 59,
+      "false_nonplay": 22,
+      "true_switches": 44,
+      "caught_by_one": 35,
+      "missed_ghosts": 26,
+      "false_ghosts": 7,
+      "within8": 3075,
+      "ghost_toggles": 17,
+      "true_ghosts": 3127
+    }
+  },
+  "dev": {
+    "factual": {
+      "raw": {
+        "frames": 812,
+        "phase_wrong": 119,
+        "phase_switch": 34,
+        "false_nonplay": 13,
+        "true_switches": 28,
+        "caught_by_one": 19,
+        "missed_ghosts": 2,
+        "false_ghosts": 11,
+        "within8": 2536,
+        "ghost_toggles": 4,
+        "true_ghosts": 2555
+      },
+      "filtered": {
+        "frames": 812,
+        "phase_wrong": 118,
+        "phase_switch": 32,
+        "false_nonplay": 12,
+        "true_switches": 28,
+        "caught_by_one": 19,
+        "missed_ghosts": 1,
+        "false_ghosts": 11,
+        "within8": 2537,
+        "ghost_toggles": 2,
+        "true_ghosts": 2555
+      }
+    },
+    "uniform": {
+      "raw": {
+        "frames": 246,
+        "phase_wrong": 43,
+        "phase_switch": 18,
+        "false_nonplay": 31,
+        "true_switches": 1,
+        "caught_by_one": 1,
+        "missed_ghosts": 228,
+        "false_ghosts": 98,
+        "within8": 12,
+        "ghost_toggles": 53,
+        "true_ghosts": 346
+      },
+      "filtered": {
+        "frames": 246,
+        "phase_wrong": 44,
+        "phase_switch": 11,
+        "false_nonplay": 31,
+        "true_switches": 1,
+        "caught_by_one": 0,
+        "missed_ghosts": 222,
+        "false_ghosts": 100,
+        "within8": 12,
+        "ghost_toggles": 50,
+        "true_ghosts": 346
+      }
+    },
+    "eye20": {
+      "raw": {
+        "frames": 246,
+        "phase_wrong": 56,
+        "phase_switch": 32,
+        "false_nonplay": 34,
+        "true_switches": 1,
+        "caught_by_one": 1,
+        "missed_ghosts": 247,
+        "false_ghosts": 99,
+        "within8": 13,
+        "ghost_toggles": 44,
+        "true_ghosts": 346
+      },
+      "filtered": {
+        "frames": 246,
+        "phase_wrong": 58,
+        "phase_switch": 10,
+        "false_nonplay": 35,
+        "true_switches": 1,
+        "caught_by_one": 0,
+        "missed_ghosts": 244,
+        "false_ghosts": 99,
+        "within8": 13,
+        "ghost_toggles": 43,
+        "true_ghosts": 346
+      }
+    }
+  }
+}

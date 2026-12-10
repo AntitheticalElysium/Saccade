@@ -75,3 +75,46 @@ for step in cache phase features interaction dense expanded native timing online
   .venv/bin/python -m "$module.$step"
 done
 ~~~
+
+## Remaining actor returns in the current demo
+
+This audit reads the current response track and the two actor-reader heatmaps for the same 4,183 observations, including ten initial frames. Player absences use the displayed active phase. Ghost tracks start a new interval at a phase or frightened transition. A distant return is greater than 16 observation pixels after a visibility gap. The contact-like subset lands within 10 pixels of a visible Pac-Man who moved at most 12 pixels in the current transition, starting over 18 pixels away from him. Distances wrap only in the tunnel. These are descriptive measurements on saved replays.
+
+- Of 245 Pac-Man absences during active play, 119 had both actor heads favoring the same position away from the last displayed location. Another 120 had a single or conflicting distant detection. Six had no confident peak in either head, with both heads assigning less than 10% presence on one frame. There were 50 distant returns, including 43 after gaps of one to six frames. Both heads backed the destination in 39; seven returns ended next to the red ghost.
+- The raw readers proposed a sudden red placement near Pac-Man on 203 observations, and a pink placement on 23. These are observations and may repeat an error. The display kept the prior track continuous or withheld the actor at every one of those consecutive-frame attempts. The stricter displayed contact-like return count during uninterrupted active play was three for red and zero for pink within 10 pixels. Pink had one within 14 pixels. Allowing phase or frightened transitions adds nine red and one pink returns within 10 pixels, including potential legitimate resets.
+- One red example vanishes for 13 frames, then reappears 36.6 pixels from its last sighting and 2.8 pixels from Pac-Man. Both readers favor the reappearance point. That displacement is reachable over the entire gap. The evidence does not specify how the ghost got there.
+
+The sampler produces candidate latents, and the current display reads projected periphery tokens and preprojection activations. The current response reader receives those sources and does not read the sampled foveal crop. The identity guard can hide a disputed player location near a ghost. After a gap, the continuity track can accept a distant observation, and the ghost motion filter clears its previous position when the actor is hidden. The renderer draws an accepted return with a fade. Two heads voting for the same distant position is evidence of a shared localization failure, and the generated scene has no independent position labels to identify which head or representation is at fault.
+
+[Per-actor attribution and saved event coordinates](run/teleport_attribution.json)
+
+The proposal check adds two fresh replays of the current viewer with the same launch settings and a passive hook on all eight coarse proposals. It scores the frames passed to the renderer. These are targeted reproductions of two saved starts, including the default opening. The samples need not repeat across processes. We did not combine them with the saved statistics.
+
+The current viewer hid Pac-Man on 73 of 665 displayed active observations. In all 73, no proposal met the criterion that both actor heads locate him within 14 pixels of his last displayed location, with each peak beating its absence class and exceeding 0.15. This checks evidence at the old location and leaves open plausible moves away from it. The identity guard explicitly withheld a disputed player location on 11 of the 73. Of ten distant player returns, nine had both readers supporting the new location. One pink example reappeared 32 pixels from its last sighting after six intervening frames, less than nine pixels from Pac-Man. Both heads supported its new location.
+
+[Instrumented proposal and presentation results](run/teleport_live_proposals.json)
+
+## Recovery change in the playable viewer
+
+The response reader makes its original phase and contact decisions first. The renderer then checks the positions it will actually show. A distant named-ghost return on top of the visible player cannot re-establish that ghost's track. Two readers agreeing on that spot is common enough in the failure cases that agreement alone is insufficient. An approaching ghost on a continuous track keeps its observed position, and the confirmed death scene passes through intact. Keeping the display's own anchor through a frightened transition also prevents a new named position from bypassing this check.
+
+For a missing actor, the renderer can use overlapping local evidence from both readouts. When there is still presence evidence without a usable location, it can show the previous pose at 65% and 40% opacity for up to two observations. It never moves this held pose. It then resolves to an observed position or hides the actor. A distant return fades back in. Holds and opacity never enter the world, rewards, or the collision evidence. A held pose counts as visible in the replay totals.
+
+The tighter reachability rule reduced pops but raised player absences from 162 to 373 on the six development runs. Rendering a correction along maze corridors also reduced jumps, with poorer matched factual localization. Both were rejected. The current change is the narrower display-only check.
+
+| Identical ten generated tapes, 3,371 active frames | Previous | Updated |
+|---|---:|---:|
+| Red returns within 10 px of Pac-Man during continuous named active play | 3 | 0 |
+| Red or pink returns near Pac-Man including phase or frightened gaps | 13 | 2 |
+| Fully absent Pac-Man frames | 245 | 151 |
+| Fully absent named-ghost slots | 3,773 | 3,433 |
+| All distant Pac-Man returns | 50 | 49 |
+| Consecutive active jumps over 16 px | 0 | 0 |
+
+The four later tapes account for two of the three uninterrupted red cases. Both are blocked. Their player absences fall from 83 to 48. On the 4,183 matched real observations the 2,600 correct player motion directions, 2,879 player poses within eight pixels, and 10 timely death starts remain equal. Named-ghost poses within eight pixels move from 7,115 to 7,113. False named sightings fall from 90 to 79, and false player sightings rise from 55 to 57. Long, unsupported gaps still occur, and unrelated distant returns still appear.
+
+The actual renderer replay at step 640 uses identical model observations, phases, lives, pellets and rewards throughout. The previous red ghost lands next to Pac-Man while the new display leaves the disputed ghost unresolved. The eight-command CUDA replay produced identical pixels, gaze and rewards in step and ordinary playback. The 30 regression checks passed.
+
+Two additional CUDA plays used new seeds with 240 sampled observations each, and passed each sampled observation through both current viewer pipelines. The 360 active frames had 42 versus 28 fully absent player frames and 421 versus 407 absent named-ghost slots. Neither viewer had a consecutive move over 17 pixels there. Both passed identical phase, lives, pellets and score to the renderer on every step.
+
+[Replay clip](run/ghost-return-fix.mp4) · [Development comparison](run/actor_filter_release.json) · [Remaining four-tape comparison](run/actor_filter_release_holdout.json) · [CUDA keyboard test](run/recovery_keyboard.log) · [Fresh paired plays](run/fresh_recovery.json)

@@ -1,0 +1,110 @@
+{
+  "roots": [
+    [
+      95,
+      152
+    ],
+    [
+      143,
+      169
+    ],
+    [
+      132,
+      110
+    ],
+    [
+      6,
+      1021
+    ],
+    [
+      21,
+      317
+    ],
+    [
+      59,
+      130
+    ],
+    [
+      146,
+      641
+    ],
+    [
+      0,
+      473
+    ],
+    [
+      4,
+      538
+    ],
+    [
+      107,
+      234
+    ],
+    [
+      129,
+      205
+    ],
+    [
+      127,
+      521
+    ]
+  ],
+  "first_frame_bitwise_paired": true,
+  "detail": {
+    "free": {
+      "late_miss_rate": 0.2153392330383481,
+      "late_false_named_rate": 0.35555555555555557,
+      "late_paired_miss_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "late_named_per_frame": 2.9375,
+      "transitions_per_frame": 0.5388888888888889
+    },
+    "denoiser_record_real": {
+      "late_miss_rate": 0.05604719764011799,
+      "late_false_named_rate": 0.08888888888888889,
+      "late_paired_miss_delta": [
+        -0.1566611842105263,
+        -0.24862938596491224,
+        -0.0703125
+      ],
+      "late_named_per_frame": 3.375,
+      "transitions_per_frame": 0.40555555555555556
+    },
+    "belief_record_real": {
+      "late_miss_rate": 0.21238938053097345,
+      "late_false_named_rate": 0.37777777777777777,
+      "late_paired_miss_delta": [
+        -0.0026041666666666665,
+        -0.010416666666666666,
+        0.005208333333333333
+      ],
+      "late_named_per_frame": 2.9583333333333335,
+      "transitions_per_frame": 0.55
+    },
+    "cache_real": {
+      "late_miss_rate": 0.23303834808259588,
+      "late_false_named_rate": 0.37777777777777777,
+      "late_paired_miss_delta": [
+        0.00849780701754386,
+        -0.06304824561403509,
+        0.10677083333333333
+      ],
+      "late_named_per_frame": 2.8854166666666665,
+      "transitions_per_frame": 0.5277777777777778
+    },
+    "factual_feedback": {
+      "late_miss_rate": 0.05309734513274336,
+      "late_false_named_rate": 0.1111111111111111,
+      "late_paired_miss_delta": [
+        -0.16282894736842105,
+        -0.26716351425438595,
+        -0.0703125
+      ],
+      "late_named_per_frame": 3.3958333333333335,
+      "transitions_per_frame": 0.4111111111111111
+    }
+  }
+}

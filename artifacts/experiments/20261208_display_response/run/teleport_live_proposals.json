@@ -1,0 +1,938 @@
+{
+  "actors": {
+    "pacman": {
+      "active": 665,
+      "absent": 73,
+      "absent_split_or_one_peak_elsewhere": 56,
+      "gap_starts_split_or_one_peak_elsewhere": 8,
+      "absent_no_candidate_nearby": 73,
+      "return": 10,
+      "short_return": 8,
+      "return_support_2": 9,
+      "return_nearby_alternative": 0,
+      "return_support_1": 1,
+      "absent_two_peaks_agree_elsewhere": 17,
+      "gap_starts_two_peaks_agree_elsewhere": 5,
+      "long_return": 2
+    },
+    "red": {
+      "active": 574,
+      "absent": 64,
+      "absent_no_prior_active_track": 3,
+      "absent_two_peaks_agree_elsewhere": 8,
+      "gap_starts_two_peaks_agree_elsewhere": 3,
+      "absent_no_candidate_nearby": 61,
+      "return": 5,
+      "short_return": 3,
+      "return_support_2": 5,
+      "return_nearby_alternative": 0,
+      "absent_split_or_one_peak_elsewhere": 48,
+      "gap_starts_split_or_one_peak_elsewhere": 3,
+      "long_return": 2,
+      "absent_no_confident_peak": 5,
+      "gap_starts_no_confident_peak": 1
+    },
+    "pink": {
+      "active": 574,
+      "absent": 191,
+      "absent_no_prior_active_track": 77,
+      "absent_split_or_one_peak_elsewhere": 105,
+      "gap_starts_split_or_one_peak_elsewhere": 6,
+      "absent_no_candidate_nearby": 114,
+      "absent_two_peaks_agree_elsewhere": 7,
+      "return": 6,
+      "long_return": 3,
+      "return_support_2": 5,
+      "return_nearby_alternative": 0,
+      "short_return": 3,
+      "return_support_1": 1,
+      "absent_no_confident_peak": 2,
+      "gap_starts_no_confident_peak": 2,
+      "absent_both_heads_under_10pct": 1,
+      "return_to_player": 1,
+      "return_to_player_support_2": 1,
+      "return_to_player_nearby": 0
+    },
+    "cyan": {
+      "active": 574,
+      "absent": 105,
+      "absent_no_prior_active_track": 30,
+      "absent_two_peaks_agree_elsewhere": 8,
+      "gap_starts_two_peaks_agree_elsewhere": 3,
+      "absent_no_candidate_nearby": 75,
+      "return": 2,
+      "short_return": 1,
+      "return_support_2": 2,
+      "return_nearby_alternative": 0,
+      "absent_split_or_one_peak_elsewhere": 67,
+      "gap_starts_split_or_one_peak_elsewhere": 2,
+      "long_return": 1
+    },
+    "orange": {
+      "active": 574,
+      "absent": 37,
+      "absent_split_or_one_peak_elsewhere": 27,
+      "gap_starts_split_or_one_peak_elsewhere": 6,
+      "absent_no_candidate_nearby": 35,
+      "return": 3,
+      "short_return": 1,
+      "return_support_2": 3,
+      "return_nearby_alternative": 0,
+      "absent_two_peaks_agree_elsewhere": 8,
+      "long_return": 2,
+      "return_to_player": 1,
+      "return_to_player_support_2": 1,
+      "return_to_player_nearby": 0,
+      "absent_no_prior_active_track": 2
+    }
+  },
+  "tapes": [
+    {
+      "tape": 0,
+      "observations": 649,
+      "sampled": 648,
+      "actor_counts": {
+        "pacman": {
+          "active": 462,
+          "absent": 55,
+          "absent_split_or_one_peak_elsewhere": 44,
+          "gap_starts_split_or_one_peak_elsewhere": 6,
+          "absent_no_candidate_nearby": 55,
+          "return": 6,
+          "short_return": 5,
+          "return_support_2": 5,
+          "return_nearby_alternative": 0,
+          "return_support_1": 1,
+          "absent_two_peaks_agree_elsewhere": 11,
+          "gap_starts_two_peaks_agree_elsewhere": 2,
+          "long_return": 1
+        },
+        "red": {
+          "active": 442,
+          "absent": 36,
+          "absent_no_prior_active_track": 3,
+          "absent_two_peaks_agree_elsewhere": 8,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "absent_no_candidate_nearby": 33,
+          "return": 4,
+          "short_return": 3,
+          "return_support_2": 4,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 20,
+          "gap_starts_split_or_one_peak_elsewhere": 2,
+          "long_return": 1,
+          "absent_no_confident_peak": 5,
+          "gap_starts_no_confident_peak": 1
+        },
+        "pink": {
+          "active": 442,
+          "absent": 137,
+          "absent_no_prior_active_track": 77,
+          "absent_split_or_one_peak_elsewhere": 54,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "absent_no_candidate_nearby": 60,
+          "absent_two_peaks_agree_elsewhere": 5,
+          "return": 4,
+          "long_return": 2,
+          "return_support_2": 3,
+          "return_nearby_alternative": 0,
+          "short_return": 2,
+          "return_support_1": 1,
+          "absent_no_confident_peak": 1,
+          "gap_starts_no_confident_peak": 1,
+          "absent_both_heads_under_10pct": 1
+        },
+        "cyan": {
+          "active": 442,
+          "absent": 57,
+          "absent_no_prior_active_track": 30,
+          "absent_two_peaks_agree_elsewhere": 8,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "absent_no_candidate_nearby": 27,
+          "return": 1,
+          "short_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 19,
+          "gap_starts_split_or_one_peak_elsewhere": 1
+        },
+        "orange": {
+          "active": 442,
+          "absent": 28,
+          "absent_split_or_one_peak_elsewhere": 26,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "absent_no_candidate_nearby": 28,
+          "return": 2,
+          "short_return": 1,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "absent_two_peaks_agree_elsewhere": 2,
+          "long_return": 1,
+          "return_to_player": 1,
+          "return_to_player_support_2": 1,
+          "return_to_player_nearby": 0
+        }
+      },
+      "player_absences_explicitly_identity_withheld": 11,
+      "matches_existing_latents_within_1e_5": 498,
+      "periphery_abs_max_diff": 3.7109375
+    },
+    {
+      "tape": 6,
+      "observations": 261,
+      "sampled": 260,
+      "actor_counts": {
+        "pacman": {
+          "active": 203,
+          "absent": 18,
+          "absent_two_peaks_agree_elsewhere": 6,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "absent_no_candidate_nearby": 18,
+          "return": 4,
+          "short_return": 3,
+          "return_support_2": 4,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 12,
+          "gap_starts_split_or_one_peak_elsewhere": 2,
+          "long_return": 1
+        },
+        "red": {
+          "active": 132,
+          "absent": 28,
+          "absent_split_or_one_peak_elsewhere": 28,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_no_candidate_nearby": 28,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        },
+        "pink": {
+          "active": 132,
+          "absent": 54,
+          "absent_no_confident_peak": 1,
+          "gap_starts_no_confident_peak": 1,
+          "absent_no_candidate_nearby": 54,
+          "absent_split_or_one_peak_elsewhere": 51,
+          "absent_two_peaks_agree_elsewhere": 2,
+          "return": 2,
+          "short_return": 1,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "return_to_player": 1,
+          "return_to_player_support_2": 1,
+          "return_to_player_nearby": 0,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "long_return": 1
+        },
+        "cyan": {
+          "active": 132,
+          "absent": 48,
+          "absent_split_or_one_peak_elsewhere": 48,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_no_candidate_nearby": 48,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        },
+        "orange": {
+          "active": 132,
+          "absent": 9,
+          "absent_no_prior_active_track": 2,
+          "absent_split_or_one_peak_elsewhere": 1,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_no_candidate_nearby": 7,
+          "absent_two_peaks_agree_elsewhere": 6,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        }
+      },
+      "player_absences_explicitly_identity_withheld": 0,
+      "matches_existing_latents_within_1e_5": 0,
+      "periphery_abs_max_diff": 3.859375
+    }
+  ],
+  "events": [
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 56,
+      "to_frame": 60,
+      "hidden_frames": 3,
+      "from_xy": [
+        119.0,
+        137.0
+      ],
+      "to_xy": [
+        132.0,
+        104.0
+      ],
+      "distance": 35.4682957019364,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        132.0,
+        104.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct",
+        "direct"
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 79,
+      "to_frame": 84,
+      "hidden_frames": 4,
+      "from_xy": [
+        139.0,
+        113.0
+      ],
+      "to_xy": [
+        134.0,
+        203.0
+      ],
+      "distance": 90.13878188659973,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        134.0,
+        203.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 99,
+      "to_frame": 103,
+      "hidden_frames": 3,
+      "from_xy": [
+        182.0,
+        214.0
+      ],
+      "to_xy": [
+        108.0,
+        142.0
+      ],
+      "distance": 103.24727599312246,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        108.0,
+        142.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "withheld",
+        "direct"
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 137,
+      "to_frame": 140,
+      "hidden_frames": 2,
+      "from_xy": [
+        113.0,
+        164.0
+      ],
+      "to_xy": [
+        118.0,
+        211.0
+      ],
+      "distance": 47.265209192385896,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        118.0,
+        211.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct"
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 379,
+      "to_frame": 392,
+      "hidden_frames": 12,
+      "from_xy": [
+        183.0,
+        141.0
+      ],
+      "to_xy": [
+        90.0,
+        140.0
+      ],
+      "distance": 93.00537618869137,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        90.0,
+        140.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld",
+        "withheld"
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 597,
+      "to_frame": 600,
+      "hidden_frames": 2,
+      "from_xy": [
+        113.0,
+        164.0
+      ],
+      "to_xy": [
+        87.0,
+        212.0
+      ],
+      "distance": 54.589376255824725,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        87.0,
+        212.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct"
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 79,
+      "to_frame": 82,
+      "hidden_frames": 2,
+      "from_xy": [
+        140.0,
+        113.0
+      ],
+      "to_xy": [
+        107.0,
+        145.0
+      ],
+      "distance": 45.967379738244816,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 137,
+      "to_frame": 140,
+      "hidden_frames": 2,
+      "from_xy": [
+        90.0,
+        144.0
+      ],
+      "to_xy": [
+        108.0,
+        78.0
+      ],
+      "distance": 68.41052550594829,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        118.0,
+        211.0
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 220,
+      "to_frame": 238,
+      "hidden_frames": 17,
+      "from_xy": [
+        112.0,
+        77.0
+      ],
+      "to_xy": [
+        143.0,
+        116.0
+      ],
+      "distance": 49.8196748283246,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 418,
+      "to_frame": 421,
+      "hidden_frames": 2,
+      "from_xy": [
+        84.0,
+        118.0
+      ],
+      "to_xy": [
+        108.0,
+        80.0
+      ],
+      "distance": 44.94441010848846,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.0,
+        76.0
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 95,
+      "to_frame": 103,
+      "hidden_frames": 7,
+      "from_xy": [
+        148.0,
+        116.0
+      ],
+      "to_xy": [
+        153.0,
+        201.0
+      ],
+      "distance": 85.14693182963201,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        108.0,
+        142.0
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 329,
+      "to_frame": 356,
+      "hidden_frames": 26,
+      "from_xy": [
+        148.0,
+        108.0
+      ],
+      "to_xy": [
+        143.0,
+        140.0
+      ],
+      "distance": 32.38826948140329,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        148.0,
+        164.0
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 413,
+      "to_frame": 418,
+      "hidden_frames": 4,
+      "from_xy": [
+        86.0,
+        138.0
+      ],
+      "to_xy": [
+        145.0,
+        138.0
+      ],
+      "distance": 59.0,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.0,
+        92.0
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 608,
+      "to_frame": 612,
+      "hidden_frames": 3,
+      "from_xy": [
+        154.0,
+        116.0
+      ],
+      "to_xy": [
+        105.0,
+        144.0
+      ],
+      "distance": 56.43580423808985,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.0,
+        161.0
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 106,
+      "to_frame": 109,
+      "hidden_frames": 2,
+      "from_xy": [
+        155.0,
+        205.0
+      ],
+      "to_xy": [
+        165.0,
+        164.0
+      ],
+      "distance": 42.20189569201838,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        119.0,
+        163.0
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 79,
+      "to_frame": 82,
+      "hidden_frames": 2,
+      "from_xy": [
+        143.0,
+        132.0
+      ],
+      "to_xy": [
+        107.0,
+        147.0
+      ],
+      "distance": 39.0,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 0,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 137,
+      "to_frame": 156,
+      "hidden_frames": 18,
+      "from_xy": [
+        107.0,
+        158.0
+      ],
+      "to_xy": [
+        81.0,
+        221.0
+      ],
+      "distance": 68.15423684555495,
+      "to_player": true,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.0,
+        224.0
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 75,
+      "to_frame": 78,
+      "hidden_frames": 2,
+      "from_xy": [
+        87.0,
+        216.0
+      ],
+      "to_xy": [
+        87.0,
+        36.0
+      ],
+      "distance": 180.0,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        87.0,
+        36.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct"
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 105,
+      "to_frame": 108,
+      "hidden_frames": 2,
+      "from_xy": [
+        134.0,
+        39.0
+      ],
+      "to_xy": [
+        83.0,
+        144.0
+      ],
+      "distance": 116.73045875006231,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.0,
+        144.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct"
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 169,
+      "to_frame": 172,
+      "hidden_frames": 2,
+      "from_xy": [
+        75.0,
+        35.0
+      ],
+      "to_xy": [
+        114.0,
+        69.0
+      ],
+      "distance": 51.73973328110612,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        114.0,
+        69.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct"
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 190,
+      "to_frame": 202,
+      "hidden_frames": 11,
+      "from_xy": [
+        117.0,
+        76.0
+      ],
+      "to_xy": [
+        146.0,
+        210.0
+      ],
+      "distance": 137.10215169719257,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        146.0,
+        210.0
+      ],
+      "identity_guard_during_gap": [
+        "direct",
+        "direct",
+        "direct",
+        "direct",
+        "direct",
+        "direct",
+        "direct",
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 189,
+      "to_frame": 218,
+      "hidden_frames": 28,
+      "from_xy": [
+        116.0,
+        74.0
+      ],
+      "to_xy": [
+        143.0,
+        116.0
+      ],
+      "distance": 49.92995093127971,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.0,
+        212.0
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 137,
+      "to_frame": 144,
+      "hidden_frames": 6,
+      "from_xy": [
+        82.0,
+        72.0
+      ],
+      "to_xy": [
+        82.0,
+        40.0
+      ],
+      "distance": 32.0,
+      "to_player": true,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        75.0,
+        35.0
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 169,
+      "to_frame": 218,
+      "hidden_frames": 48,
+      "from_xy": [
+        82.0,
+        41.0
+      ],
+      "to_xy": [
+        143.0,
+        140.0
+      ],
+      "distance": 116.2841347734075,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.0,
+        212.0
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 169,
+      "to_frame": 218,
+      "hidden_frames": 48,
+      "from_xy": [
+        83.0,
+        40.0
+      ],
+      "to_xy": [
+        127.0,
+        140.0
+      ],
+      "distance": 109.2520022699813,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.0,
+        212.0
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 104,
+      "to_frame": 112,
+      "hidden_frames": 7,
+      "from_xy": [
+        70.0,
+        189.0
+      ],
+      "to_xy": [
+        159.0,
+        141.0
+      ],
+      "distance": 101.11874208078342,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.0,
+        132.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "bootstrap": {
+      "zero_alive": 314,
+      "negative_alive": 90,
+      "positive_alive": 129,
+      "negative_terminal": 71,
+      "positive_terminal": 4
+    },
+    "online": {
+      "zero_alive": 10337,
+      "negative_terminal": 1956,
+      "negative_alive": 3024,
+      "positive_alive": 3865,
+      "positive_terminal": 210
+    }
+  },
+  "sites": {
+    "bootstrap": 608,
+    "online": 19392
+  },
+  "verified_training_rows": 5120000,
+  "exposure": {
+    "0.0": 1536000,
+    "0.2": 1024000,
+    "0.4": 1024000,
+    "0.6": 1024000,
+    "0.8": 512000
+  }
+}

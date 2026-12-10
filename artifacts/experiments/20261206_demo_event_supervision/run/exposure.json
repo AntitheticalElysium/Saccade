@@ -1,0 +1,213 @@
+{
+  "emitted_observations": 12802048,
+  "batches": {
+    "64": 6250,
+    "256": 1563
+  },
+  "event": {
+    "open_junction_legal_turn_executed": {
+      "physical": 79932,
+      "emitted": 511426,
+      "frame_fraction": 0.03994876444768837,
+      "per_update": {
+        "64": {
+          "mean": 40.92192,
+          "fraction_with_zero": 0.0,
+          "quantiles": [
+            30.0,
+            41.0,
+            52.0
+          ]
+        },
+        "256": {
+          "mean": 163.57261676263596,
+          "fraction_with_zero": 0.0,
+          "quantiles": [
+            138.0,
+            163.0,
+            191.0
+          ]
+        }
+      },
+      "footprint_proxy": 0.0010274888051782372
+    },
+    "death": {
+      "physical": 6518,
+      "emitted": 41756,
+      "frame_fraction": 0.0032616656334986402,
+      "per_update": {
+        "64": {
+          "mean": 3.33696,
+          "fraction_with_zero": 0.02896,
+          "quantiles": [
+            1.0,
+            3.0,
+            6.0
+          ]
+        },
+        "256": {
+          "mean": 13.371721049264236,
+          "fraction_with_zero": 0.0,
+          "quantiles": [
+            10.0,
+            13.0,
+            17.0
+          ]
+        }
+      }
+    },
+    "ready_restart": {
+      "physical": 4380,
+      "emitted": 28050,
+      "frame_fraction": 0.0021910556810910255,
+      "per_update": {
+        "64": {
+          "mean": 2.2456,
+          "fraction_with_zero": 0.0912,
+          "quantiles": [
+            1.0,
+            2.0,
+            4.0
+          ]
+        },
+        "256": {
+          "mean": 8.966730646193218,
+          "fraction_with_zero": 0.0,
+          "quantiles": [
+            6.0,
+            9.0,
+            12.0
+          ]
+        }
+      },
+      "footprint_proxy": 0.00021640056270771975
+    },
+    "ready_full_history": {
+      "physical": 3141,
+      "emitted": 20123,
+      "frame_fraction": 0.0015718578777395617,
+      "per_update": {
+        "64": {
+          "mean": 1.61184,
+          "fraction_with_zero": 0.18432,
+          "quantiles": [
+            0.0,
+            1.0,
+            3.0
+          ]
+        },
+        "256": {
+          "mean": 6.429302623160589,
+          "fraction_with_zero": 0.0,
+          "quantiles": [
+            4.0,
+            6.0,
+            9.0
+          ]
+        }
+      }
+    },
+    "game_over": {
+      "physical": 2138,
+      "emitted": 13683,
+      "frame_fraction": 0.001068813364861622,
+      "per_update": {
+        "64": {
+          "mean": 1.09488,
+          "fraction_with_zero": 0.31936,
+          "quantiles": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        },
+        "256": {
+          "mean": 4.3761996161228405,
+          "fraction_with_zero": 0.010876519513755598,
+          "quantiles": [
+            2.0,
+            4.0,
+            7.0
+          ]
+        }
+      },
+      "footprint_proxy": 3.958568047499638e-05
+    },
+    "fright_start": {
+      "physical": 8166,
+      "emitted": 52218,
+      "frame_fraction": 0.004078878629419293,
+      "per_update": {
+        "64": {
+          "mean": 4.17392,
+          "fraction_with_zero": 0.00896,
+          "quantiles": [
+            2.0,
+            4.0,
+            7.0
+          ]
+        },
+        "256": {
+          "mean": 16.718490083173386,
+          "fraction_with_zero": 0.0,
+          "quantiles": [
+            13.0,
+            17.0,
+            21.0
+          ]
+        }
+      }
+    },
+    "fright_end": {
+      "physical": 8695,
+      "emitted": 55599,
+      "frame_fraction": 0.004342976998680212,
+      "per_update": {
+        "64": {
+          "mean": 4.4536,
+          "fraction_with_zero": 0.0056,
+          "quantiles": [
+            2.0,
+            4.0,
+            7.0
+          ]
+        },
+        "256": {
+          "mean": 17.763275751759437,
+          "fraction_with_zero": 0.0,
+          "quantiles": [
+            14.0,
+            18.0,
+            22.0
+          ]
+        }
+      }
+    },
+    "fruit_eaten": {
+      "physical": 2921,
+      "emitted": 18695,
+      "frame_fraction": 0.0014603132248840185,
+      "per_update": {
+        "64": {
+          "mean": 1.496,
+          "fraction_with_zero": 0.2184,
+          "quantiles": [
+            0.0,
+            1.0,
+            3.0
+          ]
+        },
+        "256": {
+          "mean": 5.978886756238004,
+          "fraction_with_zero": 0.003838771593090211,
+          "quantiles": [
+            3.0,
+            6.0,
+            9.0
+          ]
+        }
+      }
+    }
+  },
+  "footprint_proxy_note": "V2 paired latent footprint times V4 event prevalence. This is not gradient share."
+}

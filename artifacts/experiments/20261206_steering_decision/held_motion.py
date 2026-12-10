@@ -21,7 +21,6 @@ S=PAIR.SCORE
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arms",nargs="+")
-    parser.add_argument("--out",type=Path,default=HERE/"held_motion.json")
     a=parser.parse_args()
     torch.set_num_threads(2)
     groups={}
@@ -80,7 +79,7 @@ def main():
                 ix=rng.integers(y.shape[1],size=(5000,y.shape[1]))
                 d=(y.astype(float)-x).mean(0)
                 report["paired"][f"{name}_minus_{base}_{kind}"]=[float(d.mean()),*np.quantile(d[ix].mean(1),(.025,.975)).tolist()]
-    a.out.write_text(json.dumps(report,indent=2)+"\n")
+    (HERE/"held_motion.json").write_text(json.dumps(report,indent=2)+"\n")
 
 
 if __name__=="__main__":

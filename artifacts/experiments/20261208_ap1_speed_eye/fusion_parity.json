@@ -1,0 +1,194 @@
+[
+  {
+    "operation": "rotate",
+    "shape": [
+      1,
+      1,
+      2,
+      5,
+      8
+    ],
+    "dtype": "torch.float32",
+    "stride": [
+      240,
+      240,
+      8,
+      48,
+      1
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "rotate",
+    "shape": [
+      1,
+      1,
+      2,
+      5,
+      8
+    ],
+    "dtype": "torch.float32",
+    "stride": [
+      80,
+      80,
+      40,
+      8,
+      1
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "rotate",
+    "shape": [
+      2,
+      1,
+      4,
+      86,
+      64
+    ],
+    "dtype": "torch.float32",
+    "stride": [
+      66048,
+      66048,
+      64,
+      768,
+      1
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "rotate",
+    "shape": [
+      2,
+      1,
+      4,
+      86,
+      64
+    ],
+    "dtype": "torch.float32",
+    "stride": [
+      22016,
+      22016,
+      5504,
+      64,
+      1
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "rotate",
+    "shape": [
+      1,
+      1,
+      2,
+      5,
+      8
+    ],
+    "dtype": "torch.bfloat16",
+    "stride": [
+      240,
+      240,
+      8,
+      48,
+      1
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "rotate",
+    "shape": [
+      1,
+      1,
+      2,
+      5,
+      8
+    ],
+    "dtype": "torch.bfloat16",
+    "stride": [
+      80,
+      80,
+      40,
+      8,
+      1
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "rotate",
+    "shape": [
+      2,
+      1,
+      4,
+      86,
+      64
+    ],
+    "dtype": "torch.bfloat16",
+    "stride": [
+      66048,
+      66048,
+      64,
+      768,
+      1
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "rotate",
+    "shape": [
+      2,
+      1,
+      4,
+      86,
+      64
+    ],
+    "dtype": "torch.bfloat16",
+    "stride": [
+      22016,
+      22016,
+      5504,
+      64,
+      1
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "modulate",
+    "shape": [
+      1,
+      1,
+      6,
+      128
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "residual",
+    "shape": [
+      1,
+      1,
+      6,
+      128
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "modulate",
+    "shape": [
+      4,
+      1,
+      86,
+      256
+    ],
+    "max_error": 0.0
+  },
+  {
+    "operation": "residual",
+    "shape": [
+      4,
+      1,
+      86,
+      256
+    ],
+    "max_error": 0.0
+  }
+]

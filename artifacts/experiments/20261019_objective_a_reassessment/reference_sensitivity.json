@@ -1,0 +1,316 @@
+{
+  "reference_fit_seconds": 0.31234503601444885,
+  "positions": [
+    0,
+    11,
+    23,
+    34,
+    46,
+    57,
+    69,
+    80
+  ],
+  "bootstrap_repeats": 32,
+  "rows": {
+    "original_ridge": {
+      "mse": 0.0032404803205281496,
+      "fractional_gain_over_history_blind": 0.029131174087524414,
+      "queries_beating_history_blind": 68,
+      "queries_beating_copy": 0,
+      "negative_eigenvalues_per_query": {
+        "n": 81,
+        "min": 97.0,
+        "median": 99.0,
+        "mean": 98.71604938271605,
+        "max": 101.0
+      },
+      "scalar_pointwise_positive95_counts": [
+        94,
+        108,
+        98,
+        102,
+        112,
+        104,
+        93,
+        163
+      ],
+      "scalar_simultaneous_coordinate_counts": [
+        9,
+        14,
+        16,
+        15,
+        16,
+        18,
+        15,
+        39
+      ],
+      "matrix_simultaneous_direction_counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "diagonal_noise95": [
+        0.0012059642275511475,
+        0.001205756679627569,
+        0.0010921151053234057,
+        0.0012130503496053835,
+        0.0011622348198338677,
+        0.0011954485987661005,
+        0.0012153295409109068,
+        0.0010642578817884733
+      ],
+      "spectral_noise95": [
+        0.0169856544327779,
+        0.01700196513063495,
+        0.018375656141160303,
+        0.015796154711453483,
+        0.016183824677353315,
+        0.016582332313731168,
+        0.017440312473773662,
+        0.012481722643013136
+      ],
+      "selected_direction_transfer": [
+        {
+          "kind": "matrix",
+          "floor": 0.0001,
+          "q": 53,
+          "in_half": 71.56952270461905,
+          "other_half_skill": 3.5570651094733483,
+          "other_half_regret": -2.5728792069774156
+        },
+        {
+          "kind": "matrix",
+          "floor": 0.01,
+          "q": 6,
+          "in_half": 4.934484090476162,
+          "other_half_skill": 0.5708493675508429,
+          "other_half_regret": -2.77143938500106
+        },
+        {
+          "kind": "matrix",
+          "floor": 0.1,
+          "q": 31,
+          "in_half": 0.6881946416293553,
+          "other_half_skill": 0.3471317147008835,
+          "other_half_regret": -1.6622930553638524
+        },
+        {
+          "kind": "coordinate",
+          "q": 61,
+          "j": 51,
+          "in_half": 2.655201000240672,
+          "other_half_skill": -0.0012297524617272647,
+          "other_half_regret": null
+        }
+      ]
+    },
+    "copy_reference": {
+      "mse": 0.0011307852109894156,
+      "fractional_gain_over_history_blind": 0.6612094640731812,
+      "queries_beating_history_blind": 81,
+      "queries_beating_copy": 0,
+      "negative_eigenvalues_per_query": {
+        "n": 81,
+        "min": 24.0,
+        "median": 60.0,
+        "mean": 53.592592592592595,
+        "max": 68.0
+      },
+      "scalar_pointwise_positive95_counts": [
+        191,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "scalar_simultaneous_coordinate_counts": [
+        120,
+        127,
+        126,
+        128,
+        125,
+        125,
+        131,
+        100
+      ],
+      "matrix_simultaneous_direction_counts": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        5
+      ],
+      "diagonal_noise95": [
+        0.001565876561342719,
+        0.0015031600231860053,
+        0.001575262124280274,
+        0.0014064193124982392,
+        0.0015473468914336834,
+        0.0015248761328511336,
+        0.0012839834434034585,
+        0.0010984227783918323
+      ],
+      "spectral_noise95": [
+        0.021709925459018887,
+        0.026810893670598968,
+        0.030380388677520836,
+        0.025285026655183656,
+        0.0251287700093527,
+        0.023930047191241397,
+        0.024690017814145013,
+        0.017187441669328608
+      ],
+      "selected_direction_transfer": [
+        {
+          "kind": "matrix",
+          "floor": 0.0001,
+          "q": 0,
+          "in_half": 0.0,
+          "other_half_skill": 0.781632696571715,
+          "other_half_regret": 0.0
+        },
+        {
+          "kind": "matrix",
+          "floor": 0.01,
+          "q": 0,
+          "in_half": 0.0,
+          "other_half_skill": 0.781632696571715,
+          "other_half_regret": 0.0
+        },
+        {
+          "kind": "matrix",
+          "floor": 0.1,
+          "q": 0,
+          "in_half": 0.0,
+          "other_half_skill": 0.781632696571715,
+          "other_half_regret": 0.0
+        },
+        {
+          "kind": "coordinate",
+          "q": 0,
+          "j": 0,
+          "in_half": 0.0,
+          "other_half_skill": 0.0032954873993672755,
+          "other_half_regret": 0.0
+        }
+      ]
+    },
+    "copy_residual_ridge": {
+      "mse": 0.0014774275477975607,
+      "fractional_gain_over_history_blind": 0.557353138923645,
+      "queries_beating_history_blind": 81,
+      "queries_beating_copy": 0,
+      "negative_eigenvalues_per_query": {
+        "n": 81,
+        "min": 27.0,
+        "median": 60.0,
+        "mean": 54.19753086419753,
+        "max": 66.0
+      },
+      "scalar_pointwise_positive95_counts": [
+        170,
+        185,
+        190,
+        187,
+        182,
+        176,
+        192,
+        192
+      ],
+      "scalar_simultaneous_coordinate_counts": [
+        67,
+        83,
+        111,
+        76,
+        61,
+        69,
+        130,
+        98
+      ],
+      "matrix_simultaneous_direction_counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        5
+      ],
+      "diagonal_noise95": [
+        0.002033384478561521,
+        0.002062642516683951,
+        0.0018354549764305226,
+        0.0020939881818994753,
+        0.00220780048915202,
+        0.00195810138462237,
+        0.001301147528268974,
+        0.0010980032981815116
+      ],
+      "spectral_noise95": [
+        0.02289227915834176,
+        0.027085524470730184,
+        0.03001881081547701,
+        0.027705380307597807,
+        0.026236438623958552,
+        0.025040633715913557,
+        0.02468170937329385,
+        0.017143823709685112
+      ],
+      "selected_direction_transfer": [
+        {
+          "kind": "matrix",
+          "floor": 0.0001,
+          "q": 47,
+          "in_half": 8.39052557989945,
+          "other_half_skill": 15.055157492610077,
+          "other_half_regret": 0.02229690892688972
+        },
+        {
+          "kind": "matrix",
+          "floor": 0.01,
+          "q": 31,
+          "in_half": 1.5425388027431706,
+          "other_half_skill": 0.8762419300761285,
+          "other_half_regret": 0.7818319004671443
+        },
+        {
+          "kind": "matrix",
+          "floor": 0.1,
+          "q": 31,
+          "in_half": 0.5960984094142484,
+          "other_half_skill": 0.5037690176559433,
+          "other_half_regret": -0.07121493347484567
+        },
+        {
+          "kind": "coordinate",
+          "q": 31,
+          "j": 120,
+          "in_half": 0.5471025808908399,
+          "other_half_skill": 0.00023079292184833016,
+          "other_half_regret": 0.04503363873270889
+        }
+      ]
+    }
+  },
+  "scope": "TRAIN, fixed OOF predictors, three-frame factual histories only; intervals not adjusted over all query groups; no objective training",
+  "input_sha256": {
+    "artifacts/experiments/20261019_objective_a_reassessment/reference_sensitivity.py": "8f6f1a545816be9efba8d66901e0c95c5fb30e00f4b234b081d2c829e697bcca",
+    "artifacts/experiments/20261019_objective_a_reassessment/measure.py": "d41462680581d555a26a4711c36326c4cef1ab905d5287d1f2d204b7d6a93eb5",
+    "artifacts/experiments/20261019_objective_a_reassessment/AMENDMENT_01.md": "ef53df2f9a7777ebcc7f80cedde286832fb072f1d1838a4f121316a3588e48c6",
+    "artifacts/experiments/20261019_objective_a_reassessment/reference_statistics.pt": "2a56dc44c155318951c13fe2842e36c9e4b0dcdfe082a81d9f37ba12bd4d7aea",
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_features.pt": "1bd24cbe6cb306ba9c88230546620f6a7aad2719be243e9c6e733b059dd73196"
+  },
+  "elapsed_seconds": 4.325134883983992
+}

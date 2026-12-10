@@ -1,0 +1,399 @@
+{
+ "episodes": [
+  151,
+  417,
+  465,
+  741,
+  749
+ ],
+ "F6": {
+  "head_mse": 0.030811185688022814,
+  "groups": {
+   "mob": {
+    "cells": 1008.0,
+    "change_share": 0.07501806710748553,
+    "surprise_share": 0.17865112864829857,
+    "contingency_share": 0.02818227215179499,
+    "change_per_cell": 10.888446384006077,
+    "surprise_per_cell": 7.303623260013641
+   },
+   "changed_hud": {
+    "cells": 341.0,
+    "change_share": 0.039853692477624346,
+    "surprise_share": 0.06938965993306692,
+    "contingency_share": 0.030249339880245592,
+    "change_per_cell": 17.09915957632652,
+    "surprise_per_cell": 8.385587809722095
+   },
+   "hud_static": {
+    "cells": 18235.0,
+    "change_share": 0.0018858530943692963,
+    "surprise_share": 0.010808902798311369,
+    "contingency_share": 0.005566157657499793,
+    "change_per_cell": 0.015130827150378843,
+    "surprise_per_cell": 0.024426934880559203
+   },
+   "entering_map": {
+    "cells": 3091.0,
+    "change_share": 0.08520875789065907,
+    "surprise_share": 0.1549111261862766,
+    "contingency_share": 0.04715198877596805,
+    "change_per_cell": 4.033163316887738,
+    "surprise_per_cell": 2.065269526984845
+   },
+   "terrain_edit": {
+    "cells": 142.0,
+    "change_share": 0.008792931422741979,
+    "surprise_share": 0.005951229493689121,
+    "contingency_share": 0.011922312775147183,
+    "change_per_cell": 9.059535281758913,
+    "surprise_per_cell": 1.7270761409275968
+   },
+   "map_static": {
+    "cells": 60775.0,
+    "change_share": 0.7892406980071198,
+    "surprise_share": 0.5802879529403574,
+    "contingency_share": 0.8769279287593444,
+    "change_per_cell": 1.8999627371709173,
+    "surprise_per_cell": 0.39347008388555377
+   }
+  },
+  "coverage": {
+   "any_entity|day": {
+    "learned": 0.48133874887355604,
+    "uniform": 0.18248767396867008,
+    "frames": 327.0
+   },
+   "any_entity|night": {
+    "learned": 0.406332999236824,
+    "uniform": 0.27147603227337447,
+    "frames": 258.0
+   },
+   "any_entity|all": {
+    "learned": 0.44825929821047006,
+    "uniform": 0.22173382173382175,
+    "frames": 585.0
+   },
+   "cows|day": {
+    "learned": 0.4429781073135949,
+    "uniform": 0.16566063044936288,
+    "frames": 213.0
+   },
+   "cows|night": {
+    "learned": 0.268834571648193,
+    "uniform": 0.16997851772287864,
+    "frames": 152.0
+   },
+   "cows|all": {
+    "learned": 0.37045807544499226,
+    "uniform": 0.16745876432764892,
+    "frames": 365.0
+   },
+   "zombies|day": {
+    "learned": 0.45953217656774953,
+    "uniform": 0.15561224489795922,
+    "frames": 88.0
+   },
+   "zombies|night": {
+    "learned": 0.3114871382713318,
+    "uniform": 0.18900742115027833,
+    "frames": 176.0
+   },
+   "zombies|all": {
+    "learned": 0.36083548719232733,
+    "uniform": 0.17787569573283862,
+    "frames": 264.0
+   },
+   "changed_hud|day": {
+    "learned": 0.4717364259945449,
+    "uniform": 0.12179065174456877,
+    "frames": 186.0
+   },
+   "changed_hud|night": {
+    "learned": 0.301497875475416,
+    "uniform": 0.10384153661464586,
+    "frames": 102.0
+   },
+   "changed_hud|all": {
+    "learned": 0.4114436043633355,
+    "uniform": 0.11543367346938774,
+    "frames": 288.0
+   },
+   "entering_map|day": {
+    "learned": 0.5050887592503281,
+    "uniform": 0.2423887587822014,
+    "frames": 244.0
+   },
+   "entering_map|night": {
+    "learned": 0.24544706673457706,
+    "uniform": 0.20591133004926107,
+    "frames": 145.0
+   },
+   "entering_map|all": {
+    "learned": 0.4083071613066607,
+    "uniform": 0.22879177377892024,
+    "frames": 389.0
+   }
+  }
+ },
+ "F6.1": {
+  "head_mse": 0.027008147179903578,
+  "groups": {
+   "mob": {
+    "cells": 1008.0,
+    "change_share": 0.07849178541709405,
+    "surprise_share": 0.19226666757580493,
+    "contingency_share": 0.028989827289351663,
+    "change_per_cell": 10.215822007921007,
+    "surprise_per_cell": 6.890059213789683
+   },
+   "changed_hud": {
+    "cells": 341.0,
+    "change_share": 0.04440022754383089,
+    "surprise_share": 0.06320953972249534,
+    "contingency_share": 0.04224029172175942,
+    "change_per_cell": 17.082068479655426,
+    "surprise_per_cell": 6.695881147188874
+   },
+   "hud_static": {
+    "cells": 18235.0,
+    "change_share": 0.00261776742411954,
+    "surprise_share": 0.011970716709907884,
+    "contingency_share": 0.006441607663428647,
+    "change_per_cell": 0.018833668983110115,
+    "surprise_per_cell": 0.02371340250360956
+   },
+   "entering_map": {
+    "cells": 3091.0,
+    "change_share": 0.08438318873533342,
+    "surprise_share": 0.15653500449001748,
+    "contingency_share": 0.04542088961856861,
+    "change_per_cell": 3.5815133101266783,
+    "surprise_per_cell": 1.829329560698525
+   },
+   "terrain_edit": {
+    "cells": 142.0,
+    "change_share": 0.008488723810937661,
+    "surprise_share": 0.006735110652474065,
+    "contingency_share": 0.010674696092069563,
+    "change_per_cell": 7.842665658870214,
+    "surprise_per_cell": 1.7133097178499463
+   },
+   "map_static": {
+    "cells": 60775.0,
+    "change_share": 0.7816183070686844,
+    "surprise_share": 0.5692829608493003,
+    "contingency_share": 0.8662326876148221,
+    "change_per_cell": 1.6872498457424927,
+    "surprise_per_cell": 0.33836287391377007
+   }
+  },
+  "coverage": {
+   "any_entity|day": {
+    "learned": 0.49459745832904034,
+    "uniform": 0.18248767396867008,
+    "frames": 327.0
+   },
+   "any_entity|night": {
+    "learned": 0.4052925627360972,
+    "uniform": 0.27147603227337447,
+    "frames": 258.0
+   },
+   "any_entity|all": {
+    "learned": 0.4552117241753472,
+    "uniform": 0.22173382173382175,
+    "frames": 585.0
+   },
+   "cows|day": {
+    "learned": 0.45684480890981466,
+    "uniform": 0.16566063044936288,
+    "frames": 213.0
+   },
+   "cows|night": {
+    "learned": 0.2675665419450716,
+    "uniform": 0.16997851772287864,
+    "frames": 152.0
+   },
+   "cows|all": {
+    "learned": 0.37802210768608197,
+    "uniform": 0.16745876432764892,
+    "frames": 365.0
+   },
+   "zombies|day": {
+    "learned": 0.4741106294095516,
+    "uniform": 0.15561224489795922,
+    "frames": 88.0
+   },
+   "zombies|night": {
+    "learned": 0.30991975285790185,
+    "uniform": 0.18900742115027833,
+    "frames": 176.0
+   },
+   "zombies|all": {
+    "learned": 0.36465004718664923,
+    "uniform": 0.17787569573283862,
+    "frames": 264.0
+   },
+   "changed_hud|day": {
+    "learned": 0.49039563825053556,
+    "uniform": 0.12179065174456877,
+    "frames": 186.0
+   },
+   "changed_hud|night": {
+    "learned": 0.33157966651168524,
+    "uniform": 0.10384153661464586,
+    "frames": 102.0
+   },
+   "changed_hud|all": {
+    "learned": 0.43414831823772854,
+    "uniform": 0.11543367346938774,
+    "frames": 288.0
+   },
+   "entering_map|day": {
+    "learned": 0.4976781548046675,
+    "uniform": 0.2423887587822014,
+    "frames": 244.0
+   },
+   "entering_map|night": {
+    "learned": 0.24659444874730604,
+    "uniform": 0.20591133004926107,
+    "frames": 145.0
+   },
+   "entering_map|all": {
+    "learned": 0.4040865174908871,
+    "uniform": 0.22879177377892024,
+    "frames": 389.0
+   }
+  }
+ },
+ "P1.5": {
+  "head_mse": 0.013606569803277891,
+  "groups": {
+   "mob": {
+    "cells": 1008.0,
+    "change_share": 0.04638285336648671,
+    "surprise_share": 0.18618847338204428,
+    "contingency_share": 0.017480489231245247,
+    "change_per_cell": 5.132515740773035,
+    "surprise_per_cell": 3.361441899859716
+   },
+   "changed_hud": {
+    "cells": 341.0,
+    "change_share": 0.04311302178075341,
+    "surprise_share": 0.14416866117276378,
+    "contingency_share": 0.02116921550696826,
+    "change_per_cell": 14.10221867267687,
+    "surprise_per_cell": 7.6939584502726355
+   },
+   "hud_static": {
+    "cells": 18235.0,
+    "change_share": 0.00023044077750708424,
+    "surprise_share": 0.014573798691242498,
+    "contingency_share": 0.0024498905904552317,
+    "change_per_cell": 0.0014095708968902831,
+    "surprise_per_cell": 0.014544552007308554
+   },
+   "entering_map": {
+    "cells": 3091.0,
+    "change_share": 0.08550841929931895,
+    "surprise_share": 0.28663539911098046,
+    "contingency_share": 0.04226130629601569,
+    "change_per_cell": 3.0856256302951106,
+    "surprise_per_cell": 1.6875792213027743
+   },
+   "terrain_edit": {
+    "cells": 142.0,
+    "change_share": 0.00961277006085448,
+    "surprise_share": 0.010655791218447886,
+    "contingency_share": 0.008905202673978378,
+    "change_per_cell": 7.550810478102993,
+    "surprise_per_cell": 1.365622641335071
+   },
+   "map_static": {
+    "cells": 60775.0,
+    "change_share": 0.8151524947150793,
+    "surprise_share": 0.3577778764245211,
+    "contingency_share": 0.9077338957013372,
+    "change_per_cell": 1.4960539483494446,
+    "surprise_per_cell": 0.10713265422537022
+   }
+  },
+  "coverage": {
+   "any_entity|day": {
+    "learned": 0.4822424675711069,
+    "uniform": 0.18248767396867008,
+    "frames": 327.0
+   },
+   "any_entity|night": {
+    "learned": 0.36811711067377134,
+    "uniform": 0.27147603227337447,
+    "frames": 258.0
+   },
+   "any_entity|all": {
+    "learned": 0.43191026214860445,
+    "uniform": 0.22173382173382175,
+    "frames": 585.0
+   },
+   "cows|day": {
+    "learned": 0.463621415442704,
+    "uniform": 0.16566063044936288,
+    "frames": 213.0
+   },
+   "cows|night": {
+    "learned": 0.27305357741486086,
+    "uniform": 0.16997851772287864,
+    "frames": 152.0
+   },
+   "cows|all": {
+    "learned": 0.38426165025528164,
+    "uniform": 0.16745876432764892,
+    "frames": 365.0
+   },
+   "zombies|day": {
+    "learned": 0.4444960728287697,
+    "uniform": 0.15561224489795922,
+    "frames": 88.0
+   },
+   "zombies|night": {
+    "learned": 0.2459917664527893,
+    "uniform": 0.18900742115027833,
+    "frames": 176.0
+   },
+   "zombies|all": {
+    "learned": 0.312159872416294,
+    "uniform": 0.17787569573283862,
+    "frames": 264.0
+   },
+   "changed_hud|day": {
+    "learned": 0.4929133076821604,
+    "uniform": 0.12179065174456877,
+    "frames": 186.0
+   },
+   "changed_hud|night": {
+    "learned": 0.3896782912460028,
+    "uniform": 0.10384153661464586,
+    "frames": 102.0
+   },
+   "changed_hud|all": {
+    "learned": 0.4563509225845337,
+    "uniform": 0.11543367346938774,
+    "frames": 288.0
+   },
+   "entering_map|day": {
+    "learned": 0.532592101175277,
+    "uniform": 0.2423887587822014,
+    "frames": 244.0
+   },
+   "entering_map|night": {
+    "learned": 0.2677048255657328,
+    "uniform": 0.20591133004926107,
+    "frames": 145.0
+   },
+   "entering_map|all": {
+    "learned": 0.43385521856862047,
+    "uniform": 0.22879177377892024,
+    "frames": 389.0
+   }
+  }
+ }
+}

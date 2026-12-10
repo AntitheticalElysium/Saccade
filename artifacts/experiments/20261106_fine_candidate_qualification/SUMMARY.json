@@ -1,0 +1,91 @@
+{
+  "elapsed_seconds": 69.38714075088501,
+  "eligible": 1400,
+  "selected": 36,
+  "by_world": {
+    "f2": {
+      "cows": {
+        "sources": 12,
+        "passing_source_indices": [],
+        "check_pass_counts": {
+          "fine_both_alternatives": 6,
+          "coarse_present_below_threshold": 7,
+          "coarse_absent_reliable": 12,
+          "forecast_world_probability_gap": 12,
+          "forecast_reader_positive": 6,
+          "forecast_reader_negative": 12
+        }
+      },
+      "zombies": {
+        "sources": 12,
+        "passing_source_indices": [
+          6,
+          27
+        ],
+        "check_pass_counts": {
+          "fine_both_alternatives": 5,
+          "coarse_present_below_threshold": 9,
+          "coarse_absent_reliable": 12,
+          "forecast_world_probability_gap": 11,
+          "forecast_reader_positive": 5,
+          "forecast_reader_negative": 12
+        }
+      },
+      "skeletons": {
+        "sources": 12,
+        "passing_source_indices": [],
+        "check_pass_counts": {
+          "fine_both_alternatives": 7,
+          "coarse_present_below_threshold": 7,
+          "coarse_absent_reliable": 12,
+          "forecast_world_probability_gap": 12,
+          "forecast_reader_positive": 5,
+          "forecast_reader_negative": 12
+        }
+      }
+    },
+    "f3": {
+      "cows": {
+        "sources": 12,
+        "passing_source_indices": [],
+        "check_pass_counts": {
+          "fine_both_alternatives": 6,
+          "coarse_present_below_threshold": 7,
+          "coarse_absent_reliable": 12,
+          "forecast_world_probability_gap": 12,
+          "forecast_reader_positive": 6,
+          "forecast_reader_negative": 12
+        }
+      },
+      "zombies": {
+        "sources": 12,
+        "passing_source_indices": [
+          27
+        ],
+        "check_pass_counts": {
+          "fine_both_alternatives": 4,
+          "coarse_present_below_threshold": 9,
+          "coarse_absent_reliable": 12,
+          "forecast_world_probability_gap": 11,
+          "forecast_reader_positive": 5,
+          "forecast_reader_negative": 12
+        }
+      },
+      "skeletons": {
+        "sources": 12,
+        "passing_source_indices": [
+          20
+        ],
+        "check_pass_counts": {
+          "fine_both_alternatives": 7,
+          "coarse_present_below_threshold": 7,
+          "coarse_absent_reliable": 12,
+          "forecast_world_probability_gap": 12,
+          "forecast_reader_positive": 6,
+          "forecast_reader_negative": 12
+        }
+      }
+    }
+  },
+  "limitations": "Source/instrument qualification only. No native forecast, full-history redundancy or fine-use verdict."
+}

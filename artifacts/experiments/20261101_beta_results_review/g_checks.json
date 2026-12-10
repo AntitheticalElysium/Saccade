@@ -1,0 +1,136 @@
+{
+  "scope": "CPU instrument/logic audit; existing G continues unchanged; no learned chooser evaluated.",
+  "constant_rank_counterexample": {
+    "current_spearman": 0.9999999999999999,
+    "correct_spearman": null,
+    "reason": "Zero variance has no rank correlation; argsort twice assigns artificial ranks to ties."
+  },
+  "conditional_flat_counterexample": {
+    "class_mean_spread": 0.0,
+    "contextual_mean_gain": 1.0,
+    "any_fixed_window_mean_gain": 0.02040816326530612,
+    "interpretation": "Class-average landscape can be flat while a context-aware chooser has 49x the gain."
+  },
+  "frozen_world_estimator_counterexample": {
+    "true_world_error_before": 1.0,
+    "true_world_error_after": 1.0,
+    "max_estimated_progress": 0.8596055186599283,
+    "after_100_updates": 0.38144422911455866,
+    "interpretation": "Progress of an error estimator is not necessarily progress of the world model."
+  },
+  "moving_input_counterexample": {
+    "true_error": 1.0,
+    "current_head_on_current_basis": 1.0,
+    "past_head_on_current_basis": 2.0,
+    "apparent_progress": 1.0,
+    "construction": "b_old=(1,0), w_old=(1,2); b_new=(0,1), w_new=(2,1). Both own-time predictions are 1; applying old head to new basis gives 2."
+  },
+  "learnable_error_tracking_counterexample": {
+    "all_errors_reduce_by_fraction": 0.5,
+    "rho_error_progress": 0.9999999999999999,
+    "interpretation": "Error-progress correlation alone is not evidence of unlearnable noise."
+  },
+  "saved_landscapes": {
+    "w1": [
+      "w1_ckpt_01.npz",
+      "w1_ckpt_02.npz",
+      "w1_ckpt_03.npz",
+      "w1_ckpt_04.npz",
+      "w1_ckpt_05.npz",
+      "w1_ckpt_06.npz",
+      "w1_ckpt_07.npz",
+      "w1_ckpt_08.npz",
+      "w1_ckpt_09.npz",
+      "w1_ckpt_10.npz"
+    ],
+    "p1f": [
+      "p1f_ckpt_01.npz",
+      "p1f_ckpt_02.npz",
+      "p1f_ckpt_03.npz",
+      "p1f_ckpt_04.npz",
+      "p1f_ckpt_05.npz",
+      "p1f_ckpt_06.npz",
+      "p1f_ckpt_07.npz",
+      "p1f_ckpt_08.npz",
+      "p1f_ckpt_09.npz",
+      "p1f_ckpt_10.npz"
+    ]
+  },
+  "actual_rank_differences": [],
+  "actual_rank_difference_count": 0,
+  "actual_structure_decision_changes": 0,
+  "actual_checkpoint_intervals": [
+    {
+      "interval": [
+        1,
+        2
+      ],
+      "frames": 2560000,
+      "updates": 2500
+    },
+    {
+      "interval": [
+        2,
+        3
+      ],
+      "frames": 2560000,
+      "updates": 2500
+    },
+    {
+      "interval": [
+        3,
+        4
+      ],
+      "frames": 2560000,
+      "updates": 2500
+    },
+    {
+      "interval": [
+        4,
+        5
+      ],
+      "frames": 2560000,
+      "updates": 2500
+    },
+    {
+      "interval": [
+        5,
+        6
+      ],
+      "frames": 2560000,
+      "updates": 625
+    },
+    {
+      "interval": [
+        6,
+        7
+      ],
+      "frames": 2560000,
+      "updates": 625
+    },
+    {
+      "interval": [
+        7,
+        8
+      ],
+      "frames": 2560000,
+      "updates": 625
+    },
+    {
+      "interval": [
+        8,
+        9
+      ],
+      "frames": 2560000,
+      "updates": 625
+    },
+    {
+      "interval": [
+        9,
+        10
+      ],
+      "frames": 2560000,
+      "updates": 625
+    }
+  ]
+}

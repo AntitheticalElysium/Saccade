@@ -1,0 +1,57 @@
+"""Diagnostic MSE-dose control, not a proposed production objective. See PLAN.md amendment."""
+import importlib
+import json
+import math
+import torch
+
+F=importlib.import_module('artifacts.experiments.20261031_grounding_loss_review.followup.forks')
+original=F.losses
+CALIB=None
+
+
+def losses(model,chunk,carry,cache,targets,cfg,arm):
+    global CALIB
+    captured=[]
+    hook=model.pixels.register_forward_hook(lambda m,x,y:captured.append(y))
+    try: terms,carry,cache=original(model,chunk,carry,cache,targets,cfg,'MM')
+    finally:hook.remove()
+    if arm=='SM':
+        if CALIB is None:
+            mu,ls=captured[0];P=cfg['data']['context_prefix']
+            pix=F.M.cell_pixels(F.M.crop(torch.as_tensor(chunk['frames'][:,P:],device=F.DEV),
+                                        torch.as_tensor(chunk['fixation'][:,P:],device=F.DEV)))
+            nll=F.M.pixel_nll(mu,ls.detach(),pix).mean()
+            zero=dict(terms,tsp=0*terms['tsp'])
+            l0=model.harmoniser(F.TR.groups(zero))+terms['noise']
+            sig=model.harmoniser.log_sigma.exp()[model.harmoniser.groups.index('G2')]
+            params=tuple(model.parameters())
+            gg=[]
+            for loss in (l0,terms['tsp']/sig,nll/sig):
+                grads=torch.autograd.grad(loss,params,retain_graph=True,allow_unused=True)
+                gg.append([None if g is None else g.detach().float().cpu() for g in grads])
+                del grads
+            aa=bb=cc=rr=0.
+            for p,g0,gm,gn in zip(params,*gg):
+                z=torch.zeros_like(p,device='cpu')
+                g0=(z if g0 is None else g0).detach().float()
+                gm=(z if gm is None else gm).detach().float()
+                gn=(z if gn is None else gn).detach().float()
+                aa+=float(gm.square().sum());bb+=float((g0*gm).sum())
+                cc+=float(g0.square().sum());rr+=float((g0+gn).square().sum())
+            gain=(-bb+math.sqrt(bb*bb+aa*(rr-cc)))/aa
+            assert gain>0 and math.isfinite(gain)
+            CALIB=dict(gain=gain,nll_total_gradient_norm=math.sqrt(rr),
+                       predicted_scaled_mse_total_norm=math.sqrt(cc+2*gain*bb+gain*gain*aa),
+                       unscaled_mse_total_norm=math.sqrt(cc+2*bb+aa),
+                       scope='Initial total-gradient-norm match only; actual Adam updates and later norms must be measured')
+            (F.HERE/'SM').mkdir(exist_ok=True)
+            (F.HERE/'SM/calibration.json').write_text(json.dumps(CALIB,indent=2))
+        terms['tsp']=terms['tsp']*CALIB['gain']
+    return terms,carry,cache
+
+
+if __name__=='__main__':
+    torch.set_num_threads(4);F.losses=losses;F.run('SM',256)
+    p=F.HERE/'SM/identity.json';d=json.loads(p.read_text())
+    d.update(strength_control=CALIB,strength_wrapper_sha256=F.TR.file_sha256(__file__))
+    p.write_text(json.dumps(d,indent=2))

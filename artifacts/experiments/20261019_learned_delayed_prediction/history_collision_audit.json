@@ -1,0 +1,26 @@
+{
+  "post_hoc": true,
+  "TRAIN_unique_histories64": 128779,
+  "TEST_episodes": 32768,
+  "TEST_histories_not_in_TRAIN": 31884,
+  "TEST_histories_also_in_TRAIN": 884,
+  "note": "Observation collisions are possible in this finite-alphabet process; episode RNG identities are independent. Novel-history subset is a stricter transfer check.",
+  "novel_history_H1_Brier": {
+    "multi64": [
+      0.10472309740950206,
+      0.10488302377396506,
+      0.10503806052930154
+    ],
+    "next64": [
+      0.10458988765301191,
+      0.10450507517900341,
+      0.1047283707770182
+    ],
+    "multi1": [
+      0.12110205936969701,
+      0.12099262940484407,
+      0.12120542896436365
+    ],
+    "oracle64": 0.10415121601446654
+  }
+}

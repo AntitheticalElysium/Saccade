@@ -1,0 +1,218 @@
+{
+  "streams": {
+    "records_compared": 16384,
+    "fixations_changed": 998,
+    "random_subclass_matches_canonical": true,
+    "episode_and_rng_match": true,
+    "guided_stream_resume_matches": true
+  },
+  "unqualified_reader": {
+    "qualification": {
+      "accuracy": 0.5,
+      "rows": 2,
+      "unknown_values": 0
+    },
+    "nevertheless_returns_production_success": true
+  },
+  "table_glimpse": {
+    "returned_keys": [
+      "eye_elsewhere",
+      "covered",
+      "gen_end",
+      "gen_start",
+      "real_end"
+    ],
+    "has_glimpse_readout": false
+  },
+  "actual_periphery_readers": {
+    "health": {
+      "accuracy_on_known": 1.0,
+      "unknown_rows": 0,
+      "per_value": {
+        "0": {
+          "n": 1004,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 4020,
+          "accuracy": 1.0
+        },
+        "2": {
+          "n": 8670,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 10418,
+          "accuracy": 1.0
+        },
+        "4": {
+          "n": 12835,
+          "accuracy": 1.0
+        },
+        "5": {
+          "n": 16801,
+          "accuracy": 1.0
+        },
+        "6": {
+          "n": 21832,
+          "accuracy": 1.0
+        },
+        "7": {
+          "n": 31111,
+          "accuracy": 1.0
+        },
+        "8": {
+          "n": 29078,
+          "accuracy": 1.0
+        },
+        "9": {
+          "n": 170138,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "drink": {
+      "accuracy_on_known": 1.0,
+      "unknown_rows": 0,
+      "per_value": {
+        "0": {
+          "n": 24611,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 23694,
+          "accuracy": 1.0
+        },
+        "2": {
+          "n": 31989,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 37486,
+          "accuracy": 1.0
+        },
+        "4": {
+          "n": 37250,
+          "accuracy": 1.0
+        },
+        "5": {
+          "n": 34665,
+          "accuracy": 1.0
+        },
+        "6": {
+          "n": 31659,
+          "accuracy": 1.0
+        },
+        "7": {
+          "n": 30182,
+          "accuracy": 1.0
+        },
+        "8": {
+          "n": 28645,
+          "accuracy": 1.0
+        },
+        "9": {
+          "n": 25726,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "sapling": {
+      "accuracy_on_known": 1.0,
+      "unknown_rows": 5,
+      "per_value": {
+        "0": {
+          "n": 282579,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 21611,
+          "accuracy": 1.0
+        },
+        "2": {
+          "n": 1712,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 5,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "wood": {
+      "accuracy_on_known": 1.0,
+      "unknown_rows": 0,
+      "per_value": {
+        "0": {
+          "n": 118805,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 86149,
+          "accuracy": 1.0
+        },
+        "2": {
+          "n": 47987,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 28335,
+          "accuracy": 1.0
+        },
+        "4": {
+          "n": 13287,
+          "accuracy": 1.0
+        },
+        "5": {
+          "n": 5490,
+          "accuracy": 1.0
+        },
+        "6": {
+          "n": 3115,
+          "accuracy": 1.0
+        },
+        "7": {
+          "n": 1452,
+          "accuracy": 1.0
+        },
+        "8": {
+          "n": 503,
+          "accuracy": 1.0
+        },
+        "9": {
+          "n": 784,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "random_control": {
+    "rows": 1000,
+    "per_event": {
+      "health": {
+        "unchanged_rows": 968,
+        "unchanged_under_targeting_context": 23,
+        "catalogue_context_rows_after_catalogue_cap": 0,
+        "context_rows_with_no_plus_one": 0
+      },
+      "drink": {
+        "unchanged_rows": 941,
+        "unchanged_under_targeting_context": 33,
+        "catalogue_context_rows_after_catalogue_cap": 8,
+        "context_rows_with_no_plus_one": 0
+      },
+      "sapling": {
+        "unchanged_rows": 996,
+        "unchanged_under_targeting_context": 44,
+        "catalogue_context_rows_after_catalogue_cap": 12,
+        "context_rows_with_no_plus_one": 11
+      },
+      "wood": {
+        "unchanged_rows": 961,
+        "unchanged_under_targeting_context": 24,
+        "catalogue_context_rows_after_catalogue_cap": 5,
+        "context_rows_with_no_plus_one": 0
+      }
+    }
+  }
+}

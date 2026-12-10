@@ -1,0 +1,244 @@
+{
+  "optimizer_counterexamples": {
+    "opposite_sign": {
+      "uniform_gradient": 0.5,
+      "condition_gradient": 1.0,
+      "m": 0.001,
+      "v": 1e-06,
+      "b2_linear_score": 0.04999837068118263,
+      "b2_saturating_score": 0.0031559050977857327,
+      "actual_target_loss_improvement": -2.3638754658161787e-06,
+      "scope": "unit counterexample with validation loss L(theta)=theta; not a measured Saccade transfer result"
+    },
+    "clipping_removes_added_update": {
+      "uniform_gradient": 1.0,
+      "condition_gradient": 10.0,
+      "m": 0.0,
+      "v": 1e-06,
+      "b2_linear_score": 0.8999706722612874,
+      "b2_saturating_score": 0.028445642702312562,
+      "actual_target_loss_improvement": 2.8399504969911504e-13,
+      "scope": "unit counterexample with validation loss L(theta)=theta; not a measured Saccade transfer result"
+    }
+  },
+  "b1_rotation_counterexample": {
+    "old_loss": 0.005000000000000002,
+    "new_loss": 0.9958280438594028,
+    "relative_step_change": 0.0,
+    "linear_drift_residual": 1.9968755504375904e-30,
+    "flagged_contaminated": false,
+    "scope": "Exact representation rotation with unchanged predictor; falsifies a clean-bill interpretation of the flag, not an empirical Saccade result"
+  },
+  "detached_target_motion": {
+    "autograd_encoder_gradient": 0.0,
+    "actual_loss_change_per_unit_step": {
+      "0.01": 2.0100000000000007,
+      "0.0001": 2.000099999999172,
+      "1e-06": 2.0000009999243673
+    },
+    "conclusion": "Omitting target derivatives can omit a FIRST-order change, not only a second-order effect"
+  },
+  "train_groups": {
+    "drink": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "wood": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "sapling": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "stone": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ]
+  },
+  "b1_populations": {
+    "drink_up": {
+      "copy_transition_cells": 963,
+      "loss_window_cells": 895,
+      "loss_coverage": 0.9293873312564901,
+      "initial_cells_in_drift": 3
+    },
+    "wood_up": {
+      "copy_transition_cells": 1406,
+      "loss_window_cells": 1289,
+      "loss_coverage": 0.9167852062588905,
+      "initial_cells_in_drift": 0
+    },
+    "sapling_up": {
+      "copy_transition_cells": 117,
+      "loss_window_cells": 66,
+      "loss_coverage": 0.5641025641025641,
+      "initial_cells_in_drift": 0
+    },
+    "table_placed": {
+      "copy_transition_cells": 372,
+      "loss_window_cells": 350,
+      "loss_coverage": 0.9408602150537635,
+      "initial_cells_in_drift": 0
+    },
+    "zombie_hit": {
+      "copy_transition_cells": 693,
+      "loss_window_cells": 361,
+      "loss_coverage": 0.5209235209235209,
+      "initial_cells_in_drift": 0
+    },
+    "health_other": {
+      "copy_transition_cells": 1169,
+      "loss_window_cells": 1043,
+      "loss_coverage": 0.8922155688622755,
+      "initial_cells_in_drift": 75
+    },
+    "hud_other_change": {
+      "copy_transition_cells": 11049,
+      "loss_window_cells": 10285,
+      "loss_coverage": 0.930853470902344,
+      "initial_cells_in_drift": 536
+    },
+    "hud_static": {
+      "copy_transition_cells": 924635,
+      "loss_window_cells": 822413,
+      "loss_coverage": 0.8894461057606515,
+      "initial_cells_in_drift": 736
+    },
+    "map_moved": {
+      "copy_transition_cells": 1194354,
+      "loss_window_cells": 1069551,
+      "loss_coverage": 0.8955058550480008,
+      "initial_cells_in_drift": 4662
+    },
+    "map_still": {
+      "copy_transition_cells": 2095386,
+      "loss_window_cells": 1857331,
+      "loss_coverage": 0.8863908606815164,
+      "initial_cells_in_drift": 63
+    }
+  },
+  "checkpoint_schedule": {
+    "w1": [
+      [
+        1,
+        2500,
+        2560000
+      ],
+      [
+        2,
+        5000,
+        5120000
+      ],
+      [
+        3,
+        7500,
+        7680000
+      ],
+      [
+        4,
+        10000,
+        10240000
+      ],
+      [
+        5,
+        12500,
+        12800000
+      ],
+      [
+        6,
+        13125,
+        15360000
+      ],
+      [
+        7,
+        13750,
+        17920000
+      ],
+      [
+        8,
+        14375,
+        20480000
+      ],
+      [
+        9,
+        15000,
+        23040000
+      ],
+      [
+        10,
+        15625,
+        25600000
+      ]
+    ],
+    "p1f": [
+      [
+        1,
+        2500,
+        2560000
+      ],
+      [
+        2,
+        5000,
+        5120000
+      ],
+      [
+        3,
+        7500,
+        7680000
+      ],
+      [
+        4,
+        10000,
+        10240000
+      ],
+      [
+        5,
+        12500,
+        12800000
+      ],
+      [
+        6,
+        13125,
+        15360000
+      ],
+      [
+        7,
+        13750,
+        17920000
+      ],
+      [
+        8,
+        14375,
+        20480000
+      ],
+      [
+        9,
+        15000,
+        23040000
+      ],
+      [
+        10,
+        15625,
+        25600000
+      ]
+    ]
+  },
+  "source_sha256": "b6aabf16d9b9e787be15a63270548a6d9582a816161ea16522cda764565e62c3"
+}

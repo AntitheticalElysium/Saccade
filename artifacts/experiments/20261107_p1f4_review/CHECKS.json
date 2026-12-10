@@ -1,0 +1,64 @@
+{
+  "reference": {
+    "reference_file_sha256": "18cdc0893b77b131ec4d56765177b5b68a737fb215c6e8df57060b6b299e6a0e",
+    "warmup_and_bootstrap": {
+      "False": {
+        "ours": 0.4325132668018341,
+        "reference": 0.4325132668018341,
+        "max_gradient_abs_difference": 3.725290298461914e-09,
+        "memory_gradient_norm": 1.6437465092167258e-05
+      },
+      "True": {
+        "ours": 0.4327187240123749,
+        "reference": 0.4327186942100525,
+        "max_gradient_abs_difference": 1.862645149230957e-09,
+        "memory_gradient_norm": 1.6438812963315286e-05
+      }
+    }
+  },
+  "resume": {
+    "states": [
+      {
+        "frames": 4096,
+        "update": 4,
+        "next_ckpt": 3
+      },
+      {
+        "frames": 4096,
+        "update": 4,
+        "next_ckpt": 3
+      }
+    ],
+    "different_tensors": [
+      {
+        "name": "denoiser.blocks.3.mod.weight",
+        "max_abs": 4.743808021097709e-18,
+        "differing_elements": 468
+      },
+      {
+        "name": "denoiser.blocks.3.mod.bias",
+        "max_abs": 2.371851070989651e-18,
+        "differing_elements": 1
+      },
+      {
+        "name": "denoiser.blocks.7.mod.weight",
+        "max_abs": 2.3719040105488545e-18,
+        "differing_elements": 502
+      }
+    ],
+    "max_abs": 4.743808021097709e-18,
+    "bitwise_equal": false
+  },
+  "legacy": {
+    "baseline_commit": "4e14124cbedfd3540c635a0285e46f7ba2eba344",
+    "actual_F3_denoiser_weights": true,
+    "CPU_chunked_outputs_bitwise_equal": true,
+    "CPU_cascade_samples_bitwise_equal": true
+  },
+  "source_sha256": {
+    "saccade/model.py": "2b8e7d9b7870a16b7babc46df88ca23a367138cc88b26d6324aa330002a9c50a",
+    "saccade/train.py": "2b123c54f2db31e3b818482ce39ed5454260d7d0f292dcb7ab4afdc476161efb",
+    "artifacts/experiments/20261106_p1f4/train_p1f4.py": "c74da36cca8a2681dadd69886d84044337882fd990c5548578ea961b742772ea",
+    "artifacts/experiments/20261106_p1f4/checks.py": "a22a8d8ee9df531bd347ccc201eb8ba4b8b0a920a115a62d3d6025dac935a10f"
+  }
+}

@@ -1,0 +1,193 @@
+{
+ "summary": {
+  "update": 2000,
+  "events": 8,
+  "recovered_within_16": {
+   "oracle": 1.0,
+   "full": 0.0,
+   "odometry": 0.0
+  },
+  "full_drifted_writes_aligned_mean": 0.540913577657193,
+  "odometry_drifted_writes_aligned_mean": 0.4083910873159766,
+  "following_view_surprising_revisits": {
+   "oracle": {
+    "cells": 17,
+    "agree": 0.3088235294117647
+   },
+   "full": {
+    "cells": 17,
+    "agree": 0.3235294117647059
+   },
+   "odometry": {
+    "cells": 17,
+    "agree": 0.27941176470588236
+   },
+   "empty": {
+    "cells": 17,
+    "agree": 0.3382352941176471
+   }
+  }
+ },
+ "events": [
+  {
+   "e": 0,
+   "t0": 181,
+   "return": 182,
+   "oracle_recovered_at": 0,
+   "oracle_drifted_writes_aligned": [
+    0.050632912665605545,
+    158
+   ],
+   "full_recovered_at": null,
+   "full_drifted_writes_aligned": [
+    0.058394160121679306,
+    137
+   ],
+   "odometry_recovered_at": null,
+   "odometry_drifted_writes_aligned": [
+    0.0,
+    173
+   ]
+  },
+  {
+   "e": 1,
+   "t0": 340,
+   "return": 355,
+   "oracle_recovered_at": 0,
+   "oracle_drifted_writes_aligned": [
+    1.0,
+    143
+   ],
+   "full_recovered_at": null,
+   "full_drifted_writes_aligned": [
+    1.0,
+    143
+   ],
+   "odometry_recovered_at": null,
+   "odometry_drifted_writes_aligned": [
+    1.0,
+    143
+   ]
+  },
+  {
+   "e": 2,
+   "t0": 28,
+   "return": 52,
+   "oracle_recovered_at": 0,
+   "oracle_drifted_writes_aligned": [
+    0.703125,
+    64
+   ],
+   "full_recovered_at": null,
+   "full_drifted_writes_aligned": [
+    0.703125,
+    64
+   ],
+   "odometry_recovered_at": null,
+   "odometry_drifted_writes_aligned": [
+    0.22580644488334656,
+    93
+   ]
+  },
+  {
+   "e": 3,
+   "t0": 30,
+   "return": 35,
+   "oracle_recovered_at": 0,
+   "oracle_drifted_writes_aligned": [
+    0.0,
+    161
+   ],
+   "full_recovered_at": null,
+   "full_drifted_writes_aligned": [
+    0.0,
+    161
+   ],
+   "odometry_recovered_at": null,
+   "odometry_drifted_writes_aligned": [
+    0.0,
+    161
+   ]
+  },
+  {
+   "e": 6,
+   "t0": 252,
+   "return": 253,
+   "oracle_recovered_at": 0,
+   "oracle_drifted_writes_aligned": [
+    0.9999999403953552,
+    107
+   ],
+   "full_recovered_at": null,
+   "full_drifted_writes_aligned": [
+    1.0,
+    116
+   ],
+   "odometry_recovered_at": null,
+   "odometry_drifted_writes_aligned": [
+    0.9999999403953552,
+    107
+   ]
+  },
+  {
+   "e": 7,
+   "t0": 47,
+   "return": 51,
+   "oracle_recovered_at": 0,
+   "oracle_drifted_writes_aligned": [
+    0.75,
+    76
+   ],
+   "full_recovered_at": null,
+   "full_drifted_writes_aligned": [
+    0.75,
+    76
+   ],
+   "odometry_recovered_at": null,
+   "odometry_drifted_writes_aligned": [
+    0.041322313249111176,
+    121
+   ]
+  },
+  {
+   "e": 8,
+   "t0": 773,
+   "return": 774,
+   "oracle_recovered_at": 0,
+   "oracle_drifted_writes_aligned": [
+    0.0,
+    93
+   ],
+   "full_recovered_at": null,
+   "full_drifted_writes_aligned": [
+    0.0,
+    84
+   ],
+   "odometry_recovered_at": null,
+   "odometry_drifted_writes_aligned": [
+    0.0,
+    88
+   ]
+  },
+  {
+   "e": 9,
+   "t0": 15,
+   "return": 26,
+   "oracle_recovered_at": 0,
+   "oracle_drifted_writes_aligned": [
+    0.8157894611358643,
+    76
+   ],
+   "full_recovered_at": null,
+   "full_drifted_writes_aligned": [
+    0.8157894611358643,
+    76
+   ],
+   "odometry_recovered_at": null,
+   "odometry_drifted_writes_aligned": [
+    1.0,
+    105
+   ]
+  }
+ ]
+}

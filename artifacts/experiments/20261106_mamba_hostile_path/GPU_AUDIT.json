@@ -1,0 +1,46 @@
+{
+  "reward_formula_toy": {
+    "expected": {
+      "expected_reward": 0.36,
+      "negative_reward": 0.2,
+      "death": 0.3263270906608097
+    },
+    "max_errors": {
+      "expected_reward": 1.4305114759416426e-08,
+      "negative_reward": 2.980232227667301e-09,
+      "death": 5.165814609409125e-09
+    }
+  },
+  "row_order_checks": [
+    {
+      "index": 0,
+      "batch_permutation_bitwise_equal": true,
+      "identical_input_rows_bitwise_equal": true
+    },
+    {
+      "index": 49,
+      "batch_permutation_bitwise_equal": true,
+      "identical_input_rows_bitwise_equal": true
+    },
+    {
+      "index": 99,
+      "batch_permutation_bitwise_equal": true,
+      "identical_input_rows_bitwise_equal": true
+    },
+    {
+      "index": 149,
+      "batch_permutation_bitwise_equal": true,
+      "identical_input_rows_bitwise_equal": true
+    },
+    {
+      "index": 199,
+      "batch_permutation_bitwise_equal": true,
+      "identical_input_rows_bitwise_equal": true
+    },
+    {
+      "index": 249,
+      "batch_permutation_bitwise_equal": true,
+      "identical_input_rows_bitwise_equal": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+if arm == 'need':
+    w = torch.where(coin, w, X['need'][idx].to(DEV).argmax(1))
+elif arm != 'uniform':
+    score = loss_all(tsp, pixd, X, idx, mode, cfg).to(DEV)
+    if arm == 'learnability':
+        score = score - loss_all(*il, X, idx, mode, cfg).to(DEV)
+    elif arm == 'progress':
+        score = (loss_all(*ema, X, idx, mode, cfg).to(DEV) - score).abs()
+    elif arm == 'need_learnability':
+        score = X['need'][idx].to(DEV) * (score - loss_all(*il, X, idx, mode, cfg).to(DEV))
+    w = torch.where(coin, w, score.argmax(1))

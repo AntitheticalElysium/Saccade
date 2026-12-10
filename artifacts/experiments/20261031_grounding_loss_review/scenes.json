@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "kind": "wood",
+      "group": "appearance",
+      "episode": 58,
+      "t": 23,
+      "start": 0,
+      "cell": 68,
+      "shard": 26,
+      "slot": 20,
+      "rule_fix": [
+        7,
+        5
+      ],
+      "replay_max_pixel_difference": 0
+    },
+    {
+      "kind": "wood",
+      "group": "increment",
+      "episode": 159,
+      "t": 20,
+      "start": 1,
+      "cell": 68,
+      "shard": 71,
+      "slot": 14,
+      "rule_fix": [
+        7,
+        5
+      ],
+      "replay_max_pixel_difference": 0
+    },
+    {
+      "kind": "drink",
+      "group": "appearance",
+      "episode": 141,
+      "t": 207,
+      "start": 0,
+      "cell": 65,
+      "shard": 61,
+      "slot": 14,
+      "rule_fix": [
+        7,
+        2
+      ],
+      "replay_max_pixel_difference": 0
+    },
+    {
+      "kind": "drink",
+      "group": "increment",
+      "episode": 280,
+      "t": 319,
+      "start": 1,
+      "cell": 65,
+      "shard": 117,
+      "slot": 14,
+      "rule_fix": [
+        7,
+        2
+      ],
+      "replay_max_pixel_difference": 0
+    }
+  ],
+  "light": [
+    1,
+    0.08
+  ],
+  "noise_seeds": [
+    5300,
+    5301,
+    5302,
+    5303,
+    5304,
+    5305,
+    5306,
+    5307,
+    5308,
+    5309,
+    5310,
+    5311,
+    5312,
+    5313,
+    5314,
+    5315
+  ],
+  "day_control_pixel_difference": 0,
+  "night_hud_pixel_difference": 0
+}

@@ -1,0 +1,26 @@
+{
+  "parent_head": "b90e61dcef97bf2a1c6507d71de471f7de27bdb7",
+  "audited_source_sha256": {
+    "artifacts/experiments/20261030_m05_guided_fovea/finetune.py": "4c5dd515114e7bcbc9c60fe936616268f939340453a259925977c657bd3346bc",
+    "artifacts/experiments/20261030_m05_guided_fovea/readings.py": "b14558d83d27cdb01ef2a63339b1f5330aaf542078f5710983fe3b987a9bed8d",
+    "artifacts/experiments/20261030_m05_guided_fovea/instruments.py": "7b9c69ee1f12170302b7b8ac0aa635dc5e5e24fcd309481d4d9f0198103ec178",
+    "artifacts/experiments/20261030_m05_guided_fovea/evaluate.py": "a304c77569a8d9a824086838f0f365f4e876c41c1bf28e37b31a3d6a89b16764",
+    "artifacts/experiments/20261030_m05_guided_fovea/PLAN.md": "0155a75ba3c2df99af0e2b1ec05c9d430f2c6921166c205715cb48ccdffbe274",
+    "artifacts/experiments/20261030_fovea_placement/finetune.py": "154f7881ffca034d97499e2d45aae032548cf8fe1b4473ceabb486a993e1a4e0",
+    "artifacts/experiments/20261030_fovea_placement/placement_map.py": "20438e083989495c2467f2873cd5bb1d6b165e0243d46dc2aba2d5d262a1d219",
+    "artifacts/experiments/20261030_fovea_placement/map.json": "b8555379263cb53f2b563c23579421120931be94aa8a667284c4c15cbc90eee5",
+    "artifacts/experiments/20261030_increment_diagnosis/increment_probe.py": "d30a17a0d8a710244bd54d01783a99040c49b65729ac0729fc54499cd77b4ec6",
+    "saccade/model.py": "7ea04a4957d2915c5dfbfb9a69ed5e44ae275d555bbea8e629edaa00330db148",
+    "saccade/train.py": "97d6b99e9d0b2cf6d3c55269315310e06b090d19495f89769038e77a33ded146",
+    "saccade/data.py": "d4c865124e0cdf8819fb5cc258d519c5dcfb7ec05985eedcf821e2b632907698",
+    "saccade/m0.yaml": "be601b79321c3df10e379ea117af64e0fca2fa2cf78fdc39c6134525c33322f5",
+    "artifacts/saccade_m0/p1_world1/ckpt_10.pt": "74eccc433bf5a785edd6d565edc1a970f8b468510abf2c0b07e24d28b547ebe5"
+  },
+  "review_script_sha256": {
+    "artifacts/experiments/20261030_m05_review/check_gpu.py": "7580fe8c9fe9cb5a615fa48bc1ba44980ef3c881c0a0fba8367b6df7d95daf8d",
+    "artifacts/experiments/20261030_m05_review/check_cpu.py": "8849fc76f6343145397ab1c4054bbad3c2895818b4196c6fc1f378c7ca48a914"
+  },
+  "reviewer_world_optimizer_steps": 0,
+  "experiment_code_edited_by_reviewer": false,
+  "head_at_review_end": "b90e61dcef97bf2a1c6507d71de471f7de27bdb7"
+}

@@ -1,0 +1,19 @@
+{
+  "pairs": 64,
+  "episodes": 64,
+  "K": 16,
+  "moved (member 0 = move, member 1 = NOOP)": [
+    1.0,
+    0.0
+  ],
+  "pairs with every move future moved / every NOOP future still": [
+    64,
+    64
+  ],
+  "f_mean (0 = move successor, 1 = NOOP successor)": [
+    0.09000000357627869,
+    0.9860000014305115
+  ],
+  "bank_sha256": "052d12851992b898b25e3b8453eb1a8a5e8702b8bf3298c3df454106025acc4e",
+  "checkpoint_sha256": "5b849b2a01036d868e685553fdcf6744f030129a30f373ef1719ff6e914d1702"
+}

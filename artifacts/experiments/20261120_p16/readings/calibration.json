@@ -1,0 +1,263 @@
+{
+ "p16": {
+  "units": 2079,
+  "looked_share": 0.1563251563251563,
+  "keep": {
+   "cows|day|looked": {
+    "units": 141,
+    "deletion": 0.0514184397163121,
+    "se": 0.006783921900748699
+   },
+   "cows|day|unlooked": {
+    "units": 788,
+    "deletion": 0.06059644670050757,
+    "se": 0.0038971971564614296
+   },
+   "cows|day|looked_still": {
+    "units": 125,
+    "deletion": 0.050000000000000044,
+    "se": 0.007240121189504335
+   },
+   "cows|day|unlooked_still": {
+    "units": 679,
+    "deletion": 0.06167157584683358,
+    "se": 0.0043116117693573226
+   },
+   "cows|night|looked": {
+    "units": 46,
+    "deletion": 0.2690217391304348,
+    "se": 0.05383361815449788
+   },
+   "cows|night|unlooked": {
+    "units": 216,
+    "deletion": 0.23263888888888884,
+    "se": 0.022025280006712805
+   },
+   "cows|night|looked_still": {
+    "units": 38,
+    "deletion": 0.2598684210526315,
+    "se": 0.0585773997832481
+   },
+   "cows|night|unlooked_still": {
+    "units": 196,
+    "deletion": 0.23022959183673475,
+    "se": 0.02314282586506238
+   },
+   "zombies|day|looked": {
+    "units": 57,
+    "deletion": 0.028508771929824595,
+    "se": 0.01038570454526991
+   },
+   "zombies|day|unlooked": {
+    "units": 315,
+    "deletion": 0.02261904761904765,
+    "se": 0.0035256391318715624
+   },
+   "zombies|day|looked_still": {
+    "units": 51,
+    "deletion": 0.02941176470588236,
+    "se": 0.011391127488845345
+   },
+   "zombies|day|unlooked_still": {
+    "units": 278,
+    "deletion": 0.020683453237410054,
+    "se": 0.003500457529774966
+   },
+   "zombies|night|looked": {
+    "units": 37,
+    "deletion": 0.10135135135135132,
+    "se": 0.0361940510810545
+   },
+   "zombies|night|unlooked": {
+    "units": 198,
+    "deletion": 0.1382575757575758,
+    "se": 0.019288525604828136
+   },
+   "zombies|night|looked_still": {
+    "units": 32,
+    "deletion": 0.109375,
+    "se": 0.04152993357885991
+   },
+   "zombies|night|unlooked_still": {
+    "units": 180,
+    "deletion": 0.12430555555555556,
+    "se": 0.019386371891037087
+   },
+   "skeletons|day|looked": {
+    "units": 13,
+    "deletion": 0.17307692307692313,
+    "se": 0.038860114272378656
+   },
+   "skeletons|day|unlooked": {
+    "units": 84,
+    "deletion": 0.1875,
+    "se": 0.020140516845854023
+   },
+   "skeletons|day|looked_still": {
+    "units": 8,
+    "deletion": 0.1875,
+    "se": 0.05786375623578446
+   },
+   "skeletons|day|unlooked_still": {
+    "units": 78,
+    "deletion": 0.17948717948717952,
+    "se": 0.019962625281304876
+   },
+   "skeletons|night|looked": {
+    "units": 5,
+    "deletion": 0.475,
+    "se": 0.17853571071357127
+   },
+   "skeletons|night|unlooked": {
+    "units": 33,
+    "deletion": 0.4545454545454546,
+    "se": 0.06877112748244434
+   },
+   "skeletons|night|looked_still": {
+    "units": 5,
+    "deletion": 0.475,
+    "se": 0.17853571071357127
+   },
+   "skeletons|night|unlooked_still": {
+    "units": 26,
+    "deletion": 0.46634615384615385,
+    "se": 0.0807291567252014
+   }
+  },
+  "spurious_per_cell": {
+   "in": 0.014829977441724455,
+   "out": 0.013326666123986836
+  }
+ },
+ "p15": {
+  "units": 2079,
+  "looked_share": 0.1563251563251563,
+  "keep": {
+   "cows|day|looked": {
+    "units": 141,
+    "deletion": 0.058510638297872286,
+    "se": 0.007607011756554896
+   },
+   "cows|day|unlooked": {
+    "units": 788,
+    "deletion": 0.06027918781725883,
+    "se": 0.003573196998925444
+   },
+   "cows|day|looked_still": {
+    "units": 125,
+    "deletion": 0.05900000000000005,
+    "se": 0.007978802561950047
+   },
+   "cows|day|unlooked_still": {
+    "units": 679,
+    "deletion": 0.061855670103092786,
+    "se": 0.003941539624072641
+   },
+   "cows|night|looked": {
+    "units": 46,
+    "deletion": 0.2663043478260869,
+    "se": 0.04877866673129081
+   },
+   "cows|night|unlooked": {
+    "units": 216,
+    "deletion": 0.22627314814814814,
+    "se": 0.020648547364749813
+   },
+   "cows|night|looked_still": {
+    "units": 38,
+    "deletion": 0.2532894736842105,
+    "se": 0.05238931172272227
+   },
+   "cows|night|unlooked_still": {
+    "units": 196,
+    "deletion": 0.22448979591836737,
+    "se": 0.02156774037533245
+   },
+   "zombies|day|looked": {
+    "units": 57,
+    "deletion": 0.00877192982456143,
+    "se": 0.005291148419190017
+   },
+   "zombies|day|unlooked": {
+    "units": 315,
+    "deletion": 0.0182539682539683,
+    "se": 0.0033556873777466152
+   },
+   "zombies|day|looked_still": {
+    "units": 51,
+    "deletion": 0.007352941176470562,
+    "se": 0.00543653750314187
+   },
+   "zombies|day|unlooked_still": {
+    "units": 278,
+    "deletion": 0.013938848920863278,
+    "se": 0.0029724032634083626
+   },
+   "zombies|night|looked": {
+    "units": 37,
+    "deletion": 0.07432432432432434,
+    "se": 0.030426252446185353
+   },
+   "zombies|night|unlooked": {
+    "units": 198,
+    "deletion": 0.125,
+    "se": 0.01843071701098591
+   },
+   "zombies|night|looked_still": {
+    "units": 32,
+    "deletion": 0.08203125,
+    "se": 0.034875107942225134
+   },
+   "zombies|night|unlooked_still": {
+    "units": 180,
+    "deletion": 0.1118055555555556,
+    "se": 0.018279112468933142
+   },
+   "skeletons|day|looked": {
+    "units": 13,
+    "deletion": 0.16346153846153844,
+    "se": 0.038461538461538464
+   },
+   "skeletons|day|unlooked": {
+    "units": 84,
+    "deletion": 0.14434523809523814,
+    "se": 0.017133545303149693
+   },
+   "skeletons|day|looked_still": {
+    "units": 8,
+    "deletion": 0.140625,
+    "se": 0.049762269664303464
+   },
+   "skeletons|day|unlooked_still": {
+    "units": 78,
+    "deletion": 0.14102564102564108,
+    "se": 0.017574199051849013
+   },
+   "skeletons|night|looked": {
+    "units": 5,
+    "deletion": 0.475,
+    "se": 0.15512092057488572
+   },
+   "skeletons|night|unlooked": {
+    "units": 33,
+    "deletion": 0.4696969696969697,
+    "se": 0.06528598921645146
+   },
+   "skeletons|night|looked_still": {
+    "units": 5,
+    "deletion": 0.475,
+    "se": 0.15512092057488572
+   },
+   "skeletons|night|unlooked_still": {
+    "units": 26,
+    "deletion": 0.48557692307692313,
+    "se": 0.07446182652518978
+   }
+  },
+  "spurious_per_cell": {
+   "in": 0.014976188486924556,
+   "out": 0.013574094963426405
+  },
+  "reproduces_c5": 1.0
+ }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "key": "gillespie2021_author",
+    "kind": "pdf",
+    "url": "https://escholarship.org/content/qt0537c2rq/qt0537c2rq.pdf",
+    "retrieved_utc": "2026-10-18T23:53:27.625859+00:00",
+    "complete": false,
+    "error": "AssertionError: Response is not a PDF"
+  },
+  {
+    "key": "muzzu2021",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8655498/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:53:27.626194+00:00",
+    "complete": true,
+    "resolved_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8655498/fullTextXML",
+    "bytes": 104131,
+    "raw_sha256": "2ed8091901fe8ed53a762d792a4f7c27c46d2ce44d0a53b63c43091987047a94",
+    "text_sha256": "2750eb7d63bf8851dd52ba6382a2f983e76cc5057524117fe7394145b4f9e75e"
+  },
+  {
+    "key": "li2012",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3367428/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:53:28.170826+00:00",
+    "complete": false,
+    "error": "HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3367428/fullTextXML"
+  },
+  {
+    "key": "li2010_ep",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2946943/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:53:29.530427+00:00",
+    "complete": false,
+    "error": "HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2946943/fullTextXML"
+  }
+]

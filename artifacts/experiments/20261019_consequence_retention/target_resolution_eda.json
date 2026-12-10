@@ -1,0 +1,32 @@
+{
+  "exploratory_after_first_EDA": true,
+  "root_episode_count": 143,
+  "within_root_action_pairs": 27200,
+  "identical_H1_reward_and_continuation_pairs": 20512,
+  "those_with_different_successor_pixels": 9279,
+  "roots_with_at_least_one_such_pair": 200,
+  "H1_reward_value_counts": {
+    "-0.9000000357627869": 2,
+    "-0.800000011920929": 2,
+    "-0.699999988079071": 1,
+    "-0.4000000059604645": 15,
+    "-0.20000000298023224": 1613,
+    "-0.10000000149011612": 76,
+    "0.0": 1618,
+    "0.10000000149011612": 10,
+    "0.800000011920929": 32,
+    "0.8999999761581421": 6,
+    "1.0": 25
+  },
+  "roots_with_action_varying_death_probability_by_horizon": {
+    "1": 22,
+    "4": 77,
+    "8": 174,
+    "16": 200
+  },
+  "source_sha256": {
+    "artifacts/eda/pi_outcome_evaluation_v1/reward_dev.pt": "6efd5c251fe18e9fae3a3b609c45f7388a024a71434d8a2754fe3d4584982227",
+    "artifacts/eda/pi_outcome_evaluation_v1/dev.pt": "3edd07cd890d10b5d542b811028a5f2effba6bf23cb7c76bb1335f0dbb2c517e"
+  },
+  "interpretation": "Identical immediate outcomes do not constrain all visual changes. Different pixels need not be consequential; delayed labels come from the existing 32-key evaluation fan. No new simulator branches or training."
+}

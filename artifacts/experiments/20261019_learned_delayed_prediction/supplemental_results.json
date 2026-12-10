@@ -1,0 +1,168 @@
+{
+  "post_hoc": true,
+  "random_initializations": {
+    "11": {
+      "reader": {
+        "hidden_state": {
+          "accuracy": 0.949005126953125,
+          "AUROC": 0.9930503554327514,
+          "Brier": 0.03034023381769657
+        },
+        "regime": {
+          "accuracy": 0.54595947265625,
+          "AUROC": 0.6011800014499229,
+          "Brier": 0.24786032736301422
+        }
+      },
+      "native_H1_Brier": 0.2471072521167744
+    },
+    "29": {
+      "reader": {
+        "hidden_state": {
+          "accuracy": 0.948944091796875,
+          "AUROC": 0.9930257461385452,
+          "Brier": 0.030307712033391
+        },
+        "regime": {
+          "accuracy": 0.5528564453125,
+          "AUROC": 0.6194744916012134,
+          "Brier": 0.24571667611598969
+        }
+      },
+      "native_H1_Brier": 0.23948962445803063
+    },
+    "47": {
+      "reader": {
+        "hidden_state": {
+          "accuracy": 0.948883056640625,
+          "AUROC": 0.9930063671575491,
+          "Brier": 0.03037300333380699
+        },
+        "regime": {
+          "accuracy": 0.55572509765625,
+          "AUROC": 0.6177291338319846,
+          "Brier": 0.2460496425628662
+        }
+      },
+      "native_H1_Brier": 0.24809788947433645
+    }
+  },
+  "functional_queries": {
+    "oracle": {
+      "mean_surprise": 0.5590611263781973,
+      "mean_sustained": 0.901412000675651,
+      "mean_gap": 0.3423508742974538
+    },
+    "multi64_seed11": {
+      "mean_surprise": 0.5586016234010458,
+      "mean_sustained": 0.8927631950937212,
+      "mean_gap": 0.33416157169267535,
+      "gap_MSE_vs_oracle": 0.002369618162715834
+    },
+    "next64_seed11": {
+      "mean_surprise": 0.5347852108534425,
+      "mean_sustained": 0.9044334944337606,
+      "mean_gap": 0.3696482835803181,
+      "gap_MSE_vs_oracle": 0.004255723190393518
+    },
+    "multi1_seed11": {
+      "mean_surprise": 0.8491973280906677,
+      "mean_sustained": 0.8491973280906677,
+      "mean_gap": 0.0,
+      "gap_MSE_vs_oracle": 0.1501171897137125
+    },
+    "multi64_seed29": {
+      "mean_surprise": 0.659042016195599,
+      "mean_sustained": 0.8961876988178119,
+      "mean_gap": 0.23714568262221292,
+      "gap_MSE_vs_oracle": 0.01439938990190905
+    },
+    "next64_seed29": {
+      "mean_surprise": 0.5750116287963465,
+      "mean_sustained": 0.9109522136859596,
+      "mean_gap": 0.3359405848896131,
+      "gap_MSE_vs_oracle": 0.002829494136425961
+    },
+    "multi1_seed29": {
+      "mean_surprise": 0.8643234968185425,
+      "mean_sustained": 0.8643234968185425,
+      "mean_gap": 0.0,
+      "gap_MSE_vs_oracle": 0.1501171897137125
+    },
+    "multi64_seed47": {
+      "mean_surprise": 0.6698090622667223,
+      "mean_sustained": 0.9115559197962284,
+      "mean_gap": 0.2417468575295061,
+      "gap_MSE_vs_oracle": 0.01379339785691172
+    },
+    "next64_seed47": {
+      "mean_surprise": 0.637895789812319,
+      "mean_sustained": 0.9026515675941482,
+      "mean_gap": 0.26475577778182924,
+      "gap_MSE_vs_oracle": 0.00975385629369423
+    },
+    "multi1_seed47": {
+      "mean_surprise": 0.880147397518158,
+      "mean_sustained": 0.880147397518158,
+      "mean_gap": 0.0,
+      "gap_MSE_vs_oracle": 0.1501171897137125
+    }
+  },
+  "moments": {
+    "exact_C": [
+      0.7257599999999998,
+      0.6502809599999999,
+      0.5852528639999999,
+      0.5290685890559998
+    ],
+    "exact_recovery": {
+      "q": [
+        0.8400000000000131,
+        0.9600000000000176
+      ],
+      "alpha": [
+        0.07999999999999347,
+        0.01999999999999119
+      ],
+      "beta": [
+        0.019999999999946616,
+        0.08000000000006108
+      ]
+    },
+    "matrix_formula_maxabs": 1.1102230246251565e-16,
+    "TRAIN_C": [
+      0.7260705652371259,
+      0.6509525844029018,
+      0.5861022506935009,
+      0.5298587574678308
+    ],
+    "TRAIN_estimate": {
+      "q": [
+        0.8192119134880802,
+        0.9409978595354881
+      ],
+      "alpha": [
+        0.0903940432559599,
+        0.029501070232255955
+      ],
+      "beta": [
+        0.09779879658114782,
+        0.005057104775889443
+      ]
+    },
+    "true_alpha": [
+      0.08,
+      0.02
+    ],
+    "true_beta": [
+      0.02,
+      0.08
+    ],
+    "interpretation": "population identification verified; finite TRAIN moment inversion inaccurate"
+  },
+  "source_sha256": {
+    "SUPPLEMENT_NOTE.md": "886bb334cfd78e15239fab421a65e9a28605dc864b5dc5d3f11dbb474db07cc1",
+    "PROOF_EXTENSION.md": "8abc048b02b6ab37f3ebf1298c7f8f972b402c0b43ce69a2c39a7c5138ce6d70",
+    "supplemental_controls.py": "81c2b152cac409061d54e9d06e7b7b5a2281c2edbaa060ae35050b76a85b20e7"
+  }
+}

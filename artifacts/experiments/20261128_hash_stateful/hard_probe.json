@@ -1,0 +1,38 @@
+[
+  {
+    "lanes": 8,
+    "steps": 64,
+    "relative_errors": {
+      "read": 0.0011262495536357164,
+      "weights": 0.00021996779832988977,
+      "covariance": 5.2494740998554335e-08,
+      "readout": 0.0011301480699330568,
+      "gate_grad": 0.009756961837410927,
+      "gate_bias_grad": 0.0027059069834649563,
+      "payload_grad": 0.0008152822847478092
+    },
+    "selection_overlap_when_memory_changed": 0.54296875,
+    "graph_hours": {
+      "reference": 1.6830008750000995,
+      "replay": 1.4615242499994945
+    }
+  },
+  {
+    "lanes": 2,
+    "steps": 256,
+    "relative_errors": {
+      "read": 0.0020007286220788956,
+      "weights": 0.0007818735321052372,
+      "covariance": 9.376663001603447e-07,
+      "readout": 0.0030453596264123917,
+      "gate_grad": 0.0005728101241402328,
+      "gate_bias_grad": 7.804431515978649e-05,
+      "payload_grad": 0.00042300866334699094
+    },
+    "selection_overlap_when_memory_changed": 0.455078125,
+    "graph_hours": {
+      "reference": 4.985379958333801,
+      "replay": 4.037922916666048
+    }
+  }
+]

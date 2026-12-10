@@ -1,0 +1,1105 @@
+                                                                                                                              Articles
+                                                                                                          https://doi.org/10.1038/s41593-018-0232-z
+
+
+
+
+Prioritized memory access explains planning and
+hippocampal replay
+Marcelo G. Mattar             1
+                               * and Nathaniel D. Daw                 1,2
+
+
+
+To make decisions, animals must evaluate candidate choices by accessing memories of relevant experiences. Yet little is known
+about which experiences are considered or ignored during deliberation, which ultimately governs choice. We propose a norma-
+tive theory predicting which memories should be accessed at each moment to optimize future decisions. Using nonlocal ‘replay’
+of spatial locations in hippocampus as a window into memory access, we simulate a spatial navigation task in which an agent
+accesses memories of locations sequentially, ordered by utility: how much extra reward would be earned due to better choices.
+This prioritization balances two desiderata: the need to evaluate imminent choices versus the gain from propagating newly
+encountered information to preceding locations. Our theory offers a simple explanation for numerous findings about place
+cells; unifies seemingly disparate proposed functions of replay including planning, learning, and consolidation; and posits a
+mechanism whose dysfunction may underlie pathologies like rumination and craving.
+
+
+
+
+A
+        hallmark of adaptive behavior is the effective use of experi-          trajectory15. However, this pattern is also not unique: activity in the
+        ence to maximize reward1. In sequential decision tasks such            hippocampus can also represent locations behind the animal14,16–19
+        as spatial navigation, actions can be separated from their             and can even represent altogether disjoint, remote locations (par-
+consequences in space and time. Anticipating these consequences                ticularly during sleep20,21; Fig. 1a). Collectively, these three patterns
+to choose the best actions thus often requires integrating multiple            (forward, reverse, and offline replay) parallel the circumstances dis-
+intermediate experiences from pieces potentially never experienced             cussed above, in which reinstatement in humans predicts choice.
+together2,3. For instance, planning may involve sequentially retriev-          The various patterns of hippocampal replay have been suggested to
+ing experiences to compose a series of possible future situations4,5.          support a range of distinct functions such as planning13,15, learning
+Recent theories suggest that humans and animals selectively engage             through credit assignment16,19,22, memory retrieval23,24, consolida-
+in such prospective planning as appropriate to the circumstances               tion23,25, and forming and maintaining a cognitive map18. Yet we
+and suggest that omitting such computations could underlie habits              still lack a theory describing how these various functions of replay
+and compulsion6–8. However, by focusing only on whether or not to              come together to promote adaptive behavior and predicting which
+deliberate about the immediate future, these theories largely fail to          memories are replayed at each time and in which order.
+address how the brain chooses which of the many possible experi-                   To address this gap, we develop a normative theory to predict not
+ences to consider during such evaluation, a selection process that             just whether but which memories should be accessed at each time to
+ultimately governs which decisions are made.                                   enable the most rewarding future decisions. Our framework, based
+    In addition to prospective planning, behavioral and neuroimag-             on the Dyna reinforcement learning (RL) architecture26, views
+ing data suggest that actions can also be evaluated by integrating             planning as learning about values from remembered experiences,
+experiences before decisions are needed. Indeed, future decisions              a perspective that generalizes and reconceptualizes work on trad-
+can be predicted not only from prospective neural activity5 but                eoffs between model-based and model-free controllers6,7. We derive,
+also from neural reinstatement when relevant information is first              from first principles, the utility of retrieving each individual experi-
+learned9 and during subsequent rest10,11 (Fig. 1a). Yet this further           ence at each moment to predict which memories a rational agent
+highlights the selection problem: if actions can be evaluated long             ought to access to lay the groundwork for the most rewarding future
+before they are needed, which experiences should the brain con-                decisions. This utility is formalized as the increase in future reward
+sider at each moment to set the stage for the most rewarding future            resulting from such memory access and is shown to be the product
+decisions? Addressing this question requires a more granular theory            of two terms: a gain term that prioritizes states behind the agent
+of memory access for action evaluation, which takes forward plan-              when an unexpected outcome is encountered and a need term that
+ning as a special case of general value computation.                           prioritizes states ahead of the agent that are imminently relevant.
+    A window into patterns of memory access is offered by the hip-             Notably, this theory at present investigates which of all possible
+pocampus12. During spatial navigation, hippocampal place cells                 memories would be most favorable to access in principle; it is not
+typically represent an animal’s spatial position, though they can              intended as (but may help point the way toward) a mechanistic or
+also represent locations ahead of the animal during movement                   process-level account of how the agent might efficiently find them.
+pauses13–15. For instance, during ‘sharp wave ripple’ events, activ-               To test the implications of our theory, we simulate a spatial navi-
+ity might progress sequentially from the animal’s current location             gation task in which an agent generates and stores experiences that
+toward a goal location14,15. These ‘forward replay’ sequences predict          can be later retrieved. We show that an agent that accesses memories
+subsequent behavior and have been suggested to support a planning              in order of utility produces patterns of sequential state reactivation
+mechanism that links actions to their consequences along a spatial             that resemble place cell replay, reproducing qualitatively and with
+
+
+1
+ Princeton Neuroscience Institute, Princeton University, Princeton, NJ, USA. 2Department of Psychology, Princeton University, Princeton, NJ, USA.
+*e-mail: mmattar@princeton.edu
+
+Nature Neuroscience | www.nature.com/natureneuroscience
+Articles                                                                                                                                                   NaTUre NeUrOscience
+
+            a                                                                                                      c           Open field                      Linear track
+
+
+
+
+            b                                      s                                       d
+                               Actions                                                                                                                                  No replay
+                                                                                                                   200
+
+                                                                                             Number of
+                                States                                                                                                                                  Random replay
+                                                                                                                                                                        Prioritized replay
+                                                                                                                   100
+
+                                                                                           steps to reward
+                                                                sk
+                             Bellman backup:             ak
+                                                                                                                       0
+                         Q (sk , ak) ← rk + γV (s′k)       rk                                                              0          10              20 0             10              20
+                                                                                                                                    Episode                          Episode
+                                              Gain term                                                                                            Need term
+            e            Small or no                                 Large
+                                                                                                      g
+                       effect on policy                         effect on policy
+
+
+
+
+                                                                                                  Random policy
+                          Low gain                                   High gain
+
+
+
+
+                                                                                   Value
+            f               Optimal action              Nonoptimal action(s)
+            Q < Qsecond-best                                             Q < Qbest
+
+
+
+                                                                                                  Learned policy
+                                                                                     Greedy
+                                                                                     β = 20
+                                                                                     β = 10
+                Gain                                                                 β=5
+                                                                                     β=2
+                   0                                                                 β=1
+                                  0                               0
+                       Change in Q from backup         Change in Q from backup                                                                                                 Need
+
+
+Fig. 1 | A rational model of prioritized memory access. a, Three ways an agent might learn, through sequential memory access, the relationship between
+actions and rewards. Left: when reward is first encountered, through reverse reactivation; center: during sleep or rest through ‘offline’ reactivation of
+the sequence; right: prior to choice, by prospective (forward) activation. The latter case is the most commonly envisioned in theories of model-based
+deliberation, but replay of all three sorts exists, and human neuroimaging evidence suggests that all can support decisions. b, Schematic of a Bellman backup
+in which the reactivation of a nonlocal experience ek = (sk , ak , rk , sk′) propagates the one-step reward rk and the discounted value of sk′ to the state–action pair
+(sk, ak). c, Grid-world environments simulated. Left: a two-dimensional maze (Sutton’s Dyna maze26) with obstacles. Right: a linear track simulated as two
+disjoint segments (to reflect the unidirectionality of the hippocampal place code on linear tracks) with rewards in opposite ends. d, Performance of a greedy
+agent in the two simulated environments. Replaying experiences according to the proposed prioritization scheme speeds learning compared to learning
+without replay or with replay of randomly ordered experiences. Left, open field; right, linear track. Dotted lines represent optimal performance. e, The gain
+term for updating the value of a target action in a target state quantifies the expected increase in reward following a visit to the target state. Left: if the best
+action is updated with a higher value, the policy changes little or nothing, resulting in a small or zero gain. Right: if a nonoptimal action is updated with value
+higher than the best action’s value, the policy in the corresponding state changes, resulting in a large gain. Here squares represent states, triangles represent
+actions, and the arrow represents a Bellman backup that updates the value of an action. The highlighted triangle represents the action with highest estimated
+value. f, For a greedy agent (one who always chooses the best action; blue line), the gain is positive either when the best action is found to be worse than
+the second best action (left, changing the policy to disfavor it) or when a suboptimal action is found to be the best action (right, changing the policy to favor
+it). In both cases, the amount of gain increase depends on how much better the new policy is. Otherwise, the gain is zero, reflecting no effect on the policy.
+For a nongreedy agent (one who sometimes chooses random exploratory actions; thin gray lines), changes in Q values that do not change the best action
+can nonetheless affect the degree of exploration, leading to nonzero gain (β, softmax inverse temperature parameter). Note that a perfectly symmetric gain
+around zero amounts to absolute prediction error. g, The need term for a particular target state corresponds to its expected future occupancy, measuring
+how imminently and how often reward gains can be harvested there. This is shown as a heat map over states, and also depends on the agent’s future action
+choice policy. For example: top: random policy (initially); bottom: learned policy (following training).
+
+
+
+no parameter-fitting a wealth of empirical findings in this literature,                                            malizes and unifies aspects of the various putatively distinct functions
+including (i) the existence and balance between forward and reverse                                                of replay previously proposed, and it may shed light onto related psy-
+replay, (ii) the content of replay, and (iii) the effects of experience. We                                        chiatric disorders including cravings, hallucinations, and rumination.
+propose the unifying view that all patterns of replay during behavior,
+rest, and sleep reflect different instances of a general state-retrieval                                           Results
+operation that integrates experiences across space and time to propa-                                              We address how best to order individual steps of computation,
+gate reward information and guide decisions. This framework for-                                                   known as Bellman backups (Fig. 1b–d), for estimating an action’s
+
+                                                                                                                                            Nature Neuroscience | www.nature.com/natureneuroscience
+NaTUre NeUrOscience                                                                                                            Articles
+value. A Bellman backup updates an estimate of the future value              oritized experience replay progresses faster due to rapid propaga-
+of taking a particular action in some ‘target’ state by summing the          tion of value information along relevant trajectories (Fig. 1d).
+immediate payoff received for the action with the estimated future           Note that our theory predicts that a model-free agent is nonetheless
+value of the successor state that follows it. Stringing together multi-      able to learn this type of task, albeit more slowly, in line with empir-
+ple backup operations over a sequence of adjacent states and actions         ical demonstrations that disrupting replay slows learning without
+computes aggregate value over a trajectory.                                  abolishing it24.
+    To analyze the optimal scheduling of individual steps of value
+computation, we derive the instantaneous utility of every possible           Context-dependent balance between forward and reverse
+individual Bellman backup: the expected increase in future reward            sequences. A major prediction of our theory is that patterns of
+that will result if the backup is executed (see Methods for formal           memory access are not random, but often involve patterned trajec-
+derivation). The intuition is that a backup, by changing an action’s         tories. In our simulations, as in hippocampal recordings, replayed
+value, can result in a better action being preferred at the target state,    locations typically followed continuous sequences in either forward
+leading to better rewards if that state is ever visited. Thus, the utility   or reverse order (Fig. 2). In the model, this is because backups tend
+of a backup can be intuitively understood as the increase in reward          to produce situations that favor adjacent backups. In particular, our
+following each visit to the target state, multiplied by the expected         theory predicts two predominant patterns of backup, driven by the
+number of times the target state will be visited: the product of a gain      two terms of the prioritization equation.
+term and a need term, respectively. The gain term quantifies the                 First, when an agent encounters a prediction error, this pro-
+increase in discounted future reward expected from a policy change           duces a large gain behind the agent (Fig. 2a–f), reflecting the value
+at the target state, that is, it measures how much more reward the           of propagating the new information to predecessor states where it
+agent can expect to harvest following any visit to the target state          is relevant to choice. Following this backup, gain now recursively
+due to what it learns from the update (Fig. 1e). Notably, this value         favors propagating the information toward that state’s predecessors,
+depends on whether the update changes the agent’s policy, mean-              and so on. Thus, following an unexpected reward, sequences tend
+ing that (in contrast to other prioritization heuristics considered in       to start at the agent’s location and move backwards toward the start
+artificial intelligence27–29), the theory predicts asymmetric effects        state (Fig. 2c,f). Because the need term is largest for states the agent
+of positive and negative prediction errors due to their differential         expects to visit next (Fig. 2e), and since following reward the agent
+effects on behavior (Fig. 1f). To determine priority, the gain term is       returns to the start for a new trial, prioritized backups often extend
+multiplied by the need term, which quantifies the number of times            backwards, depth-first, even in a two-dimensional environment
+the agent is expected to harvest the gain by visiting the target state       (Fig. 2f and Supplementary Fig. 1). The depth-first pattern reflects
+in the future. Here earlier visits are weighted more heavily than later      the agent’s expectation that it will return to the reward in the future
+visits due to temporal discounting. This weighting implies that the          following a trajectory similar to that followed in the past, in contrast
+need term prioritizes the agent’s current state and others likely to be      to the breadth-first pattern observed in alternative prioritization
+visited soon (Fig. 1g).                                                      heuristics that do not include a need term27–29.
+    To explore the implications of this theory, we simulate an agent’s           The need term, instead, tends to be largest in front of the agent
+behavior in two spatial navigation tasks (Fig. 1c). First, we simulate       (Fig. 2g–l). When it dominates, sequences tend to start at the agent’s
+a linear track on which the agent shuttles back and forth to collect         location and move forward toward the goal (Fig. 2i,l). They tend
+rewards at the ends, a task widely used in studies of hippocampal            to iterate forward because, when following a forward sequence of
+replay (Fig. 1c). Second, we simulate a two-dimensional field with           n steps, an adjacent step can extend it to an n +​ 1-step backup that
+obstacles (walls) in which the agent needs to move toward a reward           carries information about each preceding action. This pattern is
+placed at a fixed location, a task used extensively in previous RL           observed whenever the utility of looking one step deeper into the
+studies1,26,28 (Fig. 1c). In both tasks, the agent learns which actions      value of the actions along the route is sufficiently high.
+lead to reward by propagating value information through Bellman                  The model thus predicts when different patterns of backup
+backups. We assume that when the agent is paused (here before                (driven by fluctuating gain and need) are likely to occur. To quan-
+starting a run and upon receiving a reward), it may access nonlo-            tify this in simulation, we classifiy each backup as forward or reverse
+cal memories, and that it does so in order of utility. By reactivating       (see Methods). In line with rodent hippocampal recordings on the
+memories sequentially, value information can be propagated along             linear track, we observe that replay (driven by need) extends for-
+spatial trajectories that may have never been traversed continuously         ward before a run (Fig. 3a), providing information relevant for
+by the agent. In particular, value information can be propagated             evaluating future trajectories. In contrast, replay extends back-
+backward by chaining successive backups in the reverse direction,            ward upon completing a run (driven by gain; Fig. 3a), providing a
+or it can be propagated forward by chaining successive backups in            link between behavioral trajectories and their outcomes. Very few
+the forward direction. The latter case is achieved by allowing the           reverse sequences are observed prior to a run, or forward sequences
+agent to look one step deeper into the value of an action. That is, we       after completing a run, in line with previous findings14 (Fig. 3b).
+consider the utility of all individual backups and, in particular, one       Note that the need term must be greater than zero for either pattern
+that extends the previous backup with one extra state and updates            to occur (Supplementary Fig. 2).
+the values of all actions along a trajectory. This approach allows
+for symmetric forward and reverse updates that have comparable               Statistics of replayed locations: current position, goals,
+effects along all the states of a trajectory. To connect the theory          and paths. In addition to directionality, the theory predicts which
+to hippocampal recordings, we assume that this local operation is            particular routes should be considered, which ultimately deter-
+accompanied by place cell activity at the target location.                   mines the locations of behavioral change. Coarsely, replay should be
+                                                                             biased toward relevant locations, such as the agent’s position (due to
+Memory access and learning. We first predicted that prioritized              high need) and reward sites (due to high gain). Such general biases
+memory access speeds learning. In both environments, we contrast             arise from the average over individual replay trajectories, which are
+an agent that accesses memories in prioritized order with a model-           patterned due to the influence of locations like reward sites on both
+free agent that learns only by direct experience and with an agent           the need and gain terms.
+that replays experiences drawn at random (original Dyna26). In all              In our simulations, most significant events start in locations at or
+cases, the number of steps to complete a trial (i.e., to find the reward)    immediately behind the agent and extend in either direction (Fig. 4a).
+gradually declines as the agent learns the task. Learning with pri-          Empirical results on the linear track support this prediction:
+
+Nature Neuroscience | www.nature.com/natureneuroscience
+Articles                                                                                                                                                                        NaTUre NeUrOscience
+
+                                                            Reverse replay                                                                                                  Forward replay
+     a                                                                                        b                                                                                              h
+                                                                                                                                       g
+                                                                                                                           Need                                                                                        Need
+                                                                                                                      0           1                                                                                0          1
+                                                                 Time                                                                       Time
+                                                        1                                     c                                         1                                                    i
+                                                                 Gain                                                                              Gain
+                                                                 State value                                 Start              End                State value                                           Start            End
+                                                        0                                                                               0
+     d                                                                                        e                                         j                                                    k
+
+
+
+
+                                                                                                                     0            1                                                                            0          1
+                                                                                              f                                                                                              l
+
+                                                                Time                                                                        Time
+
+
+                                                        1                                                                               1
+                                                                 Gain                                                                              Gain
+                                                        0        State value                                Start            End        0          State value                                         Start             End
+
+
+ Fig. 2 | Replay produces extended trajectories in forward and reverse directions. a–f, Example of reverse replay. g–l, Example of forward replay. (a,d) Gain
+ term and state values. Note that the gain term is specific for each action (triangles) and that it may change after each backup due to its dependence on
+ the current state values. Replay of the last action executed before finding an unexpected reward often has positive gain because the corresponding backup
+ will make the agent more likely to repeat that action in the future. Once this backup is executed, the value of the preceding state is updated and replaying
+ actions leading to this updated state will have a positive gain. Repeated iterations of this procedure lead to a pattern of replay that extends in the reverse
+ direction. The highlighted triangle indicates the action selected for value updating. (g,j) If gain differences are smaller than need differences, the need term
+ dominates and sequences will tend to extend in the forward direction. (b,e,h,k) Need term. Note that the need term is specific for each state and does
+ not change after each backup, as it is fully determined by the current state of the agent. The need term prioritizes backups near the agent and extends
+ forward through states the agent is expected to visit in the future. In the field, the need term is also responsible for sequences expanding in a depth-first
+ manner as opposed to breadth-first. (c,f) Example reverse sequences obtained on the linear track (c) and open field (f). (i,l) Example forward
+ sequences obtained on the linear track (i) and open field (l). Note that forward sequences tend to follow the agent’s previous behavior but may also
+ find new paths towards the goal.
+
+
+                                                                                                                                      examine these content biases by calculating the activation probabil-
+ a                                                                     b
+                                               Model                                              Diba & Buzsáki (2007)               ity of a backup occurring at each location. Visualized over space
+                               0.8                                                        1,000
+                                                                                                                                      (Fig. 4c), backups tend to concentrate near the reward (goal) loca-
+
+
+
+
+Number of events per episode
+                                                   Before run                                                       Before run
+                                                                                           800
+                                                                                                                                      tions, in line with rodent recordings15,31. Quantified as a function
+                                                   After run                                                        After run
+                               0.6                                                                                                    of distance (Fig. 4d), backups are again more likely than chance to
+
+
+                                                                       Number of events
+                                                                                           600                                        happen near the reward or the agent15,32.
+                               0.4                                                                                                        Results like these have been taken to reflect replay’s involve-
+                                                                                           400                                        ment in planning future routes. Indeed, the bias toward locations
+                               0.2                                                                                                    near the goal is seen even for forward replay considered separately,
+                                                                                           200
+                                                                                                                                      suggesting that it cannot simply reflect initiation bias (because our
+                                0                                                            0
+                                                                                                                                      simulations randomize starting locations; Supplementary Fig. 3).
+                                     Forward           Reverse                                    Forward                 Reverse     Locations at the final turn toward the reward are emphasized even
+                                      replay            replay                                     replay                  replay     more than locations nearer the reward itself, a consequence of the
+                                                                                                                                      gain term being higher where there is a greater effect on behavior.
+ Fig. 3 | Forward and reverse sequences happen at different times and are
+                                                                                                                                      The over-representation of turning points is a consequence of the
+ modulated asymmetrically by reward. a, Forward sequences tend to take
+                                                                                                                                      barriers in the simulated environment and is consistent with reports
+ place before the onset of a run, while reverse sequences tend to take place
+                                                                                                                                      that reactivated place fields congregate around relevant cues33.
+ after the completion of a run, upon receipt of reward. b, Data from Diba &
+                                                                                                                                          The hypothesized involvement of replay (both forward and
+ Buzsáki14 (their Fig. 1c) showing that the majority (841 of 887) of forward
+                                                                                                                                      reverse) in evaluating potential routes can also be assessed by com-
+ sequences occurred at the start end of the track before running, while the
+                                                                                                                                      paring replayed trajectories to recent or future paths. In the model,
+ majority (395 of 464) of reverse sequences occurred at the other end
+                                                                                                                                      these tend to coincide, because backups tend to occur in locations
+ following the run14. Image in b adapted from ref. 14, Nature Publishing Group.
+                                                                                                                                      favored by the need term and, for forward trajectories, by the defi-
+                                                                                                                                      nition of valid n-step sampling, which measures rewards expected
+                                                                                                                                      along the agent’s predicted future trajectory. However, the corre-
+ hippocampal events display an ‘initiation bias’, a tendency to begin                                                                 spondence is not perfect; in fact, backups can sometimes construct
+ at the animal’s location14,16,17 (Fig. 4b).                                                                                          trajectories not previously traversed continuously by the agent18.
+     Sequences that start at the animal’s location can, nonetheless,                                                                  (Although our model as implemented only replays individual tran-
+ extend in any direction, especially in open field environments                                                                       sitions that have previously been made in real experience, these can
+ where trajectories are less constrained. Yet gain and need in the                                                                    be recombined, and the same framework would work equally with
+ model both favor important locations like reward sites. Empirically,                                                                 transitions whose availability and future need can be inferred, as by
+ sequential replay in open environments is also biased toward these                                                                   vision.) We measured the probability that the first five backups of a
+ locations15,30. We simulate navigation in an open field (Fig. 1c) and                                                                forward or reverse event would include locations visited by the agent
+
+                                                                                                                                                                 Nature Neuroscience | www.nature.com/natureneuroscience
+NaTUre NeUrOscience                                                                                                                                                                                   Articles
+                   a                                                      b                                          c                                   d                       Distance           Distance
+                                                       Model                           Davidson et al. (2009)             Activation probability                                 to agent          to reward
+                                    1.0                                           40                                                                                       0.5
+
+
+                  Probability
+                                    0.5                                   Count   20
+
+                                        0                                          0                                                                            Fraction
+                                         –10      –5    0      5   10               –10 –5      0     5     10
+                                         Distance between agent and                  Distance between agent
+                                        replay start (number of states)                and replay start (m)                                                                 0
+                                                                                                                                                                                 0       15    0           15
+                                                                                                                                         0         0.5                           Distance          Distance
+                   e                              Forward replay          f                Reverse replay             g                                  h
+
+
+                Fraction of sequences
+                                        1                                          1
+                                                                                                                                                                                     Model         Ólafsdóttir
+                                                                                                                                                                                                   et al (2015)
+                                                                                                                                                                           50                 10
+                                                                                                                                                          Proportion
+
+
+                   including state      0                                          0
+                                                                                                                                                         of events (%)
+                                                                                                                                                                            0                  0
+                                            –10          0          10             –10            0             10                                                              ued               ued
+                                                                                                                                                                            Cncue             Cncue
+                                                    Number of                                 Number of                                                                           d
+                                                                                                                                                                                     U
+                                                                                                                                                                                                    d
+                                                                                                                                                                                                    U
+                                             steps in past (or future)                 steps in past (or future)
+
+
+Fig. 4 | Replay over-represents agent and reward locations and predicts subsequent and past behavior. a, Distribution of start locations of significant
+replay events relative to the agent’s position and heading on the linear track. Negative distances indicate that the replayed trajectory starts behind the agent.
+Most significant replay events on the linear track start at or immediately behind the agent’s location. b, Data from Davidson et al.17 (their Fig. 3f), showing
+the distribution of start locations of replay trajectories relative to the animal’s position and heading on the track (n =​136 cells; four rats)17. c, Activation
+probability across all backups within an episode. Colors represent the probability of a backup happening at each location within a given episode. Note that
+backups are more likely to occur in locations near the reward. d, Probability that a given backup happens at various distances from the agent (left) and from
+the reward (right) in the open field. Dotted lines represent chance levels. Note that backups are substantially more likely to happen near the agent and/
+or near the reward than chance. e,f, How forward and reverse replay predict future and previous steps in the open field. Lines indicate the probability that
+the first five backups of any significant forward or reverse sequence contains the state the agent will occupy or has occupied a given number of steps in the
+future or past, respectively. Dotted lines represent chance levels. Note that forward replay is more likely to represent future states than past states, while
+the opposite is true for reverse replay. g, We simulated an agent in an offline setting (for example, sleep) after exploring a T-maze and receiving a reward
+on the right (cued) arm. h, Left: the proportion of backups corresponding to actions leading to the cued arm (orange) is much greater than the proportion
+of backups corresponding to actions leading to the uncued arm (gray). Right: data replotted from Ólafsdóttir et al.31 (their Fig. 2d), showing the proportion
+of spiking events categorized as ‘preplay’ events for the cued and uncued arms (n =​212 cells; four rats). The dashed line indicates the proportion of events
+expected by chance31. Image in b adapted from ref. 17, Elsevier; image in h adapted from ref. 31 under a Creative Commons license CC BY 4.0.
+
+
+in the future or past. In the open field, forward replay correlates with                                             been argued to support this distinction is that reverse and forward
+the agent’s future trajectory much more than with its past (Fig. 4e).                                                replay are differently sensitive to reward context. In rodents navi-
+In contrast, reverse replay shows the opposite pattern (Fig. 4f).                                                    gating a linear track, the rate of reverse replay increases when the
+The similarity between replayed trajectories and the trajectories                                                    animal encounters an increased reward, but decreases when the ani-
+followed by the agent in either the past (reverse replay) or future                                                  mal encounters a decreased reward. In contrast, the rate of forward
+(forward replay) is again in line with rodent recordings15,33.                                                       replay is similar despite either change in reward19,33.
+    Last, we address remote replay, in which sequences correspond                                                        Our hypothesis is instead that planning and learning are bet-
+to spatial locations away from the animal17 or in remote environ-                                                    ter understood as different variants of the same operation: using
+ments21. Even during sleep (when replay rarely corresponds to the                                                    backups (in different orders) to propagate reward information over
+location where the animal is sleeping) replay tends to represent                                                     space and time. In our model, asymmetric effects of increases versus
+rewarding areas of the environment, in comparison to similar but                                                     decreases in reward are a hallmark of the gain term, arising from its
+unrewarding areas31. In our model, biases in reactivation during rest                                                definition in terms of policy change (Fig. 1e,f) and distinguishing
+can again be understood in terms of the same need- and gain-based                                                    our prioritization hypothesis from others that simply trigger update
+prioritization (with need defined as subsequently expected future                                                    on any surprise27–29).
+occupancy following waking). We test these predictions of sleep                                                          Because gain is accrued when an update changes the agent’s
+replay by simulating a T-maze with a reward placed at the end of                                                     choice toward a better one, it depends both on whether the news is
+one of the two arms (Fig. 4g), with the agent absent from the envi-                                                  good or bad and on what alternative actions are available (Fig. 1e,f).
+ronment (see Methods). The proportion of backups corresponding                                                       Figure 5a,b demonstrates this predicted interaction by plotting
+to actions leading to the rewarded arm is much greater than the pro-                                                 gains for different types of feedback about the action previously
+portion of backups corresponding to actions leading to the unre-                                                     believed to be better (Fig. 5a) or worse (Fig. 5b) in a two-action
+warded arm (Fig. 4h), reproducing equivalent empirical results31.                                                    situation. Gain is large for learning that the seemingly worse action
+                                                                                                                     is actually better than the alternative or that the seemingly better
+Asymmetric effect of prediction errors. We have shown that prior-                                                    action is worse—either result teaches the agent a better choice.
+itized memory access for action evaluation applied in different con-                                                 There is a second, subtler asymmetry when (as, in our model, due
+ditions may give rise to forward and reverse sequences. However,                                                     to ‘softmax’ choice) how reliably an action is executed depends on
+our claim that both sorts of replay may arise from the same pri-                                                     its relative advantage over alternatives. Learning that the best action
+oritized operation may seem at odds with the general view that for-                                                  is even more rewarding makes the agent more likely than previously
+ward and reverse sequences have distinct functions (for example,                                                     to choose it, so there is small positive gain; learning it is somewhat
+planning and learning, respectively14,19). One observation that has                                                  worse (but still the best option) carries zero or negative gain since it
+
+Nature Neuroscience | www.nature.com/natureneuroscience
+Articles                                                                                                                                                         NaTUre NeUrOscience
+
+makes choice sloppier. All these effects arise only for reverse replay                a                                       [1,0] →[Qnew,0]                         b                                         [1,0] →[1,Qnew]
+occurring at the end of a run, when the gain term is large and, there-
+fore, dominates the utility of the backup.                                                Gain
+                                                                                          term
+   We investigate the asymmetric effects of positive or negative pre-                                                        –1.0       0.5        3.0        Qnew                                             –2.0   0.5     2.0        Qnew
+diction errors on replay by simulating two conditions on a linear
+track task similar to that studied by Ambrose et al.19: (i) an increased              c                                                Model                          d                                    Ambrose et al (2016)
+reward condition in which the reward encountered by the agent is                                                        Forward                Reverse                                                    Forward           Reverse
+four times larger in half of the episodes, and (ii) a decreased reward                                                   replay                 replay                                                     replay            replay
+condition in which the reward encountered by the agent is zero in
+
+
+                                                                                    Percent difference                                                                         Percent difference
+                                                                                                              2,000                                                                                 200     n.s.            P < 0.001
+half of the episodes. The number of forward events is approximately                                           1,000                                                                                 100
+equal in all cases. In contrast, the number of reverse events is larger
+upon receiving a larger reward than upon receiving a conventional                                                  0                                                                                  0
+
+reward (Fig. 5c,d). This effect is driven by both an increase in                                                        1×        4×           1×        4×                                               1×     4×         1×      4×
+reverse replay for larger rewards and a decrease for conventional                                                       1×        1×           1×        1×                                               1×     1×         1×      1×
+(1×​) rewards (Supplementary Fig. 4), as observed experimentally19.
+                                                                                      e                                                                               f
+In contrast, the number of reverse events is smaller upon receiving                                                                    Model                                                               Ambrose et al (2016)
+no reward than upon receiving a conventional reward (Fig. 5e,f).                                                        Forward                Reverse                                                    Forward            Reverse
+                                                                                                                         replay                 replay                                                     replay             replay
+This effect is driven by a decrease in reverse replay when the
+
+
+
+                                                                                         Percent difference                                                          Percent difference
+                                                                                                                                                                                                            n.s.            P < 0.05
+                                                                                                                100                                                                                 100
+
+                                                                                                                   0                                                                                 0
+
+Fig. 5 | Forward and reverse sequences happen at different times and are                                      –100                                                                             –100
+modulated asymmetrically by reward. a, Gain term for an example case in                                                 1×        0×           1×        0×                                               1×     0×         1×      0×
+which two actions are available and the agent learns a new value (Qnew) for                                             1×        1×           1×        1×                                               1×     1×         1×      1×
+
+the best action. b, Gain term for an example case in which two actions are            g                                                       h Wu et al (2017)
+                                                                                                                         Model
+available and the agent learns a new value (Qnew) for the worst action.                                                                                  P < 0.01
+
+
+                                                                                    Activation probability
+c, We simulated a task in which, in half of the episodes, the reward received                                      1                               1
+was 4×​larger than baseline. Left: the number of forward events was
+approximately equal in every lap, both when the rewards were equal (gray                                        0.5                            0.5
+
+
+                                                                                      of aversive zone
+bar) and when the rewards were 4×​larger (red bar). Right: in contrast,
+the number of reverse events was approximately equal when the rewards                                              0                               0
+
+were equal (gray bar), but much larger upon receiving a larger reward                                               oc
+                                                                                                                       k      ck
+                                                                                                                             ho                     oc
+                                                                                                                                                       k
+                                                                                                                                                            ho
+                                                                                                                                                              ck
+in the unequal reward condition (red bar). d, Data from Ambrose et al.19
+                                                                                                                   sh   rs                         sh    rs
+                                                                                                               re       te                    re       te
+(their Fig. 3e,h) showing percent difference in replay rate from unchanged
+                                                                                                              fo       Af                     fo       Af
+                                                                                                         Be                              Be
+to increased reward at end of track in the equal (gray bars) and unequal
+(red bars) reward conditions (n =​maximum of 467 stopping periods in the
+equal reward condition and 217 in the unequal reward condition; five rats;
+mean ±​95% confidence interval; significance assessed with Wald's z test).          reward is 0 and by an increase when the reward is conventional (1×​
+Note that in forward replay (left), the effects on the two ends of the track        Supplementary Fig. 4), again replicating empirical findings19.
+are not significantly different (n.s.)19. e, We simulate a task in which, in half       Another crucial prediction of the model is that propagating neg-
+of the episodes, the reward received was zero. Left: the number of forward          ative prediction error is unhelpful if no better action is available,
+events was approximately equal in every lap both when the rewards were              but advantageous if alternative actions become preferred. Above,
+equal (gray bar), as well as when the rewards were removed (blue bar).              reduced reward produces no replay because no better option is
+Right: in contrast, the number of reverse events was approximately equal            available. In contrast, if negative reward (for example, electric
+when the rewards were equal (gray bar), but almost completely abolished             shock) is encountered, propagating it has positive gain (Fig. 5a),
+upon receiving no reward in the unequal reward condition (blue bar).                as it enables omitting the action altogether. Staying still or moving
+f, Data replotted from Ambrose et al.19 (their Fig. 5c,f) showing percent           backwards is better than moving toward a shock zone. Indeed, in
+difference in replay rate from unchanged to decreased reward at end of              simulation, backup occurs at the shock zone after shock delivery (to
+track in the equal (gray bars) and unequal (blue bars) reward conditions            propagate this information and prevent the agent’s return), but not
+(n =​maximum of 580 stopping periods in the equal reward condition and              prior to shock delivery (Fig. 5g). This prediction has also been con-
+230 stopping periods in the unequal reward condition; five rats; mean ±​            firmed: in a conditioned place avoidance task, replays are observed
+95% confidence interval; significance assessed with a Wald’s z test). Note          extending from the animal’s position toward the end of a track pre-
+that in forward replay (left), the effects on the two ends of the track are         viously paired with shock, despite the fact that the animals does not
+not significantly different (n.s.)19. g, Activation probability at the end of a     then enter the shock zone34 (Fig. 5h). These results not only provide
+linear track during random exploration without rewards or punishments               direct support to our theory’s notion of gain but also illustrate how
+(left) and after shock delivery at the end of a track (right). Dots represent       the notion of planning embodied by our model differs from a nar-
+mean activation probability across simulations. h, Data from Wu et al.34            rower, colloquial sense of planning. Evaluating candidate actions by
+(their Fig. 3e) showing the activation probability during population burst          simulation does not just find paths to goals, it also helps agents fig-
+events of cells with place fields at a light zone before shock delivery (left)      ure out what not to do.
+and similarly for cells with place fields at a shock zone after shock delivery
+(right; n =​30 cells with place fields at a light zone; n =​26 cells with place     Effects of familiarity and specific experiences. As a learning model,
+fields at a shock zone; four rats; horizontal lines in box plots are the median     our theory also predicts effects of experience on the prevalence and
+and the 25% and 75% range values; whiskers indicate the most extreme                location of replay. In particular, change in the need versus gain terms
+data points ≤​1 interquartile range from box edges; significance assessed           predicts countervailing effects of experience. As a task is learned,
+with a two-sided Wilcoxon rank-sum test34). Images in d,f adapted from              prediction errors decrease, policies stabilize, and the gain expected
+ref. 19, Elsevier; image in h adapted from ref. 34, Nature Publishing Group.        due to replay decreases, causing a reduction in significant replay
+
+                                                                                                                                       Nature Neuroscience | www.nature.com/natureneuroscience
+NaTUre NeUrOscience                                                                                                                                                                                                                            Articles
+  a                                                                     Forward    b                                                                                                            We examine the effect of familiarity and specific experience on
+                                                                                                                                                                                            replay by calculating the number of significant replay events as a
+                                                   Model                                                                                                Cheng & Frank (2008)
+                                                                                                                                                                                            function of experience (episode number). In line with previous
+                                                                                                                                                                       Novel arm
+                                                                                                                                                                                            reports16, we observe that the number of significant events decays
+                         0.5                                                                                                                P < 0.001
+                                                                                                                                                                       Familiar arm         steadily with experience. This effect is due to a decrease in both
+                                                                                                                                                                                            forward and reverse replay. Similarly, activation probability decay
+
+Activation probability                                                                                     Activation probability
+                         0.4                                                                                                         0.4
+                                                                                                                                                             P < 0.001
+                         0.3                                                                                                                                                                steadily with experience (Fig. 6a), in line with empirical findings
+                                                                                                                                                                                            (Fig. 6b)36, and this decay occurs for both forward and reverse
+                                                                        Reverse
+                         0.2                                                                                                         0.2
+
+                         0.1                                                                                                                                                                sequences (Fig. 6a). In contrast, when events occur, the probabil-
+                          0                                                                                                            0                                                    ity that they include a specific state increases with number of visits
+                               0     10       20
+                                               Episode
+                                                           30    40     50                                                                      Day 1          Day 2            Day 3
+                                                                                                                                                                                            (Fig. 6c), also in line with previous reports (Fig. 6d)35. These two
+  c                                                Model                           d                                                                     O’Neill et al (2008)               effects reflect the effect of experience on the two terms governing
+                                                                                                                                                                                            priority: while the gain term decreases with exposure, the need term
+
+                                                                                      Change in SWR cofiring
+                         0.7                                                                                                                     Novel
+                                                                                                                                                                                            increases as the agent’s trajectory becomes more predictable.
+                                                                                                                                     0.06
+                                                                                                                                                 Familiar
+
+
+
+
+Activation probability
+                         0.6                                                                                                         0.04
+
+                                                                                                                                     0.02                                                   Effect of replay on choice behavior. The preceding simulations
+
+                                                                                  postsleep relative to presleep (r)
+                         0.5
+                                                                                                                                       0                                                    demonstrate that a range of properties of place cell replay can be
+                         0.4                                                                                                        –0.02
+                                                                                                                                                                                            predicted if replay is optimized for planning involving the reacti-
+                               0          5         10          15
+                                   Number of visits within an episode
+                                                                        20                                                                  0       1          2         3
+                                                                                                                                                   Time in cofiring field (min)
+                                                                                                                                                                                4       5
+                                                                                                                                                                                            vated locations. This implies a complementary set of behavioral pre-
+                                                                                                                                                                                            dictions about how replay’s involvement guides choices. Behavioral
+ Fig. 6 | Replay frequency decays with familiarity and increases with                                                                                                                       effects are most characteristically expected for acquiring tasks (like
+ experience. a, On the linear track, the probability of significant replay                                                                                                                  shortcuts) that exercise the ability of replay to compose novel tra-
+ events happening at any given state decays across episodes, peaking when                                                                                                                   jectories from separate experiences3 and that cannot be solved by
+ the environment is novel. Insets: the activation probability of both forward                                                                                                               simple model-free learning from experience.
+ (top) and reverse (bottom) replay events decays with experience. b, Data                                                                                                                       Hippocampal replay can follow novel paths or shortcuts18, though
+ replotted from Cheng & Frank36 (their Fig. 4a), showing the activation                                                                                                                     there is less direct evidence for its behavioral consequences. In one
+ probability per high-frequency event (n =​41, 43, 34, 34, 31, 28 cells,                                                                                                                    report31, activation of a path not yet explored was followed by rats sub-
+ respectively, for each bar; four rats; error bars represent standard errors;                                                                                                               sequently being able to choose that path, correctly, over another, consis-
+ significance assessed with a Wilcoxon rank-sum test)36. c, Probability that                                                                                                                tent with planning. Forward hippocampal replay predicts future paths
+ significant replay events include a state on the linear track as a function of                                                                                                             even when the goal location is novel15. Finally, blocking sharp wave
+ the number of visits to that state in an episode. Analogously to the effect                                                                                                                ripples selectively impairs learning and performance of a spatial work-
+ reported in Fig. 1g, driven by the need term, the probability that at state will                                                                                                           ing memory task24. Though our model would require elaboration to
+ be replayed increases with experience in that state. d, Data replotted from                                                                                                                simulate that task (because it is non-Markovian), it demonstrates that
+ O’Neil et al.35 (their Fig. 3c), showing that the more time rats spend in the                                                                                                              awake replay is required for associating events over space and time24.
+ cofiring field during exploration, the larger is the increase in probability that                                                                                                              Our theory also emphasizes that several different patterns of
+ these cell pairs fire together during sleep sharp wave ripples (n =​ 613 cells                                                                                                             replay (Fig. 1a) can solve decision tasks requiring integrating multi-
+ and 19,054 cell pairs recorded over 33 sessions in the novel environment;                                                                                                                  ple experiences, which have largely been assumed to reflect forward
+ n =​309 cells and 4,865 cell pairs recorded over 15 sessions in the familiar                                                                                                               planning at choice time. Apart from forward replay, reverse replay
+ conditions; 14 rats; error bars represent standard errors)35. Image in b                                                                                                                   allows connecting an experienced outcome with potential prede-
+ adapted from ref. 36, Elsevier; image in d adapted from ref. 35, Nature                                                                                                                    cessor actions, and offline replay can compose sequences of expe-
+ Publishing Group.                                                                                                                                                                          riences during rest. Although these behavioral consequences have
+                                                                                                                                                                                            not been examined in hippocampal spatial research, research with
+                                                                                                                                                                                            humans using nonspatial versions of revaluation tasks (and activ-
+events. At the same time, as behavior crystallizes, need becomes more                                                                                                                       ity of category-specific regions of visual cortex to index state rein-
+focused along the routes learned by the agent (for example, compare                                                                                                                         statement) verifies that forward replay5, reverse replay9, and offline
+top and bottom of Fig. 1g). This predicts that, conditional on replay                                                                                                                       replay11 all predict subjects’ ability to solve these tasks. The present
+occurring, particular states are increasingly likely to participate.                                                                                                                        theory’s account of which replay events are prioritized might pro-
+    These countervailing effects may help to explain apparent incon-                                                                                                                        vide a basis for explaining why different task variants in different
+sistencies in the replay literature, as both increases and decreases in                                                                                                                     studies have evoked different solution strategies.
+replay have been reported, albeit using a range of dependent mea-
+sures and designs16,32,33,35–37. Specifically, the more time an animal                                                                                                                      Discussion
+spends between two place fields, the more the corresponding place                                                                                                                           Given all the experience accumulated in a lifetime, which memories
+cell pair is reactivated during sleep. This is consistent with focusing                                                                                                                     should one access to plan the most rewarding decisions? We offer
+need on these states35. In contrast, replay is more easily observed in                                                                                                                      a rational account for the prioritization of memory access to sup-
+novel than in familiar tracks (consistent with a decrease in gain over-                                                                                                                     port action evaluation. We propose that various nonlocal place cell
+all16), and the average activation probability is highest in novel envi-                                                                                                                    phenomena reflect a single evaluation operation, which has vary-
+ronments36. It has been suggested that replay tends to increase within                                                                                                                      ing utility in different circumstances. This utility, derived from first
+a session with exposure, but decrease across sessions as the animal                                                                                                                         principles, amounts to the product of two terms, gain and need.
+becomes familiar with a novel environment37. This may reflect the                                                                                                                           Simulations qualitatively reproduced a range of results about hip-
+additional effect of experience versus computation on learning in                                                                                                                           pocampal replay without parameter fitting.
+our model. In particular, both need (favoring focused replay) and                                                                                                                              This theory draws new connections between hippocampus and
+gain (opposing overall replay) are affected by actual experience in an                                                                                                                      decision-making, with implications for both areas. It has long been
+environment, but only gain is affected by replay (for example, during                                                                                                                       recognized that place cell activity (including forward and reverse
+rest between sessions). This is because only experience can teach an                                                                                                                        replay) likely supports choice13,16; we render this idea experimentally
+agent about the situations it is likely to encounter (i.e., need), but                                                                                                                      testable by specifying a hypothesis about what the brain learns from
+value-learning from replayed experience reduces subsequent gain.                                                                                                                            any particular replay event.
+
+Nature Neuroscience | www.nature.com/natureneuroscience
+Articles                                                                                                        NaTUre NeUrOscience
+
+    Hippocampal researchers typically envision that replay serves            asymmetric effects, consistent with gain but not with PS19 (Fig. 5c–f).
+disjoint functions in different circumstances, including learning16,         Due to need, our model also searches forward from the current
+planning13–15,38, spatial memory retrieval24, and consolidation23,25.        state, in addition to PS’s largely backward propagation. The need
+By focusing on a specific operation (long-run value computation),            term also channels activity along recently or frequently observed
+we sharpen these suggestions and expose their relationships. In RL,          trajectories. This may help to explain why nonlocal place cell activ-
+learning amounts to propagating value between adjacent states for            ity follows extended sequences even though straightforward error
+temporal credit assignment. This perspective unifies the proposed            propagation is often more breadth-first27,28.
+role of forward replay in planning with that of reverse replay in                Our model has a number of limitations, which are opportuni-
+learning (both linking sequences to their outcome16), and it attri-          ties for future work. We omit many model features to construct
+butes a similar role to offline replay. Though serving a common goal,        the simplest instantiation that exposes the key intuition behind
+these patterns are appropriate in different circumstances, explain-          the theory: the roles of gain and need driving reverse and forward
+ing differential regulation (such as asymmetric effects of predic-           replay, respectively. For instance, we restrict our simulations to
+tion errors on forward versus reverse replay), which has previously          simple spatial environments, though the framework applies gener-
+been taken as evidence for distinct functions19. As for consolida-           ally to sequential tasks. Because these environments are stationary
+tion, our perspective echoes other work25 in viewing it not merely           and deterministic, we omit uncertainty from the model. Both sto-
+as strengthening existing memories, but as more actively computing           chasticity and nonstationarity would give rise to uncertainty about
+new summaries from the replayed content. As with other systems               action values, which would be crucial to a fuller account of priori-
+consolidation theories, the summaries (here value) are likely stored         tized deliberation. This will require, in future, re-introducing these
+elsewhere in the brain (here corticostriatal synapses), and replay           features from previous accounts of online deliberation6,7; with these
+presumably evokes coordinated activity throughout the brain, espe-           features restored, the current theory should inherit its predecessors’
+cially the dopaminergic–striatal reward networks39,40.                       account of habits, such as how they arise with overtraining.
+    While we explore a specific role for replay in computing long-run            The most important limitation of our work is that, to investigate
+action value, we do not exclude other computations over replayed             the decision theoretic considerations governing replay, we define
+experiences25. One variant of our theory uses replay to learn a succes-      priority abstractly and do not offer a mechanism for how the brain
+sor representation (SR): a model of the long-run locations expected          would realistically compute it. Although the need term is straight-
+to follow some action, instead of the reward consequences alone.             forward (it is the SR41, which the brain has been proposed to track
+The SR can be used as an intermediate representation for comput-             for other reasons42,49), the calculation of gain, as we define it, requires
+ing action values41 and has been proposed to be learned within hip-          that the agent knows the effect of a backup on its policy prior to
+pocampal recurrents42. Like value, it can be learned from replayed           deciding whether to perform it. We use this admittedly unrealis-
+experience43, connecting learning from replay more directly with             tic rule to investigate the characteristics of efficient backup, but a
+building a type of cognitive map18. Our account extends fully to this        process-level model will require heuristics or approximations to the
+case. Indeed, our prioritization computation is the same whether             gain term, whose form might be motivated by our simulations.
+replay updates an SR or action values, because an SR update has the              To highlight the role of sequencing computations, we construct
+same utility (under our myopic approximation) as the correspond-             the theory at a single spatial and temporal scale, with a Bellman
+ing action value update: both implement the same Bellman backup.             backup as the elementary unit of computation. We build both for-
+    A key insight in decision neuroscience is that how decision vari-        ward and reverse replay trajectories recursively, step by step. We
+ables are computed governs what is ultimately chosen. Thus, the              note that research in both hippocampus and decision-making (sep-
+view that the brain contains separate systems for ‘model-based’ vs.          arately) stress the multiscale nature of task representations. A fuller
+‘model-free’ value computation (which differ in whether they recom-          account of planning would include temporally extended actions
+pute values at decision time) may explain phenomena such as habits           (‘options’)44,50 or similarly extended state predictions41. In this case,
+and compulsion. We extend this to a more granular view, addressing           the principles of prioritization would carry over directly, but over a
+which branches are considered during recomputation44. Dysfunction            set of extended trajectories rather than individual locations.
+in such selection may explain symptoms involving biased (for exam-               The key experimental opportunities suggested by our theory
+ple, craving or obsession) and abnormal patterns of thought (for             involve monitoring or manipulating nonlocal place cell activity dur-
+example, rumination or hallucination). Our theory goes beyond                ing trial-by-trial RL tasks, especially those that defeat alternative,
+planning about the immediate future to consider value computation            model-free mechanisms5,45. Fundamentally, the theory predicts a
+at remote states: offline replay22,26. This systematizes several instances   series of relationships spanning experience to choice: the statistics of
+in which tasks thought to index model-based planning at choice time          experience (via need and gain) influence the likelihood of particular
+are instead apparently solved by computations occurring earlier9–11,         trajectories replaying; these events update action values (and their
+and it links them (hypothetically) to different patterns of replay.          neural signatures, as in striatum) at the replayed locations; finally,
+Finally, reinterpreting planning as learning from remembered expe-           this impacts choice behavior. Each of these associations could be
+rience suggests that this operation might be subserved by the same           monitored or intervened upon. Furthermore, they are all detailed
+dopaminergic machinery as learning from direct experience, but               event-by-event, so (for instance) we predict not just that replay pro-
+driving it with replayed experiences instead. Indeed, trajectory replay      motes better integrative learning overall, but which computation is
+in the hippocampus drives activation and plasticity throughout this          subserved by any particular nonlocal event. Thus, conditional on
+system39,40. Such shared machinery would explain the otherwise puz-          an event (or interrupting one), the theory predicts specific, local-
+zling involvement of dopamine in model-based evaluation45–48.                ized changes in neural value representations and choice behavior.
+    The artificial intelligence literature suggests one alternative          Similarly, by manipulating experience to affect need or gain, the
+approach for prioritizing backups: prioritized sweeping (PS)27–29.           theory predicts that one can affect not just whether forward or
+PS triggers backups on large prediction errors (whether negative             reverse replay is favored, but on which trajectories.
+or positive) to propagate unexpected information to predecessor
+states. Our approach adds the need term, to focus backups on states          Online content
+likely to be visited again. Also, our gain term considers the effect         Any methods, additional references, Nature Research Reporting
+of a backup on an agent’s policy, propagating information only               Summaries, source data, statements of data availability and asso-
+when it has behavioral consequences. Data support both features              ciated accession codes are available at https://doi.org/10.1038/
+of our model over PS. Positive and negative prediction errors have           s41593-018-0232-z.
+
+                                                                                                Nature Neuroscience | www.nature.com/natureneuroscience
+NaTUre NeUrOscience                                                                                                                                     Articles
+Received: 9 January 2018; Accepted: 17 August 2018;                                       31. Ólafsdóttir, H. F., Barry, C., Saleem, A. B., Hassabis, D. & Spiers, H. J.
+Published: xx xx xxxx                                                                         Hippocampal place cells construct reward related sequences through
+                                                                                              unexplored space. eLife 4, e06063 (2015).
+                                                                                          32. Jackson, J. C., Johnson, A. & Redish, A. D. Hippocampal sharp waves and
+References                                                                                    reactivation during awake states depend on repeated sequential experience.
+1. Sutton, R. S. & Barto, A. G. Reinforcement Learning: An Introduction (MIT                  J. Neurosci. 26, 12415–12426 (2006).
+    Press, Cambridge, MA, USA, 1998).                                                     33. Singer, A. C. & Frank, L. M. Rewarded outcomes enhance reactivation of
+2. Daw, N. D. & Dayan, P. The algorithmic anatomy of model-based evaluation.                  experience in the hippocampus. Neuron 64, 910–921 (2009).
+    Phil. Trans. R. Soc. B 369, 20130478 (2014).                                          34. Wu, C.-T., Haggerty, D., Kemere, C. & Ji, D. Hippocampal awake replay in
+3. Shohamy, D. & Daw, N. D. Integrating memories to guide decisions. Curr.                    fear memory retrieval. Nat. Neurosci. 20, 571 (2017).
+    Opin. Behav. Sci. 5, 85–90 (2015).                                                    35. O’Neill, J., Senior, T. J., Allen, K., Huxter, J. R. & Csicsvari, J. Reactivation
+4. Huys, Q. J. et al. Interplay of approximate planning strategies. Proc. Natl.               of experience-dependent cell assembly patterns in the hippocampus.
+    Acad. Sci. USA 112, 3098–3103 (2015).                                                     Nat. Neurosci. 11, 209 (2008).
+5. Doll, B. B., Duncan, K. D., Simon, D. A., Shohamy, D. & Daw, N. D.                     36. Cheng, S. & Frank, L. M. New experiences enhance coordinated neural
+    Model-based choices involve prospective neural activity. Nat. Neurosci. 18,               activity in the hippocampus. Neuron 57, 303–313 (2008).
+    767–772 (2015).                                                                       37. Buhry, L., Azizi, A. H. & Cheng, S. Reactivation, replay, and preplay: how it
+6. Daw, N. D., Niv, Y. & Dayan, P. Uncertainty-based competition between                      might all fit together. Neural Plast. 2011, 203462 (2011).
+    prefrontal and dorsolateral striatal systems for behavioral control. Nat.             38. Singer, A. C., Carr, M. F., Karlsson , M. P. & Frank, L. M. Hippocampal SWR
+    Neurosci. 8, 1704–1711 (2005).                                                            activity predicts correct decisions during the initial learning of an alternation
+7. Keramati, M., Dezfouli, A. & Piray, P. Speed/accuracy trade-off between                    task. Neuron 77, 1163–1173 (2013).
+    the habitual and the goal-directed processes. PLoS Comput. Biol. 7,                   39. Lansink, C. S., Goltstein, P. M., Lankelma, J. V., McNaughton, B. L. &
+    e1002055 (2011).                                                                          Pennartz, C. M. Hippocampus leads ventral striatum in replay of place-
+8. Gillan, C. M., Kosinski, M., Whelan, R., Phelps, E. A. & Daw, N. D.                        reward information. PLoS Biol. 7, e1000173 (2009).
+    Characterizing a psychiatric symptom dimension related to deficits in                 40. Gomperts, S. N., Kloosterman, F. & Wilson, M. A. VTA neurons
+    goal-directed control. eLife 5, e11305 (2016).                                            coordinate with the hippocampal reactivation of spatial experience. eLife 4,
+9. Wimmer, G. E. & Shohamy, D. Preference by association: how memory                          e05360 (2015).
+    mechanisms in the hippocampus bias decisions. Science 338, 270–273 (2012).            41. Dayan, P. Improving generalization for temporal difference learning: the
+10. Gershman, S. J., Markman, A. B. & Otto, A. R. Retrospective revaluation                   successor representation. Neural Comput. 5, 613–624 (1993).
+    in sequential decision making: A tale of two systems. J. Exp. Psychol. 143,           42. Stachenfeld, K. L., Botvinick, M. M., & Gershman, S. J. The hippocampus as a
+    182 (2014).                                                                               predictive map. Nat. Neurosci., 20, 1643 (2017).
+11. Momennejad, I., Otto, A. R., Daw, N. D. & Norman, K. A. Offline replay                43. Russek, E. M., Momennejad, I., Botvinick, M. M., Gershman, S. J., & Daw, N.
+    supports planning: fMRI evidence from reward revaluation. Preprint at                     D. Predictive representations can link model-based reinforcement learning to
+    bioRxiv https://doi.org/10.1101/196758 (2017).                                            model-free mechanisms. PLoS Comput. Biol. 13, e1005768 (2017).
+12. O’Keefe, J. & Nadel, L. The Hippocampus as a Cognitive Map (Clarendon                 44. Cushman, F. & Morris, A. Habitual control of goal selection in humans.
+    Press, Oxford, 1978)..                                                                    Proc. Natl. Acad. Sci. USA 112, 13817–13822 (2015).
+13. Johnson, A. & Redish, A. D. Neural ensembles in CA3 transiently                       45. Daw, N. D., Gershman, S. J., Seymour, B., Dayan, P. & Dolan, R. J. Model-
+    encode paths forward of the animal at a decision point. J. Neurosci. 27,                  based influences on humans’ choices and striatal prediction errors. Neuron
+    12176–12189 (2007).                                                                       69, 1204–1215 (2011).
+14. Diba, K. & Buzsáki, G. Forward and reverse hippocampal place-cell                     46. Sadacca, B. F., Jones, J. L. & Schoenbaum, G. Midbrain dopamine neurons
+    sequences during ripples. Nat. Neurosci. 10, 1241 (2007).                                 compute inferred and cached value prediction errors in a common
+15. Pfeiffer, B. E. & Foster, D. J. Hippocampal place-cell sequences depict future            framework. eLife 5, e13665 (2016).
+    paths to remembered goals. Nature 497, 74–79 (2013).                                  47. Doll, B. B., Bath, K. G., Daw, N. D. & Frank, M. J. Variability in dopamine
+16. Foster, D. J. & Wilson, M. A. Reverse replay of behavioural sequences in                  genes dissociates model-based and model-free reinforcement learning.
+    hippocampal place cells during the awake state. Nature 440, 680–683 (2006).               J. Neurosci. 36, 1211–1222 (2016).
+17. Davidson, T. J., Kloosterman, F. & Wilson, M. A. Hippocampal replay of                48. Sharpe, M. J. et al. Dopamine transients are sufficient and necessary for
+    extended experience. Neuron 63, 497–507 (2009).                                           acquisition of model-based associations. Nat. Neurosci. 20, 735–742 (2017).
+18. Gupta, A. S., van der Meer, M. A., Touretzky, D. S. & Redish, A. D.                   49. Momennejad, I. et al. The successor representation in human reinforcement
+    Hippocampal replay is not a simple function of experience. Neuron 65,                     learning. Nat. Hum. Behav. 1, 680 (2017).
+    695–705 (2010).                                                                       50. Botvinick, M. M., Niv, Y. & Barto, A. C. Hierarchically organized behavior
+19. Ambrose, R. E., Pfeiffer, B. E. & Foster, D. J. Reverse replay of hippocampal place       and its neural foundations: a reinforcement learning perspective. Cognition
+    cells is uniquely modulated by changing reward. Neuron 91, 1124–1136 (2016).              113, 262–280 (2009).
+20. Lee, A. K. & Wilson, M. A. Memory of sequential experience in the
+    hippocampus during slow wave sleep. Neuron 36, 1183–1194 (2002).
+21. Karlsson, M. P. & Frank, L. M. Awake replay of remote experiences in the              Acknowledgments
+    hippocampus. Nat. Neurosci. 12, 913–918 (2009).                                       We thank M. Lengyel, D. Shohamy, and D. Acosta-Kane for many helpful discussions,
+22. Johnson, A. & Redish, A. D. Hippocampal replay contributes to within                  and we thank P.D. Rich for his comments on an earlier draft of the manuscript. We
+    session learning in a temporal difference reinforcement learning model.               acknowledge support from NIDA through grant R01DA038891, part of the CRCNS
+    Neural Netw. 18, 1163–1171 (2005).                                                    program, and Google DeepMind. The content is solely the responsibility of the authors
+23. Carr, M. F., Jadhav, S. P. & Frank, L. M. Hippocampal replay in the awake             and does not necessarily represent the official views of any of the funding agencies.
+    state: a potential substrate for memory consolidation and retrieval. Nat.
+    Neurosci. 14, 147–153 (2011).                                                         Author contributions
+24. Jadhav, S. P., Kemere, C., German, P. W. & Frank, L. M. Awake hippocampal             Conceptualization, M.G.M. and N.D.D.; methodology, M.G.M. and N.D.D.; software,
+    sharp-wave ripples support spatial memory. Science 336, 1454–1458 (2012).             M.G.M.; simulations, M.G.M.; writing (original draft), M.G.M. and N.D.D.; writing
+25. McClelland, J. L., McNaughton, B. L. & O'Reilly, R. C. Why there are                  (review & editing), M.G.M. and N.D.D.; funding acquisition, N.D.D.
+    complementary learning systems in the hippocampus and neocortex: insights
+    from the successes and failures of connectionist models of learning and
+    memory. Psychol. Rev. 102, 419 (1995).                                                Competing interests
+                                                                                          The authors declare no competing interests.
+26. Sutton, R. S. Integrated architectures for learning, planning, and reacting
+    based on approximating dynamic programming. Proc. Int. Conf. Mach. Learn.
+    7, 216–224 (1990).
+27. Moore, A. W. & Atkeson, C. G. Prioritized sweeping: reinforcement learning            Additional information
+    with less data and less time. Mach. Learn. 13, 103–130 (1993).                        Supplementary information is available for this paper at https://doi.org/10.1038/
+28. Peng, J. & Williams, R. J. Efficient learning and planning within the Dyna            s41593-018-0232-z.
+    framework. Adapt. Behav. 1, 437–454 (1993).                                           Reprints and permissions information is available at www.nature.com/reprints.
+29. Schaul, T., Quan, J., Antonoglou, I. & Silver, D. Prioritized experience replay.      Correspondence and requests for materials should be addressed to M.G.M.
+    Preprint at arXiv 1511.05952 (2015).
+30. Dupret, D., O'Neill, J., Pleydell-Bouverie, B. & Csicsvari, J. The reorganization     Publisher’s note: Springer Nature remains neutral with regard to jurisdictional claims in
+    and reactivation of hippocampal maps predict spatial memory performance.              published maps and institutional affiliations.
+    Nat. Neurosci. 13, 995–1002 (2010).                                                   © The Author(s), under exclusive licence to Springer Nature America, Inc. 2018
+
+
+Nature Neuroscience | www.nature.com/natureneuroscience
+Articles                                                                                                                                  NaTUre NeUrOscience
+
+Methods                                                                                      where α ∈​ [0, 1] is a learning-rate parameter. Bellman backups are performed
+Formal setting. We consider a class of sequential decision tasks in which an                 automatically after each transition in real experience and may also be performed
+agent must decide in each situation (state; for example, a location in a spatial             nonlocally during simulated experience, as in the Dyna architecture26.
+task) which action to perform with the goal of maximizing its expected future                    The following framework provides a rational account for prioritizing Bellman
+reward. The optimal course of action (policy) consists of selecting the actions with         backups according to the improvement in cumulative reward expected to result.
+highest expected value. The value of an action (Q value) is defined as the expected          Let the agent be in state St =​  s at time t. We represent an experience ek by the
+discounted future reward from taking that action and following the optimal policy            4-tuple ek = (sk, ak, rk, sk′) , and we consider that accessing experience ek amounts to a
+thereafter. Optimal decision-making, therefore, requires the agent to estimate               Bellman backup which updates Q(sk,ak) with the target value rk + γ maxa ∈AQ (sk′, a) .
+action values as accurately as possible for maximizing total reward.                         We also denote by πold the current (old) policy, prior to executing the backup and
+     We address how best to order individual steps of computation, known as                  by πnew the resulting (new) policy after the backup.
+Bellman backups (Fig. 1b), for estimating an action’s value. A single Bellman                    The utility of accessing experience ek to update the value of Q(sk, ak), or the
+backup updates the estimate of the future value of taking a particular target                expected value of backup (EVB), is denoted by EVB(sk, ak) and is defined as
+action in some state, by summing the immediate payoff received for the action                                                    ∞                           ∞
+with the estimated future value of the successor state that follows it. This backup                      EVB(sk, ak) = E [∑ γ iR t +i|S t = s ] − E [∑ γ iR t +i|S t = s ],            (4)
+operation is fundamental for predicting future reward in RL, because it propagates                                        πnew
+                                                                                                                                 i =0
+                                                                                                                                                     πold
+                                                                                                                                                             i =0
+information about reward to states and actions that precede it. Bellman backups
+can be applied action-by-action during ongoing behavior to allow the agent to                that is, EVB is the improvement in expected return due to a policy change. A
+learn from experienced states and rewards; this corresponds the standard update              key point about this definition is that although it sums rewards over all future
+rule for model-free temporal difference learning, as it is thought to be implemented         timesteps, it can be rewritten in terms of a sum over expected visits to the updated
+in the brain by dopaminergic prediction errors51. Our account includes this sort             state, sk (the full derivation is given below.) This is because accessing ek can only
+of learning from experienced events as a special case, but also allows performing            affect the policy in state sk (that is, πnew and πold differ only in state sk); and we can
+additional Bellman backups to update estimates for target states and actions that            then separately consider the gain accrued each time the agent visits state sk and the
+are not currently being experienced (Fig. 1a,b). In these cases, the resulting reward        expected number of times sk will be visited. In other words, by conditioning EVB(sk,
+and successor state are given by remembered or simulated experiences, but the                ak) on St =​  sk, this expression can be separated into the product of two terms:
+learning rule is otherwise the same. In computer science, this approach is known as          EVB(sk, ak) =​  Gain(sk, ak) ×​  Need(sk).
+the Dyna framework26. We refer to the information processed in a nonlocal backup
+as a ‘memory’—a target state and action, and the resulting reward and successor              Gain term. The gain term quantifies the expected improvement in return accrued
+state. However, the same approach applies regardless of whether this information is          at the target state, sk:
+a retrieved record of an individual event (like an episodic memory) or a simulated
+experience (a sample drawn from a learned ‘world model’ of the overall statistics                  Gain(sk, ak) = ∑ Q πnew(sk, a)π new(a|sk) − ∑ Q πnew(sk, a)πold(a|sk),              (5)
+of state transitions and rewards, more like a semantic memory). These two                                          a ∈A                               a ∈A
+representations are largely the same in the present work because we simulate only
+fixed, deterministic tasks (Fig. 1c). Notably, because this process can compose              where πnew(a|sk) represents the probability of selecting action a in state sk after the
+behavioral sequences of simulated experience from pieces not experienced                     Bellman backup, and πold(a|sk) is the same quantity before the Bellman backup.
+together, it can discover consequences missed by temporal difference learning,
+which evaluate actions only in terms of their directly experienced outcomes1,51.             Need term. The need term measures the discounted number of times the agent is
+     Stringing together multiple backup operations over a sequence of adjacent               expected to visit the target state, a proxy for the current relevance of each state:
+states and actions computes expected value over a trajectory. Thus, the value of an                                                        ∞
+action—the expected cumulative discounted reward that will follow its execution—                                             Need(sk) = ∑ γ iδ St + i, sk,                             (6)
+can be sampled by adding up expected immediate rewards over a trajectory of one
+                                                                                                                                          i =0
+or more forward steps, plus any additional value expected forward from the last
+state considered. This is known as an n-step Bellman backup or a rollout, and can            where δ⋅,⋅ is the Kronecker delta function. Notice that, for γ =​ 1, the need term is the
+be composed from a series of one-step backups using a learning mechanism called              exact count of how many visits to state sk are expected in the future, starting from
+eligibility traces1. Similarly, value information can be propagated backwards along          current state St =​  s.
+a trajectory (that is from a destination state to each of a series of predecessors)               The need term can be estimated by the SR41, which can be learned directly
+by chaining successive one-step backups in the reverse direction. Both of these              by the agent or computed from a model. Here we assume that the agent learns a
+patterns (forward and reverse value propagation) have precedents in different                state–state transition-probability model T for the purpose of computing the need
+computer science methods (for example Monte Carlo tree search52 and Prioritized              term. The need term is thus obtained directly from the nth row of the SR matrix,
+sweeping27). Indeed, various existing model-based algorithms for computing values            (I − γ T)−1, where n is the index of the agent’s current state St. An alternative option
+from a world model amount to a batch of many such backup operations performed                is to use the stationary distribution of the MDP, which estimates the asymptotic
+in different orders1,2. A major goal of our theory is to provide a principled account        fraction of time spent in each state (that is, after convergence). This formulation
+of when each pattern is most useful.                                                         is particularly useful when the transition probability from the agent’s current state
+                                                                                             is unavailable (for example, during sleep). The need term bears close resemblance
+Model description. The framework of RL1 formalizes how an agent interacting                  to the concept of ‘need probability’ from rational models of human memory54,
+with an environment through a sequence of states should select its actions to                the probability that an item needs to be retrieved from memory because of its
+maximize some notion of cumulative reward. The agent’s policy π assigns a                    relevance to the current situation.
+probability π(a|s) to each action a ∈ A in state s ∈ S . Upon executing an action At              Note that the utility of a backup depends simultaneously on gain and need.
+at time t, the agent transitions from state St to state St + 1 and receives a reward Rt.     Thus, a backup that has no effect on behavior has zero utility, even if the target
+The goal of the agent is to learn a policy that maximizes the discounted return Gt           state is expected to be visited in the future (because it has zero gain, despite
+following time t, defined as                                                                 high need). Similarly, the utility of a backup is zero if a state is never expected
+                                                                                             to be visited again, even if this backup would greatly impact behavior at the that
+                                                            ∞
+                                                                                             state (because it has zero need, despite high gain). Crucially, utility is computed
+                    Gt = R t + γR t +1 + γ 2R t +2 + … = ∑ γ iR t +i ,                 (1)   separately for each individual backup. This ‘myopic’ view neglects the possibility
+                                                           i =0
+                                                                                             that a backup may harvest additional gains by setting the stage for other, later
+where γ ∈​ [0, 1] is the discount factor that determines the present value of future         backups.
+rewards.
+   The expected return obtained upon performing action a in state s and                      Simulation details. We simulate two ‘grid-world’ environments (Fig. 1c)
+subsequently following policy π is denoted qπ(s, a) and is given by                          in which an agent can move in any of the four cardinal directions—that is,
+                                                                                             A = {up, down, right, left}. At each state, the agent selects an action according to a
+                                       ∞                                                     softmax decision rule over the estimated Q values, π(a|s) ∝​  eβ⋅Q(s,a), where β is the
+                       qπ (s , a) = E[∑ γ iR t +i|S t = s , At = a] .                  (2)   inverse temperature parameter which sets the balance between exploration versus
+                                   π
+                                       i =0                                                  exploitation. In our simulations, β =​ 5. Upon selecting action At =​  a in state St =​  s,
+                                                                                             the agent observes a reward Rt =​  r and is transported to an adjacent state St + 1 =​  s′​.
+    The policy that maximizes the expected return is the optimal policy and                  The value of Q(s, a) is then updated according to (3) using α =​  1.0 and γ =​  0.9. We
+denoted q*. Following Q-learning53, the agent can learn an action-value function Q           use a learning rate of α =​ 1 due to it being both maximally simple and optimal
+that approximates q* through iteratively performing Bellman backups:                         when the world’s dynamics are deterministic.
+                                                                                                  The first environment—a linear track (Fig. 1c)—was simulated as two disjoint
+           Q(S t, At ) ← Q(S t, At ) + α[R t + γ maxQ(S t +1, a) − Q(S t, At )],       (3)   1 ×​ 10 segments. (The motivation for this was for the state space to differentiate
+                                                 a ∈A                                        both location and direction of travel, as do hippocampal place cells in this sort of
+
+                                                                                                                     Nature Neuroscience | www.nature.com/natureneuroscience
+NaTUre NeUrOscience                                                                                                                                                                         Articles
+environment; this also clearly disambiguates forward from reverse replay.) The               need term is then estimated from the SR matrix, (I−γ T)−1. In the only simulation
+agent starts in location (1, 1) of the first segment. Upon reaching the state (1, 10),       of sleep replay (Fig. 4g,h), in which the agent is not located in the environment
+the agent receives a unit reward with Gaussian noise added with standard deviation           where need is computed, we estimate the need term as the stationary distribution
+of σ =​ 0.1 (noise is added to each encountered reward to promote continuous                 of the MDP, that is, the vector μ such that μT = μ.
+learning). The agent is then transported to state (1, 10) of the second segment.
+Upon reaching state (1, 1) in the second segment, the agent receives a new unit              Identification of significant replay events. We classify each individual backup as
+reward (plus independent Gaussian noise with σ =​ 0.1) and is transported back to            forward or reverse by examining the next backup in the sequence. When a backed-up
+state (1, 1) of the first segment. Each simulation comprises 50 episodes (that is,           action is followed by a backup in that action’s resulting state, it is classified as forward.
+sequences of steps from starting location to reward). The second environment is a            In contrast, when the state of a backup corresponds to the outcome of the following
+6 ×​ 9 field with obstacles (Fig. 1c), with a unit reward (σ =​ 0.1) placed at coordinates   backed-up action, it is classified as reverse. Backups that do not follow either pattern
+(1, 9). Each simulation comprises 50 episodes with the start location randomized             are not classified in either category. To identify significant replay events, we follow
+at each episode.                                                                             standard empirical methods and assess, with a permutation test, the significance of all
+     Our theory assumes that memory access leads to more accurate Q values.                  consecutive segments of forward/reverse backups of length five or greater14,16,17.
+Improved estimates of action values can be obtained from samples of experience
+in which that action is used (whether by single-step or multistep sample backups).           Formal derivation. Below is a formal derivation of EVB for the general case of
+Thus, at every planning step we compute the need and gain for activating each                stochastic environments. Let the agent be in state St =​  s at time t. The expected return
+possible one-step experience ek = (sk, ak, rk, sk′) ; these correspond to one-step           from following policy π is defined as vπ(s) =​  Eπ ∑i∞=0 γ kR t +i ∣ S t = s  , and the true
+                                                                                                                                                                            
+updates given by (3). However, one of these experiences has special properties               (yet unknown) value of taking action a in state s and following policy π thereafter is
+that permit additional learning if it is selected (which corresponds to a so-called          denoted by qπ(s, a). The utility of updating the agent’s policy from πold to πnew is
+n-step backup, from a version of the Bellman equation that sums n rewards before
+the recursive step, and which must be accounted for with different need and gain).                   vπnew(s ) − vπold(s )         =       ∑ πnew(a|s )q πnew(s , a) − ∑ πold(a|s )
+In particular, if the target state action (sk, ak) is an optimal continuation of the                                                         a                                                    a
+sequence replayed immediately previously (that is, if sk was the end state considered                                                              q π (s , a )
+previously and ak is the optimal action there), then this replay can extend a                                                                        old
+previous one-step backup to a two-step backup, updating the values of both ak and                                                  =       ∑ [πnew(a|s )q πnew(s , a) − πold(a|s )
+the action replayed previously in light of the value at the next end state. Similarly,                                                       a
+following an n-step backup, one experience corresponds to an optimal step n +​  1,
+                                                                                                                                                   qπ           (s , a )
+updating the values of all intermediate actions. Note that only the optimal action                                                                   new                                                      (7)
+is allowed as a continuation of the sequence replayed previously. This is because                                                          + πold(a|s )q π                     (s , a) − πold(a|s )
+n-step backups are only valid estimators of the target function if the choices, after                                                                                    new
+
+the first, are on-policy with respect to the target function q*.                                                                                   q π (s , a)]
+                                                                                                                                                     old
+     Such sequence-extending experience activations permit a special learning
+step and a corresponding special case of need/gain computation. If a sequence-                                                     =    ∑ [(πnew(a|s ) − πold(a|s ))q πnew(s , a)
+extending experience is activated, the corresponding learning rule applies an                                                               a
+n-step Bellman update at each of the preceding states in the sequences (that is, it                                                        + πold(a|s )(q π                       (s , a) − q π (s , a))],
+                                                                                                                                                                           new                old
+updates the value of all n preceding states/actions according to their subsequent
+cumulative, discounted rewards over the whole trajectory, plus the Q value of the            where we have both added and subtracted the term πold(a ∣ s )q π (s , a) on the
+                                                                                                                                                                           new
+best action a at the added state sk′). Implementationally, this can be accomplished          second line.
+using a Q(1) update rule over eligibility traces that are cleared whenever a sequence            We then write q(s, a) in terms of v(s) using the definition of the MDP
+is not continued. The gain for this update, then, accumulates the gain over each             dynamics, p(s′​, r|s, a) ≐​  Pr(St + 1 =​  s′​, Rt =​  r|St =​  s, At =​  a):
+of these state updates according to any policy changes at each, and this sum is
+multiplied by the need for the last state sk′ (looking one step deeper at the value of                             qπ (s , a)      =    ∑ p(s′, r |s , a)[r + γvπ(s′)] .                                      (8)
+                                                                                                                                           s′, r
+an action only makes sense if the additional state is actually likely to be visited).
+Thus, a sequence-extending experience is only activated if the need is sufficiently
+large along the entire trajectory.                                                           Since the MDP dynamics does not depend on π, we can write
+     Thus, the utility of a multistep backup is computed as follows:
+                                                                                                    qπ       (s , a ) − q π (s , a )   =             ∑ p(s′, r |s , a)[r + γvπnew(s′)]
+•    Need is computed from the last (appended) state;                                                  new                old
+                                                                                                                                                        s′, r
+•    Gain is summed for all actions along the trajectory (to reflect the fact that all
+     actions are updated); and                                                                                                                       − ∑ p(s′, r |s , a)[r + γvπold(s′)]
+•    EVB ties are broken in favor of shorter sequences.                                                                                                         s′, r                                         (9)
+    The inclusion of this case is important because it gives the model comparable                                                      =                γ ∑ p(s′|s , a)[vπnew(s′) − vπold(s′)] .
+                                                                                                                                                                s′
+ways to construct either forward or backward replay sequences by appending or
+prepending successive individual steps. Whether built forward or backward, these
+sequences are also equivalent in the sense that they ultimately update the values            Substituting this result on (7):
+of all the states/actions along the trajectory with n-step returns. Note that the
+requirement that sampled forward trajectories follow what is currently believed                     vπnew(s ) − vπold(s )         =    ∑ [(πnew(a|s ) − πold(a|s ))q πnew(s , a)
+to be the greedy policy does not mean they are uninformative; values updated                                                            a
+along the path can change behavior (and also, potentially, the path sampled on                                                         + πold(a|s )(q π                       (s , a) − q π (s , a))]
+subsequent rollouts). Conversely, a sequence-extending experience does not                                                                                              new                 old
+
+necessarily have a higher utility simply because it considers the cumulative gain                                                 =    ∑ [(πnew(a|s ) − πold(a|s ))q πnew(s , a)
+over all intermediate states; if the value of the subsequent state is unsurprising                                                      a                                                                    (10)
+(leading to small summed gains), or if the subsequent state is not expected to                                                         + πold(a|s )
+be visited (leading to a small need), the activation of a new, one-step experience
+elsewhere will be favored.                                                                                                                    (γ ∑ p(s′|s , a)[vπnew(s′) − vπold(s′)])].
+    The agent is allowed 20 planning steps at the beginning and at the end of                                                                           s′
+
+each episode. Because the gain term is a function of the current set of Q values,
+the utilities EVB are recomputed for all experiences after each planning step. To
+ensure that all 20 planning steps are used, a minimum gain of 10−10 is used for all          Note that (10) contains an expression for vπ (s )−vπ (s ) in terms of
+                                                                                                                                            new       old
+experiences. This small, nonzero minimal value is meant to capture an assumption             vπnew(s′)−vπold(s′). We can use this to ‘unroll’ the expression and write
+of persistent uncertainty due to the possibility of environmental change.                    vπnew(s′)−vπold(s′) in terms of vπnew(s′′)−vπold(s′′). After repeated unrolling we obtain
+    Prior to the first episode, the agent is initialized with a full set of experiences
+                                                                                                                                                    ∞
+corresponding to executing every action in every state (equivalent to a full state–
+action–state transition model, which in sparse environments like these can be                       vπnew(s ) − vπold(s )        =     ∑ ∑ γ iPr(s
+inferred directly from visual inspection when the agent first encounters the maze),                                                    x ∈S i =0
+
+including transitions from goal states to starting states. The state–state transition-                                                       → x , i , πold) ∑ [π new(a|x ) − πold(a|x )]                    (11)
+probability model T (for the need term) is initialized from this model under a                                                                                                a
+random action selection policy, and thereafter updated after each transition using                                                                  qπ               (x , a),
+a delta rule with learning rate α T = 0.9. In all simulations in the online setting, the                                                                     new
+
+
+
+
+Nature Neuroscience | www.nature.com/natureneuroscience
+Articles                                                                                                                                   NaTUre NeUrOscience
+where Pr(s → x , i , πold ) is the probability of transitioning from state s to state x in i       utility of a policy change even when the policies differ in multiple states (by using
+steps under policy πold.                                                                           equation (11)). In this more general case, the above derivation corresponds to a
+    Since the effect of a backup on state–action pair (sk, ak) is localized at a single            discrete version of the policy gradient theorem55.
+state sk for punctate representations, πnew(a|x) =​  πold(a|x), ∀​x ≠​  sk, and thus there is
+only one nonzero term in the first summation:                                                      Code availability. All simulations were conducted using custom code written in
+                                           ∞
+                                                                                                   MATLAB v9.1.0 (R2016b). Code is available at https://github.com/marcelomattar/
+                                                                                                   PrioritizedReplay.
+        vπnew(s ) − vπold(s )       =     ∑ γ iPr(s → sk, i, πold) ∑ [πnew(a|sk)
+                                           i =0                     a                       (12)
+                                                                                                   Reporting Summary. Further information on research design is available in the
+                                                        − πold(a|sk)]q π      (s k , a )
+                                                                        new                        Nature Research Reporting Summary linked to this article.
+                            ∞
+    Denoting μπ(sk) =​  ∑i =0 γ iPr (s → sk, i , π ) as the discounted number of time-steps
+in which St =​  sk in a randomly generated episode starting in St =​  s and following π,           References
+we have                                                                                            51. Schultz, W., Dayan, P. & Montague, P. R. A neural substrate of prediction and
+                                                                                                       reward. Science 275, 1593–1599 (1997).
+         EVB(sk, ak)            =       μπ (sk) ∑ [π new(a|sk) − πold(a|sk)]q π                    52. Coulom, R. Efficient selectivity and backup operators in Monte-Carlo tree
+                                          old                                         new
+                                                  a                                                    search. In International Conference on Computers and Games, 72–83
+                                                                                            (13)
+                                          (s k , a )                                                   (Springer, Heidelberg, Germany, 2006).
+                                =       Need(sk) × Gain(sk, ak),                                   53. Watkins, C. J. & Dayan, P. Q-learning. Mach. Learn. 8, 279–292 (1992).
+                                                                                                   54. Anderson, J. R. & Milson, R. Human memory: an adaptive perspective.
+                                                                                                       Psychol. Rev. 96, 703 (1989).
+where Need(sk) =​  μπ (sk) and Gain(sk, ak) =​  ∑a [π new(a|sk) − πold(a|sk)]q π (sk, a).          55. Sutton, R. S., McAllester, D. A., Singh, S. P. & Mansour, Y. Policy gradient
+                     old                                                        new
+   We note that the same framework can be readily extended to the function                             methods for reinforcement learning with function approximation. Adv.
+approximation case and to policy gradient methods—that is, to computing the                            Neural Inf. Process. Syst. 12, 1057–1063 (2000).
+
+
+
+
+                                                                                                                         Nature Neuroscience | www.nature.com/natureneuroscience
+                                                                                                                                                                                               nature research | reporting summary
+                                                                                                     Corresponding author(s): Marcelo G Mattar
+
+
+
+
+Reporting Summary
+Nature Research wishes to improve the reproducibility of the work that we publish. This form provides structure for consistency and transparency
+in reporting. For further information on Nature Research policies, see Authors & Referees and the Editorial Policy Checklist.
+
+
+
+
+Statistical parameters
+When statistical analyses are reported, confirm that the following items are present in the relevant location (e.g. figure legend, table legend, main
+text, or Methods section).
+n/a Confirmed
+           The exact sample size (n) for each experimental group/condition, given as a discrete number and unit of measurement
+           An indication of whether measurements were taken from distinct samples or whether the same sample was measured repeatedly
+           The statistical test(s) used AND whether they are one- or two-sided
+           Only common tests should be described solely by name; describe more complex techniques in the Methods section.
+
+           A description of all covariates tested
+           A description of any assumptions or corrections, such as tests of normality and adjustment for multiple comparisons
+           A full description of the statistics including central tendency (e.g. means) or other basic estimates (e.g. regression coefficient) AND
+           variation (e.g. standard deviation) or associated estimates of uncertainty (e.g. confidence intervals)
+
+           For null hypothesis testing, the test statistic (e.g. F, t, r) with confidence intervals, effect sizes, degrees of freedom and P value noted
+           Give P values as exact values whenever suitable.
+
+           For Bayesian analysis, information on the choice of priors and Markov chain Monte Carlo settings
+           For hierarchical and complex designs, identification of the appropriate level for tests and full reporting of outcomes
+           Estimates of effect sizes (e.g. Cohen's d, Pearson's r), indicating how they were calculated
+
+           Clearly defined error bars
+           State explicitly what error bars represent (e.g. SD, SE, CI)
+
+                                                                Our web collection on statistics for biologists may be useful.
+
+
+
+Software and code
+Policy information about availability of computer code
+  Data collection              All simulations were conducted using custom code written in MATLAB v9.1.0 (R2016b).
+
+  Data analysis                All analyses were conducted using custom code written in MATLAB v9.1.0 (R2016b).
+For manuscripts utilizing custom algorithms or software that are central to the research but not yet described in published literature, software must be made available to editors/reviewers
+upon request. We strongly encourage code deposition in a community repository (e.g. GitHub). See the Nature Research guidelines for submitting code & software for further information.
+
+
+
+Data
+Policy information about availability of data
+
+                                                                                                                                                                                               April 2018
+ All manuscripts must include a data availability statement. This statement should provide the following information, where applicable:
+     - Accession codes, unique identifiers, or web links for publicly available datasets
+     - A list of figures that have associated raw data
+     - A description of any restrictions on data availability
+All simulations were conducted using custom code written in MATLAB v9.1.0 (R2016b). Code is available at https://github.com/marcelomattar/PrioritizedReplay.
+
+
+
+
+                                                                                                                                                                                                     1
+                                                                                                                                                                 nature research | reporting summary
+Field-specific reporting
+Please select the best fit for your research. If you are not sure, read the appropriate sections before making your selection.
+    Life sciences                       Behavioural & social sciences                    Ecological, evolutionary & environmental sciences
+For a reference copy of the document with all sections, see nature.com/authors/policies/ReportingSummary-flat.pdf
+
+
+
+
+Life sciences study design
+All studies must disclose on these points even when the disclosure is negative.
+  Sample size            All results are based on computer simulations. The number of simulations conducted in each analysis ensured that results were stable.
+
+  Data exclusions        No data were excluded from the analyses.
+
+  Replication            Given that all results are based on computer simulations, reproducibility is guaranteed.
+
+  Randomization          Given that all results are based on computer simulations, no randomization was needed (aside from using an appropriate random number
+                         generator).
+
+  Blinding               Given that all results are based on computer simulations, no blinding was needed.
+
+
+
+
+Reporting for specific materials, systems and methods
+
+Materials & experimental systems                                   Methods
+n/a Involved in the study                                         n/a Involved in the study
+           Unique biological materials                                        ChIP-seq
+           Antibodies                                                         Flow cytometry
+           Eukaryotic cell lines                                              MRI-based neuroimaging
+           Palaeontology
+           Animals and other organisms
+           Human research participants
+
+
+
+
+                                                                                                                                                                 April 2018
+
+
+
+
+                                                                                                                                                                       2
+

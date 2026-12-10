@@ -1,0 +1,111 @@
+{
+  "roots": 200,
+  "episodes": 143,
+  "distinct_observed_H1_profiles": 82,
+  "roots_in_repeated_H1_profile_groups": 145,
+  "cross_episode_pairs_with_same_observed_H1_profile": 494,
+  "those_with_delayed_death_difference_at_least_point25": {
+    "1": 0,
+    "4": 190,
+    "8": 348,
+    "16": 429
+  },
+  "examples": [
+    {
+      "i": 90,
+      "j": 7,
+      "root_i": [
+        15679,
+        118
+      ],
+      "root_j": [
+        15020,
+        70
+      ],
+      "max_action_death_difference": {
+        "1": 0.0,
+        "4": 0.0,
+        "8": 1.0,
+        "16": 1.0
+      }
+    },
+    {
+      "i": 196,
+      "j": 7,
+      "root_i": [
+        16497,
+        66
+      ],
+      "root_j": [
+        15020,
+        70
+      ],
+      "max_action_death_difference": {
+        "1": 0.0,
+        "4": 0.84375,
+        "8": 1.0,
+        "16": 1.0
+      }
+    },
+    {
+      "i": 196,
+      "j": 90,
+      "root_i": [
+        16497,
+        66
+      ],
+      "root_j": [
+        15679,
+        118
+      ],
+      "max_action_death_difference": {
+        "1": 0.0,
+        "4": 0.84375,
+        "8": 1.0,
+        "16": 1.0
+      }
+    },
+    {
+      "i": 65,
+      "j": 10,
+      "root_i": [
+        15549,
+        98
+      ],
+      "root_j": [
+        15034,
+        107
+      ],
+      "max_action_death_difference": {
+        "1": 0.0,
+        "4": 1.0,
+        "8": 1.0,
+        "16": 1.0
+      }
+    },
+    {
+      "i": 65,
+      "j": 11,
+      "root_i": [
+        15549,
+        98
+      ],
+      "root_j": [
+        15050,
+        247
+      ],
+      "max_action_death_difference": {
+        "1": 0.0,
+        "4": 1.0,
+        "8": 1.0,
+        "16": 1.0
+      }
+    }
+  ],
+  "interpretation": "Same observed H1 reward+terminal vectors are not proven equal conditional laws: reward has one branch/action. P(death) uses the existing P32 fan. Pairs share roots and are not independent statistical samples. No fitting or equivalence labels supplied to a learner.",
+  "source_sha256": {
+    "artifacts/eda/pi_outcome_evaluation_v1/reward_dev.pt": "6efd5c251fe18e9fae3a3b609c45f7388a024a71434d8a2754fe3d4584982227",
+    "artifacts/eda/pi_outcome_evaluation_v1/dev.pt": "3edd07cd890d10b5d542b811028a5f2effba6bf23cb7c76bb1335f0dbb2c517e",
+    "artifacts/experiments/20261019_d4mj_objective_design/measure_native_aliases.py": "b9bdd55a48f2fb89d389ec914763db9c5b77ffb0d87b1ce4293e440799f87e07"
+  }
+}

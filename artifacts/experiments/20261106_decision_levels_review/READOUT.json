@@ -1,0 +1,46 @@
+{
+  "available_arms": [
+    "f3"
+  ],
+  "complete": false,
+  "limits": [
+    "One model and continuation seed per arm; intervals cover source episodes, not training seeds.",
+    "Ordered pair identities match; evaluator did not save transition indices or per-seed events.",
+    "Damage, lethal attacks, kills and full-world rollout harms are outside this T3 evaluation."
+  ],
+  "f3": {
+    "energy_9_minus_8": {
+      "est": 0.001953125,
+      "ci95": [
+        0.0,
+        0.0048828125
+      ]
+    },
+    "wake_at_9": {
+      "est": 0.0654296875,
+      "ci95": [
+        0.0498046875,
+        0.08203125
+      ]
+    },
+    "wake_at_8": {
+      "est": 0.0634765625,
+      "ci95": [
+        0.0478515625,
+        0.080078125
+      ]
+    }
+  },
+  "verdict_logic_counterexample": {
+    "synthetic_ci": [
+      0.3,
+      0.5
+    ],
+    "actual_branch": "consistent within15pp",
+    "true_within15pp": false,
+    "not_an_experiment_result": true
+  },
+  "input_sha256": {
+    "f3": "a62d033513943db430f91c62edb87c71c4360862a2ce0ad2f7c73af414101ca7"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "device": "CPU ONLY",
+  "threads": 2,
+  "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261103_p1f2/run/ckpt_10.pt",
+  "checkpoint_sha256": "e0f6a24ec51d2bf021ca88ba8080f804595800dc9295aecf0e37c7da7d7e1234",
+  "source_sha256": {
+    "saccade/model.py": "5b63fb341fd5d9d983c2de7ccebcbc04a2e33182c13cc35a12e65c84954c76d3",
+    "saccade/train.py": "3eeda34a11c2c56209a3285c4c42c555a5a5a2eac4fbe5dcaedca7a9c506c850",
+    "saccade/m0.yaml": "cfe6adeea4ea3699409c6b441ba588a02724ef056eaf78ef1cbc8fc9b31c7fcb"
+  },
+  "scope": "Implementation equivalence and CPU timings; no GPU speed or scientific-quality claim.",
+  "checks": {
+    "temporal_mask_grouping": {
+      "passed": true,
+      "result": {
+        "parity": [
+          {
+            "dtype": "torch.float64",
+            "forward_max_abs": 0.0,
+            "gradient_max_abs": 0.0
+          },
+          {
+            "dtype": "torch.float32",
+            "forward_max_abs": 0.0,
+            "gradient_max_abs": 0.0
+          }
+        ],
+        "mask_storage": [
+          {
+            "batch": 16,
+            "T": 72,
+            "old_argument_storage_bytes": 7879680,
+            "new_argument_storage_bytes": 82944,
+            "new_additional_mask_allocation_bytes": 0
+          },
+          {
+            "batch": 4,
+            "T": 264,
+            "old_argument_storage_bytes": 26484480,
+            "new_argument_storage_bytes": 278784,
+            "new_additional_mask_allocation_bytes": 0
+          }
+        ]
+      }
+    },
+    "shared_pixel_scale": {
+      "passed": true,
+      "result": [
+        {
+          "dtype": "torch.float64",
+          "forward_max_abs": 0.0,
+          "loss_abs": 0.0,
+          "gradient_max_abs": 8.881784197001252e-15
+        },
+        {
+          "dtype": "torch.float32",
+          "forward_max_abs": 0.0,
+          "loss_abs": 0.0,
+          "gradient_max_abs": 1.6689300537109375e-06,
+          "old_cpu_timing": {
+            "median_seconds": 0.001538887998322025,
+            "samples": [
+              0.0014713520067743957,
+              0.001538887998322025,
+              0.0018786680011544377,
+              0.001593713997863233,
+              0.0014904180134180933
+            ],
+            "device": "CPU, 2 threads"
+          },
+          "new_cpu_timing": {
+            "median_seconds": 0.0011652359971776605,
+            "samples": [
+              0.0011694970016833395,
+              0.0011652359971776605,
+              0.0011234009871259332,
+              0.0011317820171825588,
+              0.0012167800159659237
+            ],
+            "device": "CPU, 2 threads"
+          }
+        }
+      ]
+    },
+    "checkpoint_rng": {
+      "passed": true,
+      "result": {
+        "forward_max_abs": 0.0,
+        "gradient_max_abs": 0.0,
+        "RNG_unchanged": true,
+        "blocks": 8
+      }
+    },
+    "pruned_physical_stage": {
+      "passed": true,
+      "result": [
+        {
+          "history": 0,
+          "full_sampler_forward_max_abs": 0.0,
+          "gradient_max_abs": 5.960464477539063e-08,
+          "generator_state_equal": true,
+          "old_physical_queries": 95,
+          "new_physical_queries": 86,
+          "context_and_glimpse_stage_unchanged": true,
+          "old_physical_step_cpu": {
+            "median_seconds": 0.038692281988915056,
+            "samples": [
+              0.03670773399062455,
+              0.04507698499946855,
+              0.038692281988915056,
+              0.043708929006243125,
+              0.03634162500384264
+            ],
+            "device": "CPU, 2 threads"
+          },
+          "new_physical_step_cpu": {
+            "median_seconds": 0.030003085994394496,
+            "samples": [
+              0.030003085994394496,
+              0.03136094499495812,
+              0.02901922899764031,
+              0.030272744013927877,
+              0.02893912000581622
+            ],
+            "device": "CPU, 2 threads"
+          }
+        },
+        {
+          "history": 4,
+          "full_sampler_forward_max_abs": 0.0,
+          "gradient_max_abs": 2.9802322387695312e-08,
+          "generator_state_equal": true,
+          "old_physical_queries": 95,
+          "new_physical_queries": 86,
+          "context_and_glimpse_stage_unchanged": true,
+          "old_physical_step_cpu": {
+            "median_seconds": 0.036639149999246,
+            "samples": [
+              0.03820534597616643,
+              0.036639149999246,
+              0.03637207599240355,
+              0.036327795998658985,
+              0.04417609897791408
+            ],
+            "device": "CPU, 2 threads"
+          },
+          "new_physical_step_cpu": {
+            "median_seconds": 0.031282513024052605,
+            "samples": [
+              0.03276713500963524,
+              0.036563230998581275,
+              0.031282513024052605,
+              0.029522366996388882,
+              0.03012747401953675
+            ],
+            "device": "CPU, 2 threads"
+          }
+        }
+      ]
+    }
+  }
+}

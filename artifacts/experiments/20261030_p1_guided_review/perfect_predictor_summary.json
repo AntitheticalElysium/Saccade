@@ -1,0 +1,126 @@
+{
+  "futures": 1000,
+  "histories": 100,
+  "recorded": {
+    "unlock": {
+      "est": 0.1,
+      "se": 0.029620558738821925,
+      "n_cond": 1000
+    },
+    "exp_reward": {
+      "est": 0.1,
+      "se": 0.029620558738821925,
+      "n_cond": 1000
+    },
+    "pos": {
+      "est": 0.1,
+      "se": 0.029620558738821925,
+      "n_cond": 1000
+    },
+    "neg": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "neg_p": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "term_p": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    }
+  },
+  "rec_head": {
+    "unlock_p": {
+      "est": 0.1,
+      "se": 0.029620558738821925,
+      "n_cond": 1000
+    },
+    "exp_reward": {
+      "est": 0.1,
+      "se": 0.029620558738821925,
+      "n_cond": 1000
+    },
+    "pos": {
+      "est": 0.1,
+      "se": 0.029620558738821925,
+      "n_cond": 1000
+    },
+    "neg": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "neg_p": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "term_p": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    }
+  },
+  "gen": {
+    "unlock_p": {
+      "est": 0.1,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "exp_reward": {
+      "est": 0.1,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "pos": {
+      "est": 0.1,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "neg": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "neg_p": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    },
+    "term_p": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 1000
+    }
+  },
+  "split_by_recorded_unlock": {
+    "unlocked": {
+      "rec_head": {
+        "est": 1.0,
+        "se": 0.0,
+        "n_cond": 100
+      },
+      "gen": {
+        "est": 0.1,
+        "se": 0.0,
+        "n_cond": 100
+      }
+    },
+    "not_unlocked": {
+      "rec_head": {
+        "est": 0.0,
+        "se": 0.0,
+        "n_cond": 900
+      },
+      "gen": {
+        "est": 0.1,
+        "se": 0.0,
+        "n_cond": 900
+      }
+    }
+  }
+}

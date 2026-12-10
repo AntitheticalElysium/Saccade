@@ -1,0 +1,31 @@
+{
+  "root": {
+    "shard": 24,
+    "slot": 4,
+    "t": 476,
+    "episode_id": "support-v2:20270731:24:4"
+  },
+  "original_panel_index": 66,
+  "facts_overlap": {
+    "fatigue": true,
+    "hunger": true,
+    "position": true,
+    "recover": true,
+    "thirst": true,
+    "timestep": true,
+    "visible": true
+  },
+  "frames": [
+    {
+      "relative_frame": 78,
+      "scan_maxdiff": 1,
+      "single_maxdiff": 0,
+      "scan_single_maxdiff": 1,
+      "different_pixels": 1
+    }
+  ],
+  "source_sha256": {
+    "artifacts/experiments/20261019_pi_memory/prepare_eval_cpu.py": "38e32dac1a5e15c8e0d7966160f1e1646db8c637fcdb61fc795470f4e770b76f",
+    "artifacts/eda/replay.py": "bf60aa7b9d21255cf18929f92b23a47cef7678681018880c77f96e89ef9386e0"
+  }
+}

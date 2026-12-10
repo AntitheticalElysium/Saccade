@@ -1,0 +1,286 @@
+{
+  "death": {
+    "quantiles": [
+      -3.5762786865234375e-06,
+      0.0,
+      0.0,
+      0.0,
+      2.2724270820617337e-08,
+      2.3636966943740845e-05
+    ],
+    "positive_over_1pp": 0,
+    "negative_below_minus1pp": 0,
+    "largest_positive": [
+      {
+        "index": 95,
+        "meta": {
+          "e": 300,
+          "t": 109,
+          "shard": 126,
+          "slot": 7,
+          "hp": 1,
+          "light": 0.8816986680030823,
+          "direction": 0,
+          "cell": 30,
+          "action": 0,
+          "world_position": [
+            36,
+            35
+          ]
+        },
+        "delta": 2.3636966943740845e-05
+      },
+      {
+        "index": 30,
+        "meta": {
+          "e": 106,
+          "t": 91,
+          "shard": 43,
+          "slot": 9,
+          "hp": 1,
+          "light": 0.9675506353378296,
+          "direction": 2,
+          "cell": 22,
+          "action": 0,
+          "world_position": [
+            30,
+            34
+          ]
+        },
+        "delta": 6.780028343200684e-07
+      },
+      {
+        "index": 21,
+        "meta": {
+          "e": 73,
+          "t": 301,
+          "shard": 32,
+          "slot": 15,
+          "hp": 1,
+          "light": 0.8056125640869141,
+          "direction": 1,
+          "cell": 32,
+          "action": 0,
+          "world_position": [
+            29,
+            17
+          ]
+        },
+        "delta": 4.0978193283081055e-08
+      }
+    ]
+  },
+  "negative_reward": {
+    "quantiles": [
+      -0.0004593094360045395,
+      -8.457751405316348e-07,
+      -2.6960656276941997e-10,
+      1.3114135270220202e-07,
+      0.0002478237306985463,
+      0.06249960097008364
+    ],
+    "positive_over_1pp": 2,
+    "negative_below_minus1pp": 0,
+    "largest_positive": [
+      {
+        "index": 26,
+        "meta": {
+          "e": 94,
+          "t": 601,
+          "shard": 40,
+          "slot": 14,
+          "hp": 2,
+          "light": 0.8056125640869141,
+          "direction": 0,
+          "cell": 30,
+          "action": 0,
+          "world_position": [
+            17,
+            50
+          ]
+        },
+        "delta": 0.06249960097008364
+      },
+      {
+        "index": 227,
+        "meta": {
+          "e": 762,
+          "t": 301,
+          "shard": 317,
+          "slot": 19,
+          "hp": 1,
+          "light": 0.8056125640869141,
+          "direction": 2,
+          "cell": 22,
+          "action": 0,
+          "world_position": [
+            37,
+            15
+          ]
+        },
+        "delta": 0.016064184432810436
+      },
+      {
+        "index": 105,
+        "meta": {
+          "e": 338,
+          "t": 89,
+          "shard": 138,
+          "slot": 6,
+          "hp": 2,
+          "light": 0.9732581377029419,
+          "direction": 2,
+          "cell": 22,
+          "action": 0,
+          "world_position": [
+            33,
+            31
+          ]
+        },
+        "delta": 0.0004733886494842632
+      }
+    ]
+  },
+  "expected_reward": {
+    "quantiles": [
+      -0.006249838898943272,
+      -1.0949171427597486e-06,
+      -5.954053693222466e-10,
+      1.886079987540451e-07,
+      4.523809758556547e-06,
+      0.00016530027869716968
+    ],
+    "positive_over_1pp": 0,
+    "negative_below_minus1pp": 0,
+    "largest_positive": [
+      {
+        "index": 96,
+        "meta": {
+          "e": 311,
+          "t": 31,
+          "shard": 128,
+          "slot": 9,
+          "hp": 2,
+          "light": 0.9732581973075867,
+          "direction": 3,
+          "cell": 40,
+          "action": 0,
+          "world_position": [
+            38,
+            28
+          ]
+        },
+        "delta": 0.00016530027869716968
+      },
+      {
+        "index": 129,
+        "meta": {
+          "e": 413,
+          "t": 88,
+          "shard": 167,
+          "slot": 15,
+          "hp": 1,
+          "light": 0.9758544564247131,
+          "direction": 1,
+          "cell": 32,
+          "action": 0,
+          "world_position": [
+            30,
+            34
+          ]
+        },
+        "delta": 5.501803011043194e-05
+      },
+      {
+        "index": 132,
+        "meta": {
+          "e": 431,
+          "t": 336,
+          "shard": 171,
+          "slot": 18,
+          "hp": 2,
+          "light": 0.9846193790435791,
+          "direction": 3,
+          "cell": 40,
+          "action": 0,
+          "world_position": [
+            33,
+            34
+          ]
+        },
+        "delta": 4.916112341844803e-06
+      }
+    ]
+  },
+  "zombie_local": {
+    "quantiles": [
+      -0.0625,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "positive_over_1pp": 0,
+    "negative_below_minus1pp": 1,
+    "largest_positive": [
+      {
+        "index": 249,
+        "meta": {
+          "e": 830,
+          "t": 307,
+          "shard": 349,
+          "slot": 16,
+          "hp": 2,
+          "light": 0.8536736369132996,
+          "direction": 2,
+          "cell": 22,
+          "action": 0,
+          "world_position": [
+            43,
+            31
+          ]
+        },
+        "delta": 0.0
+      },
+      {
+        "index": 248,
+        "meta": {
+          "e": 828,
+          "t": 93,
+          "shard": 347,
+          "slot": 23,
+          "hp": 2,
+          "light": 0.9611320495605469,
+          "direction": 0,
+          "cell": 30,
+          "action": 0,
+          "world_position": [
+            30,
+            30
+          ]
+        },
+        "delta": 0.0
+      },
+      {
+        "index": 247,
+        "meta": {
+          "e": 822,
+          "t": 90,
+          "shard": 345,
+          "slot": 10,
+          "hp": 2,
+          "light": 0.9704914689064026,
+          "direction": 2,
+          "cell": 22,
+          "action": 0,
+          "world_position": [
+            24,
+            41
+          ]
+        },
+        "delta": 0.0
+      }
+    ]
+  }
+}

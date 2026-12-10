@@ -1,0 +1,159 @@
+{
+  "checked_utc": "2026-10-17T21:35:18.857855+00:00",
+  "review_type": "current-artifact scientific reassessment; no training or new model inference",
+  "read_coverage": {
+    "WHITEBOARD.md": {
+      "root_read": "1-939, full"
+    },
+    "NOTEBOOK.md": {
+      "root": "1-3000",
+      "reassess_recent_history": "3001-6500",
+      "reassess_middle_history": "6501-10000",
+      "reassess_early_history": "10001-13529",
+      "coverage": "entire 13529-line notebook, distributed full reading; selected load-bearing code/results independently verified"
+    }
+  },
+  "files": {
+    "artifacts/experiments/WHITEBOARD.md": {
+      "sha256": "1dee0de2e323d625ded081b31930ab4f0afc10f7afb68b745d6df97b0c65d8ae",
+      "bytes": 69529,
+      "lines": 939
+    },
+    "artifacts/experiments/NOTEBOOK.md": {
+      "sha256": "96d5d1cd46bd334a2bf0d6f6d386fae695a043f8a5f7a4dd3002e78aef4b8f91",
+      "bytes": 1011921,
+      "lines": 13529
+    },
+    "artifacts/experiments/20261012_oracle/paired_model.py": {
+      "sha256": "414a7c959db8b4d6a3db0ccb8badfcc6c4405358f3b8ded4c0eea35acac81c86",
+      "bytes": 8109,
+      "lines": 163
+    },
+    "artifacts/experiments/20261012_oracle/transport_model.py": {
+      "sha256": "ed6b7cb872e6f14e01fe1614071fbfcd165f727f22860cd2ceaaae316f6258de",
+      "bytes": 8368,
+      "lines": 160
+    },
+    "artifacts/experiments/20261015_whiteboard/pi_model.py": {
+      "sha256": "93ba5f85e68d1f41c74b823fdd338045e45a1153a54f5aed3b3af941453d2ed7",
+      "bytes": 5880,
+      "lines": 92
+    },
+    "artifacts/experiments/20261015_whiteboard/pi_train.py": {
+      "sha256": "0689cdab49eddf251731af580903c1a9a9ba2c2d47ed8e5f10cb0573412145e1",
+      "bytes": 9232,
+      "lines": 157
+    },
+    "artifacts/experiments/20261015_whiteboard/pi_canvas.py": {
+      "sha256": "24e15cdebf0e1b49dc6ef12855cc2ef131b8df384a6eb1eb813273c7a0e65700",
+      "bytes": 10678,
+      "lines": 168
+    },
+    "artifacts/experiments/20261015_whiteboard/dv16.py": {
+      "sha256": "b836ec08d40b98f07f6c5d60f17c599dd2beb0643899ff7610998c8ab335598d",
+      "bytes": 9938,
+      "lines": 181
+    },
+    "artifacts/experiments/20261015_whiteboard/multihorizon.py": {
+      "sha256": "f037dd01dbe091eb4723b726df4420c9661192b11f4356d1e9680909c17b153f",
+      "bytes": 10390,
+      "lines": 206
+    },
+    "artifacts/eda/whiteboard/dv16.json": {
+      "sha256": "46a8f5f55ea0e2a035e89b6f6702569618a7b5691ca87e2277a0b551d5c36d2c",
+      "bytes": 3057,
+      "lines": 177
+    },
+    "artifacts/eda/whiteboard/dv16_trace_analysis.json": {
+      "sha256": "fec3050155c6b0a08b3c81b8b3b72f8f861d7b0b32e49ea58a314f46ca678268",
+      "bytes": 5457,
+      "lines": 260
+    },
+    "artifacts/eda/whiteboard/multihorizon_anchor.json": {
+      "sha256": "7f4a4a2eb8d506b1b54aa9251f1a2cafe1ee13f7fe88925722e8423a975a6572",
+      "bytes": 4417,
+      "lines": 289
+    },
+    "artifacts/eda/oracle_v1/transport/pi_verdict.json": {
+      "sha256": "e055fed5fe220b3addfaee4236fd7cd5e9f1b61fcb976194718fd7ae7078c55e",
+      "bytes": 2122,
+      "lines": 112
+    },
+    "artifacts/eda/oracle_v1/transport/enter_verdict.json": {
+      "sha256": "8bf00a8669b62670518271e1a2207eee9878d37868aee6d1dc0231781407f3a6",
+      "bytes": 2677,
+      "lines": 141
+    },
+    "artifacts/eda/backbone_mechanism_v2/summary.json": {
+      "sha256": "ba15985e66b568c42643ce1b8ee339aaae4d4c3d764047c425e6a23db13d8be6",
+      "bytes": 731604,
+      "lines": 20962
+    },
+    "artifacts/eda/independent_open_questions_v1/sleep_coverage.json": {
+      "sha256": "81933cc6d16b4fe01d9763997ec9195a38d8802f2fa96ba4320c14040f81724c",
+      "bytes": 229254,
+      "lines": 18862
+    },
+    "artifacts/eda/independent_open_questions_v1/sleep_counterfactual_dev.json": {
+      "sha256": "34167e59b314d5437f8c0fbb584d6d3744c4977b42a462c23dd457b6a7a03d03",
+      "bytes": 45165,
+      "lines": 1774
+    }
+  },
+  "host_observation": "2026-10-18 08:29-08:30 Australia/Sydney: host ps showed no research Python train/eval; nvidia-smi showed only graphics processes,713MiB/6144MiB,4percent GPU. No claim of absent scheduled future jobs.",
+  "next_evaluation_candidate_checkpoint_pins": {
+    "artifacts/eda/oracle_v1/paired_event/training/paired_u0000.pt": {
+      "exists": true,
+      "bytes": 27941361,
+      "sha256": "d272fde5ce12e09df6f7ec78ca0388c374440c1c3565681bb7b82857c05e0d97",
+      "stable_during_read": true
+    },
+    "artifacts/eda/levers_codebooks_v1/raw_K4096.pt": {
+      "exists": true,
+      "bytes": 3147383,
+      "sha256": "9b7851bd26588bebcbfcbf53d8a070356efc998745b91e1a2ac7a759cc0db5f6",
+      "stable_during_read": true
+    },
+    "artifacts/eda/oracle_v1/transport/pi_seed1/pi_u3000.pt": {
+      "exists": true,
+      "bytes": 27699449,
+      "sha256": "2edf99ab7b495cf5249770c62d38970e65d7c5f3f51b2425eac2a9c33edb23d7",
+      "stable_during_read": true
+    },
+    "artifacts/eda/oracle_v1/transport/pi_seed1/innov_u1500.pt": {
+      "exists": true,
+      "bytes": 4214757,
+      "sha256": "02c8b9c85f75d2303a43219c91f35546ed17d75bce3db3a43a5604205c9365eb",
+      "stable_during_read": true
+    },
+    "artifacts/eda/oracle_v1/transport/ic_seed1/ic_u3000.pt": {
+      "exists": true,
+      "bytes": 27697981,
+      "sha256": "b931cacf6319ea3b507f8df6f414445958fa37f9a2d349df4688a1cd9d4fe597",
+      "stable_during_read": true
+    },
+    "artifacts/eda/oracle_v1/transport/pi_seed2/pi_u3000.pt": {
+      "exists": true,
+      "bytes": 27699449,
+      "sha256": "2ab0f6957c5d139a96902e16c62e5ce60d70767de7dbbbc04a448d037a6312ef",
+      "stable_during_read": true
+    },
+    "artifacts/eda/oracle_v1/transport/pi_seed2/innov_u1500.pt": {
+      "exists": true,
+      "bytes": 4214757,
+      "sha256": "377ae31f8c2ec71fef83ced27c7ca949bf154d9cda24acbc79ef9a699ab0c5ce",
+      "stable_during_read": true
+    },
+    "artifacts/eda/oracle_v1/transport/ic_seed2/ic_u3000.pt": {
+      "exists": true,
+      "bytes": 27697981,
+      "sha256": "1d75b72e69fb74fa07abf6f49df6f3681d3bfbd5332e28a475dc310e78b401ad",
+      "stable_during_read": true
+    }
+  },
+  "candidate_pins_utc": "2026-10-17T21:38:15.039169+00:00",
+  "preservation_check": {
+    "all_17_pinned_inputs_unchanged": true,
+    "changed_files": []
+  }
+}

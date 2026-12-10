@@ -1,0 +1,1106 @@
+[
+  {
+    "world": "f2",
+    "index": 20,
+    "render_index": 0,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.1875,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 3.078125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.1875,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 3.078125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.21875,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 3.078125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.203125,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 3.0625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.203125,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 3.0625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.1875,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 3.0625,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0015228849370032549,
+        "within_condition_sample_rms": 0.2643211781978607,
+        "delta_over_sample_spread": 0.005761494394391775,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0017731633270159364,
+        "within_condition_sample_rms": 0.26355379819869995,
+        "delta_over_sample_spread": 0.006727898959070444,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f2",
+    "index": 20,
+    "render_index": 1,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.15625,
+        "mean_map_mob_count": 2.765625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.75,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.140625,
+        "mean_map_mob_count": 2.75,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.734375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.140625,
+        "mean_map_mob_count": 2.734375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.734375,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0013141949893906713,
+        "within_condition_sample_rms": 0.25673162937164307,
+        "delta_over_sample_spread": 0.0051189446821808815,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0018574625719338655,
+        "within_condition_sample_rms": 0.2563892602920532,
+        "delta_over_sample_spread": 0.00724469730630517,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f2",
+    "index": 20,
+    "render_index": 2,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.09375,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.453125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.109375,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.453125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.078125,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.46875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.078125,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.453125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.09375,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.4375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.09375,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.453125,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0022068219259381294,
+        "within_condition_sample_rms": 0.26056692004203796,
+        "delta_over_sample_spread": 0.008469309657812119,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.002155077178031206,
+        "within_condition_sample_rms": 0.26029324531555176,
+        "delta_over_sample_spread": 0.00827942043542862,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f2",
+    "index": 20,
+    "render_index": 3,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.03125,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.203125,
+        "mean_map_mob_count": 2.734375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.109375,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.59375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.03125,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.203125,
+        "mean_map_mob_count": 2.734375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.109375,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 2.5625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.03125,
+        "same_kind_anywhere": 0.140625,
+        "any_mob_in_region": 0.203125,
+        "mean_map_mob_count": 2.734375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.109375,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 2.578125,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.002172565320506692,
+        "within_condition_sample_rms": 0.2632347047328949,
+        "delta_over_sample_spread": 0.008253339678049088,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.00153246708214283,
+        "within_condition_sample_rms": 0.26117900013923645,
+        "delta_over_sample_spread": 0.005867497529834509,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f2",
+    "index": 27,
+    "render_index": 0,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.578125,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 2.125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.59375,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.0625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.5625,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 2.125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.59375,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.0625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.578125,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 2.125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.59375,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.0625,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0014803794911131263,
+        "within_condition_sample_rms": 0.24098260700702667,
+        "delta_over_sample_spread": 0.006143096834421158,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0011471178149804473,
+        "within_condition_sample_rms": 0.24031628668308258,
+        "delta_over_sample_spread": 0.0047733667306602,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f2",
+    "index": 27,
+    "render_index": 1,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.640625,
+        "any_mob_in_region": 0.0625,
+        "mean_map_mob_count": 2.328125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.65625,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 2.25,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.640625,
+        "any_mob_in_region": 0.0625,
+        "mean_map_mob_count": 2.328125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.671875,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 2.28125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.640625,
+        "any_mob_in_region": 0.0625,
+        "mean_map_mob_count": 2.3125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.671875,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 2.265625,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.001328109996393323,
+        "within_condition_sample_rms": 0.24926456809043884,
+        "delta_over_sample_spread": 0.005328113678842783,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0015545390779152513,
+        "within_condition_sample_rms": 0.24744875729084015,
+        "delta_over_sample_spread": 0.006282266695052385,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f2",
+    "index": 27,
+    "render_index": 2,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.578125,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.15625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.578125,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.1875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.5625,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.171875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.5625,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.1875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.578125,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.15625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.578125,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 2.171875,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0016855614958330989,
+        "within_condition_sample_rms": 0.24417667090892792,
+        "delta_over_sample_spread": 0.006903040688484907,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0012135283323004842,
+        "within_condition_sample_rms": 0.24330531060695648,
+        "delta_over_sample_spread": 0.004987677093595266,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f2",
+    "index": 27,
+    "render_index": 3,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.03125,
+        "same_kind_anywhere": 0.59375,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.59375,
+        "any_mob_in_region": 0.03125,
+        "mean_map_mob_count": 2.0625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.03125,
+        "same_kind_anywhere": 0.59375,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.578125,
+        "any_mob_in_region": 0.03125,
+        "mean_map_mob_count": 2.0625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.03125,
+        "same_kind_anywhere": 0.59375,
+        "any_mob_in_region": 0.09375,
+        "mean_map_mob_count": 2.125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.59375,
+        "any_mob_in_region": 0.03125,
+        "mean_map_mob_count": 2.078125,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.020298095420002937,
+        "within_condition_sample_rms": 0.2532496750354767,
+        "delta_over_sample_spread": 0.0801505297422409,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.01997564733028412,
+        "within_condition_sample_rms": 0.2513876259326935,
+        "delta_over_sample_spread": 0.07946153730154037,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f3",
+    "index": 20,
+    "render_index": 0,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.0625,
+        "mean_map_mob_count": 2.703125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.046875,
+        "mean_map_mob_count": 2.640625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.046875,
+        "mean_map_mob_count": 2.671875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.046875,
+        "mean_map_mob_count": 2.65625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.140625,
+        "any_mob_in_region": 0.078125,
+        "mean_map_mob_count": 2.703125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.046875,
+        "mean_map_mob_count": 2.65625,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.01884501613676548,
+        "within_condition_sample_rms": 0.2621658444404602,
+        "delta_over_sample_spread": 0.07188203930854797,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.018396839499473572,
+        "within_condition_sample_rms": 0.26117372512817383,
+        "delta_over_sample_spread": 0.07043909281492233,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f3",
+    "index": 20,
+    "render_index": 1,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.1875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.578125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.1875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.578125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.5625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.5625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.546875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.1875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.5625,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0010368002112954855,
+        "within_condition_sample_rms": 0.2576192319393158,
+        "delta_over_sample_spread": 0.004024545196443796,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0013760749716311693,
+        "within_condition_sample_rms": 0.2576086223125458,
+        "delta_over_sample_spread": 0.005341727286577225,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f3",
+    "index": 20,
+    "render_index": 2,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.15625,
+        "mean_map_mob_count": 2.4375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.15625,
+        "mean_map_mob_count": 2.421875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.15625,
+        "mean_map_mob_count": 2.4375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.171875,
+        "mean_map_mob_count": 2.4375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.15625,
+        "mean_map_mob_count": 2.4375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.171875,
+        "mean_map_mob_count": 2.4375,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.00107238267082721,
+        "within_condition_sample_rms": 0.2647186815738678,
+        "delta_over_sample_spread": 0.004051027353852987,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.001308457925915718,
+        "within_condition_sample_rms": 0.26421597599983215,
+        "delta_over_sample_spread": 0.004952228628098965,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f3",
+    "index": 20,
+    "render_index": 3,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0625,
+        "same_kind_anywhere": 0.21875,
+        "any_mob_in_region": 0.265625,
+        "mean_map_mob_count": 2.640625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.515625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0625,
+        "same_kind_anywhere": 0.21875,
+        "any_mob_in_region": 0.265625,
+        "mean_map_mob_count": 2.640625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.15625,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.53125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0625,
+        "same_kind_anywhere": 0.21875,
+        "any_mob_in_region": 0.265625,
+        "mean_map_mob_count": 2.640625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.171875,
+        "any_mob_in_region": 0.125,
+        "mean_map_mob_count": 2.53125,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0013039899058640003,
+        "within_condition_sample_rms": 0.2644350826740265,
+        "delta_over_sample_spread": 0.004931228701025248,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0015606138622388244,
+        "within_condition_sample_rms": 0.26271799206733704,
+        "delta_over_sample_spread": 0.005940262693911791,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f3",
+    "index": 27,
+    "render_index": 0,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.515625,
+        "any_mob_in_region": 0.046875,
+        "mean_map_mob_count": 1.859375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.53125,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.53125,
+        "any_mob_in_region": 0.046875,
+        "mean_map_mob_count": 1.875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.515625,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.859375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.53125,
+        "any_mob_in_region": 0.046875,
+        "mean_map_mob_count": 1.875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.53125,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.875,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0009240364888682961,
+        "within_condition_sample_rms": 0.23937338590621948,
+        "delta_over_sample_spread": 0.003860230790451169,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0009151769918389618,
+        "within_condition_sample_rms": 0.23824480175971985,
+        "delta_over_sample_spread": 0.003841330297291279,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f3",
+    "index": 27,
+    "render_index": 1,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.546875,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.765625,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.546875,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.78125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.53125,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.75,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.53125,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.75,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.546875,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.78125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.546875,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.78125,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0023653265088796616,
+        "within_condition_sample_rms": 0.24402055144309998,
+        "delta_over_sample_spread": 0.00969314482063055,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0016582763055339456,
+        "within_condition_sample_rms": 0.24254925549030304,
+        "delta_over_sample_spread": 0.006836864165961742,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f3",
+    "index": 27,
+    "render_index": 2,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.40625,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.609375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.421875,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.609375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.40625,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.609375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.40625,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.59375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.40625,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.609375,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.421875,
+        "any_mob_in_region": 0.0,
+        "mean_map_mob_count": 1.609375,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0010470397537574172,
+        "within_condition_sample_rms": 0.24417465925216675,
+        "delta_over_sample_spread": 0.004288076888769865,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.00108406285289675,
+        "within_condition_sample_rms": 0.2432124763727188,
+        "delta_over_sample_spread": 0.0044572665356099606,
+        "identical_draws": 0
+      }
+    }
+  },
+  {
+    "world": "f3",
+    "index": 27,
+    "render_index": 3,
+    "readings": [
+      {
+        "condition": "present_focus",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.5,
+        "any_mob_in_region": 0.0625,
+        "mean_map_mob_count": 1.8125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_focus",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.5,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.796875,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_off",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.484375,
+        "any_mob_in_region": 0.0625,
+        "mean_map_mob_count": 1.8125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_off",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.484375,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.78125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "present_with_removed_fine",
+        "same_kind_in_region": 0.015625,
+        "same_kind_anywhere": 0.5,
+        "any_mob_in_region": 0.0625,
+        "mean_map_mob_count": 1.8125,
+        "cpu_vs_original_event_disagreements": 0
+      },
+      {
+        "condition": "removed_with_present_fine",
+        "same_kind_in_region": 0.0,
+        "same_kind_anywhere": 0.5,
+        "any_mob_in_region": 0.015625,
+        "mean_map_mob_count": 1.796875,
+        "cpu_vs_original_event_disagreements": 0
+      }
+    ],
+    "raw_future": {
+      "present_fine_effect": {
+        "future_periphery_rms_delta": 0.0025988519191741943,
+        "within_condition_sample_rms": 0.25334465503692627,
+        "delta_over_sample_spread": 0.01025816798210144,
+        "identical_draws": 0
+      },
+      "removed_fine_effect": {
+        "future_periphery_rms_delta": 0.0013469645055010915,
+        "within_condition_sample_rms": 0.2519283890724182,
+        "delta_over_sample_spread": 0.005346616730093956,
+        "identical_draws": 0
+      }
+    }
+  }
+]

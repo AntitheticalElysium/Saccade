@@ -1,0 +1,2088 @@
+                                                                                                     Article
+
+The Tolman-Eichenbaum Machine: Unifying Space
+and Relational Memory through Generalization in the
+Hippocampal Formation
+Graphical Abstract                                                       Authors
+                                                                         James C.R. Whittington,
+                                                                         Timothy H. Muller, Shirley Mark,
+                                                                         Guifen Chen, Caswell Barry, Neil Burgess,
+                                                                         Timothy E.J. Behrens
+
+                                                                         Correspondence
+                                                                         jcrwhittington@gmail.com
+
+                                                                         In Brief
+                                                                         The Tolman-Eichenbaum Machine,
+                                                                         named in honor of Edward Chace Tolman
+                                                                         and Howard Eichenbaum for their
+                                                                         contributions to cognitive theory,
+                                                                         provides a unifying framework for the
+                                                                         hippocampal role in spatial and
+                                                                         nonspatial generalization and unifying
+                                                                         principles underlying many entorhinal
+                                                                         and hippocampal cell types.
+
+
+
+
+Highlights
+d   Common principles for space and relational memory in the
+    hippocampal formation
+
+d   Explains hippocampal generalization in both spatial and
+    non-spatial problems
+
+d   Accounts for many reported hippocampal and entorhinal cell
+    types from such tasks
+
+d   Predicts how hippocampus remaps in both spatial and non-
+    spatial tasks
+
+
+
+
+           Whittington et al., 2020, Cell 183, 1–15
+           November 25, 2020 ª 2020 The Authors. Published by Elsevier Inc.
+           https://doi.org/10.1016/j.cell.2020.10.024                                                   ll
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                               ll
+                                                                                                                          OPEN ACCESS
+
+
+
+Article
+The Tolman-Eichenbaum Machine:
+Unifying Space and Relational Memory
+through Generalization in the Hippocampal Formation
+James C.R. Whittington,1,8,9,* Timothy H. Muller,1,2,8 Shirley Mark,3 Guifen Chen,4,5 Caswell Barry,6,7 Neil Burgess,2,3,4,6
+and Timothy E.J. Behrens1,3,6
+1Wellcome Centre for Integrative Neuroimaging, University of Oxford, Oxford OX3 9DU, UK
+2Institute of Neurology, UCL, London WC1N 3BG, UK
+3Wellcome Centre for Human Neuroimaging, UCL, London WC1N 3AR, UK
+4Institute of Cognitive Neuroscience, UCL, London WC1N 3AZ, UK
+5School of Biological and Chemical Sciences, QMUL, London E1 4NS, UK
+6Sainsbury Wellcome Centre for Neural Circuits and Behaviour, UCL, London W1T 4JG, UK
+7Research department of Cell and Developmental Biology, UCL, London WC1E 6BT, UK
+8These authors contributed equally
+9Lead Contact
+
+*Correspondence: jcrwhittington@gmail.com
+ https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+SUMMARY
+
+The hippocampal-entorhinal system is important for spatial and relational memory tasks. We formally link
+these domains, provide a mechanistic understanding of the hippocampal role in generalization, and offer uni-
+fying principles underlying many entorhinal and hippocampal cell types. We propose medial entorhinal cells
+form a basis describing structural knowledge, and hippocampal cells link this basis with sensory represen-
+tations. Adopting these principles, we introduce the Tolman-Eichenbaum machine (TEM). After learning, TEM
+entorhinal cells display diverse properties resembling apparently bespoke spatial responses, such as grid,
+band, border, and object-vector cells. TEM hippocampal cells include place and landmark cells that remap
+between environments. Crucially, TEM also aligns with empirically recorded representations in complex non-
+spatial tasks. TEM also generates predictions that hippocampal remapping is not random as previously
+believed; rather, structural knowledge is preserved across environments. We confirm this structural transfer
+over remapping in simultaneously recorded place and grid cells.
+
+
+INTRODUCTION                                                           representations of this graph (Gustafson and Daw, 2011; Sta-
+                                                                       chenfeld et al., 2017). This has led to new potential interpreta-
+Humans and other animals make complex inferences from sparse           tions for place cells (Stachenfeld et al., 2017) and grid cells (Sta-
+observations and rapidly integrate new knowledge to control their      chenfeld et al., 2017; Dordek et al., 2016). However, such
+behavior. Tolman (1948) argued that these facilities rely on a sys-    approaches cannot account for the rapid inferences and gener-
+tematic organization of knowledge called a cognitive map. In the       alizations characteristic of hippocampal function in both spatial
+hippocampal formation, during spatial tasks, individual neurons        and relational memory and do not explain the myriad types of
+appear precisely tuned to bespoke features of this mapping prob-       spatial representations observed or predict how they will change
+lem (O’Keefe and Nadel, 1978; Taube et al., 1990; Hafting et al.,      across different environments (remapping).
+2005). However, the hippocampus is also critical for non-spatial          We aim to account for this broad set of hippocampal properties
+inferences that rely on understanding the relationships or associ-     by re-casting both spatial and relational memory problems as ex-
+ations between objects and events termed relational memory (Co-        amples of structural abstraction (Kemp and Tenenbaum, 2008)
+hen and Eichenbaum, 1993). While it has been suggested that            and generalization (Figures 1A–1C and S1). Spatial reasoning
+relational memory and spatial reasoning might be related by a          can be cast as structural generalization, as different spatial envi-
+common mechanism (Eichenbaum and Cohen, 2014), it remains              ronments share the common regularities of Euclidean space
+unclear whether such a mechanism exists or how it could account        that define which inferences can be made, and which shortcuts
+for the diverse array of apparently bespoke spatial cell types.        might exist. For example, moving south/east/north/west
+   One promising approach casts spatial and non-spatial prob-          will return you to where you started. Structural regularities also
+lems as a connected graph, with neural responses as efficient          permit inferences in non-spatial relational problems. For example,
+
+
+
+                                                     Cell 183, 1–15, November 25, 2020 ª 2020 The Authors. Published by Elsevier Inc. 1
+                                     This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/).
+  Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+  Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+             ll
+      OPEN ACCESS                                                                                                                                        Article
+
+  A                                                                              B                                            C
+
+
+
+
+  D                                          E                                                                                    F
+
+
+
+
+                                                                                                                          I
+  G                                                                             H
+
+
+
+
+Figure 1. Spatial and Relational Inferences Cast as Structural Generalization
+(A–C) Structured relationships exist in many situations and can often be formalized on a connected graph, e.g., (A) social hierarchies, (B) transitive inference, and
+(C) spatial reasoning. Often the same relationships generalize across different sets of sensory objects (e.g., left/right in A). This transferable structure allows quick
+inference, e.g., seeing only the blue relationships allows you to infer the green ones.
+(D) Our task is predicting the next sensory observation in sequences derived from probabilistic transitions on a graph. Each node has an arbitrary sensory
+experience, e.g., a banana. An agent transitions on the graph observing only the immediate sensory stimuli and associated action taken, e.g., having seen
+motorbike / book / table / chair, it should predict the motorbike next if it understands the rules of the graph.
+(E) If you know the underlying structure of social hierarchies, observing a new node (in red) via a single relationship, e.g., Emily is Bob’s daughter, allows immediate
+inference about the new node’s (Emily’s) relationship to all other nodes (shown in black/gray).
+(F) Similarly for spatial graphs observing a new node on the left (solid red line) also tells us whether it is above or below (dashed red lines) other surrounding nodes.
+(G) Our agent performs this next step prediction task in many worlds sharing the same underlying structure (e.g., 6- or 4-connected graphs), but differing in size
+and arrangement of sensory stimuli. The aim is to learn the common structure in order to generalize and perform quick inferences.
+(H) Knowing the structure allows full graph understanding after only visiting all nodes, not all edges. Here, only 18 steps (red line) are required to infer all 42 links.
+(I) An agent that knows structure (node agent) will reach peak predictive performance after it has visited all nodes, quicker than one that has to see all transitions
+(edge agent). Icons from https://www.flaticon.com. See also Figure S1.
+
+
+transitive inference problems (which depend on the hippocampus                         gence. One promising approach is to maintain ‘‘factorized’’ repre-
+[Bunsey and Eichenbaum, 1996; Dusek and Eichenbaum, 1997])                             sentations in which different aspects of knowledge are represented
+require stimuli to be represented on an abstract ordered line,                         separately and can then be flexibly re-combined to represent novel
+such that A > B and B > C implies A > C. Similarly, abstraction of                     experiences (Higgins et al., 2017). Factorizing the relationships be-
+hierarchical structure permits rapid inferences when encountering                      tween experiences from the content of each experience could offer
+new social situations.                                                                 a powerful mechanism for generalizing this structural knowledge to
+   Structural generalization offers dramatic benefits for new                          new situations. Notably, exactly such a factorization exists be-
+learning and flexible inference and is a key issue in artificial intelli-              tween sensory and spatial representations in lateral (LEC) and
+
+
+2 Cell 183, 1–15, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                ll
+Article                                                                                                                    OPEN ACCESS
+
+
+medial (MEC) entorhinal cortices, respectively (Manns and Eichen-         its approximate Bayesian inversion, described in the STAR
+baum, 2006). Manns and Eichenbaum (2006) propose that novel               Methods. Here, we describe the key elements of this solution
+conjunctions of these two representations form the hippocampal            and their proposed mapping onto the functional anatomy of
+representation for relational memory.                                     the hippocampal system.
+   We demonstrate that this factorization and conjunction                    We want to estimate the probability of the next sensory obser-
+approach is sufficient to build a relational memory system (the Tol-      vation given all previous observations on this and all other
+man-Eichenbaum machine [TEM]) that generalizes structural                 graphs. A parsimonious solution will reflect the fact that each
+knowledge in space and non-space, predicts a broad range of               task is composed of two factors, a graph-structure and sensory
+neuronal representations observed in spatial and relational mem-          observations (Figure 2A).
+ory tasks, and accounts for observed remapping phenomena in                  If you know the relational structure, you can know where you
+both the hippocampus and entorhinal cortex. Notably, although             are even when taking paths that have not been previously
+hippocampal remapping is thought to be random, TEM predicts               experienced—a form of path integration but for arbitrary graphs
+that this apparent randomness hides a structural representation           (Figure 2B). Knowing where you are though is not enough for
+that is preserved across environments. We verify this prediction          successful predictions—you also need to remember what you
+in simultaneously recorded place and grid cells and show that sug-        have seen and where you saw it. Such relational memories
+gested differences between spatial and non-spatial hippocampal            bind sensory observations to locations in the relational structure
+remapping can be explained by this same mechanism. These re-              (Figure 2C). With these two components, sensory prediction be-
+sults suggest a general framework for hippocampal-entorhinal rep-         comes easy—path integration tells you where you are and rela-
+resentation, inference, and generalization across spatial and non-        tional memories tell you what’s there.
+spatial tasks.                                                               If these components are separated, generalization is also
+                                                                          easy; each world has the same underlying relational structure
+RESULTS                                                                   but with a different configuration of sensory observations, thus
+                                                                          understanding a new world is simply a problem of relational
+Spatial and Relational Inferences Can Be Cast as                          memory. More formally, to facilitate generalization of knowledge
+Structural Generalization                                                 across domains we separate variables of abstract location that
+We consider the unsupervised learning problem where an agent              generalize across maps (g, general, grid cells) from those that
+must predict the next sensory experience in a sequence derived            are grounded in sensory experience and therefore specific to a
+from probabilistic transitions on graphs (Figure 1D). The agent           particular map (p, particular, place cells).
+does not see the graph, only a sequence of sensory observations              Although p and g are variables, they are each represented as a
+and the ‘‘relation’’ or ‘‘action’’ that caused each transition (a tran-   population (vector) of units in a neural network. The problem is
+sition is a jump between adjacent nodes of the graph). Different          therefore reduced to learning neural network weights ðWÞ that
+types of relation exist, e.g., in a family hierarchy, parent, aunt,       know how to (1) represent locations in relational structures ðgÞ
+child, and nephew imply different transitions on the graph, but           and (2) form relational memories ðpÞ, store them ðMÞ, and later
+each transition-type has the same meaning at every point on               retrieve them. Although the weights of the network are learned,
+the graph. Similarly, in space, action is defined by heading direc-       we are able to make critical choices in its architecture. The re-
+tion (e.g., NESW on 4-connected graphs).                                  sulting network maps simply onto the functional anatomy of
+    If all transitions have been experienced, the graph can be stored     the hippocampal formation and its computations and can be
+in memory and perfect predictions made without any structural             intuitively represented in schematics (Figure 2D).
+abstraction. However, if structural properties of the graph are
+known a priori, perfect prediction is possible long before all transi-    TEM and the Hippocampal Formation
+tions have been experienced; it only requires each node to have           Following Manns and Eichenbaum (2006), hippocampal repre-
+been experienced (Figures 1H and 1I). This can be easily under-           sentations, ðpÞ, are a conjunction between sensory input ðxÞ in
+stood; when the structure of the graph is known, a new node can           the LEC and abstract location ðgÞ in the MEC. By mirroring hip-
+be introduced with a single relation (Bob has a daughter, Emily;          pocampal synaptic potentiation (Bliss and Collingridge, 1993),
+Figure 1E) and all other relations can immediately be inferred (Emily     memories are able to be rapidly stored in weights ðMÞ between
+is Alice’s granddaughter and Cat’s niece, etc.). Similarly, in space,     p using simple Hebbian learning between co-active neurons
+if the structure of 2D graphs is known, then placing a new node on        and retrieved by the natural attractor dynamics of the resultant
+an X-Y coordinate is sufficient to infer relational information to        auto-associative network (Figure 2D).
+every other point on the graph (Figure 1F).                                  To infer a new g representation, TEM performs path integra-
+    In summary, after experiencing many graphs with different             tion from the previous g, conditional on the current action/rela-
+sensory observations and learning their common relational                 tion. This can be related to recurrent neural network models
+structure, the goal of our unsupervised learning agent is to maxi-        (RNNs) of place and grid cells (Zhang, 1996; Burak and Fiete,
+mize its ability to predict the next sensory observation after each       2009). Like these models, different recurrent weights mediate
+transition on a new graph (Figure 1G).                                    the effects of different actions/relations in changing the activity
+                                                                          pattern in the network (Figure 2D). Unlike these models, howev-
+The Tolman-Eichenbaum Machine                                             er, weights are learnt from sensory experience, allowing map-
+To build a machine that solves this problem, we first consider a          like abstractions and path integration to extend to arbitrary
+normative solution. This is formalized as a generative model and          non-spatial problems.
+
+
+                                                                                                      Cell 183, 1–15, November 25, 2020 3
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+            ll
+      OPEN ACCESS                                                                                                                                  Article
+
+             A                                       B                                     C
+
+
+
+
+             D
+
+
+
+
+Figure 2. The Tolman-Eichenbaum Machine
+(A) Factorization and conjunction as a principle for generalization. Separating structural codes (the transition rules of the graph) from sensory codes allows
+generalization over environments sharing the same structure. The conjunctive code represents the current environment in the context of this learned structure.
+(B and C) The two key elements of TEM. (B) Representations for path integration ðgÞ on arbitrary graphs and C) relational memories ðpÞ that bind abstract locations
+to sensory observations. (B) TEM must learn structural codes ðgÞ that (1) represent each state differently so that different memories can be stored and retrieved
+and (2) have the same code on returning to a state (from any direction) so the appropriate memory can be retrieved. (C) Relational memories conjunctively
+combine the factorized structural (in blue representing location C) and sensory (in red representing the person) codes, thus these memories know what was
+where. The memories are stored in Hebbian weights ðMÞ between the neurons of p.
+(D) Depiction of TEM at two time points, with each time point described at a different level of detail. Red shows predictions; green shows inference. Time point t
+shows network implementation and t + 1 describes each computation in words. Circles depict neurons (blue is g, red is x, blue/red is p); shaded boxes depict
+computation steps; arrows show learnable weights; looped arrows describe recurrent attractor. Black lines between neurons in the attractor describe Hebbian
+weights M. Yellow arrows show errors that are minimized during training. Overall, TEM transitions through latent variables g and stores and retrieves memories p
+using Hebbian weights M. We note that this is a didactic schematic; for completeness and a faithful interpretation of the Bayesian underpinnings, please see
+STAR Methods and Figures S2, S3, and S4.
+
+
+
+   Path integration accumulates errors (Mittelstaedt and Mittel-                   into multiple parallel streams, each as described above (i.e.,
+staedt, 1980). To overcome this problem, TEM can take advan-                       each stream receives x, each stream’s g can transition via
+tage of a second source of information about g, the conjunctive                    path integration and each stream’s p is a conjunction be-
+representations, p, stored in the hippocampal memory M. TEM                        tween its g and x [x is first temporally filtered independently
+indexes M with the current sensory experience, x, to retrieve a                    for each stream; see STAR Methods]). These streams are
+set of candidate representations of g (previously visited places                   only combined when forming and retrieving memories.
+with a similar sensory experience) and uses these to refine the                    When forming memories, connections, M, are also updated
+path integrated g.                                                                 between active cells across streams in the hippocampus.
+   When representing tasks that have self-repeating structure,                     When memories are retrieved, these same connections
+it is efficient to organize cognitive maps hierarchically. To                      induce an attractor to retrieve p (see STAR Methods for
+allow such hierarchy to emerge, we separate our model                              details).
+
+
+4 Cell 183, 1–15, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                               ll
+Article                                                                                                                   OPEN ACCESS
+
+
+Model Training                                                          tasks, TEM can infer relationships that it has never seen (Fig-
+The model’s sensory predictions are compared to sensory ob-             ure 3B). For example, after being shown that ‘‘Bob is the
+servations to provide an error signal. The network weights ðWÞ          brother of Cat who is Fran’s mother,’’ TEM answers ‘‘Fran’’
+are adjusted along a gradient that reduces these errors using           when queried ‘‘who is Bob’s niece?’’ In both cases, TEM
+backpropagation. In the artificial neural network model, network        was able to answer correctly without having previously
+weights ðWÞ differ from Hebbian weights ðMÞ. Network weights            seen the particular sensory details of the task before as it
+learn slowly, via backpropagation, to generalize across environ-        had been exposed to similar relational structures from
+ments. Hebbian weights learn quickly, via Hebbian learning at           which it could learn from and generalize. Such first presenta-
+every time step, to remember what is where in each environment.         tion inferences are only possible with learned structural
+For aficionados, although this section describes the key ele-           knowledge.
+ments, TEM can be framed as a generative model of graphs.                  Knowing the underlying structure allows one to know the entire
+This allows us to use modern Bayesian methods (Kingma and               relational structure after a single visit to each state (Figures 1H
+Welling, 2013; Gemici et al., 2017) to learn the network weights        and 1I). TEM demonstrates this data efficiency with its perfor-
+and perform inference on g and p. The full algorithm is detailed        mance in line with the proportion of states visited in the graph,
+in the STAR Methods (Figures S2, S3, and S4).                           not the edges taken (Figures 3D and 3F).
+   The model is trained in multiple different environments,                We also tested TEM on tasks with an underlying spatial
+differing in size and sensory experience. Different environments        structure (e.g., Figures 1F and 1H). Again, TEM performed first
+use the same network weights, W, for path integration, but              presentation inferences in spatial generalization tasks (Fig-
+different Hebbian weights, M, for memories. The most important          ure 3C)—only possible with both learned structural knowledge
+weights are those that transition g as they encode the structure        and long-term relational memories (Figure 3E).
+of the map. They must ensure (1) that each location in the map
+has a different g representation (so a unique memory can be             TEM Represents Structure with Grid Cells that
+built) and (2) that arriving at the same location after different ac-   Generalize across Environments
+tions causes the same g representation (so the same memory              We now interrogate the network’s learned representations to
+can be retrieved)—a form of path integration for arbitrary graph        understand how they relate to the computations required for
+structures. For example, the relation ‘‘uncle’’ must cause the          these tasks, as well as known properties of the hippocampus
+same change in g as father followed by brother but different            and entorhinal cortex. We begin by considering TEM agents
+from brother followed by father.                                        that diffuse randomly on 2D graphs, constrained only by the
+   To summarize, the network only sees sensory inputs x and the         neighborhood transitions in the environment. Here, TEM’s ‘‘ab-
+actions a at each time step. It must construct an internal repre-       stract location’’ ðgÞ representations resemble grid cells (Figures
+sentation of the environment. The g representations are a               4A and 4B for hexagonal and square environments, respec-
+RNN; its recurrent weights define the learnt internal structure         tively; Figures S5A–S5D for further cells) and band cells (Fig-
+and each g representation (at a given time step) corresponding          ure 4D) as recorded in rodent MEC (Hafting et al., 2005; Krupic
+to a position in the map. When the RNN receives an action, it           et al., 2012; Banino et al., 2018; Cueva and Wei, 2018). As in
+changes its representation, g. The aim is to make the RNN               the brain, we observe modules of grid cells at different spatial
+have the same representation on returning to the same point             frequencies and, within module, we observe cells at different
+(path integration), so it can retrieve the correct memory, p. To        grid phases (Figure 4A).
+do this, the network must implicitly learn the structure/rules of          TEM’s top-level ðgÞ representations reflect the need to be both
+the environment. p binds a particular g representation to a             maximally different at different spatial locations, to enable inde-
+particular sensory representation, x, and is stored for future          pendent memories at each location, and invariant to approach-
+recall in a set of weights, M. These weights are Hebbian and            ing the same location from different trajectories (path integration)
+therefore change with every experience, whereas the RNN                 so that the correct memory can be retrieved. Our results suggest
+weights are fixed when the network is run and adjusted by back-         that these two constraints are sufficient to produce grid- and
+propagation to minimize overall errors.                                 band-like representations.
+                                                                           Importantly, top-layer TEM representations generalize, retain-
+TEM Generalizes Structural Knowledge to Novel                           ing their properties across different environments. This is true of
+Sensory Environments                                                    both the first- and second-order properties of the population. For
+We first test TEM on classic non-spatial relational memory              example, a grid cell in environment 1 is also a grid cell of the
+tasks thought to depend on the hippocampus—transitive                   same frequency in environment 2, and the correlation structure
+inference and social hierarchy tasks (Dusek and Eichenbaum,             across grid cells is preserved—grid cells (in the same module)
+1997; Kumaran et al., 2012). After training, TEM immediately            that fire next to each other in one environment do so in all envi-
+makes inferences in new transitive inference tasks without              ronments. This is agnostic to environment size, thus TEM has
+any additional experience (Figure 3A) e.g., after being shown           not learned to just represent single environments but has instead
+sequences such as A > B > C > D > E—regardless of particular            learned a general representation of 2D space. These preserved
+sensory identities (e.g., A; B; C; D; E or cat; dog; elephant; fox;     properties provide the substrate for generalization of relational
+badger) - TEM returns ‘‘B’’ to the query ‘‘what is 3 more               structure and are also observed in rodent grid cell populations
+than E’’ (the query is an action a). Therefore, TEM has learned         recorded in multiple environments (Fyhn et al., 2007; Yoon
+ordinal structural knowledge. Equally, in social hierarchy              et al., 2013).
+
+
+                                                                                                     Cell 183, 1–15, November 25, 2020 5
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+            ll
+      OPEN ACCESS                                                                                                                                Article
+
+  A                                                                                                          D
+
+
+
+
+  B                                                                                                          E
+
+
+
+
+  C                                                                                                          F
+
+
+
+
+Figure 3. TEM Learns and Generalizes Abstract Relational Knowledge
+(A–C) Learning to learn: when TEM has only seen a few environments (blue/green) it takes many visits to each node to remember it. This is because it (1) does not
+yet understand the structure of the graph and (2) has not learned how to use memories. After visiting more environments and learning the common structure
+(cyan/yellow), TEM correctly predicts a node on the second visit regardless of the edge taken—TEM now understands both the rules of the graph (path inte-
+gration) and how to store and retrieve memories. (A) Transitive inference, (B) social hierarchies, and (C) 2D graphs.
+(D–F) On 2D graphs. (D) TEM is able to predict sensory observations when returning to a node for the first time via a new direction—this is only possible with
+learned structural knowledge. (E) TEM can store long-term memories. (F) TEM’s performance tracks nodes visited, not edges. These results all demonstrate that
+TEM has learned and generalized abstract structural knowledge.
+See also Figure S1.
+
+
+
+TEM Forms Memories with Place Cell Representations                                different environments. This phenomenon is commonly
+that Remap across Environments                                                    observed in rodent hippocampal cells and is termed global re-
+In TEM, ‘‘hippocampal’’ cells, p, are a conjunction between TEM                   mapping (Anderson and Jeffery, 2003; Bostock et al., 1991;
+structural ‘‘medial entorhinal’’ cells, g, and sensory input, x; each             Muller and Kubie, 1987).
+hippocampal cell will only be active when both the structural
+cells and sensory input are both active (Figure S4). When purely                  Diverse Entorhinal and Hippocampal Cell Types form a
+diffusing around worlds, TEM learns sparse representations that                   Basis for Transition Statistics
+resemble hippocampal place cells (Figures 4E and S5E). These                      Animals do not move by diffusion (Purcell, 1977). We next exam-
+place-like fields span multiple sizes, mirroring the hierarchical                 ined representations learned by TEM when trained with different
+composition of hippocampal place fields (Jung et al., 1994;                       behavioral paradigms (Figure 5, see STAR Methods for full
+Kjelstrup et al., 2008).                                                          experimental details). For non-diffusive transitions, we mimic an-
+   Importantly TEM’s hippocampal cells, unlike their medial en-                   imals that prefer to spend time near boundaries and approach
+torhinal counterparts, do not generalize. Although each envi-                     objects. Here, because the transition statistics change, so do
+ronment shares the same structure, the sensory objects are                        the optimal representations for predicting future location.
+distributed differently. The conjunctive nature of the hippocam-                  Indeed, training TEM on these behavioral transition statistics
+pal representation means that TEM’s hippocampal cells do not                      leads to the emergence of new cellular representations; impor-
+fully preserve their correlation structure across environments                    tantly, these are also found in rodents. Now medial entorhinal
+(Figure 4H) but instead relocate apparently at random in                          representations, g, in TEM include border cells (Solstad et al.,
+
+
+6 Cell 183, 1–15, November 25, 2020
+  Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+  Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                                        ll
+Article                                                                                                                                           OPEN ACCESS
+
+
+
+
+Figure 4. TEM Structural Neurons g Learn to Be Grid Cells that Generalize and TEM Conjunctive Memory Neurons p Learn to Be Place Cells
+that Remap
+We use 2D graphs with the number of nodes sampled from {61, 91, 127} or {64, 81, 100, 121} for hexagonal or square environments respectively. A cell’s rate map
+is obtained by allowing the agent to explore the environment then calculating its average firing rate at each point (graph node) in the environment.
+(A and B) TEM learned structural representations for random walks on 2D graphs. (A) Hexagonal worlds. Left to right: environments 1, 2, autocorrelation, real data
+(Krupic et al., 2012; Stensola et al., 2012), top to bottom: different cells. TEM learns grid-like cells, of different frequencies (top versus middle), and of different
+phases (middle versus bottom). (B) Square worlds. Two TEM learned structural cells—left/right; rate map/autocorrelation.
+(C) Raw unsmoothed rate maps. Left/right: bottom two cells from (A) both cells from (B).
+(D) TEM also learn band-like cells. Importantly, all TEM structural representations (A)–(D) generalize across environments.
+(E) Learned memory representations resemble place cells (left/right: environments 1/2; top 2 simulated, bottom 2 real cells) and have different field sizes. These
+cells remap between environments, i.e., do not generalize.
+(F) Grid scores of TEM grid-like cells correlate across environments.
+(G and H) To examine whether relationships between cells are preserved between environments, we correlated the spatial correlation coefficients of pairs of grid
+or place fields from each environment, using data from TEM or Barry et al. (2012) and Chen et al. (2018). (G) The spatial correlation coefficients of pairs of TEM
+structural cells and real data grid cells correlate strongly. (H) TEM hippocampal and real data place cells preserved their relationship to a lesser extent. This
+suggests that TEM structural cells, along with real grid cells, encode generalizable relationships to a greater extent than TEM hippocampal and real place cells.
+See also Figure S5.
+
+
+2008; Figure 5C) and cells that fire at the same distance and                            Similar cells exist in TEM’s hippocampal layer, p, with a crucial
+angle from any object (object vector cells (Høydal et al., 2019;                      difference. Here, object-sensitive cells represent the vector to
+Figure 5A) for the two cases, respectively. This is easily under-                     particular objects but do not generalize across objects (Fig-
+stood: in order to make next-state predictions, TEM learns pre-                       ure 5B)—they represent the conjunction between the structural
+dictive representations, with object vector cells predicting the                      representation and the sensory data. These cells are reminiscent
+next transition is toward the object—as is often behaviorally                         of ‘‘landmark’’ cells that have been recorded in rodent hippo-
+the case.                                                                             campus (Deshmukh and Knierim, 2013).
+   Critically, these TEM medial entorhinal cells also generalize, with                   Objects occur at random locations; thus, when representing
+TEM object vector cells generalizing to all objects both within and                   the transition statistics of the environment, TEM’s medial ento-
+across environments. The cells do not represent objects them-                         rhinal layer g arbitrarily composes object vector cell representa-
+selves, but rather their predictions about transitions, and they do                   tions (at any location) along with grid and other medial entorhinal
+so in a way that generalizes, allowing immediate inferences in                        representations. These results suggest that the ‘‘zoo’’ of different
+new environments. Notably, these same properties are observed                         cell types found in medial entorhinal cortex may be viewed under
+in object vector cells in rodent MEC (Høydal et al., 2019; Figure 5A).                a unified framework, summarizing the common statistics of tasks
+
+
+                                                                                                                         Cell 183, 1–15, November 25, 2020 7
+  Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+  Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+            ll
+      OPEN ACCESS                                                                                                                                   Article
+
+
+
+
+Figure 5. TEM Learned Representations Reflect Transition Statistics
+When the agent’s transition statistics mimic different behaviors, TEM learns new representations (left to right: different cells; top to bottom: environments 1, 2,
+real data).
+(A) When biased to move toward objects (white dots) TEM learns structural cells with a vector relationship to the objects—object vector cells (Høydal et al., 2019).
+These cells generalize to all objects.
+(B) TEM hippocampal cells reflect this behavioral transition change with similar cells, though they do not generalize to all objects—landmark cells (Deshmukh and
+Knierim, 2013).
+(C) When biased toward boundaries, TEM learns border cell-like representations (Solstad et al., 2008).
+
+
+into basis functions that can be flexibly composed depending on                     of sizes (60 cm by 60 cm). Trials in the real and virtual environ-
+the particular structural constraints of the environment the ani-                   ments were 20 and 40 min long, respectively.
+mal/agent faces.                                                                        We asked whether the activity of each grid cell at the peak
+                                                                                    firing of each place cell peak (gridAtPlace) is correlated across
+Structural Knowledge Is Preserved over Apparently                                   environments (full details in the STAR Methods, Figures S6 and
+Random Hippocampal Remapping                                                        S7). If the place cell fires at the same grid phase in each environ-
+The critical assumption that enables TEM’s structural infer-                        ment, then the same grid cell will have strong activity at each
+ences is that the hippocampal representations of new events                         place cell peak. To test the significance of this correlation, we
+are not random. Instead, they are constrained by learned struc-                     perform a permutation test by generating a null distribution
+tural representations in the entorhinal input. This assumption                      from randomly shifted place cells.
+seems at odds with the commonly held belief that hippocampal                            For experiment 1, we find significant correlation for the 115
+place cells remap randomly between environments. However,                           within-animal place cell-grid cell pairs that satisfy conservative
+the structural representation for space is periodic. Thus, place                    criteria (r = 0:322, p < 0.01 [permutation test], Figure 6B) and
+cells can preserve structural information across environments                       for the liberal set of 255 pairs (r = 0:63, p < 0.05). We replicate
+without being spatial neighbors with the same cells in each                         these results in dataset 2 across 64 conservative pairs
+environment. Instead, individual cells need only to retain their                    (r = 0:273, p < 0.05, Figure 6C) and the liberal set of 148 pairs
+phases with respect to the grid code. Here, structural knowl-                       (r = 0:544, p < 0.05). These results are robust to all combinations
+edge is retained but remapping still occurs because place cells                     of parameters settings for our criteria of cell acceptance to the
+might, in a new environment, move to the same phase but with                        analysis (Tables S3 and S4). We also show that an additional in-
+respect to a different grid peak (see e.g., Figure 6A). Together                    dependent measure is significant for experiment 1 and trending
+with the different sensory input between environments, this                         for experiment 2 (STAR Methods).
+leads to remapping in TEM’s conjunctive hippocampal cells                               If there were only a single grid frequency (or module) in ento-
+(Figure 4E).                                                                        rhinal cortex, we would expect a near perfect correlation across
+   Is this true in biological remapping? We tested data from two                    environments between gridAtPlace scores for each grid-cell
+experiments in which both place and grid cells have been re-                        place-cell pair. While both datasets have non-zero correlations,
+corded while rats (Barry et al., 2012) and mice (Chen et al.,                       the correlation is far from perfect (Figure 6). This would be ex-
+2018) freely forage in multiple environments. Experiment 1 (Barry                   pected if either (1) place cells are influenced by phases of
+et al., 2012) has two environments of the same dimensions (1 m                      more than a single grid module or (2) place cells predominantly
+by 1 m) but differing in their sensory cues so the animals could                    received input from a single grid module, but we (the experi-
+distinguish between them. Each of seven rats has recordings                         menter) do not know which module. Therefore, in order to gauge
+from both environments. Twenty-minute recordings are taken                          the magnitude of the effect, we performed the same analysis on
+each day in both environments. Experiment 2 (Chen et al.,                           TEM representations. Data and model show similar correlations
+2018) has four mice in a real and a virtual reality environment                     (average rdata = 0:27  0:32, rmodel = 0:31) (Figures 6D and 6E) .
+
+
+8 Cell 183, 1–15, November 25, 2020
+  Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+  Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                                          ll
+Article                                                                                                                                             OPEN ACCESS
+
+
+
+
+Figure 6. Structural Knowledge Is Preserved over Apparently Random Hippocampal Remapping
+(A) TEM predicts place cells remap to locations consistent with a grid code, i.e., a place cell co-active with a grid cell will be more likely to remap to locations where
+that grid cell is also active.
+(B and C) Data from open-field remapping experiments with simultaneously recorded place and grid cells (Barry et al., 2012; Chen et al., 2018). We compute the
+grid cell firing rate at the location of place cell peak for every grid cell, place cell pair in each of the two environments and then correlate this measure across
+environments (left). We compare this correlation coefficient to those computed equivalently but with randomly permuted place cell peaks (right). This is done for
+two independent datasets (B) (Barry et al., 2012) and (C) (Chen et al., 2018). The true observed correlation coefficients lies off the null distribution (p < 0.05),
+demonstrating place cell remapping is not random but instead tied to structural constraints of grid cells.
+(D and E) The same analysis on TEM learned representations shows qualitatively similar results to Barry et al. (2012) (D) and Chen et al. (2018) (E).
+See also Figures S6 and S7 and Tables S3 and S4.
+
+
+   These results demonstrate non-random place cell remapping                           TEM cells encode location on one of the four laps, and some
+in space and support a key prediction of our model: that hippo-                        with a lap gradient. These cells allow TEM to represent its posi-
+campal place cells, despite remapping across environments,                             tion within the 4-lap cycle.
+retain their relationship with the entorhinal grid, providing a sub-                      Importantly, TEM allows us to reveal a candidate mechanism.
+strate for structural inference.                                                       TEM’s medial entorhinal cells have reconfigured to code differ-
+                                                                                       ently for each lap, understanding that the abstract task space
+A Mechanistic Understanding of Complex Non-spatial                                     is not a single lap but four (Figure 5C bottom). This mechanism
+Abstractions                                                                           is consistent with empirical data as manipulation of entorhinal
+While cellular responses are well understood in rodent open-field                      cortex disrupts lap-sensitive hippocampal cells (Sun et al.,
+tasks, we have little knowledge of how they combine to control                         2020). However, TEM’s medial entorhinal representations stand
+behavior in more complex situations. Because TEM can learn                             as a prediction as Sun et al. (2020) did not record entorhinal cells.
+arbitrary structural abstractions, it can also account formally                           These results suggest entorhinal cells can learn to represent
+for hippocampal and entorhinal responses in complex non-                               tasks at multiple levels of cognitive abstraction simultaneously,
+spatial tasks.                                                                         with hippocampal cells reflecting their conjunction with sensory
+   To illustrate this, we consider a recent finding by Sun et al.                      experience.
+(2020). Rodents perform laps of a circular track but only receive
+reward every four laps. Now hippocampal cells develop a new                            Remapping in a Non-spatial Task
+representation. While some cells represent location on the track,                      A machine that represents both space and non-space raises the
+(i.e., place cells; Figure 7A, top), others are also spatially selec-                  possibility of studying remapping in non-spatial cells. Consider
+tive but fire only on one of the 4 laps (Figure 7A, middle). A third                   two examples of the 4-lap task with different sensory features.
+set fire again at a set spatial location but vary their firing contin-                 TEM says that, like their spatial counterparts, non-spatial hippo-
+uously as a function of lap number (Figure 7A, bottom). Hippo-                         campal cells will remap to new spatial locations. However, unlike
+campal cells maintain a complex combined representation of                             their spatial specificity, their non-spatial lap specificity will be
+space and lap number.                                                                  preserved—they will preferentially fire on the same lap in each
+   When TEM was trained on this task, it learned these same 3                          environment. To understand why, we remind ourselves of the
+representations in the hippocampus (Figure 7B and S5G, see                             mechanism behind TEM remapping for spatial cells (Figure 7D).
+STAR Methods for further cells). Here ‘‘reward’’ was just a partic-                    Since a given hippocampal cell is only active when receiving
+ular sensory event that repeated every 4 trials. As in the biolog-                     both structural (MEC) and sensory (LEC) input, it can only
+ical data, some TEM hippocampal cells encode location on every                         move to new locations in the second environment where it also
+lap. These cells allow TEM to predict the sensory events that are                      receives both MEC and LEC input. Exactly the same principle
+unchanged between laps. However, as in recorded data, some                             governs remapping in non-spatial cells (Figure 7E). Each cell
+
+
+                                                                                                                          Cell 183, 1–15, November 25, 2020 9
+  Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+  Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+             ll
+       OPEN ACCESS                                                                                                                                         Article
+
+  A                                                                B                                                       C
+
+
+
+
+  D                                                                    F                                                                 H
+
+
+
+
+  E                                                                    G                                                                   I
+
+
+
+
+Figure 7. TEM Represents Non-spatial Reinforcement Learning Tasks and Predicts Non-spatial Remapping
+(A) In Sun et al. (2020), rodents perform laps of a track, only ‘‘rewarded’’ every 4 laps. Different hippocampal cell types are found: spatial place-like cells (top),
+those that preferentially fire on a given lap (middle), and those that count laps (bottom).
+(B) TEM learns similar representations when only ‘‘rewarded’’ every 4 laps.
+(C) TEM medial entorhinal cells learn both spatially periodic cells (top) and cells that represent the non-spatial task structure of ‘‘every 4 laps’’ (bottom). The latter
+cells are yet experimentally observed but are predicted by TEM.
+(D and E) TEM offers a mechanistic understanding of remapping in both spatial and non-spatial tasks. (D) Top/middle/bottom: schematic of entorhinal/hippo-
+campal/sensory cells. Left/right: environment 1/2. Only two laps shown for clarity. TEM says spatial hippocampal cells are active when they receive input from
+both sensory (LEC; cell codes for A in this example) and MEC input. Place cells, thus, can only remap to other peaks (or within a broad MEC cell field) provided it
+also receives sensory input there. (E) TEM says, however, cells will retain their lap specificity despite spatially remapping (i.e., a lap 2 cell stays a lap 2 cell); since
+sensory observations repeat each lap, lap specificity is driven by MEC input.
+(F and G) Analysis to show TEM (F) and real (Sun et al., 2020) (G) hippocampal cells retain lap specificity after remapping. Left: distribution of lap-specificity
+correlations are significantly higher than shuffles. Top-right: distribution of spatial correlations (spatial) after remapping is compared to the distribution of lap-
+specific correlations (ESR). Bottom right: for cells of high lap-specific correlation after remapping (defined by the blue box in the left panel).
+(H) TEM prescribes which hippocampal cells will be active in each environment. The proportion of active cells that are ESR cells in environment 1, 2, or both
+(brown, purple, gray) imply approximate independence of cells recruited.
+(I) Data from Sun et al.(2020) showing the same effect1. Icons are from https://www.flaticon.com.
+See also Figure S5.
+1
+   We note that Sun et al. (2020) determined active cells by those active on day 1 in environment 1, but from discussions with the authors these cells
+likely reflect the majority of all active cells.
+
+
+
+
+10 Cell 183, 1–15, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                   ll
+Article                                                                                                                      OPEN ACCESS
+
+
+remaps to a new spatial location, but since (1) its structural input      and lap-specific cells will all exist in the MEC. In the hippocam-
+is lap specific and (2) the sensory observations are the same for         pus, however, cells will behave differently as MEC input will align
+each lap, the cell will retain its lap specificity. In this case, TEM     with different sensory cells on each lap. All hippocampus cells
+therefore predicts spatial remapping and non-spatial persis-              will be lap specific in this section (no counting or place cells).
+tence via the same mechanism.                                             This prediction is particularly stark and highlights TEM’s simpli-
+   To quantify this, we analyze TEM representations from two              fication that the hippocampus is solely responsible for binding.
+sensorally different environments (details in STAR Methods).              A softer prediction is that the lap specificity of all cells will in-
+We quantify each cell’s lap preference using the ESR (event spe-          crease in the hippocampus but not the MEC.
+cific rate, following Sun et al.’s nomenclature of a lap as an            Task Representations and Latent States
+event). This measure is a 4-vector containing the difference in ac-       As in the lapping mice, TEM predicts the properties of hippocam-
+tivity between each lap and the average, at the peak location of          pal cells will reflect a combined need to (1) predict the current
+the average lap. This vector therefore measures the between-lap           sensory input and (2) separate states that predict different
+(non-spatial) selectivity but ignores selectivity within lap (spatial).   distant futures. They will thus contain representations of current
+Again, following Sun et al. (2020), we measure the preservation of        location in space, but also current location in the task. Situations
+non-spatial activity in each cell by correlating this vector across       where sensory input is the same, but task location is different are
+environments (ESR correlation). By correlating the across-lap             referred to as latent states in reinforcement learning (Gershman
+average activity, we can also measure the preservation of spatial         and Niv, 2010). In general, TEM predicts latent-state-specific
+representations.                                                          cells in any task. For example, existing representations of this
+   Both in TEM and in Sun et al.’s mice, the distribution of ESR          type include splitter cells, inbound cells, and outbound cells in
+correlations (red) for hippocampal representations is concen-             alternation tasks (Frank et al., 2000; Wood et al., 2000). TEM pre-
+trated toward high values for cells of all lap preference (Figures        dicts that these cells will generalize across different sensory ver-
+7F and 7G, left) and is significantly different from shuffles             sions of the same task in the MEC but not in the hippocampus.
+(gray). Comparing ESR correlations to the more uniformly distrib-         Structural Remapping
+uted spatial correlation shows hippocampal cells spatially remap          As shown, TEM predicts hippocampal remapping across two
+but retain their lap specificity in both TEM and in mice (Figures 7F      task environments with the same structure but different stimuli.
+and 7G, top right), with this holding even when only using cells          However, TEM also says that the task’s sequential structure is
+with high ESR correlations (Figure 7F, bottom right).                     implicitly encoded in the MEC code. Hence, it predicts MEC re-
+   The same mechanism explains why spatial cells may be active            mapping (change in cell-cell correlation structure) when the task
+in one environment but not another (Guzowski et al., 1999), as            changes. This has been shown in specific situations (e.g., inclu-
+the relevant sensory and structural inputs may align in one envi-         sion of walls [Derdikman et al., 2009; Gupta et al., 2014]), though
+ronment but not the other. In both TEM and Sun et al. (2020)’s            TEM makes the general claim of remapping for changes in tran-
+mice, this is also true for non-spatial cells (Figures 7H and 7I).        sition statistics. This may be most easily tested in primates
+                                                                          where tasks need not be embedded in space. Recent fMRI evi-
+Neural Predictions of the Tolman-Eichenbaum Machine                       dence provides early support for this prediction (Baram et al.,
+TEM further predicts a variety of yet unknown results. Here, we           2019). The correlation structure of spatial grid cells is thought
+describe some key predictions and, where possible, point to-              to be highly stable (Yoon et al., 2013). Hence, in tasks that are
+ward experiments that could validate such predictions.                    embedded in space (as is typical in rodent tasks), while task rep-
+LEC-Hippocampus Remapping                                                 resentations may deform the spatial representation, they may
+We have shown that structural inputs from the MEC are pre-                instead be factored from (or built upon) the spatial representa-
+served across hippocampal maps during remapping (Figure 6).               tion. It will therefore be interesting to study task-remapping
+TEM also predicts that the relationship between the LEC and               separately in both grid and non-grid MEC cells. While there is
+the hippocampus will be preserved across maps. Simultaneous               suggestive evidence that both of these mechanisms are possible
+recording from the LEC and the hippocampus in a remapping                 in the context of changes in reward (Boccara et al., 2019; Butler
+experiment should therefore reveal similar correlations to                et al., 2019), a formal test of this prediction would require a facto-
+Figure 6.                                                                 rial design that independently varies sensory stimuli and task
+Multiple Place Fields within an Environment                               structure. Additionally, task statistics can be parametrically var-
+TEM predicts that place cells can have multiple place fields              ied with TEM predicting structural remapping occurring gradu-
+within an environment, as is observed experimentally (Rich                ally. For example, in sets of tasks where the animal spends
+et al., 2014). As this is due to the same mechanisms as remap-            different amounts of time near walls will affect the prevalence
+ping, TEM predicts that the correlations in the MEC firing                of border cell representations. It may also be interesting to study
+observed between place fields in different environments in Fig-           task remapping in prefrontal regions that provide input to the
+ure 6 will also be observed for multiple place fields within envi-        MEC (Baram et al., 2019; Hasselmo, 2005; Kaefer et al., 2020;
+ronments. As above, this will also apply for the LEC.                     Morrissey et al., 2017).
+Manipulation of Sensory Input by Virtual Reality
+Consider a task where animals run 4 laps to get reward (as in Sun         DISCUSSION
+et al., 2020) but in virtual reality. If a section has a different
+appearance on each lap, interesting predictions can be made.              Building an understanding that spans from computation through
+In the variable section of the track, grid-cells, counting cells,         cellular activity to behavior is a central goal of neuroscience. One
+
+
+                                                                                                      Cell 183, 1–15, November 25, 2020 11
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+          ll
+     OPEN ACCESS                                                                                                           Article
+
+field that promises such an understanding is spatial navigation         Though TEM makes predictions at the level of cells, its funda-
+and the hippocampus. However, while cells are precisely              mental principles are at a computational level. However, by
+described for open-field foraging in small arenas, it has been un-   contrast to standard RNNs (Banino et al., 2018; Cueva and
+clear how these responses could generalize to real-world behav-      Wei, 2018), TEM takes anatomical considerations into account,
+iors. Similarly, it has been unclear how to understand these         allowing different predictions to be made for different cell popu-
+spatial responses in the context of hippocampal involvement in       lations and showing how they interact. Nevertheless, TEM is in-
+memory broadly writ (Scoville and Milner, 1957) and relational       tended to provide insight and explanation at the computational
+memory in particular (Eichenbaum and Cohen, 2014). In this           level. In doing so, it ignores many known biophysical and
+work, we have shown that by formalizing the problem of rela-         anatomical properties of the hippocampal formation. It is not a
+tional abstraction, using factorization and conjunction of repre-    biophysically realistic model.
+sentations, it is possible to account for spatial inferences as a       TEM attempts to find general principles that include spatial
+special case of relational memory as hypothesized by Eichen-         reasoning. Notably, spatial reasoning provides a particularly clean
+baum et al. (1999).                                                  example of the factorization of relational and sensory knowledge
+   In doing so, we provided unifying principles that account for     as well as a particularly powerful example of generalization, as
+a number of seemingly disparate phenomena. For example,              relational meaning repeats regularly across space (O’Keefe and
+grid cells, band cells, border cells, and object vector cells all    Nadel, 1978). Furthermore, the important role of spatial reasoning
+emerge from bases describing likely transitions. We show             in evolution may provide particular pressures on representations
+that this structural basis is also important for understanding       that lead to efficient computations in space. However, by consid-
+several seemingly unrelated processes such as hippocampal            ering the relational memory problem more broadly, we have
+remapping (Anderson and Jeffery, 2003; Bostock et al., 1991;         shown the same mechanism that can produce these spatial rep-
+Muller and Kubie, 1987; Lever et al., 2002) and transitive infer-    resentations can also predict cellular responses in situations
+ence (Bunsey and Eichenbaum, 1996), which are shown to be            more complex than open-field foraging. While we have so far
+two sides of the same coin—the structural knowledge trans-           considered simple behaviors (e.g., running 4 laps of a maze to
+ferred during remapping supports the generalization of transi-       attain reward), we envisage that, together with exciting insights
+tive structure. While the idea that hippocampal memories are         from reinforcement learning (Momennejad, 2020; Stachenfeld
+summarized in cortex is influential (McClelland et al., 1995),       et al., 2017), this and similar frameworks may be useful in extend-
+TEM therefore also suggests how cortical representations             ing our computational understanding from open-field navigation
+feed back onto the hippocampus to organize new experience            toward Tolman’s original ideas of a systematic organization of
+and memory.                                                          knowledge spanning all domains of behavior (Tolman, 1948).
+   Recent related ideas have extended the predictive view of the
+hippocampus (Stachenfeld et al., 2017) to propose that entorhi-      STAR+METHODS
+nal and frontal cortices provide bases for successor features at
+various hierarchical scales; more formally, entorhinal cortex is     Detailed methods are provided in the online version of this paper
+proposed to represent the eigenspace of successor features           and include the following:
+(Momennejad, 2020). This notion of abstracting predictive repre-
+sentations is shared with TEM. TEM demonstrates how general-            d KEY RESOURCES TABLE
+ization can happen using factorized and conjunctive representa-         d RESOURCE AVAILABILITY
+tions, how this may relate to more traditional hippocampal views           B Lead Contact
+like path integration, and therefore how this process can be               B Material Availability
+instantiated in the hippocampal-entorhinal loop. Further consid-           B Data and Code Availability
+eration of the relationships between these ideas may allow, for         d METHOD DETAILS
+example, powerful generalizations in object feature—as well as             B Task details
+relational—spaces.                                                         B Transitive inference
+   It has been suggested that abstractions and structural learning         B Social hierarchy
+may rely on hippocampal replay (Foster and Wilson, 2006; Lewis             B 2D graphs
+and Durrant, 2011; Liu et al., 2019) with sleep playing a crucial          B Complex spatial tasks
+role in replay extracting regularities from wake experience.               B The Tolman-Eichenbaum Machine
+Notably, TEM uses a learning scheme similar to the wake sleep              B Problem statement - Intuitive
+algorithm (Hinton et al., 1995) and Helmholtz machine (Dayan               B Problem statement - Formal
+et al., 1995), which learn to sample from a generative model of            B High level model description
+the environment. The reliance on generative model predictions              B TEM and the brain
+is notable as hippocampal replay appears to sample from a                  B High-level algorithmic description
+generative model of the environment (Evans and Burgess,                    B Principles
+2019; Foster and Wilson, 2006; Stella et al., 2019; Vertes and Sa-         B Generative model
+hani 2019. Notably, TEM suggests that a fundamental role of                B Inference Model
+replay and the hippocampal function more generally is the orga-            B Training
+nization of sequences into structures (Buzsáki and Tingley, 2018;         B Hierarchies in the map
+Schendan et al., 2003).                                                    B Model flow summary
+
+
+
+12 Cell 183, 1–15, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                                       ll
+Article                                                                                                                                          OPEN ACCESS
+
+
+       B Detailed algorithmic description                                       AUTHOR CONTRIBUTIONS
+       B Inference architecture
+       B Memories                                                               J.C.R.W. developed the model, performed simulations, and drafted the paper.
+                                                                                C.B., G.C., and N.B. collected data. J.C.R.W. and T.H.M. analyzed data.
+       B Details about embedded hierarchy
+                                                                                J.C.R.W. and T.E.J.B. conceived project with input from T.H.M. and S.M.
+       B Weights in the network                                                 initially. J.C.R.W. and T.E.J.B. edited paper with input from all other authors.
+       B Interplay of backprop and Hebbian learning
+       B Summary of model key points
+                                                                                DECLARATION OF INTERESTS
+       B Optimization
+       B Simulation details                                                     The authors declare no competing interests.
+       B Transitive inference
+       B Social hierarchy                                                       Received: October 14, 2019
+       B 2D graphs                                                              Revised: June 11, 2020
+                                                                                Accepted: October 13, 2020
+       B Hexagons versus squares
+                                                                                Published: November 11, 2020
+       B Complex spatial tasks
+       B Analysis of remapping data: Preserved place cell-grid
+                                                                                REFERENCES
+       cell relationships across environments despite
+       remapping                                                                Abadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghe-
+   d QUANTIFICATION AND STATISTICAL ANALYSIS                                    mawat, S., Irving, G., Isard, M., et al. (2016). TensorFlow: A system for large-
+     B Data analyses to test for preserved place cell-grid cell                 scale machine learning. Proceedings of the 12th USENIX Symposium on Oper-
+       relationship                                                             ating Systems Design and Implementation (OSDI) 16, 265–283.
+     B Data pre-processing and critical controls                                Anderson, M.I., and Jeffery, K.J. (2003). Heterogeneous modulation of place
+     B Defining a grid-score cut-off to ensure entorhinal cells                 cell firing by changes in context. J. Neurosci. 23, 8827–8835.
+
+       were grid cells                                                          Ba, J., Hinton, G., Mnih, V., Leibo, J.Z., and Ionescu, C. (2016). Using Fast
+     B Fitting idealized grids to ensure grid-peaks were                        Weights to Attend to the Recent Past. Adv. Neural Inf. Process. Syst. 29,
+                                                                                4331–4339.
+       well-defined
+                                                                                Banino, A., Barry, C., Uria, B., Blundell, C., Lillicrap, T., Mirowski, P., Pritzel, A.,
+     B Removing place cells at borders to ensure effects are
+                                                                                Chadwick, M.J., Degris, T., Modayil, J., et al. (2018). Vector-based navigation
+       not driven by border cells.                                              using grid-like representations in artificial agents. Nature 557, 429–433.
+     B Ensuring cells have actually remapped
+                                                                                Baram, A.B., Muller, T.H., Nili, H., Garvert, M., and Behrens, T.E.J. (2019). En-
+     B Computing the measures
+                                                                                torhinal and ventromedial prefrontal cortices abstract and generalise the struc-
+     B Statistical testing                                                      ture of reinforcement learning problems. bioRxiv. https://doi.org/10.1101/
+     B Which cell types generalize their structure across                       827253.
+       environments?                                                            Barry, C., Ginzberg, L.L., O’Keefe, J., and Burgess, N. (2012). Grid cell firing
+     B Grid cells realign and keep their correlation structure                  patterns signal environmental novelty by expansion. Proc. Natl. Acad. Sci.
+     B Preserved relationship between grid and place cells                      USA 109, 17687–17692.
+       across environments                                                      Bishop, C.M. (2006). Pattern Recognition and Machine Learning (Springer).
+     B Remarks                                                                  Bliss, T., and Collingridge, G. (1993). A synaptic model of memory: long-term
+     B Analysis of lap-specificity                                              potentiation in the hippocampus. Nature 361, 31–39.
+     B Remapping in non-spatial task analysis                                   Boccara, C.N., Nardin, M., Stella, F., O’Neill, J., and Csicsvari, J. (2019). The
+                                                                                entorhinal cognitive map is attracted to goals. Science 363, 1443–1447.
+                                                                                Bostock, E., Muller, R.U., and Kubie, J.L. (1991). Experience-dependent mod-
+SUPPLEMENTAL INFORMATION
+                                                                                ifications of hippocampal place cell firing. Hippocampus 1, 193–205.
+Supplemental Information can be found online at https://doi.org/10.1016/j.      Brandon, M.P., Bogaard, A.R., Andrews, C.M., and Hasselmo, M.E. (2012).
+cell.2020.10.024.                                                               Head direction cells in the postsubiculum do not show replay of prior waking
+                                                                                sequences during sleep. Hippocampus 22, 604–618.
+                                                                                Bright, I.M., Meister, M.L.R., Cruzado, N.A., Tiganj, Z., Buffalo, E.A., and Ho-
+ACKNOWLEDGMENTS
+                                                                                ward, M.W. (2020). A temporal record of the past with a spectrum of time con-
+                                                                                stants in the monkey entorhinal cortex. Proc. Natl. Acad. Sci. USA 117,
+RIP Howard Eichenbaum (1947–2017). We thank Jacob Bakermans for help
+                                                                                20274–20283.
+with figure preparation, Philip Schwartenbeck and Sebastian Vasquez-Lopez
+for providing helpful comments, Chen Sun for discussions about the 4-lap        Bunsey, M., and Eichenbaum, H. (1996). Conservation of hippocampal mem-
+data, and our reviewers for their suggestions that have greatly improved this   ory function in rats and humans. Nature 379, 255–257.
+paper. We thank the following funding sources: EPSRC scholarship to             Burak, Y., and Fiete, I.R. (2009). Accurate path integration in continuous attrac-
+J.C.R.W.; MRC scholarship to T.H.M.; Wellcome Senior Research Fellowship        tor network models of grid cells. PLoS Comput. Biol. 5, e1000291.
+(104765/Z/14/Z), Wellcome Principal Research Fellowship (219525/Z/19/Z),
+                                                                                Butler, W.N., Hardcastle, K., and Giocomo, L.M. (2019). Remembered reward
+and JS McDonnell Foundation award (JSMF220020372) to T.E.J.B.; Wellcome
+                                                                                locations restructure entorhinal spatial maps. Science 363, 1447–1452.
+Collaborator award (214314/Z/18/Z) to T.E.J.B., N.B., and C.B.; Wellcome
+Principal Research Fellowship (202805/Z/16/Z); ERC Advanced Grant NEU-          Buzsáki, G., and Tingley, D. (2018). Space and Time: The Hippocampus as a
+ROMEM to N.B.; and Wellcome Senior Research Fellowship (212281/z/18/z)          Sequence Generator. Trends Cogn. Sci. 22, 853–869.
+to C.B. The Wellcome Centre for Integrative Neuroimaging and Wellcome           Chen, G., King, J.A., Lu, Y., Cacucci, F., and Burgess, N. (2018). Spatial cell
+Centre for Human Neuroimaging are each supported by core funding from           firing during virtual navigation of open arenas by head-restrained mice. eLife
+the Wellcome Trust (203139/Z/16/Z, 203147/Z/16/Z).                              7, 7.
+
+
+
+                                                                                                                    Cell 183, 1–15, November 25, 2020 13
+  Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+  Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+             ll
+      OPEN ACCESS                                                                                                                                      Article
+Chen, G., Lu, Y., King, J.A., Cacucci, F., and Burgess, N. (2019). Differential in-   Hafting, T., Fyhn, M., Molden, S., Moser, M.-B., and Moser, E.I. (2005). Micro-
+fluences of environment and self-motion on place and grid cell firing. Nat.           structure of a spatial map in the entorhinal cortex. Nature 436, 801–806.
+Commun. 10, 630.                                                                      Hasselmo, M.E. (2005). A model of prefrontal cortical mechanisms for goal-
+Cohen, N.J., and Eichenbaum, H. (1993). Memory, Amnesia, and the Hippo-               directed behavior. J. Cogn. Neurosci. 17, 1115–1129.
+campal System (MIT Press).                                                            Higgins, I., Matthey, L., Pal, A., Burgess, C., Glorot, X., Botvinick, M., Mo-
+Cueva, C.J., and Wei, X.-X. (2018). Emergence of grid-like representations by         hamed, S., and Lerchner, A. (2017). bVAE: Learning basic visual concepts
+training recurrent neural networks to perform spatial localization. arXiv,            with a constrained variational framework. International Conference on
+1803.07770.                                                                           Learning Representations 0.
+Dayan, P., and Abbott, L.F. (2001). Theoretical Neuroscience: Computational           Hinton, G.E., Dayan, P., Frey, B.J., and Neal, R.M. (1995). The ‘‘wake-sleep’’
+and Mathematical Modeling of Neural Systems (MIT Press).                              algorithm for unsupervised neural networks. Science 268, 1158–1161.
+Dayan, P., Hinton, G.E., Neal, R.M., and Zemel, R.S. (1995). The Helmholtz ma-        Høydal, Ø.A., Skytøen, E.R., Andersson, S.O., Moser, M.-B., and Moser, E.I.
+chine. Neural Comput. 7, 889–904.                                                     (2019). Object-vector coding in the medial entorhinal cortex. Nature 568,
+Derdikman, D., Whitlock, J.R., Tsao, A., Fyhn, M., Hafting, T., Moser, M.B., and      400–404.
+Moser, E.I. (2009). Fragmentation of grid cell maps in a multicompartment             Jung, M.W., Wiener, S.I., and McNaughton, B.L. (1994). Comparison of spatial
+environment. Nat. Neurosci. 12, 1325–1332.                                            firing characteristics of units in dorsal and ventral hippocampus of the rat.
+Deshmukh, S.S., and Knierim, J.J. (2011). Representation of non-spatial and           J. Neurosci. 14, 7347–7356.
+spatial information in the lateral entorhinal cortex. Front. Behav. Neurosci.         Kaefer, K., Nardin, M., Blahna, K., and Csicsvari, J. (2020). Replay of Behav-
+5, 69.                                                                                ioral Sequences in the Medial Prefrontal Cortex during Rule Switching. Neuron
+Deshmukh, S.S., and Knierim, J.J. (2013). Influence of local objects on hippo-        106, 154–165.
+campal representations: Landmark vectors and memory. Hippocampus 23,                  Kemp, C., and Tenenbaum, J.B. (2008). The discovery of structural form. Proc.
+253–267.                                                                              Natl. Acad. Sci. USA 105, 10687–10692.
+Dordek, Y., Soudry, D., Meir, R., and Derdikman, D. (2016). Extracting grid cell      Kingma, D.P., and Ba, J.L. (2014). Adam: A Method for Stochastic Optimiza-
+characteristics from place cell inputs using non-negative principal component         tion. arXiv, 1412.69800.
+analysis. eLife 5, e10094.                                                            Kingma, D.P., and Welling, M. (2013). Auto-Encoding Variational Bayes. arXiv,
+Dusek, J.A., and Eichenbaum, H. (1997). The hippocampus and memory for                1312.61140.
+orderly stimulus relations. Proc. Natl. Acad. Sci. USA 94, 7109–7114.                 Kjelstrup, K.B., Solstad, T., Brun, V.H., Hafting, T., Leutgeb, S., Witter, M.P.,
+Eichenbaum, H., and Cohen, N.J. (2014). Can we reconcile the declarative              Moser, E.I., and Moser, M.-B. (2008). Finite scale of spatial representation in
+memory and spatial navigation views on hippocampal function? Neuron 83,               the hippocampus. Science 321, 140–143.
+764–770.                                                                              Komorowski, R.W., Manns, J.R., and Eichenbaum, H. (2009). Robust conjunc-
+Eichenbaum, H., Dudchenko, P., Wood, E., Shapiro, M., and Tanila, H. (1999).          tive item-place coding by hippocampal neurons parallels learning what hap-
+The hippocampus, memory, and place cells: is it spatial memory or a memory            pens where. J. Neurosci. 29, 9918–9929.
+space? Neuron 23, 209–226.                                                            Krupic, J., Burgess, N., and O’Keefe, J. (2012). Neural representations of loca-
+Evans, T., and Burgess, N. (2019). Coordinated hippocampal-entorhinal replay          tion composed of spatially periodic bands. Science 337, 853–857.
+as structural inference. Adv. Neural Inf. Process. Syst. 32, 1731–1743.               Kumaran, D., Melo, H.L., and Duzel, E. (2012). The emergence and represen-
+Foster, D.J., and Wilson, M.A. (2006). Reverse replay of behavioural se-              tation of knowledge about social and nonsocial hierarchies. Neuron 76,
+quences in hippocampal place cells during the awake state. Nature 440,                653–666.
+680–683.                                                                              Lever, C., Wills, T., Cacucci, F., Burgess, N., and O’Keefe, J. (2002). Long-term
+Frank, L.M., Brown, E.N., and Wilson, M. (2000). Trajectory encoding in the           plasticity in hippocampal place-cell representation of environmental geome-
+hippocampus and entorhinal cortex. Neuron 27, 169–178.                                try. Nature 416, 90–94.
+Fuhs, M.C., and Touretzky, D.S. (2006). A spin glass model of path integration        Lewis, P.A., and Durrant, S.J. (2011). Overlapping memory replay during sleep
+in rat medial entorhinal cortex. J. Neurosci. 26, 4266–4276.                          builds cognitive schemata. Trends Cogn. Sci. 15, 343–351.
+Fyhn, M., Hafting, T., Treves, A., Moser, M.-B., and Moser, E.I. (2007). Hippo-       Liu, Y., Dolan, R.J., Kurth-Nelson, Z., and Behrens, T.E.J. (2019). Human
+campal remapping and grid realignment in entorhinal cortex. Nature 446,               Replay Spontaneously Reorganizes Experience. Cell 178, 640–652.
+190–194.                                                                              MacKay, D.J.C. (2003). Information Theory, Inference and Learning Algo-
+Gemici, M., Hung, C.-C., Santoro, A., Wayne, G., Mohamed, S., Rezende, D.J.,          rithmsVolume 1 (Cambridge University Press).
+Amos, D., and Lillicrap, T. (2017). Generative Temporal Models with Memory.           Manns, J.R., and Eichenbaum, H. (2006). Evolution of declarative memory.
+arXiv, 1702.046490.                                                                   Hippocampus 16, 795–808.
+Gershman, S.J., and Niv, Y. (2010). Learning latent structure: carving nature at      McClelland, J.L., McNaughton, B.L., and O’Reilly, R.C. (1995). Why there are
+its joints. Curr. Opin. Neurobiol. 20, 251–256.                                       complementary learning systems in the hippocampus and neocortex: insights
+Guanella, A., and Verschure, P.F.M.J. (2006). A Model of Grid Cells Based on a        from the successes and failures of connectionist models of learning and mem-
+Path Integration Mechanism. Artificial Neural Networks – ICANN 2006                   ory. Psychol. Rev. 102, 419–457.
+(Springer), pp. 740–749.                                                              Mittelstaedt, M.L., and Mittelstaedt, H. (1980). Homing by path integration in a
+Gupta, K., Beer, N.J., Keller, L.A., and Hasselmo, M.E. (2014). Medial entorhi-       mammal. Naturwissenschaften 67, 566–567.
+nal grid cells and head direction cells rotate with a T-maze more often during        Momennejad, I. (2020). Learning Structures: Predictive Representations,
+less recently experienced rotations. Cereb. Cortex 24, 1630–1644.                     Replay, and Generalization. Curr. Opin. Behav. Sci. 32, 155–166.
+Gustafson, N.J., and Daw, N.D. (2011). Grid cells, place cells, and geodesic          Morrissey, M.D., Insel, N., and Takehara-Nishiuchi, K. (2017). Generalizable
+generalization for spatial reinforcement learning. PLoS Comput. Biol. 7,              knowledge outweighs incidental details in prefrontal ensemble code over
+e1002235.                                                                             time. eLife 6, 1–20.
+Guzowski, J.F., McNaughton, B.L., Barnes, C.A., and Worley, P.F. (1999).              Muller, R.U., and Kubie, J.L. (1987). The effects of changes in the environment
+Environment-specific expression of the immediate-early gene Arc in hippo-             on the spatial firing of hippocampal complex-spike cells. J. Neurosci. 7,
+campal neuronal ensembles. Nat. Neurosci. 2, 1120–1124.                               1951–1968.
+
+
+
+14 Cell 183, 1–15, November 25, 2020
+  Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+  Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                                           ll
+Article                                                                                                                                              OPEN ACCESS
+
+
+Nakazawa, K., Quirk, M.C., Chitwood, R.A., Watanabe, M., Yeckel, M.F., Sun,         Stemmler, M., Mathis, A., and Herz, A.V.M. (2015). Connecting multiple spatial
+L.D., Kato, A., Carr, C.A., Johnston, D., Wilson, M.A., and Tonegawa, S. (2002).    scales to decode the population activity of grid cells. Sci. Adv. 1, e1500816–
+Requirement for hippocampal CA3 NMDA receptors in associative memory                e1500816.
+recall. Science 297, 211–218.                                                       Stensola, H., Stensola, T., Solstad, T., Frøland, K., Moser, M.B., and Moser,
+Neunuebel, J.P., Yoganarasimha, D., Rao, G., and Knierim, J.J. (2013). Con-         E.I. (2012). The entorhinal grid map is discretized. Nature 492, 72–78.
+flicts between local and global spatial frameworks dissociate neural represen-      Sun, C., Yang, W., Martin, J., and Tonegawa, S. (2020). Hippocampal neurons
+tations of the lateral and medial entorhinal cortex. J. Neurosci. 33, 9246–9258.    represent events as transferable units of experience. Nat. Neurosci. 23,
+O’Keefe, J., and Dostrovsky, J. (1971). The hippocampus as a spatial map.           651–663.
+Preliminary evidence from unit activity in the freely-moving rat. Brain Res.        Tahvildari, B., Fransén, E., Alonso, A.A., and Hasselmo, M.E. (2007). Switching
+34, 171–175.                                                                        between ‘‘On’’ and ‘‘Off’’ states of persistent activity in lateral entorhinal layer III
+                                                                                    neurons. Hippocampus 17, 257–263.
+O’Keefe, J., and Nadel, L. (1978). The Hippocampus as a Cognitive Map (Ox-
+ford University Press).                                                             Taube, J.S., Muller, R.U., and Ranck, J.B., Jr. (1990). Head-direction cells re-
+                                                                                    corded from the postsubiculum in freely moving rats. I. Description and quan-
+Purcell, E.M. (1977). Life at low Reynolds number. Am. J. Phys. 45, 3–11.
+                                                                                    titative analysis. J. Neurosci. 10, 420–435.
+Rezende, D.J., Mohamed, S., and Wierstra, D. (2014). Stochastic Backpropa-          Tolman, E.C. (1948). Cognitive maps in rats and men. Psychol. Rev. 55,
+gation and Approximate Inference in Deep Generative Models. arXiv,                  189–208.
+1401.40820.
+                                                                                    Tsao, A., Sugar, J., Lu, L., Wang, C., Knierim, J.J., Moser, M.-B., and Moser,
+Rich, P.D., Liaw, H.-P., and Lee, A.K. (2014). Place cells. Large environments      E.I. (2018). Integrating time from experience in the lateral entorhinal cortex. Na-
+reveal the statistical structure governing hippocampal representations. Sci-        ture 561, 57–62.
+ence 345, 814–817.                                                                  Vertes, E., and Sahani, M. (2019). A neurally plausible model learns successor
+Schendan, H.E., Searl, M.M., Melrose, R.J., and Stern, C.E. (2003). An FMRI         representations in partially observable environments. Adv. Neural Inf. Process.
+study of the role of the medial temporal lobe in implicit and explicit sequence     Syst. 32, 13714–13724.
+learning. Neuron 37, 1013–1025.                                                     Whittington, J.C.R., Muller, T.H., Mark, S., Barry, C., and Behrens, T.E.J.
+Scoville, W.B., and Milner, B. (1957). Loss of recent memory after bilateral hip-   (2018). Generalisation of structural knowledge in the hippocampal-entorhinal
+pocampal lesions. J. Neurol. Neurosurg. Psychiatry 20, 11–21.                       system. Adv. Neural Inf. Process. Syst. 31, 8493–8504.
+                                                                                    Wills, T.J., Lever, C., Cacucci, F., Burgess, N., and O’Keefe, J. (2005). Attractor
+Shankar, K.H., and Howard, M.W. (2012). A scale-invariant internal represen-
+                                                                                    dynamics in the hippocampal representation of the local environment. Science
+tation of time. Neural Comput. 24, 134–193.
+                                                                                    308, 873–876.
+Solstad, T., Boccara, C.N., Kropff, E., Moser, M.-B., and Moser, E.I. (2008).
+                                                                                    Wood, E.R., Dudchenko, P.A., and Eichenbaum, H. (1999). The global record
+Representation of geometric borders in the entorhinal cortex. Science 322,
+                                                                                    of memory in hippocampal neuronal activity. Nature 397, 613–616.
+1865–1868.
+                                                                                    Wood, E.R., Dudchenko, P.A., Robitsek, R.J., and Eichenbaum, H. (2000). Hip-
+Sorscher, B., Mel, G.C., Ganguli, S., and Ocko, S.A. (2019). A unified theory for   pocampal neurons encode information about different types of memory epi-
+the origin of grid cells through the lens of pattern formation. Adv. Neural Inf.    sodes occurring in the same location. Neuron 27, 623–633.
+Process. Syst. 32, 10003–10013.
+                                                                                    Yoon, K., Buice, M.A., Barry, C., Hayman, R., Burgess, N., and Fiete, I.R.
+Stachenfeld, K.L.K.L., Botvinick, M.M., and Gershman, S.J. (2017). The hippo-       (2013). Specific evidence of low-dimensional continuous attractor dynamics
+campus as a predictive map. Nat. Neurosci. 20, 1643–1653.                           in grid cells. Nat. Neurosci. 16, 1077–1084.
+Stella, F., Baracskay, P., O’Neill, J., and Csicsvari, J. (2019). Hippocampal Re-   Zhang, K. (1996). Representation of spatial orientation by the intrinsic dy-
+activation of Random Trajectories Resembling Brownian Diffusion. Neuron             namics of the head-direction cell ensemble: a theory. J. Neurosci. 16,
+102, 450–461.                                                                       2112–2126.
+
+
+
+
+                                                                                                                        Cell 183, 1–15, November 25, 2020 15
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+          ll
+     OPEN ACCESS                                                                                                              Article
+
+STAR+METHODS
+
+KEY RESOURCES TABLE
+
+
+
+REAGENT or RESOURCE                             SOURCE                                         IDENTIFIER
+Deposited Data
+Rodent data 1                                   Barry et al. (2012)                            N/A
+Rodent data 2                                   Chen et al. (2018)                             N/A
+Software and Algorithms
+MATLAB 2016b                                    MathWorks                                      https://www.mathworks.com/products/
+                                                                                               matlab.html
+Python 3.6.1                                    Python Software Foundation                     https://www.python.org/
+Tensorflow 1.9.0                                Abadi et al. (2016)                            https://www.tensorflow.org/
+Tolman-Eichenbaum Machine                       This paper                                     https://github.com/djcrw/
+                                                                                               generalising-structural-knowledge
+
+
+
+RESOURCE AVAILABILITY
+
+Lead Contact
+Further information and requests for resources and reagents should be directed to and will be fulfilled by the Lead Contact, James
+Whittington (jcrwhittington@gmail.com).
+
+Material Availability
+This study did not generate new unique reagents.
+
+Data and Code Availability
+The model code generated during this study are available https://www.github.com/djcrw/generalising-structural-knowledge.
+
+METHOD DETAILS
+
+Task details
+We wish to formalise a task type that not only relates to known hippocampal function, but also tests the learning and generalizing of
+abstract structural knowledge. This would then offer a single common framework (generalizing structural knowledge) that explains
+many hippocampal functions, and as it turns out, explains many known cell representations.
+   We formalise this via relational understanding on graph structures (a graph is a set of nodes that relate to each other). We demon-
+strate that two seemingly distinct hippocampal functions - spatial navigation and relational memory tasks - can be viewed in this com-
+mon framework.
+   Should one passively move on a graph (e.g., Figure S1A), where each node is associated with a non-unique sensory observation
+(e.g., an image of a banana), then predicting the subsequent sensory observation tests whether you understand the graph structure
+you are in. For example, if you return to a previously visited node (Figure S1A pink) by a new direction - it is only possible to predict
+correctly if you know that a right/down/left/up means you’re back in the same place. Knowledge of such loop closures is equiv-
+alent to understanding the structure of the graph.
+   We thus train our model (TEM) on these graphs with it trying to predict the next sensory observation. TEM is trained on many en-
+vironments sharing the same structure, e.g., 2D graphs (Figure S1A), however the stimulus distribution is different (each vertex is
+randomly assigned a stimulus). Should it be able to learn and generalize this structural knowledge, then it should be able to enter
+new environments (structurally similar but with different stimulus distributions) and perform feats of loop closure on first presentation.
+   The sensory stimuli are chosen randomly, with replacement, at each node. We understand that this is not like the real world, where
+adjacent locations have sensory correlations - most notable in space (though names in a family tree will be less correlated). Sensory
+correlations help with sensory predictions, thus if we use environments with sensory correlations, we would not know what was
+causing the learned representations, sensory correlations, or transition structure. To answer this question cleanly, and to know
+that transition structure is the sole cause, we do not use environments with sensory correlations.
+   We note that this feat of loop closure on first presentation has an intuitive meaning for space, but it is identical to the first presen-
+tation inferences made on tasks of transitive inference (Bunsey and Eichenbaum 1996) and social hierarchy (Kumaran et al., 2012) -
+tasks that the hippocampus plays a crucial role in.
+
+
+e1 Cell 183, 1–15.e1–e14, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                ll
+Article                                                                                                                    OPEN ACCESS
+
+
+  In order to show that under a single framework (TEM), many aspects of hippocampus and entorhinal cortex can be explained, we
+thus choose graphs structures that reflect the types of tasks (space, transitive inference, social hierarchies) under which these brain
+areas have been studied. We now describe the details of each task. The details of simulations are in Simulation details.
+
+Transitive inference
+The hippocampus is crucial for problems of transitive inference with animals solving novel tasks on first presentation (Bunsey and
+Eichenbaum 1996). And so analogously we test whether TEM can learn about line structures and orderings i.e., if apple is one
+more than pear and pear is one more than monkey, what is 2 bigger than monkey?
+  To do so we use fully connected graphs, and order the nodes on a line i.e., label each node from 1 to K, where K is the number of
+nodes in the graph (Figure S1B). Each edge describes an action, e.g., the edge from 5 to 2 describes ‘below by 30 , the edge 4 to 14
+describe ‘higher by 10’ etc. This structure and labeling of nodes and edges creates an implicit transitive hierarchy. We use lines of
+length {4, 5, 6} i.e., number of states {4, 5, 6}).
+
+Social hierarchy
+The hippocampus is known to be involved in reasoning over social hierarchies (Kumaran et al., 2012), and again we want to examine
+whether TEM is capable of learning the abstract set of relationships that govern social hierarchies.
+   We consider the graph of a family tree (Figure S1C). We limit ourselves to the case where each node has two children. We also
+eliminate the notion of gender - i.e., aunt/uncle is the same relationship, as is mother/father etc. Each edge corresponds to a family
+relationship i.e., ‘grandfather of.’. We use 10 types of relationships: {sibling, parent, grandparent, child 1, child 2, aunt/uncle, niece/
+nephew 1, niece/nephew 2, cousin 1 cousin 2}. We use {3, 4} levels of hierarchy i.e., number of states: {15, 31}.
+
+2D graphs
+The hippocampus and entorhinal system has produced many famous cells, most notably those that have characteristic responses to
+space (Hafting et al., 2005; O’Keefe and Dostrovsky, 1971). Thus we consider graphs with spatial properties (e.g., Figure S1D). We
+consider both 4-connected and 6-connected graphs i.e., those with square or hexagonal symmetries. We use square environments
+of width 8-11 (number of states: {64, 81, 100, 121}), and hexagonal environments of edge width {5, 6, 7} (number of states: {61,
+91, 127}).
+
+Complex spatial tasks
+Finally we consider non-spatial tasks embedded in a spatial world. We use the task set-up from Sun et al. (2020), where rodents
+perform laps of a circular track. Notably they are only rewarded every 4 laps. Thus the ‘true’ state space of the task is 4 laps not
+a single lap as space would suggest. This is a non-spatial task (every 4) embedded in a spatial world (circular track). We mimic
+this task on a loop graph of length l  n, with l the lap length and n the number of laps (e.g., Figure S1E). The sensory observations
+are identical on each lap, however every n laps (i.e., every whole loop of the graph), the first state is a ‘reward’ state - where the reward
+is a unique sensory observation per environment. We use n = 4 laps of length l = 8.
+
+The Tolman-Eichenbaum Machine
+In the following description, we try to repeat the same information at successively increasing levels of detail. We hope this will allow
+readers to build an understanding of the model at their preferred level.
+
+Problem statement - Intuitive
+We are faced with the problem of predicting sensory observations that come from probabilistic transitions on a graph. The training
+data is a continuous stream of sensory observations and actions/relations (Figure S1A). For example, the network will see ‘‘banana,
+north, tree, east, book, south, door .’’ or ‘‘Joe, parent, Denise, niece, Anna, sibling, Fred ..’’ The model should predict the next
+sensory observation with high probability.
+
+Problem statement - Formal
+Given data of the form D = fðxk%T ; ak%T Þg with k˛f1; /; Ng (which environment it is in), where x%T and a%T are a sequence of sensory
+observations and associated actions/relations (Figure S1A), N is the number of environments in the dataset, and T is the duration of
+time-steps in each environment, our model should maximize its probability of observing the sensory observations for each environ-
+ment, pq ðx%T Þ, where q are the model parameters.
+
+High level model description
+We choose to model our problem probabilistically using a generative model - this allows us to offer a normative model for how the
+observed data depends on unobserved latent variables e.g., seeing a banana depends on where you are, but ‘‘where you are’’ is a
+latent variable - it is never observed. One can then in principle use Bayes’ theorem to invert this generative model and provide the
+optimal posterior distribution over the latent variables given the observations (‘‘inference’’). However, in most scenarios,
+including ours, this inversion is computationally impractical because the requisite integrals of the nonlinear functions cannot be
+
+
+                                                                                            Cell 183, 1–15.e1–e14, November 25, 2020 e2
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+          ll
+     OPEN ACCESS                                                                                                              Article
+
+solved analytically, and so approximate methods must be used (Bishop, 2006; MacKay 2003; Dayan and Abbott, 2001). Many such
+approximate methods have been proposed. One particularly powerful method is to learn the parameters of an ‘‘inference’’ model.
+Once trained, this model will approximately invert the generative model and perform the inference, mapping the observed data to the
+latent (unobserved) variables. This idea was introduced in the Wake-sleep algorithm (Hinton et al., 1995) and the Helmholtz machine
+(Dayan et al., 1995), and has since been adopted by Variational Autoencoders (Kingma and Welling, 2013; Rezende et al., 2014).
+   In common instantiations of generative models, latent variables are the ‘‘causes’’ of, for example, pixels in stationary images. Here,
+we provide a generative model where latent variables are positions that result from taking relational actions in a cognitive map. We
+further enable generalisation of knowledge across domains by separating latent variables of location that generalize across maps, g,
+from those that are ‘grounded’ in sensory experience and therefore specific to a particular map p. ‘grounded variables’, p encode
+[abstract location, sensory experience] conjunctions for the current environment.
+   The model aims to predict the next sensory experience from all previous sensory experiences. This problem is inherently non-
+Markovian. The next sensory experience can depend on historic experiences independently from the most recent experience (old
+locations might be encountered on meandering paths). However, the problem can be rendered Markovian by the inclusion of a Mem-
+ory M that remembers what experience (x) is where (g) in the current environment. The inclusion of ‘‘grounded’’ variables, p, means
+that if good representations are learned at this level the memory simply has to remember them.
+   We give the full generative model for the general probabilistic case with noise in both the action and sensory inputs and derive the
+appropriate loss functions. However, in this manuscript we only consider tasks where there is no noise in these inputs. We therefore
+implement a version of the model that ignores noise (discussed in Optimization) - this leads to faster training and more accurate infer-
+ence in the noise-free case.
+
+TEM and the brain
+We propose TEM’s abstract location representations ðgÞ as medial entorhinal cells, TEM’s grounded variables ðpÞ as hippocampal
+cells, and TEM’s sensory input x as lateral entorhinal cells. In other words, TEM’s sensory data (the experience of a state) comes from
+the ‘what stream’ via lateral entorhinal cortex, and TEM’s abstract location representations are the ‘where stream’ coming from
+medial entorhinal cortex. TEM’s (hippocampal) conjunctive memory links ‘what’ to ‘where’, such that when we revisit ‘where’ we
+remember ‘what’.
+   TEM’s medial entorhinal representation, ðgÞ, invites comparison to recurrent neural network models (RNNs) (Zhang, 1996),
+commonly used to model grid cell activity in spatial tasks (Fuhs and Touretzky, 2006; Guanella and Verschure, 2006; Burak and Fiete,
+2009). Like these models, TEM’s g layer is a recurrent neural network and different recurrent weights mediate the effects of different
+actions/relations in changing the activity pattern in the network. Unlike these models, however, our weights are not hardcoded, but
+learnt from experience. Furthermore, due to the factorisation afforded by p, they can be learnt directly from sensory experience
+without any ‘‘location’’ input. They can therefore learn abstract map-like representations not only in spatial problems, but also in arbi-
+trary non-spatial problems - even those in which it would be difficult for humans to hand code an effective ‘‘location’’ representation
+(such as a family tree).
+   TEM’s grounded variables ðpÞ resemble hippocampal cells, encoding location-sensory conjunctions (Wood et al., 1999; Komor-
+owski et al., 2009; Chen et al., 2019) and enabling fast episodic memories (Bostock et al., 1991; Wills et al., 2005; Nakazawa
+et al., 2002).
+   TEM’s sensory representations ðxÞ resemble lateral entorhinal representations, encoding processed sensory input (here - objects)
+(Neunuebel et al., 2013; Deshmukh and Knierim, 2011; Manns and Eichenbaum, 2006). Notably, TEM learns most effectively if sen-
+sory representations are passed through an approximate Laplace Transform (Shankar and Howard, 2012) as is reported in lateral
+entorhinal cells (Tahvildari et al., 2007; Tsao et al., 2018) (see Inference architecture and Details about embedded hierarchy).
+   TEM describes the hippocampal-entorhinal system as one that performs inference; TEM medial entorhinal cells infer a location in
+abstract space based based on their previous belief of location (and optionally sensory information linked to previous locations via
+memory). TEM hippocampal cells infer the current memory representation based on a conjunction between the sensory data and
+believed location in abstract space.
+   Though we already refer to these variables as entorhinal and hippocampal cells, we reiterate that no representations are hard-
+coded - all TEM representations are learned.
+
+High-level algorithmic description
+We now describe the fundamentals behind the Tolman-Eichenbaum Machine (TEM). TEM sees a stream of sensory observations and
+actions (x and a). It’s objective is to predict the next sensory input. If these observations are arranged on a graph with any regularities,
+TEM can profit from these regularities to predict the sensory consequences of edges it has never previously taken. After learning
+these regularities, TEM can transfer them to new environments that have the same regularities, but different sensory observations.
+
+Principles
+TEM relies on two simple principles / components. First a map-like component that learns about the abstract structure shared across
+environments (Tolman), and second a conjunctive memory component that grounds this learned abstract structure to the current
+environment (Eichenbaum). We denote the map-like variables as g, and the grounded conjunctive variables as p.
+
+
+e3 Cell 183, 1–15.e1–e14, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                          ll
+Article                                                                                                                             OPEN ACCESS
+
+
+   Each grounded variable p is a conjunction, tying an abstract location g to a sensory experience x. Each abstract location, however,
+has the potential to instantiate many different grounded variables - one for each for possible sensory experience. An attractor network
+memory learns, after a single experience, which location-experience pair is valid in the current world. The opposite is also true - a
+sensory experience can re-instantiate the memory of a grounded variable i.e., the conjunctive memory process allows both abstract
+location to predict sensory experience, and sensory experience to predict abstract location.
+   Naturally, TEM can only predict a sensory observation should it have seen it before and formed a memory of its grounded variable.
+TEM re-instantiates memories of grounded variables via indexing from its abstract location, g, and so re-instantiating the correct
+grounded variable requires TEM to index using the same abstract location code as when the memory of grounded variable was
+formed.
+   This puts strong constraints on the types of representations TEM must learn. First, it must learn a structural map-like code that
+transferably path-integrates such that g is the same when returning to a state (so the correct memory is indexed). Second it must
+learn representations g that are different for different states - so that each state can have a separate memory attached to it. These
+two constraints are fundamental to TEM representations, and are shown to be satisfied by grid-cell and other entorhinal codes.
+
+Generative model
+The generative model sees an action a, combines this with its previous g to predict the next abstract location in its cognitive map g
+which then proposes candidate grounded variables. An attractor network pattern completes these candidates, suppressing those
+that have not been experienced before, to restore a memory of the appropriate grounded variable p. The restored memory/grounded
+variable then predicts sensory observation x. This is presented as a graphical model (Figure S2A) and also schematically (Figure S3).
+
+Inference Model
+The inference model sees a sensory observation x, retrieves a memory of grounded variable best related to this sensory observation,
+then infers the next g from both the previous g (and action a) and this memory of grounded variable. p is then re-inferred using the best
+estimate of g and the new x. This new grounded variable p is used to update memory weights, M. This is presented as an inference
+model (Figure S2B) and also schematically (Figure S4).
+
+Training
+Both the generative and inference models have weights that must be learnt. The objective of training is for the generative model to
+predict the sensory input, x, and for the inference model to infer the generative model’s latent variables, [p, g], from the sensory input.
+The resulting training algorithm (Figure S2C) involves an interplay between generative and inference models, in which the generative
+model takes the current state of the inference model and (from this) predicts its next state (including the next sensory data). This leads
+to errors between the predicted and inferred/observed variables at each level [p, g, x]. The weights in both networks are adjusted
+along a gradient that reduces these errors using backpropagation through time.
+  The model is trained in multiple different environments, differing in size and sensory experience. When entering a new environment,
+network weights are retained but Hebbian weights M are reset. The most important weights are those that transition g as they encode
+the structure of the map. They must ensure (1) that each location in the map has a different g representation (so a unique memory can
+be built), (2) that arriving at the same location after different actions causes the same g representation (so the same memory can be
+retrieved) - a form of path integration for arbitrary graph structures. For example, the relation ‘‘uncle’’ must cause the same change in
+g as father followed by brother, but different from brother followed by father (‘non-associative’ relationships, not just associative ones
+seen in 2d graphs). These transition weights are shared between generative and inference models, though other weights are not.
+Shared weights are atypical for variational autoencoders, but are important for biological considerations. At each step we compared
+what was inferred to what was predicted from the inferred at the previous time-step - we add up the losses for a sequence and then
+update the weights.
+
+Hierarchies in the map
+When representing tasks that have self repeating structure (as ours do), it becomes efficient to hierarchically organize your cognitive
+map. In this spirit, we separate our model into multiple parallel streams, each as described above (i.e., each stream takes in x and
+temporally smooths it (each stream with a different learned smoothing constant), each stream’s g can transition via path integration
+and each stream’s p is a conjunction between the g and the filtered x), where each stream can learn weights to represent the world at
+different scales. These streams are only combined when retrieving memories (grounded variables p) in the attractor network. We pro-
+vide further details on this in Details about embedded hierarchy.
+
+Model flow summary
+The inference model is the one that sees sensory data xt at each time-step t. It is ‘awake’ and transitions through time on its own
+inferring gt and pt at each time-step. The inference model infers the new abstract location gt before inferring the new grounded var-
+iable pt . In other words latent variables g and p are inferred in the following order gt , pt , gt + 1 , pt + 1 , gt + 2 /. This flow of information is
+shown in a schematic in Figure S2 green.
+
+
+
+                                                                                                   Cell 183, 1–15.e1–e14, November 25, 2020 e4
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+           ll
+      OPEN ACCESS                                                                                                                                     Article
+
+   Independently, at each time-step, the generative model asks ‘are the inferred variables from the inference model what I would have
+predicted given my current understanding of the world (weights)’. I.e., 1) Is the inferred gt the one I would have predicted from gt1 . 2)
+Is the inferred pt the one I would have predicted from gt . 3) Is xt what I would have predicted from pt . This leads to errors (at each
+timestep) between inferred and generative variables gt and pt , and between sensory data xt and its prediction from the genera-
+tive model.
+   At then end of a sequence, these errors are accumulated, with both inference and generative models updating their parameters
+along the gradient that matches each others variables and also matches the data.
+   Since the inference model runs along uninterrupted, it’s activity at one time-step influence those at later time-steps. Thus when
+learning (using back-propagation through time - BPTT), gradient information flows backward in time. This is important as, should
+a bad memory be formed at one-time step, it will have consequences for later predictions - thus BPTT allows us to learn how to
+form memories and latent representations such that they will be useful many steps into the future.
+
+Detailed algorithmic description
+Generative architecture
+TEM has a generative model (Figure S2A) which factorises as
+                                                                 Y
+                                                                 T
+                                       pq ðx%T ; p%T ; g%T Þ =         pq ðxt jpt Þpq ðpt jMt1 ; gt Þpq ðgt jgt1 ; at Þ
+                                                                 t=1
+
+
+Mt1 represents the agent’s memory composed from past hippocampal representations p<t . q are parameters of the generative
+model. The initial pq ðg1 jg0 ;a1 Þ = pq ðg1 Þ, i.e not conditioned on any prior variables. The model can be described by a sequence of com-
+putations represented by the following equations:
+
+
+                                                                                                                           
+State transition                                                                                                gt  N ð$m = fg ðgt1 + Wa gt1 Þ;
+                                                                                                                s = fsg ðgt1 ÞÞ
+Entorhinal input to hippocampus                                                                                 g~t = Wrepeat fdown ðgt Þ
+Retrieve memory                                                                                                 pt  N ðm = attractorðgt ; Mt1 Þ; s = fðmÞÞ
+Sensory prediction                                                                                              xt  Catðfx ðpt ÞÞ
+Repeat process for the next timestep                                                                            /gt + 1 /pt + 1 /xt + 1 /
+
+
+
+   We pictorially show these processes in Figure S3 (just consider the blue stream initially, the second red stream will make sense in
+Details about embedded hierarchy). We note that the various weights used in the network are describes in Table S2.
+   To predict where we will be, we can transition from our current location based on our heading direction (i.e., path integration). Wa is
+a set of learnable weights for each available action (or alternatively the output of an MLP with a as its input) and fg is a activation func-
+tions that thresholds at ± 1.
+   Once TEM has transitioned, it then retrieves a memory indexed by it’s believed location. Memories are retrieved via an attractor
+network (details Retrieval using an attractor network). fsg is a simple multi layer perceptron (MLP).
+   After the memory has been retrieved, sensory information is extracted in order to predict the current observation. Our sensory sen-
+sory data is represented in a one-hot encoding (a vector with a single entry of 1 and all other entries 0) where each element in the
+vector corresponds to a different sensory experience, and so we model it with a categorical distribution Cat. The function fx ð/Þ is
+softmaxðfd ðwx WTtile pt + bx ÞÞ, where Wtile is a fixed matrix (described in Inference architecture), wx is a scalar weight, and fd is a
+MLP for ‘decompressing’ into the correct input dimensions.
+
+Inference architecture
+We have just defined the generative model, however to do anything interesting we need to be able to infer the posterior over the hid-
+den variables. Unfortunately, due to the inclusion of memories, as well as other non-linearities, the posterior pq ðgt ; pt jx%t ; a%t Þ is
+intractable. We therefore turn to approximate inference, and in particular the variational autoencoder framework (Kingma and Well-
+ing, 2013; Rezende et al., 2014). Here the inference distribution is parametrised by a neural network, which during training learns how
+to infer.
+   The split between inference and generative networks is analogous to the idea of the sleep-wake algorithm. The inference network is
+‘awake’ and observes the world, seeing each state as it transitions through the environment. The generative network is used during
+‘sleep’ for training and where it compares ‘sleep’ generated variables to the inferred ‘awake’ ones. This allows training of both net-
+works such that the inference network and generative network learn to align themselves i.e., the generative network learns to predict
+both sensory data and the variables inferred by the learned inference network (a.k.a recognition distribution) which, in turn, learns to
+appropriately map sensory events to latent variables.
+
+
+
+e5 Cell 183, 1–15.e1–e14, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                                               ll
+Article                                                                                                                                                OPEN ACCESS
+
+
+   In defining our approximate recognition distributions, qf ð/Þ, we make critical decisions that respect our proposal of map-structure
+information separated from sensory information as well as respecting certain biological considerations. We use a recognition distri-
+bution that factorises as
+                                                                Y
+                                                                T
+                                      qf ðg%T ; p%T jx%T Þ =          qf ðgt jx%t ; Mt1 ; gt1 ; at Þqf ðpt jx%t ; gt Þ
+                                                                t=1
+
+
+See Figure S4 for inference model schematic. f denote parameters of the inference network. The variational posterior can be ex-
+pressed by the following equations.
+
+
+Compress sensory observation                                                                                               xct = fc ðxt Þ
+Temporally filter sensorium                                                                                                xft = ð1  af Þxft1 + af xct
+Sensory input to hippocampus                                                                                               ~t = Wtile wp fn ðxft Þ
+                                                                                                                           x
+Retrieve memory                                                                                                            pxt = attractorð~xt ; Mt1 Þ
+                                                                                                                                       
+Infer entorhinal   2
+                                                                                                                           gt  qf ðgt px ; gt1 ; at Þ
+                                                                                                                                             t
+Entorhinal input to hippocampus                                                                                            g~t = Wrepeat fdown ðgt Þ
+                                                                                                                                     
+Infer hippocampus                                                                                                          pt  N $m = fp ðg   ~ t $~                 ~ t ÞÞ
+                                                                                                                                                                  ~t ; g
+                                                                                                                                                     xt Þ; s = f ðx
+Form memory                                                                                                                Mt = hebbianðMt1 ; pt Þ
+Repeat process for next observation                                                                                        /xt + 1 /gt + 1 /pt + 1 /
+
+
+   We pictorially show this process (with no Hebbian memory storage) in Figure S4 (just consider the blue stream initially, the second
+red stream will make sense in Details about embedded hierarchy). We now explain step by step in words, offering further details and
+hopefully some intuition.
+   We take our input xt , which is a one-hot encoding of sensory experience (e.g., each element in the vector corresponds to a different
+sensory experience), and compress it via fc ðxt Þ. We compress from a one-hot to a two-hot encoding to reduce the size of the resulting
+network and ease computation (shown in Figure S4).
+   We then smooth this compressed representation over time using exponential filtering with filtering parameter af . We note that
+although the exponential smoothing appears over-simplified, it approximates the Laplace transform with real coefficients. Cells of
+this nature have been discovered in LEC (Tahvildari  et al., 2007; Tsao et al., 2018).
+   Next, we normalize the representation using fn xft which demeans then applies a rectified linear activation followed by unit normal-
+ization. These representations are then scaled by the scalar weight wp , and then multiplied by a fixed weight matrix Wtile (which gives
+the appropriate hippocampal dimension - all dimensions shown in Table S2) to give x    ~t which is TEM’s sensory input to hippocampus.
+   We are now ready to infer where we are in the graph. We factorise our posterior on g as
+                                        qf ðgt jx%t ; Mt1 ; gt1 ; at Þ = qf ðgt jgt1 ; at Þqf ðgt jx%t ; Mt1 Þ
+
+To know where we are, we can path integrate (the first distribution, equivalent to the generative distribution described above) as well
+as use sensory information that we may have seen previously (second distribution). The second distribution (optional) provides in-
+formation on location given the sensorium. Since memories link location and sensorium, successfully retrieving a memory given sen-
+sory input allows us to refine our location estimate. We use ~   xt as the input to the attractor network to retrieve the memory associated
+with the current sensorium, pxt . We use MLPs with input WTrepeat pxt to parametrise the mean and variance of the distribution (Wrepeat is a
+fixed matrix described below). This factored distribution is a Gaussian with a precision weighted mean - i.e., we refine our generated
+location estimate with sensory information.
+   For Bayesian connoisseurs, we note that, unlike pt , these retrieved memories pxt are not random variables in the generative model
+and are therefore not inferred. Instead they are part of the function in the inference model that learns the approximate posterior on gt .
+Nevertheless they share similarities to pt , e.g., they have the same dimension and are pressured to learn similar representations (see
+Section ‘Optimization’). Biologically, they can be thought of as memories cued only by sensory input, and not inferred from the com-
+bination of sensory and structural input.
+   Now that we have inferred where we are, we are ready to form a new memory - infer our hippocampal representation. After the the
+entorhinal representation is down-sampled using fdown ð/Þ, we then multiply by a fixed weight matrix Wrepeat (which gives the appro-
+priate hippocampal dimension - all dimensions shown in Table S2) to give g           ~ t . We define the mean of the inferred hippocampal rep-
+resentation as the element wise multiplication of ~  xt and ~
+                                                            gt followed by an activation function. We choose the leaky rectified linear unit
+activation function (additionally threshold at ± 1) to create sparsity and ensure the only active hippocampal cells are those that
+receive both map-structure and sensory information. We note that the two fixed weight matrices are designed such that their appli-
+cation, followed by an element wise product between x      ~t and g ~ t , is equivalent to an outer product followed by reshaping to a vector
+(Figure S4 bottom-left).
+
+
+
+                                                                                                          Cell 183, 1–15.e1–e14, November 25, 2020 e6
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+          ll
+     OPEN ACCESS                                                                                                                Article
+
+Memories
+Storage using Hebbian learning
+Memories of hippocampal cell representations are stored in Hebbian weights between hippocampal cells. We choose Hebbian
+learning, not only for its biological plausibility, but to also allow rapid learning when entering a new environment. We use the following
+learning rule to update the memory:
+                                                                         b t Þðpt + p
+                                                     Mt = lMt1 + hðpt  p          b t ÞT
+
+where bp t represents place cells generated from inferred grid cells. l and h are the rate of forgetting and remembering respectively.
+We note than many other types of Hebbian rules also work.
+  Notably, unlike the generative network, there is no requirement for a memory in the inference network. However, including such a
+memory allows the network to refine the path integration with landmark information before creating its place code and therefore
+speeds learning dramatically. However, representations in the main paper are observed both in networks that include an inference
+memory and those that do not.
+  In networks that do use an inference memory, we can either use the same memory matrix as the generative case (as the brain pre-
+sumably does), or we can use a separate memory matrix. Best results (and those presented) were when two separate matrices were
+used. We used the following learning rule for the inference based matrix: Mxt = lMxt1 + hðpt  pxt Þðpt + pxt ÞT , where pxt is the retrieved
+memory with the sensorium as input to the attractor.
+Retrieval using an attractor network
+To retrieve memories, similarly to Ba et al. (2016), we use an attractor network of the form
+                                                         ht = fp ðkht1 + Mt1 ht1 Þ
+
+where t is the iteration of the attractor network and k is a decay term. The input to the attractor, h0 , is from the grid cells or sensorium
+ ~ t or ~
+(g      xt ) depending on whether memories are being retrieved for generative or inference purposes respectively. The output of the
+attractor is the retrieved memory. We choose the number of iterations as 5.
+
+Details about embedded hierarchy
+Though not a requirement, we embed TEM with the notion of hierarchical scales. TEM abstract location and grounded variable (mem-
+ory) representations, gt and pt respectively, now come in different streams (hierarchies/modules) indexed by superscript f - pft and gft .
+This allows the learning of higher frequency statistics of the environment that can be reused across learned lower frequency statistics,
+improving the speed of learning and reducing the number of weights that need to be learnt. Additionally, the separation into hierar-
+chical scales helps to provide a unique code for each position; even if the same stimulus appears in several locations of one envi-
+ronment, since the surrounding stimuli, and therefore the larger scale hippocampal cells, are likely to be different.
+   TEMs hierarchy is consistent with the hierarchical scales observed across both grid cells (Stensola et al., 2012) and place cells
+(Kjelstrup et al., 2008), and with lateral entorhinal cortex receiving sensory information in hierarchical temporal scales (Tsao
+et al., 2018).
+   Implementation wise, this means our network has several parallel streams of the procedure described above, each indexed by the
+superscript f. Each stream has its own learnable parameters (e.g., temporal filtering coefficients in the approximate Laplace trans-
+form af - a smaller af means a longer temporal smoothing window). Each stream also uses its own Wftile and wfp . We schematically
+show an example of two separate streams in Figures S3 and S4for the generative and inference network respectively.
+   We use 5 parallel streams, indexed stream 1-5. Each stream receives the same input and is identical except for the following points.
+
+   1. The input to each stream is smoothed with an exponential kernel that is learnt from the data. Each stream can therefore learn a
+      different smoothing kernel (leading to different temporal scales). (Note that a population of exponential kernels forms a Laplace
+      Transform with real coefficients, as observed in LEC in rodents [Tahvildari et al., 2007; Tsao et al., 2018] and monkeys [Bright
+      et al., 2020]).
+   2. We build in an asymmetry in the connectivity of the memory attractor, so that memory recollection is in a particular order (see
+      below). This sets up a situation where the network can profit from learning different temporal scales when smoothing x for each
+      stream, and different spatial frequencies for each stream’s structural representation g. Memories are most stable if large scales
+      can influence small scales but not vice versa (the memory first attracts to the gist and then fills in the details). This does not
+      affect accuracy but improves learning speed.
+   3. The number of neurons are smaller in the streams with higher index (large scales need fewest place cells).
+   4. The place cells from stream 1 predict the raw unsmoothed sensory data (see Figure S3). Stream 1 is then encouraged to learn
+      small scales, as it must change rapidly to predict different observations at adjacent nodes.
+
+ Hence, although all of the scales in the model are learnt (and could in principle all be the same), these conditions ensure that the
+model profits from learning a hierarchy.
+ The asymmetry in the memory retrieval is as follows (asymmetry only for the generative memory)
+
+
+
+e7 Cell 183, 1–15.e1–e14, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                              ll
+Article                                                                                                                  OPEN ACCESS
+
+
+   1. M is only allowed connections from stream f 0 to f, where f 0 Rf, i.e., M is an upper triangular block matrix. This means that stream
+      1 receives information from all other streams, whereas stream 5 only receives information from steam 5. This biases smaller
+      scale information in the streams with lower f indices (e.g., streams 1-2), and larger scale information in the streams with higher
+      f index (e.g., streams 3-5)
+   2. The attractor, in the generative network, stops early for the streams with higher index. Stream 5 only gets 1 iteration, stream 4
+      gets 2 iterations, and stream 1 gets 5 iterations.
+
+  One can also use an asymmetry in the state transitions. By default, each stream has its own Wa (the action dependent transitions
+weight from gt1 to gt ), though a similar hierarchy to the connections in M can be imposed. These asymmetries do not affect accuracy
+but do improves learning speed.
+
+Weights in the network
+For clarity, we discuss the different weights used in the network. First though, there is an important distinction in the types of weights
+spoken about; network weights and Hebbian weights. Network weights are learned by backpropagation, whereas Hebbian weights
+updates are implemented in the forward computations of the network itself - this is why these weights can store memories (Ba et al.,
+2016). These forward computations get ‘back-propagated’ through and provide the network weights with appropriate error signals -
+thus backprop (gradient descent) must learn how to use Hebbian learning.
+   The different explicitly mentioned weights in the network are detailed in Table S1. We note that there will be other weights matrices
+in TEM where we have used a MLP function, though they simply serve as function approximators.
+
+Interplay of backprop and Hebbian learning
+What does it mean that ‘backprop (gradient descent) must learn how to use Hebbian learning’?
+Intuitive answer
+The ‘‘abstract location’’ cells and sensory representations are the input to the Hebbian Matrix that form the memory. At recall time, to
+recall the right sensory code, you need to activate the right ‘abstract location’ cell representation. If you have never taken this path to
+that location, you need to path integrate to activate the right cell representation. This is what we mean by ‘‘Learning to use the mem-
+ory.’’ It needs to form representations which will put the right activity pattern on the input of the memory at the right time. This is
+difficult because we want to learn them via gradient descent, but the gradients depend on what is in the memory! It is solved using
+backpropagation through time where the partial derivatives account for the effect of the memory. This means the memory itself
+must be differentiable, even though we are not optimizing its Hebbian weights. This is what we meant by ‘thus backprop (gradient
+descent) must learn how to use Hebbian learning’
+Machine learning answer
+The trick is that the computations of Hebbian updates (as well as the attractor dynamics) can be embedded in the forward propa-
+gation of an ANN. So the whole process of taking sensory and action inputs at each time-step, inferring the grid cells, inferring
+the place cells, path integration, Hebbian memories and retrieving memories is just one BIG artificial neural network. All of those
+aforementioned computations are differentiable, and so, on receiving a training signal, backprop can pass gradients though the
+whole big ANN and update the network weights. Backprop learning the network weights can then be seen as a slow ‘outer
+loop’ learning of general structure, whereas the Hebbian learning is the fast ‘inner loop’ learning the particular world.
+
+Summary of model key points
+  1. The environments are graph structures, and the ‘agent’ wanders around from node to node observing a single sensory object
+     at a time at each node. The agent must try to predict the sensory experiences at each time step.
+  2. This is not a reinforcement learning problem as the agent does not choose the actions. They are provided. Instead it is a sen-
+     sory prediction problem.
+  3. The model is not given any location information. The only information it is given is the current sensory input and the actions/
+     relation that leads to the next sensory input.
+  4. Sensory input does not contain any information about spatial location. The sensory input is simply a (1-hot) vector of length N
+     (number of objects) with a single non-zero element identifying which object is currently being experienced. This 1-hot vector is
+     compressed to make a distributed representation at the input of LEC, and then subsequently temporally smoothed. There is no
+     information about location in the input.
+  5. Although we use graphical models to describe the problem, the network itself is not a graph neural network. It has no notion of
+     edges or nodes, as in GNNs. It simply predicts the next observation in time. The network consists of two parts - 1) a path inte-
+     gration network that must learn to predict the next memory 2) a memory network that combines the location of the path inte-
+     grator with the current sensory stimuli to form a memory of what was observed where.
+  6. All representations are learnt. We called g abstract locations as they learn knowledge only about the structure of the problem.
+     We called p grounded locations, not because they are supplied to the model, but because, unlike abstract locations, they are
+     ‘‘sensorially grounded.’’ That is, the network ties them to particular sensory experiences. We have clarified terminology in an-
+     swers below, but it is critical to understand that all representations are learnt.
+
+
+
+                                                                                           Cell 183, 1–15.e1–e14, November 25, 2020 e8
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+          ll
+     OPEN ACCESS                                                                                                              Article
+   7. Actions are provided in the form of a one-hot vector and the network must learn to understand these vectors in a meaningful
+      way. For example it must learn that transitioning a g representation first by a ‘right’ action and second by a ‘left’ action pro-
+      duces the same g representation - this is not an obvious realization from a one-hot vector alone. Similarly in family trees, a
+      one-hot vector provides no information as to how the relations add up to mean the same thing e.g., mother + father = uncle.
+      This is the true understanding of a family tree and that is what the network has to learn.
+      (i) To see this, consider the following: there are 10 different relations in our family tree. These are supplied to the network in 10-
+           vectors. So the relation grandparent might be [0 0 1 0 0 0 0 0 0 0]. There are also 45 sensory elements [people’s names], so
+           Jim might be [0 0 0 0 0 0 1 0 0 0 .0 0] (45 elements). At each timestep, these two vectors are the only things we give to the
+           network. It has to learn everything else. Because Jim may be a parent and a grandparent and a brother and an uncle,
+           different series of relations from different starting points can lead to Jim. To predict when the network will see Jim, it needs
+           to understand how these different relations relate to each other. This structural knowledge is implicitly represented in the
+           recurrent weights between g, such that the units g act as a location in an abstract family tree. But g knows nothing about
+           who is at that location. To recall who is at that location g must index p. p binds together the abstract location with the name
+           ‘‘Jim.’’ We call it grounded because it is grounded in sensory experience.
+      (ii) This mimics the classic distinction between cortical (network) and hippocampal (Hebbian) learning expressed, for example,
+            in complementary learning systems (McClelland et al., 1995) or by Marr, but here the network weights are optimized to con-
+            trol the Hebbian weights and therefore build efficient memories.
+   8. There are two types of weight. Network weights are learned through error backpropagation and are updated after one or many
+      runs through an environment. Hebbian weights are adjusted as part of the network computation on each timestep. They are
+      how the network remembers what is where in a new map. The network weights must learn to generalize relational structure
+      across environments. They act like weights in a modern recurrent neural network and are fixed when the network is run.
+      The Hebbian weights are never fixed. They constantly change to store the most recent memories of the network within an
+      environment.
+
+
+Optimization
+We wish to learn the parameters for both the generative model and inference network, q and f, by maximizing the evidence lower
+bound (ELBO), a lower bound on lnpq ðx%T ja%T Þ. Following Gemici et al. (2017) (see Whittington et al., 2018 supplementary material),
+we obtain a free energy
+                                                                    X
+                                                                    T
+                                                              F =          Eqf ðg<t ;p<t jx<t Þ½Jt 
+                                                                     t=1
+
+
+where
+                                                                                                                         
+                                                                 pq ðpt jMt1 ; gt Þ            pq ðgt jgt1 ; at Þ
+                               Jt = Eqf ð.Þ ln pq ðxt jpt Þ + ln                     + ln
+                                                                 qf ðpt jx%t ; gt Þ       qf ðgt jx%t ; Mt1 ; gt1 ; at Þ
+
+as a per time-step free energy. We use the variational autoencoder framework (Kingma and Welling, 2013; Rezende et al., 2014) to
+optimize this generative temporal model. The three error terms of this equation are depicted as orange arrows in Figure S2.
+  Up to this point the model definition is probabilistic and capable of a Bayesian treatment of uncertainty. However, in the tasks
+examined in this manuscript there is no uncertainty, so there is no need for this complexity. Hence, we use a network of identical
+architecture but only using the means of the above distributions - i.e., not sampling from the distributions. We then use the following
+surrogate loss function to mirror the ELBO:
+                                                                         X
+                                                                         T
+                                                              Ltotal =         Lxt + Lpt + Lgt
+                                                                         t=1
+
+
+with Lxt being a cross entropy loss, and Lpt and Lgt are squared error losses between ‘inferred’ and ‘generated’ variables - in an equiv-
+alent way to the Bayesian energy function.
+  It is also possible to speed up learning with some augmented losses: As part of Lxt we include losses between sensory experience
+and 3 different generative model predictions - those generated directly from the inferred pt , and also those generated ancestrally
+through the layers of the network i.e., gt /pt /xt and gt1 /gt /pt /xt . When using memory in inference, Lpt includes a memory
+loss between the retrieved memory and the inferred pt .
+  We use backpropagation through time truncated to 25 steps - this means we roll forward the inference network for 25 steps, collect
+the errors and then backpropagate. We then roll forward the inference network from where we left off etc - i.e., we do not use a sliding
+window. Longer BPTT lengths are useful as getting an early pt wrong will form a bad memory, which then influences the memory
+retrieval many timesteps into the future. We limit it to 25 for reasons of computational efficiency. We optimize with ADAM (Kingma
+and Ba, 2014) with a learning rate that is annealed from 1e  3 to 1e  4. Initially we down-weight costs not associated with prediction
+
+
+
+e9 Cell 183, 1–15.e1–e14, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                  ll
+Article                                                                                                                      OPEN ACCESS
+
+
+(Lgt and Lpt ). We do not train on vertices that the agent has not seen before. We use tensorflow (Abadi et al., 2016) to implement the
+model, and code is available at http://www.github.com/djcrw/generalising-structural-knowledge.
+
+Simulation details
+All the tasks described below are best ‘solved’ if the underlying structure is learned, even though each structure is different. We now
+describe the details for the types of graphs we considered, as well as the simulation details.
+   For all simulations presented above, we use the additional memory module (two separate memory matrices) in grid cell inference,
+but introduce it gradually during training via a weighting term to the variance of qf ðgt jx%t ; Mt1 Þ. Each time the agent enters a new
+environment, both memory matrices, M, are reset (all weights zero). Asides from when otherwise stated, the agent randomly diffuses
+through each environment.
+   The agent is initially randomly placed in each environment. The agent changes to a completely new environment after a certain
+number of steps ( 2000-5000 for the 2D graph worlds, lower for smaller environments/ tasks). For 2D graph worlds, typically after
+200  300 environments, the agent has fully learned the structure and how to address memories. This equates to  50000 gradient
+updates (1 gradient update per block of 25 steps). For smaller worlds, learning is much faster.
+   We now describe the dimensions of variables (summarized in Table S2). We use ns = 45 (the number of different sensory objects),
+ns = 10 (the compressed sensory dimension) and 5 different scales/modules. The number of TEM entorhinal cells in each scale/mod-
+ule are ½30; 30; 24; 18; 18, and the number of TEM entorhinal cells that project to TEM hippocampus, nf are ½10; 10; 8; 6; 6 (i.e., the first
+1/3 entorhinal cells in each scale/module). Thus the number of hippocampal cells in each scale/module are ½100; 100; 80; 60; 60 i.e.,
+ns multiplied by each nf . l and h both start low and then rise to 0.9999 and 0.5 respectively during training.
+   As mentioned in Section ‘Task details’, for each task we train on environments of different sizes - this means a true abstract rep-
+resentation must be learned and not just one that is a template map. The learned map must generalize to different sized worlds.
+   We now describe additional simulation details specific to each task.
+
+Transitive inference
+When the agent navigates these line graph environments, the actions, a, given to TEM are two dimensional with the first element
+describing higher/lower and the second element by how much.
+
+Social hierarchy
+When the agent navigates these graph, the actions, a, given to TEM are a one-hot encoding of relations such as ‘child of’, ‘grand-
+parent of’, ‘sibling of’ etc. There are 10 available actions overall.
+
+2D graphs
+We run simulations in either 6-connected graph worlds, or 4-connected graph worlds. The action is a one-hot encoding - either 4 or 6
+dimensional depending on square or hexagonal worlds respectively.
+  For diffusive behavior, the agent has a slight bias for straight paths to facilitate exploration in these larger worlds. We show all TEM
+learned entorhinal cells in Figures S5A–S5D for a hexagonal and a square environment, and all hippocampal cells in Figure S5E for a
+hexagonal environemnt. We note that even in hexagonal worlds TEM sometimes learns hexagonal grid-like cells and sometimes
+square grid-like cells.
+  For non-diffusive behavior (e.g., simulations involving object vector cells), we bias the agents transition behaviors to head toward
+shiny objects (for object vector cells) or spend more time near boundaries (for border cell representations). For object-vector cell sim-
+ulations, we also use an additional distribution in grid cell inference: qf ðgt jst Þ, where st is an indicator saying whether the agents is at
+the location of a ‘shiny’ state. This means that the entorhinal cells can know when it is at a ‘shiny’ object state. From this, the network
+builds its own representation encoding vectors from the shiny states. We let this knowledge go to only a singe scale module for which
+we change fg ð.Þ to a leaky rectified linear unit additionally thresholded at 1. We make one further change to the generative network to
+encourage the learning of vector representations, by not telling the generative model what action, at , was taken. This encourages it to
+build representations of what actions will likely be taken (as governed by behavior). Interestingly, this phenomena is observed in sleep
+(generative) replay - sequences of head direction activations are divorced from replay of sequences of awake activity locations (Bran-
+don et al., 2012).
+
+Hexagons versus squares
+In the main text we presented grid cells that have a hexagonal tiling pattern. However hexagons are not all we find. For example
+square grid cells can be found in both hexagonal and square worlds. Importantly periodic representations are always found.
+   We note that, like Cueva and Wei (2018) and (Banino et al. (2018), a higher ratio of grid to band cells is observed if regularisation of
+grid cell activity is used (encouraging the square of grid activity to be low). A recent theoretical paper (Sorscher et al. (2019) proved
+analytically that the key determinant to hexagon versus square is how the grid cell activity is regularised. Non-negativity constraints,
+or regularisation with a dominant 3rd order term enforce wavevector triplets leading to hexagonal grid cells.
+
+
+
+
+                                                                                            Cell 183, 1–15.e1–e14, November 25, 2020 e10
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+          ll
+     OPEN ACCESS                                                                                                                Article
+
+Complex spatial tasks
+We increase the backpropagation through time truncation to 100 so that gradient information has access to the whole state space.
+The number of TEM entorhinal cells in each scale/module are ½18; 18; 15; 15; 15, and the number of TEM entorhinal cells that project
+to TEM hippocampus, nf are ½6; 6; 5; 4; 4 (i.e., the first 1/3 entorhinal cells in each scale/module). Thus the number of hippocampal
+cells in each scale/module are ½60; 60; 50; 40; 40 i.e., ns multiplied by each nf .
+  We show additional examples of cells that ‘chunk’ as well as those that don’t, from TEM’s hippocampal and entorhinal layers in
+Figures S5F and S5G.
+
+Analysis of remapping data: Preserved place cell-grid cell relationships across environments despite remapping
+Experimental prediction
+Our theoretical framework predicts place cells and grid cells retain their relationships across environments - despite place cell re-
+mapping - to allow generalisation of structural knowledge encoded by grid cells. More specifically, our framework predicts the
+following to be true: 1) As has been previously observed experimentally (Fyhn et al., 2007), our framework predicts that when an an-
+imal is moved from one environment to a structurally similar environment but with different sensory experiences, place cells will un-
+dergo remapping (e.g., Figure 4E main text), and grid cells will realign (e.g., Figure 4A main text). 2) As has also been previously
+observed experimentally (Fyhn et al., 2007), we predict the grid cell correlation structure (i.e., relationships between grid cells) within
+a module will be preserved across environments. 3) Despite realignment and remapping, we predict that, within a grid module, a
+given place cell will retain its relationship with a given grid cell across environments. For example, if a given place cell’s firing field
+is in a given grid cell’s firing field in one environment, it should remap to a location in a second structurally similar environment
+that is also in a firing field of that grid cell (Figure 6 main text).
+   We empirically test for a preserved place cell-grid cell relationship across environments in two datasets from different remapping
+experiments, in which both grid and place cells were recorded across different environments. We first briefly describe the experi-
+mental setup of the experiments, followed by the details of the analyses and results that support our prediction in both datasets.
+We additionally demonstrate that these results cannot be explained by the place and grid cells not remapping or realigning, and,
+as has been previously shown (Fyhn et al., 2007), that the correlation structure of grid cells is preserved across environments.
+Dataset 1 - Barry et al., 2012
+In the first dataset (Barry et al., 2012) - dataset 1 - both place and grid cells were recorded from rats in two different environments. The
+environments were geometrically identical 1m2 arenas that were in distinct locations in the recording room, and differed in their sen-
+sory (texture/visual/olfactory) experiences. Each of seven rats had recordings from both environments in MEC and hippocampal
+CA1. Each recording day consisted of five twenty-minute trials, in which the rat free foraged in the environments. In between trials
+the rat was taken out of the arena. Of the five trials on a given day, trials 1 and 5 were in one environment, which the animal is familiar
+with (having spent at least 100 minutes in the environment), and trials 2-4 were exposures to a second, novel environment. We can
+therefore test for preserved place cell-grid cell relationships both within and across environments in this dataset.
+   Barry et al. (2012) sought to establish the effects of environmental novelty on grid and place cell properties, finding an increase in
+grid scale and decrease in grid score, as well as an increase in place cell field sizes in novel environments. This effect reduced with
+exposure to the novel environment over the course of trials 2-4, such that grid and place cells on trial 4 had properties most com-
+parable to those on trials 1 and 5 (Barry et al., 2012). We therefore restrict our analyses of the second environment to trial 4. Further
+details about the experimental setup can be found in Barry et al. (2012).
+Dataset 2 - Chen et al., 2018
+We repeat our analyses in a second dataset (Chen et al., 2018) - dataset 2. In dataset 2, both place and grid cells were recorded as
+mice free foraged in both real and virtual reality environments. These real and virtual environments provide the two different environ-
+ments for the across environment measures of place cell-grid cell relationships. We do not have a ‘within environment’ condition for
+this dataset. As described in full in Chen et al. (2018), in the virtual reality environment the mice were head-constrained such that head
+movements were constrained to rotations in the horizontal plane while the mouse runs on a Styrofoam ball. Screens and projectors
+projected a virtual environment around the mouse and onto the floor from a viewpoint that moves with the rotation of the ball. Hence
+this system allows expression of free foraging spatial navigation behavior, analogous to that in the real world.
+   Both the real and virtual reality environments were square, and size 60cm2 . Trials in the real and virtual environments were 20 and 40 mi-
+nutes long, respectively. Recordings were made in MEC and hippocampal CA1. (Chen et al., 2018) showed that spatial neuronal cell types
+that typically characterize 2-dimensional real space, including place cells and grid cells, could be measured in the virtual environment. Of
+the eleven mice that were trained in the virtual reality system, four had recordings from both place and grid cells, and could therefore be
+included in our analyses. Further details about the experimental setup and virtual reality system can be found in Chen et al. (2018).
+   Details of the number of cells recorded in each animal are found in Table S3.
+
+QUANTIFICATION AND STATISTICAL ANALYSIS
+
+Data analyses to test for preserved place cell-grid cell relationship
+We tested the prediction that a given place cell maintains its relationship with a given grid cell across environments using two mea-
+sures. First, whether grid cell activity at the position of the peak place cell activity is correlated across environments (gridAtPlace), and
+
+
+e11 Cell 183, 1–15.e1–e14, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                  ll
+Article                                                                                                                     OPEN ACCESS
+
+
+second, whether the minimum distance between the peak place cell activity and a peak of grid cell activity is correlated across en-
+vironments (minDist; normalized to the corresponding grid scale).
+
+Data pre-processing and critical controls
+In the tests presented later, we show results for raw data where we take several steps (with different strictness levels) to avoid
+possible confounds. Results are shown for all combinations of these choices in Table S4. These include:
+
+Defining a grid-score cut-off to ensure entorhinal cells were grid cells
+To ensure we are robust to the quality of grid cells entering the analysis, we consider several different grid score cut-offs. We use cut-
+offs of 0, 0.3 and 0.8. Using less stringent grid cut offs allows more cells and animals into the analysis (Table S3). We would expect our
+effect to be weaker when reducing the grid score cut off, as the resulting rate maps are likely to be less representative of the grid cell
+population. Both grid score and scale were computed as in Barry et al. (2012).
+
+Fitting idealized grids to ensure grid-peaks were well-defined
+We fit the recorded grid cell rate maps to an idealized grid cell formula (Equation 6 from Stemmler et al., 2015), and use this ideal grid
+rate map to give grid cell firing rates and locations of grid peaks (Figures S6A–S6C). This leads to a very strenuous control as it en-
+sures that results cannot be driven by any differences across grid cells apart from grid phase, grid scale and grid angle (which are the
+only fitted parameters). This additionally allowed us to use grid peaks that were outside the box. We only fitted idealized grids
+in situations where we also defined a grid-score cut off (g = 0.8) to ensure good model fits.
+
+Removing place cells at borders to ensure effects are not driven by border cells.
+Here we removed all cells whose peaks were %10% of environment width from the border. The reason we wish to account for border
+effects is because non-grid MEC cells (such as border cells) rather than grid cells may drive place cell remapping to the borders. We
+have this criteria for all our analyses.
+
+Ensuring cells have actually remapped
+Though not data-preprocessing, we ensure that any results could not be confounded by place cells and/or grid cells not remapping/
+realigning (i.e., the animal thinking it was still in the same box!). We test this by examining the distributions of spatial correlations ob-
+tained when correlating a given place or grid cell’s rate map in one environment with its rate map in a second visit to that same envi-
+ronment (within environments; only possible in dataset 1) or its rate map in a different environment (across environments). In dataset
+1, we found that all the grid cells realigned across environments and the place cells remapped, with spatial correlation coefficients
+around 0 and distributions similar to those observed in hippocampal global remapping experiments (Fyhn et al., 2007) (Figures S6D
+and S6E). On the other hand, spatial correlations were high upon a second visit to the same environment. Distributions of spatial cor-
+relations near 0 for both place and grid cells across environments were also found in dataset 2 (Figures S6F and S6G). These results
+suggest that, as expected, grid cells realigned across the environments and the place cells accordingly underwent global remapping;
+global place cell remapping generally accompanies grid realignment (Fyhn et al., 2007). That the place and grid cell spatial correla-
+tions were near zero means it would be a non-trivial result should the place and grid cell relationship be preserved.
+
+Computing the measures
+We first perform the data-preprocessing, making each cell pass the appropriate checks.
+ We would like to know whether the relationship between place and grid cell pairs is preserved across environments. We propose 2
+measures.
+
+   1) Does a given grid cell fire similarly at the respective peaks of a given place cell in both environments? We take a place
+      cell and look at its peak in both environments, which we call P1 and P2. We then take a grid cell, and look at its firing rate at P1 in
+      env1 - we call this X. We look at its firing rate in env2, we call that Y. This gives us a datapoint [X,Y]. We then do this again for the
+      next grid cell, which gives another datapoint. We loop through all the grid cells and place cells for the same animal. Then start
+      again for the next animal. We can then plot all these points on a graph, and find the correlation coefficient - this is the gridAt-
+      Place measure (Figure S7A).
+   2) Does a given grid cell peak at a similar distance from the respective peaks of a given place cell in both environments?
+      For this ‘‘MinDist’’ measure, we do the same process as above, but X is now the minimum distance of a grid peak in env1 from
+      P1, and Y is the minimum distance of a grid peak in env2 from P2. We normalize X,Y by grid scale of that grid cell. Note that the
+      minDist measure is only calculated in analyses that fit idealized grids (to cells with grid score 0.8) to ensure that grid peaks are
+      estimated effectively.
+
+  For the place cells, we analyzed cells defined as place cells in Barry et al. (2012) and Chen et al. (2018). Locations of place cell
+peaks were simply defined as the location of maximum activity in a given cell’s rate map.
+
+
+
+
+                                                                                            Cell 183, 1–15.e1–e14, November 25, 2020 e12
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+           ll
+     OPEN ACCESS                                                                                                                 Article
+
+   We require each place-grid pair to come from the same animal, but we do not require that the place and grid cells were simulta-
+neously recorded i.e., a place cell may be paired with a grid cell from a different recording session.
+   Note: If there were only a single grid frequency (or module) in entorhinal cortex, TEM would predict a near perfect correlation across
+environments between gridAtPlace scores for each grid-cell place-cell pair. However, if either (1) place cells are influenced by phases
+of more than a single grid module or (2) place cells predominantly received input from a single grid module, but we (the experimenter)
+do not know which module (as is the case), then we should not predict perfect correlations, only non-zero correlations.
+
+Statistical testing
+To test the significance of this correlation and ensure it is not driven by bias in the data, we generated a null distribution by permuting
+the place cell peak (5000 times) and recomputing the measures and their correlation across trials. We use two possible ways of
+permuting. First, we choose a position randomly (but still passing our pre-processing steps). Second we choose a position from
+another recorded cell (cells from same and other animals to get enough combinations). We then examine where the correlation co-
+efficient of the non-shuffled data lies relative to the null correlation coefficients to determine its statistical significance. These analyses
+were carried out separately for both datasets. Again, results from both procedures (for all tests) are reported in Table S4.
+
+Which cell types generalize their structure across environments?
+As a brief interlude before the main result, we first test whether the correlation structure of each cell type generalizes across
+environments.
+
+Grid cells realign and keep their correlation structure
+Indeed, although grid cells realign across environments, their correlation structure is preserved (Fyhn et al., 2007). Although this has
+been previously demonstrated, we also showed it to be true by demonstrating that the correlation structure between the grid cells
+was itself correlated (i.e., preserved) across environments. More specifically, we calculated the grid cell by grid cell spatial correlation
+matrix in one environment, and correlated its upper triangle with that of the correlation matrix in the other environment (a correlation
+matrix of the same grid cells, but computed in a different environment). We tested this in the single animal with the most recorded grid
+cells across both environments in each dataset (in a rat with 15 grid cells in dataset 1 [comparing trials 1 and 4], and a mouse with 13
+grid cells in dataset 2). This was significant relative to a null distribution generated by permuting grid cell-grid cell pair correlations in
+both dataset 1 (r = 0.55, p <0.001; Figure S7B) and dataset 2 (r = 0.95, p < 0.001; Figure S7D). These results are expected if the grid
+cells encode knowledge that generalizes across environments. A similar result has previously been reported in Yoon et al. (2013)
+which included in one of our datasets.
+  Place cells remap, only weakly retaining correlation structure across environments
+  We also found this effect to be weakly significant in place cells in dataset 1 (r = 0.31, p = 0.035; Figure S7C) and not significant in
+dataset 2 (r = 0.16, p = 0.21; Figure S7E).
+
+Preserved relationship between grid and place cells across environments
+Back to our main results in examining whether grid-cell place cell relationships are preserved across environments using our two
+measures (gridAtPlace and MinDist).
+Dataset 1 - Barry et al., 2012
+As a sanity check, we first confirmed these measures were significantly correlated within environments, i.e., correlated across two
+visits to the same environment (trials 1 and 5), when the cell populations have not remapped. We see that for both measures there is a
+significant correlation across the trials (the true correlation coefficient is above 95%of the null distribution of correlation coefficients;
+Figure S7F), for 445 place cell-grid cell pairs. This indicates that upon returning to the same environment, place cells and grid cells
+have retained their relationship with each other, as expected.
+   We then tested across environments, i.e., visits to two different environments (trials 1 and 4), to assess whether our predicted non-
+random remapping relationship between grid and place cells exists. Here we also find significant correlations for all combinations of
+measures, preprocessing decisions and statistical tests (Table S4). Data for the most stringent/conservative set of inclusion criteria
+(grid score > 0.8, leaving 115 cell pairs) are shown in (Figure S7G, gridAtPlace p < 0:005, minDist p < 0:05).
+Dataset 2 - Chen et al., 2018
+In this dataset, we only have measures for across environments, i.e., visits to the real and virtual worlds. We again found that the
+gridAtPlace measure was significant across all combinations of measures, preprocessing decisions and statistical tests (Table
+S4). Here the minDist measure is trending significance (but note this dataset has far fewer cell pairs (Table S4). Figure S7H shows
+data for the 64 pairs that survived the most stringent inclusion criteria (gridAtPlace p < 0:05, minDist p = 0:0524)
+
+Remarks
+Together, these are the first analyses demonstrating non-random place cell remapping based on neural activity, and provide evi-
+dence for a key prediction of our model: that place cells, despite their remapping and grid realignment across environments, retain
+their relationship with grid cells.
+
+
+
+e13 Cell 183, 1–15.e1–e14, November 25, 2020
+ Please cite this article in press as: Whittington et al., The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through
+ Generalization in the Hippocampal Formation, Cell (2020), https://doi.org/10.1016/j.cell.2020.10.024
+
+
+
+
+                                                                                                                                 ll
+Article                                                                                                                     OPEN ACCESS
+
+
+Analysis of lap-specificity
+We followed Sun et al. (2020) in their definition of ESR cells. For each cell, we have t = 15 trials each of n = 4 laps of a l = 8 loop. We 1)
+Average over trials to get a cell’s activity profile over 4 laps, 2) compute the spatial activity as the average across laps, 3) find the
+spatial bin of peak spatial activity, s, 4) subtract spatial activity from lap activity (for each lap) to give model-corrected (MC) activity
+and 5) get MC activity at location s. This gives a vector of 4 numbers which is the ESR activity.
+  Sun et al. (2020) used permutation testing to determine whether cells were ESR cells or not, but since we have no noise we use
+another measure. We define non-spatial cells to be those with peak ESR activity / peak spatial activity over 1.25.
+
+Remapping in non-spatial task analysis
+To determine ESR correlations, the ESR activity in one environment was correlated with the ESR activity in another. Similarly for
+spatial correlations we correlated spatial activity.
+  Because we only had, at most, 250 place cells in TEM for each environment, we considered 6 different environments and
+computed the ESR correlations and spatial correlations for each cell in each environment pair to increase the number of reliability
+of our distributions.
+  3 x
+   pt is an intermediary variable retrieved via the memory Mt1 from xt —i.e., it represents x%t and Mt1 in the posterior for <.
+
+
+
+
+                                                                                           Cell 183, 1–15.e1–e14, November 25, 2020 e14
+                                                                                                                                                          ll
+Article                                                                                                                                             OPEN ACCESS
+
+
+
+Supplemental Figures
+
+
+
+
+Figure S1. Task Schematics for TEM, Related to Figures 1 and 3
+(A) Learning to predict the next sensory observation in environments that share the same structure but differ in their sensory observations. TEM only sees the
+sensory observations and associated action taken, it is not told about the underlying structure - this must be learned. (B) Transitive inference graph. When a new
+node (red) is seen to be one higher, all other (dotted) relations can be inferred i.e., 3 higher. (C) Example graph for a social hierarchy. (D) Example graph for 2D
+structure. (E) A complex task embedded in a spatial world. This is a schematic representation of the state space for the task in Sun et al. (2020). Each lap is of
+length 4 as the sensory objects (A, B, C, D) repeat every 4 nodes. There are 3 laps in total, and that defines the true state-space as a reward, r, is given every 3 laps.
+            ll
+      OPEN ACCESS                                                                                                                                    Article
+
+
+
+
+Figure S2. Full TEM Model, Related to Figure 2
+(A) Generative model. (B) Inference model. Circled/ boxed variables are stochastic/ deterministic. Dashed arrows/boxes are optional as explained in the text. (C)
+Schematic to show the model flow in the neural network. Depiction of TEM at three time-points, with each time-point described at a different level of detail. Green/
+red show inference and generative networks. Time point t  1 shows the overall Bayesian logic, t shows network implementation, t + 1 describes each
+computation in words. Circles depict neurons (blue is g, red is x, blue/red is p); shaded boxes depict computation steps; arrows show learnable weights (green
+and red are weights in inference and generative networks); looped arrows describe recurrent attractor. Black lines between neurons in attractor describe Hebbian
+weights M. Wa are learnable, action dependent, transition weights. Wrepeat and Wtile are fixed weights that make the dimensions of the structural (blue) and
+sensory (red) inputs, respectively, to the attractor the same. Yellow arrows show training errors. We note we do not show the temporal filtering of sensory data x in
+this schematic.
+                                                                                                                                               ll
+Article                                                                                                                                   OPEN ACCESS
+
+
+
+
+Figure S3. Computations in TEM Generative Model, Related to Figure 2
+This shows each computation, as described in Generative architecture, making clear the fixed Wtile and Wrepeat matrices perform appropriate dimension changes,
+though we note that the matrices may not be the sole computation in each step. Attractor dynamics are described in Retrieval using an attractor network. Red/
+Blue boxes describe two different ‘streams’.
+            ll
+      OPEN ACCESS                                                                                                                                  Article
+
+
+
+
+Figure S4. Computations in TEM Inference Model, Related to Figure 2
+This shows each computation, as described in Inference architecture, making clear the fixed Wtile and Wrepeat matrices perform appropriate dimension changes
+ensuring the entorhinal and sensory input to hippocampus have the same dimension. We note that the matrices may not be the sole computation in each step.
+Red/Blue boxes describe two different ‘streams’. In the bottom left, we show that multiplying together the representation after the Wtile and Wrepeat operations is
+equivalent to an outer product.
+                 ll
+Article    OPEN ACCESS
+
+
+
+
+          (legend on next page)
+           ll
+      OPEN ACCESS                                                                                                                         Article
+
+
+
+
+Figure S5. Further TEM Cell Representations, Related to Figures 4 and 7
+(A/B) Raw/smoothed structural cells, g, learned by TEM in diffusive behavior. C/D) Raw/smoothed learned TEM entorhinal cells, g, when trained on a square
+graph environment. D) E) Hippocampal cells, p, learned by TEM during diffusive behavior. (F) Random sample of TEM hippocampal cells when trained on 4-lap
+task of Sun et al. (2020). (G) Random sample of TEM entorhinal cells when trained on 4-lap task of Sun et al. (2020).
+                                                                                                                                                         ll
+Article                                                                                                                                            OPEN ACCESS
+
+
+
+
+Figure S6. Fitting Ideal Grid Maps and Analysis of Real Data Showing Grid Cells Realign and Place Cells Remap, Related to Figure 6
+(A-C) Ideal grid. We fit an idealized grid rate map using the formula from Stemmler et al. (2015) to the original grid cell rate maps to remove any possible confounds
+and to ensure that we obtain accurate grid cell peaks. (A) An example original grid cell rate map. (B) An idealized rate map fit to that in (A). (C) Accurate finding of
+grid cell peaks (white crosses) on the idealized grid rate map, which also allows peaks that extend outside the box to be used (red crosses). D-E) Grid realignment
+and place cell remapping across environments in dataset 1. (D) Histograms showing the distributions of spatial correlations for place and grid cells both within and
+across environments. (E) Bar plots showing the mean ( ± SEM) of these distributions. F-G) Grid realignment and place cell remapping across environments in
+dataset 2. (F) and (G) are same analyses as (D) and (E) but with dataset 2. They demonstrate distributions of spatial correlations near 0 for dataset 2. (G) has its axis
+locked to that of (E) for visualization.
+   ll
+OPEN ACCESS         Article
+
+
+
+
+              (legend on next page)
+                                                                                                                                                            ll
+Article                                                                                                                                               OPEN ACCESS
+
+
+
+
+Figure S7. Schematic of Analysis Showing Preserved Grid-Place Relationships after Remapping, with Corresponding Results, Related to
+Figure 6
+A) Schematic explaining the gridAtPlace analysis. Specifically how the scatterplot is generated. Note that in this figure original grid cell rate maps are shown,
+rather than ideal grid cell rate maps (Figures S6A–S6C) that were used to generate the main text figures. B-C) The grid cell correlation structure is preserved
+across environments in dataset 1. B) Dataset 1. Scatterplot shows the correlation across environments of the spatial correlations of grid cell-grid cell pairs (i.e., the
+correlation of the upper triangle of two grid cell by grid cell correlation matrices: one from environment 1 and one from environment 2). The histogram shows this
+correlation coefficient was significant relative to a null distribution of correlation coefficients obtained by permuting grid cell-grid cell pairs. (C) Same as A for place
+cells. D-E) Replication of preserved grid cell correlation structure across environments in dataset 2. D and E are the same format as (B) and (C). F-G) Preserved
+relationship between place and grid cells across environments in dataset 1. The scatterplots show the correlation of a given measure across trials, where each
+point is a place cell-grid cell pair. The histogram plots show where this correlation (gray line) lies relative to the null distribution of correlation coefficients. The p
+value is the proportion of the null distribution that is greater than the unshuffled correlation. (F) gridAtPlace (top) and minDist (bottom) measures are strongly
+significantly correlated over two trials within the same environment, as expected given the same place and grid code should be present. (G) These measures are
+also significantly correlated across the two different environments, providing evidence that place and grid cells retain their relationship across environments. (H)
+Replication of the preserved relationship between place and grid cells across environments in dataset 2. The gridAtPlace measure is significantly correlated at
+p<0.05 across real and virtual worlds and the minDist measure is trending very close to significance, replicating the preserved relationship between grid and place
+cells across environments.
+

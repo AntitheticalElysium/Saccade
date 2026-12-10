@@ -1,0 +1,22 @@
+{
+  "scope": "Exact score identity and differentiability of probability readouts; no learner, physical-scene or actor improvement established.",
+  "truth_probability": 0.2,
+  "optimal_forecast_probability": {
+    "one_sample_squared_error": 0.0,
+    "two_sample_mean_squared_error": 0.0,
+    "two_sample_fair_score": 0.2
+  },
+  "fair_identity_max_error": 2.220446049250313e-16,
+  "multicategory_readout_gradients": {
+    "first": [
+      0.3,
+      0.4,
+      -0.7
+    ],
+    "second": [
+      0.1,
+      0.7,
+      -0.8
+    ]
+  }
+}

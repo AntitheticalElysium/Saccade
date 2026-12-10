@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "kind": "wood",
+      "group": "appearance",
+      "episode": 58,
+      "t": 23,
+      "start": 0,
+      "cell": 68,
+      "shard": 26,
+      "slot": 20,
+      "rule_fix": [
+        7,
+        5
+      ],
+      "replay_max_pixel_difference": 0
+    },
+    {
+      "kind": "drink",
+      "group": "appearance",
+      "episode": 141,
+      "t": 207,
+      "start": 0,
+      "cell": 65,
+      "shard": 61,
+      "slot": 14,
+      "rule_fix": [
+        7,
+        2
+      ],
+      "replay_max_pixel_difference": 0
+    }
+  ],
+  "episodes_limit": 300,
+  "seed": 2031,
+  "source_sha256": {
+    "artifacts/experiments/20261031_fovea_shortcut_review/prepare.py": "9cedb60c00102c1d5fd90fb0d140af0779c9ac5ef9ee58d7da944256653cb089",
+    "artifacts/eda/replay.py": "8b1260907be37a02041eda713c4891e179bcc0dacecf10326bff393b0a41639b",
+    "artifacts/experiments/20261030_fovea_placement/placement_map.py": "20438e083989495c2467f2873cd5bb1d6b165e0243d46dc2aba2d5d262a1d219",
+    "artifacts/experiments/20261030_fovea_placement/map.json": "b8555379263cb53f2b563c23579421120931be94aa8a667284c4c15cbc90eee5",
+    "saccade/model.py": "7ea04a4957d2915c5dfbfb9a69ed5e44ae275d555bbea8e629edaa00330db148",
+    "saccade/train.py": "a1f6d55ecaa349e0815e868c184df831e79375ef91b1b1a3e76b68b29c60fa7f",
+    "saccade/eval/s1.py": "d08184057326d1ed1a0c885a9e5073c3ca5400e12110e5bc4ff38c0036f9039f"
+  },
+  "branches_sha256": "b6ba8d2800d11375b72655edaab620f991c53777beef71fb981939e14a716694"
+}

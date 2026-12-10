@@ -1,0 +1,39 @@
+{
+  "optimizer_moments_load": true,
+  "arm_backward": {
+    "random": {
+      "g1": 0.04173196107149124,
+      "parameters_with_grad": 93,
+      "only_denoiser_has_grad": true,
+      "all_finite": true
+    },
+    "guided": {
+      "g1": 0.04343678802251816,
+      "parameters_with_grad": 93,
+      "only_denoiser_has_grad": true,
+      "all_finite": true
+    }
+  },
+  "guided_fixations_changed_in_test": 5,
+  "matched_noise_rng": true,
+  "encoding_max_abs_difference": {
+    "p": 0.0,
+    "g": 0.0,
+    "v": 0.0,
+    "bp": 0.0,
+    "fix": 0.0,
+    "prev_action": 0.0
+  },
+  "catalogue_keep_parity": {
+    "kind": "wood",
+    "rows": 2,
+    "identical_old_outputs": true
+  },
+  "field_keep_parity": {
+    "rows": 2,
+    "identical_old_outputs": true
+  },
+  "monitor_preserves_cuda_rng": true,
+  "monitor_g1": 0.029060274362564087,
+  "peak_gpu_gib": 0.7277088165283203
+}

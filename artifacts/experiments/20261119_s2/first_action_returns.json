@@ -1,0 +1,1518 @@
+{
+  "gamma": 0.997,
+  "pairs": 764,
+  "choice_diagnostics": {
+    "1": {
+      "all": {
+        "pairs": 764,
+        "episodes": 355,
+        "model_do_probability": 0.6204188481675392,
+        "half_b_do_probability": 0.6040575916230366,
+        "model_tie_fraction": 0.7356020942408377,
+        "model_return_advantage_mean": 0.12678337699602021,
+        "simulator_return_advantage_mean": 0.2093586387717365,
+        "oracle_consensus_ordered_pairs": 161,
+        "always_do_agreement_on_oracle_consensus": 0.9937888198757764,
+        "model_agreement_on_oracle_consensus": 0.9037267080745341,
+        "model_gain_vs_noop": {
+          "mean": 0.18975785343190996,
+          "ci95": [
+            0.16131110337378154,
+            0.21936794048073255
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.019600785339826534,
+          "ci95": [
+            -0.027291801937672666,
+            -0.012574470180156875
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 6.544502715321736e-05,
+          "ci95": [
+            0.0,
+            0.0002089282410803138
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.01966623036697975,
+          "ci95": [
+            -0.026986585519899527,
+            -0.012784152917018086
+          ]
+        }
+      },
+      "except_diamond": {
+        "pairs": 750,
+        "episodes": 354,
+        "model_do_probability": 0.6226666666666667,
+        "half_b_do_probability": 0.5966666666666667,
+        "model_tie_fraction": 0.7306666666666667,
+        "model_return_advantage_mean": 0.12915000003327926,
+        "simulator_return_advantage_mean": 0.19460000002880892,
+        "oracle_consensus_ordered_pairs": 147,
+        "always_do_agreement_on_oracle_consensus": 0.9931972789115646,
+        "model_agreement_on_oracle_consensus": 0.9421768707482994,
+        "model_gain_vs_noop": {
+          "mean": 0.18396666669597228,
+          "ci95": [
+            0.15576232706375584,
+            0.21415108251828976
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.010633333332836628,
+          "ci95": [
+            -0.01600010460249747,
+            -0.005920470614609928
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 6.666666766007741e-05,
+          "ci95": [
+            0.0,
+            0.0002092123286825938
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.010700000000496705,
+          "ci95": [
+            -0.016105466408560733,
+            -0.005945887320660774
+          ]
+        }
+      },
+      "tree": {
+        "pairs": 150,
+        "episodes": 128,
+        "model_do_probability": 0.5466666666666666,
+        "half_b_do_probability": 0.53,
+        "model_tie_fraction": 0.88,
+        "model_return_advantage_mean": 0.06558333335444332,
+        "simulator_return_advantage_mean": 0.06,
+        "oracle_consensus_ordered_pairs": 9,
+        "always_do_agreement_on_oracle_consensus": 1.0,
+        "model_agreement_on_oracle_consensus": 1.0,
+        "model_gain_vs_noop": {
+          "mean": 0.06,
+          "ci95": [
+            0.026143790849673203,
+            0.10135135135135136
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "stone": {
+        "pairs": 150,
+        "episodes": 117,
+        "model_do_probability": 0.56,
+        "half_b_do_probability": 0.52,
+        "model_tie_fraction": 0.84,
+        "model_return_advantage_mean": 0.07583333334575097,
+        "simulator_return_advantage_mean": 0.04633333332836628,
+        "oracle_consensus_ordered_pairs": 8,
+        "always_do_agreement_on_oracle_consensus": 0.875,
+        "model_agreement_on_oracle_consensus": 0.9375,
+        "model_gain_vs_noop": {
+          "mean": 0.04649999999751647,
+          "ci95": [
+            0.013513513513513514,
+            0.08535714285182101
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": 0.00016666666915019353,
+          "ci95": [
+            0.0,
+            0.0005319149015431708
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.00033333333830038705,
+          "ci95": [
+            0.0,
+            0.0010565253378890913
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.00016666666915019353,
+          "ci95": [
+            -0.0005357142936970507,
+            0.0
+          ]
+        }
+      },
+      "coal": {
+        "pairs": 150,
+        "episodes": 130,
+        "model_do_probability": 0.7433333333333333,
+        "half_b_do_probability": 0.6866666666666666,
+        "model_tie_fraction": 0.5133333333333333,
+        "model_return_advantage_mean": 0.28675000006953877,
+        "simulator_return_advantage_mean": 0.3733333333830039,
+        "oracle_consensus_ordered_pairs": 56,
+        "always_do_agreement_on_oracle_consensus": 1.0,
+        "model_agreement_on_oracle_consensus": 0.9642857142857143,
+        "model_gain_vs_noop": {
+          "mean": 0.36000000004967053,
+          "ci95": [
+            0.2828947369389138,
+            0.4391891891917063
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.013333333333333334,
+          "ci95": [
+            -0.027586206896551724,
+            -0.003205128205128205
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.013333333333333334,
+          "ci95": [
+            -0.027950853494331757,
+            -0.0031847133757961785
+          ]
+        }
+      },
+      "iron": {
+        "pairs": 150,
+        "episodes": 115,
+        "model_do_probability": 0.7,
+        "half_b_do_probability": 0.7166666666666667,
+        "model_tie_fraction": 0.5866666666666667,
+        "model_return_advantage_mean": 0.16216666668653487,
+        "simulator_return_advantage_mean": 0.4333333334326744,
+        "oracle_consensus_ordered_pairs": 65,
+        "always_do_agreement_on_oracle_consensus": 1.0,
+        "model_agreement_on_oracle_consensus": 0.9076923076923077,
+        "model_gain_vs_noop": {
+          "mean": 0.3933333334326744,
+          "ci95": [
+            0.3157894736842105,
+            0.4724185169719592
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.04,
+          "ci95": [
+            -0.06391263983128552,
+            -0.0199966887417219
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.04,
+          "ci95": [
+            -0.06383178691409373,
+            -0.02
+          ]
+        }
+      },
+      "diamond": {
+        "pairs": 14,
+        "episodes": 12,
+        "model_do_probability": 0.5,
+        "half_b_do_probability": 1.0,
+        "model_tie_fraction": 1.0,
+        "model_return_advantage_mean": 0.0,
+        "simulator_return_advantage_mean": 1.0,
+        "oracle_consensus_ordered_pairs": 14,
+        "always_do_agreement_on_oracle_consensus": 1.0,
+        "model_agreement_on_oracle_consensus": 0.5,
+        "model_gain_vs_noop": {
+          "mean": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.5,
+          "ci95": [
+            -0.5,
+            -0.5
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.5,
+          "ci95": [
+            -0.5,
+            -0.5
+          ]
+        }
+      },
+      "water": {
+        "pairs": 150,
+        "episodes": 91,
+        "model_do_probability": 0.5633333333333334,
+        "half_b_do_probability": 0.53,
+        "model_tie_fraction": 0.8333333333333334,
+        "model_return_advantage_mean": 0.05541666671012839,
+        "simulator_return_advantage_mean": 0.06,
+        "oracle_consensus_ordered_pairs": 9,
+        "always_do_agreement_on_oracle_consensus": 1.0,
+        "model_agreement_on_oracle_consensus": 1.0,
+        "model_gain_vs_noop": {
+          "mean": 0.06,
+          "ci95": [
+            0.025157232704402517,
+            0.10273972602739725
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "4": {
+      "all": {
+        "pairs": 764,
+        "episodes": 355,
+        "model_do_probability": 0.6158376963350786,
+        "half_b_do_probability": 0.6112565445026178,
+        "model_tie_fraction": 0.5301047120418848,
+        "model_return_advantage_mean": 0.12962711096415547,
+        "simulator_return_advantage_mean": 0.2004717476369559,
+        "oracle_consensus_ordered_pairs": 206,
+        "always_do_agreement_on_oracle_consensus": 0.8883495145631068,
+        "model_agreement_on_oracle_consensus": 0.8203883495145631,
+        "model_gain_vs_noop": {
+          "mean": 0.18238771506446452,
+          "ci95": [
+            0.15195742688397532,
+            0.2138380114364909
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.01808403257249142,
+          "ci95": [
+            -0.02701645041116245,
+            -0.009801639786208951
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.008203568653957296,
+          "ci95": [
+            -0.015734048936169226,
+            -0.002045787761065076
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0019759454605496156,
+          "ci95": [
+            -0.0001992708683287429,
+            0.004432513201032599
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.02005997803304103,
+          "ci95": [
+            -0.029686579690771552,
+            -0.011591399168905827
+          ]
+        }
+      },
+      "except_diamond": {
+        "pairs": 750,
+        "episodes": 354,
+        "model_do_probability": 0.6193333333333333,
+        "half_b_do_probability": 0.604,
+        "model_tie_fraction": 0.5266666666666666,
+        "model_return_advantage_mean": 0.1321464170378705,
+        "simulator_return_advantage_mean": 0.1882723535938362,
+        "oracle_consensus_ordered_pairs": 193,
+        "always_do_agreement_on_oracle_consensus": 0.8808290155440415,
+        "model_agreement_on_oracle_consensus": 0.844559585492228,
+        "model_gain_vs_noop": {
+          "mean": 0.17850670286262585,
+          "ci95": [
+            0.14863256197972616,
+            0.21264091337877816
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.009765650731210348,
+          "ci95": [
+            -0.017154031946445325,
+            -0.003757308231407431
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.005653001035905584,
+          "ci95": [
+            -0.012049297745975714,
+            -0.00035181520615177784
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0020168297758132083,
+          "ci95": [
+            -0.00021018131673353216,
+            0.004523903435099377
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.011782480507023555,
+          "ci95": [
+            -0.018984415687896838,
+            -0.005836223502334983
+          ]
+        }
+      },
+      "tree": {
+        "pairs": 150,
+        "episodes": 128,
+        "model_do_probability": 0.5666666666666667,
+        "half_b_do_probability": 0.55,
+        "model_tie_fraction": 0.6533333333333333,
+        "model_return_advantage_mean": 0.0690813325755891,
+        "simulator_return_advantage_mean": 0.07072151720644472,
+        "oracle_consensus_ordered_pairs": 22,
+        "always_do_agreement_on_oracle_consensus": 0.7272727272727273,
+        "model_agreement_on_oracle_consensus": 0.6590909090909091,
+        "model_gain_vs_noop": {
+          "mean": 0.06121718918656093,
+          "ci95": [
+            0.025892042384812033,
+            0.10174325347252976
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.009504328019883773,
+          "ci95": [
+            -0.02556125907472948,
+            8.473144778887083e-05
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.007058102075367302,
+          "ci95": [
+            -0.021815873533096778,
+            0.001551420568424181
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0009231134512664596,
+          "ci95": [
+            -0.002687082592964876,
+            0.005815652940622619
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.010427441471150234,
+          "ci95": [
+            -0.026976706236396183,
+            -8.15166640495363e-06
+          ]
+        }
+      },
+      "stone": {
+        "pairs": 150,
+        "episodes": 117,
+        "model_do_probability": 0.5466666666666666,
+        "half_b_do_probability": 0.5433333333333333,
+        "model_tie_fraction": 0.6,
+        "model_return_advantage_mean": 0.08698908202216823,
+        "simulator_return_advantage_mean": 0.06384546393752433,
+        "oracle_consensus_ordered_pairs": 19,
+        "always_do_agreement_on_oracle_consensus": 0.7894736842105263,
+        "model_agreement_on_oracle_consensus": 0.7894736842105263,
+        "model_gain_vs_noop": {
+          "mean": 0.059527373141102444,
+          "ci95": [
+            0.015017312601091952,
+            0.11763680482416719
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.00431809079642188,
+          "ci95": [
+            -0.020858329162683247,
+            0.0062385165636884175
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.004235256711854222,
+          "ci95": [
+            -0.020312527490972464,
+            0.0061864078283740895
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0029929895580990194,
+          "ci95": [
+            -0.0008867427439365921,
+            0.007808033813086229
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.007311080354520899,
+          "ci95": [
+            -0.022902684184759506,
+            0.0010053243501734282
+          ]
+        }
+      },
+      "coal": {
+        "pairs": 150,
+        "episodes": 130,
+        "model_do_probability": 0.7433333333333333,
+        "half_b_do_probability": 0.6833333333333333,
+        "model_tie_fraction": 0.36666666666666664,
+        "model_return_advantage_mean": 0.29808983537963213,
+        "simulator_return_advantage_mean": 0.3734604222273159,
+        "oracle_consensus_ordered_pairs": 62,
+        "always_do_agreement_on_oracle_consensus": 0.9354838709677419,
+        "model_agreement_on_oracle_consensus": 0.9274193548387096,
+        "model_gain_vs_noop": {
+          "mean": 0.3694434552858663,
+          "ci95": [
+            0.2799813892822902,
+            0.4606807432987152
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.004016966941449648,
+          "ci95": [
+            -0.019641920887773726,
+            0.006328167409576181
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.006830840831279719,
+          "ci95": [
+            -0.021126385051729545,
+            0.0005198809843093288
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0044683213967612575,
+          "ci95": [
+            -0.003980741206113692,
+            0.014973277034207104
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.008485288338210904,
+          "ci95": [
+            -0.025054459883874315,
+            0.002804586146429771
+          ]
+        }
+      },
+      "iron": {
+        "pairs": 150,
+        "episodes": 115,
+        "model_do_probability": 0.67,
+        "half_b_do_probability": 0.7133333333333334,
+        "model_tie_fraction": 0.4066666666666667,
+        "model_return_advantage_mean": 0.15181884263403275,
+        "simulator_return_advantage_mean": 0.3726736769667882,
+        "oracle_consensus_ordered_pairs": 72,
+        "always_do_agreement_on_oracle_consensus": 0.9444444444444444,
+        "model_agreement_on_oracle_consensus": 0.8611111111111112,
+        "model_gain_vs_noop": {
+          "mean": 0.3407733871377025,
+          "ci95": [
+            0.26606013693405556,
+            0.42193944002190525
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.0319002898290857,
+          "ci95": [
+            -0.05830362303513077,
+            -0.010205443734156786
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.011218144157051847,
+          "ci95": [
+            -0.03278955336336493,
+            0.003210784434312192
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.0014932620065013372,
+          "ci95": [
+            -0.0006319468516743544,
+            0.004845074375202854
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.03339355183558703,
+          "ci95": [
+            -0.060171305025676296,
+            -0.012636046216533107
+          ]
+        }
+      },
+      "diamond": {
+        "pairs": 14,
+        "episodes": 12,
+        "model_do_probability": 0.42857142857142855,
+        "half_b_do_probability": 1.0,
+        "model_tie_fraction": 0.7142857142857143,
+        "model_return_advantage_mean": -0.005335714413436912,
+        "simulator_return_advantage_mean": 0.8540107142326556,
+        "oracle_consensus_ordered_pairs": 13,
+        "always_do_agreement_on_oracle_consensus": 1.0,
+        "model_agreement_on_oracle_consensus": 0.46153846153846156,
+        "model_gain_vs_noop": {
+          "mean": 0.39029908302010685,
+          "ci95": [
+            0.24104679057037384,
+            0.5332135167398238
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.46371163121254877,
+          "ci95": [
+            -0.6257649069793667,
+            -0.29112190308130687
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.14484111962101331,
+          "ci95": [
+            -0.36266621600589705,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": -0.00021428571428571446,
+          "ci95": [
+            -0.0007500000000000007,
+            0.0
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.46349734549826305,
+          "ci95": [
+            -0.6239577392243184,
+            -0.28855726352345795
+          ]
+        }
+      },
+      "water": {
+        "pairs": 150,
+        "episodes": 91,
+        "model_do_probability": 0.57,
+        "half_b_do_probability": 0.53,
+        "model_tie_fraction": 0.6066666666666667,
+        "model_return_advantage_mean": 0.05475299257793031,
+        "simulator_return_advantage_mean": 0.06066068763110789,
+        "oracle_consensus_ordered_pairs": 18,
+        "always_do_agreement_on_oracle_consensus": 0.7222222222222222,
+        "model_agreement_on_oracle_consensus": 0.7777777777777778,
+        "model_gain_vs_noop": {
+          "mean": 0.061572109561897174,
+          "ci95": [
+            0.02684377155892373,
+            0.1025712843487063
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": 0.0009114219307892618,
+          "ci95": [
+            -0.0006353116901127629,
+            0.002669589511200657
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0010773385960251743,
+          "ci95": [
+            4.188912851437429e-07,
+            0.0025468624154879015
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.00020646246643796912,
+          "ci95": [
+            -0.0014616244381220028,
+            0.0020224326649515467
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": 0.0007049594643512928,
+          "ci95": [
+            -0.0008045657593835791,
+            0.0024216284755667074
+          ]
+        }
+      }
+    },
+    "8": {
+      "all": {
+        "pairs": 764,
+        "episodes": 355,
+        "model_do_probability": 0.6158376963350786,
+        "half_b_do_probability": 0.5981675392670157,
+        "model_tie_fraction": 0.38089005235602097,
+        "model_return_advantage_mean": 0.11878466849741823,
+        "simulator_return_advantage_mean": 0.18091522882974478,
+        "oracle_consensus_ordered_pairs": 270,
+        "always_do_agreement_on_oracle_consensus": 0.7925925925925926,
+        "model_agreement_on_oracle_consensus": 0.7111111111111111,
+        "model_gain_vs_noop": {
+          "mean": 0.16239222977060525,
+          "ci95": [
+            0.1330587805765802,
+            0.19326157291233997
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.018522999059139532,
+          "ci95": [
+            -0.029047006959739084,
+            -0.009141103480639848
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.011711868053628985,
+          "ci95": [
+            -0.0207949928466534,
+            -0.003671456316710908
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.006196655498375623,
+          "ci95": [
+            0.0029602410667459987,
+            0.010142308888010751
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.02471965455751516,
+          "ci95": [
+            -0.03544271749015213,
+            -0.015085639677506904
+          ]
+        }
+      },
+      "except_diamond": {
+        "pairs": 750,
+        "episodes": 354,
+        "model_do_probability": 0.62,
+        "half_b_do_probability": 0.5906666666666667,
+        "model_tie_fraction": 0.37866666666666665,
+        "model_return_advantage_mean": 0.12110133678134935,
+        "simulator_return_advantage_mean": 0.16882405472900938,
+        "oracle_consensus_ordered_pairs": 257,
+        "always_do_agreement_on_oracle_consensus": 0.7821011673151751,
+        "model_agreement_on_oracle_consensus": 0.7295719844357976,
+        "model_gain_vs_noop": {
+          "mean": 0.16026561364185052,
+          "ci95": [
+            0.1308156678105827,
+            0.19333488399777085
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.008558441087158883,
+          "ci95": [
+            -0.016714603752221155,
+            -0.0015565895419005617
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.005622168969545471,
+          "ci95": [
+            -0.012765551867376119,
+            0.0006763335946372563
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.006316522827907137,
+          "ci95": [
+            0.002929243146735512,
+            0.010427019782471831
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.01487496391506602,
+          "ci95": [
+            -0.023047658280422285,
+            -0.007786768805237831
+          ]
+        }
+      },
+      "tree": {
+        "pairs": 150,
+        "episodes": 128,
+        "model_do_probability": 0.6,
+        "half_b_do_probability": 0.5633333333333334,
+        "model_tie_fraction": 0.44,
+        "model_return_advantage_mean": 0.0751657487932828,
+        "simulator_return_advantage_mean": 0.0732296472965363,
+        "oracle_consensus_ordered_pairs": 34,
+        "always_do_agreement_on_oracle_consensus": 0.6470588235294118,
+        "model_agreement_on_oracle_consensus": 0.5735294117647058,
+        "model_gain_vs_noop": {
+          "mean": 0.0635312423390171,
+          "ci95": [
+            0.02857148918483517,
+            0.10384941687658528
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.009698404957519212,
+          "ci95": [
+            -0.027135748635461632,
+            0.0007182816914072162
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.00902579517664391,
+          "ci95": [
+            -0.024767718433143078,
+            0.0006969535506895319
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.002178768734769318,
+          "ci95": [
+            -0.0019428492742673501,
+            0.0066527733804556
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.011877173692288532,
+          "ci95": [
+            -0.028386244224658075,
+            -0.0013599270528413822
+          ]
+        }
+      },
+      "stone": {
+        "pairs": 150,
+        "episodes": 117,
+        "model_do_probability": 0.5333333333333333,
+        "half_b_do_probability": 0.48,
+        "model_tie_fraction": 0.4666666666666667,
+        "model_return_advantage_mean": 0.06988101465433443,
+        "simulator_return_advantage_mean": 0.04235694202566624,
+        "oracle_consensus_ordered_pairs": 44,
+        "always_do_agreement_on_oracle_consensus": 0.5,
+        "model_agreement_on_oracle_consensus": 0.5568181818181818,
+        "model_gain_vs_noop": {
+          "mean": 0.04327793871631471,
+          "ci95": [
+            0.002351873311779416,
+            0.09606036614981008
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": 0.000920996690648472,
+          "ci95": [
+            -0.01821900392361434,
+            0.016262951038380928
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.0007555925923588794,
+          "ci95": [
+            -0.018350952601590635,
+            0.016214076767218134
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.01974617575716477,
+          "ci95": [
+            0.006345668793800081,
+            0.03653188171347461
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.018825179066516297,
+          "ci95": [
+            -0.03978670059575435,
+            -0.0032184112747353118
+          ]
+        }
+      },
+      "coal": {
+        "pairs": 150,
+        "episodes": 130,
+        "model_do_probability": 0.7166666666666667,
+        "half_b_do_probability": 0.6666666666666666,
+        "model_tie_fraction": 0.2866666666666667,
+        "model_return_advantage_mean": 0.26633091578691576,
+        "simulator_return_advantage_mean": 0.3444763192311037,
+        "oracle_consensus_ordered_pairs": 66,
+        "always_do_agreement_on_oracle_consensus": 0.9090909090909091,
+        "model_agreement_on_oracle_consensus": 0.8863636363636364,
+        "model_gain_vs_noop": {
+          "mean": 0.3418989022029737,
+          "ci95": [
+            0.2586598946832389,
+            0.4320147127977904
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.0025774170281300662,
+          "ci95": [
+            -0.01873760827318,
+            0.008153211656831198
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.005512707283417506,
+          "ci95": [
+            -0.020731938998069608,
+            0.003286301374986986
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.005903181906897195,
+          "ci95": [
+            0.00042209320811088466,
+            0.0157060408395181
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.00848059893502726,
+          "ci95": [
+            -0.02508289497643418,
+            0.0016843667996719579
+          ]
+        }
+      },
+      "iron": {
+        "pairs": 150,
+        "episodes": 115,
+        "model_do_probability": 0.6466666666666666,
+        "half_b_do_probability": 0.7066666666666667,
+        "model_tie_fraction": 0.28,
+        "model_return_advantage_mean": 0.14424354459757552,
+        "simulator_return_advantage_mean": 0.3295464077798382,
+        "oracle_consensus_ordered_pairs": 79,
+        "always_do_agreement_on_oracle_consensus": 0.9113924050632911,
+        "model_agreement_on_oracle_consensus": 0.7531645569620253,
+        "model_gain_vs_noop": {
+          "mean": 0.29647649113427627,
+          "ci95": [
+            0.2252574176573366,
+            0.3749252261656215
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.03306991664556189,
+          "ci95": [
+            -0.06356085155513014,
+            -0.00863776555660012
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.016132301644243206,
+          "ci95": [
+            -0.041292111285421366,
+            0.0036886636988280796
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.003459619958973475,
+          "ci95": [
+            -0.0003591857009369091,
+            0.009012550659053636
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.03652953660453537,
+          "ci95": [
+            -0.06573809967336834,
+            -0.013325341349172643
+          ]
+        }
+      },
+      "diamond": {
+        "pairs": 14,
+        "episodes": 12,
+        "model_do_probability": 0.39285714285714285,
+        "half_b_do_probability": 1.0,
+        "model_tie_fraction": 0.5,
+        "model_return_advantage_mean": -0.005322560998891355,
+        "simulator_return_advantage_mean": 0.8286566985119962,
+        "oracle_consensus_ordered_pairs": 13,
+        "always_do_agreement_on_oracle_consensus": 1.0,
+        "model_agreement_on_oracle_consensus": 0.34615384615384615,
+        "model_gain_vs_noop": {
+          "mean": 0.27631809381103606,
+          "ci95": [
+            0.08398288669522953,
+            0.4293973982983633
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.5523386047009601,
+          "ci95": [
+            -0.7570336246953014,
+            -0.3574616071428572
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.33794574755810297,
+          "ci95": [
+            -0.6483684226113956,
+            -0.11100003193320561
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": -0.00022480858366980789,
+          "ci95": [
+            -0.0007868300428443276,
+            0.0
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.5521137961172904,
+          "ci95": [
+            -0.7518688623181856,
+            -0.36390155978371774
+          ]
+        }
+      },
+      "water": {
+        "pairs": 150,
+        "episodes": 91,
+        "model_do_probability": 0.6033333333333334,
+        "half_b_do_probability": 0.5366666666666666,
+        "model_tie_fraction": 0.42,
+        "model_return_advantage_mean": 0.049885460074638226,
+        "simulator_return_advantage_mean": 0.054510957311902586,
+        "oracle_consensus_ordered_pairs": 34,
+        "always_do_agreement_on_oracle_consensus": 0.7352941176470589,
+        "model_agreement_on_oracle_consensus": 0.75,
+        "model_gain_vs_noop": {
+          "mean": 0.05614349381667086,
+          "ci95": [
+            0.022972528776364774,
+            0.09568608284427277
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": 0.0016325365047682866,
+          "ci95": [
+            -0.0015582062744158574,
+            0.004876159184858078
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.001804366664218389,
+          "ci95": [
+            -0.0007169607093448793,
+            0.004803545466492239
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.00029486778173092867,
+          "ci95": [
+            -0.0018403159344851942,
+            0.002572740166500137
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": 0.001337668723037358,
+          "ci95": [
+            -0.0024263356376268887,
+            0.00493297888072639
+          ]
+        }
+      }
+    },
+    "16": {
+      "all": {
+        "pairs": 764,
+        "episodes": 355,
+        "model_do_probability": 0.631544502617801,
+        "half_b_do_probability": 0.600130890052356,
+        "model_tie_fraction": 0.1793193717277487,
+        "model_return_advantage_mean": 0.12321876858271925,
+        "simulator_return_advantage_mean": 0.1839818935582348,
+        "oracle_consensus_ordered_pairs": 340,
+        "always_do_agreement_on_oracle_consensus": 0.7235294117647059,
+        "model_agreement_on_oracle_consensus": 0.6941176470588235,
+        "model_gain_vs_noop": {
+          "mean": 0.17273181285756617,
+          "ci95": [
+            0.14235975397285552,
+            0.20531878734845513
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.011250080700668597,
+          "ci95": [
+            -0.021821246247573124,
+            -0.0016224481263876107
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.009546257446971003,
+          "ci95": [
+            -0.019640775303163712,
+            -0.00029758940247410126
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.007866820481137942,
+          "ci95": [
+            0.002506629886773313,
+            0.013620618721608574
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.01911690118180654,
+          "ci95": [
+            -0.02980225766923971,
+            -0.009465969658641238
+          ]
+        }
+      },
+      "except_diamond": {
+        "pairs": 750,
+        "episodes": 354,
+        "model_do_probability": 0.6306666666666667,
+        "half_b_do_probability": 0.594,
+        "model_tie_fraction": 0.17866666666666667,
+        "model_return_advantage_mean": 0.12486584138466476,
+        "simulator_return_advantage_mean": 0.1721736643096606,
+        "oracle_consensus_ordered_pairs": 326,
+        "always_do_agreement_on_oracle_consensus": 0.7147239263803681,
+        "model_agreement_on_oracle_consensus": 0.6978527607361963,
+        "model_gain_vs_noop": {
+          "mean": 0.1661141931860248,
+          "ci95": [
+            0.1365453828661511,
+            0.197252275936268
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.006059471123635794,
+          "ci95": [
+            -0.015356133093021912,
+            0.0023446775491632824
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.005659176502535845,
+          "ci95": [
+            -0.01515465275772013,
+            0.0030272997975465507
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.00788886489051074,
+          "ci95": [
+            0.0023981043078452674,
+            0.013971649847088416
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.013948336014146539,
+          "ci95": [
+            -0.023108478220787657,
+            -0.0059493916997910845
+          ]
+        }
+      },
+      "tree": {
+        "pairs": 150,
+        "episodes": 128,
+        "model_do_probability": 0.6266666666666667,
+        "half_b_do_probability": 0.5433333333333333,
+        "model_tie_fraction": 0.18666666666666668,
+        "model_return_advantage_mean": 0.10941431806803043,
+        "simulator_return_advantage_mean": 0.10780504921894088,
+        "oracle_consensus_ordered_pairs": 50,
+        "always_do_agreement_on_oracle_consensus": 0.66,
+        "model_agreement_on_oracle_consensus": 0.61,
+        "model_gain_vs_noop": {
+          "mean": 0.10661368763162767,
+          "ci95": [
+            0.06173829041322514,
+            0.15595513891171647
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.001191361587313204,
+          "ci95": [
+            -0.00940003161594366,
+            0.006158025374601055
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.0026878445878275392,
+          "ci95": [
+            -0.009864493124754185,
+            0.0037632550774078944
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.001079541113343893,
+          "ci95": [
+            -0.007080624546502491,
+            0.009642491393913048
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.0022709027006570966,
+          "ci95": [
+            -0.011292557354953674,
+            0.006127853220587923
+          ]
+        }
+      },
+      "stone": {
+        "pairs": 150,
+        "episodes": 117,
+        "model_do_probability": 0.5566666666666666,
+        "half_b_do_probability": 0.4666666666666667,
+        "model_tie_fraction": 0.2733333333333333,
+        "model_return_advantage_mean": 0.07161998247051062,
+        "simulator_return_advantage_mean": 0.04125297755319051,
+        "oracle_consensus_ordered_pairs": 61,
+        "always_do_agreement_on_oracle_consensus": 0.4426229508196721,
+        "model_agreement_on_oracle_consensus": 0.5737704918032787,
+        "model_gain_vs_noop": {
+          "mean": 0.051983924765284815,
+          "ci95": [
+            0.004979112884812235,
+            0.10594927724044191
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": 0.01073094721209429,
+          "ci95": [
+            -0.010755372155540453,
+            0.03253028446445946
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": 0.010403813710256334,
+          "ci95": [
+            -0.010433361483458109,
+            0.03262233438913684
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.032152884722194956,
+          "ci95": [
+            0.010331860582598372,
+            0.057024996390802205
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.02142193751010067,
+          "ci95": [
+            -0.04609142720924764,
+            -0.0022490535185643915
+          ]
+        }
+      },
+      "coal": {
+        "pairs": 150,
+        "episodes": 130,
+        "model_do_probability": 0.71,
+        "half_b_do_probability": 0.6666666666666666,
+        "model_tie_fraction": 0.14,
+        "model_return_advantage_mean": 0.248724591445376,
+        "simulator_return_advantage_mean": 0.3422304824945012,
+        "oracle_consensus_ordered_pairs": 74,
+        "always_do_agreement_on_oracle_consensus": 0.8108108108108109,
+        "model_agreement_on_oracle_consensus": 0.8108108108108109,
+        "model_gain_vs_noop": {
+          "mean": 0.33467331798091315,
+          "ci95": [
+            0.25125340119630646,
+            0.4197881426693107
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.007557164513588124,
+          "ci95": [
+            -0.029100454837037302,
+            0.011577466073795189
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.00883166331641956,
+          "ci95": [
+            -0.03175568095436725,
+            0.009556533503507441
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.006086799329553944,
+          "ci95": [
+            -0.002086239354864361,
+            0.01806887153512519
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.01364396384314207,
+          "ci95": [
+            -0.03488342872991727,
+            0.00134541420217077
+          ]
+        }
+      },
+      "iron": {
+        "pairs": 150,
+        "episodes": 115,
+        "model_do_probability": 0.65,
+        "half_b_do_probability": 0.7266666666666667,
+        "model_tie_fraction": 0.12666666666666668,
+        "model_return_advantage_mean": 0.14115948262626954,
+        "simulator_return_advantage_mean": 0.3088167061007247,
+        "oracle_consensus_ordered_pairs": 90,
+        "always_do_agreement_on_oracle_consensus": 0.8555555555555555,
+        "model_agreement_on_oracle_consensus": 0.75,
+        "model_gain_vs_noop": {
+          "mean": 0.2778208548666588,
+          "ci95": [
+            0.21021162884359423,
+            0.352084451089895
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.03099585123406588,
+          "ci95": [
+            -0.06706282785482404,
+            -0.002376970609037581
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.02701197732383809,
+          "ci95": [
+            -0.06110249651504124,
+            0.0005598329529579888
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.004563256456345924,
+          "ci95": [
+            -0.0042125250686738565,
+            0.01641219721764777
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.0355591076904118,
+          "ci95": [
+            -0.06832026630495203,
+            -0.008221290669004955
+          ]
+        }
+      },
+      "diamond": {
+        "pairs": 14,
+        "episodes": 12,
+        "model_do_probability": 0.6785714285714286,
+        "half_b_do_probability": 0.9285714285714286,
+        "model_tie_fraction": 0.21428571428571427,
+        "model_return_advantage_mean": 0.03498272562135328,
+        "simulator_return_advantage_mean": 0.8165656033032801,
+        "oracle_consensus_ordered_pairs": 14,
+        "always_do_agreement_on_oracle_consensus": 0.9285714285714286,
+        "model_agreement_on_oracle_consensus": 0.6071428571428571,
+        "model_gain_vs_noop": {
+          "mean": 0.5272471524044257,
+          "ci95": [
+            0.3070629898243337,
+            0.7430532502583788
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.2893184508988544,
+          "ci95": [
+            -0.48191273240817517,
+            -0.08345833333333334
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.2177827366131401,
+          "ci95": [
+            -0.4320684508988544,
+            0.0
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": 0.006685869979023635,
+          "ci95": [
+            0.0,
+            0.023400544926582723
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": -0.29600432087787804,
+          "ci95": [
+            -0.5002769262277952,
+            -0.08358333333333336
+          ]
+        }
+      },
+      "water": {
+        "pairs": 150,
+        "episodes": 91,
+        "model_do_probability": 0.61,
+        "half_b_do_probability": 0.5666666666666667,
+        "model_tie_fraction": 0.16666666666666666,
+        "model_return_advantage_mean": 0.05341083231313713,
+        "simulator_return_advantage_mean": 0.060763106180945714,
+        "oracle_consensus_ordered_pairs": 51,
+        "always_do_agreement_on_oracle_consensus": 0.7058823529411765,
+        "model_agreement_on_oracle_consensus": 0.6764705882352942,
+        "model_gain_vs_noop": {
+          "mean": 0.05947918068563965,
+          "ci95": [
+            0.02563650981750452,
+            0.1009075614985518
+          ]
+        },
+        "model_gain_vs_always_do": {
+          "mean": -0.001283925495306063,
+          "ci95": [
+            -0.005923597927370899,
+            0.0035401492490865737
+          ]
+        },
+        "model_ties_do_gain_vs_always_do": {
+          "mean": -0.0001682109948503683,
+          "ci95": [
+            -0.00408606463967785,
+            0.003915286730751516
+          ]
+        },
+        "oracle_a_gain_vs_always_do": {
+          "mean": -0.004438157168885007,
+          "ci95": [
+            -0.011190075113380658,
+            0.0017428179103673128
+          ]
+        },
+        "model_gain_vs_oracle_a": {
+          "mean": 0.003154231673578943,
+          "ci95": [
+            -0.002748323559016632,
+            0.009237350954729742
+          ]
+        }
+      }
+    }
+  }
+}

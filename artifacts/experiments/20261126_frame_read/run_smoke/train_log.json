@@ -1,0 +1,26 @@
+[
+ {
+  "update": 30,
+  "g1": 0.001415270914003486,
+  "read_out_norm": 0.019943339750170708,
+  "motion_input_norm": 0.004602022003382444,
+  "score_prior": 1.0000007152557373,
+  "score_out_norm": 4.214185901219025e-05,
+  "place_amplitude_mean": 0.31252536177635193,
+  "place_phase_part_norm": 3.988141907029785e-05,
+  "rel_map_from_identity": 0.0011532636126503348,
+  "null_key_norm": 0.00016219494864344597,
+  "steps": 30936,
+  "calibration": {
+   "world_cells": 62,
+   "map_cells_world": 62,
+   "map_cells_expected": 62,
+   "nonmap_flagged_world": 0,
+   "offsets_exact_up_to_constant": 1.0
+  },
+  "memory_sec_per_update": 0.35479789574941,
+  "sec_per_update": 2.761379877726237,
+  "peak_allocated_GiB": 1.8554620742797852,
+  "peak_reserved_GiB": 2.2734375
+ }
+]

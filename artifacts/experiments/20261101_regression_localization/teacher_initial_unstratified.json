@@ -1,0 +1,726 @@
+{
+  "scope": "CPU float32 local pixel-mean derivatives, not parameter gradients or a joint-training intervention",
+  "plan_sha256": "aa687b88d2628c99ce9a12b20ce1b2db352154ba220bf7e1079fede88e047b86",
+  "models": {
+    "p1f": {
+      "sha256": "82b0ecc037a5d538597ed0639fe3823ca73046448cc9c6837704f8aada6e6271",
+      "g2_weight": 2.778276531913627,
+      "policies": {
+        "random": {
+          "frames": 512,
+          "centering_mean_gradient_max_difference": 0.0,
+          "groups": {
+            "all": {
+              "cells": 4608,
+              "loss": {
+                "mse": 0.0011060053948312998,
+                "nll": 2.259366035461426,
+                "beta": 0.06125006452202797,
+                "floor": 0.02417800948023796
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.03860112279653549,
+                "nll": 41.249473571777344,
+                "beta": 0.47448933124542236,
+                "centered": 0.47448933124542236
+              },
+              "floor_fraction_of_beta_value": 0.39474259609216544,
+              "beta_over_mse_derivative": 12.292112168509474
+            },
+            "map_day": {
+              "cells": 2313,
+              "loss": {
+                "mse": 0.0007798493024893105,
+                "nll": 2.274660110473633,
+                "beta": 0.026858652010560036,
+                "floor": 0.02005544677376747
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.028830012306571007,
+                "nll": 55.951087951660156,
+                "beta": 0.4523228704929352,
+                "centered": 0.4523228704929352
+              },
+              "floor_fraction_of_beta_value": 0.7467033999279732,
+              "beta_over_mse_derivative": 15.689305494671629
+            },
+            "map_night": {
+              "cells": 843,
+              "loss": {
+                "mse": 0.0028302466962486506,
+                "nll": 3.3150713443756104,
+                "beta": 0.06949923932552338,
+                "floor": 0.04842506721615791
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.07939253747463226,
+                "nll": 30.828704833984375,
+                "beta": 0.5964800715446472,
+                "centered": 0.5964800715446472
+              },
+              "floor_fraction_of_beta_value": 0.6967711831973096,
+              "beta_over_mse_derivative": 7.513049595312863
+            },
+            "hud": {
+              "cells": 750,
+              "loss": {
+                "mse": 0.0006658642669208348,
+                "nll": 0.9578825831413269,
+                "beta": 0.18343421816825867,
+                "floor": 0.005490368232131004
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.03220827132463455,
+                "nll": 16.625194549560547,
+                "beta": 0.4838431179523468,
+                "centered": 0.4838431179523468
+              },
+              "floor_fraction_of_beta_value": 0.02993099263025645,
+              "beta_over_mse_derivative": 15.02232495111523
+            },
+            "zombie": {
+              "cells": 30,
+              "loss": {
+                "mse": 0.005892305169254541,
+                "nll": 5.869580268859863,
+                "beta": 0.07016533613204956,
+                "floor": 0.02823156677186489
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.11394669115543365,
+                "nll": 75.02015686035156,
+                "beta": 0.7761796116828918,
+                "centered": 0.7761796116828918
+              },
+              "floor_fraction_of_beta_value": 0.40235774996835655,
+              "beta_over_mse_derivative": 6.811778418594992
+            },
+            "cow": {
+              "cells": 31,
+              "loss": {
+                "mse": 0.0057086581364274025,
+                "nll": 5.0608673095703125,
+                "beta": 0.06626451760530472,
+                "floor": 0.02858155407011509
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.10546073317527771,
+                "nll": 76.11644744873047,
+                "beta": 0.7658869624137878,
+                "centered": 0.7658869624137878
+              },
+              "floor_fraction_of_beta_value": 0.4313251662127399,
+              "beta_over_mse_derivative": 7.262295068069263
+            },
+            "skeleton": {
+              "cells": 14,
+              "loss": {
+                "mse": 0.010106520727276802,
+                "nll": 6.736222267150879,
+                "beta": 0.08916306495666504,
+                "floor": 0.03318649157881737
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.1479290872812271,
+                "nll": 63.85234451293945,
+                "beta": 0.8008735179901123,
+                "centered": 0.8008735179901123
+              },
+              "floor_fraction_of_beta_value": 0.3721999865633448,
+              "beta_over_mse_derivative": 5.413901570740962
+            },
+            "arrow": {
+              "cells": 8,
+              "loss": {
+                "mse": 0.03085455298423767,
+                "nll": 8.560406684875488,
+                "beta": 0.11385518312454224,
+                "floor": 0.028902443125844002
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.20205916464328766,
+                "nll": 57.93621063232422,
+                "beta": 0.7839099764823914,
+                "centered": 0.7839099764823914
+              },
+              "floor_fraction_of_beta_value": 0.2538526778726325,
+              "beta_over_mse_derivative": 3.8796061434099993
+            },
+            "coal": {
+              "cells": 15,
+              "loss": {
+                "mse": 0.0025670011527836323,
+                "nll": 3.5314815044403076,
+                "beta": 0.05694080516695976,
+                "floor": 0.03463975712656975
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.07577299326658249,
+                "nll": 55.077999114990234,
+                "beta": 0.6686961650848389,
+                "centered": 0.6686961650848389
+              },
+              "floor_fraction_of_beta_value": 0.6083468090238681,
+              "beta_over_mse_derivative": 8.824993394839902
+            },
+            "iron": {
+              "cells": 11,
+              "loss": {
+                "mse": 0.006092206109315157,
+                "nll": 6.433304309844971,
+                "beta": 0.0719618871808052,
+                "floor": 0.02527735009789467
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.12320663779973984,
+                "nll": 87.06194305419922,
+                "beta": 0.8334136605262756,
+                "centered": 0.8334136605262756
+              },
+              "floor_fraction_of_beta_value": 0.3512602446679169,
+              "beta_over_mse_derivative": 6.7643568188339565
+            }
+          },
+          "g2_logsigma_gradient_shift_if_only_floor_subtracted": 0.06717319632733032
+        },
+        "guided": {
+          "frames": 512,
+          "centering_mean_gradient_max_difference": 0.0,
+          "groups": {
+            "all": {
+              "cells": 4608,
+              "loss": {
+                "mse": 0.0010785835329443216,
+                "nll": 2.1575214862823486,
+                "beta": 0.07097648084163666,
+                "floor": 0.023270457983016968
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.03818107023835182,
+                "nll": 38.517887115478516,
+                "beta": 0.47241583466529846,
+                "centered": 0.47241583466529846
+              },
+              "floor_fraction_of_beta_value": 0.32786153535758156,
+              "beta_over_mse_derivative": 12.373038045192612
+            },
+            "map_day": {
+              "cells": 2151,
+              "loss": {
+                "mse": 0.0007688098703511059,
+                "nll": 2.2656056880950928,
+                "beta": 0.02766353264451027,
+                "floor": 0.020933251827955246
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.028969528153538704,
+                "nll": 54.116912841796875,
+                "beta": 0.44716110825538635,
+                "centered": 0.44716110825538635
+              },
+              "floor_fraction_of_beta_value": 0.7567092784915659,
+              "beta_over_mse_derivative": 15.43556753445998
+            },
+            "map_night": {
+              "cells": 765,
+              "loss": {
+                "mse": 0.002890196396037936,
+                "nll": 3.3295109272003174,
+                "beta": 0.07065723091363907,
+                "floor": 0.04937979578971863
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.08027897030115128,
+                "nll": 30.396198272705078,
+                "beta": 0.5965715646743774,
+                "centered": 0.5965715646743774
+              },
+              "floor_fraction_of_beta_value": 0.6988640108196877,
+              "beta_over_mse_derivative": 7.43123089940557
+            },
+            "hud": {
+              "cells": 1035,
+              "loss": {
+                "mse": 0.0006879297434352338,
+                "nll": 0.950127124786377,
+                "beta": 0.18438374996185303,
+                "floor": 0.005251104477792978
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.03211670741438866,
+                "nll": 16.63800048828125,
+                "beta": 0.4853508472442627,
+                "centered": 0.4853508472442627
+              },
+              "floor_fraction_of_beta_value": 0.028479215109137188,
+              "beta_over_mse_derivative": 15.112098540550265
+            },
+            "zombie": {
+              "cells": 25,
+              "loss": {
+                "mse": 0.005828214809298515,
+                "nll": 5.540166854858398,
+                "beta": 0.07331027835607529,
+                "floor": 0.03255942463874817
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.11367548257112503,
+                "nll": 69.73899841308594,
+                "beta": 0.7589909434318542,
+                "centered": 0.7589909434318542
+              },
+              "floor_fraction_of_beta_value": 0.4441317830032484,
+              "beta_over_mse_derivative": 6.676821828814011
+            },
+            "cow": {
+              "cells": 29,
+              "loss": {
+                "mse": 0.00607438525184989,
+                "nll": 5.026604175567627,
+                "beta": 0.0706888735294342,
+                "floor": 0.031811680644750595
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.11004681140184402,
+                "nll": 71.50537109375,
+                "beta": 0.7617024779319763,
+                "centered": 0.7617024779319763
+              },
+              "floor_fraction_of_beta_value": 0.4500238730145346,
+              "beta_over_mse_derivative": 6.921622428028048
+            },
+            "skeleton": {
+              "cells": 12,
+              "loss": {
+                "mse": 0.007334399968385696,
+                "nll": 5.346999645233154,
+                "beta": 0.08211361616849899,
+                "floor": 0.034842174500226974
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.13129423558712006,
+                "nll": 57.83183670043945,
+                "beta": 0.7843051552772522,
+                "centered": 0.7843051552772522
+              },
+              "floor_fraction_of_beta_value": 0.4243166496130197,
+              "beta_over_mse_derivative": 5.973645010156047
+            },
+            "arrow": {
+              "cells": 9,
+              "loss": {
+                "mse": 0.028866639360785484,
+                "nll": 8.265241622924805,
+                "beta": 0.11050522327423096,
+                "floor": 0.028895435854792595
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.1953458935022354,
+                "nll": 57.4720458984375,
+                "beta": 0.7816083431243896,
+                "centered": 0.7816083431243896
+              },
+              "floor_fraction_of_beta_value": 0.2614847968144037,
+              "beta_over_mse_derivative": 4.001150621143952
+            },
+            "coal": {
+              "cells": 16,
+              "loss": {
+                "mse": 0.0025147763080894947,
+                "nll": 3.5796945095062256,
+                "beta": 0.05552735552191734,
+                "floor": 0.03318776562809944
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.07509351521730423,
+                "nll": 57.729373931884766,
+                "beta": 0.6755305528640747,
+                "centered": 0.6755305528640747
+              },
+              "floor_fraction_of_beta_value": 0.59768316564256,
+              "beta_over_mse_derivative": 8.995857377421164
+            },
+            "iron": {
+              "cells": 12,
+              "loss": {
+                "mse": 0.005882761441171169,
+                "nll": 6.601651191711426,
+                "beta": 0.069903165102005,
+                "floor": 0.023694593459367752
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.12106873095035553,
+                "nll": 93.42294311523438,
+                "beta": 0.8399052023887634,
+                "centered": 0.8399052023887634
+              },
+              "floor_fraction_of_beta_value": 0.33896309880663944,
+              "beta_over_mse_derivative": 6.937424682622371
+            }
+          },
+          "g2_logsigma_gradient_shift_if_only_floor_subtracted": 0.06465176730109816
+        }
+      }
+    },
+    "beta": {
+      "sha256": "4707017c14dcb9b520b2f2cd830d9834b3457f31e7e45fd01e01a43f54685dba",
+      "g2_weight": 2.1165324260085776,
+      "policies": {
+        "random": {
+          "frames": 512,
+          "centering_mean_gradient_max_difference": 0.0,
+          "groups": {
+            "all": {
+              "cells": 4608,
+              "loss": {
+                "mse": 1.6102545261383057,
+                "nll": 2.053971529006958,
+                "beta": 0.033317096531391144,
+                "floor": 0.025830598548054695
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.6977786421775818,
+                "nll": 28.520700454711914,
+                "beta": 0.309465229511261,
+                "centered": 0.309465229511261
+              },
+              "floor_fraction_of_beta_value": 0.7752956060777169,
+              "beta_over_mse_derivative": 0.44350057569188733
+            },
+            "map_day": {
+              "cells": 2313,
+              "loss": {
+                "mse": 0.0016987399430945516,
+                "nll": 2.1100070476531982,
+                "beta": 0.027907975018024445,
+                "floor": 0.022259218618273735
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.022692028433084488,
+                "nll": 37.21551513671875,
+                "beta": 0.29707881808280945,
+                "centered": 0.29707881808280945
+              },
+              "floor_fraction_of_beta_value": 0.7975934693899345,
+              "beta_over_mse_derivative": 13.091770044218476
+            },
+            "map_night": {
+              "cells": 843,
+              "loss": {
+                "mse": 0.0028599677607417107,
+                "nll": 3.2585370540618896,
+                "beta": 0.0701766237616539,
+                "floor": 0.04996213689446449
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.07754945009946823,
+                "nll": 30.077871322631836,
+                "beta": 0.5805910229682922,
+                "centered": 0.5805910229682922
+              },
+              "floor_fraction_of_beta_value": 0.7119484269313756,
+              "beta_over_mse_derivative": 7.486720050543252
+            },
+            "hud": {
+              "cells": 750,
+              "loss": {
+                "mse": 9.884119033813477,
+                "nll": 0.3594410717487335,
+                "beta": 0.007965078577399254,
+                "floor": 0.0063322437927126884
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 4.108665943145752,
+                "nll": 4.45403528213501,
+                "beta": 0.06353705376386642,
+                "centered": 0.06353705376386642
+              },
+              "floor_fraction_of_beta_value": 0.7950007939256619,
+              "beta_over_mse_derivative": 0.015464156649158005
+            },
+            "zombie": {
+              "cells": 30,
+              "loss": {
+                "mse": 0.007920400239527225,
+                "nll": 5.533901691436768,
+                "beta": 0.07138313353061676,
+                "floor": 0.029089922085404396
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.11427922546863556,
+                "nll": 68.69037628173828,
+                "beta": 0.7303521633148193,
+                "centered": 0.7303521633148193
+              },
+              "floor_fraction_of_beta_value": 0.4075181439454113,
+              "beta_over_mse_derivative": 6.390944288603599
+            },
+            "cow": {
+              "cells": 31,
+              "loss": {
+                "mse": 0.011900222860276699,
+                "nll": 5.537564754486084,
+                "beta": 0.07008271664381027,
+                "floor": 0.02928750030696392
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.1102718785405159,
+                "nll": 71.16029357910156,
+                "beta": 0.70792555809021,
+                "centered": 0.70792555809021
+              },
+              "floor_fraction_of_beta_value": 0.4178990442938345,
+              "beta_over_mse_derivative": 6.419819517540052
+            },
+            "skeleton": {
+              "cells": 14,
+              "loss": {
+                "mse": 0.05971847102046013,
+                "nll": 13.367525100708008,
+                "beta": 0.1664658486843109,
+                "floor": 0.03421171009540558
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.3019283413887024,
+                "nll": 65.74553680419922,
+                "beta": 0.8418487310409546,
+                "centered": 0.8418487310409546
+              },
+              "floor_fraction_of_beta_value": 0.20551789070132537,
+              "beta_over_mse_derivative": 2.7882401737078366
+            },
+            "arrow": {
+              "cells": 8,
+              "loss": {
+                "mse": 0.036344610154628754,
+                "nll": 8.860215187072754,
+                "beta": 0.1145847961306572,
+                "floor": 0.027659649029374123
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.20462046563625336,
+                "nll": 59.13719177246094,
+                "beta": 0.7710456848144531,
+                "centered": 0.7710456848144531
+              },
+              "floor_fraction_of_beta_value": 0.24139021897664986,
+              "beta_over_mse_derivative": 3.76817481290026
+            },
+            "coal": {
+              "cells": 15,
+              "loss": {
+                "mse": 0.021240659058094025,
+                "nll": 8.379193305969238,
+                "beta": 0.11000664532184601,
+                "floor": 0.03604220971465111
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.18218719959259033,
+                "nll": 61.91870880126953,
+                "beta": 0.7491534948348999,
+                "centered": 0.7491534948348999
+              },
+              "floor_fraction_of_beta_value": 0.32763665876004633,
+              "beta_over_mse_derivative": 4.111998518612547
+            },
+            "iron": {
+              "cells": 11,
+              "loss": {
+                "mse": 0.04541289433836937,
+                "nll": 18.744848251342773,
+                "beta": 0.175429567694664,
+                "floor": 0.026544103398919106
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.3300701975822449,
+                "nll": 94.91233825683594,
+                "beta": 0.9043752551078796,
+                "centered": 0.9043752551078796
+              },
+              "floor_fraction_of_beta_value": 0.15130917637053773,
+              "beta_over_mse_derivative": 2.7399482344434714
+            }
+          },
+          "g2_logsigma_gradient_shift_if_only_floor_subtracted": 0.054671299410167844
+        },
+        "guided": {
+          "frames": 512,
+          "centering_mean_gradient_max_difference": 0.0,
+          "groups": {
+            "all": {
+              "cells": 4608,
+              "loss": {
+                "mse": 2.3258323669433594,
+                "nll": 1.9343621730804443,
+                "beta": 0.032120879739522934,
+                "floor": 0.0250125452876091
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.9700306057929993,
+                "nll": 26.076292037963867,
+                "beta": 0.2888723909854889,
+                "centered": 0.2888723909854889
+              },
+              "floor_fraction_of_beta_value": 0.7787005054171219,
+              "beta_over_mse_derivative": 0.2977971924394447
+            },
+            "map_day": {
+              "cells": 2151,
+              "loss": {
+                "mse": 0.001750394469127059,
+                "nll": 2.125084638595581,
+                "beta": 0.029208777472376823,
+                "floor": 0.02345896326005459
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.02325291931629181,
+                "nll": 35.9848747253418,
+                "beta": 0.2945873737335205,
+                "centered": 0.2945873737335205
+              },
+              "floor_fraction_of_beta_value": 0.8031477278444837,
+              "beta_over_mse_derivative": 12.668833952695234
+            },
+            "map_night": {
+              "cells": 765,
+              "loss": {
+                "mse": 0.0029213964007794857,
+                "nll": 3.274602174758911,
+                "beta": 0.07147330790758133,
+                "floor": 0.05108774080872536
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.07839899510145187,
+                "nll": 29.585378646850586,
+                "beta": 0.5802454948425293,
+                "centered": 0.5802454948425293
+              },
+              "floor_fraction_of_beta_value": 0.7147806965193837,
+              "beta_over_mse_derivative": 7.401185360751948
+            },
+            "hud": {
+              "cells": 1035,
+              "loss": {
+                "mse": 10.34864616394043,
+                "nll": 0.3494489789009094,
+                "beta": 0.00773776788264513,
+                "floor": 0.0060388934798538685
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 4.1978583335876465,
+                "nll": 4.487486362457275,
+                "beta": 0.06281819939613342,
+                "centered": 0.06281819939613342
+              },
+              "floor_fraction_of_beta_value": 0.7804438659110426,
+              "beta_over_mse_derivative": 0.014964344769216317
+            },
+            "zombie": {
+              "cells": 25,
+              "loss": {
+                "mse": 0.007832287810742855,
+                "nll": 5.154687404632568,
+                "beta": 0.07497835904359818,
+                "floor": 0.03383585438132286
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.11437153071165085,
+                "nll": 62.845638275146484,
+                "beta": 0.7133881449699402,
+                "centered": 0.7133881449699402
+              },
+              "floor_fraction_of_beta_value": 0.4512749387012871,
+              "beta_over_mse_derivative": 6.237462596950873
+            },
+            "cow": {
+              "cells": 29,
+              "loss": {
+                "mse": 0.009469649754464626,
+                "nll": 5.119630336761475,
+                "beta": 0.07043997943401337,
+                "floor": 0.03265242651104927
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.10647948831319809,
+                "nll": 67.09793853759766,
+                "beta": 0.7054474949836731,
+                "centered": 0.7054474949836731
+              },
+              "floor_fraction_of_beta_value": 0.4635496315219307,
+              "beta_over_mse_derivative": 6.625196140205655
+            },
+            "skeleton": {
+              "cells": 12,
+              "loss": {
+                "mse": 0.05149981006979942,
+                "nll": 11.486610412597656,
+                "beta": 0.15969938039779663,
+                "floor": 0.03630168363451958
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.28561100363731384,
+                "nll": 59.950809478759766,
+                "beta": 0.8327751159667969,
+                "centered": 0.8327751159667969
+              },
+              "floor_fraction_of_beta_value": 0.2273126141384856,
+              "beta_over_mse_derivative": 2.915766918505371
+            },
+            "arrow": {
+              "cells": 9,
+              "loss": {
+                "mse": 0.03482574224472046,
+                "nll": 8.724225997924805,
+                "beta": 0.11281460523605347,
+                "floor": 0.027369709685444832
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.2016676813364029,
+                "nll": 59.47806167602539,
+                "beta": 0.7751693725585938,
+                "centered": 0.7751693725585938
+              },
+              "floor_fraction_of_beta_value": 0.2426078576277992,
+              "beta_over_mse_derivative": 3.843795730787075
+            },
+            "coal": {
+              "cells": 16,
+              "loss": {
+                "mse": 0.022242184728384018,
+                "nll": 8.612882614135742,
+                "beta": 0.11057528108358383,
+                "floor": 0.03462453931570053
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.1853090077638626,
+                "nll": 63.52734375,
+                "beta": 0.7509593963623047,
+                "centered": 0.7509593963623047
+              },
+              "floor_fraction_of_beta_value": 0.31313091837883594,
+              "beta_over_mse_derivative": 4.0524710882875405
+            },
+            "iron": {
+              "cells": 12,
+              "loss": {
+                "mse": 0.04670970141887665,
+                "nll": 20.322566986083984,
+                "beta": 0.1772194504737854,
+                "floor": 0.02479243464767933
+              },
+              "mean_absolute_mean_derivative": {
+                "mse": 0.3357906639575958,
+                "nll": 102.97203063964844,
+                "beta": 0.9113779067993164,
+                "centered": 0.9113779067993164
+              },
+              "floor_fraction_of_beta_value": 0.13989680354723066,
+              "beta_over_mse_derivative": 2.714125211397797
+            }
+          },
+          "g2_logsigma_gradient_shift_if_only_floor_subtracted": 0.0529398631582327
+        }
+      }
+    }
+  }
+}

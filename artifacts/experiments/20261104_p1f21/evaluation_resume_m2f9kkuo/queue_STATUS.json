@@ -1,0 +1,130 @@
+{
+  "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt",
+  "phase": "paused",
+  "steps": {
+    "s1": {
+      "started_at": "2026-11-05T01:02:52.975205+00:00",
+      "phase": "complete",
+      "command": [
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python",
+        "-u",
+        "-m",
+        "artifacts.experiments.20261104_p1f21.eval_tools",
+        "legacy",
+        "saccade.eval.s1",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/s1/results.json"
+      ],
+      "completed_at": "2026-11-05T01:22:18.057672+00:00"
+    },
+    "uptake": {
+      "started_at": "2026-11-05T01:22:20.889104+00:00",
+      "phase": "interrupted",
+      "command": [
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python",
+        "-u",
+        "-m",
+        "artifacts.experiments.20261104_p1f21.eval_tools",
+        "legacy",
+        "artifacts.experiments.20261101_p1f15.uptake",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/readings/uptake"
+      ],
+      "interrupted_at": "2026-11-05T02:56:04.623971+00:00",
+      "interrupted_pid": 1685853
+    },
+    "interface_random": {
+      "started_at": "2026-11-05T01:22:21.887771+00:00",
+      "phase": "complete",
+      "command": [
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python",
+        "-u",
+        "-m",
+        "artifacts.experiments.20261104_p1f21.eval_tools",
+        "legacy",
+        "artifacts.experiments.20261030_actor_interface.interface",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/readings/interface_random.json",
+        "--policy=random",
+        "p1f2=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261103_p1f2/run/ckpt_10.pt",
+        "p1f21=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt"
+      ],
+      "completed_at": "2026-11-05T01:41:11.994992+00:00"
+    },
+    "interface_guided": {
+      "started_at": "2026-11-05T01:41:14.792312+00:00",
+      "phase": "complete",
+      "command": [
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python",
+        "-u",
+        "-m",
+        "artifacts.experiments.20261104_p1f21.eval_tools",
+        "legacy",
+        "artifacts.experiments.20261030_actor_interface.interface",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/readings/interface_guided.json",
+        "--policy=guided",
+        "p1f2=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261103_p1f2/run/ckpt_10.pt",
+        "p1f21=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt"
+      ],
+      "completed_at": "2026-11-05T01:59:31.728667+00:00"
+    },
+    "m05": {
+      "started_at": "2026-11-05T03:00:09.887921+00:00",
+      "phase": "interrupted",
+      "command": [
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python",
+        "-u",
+        "-m",
+        "artifacts.experiments.20261104_p1f21.eval_tools",
+        "legacy",
+        "artifacts.experiments.20261030_m05_guided_fovea.evaluate",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/readings/eval_m05",
+        "base=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261103_p1f2/run/ckpt_10.pt",
+        "p1f21_1500=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt"
+      ],
+      "interrupted_at": "2026-11-05T03:08:18.788912+00:00",
+      "reason": "User reprioritized consequence traces"
+    }
+  },
+  "current": "m05",
+  "execution": "serial; CPU uptake last",
+  "interrupted_attempts": [
+    {
+      "stage": "m05",
+      "started_at": "2026-11-05T01:59:34.503196+00:00",
+      "phase": "interrupted",
+      "command": [
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python",
+        "-u",
+        "-m",
+        "artifacts.experiments.20261104_p1f21.eval_tools",
+        "legacy",
+        "artifacts.experiments.20261030_m05_guided_fovea.evaluate",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/readings/eval_m05",
+        "base=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261103_p1f2/run/ckpt_10.pt",
+        "p1f21_1500=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt"
+      ],
+      "interrupted_at": "2026-11-05T02:56:04.623984+00:00"
+    },
+    {
+      "stage": "m05",
+      "started_at": "2026-11-05T02:56:08.724820+00:00",
+      "phase": "interrupted",
+      "command": [
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python",
+        "-u",
+        "-m",
+        "artifacts.experiments.20261104_p1f21.eval_tools",
+        "legacy",
+        "artifacts.experiments.20261030_m05_guided_fovea.evaluate",
+        "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/readings/eval_m05",
+        "base=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261103_p1f2/run/ckpt_10.pt",
+        "p1f21_1500=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt"
+      ],
+      "interrupted_at": "2026-11-05T03:00:05.783893+00:00"
+    }
+  ],
+  "evaluation_deferred_for_trace": {
+    "at": "2026-11-05T03:08:18.788912+00:00",
+    "reason": "User priority: smoke -> F2 -> F2.1 -> remaining evaluations"
+  }
+}

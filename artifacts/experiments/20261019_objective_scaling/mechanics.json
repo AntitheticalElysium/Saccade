@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "base1": {
+      "target_count": 1,
+      "future_input_leak_maxabs": 0
+    },
+    "static16": {
+      "target_count": 16,
+      "future_input_leak_maxabs": 0
+    },
+    "static64": {
+      "target_count": 64,
+      "future_input_leak_maxabs": 0
+    },
+    "iid64": {
+      "target_count": 64,
+      "future_input_leak_maxabs": 0
+    },
+    "crossview64": {
+      "target_count": 64,
+      "future_input_leak_maxabs": 0
+    },
+    "signal_target64": {
+      "target_count": 1,
+      "future_input_leak_maxabs": 0
+    }
+  },
+  "parameters": 12576,
+  "same_view_cross_view_signal_target_inputs_identical": true,
+  "exact_bottleneck": {
+    "nuisance_predictive_gain_bits": 1,
+    "signal_predictive_gain_bits": 0.5310044064107188,
+    "signal_decision_success": 0.9,
+    "nuisance_decision_success": 0.5
+  }
+}

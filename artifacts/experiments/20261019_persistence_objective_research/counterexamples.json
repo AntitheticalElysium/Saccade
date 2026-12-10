@@ -1,0 +1,53 @@
+{
+  "complete": true,
+  "kind": "exact_logical_checks_not_trained_model_results",
+  "future_only": {
+    "full_state_future_MI_bits": 0.0,
+    "collapsed_representation_MI_bits": 0.0,
+    "maximized_MI_loses_Q_difference": 1.0,
+    "with_static_distractor_full_state_MI_bits": 1.0,
+    "keeping_only_distractor_MI_bits": 1.0,
+    "important_bit_prediction_MSE": 0.25,
+    "static_distractor_prediction_MSE": 0.0,
+    "both_bit_representations_variance": 0.25,
+    "scope": "Counterexample to future-state prediction/MI alone guaranteeing arbitrary reward sufficiency; no claim about complete TACO including its reward/critic losses."
+  },
+  "compression": {
+    "expected_posterior_prior_KL_nats": 0.6931471805599453,
+    "predictive_mixture_matching_KL_nats": 0.0,
+    "realized_outcome_information_nats": 0.6931471805599453,
+    "collapsed_encoder_and_prior_KL_nats": 0.0,
+    "scope": "Jointly changing the encoder can reduce this KL by erasing an unpredictable outcome. With a fixed informative target, fitting the prior is proper; no diagnosis of a particular D4MJ optimizer."
+  },
+  "coherence": {
+    "marginal_probabilities_both": [
+      0.5,
+      0.5
+    ],
+    "expected_marginal_Brier_both": 0.25,
+    "probability_of_change_persistent": 0,
+    "probability_of_change_refreshed": 0.5,
+    "expected_joint_energy_correct": 0.3535533905932738,
+    "expected_joint_energy_refreshed": 0.42677669529663687,
+    "scope": "Exact population scores of two finite laws, not a repeat of any empirical trajectory-shuffle experiment."
+  },
+  "action_coverage": {
+    "behaviour_records": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "behaviour_reward_MSE_constant_one": 0.0,
+    "uniform_within_root_action_reward_MSE_constant_one": 0.5,
+    "distinct_environments_observationally_indistinguishable": true,
+    "scope": "No passive objective identifies the missing counterfactual without extra coverage or structural assumptions. Both actions occurring globally is insufficient."
+  },
+  "source_sha256": "7a0ff2db48301e1658d24368fcce13d53f46f5a6e805c3936db67cb65d677aa0"
+}

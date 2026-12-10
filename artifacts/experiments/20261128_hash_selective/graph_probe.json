@@ -1,0 +1,22 @@
+[
+  {
+    "lanes": 8,
+    "steps": 64,
+    "rank": 2,
+    "eager_hours": 2.145488708467585,
+    "graph_hours": 1.6866854995088134,
+    "eager_peak_gib": 0.7030363082885742,
+    "graph_peak_gib": 0.4373779296875,
+    "read_and_grad_check": true
+  },
+  {
+    "lanes": 2,
+    "steps": 256,
+    "rank": 2,
+    "eager_hours": 6.848540194267924,
+    "graph_hours": 4.968203778035887,
+    "eager_peak_gib": 1.1516947746276855,
+    "graph_peak_gib": 0.13978004455566406,
+    "read_and_grad_check": true
+  }
+]

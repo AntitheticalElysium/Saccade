@@ -1,0 +1,94 @@
+{
+  "dev_episodes": [
+    10,
+    33,
+    41,
+    52,
+    57,
+    61,
+    73,
+    84,
+    85,
+    129,
+    180,
+    225,
+    267,
+    270,
+    401,
+    407,
+    410,
+    467,
+    490,
+    501,
+    502,
+    506,
+    514,
+    546,
+    628,
+    630,
+    671,
+    688,
+    707,
+    781,
+    803,
+    820,
+    855,
+    867,
+    873,
+    880,
+    900,
+    902,
+    916,
+    923,
+    924,
+    925,
+    936,
+    980,
+    986,
+    995,
+    996,
+    1002
+  ],
+  "prefix_cap": 257,
+  "episodes": 48,
+  "rows": {
+    "all": {
+      "n": 10868,
+      "correct": 0.9246411483253588,
+      "attempt_only": 0.9105631210894369
+    },
+    "move_commands": {
+      "n": 5422,
+      "correct": 0.8489487274068609,
+      "attempt_only": 0.8207303578015492
+    },
+    "actually_moved": {
+      "n": 4450,
+      "correct": 0.822247191011236,
+      "attempt_only": 1.0
+    },
+    "blocked": {
+      "n": 972,
+      "correct": 0.9711934156378601,
+      "attempt_only": 0.0
+    },
+    "night_move_commands": {
+      "n": 2232,
+      "correct": 0.7172939068100358,
+      "attempt_only": 0.8122759856630825
+    },
+    "bottom_decile_of_visual_margins": {
+      "n": 543,
+      "correct": 0.6298342541436464
+    },
+    "error_16_frame_relative_pose": {
+      "n": 10148,
+      "correct": 0.6596373669688609
+    },
+    "attempt_error_16_frame_relative_pose": {
+      "n": 10148,
+      "correct": 0.3274536854552621
+    }
+  },
+  "CPU_pool_and_alignment_ms_per_transition": 0.17769144212048427
+}

@@ -1,0 +1,105 @@
+{
+  "random_play_histories": {
+    "starts": 4000,
+    "draws": 32000,
+    "marginal_entropy_bits": 5.572065159068995,
+    "coverage": {
+      "visible_entity": {
+        "eligible_draws": 18901,
+        "episodes": 256,
+        "chooser": 0.5605523517274218,
+        "uniform": 0.19678043165840484,
+        "difference_pp": 36.3771920069017,
+        "ci95_pp": [
+          35.160743004550724,
+          37.54553899182687
+        ]
+      },
+      "adjacent_zombie": {
+        "eligible_draws": 3193,
+        "episodes": 206,
+        "chooser": 0.29470717193861573,
+        "uniform": 0.18771930945882898,
+        "difference_pp": 10.698786247978678,
+        "ci95_pp": [
+          8.329562233376377,
+          13.087107089896378
+        ]
+      },
+      "health_any": {
+        "eligible_draws": 32000,
+        "episodes": 257,
+        "chooser": 0.06625,
+        "uniform": 0.04081632653061224,
+        "difference_pp": 2.5433673469387736,
+        "ci95_pp": [
+          2.1518656855015,
+          2.9461727171566277
+        ]
+      },
+      "health_when_read_drop": {
+        "eligible_draws": 765,
+        "episodes": 121,
+        "chooser": 0.3843137254901961,
+        "uniform": 0.04081632653061224,
+        "difference_pp": 34.34973989595838,
+        "ci95_pp": [
+          28.079698427487326,
+          40.86222594582132
+        ]
+      }
+    }
+  },
+  "competent_histories_random_action_plans": {
+    "starts": 1000,
+    "draws": 8000,
+    "marginal_entropy_bits": 5.572871413895616,
+    "coverage": {
+      "visible_entity": {
+        "eligible_draws": 5031,
+        "episodes": 387,
+        "chooser": 0.4782349433512224,
+        "uniform": 0.19351449584007724,
+        "difference_pp": 28.472044751114524,
+        "ci95_pp": [
+          26.355011783420846,
+          30.559402762632537
+        ]
+      },
+      "adjacent_zombie": {
+        "eligible_draws": 772,
+        "episodes": 102,
+        "chooser": 0.266839378238342,
+        "uniform": 0.18864333298086078,
+        "difference_pp": 7.819604525748123,
+        "ci95_pp": [
+          3.399428317181145,
+          12.417913584241786
+        ]
+      },
+      "health_any": {
+        "eligible_draws": 8000,
+        "episodes": 445,
+        "chooser": 0.06525,
+        "uniform": 0.04081632653061224,
+        "difference_pp": 2.4433673469387736,
+        "ci95_pp": [
+          1.672143260235507,
+          3.2467980861013364
+        ]
+      },
+      "health_when_read_drop": {
+        "eligible_draws": 274,
+        "episodes": 61,
+        "chooser": 0.3102189781021898,
+        "uniform": 0.04081632653061224,
+        "difference_pp": 26.94026515715775,
+        "ci95_pp": [
+          18.512172178899906,
+          36.13998163204714
+        ]
+      }
+    }
+  },
+  "uniform_window_entropy_bits": 5.614709844115208
+}

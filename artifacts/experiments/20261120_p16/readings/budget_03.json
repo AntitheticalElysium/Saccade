@@ -1,0 +1,579 @@
+{
+ "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261120_p16/run/ckpt_03.pt",
+ "sha256": "431b23b228409950695c0dec0305d1c0f7cc76f8063a8e63509cb174cf463ff7",
+ "update": 7500,
+ "sigma": {
+  "G1": 0.04470394179224968,
+  "G2": 0.04888883978128433,
+  "G3": 0.13389495015144348,
+  "G4": 0.847079336643219,
+  "G5": 4.4497809410095215
+ },
+ "loss_median": {
+  "cont_forecast": 0.0001458971601095982,
+  "gaze_forecast": 3.651690721511841,
+  "g1": 0.002870605094358325,
+  "tsp": 0.0015005877357907593,
+  "rec": 0.0009744228154886514,
+  "reward": 0.003413740429095924,
+  "cont": 7.423620607127646e-10,
+  "reward_forecast_1": 0.14511564373970032,
+  "reward_forecast_ahead": 0.3037620335817337
+ },
+ "belief": {
+  "weighted_norm_median": {
+   "cont_forecast": 0.008994566975161433,
+   "gaze_forecast": 0.21535850316286087,
+   "g1": 0.06259904056787491,
+   "tsp": 0.08654818683862686,
+   "rec": 0.0,
+   "reward": 2.089343309402466,
+   "cont": 1.1361643146301503e-06,
+   "reward_forecast_1": 4.014449119567871,
+   "reward_forecast_ahead": 1.2187225818634033
+  },
+  "cos_to_total_median": {
+   "cont_forecast": 0.03329640440642834,
+   "gaze_forecast": 0.03587760962545872,
+   "g1": 0.04731357656419277,
+   "tsp": 0.11437853053212166,
+   "rec": 0.0,
+   "reward": 0.6799702346324921,
+   "cont": 0.017458045855164528,
+   "reward_forecast_1": 0.9072447419166565,
+   "reward_forecast_ahead": 0.6730194091796875
+  },
+  "total_norm_median": 9.051660060882568
+ },
+ "encoder": {
+  "weighted_norm_median": {
+   "cont_forecast": 0.0,
+   "gaze_forecast": 0.0,
+   "g1": 0.1346336528658867,
+   "tsp": 6.067548751831055,
+   "rec": 0.3982039839029312,
+   "reward": 0.0,
+   "cont": 0.0,
+   "reward_forecast_1": 0.0,
+   "reward_forecast_ahead": 0.0
+  },
+  "cos_to_total_median": {
+   "cont_forecast": 0.0,
+   "gaze_forecast": 0.0,
+   "g1": 0.01122747443150729,
+   "tsp": 0.997683972120285,
+   "rec": 0.06371668353676796,
+   "reward": 0.0,
+   "cont": 0.0,
+   "reward_forecast_1": 0.0,
+   "reward_forecast_ahead": 0.0
+  },
+  "total_norm_median": 6.093615531921387
+ },
+ "per_stream": [
+  {
+   "loss": {
+    "cont_forecast": 0.004930876195430756,
+    "gaze_forecast": 3.6324949264526367,
+    "g1": 0.00020735642465297133,
+    "tsp": 0.0008579890709370375,
+    "rec": 0.00028683801065199077,
+    "reward": 0.003188215894624591,
+    "cont": 9.862612387223635e-06,
+    "reward_forecast_1": 0.10711928457021713,
+    "reward_forecast_ahead": 0.30283138155937195
+   },
+   "belief": {
+    "weighted_norm": {
+     "cont_forecast": 0.6633654832839966,
+     "gaze_forecast": 0.265194296836853,
+     "g1": 0.028454313054680824,
+     "tsp": 0.12322796136140823,
+     "rec": 0.0,
+     "reward": 0.9854896664619446,
+     "cont": 0.013753164559602737,
+     "reward_forecast_1": 2.2598485946655273,
+     "reward_forecast_ahead": 1.475325584411621
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.26464807987213135,
+     "gaze_forecast": 0.0988592803478241,
+     "g1": -0.11366686969995499,
+     "tsp": 0.09542206674814224,
+     "rec": 0.0,
+     "reward": 0.5109348297119141,
+     "cont": 0.034916091710329056,
+     "reward_forecast_1": 0.8827252984046936,
+     "reward_forecast_ahead": 0.7886266708374023
+    },
+    "total_norm": 3.870819091796875
+   },
+   "encoder": {
+    "weighted_norm": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.05531160160899162,
+     "tsp": 6.147282600402832,
+     "rec": 0.41300511360168457,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.02555505558848381,
+     "tsp": 0.997715950012207,
+     "rec": 0.06658359616994858,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "total_norm": 6.162154674530029
+   }
+  },
+  {
+   "loss": {
+    "cont_forecast": 0.0003497978614177555,
+    "gaze_forecast": 3.670886516571045,
+    "g1": 0.0028087068349123,
+    "tsp": 0.0009867121698334813,
+    "rec": 0.0004337360733188689,
+    "reward": 0.1102268323302269,
+    "cont": 2.8003924512631784e-07,
+    "reward_forecast_1": 0.23163080215454102,
+    "reward_forecast_ahead": 0.30469268560409546
+   },
+   "belief": {
+    "weighted_norm": {
+     "cont_forecast": 0.03434453904628754,
+     "gaze_forecast": 0.2549718916416168,
+     "g1": 0.07393460720777512,
+     "tsp": 0.10103403031826019,
+     "rec": 0.0,
+     "reward": 54.05303192138672,
+     "cont": 0.00024239992490038276,
+     "reward_forecast_1": 7.246176242828369,
+     "reward_forecast_ahead": 1.1910966634750366
+    },
+    "cos_to_total": {
+     "cont_forecast": -0.1765832006931305,
+     "gaze_forecast": -0.061825573444366455,
+     "g1": -0.02398696355521679,
+     "tsp": 0.06352201104164124,
+     "rec": 0.0,
+     "reward": 0.9920200109481812,
+     "cont": 0.2998568117618561,
+     "reward_forecast_1": 0.521188497543335,
+     "reward_forecast_ahead": 0.12168407440185547
+    },
+    "total_norm": 57.52378845214844
+   },
+   "encoder": {
+    "weighted_norm": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.11707857251167297,
+     "tsp": 5.987814903259277,
+     "rec": 0.5911201238632202,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.07934559881687164,
+     "tsp": 0.9949942827224731,
+     "rec": 0.09802519530057907,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "total_norm": 6.025076389312744
+   }
+  },
+  {
+   "loss": {
+    "cont_forecast": 2.41035086219199e-05,
+    "gaze_forecast": 3.74107027053833,
+    "g1": 0.004329708404839039,
+    "tsp": 0.0032313959673047066,
+    "rec": 0.0024835271760821342,
+    "reward": 0.0005165858892723918,
+    "cont": 2.925966413602765e-11,
+    "reward_forecast_1": 0.1577165275812149,
+    "reward_forecast_ahead": 0.1326037496328354
+   },
+   "belief": {
+    "weighted_norm": {
+     "cont_forecast": 0.0016951023135334253,
+     "gaze_forecast": 0.10337813198566437,
+     "g1": 0.028939591720700264,
+     "tsp": 0.08875066041946411,
+     "rec": 0.0,
+     "reward": 0.28641021251678467,
+     "cont": 0.0,
+     "reward_forecast_1": 1.6427726745605469,
+     "reward_forecast_ahead": 0.5528361201286316
+    },
+    "cos_to_total": {
+     "cont_forecast": -0.44399914145469666,
+     "gaze_forecast": -0.024268625304102898,
+     "g1": 0.21443088352680206,
+     "tsp": 0.17831826210021973,
+     "rec": 0.0,
+     "reward": 0.03923588618636131,
+     "cont": 0.0,
+     "reward_forecast_1": 0.9545643925666809,
+     "reward_forecast_ahead": 0.704509973526001
+    },
+    "total_norm": 1.9805954694747925
+   },
+   "encoder": {
+    "weighted_norm": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.1521887332201004,
+     "tsp": 6.870906829833984,
+     "rec": 0.4563417136669159,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.4656658172607422,
+     "tsp": 0.997651994228363,
+     "rec": 0.06506329774856567,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "total_norm": 6.955333232879639
+   }
+  },
+  {
+   "loss": {
+    "cont_forecast": 0.00020601655705831945,
+    "gaze_forecast": 3.549741744995117,
+    "g1": 0.00011107522004749626,
+    "tsp": 0.0009273680043406785,
+    "rec": 0.0004271943762432784,
+    "reward": 0.0013098265044391155,
+    "cont": 4.944665787931513e-10,
+    "reward_forecast_1": 0.08690822124481201,
+    "reward_forecast_ahead": 0.2013312578201294
+   },
+   "belief": {
+    "weighted_norm": {
+     "cont_forecast": 0.012135188095271587,
+     "gaze_forecast": 0.21706193685531616,
+     "g1": 0.018505316227674484,
+     "tsp": 0.08434571325778961,
+     "rec": 0.0,
+     "reward": 0.7376477122306824,
+     "cont": 0.0,
+     "reward_forecast_1": 1.3236607313156128,
+     "reward_forecast_ahead": 1.056138515472412
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.095272496342659,
+     "gaze_forecast": 0.22107873857021332,
+     "g1": 0.01876704953610897,
+     "tsp": 0.1523909866809845,
+     "rec": 0.0,
+     "reward": 0.6256319284439087,
+     "cont": 0.0,
+     "reward_forecast_1": 0.9317641854286194,
+     "reward_forecast_ahead": 0.8384211659431458
+    },
+    "total_norm": 2.6416215896606445
+   },
+   "encoder": {
+    "weighted_norm": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.0448613204061985,
+     "tsp": 7.22717809677124,
+     "rec": 0.35570457577705383,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.23604576289653778,
+     "tsp": 0.9987761378288269,
+     "rec": 0.048808809369802475,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "total_norm": 7.246284484863281
+   }
+  },
+  {
+   "loss": {
+    "cont_forecast": 0.0020731131080538034,
+    "gaze_forecast": 3.838107109069824,
+    "g1": 0.003357706591486931,
+    "tsp": 0.002736465772613883,
+    "rec": 0.002093378221616149,
+    "reward": 0.0019192186882719398,
+    "cont": 5.1772079956435846e-09,
+    "reward_forecast_1": 0.13906210660934448,
+    "reward_forecast_ahead": 0.14954698085784912
+   },
+   "belief": {
+    "weighted_norm": {
+     "cont_forecast": 0.28736504912376404,
+     "gaze_forecast": 0.06907835602760315,
+     "g1": 0.08920178562402725,
+     "tsp": 0.06192990392446518,
+     "rec": 0.0,
+     "reward": 1.3420145511627197,
+     "cont": 4.304472895455547e-06,
+     "reward_forecast_1": 5.769049644470215,
+     "reward_forecast_ahead": 1.24634850025177
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.7766754031181335,
+     "gaze_forecast": 0.031123332679271698,
+     "g1": 0.08050508797168732,
+     "tsp": 0.3524510860443115,
+     "rec": 0.0,
+     "reward": 0.7343085408210754,
+     "cont": 0.20600570738315582,
+     "reward_forecast_1": 0.9863868355751038,
+     "reward_forecast_ahead": 0.8552188277244568
+    },
+    "total_norm": 8.014233589172363
+   },
+   "encoder": {
+    "weighted_norm": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.5141395926475525,
+     "tsp": 4.642482280731201,
+     "rec": 0.5983014702796936,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": -0.03070368617773056,
+     "tsp": 0.985503613948822,
+     "rec": 0.1290910542011261,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "total_norm": 4.636632442474365
+   }
+  },
+  {
+   "loss": {
+    "cont_forecast": 8.577776316087693e-05,
+    "gaze_forecast": 3.5992484092712402,
+    "g1": 0.00293250335380435,
+    "tsp": 0.0017390457214787602,
+    "rec": 0.001095520448870957,
+    "reward": 0.02716103382408619,
+    "cont": 6.5629658825561155e-12,
+    "reward_forecast_1": 0.041842810809612274,
+    "reward_forecast_ahead": 0.3322230875492096
+   },
+   "belief": {
+    "weighted_norm": {
+     "cont_forecast": 0.005853945855051279,
+     "gaze_forecast": 0.21365506947040558,
+     "g1": 0.06979057192802429,
+     "tsp": 0.05998370051383972,
+     "rec": 0.0,
+     "reward": 12.520727157592773,
+     "cont": 0.0,
+     "reward_forecast_1": 1.2496566772460938,
+     "reward_forecast_ahead": 0.9206029772758484
+    },
+    "cos_to_total": {
+     "cont_forecast": -0.15693940222263336,
+     "gaze_forecast": -0.013747991994023323,
+     "g1": 0.020704295486211777,
+     "tsp": -0.028871404007077217,
+     "rec": 0.0,
+     "reward": 0.9928632378578186,
+     "cont": 0.0,
+     "reward_forecast_1": 0.6919656991958618,
+     "reward_forecast_ahead": 0.06920374929904938
+    },
+    "total_norm": 13.354094505310059
+   },
+   "encoder": {
+    "weighted_norm": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.21909357607364655,
+     "tsp": 4.057886123657227,
+     "rec": 0.2506510615348816,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": -0.17175106704235077,
+     "tsp": 0.9966322183609009,
+     "rec": 0.062370069324970245,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "total_norm": 4.022222995758057
+   }
+  },
+  {
+   "loss": {
+    "cont_forecast": 6.469552317867056e-05,
+    "gaze_forecast": 3.5934290885925293,
+    "g1": 0.0019049791153520346,
+    "tsp": 0.0012621297501027584,
+    "rec": 0.0008533251821063459,
+    "reward": 0.04301753267645836,
+    "cont": 3.181744867575276e-10,
+    "reward_forecast_1": 0.16606208682060242,
+    "reward_forecast_ahead": 0.435285359621048
+   },
+   "belief": {
+    "weighted_norm": {
+     "cont_forecast": 0.003236914984881878,
+     "gaze_forecast": 0.2643425464630127,
+     "g1": 0.055407509207725525,
+     "tsp": 0.07587777823209763,
+     "rec": 0.0,
+     "reward": 22.27161979675293,
+     "cont": 0.0,
+     "reward_forecast_1": 8.692033767700195,
+     "reward_forecast_ahead": 1.2896013259887695
+    },
+    "cos_to_total": {
+     "cont_forecast": -0.028679687529802322,
+     "gaze_forecast": 0.04063188657164574,
+     "g1": 0.255362868309021,
+     "tsp": 0.13333499431610107,
+     "rec": 0.0,
+     "reward": 0.9563812017440796,
+     "cont": 0.0,
+     "reward_forecast_1": 0.6845312714576721,
+     "reward_forecast_ahead": 0.12350289523601532
+    },
+    "total_norm": 27.445018768310547
+   },
+   "encoder": {
+    "weighted_norm": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.09751249849796295,
+     "tsp": 5.922629356384277,
+     "rec": 0.28228628635406494,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": -0.6827596426010132,
+     "tsp": 0.9987706542015076,
+     "rec": 0.04796494543552399,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "total_norm": 5.862310886383057
+   }
+  },
+  {
+   "loss": {
+    "cont_forecast": 6.857483822386712e-05,
+    "gaze_forecast": 3.7378108501434326,
+    "g1": 0.003760845400393009,
+    "tsp": 0.0024525104090571404,
+    "rec": 0.0016710852505639195,
+    "reward": 0.003639264963567257,
+    "cont": 9.902575426323779e-10,
+    "reward_forecast_1": 0.15116918087005615,
+    "reward_forecast_ahead": 0.3619431257247925
+   },
+   "belief": {
+    "weighted_norm": {
+     "cont_forecast": 0.004606820177286863,
+     "gaze_forecast": 0.1874036192893982,
+     "g1": 0.0731561928987503,
+     "tsp": 0.09436284005641937,
+     "rec": 0.0,
+     "reward": 2.836672067642212,
+     "cont": 2.2723286292603007e-06,
+     "reward_forecast_1": 8.136885643005371,
+     "reward_forecast_ahead": 1.5870192050933838
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.1401078701019287,
+     "gaze_forecast": 0.0759754404425621,
+     "g1": 0.07392285764217377,
+     "tsp": 0.0021155625581741333,
+     "rec": 0.0,
+     "reward": 0.4501153826713562,
+     "cont": 0.05603872984647751,
+     "reward_forecast_1": 0.9547801613807678,
+     "reward_forecast_ahead": 0.641528844833374
+    },
+    "total_norm": 10.089086532592773
+   },
+   "encoder": {
+    "weighted_norm": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": 0.3395734131336212,
+     "tsp": 7.801003932952881,
+     "rec": 0.38340285420417786,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "cos_to_total": {
+     "cont_forecast": 0.0,
+     "gaze_forecast": 0.0,
+     "g1": -0.0031001067254692316,
+     "tsp": 0.9978418350219727,
+     "rec": 0.048305537551641464,
+     "reward": 0.0,
+     "cont": 0.0,
+     "reward_forecast_1": 0.0,
+     "reward_forecast_ahead": 0.0
+    },
+    "total_norm": 7.8016357421875
+   }
+  }
+ ]
+}

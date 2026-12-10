@@ -1,0 +1,726 @@
+                                                                                              Article
+
+Human Orbitofrontal Cortex Represents a Cognitive
+Map of State Space
+Highlights                                                        Authors
+d   We tested a novel theory of OFC function directly in humans   Nicolas W. Schuck, Ming Bo Cai,
+    with fMRI                                                     Robert C. Wilson, Yael Niv
+
+d   Multivariate pattern analysis showed evidence for state       Correspondence
+    encoding in OFC
+                                                                  nschuck@princeton.edu
+d   Performance within and across participants was related to
+    state encoding in OFC
+                                                                  In Brief
+                                                                  Schuck et al. present evidence that
+d   The findings provide strong support for the state             orbitofrontal cortex contains an up-to-
+    representation theory of OFC                                  date representation of task-related
+                                                                  information during decision making. This
+                                                                  ‘‘state’’ representation might provide
+                                                                  important input for efficient
+                                                                  reinforcement learning and decision
+                                                                  making elsewhere in the brain.
+
+
+
+
+            Schuck et al., 2016, Neuron 91, 1402–1412
+            September 21, 2016 ª 2016 Elsevier Inc.
+            http://dx.doi.org/10.1016/j.neuron.2016.08.019
+                                                                                                                                   Neuron
+
+                                                                                                                      Article
+
+Human Orbitofrontal Cortex Represents
+a Cognitive Map of State Space
+Nicolas W. Schuck,1,3,* Ming Bo Cai,1 Robert C. Wilson,2 and Yael Niv1
+1Princeton Neuroscience Institute and Department of Psychology, Princeton University, Washington Road, Princeton, NJ 08544, USA
+2Department of Psychology, University of Arizona, 1503 East University Boulevard, Tucson, AZ 85721, USA
+3Lead Contact
+
+*Correspondence: nschuck@princeton.edu
+http://dx.doi.org/10.1016/j.neuron.2016.08.019
+
+
+
+SUMMARY                                                                et al., 2015). But where in the brain are the corresponding
+                                                                       task-specific states represented?
+Although the orbitofrontal cortex (OFC) has been                          The capability to flexibly represent currently relevant informa-
+studied intensely for decades, its precise functions                   tion is widely believed to reside in prefrontal cortex (Duncan
+have remained elusive. We recently hypothesized                        2001). Of specific interest, the orbitofrontal cortex (OFC) has
+that the OFC contains a ‘‘cognitive map’’ of task                      been implicated in various decision-making functions (Stalnaker
+space in which the current state of the task is repre-                 et al., 2015) and is known to have particularly wide-ranging con-
+                                                                       nectivity to sensory areas of all modalities, as well as to cortical
+sented, and this representation is especially critical
+                                                                       and subcortical areas related to memory, learning, and attention
+for behavior when states are unobservable from
+                                                                       (Cavada et al., 2000; Kringelbach and Rolls, 2004). Different the-
+sensory input. To test this idea, we apply pattern-                    ories regarding the nature of the information represented in the
+classification techniques to neuroimaging data from                    OFC have suggested, for instance, that either economic values
+humans performing a decision-making task with 16                       (Padoa-Schioppa and Assad, 2006), emotions (Bechara et al.,
+states. We show that unobservable task states can                      2000), or cue-outcome associations (Kringelbach, 2005) are rep-
+be decoded from activity in OFC, and decoding                          resented and used to inform the decision-making process. But
+accuracy is related to task performance and the                        neurophysiological studies have also shown that OFC neurons
+occurrence of individual behavioral errors. Moreover,                  can represent specific aspects of the current decision-making
+similarity between the neural representations of                       problem, such as sensory properties of outcomes (McDannald
+consecutive states correlates with behavioral accu-                    et al., 2014) or integrated schemas detailing the context, position,
+                                                                       and reward associated with objects (Farovik et al., 2015). Unifying
+racy in corresponding state transitions. These results
+                                                                       these accounts and data, we have recently suggested that in order
+support the idea that OFC represents a cognitive
+                                                                       to provide a decision-relevant summary of the environment, OFC
+map of task space and establish the feasibility of                     may flexibly represent different quantities depending on the task
+decoding state representations in humans using                         at hand (Wilson et al., 2014). Specifically, we hypothesized that
+non-invasive neuroimaging.                                             these changing signals in OFC effectively represent the current
+                                                                       state within the task, in a way that is tailored for the operation of
+                                                                       RL-based decision-making mechanisms in the basal ganglia
+INTRODUCTION                                                           (Niv 2009). Moreover, because OFC lesions lead to impairments
+                                                                       particularly in tasks that involve states that are difficult to distin-
+Imagine deciding between Apple and IBM. Investing in the stock         guish based on sensory input alone (called ‘‘partially observable
+market, you might consider which of the two companies is more          states’’ or ‘‘hidden states’’) (Wilson et al., 2014; Bradfield et al.,
+financially promising. Shopping for a new laptop, on the other         2015), we proposed that OFC’s critical contribution to decision-
+hand, you might rather evaluate the price and quality of display       making is to represent such hidden states. Fully observable states
+of the different machines and not the portfolios of their manu-        may also be represented in OFC, however, these representations
+facturers. The neural mechanisms that evaluate choices, there-         appear less critical for decision-making. This hypothesis makes
+fore, require the same options to be represented differently in        specific predictions regarding information encoding in the OFC
+the brain when engaged in different tasks, making the correct          that go beyond a general increase in OFC activity in certain tasks
+representation of the environment an important prerequisite            but not others. We therefore focused on analyzing multivoxel ac-
+for sound decision-making (Dayan 1993; Sutton and Barto,               tivity patterns in the OFC, to test whether information about the
+1998).                                                                 current hidden task state can be found in this area.
+   In the computational framework of reinforcement learning (RL;
+Sutton and Barto, 1998), the collection of information that is rele-
+vant to a given decision is called the ‘‘state,’’ and decision-mak-    RESULTS
+ing proceeds by comparing the values of different actions at
+each state. Much research has investigated the location and na-        In order to test this theory in humans, we developed a task in
+ture of neural value representations (Bartra et al., 2013; Chase       which participants’ decisions depended on hidden information
+
+
+1402 Neuron 91, 1402–1412, September 21, 2016 ª 2016 Elsevier Inc.
+                                                                                                 Figure 1. Experimental Task
+                                                                                                 (A) Example of trial sequence in the task. Partici-
+ A
+                                                                                                 pants began by judging the age (young versus old)
+                                                                                                 of the cued category (face or house). In the
+                                                                                                 following trials, they continued to judge the age of
+                                                                                                 the same category until an age change occurred.
+                                                                                                 On the trial following an age change, participants
+                                                                                                 had to switch to judging the other category, with
+                                                                                                 the first trial after the change determining the new
+                                                                                                 age of that category to which subsequent trials
+                                                                                                 needed to be compared. These rules created an
+                                                                                                 alternating mini-block structure of judging either
+                                                                                                 the age of faces or houses. The first trial after a
+                                                                                                 category switch was the trial in which the mini-
+                                                                                                 block was entered (Enter trial), trials in which the
+ B                                                                                               category and age repeated are denoted Internal
+                                                                                                 trials, and the trial in which the age changed was
+                                                                                                 the end of the current mini-block (Exit trial).
+                                                                                                 (B) Trial structure. Each trial started with a fixation
+                                                                                                 cross and the display of the randomly determined
+                                                                                                 response mapping for the current trial. Following
+                                                                                                 the stimulus display, participants had up to
+                                                                                                 2,750 ms to make their response before the next
+                                                                                                 trial started, while the stimulus duration was in-
+                                                                                                 dependent of the response time and lasted on
+                                                                                                 average 3,300 ms. Responses were followed by a
+ C                                                                                               box around the chosen option. Wrong responses
+                                                                                                 led to a repetition of the same (Enter trials) or
+                                                                                                 preceding trial (Internal and Exit trials), accompa-
+                                           D                                                     nied by a written reminder of the current category.
+                                                                                                 (C) Mental operations involved in different trial
+                                                                                                 types. The diagram illustrates how currently hid-
+                                                                                                 den information about the previous age as well as
+                                                                                                 the current and previous category must be
+                                                                                                 factored into the decision-making process.
+                                                                                                 (D) Possible transitions between states during the
+                                                                                                 task. Each circle denotes a particular state (see
+                                                                                                 legend). Arrows indicate possible transitions and
+                                                                                                 node colors indicate the trial types.
+
+
+
+
+                                                                                                judging the same category as long as
+                                                                                                the age in that category stayed the
+                                                                                                same. Upon encountering a trial in which
+                                                                                                the age in the judged category was
+                                                                                                different (e.g., a change from ‘‘young’’
+                                                                                                to ‘‘old’’; see Figure 1A), the task rules
+                                                                                                required participants to switch to judging
+involving memory of past events and knowledge about the cur-            the age of the other category, starting a new mini-block on the
+rent phase of the task. Using past events to contextualize cur-         next trial.
+rent decisions and values is a common aspect of real-world                Performance of this task therefore required decision-making
+tasks, such as brokering on the stock market where the overall          based on hidden states: in addition to (1) the observable current
+trend of a stock is more important than its current absolute            age, participants needed to know (2) which category they had to
+value. Specifically, in our task participants were asked to judge       judge, (3) the age of the previous trial (except on the first trial of a
+the age (old versus young) of either a face or a house. The pre-        mini-block), and (4) which category they had judged in the previ-
+sented images always contained both a face and a house                  ous trial. The last aspect was necessary because changes in
+spatially superimposed (Figure 1A), but participants had to             category signaled the beginning of a new mini-block, at which
+selectively perform the age judgment on only one of the cate-           point it was not necessary to compare the age of the current trial
+gories. On the first trial of each run, participants were explicitly    to that of the previous trial (Figure 1C). The task was thus fully
+told what category to begin judging (e.g., ‘‘start with faces’’).       characterized using 16 states defined on these four binary-
+The age (young or old) of the first trial defined the age of the cur-   valued features (Figure 1D). Moreover, the mini-block structure
+rent ‘‘mini-block’’ and participants were instructed to continue        meant that trials could be categorized as either the beginning
+
+
+                                                                                         Neuron 91, 1402–1412, September 21, 2016 1403
+A                     B                                                   C                                                     D
+
+
+
+
+Figure 2. Encoding of Hidden State Information in OFC BOLD Signals
+(A) Average 16-way classification of state identity from fMRI patterns within the anatomically defined OFC (blue bar) and following a permutation test (black bar).
+(B) Contribution of information to 16-way classification separately for task-irrelevant information from two trials ago (leftmost bars, light blue), the three different
+hidden state components (solid blue), as well as the observable state component (striped bar). Only hidden and task-relevant components of the state
+contributed significantly to state identity decoding.
+(C) Dendrogram indicating the similarity structure of different states according to a hierarchical cluster analysis. Colors and acronyms as in Figure 1D. Note that all
+purple (Enter) states involve a category switch, whereas all other states do not.
+(D) Decoding of hidden state information separately for switch and non-switch trials. Dashed horizontal lines, chance baseline; error bars, SEM. *p % 0.05.
+
+
+
+of a mini-block (Enter trials), within a mini-block (Internal trials), or             well as the current category—all hidden and task-relevant com-
+the end of a mini-block (Exit trials, see Figure 1 and below).                        ponents—were classified above chance, as we had predicted
+Therefore, although the display was highly similar in all trials,                     (middle solid blue bars in Figure 2B, t26 > 3, p values for previous
+different mental states and mental operations were required in                        category, previous age and current category were 0.014, 0.003,
+different trials as a consequence of our task rules.                                  and 0.007, respectively; p values one-sided). Finally, the analysis
+   Participants performed the task with near optimal perfor-                          revealed no evidence that the current age, which was task-rele-
+mance (mean error rate: 2.3%; Figure S1), suggesting that they                        vant but observable given the current category, contributed to
+succeeded in mentally representing the correct state informa-                         state representations in the OFC (rightmost bar in Figure 2B,
+tion. We therefore reasoned that if OFC encodes the current                           p > 0.72, see also Figure S2B).
+state of the task, we should be able to decode this information                          It is interesting to note that we did not find any evidence that
+from OFC activity.                                                                    the observable component ‘‘current age’’ could be classified,
+   Using multivariate linear support vector machine classification                    while its unobservable counterpart, ‘‘previous age,’’ was decod-
+(Chang and Lin 2011) on activity in the anatomically defined                          able in OFC. This finding raises the possibility that participants
+human OFC (Tzourio-Mazoyer et al., 2002; Kahnt et al., 2012),                         encoded the task using eight states (each consisting only of pre-
+we could decode significantly above chance in which of the 16                         vious category and age, plus current category) rather than 16.
+possible task-states participants were during the task (mean                          Under this scheme, the current age determines the behavioral
+classification accuracy 12.2%, i.e., almost twice the 6.25%                           response and the transition to the next state, but is not part of
+chance baseline, t26 = 9.04, p < 0.001, Figure 2A). Next, we tested                   the state space itself. Decoding eight different states in the
+the prediction that information encoding in OFC is specific to                        OFC in this manner, we indeed found significant decoding accu-
+task-relevant state components by constructing an alternative                         racy, albeit at a slightly lower level relative to chance baseline
+16-state space that included task-irrelevant information about                        (16.7%, corresponding to 4.2% above chance baseline, t26 =
+the category and age from two trials ago, instead of the category                     3.3, p = 0.002); all components involved in this reduced state
+and age from one trial back. Training and testing a classifier                        space also showed above baseline decoding (53.5%, 52.9%,
+on this state space resulted in lower 16-way classification                           and 55.5% for previous category, previous age, and current
+compared to the hypothesized state space (8.1% versus                                 category, respectively; Figure S2C). We note that although this
+12.2%, t26 = 2.8, p = 0.01). To further test what information was                     was not our a priori hypothesized state space, in RL it is common
+represented in OFC, we then assessed the accuracy of the two                          to separate actions from states and to predicate state transitions
+16-way classifiers in predicting each component separately                            both on the current state and the current action. To further probe
+(see the Experimental Procedures; note that this did not involve                      whether the current action was encoded as part of the state
+training new classifiers, but rather accounting for which compo-                      space, we also explored alternative state spaces that included
+nents were incorrectly versus correctly classified on each test                       the response mapping (that was determined randomly on each
+trial). Figure 2B shows the resulting accuracies. This analysis                       trial and displayed on the screen throughout the trial) or the cur-
+confirmed that no information about irrelevant events from                            rent motor action (that was orthogonal to the current age due to
+two trials ago could be detected (two leftmost bars in Figure 2B,                     the random response mapping) instead of the current age. Re-
+p > 0.66). In contrast, the category and age from one trial ago, as                   sults of these analyses suggested the response mapping and
+
+
+1404 Neuron 91, 1402–1412, September 21, 2016
+motor action were coded primarily in visual and motor cortex,            all three hidden state components could be found. This con-
+respectively (see the Supplemental Information and Figure S3).           trasts, for example, with the anatomical diversity of encoding
+   In order to rule out contributions of biases in the analysis, task    age and decoding category in more posterior sensory areas
+design, or behavior to our decoding results, we scrutinized our          (see clusters in lingual gyrus for past as well as previous age
+results with several control analyses. First, a permutation anal-        and category encoding in parahippocampal ‘‘place area’’ and
+ysis showed at chance decoding levels and was significantly              fusiform ‘‘face area’’). Crucially, however, a voxel-wise conjunc-
+lower than decoding on the real data, both in the 16-way analysis        tion analysis on the information maps of hidden state compo-
+as well as regarding the binary classification (see black bar in         nents confirmed that, across participants, only medial OFC ac-
+Figures 2A and S2A, all p < 0.025). In addition, we repeated             tivity carried complete information about all three hidden state
+our decoding analyses on synthetic fMRI data that reflected              components (Figure 3E; pconj < 0.01, uncorrected, minimum
+the subject-specific time course of events and included univari-         cluster size 5 voxels, peak in left medial frontal orbital gyrus,
+ate stimulus-driven activation within OFC (synthetic data were           Brodmann area 11, Montreal Neurological Institute [MNI] coordi-
+matched as closely as possible to real data in all other respects,       nates [3/44/14], Zpeak = 3.14; see Table S1 for full results and
+see the Experimental Procedures). This analysis also showed no           Figure S3 for further analyses of the spatial distribution of infor-
+above-chance decoding (mean accuracy across simulated ‘‘par-             mation encoding in individual participants and signal-to-noise
+ticipants’’ 6.8%, p = 0.43 when compared to the chance baseline          ratio maps within OFC). The uniqueness of the pattern of infor-
+of 6.25%). Based on these control analyses, we can confidently           mation encoded in OFC was also evident when compared
+interpret our classification results as reflecting encoding of task      to putatively task-relevant areas such as hippocampus (episodic
+states in the OFC.                                                       memory), dorsolateral PFC (DLPFC; working memory), or fusi-
+   Overall, the results above indicate that within OFC, different        form face area and parahippocampal place area (FFA/PPA; rep-
+neural activation patterns were related to the identity of different     resentation of faces and houses, respectively), which all coded
+hidden states. Such a detailed representation of the state space         for current and previous category information but not previous
+does not preclude the possibility that higher-level distinctions         age. None of these areas showed either complete encoding
+are additionally encoded in the neural signal. For instance, it would    of all hidden state components nor specific encoding of only
+be possible that the neural codes for all Enter states (that involve a   task-relevant variables (see Figures S2D–S2F).
+mental category switch) are more similar to each other than to              Representing the correct state is an important prerequisite
+non-Enter states (that do not involve such a switch). At the same        for successful decision-making. We therefore assessed the rela-
+time, individual Enter states could still be distinguishable from        tionship between decoding accuracy and task performance
+each other, reflecting a hierarchically nested state space repre-        across participants. Although behavioral errors were relatively
+sentation. In order to explore whether such a hierarchical informa-      rare due to pre-training and performance bonuses (see the Exper-
+tion structure exists, we investigated the correlations between          imental Procedures), participants’ average error rates were signif-
+multivoxel activity patterns associated with each pair of states         icantly correlated with the mean classification accuracy of all three
+(correlations were within subjects and between runs to avoid con-        hidden state components, suggesting a link between OFC
+founds of temporal proximity of states). The resulting similarity        state representations and task performance (Pearson correlation
+matrix (1 minus correlation, see Kriegeskorte et al. 2008) was           r = 0.58, t25 = 3.6, p = 0.002, Figure 4A; bootstrapped 95% con-
+then submitted to a hierarchical cluster analysis (see Farovik           fidence intervals [CIs]: [0.8432, 0.0169], see Figure S4, same
+et al. 2015 and McKenzie et al. 2014 for a similar approach). The        correlation with decoding in hippocampus or DLPFC not signifi-
+dendrogram summarizing the results (Figure 2C) indicates that            cant, p > 0.14, but a significant relation was found for PPA/FFA,
+pairs of activity patterns were indeed more similar if two states        r = 0.40, t25 = 2.2, p = 0.03).
+were both Enter or both non-Enter states (p < 0.01; paired t test           Additionally, we investigated classification of task states on tri-
+comparing each subjects’ average within-class versus be-                 als in which behavioral errors occurred. Testing the trained clas-
+tween-class correlations). This structure is fully compatible with       sifier on single-trial fMRI data, we found that incorrect responses
+and complementary to the encoding of a detailed state space in           were accompanied by worse classification—the average 16-way
+which full hidden-state identity is represented, as confirmed by         classification in the five trials preceding an error was 11%
+a decoding analysis done separately for Enter and non-Enter trials       whereas accuracy was only 4.2% on error trials (t23 = 2.2, p =
+that showed that even within these subsets of trials the 16-way          0.04, for a comparison of the two; three participants excluded
+classifier could successfully detect all three hidden state compo-       due to the lack of behavioral errors or for technical reasons,
+nents (Figure 2D, all t26 > 2, p < 0.05, note that only test sets, not   see the Experimental Procedures). The trial-by-trial classification
+training sets, were changed for this classification analyses, see        time course revealed that decoding accuracy decreased in the
+the Experimental Procedures).                                            trials preceding behavioral errors, that is, there was a negative
+   Next, we assessed the anatomical specificity of hidden state          linear effect of trial on decoding in the trials leading up to and
+encoding by performing 16-way searchlight classification ana-            including an error, as assessed by a mixed-effects model in
+lyses across the whole brain (Kriegeskorte et al., 2006) and             which the classifier accuracy was the dependent variable and
+then evaluating their accuracy on each of the four state compo-          a linear effect of trial number relative to the error was tested
+nents (all analyses followed the same procedures used for the            (c21 = 4:7, p = 0.03). No such decrease was detected in matched
+anatomical OFC analysis, see above). As can be seen from the             decoding time-courses that did not include errors (interaction of
+resulting statistical brain maps (Figures 3A–3D; Table S1), a clus-      condition by trial, c21 = 4:3, p = 0.04; effect of trial in non-error de-
+ter in medial OFC was the only brain area in which decoding for          coding, p = 0.33, see Figure 4B, filled circles). This effect of
+
+
+                                                                                          Neuron 91, 1402–1412, September 21, 2016 1405
+A     Previous Category                   B      Previous Age                  C Current Category                           D Current Age
+                                                                                                                                                                 t
+                                      medial                              medial                                 medial                                              5
+                                      orbital                             orbital                                orbital
+                                      gyrus                               gyrus                                  gyrus
+
+
+                   x=4
+
+
+
+
+         y = 44
+        fusiform                                lingual                              fusiform                                 lingual                                2
+         gyrus           z = -14                 gyrus                                 gyrus                                   gyrus
+
+
+E     Conjunction Hidden State Components
+
+
+
+
+                                   med. orbital gyrus
+
+Figure 3. Anatomical Specificity of Hidden State Representations
+(A–D) Searchlight maps for decoding accuracy (t test against chance baseline) for each of the four state components (A) previous category, (B) previous age, (C)
+current category, and (D) current age, thresholded at p = 0.025 (uncorrected) for illustration purposes. Colors represent t values. Sagittal, coronal, and axial slices
+are at x = 4, y = 44, and z = 14 (MNI), respectively.
+(E) Conjunction analysis of three hidden components, showing that all three hidden components could be decoded simultaneously only within medial OFC
+(conjunction threshold p < 0.01, i.e., every state component is significant with p % 0.01, uncorrected, at shown location). Red voxels indicate significant
+searchlight centers; blue line indicates the outline of the corresponding searchlights. A complete table of results can be found in Table S1.
+
+
+behavioral errors was also reflected in the fact that decoding in                    Results showed that transitions to ‘‘nearer’’ states (i.e., transi-
+the error trial was significantly lower than decoding in the                         tions between pairs of states whose neural representations
+matched correct trials (trial ‘‘0’’ in the figure; t24 = 2.3, p = 0.01)              were more highly correlated) were associated with lower error
+and marginally lower in the trial prior to the error (trial ‘‘1’’ in                rates (linear effect of correlation on error rates in the eight
+the figure; t23 = 1.5, p = 0.07). These findings of a transient                      possible transition types: t6 = 3.23, p = 0.02, within-subject
+drop in classification around the time of behavioral errors sug-                     mixed effects analysis: c21 = 3:0, p = 0.08, Figures 5B and 5C).
+gest that a gradual loss of state information in OFC foreshad-                       No such relationships were seen in data from hippocampus,
+owed performance errors in the task.                                                 DLPFC or FFA/PPA (p > 0.17 for all). Finally, as with our decoding
+   If task-state encoding in OFC is important for task perfor-                       analyses, we tested the validity of our results by performing the
+mance, one might expect transitions between states whose                             same analyses on synthetic fMRI data that included univariate
+representations are very different to be more error-prone than                       stimulus-driven activation within OFC and were matched closely
+transitions between neurally similar states. We therefore investi-                   to real data in all other respects. These control analyses found no
+gated whether similarity relations among OFC activity patterns                       significant correlations with performance (p > 0.18 for all), allow-
+are correlated with task performance. We computed Pearson                            ing us to conclude that our results cannot be explained by tempo-
+correlations between multi-voxel activity patterns associated                        ral contingencies or univariate stimulus-driven activation. In addi-
+with each pair of states (Figure 5A; correlations are within sub-                    tion, we repeated this same analysis using Euclidean distances
+jects and between runs to avoid confounds of temporal proximity                      instead of correlations and obtained the same results (see Fig-
+of states; only positive correlations were considered because                        ure S5), showing the robustness of our finding with respect to
+negative correlations were rare and difficult to interpret as a mea-                 different distance measures. Hence, our results support the
+sure of distance). We then correlated these ‘‘distances’’ (1 minus                   idea that the OFC contains a multivariate encoding of state iden-
+the correlation) with performance accuracy, such that the neural                     tity that is used for task performance.
+similarity of a pair of consecutive trials A / B was correlated with
+the error rate on trial B. This was done for a homogenous subset                     DISCUSSION
+of transitions—trials spanning a category switch following a
+change in age (i.e., the last trial of one mini-block and the first trial            Taken together, our results demonstrate that patterns of fMRI
+of the next mini-block)—to allow a fair comparison of error rates.                   activity in human OFC contain information about participants’
+
+
+1406 Neuron 91, 1402–1412, September 21, 2016
+ A                                        B                                                    Figure 4. OFC State Classification Corre-
+                                                                                               lates with Task Performance
+                                                                                               (A) A significant relationship between average
+                                                                                               classification accuracy within OFC (mean across
+                                                                                               all three hidden state components) and partici-
+                                                                                               pants’ error rate suggests that the encoded state
+                                                                                               information was relevant for task performance.
+                                                                                               Each dot represents one participant. Gray,
+                                                                                               regression line.
+                                                                                               (B) Trialwise decoding before, during, and after
+                                                                                               behavioral errors. Empty circles, 16-way decoding
+                                                                                               accuracy in the five trials leading up to, during and
+                                                                                               after an error. Filled circles, decoding accuracy
+                                                                                               during seven consecutive trials with no behavioral
+                                                                                               error. Chance = 6.25%, error bars, SEM.
+
+
+
+current location in a mental map of a task comprised of hidden         dence showing value signals in OFC (Padoa-Schioppa and As-
+states. Multivariate classification of human brain activity during     sad, 2006, 2008) could be due to the fact that expected reward
+a 16-state decision-making task showed that unobservable in-           often represents an important and hidden aspect of the task and
+formation about the task environment could be reliably decoded         therefore is part of the task state. Similarly, OFC’s role in delayed
+from OFC activity patterns. Moreover, only task-relevant state         match-to-sample working-memory tasks (Meunier et al., 1997)
+components were represented in OFC and the fidelity of state           and n-back tasks (Barbey et al., 2011) may be attributable to
+encoding, as well as the similarity between representations of         the fact that decision-making in these tasks relies on hidden
+different task states, were related to participants’ task perfor-      state (working memory) information. This may also explain previ-
+mance. These results support the proposal that OFC encodes             ous fMRI findings that showed a general increase in OFC activity
+hidden states in the service of RL.                                    in working memory or recognition memory tasks (Lamar et al.,
+   Interestingly, state information encoded in OFC activation pat-     2004; Schon et al., 2008; Frey and Petrides 2000). In addition,
+terns did not include ‘‘current age,’’ despite it being a salient      studies showing that value-related signals in OFC are modulated
+aspect of the task that was needed to make the correct                 by context (Winston et al., 2014) are in line with our idea that state
+response. One distinguishing feature of current age was that it        representations integrate value signals with other task-relevant
+was perceptually visible, whereas the other state components           information. Despite the potential breadth of this framework, it
+of previous and current category and previous age were not.            is important to note that our view emphasizes OFC’s role in rep-
+Another difference is that current age may be considered more          resenting task states in decision-making and reinforcement-
+of an action rather than a state component—it determines the           learning tasks in particular. This implies that we would not neces-
+current response and the transition to the next state, but does        sarily expect OFC to represent working memory in all tasks, but
+not necessarily have to be encoded as part of the state itself.        rather only in tasks that require decision-making and learning
+Indeed, this same non-decodable current age was decodable              based on working memory. Future studies are needed to eval-
+in the OFC one trial later, when it was the previous age. Based        uate the full scope of OFC’s role. In this regard, lack of involve-
+on the results of studies in which the OFC was compromised,            ment of the OFC in previous studies may not provide conclusive
+we had previously suggested that the OFC is especially critical        evidence against a role for OFC in the explored tasks, as an
+for representing hidden states (that is, disambiguating observ-        involvement of OFC in representing the states of a task would
+able states based on unobservable information) (Wilson et al.,         not necessarily be reflected in overall higher activity. Moreover,
+2014; Bradfield et al., 2015). However, it is not immediately clear    due to susceptibility and dropout artifacts, previous studies us-
+how this hypothesis at the level of states should be translated to     ing protocols that were not specifically geared at acquiring
+hidden or observable state components as there are several             OFC signals may lack data that can reliably adjudicate regarding
+possible implementations for an OFC-based signal that disam-           multivariate encoding of states in OFC.
+biguates otherwise similar states. Moreover, observable states            While task states may seem a permissively flexible construct,
+may also be represented in the OFC, but since OFC lesions did          our hypothesis suggests that for any given task these represen-
+not impair tasks that relied only on such states, these are prob-      tations will not be promiscuous—because RL mechanisms must
+ably also represented elsewhere in the brain. The question of the      learn values for each action at each state of the environment, the
+precise implementation of the state representation in OFC, and         efficiency of learning and decision-making scales badly with an
+how it is combined with state information in the striatum, is there-   increasing number of states. As a result, a task should be repre-
+fore an interesting avenue for future work.                            sented with a small but sufficient set of states, implying that only
+   Our proposal that the OFC represents a cognitive map of task-       task-relevant state information should be encoded in the OFC, at
+state space offers an integrating framework for existing OFC the-      least to the extent that the animal has enough familiarity with the
+ories, as different tasks can require that states include informa-     task to know the correct state representation (Gershman and
+tion about emotional valence (Bechara et al., 2000), reward            Niv, 2010; Niv et al., 2015). Indeed, in our fully instructed task,
+and punishments (Kringelbach, 2005) and state expectancies             OFC selectively represented task-relevant information (Fig-
+(Schoenbaum et al., 2011). For example, the plethora of evi-           ure 2A), possibly curated from input from its wide network of
+
+
+                                                                                       Neuron 91, 1402–1412, September 21, 2016 1407
+    A                                                          B                                    Figure 5. OFC State Representations Affect
+                                                                                                    Task Performance
+                                                                                                    (A) Average correlations between neural state
+                                                                                                    representations within OFC. Darker gray denotes
+                                                                                                    higher correlation (i.e., more similar state repre-
+                                                                                                    sentations).
+                                                                                                    (B) Relationship between error rate on the eight
+                                                                                                    different transitions exiting one miniblock and
+                                                                                                    entering another and correlation between the pairs
+                                                                                                    of states corresponding to these transitions,
+                                                                                                    across participants. For each participant, the eight
+                                                              C                                     transitions were ordered according to strength of
+                                                                                                    correlation (from low to high). Dots denote the
+                                                                                                    average correlation between states in that ordinal
+                                                                                                    position across participants (x axis) and average
+                                                                                                    behavioral error rate on the corresponding transi-
+                                                                                                    tions (y axis), with horizontal and vertical error bars
+                                                                                                    denoting SEM of each. Higher correlations be-
+                                                                                                    tween neural states were associated with fewer
+                                                                                                    behavioral errors, on average (p = 0.04).
+                                                                                                    (C) Histogram of within-subject correlations be-
+                                                                                                    tween error rates and neural state similarity
+                                                                                                    showing that correlations were, on average,
+                                                                                                    significantly lower than 0 (p < 0.01).
+
+
+connected brain areas that represent candidate state compo-              related information, this representation no doubt reflects infor-
+nents more broadly. Recent studies demonstrating that OFC en-            mation available elsewhere in the brain. Indeed, the OFC’s
+codes reward identity (Howard et al., 2015), but generalizes over        wide-ranging connectivity to sensory, associative, and high-
+task-irrelevant stimuli (Klein-Flügge et al., 2013), are in line with   order areas can readily support such a function. Therefore,
+this notion that orbitofrontal task states are influenced by task        decoding task-relevant information in other brain areas is not
+relevance (Stalnaker et al., 2015). Importantly, all these accounts      antithetical to our proposed role for the OFC. Indeed, other brain
+emphasize OFC’s role in decision-making, and our proposal                areas have been shown to dynamically and selectively represent
+that OFC may, in principle, represent any of these types of infor-       task-relevant aspects during decision-making (Schuck et al.,
+mation (in a task-dependent manner) therefore subsumes                   2015)—the interaction between OFC and these frontal areas is
+several seemingly conflicting hypotheses and integrates existing         at present still unclear.
+findings.                                                                   Finally, the demonstration that state representations that are
+   Another interesting question for future research regards the          divorced from immediate sensory input and are important for de-
+role of value representations in OFC, which might be reflected           cision-making can be decoded from noninvasive brain-imaging
+in hierarchical representations that integrate value and other           data opens the door to future work that will provide a read-out
+state information (Farovik et al., 2015). Indeed, the precise link       of such representation, and use it to give corrective feedback
+between state information in OFC and value computations in               to wrong representations and not only to wrong actions. This
+the basal ganglia has yet to be delineated. In addition, our find-       can allow for better training and teaching and will more directly
+ings sidestep questions about the anatomical organization within         establish the causal relationship between OFC representations
+OFC and do not preclude the idea that this large and physiolog-          and decision-making behavior. Our previous work has already
+ically heterogeneous area (Ongür and Price, 2000) contains mul-         shown that using decoding techniques to assess what informa-
+tiple, functionally different networks (Kringelbach and Rolls,           tion about the environment is selectively represented allows
+2004). In particular, the fact that across participants, state repre-    insight and prediction of qualitative differences in how humans
+sentations localized in medial OFC should be interpreted with            approach decisions and which aspects of the environment
+caution as medial OFC enjoys relatively less signal dropout as           they will learn about (Schuck et al., 2015). Because the specific
+compared to lateral OFC and a larger concentration of gray mat-          way in which a task has been mentally encoded is often difficult
+ter within a spherical searchlight. The large between-subject            to assess from behavior, but is critical for the success of a deci-
+variability that we observed (Figure S3) and the known inter-sub-        sion maker, a direct measurement of these representations
+ject variability in sulcal patterns (Kringelbach and Rolls, 2004)        as shown here holds immense promise both for basic science
+also call for caution in this regard.                                    and for practical applications.
+   Moreover, we do not propose that state information be exclu-
+sive to the OFC. Because task states are necessary for correct
+                                                                         EXPERIMENTAL PROCEDURES
+performance, presumably state representations in the OFC
+would be conveyed to downstream areas for both model-based
+                                                                         Participants
+and model-free decision-making (Daw et al., 2005). In addition,          Thirty adults from the Princeton University community participated in exchange
+whereas we suggest (and present data supporting) a role for              for monetary compensation ($20 per hour plus up to $10 performance-related
+the OFC in providing a carefully curated summary of state-               bonus). Two participants were excluded from further analysis due to changed
+
+
+
+1408 Neuron 91, 1402–1412, September 21, 2016
+fMRI settings and one participant was excluded due to a large number of errors           displayed on the screen), avoiding the need for a category switch immediately
+(>3 SDs of group mean). The remaining 27 participants (13 female) had a mean             following the repetition. No feedback was given otherwise, but at the start of the
+age of 22.18 years (range 18–31), were right-handed, had normal or corrected-            scanning session participants were told that they would receive 1¢ per correct
+to-normal vision, no psychiatric illnesses, and fulfilled all standard eligibility       answer plus a $5 bonus if their overall error rate stayed below 2.5%.
+criteria for participation in an fMRI study. The study was approved by the
+Princeton Institutional Review Board and all subjects gave informed written              Design
+consent prior to participation. Because behavioral data indicated that learning          Participants were first trained on the task outside the scanner (three blocks, 97
+of the task rule had reached asymptote by the time of scanning (i.e., partici-           trials each, same week as main task). On the day of scanning, participants first
+pants did not show signs of changes in error rates or reaction times across              practiced a simplified version of the task with non-overlapping face/house
+time, see Supplemental Information), we included participants even if they               images while lying in the scanner. The main task was then started, which con-
+had not completed all five runs (three participants had fewer runs due to timing         sisted of five blocks of trials (485 total), performed during fMRI acquisition. Se-
+restrictions or technical errors; mean number of runs completed: 4.9). For the           quences of stimuli were selected such that the four image types (old or young
+analysis of trialwise decoding around errors, we had to exclude three additional         faces/houses), appeared equally often on the attended and unattended
+participants: two because time stamps for behavioral errors were lost due to an          dimension in each block. The age of the face and house was congruent in
+error in the code that caused these trials to be overwritten and one whose               one-third of all trials. Within each scanner run, only two specific images for
+errors only occurred at the beginning of scans, such that the decoding time              each age and category were used to construct all stimuli. Each block consis-
+course of five trials preceding the behavioral error could not be reconstructed.         tent of 32 same-category-same-age, 32 same-category-different-age trials,
+                                                                                         16 different-category-same-age, and 16 different-category-different-age tri-
+Stimuli                                                                                  als. Enter, Internal, and Exit trials each had an equal number of young/old faces
+Each stimulus consisted of spatially superimposed images of a face and a                 or houses, and in any trial there was a 50% chance that the age changed on the
+house (images courtesy of Dr. Dorothea Haemmerer and http://faces.mpdl.                  next trial. The less crucial transitions on the non-attended dimension were
+mpg.de/faces (Ebner et al. 2010) (Figure 1A). Faces and houses could be clas-            matched approximately, with a maximum deviation from equal probabilities
+sified as either young or old, i.e., face images showed either a younger or older        by 5% (e.g., 55/45 instead of 50/50).
+adult, and house images showed either a contemporary (i.e., young) or old-
+fashioned (i.e., old) building. This resulted in four possible classes of stimuli,       State Space and Markov Property
+two combining age-congruent pictures (both face and house are either young               As we report in the main manuscript, successful performance of the task
+or old) and two combining age-incongruent pictures (an old face combined                 required participants to maintain four pieces of information—the current and
+with a young house or vice versa).                                                       previous ages and categories. Each combination of these four aspects of
+                                                                                         the task environment constitutes a state, which we denote by its acronym: a
+Task                                                                                     state labeled (Ho)Fy indicates a trial in which the previously judged category
+The task was structured into mini-blocks, which required participants to judge           was house (H), the previous age was old (o), the current category is face (F),
+the age of either faces or houses. Within each mini-block, participants’ task            and the age of this face is young (y). Because each of the four components
+was to judge the age of a given category, while switching the judged category            of a state could take one of two values (ages could be o or y and categories
+between mini-blocks. To start the task, a cue indicated the category to be               H or F), this resulted in a total of 24 = 16 states. The rules we imposed on
+judged on the first mini-block (e.g., faces). Then, the mini-block continued             our task implied that each state could transition to exactly two other states
+with judging the same category as long as the age of the object in this category         with equal transition probability (32 possible transitions). Importantly, only
+did not change. Once the age changed (from young to old or vice versa), par-             one state component was observable from the current visual input (the current
+ticipants were required to start judging the other category (e.g., houses instead        age), whereas all others were hidden and depended on memory of the previ-
+of faces) from the following trial, effectively starting a new mini-block. Thus,         ous trial and knowledge of the task rules. The so-defined states form a Markov
+face and house mini-blocks alternated (see Figure 1A). Importantly, category             decision process as states are only dependent on their immediate predeces-
+switches were not cued. Each mini-block lasted at least two trials (average              sor. Formally, the Markov property is fulfilled if the joint probability of the next
+block length: three trials, 32 mini-blocks/switches per scanner run). No age             state (st+1) and next outcome (rt+1) depends only on the current state (st) and
+comparison was required between the first trial of the new mini-block and                action (at) and is independent of all preceding events:
+the last trial of the previous mini-block. These rules created three basic types
+                                                                                             pðst + 1 = s; rt + 1 = r j st ; at ; st1 ; at1 ; .; s0 ; a0 Þ = pðst + 1 = s; rt + 1 = r j st ; at Þ:
+of trials: Enter trials, which started a new mini-block, Internal (within-mini-
+                                                                                                                                                                                      (Equation 1)
+block) trials, in which the age repeated and subjects had to continue judging
+the same category, and Exit trials, which had a different age than the previous
+trial and thus signaled the need for a category switch (and a new miniblock) on          Scanning Protocol
+the next trial (Figure 1C).                                                              MRIs were acquired at the Princeton Neuroscience Institute using a 3-T
+   At the start of each scanner run, a cue was displayed indicating the first cate-      Siemens Magnetom Skyra MRI scanner (Siemens) and optimized for imaging
+gory to judge (4 s). Then each trial began with the display of the young/old             the orbitofrontal cortex (Weiskopf et al., 2007). A T2*-weighted echo-planar
+response mapping below a fixation cross (mean duration: 1.2 s, range: 0.5–               imaging (EPI) pulse sequence was used for functional imaging (3 3 3 mm in
+3.5 s), after which the overlaid face-house stimulus was displayed (mean dura-           plane resolution, slice thickness = 2 mm, gap = 50%, TR = 2,400 ms, TE =
+tion: 3.3 s, range: 2.75–5 s; Figure 1B). This resulted in an average trial duration     27 ms, FOV = 196 mm, flip angle = 71 , 46 axial slices, interleaved acquisition,
+of 4.5 s (range: 3.25–8.5 s; all intervals drawn from a truncated exponential dis-       64 3 64 matrix). Slice orientation was tilted 30 backward relative to the ante-
+tribution). Participants responded ‘‘old’’ or ‘‘young’’ by pressing the left or right    rior-posterior commissure axis. After the experiment, field maps for distortion
+button with the index or middle finger of their right hand. The mapping between          correction were acquired using the same parameters (TE1 = 3.99 ms) and
+the response keys and old or young age changed trialwise, ensuring an equal              structural images were acquired with a high-resolution MPRAGE pulse
+number of left/right presses for both ages. Participants had up to 2.75 s to indi-       sequence (voxel size = 0.9 3 0.9 3 0.9 mm). Participants’ respiration and pulse
+cate their response. The chosen age was indicated by a small rectangle, how-             was acquired during scanning using pulse oximetry and a pneumatic respira-
+ever, the stimulus stayed on the screen until the end of the stimulus presenta-          tory belt. The experiment began 11 s after acquisition of the first volume of
+tion duration, such that stimulus and trial durations were independent of                each run. The temporal signal-to-noise ratio (voxelwise mean O voxelwise
+reaction times. Erroneous or time-out responses led to feedback (0.7 s) and,             SD) is shown in Figure S3D.
+for Internal and Enter trials, a repetition of the trial with the correct object cate-
+gory displayed on the screen. Because error-triggered repetition of Exit trials          Data Preprocessing
+would require a category switch immediately after the repeated trial, the trial          Standard fMRI data preprocessing and analyses were done using SPM8 (http://
+preceding the error was repeated in these cases (also with the correct category          www.fil.ion.ucl.ac.uk/spm) and the PhysIO Toolbox for SPM (http://www.
+
+
+
+                                                                                                                 Neuron 91, 1402–1412, September 21, 2016 1409
+translationalneuromodeling.org/tapas/). Multivariate pattern analyses were              patterns associated with each of the 16 states while at the same time it yielded
+done using the LIBSVM implementation of support vector machines (Chang                  classification for the four components. In the main manuscript, we refer to this
+and Lin, 2011). Software is available at http://www.csie.ntu.edu.tw/cjlin/             decomposition of the classifier performance as ‘‘predicting each component
+libsvm and the Princeton MVPA toolbox (http://code.google.com/p/                        separately.’’ We did not attempt to classify each of the four dimensions using
+princeton-mvpa-toolbox). Behavioral analyses and computations within the                a binary classifier because that would be inconsistent with our hypothesis of
+assumed graphical model of state space (see below) were done using R                    separate representations for each of the 16 states. For example, for a direct
+(R Core Development Team, 2014).                                                        classification of the current category eight states would be given the same la-
+   The first trial within each scanner run, error trials, and trials following errors   bel, however, we have no a priori reason to assume that such a joint represen-
+were excluded from all analyses other than error-rate analyses. fMRI data pre-          tation exists in OFC.
+processing followed standard procedures and involved spatial realignment,
+coregistration of anatomical and functional scans, segmentation of structural           State Space Similarities
+scans into white and gray matter maps, normalization into MNI space, and                The similarities between neural state patterns were computed as the Pearson
+smoothing. First-level (subject-wise) general linear modeling involved regres-          correlations between the estimated (beta) maps of activities associated with
+sors of interest that captured stimulus onset events (see below) and nuisance           each state. Correlating patterns estimated from the same run can introduce
+regressors that reflected participant movement (six regressors) as well as car-         biases in the correlation matrix through the effect of temporal contingencies
+diac phase (following Glover et al., 2000, as implemented in the PhysIO                 on the estimated correlation (Cai et al., 2016; Diedrichsen et al., 2011). To
+Toolbox; 26 regressors). Trial events were modeled as boxcar functions whose            prevent this, we calculated pattern similarity by cross-correlating patterns
+length reflected the reaction time in that particular trial to account for reaction     estimated from separate runs, ensuring that the events modeled by each
+time-induced variability (Grinband et al., 2008). All regressors were convolved         pair of regressors are fully temporally separated and therefore the regressors
+with a canonical hemodynamic response function. Anatomical regions of inter-            are orthogonal. Because the noise from two different runs is unlikely to be
+est (ROIs) were created using SPM’s wfupick toolbox. The OFC ROI was                    correlated, this method does not introduce biases into the estimated corre-
+defined as in Kahnt et al. (2012) and included bilateral inferior, middle, and su-      lations of patterns (Alink et al., 2015). Specifically, for each run, each state
+perior orbital gyri and bilateral rectal gyri according to the automated anatom-        map (masked by the anatomical OFC) was correlated with all state maps
+ical label (AAL) atlas. The hippocampus (HC) was defined as the left and right          from all other runs. This resulted in four 16 3 16 correlation matrices, which
+hippocampus AAL labels. Dorsolateral prefrontal cortex (DLPFC) was defined              were then averaged. This procedure was repeated for all five runs, and even-
+as the middle frontal gyrus AAL labels. The PPA/FFA mask included bilateral             tually the average correlation matrices for all five runs were averaged again.
+fusiform and parahippocampal gyri.                                                      Negative correlations were set to NaNs as they are difficult to interpret and
+                                                                                        likely reflect noise in such a setting. Control analyses using synthetic data
+fMRI Data Analysis                                                                      as well as Euclidean distances followed the same procedures described
+Standard general linear models (GLMs) were used to estimate voxelwise ac-               above.
+tivations associated with stimulus display. First-level models were run on real-
+igned but non-normalized, non-smoothed data and included separate regres-               Synthetic fMRI Data and Noise Simulations
+sors for each of the 16 different states plus the above described 32 nuisance           To validate our results and analysis pipelines, we created and analyzed syn-
+regressors for movement and physiological noise and the runwise mean acti-              thetic fMRI data. Specifically, we tested if univariate stimulus-related activa-
+vation. This resulted in five wholebrain maps of parameter estimates (‘‘betas’’)        tion in OFC could explain our decoding or RSA results. Synthetic fMRI data
+for each of the 16 states (one map for each state and run). For classification          were created in R using the package neuRosim, using the following specifica-
+analyses, we Z scored and spatially smoothed the resulting beta maps within             tions: for each subject and run, wholebrain activation was created. A single
+each run and used them as labeled examples. We applied a leave-one-run-                 spherical activation peak in OFC was simulated (size drawn from normal dis-
+out cross-validation scheme to train and test a support vector machine                  tribution with mean of five voxels, SD 1, and fading parameter = 0.01). This
+(SVM, linear kernel, cost parameter = 1) on examples of the 16 different                peak was assumed to be activated by the presentation of each stimulus (using
+states. For the main analysis reported in Figure 2A, the test set comprised             the actual onsets and durations for each subject). The location of each peak
+the run-wise beta estimates for each state. To obtain the results in Figure 2D,         was set to be the location of the maximum decoding for each participant indi-
+the test set was split into Enter and non-Enter trials, and the classification test     vidually (see Figure S5) plus some spatial noise (mean = 3, SD = 2 voxels). Acti-
+was done separately for each subset. These separate classification results              vation sizes for the 16 different states were drawn from a normal distribution
+each characterize how well decoding can be done in the absence of Enter/                (mean = 25, SD = 5) and thus were different for different states. Activation
+non-Enter differences. Because each test was noisy due to the small number              was convolved with a canonical HRF (double-gamma) function. In addition
+of test points, results were then averaged within participant to maintain statis-       to the stimulus-related activation, whole-brain noise was simulated as a
+tical power. For the trial-wise decoding shown in Figure 4B, the test set               mixture of Rician system noise, temporal noise of order 1, low-frequency drift,
+consistent of raw data from the relevant trials, spatially smoothed (FWHM =             physiological noise, and task-related noise using default mixture parameters
+3 mm) and Z scored run-wise. For each trial, data recorded 2 TRs after                  and had a baseline value of 10. Spatial noise was modeled using a Gaussian
+stimulus onset (4.8–7.2 s) were used as input to the 16-way classifier, and de-         random field. Signal-to-noise ratio was set to the default value of 2.87.
+coding accuracy was measured. That is, the training set and the classifier                 Following the simulation, the spatial smoothness of the corresponding real
+were identical for the run- and trial-wise analyses, which differed only in their       data were estimated using AFNI’s 3dFWHMx function, and the synthetic 4D
+test set.                                                                               activation data were then smoothed to have the same spatial smoothness
+   All classification analyses resulted in a predicted state of each test example       (using AFNI’s 3dBlurToFWHM function). Finally, these data were prepro-
+that could then be compared against the true state. Apart from the basic test of        cessed and analyzed in exactly the same manner as the real data.
+whether the predicted state aligned with the true state (i.e., assessing 16-way
+classification accuracy), we decomposed these predictions into decoding ac-             Behavioral Analyses
+curacies of the four components of the state space by considering the agree-            Reaction times (RTs) reflect the median within each factor cell. Behavioral an-
+ment between predicted and true state on each component separately. For                 alyses were done using t tests or mixed-effects models using the package lmer
+example, a classifier might wrongly predict class (Fy)Fy for an (Ho)Fy test             in R. In the latter, participants were considered a random effect on the intercept
+item. Although this prediction is overall wrong, the current category and the           and linear effects of trial or errors. The reported p values correspond to Wald
+current age (Fy) are predicted correctly, and only the components that relate           chi-square (c2) tests. The analyses of the relationship between neural state sim-
+to the previous trial are wrong (F s H and y s o). In this manner, we obtained          ilarity and error rates were also done using mixed-effects models. The signifi-
+the correctness of each test example on each of the four components and                 cance of the correlation between average decoding and error rates shown in
+determined classification accuracy separately for each component. This                  Figure 4 was tested using a bootstrapping approach (10,000 iterations, done
+approach has the advantage that it allowed us to base our analysis on separate          in R using the package ‘‘boot’’ with default settings, see also Figure S4).
+
+
+
+1410 Neuron 91, 1402–1412, September 21, 2016
+SUPPLEMENTAL INFORMATION                                                            Farovik, A., Place, R.J., McKenzie, S., Porter, B., Munro, C.E., and
+                                                                                    Eichenbaum, H. (2015). Orbitofrontal cortex encodes memories within value-
+Supplemental Information includes Supplemental Experimental Procedures,             based schemas and represents contexts that guide memory retrieval.
+five figures, and one table and can be found with this article online at http://    J. Neurosci. 35, 8333–8344.
+dx.doi.org/10.1016/j.neuron.2016.08.019.                                            Frey, S., and Petrides, M. (2000). Orbitofrontal cortex: A key prefrontal region
+                                                                                    for encoding information. Proc. Natl. Acad. Sci. USA 97, 8723–8727.
+AUTHOR CONTRIBUTIONS
+                                                                                    Gershman, S.J., and Niv, Y. (2010). Learning latent structure: carving nature at
+                                                                                    its joints. Curr. Opin. Neurobiol. 20, 251–256.
+N.W.S., Y.N., and R.C.W. designed the research. N.W.S. conducted the
+research. N.W.S., Y.N., and M.C. analyzed data. All authors contributed to in-      Glover, G.H., Li, T.Q., and Ress, D. (2000). Image-based method for retrospec-
+terpreting results and writing the manuscript.                                      tive correction of physiological motion effects in fMRI: RETROICOR. Magn.
+                                                                                    Reson. Med. 44, 162–167.
+ACKNOWLEDGMENTS                                                                     Grinband, J., Wager, T.D., Lindquist, M., Ferrera, V.P., and Hirsch, J. (2008).
+                                                                                    Detection of time-varying signals in event-related fMRI designs. Neuroimage
+This research was funded by NIH grant R01MH098861, Army Research Office             43, 509–520.
+Award W911NF-14-1-0101, and funding from the Intel Corporation. We thank
+                                                                                    Howard, J.D., Gottfried, J.A., Tobler, P.N., and Kahnt, T. (2015). Identity-
+P. Dayan, A. Langdon, M. Sharpe, S. Chan, A. Radulescu, A. Geana, Y.S. Shin,
+                                                                                    specific coding of future rewards in the human orbitofrontal cortex. Proc.
+and N. Rouhani for helpful comments on previous versions of the manuscript,
+                                                                                    Natl. Acad. Sci. USA 112, 5195–5200.
+and S. Chan and K. Holmes for help with data acquisition.
+                                                                                    Kahnt, T., Chang, L.J., Park, S.Q., Heinzle, J., and Haynes, J.D. (2012).
+Received: March 27, 2016                                                            Connectivity-based parcellation of the human orbitofrontal cortex. J. Neurosci.
+Revised: July 11, 2016                                                              32, 6240–6250.
+Accepted: August 8, 2016                                                            Klein-Flügge, M.C., Barron, H.C., Brodersen, K.H., Dolan, R.J., and Behrens,
+Published: September 21, 2016                                                       T.E. (2013). Segregated encoding of reward-identity and stimulus-reward as-
+                                                                                    sociations in human orbitofrontal cortex. J. Neurosci. 33, 3202–3211.
+REFERENCES
+                                                                                    Kriegeskorte, N., Goebel, R., and Bandettini, P. (2006). Information-based
+Alink, A., Walther, A., Krugliak, A., van den Bosch, J.J.F., and Kriegeskorte, N.   functional brain mapping. Proc. Natl. Acad. Sci. USA 103, 3863–3868.
+(2015). Mind the drift - improving sensitivity to fMRI pattern information by ac-   Kriegeskorte, N., Mur, M., and Bandettini, P. (2008). Representational similarity
+counting for temporal pattern drift. bioRxiv, 032391.                               analysis - connecting the branches of systems neuroscience. Front. Syst.
+Barbey, A.K., Koenigs, M., and Grafman, J. (2011). Orbitofrontal contributions      Neurosci. 2, 4.
+to human working memory. Cereb. Cortex 21, 789–795.                                 Kringelbach, M.L. (2005). The human orbitofrontal cortex: linking reward to he-
+Bartra, O., McGuire, J.T., and Kable, J.W. (2013). The valuation system: a co-      donic experience. Nat. Rev. Neurosci. 6, 691–702.
+ordinate-based meta-analysis of BOLD fMRI experiments examining neural              Kringelbach, M.L., and Rolls, E.T. (2004). The functional neuroanatomy of the
+correlates of subjective value. Neuroimage 76, 412–427.                             human orbitofrontal cortex: evidence from neuroimaging and neuropsy-
+Bechara, A., Damasio, H., and Damasio, A.R. (2000). Emotion, decision mak-          chology. Prog. Neurobiol. 72, 341–372.
+ing and the orbitofrontal cortex. Cereb. Cortex 10, 295–307.
+                                                                                    Lamar, M., Yousem, D.M., and Resnick, S.M. (2004). Age differences in orbi-
+Bradfield, L.A., Dezfouli, A., van Holstein, M., Chieng, B., and Balleine, B.W.     tofrontal activation: an fMRI investigation of delayed match and nonmatch to
+(2015). Medial orbitofrontal cortex mediates outcome retrieval in partially         sample. Neuroimage 21, 1368–1376.
+observable task situations. Neuron 88, 1268–1280.
+                                                                                    McDannald, M.A., Esber, G.R., Wegener, M.A., Wied, H.M., Liu, T.L.,
+Cai, M.B., Schuck, N.W., Pillow, J., and Niv, Y. (2016). A Bayesian method for      Stalnaker, T.A., Jones, J.L., Trageser, J., and Schoenbaum, G. (2014).
+reducing bias in neural representational similarity analysis. bioRxiv. http://dx.   Orbitofrontal neurons acquire responses to ‘valueless’ Pavlovian cues during
+doi.org/10.1101/073932.                                                             unblocking. eLife 3, e02653.
+Cavada, C., Compañy, T., Tejedor, J., Cruz-Rizzolo, R.J., and Reinoso-Suárez,
+                                                                                    McKenzie, S., Frank, A.J., Kinsky, N.R., Porter, B., Rivière, P.D., and
+F. (2000). The anatomical connections of the macaque monkey orbitofrontal
+                                                                                    Eichenbaum, H. (2014). Hippocampal representation of related and opposing
+cortex. A review. Cereb. Cortex 10, 220–242.
+                                                                                    memories develop within distinct, hierarchically organized neural schemas.
+Chang, C.-C., and Lin, C.-J. (2011). LIBSVM: a library for support vector ma-       Neuron 83, 202–215.
+chines. ACM Trans. Intell. Syst. Technol. 2, 1–27.
+                                                                                    Meunier, M., Bachevalier, J., and Mishkin, M. (1997). Effects of orbital frontal
+Chase, H.W., Kumar, P., Eickhoff, S.B., and Dombrovski, A.Y. (2015).                and anterior cingulate lesions on object and spatial memory in rhesus mon-
+Reinforcement learning models and their neural correlates: An activation likeli-    keys. Neuropsychologia 35, 999–1015.
+hood estimation meta-analysis. Cogn. Affect. Behav. Neurosci. 15, 435–459.
+                                                                                    Niv, Y. (2009). Reinforcement learning in the brain. J. Math. Psychol. 53,
+Daw, N.D., Niv, Y., and Dayan, P. (2005). Uncertainty-based competition
+                                                                                    139–154.
+between prefrontal and dorsolateral striatal systems for behavioral control.
+Nat. Neurosci. 8, 1704–1711.                                                        Niv, Y., Daniel, R., Geana, A., Gershman, S.J., Leong, Y.C., Radulescu, A., and
+                                                                                    Wilson, R.C. (2015). Reinforcement learning in multidimensional environments
+Dayan, P. (1993). Improving generalization for temporal difference learning: the
+                                                                                    relies on attention mechanisms. J. Neurosci. 35, 8145–8157.
+successor representation. Neural Comput. 5, 613–624.
+Diedrichsen, J., Ridgway, G.R., Friston, K.J., and Wiestler, T. (2011).             Ongür, D., and Price, J.L. (2000). The organization of networks within the
+Comparing the similarity and spatial structure of neural representations: a         orbital and medial prefrontal cortex of rats, monkeys and humans. Cereb.
+pattern-component model. Neuroimage 55, 1665–1678.                                  Cortex 10, 206–219.
+
+Duncan, J. (2001). An adaptive coding model of neural function in prefrontal        Padoa-Schioppa, C., and Assad, J.A. (2006). Neurons in the orbitofrontal cor-
+cortex. Nat. Rev. Neurosci. 2, 820–829.                                             tex encode economic value. Nature 441, 223–226.
+Ebner, N.C., Riediger, M., and Lindenberger, U. (2010). FACES–a database of         Padoa-Schioppa, C., and Assad, J.A. (2008). The representation of economic
+facial expressions in young, middle-aged, and older women and men: devel-           value in the orbitofrontal cortex is invariant for changes of menu. Nat. Neurosci.
+opment and validation. Behav. Res. Methods 42, 351–362.                             11, 95–102.
+
+
+
+                                                                                                       Neuron 91, 1402–1412, September 21, 2016 1411
+R Core Development Team (2014). R: A language and environment for statis-      Sutton, R.S., and Barto, A.G. (1998). Reinforcement Learning: An Introduction
+tical computing (Vienna, Austria: R Foundation for Statistical Computing).     (Cambridge: Cambridge University Press).
+https://www.R-project.org/.                                                    Tzourio-Mazoyer, N., Landeau, B., Papathanassiou, D., Crivello, F., Etard, O.,
+Schoenbaum, G., Takahashi, Y., Liu, T.L., and McDannald, M.A. (2011). Does     Delcroix, N., Mazoyer, B., and Joliot, M. (2002). Automated anatomical labeling
+the orbitofrontal cortex signal value? Ann. N Y Acad. Sci. 1239, 87–99.        of activations in SPM using a macroscopic anatomical parcellation of the MNI
+                                                                               MRI single-subject brain. Neuroimage 15, 273–289.
+Schon, K., Tinaz, S., Somers, D.C., and Stern, C.E. (2008). Delayed match to
+                                                                               Weiskopf, N., Hutton, C., Josephs, O., Turner, R., and Deichmann, R. (2007).
+object or place: an event-related fMRI study of short-term stimulus mainte-
+                                                                               Optimized EPI for fMRI studies of the orbitofrontal cortex: compensation of
+nance and the role of stimulus pre-exposure. Neuroimage 39, 857–872.
+                                                                               susceptibility-induced gradients in the readout direction. MAGMA 20, 39–49.
+Schuck, N.W., Gaschler, R., Wenke, D., Heinzle, J., Frensch, P.A., Haynes,     Wilson, R.C., Takahashi, Y.K., Schoenbaum, G., and Niv, Y. (2014).
+J.D., and Reverberi, C. (2015). Medial prefrontal cortex predicts internally   Orbitofrontal cortex as a cognitive map of task space. Neuron 81, 267–279.
+driven strategy shifts. Neuron 86, 331–340.
+                                                                               Winston, J.S., Vlaev, I., Seymour, B., Chater, N., and Dolan, R.J. (2014).
+Stalnaker, T.A., Cooch, N.K., and Schoenbaum, G. (2015). What the orbito-      Relative valuation of pain in human orbitofrontal cortex. J. Neurosci. 34,
+frontal cortex does not do. Nat. Neurosci. 18, 620–627.                        14526–14535.
+
+
+
+
+1412 Neuron 91, 1402–1412, September 21, 2016
+

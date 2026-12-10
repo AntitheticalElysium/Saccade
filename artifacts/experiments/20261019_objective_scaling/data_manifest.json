@@ -1,0 +1,29 @@
+{
+  "train": {
+    "episodes": 131072,
+    "seed": 2026101941,
+    "sha256": {
+      "train_audit.npz": "017915733b43489ba68618bec29df23d6eff9dfe4e2be37f32a95c785a4885ee",
+      "train_iid.npy": "4f548a697e67f20ae315fd6636f46b0da85bc253f7de6635af785fe3f18a6bdb",
+      "train_observations.npz": "6cee2740f036fa1f098ba61437d060caf1a7ef6fa3a25d26312837d695bc74a2"
+    }
+  },
+  "dev": {
+    "episodes": 8192,
+    "seed": 2026101942,
+    "sha256": {
+      "dev_observations.npz": "efba54096101933d09923b8e9ad9905c45bc73ec473d9c2b52e7230be7ceb1ea",
+      "dev_iid.npy": "75799fe744b1dfd96b009730c010e1e61885e1b9883dba498c226192fb216bc7",
+      "dev_audit.npz": "d0d1bdaa65d1cccf00a78389650317027da88549ee090e3d04c59c1eb2884b07"
+    }
+  },
+  "test": {
+    "episodes": 32768,
+    "seed": 2026101943,
+    "sha256": {
+      "test_iid.npy": "a35eb9e5c6c20695271fe6f53278f67bb7217fbf1f749483d87fdd31419bdd59",
+      "test_audit.npz": "1d88f8e02e0a48bb5d50bc8aa0f4938f7205896127635c5891b9dd08ed8ce074",
+      "test_observations.npz": "dac857af7ed375fa3c9e01bfb50e5af33c351db5624a0b98c8139276cc05d6d3"
+    }
+  }
+}

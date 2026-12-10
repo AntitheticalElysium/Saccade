@@ -1,0 +1,541 @@
+{
+  "complete": true,
+  "kind": "generic_known_model_exact_inference_not_neural_training",
+  "timestamp": "2026-10-18T23:48:17.016849+00:00",
+  "seed": 2026101907,
+  "independent_episodes": 8192,
+  "observations_per_episode": 160,
+  "no_fitting": true,
+  "no_Craftax_data": true,
+  "parameters": {
+    "flip": [
+      0.08,
+      0.02
+    ],
+    "noise": [
+      0.02,
+      0.08
+    ]
+  },
+  "checks": {
+    "enumerated_posterior_maxabs": 1.6653345369377348e-16
+  },
+  "exact": {
+    "known_previous_state": 0,
+    "surprising_observation": 1,
+    "surprise_probability": [
+      0.0968,
+      0.0968
+    ],
+    "posterior_state_one": [
+      0.8099173553719008,
+      0.19008264462809918
+    ],
+    "next_observation_one": [
+      0.7499173553719007,
+      0.25008264462809915
+    ],
+    "unavoidable_worst_context_forecast_error": 0.2499173553719008
+  },
+  "context_results": {
+    "1": {
+      "regime_accuracy": 0.4949951171875,
+      "regime_Brier": 0.25,
+      "predictions": {
+        "mixture": {
+          "hidden": {
+            "Brier": {
+              "mean": 0.089104615,
+              "low": 0.08378652906249998,
+              "high": 0.09422336499999999,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.3226328707643442,
+              "low": 0.30790461497487626,
+              "high": 0.33680907254226805,
+              "episode_bootstraps": 2000
+            }
+          },
+          "observation": {
+            "Brier": {
+              "mean": 0.12050751940000001,
+              "low": 0.11501470690000001,
+              "high": 0.12582535924375002,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.40524981522731274,
+              "low": 0.39132842985648186,
+              "high": 0.4187277371125404,
+              "episode_bootstraps": 2000
+            }
+          }
+        },
+        "known_regime": {
+          "hidden": {
+            "Brier": {
+              "mean": 0.089104615,
+              "low": 0.08378652906249998,
+              "high": 0.09422336499999999,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.3226328707643442,
+              "low": 0.30790461497487626,
+              "high": 0.33680907254226805,
+              "episode_bootstraps": 2000
+            }
+          },
+          "observation": {
+            "Brier": {
+              "mean": 0.11970624369400001,
+              "low": 0.11425742396800001,
+              "high": 0.12495633592075002,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.4018881036413665,
+              "low": 0.3880726754574203,
+              "high": 0.41518084266656985,
+              "episode_bootstraps": 2000
+            }
+          }
+        }
+      }
+    },
+    "15": {
+      "regime_accuracy": 0.6943359375,
+      "regime_Brier": 0.18966994581958846,
+      "predictions": {
+        "mixture": {
+          "hidden": {
+            "Brier": {
+              "mean": 0.06937995004111797,
+              "low": 0.06487879818378409,
+              "high": 0.07366643956404638,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.2542685821597543,
+              "low": 0.2402228541350306,
+              "high": 0.26757024854425865,
+              "episode_bootstraps": 2000
+            }
+          },
+          "observation": {
+            "Brier": {
+              "mean": 0.10622771877193271,
+              "low": 0.10096956384864426,
+              "high": 0.11118225635409773,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.3639060723689735,
+              "low": 0.3495819478489458,
+              "high": 0.37759294741216753,
+              "episode_bootstraps": 2000
+            }
+          }
+        },
+        "known_regime": {
+          "hidden": {
+            "Brier": {
+              "mean": 0.06364939322338467,
+              "low": 0.05916783883476766,
+              "high": 0.06804529143730233,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.23587529610214863,
+              "low": 0.2223723221351246,
+              "high": 0.2491672722924623,
+              "episode_bootstraps": 2000
+            }
+          },
+          "observation": {
+            "Brier": {
+              "mean": 0.10200473465400861,
+              "low": 0.09670152005158687,
+              "high": 0.10711105887953007,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.35430903364986144,
+              "low": 0.3399912897829733,
+              "high": 0.36821181897262806,
+              "episode_bootstraps": 2000
+            }
+          }
+        }
+      }
+    },
+    "63": {
+      "regime_accuracy": 0.887939453125,
+      "regime_Brier": 0.08244045491229135,
+      "predictions": {
+        "mixture": {
+          "hidden": {
+            "Brier": {
+              "mean": 0.06577628890980133,
+              "low": 0.06131890530411813,
+              "high": 0.07016958400875185,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.24336146365046854,
+              "low": 0.2294751447501295,
+              "high": 0.25668723272640787,
+              "episode_bootstraps": 2000
+            }
+          },
+          "observation": {
+            "Brier": {
+              "mean": 0.10338928093367963,
+              "low": 0.09814448538576269,
+              "high": 0.10842443826498359,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.35752983182468767,
+              "low": 0.3432221397059879,
+              "high": 0.37119941857428945,
+              "episode_bootstraps": 2000
+            }
+          }
+        },
+        "known_regime": {
+          "hidden": {
+            "Brier": {
+              "mean": 0.06364938087550762,
+              "low": 0.05916776410624924,
+              "high": 0.06804524961352038,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.2358752388743749,
+              "low": 0.22237238848743743,
+              "high": 0.24916715473409384,
+              "episode_bootstraps": 2000
+            }
+          },
+          "observation": {
+            "Brier": {
+              "mean": 0.1020047107747997,
+              "low": 0.09670151595855322,
+              "high": 0.10711101476213017,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.3543089754406249,
+              "low": 0.3399911946052325,
+              "high": 0.36821168869106785,
+              "episode_bootstraps": 2000
+            }
+          }
+        }
+      }
+    },
+    "159": {
+      "regime_accuracy": 0.9744873046875,
+      "regime_Brier": 0.019196373243585446,
+      "predictions": {
+        "mixture": {
+          "hidden": {
+            "Brier": {
+              "mean": 0.06441914193518065,
+              "low": 0.05995631028605385,
+              "high": 0.06883620748704662,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.23783947389212085,
+              "low": 0.22423206645653196,
+              "high": 0.2511763345566946,
+              "episode_bootstraps": 2000
+            }
+          },
+          "observation": {
+            "Brier": {
+              "mean": 0.10277536343840105,
+              "low": 0.09744383209240949,
+              "high": 0.10777001880012098,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.35612078852425616,
+              "low": 0.34174240589717386,
+              "high": 0.36979421121333655,
+              "episode_bootstraps": 2000
+            }
+          }
+        },
+        "known_regime": {
+          "hidden": {
+            "Brier": {
+              "mean": 0.06364938087550762,
+              "low": 0.05916776410624924,
+              "high": 0.06804524961352038,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.23587523887437492,
+              "low": 0.22237238848743743,
+              "high": 0.24916715473409387,
+              "episode_bootstraps": 2000
+            }
+          },
+          "observation": {
+            "Brier": {
+              "mean": 0.10200471077479971,
+              "low": 0.09670151595855322,
+              "high": 0.10711101476213017,
+              "episode_bootstraps": 2000
+            },
+            "log_loss_nats": {
+              "mean": 0.3543089754406249,
+              "low": 0.3399911946052325,
+              "high": 0.36821168869106785,
+              "episode_bootstraps": 2000
+            }
+          }
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "context1_minus_context1_hidden": {
+      "Brier": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "episode_bootstraps": 2000
+      }
+    },
+    "mixture_minus_known_regime_context1_hidden": {
+      "Brier": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "episode_bootstraps": 2000
+      }
+    },
+    "context1_minus_context1_observation": {
+      "Brier": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "episode_bootstraps": 2000
+      }
+    },
+    "mixture_minus_known_regime_context1_observation": {
+      "Brier": {
+        "mean": 0.000801275706000001,
+        "low": 0.00043163068725000106,
+        "high": 0.0011688862815000009,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.0033617115859460815,
+        "low": 0.0018270825101790254,
+        "high": 0.004915239263126357,
+        "episode_bootstraps": 2000
+      }
+    },
+    "context15_minus_context1_hidden": {
+      "Brier": {
+        "mean": -0.019724664958882032,
+        "low": -0.022733666533477734,
+        "high": -0.016867591789907172,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": -0.06836428860458993,
+        "low": -0.07743768060782626,
+        "high": -0.05994780400395862,
+        "episode_bootstraps": 2000
+      }
+    },
+    "mixture_minus_known_regime_context15_hidden": {
+      "Brier": {
+        "mean": 0.005730556817733303,
+        "low": 0.004382752111945768,
+        "high": 0.007032274001084415,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.018393286057605637,
+        "low": 0.014695221589535155,
+        "high": 0.022088613542470034,
+        "episode_bootstraps": 2000
+      }
+    },
+    "context15_minus_context1_observation": {
+      "Brier": {
+        "mean": -0.014279800628067286,
+        "low": -0.016866095630137107,
+        "high": -0.011676142922070174,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": -0.041343742858339166,
+        "low": -0.048030259950630094,
+        "high": -0.034497127818691936,
+        "episode_bootstraps": 2000
+      }
+    },
+    "mixture_minus_known_regime_context15_observation": {
+      "Brier": {
+        "mean": 0.004222984117924105,
+        "low": 0.002994280768416715,
+        "high": 0.005442599043019858,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.009597038719112057,
+        "low": 0.006786168488857148,
+        "high": 0.01230474941979914,
+        "episode_bootstraps": 2000
+      }
+    },
+    "context63_minus_context1_hidden": {
+      "Brier": {
+        "mean": -0.02332832609019865,
+        "low": -0.02651871083124162,
+        "high": -0.020264575510002564,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": -0.07927140711387567,
+        "low": -0.08883070616282719,
+        "high": -0.07046564304221357,
+        "episode_bootstraps": 2000
+      }
+    },
+    "mixture_minus_known_regime_context63_hidden": {
+      "Brier": {
+        "mean": 0.002126908034293733,
+        "low": 0.0011909477975456024,
+        "high": 0.0029881904481568484,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.007486224776093644,
+        "low": 0.0048902211076224875,
+        "high": 0.010004823530177707,
+        "episode_bootstraps": 2000
+      }
+    },
+    "context63_minus_context1_observation": {
+      "Brier": {
+        "mean": -0.01711823846632038,
+        "low": -0.019860748156907162,
+        "high": -0.0142743970011282,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": -0.04771998340262501,
+        "low": -0.055057491685950734,
+        "high": -0.04064356803093106,
+        "episode_bootstraps": 2000
+      }
+    },
+    "mixture_minus_known_regime_context63_observation": {
+      "Brier": {
+        "mean": 0.0013845701588799165,
+        "low": 0.0005708227537632043,
+        "high": 0.0021772820474901364,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.0032208563840627584,
+        "low": 0.0013895827686191057,
+        "high": 0.005030875325540294,
+        "episode_bootstraps": 2000
+      }
+    },
+    "context159_minus_context1_hidden": {
+      "Brier": {
+        "mean": -0.024685473064819347,
+        "low": -0.028101809850048988,
+        "high": -0.02146023293043771,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": -0.08479339687222334,
+        "low": -0.09468353759960203,
+        "high": -0.07563676416439782,
+        "episode_bootstraps": 2000
+      }
+    },
+    "mixture_minus_known_regime_context159_hidden": {
+      "Brier": {
+        "mean": 0.0007697610596730409,
+        "low": 0.0003103196051562747,
+        "high": 0.001252718823405796,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.0019642350177459557,
+        "low": 0.0006302383974216968,
+        "high": 0.003307464561934342,
+        "episode_bootstraps": 2000
+      }
+    },
+    "context159_minus_context1_observation": {
+      "Brier": {
+        "mean": -0.017732155961598946,
+        "low": -0.020633248981701692,
+        "high": -0.014833370195614625,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": -0.04912902670305652,
+        "low": -0.05651966052738518,
+        "high": -0.041806540654547544,
+        "episode_bootstraps": 2000
+      }
+    },
+    "mixture_minus_known_regime_context159_observation": {
+      "Brier": {
+        "mean": 0.0007706526636013524,
+        "low": 0.00037332243857599067,
+        "high": 0.001217289440365984,
+        "episode_bootstraps": 2000
+      },
+      "log_loss_nats": {
+        "mean": 0.0018118130836312423,
+        "low": 0.0008999121785086393,
+        "high": 0.0028270567887325785,
+        "episode_bootstraps": 2000
+      }
+    }
+  },
+  "fair_coin": {
+    "Brier": 0.25,
+    "log_loss_nats": 0.6931471805599453
+  },
+  "source_sha256": {
+    "surprise_context_cpu.py": "7764afffd60b1d33c031c8ae730e9b431f3e94e26d53517671cdc5330d1b442f",
+    "PLAN.md": "d178c73f61e68d72135d3fd0888c885d5f55bb634e2d83d6f125c8aed3b6b326",
+    "surprise_context_arrays.npz": "1befd6d637fbe2a0e7f6a72c7fcbf21f17a20887cf2d172291077c06f7a02624"
+  }
+}

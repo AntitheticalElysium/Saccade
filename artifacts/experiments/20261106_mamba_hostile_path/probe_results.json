@@ -1,0 +1,1262 @@
+[
+  {
+    "feature": "fine",
+    "route": "both",
+    "task": "semantic",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.98,
+      "ci95": [
+        0.9533333333333335,
+        1.0
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 1.0,
+    "zombie_cow_auroc": 0.9992,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        50,
+        0
+      ],
+      [
+        3,
+        0,
+        47
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "both",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.9866666666666667,
+      "ci95": [
+        0.9666666666666666,
+        1.0
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 1.0,
+    "zombie_cow_auroc": 1.0,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        50,
+        0
+      ],
+      [
+        2,
+        0,
+        48
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "both",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.98,
+      "ci95": [
+        0.9533333333333335,
+        1.0
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 1.0,
+    "zombie_cow_auroc": 1.0,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        50,
+        0
+      ],
+      [
+        3,
+        0,
+        47
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "both",
+    "task": "control",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 0.5466666666666666,
+    "accuracy": {
+      "mean": 0.36666666666666664,
+      "ci95": [
+        0.29333333333333333,
+        0.43333333333333335
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.4774,
+    "zombie_cow_auroc": 0.4788,
+    "confusion": [
+      [
+        19,
+        20,
+        11
+      ],
+      [
+        13,
+        19,
+        18
+      ],
+      [
+        14,
+        19,
+        17
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "both",
+    "task": "control",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 0.9750000238418579,
+    "accuracy": {
+      "mean": 0.35999999999999993,
+      "ci95": [
+        0.29333333333333333,
+        0.42666666666666664
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.45580000000000004,
+    "zombie_cow_auroc": 0.421,
+    "confusion": [
+      [
+        24,
+        11,
+        15
+      ],
+      [
+        18,
+        17,
+        15
+      ],
+      [
+        19,
+        18,
+        13
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "both",
+    "task": "control",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 0.9766666889190674,
+    "accuracy": {
+      "mean": 0.29333333333333333,
+      "ci95": [
+        0.22666666666666666,
+        0.3666666666666666
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.44820000000000004,
+    "zombie_cow_auroc": 0.4364,
+    "confusion": [
+      [
+        21,
+        14,
+        15
+      ],
+      [
+        22,
+        12,
+        16
+      ],
+      [
+        20,
+        19,
+        11
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "fine",
+    "task": "semantic",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.98,
+      "ci95": [
+        0.9533333333333335,
+        1.0
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 1.0,
+    "zombie_cow_auroc": 0.9992,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        50,
+        0
+      ],
+      [
+        3,
+        0,
+        47
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "fine",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.9866666666666667,
+      "ci95": [
+        0.9666666666666666,
+        1.0
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 1.0,
+    "zombie_cow_auroc": 1.0,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        50,
+        0
+      ],
+      [
+        2,
+        0,
+        48
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "fine",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.98,
+      "ci95": [
+        0.9533333333333335,
+        1.0
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 1.0,
+    "zombie_cow_auroc": 1.0,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        50,
+        0
+      ],
+      [
+        3,
+        0,
+        47
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "fine",
+    "task": "control",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 0.5466666666666666,
+    "accuracy": {
+      "mean": 0.36666666666666664,
+      "ci95": [
+        0.29333333333333333,
+        0.43333333333333335
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.4774,
+    "zombie_cow_auroc": 0.4788,
+    "confusion": [
+      [
+        19,
+        20,
+        11
+      ],
+      [
+        13,
+        19,
+        18
+      ],
+      [
+        14,
+        19,
+        17
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "fine",
+    "task": "control",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 0.9750000238418579,
+    "accuracy": {
+      "mean": 0.35999999999999993,
+      "ci95": [
+        0.29333333333333333,
+        0.42666666666666664
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.45580000000000004,
+    "zombie_cow_auroc": 0.421,
+    "confusion": [
+      [
+        24,
+        11,
+        15
+      ],
+      [
+        18,
+        17,
+        15
+      ],
+      [
+        19,
+        18,
+        13
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "fine",
+    "task": "control",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 0.9766666889190674,
+    "accuracy": {
+      "mean": 0.29333333333333333,
+      "ci95": [
+        0.22666666666666666,
+        0.3666666666666666
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.44820000000000004,
+    "zombie_cow_auroc": 0.4364,
+    "confusion": [
+      [
+        21,
+        14,
+        15
+      ],
+      [
+        22,
+        12,
+        16
+      ],
+      [
+        20,
+        19,
+        11
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "coarse",
+    "task": "semantic",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 0.3333333333333333,
+    "accuracy": {
+      "mean": 0.33333333333333326,
+      "ci95": [
+        0.33333333333333326,
+        0.33333333333333326
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5,
+    "zombie_cow_auroc": 0.5,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        50,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "coarse",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 0.3333333432674408,
+    "accuracy": {
+      "mean": 0.33333333333333326,
+      "ci95": [
+        0.33333333333333326,
+        0.33333333333333326
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5,
+    "zombie_cow_auroc": 0.5,
+    "confusion": [
+      [
+        12,
+        16,
+        22
+      ],
+      [
+        12,
+        16,
+        22
+      ],
+      [
+        12,
+        16,
+        22
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "coarse",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 0.3333333432674408,
+    "accuracy": {
+      "mean": 0.33333333333333326,
+      "ci95": [
+        0.33333333333333326,
+        0.33333333333333326
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5,
+    "zombie_cow_auroc": 0.5,
+    "confusion": [
+      [
+        16,
+        17,
+        17
+      ],
+      [
+        16,
+        17,
+        17
+      ],
+      [
+        16,
+        17,
+        17
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "coarse",
+    "task": "control",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 0.3333333333333333,
+    "accuracy": {
+      "mean": 0.33333333333333326,
+      "ci95": [
+        0.33333333333333326,
+        0.33333333333333326
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5,
+    "zombie_cow_auroc": 0.5,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        50,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "coarse",
+    "task": "control",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 0.3333333432674408,
+    "accuracy": {
+      "mean": 0.33333333333333326,
+      "ci95": [
+        0.33333333333333326,
+        0.33333333333333326
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5,
+    "zombie_cow_auroc": 0.5,
+    "confusion": [
+      [
+        11,
+        16,
+        23
+      ],
+      [
+        11,
+        16,
+        23
+      ],
+      [
+        11,
+        16,
+        23
+      ]
+    ]
+  },
+  {
+    "feature": "fine",
+    "route": "coarse",
+    "task": "control",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 0.3333333432674408,
+    "accuracy": {
+      "mean": 0.33333333333333326,
+      "ci95": [
+        0.33333333333333326,
+        0.33333333333333326
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5,
+    "zombie_cow_auroc": 0.5,
+    "confusion": [
+      [
+        16,
+        17,
+        17
+      ],
+      [
+        16,
+        17,
+        17
+      ],
+      [
+        16,
+        17,
+        17
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "both",
+    "task": "semantic",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.7666666666666666,
+      "ci95": [
+        0.7133333333333333,
+        0.8199999999999998
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.909,
+    "zombie_cow_auroc": 0.8268,
+    "confusion": [
+      [
+        44,
+        1,
+        5
+      ],
+      [
+        0,
+        39,
+        11
+      ],
+      [
+        0,
+        18,
+        32
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "both",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.8133333333333332,
+      "ci95": [
+        0.7533333333333334,
+        0.8666666666666666
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.9284,
+    "zombie_cow_auroc": 0.8636,
+    "confusion": [
+      [
+        47,
+        0,
+        3
+      ],
+      [
+        0,
+        42,
+        8
+      ],
+      [
+        1,
+        16,
+        33
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "both",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.7866666666666666,
+      "ci95": [
+        0.7333333333333332,
+        0.8399999999999999
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.9299999999999999,
+    "zombie_cow_auroc": 0.8652,
+    "confusion": [
+      [
+        45,
+        0,
+        5
+      ],
+      [
+        0,
+        41,
+        9
+      ],
+      [
+        1,
+        17,
+        32
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "both",
+    "task": "control",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 0.5633333333333334,
+    "accuracy": {
+      "mean": 0.3533333333333333,
+      "ci95": [
+        0.30666666666666664,
+        0.4
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.487,
+    "zombie_cow_auroc": 0.5076,
+    "confusion": [
+      [
+        14,
+        21,
+        15
+      ],
+      [
+        12,
+        18,
+        20
+      ],
+      [
+        10,
+        19,
+        21
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "both",
+    "task": "control",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.3733333333333333,
+      "ci95": [
+        0.30000000000000004,
+        0.44666666666666655
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.48059999999999997,
+    "zombie_cow_auroc": 0.5312,
+    "confusion": [
+      [
+        20,
+        15,
+        15
+      ],
+      [
+        17,
+        16,
+        17
+      ],
+      [
+        16,
+        14,
+        20
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "both",
+    "task": "control",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.3733333333333333,
+      "ci95": [
+        0.30666666666666664,
+        0.44
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.4718,
+    "zombie_cow_auroc": 0.5132,
+    "confusion": [
+      [
+        22,
+        18,
+        10
+      ],
+      [
+        18,
+        15,
+        17
+      ],
+      [
+        17,
+        14,
+        19
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "fine",
+    "task": "semantic",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 0.8466666666666667,
+    "accuracy": {
+      "mean": 0.36666666666666664,
+      "ci95": [
+        0.3399999999999999,
+        0.3933333333333333
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5646,
+    "zombie_cow_auroc": 0.582,
+    "confusion": [
+      [
+        14,
+        17,
+        19
+      ],
+      [
+        14,
+        19,
+        17
+      ],
+      [
+        11,
+        17,
+        22
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "fine",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.4133333333333333,
+      "ci95": [
+        0.3733333333333333,
+        0.46
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.585,
+    "zombie_cow_auroc": 0.5828,
+    "confusion": [
+      [
+        15,
+        24,
+        11
+      ],
+      [
+        10,
+        30,
+        10
+      ],
+      [
+        13,
+        20,
+        17
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "fine",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.42,
+      "ci95": [
+        0.37999999999999995,
+        0.46666666666666656
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5818000000000001,
+    "zombie_cow_auroc": 0.5776,
+    "confusion": [
+      [
+        17,
+        21,
+        12
+      ],
+      [
+        12,
+        27,
+        11
+      ],
+      [
+        13,
+        18,
+        19
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "fine",
+    "task": "control",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 0.6383333333333333,
+    "accuracy": {
+      "mean": 0.33333333333333326,
+      "ci95": [
+        0.3133333333333333,
+        0.3533333333333333
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5064000000000001,
+    "zombie_cow_auroc": 0.49879999999999997,
+    "confusion": [
+      [
+        15,
+        12,
+        23
+      ],
+      [
+        14,
+        11,
+        25
+      ],
+      [
+        14,
+        12,
+        24
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "fine",
+    "task": "control",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.31999999999999995,
+      "ci95": [
+        0.29333333333333333,
+        0.34
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5188,
+    "zombie_cow_auroc": 0.5102,
+    "confusion": [
+      [
+        16,
+        22,
+        12
+      ],
+      [
+        15,
+        24,
+        11
+      ],
+      [
+        16,
+        26,
+        8
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "fine",
+    "task": "control",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.32,
+      "ci95": [
+        0.2866666666666666,
+        0.3466666666666666
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5046999999999999,
+    "zombie_cow_auroc": 0.505,
+    "confusion": [
+      [
+        12,
+        22,
+        16
+      ],
+      [
+        13,
+        20,
+        17
+      ],
+      [
+        14,
+        20,
+        16
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "coarse",
+    "task": "semantic",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.7599999999999999,
+      "ci95": [
+        0.7133333333333332,
+        0.8133333333333332
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.8718,
+    "zombie_cow_auroc": 0.7592,
+    "confusion": [
+      [
+        45,
+        1,
+        4
+      ],
+      [
+        0,
+        39,
+        11
+      ],
+      [
+        1,
+        19,
+        30
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "coarse",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.7933333333333333,
+      "ci95": [
+        0.7399999999999999,
+        0.8466666666666666
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.9032,
+    "zombie_cow_auroc": 0.8145999999999999,
+    "confusion": [
+      [
+        47,
+        0,
+        3
+      ],
+      [
+        0,
+        42,
+        8
+      ],
+      [
+        1,
+        19,
+        30
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "coarse",
+    "task": "semantic",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.7933333333333333,
+      "ci95": [
+        0.7399999999999999,
+        0.8466666666666666
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.8957,
+    "zombie_cow_auroc": 0.8028,
+    "confusion": [
+      [
+        47,
+        0,
+        3
+      ],
+      [
+        0,
+        41,
+        9
+      ],
+      [
+        1,
+        18,
+        31
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "coarse",
+    "task": "control",
+    "family": "linear",
+    "seed": 3,
+    "train_accuracy": 0.5816666666666667,
+    "accuracy": {
+      "mean": 0.3399999999999999,
+      "ci95": [
+        0.29333333333333333,
+        0.38666666666666666
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.492,
+    "zombie_cow_auroc": 0.5076,
+    "confusion": [
+      [
+        15,
+        16,
+        19
+      ],
+      [
+        13,
+        17,
+        20
+      ],
+      [
+        13,
+        18,
+        19
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "coarse",
+    "task": "control",
+    "family": "mlp",
+    "seed": 3,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.34666666666666657,
+      "ci95": [
+        0.27999999999999997,
+        0.41333333333333333
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.5014000000000001,
+    "zombie_cow_auroc": 0.5720000000000001,
+    "confusion": [
+      [
+        20,
+        13,
+        17
+      ],
+      [
+        20,
+        10,
+        20
+      ],
+      [
+        17,
+        11,
+        22
+      ]
+    ]
+  },
+  {
+    "feature": "memory",
+    "route": "coarse",
+    "task": "control",
+    "family": "mlp",
+    "seed": 7,
+    "train_accuracy": 1.0,
+    "accuracy": {
+      "mean": 0.37999999999999995,
+      "ci95": [
+        0.30666666666666664,
+        0.4533333333333333
+      ],
+      "scenes": 50
+    },
+    "zombie_auroc": 0.4772,
+    "zombie_cow_auroc": 0.5268,
+    "confusion": [
+      [
+        23,
+        16,
+        11
+      ],
+      [
+        19,
+        15,
+        16
+      ],
+      [
+        19,
+        12,
+        19
+      ]
+    ]
+  }
+]

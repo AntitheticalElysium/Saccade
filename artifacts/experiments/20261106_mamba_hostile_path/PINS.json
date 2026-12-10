@@ -1,0 +1,32 @@
+{
+  "files": {
+    "artifacts/experiments/20261106_mamba_hostile_path/PLAN.md": "86384f421b6ee26a4fade7053391f991e9b2ee681be7c55e6cd5f2597eddd665",
+    "artifacts/experiments/20261106_mamba_hostile_path/build.py": "a4ca19ee714d8c4a5d99db717afb27d34b603dce9326533c04b90ad4ffad3da1",
+    "artifacts/experiments/20261106_mamba_hostile_path/run.py": "a8986f4a142a1d34a9633a09c9c7737705d0c45fcd9f331cc0d713154c7c23ce",
+    "artifacts/experiments/20261106_mamba_hostile_path/analyse.py": "0ee28f6c6568518367ff9ba62d5a17a5504874722056d6bf428af0cdb6ab7ce9",
+    "artifacts/experiments/20261106_mamba_hostile_path/bank.pt": "c19071a9e681748d406d12ab64ccc8c30808b0e2ce98125eebe21f88e601da4d",
+    "artifacts/experiments/20261106_mamba_hostile_path/BANK.json": "7bc3575b2b68a4eec881adaa0561d8cd0de71945f364b55e7b31bea168069bbc",
+    "artifacts/experiments/20261106_mamba_hostile_path/catalogue.json": "a43400c26e3695c285efc7bf1f1ecdfad7078cfb2750df9982c3f60d64602b68",
+    "saccade/model.py": "6ca471247dc4cf58c86ef6f24655111de72d5f0db38621a1d53f49832d8e36dd",
+    "saccade/train.py": "258bf22627effd19fe540344c1a31dad8c1ffd5851f9f9e77cd62867b9946b7a",
+    "saccade/data.py": "d4c865124e0cdf8819fb5cc258d519c5dcfb7ec05985eedcf821e2b632907698",
+    "saccade/eval/s1.py": "6abfb2b2e36b484f0eb136b7c7966f97f5363d0823d35babe29b006b111e7767",
+    "artifacts/eda/replay.py": "8b1260907be37a02041eda713c4891e179bcc0dacecf10326bff393b0a41639b",
+    "artifacts/experiments/20261106_fine_candidate_qualification/native.py": "30e99e679e46daf241af6f67d50a3c73e698c98829c6e40b68ac4eb6f157e15e",
+    "artifacts/experiments/20261106_fine_candidate_qualification/PINS.json": "3e74bf6b91d2ca102879e60c6d4ff74373bfb7a7e2d5deb44bf54cafc8aa6002",
+    "artifacts/experiments/20261105_p1f3/run/ckpt_10.pt": "9695c6d65b1b5a50d32460f18b9ca4a2d683da7e50745a7e8122b6cb1744d544",
+    "artifacts/experiments/20261105_p1f3/run/s1/results.reader.pt": "babc83ec90ec82a8f42c39ca67f3e6efcf4642e41bd4ce2631cda626c4e72046",
+    ".venv/lib/python3.12/site-packages/mamba_ssm/modules/mamba2.py": "605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707",
+    ".venv/lib/python3.12/site-packages/craftax/craftax_classic/game_logic.py": "e5812a161b485a5edba6da0e34b7e3352550fe29ed7d0c8f66c8071ecac20755",
+    ".venv/lib/python3.12/site-packages/craftax/craftax_classic/renderer.py": "e415a83a2ce6d859d960be3e2d591b2c347b77d6e91275981b22dd769390ba13"
+  },
+  "world": {
+    "checkpoint": "artifacts/experiments/20261105_p1f3/run/ckpt_10.pt",
+    "sha256": "9695c6d65b1b5a50d32460f18b9ca4a2d683da7e50745a7e8122b6cb1744d544",
+    "reader": "artifacts/experiments/20261105_p1f3/run/s1/results.reader.pt",
+    "reader_sha256": "babc83ec90ec82a8f42c39ca67f3e6efcf4642e41bd4ce2631cda626c4e72046"
+  },
+  "git_head": "3cc27ea9aa1e90783997abc118ce88e26fcb2cb2",
+  "torch": "2.13.0+cu130",
+  "created_unix": 1793934878.6533883
+}

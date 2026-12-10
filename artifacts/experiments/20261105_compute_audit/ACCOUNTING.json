@@ -1,0 +1,212 @@
+{
+  "Direct_Flow": {
+    "historical_config_commit": "204063f8",
+    "config": {
+      "batch": 4,
+      "sequence": 16,
+      "sequence_long": 64,
+      "long_only_fraction": 0.25,
+      "long_batch_every": 4,
+      "n_latents": 32,
+      "packing": 2
+    },
+    "updates_per_arm": 20000,
+    "long_updates": 8750,
+    "cached_frame_positions_per_arm": 2960000,
+    "spatial_latents_per_frame": 16,
+    "note": "Frozen cached encoder; 20k mixed-length training loop includes optimizer/checkpoints. Generation is batch ONE and excludes encoder. Cost forward/backward diagnostic excludes optimizer and transfer.",
+    "arms": {
+      "flow-attention": {
+        "phase1B_seconds": 2975,
+        "seconds_per_optimizer_update": 0.14875,
+        "cached_positions_per_second": 994.9579831932773,
+        "generation_frames_per_second_B1": 23.806309709695977,
+        "generation_backbone_passes": 5,
+        "diagnostic_forward_backward_per_second": 14.474063883346194
+      },
+      "flow-mamba": {
+        "phase1B_seconds": 3086,
+        "seconds_per_optimizer_update": 0.1543,
+        "cached_positions_per_second": 959.1704471808166,
+        "generation_frames_per_second_B1": 24.969239886189982,
+        "generation_backbone_passes": 5,
+        "diagnostic_forward_backward_per_second": 13.415206652511317
+      },
+      "direct-attention": {
+        "phase1B_seconds": 4417,
+        "seconds_per_optimizer_update": 0.22085,
+        "cached_positions_per_second": 670.1381027846955,
+        "generation_frames_per_second_B1": 123.21428994946899,
+        "generation_backbone_passes": 1,
+        "diagnostic_forward_backward_per_second": 8.662493035636851
+      },
+      "direct-mamba": {
+        "phase1B_seconds": 4585,
+        "seconds_per_optimizer_update": 0.22925,
+        "cached_positions_per_second": 645.5834242093784,
+        "generation_frames_per_second_B1": 126.6765242128122,
+        "generation_backbone_passes": 1,
+        "diagnostic_forward_backward_per_second": 7.9558651087773
+      }
+    }
+  },
+  "mask_candidate_layout_audit": {
+    "actual_project_output": [
+      {
+        "tensor": "q",
+        "stride": [
+          21504,
+          3072,
+          768,
+          64,
+          1
+        ],
+        "old_reshape_is_view": true,
+        "new_reshape_is_view": true
+      },
+      {
+        "tensor": "k",
+        "stride": [
+          21504,
+          3072,
+          768,
+          64,
+          1
+        ],
+        "old_reshape_is_view": true,
+        "new_reshape_is_view": true
+      },
+      {
+        "tensor": "v",
+        "stride": [
+          64512,
+          9216,
+          64,
+          768,
+          1
+        ],
+        "old_reshape_is_view": true,
+        "new_reshape_is_view": false
+      }
+    ],
+    "production_shape_bytes": [
+      {
+        "B": 16,
+        "T": 72,
+        "removed_mask_copy_bytes": 7879680,
+        "added_v_copy_bytes_bfloat16": 56033280
+      },
+      {
+        "B": 4,
+        "T": 264,
+        "removed_mask_copy_bytes": 26484480,
+        "added_v_copy_bytes_bfloat16": 51363840
+      }
+    ],
+    "verdict": "Numerically equivalent but NOT recommended as a memory optimization: the naive grouping introduces a larger V copy. Needs a layout-aware GPU win before adoption."
+  },
+  "saccade_logged_training": {
+    "P1": {
+      "source": "artifacts/saccade_m0/p1_world1/log.jsonl",
+      "phases": {
+        "64": {
+          "median_seconds_per_optimizer_update": 1.3650290966033936,
+          "logged_intervals": 496,
+          "counted_frames_per_update": 1024,
+          "counted_frames_per_second": 750.1671594752248
+        },
+        "256": {
+          "median_seconds_per_optimizer_update": 5.112840452194214,
+          "logged_intervals": 125,
+          "counted_frames_per_update": 4096,
+          "counted_frames_per_second": 801.1202458395061
+        }
+      }
+    },
+    "P1_F": {
+      "source": "artifacts/experiments/20261030_p1_guided/run/log.jsonl",
+      "phases": {
+        "64": {
+          "median_seconds_per_optimizer_update": 1.352846622467041,
+          "logged_intervals": 496,
+          "counted_frames_per_update": 1024,
+          "counted_frames_per_second": 756.9224648191391
+        },
+        "256": {
+          "median_seconds_per_optimizer_update": 5.093063583374024,
+          "logged_intervals": 125,
+          "counted_frames_per_update": 4096,
+          "counted_frames_per_second": 804.2310748625105
+        }
+      }
+    },
+    "F1_5": {
+      "source": "artifacts/experiments/20261101_p1f15/run/log.jsonl",
+      "phases": {
+        "64": {
+          "median_seconds_per_optimizer_update": 1.6185913324356078,
+          "logged_intervals": 496,
+          "counted_frames_per_update": 1024,
+          "counted_frames_per_second": 632.6488839274306
+        },
+        "256": {
+          "median_seconds_per_optimizer_update": 6.08695198059082,
+          "logged_intervals": 125,
+          "counted_frames_per_update": 4096,
+          "counted_frames_per_second": 672.9147877395327
+        }
+      }
+    },
+    "F1_6": {
+      "source": "artifacts/experiments/20261102_p1f16/run/log.jsonl",
+      "phases": {
+        "64": {
+          "median_seconds_per_optimizer_update": 1.6125228643417358,
+          "logged_intervals": 496,
+          "counted_frames_per_update": 1024,
+          "counted_frames_per_second": 635.0297553256818
+        },
+        "256": {
+          "median_seconds_per_optimizer_update": 6.036716585159302,
+          "logged_intervals": 125,
+          "counted_frames_per_update": 4096,
+          "counted_frames_per_second": 678.514543828284
+        }
+      }
+    },
+    "F2": {
+      "source": "artifacts/experiments/20261103_p1f2/run/log.jsonl",
+      "phases": {
+        "64": {
+          "median_seconds_per_optimizer_update": 1.6876279640197756,
+          "logged_intervals": 496,
+          "counted_frames_per_update": 1024,
+          "counted_frames_per_second": 606.7688032147355
+        },
+        "256": {
+          "median_seconds_per_optimizer_update": 6.347656240463257,
+          "logged_intervals": 125,
+          "counted_frames_per_update": 4096,
+          "counted_frames_per_second": 645.277539431006
+        }
+      }
+    }
+  },
+  "factorisation_matched_GPU_optimizer_benchmark": {
+    "64": {
+      "joint_seconds": 1.319828748703003,
+      "factorised_seconds": 1.5958764553070068,
+      "time_increase_fraction": 0.20915418524962148
+    },
+    "256": {
+      "joint_seconds": 4.972175240516663,
+      "factorised_seconds": 5.882069826126099,
+      "time_increase_fraction": 0.18299728822809724
+    }
+  },
+  "source_sha256": {
+    "artifacts/stage_a/run.log": "8d6a66228909ff3fb7af789656cc5dfcfccaae1c845771dfe007c84e8bcb99b6",
+    "artifacts/stage_a_olddesign/report_20k_preterminalfix.json": "26d4ac55c0b21fd759f2a25e58ea511718fdda6b62a526fa157d1f04477b132d",
+    "saccade/model.py": "5b63fb341fd5d9d983c2de7ccebcbc04a2e33182c13cc35a12e65c84954c76d3"
+  }
+}

@@ -1,0 +1,86 @@
+{
+ "update": 30,
+ "dream_motion_right": 0.265625,
+ "agreement": {
+  "empty/17-64/pose_right": {
+   "agree": 0.3055555555555556,
+   "cells": 36
+  },
+  "empty/17-64/pose_wrong": {
+   "agree": 0.3055555555555556,
+   "cells": 180
+  },
+  "empty/65+/pose_right": {
+   "agree": 0.1,
+   "cells": 10
+  },
+  "empty/65+/pose_wrong": {
+   "agree": 0.18604651162790697,
+   "cells": 86
+  },
+  "empty/le16/pose_right": {
+   "agree": 0.7368421052631579,
+   "cells": 76
+  },
+  "empty/le16/pose_wrong": {
+   "agree": 0.5867346938775511,
+   "cells": 196
+  },
+  "memory/17-64/pose_right": {
+   "agree": 0.18181818181818182,
+   "cells": 33
+  },
+  "memory/17-64/pose_wrong": {
+   "agree": 0.2677595628415301,
+   "cells": 183
+  },
+  "memory/65+/pose_right": {
+   "agree": 0.0,
+   "cells": 6
+  },
+  "memory/65+/pose_wrong": {
+   "agree": 0.17777777777777778,
+   "cells": 90
+  },
+  "memory/le16/pose_right": {
+   "agree": 0.8356164383561644,
+   "cells": 73
+  },
+  "memory/le16/pose_wrong": {
+   "agree": 0.6080402010050251,
+   "cells": 199
+  },
+  "repaired/17-64/pose_right": {
+   "agree": 0.4,
+   "cells": 5
+  },
+  "repaired/17-64/pose_wrong": {
+   "agree": 0.7692307692307693,
+   "cells": 39
+  },
+  "repaired/le16/pose_right": {
+   "agree": 0.8133333333333334,
+   "cells": 75
+  },
+  "repaired/le16/pose_wrong": {
+   "agree": 0.6319702602230484,
+   "cells": 269
+  },
+  "unrepaired/17-64/pose_right": {
+   "agree": 0.0,
+   "cells": 5
+  },
+  "unrepaired/17-64/pose_wrong": {
+   "agree": 0.7948717948717948,
+   "cells": 39
+  },
+  "unrepaired/le16/pose_right": {
+   "agree": 0.7866666666666666,
+   "cells": 75
+  },
+  "unrepaired/le16/pose_wrong": {
+   "agree": 0.654275092936803,
+   "cells": 269
+  }
+ }
+}

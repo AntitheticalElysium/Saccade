@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "input_checks": 10,
+  "checked": {
+    "artifacts/experiments/20261019_objective_a_reassessment/measure.py": "d41462680581d555a26a4711c36326c4cef1ab905d5287d1f2d204b7d6a93eb5",
+    "artifacts/experiments/20261019_objective_a_reassessment/PLAN.md": "6dc041e13ed00e9d45d8aebb23c99272943513cf16210d9a8450070634487ed5",
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_features.pt": "1bd24cbe6cb306ba9c88230546620f6a7aad2719be243e9c6e733b059dd73196",
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_ids.json": "b58a810b353ed5a980d3a9a35d5f433b5243352e02a7833581961a78939910ee",
+    "artifacts/experiments/20261019_d4mj_objective_design/geometry_results.json": "812bbf745849506210b663b79eda7f98f3316174080cda66b54748bc499bddfb",
+    "artifacts/eda/oracle_v1/transport/pi_seed1/pi_u3000.pt": "2edf99ab7b495cf5249770c62d38970e65d7c5f3f51b2425eac2a9c33edb23d7",
+    "artifacts/eda/oracle_v1/direct_generator/training/training.json": "7f7db4593ab67bced97496ac3d1bc127307dde7f2a3ec0b17dfcf610b7fff7be",
+    "artifacts/experiments/20261019_objective_a_reassessment/reference_sensitivity.py": "8f6f1a545816be9efba8d66901e0c95c5fb30e00f4b234b081d2c829e697bcca",
+    "artifacts/experiments/20261019_objective_a_reassessment/AMENDMENT_01.md": "ef53df2f9a7777ebcc7f80cedde286832fb072f1d1838a4f121316a3588e48c6",
+    "artifacts/experiments/20261019_objective_a_reassessment/reference_statistics.pt": "2a56dc44c155318951c13fe2842e36c9e4b0dcdfe082a81d9f37ba12bd4d7aea"
+  },
+  "artifacts_sha256": {
+    "artifacts/experiments/20261019_objective_a_reassessment/reference_sensitivity.log": "e73ca6a0bea60a4a4dd71b145c9ffeac29be19c956bde86bf9c7ea67c068c147",
+    "artifacts/experiments/20261019_objective_a_reassessment/AMENDMENT_01.md": "ef53df2f9a7777ebcc7f80cedde286832fb072f1d1838a4f121316a3588e48c6",
+    "artifacts/experiments/20261019_objective_a_reassessment/prototype_timing.json": "c55fdd1ef6b3f1f6fdef3dca029b7717d756d77aec8f811ceeaf1b2b4dde42b6",
+    "artifacts/experiments/20261019_objective_a_reassessment/prototype_benchmark.py": "8f36915ffeb11881727c4e1410d65eed70dcf124e5ddbe267431c6e4fcfb58de",
+    "artifacts/experiments/20261019_objective_a_reassessment/results.json": "a6514fec53d4b99e633423faa7415ea1d9a956329918fc116fe8c1961605df76",
+    "artifacts/experiments/20261019_objective_a_reassessment/REPORT.md": "9c728580fd9a63eef9402faf43d0ab2eae66f8c711d4c949e8705d71485c4096",
+    "artifacts/experiments/20261019_objective_a_reassessment/reference_sensitivity.py": "8f6f1a545816be9efba8d66901e0c95c5fb30e00f4b234b081d2c829e697bcca",
+    "artifacts/experiments/20261019_objective_a_reassessment/PLAN.md": "6dc041e13ed00e9d45d8aebb23c99272943513cf16210d9a8450070634487ed5",
+    "artifacts/experiments/20261019_objective_a_reassessment/measure.py": "d41462680581d555a26a4711c36326c4cef1ab905d5287d1f2d204b7d6a93eb5",
+    "artifacts/experiments/20261019_objective_a_reassessment/residual_reference.pt": "4fe8cbae5be839b284a1d6b622f45796c7c7d6a59b347e80a1657ebed7afec4d",
+    "artifacts/experiments/20261019_objective_a_reassessment/reference_sensitivity.json": "e73ca6a0bea60a4a4dd71b145c9ffeac29be19c956bde86bf9c7ea67c068c147",
+    "artifacts/experiments/20261019_objective_a_reassessment/reference_statistics.pt": "2a56dc44c155318951c13fe2842e36c9e4b0dcdfe082a81d9f37ba12bd4d7aea",
+    "artifacts/experiments/20261019_objective_a_reassessment/run.log": "a6514fec53d4b99e633423faa7415ea1d9a956329918fc116fe8c1961605df76"
+  },
+  "scope": "CPU TRAIN-only estimation/cost audit, no world model training, no DEV or sealed evaluation access; no GPU timing"
+}

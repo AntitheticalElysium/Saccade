@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-10-17T12:25:23.539658+00:00",
+  "part_A_completed": true,
+  "part_B_completed_result_present": false,
+  "part_B_failure": "CUDA out of memory in patch predictor forward, stderr mtime2026-10-17T12:17:13UTC",
+  "source_files": {
+    "artifacts/experiments/20261017_backbone_mechanism_review/REVIEW.md": {
+      "sha256": "b9f98792a31f78b7c333ddbbc539c3bbc3ca79f27a9b19bf9bb25eb039daed37",
+      "bytes": 5544
+    },
+    "artifacts/experiments/20261017_backbone_mechanism_review/part_b_failure.err": {
+      "sha256": "34c44d93349d8d2784c8afe980fe04c6d4c976550ba1de6a9fb4da8e4795b6b5",
+      "bytes": 5926
+    },
+    "artifacts/eda/backbone_mechanism_v1/repr.json": {
+      "sha256": "57f61d6d6c95e2ac3cf8ec035e340ca51c70cb2ed39c25e60d717c89b47d34ae",
+      "bytes": 4274
+    },
+    "artifacts/experiments/20261016_spatial_encoder/BACKBONE_MECHANISM_PROTOCOL.md": {
+      "sha256": "c54e547d9f82a694f26e442db82cfa6858e56fc11e1449a066de7d3b726f9949",
+      "bytes": 5551
+    },
+    "artifacts/experiments/20261016_spatial_encoder/backbone_mechanism.py": {
+      "sha256": "82dd81154460a654c1ee11de892d2bbc635462e65423696a28f3cd53f85b6737",
+      "bytes": 18397
+    }
+  },
+  "no_experiments_launched_or_modified": true
+}

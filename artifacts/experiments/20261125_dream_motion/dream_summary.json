@@ -1,0 +1,227 @@
+{
+  "arms": {
+    "raw": {
+      "episodes": 24,
+      "starts": 48,
+      "rollouts": 192,
+      "moves": 1552,
+      "blocked": 288,
+      "avg_step": 0.8157552083333334,
+      "moved_step": 0.6764240506329114,
+      "blocked_step": 0.5104166666666666,
+      "move_step": 0.645618556701031,
+      "other_step": 0.9894736842105263,
+      "infeasible_movement": 0.1559278350515464,
+      "infeasible_other": 0.010526315789473684,
+      "avg_pose": 0.3141276041666667,
+      "pose1": 0.828125,
+      "pose4": 0.515625,
+      "pose8": 0.25,
+      "pose16": 0.10416666666666667,
+      "median_err16": 1.7068023681640625,
+      "mean_err16": 1.940186954763097,
+      "short_agree": 0.7528846153846154,
+      "short_cells": 2080
+    },
+    "raw_real": {
+      "episodes": 24,
+      "starts": 48,
+      "rollouts": 192,
+      "moves": 1552,
+      "blocked": 288,
+      "avg_step": 0.8359375,
+      "moved_step": 0.6954113924050633,
+      "blocked_step": 0.6284722222222222,
+      "move_step": 0.6829896907216495,
+      "other_step": 0.9921052631578947,
+      "infeasible_movement": 0.14948453608247422,
+      "infeasible_other": 0.007894736842105263,
+      "avg_pose": 0.3502604166666667,
+      "pose1": 0.828125,
+      "pose4": 0.5052083333333334,
+      "pose8": 0.2760416666666667,
+      "pose16": 0.16666666666666666,
+      "median_err16": 1.4229966402053833,
+      "mean_err16": 1.8027932910481468,
+      "short_agree": 0.7596153846153846,
+      "short_cells": 2080
+    },
+    "snapped": {
+      "episodes": 24,
+      "starts": 48,
+      "rollouts": 192,
+      "moves": 1552,
+      "blocked": 288,
+      "avg_step": 0.8310546875,
+      "moved_step": 0.6811708860759493,
+      "blocked_step": 0.5972222222222222,
+      "move_step": 0.6655927835051546,
+      "other_step": 1.0,
+      "infeasible_movement": 0.0,
+      "infeasible_other": 0.0,
+      "avg_pose": 0.3583984375,
+      "pose1": 0.8385416666666666,
+      "pose4": 0.578125,
+      "pose8": 0.2864583333333333,
+      "pose16": 0.14583333333333334,
+      "median_err16": 1.0000004768371582,
+      "mean_err16": 1.463541934525517,
+      "short_agree": 0.7745192307692308,
+      "short_cells": 2080
+    },
+    "learned": {
+      "episodes": 24,
+      "starts": 48,
+      "rollouts": 192,
+      "moves": 1552,
+      "blocked": 288,
+      "avg_step": 0.9352213541666666,
+      "moved_step": 0.9042721518987342,
+      "blocked_step": 0.7291666666666666,
+      "move_step": 0.8717783505154639,
+      "other_step": 1.0,
+      "infeasible_movement": 0.0,
+      "infeasible_other": 0.0,
+      "avg_pose": 0.7643229166666666,
+      "pose1": 0.9895833333333334,
+      "pose4": 0.90625,
+      "pose8": 0.765625,
+      "pose16": 0.59375,
+      "median_err16": 9.5367431640625e-07,
+      "mean_err16": 0.7135421572558323,
+      "short_agree": 0.8822115384615384,
+      "short_cells": 2080
+    },
+    "mode": {
+      "episodes": 24,
+      "starts": 48,
+      "rollouts": 192,
+      "moves": 1552,
+      "blocked": 288,
+      "avg_step": 0.9342447916666666,
+      "moved_step": 0.9034810126582279,
+      "blocked_step": 0.7222222222222222,
+      "move_step": 0.8698453608247423,
+      "other_step": 1.0,
+      "infeasible_movement": 0.0,
+      "infeasible_other": 0.0,
+      "avg_pose": 0.7623697916666666,
+      "pose1": 1.0,
+      "pose4": 0.90625,
+      "pose8": 0.765625,
+      "pose16": 0.5989583333333334,
+      "median_err16": 9.5367431640625e-07,
+      "mean_err16": 0.6979171553931871,
+      "short_agree": 0.8826923076923077,
+      "short_cells": 2080
+    },
+    "oracle": {
+      "episodes": 24,
+      "starts": 48,
+      "rollouts": 192,
+      "moves": 1552,
+      "blocked": 288,
+      "avg_step": 1.0,
+      "moved_step": 1.0,
+      "blocked_step": 1.0,
+      "move_step": 1.0,
+      "other_step": 1.0,
+      "infeasible_movement": 0.0,
+      "infeasible_other": 0.0,
+      "avg_pose": 1.0,
+      "pose1": 1.0,
+      "pose4": 1.0,
+      "pose8": 1.0,
+      "pose16": 1.0,
+      "median_err16": 4.76837158203125e-07,
+      "mean_err16": 7.526012498944764e-07,
+      "short_agree": 0.916826923076923,
+      "short_cells": 2080
+    },
+    "empty": {
+      "episodes": 24,
+      "starts": 48,
+      "rollouts": 192,
+      "moves": 1552,
+      "blocked": 288,
+      "avg_step": 0.8180338541666666,
+      "moved_step": 0.682753164556962,
+      "blocked_step": 0.5138888888888888,
+      "move_step": 0.6514175257731959,
+      "other_step": 0.9881578947368421,
+      "infeasible_movement": 0.148840206185567,
+      "infeasible_other": 0.011842105263157895,
+      "avg_pose": 0.3255208333333333,
+      "pose1": 0.828125,
+      "pose4": 0.515625,
+      "pose8": 0.2604166666666667,
+      "pose16": 0.11979166666666667,
+      "median_err16": 1.5255749225616455,
+      "mean_err16": 1.8869634414756244,
+      "short_agree": 0.69375,
+      "short_cells": 2080
+    }
+  },
+  "delta_vs_raw": {
+    "raw_real": {
+      "pose16_ci": [
+        0.005208333333333329,
+        0.11979166666666667
+      ],
+      "short_ci": [
+        -0.005966705873857947,
+        0.0202822921796668
+      ]
+    },
+    "snapped": {
+      "pose16_ci": [
+        -0.02083333333333333,
+        0.10416666666666666
+      ],
+      "short_ci": [
+        0.003815832484088633,
+        0.03834668607124895
+      ]
+    },
+    "learned": {
+      "pose16_ci": [
+        0.3645833333333333,
+        0.6145833333333333
+      ],
+      "short_ci": [
+        0.0777521120406825,
+        0.1833354810996564
+      ]
+    },
+    "mode": {
+      "pose16_ci": [
+        0.364453125,
+        0.625
+      ],
+      "short_ci": [
+        0.0769220977596742,
+        0.18432967243278098
+      ]
+    },
+    "oracle": {
+      "pose16_ci": [
+        0.8541666666666666,
+        0.9375
+      ],
+      "short_ci": [
+        0.10625337687430036,
+        0.21835522020261594
+      ]
+    },
+    "empty": {
+      "pose16_ci": [
+        -0.026041666666666657,
+        0.05208333333333334
+      ],
+      "short_ci": [
+        -0.0980612368691482,
+        -0.022130947449402322
+      ]
+    }
+  }
+}

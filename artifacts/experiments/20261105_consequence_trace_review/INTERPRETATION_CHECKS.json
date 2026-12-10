@@ -1,0 +1,58 @@
+{
+  "scope": "Analytic instrument controls, not results on F2 or F2.1",
+  "perfect_Bayes_denoiser": [
+    {
+      "probability": 0.15,
+      "separation_over_sigma": 1,
+      "exact_field_mean_on_real_plus_noise": 0.15,
+      "exact_field_mean_on_pure_noise": 0.13005233859655366,
+      "rho": 0.867015590643691,
+      "apparent_leak": 0.019947661403446337,
+      "would_trigger_R2_lacks_and_R3_leak": false
+    },
+    {
+      "probability": 0.8,
+      "separation_over_sigma": 2,
+      "exact_field_mean_on_real_plus_noise": 0.8000000000000002,
+      "exact_field_mean_on_pure_noise": 0.4079365100991258,
+      "rho": 0.5099206376239072,
+      "apparent_leak": 0.39206348990087436,
+      "would_trigger_R2_lacks_and_R3_leak": false
+    },
+    {
+      "probability": 0.8,
+      "separation_over_sigma": 3,
+      "exact_field_mean_on_real_plus_noise": 0.800000000000645,
+      "exact_field_mean_on_pure_noise": 0.1855611316701206,
+      "rho": 0.23195141458746374,
+      "apparent_leak": 0.6144388683305244,
+      "would_trigger_R2_lacks_and_R3_leak": true
+    },
+    {
+      "probability": 0.5,
+      "separation_over_sigma": 4,
+      "exact_field_mean_on_real_plus_noise": 0.5000000000000001,
+      "exact_field_mean_on_pure_noise": 0.034298703877808215,
+      "rho": 0.06859740775561642,
+      "apparent_leak": 0.4657012961221919,
+      "would_trigger_R2_lacks_and_R3_leak": true
+    }
+  ],
+  "last_frame_feature_layout": {
+    "width": 2205,
+    "widths": {
+      "periphery": 1296,
+      "glimpse": 576,
+      "fixation": 49,
+      "lighting": 8,
+      "reward": 1,
+      "termination": 1,
+      "previous_action": 17,
+      "predicted_belief": 256,
+      "validity": 1
+    },
+    "last_frame_control_contains_prior_belief_columns": 256
+  },
+  "binary_accuracy_at_sigma_star": 0.8413447460685429,
+  "shortcut_grid_pure_noise_probability_if_step_size_uniform_over_1_2_4_8": 0.46875
+}

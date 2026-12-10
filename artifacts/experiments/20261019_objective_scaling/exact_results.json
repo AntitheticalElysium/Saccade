@@ -1,0 +1,59 @@
+{
+  "enumerated_deterministic_encoders": 256,
+  "proof_not_neural_training": true,
+  "joint_future_entropy": {
+    "optimum_bits": 2.0,
+    "global_optima": 6,
+    "decision_successes": [
+      0.5
+    ],
+    "example_mapping": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "sum_marginal_future_entropy": {
+    "optimum_bits": 2.0,
+    "global_optima": 4,
+    "decision_successes": [
+      0.5
+    ],
+    "example_mapping": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "keep_signal": {
+    "mapping": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "joint_future_entropy": 2.4689955935892813,
+    "sum_marginal_future_entropy": 2.4689955935892813,
+    "optimal_guess_success": 0.9
+  },
+  "invalid_view_collapse": {
+    "observation": "fair physical bit",
+    "invalid_invariance": "encode(0)=encode(1)",
+    "best_guess_with_bit": 1.0,
+    "best_guess_after_invariance": 0.5
+  }
+}

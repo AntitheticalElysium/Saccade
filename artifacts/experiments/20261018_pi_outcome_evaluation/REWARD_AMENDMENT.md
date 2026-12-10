@@ -1,0 +1,7 @@
+# Existing paired native-reward labels — secondary measurement
+
+Declared before outcome-reader fitting or any new outcome scoring. The original opened broad-fork store contains native one-step reward, health/achievement deltas, terminal labels and successor images for the same seed/step roots replayed by DV16. Join only the200 already selected roots, require their seeds in `root_partition.json`'s fit_dev set, no reserved/judgement seeds, context/action agreement and pixel replay drift at most1 (the original replay tolerance). Do not fit on these labels.
+
+Add one-step native reward MSE/MAE, within-root centered error/order and selected-action reward against this **single independent simulator branch** per action. The reward heads predict their canonical decoded values; this is not an exact native reward mean. For the canonical255-bin twohot cross-entropy, first mix the sampled paths' reward distributions, then score the factual label. Do not average pathwise factual-label losses as though independent generated paths were branch-matched.
+
+Encode the matching real successor images for an observed-state reward-reader control. Its reward/continuation labels belong to this broad-fork draw; the existing deeppanel key0 control retains its own matching labels. These are separate simulator keys. Primary H16 death forecasts, TRAIN fits/calibration, endpoints, model selection and data boundaries are unchanged. No new simulation or controller is introduced.

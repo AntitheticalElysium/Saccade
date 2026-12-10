@@ -1,0 +1,121 @@
+{
+  "date": "2026-10-16",
+  "device": "CPU only",
+  "new_model_optimizer_steps": 0,
+  "new_simulator_rollouts": 0,
+  "bn_recalibration": false,
+  "sealed_data_access": false,
+  "registered_protocol_or_checkpoint_edits": false,
+  "prior_evidence_and_knn_input_hashes_match": true,
+  "checked_input_hashes": {
+    "artifacts/experiments/20261016_spatial_bn_audit/calibration_cpu.py": {
+      "expected": "ce83de708924a797a86273037d6a54026d6ddb09d262669649f8818848534039",
+      "actual": "ce83de708924a797a86273037d6a54026d6ddb09d262669649f8818848534039"
+    },
+    "artifacts/experiments/20261016_spatial_bn_audit/sensitivity_cpu.py": {
+      "expected": "04939caf5b5d0f23a97e7377cc3e7977f0ac7053571fab35286203fbf5b97997",
+      "actual": "04939caf5b5d0f23a97e7377cc3e7977f0ac7053571fab35286203fbf5b97997"
+    },
+    "artifacts/experiments/20261016_spatial_bn_audit/false_positives_cpu.py": {
+      "expected": "696922b50b3148808105d967dde5db0b67c8814bd8659c43c857f869788dcba9",
+      "actual": "696922b50b3148808105d967dde5db0b67c8814bd8659c43c857f869788dcba9"
+    },
+    "artifacts/experiments/20261016_spatial_bn_audit/projector_weights_cpu.py": {
+      "expected": "c6853560123ac98a6ab4910a6317f75257cf0e9b3c134a26fd7e5740ef4d6e14",
+      "actual": "c6853560123ac98a6ab4910a6317f75257cf0e9b3c134a26fd7e5740ef4d6e14"
+    },
+    "artifacts/experiments/20261016_spatial_bn_audit/distribution_cpu.py": {
+      "expected": "569fa10b3ae5bfd776dba727a67ed2efdae5537b9f8305ff4f28adb7a7e9e237",
+      "actual": "569fa10b3ae5bfd776dba727a67ed2efdae5537b9f8305ff4f28adb7a7e9e237"
+    },
+    "artifacts/experiments/20261016_spatial_bn_audit/conditioning_cpu.py": {
+      "expected": "3cef5ec948401ed6f638f4e4b6c5bd5005355f4c8764ff368bfaf3ff10f2a0a6",
+      "actual": "3cef5ec948401ed6f638f4e4b6c5bd5005355f4c8764ff368bfaf3ff10f2a0a6"
+    },
+    "artifacts/experiments/20261016_spatial_bn_audit/stages_cpu.py": {
+      "expected": "feee4e20b6ff8dc000014983e5f3fb50c3d28a819faed621b6b5cfe09b76e27b",
+      "actual": "feee4e20b6ff8dc000014983e5f3fb50c3d28a819faed621b6b5cfe09b76e27b"
+    },
+    "artifacts/experiments/20261016_spatial_bn_audit/BN_AUDIT.md": {
+      "expected": "ef570f081234d204cc3e237d0f1d18b335359943c69b5f7dba13cac196495242",
+      "actual": "ef570f081234d204cc3e237d0f1d18b335359943c69b5f7dba13cac196495242"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/sensitivity.json": {
+      "expected": "58e5416c1201957349313b7e5007de378e6fe9cc70b804a7719a4ddd9c14d797",
+      "actual": "58e5416c1201957349313b7e5007de378e6fe9cc70b804a7719a4ddd9c14d797"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/conditioning.json": {
+      "expected": "4bb7a9bd392ce09c1c849bd1a30bcbdf1b0f13ac2d47a2e58c59d810b8005ea4",
+      "actual": "4bb7a9bd392ce09c1c849bd1a30bcbdf1b0f13ac2d47a2e58c59d810b8005ea4"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/distribution.json": {
+      "expected": "305df9d5b062bcfd9d3ff5c9c0777087d96bd6cec91767bc58814b7d77d6d3e7",
+      "actual": "305df9d5b062bcfd9d3ff5c9c0777087d96bd6cec91767bc58814b7d77d6d3e7"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/projector_weights.json": {
+      "expected": "4687c99e292d1aa61e4205551c533962af40f7db9732f5bfc6b58b9eb34c0e84",
+      "actual": "4687c99e292d1aa61e4205551c533962af40f7db9732f5bfc6b58b9eb34c0e84"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/stages.json": {
+      "expected": "4549067b43291d97615788f8299bbc6b84f658dd3739d2044f6c5be29ea6ade1",
+      "actual": "4549067b43291d97615788f8299bbc6b84f658dd3739d2044f6c5be29ea6ade1"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/calibration.json": {
+      "expected": "063e1b6ababed072df2cac76ca5dfa86eb8848543d292116566eb9769ea7142c",
+      "actual": "063e1b6ababed072df2cac76ca5dfa86eb8848543d292116566eb9769ea7142c"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/false_positives.json": {
+      "expected": "fb408675db8eeeccd0e3e3de07545216fefc91c78e96fdb4e56d3ada8660736f",
+      "actual": "fb408675db8eeeccd0e3e3de07545216fefc91c78e96fdb4e56d3ada8660736f"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/tokens_cache.pt": {
+      "expected": "90f09f56c337f6b30fb984874b28776b44b99af349bbb2aeed6863b69fed640a",
+      "actual": "90f09f56c337f6b30fb984874b28776b44b99af349bbb2aeed6863b69fed640a"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/train_statistics.pt": {
+      "expected": "bdb4f8a0d7570343f60ef88582ce6987c70d8266539a859c59cb0a120e690fa3",
+      "actual": "bdb4f8a0d7570343f60ef88582ce6987c70d8266539a859c59cb0a120e690fa3"
+    },
+    "artifacts/eda/spatial_bn_audit_v1/diagnostic_scores.pt": {
+      "expected": "6f540c8b0a8215bdaec8ecc677ad32c290391f8f2fee2054eddd08f64f6425ff",
+      "actual": "6f540c8b0a8215bdaec8ecc677ad32c290391f8f2fee2054eddd08f64f6425ff"
+    },
+    "artifacts/experiments/20261016_independent_open_questions/knn_cpu.py": {
+      "expected": "af879da61260f93464d67b966959c93ed750d36a2a64c2895ce76d391cc00d0e",
+      "actual": "af879da61260f93464d67b966959c93ed750d36a2a64c2895ce76d391cc00d0e"
+    },
+    "artifacts/experiments/20261016_independent_open_questions/PROTOCOL.md": {
+      "expected": "414f5f5387976a5d4dcdb46b5c9e20a83e6fce88e7d0a44c60dae9c468b60b22",
+      "actual": "414f5f5387976a5d4dcdb46b5c9e20a83e6fce88e7d0a44c60dae9c468b60b22"
+    },
+    "artifacts/eda/spatial_encoder_v1/stage2_mop_sig_s1/step-010000.pt": {
+      "expected": "6ba06f531c41b06d8aa2692fdf75419519961c60572c841055a2369cd8002279",
+      "actual": "6ba06f531c41b06d8aa2692fdf75419519961c60572c841055a2369cd8002279"
+    }
+  },
+  "new_evidence_sha256": {
+    "artifacts/experiments/20261016_independent_open_questions/PROTOCOL.md": "414f5f5387976a5d4dcdb46b5c9e20a83e6fce88e7d0a44c60dae9c468b60b22",
+    "artifacts/experiments/20261016_independent_open_questions/REPORT.md": "16dd565b9e6242a1166b23a1978dc8e0ba676bee8564f864c68c8ea58a2e1fce",
+    "artifacts/experiments/20261016_independent_open_questions/knn_comparison_cpu.py": "cd1d3337e113f8194f05f01a9abe88ce7f1c9a110d3f02bf26cf9ee721814ef6",
+    "artifacts/experiments/20261016_independent_open_questions/knn_cpu.log": "c0fb555d832cbd45198119896f4775a81e005b57c10c9fcd43066ed7f1f17710",
+    "artifacts/experiments/20261016_independent_open_questions/knn_cpu.py": "af879da61260f93464d67b966959c93ed750d36a2a64c2895ce76d391cc00d0e",
+    "artifacts/experiments/20261016_independent_open_questions/seal_evidence.py": "490f6859d9e79116f0236c77d2cb8cf287c8193002fe42b0e83161211a73061e",
+    "artifacts/experiments/20261016_independent_open_questions/sleep_counterfactual_dev.py": "34d8fd62ec7ca7c5740cc50780b964479b9372e2094c91ae41019babd1da32f6",
+    "artifacts/experiments/20261016_independent_open_questions/sleep_coverage.py": "09b27467e5c69cbe6a71669c5c1fb35c0b156cb0ef1737df41367943a8430049",
+    "artifacts/experiments/20261016_independent_open_questions/sleep_onset_coverage.py": "2a92796ab01c56a37dbc2bf5d07679914711169fe2cf074cd9eb9e73205004bd",
+    "artifacts/experiments/20261016_independent_open_questions/verify_pi_sampler.py": "a3a867f564557a89cace014d25d991daedfd1def3d18b4b82e4931845d0775fc",
+    "artifacts/eda/independent_open_questions_v1/knn.json": "b365e5889ae71592558df7dc2e76fd51827ac005a7c38e9256e2996922f7cdf1",
+    "artifacts/eda/independent_open_questions_v1/knn_comparison.json": "2269f4b3129d25c502c7e3e05cf8b137f0f38a56d916bca5036b234e647bc96d",
+    "artifacts/eda/independent_open_questions_v1/knn_scores.pt": "dfcb1a9bb0cbb7b7481d5e084287fb488abf838072b100a9ee2e55e3438dc684",
+    "artifacts/eda/independent_open_questions_v1/sleep_counterfactual_dev.json": "34167e59b314d5437f8c0fbb584d6d3744c4977b42a462c23dd457b6a7a03d03",
+    "artifacts/eda/independent_open_questions_v1/sleep_counterfactual_dev_roots.json": "1a5c2cce7c2b3f7ccc5d83472e28a16f726d5578f725fb4a41e8f61091222b46",
+    "artifacts/eda/independent_open_questions_v1/sleep_counterfactual_diagnosis_roots.json": "25bd81de7a0e369d0333608d66385bb7a9f25d7c82f15ad6d8121ec2fd62f90b",
+    "artifacts/eda/independent_open_questions_v1/sleep_coverage.json": "81933cc6d16b4fe01d9763997ec9195a38d8802f2fa96ba4320c14040f81724c",
+    "artifacts/eda/independent_open_questions_v1/sleep_coverage_events.json": "cc51d514578785c2bc2cdb5edf91307be3fae942e4fa5b9e25a524a7ce5ffc37",
+    "artifacts/eda/independent_open_questions_v1/sleep_coverage_unique.json": "3f7894dd67559b8dd1eadf3e6fa71a85c0d3d21eece0fe735eac22801142186e",
+    "artifacts/eda/independent_open_questions_v1/sleep_onset_coverage.json": "5900abbbe1971b81b83a2520aa403342d51d2457f2adf18699904ab9d04104e6",
+    "artifacts/eda/independent_open_questions_v1/sleep_onset_coverage_events.json": "9407e7b78cbb37af250a76ffcf670402c17cf74d30fee3e288228a28238c59f9",
+    "artifacts/eda/independent_open_questions_v1/sleep_pi_sampler_verification.json": "8d6e11f739630418ef321a140cb501718ed85ebe64ddf50844175f1e3fb91a38"
+  },
+  "scope": "File identity checks cover these listed inputs; raw corpus shards were not exhaustively rehashed."
+}

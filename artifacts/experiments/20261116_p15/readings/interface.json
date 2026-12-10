@@ -1,0 +1,8484 @@
+{
+ "classes": {
+  "random": 6000,
+  "sapling_context": 2000,
+  "risky": 3805,
+  "adjacent": 3000,
+  "ach_COLLECT_WOOD": 300,
+  "ach_PLACE_TABLE": 300,
+  "ach_EAT_COW": 300,
+  "ach_COLLECT_SAPLING": 300,
+  "ach_COLLECT_DRINK": 300,
+  "ach_MAKE_WOOD_PICKAXE": 300,
+  "ach_MAKE_WOOD_SWORD": 300,
+  "ach_PLACE_PLANT": 300,
+  "ach_DEFEAT_ZOMBIE": 300,
+  "ach_COLLECT_STONE": 300,
+  "ach_PLACE_STONE": 300,
+  "ach_EAT_PLANT": 25,
+  "ach_DEFEAT_SKELETON": 300,
+  "ach_MAKE_STONE_PICKAXE": 300,
+  "ach_MAKE_STONE_SWORD": 300,
+  "ach_WAKE_UP": 300,
+  "ach_PLACE_FURNACE": 300,
+  "ach_COLLECT_COAL": 300,
+  "ach_COLLECT_IRON": 287,
+  "ach_COLLECT_DIAMOND": 12,
+  "ach_MAKE_IRON_PICKAXE": 124,
+  "ach_MAKE_IRON_SWORD": 123
+ },
+ "policy": "random",
+ "checkpoints": {
+  "p15_4steps": {
+   "path": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261116_p15/run/ckpt_10.pt",
+   "sha256": "5b849b2a01036d868e685553fdcf6744f030129a30f373ef1719ff6e914d1702",
+   "classes": {
+    "random": {
+     "futures": 24000,
+     "histories": 6000,
+     "recorded": {
+      "event": {
+       "est": 0.033666666666666664,
+       "se": 0.0026606375123610837,
+       "n_cond": 24000
+      },
+      "achievement_unlock": {
+       "est": 0.034166666666666665,
+       "se": 0.0026845301633157234,
+       "n_cond": 24000
+      },
+      "exp_reward": {
+       "est": 0.03136666664605339,
+       "se": 0.002700574051004985,
+       "n_cond": 24000
+      },
+      "pos": {
+       "est": 0.0355166667116185,
+       "se": 0.0026613603994891763,
+       "n_cond": 24000
+      },
+      "neg": {
+       "est": -0.004150000065565109,
+       "se": 0.000449498595090208,
+       "n_cond": 24000
+      },
+      "neg_p": {
+       "est": 0.019833333333333335,
+       "se": 0.0017279673308933012,
+       "n_cond": 24000
+      },
+      "term_p": {
+       "est": 0.004,
+       "se": 0.0006999753960241689,
+       "n_cond": 24000
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.03337623919307232,
+       "se": 0.0026328932028199504,
+       "n_cond": 24000
+      },
+      "exp_reward": {
+       "est": 0.031050207798328445,
+       "se": 0.0026732205663544716,
+       "n_cond": 24000
+      },
+      "pos": {
+       "est": 0.035214288879659855,
+       "se": 0.0026322075038378062,
+       "n_cond": 24000
+      },
+      "neg": {
+       "est": -0.004164081135172799,
+       "se": 0.00044803793064140935,
+       "n_cond": 24000
+      },
+      "neg_p": {
+       "est": 0.019828191395676462,
+       "se": 0.0017253894213271489,
+       "n_cond": 24000
+      },
+      "term_p": {
+       "est": 0.004004460285107295,
+       "se": 0.0006999989752063025,
+       "n_cond": 24000
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.03235264405817087,
+       "se": 0.0024829649305998566,
+       "n_cond": 24000
+      },
+      "exp_reward": {
+       "est": 0.030701042069540194,
+       "se": 0.0024973315066544035,
+       "n_cond": 24000
+      },
+      "pos": {
+       "est": 0.0340490722295432,
+       "se": 0.0024906655082147307,
+       "n_cond": 24000
+      },
+      "neg": {
+       "est": -0.0033480302786865687,
+       "se": 0.0003282652430366989,
+       "n_cond": 24000
+      },
+      "neg_p": {
+       "est": 0.0166392218399216,
+       "se": 0.001359160893862164,
+       "n_cond": 24000
+      },
+      "term_p": {
+       "est": 0.002919300595919291,
+       "se": 0.0005657541577360335,
+       "n_cond": 24000
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5742,
+         "mean_predicted_heldout": 0.000996979122297362,
+         "recorded": 0.0024381748519679554,
+         "recorded_se": 0.0006508347606286035
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 16,
+         "mean_predicted_heldout": 0.05520172924653366,
+         "recorded": 0.25,
+         "recorded_se": 0.10825317547305482
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 16,
+         "mean_predicted_heldout": 0.2203335168007925,
+         "recorded": 0.3125,
+         "recorded_se": 0.11587810136086973
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 39,
+         "mean_predicted_heldout": 0.26619743298705795,
+         "recorded": 0.15384615384615385,
+         "recorded_se": 0.057774432015293135
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 21,
+         "mean_predicted_heldout": 0.5074831331088111,
+         "recorded": 0.5238095238095238,
+         "recorded_se": 0.10898516862311035
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 166,
+         "mean_predicted_heldout": 0.9797285286004337,
+         "recorded": 0.9759036144578314,
+         "recorded_se": 0.011902148673580873
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5760,
+         "mean_predicted_heldout": 3.5814258538131414e-05,
+         "recorded": 0.00017361111111111112,
+         "recorded_se": 0.0001735960400480061
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 20,
+         "mean_predicted_heldout": 0.019996392959728836,
+         "recorded": 0.05,
+         "recorded_se": 0.04873397172404482
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 15,
+         "mean_predicted_heldout": 0.09345864802598954,
+         "recorded": 0.06666666666666667,
+         "recorded_se": 0.06440611887195306
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 6,
+         "mean_predicted_heldout": 0.31163378804922104,
+         "recorded": 0.6666666666666666,
+         "recorded_se": 0.19245008972987526
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.6784599661827088,
+         "recorded": 0.4,
+         "recorded_se": 0.21908902300206645
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 194,
+         "mean_predicted_heldout": 0.994779561291036,
+         "recorded": 0.9948453608247423,
+         "recorded_se": 0.0051413368584357876
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5979,
+         "mean_predicted_heldout": 0.0002508819013519976,
+         "recorded": 0.0011707643418631879,
+         "recorded_se": 0.0004422482157283817
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.020209938287734985,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.6,
+         "recorded": 0.4,
+         "recorded_se": 0.21908902300206645
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 15,
+         "mean_predicted_heldout": 0.8666665395100911,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5975,
+         "mean_predicted_heldout": 9.576645855125524e-10,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.02675926685333252,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 24,
+         "mean_predicted_heldout": 0.9999998634060224,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5858,
+         "mean_predicted_heldout": 0.002450790217485341,
+         "recorded": 0.006316148856264937,
+         "recorded_se": 0.0010350840362426637
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 1.0873849820569603e-08,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 6,
+         "mean_predicted_heldout": 0.02674749445190446,
+         "recorded": 0.16666666666666666,
+         "recorded_se": 0.15214515486254615
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 48,
+         "mean_predicted_heldout": 0.14245195048136128,
+         "recorded": 0.16666666666666666,
+         "recorded_se": 0.053791435363991905
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 7,
+         "mean_predicted_heldout": 0.28576785404735666,
+         "recorded": 0.42857142857142855,
+         "recorded_se": 0.1870439059165649
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 79,
+         "mean_predicted_heldout": 0.8944761967204068,
+         "recorded": 0.8860759493670886,
+         "recorded_se": 0.03574617998893423
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5879,
+         "mean_predicted_heldout": 1.1164122652946105e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.07384484633803368,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 119,
+         "mean_predicted_heldout": 0.9979481075992104,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9643450311458863,
+        "se": 0.011090531057503822,
+        "n_cond": 808
+       },
+       "gen": {
+        "est": 0.8517316327984115,
+        "se": 0.02381393873314378,
+        "n_cond": 808
+       }
+      },
+      "no_event": {
+       "rec_head": {
+        "est": 0.0009416589974068398,
+        "se": 0.0002881220480691754,
+        "n_cond": 23192
+       },
+       "gen": {
+        "est": 0.003805807955113163,
+        "se": 0.0005787573732070713,
+        "n_cond": 23192
+       }
+      }
+     }
+    },
+    "sapling_context": {
+     "futures": 8000,
+     "histories": 2000,
+     "recorded": {
+      "event": {
+       "est": 0.135,
+       "se": 0.007495993419790308,
+       "n_cond": 8000
+      },
+      "achievement_unlock": {
+       "est": 0.135,
+       "se": 0.007495993419790308,
+       "n_cond": 8000
+      },
+      "exp_reward": {
+       "est": 0.1298999999500811,
+       "se": 0.007579724268511426,
+       "n_cond": 8000
+      },
+      "pos": {
+       "est": 0.13545000003278254,
+       "se": 0.007508842286902881,
+       "n_cond": 8000
+      },
+      "neg": {
+       "est": -0.005550000082701445,
+       "se": 0.0007094852766586343,
+       "n_cond": 8000
+      },
+      "neg_p": {
+       "est": 0.0285,
+       "se": 0.003627367351931431,
+       "n_cond": 8000
+      },
+      "term_p": {
+       "est": 0.001,
+       "se": 0.0006966267924492929,
+       "n_cond": 8000
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.13233539219135226,
+       "se": 0.007385310150516597,
+       "n_cond": 8000
+      },
+      "exp_reward": {
+       "est": 0.12718626222747104,
+       "se": 0.00744855593738973,
+       "n_cond": 8000
+      },
+      "pos": {
+       "est": 0.1327619140737439,
+       "se": 0.007400070988587697,
+       "n_cond": 8000
+      },
+      "neg": {
+       "est": -0.0055756522850090705,
+       "se": 0.0007023124561479952,
+       "n_cond": 8000
+      },
+      "neg_p": {
+       "est": 0.028527639810218906,
+       "se": 0.003578309923309298,
+       "n_cond": 8000
+      },
+      "term_p": {
+       "est": 0.0010000002384185792,
+       "se": 0.0006966267963843313,
+       "n_cond": 8000
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.10570569483191632,
+       "se": 0.005332233877122641,
+       "n_cond": 8000
+      },
+      "exp_reward": {
+       "est": 0.10131392049248689,
+       "se": 0.005453405558829445,
+       "n_cond": 8000
+      },
+      "pos": {
+       "est": 0.10615978282532024,
+       "se": 0.0053623841476313164,
+       "n_cond": 8000
+      },
+      "neg": {
+       "est": -0.0048458626909662975,
+       "se": 0.0005674669147187875,
+       "n_cond": 8000
+      },
+      "neg_p": {
+       "est": 0.024586707181800158,
+       "se": 0.0028619192642682237,
+       "n_cond": 8000
+      },
+      "term_p": {
+       "est": 0.0007495367005467415,
+       "se": 0.00046917876785260555,
+       "n_cond": 8000
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1581,
+         "mean_predicted_heldout": 0.051239412902817055,
+         "recorded": 0.08349146110056926,
+         "recorded_se": 0.006957021627120037
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 51,
+         "mean_predicted_heldout": 0.11380744677815385,
+         "recorded": 0.19607843137254902,
+         "recorded_se": 0.05559511900620689
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 33,
+         "mean_predicted_heldout": 0.13799135721689543,
+         "recorded": 0.18181818181818182,
+         "recorded_se": 0.06714081326145421
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 109,
+         "mean_predicted_heldout": 0.19379248144908368,
+         "recorded": 0.21100917431192662,
+         "recorded_se": 0.03908169550519508
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 132,
+         "mean_predicted_heldout": 0.21598519026951185,
+         "recorded": 0.26515151515151514,
+         "recorded_se": 0.038420144373355454
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 94,
+         "mean_predicted_heldout": 0.7023330187748266,
+         "recorded": 0.6808510638297872,
+         "recorded_se": 0.04807937726519422
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1657,
+         "mean_predicted_heldout": 0.00027060370664984233,
+         "recorded": 0.0024140012070006035,
+         "recorded_se": 0.001205542872770951
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 32,
+         "mean_predicted_heldout": 0.025700720347231254,
+         "recorded": 0.0625,
+         "recorded_se": 0.0427908248050911
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 26,
+         "mean_predicted_heldout": 0.11418583974815331,
+         "recorded": 0.19230769230769232,
+         "recorded_se": 0.07729201466043273
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 25,
+         "mean_predicted_heldout": 0.29605253398418424,
+         "recorded": 0.52,
+         "recorded_se": 0.09991996797437437
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 14,
+         "mean_predicted_heldout": 0.6701619412217822,
+         "recorded": 0.5714285714285714,
+         "recorded_se": 0.13226001425322165
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 246,
+         "mean_predicted_heldout": 0.9904372302012715,
+         "recorded": 0.967479674796748,
+         "recorded_se": 0.011309172054965289
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1997,
+         "mean_predicted_heldout": 1.4923546513618084e-10,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.75,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1998,
+         "mean_predicted_heldout": 2.386572363379004e-10,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 1.0,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1927,
+         "mean_predicted_heldout": 0.0025082969634120625,
+         "recorded": 0.006227296315516347,
+         "recorded_se": 0.0017920595626063768
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.48368901904615447,
+         "recorded": 0.5,
+         "recorded_se": 0.3535533905932738
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 3.2440077575301984e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 32,
+         "mean_predicted_heldout": 0.32423808015062655,
+         "recorded": 0.40625,
+         "recorded_se": 0.08682074519880027
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.7095600086904597,
+         "recorded": 0.3333333333333333,
+         "recorded_se": 0.2721655269759087
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 34,
+         "mean_predicted_heldout": 0.8563102345693243,
+         "recorded": 0.8823529411764706,
+         "recorded_se": 0.055255084507513194
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1940,
+         "mean_predicted_heldout": 2.2959150603852155e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.025930453091859818,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.3143857568502426,
+         "recorded": 0.5,
+         "recorded_se": 0.3535533905932738
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.7544915676116943,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 56,
+         "mean_predicted_heldout": 0.992884738104684,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9100121521563441,
+        "se": 0.012869642196748665,
+        "n_cond": 1080
+       },
+       "gen": {
+        "est": 0.32904432163975605,
+        "se": 0.02198130693177253,
+        "n_cond": 1080
+       }
+      },
+      "no_event": {
+       "rec_head": {
+        "est": 0.010963874740168552,
+        "se": 0.0021983568782625797,
+        "n_cond": 6920
+       },
+       "gen": {
+        "est": 0.07084937735323613,
+        "se": 0.004173565441557204,
+        "n_cond": 6920
+       }
+      }
+     }
+    },
+    "risky": {
+     "futures": 15220,
+     "histories": 3805,
+     "recorded": {
+      "event": {
+       "est": 0.018134034165571616,
+       "se": 0.0021865580383150693,
+       "n_cond": 15220
+      },
+      "achievement_unlock": {
+       "est": 0.018134034165571616,
+       "se": 0.0021865580383150693,
+       "n_cond": 15220
+      },
+      "exp_reward": {
+       "est": -0.0007095928770170575,
+       "se": 0.0022199358691874778,
+       "n_cond": 15220
+      },
+      "pos": {
+       "est": 0.01997371886351419,
+       "se": 0.0020845430314348117,
+       "n_cond": 15220
+      },
+      "neg": {
+       "est": -0.020683311740531243,
+       "se": 0.0006985727476641943,
+       "n_cond": 15220
+      },
+      "neg_p": {
+       "est": 0.12746386333771353,
+       "se": 0.004026027478595905,
+       "n_cond": 15220
+      },
+      "term_p": {
+       "est": 0.12772667542706964,
+       "se": 0.004022217568580243,
+       "n_cond": 15220
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.018438171399287405,
+       "se": 0.0021068937750225863,
+       "n_cond": 15220
+      },
+      "exp_reward": {
+       "est": -0.00048299901010251227,
+       "se": 0.002173883206715755,
+       "n_cond": 15220
+      },
+      "pos": {
+       "est": 0.02031400967352485,
+       "se": 0.002047026026616199,
+       "n_cond": 15220
+      },
+      "neg": {
+       "est": -0.02079700863571194,
+       "se": 0.000698917058517458,
+       "n_cond": 15220
+      },
+      "neg_p": {
+       "est": 0.12765525955808035,
+       "se": 0.003988433606785516,
+       "n_cond": 15220
+      },
+      "term_p": {
+       "est": 0.12772655291250282,
+       "se": 0.004022202265542379,
+       "n_cond": 15220
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.018255382493171716,
+       "se": 0.002147733678432703,
+       "n_cond": 15220
+      },
+      "exp_reward": {
+       "est": 0.0008080376836901675,
+       "se": 0.002307073242134807,
+       "n_cond": 15220
+      },
+      "pos": {
+       "est": 0.020062103012629857,
+       "se": 0.002137160321477417,
+       "n_cond": 15220
+      },
+      "neg": {
+       "est": -0.019254065321276763,
+       "se": 0.0007209510960016227,
+       "n_cond": 15220
+      },
+      "neg_p": {
+       "est": 0.11720129290308762,
+       "se": 0.003992398463306672,
+       "n_cond": 15220
+      },
+      "term_p": {
+       "est": 0.11497048125473805,
+       "se": 0.003962694273713876,
+       "n_cond": 15220
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 3650,
+         "mean_predicted_heldout": 0.0016951143393717611,
+         "recorded": 0.0030136986301369864,
+         "recorded_se": 0.000907294072745639
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 38,
+         "mean_predicted_heldout": 0.09500160580758252,
+         "recorded": 0.15789473684210525,
+         "recorded_se": 0.05915278809989646
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 27,
+         "mean_predicted_heldout": 0.133369753732512,
+         "recorded": 0.18518518518518517,
+         "recorded_se": 0.07475679886660473
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 26,
+         "mean_predicted_heldout": 0.4047981481646533,
+         "recorded": 0.2692307692307692,
+         "recorded_se": 0.08698929247330862
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 23,
+         "mean_predicted_heldout": 0.6080338578258702,
+         "recorded": 0.391304347826087,
+         "recorded_se": 0.10176384751376008
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 41,
+         "mean_predicted_heldout": 0.8248122090873128,
+         "recorded": 0.7560975609756098,
+         "recorded_se": 0.06706641034558605
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 3655,
+         "mean_predicted_heldout": 0.00010749113513611194,
+         "recorded": 0.0008207934336525308,
+         "recorded_se": 0.00047369078896948065
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 37,
+         "mean_predicted_heldout": 0.02075685965954452,
+         "recorded": 0.05405405405405406,
+         "recorded_se": 0.037174611102993346
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 34,
+         "mean_predicted_heldout": 0.11796138764304273,
+         "recorded": 0.058823529411764705,
+         "recorded_se": 0.040352608268825606
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 13,
+         "mean_predicted_heldout": 0.3697716903228026,
+         "recorded": 0.23076923076923078,
+         "recorded_se": 0.11685454235580768
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 11,
+         "mean_predicted_heldout": 0.6314554485407743,
+         "recorded": 0.7272727272727273,
+         "recorded_se": 0.13428162652290843
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 55,
+         "mean_predicted_heldout": 0.9678659850900824,
+         "recorded": 0.9272727272727272,
+         "recorded_se": 0.035016364104106745
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 3296,
+         "mean_predicted_heldout": 0.011221354691655312,
+         "recorded": 0.025182038834951456,
+         "recorded_se": 0.0027290632703282323
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 44,
+         "mean_predicted_heldout": 0.24999882280826569,
+         "recorded": 0.18181818181818182,
+         "recorded_se": 0.058145649915166485
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 92,
+         "mean_predicted_heldout": 0.3749989423414935,
+         "recorded": 0.4891304347826087,
+         "recorded_se": 0.052116284335669574
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 373,
+         "mean_predicted_heldout": 0.9421990712750054,
+         "recorded": 0.938337801608579,
+         "recorded_se": 0.012454740764434672
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 3319,
+         "mean_predicted_heldout": 1.636029870153084e-07,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 486,
+         "mean_predicted_heldout": 0.9999979235262537,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 3278,
+         "mean_predicted_heldout": 0.012233674893089286,
+         "recorded": 0.02532031726662599,
+         "recorded_se": 0.002743854345395209
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.07205575817001204,
+         "recorded": 0.2,
+         "recorded_se": 0.1788854381999832
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.13181832231433907,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 120,
+         "mean_predicted_heldout": 0.2519331186669437,
+         "recorded": 0.3333333333333333,
+         "recorded_se": 0.04303314829119352
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 15,
+         "mean_predicted_heldout": 0.4678523024175623,
+         "recorded": 0.26666666666666666,
+         "recorded_se": 0.11417984514369003
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 384,
+         "mean_predicted_heldout": 0.9470678723186262,
+         "recorded": 0.9296875,
+         "recorded_se": 0.013047255093640027
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 3306,
+         "mean_predicted_heldout": 3.304968485360608e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 7,
+         "mean_predicted_heldout": 0.022467164056641713,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.11329103261232376,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.32408005371689796,
+         "recorded": 0.25,
+         "recorded_se": 0.21650635094610965
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.5795847773551941,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 484,
+         "mean_predicted_heldout": 0.997478633010683,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.8147859064110494,
+        "se": 0.0345111285123235,
+        "n_cond": 276
+       },
+       "gen": {
+        "est": 0.5759032003491962,
+        "se": 0.05003785002977217,
+        "n_cond": 276
+       }
+      },
+      "no_event": {
+       "rec_head": {
+        "est": 0.0037304643019074302,
+        "se": 0.0007777052961124017,
+        "n_cond": 14944
+       },
+       "gen": {
+        "est": 0.007956212409642357,
+        "se": 0.0012158227268167464,
+        "n_cond": 14944
+       }
+      }
+     }
+    },
+    "adjacent": {
+     "futures": 12000,
+     "histories": 3000,
+     "recorded": {
+      "event": {
+       "est": 0.030333333333333334,
+       "se": 0.0031443849382574345,
+       "n_cond": 12000
+      },
+      "achievement_unlock": {
+       "est": 0.030333333333333334,
+       "se": 0.0031443849382574345,
+       "n_cond": 12000
+      },
+      "exp_reward": {
+       "est": 0.0010999996165434519,
+       "se": 0.003484338444571484,
+       "n_cond": 12000
+      },
+      "pos": {
+       "est": 0.032566666754583515,
+       "se": 0.0031865876821343536,
+       "n_cond": 12000
+      },
+      "neg": {
+       "est": -0.03146666713804007,
+       "se": 0.001378006049158724,
+       "n_cond": 12000
+      },
+      "neg_p": {
+       "est": 0.159,
+       "se": 0.007027707963290399,
+       "n_cond": 12000
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 12000
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.030947345327554176,
+       "se": 0.0031485857354326932,
+       "n_cond": 12000
+      },
+      "exp_reward": {
+       "est": 0.0017217559440824116,
+       "se": 0.0034163818284730194,
+       "n_cond": 12000
+      },
+      "pos": {
+       "est": 0.03317771064318076,
+       "se": 0.0031873567534833483,
+       "n_cond": 12000
+      },
+      "neg": {
+       "est": -0.03145595444450214,
+       "se": 0.0013756438739130857,
+       "n_cond": 12000
+      },
+      "neg_p": {
+       "est": 0.1589412411193902,
+       "se": 0.0070290833662391946,
+       "n_cond": 12000
+      },
+      "term_p": {
+       "est": 1.6689300537109375e-09,
+       "se": 9.813186461712695e-10,
+       "n_cond": 12000
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.03151508188662356,
+       "se": 0.0029950582803427487,
+       "n_cond": 12000
+      },
+      "exp_reward": {
+       "est": 0.003786670912261519,
+       "se": 0.0031471006905877666,
+       "n_cond": 12000
+      },
+      "pos": {
+       "est": 0.03290205957636368,
+       "se": 0.002968222716829364,
+       "n_cond": 12000
+      },
+      "neg": {
+       "est": -0.029115388670161366,
+       "se": 0.0013213839206662002,
+       "n_cond": 12000
+      },
+      "neg_p": {
+       "est": 0.1468009002606175,
+       "se": 0.006667681077331401,
+       "n_cond": 12000
+      },
+      "term_p": {
+       "est": 0.0007182931452989578,
+       "se": 0.00033330333833690067,
+       "n_cond": 12000
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 2826,
+         "mean_predicted_heldout": 0.002365080810227451,
+         "recorded": 0.003538570417551309,
+         "recorded_se": 0.0011170126435781401
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 31,
+         "mean_predicted_heldout": 0.1182823322535789,
+         "recorded": 0.12903225806451613,
+         "recorded_se": 0.06021009840370212
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 22,
+         "mean_predicted_heldout": 0.19267194933164752,
+         "recorded": 0.22727272727272727,
+         "recorded_se": 0.08934606739851096
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 31,
+         "mean_predicted_heldout": 0.2724238554515215,
+         "recorded": 0.1935483870967742,
+         "recorded_se": 0.07095828146194513
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 25,
+         "mean_predicted_heldout": 0.5706110275397077,
+         "recorded": 0.44,
+         "recorded_se": 0.09927738916792686
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 65,
+         "mean_predicted_heldout": 0.8769065708996585,
+         "recorded": 0.8461538461538461,
+         "recorded_se": 0.04475188260636458
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 2833,
+         "mean_predicted_heldout": 0.0001255544845666029,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 45,
+         "mean_predicted_heldout": 0.020560823215378655,
+         "recorded": 0.06666666666666667,
+         "recorded_se": 0.03718489006818113
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 19,
+         "mean_predicted_heldout": 0.09429733729676197,
+         "recorded": 0.10526315789473684,
+         "recorded_se": 0.07040590042736196
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 13,
+         "mean_predicted_heldout": 0.3480883217774905,
+         "recorded": 0.3076923076923077,
+         "recorded_se": 0.1280077375904375
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 10,
+         "mean_predicted_heldout": 0.6972925305366516,
+         "recorded": 0.6,
+         "recorded_se": 0.15491933384829668
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 80,
+         "mean_predicted_heldout": 0.9783922523260117,
+         "recorded": 0.95,
+         "recorded_se": 0.02436698586202242
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 2998,
+         "mean_predicted_heldout": 0.0006062349253610582,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9999894201755524,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 3000,
+         "mean_predicted_heldout": 1.6689300537109375e-09,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 2487,
+         "mean_predicted_heldout": 0.011807435453101242,
+         "recorded": 0.021712907117008445,
+         "recorded_se": 0.0029224982277580836
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 9,
+         "mean_predicted_heldout": 0.06760285756016655,
+         "recorded": 0.1111111111111111,
+         "recorded_se": 0.10475656017578482
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 8,
+         "mean_predicted_heldout": 0.34073209612438937,
+         "recorded": 0.25,
+         "recorded_se": 0.15309310892394862
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 72,
+         "mean_predicted_heldout": 0.25162232439259785,
+         "recorded": 0.3055555555555556,
+         "recorded_se": 0.0542872194424008
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 32,
+         "mean_predicted_heldout": 0.6495400618485601,
+         "recorded": 0.78125,
+         "recorded_se": 0.07307924583542855
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 392,
+         "mean_predicted_heldout": 0.9316238297749038,
+         "recorded": 0.951530612244898,
+         "recorded_se": 0.010846812073485894
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 2513,
+         "mean_predicted_heldout": 4.630240992841682e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.030053616734221578,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.1261665979400277,
+         "recorded": 0.25,
+         "recorded_se": 0.21650635094610965
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.29247450828552246,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.7085011005401611,
+         "recorded": 0.75,
+         "recorded_se": 0.21650635094610965
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 474,
+         "mean_predicted_heldout": 0.9977974802381379,
+         "recorded": 0.9978902953586498,
+         "recorded_se": 0.0021074780395252328
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.885253102221823,
+        "se": 0.02692048336242085,
+        "n_cond": 364
+       },
+       "gen": {
+        "est": 0.674505869775752,
+        "se": 0.03705169817230621,
+        "n_cond": 364
+       }
+      },
+      "no_event": {
+       "rec_head": {
+        "est": 0.0042227582263584165,
+        "se": 0.001052962250409591,
+        "n_cond": 11636
+       },
+       "gen": {
+        "est": 0.011400897734712017,
+        "se": 0.0017027933683499497,
+        "n_cond": 11636
+       }
+      }
+     }
+    },
+    "ach_COLLECT_WOOD": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9983333333333333,
+       "se": 0.001023033309535211,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9983333333333333,
+       "se": 0.001023033309535211,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0033333333333333335,
+       "se": 0.003205507413464798,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9984450340270996,
+       "se": 0.000629072229956693,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.996769401828448,
+       "se": 0.001406095254243623,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9968591080109278,
+       "se": 0.0013582507054965243,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -8.97076026863434e-05,
+       "se": 5.9061375173943123e-05,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0007131587994474736,
+       "se": 0.0005249278866489712,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.003333332935969035,
+       "se": 0.0032055070313385366,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.8799485564883173,
+       "se": 0.013792397688188567,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.8787000677313599,
+       "se": 0.013690501555138266,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.8787399772568528,
+       "se": 0.0136895684267535,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -3.991051372583453e-05,
+       "se": 3.760947181754781e-05,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.00019859541327312363,
+       "se": 0.00018785671400920145,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 3.973642985026042e-10,
+       "se": 4.2036184825011255e-10,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 13,
+         "mean_predicted_heldout": 0.4228877892852289,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.2643252946436405,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.5425241515040398,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 10,
+         "mean_predicted_heldout": 0.5486026305619817,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 31,
+         "mean_predicted_heldout": 0.6782629339626686,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 243,
+         "mean_predicted_heldout": 0.9525324487876637,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.9984450340270996,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0033333333333333335,
+         "recorded_se": 0.003327773140415986
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9999998807907104,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 1.29833228047206e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.05662320554256439,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 1.5166885138614644e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.10471395403146744,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9984450340270996,
+        "se": 0.000629072229956693,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.8799485564883173,
+        "se": 0.013792397688188567,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_PLACE_TABLE": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9996666667858759,
+       "se": 0.0009262214734544808,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9996666667858759,
+       "se": 0.0009262214734544808,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9941038872177402,
+       "se": 0.0031628418365194865,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9935734279826284,
+       "se": 0.0033310092851055015,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9935760603720943,
+       "se": 0.0033303283207237605,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -2.6325861417147764e-06,
+       "se": 2.194510304398253e-06,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 2.020048666667419e-05,
+       "se": 1.830501388097027e-05,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9845751892626231,
+       "se": 0.00535333106794051,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9836615385065367,
+       "se": 0.005514014333239611,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.983662725523753,
+       "se": 0.005513774683079512,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -1.1874621324002185e-06,
+       "se": 8.885782233666285e-07,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 5.565595713403599e-06,
+       "se": 4.176152513291264e-06,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.025696238300952245,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.2682402729988098,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.3312838282630158,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 294,
+         "mean_predicted_heldout": 0.9991034189251815,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.035145025700330734,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.6359272003173828,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 297,
+         "mean_predicted_heldout": 0.9997446691548383,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 5.829154665153137e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 2.020048666667419e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9941038872177402,
+        "se": 0.0031628418365194865,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9845751892626231,
+        "se": 0.00535333106794051,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_EAT_COW": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9980000005165736,
+       "se": 0.0016209016598398322,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9980000005165736,
+       "se": 0.0016209016598398322,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.8996362775255693,
+       "se": 0.014646986705701233,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.8976100524689536,
+       "se": 0.014961583664078485,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.8993928981003895,
+       "se": 0.01473798358041595,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0017828481186953845,
+       "se": 0.0009229978105025048,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.008799912346089135,
+       "se": 0.004584068581947973,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.6089107427317395,
+       "se": 0.022149816224580354,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.6079413433513717,
+       "se": 0.022312387811332286,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.6107788971294852,
+       "se": 0.022071481085841466,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0028375559354611407,
+       "se": 0.0012550620668052503,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.014147322961472246,
+       "se": 0.0060723553248769515,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 42,
+         "mean_predicted_heldout": 0.12893174160247428,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 19,
+         "mean_predicted_heldout": 0.24752951372968113,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 19,
+         "mean_predicted_heldout": 0.2898507336205077,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 36,
+         "mean_predicted_heldout": 0.3981343122276384,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 47,
+         "mean_predicted_heldout": 0.6218608818373004,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 137,
+         "mean_predicted_heldout": 0.9137476052620268,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.002753224005573429,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.03025089930742979,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.1297236740589142,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 13,
+         "mean_predicted_heldout": 0.33511345317730534,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 17,
+         "mean_predicted_heldout": 0.681664270513198,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 256,
+         "mean_predicted_heldout": 0.988809492206201,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 294,
+         "mean_predicted_heldout": 3.06925405247735e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.4324844726415904,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.9941212236881256,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 295,
+         "mean_predicted_heldout": 1.8595373917687443e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.042137511074543,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.20319320261478424,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.7176590859889984,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9538391828536987,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.8996362775255693,
+        "se": 0.014646986705701233,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.6089107427317395,
+        "se": 0.022149816224580354,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_COLLECT_SAPLING": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9993333335717519,
+       "se": 0.0010697871053326651,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9993333335717519,
+       "se": 0.0010697871053326651,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9345205497969861,
+       "se": 0.012471465670294148,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9337448657867875,
+       "se": 0.012526978757508281,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9344476029472571,
+       "se": 0.012379609687295215,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0007027381824887545,
+       "se": 0.000536007087541429,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.003539946693446617,
+       "se": 0.0026795974313896507,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.06863008823577738,
+       "se": 0.007823859597041318,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.06829770324049499,
+       "se": 0.007921482178819094,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.06945344119841178,
+       "se": 0.00786266080999824,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.001155737977061961,
+       "se": 0.0007095052133663414,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.00577748268904366,
+       "se": 0.0035463852675897767,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 256,
+         "mean_predicted_heldout": 0.05881599542788531,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.016552637874459226,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0022523488150909543,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 14,
+         "mean_predicted_heldout": 0.17852337080313013,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 25,
+         "mean_predicted_heldout": 0.08004251498438521,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9611119329929352,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 7,
+         "mean_predicted_heldout": 0.003295196665931144,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.023060858715325594,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.12883729487657547,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.32664674520492554,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 9,
+         "mean_predicted_heldout": 0.6875727375348409,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 273,
+         "mean_predicted_heldout": 0.9983787951451955,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 297,
+         "mean_predicted_heldout": 0.0016828558589161411,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.00048124624085943424,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.983466386795044,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 296,
+         "mean_predicted_heldout": 4.5768758801975565e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.03598887845873833,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.22196713089942932,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.7544915676116943,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9345205497969861,
+        "se": 0.012471465670294148,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.06863008823577738,
+        "se": 0.007823859597041318,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_COLLECT_DRINK": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9976666671037674,
+       "se": 0.0015214904725435404,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9976666671037674,
+       "se": 0.0015214904725435404,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0033333333333333335,
+       "se": 0.003179622619116929,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9412730866443598,
+       "se": 0.011478163334499171,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9389698092613252,
+       "se": 0.011788607840502346,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.939249914867299,
+       "se": 0.01176234865898814,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0002801070280200706,
+       "se": 0.00021401830599057783,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0013939008514679847,
+       "se": 0.0010666716746480884,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.003333332935969035,
+       "se": 0.003179622240076376,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9393473328959924,
+       "se": 0.011196468823453098,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9387850444766688,
+       "se": 0.011168434292645394,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9388903745210071,
+       "se": 0.011159576649623318,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.00010533130964642562,
+       "se": 0.00010548238763752897,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.000526481842619314,
+       "se": 0.0005258209418894456,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.2505143586822669,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.01897380533628166,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.09968379721976817,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.30639127022004686,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 7,
+         "mean_predicted_heldout": 0.6990656565342631,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 276,
+         "mean_predicted_heldout": 0.995593265886756,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 6,
+         "mean_predicted_heldout": 0.0020461555395741016,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.03848287835717201,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 6,
+         "mean_predicted_heldout": 0.10824758062760036,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.3114815875887871,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.6686570763587951,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 279,
+         "mean_predicted_heldout": 0.9952578826617169,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0033333333333333335,
+         "recorded_se": 0.003327773140415986
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9999998807907104,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 5.24862802031286e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 4.8495137627835305e-09,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.14632108700061508,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 297,
+         "mean_predicted_heldout": 2.1261363177726552e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.05969056114554405,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.29247450828552246,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9412730866443598,
+        "se": 0.011478163334499171,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9393473328959924,
+        "se": 0.011196468823453098,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_MAKE_WOOD_PICKAXE": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9993333335717519,
+       "se": 0.0010500581929137108,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9993333335717519,
+       "se": 0.0010500581929137108,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9965930681396276,
+       "se": 0.003430458479000795,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9959254761847357,
+       "se": 0.0035182164058739497,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9959260794675598,
+       "se": 0.003518138037161068,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -6.037524483938727e-07,
+       "se": 4.6368382036172597e-07,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 2.970024914119322e-06,
+       "se": 2.2669301752655653e-06,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9851423830072823,
+       "se": 0.005783734168096029,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9838880700638989,
+       "se": 0.005768958960902321,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9838886764932344,
+       "se": 0.005768928856781368,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -6.068642358443302e-07,
+       "se": 4.4704941476657526e-07,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 3.1108903077846895e-06,
+       "se": 2.1956311791951627e-06,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 2.1691759144459866e-07,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.03211500309407711,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.14050575345754623,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.07286654692143202,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 295,
+         "mean_predicted_heldout": 0.9993008293337741,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.010986953042447567,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 0.9998894096616917,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 3.092548378908492e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 2.970024914119322e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9965930681396276,
+        "se": 0.003430458479000795,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9851423830072823,
+        "se": 0.005783734168096029,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_MAKE_WOOD_SWORD": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9993333333730697,
+       "se": 0.0006451183830627606,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9993333333730697,
+       "se": 0.0006451183830627606,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.996449814637502,
+       "se": 0.002404070705573746,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9957926034927368,
+       "se": 0.002468378848937429,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9957937024037044,
+       "se": 0.002468168474180898,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -1.099757574306059e-06,
+       "se": 6.272000937142603e-07,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 9.800743208684537e-06,
+       "se": 6.19381290445285e-06,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9611445541465689,
+       "se": 0.009378337371945421,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9600285291177791,
+       "se": 0.009390087370835841,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9601819311518587,
+       "se": 0.00937353384165838,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0001534022746191559,
+       "se": 0.00014051398574855414,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.000648503004744872,
+       "se": 0.000590686739400115,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0008333332836627961,
+       "se": 0.0007874779068986846,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 9,
+         "mean_predicted_heldout": 0.0745796725740446,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.4047796241939068,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.9061282376448313,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 286,
+         "mean_predicted_heldout": 0.9935946935214676,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.5309934318065643,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 0.9995736829786492,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0016666665673255921,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0012703374035705915,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 9.800743208684537e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.996449814637502,
+        "se": 0.002404070705573746,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9611445541465689,
+        "se": 0.009378337371945421,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_PLACE_PLANT": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9990000001589457,
+       "se": 0.0009921693156500794,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9990000001589457,
+       "se": 0.0009921693156500794,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9746464357509588,
+       "se": 0.008247150811587528,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9738958677292491,
+       "se": 0.008279217358445497,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9739247716699416,
+       "se": 0.008276790980683598,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -2.8905042797969238e-05,
+       "se": 2.5800773158153833e-05,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.00014327189057897097,
+       "se": 0.00012803966689763508,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.930690657340915,
+       "se": 0.012243205711400052,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9301966431338784,
+       "se": 0.0123514057009631,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9306818738609801,
+       "se": 0.012243513917076601,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.00048523164680638545,
+       "se": 0.0003406839272536472,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.002425954958712318,
+       "se": 0.0017023044899512729,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 8,
+         "mean_predicted_heldout": 0.07002299660678091,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.14697119040647522,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.06916283932514489,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.35401867907785345,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 9,
+         "mean_predicted_heldout": 0.6080601411975093,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 273,
+         "mean_predicted_heldout": 0.9924319180840756,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.004070164170116186,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.03455302398651838,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.11279574036598206,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.30912989750504494,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.7520608305931091,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 290,
+         "mean_predicted_heldout": 0.99816316386749,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 3.5761411851247187e-07,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.24749490698973853,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 2.2011576486576446e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.03640010580420494,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9746464357509588,
+        "se": 0.008247150811587528,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.930690657340915,
+        "se": 0.012243205711400052,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_DEFEAT_ZOMBIE": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 1.002666667699814,
+       "se": 0.0015502250635328516,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 1.002666667699814,
+       "se": 0.0015502250635328516,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9043649574788287,
+       "se": 0.01288174730294723,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9068939787054235,
+       "se": 0.012808597861431648,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9069950652194773,
+       "se": 0.012803746640319757,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.00010108809894059048,
+       "se": 7.265733252217297e-05,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0005038740168594354,
+       "se": 0.00035683619748116637,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.7114276610398408,
+       "se": 0.019439820218742177,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.706304887951784,
+       "se": 0.020065546134748518,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.7116099725573828,
+       "se": 0.019509013754047868,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.005305087479810372,
+       "se": 0.0013896805330640637,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.026710074059937833,
+       "se": 0.006880398143972715,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.004166699151198069,
+       "se": 0.003052563444234329,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 20,
+         "mean_predicted_heldout": 0.0650333678907046,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 18,
+         "mean_predicted_heldout": 0.30514332184136744,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 17,
+         "mean_predicted_heldout": 0.39999526450912315,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 32,
+         "mean_predicted_heldout": 0.4349963532310426,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 32,
+         "mean_predicted_heldout": 0.7709332283702679,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 181,
+         "mean_predicted_heldout": 0.8998068259953064,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 6.010686047375202e-05,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 7,
+         "mean_predicted_heldout": 0.02359068114310503,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.11557258144021035,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 13,
+         "mean_predicted_heldout": 0.4079106358381418,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 12,
+         "mean_predicted_heldout": 0.661620686451594,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 261,
+         "mean_predicted_heldout": 0.9859160262506127,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.5,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.5000166296958923,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 281,
+         "mean_predicted_heldout": 0.00701993580772674,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.1692209538499725,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.1654449903509961,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 8,
+         "mean_predicted_heldout": 0.13132181184317915,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.6571173667907715,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.5703265072325336,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 3.093399113286999e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.07097193785011768,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9043649574788287,
+        "se": 0.01288174730294723,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.7114276610398408,
+        "se": 0.019439820218742177,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_COLLECT_STONE": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9996666667858759,
+       "se": 0.0006642957881790087,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9996666667858759,
+       "se": 0.0006642957881790087,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9915027841925621,
+       "se": 0.004006316119181224,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9911664439489444,
+       "se": 0.003963651566335678,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9911680529763301,
+       "se": 0.003963605811405239,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -1.6156112140523471e-06,
+       "se": 1.017633601829655e-06,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 8.343345357525363e-06,
+       "se": 5.0912789294097115e-06,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9877493218908433,
+       "se": 0.0041543446788683365,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9876567933049053,
+       "se": 0.004184617940358861,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9877090445255116,
+       "se": 0.004180298906381061,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -5.2257382707972854e-05,
+       "se": 3.888025610028598e-05,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.00036224523580863604,
+       "se": 0.0002922851344446665,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.056416587953208364,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.2942187041044235,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.9426136314868927,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 295,
+         "mean_predicted_heldout": 0.9937614266571225,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.1008787602186203,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.21207253634929657,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.7827012538909912,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 297,
+         "mean_predicted_heldout": 0.9978288980044099,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 0.0006136691897193889,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 9.626276096241781e-07,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 8.343345357525363e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9915027841925621,
+        "se": 0.004006316119181224,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9877493218908433,
+        "se": 0.0041543446788683365,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_PLACE_STONE": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9990000001589457,
+       "se": 0.0009823497617443989,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9990000001589457,
+       "se": 0.0009823497617443989,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9788958554249256,
+       "se": 0.005844766062512327,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9779088947118726,
+       "se": 0.005954366870591661,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9779441475390922,
+       "se": 0.005950027766468263,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -3.52535929408111e-05,
+       "se": 3.333441443589832e-05,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0001710597402494357,
+       "se": 0.0001609958105528792,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9654148693266568,
+       "se": 0.008498839511929271,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9649078612318711,
+       "se": 0.008531242636825632,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9649346015442704,
+       "se": 0.008529300251795147,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -2.6740998727042895e-05,
+       "se": 2.4016851021988863e-05,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.000134829693249248,
+       "se": 0.00011758278482800592,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0016665557026863099,
+       "se": 0.0017312137002258327,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.03428785363430507,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.02370048686861992,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0015011864015832543,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.6554787456989288,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 7,
+         "mean_predicted_heldout": 0.7121146534170423,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 285,
+         "mean_predicted_heldout": 0.9958795759761543,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.004124748054891825,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.09300526417791843,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.6411781549453736,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 291,
+         "mean_predicted_heldout": 0.9974866179666159,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.49997085332870483,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 5.998997295265486e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.013527252893027253,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 1.7009598419539314e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.04623205214738846,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9788958554249256,
+        "se": 0.005844766062512327,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9654148693266568,
+        "se": 0.008498839511929271,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_EAT_PLANT": {
+     "futures": 100,
+     "histories": 25,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 100
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 100
+      },
+      "exp_reward": {
+       "est": 0.9800000023841858,
+       "se": 0.014522134425568774,
+       "n_cond": 100
+      },
+      "pos": {
+       "est": 0.9800000023841858,
+       "se": 0.014522134425568774,
+       "n_cond": 100
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 100
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 100
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 100
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.5009959914836872,
+       "se": 0.0850133184032331,
+       "n_cond": 100
+      },
+      "exp_reward": {
+       "est": 0.48082064688827814,
+       "se": 0.08935245308582317,
+       "n_cond": 100
+      },
+      "pos": {
+       "est": 0.49861509863942044,
+       "se": 0.08533346454364328,
+       "n_cond": 100
+      },
+      "neg": {
+       "est": -0.01779445528679114,
+       "se": 0.011144185240629158,
+       "n_cond": 100
+      },
+      "neg_p": {
+       "est": 0.08864127040783626,
+       "se": 0.055504909798310666,
+       "n_cond": 100
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 100
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.49620047786854227,
+       "se": 0.08091664293807378,
+       "n_cond": 100
+      },
+      "exp_reward": {
+       "est": 0.48834643074495715,
+       "se": 0.08043531773211557,
+       "n_cond": 100
+      },
+      "pos": {
+       "est": 0.491913268795156,
+       "se": 0.08055654370222139,
+       "n_cond": 100
+      },
+      "neg": {
+       "est": -0.003566842743772112,
+       "se": 0.003616387197674356,
+       "n_cond": 100
+      },
+      "neg_p": {
+       "est": 0.017803777427770888,
+       "se": 0.018041963095996448,
+       "n_cond": 100
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 100
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.0008550377607207338,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.024069929029792547,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.11153329163789749,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.40467818453907967,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.5270034647110151,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 9,
+         "mean_predicted_heldout": 0.930123402012719,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.0027072606253568665,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.10391982942819596,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.2691991478204727,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.6421908736228943,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 9,
+         "mean_predicted_heldout": 0.9871780607435439,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 25,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 25,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 24,
+         "mean_predicted_heldout": 1.7942614956939495e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.41406819224357605,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 22,
+         "mean_predicted_heldout": 1.3802549153356255e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.3064645528793335,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.9546317756175995,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.5009959914836872,
+        "se": 0.0850133184032331,
+        "n_cond": 100
+       },
+       "gen": {
+        "est": 0.49620047786854227,
+        "se": 0.08091664293807378,
+        "n_cond": 100
+       }
+      }
+     }
+    },
+    "ach_DEFEAT_SKELETON": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 1.0023333342870075,
+       "se": 0.0016254915655863305,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 1.0023333342870075,
+       "se": 0.0016254915655863305,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.7599529375444702,
+       "se": 0.01827303084117337,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.7621385908357782,
+       "se": 0.01838364369170559,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.7628213634703085,
+       "se": 0.018215141382397663,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0006827766187424948,
+       "se": 0.0007023009348553149,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0034530807704714604,
+       "se": 0.0034336210706077774,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.6550647215988377,
+       "se": 0.018006011205908085,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.6504802086838158,
+       "se": 0.018426443729760284,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.6558683872790655,
+       "se": 0.017977943509964647,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.00538818210330154,
+       "se": 0.0011797265706519817,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.027871828050478983,
+       "se": 0.00592296701375726,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 18,
+         "mean_predicted_heldout": 0.028439740739132604,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 19,
+         "mean_predicted_heldout": 0.23446246398835732,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 12,
+         "mean_predicted_heldout": 0.3341847314986808,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 46,
+         "mean_predicted_heldout": 0.42547345215976035,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 50,
+         "mean_predicted_heldout": 0.611159471347928,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 155,
+         "mean_predicted_heldout": 0.8642734613675144,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 11,
+         "mean_predicted_heldout": 0.002346477551492915,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 11,
+         "mean_predicted_heldout": 0.022947539660063656,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 14,
+         "mean_predicted_heldout": 0.09445896452026707,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 26,
+         "mean_predicted_heldout": 0.35961390343996197,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 40,
+         "mean_predicted_heldout": 0.6651427701115609,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 198,
+         "mean_predicted_heldout": 0.961765400388024,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 280,
+         "mean_predicted_heldout": 0.021238972629769235,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.011643880664530037,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 9.946842419594759e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 14,
+         "mean_predicted_heldout": 0.06302544417529735,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.6996322385391522,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 297,
+         "mean_predicted_heldout": 9.229676851797441e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.03373507037758827,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0544453039765358,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9203317165374756,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.7599529375444702,
+        "se": 0.01827303084117337,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.6550647215988377,
+        "se": 0.018006011205908085,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_MAKE_STONE_PICKAXE": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9986666671435038,
+       "se": 0.0015247212645386214,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9986666671435038,
+       "se": 0.0015247212645386214,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9996080921093623,
+       "se": 0.00022013975972898952,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9983377057313919,
+       "se": 0.0015142545221066164,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9983409390846888,
+       "se": 0.001512736727400345,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -3.2342938664257676e-06,
+       "se": 2.26488740344186e-06,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 1.6105652546930322e-05,
+       "se": 1.1176340493528512e-05,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9679028912339186,
+       "se": 0.007778752342043632,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.966786403533891,
+       "se": 0.00803655094015888,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9675725918489426,
+       "se": 0.007846358015409498,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0007861887260264966,
+       "se": 0.0006264326582578709,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.003944235261138972,
+       "se": 0.0031309432987874823,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.4746493746667966,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.0473788076457519,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.49227091879583895,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.619773643219863,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.8763538226485252,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 285,
+         "mean_predicted_heldout": 0.998103108845259,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.9996080921093623,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 4.436675401285992e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.24469629302620888,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9716540575027466,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 1.6105652546930322e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9996080921093623,
+        "se": 0.00022013975972898952,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9679028912339186,
+        "se": 0.007778752342043632,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_MAKE_STONE_SWORD": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9996666669845581,
+       "se": 0.0011350367529948905,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9996666669845581,
+       "se": 0.0011350367529948905,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9996875033775965,
+       "se": 0.00020615138286404343,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9993574651082356,
+       "se": 0.001147675784047037,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9993577247858048,
+       "se": 0.0011475273488812244,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -2.603951592040336e-07,
+       "se": 2.3433463389347775e-07,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 1.3285289688221447e-06,
+       "se": 1.1455662610564668e-06,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9547611362454179,
+       "se": 0.008880857819832326,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9543363316320972,
+       "se": 0.00890161180164522,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9543517374310814,
+       "se": 0.008899851444644566,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -1.5406776079444678e-05,
+       "se": 1.4681146312058544e-05,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 7.49262628981863e-05,
+       "se": 7.100063027619205e-05,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.002166581049891647,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.28909267488779733,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.2730842442251742,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.6835956107825041,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 13,
+         "mean_predicted_heldout": 0.7193773142157275,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 277,
+         "mean_predicted_heldout": 0.9920925230648543,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.9996875033775965,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.00012799940633713807,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 1.3285289688221447e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9996875033775965,
+        "se": 0.00020615138286404343,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9547611362454179,
+        "se": 0.008880857819832326,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_WAKE_UP": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 0.88,
+       "se": 0.016434372854207457,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9076666651169459,
+       "se": 0.011369913646708363,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9076666651169459,
+       "se": 0.011369913646708363,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.07666666666666666,
+       "se": 0.01431819937468861,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.8644656835703063,
+       "se": 0.016805600240667563,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.8883888121694327,
+       "se": 0.013159889268290793,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.8930685298486303,
+       "se": 0.012446043184926585,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.004679721181144731,
+       "se": 0.0020666725671575847,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.010456265258591705,
+       "se": 0.004509435473203699,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.07666658679644267,
+       "se": 0.01431818818169581,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.8548241206643341,
+       "se": 0.017109743801005516,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.8803443213252189,
+       "se": 0.013674484458902165,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.885542962606545,
+       "se": 0.01301763829923269,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.005198644418692724,
+       "se": 0.001914491073918967,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.013992764684214579,
+       "se": 0.004102239945434212,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.06583329111337662,
+       "se": 0.013414629002851203,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 35,
+         "mean_predicted_heldout": 0.0014384695458963292,
+         "recorded": 0.05714285714285714,
+         "recorded_se": 0.039234660704319725
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.021627362839353736,
+         "recorded": 0.6666666666666666,
+         "recorded_se": 0.2721655269759087
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.17960895205942506,
+         "recorded": 0.5,
+         "recorded_se": 0.25
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.24538491666316986,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.6835579723119736,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 254,
+         "mean_predicted_heldout": 0.9984800336867805,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 36,
+         "mean_predicted_heldout": 0.0009043214288087458,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.01580747216939926,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.11334382370114326,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.37936417758464813,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.705490916967392,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 257,
+         "mean_predicted_heldout": 0.9995912225329923,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 279,
+         "mean_predicted_heldout": 0.00358423131341148,
+         "recorded": 0.010752688172043012,
+         "recorded_se": 0.006174600496158487
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.4999999403953552,
+         "recorded": 0.5,
+         "recorded_se": 0.3535533905932738
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 1.0,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 17,
+         "mean_predicted_heldout": 0.9705875480876249,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 277,
+         "mean_predicted_heldout": 1.2910753380951037e-09,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 23,
+         "mean_predicted_heldout": 0.9999989426654318,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 284,
+         "mean_predicted_heldout": 0.004035475607203241,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 7,
+         "mean_predicted_heldout": 0.015203129296423867,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.19744916469790041,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.4218409087199788,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.6859452426433563,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.4934239218255243,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 288,
+         "mean_predicted_heldout": 0.00012898995934399344,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 7,
+         "mean_predicted_heldout": 0.027036535952772413,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.3377169072628021,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.6254262924194336,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9841883182525635,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.982224051135056,
+        "se": 0.006796820013446668,
+        "n_cond": 1056
+       },
+       "gen": {
+        "est": 0.9709330348880528,
+        "se": 0.008332395937445105,
+        "n_cond": 1056
+       }
+      },
+      "no_event": {
+       "rec_head": {
+        "est": 0.0009043214288087458,
+        "se": 0.00017958051097761754,
+        "n_cond": 144
+       },
+       "gen": {
+        "est": 0.003358749690397431,
+        "se": 0.0013776308557791766,
+        "n_cond": 144
+       }
+      }
+     }
+    },
+    "ach_PLACE_FURNACE": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9983333337306977,
+       "se": 0.0013445528091533682,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9983333337306977,
+       "se": 0.0013445528091533682,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9790496140594284,
+       "se": 0.005611527408774741,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9772024986892939,
+       "se": 0.0058580449919853035,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9775380425403516,
+       "se": 0.005792000976561576,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0003355453239189178,
+       "se": 0.00024674304235078093,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0016697223802535732,
+       "se": 0.0012308916035083817,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9546732606951991,
+       "se": 0.010042566837119868,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.953275478700901,
+       "se": 0.010235088651924861,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.953728883217882,
+       "se": 0.010143505355105605,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.0004534055662377277,
+       "se": 0.0003444161954956724,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.002299305208433462,
+       "se": 0.0017222219209627383,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.3277055025100708,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.09143738746643067,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.44963717336455983,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 4,
+         "mean_predicted_heldout": 0.4305159095674753,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 5,
+         "mean_predicted_heldout": 0.6846424311399459,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 282,
+         "mean_predicted_heldout": 0.9928789473805867,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.03308599814772606,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.14805147051811218,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.4378957003355026,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 6,
+         "mean_predicted_heldout": 0.649629125992457,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 290,
+         "mean_predicted_heldout": 0.9957247606639205,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 297,
+         "mean_predicted_heldout": 0.0001631206197696225,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.02881411276757717,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.48488639295101166,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 297,
+         "mean_predicted_heldout": 1.6419318718743574e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.01231512799859047,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.050470344722270966,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.4376435875892639,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9790496140594284,
+        "se": 0.005611527408774741,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.9546732606951991,
+        "se": 0.010042566837119868,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_COLLECT_COAL": {
+     "futures": 1200,
+     "histories": 300,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 1.0010000002384185,
+       "se": 0.000587270189576888,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 1.0010000002384185,
+       "se": 0.000587270189576888,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9970523079236349,
+       "se": 0.001400759280259624,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.9979321388403575,
+       "se": 0.0014885341349552082,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.9979321904977163,
+       "se": 0.0014885331428480999,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -5.288293524065652e-08,
+       "se": 1.5165349919931682e-08,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 3.1306940361134925e-07,
+       "se": 8.323632836656366e-08,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.7520207736367915,
+       "se": 0.017001833882529977,
+       "n_cond": 1200
+      },
+      "exp_reward": {
+       "est": 0.7529818278433213,
+       "se": 0.016972909604192406,
+       "n_cond": 1200
+      },
+      "pos": {
+       "est": 0.753160483156544,
+       "se": 0.016961636617718236,
+       "n_cond": 1200
+      },
+      "neg": {
+       "est": -0.00017865621183797554,
+       "se": 0.000169267135367518,
+       "n_cond": 1200
+      },
+      "neg_p": {
+       "est": 0.0008942835403075968,
+       "se": 0.0008465317879485914,
+       "n_cond": 1200
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1200
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 29,
+         "mean_predicted_heldout": 0.2577016634069904,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.5016534932365175,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.999993234872818,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 29,
+         "mean_predicted_heldout": 0.5501183295740093,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 52,
+         "mean_predicted_heldout": 0.7078691965376808,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 187,
+         "mean_predicted_heldout": 0.8589816389168595,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.726670652627945,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 298,
+         "mean_predicted_heldout": 0.9988669499054851,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 299,
+         "mean_predicted_heldout": 0.0016756473088747595,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 2.099795545773553e-10,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 300,
+         "mean_predicted_heldout": 3.1306940361134925e-07,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9970523079236349,
+        "se": 0.001400759280259624,
+        "n_cond": 1200
+       },
+       "gen": {
+        "est": 0.7520207736367915,
+        "se": 0.017001833882529977,
+        "n_cond": 1200
+       }
+      }
+     }
+    },
+    "ach_COLLECT_IRON": {
+     "futures": 1148,
+     "histories": 287,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1148
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 1148
+      },
+      "exp_reward": {
+       "est": 0.9996515684842232,
+       "se": 0.0013268343681630342,
+       "n_cond": 1148
+      },
+      "pos": {
+       "est": 0.9996515684842232,
+       "se": 0.0013268343681630342,
+       "n_cond": 1148
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1148
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1148
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1148
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9843623542424798,
+       "se": 0.006840856271748791,
+       "n_cond": 1148
+      },
+      "exp_reward": {
+       "est": 0.9839298269274979,
+       "se": 0.007421316049119147,
+       "n_cond": 1148
+      },
+      "pos": {
+       "est": 0.9848012359356929,
+       "se": 0.0070106123296225726,
+       "n_cond": 1148
+      },
+      "neg": {
+       "est": -0.0008714096628726593,
+       "se": 0.0006725412123125904,
+       "n_cond": 1148
+      },
+      "neg_p": {
+       "est": 0.004332162750220455,
+       "se": 0.0033430397531612013,
+       "n_cond": 1148
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 1148
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.3961874933845892,
+       "se": 0.01950879313509174,
+       "n_cond": 1148
+      },
+      "exp_reward": {
+       "est": 0.39610159718445903,
+       "se": 0.019643042972497606,
+       "n_cond": 1148
+      },
+      "pos": {
+       "est": 0.39767442134120423,
+       "se": 0.019530410026051877,
+       "n_cond": 1148
+      },
+      "neg": {
+       "est": -0.001572825057236367,
+       "se": 0.0009730137545777492,
+       "n_cond": 1148
+      },
+      "neg_p": {
+       "est": 0.007850225944522043,
+       "se": 0.004855100731566986,
+       "n_cond": 1148
+      },
+      "term_p": {
+       "est": 1.0384084455642966e-10,
+       "se": 1.1534165923266865e-10,
+       "n_cond": 1148
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 123,
+         "mean_predicted_heldout": 0.22234837664868587,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.2285553635447286,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.13468067348003387,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 39,
+         "mean_predicted_heldout": 0.4341864715868475,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 46,
+         "mean_predicted_heldout": 0.5439353478626769,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 75,
+         "mean_predicted_heldout": 0.5393985739447286,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0031726891174912453,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.011146151460707188,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.05665568262338638,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.25661933422088623,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.7763266563415527,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 282,
+         "mean_predicted_heldout": 0.9979009757227931,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 287,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 287,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 285,
+         "mean_predicted_heldout": 0.001767584764848664,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.9993443787097931,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 284,
+         "mean_predicted_heldout": 5.423188594015605e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.029320066794753075,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.22367165982723236,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.9887987971305847,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9843623542424798,
+        "se": 0.006840856271748791,
+        "n_cond": 1148
+       },
+       "gen": {
+        "est": 0.3961874933845892,
+        "se": 0.01950879313509174,
+        "n_cond": 1148
+       }
+      }
+     }
+    },
+    "ach_COLLECT_DIAMOND": {
+     "futures": 48,
+     "histories": 12,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 48
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 48
+      },
+      "exp_reward": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 48
+      },
+      "pos": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 48
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 48
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 48
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 48
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9075493862231573,
+       "se": 0.04375671622754285,
+       "n_cond": 48
+      },
+      "exp_reward": {
+       "est": 0.9047580659389496,
+       "se": 0.044860227716345714,
+       "n_cond": 48
+      },
+      "pos": {
+       "est": 0.9068976690371832,
+       "se": 0.04397995588776377,
+       "n_cond": 48
+      },
+      "neg": {
+       "est": -0.002139590966139101,
+       "se": 0.002079713074412209,
+       "n_cond": 48
+      },
+      "neg_p": {
+       "est": 0.02080290882090689,
+       "se": 0.020489407156851866,
+       "n_cond": 48
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 48
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.0008201370889698486,
+       "se": 0.0005029080293891356,
+       "n_cond": 48
+      },
+      "exp_reward": {
+       "est": 0.0008198454604831559,
+       "se": 0.0005029385452257631,
+       "n_cond": 48
+      },
+      "pos": {
+       "est": 0.0008201353043754503,
+       "se": 0.000502907591992406,
+       "n_cond": 48
+      },
+      "neg": {
+       "est": -2.8985598795510173e-07,
+       "se": 2.2294305782043334e-07,
+       "n_cond": 48
+      },
+      "neg_p": {
+       "est": 1.643183850696198e-06,
+       "se": 1.128953138146476e-06,
+       "n_cond": 48
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 48
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 12,
+         "mean_predicted_heldout": 0.0008033894465076704,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 3,
+         "mean_predicted_heldout": 0.6746070782343546,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 9,
+         "mean_predicted_heldout": 0.9851968222194247,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 12,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 12,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 12,
+         "mean_predicted_heldout": 1.5896969523335653e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 11,
+         "mean_predicted_heldout": 0.0003224285440007241,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.2460881918668747,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9075493862231573,
+        "se": 0.04375671622754285,
+        "n_cond": 48
+       },
+       "gen": {
+        "est": 0.0008201370889698486,
+        "se": 0.0005029080293891356,
+        "n_cond": 48
+       }
+      }
+     }
+    },
+    "ach_MAKE_IRON_PICKAXE": {
+     "futures": 496,
+     "histories": 124,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 496
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 496
+      },
+      "exp_reward": {
+       "est": 1.0008064518051762,
+       "se": 0.0013320865363009359,
+       "n_cond": 496
+      },
+      "pos": {
+       "est": 1.0008064518051762,
+       "se": 0.0013320865363009359,
+       "n_cond": 496
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 496
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 496
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 496
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9759108068014499,
+       "se": 0.012905204480156161,
+       "n_cond": 496
+      },
+      "exp_reward": {
+       "est": 0.9761509315088212,
+       "se": 0.013108209465060364,
+       "n_cond": 496
+      },
+      "pos": {
+       "est": 0.9761715297699406,
+       "se": 0.013097583628290372,
+       "n_cond": 496
+      },
+      "neg": {
+       "est": -2.0603039012961877e-05,
+       "se": 1.500094466407111e-05,
+       "n_cond": 496
+      },
+      "neg_p": {
+       "est": 0.00014221732932523064,
+       "se": 9.397320237418417e-05,
+       "n_cond": 496
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 496
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.8933301104143153,
+       "se": 0.02554746455488207,
+       "n_cond": 496
+      },
+      "exp_reward": {
+       "est": 0.8919598889300552,
+       "se": 0.025589387051138262,
+       "n_cond": 496
+      },
+      "pos": {
+       "est": 0.8919653447565236,
+       "se": 0.02558922041601601,
+       "n_cond": 496
+      },
+      "neg": {
+       "est": -5.457992633786156e-06,
+       "se": 2.920220689917809e-06,
+       "n_cond": 496
+      },
+      "neg_p": {
+       "est": 4.103070719789839e-05,
+       "se": 2.3357967976921003e-05,
+       "n_cond": 496
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 496
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 6,
+         "mean_predicted_heldout": 0.062543887181846,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.01,
+          0.05
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.2911411141976714,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.08343878458254039,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0030768606811761856,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 6,
+         "mean_predicted_heldout": 0.6888068442543348,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 107,
+         "mean_predicted_heldout": 0.9883806485439015,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0002760829229373485,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.4380427300930023,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.6311072707176208,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 119,
+         "mean_predicted_heldout": 0.9989442349481983,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 124,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 124,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 124,
+         "mean_predicted_heldout": 7.502233861237078e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 124,
+         "mean_predicted_heldout": 0.00014221732932523064,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9759108068014499,
+        "se": 0.012905204480156161,
+        "n_cond": 496
+       },
+       "gen": {
+        "est": 0.8933301104143153,
+        "se": 0.02554746455488207,
+        "n_cond": 496
+       }
+      }
+     }
+    },
+    "ach_MAKE_IRON_SWORD": {
+     "futures": 492,
+     "histories": 123,
+     "recorded": {
+      "event": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 492
+      },
+      "achievement_unlock": {
+       "est": 1.0,
+       "se": 0.0,
+       "n_cond": 492
+      },
+      "exp_reward": {
+       "est": 0.9983739838367556,
+       "se": 0.0017322796601418225,
+       "n_cond": 492
+      },
+      "pos": {
+       "est": 0.9983739838367556,
+       "se": 0.0017322796601418225,
+       "n_cond": 492
+      },
+      "neg": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 492
+      },
+      "neg_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 492
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 492
+      }
+     },
+     "rec_head": {
+      "unlock_p": {
+       "est": 0.9993863803584401,
+       "se": 0.00027165407750034,
+       "n_cond": 492
+      },
+      "exp_reward": {
+       "est": 0.9977922570414659,
+       "se": 0.0017804823353555282,
+       "n_cond": 492
+      },
+      "pos": {
+       "est": 0.9977940301585003,
+       "se": 0.001780090537865855,
+       "n_cond": 492
+      },
+      "neg": {
+       "est": -1.7757678084275896e-06,
+       "se": 8.261097575649793e-07,
+       "n_cond": 492
+      },
+      "neg_p": {
+       "est": 1.2609885077201744e-05,
+       "se": 6.013030619561594e-06,
+       "n_cond": 492
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 492
+      }
+     },
+     "gen": {
+      "unlock_p": {
+       "est": 0.9443285464428884,
+       "se": 0.015193305790696143,
+       "n_cond": 492
+      },
+      "exp_reward": {
+       "est": 0.942927022866289,
+       "se": 0.01559191442453166,
+       "n_cond": 492
+      },
+      "pos": {
+       "est": 0.9437061698349644,
+       "se": 0.015353733366011672,
+       "n_cond": 492
+      },
+      "neg": {
+       "est": -0.0007791493998131287,
+       "se": 0.000663019859440194,
+       "n_cond": 492
+      },
+      "neg_p": {
+       "est": 0.003891994426719816,
+       "se": 0.0033107462736666963,
+       "n_cond": 492
+      },
+      "term_p": {
+       "est": 0.0,
+       "se": 0.0,
+       "n_cond": 492
+      }
+     },
+     "reliability": {
+      "unlock": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.0006946015637367964,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.12307092547416687,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 2,
+         "mean_predicted_heldout": 0.3313490506261587,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.5,
+          0.8
+         ],
+         "histories": 8,
+         "mean_predicted_heldout": 0.7011628554901108,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 111,
+         "mean_predicted_heldout": 0.9886501785483094,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.8,
+          1.0
+         ],
+         "histories": 123,
+         "mean_predicted_heldout": 0.9993863803584401,
+         "recorded": 1.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "death": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 123,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 123,
+         "mean_predicted_heldout": 0.0,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      },
+      "damage": {
+       "gen": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 121,
+         "mean_predicted_heldout": 6.20676200285205e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.05,
+          0.2
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 2.1142792334671867e-06,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        },
+        {
+         "bin": [
+          0.2,
+          0.5
+         ],
+         "histories": 1,
+         "mean_predicted_heldout": 0.4573788122725091,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ],
+       "rec_head": [
+        {
+         "bin": [
+          0.0,
+          0.01
+         ],
+         "histories": 123,
+         "mean_predicted_heldout": 1.2609885077201744e-05,
+         "recorded": 0.0,
+         "recorded_se": 0.0
+        }
+       ]
+      }
+     },
+     "outcome_split_descriptive": {
+      "event": {
+       "rec_head": {
+        "est": 0.9993863803584401,
+        "se": 0.00027165407750034,
+        "n_cond": 492
+       },
+       "gen": {
+        "est": 0.9443285464428884,
+        "se": 0.015193305790696143,
+        "n_cond": 492
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "differences": {}
+}

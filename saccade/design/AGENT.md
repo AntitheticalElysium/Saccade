@@ -10,8 +10,8 @@ The discussion behind each decision, the precedents read, the withdrawn proposal
 Where this note conflicts with STEP_SPEC.md (a world frozen during imagination, offline only), this note is the newer
 intent.
 
-**Built so far:** decision 6's place memory, as P1-scale prototypes (`20261125_place_memory`, `20261126_frame_read`).
-Nothing of decisions 1-4 is built.
+**Built so far:** decision 6's place memory, the past-glimpse route and AP1's predictive eye with its look head,
+canonical in `saccade/` (decision 3 item 7). Motor tokens, watching, dreams and the life cycle are not built.
 
 ## What Saccade is (the user, 11-22)
 
@@ -200,7 +200,7 @@ track; they don't shape this design (the user, 11-22).
    - The current decision reads the glimpse directly: the act tokens read it.
    - Memory carries it through the place memory's stored fine tokens (decision 6).
 6. **The stages (the user, 11-23).**
-   1. **Pretraining:** the world and the eye, by its information drive, which needs no actions.
+   1. **Pretraining:** the world and the eye, by its predictive teacher (item 7), which needs no motor choice.
    2. **Watching:** the act tokens and imitation join, and the world's losses continue (Dreamer 4's phase 2).
    3. **Life:** decision 4.
    - **What one pretraining update does.** A no-gradient look pass chooses each frame's window, then the training pass
@@ -210,6 +210,36 @@ track; they don't shape this design (the user, 11-22).
    - **The eye starts near-uniform.** Its drives are untrained at first, which gives the world coverage while it knows
      least.
    - **It is a new world run:** P1.5 can't be reused.
+7. **AP1, the pretraining run (agreed 12-10, the user, on Codex's 12-08..12-10 measurements in
+   `20261208_ap1_handoff_speed`; locked).** Stage 1 above, from scratch, in `saccade/m0.yaml`.
+   - **The world:** P1.5's recipe (Mamba-3, the coarse record, the forecasts, route by role), the four place stores
+     (decision 6) and the past-glimpse route (decision 1), all from initialisation.
+   - **The eye's drive is the predictive teacher** (decision 1): future visual credit and the joint outcome, equally
+     weighted. It is item 4's predictive gain on two one-step targets, with the recorded action held. Relevance (item 4.1)
+     waits for the motor choice.
+   - **The look head.** A learned look token pools the 49 windows' current-frame physical features (eight blocks over
+     the coarse view, lighting, the record's read, the predicted belief and the previous action, before the crop) and
+     scores each window's two credits. Nothing reads it back. This is decision 1's look token as a readout at the
+     physical boundary; tokens inside the world's pass remain the design.
+   - **The teacher's sites:** half uniform over eligible frames, half stratified by the next reward bin and
+     continuation (domain-general; 12 → 557 terminal sites on the same budget, `20261207_eye_outcome_credit`). All
+     49 alternatives at bootstrap, four afterwards. Teaching never stops, in shadow too.
+   - **Acquisition in training:** uniform while the eye learns in shadow; from its first qualified release, 80% learned
+     and 20% uniform (item 4's 0.2 floor). In use, 100% learned and sampled: the pure eye still spread 32 looks over
+     about 19 windows.
+   - **Releases** at each 10% checkpoint, the first at 2.56 M frames. The current candidate runs at the inference
+     share on held-out monitor windows, with its own looks, against an independent uniform tape. One-sided 95%
+     episode-clustered lower bounds per cohort: ordinary visual credit, ordinary and changed reward, continued play and
+     termination. The outcome guards allow at most a 1% geometric likelihood loss, the visual guard 0.0002 nats per RGB
+     value. A pass serves the candidate; a failure keeps the served head and share.
+     - Why 80, not 40: the earlier tail counts paired the arms' uniform draws. Against an independent uniform tape,
+       large losses stay flat from 40% to 100% (48, 50, 48 of 4,384) while large gains rise (57, 65, 78).
+   - **Speed:** fused CUDA kernels for the training pass and the look pass (Liger-style operator fusion, FlashAttention's
+     memory traffic). Native code stays as the CPU reference. The two aren't bitwise equal (bf16 rounding sites).
+     Measured on populated stores, two seeds: 34% faster, archived-cell error +1.6% / +2.2% in each model's own latent
+     coordinates, the memory's benefit kept (−55.6% / −55.1% against empty).
+   - **Outside AP1:** motor tokens and imitation (watching), dreams, the relevance drive. A direct place-memory read for
+     the eye has a measured case only where two similar views need different actions (`MEMORY_DIALOGUE_20261210.md`).
 
 ## Decision 4: the life cycle (agreed 11-23; the numbers provisional until measured)
 
@@ -638,9 +668,9 @@ event teach the world to read it?
 
 | Decision | Status | Built |
 |---|---|---|
-| 1. The choice faculty | Agreed 11-22; physical tokens read earlier frames' glimpses 12-03 | The past-glimpse route only (`20261203_past_glimpse_route`) |
+| 1. The choice faculty | Agreed 11-22; physical tokens read earlier frames' glimpses 12-03 | The past-glimpse route; the look token as a readout (AP1, 12-10). No motor tokens |
 | 2. Dreaming | Agreed 11-22 / 11-23 | No |
-| 3. How each part learns | Agreed 11-23 | No |
+| 3. How each part learns | Agreed 11-23; AP1's recipe locked 12-10 (item 7) | AP1 pretraining (world and eye) canonical 12-10; not yet run from scratch |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
 | 6. Place memory | Locked 11-24; simplified 11-25; current form 12-03: World-T3 stores with the learned correspondence and the support rule, four shared stores | Fine-tuned into P1.5 (`20261202_t3_shared_stores`); canonical in `saccade/model.py` 12-03 |

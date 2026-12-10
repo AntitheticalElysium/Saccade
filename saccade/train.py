@@ -1,10 +1,11 @@
 """M0 training phases (saccade/design/M0_CODE.md; CURRICULUM.md; LOSSES.md). P1 = one-step world training on
 episode streams with carried Mamba state (TBTT), diffusion forcing over chunks with an 8-frame context prefix, and
-harmonised groups G1 (next percept, shortcut forcing), G2 (change map, TSP, fovea reconstruction), G3 (reward,
-continuation), with the learned fixation controller (saccade/chooser.py) choosing each target frame's glimpse. Canonical
-since P1-F4 (11-07); earlier recipes run from commit fa6edd1a. P2 / P3 are written against these interfaces.
-Usage (project venv, GPU; long runs via systemd-run): python -m saccade.train p1 WORLD_SEED [--updates N] [--steps S]
-  [--episodes N] [--out DIR] [--no-checkpoints]
+harmonised groups G1 (next percept, shortcut forcing), G2 (TSP, fovea reconstruction), G3 (reward, continuation), G4
+(forecasts). AP1 (12-10, AGENT.md decision 3 item 7): the predictive eye (saccade/predictive_eye.py) chooses each target
+frame's glimpse, taught throughout and released at checkpoints. Earlier recipes run from commits edc2e22d (P1-F4 with the
+chooser) and fa6edd1a. P2 / P3 are written against these interfaces.
+Usage (project venv, GPU, MAMBA_DETERMINISTIC=1, PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; long runs via
+systemd-run): python -m saccade.train p1 WORLD_SEED [--updates N] [--steps S] [--episodes N] [--out DIR] [--no-checkpoints]
 """
 import argparse, hashlib, json, math, os, subprocess, time
 from pathlib import Path
@@ -30,7 +31,8 @@ def file_sha256(path) -> str:
 
 def run_provenance(cfg) -> dict:
     """Small, content-based identity; unrelated repository commits may change without changing a run."""
-    sources = ("saccade/model.py", "saccade/train.py", "saccade/data.py", "saccade/chooser.py", "saccade/m0.yaml")
+    sources = ("saccade/model.py", "saccade/fused.py", "saccade/train.py", "saccade/data.py", "saccade/chooser.py",
+               "saccade/m0.yaml")
     if cfg["fixation"].get("predictive_eye"):
         sources += ("saccade/predictive_eye.py", "saccade/gaze_rollout.py", "saccade/gaze_credit.py")
     return {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -405,8 +407,7 @@ def initial_record(model, streams, prefix, device):
     return model.record.zero(streams, device) if model.record is not None else None
 
 
-def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None, checkpoints=True, log_every=25,
-       evaluate_eye=None):
+def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None, checkpoints=True, log_every=25):
     out_dir.mkdir(parents=True, exist_ok=True)
     dev = torch.device("cuda")
     torch.manual_seed(world_seed)
@@ -544,11 +545,12 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
             print(json.dumps(rec), flush=True)
             t0, u0 = time.time(), st["update"]
         if checkpoints and st["frames"] >= st["next_ckpt"] * every:
-            if predictive and evaluate_eye is not None and controller.initialized:
-                with torch.no_grad(), torch.random.fork_rng(devices=[torch.cuda.current_device()]):
-                    bounds=evaluate_eye(model, controller, split["monitor"])
-                if bounds is not None:
-                    controller.publish(version=controller.version, frames=st["frames"], **bounds)
+            if predictive:                                               # AP1's release, before the checkpoint holds it
+                tr = time.time()
+                with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+                    controller.release(model, split["monitor"], st["frames"])
+                log.write(json.dumps({"update": st["update"], "eye_release_seconds": time.time() - tr}) + "\n")
+                log.flush(); t0, u0 = time.time(), st["update"]
             if st["next_ckpt"] in (cfg["fixation"].get("world_eye") or {}).get("refresh_after", ()):   # P1.6's world-eye
                 tf = time.time()
                 controller.refresh(eps, offsets, st["next_ckpt"])

@@ -188,6 +188,7 @@ def test_one_step_factorised_is_the_system_sampler(monkeypatch):
     from saccade import model as M
     monkeypatch.setattr(s1, "DEV", torch.device("cpu"))
     cfg = copy.deepcopy(TR.load_cfg())
+    cfg.pop("record"), cfg.pop("memory")                                 # the cascade alone (S1 with AP1's record: open)
     torch.manual_seed(0)
     model = M.M0(cfg).eval()
     for m in [b.mod for b in model.denoiser.blocks] + [model.denoiser.final_mod, *model.denoiser.out]:

@@ -2,6 +2,7 @@
 Run: .venv/bin/python -m pytest saccade/tests -q
 """
 import copy, io, math
+from dataclasses import fields
 
 import numpy as np
 import pytest
@@ -29,9 +30,8 @@ def cfg():
 
 @pytest.fixture(scope="module")
 def forecast_cfg(cfg):
-    c = copy.deepcopy(cfg)
-    c["heads"].update(change_map=None, forecast={"seed": 615001})
-    c["losses"]["groups"].append("G4")
+    c = copy.deepcopy(cfg)                                              # the canonical forecasts plus F5's TSP forecast
+    c["heads"]["forecast"]["tsp"] = True
     return c
 
 
@@ -131,37 +131,40 @@ def _tokens(B, L, W, seed=0):
 
 
 @gpu
-def test_mamba_chunks_steps_and_resets(cfg):
+@pytest.mark.parametrize("mixer", ["mamba3", "mamba2"])
+def test_mamba_chunks_steps_and_resets(cfg, mixer):
+    cfg = copy.deepcopy(cfg)
+    cfg["belief"]["mixer"] = mixer
     torch.manual_seed(0)
     bel = M.Belief(cfg).cuda()
     W = cfg["belief"]["width"]
     x = _tokens(2, 24, W).cuda()
-    c0 = tuple(M.MambaCarry(torch.randn_like(c.conv), torch.randn_like(c.ssm)) for c in bel.initial(2, "cuda"))
+    c0 = tuple(type(c)(*(torch.randn_like(getattr(c, f.name)) for f in fields(c))) for c in bel.initial(2, "cuda"))
     with torch.no_grad():
         full, cf = bel(x, c0)
         a, ca = bel(x[:, :10], c0)
         b, cb = bel(x[:, 10:], ca)
-        assert torch.allclose(torch.cat([a, b], 1), full, atol=2e-3)                 # chunked = contiguous
+        assert near(torch.cat([a, b], 1), full, mixer)                                # chunked = contiguous
         steps, c = [], c0
         for t in range(24):
             y, c = bel(x[:, t:t + 1], c)
             steps.append(y)
-        assert torch.allclose(torch.cat(steps, 1), full, atol=2e-3)                  # step-by-step = scan
+        assert near(torch.cat(steps, 1), full, mixer)                                 # step-by-step = scan
         # an episode start at token 9 (local seq_idx 0 before, 1 after) = carried scan before, fresh scan after
         seq = (torch.arange(24, device="cuda") >= 9).long().expand(2, -1).contiguous()
         y, cr = bel(x, c0, seq)
         before, _ = bel(x[:, :9], c0)
         after, cafter = bel(x[:, 9:], bel.initial(2, "cuda"))
-        assert torch.allclose(y[:, :9], before, atol=2e-3) and torch.allclose(y[:, 9:], after, atol=2e-3)
+        assert near(y[:, :9], before, mixer) and near(y[:, 9:], after, mixer)
         for u, v in zip(cr, cafter):                                                  # carry = the new episode's
-            assert torch.allclose(u.conv, v.conv, atol=1e-5) and torch.allclose(u.ssm, v.ssm, atol=2e-3)
+            assert all(near(getattr(u, f.name), getattr(v, f.name), mixer) for f in fields(u))
         # a chunk starting with an episode start (first index 1) drops the carried state
         y1, _ = bel(x, c0, torch.ones(2, 24, dtype=torch.long, device="cuda"))
         y0, _ = bel(x, bel.initial(2, "cuda"))
-        assert torch.allclose(y1, y0, atol=2e-3)
-        # the pure-torch reference agrees with the kernel, resets included
-        yr, _ = bel(x, c0, seq, "reference")
-        assert torch.allclose(yr, y, atol=5e-3)
+        assert near(y1, y0, mixer)
+        if mixer == "mamba2":                                           # Mamba-3 has no pure-torch reference
+            yr, _ = bel(x, c0, seq, "reference")                        # the reference agrees with the kernel, resets included
+            assert torch.allclose(yr, y, atol=5e-3)
 
 
 @gpu
@@ -180,24 +183,35 @@ def test_prefix_uses_cached_beliefs_and_is_never_replayed(cfg, split, monkeypatc
     monkeypatch.setattr(model.belief, "memory", lambda b: (seen.append(b.detach().float()), orig_mem(b))[1])
     monkeypatch.setattr(model.belief, "forward", lambda x, *a, **k: (lengths.append(x.shape[1]), orig_fwd(x, *a, **k))[1])
     carry, cache = model.belief.initial(1, "cuda"), torch.zeros(1, 9, cfg["belief"]["width"], device="cuda")
+    record = model.record.zero(1, "cuda")
     with torch.no_grad():
         for c in chunks:
-            _, carry, cache = TR.p1_losses(model, c, carry, cache, None, cfg, np.zeros(1, bool), 0)
-    assert lengths == [40, 40, 40]
+            _, carry, cache, record = TR.p1_losses(model, c, carry, cache, None, cfg, np.zeros(1, bool), 0, record=record)
+    assert lengths == [40] * 3 * (1 + cfg["losses"]["route_by_role"])   # the routed pass scans the same 2T tokens
     # contiguous reference: every emitted frame once, in order
     frames = {k: np.concatenate([c[k][:, 8:] for c in chunks], 1) for k in chunks[0]}
     t = TR.tensors(frames, "cuda")
     with torch.no_grad():
         Pc = model.perception(t["frames"], t["fixation"])
-        x = model.belief.tokens(model.belief.percept_embed(Pc), t["reward"], t["terminated"], t["action"])
+        _, rst = model.record.scan(model.record.input(Pc.p, Pc.g, Pc.fix), t["first"], model.record.zero(1, "cuda"))
+        x = model.belief.tokens(model.belief.percept_embed(Pc, rst), t["reward"], t["terminated"], t["action"])
         y, _ = orig_fwd(x, model.belief.initial(1, "cuda"), t["first"].long().cumsum(1).repeat_interleave(2, 1))
         ref = torch.cat([torch.zeros_like(y[:, :1]), y[:, 1::2][:, :-1]], 1) * (~t["first"])[..., None]
     for k in (1, 2):                                                    # chunk k: prefix + its 20 frames
         lo = 20 * k - 8
-        assert torch.allclose(seen[k][0], ref[0, lo:lo + 28], atol=2e-3), k
+        assert near(seen[k][0], ref[0, lo:lo + 28], cfg["belief"].get("mixer", "mamba2")), k
 
 
 # ---- denoiser ----
+
+def near(a, b, mixer, atol=2e-3):
+    """Mamba-2 elementwise. Mamba-3's kernel rounds its angles to bf16 at chunk boundaries (FunctionalMamba3): relative
+    norms 0.06-0.17% on P1.5's checks (artifacts/experiments/20261116_p15/checks.json), 0.3-0.8% on these inputs and
+    random carries (12-10); a dropped carry or reset is O(1)."""
+    if mixer == "mamba3":
+        return float((a - b).float().norm() / b.float().norm()) < 1e-2
+    return torch.allclose(a, b, atol=atol)
+
 
 def _den_inputs(cfg, B, T, seed=0):
     g = torch.Generator().manual_seed(seed)
@@ -282,8 +296,8 @@ def test_gradient_routes_per_loss(forecast_cfg, split, monkeypatch):
         if detach_memory:
             orig = model.belief.memory
             monkeypatch.setattr(model.belief, "memory", lambda b: orig(b).detach())
-        terms, _, _ = TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"), torch.zeros(2, 9, W, device="cuda"),
-                                   targets, cfg, np.zeros(2, bool), 0)
+        terms = TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"), torch.zeros(2, 9, W, device="cuda"),
+                             targets, cfg, np.zeros(2, bool), 0, record=model.record.zero(2, "cuda"))[0]
         terms[term].backward()
         if detach_memory:
             monkeypatch.undo()
@@ -301,16 +315,18 @@ def test_gradient_routes_per_loss(forecast_cfg, split, monkeypatch):
     fovea = sum(float(p.grad.norm()) for p in model.perception.fovea.parameters() if p.grad is not None)
     assert fovea > 0
     assert model.change is None and "change" not in TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"),
-        torch.zeros(2, 9, W, device="cuda"), None, cfg, np.zeros(2, bool), 0)[0]   # P1-F5: no change map
+        torch.zeros(2, 9, W, device="cuda"), None, cfg, np.zeros(2, bool), 0, record=model.record.zero(2, "cuda"))[0]
+    routed = cfg["losses"]["route_by_role"]                             # P1.5: outcome and forecast heads, never the encoder
     for term in ("reward", "cont"):
         g = grads(term)
-        assert g["perception"] > 0 and g["belief"] > 0 and g["outcome"] > 0 and g["denoiser"] == 0
+        assert (g["perception"] == 0) == routed and g["belief"] > 0 and g["outcome"] > 0 and g["denoiser"] == 0
     g = grads("tsp_forecast")                                           # P1-F5: belief (and past percepts), never the denoiser
     assert g["perception"] > 0 and g["belief"] > 0 and g["tsp"] > 0 and g["pixels"] > 0 and g["denoiser"] == 0
     assert g["outcome"] == 0 and float(model.tsp.mask.grad.norm()) > 0
     for term in ("reward_forecast", "cont_forecast"):
         g = grads(term)
-        assert g["perception"] > 0 and g["belief"] > 0 and g["outcome"] > 0 and g["denoiser"] == 0 and g["tsp"] == 0
+        assert (g["perception"] == 0) == routed and g["belief"] > 0 and g["outcome"] > 0 and g["denoiser"] == 0
+        assert g["tsp"] == 0
     assert float(model.outcome.mask.grad.norm()) > 0
 
 
@@ -339,9 +355,9 @@ def test_forecasts_never_read_the_frame_they_forecast(forecast_cfg, split, monke
     def run(frames):
         seen.clear()
         with torch.no_grad():
-            terms, _, _ = TR.p1_losses(model, {**chunk, "frames": frames}, model.belief.initial(2, "cuda"),
-                                       torch.zeros(2, 9, cfg["belief"]["width"], device="cuda"), None, cfg,
-                                       np.zeros(2, bool), 0, fw)
+            terms = TR.p1_losses(model, {**chunk, "frames": frames}, model.belief.initial(2, "cuda"),
+                                 torch.zeros(2, 9, cfg["belief"]["width"], device="cuda"), None, cfg,
+                                 np.zeros(2, bool), 0, fw, record=model.record.zero(2, "cuda"))[0]
         return {k: float(v) for k, v in terms.items()}, list(seen)
     t0, a = run(chunk["frames"])
     other = chunk["frames"].copy()
@@ -366,8 +382,8 @@ def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkey
     eps = sorted(split["train"], key=lambda e: e.T)[:4]
     streams = D.Streams(eps, 2, 8, seed=0)
     chunk = streams.next(8)
-    terms, _, _ = TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"),
-                               torch.zeros(2, 9, cfg["belief"]["width"], device="cuda"), None, cfg, np.zeros(2, bool), 0)
+    terms = TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"), torch.zeros(2, 9, cfg["belief"]["width"],
+                         device="cuda"), None, cfg, np.zeros(2, bool), 0, record=model.record.zero(2, "cuda"))[0]
     total = model.harmoniser(TR.groups(terms))
     params = tuple(model.parameters())
     expected = torch.autograd.grad(total, params, retain_graph=True, allow_unused=True)
@@ -385,7 +401,8 @@ def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkey
 
     accumulated = [None if p.grad is None else p.grad.clone() for p in params]
     TR.encoder_diagnostics(model, chunk, model.belief.initial(1, "cuda"),
-                           torch.zeros(1, 9, cfg["belief"]["width"], device="cuda"), None, cfg, np.zeros(2, bool), 0)
+                           torch.zeros(1, 9, cfg["belief"]["width"], device="cuda"), None, cfg, np.zeros(2, bool), 0,
+                           record=model.record.zero(1, "cuda"))
     for p, g in zip(params, accumulated):
         assert p.grad is None if g is None else torch.equal(p.grad, g)
     assert torch.equal(cpu, torch.get_rng_state()) and torch.equal(cuda, torch.cuda.get_rng_state())

@@ -10,6 +10,8 @@ import torch.nn.functional as F
 from torch import Tensor, nn
 from torch.utils.checkpoint import checkpoint
 
+from saccade import fused as FU
+
 GRID, CELL, N, G = 9, 7, 81, 9
 SYMLOG = lambda x: torch.sign(x) * torch.log1p(x.abs())
 
@@ -398,7 +400,13 @@ class Attention(nn.Module):
         self.qn, self.kn = nn.RMSNorm(self.hd), nn.RMSNorm(self.hd)          # QK-norm (Dreamer 4)
 
     def project(self, h: Tensor, ang: Tensor):
-        """h [..., n, W], angles [..., n, hd / 2] -> q, k, v [..., H, n, hd] (RoPE on q and k)."""
+        """h [..., n, W], angles [..., n, hd / 2] -> q, k, v [..., H, n, hd] (RoPE on q and k). The chunked training
+        pass (h [B, T > 1, n, W], one angle row per token) on CUDA under bf16 autocast: one fused kernel (fused.py)."""
+        if (h.ndim == 4 and h.shape[1] > 1 and self.hd == 64 and ang.shape[:-1] == h.shape[:-1] and not ang.requires_grad
+                and self.qn.eps is None and self.kn.eps is None and FU.bf16_autocast(h)):
+            heads = FU.NormalizedRotary.apply(self.qkv(h).unflatten(-1, (3, self.H, self.hd)), self.qn.weight,
+                                              self.kn.weight, ang)
+            return tuple(t.transpose(-2, -3) for t in heads)
         q, k, v = (t.transpose(-3, -2) for t in self.qkv(h).unflatten(-1, (3, self.H, self.hd)).unbind(-3))
         a = ang.unsqueeze(-3)                                                # [..., H, n, hd]
         return rope(self.qn(q), a), rope(self.kn(k), a), v
@@ -436,7 +444,29 @@ class Block(nn.Module):
         which the glimpse's own are placed in the full frame's order. Temporal: dense_time (mask = its window, cache =
         streaming, pkv = this frame's full keys / values in a glimpse-only pass, ctx = another stream's keys / values
         for the earlier frames: Denoiser.estimate). place: the place memory's read at this layer, x -> x, after the
-        attention (World-T3 Eq. 6; PlaceMemory)."""
+        attention (World-T3 Eq. 6; PlaceMemory).
+        The chunked factorised training pass on CUDA under bf16 autocast runs fused kernels (fused.py), the same
+        computation with the same rounding sites."""
+        if (isinstance(c, tuple) and phys is not None and pkv is None and x.shape[1] > 1 and x.shape[2] <= 128
+                and x.shape[-1] % 32 == 0 and x.is_contiguous() and FU.bf16_autocast(x)):
+            p, g = (self.mod(F.silu(z)) for z in c)                       # [B, T, 6W]: shift, scale, gate; shift, scale, gate
+            W = x.shape[-1]
+            mix = lambda t, i, add=None: FU.Modulate.apply(t, p[..., i * W:(i + 2 - (add is not None)) * W],
+                                                           g[..., i * W:(i + 2 - (add is not None)) * W], add, N, G)
+            h = mix(self.n1(x), 0)
+            if self.temporal:
+                a, new = self.dense_time(h, ang, mask, cache, phys, None, ctx)
+            else:                                                        # physical rows = phys (Denoiser.phys)
+                q, k, v = self.attn.project(h, ang)
+                sel = lambda t: torch.cat((t[..., :N, :], t[..., N + G:, :]), -2)
+                new = sel(k), sel(v)
+                sdpa = lambda qq, kk, vv: self.attn.out(F.scaled_dot_product_attention(
+                    qq.flatten(0, 1), kk.flatten(0, 1), vv.flatten(0, 1)).unflatten(0, qq.shape[:2]).transpose(-2, -3).flatten(-2))
+                ap, ag = sdpa(sel(q), *new), sdpa(q[..., N:N + G, :], k, v)
+                a = torch.cat((ap[:, :, :N], ag, ap[:, :, N:]), 2)
+            x = mix(a, 2, x)
+            x = x if place is None else place(x)
+            return mix(self.down(FU.SwiGLU.apply(self.gate_up(mix(self.n2(x), 3)))), 5, x), new
         if isinstance(c, tuple):
             (sh1, sc1, g1, sh2, sc2, g2), mg = (self.mod(F.silu(z)).unsqueeze(2).chunk(6, -1) for z in c)
             grp = lambda t, f: torch.cat([f(t[:, :, :N], 0), f(t[:, :, N:N + G], 1), f(t[:, :, N + G:], 0)], 2)
@@ -476,8 +506,25 @@ class Block(nn.Module):
         [T, w + 1] oldest first, allowed [B, T, w + 1]). Streaming (T = 1): cache = this layer's (k, v) of the committed
         frames [B, F, H, n, hd] (or None); this frame's (k, v) is returned to commit. Glimpse-only pass (h = the 9
         glimpse tokens): cur = this frame's full (k, v) from the full step, its glimpse rows replaced. Chunked with ctx
-        (Denoiser.estimate): the window's earlier slots read ctx's (k, v) [B, T, H, n, hd], the frame's own slot its own."""
+        (Denoiser.estimate): the window's earlier slots read ctx's (k, v) [B, T, H, n, hd], the frame's own slot its own.
+        Chunked on CUDA under bf16 autocast (the training pass): the windows are views of the padded keys / values."""
         q, k, v = self.attn.project(h, ang[:, :, None].expand(-1, -1, h.shape[2], -1))   # [B, T, H, n, hd]
+        if win is not None and ctx is None and cur is None and phys is not None and FU.bf16_autocast(h):
+            (idx, ok), n = win, h.shape[2]
+            w, (B, _, H) = idx.shape[1] - 1, q.shape[:3]
+            pack = lambda t: F.pad(t.transpose(1, 2), (0, 0, 0, 0, w, 0)).unfold(2, w + 1, 1).movedim(-1, 3).flatten(3, 4)
+            kw, vw = pack(k).flatten(0, 1), pack(v).flatten(0, 1)        # [B H, T, (w + 1) n, hd], slot w the frame itself
+            allowed = ok[:, None, :, None].repeat_interleave(n, -1)
+            token = torch.arange((w + 1) * n, device=h.device)
+            physical = (token % n < N) | (token % n >= N + G) | ((token < w * n) if self.past else False)
+
+            def attend(qq, mask):
+                o = F.scaled_dot_product_attention(qq.flatten(0, 1), kw, vw, attn_mask=mask.expand(-1, H, -1, -1, -1).flatten(0, 1))
+                return self.attn.out(o.unflatten(0, (B, H)).permute(0, 2, 3, 1, 4).flatten(-2))
+            qh = q.transpose(1, 2)
+            ap = attend(torch.cat((qh[..., :N, :], qh[..., N + G:, :]), -2), allowed & physical)
+            ag = attend(qh[..., N:N + G, :], allowed)
+            return torch.cat([ap[:, :, :N], ag, ap[:, :, N:]], 2), (k, v)
         if cur is not None:
             k, v = (torch.cat([c[..., :N, :], t, c[..., N + G:, :]], -2) for c, t in zip(cur, (k, v)))
         new, n = (k, v), k.shape[-2]

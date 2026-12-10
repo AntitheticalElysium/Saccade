@@ -3,7 +3,7 @@
 The world is warmed on a DEV game's real frames, then every frame is dreamed from the held key alone. The readers
 (readers.py) turn each dreamed periphery into the game's state, which the remake's own renderer draws (remake.js);
 nothing is fed back to the world. Arrows / WASD steer, Space pauses, R restarts, Esc quits.
-.venv/bin/python -m saccade.demo_display [--device cuda] [--episode E] [--prefix P] [--record out.mp4]"""
+.venv/bin/python -m artifacts.pacman_display [--device cuda] [--episode E] [--prefix P] [--record out.mp4]"""
 
 import argparse
 import os

@@ -8,8 +8,8 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display.readers import StateReader
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.readers import StateReader
+from artifacts.pacman_display.world import load_world
 
 HERE=Path(__file__).resolve().parent
 F=importlib.import_module('artifacts.experiments.20261206_demo_failure_audit.frozen')

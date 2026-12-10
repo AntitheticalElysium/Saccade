@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 from saccade import chooser as C, data as D, model as M, train as T
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 from .optim import E, HERE, physical, prefill
 

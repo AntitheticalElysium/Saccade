@@ -7,8 +7,8 @@ import shutil
 import numpy as np
 import pytest
 
-from saccade.demo_display.remake import CACHE
-from saccade.demo_display.state import DOWN, K, LEFT, PAD, RIGHT, UP, Scene
+from artifacts.pacman_display.remake import CACHE
+from artifacts.pacman_display.state import DOWN, K, LEFT, PAD, RIGHT, UP, Scene
 
 
 def reading(pac=None, heading=None, ghosts=(None,) * 4, phase=0, lives=2, pellets=None, frightened=(), fruit=None):
@@ -40,7 +40,7 @@ def test_scene_tunnel_clocks_and_levels():
 
 
 def test_pellet_sites_are_distinct():
-    readers = importlib.import_module("saccade.demo_display.readers")
+    readers = importlib.import_module("artifacts.pacman_display.readers")
     cell, slot, dots = readers.pellet_sites()
     assert dots == 240 and len({(int(c), int(s)) for c, s in zip(cell, slot)}) == 244
 
@@ -48,7 +48,7 @@ def test_pellet_sites_are_distinct():
 @pytest.mark.skipif(not (shutil.which("node") and os.path.exists("/usr/bin/chromium") and (CACHE / "game").exists()),
                     reason="needs node, Chromium and the remake's checkout")
 def test_remake_draws_exactly_the_state():
-    from saccade.demo_display.remake import Remake
+    from artifacts.pacman_display.remake import Remake
     J = importlib.import_module("artifacts.experiments.20261204_ap1p_world_test.judge")
     r = Remake(1, 0)
     try:
@@ -76,7 +76,7 @@ def test_remake_draws_exactly_the_state():
 
 def test_held_input_and_focus_loss():
     pg = pytest.importorskip("pygame")
-    from saccade.demo_display.__main__ import Controls
+    from artifacts.pacman_display.__main__ import Controls
     controls = Controls()
     controls.event(pg.event.Event(pg.KEYDOWN, key=pg.K_LEFT))
     controls.event(pg.event.Event(pg.KEYDOWN, key=pg.K_w))

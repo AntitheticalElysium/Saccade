@@ -10,8 +10,8 @@ import torch
 from torch.nn import functional as F
 
 from saccade import data as D
-from saccade.demo_display.detail import CELL, SLOTS, SUBDIVISIONS, DetailHeads, bonus_position
-from saccade.demo_display.readers import ARCHIVE, StateReader
+from artifacts.pacman_display.detail import CELL, SLOTS, SUBDIVISIONS, DetailHeads, bonus_position
+from artifacts.pacman_display.readers import ARCHIVE, StateReader
 
 from .fit import J, positions, target
 

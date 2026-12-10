@@ -9,8 +9,8 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M
-from saccade.demo_display.readers import StateReader
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.readers import StateReader
+from artifacts.pacman_display.world import load_world
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent

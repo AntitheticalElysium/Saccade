@@ -5,8 +5,8 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.readers import StateReader
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.readers import StateReader
+from artifacts.pacman_display.world import load_world
 
 from .frozen_probes import CPU,F,HERE,SHORT,phase_probability,samples
 

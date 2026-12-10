@@ -15,7 +15,7 @@ RUN = HERE / 'run'
 STEM = HERE.parent / '20261207_ap1p4_finetune/run'
 CPS = {'step500': STEM / 'world/ckpt_52.pt', 'step2000': STEM / 'regraded/ckpt_29.pt',
        'step2500': STEM / 'regraded/ckpt_30.pt'}
-PHASES = importlib.import_module('saccade.demo_display.state').PHASES
+PHASES = importlib.import_module('artifacts.pacman_display.state').PHASES
 
 
 def starts():

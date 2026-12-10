@@ -7,7 +7,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display.readers import StateReader
+from artifacts.pacman_display.readers import StateReader
 
 HERE = Path(__file__).resolve().parent
 V4 = importlib.import_module("artifacts.experiments.20261206_ap1_pacman_v4.panel_v4")

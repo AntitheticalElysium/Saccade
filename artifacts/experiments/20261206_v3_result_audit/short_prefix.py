@@ -7,7 +7,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 from .first_step import P, coarse
 from .pairing import A, PANEL, SCORE, V2, V3, interval

@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, train as T
-from saccade.demo_display.readers import ghost_read
+from artifacts.pacman_display.readers import ghost_read
 
 from .checkpoint_audit import READERS, REPLAY, REF_RUN, RUN, STEERING
 from .play import load_reader

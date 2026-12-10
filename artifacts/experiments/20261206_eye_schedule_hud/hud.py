@@ -11,7 +11,7 @@ import torch
 import torch.nn.functional as F
 
 from saccade import chooser as C, data as D, model as M
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 
 E = importlib.import_module("artifacts.experiments.20261206_pacman_eye_cpu.measure")

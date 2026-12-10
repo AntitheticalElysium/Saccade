@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 from saccade.train import file_sha256
 
 HERE=Path(__file__).resolve().parent

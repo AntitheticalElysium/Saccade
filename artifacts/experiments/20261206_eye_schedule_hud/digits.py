@@ -10,7 +10,7 @@ import torch.nn.functional as F
 from torch import nn
 
 from saccade import data as D, model as M
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 from .hud import E, HUD, OUT, fixed
 

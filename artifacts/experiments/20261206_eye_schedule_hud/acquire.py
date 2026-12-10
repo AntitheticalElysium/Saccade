@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, gaze_rollout as G, train as T
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 from .rates import C, E, F
 

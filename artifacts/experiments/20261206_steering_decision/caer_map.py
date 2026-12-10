@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 from .first_motion import HERE,PAIR,SHORT,FIRST,V2
 

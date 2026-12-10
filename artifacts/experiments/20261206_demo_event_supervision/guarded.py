@@ -6,8 +6,8 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.readers import StateReader
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.readers import StateReader
+from artifacts.pacman_display.world import load_world
 
 from . import refit as R
 

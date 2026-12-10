@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from saccade import chooser as C, model as M, data as D, train as T
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 from .fit_and_read import ci, labels, load
 from .measure import CONSERVATIVE, NATIVE, PAST, RUN, features, load_head, prepare, probs, reward_matrix, visuals

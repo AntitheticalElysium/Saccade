@@ -6,7 +6,7 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.state import Scene
+from artifacts.pacman_display.state import Scene
 
 from .presentation import Lifecycle
 from .probe import DEMO, P, S, RUN

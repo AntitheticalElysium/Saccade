@@ -6,7 +6,7 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.readers import StateReader
+from artifacts.pacman_display.readers import StateReader
 
 from .presence import DEV, EXPS, HERE, READER, V4
 

@@ -15,9 +15,9 @@ import cv2
 import torch
 
 from saccade import data as D, model as M
-from saccade.demo_display.remake import Remake
-from saccade.demo_display.state import Scene
-from saccade.demo_display.world import Observation
+from artifacts.pacman_display.remake import Remake
+from artifacts.pacman_display.state import Scene
+from artifacts.pacman_display.world import Observation
 
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 import pygame as pg

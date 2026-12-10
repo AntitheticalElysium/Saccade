@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from saccade.demo_display.readers import ARCHIVE, StateHeads, Visibility, actor_peaks, tracker_class
+from artifacts.pacman_display.readers import ARCHIVE, StateHeads, Visibility, actor_peaks, tracker_class
 
 from .fit import positions
 

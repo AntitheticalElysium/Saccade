@@ -6,8 +6,8 @@ import subprocess
 import cv2
 import numpy as np
 
-from saccade.demo_display.remake import Remake
-from saccade.demo_display.state import Scene
+from artifacts.pacman_display.remake import Remake
+from artifacts.pacman_display.state import Scene
 
 from .replay import RUN
 from .readers import RefitReader

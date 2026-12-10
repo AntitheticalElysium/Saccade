@@ -12,9 +12,9 @@ import torch
 from torch.nn import functional as F
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display.readers import (ACTORS, ARCHIVE, HEAT, LIVES, V2_WORLD, StateHeads,
+from artifacts.pacman_display.readers import (ACTORS, ARCHIVE, HEAT, LIVES, V2_WORLD, StateHeads,
                                           ThreatLocations, actor_peaks, tracker_class)
-from saccade.demo_display.state import GRID, PHASES, SIZE
+from artifacts.pacman_display.state import GRID, PHASES, SIZE
 
 
 HERE = Path(__file__).resolve().parent

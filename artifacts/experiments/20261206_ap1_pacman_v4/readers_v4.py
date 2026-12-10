@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display.readers import ARCHIVE
+from artifacts.pacman_display.readers import ARCHIVE
 
 DIAG = importlib.import_module("artifacts.experiments.20261204_ap1p_world_test.diagnose")
 GH = importlib.import_module("artifacts.experiments.20261206_ap1_pacman_v4.ghosts_v4")

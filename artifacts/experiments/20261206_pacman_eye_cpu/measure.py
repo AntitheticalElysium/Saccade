@@ -13,7 +13,7 @@ import numpy as np
 import torch
 
 from saccade import chooser as C, data as D, gaze_credit as G, gaze_rollout as E, model as M, train as T
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 
 HERE = Path(__file__).resolve().parent

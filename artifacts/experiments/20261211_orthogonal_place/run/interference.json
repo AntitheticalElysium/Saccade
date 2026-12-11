@@ -1,0 +1,47 @@
+{
+  "new_write_residual_norm": {
+    "mub_vs_balanced_pct": -0.4736739216879893,
+    "ci": [
+      -1.2144031002484923,
+      0.3150529495100791
+    ]
+  },
+  "largest_old_read_change": {
+    "mub_vs_balanced_pct": -67.61120375071148,
+    "ci": [
+      -68.01506670104729,
+      -67.130857171119
+    ]
+  },
+  "rms_old_read_change": {
+    "mub_vs_balanced_pct": -0.4767959512763098,
+    "ci": [
+      -1.2347771287620783,
+      0.3125082507050829
+    ]
+  },
+  "largest_fractional_old_read_change": {
+    "mub_vs_balanced_pct": -51.84562723457756,
+    "ci": [
+      -52.896127414680926,
+      -50.56480153051425
+    ]
+  },
+  "largest_injected_change": {
+    "mub_vs_balanced_pct": -67.63118365174466,
+    "ci": [
+      -68.03424397154706,
+      -67.16365058328819
+    ]
+  },
+  "rms_injected_change": {
+    "mub_vs_balanced_pct": -0.5102201730029954,
+    "ci": [
+      -1.2374066912223103,
+      0.23063625474281557
+    ]
+  },
+  "write_events": 2564,
+  "episodes": 12,
+  "stores": 4
+}

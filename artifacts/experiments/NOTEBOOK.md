@@ -17024,3 +17024,9 @@ gradient drift. Canonical training was left unchanged.
 Fixed TRAIN whitening raised raw Hebbian top-1 on real high-load store payloads from 0.34% to 92.35%, with substantial continuous reconstruction error. Halving the 256-dimensional ridge keys looked harmless on ordinary archived cells but raised error by 68% on the stress panel. A byte-matched 702-address continuous-value table retained the learned alignment and reduced archived-cell error by 13.0% and 4.9% on disjoint high-load panels and different trained checkpoints. Eight matched conditional dreams per high-load root left long-rollout benefit unresolved. A separate full-width rank-one implementation reduced single-stream memory time from 11.8 to 4.3 ms over 1,024 frames. The standalone math note verifies v1's normalized-exact capacity under the supplied argument and gives an explicit bounded-reuse extension with a 320-key witness at width 256.
 
 [Report, proof, portable verifier and controls](20261211_linear_capacity/RESULTS.md).
+
+### 2026-12-11 · Guo et al.'s real bases in the four-store Saccade world
+
+The experimental writer uses a 256-dimensional mutually unbiased basis code for continuous view features and selects an unused code by the required write correction. Paired AP1 continuations reduced archived-cell pixel error on the high-load monitor by 27.5% and 16.9% against native ridge using 2.80 vs 7.47 MB of fast state per stream. The largest rise in an older view's reconstruction loss at each new binding fell 50.6% versus a matched sum-preserving random codebook on real store payloads. Unflagged motion loss reversed the pixel advantage. The separate full-width RLS streaming optimization is canonical in `96287f66` after parity tests and a passing 96-test suite.
+
+[Experiment, alternatives and rollout comparisons](20261211_orthogonal_place/RESULTS.md).

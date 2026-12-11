@@ -1,0 +1,25 @@
+{
+  "16": {
+    "relative_read_error": 0.0005804156535305083,
+    "peak_abs": 0.004729151725769043,
+    "bytes_per_lane": 280264,
+    "seen": [
+      29,
+      29
+    ],
+    "fork_unchanged": true,
+    "median_ms": 13.679997444152832,
+    "p90_ms": 15.429009437561035
+  },
+  "256": {
+    "relative_read_error": 0.0004963889950886369,
+    "peak_abs": 0.01070547103881836,
+    "bytes_per_lane": 2799304,
+    "seen": [
+      273
+    ],
+    "fork_unchanged": true,
+    "median_ms": 10.202866554260254,
+    "p90_ms": 11.341193199157715
+  }
+}

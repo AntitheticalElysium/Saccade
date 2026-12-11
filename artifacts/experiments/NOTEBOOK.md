@@ -17018,3 +17018,9 @@ Repeated 16-update trials showed small loss differences and measurable
 gradient drift. Canonical training was left unchanged.
 
 [Schedule comparisons, repeat checks and cost model](20261208_ap1_handoff_speed/RESULTS.md).
+
+### 2026-12-11 · Linear attention capacity and Saccade's place memory
+
+Fixed TRAIN whitening raised raw Hebbian top-1 on real high-load store payloads from 0.34% to 92.35%, with substantial continuous reconstruction error. Halving the 256-dimensional ridge keys looked harmless on ordinary archived cells but raised error by 68% on the stress panel. A byte-matched 702-address continuous-value table retained the learned alignment and reduced archived-cell error by 13.0% and 4.9% on disjoint high-load panels and different trained checkpoints. Eight matched conditional dreams per high-load root left long-rollout benefit unresolved. A separate full-width rank-one implementation reduced single-stream memory time from 11.8 to 4.3 ms over 1,024 frames. The standalone math note verifies v1's normalized-exact capacity under the supplied argument and gives an explicit bounded-reuse extension with a 320-key witness at width 256.
+
+[Report, proof, portable verifier and controls](20261211_linear_capacity/RESULTS.md).

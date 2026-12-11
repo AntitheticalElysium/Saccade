@@ -1,0 +1,40 @@
+{
+  "train": {
+    "episodes": 7672,
+    "unlabelled": 0,
+    "quantiles": [
+      1.0,
+      50.0,
+      190.0,
+      411.28999999999996,
+      613.0
+    ]
+  },
+  "monitor": {
+    "episodes": 397,
+    "unlabelled": 0,
+    "quantiles": [
+      3.0,
+      54.0,
+      187.4000000000002,
+      442.68000000000035,
+      535.0
+    ]
+  },
+  "dev": {
+    "episodes": 1009,
+    "unlabelled": 0,
+    "quantiles": [
+      2.0,
+      50.0,
+      173.0,
+      415.8399999999989,
+      580.0
+    ]
+  },
+  "final": {
+    "episodes": 0,
+    "unlabelled": 1002,
+    "quantiles": null
+  }
+}

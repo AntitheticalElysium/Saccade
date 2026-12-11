@@ -193,3 +193,26 @@ def test_dreams_never_write_the_real_store(mem):
     flat = lambda z: [t for t in torch.utils._pytree.tree_leaves(z)]
     assert all(torch.equal(a, b) for a, b in zip(flat(before), flat(after)))
     assert not torch.equal(dream.Wd, real.Wd)
+
+
+@torch.no_grad()
+def test_stream_rebases_a_changed_prior_without_touching_its_parent(mem):
+    """The chunk convention keeps data-only evidence when slow prior weights change."""
+    memory = copy.deepcopy(mem)
+    uid, ts, pos, _, fix, hidden = episodes(1)
+    real = M.PlaceStream(memory, B, "cpu")
+    for frame in range(P, P + 10):
+        one = lambda array: array[:, frame:frame + 1]
+        real.read(one(pos), one(ts), one(uid), one(fix))
+        real.capture = [one(value) for value in hidden]
+        real.commit()
+    dream = real.fork()
+    saved = real.W.clone()
+    split = real.Wd.clone()
+    for store in memory.stores:
+        store.W2_0.add_(0.0125)
+    dream._sync_prior()
+    current = torch.stack([store.W2_0 for store in memory.stores])
+    expected = split + current @ (memory.lam * real.P).float()
+    torch.testing.assert_close(dream.W, expected, atol=2e-6, rtol=2e-5)
+    assert torch.equal(real.W, saved)

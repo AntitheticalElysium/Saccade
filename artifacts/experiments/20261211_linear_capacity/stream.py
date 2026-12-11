@@ -9,7 +9,10 @@ from .panel import OUT, load_world
 from saccade import model as M
 
 
-class RankOneStream(M.PlaceStream):
+from .legacy_stream import LegacyStream
+
+
+class RankOneStream(LegacyStream):
     """Carry the complete regression readout while the slow weights remain fixed."""
     def __init__(self,mem,n,device):
         super().__init__(mem,n,device)
@@ -98,7 +101,7 @@ def replay(mem,n,length,panel,device,runs=3):
         if device.type=="cuda":torch.cuda.synchronize()
         sec=time.perf_counter()-t0
         return stream,sec,(torch.stack(values) if collect else None)
-    s0,_,v0=run(M.PlaceStream,True);s1,_,v1=run(RankOneStream,True)
+    s0,_,v0=run(LegacyStream,True);s1,_,v1=run(RankOneStream,True)
     def error(a,b):
         x=a.double();y=b.double()
         return dict(rel=float((x-y).norm()/x.norm().clamp_min(1e-12)),max=float((x-y).abs().max()))
@@ -111,7 +114,7 @@ def replay(mem,n,length,panel,device,runs=3):
     times={k:[] for k in ("native","rank_one")}
     del s0,s1,fork
     for i in range(runs):
-        for cls,name in ((M.PlaceStream,"native"),(RankOneStream,"rank_one"))[::1 if i%2==0 else -1]:
+        for cls,name in ((LegacyStream,"native"),(RankOneStream,"rank_one"))[::1 if i%2==0 else -1]:
             stream,dt,_=run(cls,False);times[name].append(1000*dt/length);del stream
     return dict(lanes=n,length=length,checks=checks,ms_batch=times,fork_isolated=True)
 

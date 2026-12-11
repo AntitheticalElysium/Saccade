@@ -1083,10 +1083,39 @@ class PlaceStream(PlaceReads):
     and commit() makes them a pending write. fork(): copy-on-write, for dreams (real entries never change)."""
 
     def __init__(self, mem, n, device):
-        st = mem.empty(n, 0, device)
         super().__init__(mem, {})
-        self.P, self.Wd, self.uid, self.seen = st["P"], st["Wd"], st["uid"], st["seen"]
+        self._prior = torch.stack([store.W2_0.detach() for store in mem.stores])
+        self._prior_stamp = self._prior_versions()
+        width = self._prior.shape[-1]
+        self._initial_precision = torch.eye(width, dtype=torch.float64, device=device) / mem.lam
+        self.P = self._initial_precision.expand(n, len(mem.stores), width, width)
+        self.W = self._prior.expand(n, -1, -1, -1)
+        self.uid = torch.full((n,), -1, dtype=torch.long, device=device)
+        self.seen = torch.empty((n, 0, 4), dtype=torch.long, device=device)
         self.pending, self.capture, self.values = [], None, None
+
+    def _prior_versions(self):
+        # Inference tensors created inside inference_mode have no version counter.
+        try:
+            return tuple((id(store.W2_0), store.W2_0._version) for store in self.mem.stores)
+        except RuntimeError:
+            return None
+
+    def _sync_prior(self):
+        stamp = self._prior_versions()
+        if stamp is not None and stamp == self._prior_stamp:
+            return
+        current = torch.stack([store.W2_0.detach() for store in self.mem.stores])
+        if stamp is not None or not torch.equal(current, self._prior):
+            self.W = self.W + (current - self._prior) @ (self.mem.lam * self.P).float()
+        self._prior, self._prior_stamp = current, stamp
+
+    @property
+    @torch.no_grad()
+    def Wd(self):
+        """Data-only component in the chunk solver's state convention, for diagnostics."""
+        with torch.autocast(self.P.device.type, enabled=False):
+            return self.W - self._prior @ (self.mem.lam * self.P).float()
 
     def fork(self):
         z = copy.copy(self)
@@ -1095,36 +1124,45 @@ class PlaceStream(PlaceReads):
 
     @torch.no_grad()
     def read(self, pos, ts, uid, fix):
-        """The frame's reads: positions pos [B, 1, 2], times ts and episodes uid [B, 1], fixations fix [B, 1, 2]."""
-        mem, dev = self.mem, pos.device
-        self.frame = (pos, ts, uid)
+        """Apply the eligible write by rank-one RLS and read the current view and its aligned donors."""
+        mem = self.mem
+        self.frame = pos, ts, uid
         leaving = self.pending.pop(0) if len(self.pending) > mem.window else None
-        two = torch.ones(len(pos), 2, dtype=torch.bool, device=dev)
-        supported, a = mem.route(self.seen, uid, ts, pos, two[:, :1])
-        if a is not None:
-            a.g_time = torch.ones_like(a.g_time)                         # the read is the solve's frame 1
-        block = (~supported)[..., None] & F.pad(mem.location.world, (0, 1))
-        if a is not None:
-            block[a.lane, a.time, a.dst] = False
-        values, P, Wd = [], [], []
-        for s in range(len(mem.stores)):
-            with torch.autocast(dev.type, enabled=False):
-                q = mem.feature(s, mem.location.phase(pos))
-                if leaving is None:
-                    keys, vals, wts, wrote = torch.zeros_like(q), q.new_zeros(len(q), 1, SLOTS * mem.c), q.new_ones(len(q), 1), ~two[:, :1]
-                else:
-                    keys, vals, wts = leaving[0][s]
-                    wrote = leaving[1] == uid
-                m, st, f = mem.solve(s, keys, vals, wts, wrote, uid, uid.expand(-1, 2), two,
-                                     {"P": self.P[:, s], "Wd": self.Wd[:, s], "uid": self.uid}, q.expand(-1, 2, -1), 1)
-                m = m[:, 1:].unflatten(-1, (SLOTS, mem.c))
-                if a is not None:
-                    m = m.clone()
-                    m[a.lane, a.time, a.dst] = mem.read(s, f, a)
-            empty = (q @ mem.stores[s].W2_0.T).unflatten(-1, (SLOTS, mem.c))   # under the caller's autocast, as trained
-            values.append(torch.where(block[..., None], empty, m).flatten(-2))
-            P.append(st["P"]), Wd.append(st["Wd"])
-        self.P, self.Wd, self.uid, self.values = torch.stack(P, 1), torch.stack(Wd, 1), st["uid"], values
+        supported, aligned = mem.route(self.seen, uid, ts, pos, torch.ones_like(uid, dtype=torch.bool))
+        unsupported = (~supported)[..., None] & F.pad(mem.location.world, (0, 1))
+        with torch.autocast(pos.device.type, enabled=False):
+            self._sync_prior()
+            reset = self.uid != uid[:, 0]
+            if bool(reset.any()):
+                self.P = torch.where(reset[:, None, None, None], self._initial_precision, self.P)
+                self.W = torch.where(reset[:, None, None, None], self._prior, self.W)
+            if leaving is not None:
+                keys, values, weights = (torch.stack(column, 1).squeeze(2) for column in zip(*leaving[0]))
+                valid = (leaving[1] == uid)[:, 0]
+                pk = (self.P @ keys.double()[..., None]).squeeze(-1)
+                scale = (weights.double().reciprocal() + (keys.double() * pk).sum(-1)).rsqrt() * valid[:, None]
+                # P' = P - hhᵀ. Factoring the gain symmetrically preserves FP64 covariance symmetry.
+                h = pk * scale[..., None]
+                residual = (values - (self.W @ keys[..., None]).squeeze(-1)) * scale.float()[..., None]
+                self.W = torch.baddbmm(self.W.flatten(0, 1), residual.flatten(0, 1)[:, :, None],
+                                       h.float().flatten(0, 1)[:, None, :]).reshape_as(self.W)
+                self.P = torch.baddbmm(self.P.flatten(0, 1), h.flatten(0, 1)[:, :, None],
+                                       h.flatten(0, 1)[:, None, :], alpha=-1).reshape_as(self.P)
+            self.uid = uid[:, 0]
+            phase = mem.location.phase(pos)[:, 0]
+            query = torch.stack([mem.feature(s, phase) for s in range(len(mem.stores))], 1)
+            reads = (self.W @ query[..., None]).squeeze(-1).transpose(0, 1).unflatten(-1, (SLOTS, mem.c))
+            if aligned is not None:
+                donor = torch.stack([mem.feature(s, aligned.g_phase) for s in range(len(mem.stores))])
+                blocks = [torch.bmm(donor[:, lo:hi], self.W[lane].transpose(1, 2))
+                          for lane, lo, hi in aligned.bounds]
+                cells = torch.cat(blocks, 1).unflatten(-1, (SLOTS, mem.c))
+                reads[:, aligned.lane, aligned.dst] = cells[:, aligned.group, aligned.src]
+                unsupported[aligned.lane, aligned.time, aligned.dst] = False
+        # Unsupported cells use the native prior at the caller's autocast precision.
+        empty = torch.bmm(query.transpose(0, 1), self._prior.transpose(1, 2)).unflatten(-1, (SLOTS, mem.c))
+        reads = torch.where(unsupported[:, 0][None, :, :, None], empty, reads)
+        self.values = [value.flatten(-2)[:, None] for value in reads.unbind(0)]
         self.look(fix)
 
     def look(self, fix):

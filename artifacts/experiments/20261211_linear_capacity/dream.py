@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from saccade import model as M, data as D, train as T
 from .panel import OUT,OLD,load_world
-from .stream import RankOneStream
+from .stream import RankOneStream, LegacyStream
 
 
 @torch.no_grad()
@@ -65,7 +65,7 @@ def main():
         c=T.tensors(D.gather(eps,src,sensor=cfg['memory']['sensor']),torch.device('cuda'))
         with torch.no_grad(),T.autocast(torch.device('cuda'),cfg):
             obs=m.perception(c['frames'],c['fixation'])
-        for k,cls in list((('native',M.PlaceStream),('new',RankOneStream)))[::1 if start//n%2==0 else -1]:
+        for k,cls in list((('native',LegacyStream),('new',RankOneStream)))[::1 if start//n%2==0 else -1]:
             data,sec=replay(m,cfg,c,obs,cls,72013+start*102)
             result[k].append(data);arm[k].append(sec)
         print(start+n,flush=True)

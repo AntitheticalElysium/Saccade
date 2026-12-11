@@ -350,6 +350,10 @@ supersedes the frame read below (11-26), kept as history.
      - A learned write weight.
    - **The read:** the weighted ridge regression over every write so far, evaluated at a key. It is solved exactly,
      in one factorisation per chunk.
+     During streaming, the four stores carry their full readouts and apply one batched rank-one RLS update
+     per eligible write. The covariance update runs in FP64. If the slow prior changes between reads, the
+     stream rebases the readout using its carried covariance. The chunked trainer keeps the split-prior
+     checkpoint representation. [Integration and parity checks](../../artifacts/experiments/20261211_orthogonal_place/INTEGRATION.md)
    - **Episodes:** a store starts empty with its episode. A stream that starts mid-episode starts empty too.
 3. **Four shared stores, eight readers** (12-03; DeepSeek CSA2-like sharing).
    - Consecutive layers pair up; each pair's first layer writes the store.

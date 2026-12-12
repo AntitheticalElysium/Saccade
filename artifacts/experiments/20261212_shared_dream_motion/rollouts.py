@@ -43,6 +43,8 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
     stem=f'dream_{seed}_{panel}_{candidate}_{other}'+(f'_slow_{slow}' if slow else '')
     if (OUT/f'{stem}.npz').exists():return
     torch.set_num_threads(2);worlds={(w,k):World(w,seed,k,slow) for w in ('ridge','mub_min') for k in (candidate,other)}
+    if candidate=='innovation' and panel in ('ordinary','load') and slow is None:
+        for control in ('rigid','stationary'):worlds['ridge',control]=World('ridge',seed,control)
     wr=worlds['ridge',candidate];cfg=wr.cfg;spec=json.load(open(ORIG/'panels.json'))['panels'][panel]
     split=spec['split'];items=spec['items'][:32] if panel=='ordinary' else spec['items']
     items=sorted(items,key=lambda r:r['length'])
@@ -59,12 +61,30 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
         origin=absolute[roots].astype(int);names=[e.key for e in games]
         known=[Archive(absolute[r:r+warm].astype(int),tiles[r:r+warm]) for r in roots]
         with T.autocast(wr.device,cfg):
-            native={k:w.prefix(c,warm,seedof(panel,left,'warm')) for k,w in worlds.items()}
+            native={}
+            frozen_prefix={};observed={}
+            for k,w in worlds.items():
+                output_only=k[1] in ('innovation','stationary','rigid','none')
+                if output_only and k[0] in frozen_prefix:native[k]=frozen_prefix[k[0]]
+                else:
+                    capture=k[0] not in observed
+                    native[k]=w.prefix(c,warm,seedof(panel,left,'warm'),read_real=capture)
+                    if capture:observed[k[0]]=w.last_observed_types
+                    if output_only:frozen_prefix[k[0]]=native[k]
         trial_worlds=worlds.copy()
         if panel=='replicate' and slow is None:
             for w in ('ridge','mub_min'):
                 trial_worlds[w,'cleared']=worlds[w,candidate]
                 native[w,'cleared']=native[w,candidate]
+        reference_grids={}
+        for writer,predictions in observed.items():
+            grid=np.full((n,64,64),-1,dtype=np.int16)
+            for i,memory in enumerate(known):
+                keys=np.asarray(list(memory.seen));time=np.asarray(list(memory.seen.values()))
+                rel=keys-absolute[roots[i]+time].astype(int)
+                cells=(rel[:,0]+3)*9+rel[:,1]+4
+                grid[i,keys[:,0],keys[:,1]]=predictions[i,time,cells]
+            reference_grids[writer]=grid
         classes0={key:trial_worlds[key].reader(st.p[:,0].float(),st.v[:,0].float()) for key,st in native.items()}
         load=np.array([len(np.unique(absolute[r:r+warm-4],axis=0)) for r in roots])
         # Both writer sources supply a tape. Each follower reuses the chosen gaze,
@@ -72,7 +92,19 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
         schedules=[('sample',driver,dr) for driver in ('ridge','mub_min') for dr in range(draws)]
         schedules += [('native_sample',d,0) for d in ('ridge','mub_min')]
         schedules += [('record',d,0) for d in ('ridge','mub_min')]
+        original_data=c
+        if panel in ('load','replicate') and slow is None:
+            with np.load(OUT/f'engine_{panel}.npz') as file:
+                oracle={key:np.stack([file[name+'_'+key] for name in names]) for key in ('pos','frames','action','reward','end','mob','view','alive')}
+            oracle_c=dict(c)
+            for k in ('prev_action','action','reward','terminated','frames','position'):oracle_c[k]=c[k].clone()
+            for k,arr in [('prev_action',oracle['action']),('reward',oracle['reward']),('terminated',oracle['end']),('frames',oracle['frames']),('position',oracle['pos']-origin[:,None])]:
+                oracle_c[k][:,warm:]=torch.as_tensor(arr,device='cuda')
+            oracle_c['action'][:,warm:-1]=oracle_c['prev_action'][:,warm+1:]
+            schedules += [('engine',driver,0) for driver in ('ridge','mub_min')]
         for policy,driver,dr in schedules:
+            engine=policy=='engine'
+            c=oracle_c if engine else original_data
             lead=(driver,other if policy=='native_sample' else candidate);order=[lead,*[k for k in trial_worlds if k!=lead]]
             state={k:v.fork() for k,v in native.items()};previous_class=classes0.copy()
             for key,st in state.items():
@@ -87,36 +119,50 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
                 t=warm+h;a=c['prev_action'][:,t:t+1]
                 random=seedof(panel,left,dr,h,'dream')
                 actual=c['position'][:,t:t+1]-c['position'][:,t-1:t]
-                if policy!='record':step=worlds[lead].sampled_step(state[lead],a,random)
+                if policy not in ('record','engine'):step=worlds[lead].sampled_step(state[lead],a,random)
                 else:step=actual
                 cumulative+=step
                 pos=(state[lead].xy+step)[:,0].cpu().numpy()+origin
                 assert np.array_equal(pos,origin+(native[lead].xy+cumulative)[:,0].cpu().numpy())
-                samepos=(pos==absolute[roots+t]).all(1);ever&=samepos
+                truepos=oracle['pos'][:,h] if engine else absolute[roots+t]
+                samepos=(pos==truepos).all(1);ever&=samepos
                 targets,masks=zip(*[mem.score_at(x,t) for mem,x in zip(memory,pos)])
                 target=torch.tensor(np.stack(targets),device='cuda');mask=torch.tensor(np.stack(masks),device='cuda')
-                mm=torch.tensor(mob_mask(absolute[roots+t].astype(int),roots+t,animals),device='cuda')
-                factual=torch.tensor(tiles[roots+t,:63].astype(int),device='cuda')
+                mm=torch.tensor(oracle['mob'][:,h] if engine else mob_mask(truepos.astype(int),roots+t,animals),device='cuda')
+                prevpos=oracle['pos'][:,h-1] if engine and h else absolute[roots+t-1]
+                oldm=oracle['mob'][:,h-1] if engine and h else mob_mask(prevpos.astype(int),roots+t-1,animals)
+                offsets=P.facts.__globals__['OFF']
+                prior_cells=truepos[:,None]+offsets-prevpos[:,None]
+                rr,cc=prior_cells[:,:,0]+3,prior_cells[:,:,1]+4
+                inside=(rr>=0)&(rr<7)&(cc>=0)&(cc<9)
+                old_visible=np.take_along_axis(oldm,(rr.clip(0,6)*9+cc.clip(0,8)).astype(int),axis=1)
+                vanished=torch.tensor(inside&old_visible,device='cuda')&~mm
+                appeared=torch.tensor(inside&~old_visible,device='cuda')&mm
+                factual=torch.tensor((oracle['view'][:,h] if engine else tiles[roots+t,:63]).astype(int),device='cuda')
                 real=factual_rgb(c['frames'][:,t])
+                loc=(pos[:,None]+P.facts.__globals__['OFF']).clip(0,63)
+                ref_correct={name:((value[np.arange(n)[:,None],loc[...,0],loc[...,1]]==np.stack(targets))&np.stack(masks)).sum(1) for name,value in reference_grids.items()}
                 signals=None
                 save('episode',names);save('driver',[driver]*n);save('policy',[policy]*n);save('draw',[dr]*n);save('h',[h+1]*n);save('load',load)
-                save('step',step[:,0]);save('action',a[:,0]);save('actual_step',actual[:,0]);save('pose_match',samepos);save('trajectory_match',ever.copy())
+                save('judge_valid',oracle['alive'][:,h] if engine else np.ones(n,bool));save('step',step[:,0]);save('action',a[:,0]);save('actual_step',actual[:,0]);save('pose_match',samepos);save('trajectory_match',ever.copy())
                 new_mask=(target<0)&torch.as_tensor((((pos[:,None]+P.facts.__globals__['OFF'])>=0)&((pos[:,None]+P.facts.__globals__['OFF'])<64)).all(-1),device='cuda')
                 changed=(target>=0)&(target!=factual)
-                save('archive',mask.sum(1));save('mobs',mm.sum(1));save('new',new_mask.sum(1));save('changed',changed.sum(1));save('actual_terminal',c['terminated'][:,t])
+                save('archive',mask.sum(1));save('mobs',mm.sum(1));save('new',new_mask.sum(1));save('vanished',vanished.sum(1));save('appeared',appeared.sum(1));save('changed',changed.sum(1));save('actual_terminal',c['terminated'][:,t])
                 for key in order:
                     w=trial_worlds[key];st=state[key];prev=st.p[:,0].float()
-                    new,cls,rgb,outputs,rnll=w.generate(st,c,t,step,random,fixed=signals)
+                    new,cls,rgb,outputs,rnll=w.generate(st,c,t,step,random,fixed=signals,quality=True)
                     if signals is None:signals=outputs
                     else:
                         for x,y in zip(signals,outputs):assert torch.equal(x,y)
                     assert torch.equal(st.xy,native[key].xy+cumulative)
                     ix,iy,ok=measured(prev,new,previous_class[key],cls);previous_class[key]=cls
                     pred=cls.argmax(-1);crop=(rgb-real).square().mean(-1)
+                    true_fine=M.cell_pixels(M.crop(c['frames'][:,t:t+1],outputs[0]))[:,0].float()/127.5-1
+                    fine_mse=(w.last_fine-true_fine).square().mean((1,2))
                     prefix='_'.join(key)+'_'
-                    for k,v in dict(camera_t=ix,camera_c=iy,conf=ok,correct_known=((pred==target)&mask).sum(1),
+                    for k,v in dict(camera_t=ix,camera_c=iy,conf=ok,correct_known=((pred==target)&mask).sum(1),reference_correct_known=ref_correct[key[0]],
                                     archive_rgb=(crop*mask).sum(1),rgb=crop.mean(1),actual_correct=(pred==factual).sum(1),
-                                    mob_rgb=(crop*mm).sum(1),new_rgb=(crop*new_mask).sum(1),fresh_change_correct=((pred==factual)&changed).sum(1),reward_nll=rnll).items():save(prefix+k,v)
+                                    fine_rgb=fine_mse,mob_rgb=(crop*mm).sum(1),vanished_rgb=(crop*vanished).sum(1),appeared_rgb=(crop*appeared).sum(1),new_rgb=(crop*new_mask).sum(1),fresh_change_correct=((pred==factual)&changed).sum(1),reward_nll=rnll).items():save(prefix+k,v)
                 save('fix',signals[0][:,0]);save('ended',signals[2][:,0])
         print(stem,left+n,'/',len(items),flush=True)
     np.savez_compressed(OUT/f'{stem}.npz',**{k:np.concatenate(v) for k,v in data.items()})

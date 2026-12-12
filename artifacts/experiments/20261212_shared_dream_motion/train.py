@@ -24,7 +24,7 @@ def main(writer,seed,kind,updates):
             dt=torch.cat((torch.zeros_like(pos[:,:1]),pos[:,1:]-pos[:,:-1]),1)
             ok=valid&torch.cat((torch.zeros_like(valid[:,:1]),valid[:,:-1]&(ep[:,1:]==ep[:,:-1])),1)
             cue.prepare(dt,prev.detach(),ok,bootstrap)
-            if it==0:
+            if it==0 and kind not in ('innovation','stationary'):
                 assert torch.count_nonzero(cue.signal(B))==0
             return old(den,x,a,mem,fix,ep,valid,sc,bootstrap,*args,**kwargs)
         boot=np.array([(j+it)%4==0 for j in range(B)])

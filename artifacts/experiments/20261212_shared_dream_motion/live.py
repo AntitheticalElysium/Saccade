@@ -32,15 +32,19 @@ class World:
         self.device=torch.device('cuda');self.shape=[(81,self.den.inp[0].in_features),(9,self.den.inp[1].in_features),(self.den.inp[2].in_features,)]
     def prepare(self,step,p,valid=None):
         if self.cue is not None:self.cue.prepare(step,p,valid)
-    def prefix(self,c,warm,seed):
+    def prefix(self,c,warm,seed,read_real=False):
         m=self.m;B=len(c['frames']);dev=self.device
         bank=(M.PlaceStream if self.writer=='ridge' else DREAM.CodedStream)(self.den.place,B,dev)
         cache=self.den.new_cache();rec=m.record.zero(B,dev);carry=m.belief.initial(B,dev)
         pred=torch.zeros(B,1,self.cfg['belief']['width'],device=dev);gen=torch.Generator(device=dev)
-        pp=pv=xy=None
+        pp=pv=xy=None;seen_classes=[]
         with T.autocast(dev,self.cfg):
             for l in range(0,warm,32):
                 sl=slice(l,min(warm,l+32));obs=m.perception(c['frames'][:,sl],c['fixation'][:,sl])
+                if read_real:
+                    with torch.autocast(dev.type,enabled=False):
+                        logits=self.reader(obs.p.reshape(-1,81,16).float(),obs.v.reshape(-1,8).float())
+                        seen_classes.append(logits.argmax(-1).reshape(B,-1,63).byte().cpu().numpy())
                 before,after=m.record.scan(m.record.input(obs.p),c['first'][:,sl],rec)
                 y,carry=m.belief(m.belief.tokens(m.belief.percept_embed(obs,after),c['reward'][:,sl],c['terminated'][:,sl],c['action'][:,sl]),carry)
                 cur=torch.cat((pred,y[:,1::2]),1);bm=m.belief.memory(cur[:,:-1])
@@ -53,11 +57,12 @@ class World:
                     cache=M.context_pass(self.den,tuple(z[:,one] for z in obs.parts()),c['prev_action'][:,s],(bm[:,one],before[:,one]),fix,cache,self.cfg,gen.manual_seed(seed+t),place=bank)
                     pp,pv,xy=obs.p[:,one],obs.v[:,one],pos
                 rec=after[:,-1];pred=cur[:,-1:]
+        if read_real:self.last_observed_types=np.concatenate(seen_classes,1)
         return State(bank,cache,rec,carry,pred,xy,pp,pv)
     def sampled_step(self,state,action,seed):
         u=torch.rand(len(action),device=self.device,dtype=torch.float64,generator=torch.Generator(device='cuda').manual_seed(seed))
         return draw(self.motion,state.p[:,0],state.v[:,0],action[:,0],u)[:,None]
-    def generate(self,st,c,t,step,seed,*,scene=None,fixed=None,advance=True):
+    def generate(self,st,c,t,step,seed,*,scene=None,fixed=None,advance=True,quality=False):
         m=self.m;den=self.den;dev=self.device;gen=torch.Generator(device=dev);s=slice(t,t+1);pre=c['prev_action'][:,s]
         xy=st.xy+step;self.prepare(step if scene is None else scene,st.p)
         rgen=torch.Generator(device=dev).manual_seed(seed+37);lgen=torch.Generator(device=dev).manual_seed(seed+781)
@@ -82,6 +87,9 @@ class World:
             parts,chosen=result if fixed is None else (result,fix)
             cells=torch.arange(63,device=dev).expand(len(pre),1,-1)
             rgb=m.pixels(m.tsp.predict(st.belief,parts[0],parts[2],cells),parts[2],cells)[0]
+            if quality:
+                window=M.window(chosen)
+                self.last_fine=m.pixels(m.tsp.reconstruct(parts[1],parts[2],window),parts[2],window)[0][:,0].float()
             if advance:
                 st.cache=M.context_pass(den,parts,pre,memory,chosen,st.cache,self.cfg,gen.manual_seed(seed+203),place=st.bank)
                 _,after=m.record.scan(m.record.input(parts[0]),c['first'][:,s],st.rec)

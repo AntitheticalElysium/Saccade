@@ -17,7 +17,7 @@ def estimate(a,b,n,eps,relative=False):
 def analyse(path):
     with np.load(path) as z:r=dict(z)
     _,seed,panel,cand,other,*remaining=path.stem.split('_')
-    if cand=='identity' or cand in ('remap','global'):pass
+    if cand=='identity' or cand in ('remap','global','innovation','stationary','rigid'):pass
     else:raise ValueError(path)
     arms=[key[:-len('_camera_t')] for key in r if key.endswith('_camera_t')]
     ep=r['episode'];ok=np.ones(len(ep));out={};saw=r['step'];matching=(saw==r['actual_step']).all(1)
@@ -27,9 +27,9 @@ def analyse(path):
         correct=(CAM.DELTA[r[arm+'_camera_t']]==saw).all(-1)
         terrain=(CAM.DELTA[r[arm+'_camera_c']]==saw).all(-1)
         support=r['archive'];new=r['new'];mobs=r['mobs'];changed=r['changed']
-        return dict(camera=(correct,ok,False),both_readers_correct=((correct&terrain),ok,False),
+        return dict(fine_rgb=(r[arm+'_fine_rgb']*r['pose_match'],r['pose_match'],True),vanished_rgb=(r[arm+'_vanished_rgb']*r['pose_match'],r['vanished']*r['pose_match'],True),appeared_rgb=(r[arm+'_appeared_rgb']*r['pose_match'],r['appeared']*r['pose_match'],True),camera=(correct,ok,False),both_readers_correct=((correct&terrain),ok,False),
                     confident_correct=((correct&conf),ok,False),coverage=(conf,ok,False),
-                    known_terrain=(r[arm+'_correct_known'],support,False),
+                    known_terrain=(r[arm+'_correct_known'],support,False),reference_reader=(r[arm+'_reference_correct_known'],support,False),
                     recorded_terrain=(r[arm+'_actual_correct']*r['pose_match'],63*r['pose_match'],False),
                     pixel=(r[arm+'_rgb']*r['pose_match'],r['pose_match'],True),
                     onpath_pixels=(r[arm+'_rgb']*r['trajectory_match'],r['trajectory_match'],True),
@@ -43,9 +43,10 @@ def analyse(path):
                 'ridge_source':r['driver']=='ridge','compact_source':r['driver']=='mub_min'}
     pairs=[('mub_min_'+k,'ridge_'+k) for k in (cand,other)]
     pairs += [(w+'_'+cand,w+'_'+other) for w in ('ridge','mub_min')]
+    if 'ridge_rigid' in arms:pairs += [('ridge_'+cand,'ridge_rigid'),('ridge_'+cand,'ridge_stationary'),('ridge_rigid','ridge_'+other)]
     if 'ridge_cleared' in arms:pairs += [(w+'_'+cand,w+'_cleared') for w in ('ridge','mub_min')]
-    for policy in ('sample','native_sample','record'):
-        use=r['policy']==policy
+    for policy in ('sample','native_sample','record','engine'):
+        use=(r['policy']==policy)&r['judge_valid']
         for category,filter_ in categories.items():
             mask=use&filter_
             if not mask.any():continue

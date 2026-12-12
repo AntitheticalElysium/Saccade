@@ -32,6 +32,20 @@ class Cue(nn.Module):
                 y=original(code,action)
                 return y+self.signal(len(y)).to(y.dtype) if self.active else y
             den.cond=condition
+        elif kind in ('innovation','stationary','rigid'):
+            width=den.inp[0].in_features
+            self.net=nn.Sequential(nn.Linear(den.W+2*width,128),nn.SiLU(),nn.Linear(128,width))
+            final=self.net[-1]
+            def read_output(module,inputs,base):
+                if not self.active:return base
+                features=self.select(self.features,len(base))
+                prior,available=features[...,:-1],features[...,-1:]
+                if self.kind=='rigid':estimate=prior
+                else:
+                    evidence=torch.cat((inputs[0],base,prior.to(base.dtype)),-1)
+                    estimate=prior+self.net(evidence)
+                return torch.where(available.bool(),estimate.to(base.dtype),base)
+            den.out[0].register_forward_hook(read_output)
         else:
             self.net=nn.Linear(den.inp[0].in_features+1,den.W,bias=False)
             final=self.net
@@ -66,7 +80,7 @@ class Cue(nn.Module):
         if self.kind=='global':
             self.features=delta.float();self.ok=valid[...,None]
         else:
-            d=torch.zeros_like(delta) if self.kind=='identity' or force_identity else delta
+            d=torch.zeros_like(delta) if self.kind in ('identity','stationary') or force_identity else delta
             unique,inv=torch.unique(d.reshape(-1,2),dim=0,return_inverse=True)
             maps=[self.relation(k) for k in unique.cpu().tolist()]
             ids=torch.stack([p[0] for p in maps])[inv].reshape(*d.shape[:-1],M.N)
@@ -75,6 +89,11 @@ class Cue(nn.Module):
             self.features=torch.cat((aligned,torch.ones_like(aligned[...,:1])),-1)*hit[...,None]
             self.ok=None
         self.active=True
+
+    def select(self,x,n):
+        if n==len(x):return x
+        if self.bootstrap is None or n!=int(self.bootstrap.sum()):raise ValueError('unmatched teacher batch')
+        return x[self.bootstrap]
 
     def signal(self,n):
         x=self.features;ok=self.ok
@@ -87,5 +106,5 @@ class Cue(nn.Module):
 def load_world(writer,seed,kind,slow=None):
     cfg,m,ref=P.model_for(writer,seed,slow)
     cue=None if kind=='none' else Cue(m.denoiser,kind)
-    if cue is not None:cue.net.load_state_dict(torch.load(OUT/f'cue_{slow or writer}_{seed}_{kind}.pt',map_location='cuda',weights_only=True))
+    if cue is not None and kind!='rigid':cue.net.load_state_dict(torch.load(OUT/f'cue_{slow or writer}_{seed}_{kind}.pt',map_location='cuda',weights_only=True))
     return cfg,m,ref,cue

@@ -17030,3 +17030,9 @@ Fixed TRAIN whitening raised raw Hebbian top-1 on real high-load store payloads 
 The experimental writer uses a 256-dimensional mutually unbiased basis code for continuous view features and selects an unused code by the required write correction. Paired AP1 continuations reduced archived-cell pixel error on the high-load monitor by 27.5% and 16.9% against native ridge using 2.80 vs 7.47 MB of fast state per stream. The largest rise in an older view's reconstruction loss at each new binding fell 50.6% versus a matched sum-preserving random codebook on real store payloads. Unflagged motion loss reversed the pixel advantage. The separate full-width RLS streaming optimization is canonical in `96287f66` after parity tests and a passing 96-test suite.
 
 [Experiment, alternatives and rollout comparisons](20261211_orthogonal_place/RESULTS.md).
+
+### 2026-12-12 · Which location error hurts place memory
+
+Craftax's recorded sensor matched all 2,872,416 audited TRAIN/monitor and DEV frames. The compact and ridge memories share identical location buffers. On a corrupt trajectory, restoring donor selection alone cut archived pixel error 60–64% for the compact writer. In a fixed ridge world the compact excess came from physically wrong donors showing a different terrain type. Actual AP1 dreams also showed high-confidence camera motion disagreeing with their supplied displacement on about 7–8% of scored steps for both writers. The investigation includes paired outage recovery, a real-engine replay, read-strength interventions and a continuous-input probe.
+
+[Results and scope](20261212_location_diagnosis/RESULTS.md) · [Paired measurements](20261212_location_diagnosis/BENCHMARKS.md).

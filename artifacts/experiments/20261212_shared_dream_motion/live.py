@@ -29,9 +29,15 @@ class World:
         eye=DREAM.load(ORIG/f'train_{slow or writer}_{seed}_96_16/eye.pt')
         head=GR.LookHead(2*self.den.W).cuda().eval();head.load_state_dict(eye['candidate'])
         self.eye=GR.Rollout(self.m,head,eye['mean'].cuda(),eye['std'].cuda(),torch.tensor(eye['settings']['temperature'],device='cuda'),torch.ones((),device='cuda'),1,True)
-        self.device=torch.device('cuda');self.shape=[(81,self.den.inp[0].in_features),(9,self.den.inp[1].in_features),(self.den.inp[2].in_features,)]
-    def prepare(self,step,p,valid=None):
-        if self.cue is not None:self.cue.prepare(step,p,valid)
+        self.atoms=self.motion.protos.long().cpu().tolist();self.device=torch.device('cuda');self.shape=[(81,self.den.inp[0].in_features),(9,self.den.inp[1].in_features),(self.den.inp[2].in_features,)]
+    def prepare(self,step,p,valid=None,*,v=None,action=None):
+        if self.cue is None:return
+        self.cue.prepare(step,p,valid)
+        if self.kind=='centered':
+            with torch.autocast(p.device.type,enabled=False):
+                lp=self.motion(p[:,0].float(),v[:,0].float(),action[:,0])[0][:,None]
+                self.cue.expected_reference(p,lp.exp(),self.atoms)
+
     def prefix(self,c,warm,seed,read_real=False):
         m=self.m;B=len(c['frames']);dev=self.device
         bank=(M.PlaceStream if self.writer=='ridge' else DREAM.CodedStream)(self.den.place,B,dev)
@@ -52,7 +58,7 @@ class World:
                     t=l+j;s=slice(t,t+1);one=slice(j,j+1);pos=c['position'][:,s];fix=obs.fix[:,one]
                     self.prepare(torch.zeros_like(pos) if xy is None else pos-xy,
                                  torch.zeros_like(obs.p[:,one]) if pp is None else pp,
-                                 torch.full_like(c['valid'][:,s],xy is not None)&~c['first'][:,s])
+                                 torch.full_like(c['valid'][:,s],xy is not None)&~c['first'][:,s],v=obs.v[:,one] if pv is None else pv,action=c['prev_action'][:,s])
                     bank.read(pos,c['ts'][:,s],c['episode'][:,s],fix)
                     cache=M.context_pass(self.den,tuple(z[:,one] for z in obs.parts()),c['prev_action'][:,s],(bm[:,one],before[:,one]),fix,cache,self.cfg,gen.manual_seed(seed+t),place=bank)
                     pp,pv,xy=obs.p[:,one],obs.v[:,one],pos
@@ -64,7 +70,7 @@ class World:
         return draw(self.motion,state.p[:,0],state.v[:,0],action[:,0],u)[:,None]
     def generate(self,st,c,t,step,seed,*,scene=None,fixed=None,advance=True,quality=False):
         m=self.m;den=self.den;dev=self.device;gen=torch.Generator(device=dev);s=slice(t,t+1);pre=c['prev_action'][:,s]
-        xy=st.xy+step;self.prepare(step if scene is None else scene,st.p)
+        xy=st.xy+step;self.prepare(step if scene is None else scene,st.p,v=st.v,action=pre)
         rgen=torch.Generator(device=dev).manual_seed(seed+37);lgen=torch.Generator(device=dev).manual_seed(seed+781)
         with T.autocast(dev,self.cfg):
             fix=c['fixation'][:,s] if fixed is None else fixed[0]

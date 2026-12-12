@@ -17,7 +17,7 @@ def estimate(a,b,n,eps,relative=False):
 def analyse(path):
     with np.load(path) as z:r=dict(z)
     _,seed,panel,cand,other,*remaining=path.stem.split('_')
-    if cand=='identity' or cand in ('remap','global','innovation','stationary','rigid'):pass
+    if cand=='identity' or cand in ('remap','global','innovation','stationary','rigid','centered'):pass
     else:raise ValueError(path)
     arms=[key[:-len('_camera_t')] for key in r if key.endswith('_camera_t')]
     ep=r['episode'];ok=np.ones(len(ep));out={};saw=r['step'];matching=(saw==r['actual_step']).all(1)
@@ -43,6 +43,15 @@ def analyse(path):
                 'ridge_source':r['driver']=='ridge','compact_source':r['driver']=='mub_min'}
     pairs=[('mub_min_'+k,'ridge_'+k) for k in (cand,other)]
     pairs += [(w+'_'+cand,w+'_'+other) for w in ('ridge','mub_min')]
+    companion='innovation' if cand=='centered' else 'centered'
+    if 'ridge_'+companion in arms:
+        pairs += [('mub_min_'+companion,'ridge_'+companion)]
+        for w in ('ridge','mub_min'):
+            pairs += [(w+'_'+cand,w+'_'+companion),(w+'_'+companion,w+'_'+other)]
+    if cand!='global' and 'ridge_global' in arms:
+        pairs += [('mub_min_global','ridge_global')]
+        for w in ('ridge','mub_min'):
+            pairs += [(w+'_'+cand,w+'_global'),(w+'_global',w+'_'+other)]
     if 'ridge_rigid' in arms:pairs += [('ridge_'+cand,'ridge_rigid'),('ridge_'+cand,'ridge_stationary'),('ridge_rigid','ridge_'+other)]
     if 'ridge_cleared' in arms:pairs += [(w+'_'+cand,w+'_cleared') for w in ('ridge','mub_min')]
     for policy in ('sample','native_sample','record','engine'):
@@ -51,11 +60,13 @@ def analyse(path):
             mask=use&filter_
             if not mask.any():continue
             for a,b in pairs:
+                common=mask&r[a+'_evaluated']&r[b+'_evaluated']
+                if not common.any():continue
                 res={}
                 for measure,(va,n,rel) in data[a].items():
                     if category not in ('all','late') and measure not in ('camera','confident_correct','known_terrain','pixel'):continue
                     vb,nb,_=data[b][measure];assert np.array_equal(nb,n)
-                    res[measure]=estimate(va[mask].astype(float),vb[mask].astype(float),n[mask].astype(float),ep[mask],rel)
+                    res[measure]=estimate(va[common].astype(float),vb[common].astype(float),n[common].astype(float),ep[common],rel)
                 out[f'{policy}/{category}/{a}-vs-{b}']=res
             if category=='all':
                 idx=mask&(r['h']==32)

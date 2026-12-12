@@ -16,7 +16,7 @@ def main():
     all_={}
     for path in sorted(OUT.glob('screen_*.npz')):all_[path.stem]=counts(path)
     out={}
-    for kind in ('none','identity','global','remap','innovation','stationary','rigid'):
+    for kind in ('none','identity','global','remap','innovation','stationary','rigid','centered'):
         rows=[v for k,v in all_.items() if k.endswith('_'+kind)]
         if rows:
             out[kind]={k:np.mean([v[k] for v in rows],0).tolist() if isinstance(rows[0][k],list) else np.mean([v[k] for v in rows]) for k in rows[0]}

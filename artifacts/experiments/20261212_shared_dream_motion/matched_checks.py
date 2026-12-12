@@ -6,7 +6,7 @@ from .live import *
 @torch.no_grad()
 def main():
     torch.set_num_threads(2);result={}
-    kinds=('innovation','stationary','rigid') if (OUT/'cue_ridge_73034_innovation.pt').exists() else ('global','remap')
+    kinds=('innovation','stationary','rigid','centered') if (OUT/'cue_ridge_73034_innovation.pt').exists() else ('global','remap')
     for kind in kinds:
         for writer in ('ridge','mub_min'):
             w=World(writer,73034,kind);e=[v for v in D.load_split(w.cfg)['dev'] if v.T>80][:4]

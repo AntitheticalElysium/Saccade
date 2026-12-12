@@ -9,6 +9,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 .venv/bin/python -m "$pkg.preflight"
 .venv/bin/python -m "$pkg.innovation_checks"
+.venv/bin/python -m "$pkg.centering_check"
 .venv/bin/python -m "$pkg.engine_forks"
 .venv/bin/python -m "$pkg.judge_check"
 for seed in 73034 94673; do

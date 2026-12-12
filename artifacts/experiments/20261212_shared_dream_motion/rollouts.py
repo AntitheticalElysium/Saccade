@@ -43,13 +43,22 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
     stem=f'dream_{seed}_{panel}_{candidate}_{other}'+(f'_slow_{slow}' if slow else '')
     if (OUT/f'{stem}.npz').exists():return
     torch.set_num_threads(2);worlds={(w,k):World(w,seed,k,slow) for w in ('ridge','mub_min') for k in (candidate,other)}
-    if candidate=='innovation' and panel in ('ordinary','load') and slow is None:
+    if candidate in ('innovation','centered') and panel in ('ordinary','load') and slow is None:
         for control in ('rigid','stationary'):worlds['ridge',control]=World('ridge',seed,control)
+    if candidate in ('innovation','centered') and panel in ('ordinary','replicate') and slow is None:
+        for w in ('ridge','mub_min'):worlds[w,'global']=World(w,seed,'global')
+    if candidate in ('innovation','centered') and slow is None:
+        companion='innovation' if candidate=='centered' else 'centered'
+        for w in ('ridge','mub_min'):worlds[w,companion]=World(w,seed,companion)
     wr=worlds['ridge',candidate];cfg=wr.cfg;spec=json.load(open(ORIG/'panels.json'))['panels'][panel]
     split=spec['split'];items=spec['items'][:32] if panel=='ordinary' else spec['items']
     items=sorted(items,key=lambda r:r['length'])
     eps={e.key:e for e in D.load_split(cfg)[split]};absolute,tiles,offset=P.raw_labels(split);animals=entities(split)
-    H=32;data={}
+    H=32;data={};example={}
+    example_ep=None
+    if panel=='replicate' and seed==73034 and slow is None:
+        forks=json.load(open(OUT/'engine_forks.json'))
+        example_ep=next((r['episode'] for r in forks if r['panel']==panel and r['valid']>=16 and r['different_pose']>=12),None)
     def save(k,x):
         a=x.detach().cpu().numpy() if torch.is_tensor(x) else np.asarray(x)
         data.setdefault(k,[]).append(a)
@@ -64,7 +73,7 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
             native={}
             frozen_prefix={};observed={}
             for k,w in worlds.items():
-                output_only=k[1] in ('innovation','stationary','rigid','none')
+                output_only=k[1] in ('innovation','stationary','rigid','none','centered')
                 if output_only and k[0] in frozen_prefix:native[k]=frozen_prefix[k[0]]
                 else:
                     capture=k[0] not in observed
@@ -106,7 +115,11 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
             engine=policy=='engine'
             c=oracle_c if engine else original_data
             lead=(driver,other if policy=='native_sample' else candidate);order=[lead,*[k for k in trial_worlds if k!=lead]]
-            state={k:v.fork() for k,v in native.items()};previous_class=classes0.copy()
+            # Keep all primary branches on every tape. Ancillary readout and empty-bank
+            # ablations take the first draw of each learned driver and one factual/oracle tape.
+            controls=(policy=='sample' and dr==0) or (policy in ('record','engine') and driver=='ridge')
+            run_order=[k for k in order if k[1] in (candidate,other) or controls]
+            state={k:native[k].fork() for k in run_order};previous_class=classes0.copy()
             for key,st in state.items():
                 if key[1]=='cleared':
                     ww=trial_worlds[key]
@@ -148,7 +161,19 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
                 new_mask=(target<0)&torch.as_tensor((((pos[:,None]+P.facts.__globals__['OFF'])>=0)&((pos[:,None]+P.facts.__globals__['OFF'])<64)).all(-1),device='cuda')
                 changed=(target>=0)&(target!=factual)
                 save('archive',mask.sum(1));save('mobs',mm.sum(1));save('new',new_mask.sum(1));save('vanished',vanished.sum(1));save('appeared',appeared.sum(1));save('changed',changed.sum(1));save('actual_terminal',c['terminated'][:,t])
+                exemplar=engine and driver=='ridge' and example_ep in names and h in (0,7,15)
+                if exemplar:
+                    ix_example=names.index(example_ep)
+                    example['ep']=np.asarray(example_ep)
+                    example[f'true_{h}']=real[ix_example].cpu().numpy()
+                    example[f'original_{h}']=factual_rgb(original_data['frames'][:,t])[ix_example].cpu().numpy()
                 for key in order:
+                    prefix='_'.join(key)+'_'
+                    save(prefix+'evaluated',np.full(n,key in state))
+                    if key not in state:
+                        for field in ('camera_t','camera_c','conf','correct_known','reference_correct_known','archive_rgb','rgb','actual_correct','fine_rgb','mob_rgb','vanished_rgb','appeared_rgb','new_rgb','fresh_change_correct','reward_nll'):
+                            save(prefix+field,np.zeros(n,dtype=(bool if field=='conf' else int if field.startswith('camera_') else float)))
+                        continue
                     w=trial_worlds[key];st=state[key];prev=st.p[:,0].float()
                     new,cls,rgb,outputs,rnll=w.generate(st,c,t,step,random,fixed=signals,quality=True)
                     if signals is None:signals=outputs
@@ -160,10 +185,12 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
                     true_fine=M.cell_pixels(M.crop(c['frames'][:,t:t+1],outputs[0]))[:,0].float()/127.5-1
                     fine_mse=(w.last_fine-true_fine).square().mean((1,2))
                     prefix='_'.join(key)+'_'
+                    if exemplar:example[prefix+str(h)]=rgb[ix_example].cpu().numpy()
                     for k,v in dict(camera_t=ix,camera_c=iy,conf=ok,correct_known=((pred==target)&mask).sum(1),reference_correct_known=ref_correct[key[0]],
                                     archive_rgb=(crop*mask).sum(1),rgb=crop.mean(1),actual_correct=(pred==factual).sum(1),
                                     fine_rgb=fine_mse,mob_rgb=(crop*mm).sum(1),vanished_rgb=(crop*vanished).sum(1),appeared_rgb=(crop*appeared).sum(1),new_rgb=(crop*new_mask).sum(1),fresh_change_correct=((pred==factual)&changed).sum(1),reward_nll=rnll).items():save(prefix+k,v)
                 save('fix',signals[0][:,0]);save('ended',signals[2][:,0])
         print(stem,left+n,'/',len(items),flush=True)
+    if example:np.savez_compressed(OUT/'example.npz',**example)
     np.savez_compressed(OUT/f'{stem}.npz',**{k:np.concatenate(v) for k,v in data.items()})
 if __name__=='__main__':main(int(sys.argv[1]),sys.argv[2],sys.argv[3],int(sys.argv[4]) if len(sys.argv)>4 else 2,sys.argv[5] if len(sys.argv)>5 else 'none',sys.argv[6] if len(sys.argv)>6 else None)

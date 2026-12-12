@@ -6,9 +6,10 @@ from .live import *
 
 @torch.no_grad()
 def main(writer,seed):
-    torch.set_num_threads(2);kinds=('innovation','stationary','rigid')
+    torch.set_num_threads(2);kinds=('innovation','stationary','rigid','centered')
     if all((OUT/f'screen_{writer}_{seed}_{k}.npz').exists() for k in kinds):return
-    worlds={k:World(writer,seed,k) for k in kinds};primary=worlds['innovation'];rows=plan()
+    kinds=[k for k in kinds if not (OUT/f'screen_{writer}_{seed}_{k}.npz').exists()]
+    worlds={k:World(writer,seed,k) for k in kinds};primary=worlds[kinds[0]];rows=plan()
     lookup={e.key:e for e in D.load_split(primary.cfg)['dev']};results={k:{} for k in kinds}
     for left in range(0,len(rows),8):
         batch=rows[left:left+8];eps=[lookup[r['ep']] for r in batch];n=len(batch);warm=40

@@ -4,7 +4,7 @@ from .common import OUT,CAM
 from .report import estimate
 def main():
     out={}
-    for a,b in [('remap','global'),('remap','identity'),('global','none'),('remap','none'),('identity','none'),('innovation','none'),('innovation','rigid'),('innovation','stationary'),('innovation','remap')]:
+    for a,b in [('remap','global'),('remap','identity'),('global','none'),('remap','none'),('identity','none'),('innovation','none'),('innovation','rigid'),('innovation','stationary'),('innovation','remap'),('centered','none'),('centered','innovation')]:
         data={}
         for seed in (73034,94673):
             for w in ('ridge','mub_min'):

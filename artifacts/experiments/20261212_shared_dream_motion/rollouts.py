@@ -43,13 +43,14 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
     stem=f'dream_{seed}_{panel}_{candidate}_{other}'+(f'_slow_{slow}' if slow else '')
     if (OUT/f'{stem}.npz').exists():return
     torch.set_num_threads(2);worlds={(w,k):World(w,seed,k,slow) for w in ('ridge','mub_min') for k in (candidate,other)}
-    if candidate in ('innovation','centered') and panel in ('ordinary','load') and slow is None:
+    if candidate in ('innovation','centered','visual') and panel in ('ordinary','load') and slow is None:
         for control in ('rigid','stationary'):worlds['ridge',control]=World('ridge',seed,control)
-    if candidate in ('innovation','centered') and panel in ('ordinary','replicate') and slow is None:
+    if candidate in ('innovation','centered','visual') and panel in ('ordinary','replicate') and slow is None:
         for w in ('ridge','mub_min'):worlds[w,'global']=World(w,seed,'global')
-    if candidate in ('innovation','centered') and slow is None:
-        companion='innovation' if candidate=='centered' else 'centered'
-        for w in ('ridge','mub_min'):worlds[w,companion]=World(w,seed,companion)
+    if candidate in ('innovation','centered','visual') and slow is None:
+        for companion in ('innovation','centered','visual'):
+            if candidate!=companion:
+                for w in ('ridge','mub_min'):worlds[w,companion]=World(w,seed,companion)
     wr=worlds['ridge',candidate];cfg=wr.cfg;spec=json.load(open(ORIG/'panels.json'))['panels'][panel]
     split=spec['split'];items=spec['items'][:32] if panel=='ordinary' else spec['items']
     items=sorted(items,key=lambda r:r['length'])
@@ -73,7 +74,7 @@ def main(seed,panel,candidate,draws=2,other='none',slow=None):
             native={}
             frozen_prefix={};observed={}
             for k,w in worlds.items():
-                output_only=k[1] in ('innovation','stationary','rigid','none','centered')
+                output_only=k[1] in ('innovation','stationary','rigid','none','centered','visual')
                 if output_only and k[0] in frozen_prefix:native[k]=frozen_prefix[k[0]]
                 else:
                     capture=k[0] not in observed

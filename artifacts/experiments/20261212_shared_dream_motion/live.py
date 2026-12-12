@@ -24,6 +24,9 @@ class World:
         self.writer=writer;self.seed=seed;self.kind=kind
         self.cfg,self.m,_,self.cue=load_world(writer,seed,kind,slow)
         self.den=self.m.denoiser
+        if kind=='visual':
+            params=torch.load(OUT/f'calibrated_{slow or writer}_{seed}.pt',map_location='cuda',weights_only=True)
+            self.cue.precision=params['precision'];self.cue.prior_strength=params['strength']
         self.reader=P.fit(self.m,self.cfg,f'{slow or writer}_{seed}')
         self.motion=get_head().cuda().eval();self.motion.load_state_dict(torch.load(OUT/f'prior_{slow or writer}_{seed}.pt',weights_only=True,map_location='cuda'))
         eye=DREAM.load(ORIG/f'train_{slow or writer}_{seed}_96_16/eye.pt')
@@ -33,10 +36,10 @@ class World:
     def prepare(self,step,p,valid=None,*,v=None,action=None):
         if self.cue is None:return
         self.cue.prepare(step,p,valid)
-        if self.kind=='centered':
+        if self.kind in ('centered','visual'):
             with torch.autocast(p.device.type,enabled=False):
                 lp=self.motion(p[:,0].float(),v[:,0].float(),action[:,0])[0][:,None]
-                self.cue.expected_reference(p,lp.exp(),self.atoms)
+                self.cue.expected_reference(p,lp.exp(),self.atoms,lp)
 
     def prefix(self,c,warm,seed,read_real=False):
         m=self.m;B=len(c['frames']);dev=self.device

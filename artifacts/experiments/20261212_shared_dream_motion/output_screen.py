@@ -6,7 +6,7 @@ from .live import *
 
 @torch.no_grad()
 def main(writer,seed):
-    torch.set_num_threads(2);kinds=('innovation','stationary','rigid','centered')
+    torch.set_num_threads(2);kinds=('innovation','stationary','rigid','centered','visual')
     if all((OUT/f'screen_{writer}_{seed}_{k}.npz').exists() for k in kinds):return
     kinds=[k for k in kinds if not (OUT/f'screen_{writer}_{seed}_{k}.npz').exists()]
     worlds={k:World(writer,seed,k) for k in kinds};primary=worlds[kinds[0]];rows=plan()

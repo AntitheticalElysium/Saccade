@@ -15,6 +15,8 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 for seed in 73034 94673; do
   for bank in ridge mub_min; do
     .venv/bin/python -m "$pkg.motion" "$bank" "$seed"
+    .venv/bin/python -m "$pkg.visual_likelihood" "$bank" "$seed"
+    .venv/bin/python -m "$pkg.calibrate" "$bank" "$seed"
     for kind in global remap identity; do
       .venv/bin/python -m "$pkg.train" "$bank" "$seed" "$kind" 384
     done
@@ -30,6 +32,7 @@ bash artifacts/experiments/20261212_shared_dream_motion/run_dreams.sh
 .venv/bin/python -m "$pkg.screen_ci"
 .venv/bin/python -m "$pkg.report"
 .venv/bin/python -m "$pkg.tables"
+MPLCONFIGDIR=/tmp/saccade-shared-motion .venv/bin/python -m "$pkg.figure"
 ```
 
 The extension is triggered using the initial four-arm screen. Existing completed checkpoints and dream files are reused. Running from an empty output directory requires first recreating the fixed screening manifest with `.venv/bin/python -m "$pkg.screen"`. The engine-fork verifier excludes a whole start's engine targets if its original-action pixel replay fails, and includes the first terminal frame while excluding all later engine targets. The main natural dreams never read those simulator continuations. For their counterfactual locations, previously observed terrain is an archived reference and actual unseen future pixels are unavailable. The recorded and engine branches provide full-image targets along their own executed trajectories.

@@ -17,7 +17,7 @@ def estimate(a,b,n,eps,relative=False):
 def analyse(path):
     with np.load(path) as z:r=dict(z)
     _,seed,panel,cand,other,*remaining=path.stem.split('_')
-    if cand=='identity' or cand in ('remap','global','innovation','stationary','rigid','centered'):pass
+    if cand=='identity' or cand in ('remap','global','innovation','stationary','rigid','centered','visual'):pass
     else:raise ValueError(path)
     arms=[key[:-len('_camera_t')] for key in r if key.endswith('_camera_t')]
     ep=r['episode'];ok=np.ones(len(ep));out={};saw=r['step'];matching=(saw==r['actual_step']).all(1)
@@ -43,11 +43,11 @@ def analyse(path):
                 'ridge_source':r['driver']=='ridge','compact_source':r['driver']=='mub_min'}
     pairs=[('mub_min_'+k,'ridge_'+k) for k in (cand,other)]
     pairs += [(w+'_'+cand,w+'_'+other) for w in ('ridge','mub_min')]
-    companion='innovation' if cand=='centered' else 'centered'
-    if 'ridge_'+companion in arms:
-        pairs += [('mub_min_'+companion,'ridge_'+companion)]
-        for w in ('ridge','mub_min'):
-            pairs += [(w+'_'+cand,w+'_'+companion),(w+'_'+companion,w+'_'+other)]
+    for companion in ('innovation','centered','visual'):
+        if companion!=cand and 'ridge_'+companion in arms:
+            pairs += [('mub_min_'+companion,'ridge_'+companion)]
+            for w in ('ridge','mub_min'):
+                pairs += [(w+'_'+cand,w+'_'+companion),(w+'_'+companion,w+'_'+other)]
     if cand!='global' and 'ridge_global' in arms:
         pairs += [('mub_min_global','ridge_global')]
         for w in ('ridge','mub_min'):
@@ -68,6 +68,15 @@ def analyse(path):
                     vb,nb,_=data[b][measure];assert np.array_equal(nb,n)
                     res[measure]=estimate(va[common].astype(float),vb[common].astype(float),n[common].astype(float),ep[common],rel)
                 out[f'{policy}/{category}/{a}-vs-{b}']=res
+            if category in ('all','ridge_source','compact_source'):
+                out_inter={}
+                for metric in ('known_terrain','camera','confident_correct','pixel','archive_pixel','entity_pixel'):
+                    x,n,rel=data['mub_min_'+cand][metric]
+                    rc=data['ridge_'+cand][metric][0];xm=data['mub_min_'+other][metric][0];rr=data['ridge_'+other][metric][0]
+                    difference=(x.astype(float)-rc.astype(float))-(xm.astype(float)-rr.astype(float))
+                    base=rr.astype(float) if rel else np.zeros(len(rr))
+                    out_inter[metric]=estimate((base+difference)[mask],base[mask],n[mask],ep[mask],rel)
+                out[f'{policy}/{category}/interaction']=out_inter
             if category=='all':
                 idx=mask&(r['h']==32)
                 out[policy+'/tape']=dict(steps=int(mask.sum()),root_draws=int(idx.sum()),poses_match_at_32=float(r['pose_match'][idx].mean()),

@@ -32,12 +32,23 @@ class Cue(nn.Module):
                 y=original(code,action)
                 return y+self.signal(len(y)).to(y.dtype) if self.active else y
             den.cond=condition
-        elif kind=='centered':
+        elif kind in ('centered','visual'):
             self.net=nn.Identity()
             final=None
             def replace_expected(module,inputs,base):
                 if not self.active:return base
-                f=self.select(self.features,len(base));average=self.select(self.expected,len(base))
+                f=self.select(self.features,len(base))
+                if self.kind=='visual':
+                    reference=self.select(self.ref_bank,len(base));mask=self.ref_support
+                    n=mask.sum(-2).clamp_min(1.)
+                    diff=base.float()[:,:,None]-reference
+                    diff=diff-(diff*mask).sum(-2,keepdim=True)/n.unsqueeze(-2)
+                    error=(diff.square()*mask).sum(-2)/n
+                    previous_lp=self.select(self.previous_lp,len(base))
+                    lp=self.prior_strength*previous_lp-(error*self.precision).sum(-1)
+                    q=lp.softmax(-1)[:,:,:,None,None]*mask
+                    average=(q*reference).sum(2)/q.sum(2).clamp_min(torch.finfo(torch.float32).tiny)
+                else:average=self.select(self.expected,len(base))
                 delta=(f[...,:-1].float()-average)*f[...,-1:]
                 return (base.float()+delta).to(base.dtype)
             den.out[0].register_forward_hook(replace_expected)
@@ -100,7 +111,13 @@ class Cue(nn.Module):
             self.ok=None
         self.active=True
 
-    def expected_reference(self,previous,probs,atoms):
+    def expected_reference(self,previous,probs,atoms,lp=None):
+        if self.kind=='visual':
+            maps=[self.relation(key) for key in atoms]
+            self.ref_bank=torch.stack([previous[:,:,idx].float() for idx,_ in maps],2)
+            self.ref_support=torch.stack([ok for _,ok in maps])[None,None,:,:,None].float()
+            self.previous_lp=lp
+            return
         total=torch.zeros_like(previous,dtype=torch.float32)
         mass=torch.zeros_like(previous[...,:1],dtype=torch.float32)
         for j,key in enumerate(atoms):
@@ -126,5 +143,5 @@ class Cue(nn.Module):
 def load_world(writer,seed,kind,slow=None):
     cfg,m,ref=P.model_for(writer,seed,slow)
     cue=None if kind=='none' else Cue(m.denoiser,kind)
-    if cue is not None and kind not in ('rigid','centered'):cue.net.load_state_dict(torch.load(OUT/f'cue_{slow or writer}_{seed}_{kind}.pt',map_location='cuda',weights_only=True))
+    if cue is not None and kind not in ('rigid','centered','visual'):cue.net.load_state_dict(torch.load(OUT/f'cue_{slow or writer}_{seed}_{kind}.pt',map_location='cuda',weights_only=True))
     return cfg,m,ref,cue

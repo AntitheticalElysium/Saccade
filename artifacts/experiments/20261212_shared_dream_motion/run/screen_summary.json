@@ -1,0 +1,2841 @@
+{
+  "per_checkpoint": {
+    "screen_mub_min_73034_centered": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "factual_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "alternate_move": [
+        91,
+        96,
+        92,
+        94
+      ],
+      "alternate_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "cue_only_move": [
+        90,
+        96,
+        92,
+        94
+      ],
+      "cue_only_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        90,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        87,
+        9
+      ],
+      "factual_mse": 0.007797071244567633
+    },
+    "screen_mub_min_73034_global": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "alternate_stay": [
+        3,
+        96,
+        86,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        91,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        86,
+        5
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        86,
+        8
+      ],
+      "factual_mse": 0.006852020975202322
+    },
+    "screen_mub_min_73034_identity": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        87,
+        90
+      ],
+      "factual_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        87,
+        1
+      ],
+      "alternate_stay": [
+        3,
+        96,
+        87,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        90,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        87,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        87,
+        1
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        87,
+        8
+      ],
+      "factual_mse": 0.007080338429659605
+    },
+    "screen_mub_min_73034_innovation": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        93,
+        96,
+        94,
+        94
+      ],
+      "factual_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_move": [
+        95,
+        96,
+        95,
+        96
+      ],
+      "alternate_stay": [
+        93,
+        96,
+        93,
+        96
+      ],
+      "cue_only_move": [
+        93,
+        96,
+        93,
+        96
+      ],
+      "cue_only_stay": [
+        93,
+        96,
+        93,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        94,
+        0
+      ],
+      "bank_only_stay": [
+        1,
+        96,
+        94,
+        3
+      ],
+      "factual_mse": 0.008990108966827393
+    },
+    "screen_mub_min_73034_none": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        87,
+        1
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        87,
+        9
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        91,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        86,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        87,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        87,
+        9
+      ],
+      "factual_mse": 0.006754068657755852
+    },
+    "screen_mub_min_73034_remap": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        87,
+        91
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        83,
+        3
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        86,
+        9
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        90,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        87,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        88,
+        0
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        87,
+        7
+      ],
+      "factual_mse": 0.006895420607179403
+    },
+    "screen_mub_min_73034_rigid": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        95,
+        96,
+        95,
+        95
+      ],
+      "factual_stay": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "alternate_move": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "alternate_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "cue_only_move": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "cue_only_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        96,
+        0
+      ],
+      "bank_only_stay": [
+        0,
+        96,
+        95,
+        1
+      ],
+      "factual_mse": 0.010739237070083618
+    },
+    "screen_mub_min_73034_stationary": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        77,
+        96,
+        85,
+        79
+      ],
+      "factual_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        92,
+        0
+      ],
+      "alternate_stay": [
+        10,
+        96,
+        84,
+        18
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        94,
+        0
+      ],
+      "cue_only_stay": [
+        8,
+        96,
+        85,
+        17
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        92,
+        0
+      ],
+      "bank_only_stay": [
+        10,
+        96,
+        84,
+        18
+      ],
+      "factual_mse": 0.008944959379732609
+    },
+    "screen_mub_min_73034_visual": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "alternate_stay": [
+        92,
+        96,
+        92,
+        95
+      ],
+      "cue_only_move": [
+        90,
+        96,
+        91,
+        95
+      ],
+      "cue_only_stay": [
+        91,
+        96,
+        92,
+        95
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        89,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        87,
+        9
+      ],
+      "factual_mse": 0.006754353176802397
+    },
+    "screen_mub_min_94673_centered": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        93
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        95
+      ],
+      "alternate_move": [
+        91,
+        96,
+        92,
+        94
+      ],
+      "alternate_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "cue_only_move": [
+        90,
+        96,
+        92,
+        93
+      ],
+      "cue_only_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        89,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        7
+      ],
+      "factual_mse": 0.007875481620430946
+    },
+    "screen_mub_min_94673_global": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        87,
+        92
+      ],
+      "factual_stay": [
+        90,
+        96,
+        90,
+        95
+      ],
+      "alternate_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        88,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        90,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        87,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        7
+      ],
+      "factual_mse": 0.006862313952296972
+    },
+    "screen_mub_min_94673_identity": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        87,
+        96,
+        89,
+        90
+      ],
+      "factual_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        87,
+        2
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        89,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        90,
+        0
+      ],
+      "cue_only_stay": [
+        2,
+        96,
+        89,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        87,
+        2
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        89,
+        8
+      ],
+      "factual_mse": 0.00687360018491745
+    },
+    "screen_mub_min_94673_innovation": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        93,
+        96,
+        94,
+        93
+      ],
+      "factual_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_move": [
+        95,
+        96,
+        95,
+        96
+      ],
+      "alternate_stay": [
+        92,
+        96,
+        92,
+        94
+      ],
+      "cue_only_move": [
+        93,
+        96,
+        93,
+        96
+      ],
+      "cue_only_stay": [
+        92,
+        96,
+        92,
+        94
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        94,
+        0
+      ],
+      "bank_only_stay": [
+        1,
+        96,
+        94,
+        3
+      ],
+      "factual_mse": 0.01004806999117136
+    },
+    "screen_mub_min_94673_none": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        91
+      ],
+      "factual_stay": [
+        90,
+        96,
+        90,
+        95
+      ],
+      "alternate_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        88,
+        7
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        90,
+        0
+      ],
+      "cue_only_stay": [
+        2,
+        96,
+        88,
+        5
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        7
+      ],
+      "factual_mse": 0.006917761173099279
+    },
+    "screen_mub_min_94673_remap": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        91
+      ],
+      "factual_stay": [
+        88,
+        96,
+        88,
+        96
+      ],
+      "alternate_move": [
+        2,
+        96,
+        82,
+        2
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        88,
+        9
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        89,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        87,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        88,
+        2
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        8
+      ],
+      "factual_mse": 0.007031705696135759
+    },
+    "screen_mub_min_94673_rigid": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        95,
+        96,
+        95,
+        95
+      ],
+      "factual_stay": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "alternate_move": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "alternate_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "cue_only_move": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "cue_only_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        96,
+        0
+      ],
+      "bank_only_stay": [
+        0,
+        96,
+        95,
+        1
+      ],
+      "factual_mse": 0.01083770114928484
+    },
+    "screen_mub_min_94673_stationary": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        79,
+        96,
+        87,
+        81
+      ],
+      "factual_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        92,
+        0
+      ],
+      "alternate_stay": [
+        10,
+        96,
+        88,
+        15
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        94,
+        0
+      ],
+      "cue_only_stay": [
+        8,
+        96,
+        87,
+        15
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        92,
+        0
+      ],
+      "bank_only_stay": [
+        10,
+        96,
+        88,
+        15
+      ],
+      "factual_mse": 0.008310744538903236
+    },
+    "screen_mub_min_94673_visual": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        91
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        95
+      ],
+      "alternate_move": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "alternate_stay": [
+        91,
+        96,
+        93,
+        93
+      ],
+      "cue_only_move": [
+        90,
+        96,
+        91,
+        94
+      ],
+      "cue_only_stay": [
+        93,
+        96,
+        94,
+        95
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        89,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        7
+      ],
+      "factual_mse": 0.006917404010891914
+    },
+    "screen_ridge_73034_centered": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        88,
+        96,
+        90,
+        93
+      ],
+      "factual_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "alternate_move": [
+        91,
+        96,
+        92,
+        95
+      ],
+      "alternate_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "cue_only_move": [
+        89,
+        96,
+        91,
+        94
+      ],
+      "cue_only_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        89,
+        1
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        88,
+        6
+      ],
+      "factual_mse": 0.008536475710570812
+    },
+    "screen_ridge_73034_global": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        87,
+        92
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "alternate_stay": [
+        3,
+        96,
+        87,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        91,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        87,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        87,
+        7
+      ],
+      "factual_mse": 0.006913378834724426
+    },
+    "screen_ridge_73034_identity": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        91
+      ],
+      "factual_stay": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        88,
+        1
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        89,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        92,
+        0
+      ],
+      "cue_only_stay": [
+        2,
+        96,
+        88,
+        5
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        88,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        89,
+        8
+      ],
+      "factual_mse": 0.006971977185457945
+    },
+    "screen_ridge_73034_innovation": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        93,
+        96,
+        94,
+        93
+      ],
+      "factual_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_move": [
+        88,
+        96,
+        88,
+        96
+      ],
+      "alternate_stay": [
+        91,
+        96,
+        91,
+        94
+      ],
+      "cue_only_move": [
+        85,
+        96,
+        85,
+        93
+      ],
+      "cue_only_stay": [
+        90,
+        96,
+        90,
+        94
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        94,
+        0
+      ],
+      "bank_only_stay": [
+        1,
+        96,
+        94,
+        3
+      ],
+      "factual_mse": 0.008409925736486912
+    },
+    "screen_ridge_73034_none": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        91
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        88,
+        7
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        91,
+        0
+      ],
+      "cue_only_stay": [
+        2,
+        96,
+        88,
+        5
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        86,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        7
+      ],
+      "factual_mse": 0.006782550364732742
+    },
+    "screen_ridge_73034_remap": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        91
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        2,
+        96,
+        83,
+        5
+      ],
+      "alternate_stay": [
+        5,
+        96,
+        88,
+        9
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        91,
+        0
+      ],
+      "cue_only_stay": [
+        2,
+        96,
+        88,
+        6
+      ],
+      "bank_only_move": [
+        1,
+        96,
+        90,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        8
+      ],
+      "factual_mse": 0.007135195191949606
+    },
+    "screen_ridge_73034_rigid": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        95,
+        96,
+        95,
+        95
+      ],
+      "factual_stay": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "alternate_move": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "alternate_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "cue_only_move": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "cue_only_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        96,
+        0
+      ],
+      "bank_only_stay": [
+        0,
+        96,
+        95,
+        1
+      ],
+      "factual_mse": 0.010887212119996548
+    },
+    "screen_ridge_73034_stationary": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        79,
+        96,
+        87,
+        80
+      ],
+      "factual_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        91,
+        0
+      ],
+      "alternate_stay": [
+        10,
+        96,
+        88,
+        16
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        94,
+        0
+      ],
+      "cue_only_stay": [
+        8,
+        96,
+        87,
+        16
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        91,
+        0
+      ],
+      "bank_only_stay": [
+        10,
+        96,
+        88,
+        16
+      ],
+      "factual_mse": 0.008638258092105389
+    },
+    "screen_ridge_73034_visual": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        91
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        92,
+        96,
+        92,
+        96
+      ],
+      "alternate_stay": [
+        93,
+        96,
+        93,
+        96
+      ],
+      "cue_only_move": [
+        89,
+        96,
+        89,
+        96
+      ],
+      "cue_only_stay": [
+        88,
+        96,
+        89,
+        95
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        88,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        7
+      ],
+      "factual_mse": 0.0067824446596205235
+    },
+    "screen_ridge_94673_centered": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        87,
+        96,
+        88,
+        90
+      ],
+      "factual_stay": [
+        90,
+        96,
+        90,
+        95
+      ],
+      "alternate_move": [
+        94,
+        96,
+        95,
+        95
+      ],
+      "alternate_stay": [
+        93,
+        96,
+        93,
+        96
+      ],
+      "cue_only_move": [
+        90,
+        96,
+        92,
+        94
+      ],
+      "cue_only_stay": [
+        93,
+        96,
+        93,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        88,
+        2
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        88,
+        7
+      ],
+      "factual_mse": 0.008358038030564785
+    },
+    "screen_ridge_94673_global": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        87,
+        91
+      ],
+      "factual_stay": [
+        89,
+        96,
+        89,
+        95
+      ],
+      "alternate_move": [
+        0,
+        96,
+        85,
+        2
+      ],
+      "alternate_stay": [
+        3,
+        96,
+        87,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        89,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        87,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        85,
+        2
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        87,
+        8
+      ],
+      "factual_mse": 0.007040360942482948
+    },
+    "screen_ridge_94673_identity": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        88,
+        90
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        88,
+        1
+      ],
+      "alternate_stay": [
+        4,
+        96,
+        88,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        91,
+        0
+      ],
+      "cue_only_stay": [
+        2,
+        96,
+        88,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        88,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        8
+      ],
+      "factual_mse": 0.007133224979043007
+    },
+    "screen_ridge_94673_innovation": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        93,
+        96,
+        94,
+        94
+      ],
+      "factual_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_move": [
+        86,
+        96,
+        89,
+        91
+      ],
+      "alternate_stay": [
+        92,
+        96,
+        92,
+        94
+      ],
+      "cue_only_move": [
+        82,
+        96,
+        85,
+        90
+      ],
+      "cue_only_stay": [
+        92,
+        96,
+        92,
+        94
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        94,
+        0
+      ],
+      "bank_only_stay": [
+        1,
+        96,
+        94,
+        2
+      ],
+      "factual_mse": 0.008637288585305214
+    },
+    "screen_ridge_94673_none": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        87,
+        90
+      ],
+      "factual_stay": [
+        89,
+        96,
+        89,
+        95
+      ],
+      "alternate_move": [
+        0,
+        96,
+        85,
+        2
+      ],
+      "alternate_stay": [
+        3,
+        96,
+        87,
+        8
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        89,
+        0
+      ],
+      "cue_only_stay": [
+        1,
+        96,
+        87,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        85,
+        2
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        87,
+        8
+      ],
+      "factual_mse": 0.007104482036083937
+    },
+    "screen_ridge_94673_remap": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        87,
+        91
+      ],
+      "factual_stay": [
+        91,
+        96,
+        91,
+        96
+      ],
+      "alternate_move": [
+        1,
+        96,
+        84,
+        2
+      ],
+      "alternate_stay": [
+        3,
+        96,
+        86,
+        10
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        88,
+        0
+      ],
+      "cue_only_stay": [
+        2,
+        96,
+        88,
+        6
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        88,
+        1
+      ],
+      "bank_only_stay": [
+        4,
+        96,
+        88,
+        8
+      ],
+      "factual_mse": 0.00725120073184371
+    },
+    "screen_ridge_94673_rigid": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        95,
+        96,
+        95,
+        95
+      ],
+      "factual_stay": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "alternate_move": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "alternate_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "cue_only_move": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "cue_only_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        96,
+        0
+      ],
+      "bank_only_stay": [
+        0,
+        96,
+        95,
+        1
+      ],
+      "factual_mse": 0.010992515832185745
+    },
+    "screen_ridge_94673_stationary": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        78,
+        96,
+        85,
+        81
+      ],
+      "factual_stay": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_move": [
+        0,
+        96,
+        92,
+        0
+      ],
+      "alternate_stay": [
+        9,
+        96,
+        86,
+        16
+      ],
+      "cue_only_move": [
+        0,
+        96,
+        94,
+        0
+      ],
+      "cue_only_stay": [
+        7,
+        96,
+        85,
+        15
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        92,
+        0
+      ],
+      "bank_only_stay": [
+        9,
+        96,
+        86,
+        16
+      ],
+      "factual_mse": 0.008687322027981281
+    },
+    "screen_ridge_94673_visual": {
+      "real_move": [
+        85,
+        96,
+        86,
+        90
+      ],
+      "real_stay": [
+        90,
+        96,
+        90,
+        96
+      ],
+      "factual_move": [
+        86,
+        96,
+        87,
+        90
+      ],
+      "factual_stay": [
+        89,
+        96,
+        89,
+        95
+      ],
+      "alternate_move": [
+        94,
+        96,
+        94,
+        96
+      ],
+      "alternate_stay": [
+        91,
+        96,
+        92,
+        95
+      ],
+      "cue_only_move": [
+        89,
+        96,
+        89,
+        94
+      ],
+      "cue_only_stay": [
+        90,
+        96,
+        91,
+        94
+      ],
+      "bank_only_move": [
+        0,
+        96,
+        86,
+        2
+      ],
+      "bank_only_stay": [
+        3,
+        96,
+        87,
+        8
+      ],
+      "factual_mse": 0.007103828247636557
+    }
+  },
+  "pooled": {
+    "none": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        85.75,
+        96.0,
+        87.25,
+        90.5
+      ],
+      "factual_stay": [
+        90.25,
+        96.0,
+        90.25,
+        95.5
+      ],
+      "alternate_move": [
+        0.0,
+        96.0,
+        86.0,
+        1.25
+      ],
+      "alternate_stay": [
+        3.75,
+        96.0,
+        87.5,
+        7.75
+      ],
+      "cue_only_move": [
+        0.0,
+        96.0,
+        90.25,
+        0.0
+      ],
+      "cue_only_stay": [
+        1.5,
+        96.0,
+        87.25,
+        5.5
+      ],
+      "bank_only_move": [
+        0.0,
+        96.0,
+        86.0,
+        1.25
+      ],
+      "bank_only_stay": [
+        3.75,
+        96.0,
+        87.5,
+        7.75
+      ],
+      "factual_mse": 0.0068897155579179525
+    },
+    "identity": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        86.25,
+        96.0,
+        88.0,
+        90.25
+      ],
+      "factual_stay": [
+        90.75,
+        96.0,
+        90.75,
+        96.0
+      ],
+      "alternate_move": [
+        0.0,
+        96.0,
+        87.5,
+        1.25
+      ],
+      "alternate_stay": [
+        3.75,
+        96.0,
+        88.25,
+        8.0
+      ],
+      "cue_only_move": [
+        0.0,
+        96.0,
+        90.75,
+        0.0
+      ],
+      "cue_only_stay": [
+        1.75,
+        96.0,
+        88.0,
+        5.75
+      ],
+      "bank_only_move": [
+        0.0,
+        96.0,
+        87.5,
+        1.25
+      ],
+      "bank_only_stay": [
+        3.75,
+        96.0,
+        88.25,
+        8.0
+      ],
+      "factual_mse": 0.007014785194769502
+    },
+    "global": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        85.75,
+        96.0,
+        86.75,
+        91.25
+      ],
+      "factual_stay": [
+        90.25,
+        96.0,
+        90.25,
+        95.5
+      ],
+      "alternate_move": [
+        0.0,
+        96.0,
+        85.75,
+        1.25
+      ],
+      "alternate_stay": [
+        3.25,
+        96.0,
+        87.0,
+        8.0
+      ],
+      "cue_only_move": [
+        0.0,
+        96.0,
+        90.25,
+        0.0
+      ],
+      "cue_only_stay": [
+        1.0,
+        96.0,
+        86.75,
+        5.75
+      ],
+      "bank_only_move": [
+        0.0,
+        96.0,
+        85.75,
+        1.25
+      ],
+      "bank_only_stay": [
+        3.25,
+        96.0,
+        87.0,
+        7.5
+      ],
+      "factual_mse": 0.006917018676176667
+    },
+    "remap": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        86.0,
+        96.0,
+        87.5,
+        91.0
+      ],
+      "factual_stay": [
+        90.25,
+        96.0,
+        90.25,
+        96.0
+      ],
+      "alternate_move": [
+        1.25,
+        96.0,
+        83.0,
+        3.0
+      ],
+      "alternate_stay": [
+        4.0,
+        96.0,
+        87.0,
+        9.25
+      ],
+      "cue_only_move": [
+        0.0,
+        96.0,
+        89.5,
+        0.0
+      ],
+      "cue_only_stay": [
+        1.5,
+        96.0,
+        87.5,
+        6.0
+      ],
+      "bank_only_move": [
+        0.25,
+        96.0,
+        88.5,
+        1.0
+      ],
+      "bank_only_stay": [
+        3.75,
+        96.0,
+        87.75,
+        7.75
+      ],
+      "factual_mse": 0.00707838055677712
+    },
+    "innovation": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        93.0,
+        96.0,
+        94.0,
+        93.5
+      ],
+      "factual_stay": [
+        94.0,
+        96.0,
+        94.0,
+        96.0
+      ],
+      "alternate_move": [
+        91.0,
+        96.0,
+        91.75,
+        94.75
+      ],
+      "alternate_stay": [
+        92.0,
+        96.0,
+        92.0,
+        94.5
+      ],
+      "cue_only_move": [
+        88.25,
+        96.0,
+        89.0,
+        93.75
+      ],
+      "cue_only_stay": [
+        91.75,
+        96.0,
+        91.75,
+        94.5
+      ],
+      "bank_only_move": [
+        0.0,
+        96.0,
+        94.0,
+        0.0
+      ],
+      "bank_only_stay": [
+        1.0,
+        96.0,
+        94.0,
+        2.75
+      ],
+      "factual_mse": 0.00902134831994772
+    },
+    "stationary": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        78.25,
+        96.0,
+        86.0,
+        80.25
+      ],
+      "factual_stay": [
+        94.0,
+        96.0,
+        94.0,
+        96.0
+      ],
+      "alternate_move": [
+        0.0,
+        96.0,
+        91.75,
+        0.0
+      ],
+      "alternate_stay": [
+        9.75,
+        96.0,
+        86.5,
+        16.25
+      ],
+      "cue_only_move": [
+        0.0,
+        96.0,
+        94.0,
+        0.0
+      ],
+      "cue_only_stay": [
+        7.75,
+        96.0,
+        86.0,
+        15.75
+      ],
+      "bank_only_move": [
+        0.0,
+        96.0,
+        91.75,
+        0.0
+      ],
+      "bank_only_stay": [
+        9.75,
+        96.0,
+        86.5,
+        16.25
+      ],
+      "factual_mse": 0.008645321009680629
+    },
+    "rigid": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        95.0,
+        96.0,
+        95.0,
+        95.0
+      ],
+      "factual_stay": [
+        96.0,
+        96.0,
+        96.0,
+        96.0
+      ],
+      "alternate_move": [
+        96.0,
+        96.0,
+        96.0,
+        96.0
+      ],
+      "alternate_stay": [
+        94.0,
+        96.0,
+        94.0,
+        96.0
+      ],
+      "cue_only_move": [
+        96.0,
+        96.0,
+        96.0,
+        96.0
+      ],
+      "cue_only_stay": [
+        94.0,
+        96.0,
+        94.0,
+        96.0
+      ],
+      "bank_only_move": [
+        0.0,
+        96.0,
+        96.0,
+        0.0
+      ],
+      "bank_only_stay": [
+        0.0,
+        96.0,
+        95.0,
+        1.0
+      ],
+      "factual_mse": 0.010864166542887688
+    },
+    "centered": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        86.5,
+        96.0,
+        88.0,
+        91.5
+      ],
+      "factual_stay": [
+        91.25,
+        96.0,
+        91.25,
+        95.5
+      ],
+      "alternate_move": [
+        91.75,
+        96.0,
+        92.75,
+        94.5
+      ],
+      "alternate_stay": [
+        92.25,
+        96.0,
+        92.25,
+        96.0
+      ],
+      "cue_only_move": [
+        89.75,
+        96.0,
+        91.75,
+        93.75
+      ],
+      "cue_only_stay": [
+        92.25,
+        96.0,
+        92.25,
+        96.0
+      ],
+      "bank_only_move": [
+        0.0,
+        96.0,
+        89.0,
+        1.25
+      ],
+      "bank_only_stay": [
+        3.5,
+        96.0,
+        87.75,
+        7.25
+      ],
+      "factual_mse": 0.008141766651533544
+    },
+    "visual": {
+      "real_move": [
+        85.0,
+        96.0,
+        86.0,
+        90.0
+      ],
+      "real_stay": [
+        90.0,
+        96.0,
+        90.0,
+        96.0
+      ],
+      "factual_move": [
+        85.75,
+        96.0,
+        87.25,
+        90.5
+      ],
+      "factual_stay": [
+        90.5,
+        96.0,
+        90.5,
+        95.5
+      ],
+      "alternate_move": [
+        92.5,
+        96.0,
+        92.5,
+        96.0
+      ],
+      "alternate_stay": [
+        91.75,
+        96.0,
+        92.5,
+        94.75
+      ],
+      "cue_only_move": [
+        89.5,
+        96.0,
+        90.0,
+        94.75
+      ],
+      "cue_only_stay": [
+        90.5,
+        96.0,
+        91.5,
+        94.75
+      ],
+      "bank_only_move": [
+        0.0,
+        96.0,
+        88.0,
+        1.25
+      ],
+      "bank_only_stay": [
+        3.75,
+        96.0,
+        87.5,
+        7.75
+      ],
+      "factual_mse": 0.006889507523737848
+    }
+  }
+}

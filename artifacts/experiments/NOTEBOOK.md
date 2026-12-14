@@ -17036,3 +17036,9 @@ The experimental writer uses a 256-dimensional mutually unbiased basis code for 
 Craftax's recorded sensor matched all 2,872,416 audited TRAIN/monitor and DEV frames. The compact and ridge memories share identical location buffers. On a corrupt trajectory, restoring donor selection alone cut archived pixel error 60–64% for the compact writer. In a fixed ridge world the compact excess came from physically wrong donors showing a different terrain type. Actual AP1 dreams also showed high-confidence camera motion disagreeing with their supplied displacement on about 7–8% of scored steps for both writers. The investigation includes paired outage recovery, a real-engine replay, read-strength interventions and a continuous-input probe.
 
 [Results and scope](20261212_location_diagnosis/RESULTS.md) · [Paired measurements](20261212_location_diagnosis/BENCHMARKS.md).
+
+### 2026-12-14 · One displacement for the dreamed scene and memory
+
+Across 512 matched 32-step trajectories on 64 Craftax episodes, correcting the visual displacement already present in the provisional denoiser estimate raised scene-to-memory endpoint agreement from 51.8% to 72.7% with ridge and 54.9% to 79.7% with compact. On independently generated paths, agreement with the recorded game endpoint changed from 40.2% to 41.8%. The correction improved both writers. Its change in the compact-minus-ridge archived-terrain gap was −0.14 points [−0.78, +0.41]. Separately adapted compact worlds recalled 6.25–6.42 points more old terrain under higher load. The four fixed-backbone swaps gave −2.59 points [−8.98, +3.26] for compact versus ridge. Keep ridge for AP1. The visual correction remains experimental.
+
+[Study and design](20261212_shared_dream_motion/RESULTS.md) · [Paired decisions](20261212_shared_dream_motion/DECISION.md).

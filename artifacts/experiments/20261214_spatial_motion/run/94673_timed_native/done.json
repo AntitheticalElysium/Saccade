@@ -1,0 +1,19 @@
+{
+  "seed": 94673,
+  "arm": "native",
+  "updates": 38,
+  "short": 28,
+  "long": 10,
+  "frames": 69632,
+  "peak_GiB": 3.60772705078125,
+  "seconds_since_resume": 188.3941887229994,
+  "resumed": 0,
+  "initial_sha": "773946e2a6960e8a9b937783b0618b09219e8088d12eed9e9a63b85adb95f446",
+  "delta_norms": {
+    "perception.p_out.weight": 0.0021363175474107265,
+    "denoiser.blocks.3.attn.qkv.weight": 0.22450286149978638,
+    "denoiser.blocks.7.attn.qkv.weight": 0.13322609663009644,
+    "denoiser.out.0.weight": 0.01285186130553484,
+    "denoiser.place.stores.0.W1.weight": 0.1351018100976944
+  }
+}

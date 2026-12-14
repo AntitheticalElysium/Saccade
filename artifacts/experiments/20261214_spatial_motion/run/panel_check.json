@@ -1,0 +1,47 @@
+{
+  "ordinary": {
+    "episodes": 32,
+    "prefix_lengths": [
+      128,
+      128,
+      128,
+      128,
+      128,
+      128,
+      128,
+      128
+    ],
+    "engine_valid": 0,
+    "engine_steps": 0
+  },
+  "load": {
+    "episodes": 16,
+    "prefix_lengths": [
+      608,
+      736,
+      800,
+      800
+    ],
+    "engine_valid": 16,
+    "engine_steps": 423
+  },
+  "replicate": {
+    "episodes": 16,
+    "prefix_lengths": [
+      1184,
+      1376,
+      1568,
+      2016
+    ],
+    "engine_valid": 15,
+    "engine_steps": 441
+  },
+  "overlap_with_screen": 0,
+  "train_overlap": 0,
+  "projection_shape": [
+    4,
+    2,
+    4,
+    2
+  ]
+}

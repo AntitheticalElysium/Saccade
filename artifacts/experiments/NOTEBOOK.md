@@ -17042,3 +17042,9 @@ Craftax's recorded sensor matched all 2,872,416 audited TRAIN/monitor and DEV fr
 Across 512 matched 32-step trajectories on 64 Craftax episodes, correcting the visual displacement already present in the provisional denoiser estimate raised scene-to-memory endpoint agreement from 51.8% to 72.7% with ridge and 54.9% to 79.7% with compact. On independently generated paths, agreement with the recorded game endpoint changed from 40.2% to 41.8%. The correction improved both writers. Its change in the compact-minus-ridge archived-terrain gap was −0.14 points [−0.78, +0.41]. Separately adapted compact worlds recalled 6.25–6.42 points more old terrain under higher load. The four fixed-backbone swaps gave −2.59 points [−8.98, +3.26] for compact versus ridge. Keep ridge for AP1. The visual correction remains experimental.
 
 [Study and design](20261212_shared_dream_motion/RESULTS.md) · [Paired decisions](20261212_shared_dream_motion/DECISION.md).
+
+### 2026-12-14 · Learned spatial attention for one dreamed movement
+
+Two matched pairs of 280 full updates with four ridge stores redirected temporal attention but failed the 15-step adoption test. Scene and memory agreed on 79.4% native, 79.9% spatial and 83.3% corrected paths at 15. At 32 these were 61.5%, 58.6% and 75.0%. Spatial raised recorded-motion image error 18.8% through 32. Measured training overhead was below timing variation. Keep the native recipe and the visual correction as a reference.
+
+[Study and gates](20261214_spatial_motion/RESULTS.md) · [Paired estimates](20261214_spatial_motion/run/results.json) · [Full cost](20261214_spatial_motion/run/price.json).

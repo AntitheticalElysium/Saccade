@@ -86,6 +86,18 @@ def run(var):
                 True,
             ),
         )
+    rotated = [OUT / f"screen_{s}_spatial_{var}.npz" for s in P.SEEDS]
+    disabled = [OUT / f"no_rotations_{s}_spatial_{var}.npz" for s in P.SEEDS]
+    if all(p.exists() for p in rotated + disabled):
+        on, off = combine(rotated), combine(disabled)
+        assert np.array_equal(on["ep"], off["ep"])
+        a, b = both(on), both(off)
+        z = np.ones(len(a))
+        result["switch_rotations_only"] = dict(
+            gains=int((a & ~b).sum()),
+            losses=int((~a & b).sum()),
+            paired=P.compare(on["ep"], [(x, z) for x in (b, a, b)])["spatial_native"],
+        )
     P.dump(OUT / "screens.json", result)
 
 

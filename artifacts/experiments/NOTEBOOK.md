@@ -17048,3 +17048,9 @@ Across 512 matched 32-step trajectories on 64 Craftax episodes, correcting the v
 Two matched pairs of 280 full updates with four ridge stores redirected temporal attention but failed the 15-step adoption test. Scene and memory agreed on 79.4% native, 79.9% spatial and 83.3% corrected paths at 15. At 32 these were 61.5%, 58.6% and 75.0%. Spatial raised recorded-motion image error 18.8% through 32. Measured training overhead was below timing variation. Keep the native recipe and the visual correction as a reference.
 
 [Study and gates](20261214_spatial_motion/RESULTS.md) · [Paired estimates](20261214_spatial_motion/run/results.json) · [Full cost](20261214_spatial_motion/run/price.json).
+
+### 2026-12-14 · A conditional movement variable inside AP1
+
+On all 384 original paired paths, training with paired viewpoints and factual preservation gave the spatial ridge model 85.7% scene-to-address agreement at 15 and 77.3% at 32, against 79.4% and 61.5% native. This required no visual correction. Independent replay position and archived terrain regressed. First errors included failing to clear a destination after an interaction. A fixed-weight intervention removed the early clearing problem and restored 15-step path accuracy but retained the terrain cost. Keep spatial RoPE experimental and leave canonical AP1 unchanged.
+
+[Study, controls and costs](20261214_shared_motion_variable/RESULTS.md) · [Intervention basis](20261214_shared_motion_variable/SOURCES.md) · [Independent counts](20261214_shared_motion_variable/run/verified.json).

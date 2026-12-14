@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from importlib import import_module
-import sys, json
+import sys
 import numpy as np
 
 P = import_module("artifacts.experiments.20261214_spatial_motion.stats")
@@ -64,36 +64,37 @@ def triplets(x, h, policy, extra=True, **where):
 
 
 def validate(files):
+    # The identities, commanded actions and reference trajectories are immutable.
+    # Quantify any numerical replay drift of the sampled paths independently.
     out = {}
+    categories = {k: [] for k in ("exact", "exact_move", "exact_rows")}
     for f in files:
         a = dict(np.load(f))
         b = dict(np.load(P.ROOT / f.name))
         sel = np.isin(a["driver"], P.ARMS)
         assert all(
             np.array_equal(a[k][sel], b[k])
-            for k in (
-                "episode",
-                "driver",
-                "action",
-                "policy",
-                "step",
-                "actual",
-                "h",
-                "fix",
-                "valid",
-                "ended",
-                "pose",
-                "path",
-            )
+            for k in ("episode", "driver", "action", "policy", "actual", "h", "valid")
         )
-        err = {}
-        for key, u in b.items():
-            v = a[key][sel]
-            if not np.array_equal(v, u):
-                assert u.dtype.kind == "f", key
-                err[key] = float(np.abs(v - u).max())
-        out[f.stem] = dict(rows=len(sel), old=int(sel.sum()), max_errors=err)
-    return out
+        diff = {k: np.any((a[k][sel] != v).reshape(len(v), -1), 1) for k, v in b.items()}
+        exact = np.ones(len(sel), bool)
+        step = np.ones(len(sel), bool)
+        rows = np.ones(len(sel), bool)
+        exact[sel] = ~(diff["step"] | diff["fix"] | diff["ended"])
+        step[sel] = ~diff["step"]
+        rows[sel] = ~np.any(np.stack(list(diff.values())), axis=0)
+        a["seed"] = np.full(len(sel), int(f.stem.split("_")[1]))
+        order = np.concatenate(
+            [P.trajectories(a, sel & (a["policy"] == tag)) for tag in np.unique(a["policy"])]
+        )
+        for key, label in [("exact", exact), ("exact_move", step), ("exact_rows", rows)]:
+            good = np.zeros(len(sel), bool)
+            good[order] = label[order].all(1, keepdims=True)
+            categories[key].append(good)
+        out[f.stem] = dict(
+            rows=len(sel), old=int(sel.sum()), different={k: int(x.sum()) for k, x in diff.items() if x.any()}
+        )
+    return out, {k: np.concatenate(v) for k, v in categories.items()}
 
 
 def main():
@@ -102,16 +103,24 @@ def main():
         return
     if "--partial" not in sys.argv:
         assert len(files) == 6
-    check = validate(files)
+    sensitivity = "--default-kernels" in sys.argv
+    if not sensitivity:
+        files = [(OUT / "pinned" / f.name) if (OUT / "pinned" / f.name).exists() else f for f in files]
+    check, subsets = validate(files)
     results = {"order": ORDER, "original_replay": check}
     x = P.stack(files)
+    x.update(subsets)
     for h in (15, 32):
         d = {"original": triplets(x, h, "sample", driver=P.ARMS)}
+        for key in subsets:
+            d[key] = triplets(x, h, "sample", **{key: True})
         for tag in ("sample", "own", "record", "engine"):
             d[tag] = triplets(x, h, tag)
         for k, values in [("panel", P.PANELS), ("seed", P.SEEDS), ("driver", ORDER)]:
             for v in values:
                 d[str(v)] = triplets(x, h, "sample", extra=False, **{k: v})
+        for seed in P.SEEDS:
+            d["old_" + str(seed)] = triplets(x, h, "sample", extra=False, seed=seed, driver=P.ARMS)
         d["DEV"] = triplets(x, h, "sample", panel=["ordinary", "load"])
         d["old_DEV"] = triplets(x, h, "sample", panel=["ordinary", "load"], driver=P.ARMS)
         d["fair_two"] = triplets(x, h, "sample", driver=["native", "learned"])
@@ -130,7 +139,17 @@ def main():
                     item["n"],
                 )
         results[h] = d
-    P.dump(OUT / ("progress.json" if "--partial" in sys.argv else "results.json"), results)
+    P.dump(
+        OUT
+        / (
+            "progress.json"
+            if "--partial" in sys.argv
+            else "sensitivity.json"
+            if sensitivity
+            else "results.json"
+        ),
+        results,
+    )
 
 
 if __name__ == "__main__":

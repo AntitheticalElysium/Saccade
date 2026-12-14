@@ -53,8 +53,17 @@ class ViewAdapter(nn.Module):
         nn.init.zeros_(self.net[-1].weight)
         nn.init.zeros_(self.net[-1].bias)
         self.context = None
+        if variant == "contrast":
+            self.register_buffer("mean_move", torch.zeros(den.action.num_embeddings, 2))
+            self.gain = nn.Linear(2, 192, bias=False)
+            nn.init.normal_(self.gain.weight, std=1.0)
+            self.net[-1].bias = None
 
-    def input(self, step, previous):
+    def input(self, step, previous, action=None):
+        if self.variant == "contrast":
+            innovation = step.float() - self.mean_move[action.clamp_min(0)]
+            self.modulation = self.gain(innovation)[:, :, None]
+
         # A query at the next place attends to previous observations and a learned-camera null.
         # Continuous in measured displacement. No enumerated motion alternatives at inference.
         with torch.autocast(step.device.type, enabled=False):
@@ -82,7 +91,11 @@ class ViewAdapter(nn.Module):
             return out
         h, kv = out
         x = h[:, :, : M.N]
-        z = self.net(torch.cat([F.layer_norm(x.float(), (self.width,)), self.context], -1))
+        features = torch.cat([F.layer_norm(x.float(), (self.width,)), self.context], -1)
+        if self.variant == "contrast":
+            z = self.net[2](self.net[1](self.net[0](features)) * self.modulation)
+        else:
+            z = self.net(features)
         return torch.cat([x + z.to(x.dtype), h[:, :, M.N :]], 2), kv
 
     def install(self, den):
@@ -109,7 +122,7 @@ class World(W.World):
         # Condition physical sampling and the subsequent fine pass. The standard commit
         # pass sees the finished image, as it did during collection.
         with T.autocast(self.device, self.cfg):
-            self.adapter.input(step if scene is None else scene, st.p)
+            self.adapter.input(step if scene is None else scene, st.p, c["prev_action"][:, t : t + 1])
         sample = M.sample
 
         def draw(*args, **kw):

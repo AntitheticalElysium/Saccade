@@ -1,6 +1,6 @@
 """Independent camera and sensor checks on the selected TRAIN examples. Geometry below is judge-only."""
 
-import torch, numpy as np, json
+import numpy as np, json
 from saccade import data as D, train as T
 from .core import OUT, B, dump
 

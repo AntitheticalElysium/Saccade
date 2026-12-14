@@ -1,7 +1,7 @@
 """Post-training intervention on the relative rotations at frozen weights, including the prefix."""
 
 import sys, inspect
-from .core import World, OUT
+from .core import World
 from . import screen
 
 

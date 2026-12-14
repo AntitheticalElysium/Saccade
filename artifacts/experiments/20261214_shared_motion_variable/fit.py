@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 import torch
 from saccade import data as D
-from .core import old, live, OUT, S, M, T, World, ViewAdapter, dump, path_for
+from .core import live, OUT, M, T, World, ViewAdapter, dump, path_for
 
 
 @torch.no_grad()
@@ -138,7 +138,7 @@ def training_step(w, model, buf, j, arm, variant, size, gen):
     kv = [tuple(dup(hist(f"{a}{i}")) for a in ("k", "v")) for i in (0, 1)]
     place = M.PlaceReads(den.place, {i: dup(pick(f"r{i}")) for i in range(len(den.place.stores))})
     place.pos = dup(pos - step) + views
-    model.input(views, dup(prev))
+    model.input(views, dup(prev), dup(pick("a")))
     with patch.object(den.record_read, "forward", lambda x: x):
         output = den.step((p, g, v), code, dup(pick("a")), memory, fix, dict(t=j, kv=kv), place=place)[0][0]
     model.context = None
@@ -148,7 +148,7 @@ def training_step(w, model, buf, j, arm, variant, size, gen):
     objective = (fact + second) / 2
     if variant == "light":
         objective = (4 * fact + second) / 5
-    if variant == "anchor":
+    if variant in ("anchor", "contrast"):
         matched = M.PlaceReads(den.place, {k: v[:size] for k, v in place.reads.items()})
         matched.pos = pos
         with torch.no_grad(), patch.object(den.record_read, "forward", lambda x: x):
@@ -183,6 +183,12 @@ def main(seed, arm, variants, updates=960, groups=22, size=32):
         torch.manual_seed(73571)
         gen = torch.Generator(device=w.device).manual_seed(73572)
         model = ViewAdapter(w.den, variant).cuda()
+        if variant == "contrast":
+            observed = buf["pos"][:, 8:] - buf["pos"][:, 7:-1]
+            command = buf["a"][:, 8:]
+            for cmd in command.unique():
+                model.mean_move[cmd] = observed[command == cmd].float().mean(0)
+            print("empirical mean", model.mean_move.tolist(), flush=True)
         hook = w.den.blocks[5].register_forward_hook(model.apply_hidden)
         opt = torch.optim.AdamW(model.parameters(), lr=1.6e-3, weight_decay=0.002)
         cost = []

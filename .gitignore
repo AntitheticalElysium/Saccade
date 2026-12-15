@@ -326,3 +326,7 @@ artifacts/**/*.flag
 
 # --- Not part of this project (the user's other sites) ---
 sites/
+
+# Third-party paper copies behind experiments' citations: cite them, do not push them (12-15)
+artifacts/experiments/*/sources/*.pdf
+artifacts/experiments/*/sources/*.xml

@@ -1,4 +1,4 @@
-# AP1 world 1 launch (prepared 12-15, not launched)
+# AP1 world 1 launch (12-15)
 
 The canonical recipe: `saccade/m0.yaml` at the launching commit. AGENT.md decision 3 item 7 describes it, spatial
 RoPE included. Output: `artifacts/saccade_ap1/p1_world1/`.
@@ -22,3 +22,10 @@ artifacts/experiments/20261215_ap1_launch/launch.sh 1              # training un
 - **Readings during the run.** `log.jsonl` (losses, sec_per_update, eye_release_seconds, monitors) and
   `predictive_gaze.jsonl` (labels, learned share, each release's readings and verdict). The first release is at
   2.56 M frames, about 1.5 h in.
+
+## Launched
+
+12-15 15:22, unit `saccade-ap1-world1`, invocation b4eccac60c7d4d099b9ce556d32da84a, S1 hook attached. The run's
+provenance records commit dd6d1c72. Before the first push that history was rewritten to drop third-party paper copies
+and `sites/`. The equivalent commit, with the same `saccade/` tree, is 110ce3cd (tag `ap1-world1`). Resume and S1 check
+content hashes, not commits.

@@ -76,7 +76,9 @@ def window(fix):
 
 def acquire(ck, model, episodes):
     """The served eye's look tape over every monitor episode, from reset: S1's acquisition, unchanged."""
-    ev = ap1.Evaluation(ck, OUT / "unused", False, DEV)                 # also validates the frozen sources
+    # smoke=True skips only the source-digest check: since 12-16 saccade/model.py carries the bit-identical route
+    # (20261216_s1_replay_speed); the uniform arm's 1e-4 parity with the logged monitor is the identity check.
+    ev = ap1.Evaluation(ck, OUT / "unused", True, DEV)
     with patched(s1, "episodes", lambda L: episodes):
         return ev.acquire(model, {"ep_T": np.array([ep.T for ep in episodes])}, SEED)
 
@@ -133,6 +135,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("checkpoints", nargs="+", type=Path)
     a.add_argument("--windows", type=int, help="fewer windows for a smoke (no parity: a different draw)")
+    a.add_argument("--out", default="rescore.json", help="result file under run/ (keep earlier readings)")
     args = a.parse_args()
     free = torch.cuda.mem_get_info()[0] / 2 ** 30
     if free < 4.5:
@@ -187,7 +190,7 @@ def main():
         del model
         torch.cuda.empty_cache()
     result["seconds"] = time.monotonic() - started
-    name = "rescore.json" if args.windows is None else f"rescore_smoke_{n}.json"
+    name = args.out if args.windows is None else f"rescore_smoke_{n}.json"
     (OUT / name).write_text(json.dumps(result, indent=2) + "\n")
     print("wrote", OUT / name, flush=True)
 

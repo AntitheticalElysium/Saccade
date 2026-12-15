@@ -1,0 +1,950 @@
+{
+ "path_under_63": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.7994791666666666,
+  "ref": 0.9666341145833334,
+  "diff": -0.16715494791666666,
+  "ci": [
+   -0.219482421875,
+   -0.1179178873697917
+  ]
+ },
+ "new_game": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.364501953125,
+  "ref": 0.2400974495701059,
+  "diff": 0.12440450355489412,
+  "ci": [
+   0.08172571898768187,
+   0.17042924184647804
+  ]
+ },
+ "rule_control": {
+  "n": 2410,
+  "games": 169,
+  "mean": 0.9817427385892116,
+  "ci": [
+   0.9656674435045354,
+   0.9939342121670224
+  ]
+ },
+ "all": {
+  "n": 145,
+  "seen": 107,
+  "never": 38,
+  "absent_whole_life": 31,
+  "at_root": 97,
+  "same_ground": 97,
+  "unseen_in_8": 5,
+  "recent_ground": 92,
+  "terrain_missed": 55,
+  "seen_ground_missed": 17,
+  "well_readable": 12,
+  "restored": 126,
+  "clear_effect": 12,
+  "previously_correct": 1,
+  "after_prior_visible": 89,
+  "awake": 142,
+  "accords_with_dream": 126,
+  "accords_with_real": 137,
+  "supported_both": 121,
+  "apparent_blocker": 26,
+  "apparent_blocker_stable": 20
+ },
+ "live": {
+  "n": 144,
+  "seen": 106,
+  "never": 38,
+  "absent_whole_life": 31,
+  "at_root": 96,
+  "same_ground": 96,
+  "unseen_in_8": 5,
+  "recent_ground": 91,
+  "terrain_missed": 55,
+  "seen_ground_missed": 17,
+  "well_readable": 12,
+  "restored": 125,
+  "clear_effect": 12,
+  "previously_correct": 1,
+  "after_prior_visible": 88,
+  "awake": 141,
+  "accords_with_dream": 125,
+  "accords_with_real": 136,
+  "supported_both": 120,
+  "apparent_blocker": 25,
+  "apparent_blocker_stable": 19
+ },
+ "direction_non_sleep": {
+  "n": 142,
+  "seen": 104,
+  "never": 38,
+  "absent_whole_life": 31,
+  "at_root": 94,
+  "same_ground": 94,
+  "unseen_in_8": 5,
+  "recent_ground": 89,
+  "terrain_missed": 55,
+  "seen_ground_missed": 17,
+  "well_readable": 12,
+  "restored": 123,
+  "clear_effect": 12,
+  "previously_correct": 1,
+  "after_prior_visible": 86,
+  "awake": 142,
+  "accords_with_dream": 126,
+  "accords_with_real": 137,
+  "supported_both": 121,
+  "apparent_blocker": 26,
+  "apparent_blocker_stable": 20
+ },
+ "unobserved": {
+  "n": 38,
+  "seen": 0,
+  "never": 38,
+  "absent_whole_life": 31,
+  "at_root": 0,
+  "same_ground": 0,
+  "unseen_in_8": 0,
+  "recent_ground": 0,
+  "terrain_missed": 33,
+  "seen_ground_missed": 0,
+  "well_readable": 0,
+  "restored": 37,
+  "clear_effect": 0,
+  "previously_correct": 0,
+  "after_prior_visible": 0,
+  "awake": 38,
+  "accords_with_dream": 38,
+  "accords_with_real": 38,
+  "supported_both": 38,
+  "apparent_blocker": 1,
+  "apparent_blocker_stable": 0
+ },
+ "known_stable": {
+  "n": 97,
+  "seen": 97,
+  "never": 0,
+  "absent_whole_life": 0,
+  "at_root": 89,
+  "same_ground": 97,
+  "unseen_in_8": 5,
+  "recent_ground": 92,
+  "terrain_missed": 17,
+  "seen_ground_missed": 17,
+  "well_readable": 12,
+  "restored": 81,
+  "clear_effect": 12,
+  "previously_correct": 1,
+  "after_prior_visible": 89,
+  "awake": 94,
+  "accords_with_dream": 80,
+  "accords_with_real": 89,
+  "supported_both": 75,
+  "apparent_blocker": 22,
+  "apparent_blocker_stable": 20
+ },
+ "unseen_whole_life": {
+  "n": 31,
+  "seen": 0,
+  "never": 31,
+  "absent_whole_life": 31,
+  "at_root": 0,
+  "same_ground": 0,
+  "unseen_in_8": 0,
+  "recent_ground": 0,
+  "terrain_missed": 26,
+  "seen_ground_missed": 0,
+  "well_readable": 0,
+  "restored": 31,
+  "clear_effect": 0,
+  "previously_correct": 0,
+  "after_prior_visible": 0,
+  "awake": 31,
+  "accords_with_dream": 31,
+  "accords_with_real": 31,
+  "supported_both": 31,
+  "apparent_blocker": 1,
+  "apparent_blocker_stable": 0
+ },
+ "changed_since": {
+  "n": 10,
+  "seen": 10,
+  "never": 0,
+  "absent_whole_life": 0,
+  "at_root": 8,
+  "same_ground": 0,
+  "unseen_in_8": 0,
+  "recent_ground": 0,
+  "terrain_missed": 5,
+  "seen_ground_missed": 0,
+  "well_readable": 0,
+  "restored": 8,
+  "clear_effect": 0,
+  "previously_correct": 0,
+  "after_prior_visible": 0,
+  "awake": 10,
+  "accords_with_dream": 8,
+  "accords_with_real": 10,
+  "supported_both": 8,
+  "apparent_blocker": 3,
+  "apparent_blocker_stable": 0
+ },
+ "never_unsupported": {
+  "n": 25,
+  "seen": 0,
+  "never": 25,
+  "absent_whole_life": 24,
+  "at_root": 0,
+  "same_ground": 0,
+  "unseen_in_8": 0,
+  "recent_ground": 0,
+  "terrain_missed": 25,
+  "seen_ground_missed": 0,
+  "well_readable": 0,
+  "restored": 24,
+  "clear_effect": 0,
+  "previously_correct": 0,
+  "after_prior_visible": 0,
+  "awake": 25,
+  "accords_with_dream": 25,
+  "accords_with_real": 25,
+  "supported_both": 25,
+  "apparent_blocker": 0,
+  "apparent_blocker_stable": 0
+ },
+ "stable_unsupported": {
+  "n": 26,
+  "seen": 26,
+  "never": 0,
+  "absent_whole_life": 0,
+  "at_root": 23,
+  "same_ground": 26,
+  "unseen_in_8": 3,
+  "recent_ground": 23,
+  "terrain_missed": 8,
+  "seen_ground_missed": 8,
+  "well_readable": 7,
+  "restored": 17,
+  "clear_effect": 7,
+  "previously_correct": 1,
+  "after_prior_visible": 23,
+  "awake": 23,
+  "accords_with_dream": 12,
+  "accords_with_real": 22,
+  "supported_both": 11,
+  "apparent_blocker": 4,
+  "apparent_blocker_stable": 4
+ },
+ "no_support": {
+  "n": 56,
+  "seen": 31,
+  "never": 25,
+  "absent_whole_life": 24,
+  "at_root": 28,
+  "same_ground": 26,
+  "unseen_in_8": 3,
+  "recent_ground": 23,
+  "terrain_missed": 34,
+  "seen_ground_missed": 8,
+  "well_readable": 7,
+  "restored": 44,
+  "clear_effect": 7,
+  "previously_correct": 1,
+  "after_prior_visible": 23,
+  "awake": 53,
+  "accords_with_dream": 40,
+  "accords_with_real": 52,
+  "supported_both": 39,
+  "apparent_blocker": 6,
+  "apparent_blocker_stable": 4
+ },
+ "no_support_moves": {
+  "n": 32,
+  "seen": 20,
+  "never": 12,
+  "absent_whole_life": 12,
+  "at_root": 17,
+  "same_ground": 17,
+  "unseen_in_8": 3,
+  "recent_ground": 14,
+  "terrain_missed": 18,
+  "seen_ground_missed": 5,
+  "well_readable": 5,
+  "restored": 26,
+  "clear_effect": 5,
+  "previously_correct": 0,
+  "after_prior_visible": 14,
+  "awake": 32,
+  "accords_with_dream": 24,
+  "accords_with_real": 32,
+  "supported_both": 24,
+  "apparent_blocker": 6,
+  "apparent_blocker_stable": 4
+ },
+ "no_support_terrain": {
+  "n": 21,
+  "seen": 8,
+  "never": 13,
+  "absent_whole_life": 12,
+  "at_root": 8,
+  "same_ground": 6,
+  "unseen_in_8": 0,
+  "recent_ground": 6,
+  "terrain_missed": 16,
+  "seen_ground_missed": 3,
+  "well_readable": 2,
+  "restored": 15,
+  "clear_effect": 2,
+  "previously_correct": 1,
+  "after_prior_visible": 6,
+  "awake": 21,
+  "accords_with_dream": 16,
+  "accords_with_real": 20,
+  "supported_both": 15,
+  "apparent_blocker": 0,
+  "apparent_blocker_stable": 0
+ },
+ "frequent": {
+  "n": 66,
+  "seen": 60,
+  "never": 6,
+  "absent_whole_life": 4,
+  "at_root": 57,
+  "same_ground": 60,
+  "unseen_in_8": 0,
+  "recent_ground": 60,
+  "terrain_missed": 8,
+  "seen_ground_missed": 6,
+  "well_readable": 2,
+  "restored": 60,
+  "clear_effect": 2,
+  "previously_correct": 0,
+  "after_prior_visible": 57,
+  "awake": 66,
+  "accords_with_dream": 64,
+  "accords_with_real": 62,
+  "supported_both": 60,
+  "apparent_blocker": 11,
+  "apparent_blocker_stable": 9
+ },
+ "creature": {
+  "n": 47,
+  "seen": 43,
+  "never": 4,
+  "absent_whole_life": 4,
+  "at_root": 43,
+  "same_ground": 43,
+  "unseen_in_8": 0,
+  "recent_ground": 43,
+  "terrain_missed": 0,
+  "seen_ground_missed": 0,
+  "well_readable": 0,
+  "restored": 45,
+  "clear_effect": 0,
+  "previously_correct": 0,
+  "after_prior_visible": 43,
+  "awake": 47,
+  "accords_with_dream": 47,
+  "accords_with_real": 47,
+  "supported_both": 47,
+  "apparent_blocker": 0,
+  "apparent_blocker_stable": 0
+ },
+ "no_support_consensus": {
+  "n": 41,
+  "seen": 20,
+  "never": 21,
+  "absent_whole_life": 21,
+  "at_root": 17,
+  "same_ground": 17,
+  "unseen_in_8": 3,
+  "recent_ground": 14,
+  "terrain_missed": 28,
+  "seen_ground_missed": 6,
+  "well_readable": 6,
+  "restored": 37,
+  "clear_effect": 6,
+  "previously_correct": 0,
+  "after_prior_visible": 14,
+  "awake": 39,
+  "accords_with_dream": 34,
+  "accords_with_real": 39,
+  "supported_both": 34,
+  "apparent_blocker": 6,
+  "apparent_blocker_stable": 4
+ },
+ "rate_never": {
+  "n": 220,
+  "games": 34,
+  "mean": 0.17272727272727273,
+  "ci": [
+   0.11156876151970986,
+   0.25807123655913966
+  ]
+ },
+ "excess_never": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.09895833333333333,
+  "ref": 0.017985026041666668,
+  "diff": 0.08097330729166667,
+  "ci": [
+   0.04703572591145833,
+   0.11922200520833333
+  ]
+ },
+ "rate_life_never": {
+  "n": 186,
+  "games": 27,
+  "mean": 0.16666666666666666,
+  "ci": [
+   0.10373116892826437,
+   0.2569454143389199
+  ]
+ },
+ "excess_life_never": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.08072916666666667,
+  "ref": 0.014973958333333334,
+  "diff": 0.06575520833333333,
+  "ci": [
+   0.03482869466145833,
+   0.10099487304687498
+  ]
+ },
+ "rate_older": {
+  "n": 34,
+  "games": 7,
+  "mean": 0.20588235294117646,
+  "ci": [
+   0.034482758620689655,
+   0.6363636363636364
+  ]
+ },
+ "excess_older": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.018229166666666668,
+  "ref": 0.0030110677083333335,
+  "diff": 0.015218098958333334,
+  "ci": [
+   0.000893147786458334,
+   0.034912109375
+  ]
+ },
+ "rate_known": {
+  "n": 1890,
+  "games": 189,
+  "mean": 0.051322751322751325,
+  "ci": [
+   0.038947375353120595,
+   0.06567340610618476
+  ]
+ },
+ "excess_known": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.25,
+  "ref": 0.20426432291666666,
+  "diff": 0.045735677083333336,
+  "ci": [
+   0.005208333333333333,
+   0.08838297526041661
+  ]
+ },
+ "rate_visible": {
+  "n": 1738,
+  "games": 189,
+  "mean": 0.051208285385500575,
+  "ci": [
+   0.03807306911585789,
+   0.06624485005846344
+  ]
+ },
+ "excess_visible": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.22916666666666666,
+  "ref": 0.19173177083333334,
+  "diff": 0.037434895833333336,
+  "ci": [
+   -0.0016276041666666667,
+   0.07853800455729158
+  ]
+ },
+ "rate_changed": {
+  "n": 180,
+  "games": 52,
+  "mean": 0.05555555555555555,
+  "ci": [
+   0.01587092731829574,
+   0.10439765458422172
+  ]
+ },
+ "excess_changed": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.026041666666666668,
+  "ref": 0.005208333333333333,
+  "diff": 0.020833333333333332,
+  "ci": [
+   0.0018697102864583342,
+   0.04329630533854164
+  ]
+ },
+ "rate_archive": {
+  "n": 134,
+  "games": 22,
+  "mean": 0.03731343283582089,
+  "ci": [
+   0.0,
+   0.09166666666666666
+  ]
+ },
+ "excess_archive": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.013020833333333334,
+  "ref": 0.009684244791666666,
+  "diff": 0.0033365885416666665,
+  "ci": [
+   -0.007486979166666667,
+   0.0166015625
+  ]
+ },
+ "rate_recent": {
+  "n": 18,
+  "games": 7,
+  "mean": 0.16666666666666666,
+  "ci": [
+   0.0,
+   0.4583333333333333
+  ]
+ },
+ "excess_recent": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.0078125,
+  "ref": 0.0028483072916666665,
+  "diff": 0.004964192708333333,
+  "ci": [
+   -0.0015462239583333333,
+   0.015706380208333332
+  ]
+ },
+ "unseen_terrain": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.033854166666666664,
+  "ref": 0.0,
+  "diff": 0.033854166666666664,
+  "ci": [
+   0.013020833333333334,
+   0.057291666666666664
+  ]
+ },
+ "unseen_creature": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.010416666666666666,
+  "ref": 0.008056640625,
+  "diff": 0.0023600260416666665,
+  "ci": [
+   0.0,
+   0.006673177083333333
+  ]
+ },
+ "unseen_moved": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.0546875,
+  "ref": 0.009928385416666666,
+  "diff": 0.044759114583333336,
+  "ci": [
+   0.016927083333333332,
+   0.0771504720052083
+  ]
+ },
+ "unseen_sleep": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.0,
+  "ref": 0.0,
+  "diff": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ]
+ },
+ "previous_terrain": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.015625,
+  "ref": 0.0,
+  "diff": 0.015625,
+  "ci": [
+   0.0026041666666666665,
+   0.033854166666666664
+  ]
+ },
+ "previous_creature": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.11197916666666667,
+  "ref": 0.09488932291666667,
+  "diff": 0.01708984375,
+  "ci": [
+   -0.009440104166666666,
+   0.044677734375
+  ]
+ },
+ "previous_moved": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.11458333333333333,
+  "ref": 0.10595703125,
+  "diff": 0.008626302083333334,
+  "ci": [
+   -0.028973388671875,
+   0.04858805338541661
+  ]
+ },
+ "previous_sleep": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.0078125,
+  "ref": 0.00341796875,
+  "diff": 0.00439453125,
+  "ci": [
+   -0.0028483072916666665,
+   0.013509114583333334
+  ]
+ },
+ "altered_terrain": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.005208333333333333,
+  "ref": 0.0,
+  "diff": 0.005208333333333333,
+  "ci": [
+   0.0,
+   0.015625
+  ]
+ },
+ "altered_creature": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.0,
+  "ref": 0.0,
+  "diff": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ]
+ },
+ "altered_moved": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.020833333333333332,
+  "ref": 0.005208333333333333,
+  "diff": 0.015625,
+  "ci": [
+   -0.0011413574218749993,
+   0.03646036783854164
+  ]
+ },
+ "altered_sleep": {
+  "n": 384,
+  "games": 192,
+  "mean": 0.0,
+  "ref": 0.0,
+  "diff": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ]
+ },
+ "context_all_known": {
+  "against_tape": {
+   "n": 300,
+   "games": 150,
+   "mean": 0.31,
+   "ref": 0.22010416666666666,
+   "diff": 0.08989583333333333,
+   "ci": [
+    0.041097733031326786,
+    0.14137085221215348
+   ]
+  },
+  "vs_new_game": {
+   "n": 300,
+   "games": 150,
+   "mean": 0.30182291666666666,
+   "ref": 0.2293452380952381,
+   "diff": 0.07247767857142856,
+   "ci": [
+    0.03219442244797095,
+    0.11616239148414584
+   ]
+  },
+  "support": {
+   "n": 300,
+   "games": 150,
+   "mean": 0.86,
+   "ref": 0.9730208333333333,
+   "diff": -0.11302083333333333,
+   "ci": [
+    -0.16348629641156096,
+    -0.06746676506286917
+   ]
+  }
+ },
+ "context_other": {
+  "against_tape": {
+   "n": 80,
+   "games": 40,
+   "mean": 0.6625,
+   "ref": 0.26640625,
+   "diff": 0.39609375,
+   "ci": [
+    0.265625,
+    0.5316509046052632
+   ]
+  },
+  "vs_new_game": {
+   "n": 80,
+   "games": 40,
+   "mean": 0.6177734375,
+   "ref": 0.2924231150793651,
+   "diff": 0.32535032242063494,
+   "ci": [
+    0.20276161900129921,
+    0.45514859167202903
+   ]
+  },
+  "support": {
+   "n": 80,
+   "games": 40,
+   "mean": 0.5625,
+   "ref": 0.941015625,
+   "diff": -0.378515625,
+   "ci": [
+    -0.5293852404862579,
+    -0.22712513389914318
+   ]
+  }
+ },
+ "lifetime_all_known": {
+  "against_tape": {
+   "n": 316,
+   "games": 158,
+   "mean": 0.3322784810126582,
+   "ref": 0.21855221518987342,
+   "diff": 0.1137262658227848,
+   "ci": [
+    0.06366423903517128,
+    0.16603604880712353
+   ]
+  },
+  "vs_new_game": {
+   "n": 316,
+   "games": 158,
+   "mean": 0.32253757911392406,
+   "ref": 0.2328900442033353,
+   "diff": 0.08964753491058873,
+   "ci": [
+    0.04857753027130836,
+    0.13356096510330703
+   ]
+  },
+  "support": {
+   "n": 316,
+   "games": 158,
+   "mean": 0.8449367088607594,
+   "ref": 0.9707278481012658,
+   "diff": -0.12579113924050633,
+   "ci": [
+    -0.1768119430796136,
+    -0.07764516785138431
+   ]
+  }
+ },
+ "lifetime_other": {
+  "against_tape": {
+   "n": 64,
+   "games": 32,
+   "mean": 0.640625,
+   "ref": 0.28564453125,
+   "diff": 0.35498046875,
+   "ci": [
+    0.2065972222222222,
+    0.5062524414062499
+   ]
+  },
+  "vs_new_game": {
+   "n": 64,
+   "games": 32,
+   "mean": 0.594482421875,
+   "ref": 0.2906901041666667,
+   "diff": 0.3037923177083333,
+   "ci": [
+    0.15904191080729166,
+    0.45395250862557657
+   ]
+  },
+  "support": {
+   "n": 64,
+   "games": 32,
+   "mean": 0.5625,
+   "ref": 0.9443359375,
+   "diff": -0.3818359375,
+   "ci": [
+    -0.5565482604679803,
+    -0.2126059234457673
+   ]
+  }
+ },
+ "visible_all_known": {
+  "against_tape": {
+   "n": 242,
+   "games": 121,
+   "mean": 0.30991735537190085,
+   "ref": 0.20674070247933884,
+   "diff": 0.10317665289256199,
+   "ci": [
+    0.05009864729703357,
+    0.15929036458333332
+   ]
+  },
+  "vs_new_game": {
+   "n": 242,
+   "games": 121,
+   "mean": 0.2886751033057851,
+   "ref": 0.2090958284140103,
+   "diff": 0.07957927489177481,
+   "ci": [
+    0.03418471600994196,
+    0.12984671445801796
+   ]
+  },
+  "support": {
+   "n": 242,
+   "games": 121,
+   "mean": 0.8471074380165289,
+   "ref": 0.9789514462809917,
+   "diff": -0.1318440082644628,
+   "ci": [
+    -0.19008154981135464,
+    -0.07880193969013631
+   ]
+  }
+ },
+ "visible_other": {
+  "against_tape": {
+   "n": 138,
+   "games": 69,
+   "mean": 0.5144927536231884,
+   "ref": 0.2703804347826087,
+   "diff": 0.2441123188405797,
+   "ci": [
+    0.14439046857619578,
+    0.34375
+   ]
+  },
+  "vs_new_game": {
+   "n": 138,
+   "games": 69,
+   "mean": 0.5080389492753623,
+   "ref": 0.3014219576719577,
+   "diff": 0.20661699160340466,
+   "ci": [
+    0.12062645793114549,
+    0.2942200579251828
+   ]
+  },
+  "support": {
+   "n": 138,
+   "games": 69,
+   "mean": 0.7101449275362319,
+   "ref": 0.9440670289855072,
+   "diff": -0.23392210144927536,
+   "ci": [
+    -0.3358203125,
+    -0.1363393257168459
+   ]
+  }
+ },
+ "known_stable_all_known": {
+  "against_tape": {
+   "n": 212,
+   "games": 106,
+   "mean": 0.3113207547169811,
+   "ref": 0.23245872641509435,
+   "diff": 0.0788620283018868,
+   "ci": [
+    0.02336371129587156,
+    0.13586342349439776
+   ]
+  },
+  "vs_new_game": {
+   "n": 212,
+   "games": 106,
+   "mean": 0.2986438679245283,
+   "ref": 0.24510987571129084,
+   "diff": 0.05353399221323746,
+   "ci": [
+    0.009627651729188948,
+    0.10051450655547779
+   ]
+  },
+  "support": {
+   "n": 212,
+   "games": 106,
+   "mean": 0.8773584905660378,
+   "ref": 0.9705188679245284,
+   "diff": -0.09316037735849056,
+   "ci": [
+    -0.14761598035369386,
+    -0.0429677220394737
+   ]
+  }
+ },
+ "known_stable_other": {
+  "against_tape": {
+   "n": 168,
+   "games": 84,
+   "mean": 0.47619047619047616,
+   "ref": 0.2265625,
+   "diff": 0.2496279761904762,
+   "ci": [
+    0.1628244887444515,
+    0.33970018696581195
+   ]
+  },
+  "vs_new_game": {
+   "n": 168,
+   "games": 84,
+   "mean": 0.4562872023809524,
+   "ref": 0.23948885109599394,
+   "diff": 0.21679835128495845,
+   "ci": [
+    0.13990959689304439,
+    0.29905855415619853
+   ]
+  },
+  "support": {
+   "n": 168,
+   "games": 84,
+   "mean": 0.6964285714285714,
+   "ref": 0.9609375,
+   "diff": -0.26450892857142855,
+   "ci": [
+    -0.359563619738695,
+    -0.1749973366477273
+   ]
+  }
+ }
+}

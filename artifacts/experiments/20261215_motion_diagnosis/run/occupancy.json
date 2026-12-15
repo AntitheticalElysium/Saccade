@@ -1,0 +1,758 @@
+{
+ "0.2": {
+  "all_real": {
+   "recall": {
+    "n": 7254,
+    "games": 179,
+    "mean": 0.8946787979046044,
+    "ci": [
+     0.8568636524059526,
+     0.9293394013429772
+    ]
+   },
+   "fpr": {
+    "n": 355626,
+    "games": 192,
+    "mean": 0.00023339125935673994,
+    "ci": [
+     0.0001349428074455388,
+     0.00034580042279112194
+    ]
+   },
+   "precision": {
+    "n": 6573,
+    "games": 175,
+    "mean": 0.9873725848166742,
+    "ci": [
+     0.9806596048724993,
+     0.9928329258745898
+    ]
+   },
+   "n": 362880
+  },
+  "target_real": {
+   "recall": {
+    "n": 94,
+    "games": 38,
+    "mean": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "fpr": {
+    "n": 2636,
+    "games": 190,
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "precision": {
+    "n": 94,
+    "games": 38,
+    "mean": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "n": 2730
+  },
+  "correct_steps": {
+   "recall": {
+    "n": 23,
+    "games": 11,
+    "mean": 0.7391304347826086,
+    "ci": [
+     0.42857142857142855,
+     1.0
+    ]
+   },
+   "fpr": {
+    "n": 2122,
+    "games": 187,
+    "mean": 0.000942507068803016,
+    "ci": [
+     0.0,
+     0.0030228226082290553
+    ]
+   },
+   "precision": {
+    "n": 19,
+    "games": 9,
+    "mean": 0.8947368421052632,
+    "ci": [
+     0.6363636363636364,
+     1.0
+    ]
+   },
+   "n": 2145
+  },
+  "all": {
+   "n": 145,
+   "games": 81,
+   "real_present": 47,
+   "real_decoded": 47,
+   "dream_decoded": 27,
+   "wrong": 74,
+   "inconsistent": {
+    "n": 145,
+    "games": 81,
+    "mean": 0.5103448275862069,
+    "ci": [
+     0.398841186800322,
+     0.6217948717948718
+    ]
+   },
+   "restored": 71,
+   "real_supported": 74,
+   "median": 6.747291791953103e-08
+  },
+  "no_prior_disagreement": {
+   "n": 121,
+   "games": 71,
+   "real_present": 37,
+   "real_decoded": 37,
+   "dream_decoded": 24,
+   "wrong": 61,
+   "inconsistent": {
+    "n": 121,
+    "games": 71,
+    "mean": 0.5041322314049587,
+    "ci": [
+     0.38654422164905566,
+     0.6220472440944882
+    ]
+   },
+   "restored": 61,
+   "real_supported": 61,
+   "median": 4.5144776805727815e-08
+  },
+  "successful_moves": {
+   "n": 74,
+   "games": 43,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 26,
+   "wrong": 26,
+   "inconsistent": {
+    "n": 74,
+    "games": 43,
+    "mean": 0.35135135135135137,
+    "ci": [
+     0.2153846153846154,
+     0.5
+    ]
+   },
+   "restored": 26,
+   "real_supported": 26,
+   "median": 3.293092959211208e-05
+  },
+  "missed_creature": {
+   "n": 47,
+   "games": 24,
+   "real_present": 47,
+   "real_decoded": 47,
+   "dream_decoded": 0,
+   "wrong": 47,
+   "inconsistent": {
+    "n": 47,
+    "games": 24,
+    "mean": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "restored": 45,
+   "real_supported": 47,
+   "median": 2.7906561506085836e-09
+  },
+  "blocked_terrain": {
+   "n": 21,
+   "games": 13,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 1,
+   "wrong": 1,
+   "inconsistent": {
+    "n": 21,
+    "games": 13,
+    "mean": 0.047619047619047616,
+    "ci": [
+     0.0,
+     0.17647058823529413
+    ]
+   },
+   "restored": 0,
+   "real_supported": 1,
+   "median": 2.530751075369153e-08
+  },
+  "restored": {
+   "n": 126,
+   "games": 71,
+   "real_present": 45,
+   "real_decoded": 45,
+   "dream_decoded": 26,
+   "wrong": 71,
+   "inconsistent": {
+    "n": 126,
+    "games": 71,
+    "mean": 0.5634920634920635,
+    "ci": [
+     0.44613636363636366,
+     0.6803364788538365
+    ]
+   },
+   "restored": 71,
+   "real_supported": 71,
+   "median": 3.4327612752349523e-08
+  },
+  "working_moves": {
+   "n": 1678,
+   "games": 158,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 2,
+   "wrong": 2,
+   "inconsistent": {
+    "n": 1678,
+    "games": 158,
+    "mean": 0.0011918951132300357,
+    "ci": [
+     0.0,
+     0.003921632747278112
+    ]
+   },
+   "restored": 2,
+   "real_supported": 2,
+   "median": 5.580186535070197e-09
+  },
+  "working_creature": {
+   "n": 19,
+   "games": 9,
+   "real_present": 19,
+   "real_decoded": 19,
+   "dream_decoded": 17,
+   "wrong": 2,
+   "inconsistent": {
+    "n": 19,
+    "games": 9,
+    "mean": 0.10526315789473684,
+    "ci": [
+     0.0,
+     0.36363636363636365
+    ]
+   },
+   "restored": 2,
+   "real_supported": 2,
+   "median": 0.9999979734420776
+  }
+ },
+ "0.5": {
+  "all_real": {
+   "recall": {
+    "n": 7254,
+    "games": 179,
+    "mean": 0.8712434518886132,
+    "ci": [
+     0.8274188221452261,
+     0.9118452548474668
+    ]
+   },
+   "fpr": {
+    "n": 355626,
+    "games": 192,
+    "mean": 4.49910861410583e-05,
+    "ci": [
+     1.685352308372281e-05,
+     7.880592143434124e-05
+    ]
+   },
+   "precision": {
+    "n": 6336,
+    "games": 173,
+    "mean": 0.9974747474747475,
+    "ci": [
+     0.9953502531060794,
+     0.9990966881928629
+    ]
+   },
+   "n": 362880
+  },
+  "target_real": {
+   "recall": {
+    "n": 94,
+    "games": 38,
+    "mean": 0.9787234042553191,
+    "ci": [
+     0.9285714285714286,
+     1.0
+    ]
+   },
+   "fpr": {
+    "n": 2636,
+    "games": 190,
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "precision": {
+    "n": 92,
+    "games": 37,
+    "mean": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "n": 2730
+  },
+  "correct_steps": {
+   "recall": {
+    "n": 23,
+    "games": 11,
+    "mean": 0.7391304347826086,
+    "ci": [
+     0.42857142857142855,
+     1.0
+    ]
+   },
+   "fpr": {
+    "n": 2122,
+    "games": 187,
+    "mean": 0.000942507068803016,
+    "ci": [
+     0.0,
+     0.0030228226082290553
+    ]
+   },
+   "precision": {
+    "n": 19,
+    "games": 9,
+    "mean": 0.8947368421052632,
+    "ci": [
+     0.6363636363636364,
+     1.0
+    ]
+   },
+   "n": 2145
+  },
+  "all": {
+   "n": 145,
+   "games": 81,
+   "real_present": 47,
+   "real_decoded": 47,
+   "dream_decoded": 26,
+   "wrong": 73,
+   "inconsistent": {
+    "n": 145,
+    "games": 81,
+    "mean": 0.503448275862069,
+    "ci": [
+     0.391304347826087,
+     0.6159420289855072
+    ]
+   },
+   "restored": 71,
+   "real_supported": 73,
+   "median": 6.747291791953103e-08
+  },
+  "no_prior_disagreement": {
+   "n": 121,
+   "games": 71,
+   "real_present": 37,
+   "real_decoded": 37,
+   "dream_decoded": 24,
+   "wrong": 61,
+   "inconsistent": {
+    "n": 121,
+    "games": 71,
+    "mean": 0.5041322314049587,
+    "ci": [
+     0.38654422164905566,
+     0.6220472440944882
+    ]
+   },
+   "restored": 61,
+   "real_supported": 61,
+   "median": 4.5144776805727815e-08
+  },
+  "successful_moves": {
+   "n": 74,
+   "games": 43,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 26,
+   "wrong": 26,
+   "inconsistent": {
+    "n": 74,
+    "games": 43,
+    "mean": 0.35135135135135137,
+    "ci": [
+     0.2153846153846154,
+     0.5
+    ]
+   },
+   "restored": 26,
+   "real_supported": 26,
+   "median": 3.293092959211208e-05
+  },
+  "missed_creature": {
+   "n": 47,
+   "games": 24,
+   "real_present": 47,
+   "real_decoded": 47,
+   "dream_decoded": 0,
+   "wrong": 47,
+   "inconsistent": {
+    "n": 47,
+    "games": 24,
+    "mean": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "restored": 45,
+   "real_supported": 47,
+   "median": 2.7906561506085836e-09
+  },
+  "blocked_terrain": {
+   "n": 21,
+   "games": 13,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 0,
+   "wrong": 0,
+   "inconsistent": {
+    "n": 21,
+    "games": 13,
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "restored": 0,
+   "real_supported": 0,
+   "median": 2.530751075369153e-08
+  },
+  "restored": {
+   "n": 126,
+   "games": 71,
+   "real_present": 45,
+   "real_decoded": 45,
+   "dream_decoded": 26,
+   "wrong": 71,
+   "inconsistent": {
+    "n": 126,
+    "games": 71,
+    "mean": 0.5634920634920635,
+    "ci": [
+     0.44613636363636366,
+     0.6803364788538365
+    ]
+   },
+   "restored": 71,
+   "real_supported": 71,
+   "median": 3.4327612752349523e-08
+  },
+  "working_moves": {
+   "n": 1678,
+   "games": 158,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 2,
+   "wrong": 2,
+   "inconsistent": {
+    "n": 1678,
+    "games": 158,
+    "mean": 0.0011918951132300357,
+    "ci": [
+     0.0,
+     0.003921632747278112
+    ]
+   },
+   "restored": 2,
+   "real_supported": 2,
+   "median": 5.580186535070197e-09
+  },
+  "working_creature": {
+   "n": 19,
+   "games": 9,
+   "real_present": 19,
+   "real_decoded": 19,
+   "dream_decoded": 17,
+   "wrong": 2,
+   "inconsistent": {
+    "n": 19,
+    "games": 9,
+    "mean": 0.10526315789473684,
+    "ci": [
+     0.0,
+     0.36363636363636365
+    ]
+   },
+   "restored": 2,
+   "real_supported": 2,
+   "median": 0.9999979734420776
+  }
+ },
+ "0.8": {
+  "all_real": {
+   "recall": {
+    "n": 7254,
+    "games": 179,
+    "mean": 0.850978770333609,
+    "ci": [
+     0.8036273315537729,
+     0.8950461764145843
+    ]
+   },
+   "fpr": {
+    "n": 355626,
+    "games": 192,
+    "mean": 5.6238857676322874e-06,
+    "ci": [
+     0.0,
+     1.4070082235420505e-05
+    ]
+   },
+   "precision": {
+    "n": 6175,
+    "games": 173,
+    "mean": 0.9996761133603239,
+    "ci": [
+     0.9991504941515128,
+     1.0
+    ]
+   },
+   "n": 362880
+  },
+  "target_real": {
+   "recall": {
+    "n": 94,
+    "games": 38,
+    "mean": 0.9787234042553191,
+    "ci": [
+     0.9285714285714286,
+     1.0
+    ]
+   },
+   "fpr": {
+    "n": 2636,
+    "games": 190,
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "precision": {
+    "n": 92,
+    "games": 37,
+    "mean": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "n": 2730
+  },
+  "correct_steps": {
+   "recall": {
+    "n": 23,
+    "games": 11,
+    "mean": 0.7391304347826086,
+    "ci": [
+     0.42857142857142855,
+     1.0
+    ]
+   },
+   "fpr": {
+    "n": 2122,
+    "games": 187,
+    "mean": 0.000942507068803016,
+    "ci": [
+     0.0,
+     0.0030228226082290553
+    ]
+   },
+   "precision": {
+    "n": 19,
+    "games": 9,
+    "mean": 0.8947368421052632,
+    "ci": [
+     0.6363636363636364,
+     1.0
+    ]
+   },
+   "n": 2145
+  },
+  "all": {
+   "n": 145,
+   "games": 81,
+   "real_present": 47,
+   "real_decoded": 47,
+   "dream_decoded": 26,
+   "wrong": 73,
+   "inconsistent": {
+    "n": 145,
+    "games": 81,
+    "mean": 0.503448275862069,
+    "ci": [
+     0.391304347826087,
+     0.6159420289855072
+    ]
+   },
+   "restored": 71,
+   "real_supported": 73,
+   "median": 6.747291791953103e-08
+  },
+  "no_prior_disagreement": {
+   "n": 121,
+   "games": 71,
+   "real_present": 37,
+   "real_decoded": 37,
+   "dream_decoded": 24,
+   "wrong": 61,
+   "inconsistent": {
+    "n": 121,
+    "games": 71,
+    "mean": 0.5041322314049587,
+    "ci": [
+     0.38654422164905566,
+     0.6220472440944882
+    ]
+   },
+   "restored": 61,
+   "real_supported": 61,
+   "median": 4.5144776805727815e-08
+  },
+  "successful_moves": {
+   "n": 74,
+   "games": 43,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 26,
+   "wrong": 26,
+   "inconsistent": {
+    "n": 74,
+    "games": 43,
+    "mean": 0.35135135135135137,
+    "ci": [
+     0.2153846153846154,
+     0.5
+    ]
+   },
+   "restored": 26,
+   "real_supported": 26,
+   "median": 3.293092959211208e-05
+  },
+  "missed_creature": {
+   "n": 47,
+   "games": 24,
+   "real_present": 47,
+   "real_decoded": 47,
+   "dream_decoded": 0,
+   "wrong": 47,
+   "inconsistent": {
+    "n": 47,
+    "games": 24,
+    "mean": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "restored": 45,
+   "real_supported": 47,
+   "median": 2.7906561506085836e-09
+  },
+  "blocked_terrain": {
+   "n": 21,
+   "games": 13,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 0,
+   "wrong": 0,
+   "inconsistent": {
+    "n": 21,
+    "games": 13,
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "restored": 0,
+   "real_supported": 0,
+   "median": 2.530751075369153e-08
+  },
+  "restored": {
+   "n": 126,
+   "games": 71,
+   "real_present": 45,
+   "real_decoded": 45,
+   "dream_decoded": 26,
+   "wrong": 71,
+   "inconsistent": {
+    "n": 126,
+    "games": 71,
+    "mean": 0.5634920634920635,
+    "ci": [
+     0.44613636363636366,
+     0.6803364788538365
+    ]
+   },
+   "restored": 71,
+   "real_supported": 71,
+   "median": 3.4327612752349523e-08
+  },
+  "working_moves": {
+   "n": 1678,
+   "games": 158,
+   "real_present": 0,
+   "real_decoded": 0,
+   "dream_decoded": 2,
+   "wrong": 2,
+   "inconsistent": {
+    "n": 1678,
+    "games": 158,
+    "mean": 0.0011918951132300357,
+    "ci": [
+     0.0,
+     0.003921632747278112
+    ]
+   },
+   "restored": 2,
+   "real_supported": 2,
+   "median": 5.580186535070197e-09
+  },
+  "working_creature": {
+   "n": 19,
+   "games": 9,
+   "real_present": 19,
+   "real_decoded": 19,
+   "dream_decoded": 17,
+   "wrong": 2,
+   "inconsistent": {
+    "n": 19,
+    "games": 9,
+    "mean": 0.10526315789473684,
+    "ci": [
+     0.0,
+     0.36363636363636365
+    ]
+   },
+   "restored": 2,
+   "real_supported": 2,
+   "median": 0.9999979734420776
+  }
+ }
+}

@@ -1,0 +1,969 @@
+{
+ "15": {
+  "paths": 384,
+  "first": 147,
+  "before_stop": 146,
+  "disagreements_first": 13,
+  "both_full_prefix_and_step_in_agreement": 116,
+  "first_confident_error": 9,
+  "prior_confident_error": 5,
+  "first_after_first_step": 146,
+  "median_first": 9.0,
+  "directional_first": {
+   "n": 145,
+   "games": 81,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 7,
+   "six_hit": 9,
+   "blind_camera_hit": 12,
+   "camera_hit": 10,
+   "both_follow_prior": 134,
+   "confident_and_follow_prior": 130,
+   "both_follow_real": 8,
+   "changed_terrain": 9,
+   "real_hit": 138,
+   "light_hit": 0,
+   "center_hit": 0,
+   "at_destination_hit": 126,
+   "mean_target_p_after": 0.8952266573905945,
+   "mean_target_p_before": 0.056794535368680954,
+   "after_real": 0.9648064970970154,
+   "real_terrain_hit": 138,
+   "dream_terrain_hit": 90,
+   "terrain_same_reader": 91,
+   "swapped_and_terrain_correct": 75
+  },
+  "first_all": {
+   "n": 147,
+   "games": 82,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 9,
+   "six_hit": 11,
+   "blind_camera_hit": 14,
+   "camera_hit": 12,
+   "both_follow_prior": 134,
+   "confident_and_follow_prior": 130,
+   "both_follow_real": 10,
+   "changed_terrain": 9,
+   "real_hit": 138,
+   "light_hit": 0,
+   "center_hit": 0,
+   "mean_target_p_before": 0.0691869854927063,
+   "after_real": 0.9651668071746826
+  },
+  "first_before_sampled_stop": {
+   "n": 146,
+   "games": 82,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 9,
+   "six_hit": 11,
+   "blind_camera_hit": 14,
+   "camera_hit": 12,
+   "both_follow_prior": 133,
+   "confident_and_follow_prior": 129,
+   "both_follow_real": 10,
+   "changed_terrain": 9,
+   "real_hit": 137,
+   "light_hit": 0,
+   "center_hit": 0,
+   "mean_target_p_before": 0.06962071359157562,
+   "after_real": 0.964978039264679
+  },
+  "first_if_no_prior_image_mismatch": {
+   "n": 123,
+   "games": 72,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 5,
+   "six_hit": 8,
+   "blind_camera_hit": 9,
+   "camera_hit": 7,
+   "both_follow_prior": 116,
+   "confident_and_follow_prior": 115,
+   "both_follow_real": 7,
+   "changed_terrain": 7,
+   "real_hit": 117,
+   "light_hit": 0,
+   "center_hit": 0,
+   "mean_target_p_before": 0.05243629962205887,
+   "after_real": 0.9781395792961121
+  },
+  "first_if_cameras_agreed": {
+   "n": 116,
+   "games": 68,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 0,
+   "six_hit": 1,
+   "blind_camera_hit": 2,
+   "camera_hit": 0,
+   "both_follow_prior": 116,
+   "confident_and_follow_prior": 115,
+   "both_follow_real": 0,
+   "changed_terrain": 7,
+   "real_hit": 116,
+   "light_hit": 0,
+   "center_hit": 0,
+   "at_destination_hit": 108,
+   "mean_target_p_after": 0.932889461517334,
+   "mean_target_p_before": 0.014263803139328957,
+   "after_real": 0.9951213598251343,
+   "real_terrain_hit": 112,
+   "dream_terrain_hit": 68,
+   "terrain_same_reader": 70,
+   "swapped_and_terrain_correct": 62
+  },
+  "first_confident": {
+   "n": 28,
+   "games": 21,
+   "movement_step_hit": 19,
+   "prior_mode_hit": 25,
+   "six_hit": 23,
+   "blind_camera_hit": 9,
+   "camera_hit": 9,
+   "both_follow_prior": 0,
+   "confident_and_follow_prior": 0,
+   "both_follow_real": 9,
+   "changed_terrain": 5,
+   "real_hit": 20,
+   "light_hit": 19,
+   "center_hit": 19,
+   "mean_target_p_before": 0.8559074997901917,
+   "after_real": 0.8927100896835327
+  },
+  "triggered": {
+   "n": 40,
+   "games": 28,
+   "movement_step_hit": 28,
+   "prior_mode_hit": 31,
+   "six_hit": 29,
+   "blind_camera_hit": 11,
+   "camera_hit": 11,
+   "both_follow_prior": 0,
+   "confident_and_follow_prior": 0,
+   "both_follow_real": 11,
+   "changed_terrain": 5,
+   "real_hit": 32,
+   "light_hit": 28,
+   "center_hit": 27,
+   "mean_target_p_before": 0.7882895469665527,
+   "after_real": 0.8986943960189819
+  },
+  "all": {
+   "n": 5760,
+   "games": 192,
+   "movement_step_hit": 5476,
+   "prior_mode_hit": 5480,
+   "six_hit": 5473,
+   "blind_camera_hit": 5284,
+   "camera_hit": 5284,
+   "both_follow_prior": 5523,
+   "confident_and_follow_prior": 5362,
+   "both_follow_real": 5273,
+   "changed_terrain": 178,
+   "real_hit": 5742,
+   "light_hit": 5476,
+   "center_hit": 5477,
+   "mean_target_p_before": 0.9508488774299622,
+   "after_real": 0.9961041212081909
+  },
+  "destination_vs_other": {
+   "n": 145,
+   "games": 81,
+   "mean": 0.8689655172413793,
+   "ref": 0.0005172413793103448,
+   "diff": 0.868448275862069,
+   "ci": [
+    0.7923210851648351,
+    0.9377306873669712
+   ]
+  },
+  "only_destination": 125,
+  "first_corrected": {
+   "n": 147,
+   "games": 82,
+   "mean": 0.9387755102040817,
+   "ci": [
+    0.8828125,
+    0.9841269841269841
+   ]
+  },
+  "where_real_works": {
+   "n": 138,
+   "games": 78,
+   "mean": 0.9130434782608695,
+   "ci": [
+    0.8439716312056738,
+    0.972027972027972
+   ]
+  },
+  "preceding_input": {
+   "quantile": {
+    "n": 2290,
+    "games": 190,
+    "mean": 0.9956331877729258,
+    "ref": 0.9366812227074236,
+    "diff": 0.05895196506550218,
+    "ci": [
+     0.0472366404614768,
+     0.07200357542400972
+    ]
+   },
+   "changed_on_right_step": {
+    "n": 2145,
+    "games": 187,
+    "mean": 0.0037296037296037296,
+    "ci": [
+     0.0013434690675915631,
+     0.00681937192659627
+    ]
+   },
+   "changed_on_wrong_step": {
+    "n": 145,
+    "games": 81,
+    "mean": 0.8689655172413793,
+    "ci": [
+     0.7925890985324948,
+     0.9380633083730427
+    ]
+   }
+  },
+  "single_swaps": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   34,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   23,
+   0,
+   38,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   31,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "on_first": {
+   "typical": 0.000594638753682375,
+   "true": 0.9997695088386536
+  },
+  "first_73034": {
+   "n": 76,
+   "games": 76,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 3,
+   "six_hit": 4,
+   "blind_camera_hit": 5,
+   "camera_hit": 4,
+   "both_follow_prior": 72,
+   "confident_and_follow_prior": 70,
+   "both_follow_real": 3,
+   "changed_terrain": 3,
+   "real_hit": 73,
+   "light_hit": 0,
+   "center_hit": 0,
+   "mean_target_p_before": 0.046883825212717056,
+   "after_real": 0.9750251770019531
+  },
+  "first_94673": {
+   "n": 71,
+   "games": 71,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 6,
+   "six_hit": 7,
+   "blind_camera_hit": 9,
+   "camera_hit": 8,
+   "both_follow_prior": 62,
+   "confident_and_follow_prior": 60,
+   "both_follow_real": 7,
+   "changed_terrain": 6,
+   "real_hit": 65,
+   "light_hit": 0,
+   "center_hit": 0,
+   "mean_target_p_before": 0.09306079149246216,
+   "after_real": 0.9546141028404236
+  },
+  "moved": {
+   "n": 74,
+   "games": 43,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 2,
+   "six_hit": 2,
+   "blind_camera_hit": 1,
+   "camera_hit": 1,
+   "both_follow_prior": 73,
+   "confident_and_follow_prior": 72,
+   "both_follow_real": 1,
+   "changed_terrain": 7,
+   "real_hit": 73,
+   "light_hit": 0,
+   "center_hit": 0,
+   "at_destination_hit": 63,
+   "mean_target_p_after": 0.8693446516990662,
+   "mean_target_p_before": 0.036608148366212845,
+   "after_real": 0.9939154386520386,
+   "real_terrain_hit": 70,
+   "dream_terrain_hit": 35,
+   "terrain_same_reader": 37,
+   "swapped_and_terrain_correct": 26
+  },
+  "prior_moved": {
+   "n": 1752,
+   "games": 163,
+   "movement_step_hit": 1678,
+   "prior_mode_hit": 1679,
+   "six_hit": 1671,
+   "blind_camera_hit": 1570,
+   "camera_hit": 1571,
+   "both_follow_prior": 1640,
+   "confident_and_follow_prior": 1595,
+   "both_follow_real": 1568,
+   "changed_terrain": 150,
+   "real_hit": 1749,
+   "light_hit": 1678,
+   "center_hit": 1678,
+   "at_destination_hit": 1735,
+   "mean_target_p_after": 0.9874129891395569,
+   "mean_target_p_before": 0.9552083611488342,
+   "after_real": 0.9953358173370361,
+   "real_terrain_hit": 1730,
+   "dream_terrain_hit": 1650,
+   "terrain_same_reader": 1654,
+   "swapped_and_terrain_correct": 1635
+  },
+  "terrain": {
+   "n": 21,
+   "games": 13,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 5,
+   "six_hit": 7,
+   "blind_camera_hit": 11,
+   "camera_hit": 9,
+   "both_follow_prior": 12,
+   "confident_and_follow_prior": 12,
+   "both_follow_real": 7,
+   "changed_terrain": 2,
+   "real_hit": 15,
+   "light_hit": 0,
+   "center_hit": 0,
+   "at_destination_hit": 15,
+   "mean_target_p_after": 0.8627364635467529,
+   "mean_target_p_before": 0.2587195336818695,
+   "after_real": 0.8560565114021301,
+   "real_terrain_hit": 20,
+   "dream_terrain_hit": 5,
+   "terrain_same_reader": 6,
+   "swapped_and_terrain_correct": 1
+  },
+  "prior_terrain": {
+   "n": 175,
+   "games": 67,
+   "movement_step_hit": 154,
+   "prior_mode_hit": 156,
+   "six_hit": 160,
+   "blind_camera_hit": 165,
+   "camera_hit": 162,
+   "both_follow_prior": 164,
+   "confident_and_follow_prior": 164,
+   "both_follow_real": 159,
+   "changed_terrain": 2,
+   "real_hit": 168,
+   "light_hit": 154,
+   "center_hit": 154,
+   "at_destination_hit": 167,
+   "mean_target_p_after": 0.9663411974906921,
+   "mean_target_p_before": 0.8933081030845642,
+   "after_real": 0.9742776155471802,
+   "real_terrain_hit": 169,
+   "dream_terrain_hit": 151,
+   "terrain_same_reader": 153,
+   "swapped_and_terrain_correct": 147
+  },
+  "sleep": {
+   "n": 3,
+   "games": 3,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 0,
+   "six_hit": 0,
+   "blind_camera_hit": 0,
+   "camera_hit": 0,
+   "both_follow_prior": 3,
+   "confident_and_follow_prior": 3,
+   "both_follow_real": 0,
+   "changed_terrain": 0,
+   "real_hit": 3,
+   "light_hit": 0,
+   "center_hit": 0,
+   "at_destination_hit": 3,
+   "mean_target_p_after": 0.9996686577796936,
+   "mean_target_p_before": 0.00018130207899957895,
+   "after_real": 1.0,
+   "real_terrain_hit": 3,
+   "dream_terrain_hit": 3,
+   "terrain_same_reader": 3,
+   "swapped_and_terrain_correct": 3
+  },
+  "prior_sleep": {
+   "n": 297,
+   "games": 47,
+   "movement_step_hit": 294,
+   "prior_mode_hit": 294,
+   "six_hit": 294,
+   "blind_camera_hit": 287,
+   "camera_hit": 288,
+   "both_follow_prior": 291,
+   "confident_and_follow_prior": 286,
+   "both_follow_real": 288,
+   "changed_terrain": 0,
+   "real_hit": 297,
+   "light_hit": 294,
+   "center_hit": 294,
+   "at_destination_hit": 297,
+   "mean_target_p_after": 0.9999966025352478,
+   "mean_target_p_before": 0.9899006485939026,
+   "after_real": 0.9999995827674866,
+   "real_terrain_hit": 292,
+   "dream_terrain_hit": 281,
+   "terrain_same_reader": 279,
+   "swapped_and_terrain_correct": 281
+  },
+  "creature": {
+   "n": 47,
+   "games": 24,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 0,
+   "six_hit": 0,
+   "blind_camera_hit": 0,
+   "camera_hit": 0,
+   "both_follow_prior": 46,
+   "confident_and_follow_prior": 43,
+   "both_follow_real": 0,
+   "changed_terrain": 0,
+   "real_hit": 47,
+   "light_hit": 0,
+   "center_hit": 0,
+   "at_destination_hit": 45,
+   "mean_target_p_after": 0.9438276290893555,
+   "mean_target_p_before": 0.0019691551569849253,
+   "after_real": 0.9653196930885315,
+   "real_terrain_hit": 45,
+   "dream_terrain_hit": 47,
+   "terrain_same_reader": 45,
+   "swapped_and_terrain_correct": 45
+  },
+  "prior_creature": {
+   "n": 66,
+   "games": 31,
+   "movement_step_hit": 19,
+   "prior_mode_hit": 19,
+   "six_hit": 19,
+   "blind_camera_hit": 19,
+   "camera_hit": 19,
+   "both_follow_prior": 65,
+   "confident_and_follow_prior": 62,
+   "both_follow_real": 19,
+   "changed_terrain": 0,
+   "real_hit": 66,
+   "light_hit": 19,
+   "center_hit": 19,
+   "at_destination_hit": 64,
+   "mean_target_p_after": 0.9588884711265564,
+   "mean_target_p_before": 0.2881696820259094,
+   "after_real": 0.9742131233215332,
+   "real_terrain_hit": 64,
+   "dream_terrain_hit": 66,
+   "terrain_same_reader": 64,
+   "swapped_and_terrain_correct": 64
+  },
+  "other": {
+   "n": 2,
+   "games": 1,
+   "movement_step_hit": 0,
+   "prior_mode_hit": 2,
+   "six_hit": 2,
+   "blind_camera_hit": 2,
+   "camera_hit": 2,
+   "both_follow_prior": 0,
+   "confident_and_follow_prior": 0,
+   "both_follow_real": 2,
+   "changed_terrain": 0,
+   "real_hit": 0,
+   "light_hit": 0,
+   "center_hit": 0,
+   "mean_target_p_before": 0.967639684677124,
+   "after_real": 0.9912815093994141
+  },
+  "prior_other": {
+   "n": 2586,
+   "games": 187,
+   "movement_step_hit": 2584,
+   "prior_mode_hit": 2586,
+   "six_hit": 2586,
+   "blind_camera_hit": 2542,
+   "camera_hit": 2544,
+   "both_follow_prior": 2541,
+   "confident_and_follow_prior": 2469,
+   "both_follow_real": 2543,
+   "changed_terrain": 0,
+   "real_hit": 2584,
+   "light_hit": 2584,
+   "center_hit": 2584,
+   "mean_target_p_before": 0.9998990893363953,
+   "after_real": 0.9999209046363831
+  },
+  "native_errors": {
+   "moved": 74,
+   "terrain": 21,
+   "sleep": 3,
+   "creature": 47,
+   "other": 2
+  },
+  "inside_errors": {
+   "moved": 80,
+   "terrain": 15,
+   "sleep": 2,
+   "creature": 47,
+   "other": 0
+  },
+  "mode_errors": {
+   "moved": 74,
+   "terrain": 20,
+   "sleep": 3,
+   "creature": 49,
+   "other": 0
+  },
+  "delay_errors": {
+   "moved": 74,
+   "terrain": 20,
+   "sleep": 2,
+   "creature": 47,
+   "other": 0
+  },
+  "active_risk": {
+   "mode": {
+    "n": 2290,
+    "games": 190,
+    "mean": 0.9379912663755459,
+    "ref": 0.9366812227074236,
+    "diff": 0.0013100436681222707,
+    "ci": [
+     -0.0013304212466474737,
+     0.004359245434819059
+    ]
+   },
+   "six": {
+    "n": 2290,
+    "games": 190,
+    "mean": 0.9362445414847161,
+    "ref": 0.9366812227074236,
+    "diff": -0.0004366812227074236,
+    "ci": [
+     -0.005684364744087793,
+     0.004370677147513614
+    ]
+   },
+   "blind": {
+    "n": 2290,
+    "games": 190,
+    "mean": 0.8912663755458515,
+    "ref": 0.9366812227074236,
+    "diff": -0.045414847161572056,
+    "ci": [
+     -0.07244349034813999,
+     -0.022154531351884523
+    ]
+   },
+   "visual": {
+    "n": 2290,
+    "games": 190,
+    "mean": 0.8908296943231441,
+    "ref": 0.9366812227074236,
+    "diff": -0.04585152838427948,
+    "ci": [
+     -0.07285650070765734,
+     -0.022371045902980273
+    ]
+   },
+   "six_mode": {
+    "n": 2290,
+    "games": 190,
+    "mean": 0.9362445414847161,
+    "ref": 0.9379912663755459,
+    "diff": -0.0017467248908296944,
+    "ci": [
+     -0.005472057066003455,
+     0.0017889287758181152
+    ]
+   }
+  },
+  "first_no_difference": {
+   "mode": {
+    "n": 2055,
+    "games": 187,
+    "mean": 0.9416058394160584,
+    "ref": 0.9411192214111922,
+    "diff": 0.00048661800486618007,
+    "ci": [
+     -0.001010611419909045,
+     0.0021949500004580253
+    ]
+   },
+   "six": {
+    "n": 2055,
+    "games": 187,
+    "mean": 0.940632603406326,
+    "ref": 0.9411192214111922,
+    "diff": -0.00048661800486618007,
+    "ci": [
+     -0.004784688995215311,
+     0.0035796304768850222
+    ]
+   },
+   "blind": {
+    "n": 2055,
+    "games": 187,
+    "mean": 0.9240875912408759,
+    "ref": 0.9411192214111922,
+    "diff": -0.0170316301703163,
+    "ci": [
+     -0.026133923541247488,
+     -0.008897509015993198
+    ]
+   },
+   "visual": {
+    "n": 2055,
+    "games": 187,
+    "mean": 0.9236009732360098,
+    "ref": 0.9411192214111922,
+    "diff": -0.017518248175182483,
+    "ci": [
+     -0.026245313336904125,
+     -0.009721767345948575
+    ]
+   },
+   "six_mode": {
+    "n": 2055,
+    "games": 187,
+    "mean": 0.940632603406326,
+    "ref": 0.9416058394160584,
+    "diff": -0.0009732360097323601,
+    "ci": [
+     -0.0045386351597051225,
+     0.002576091446909845
+    ]
+   }
+  },
+  "active_live": {
+   "mode": {
+    "n": 2286,
+    "games": 190,
+    "mean": 0.9383202099737533,
+    "ref": 0.937007874015748,
+    "diff": 0.0013123359580052493,
+    "ci": [
+     -0.0013339410240059244,
+     0.004364953806331591
+    ]
+   },
+   "six": {
+    "n": 2286,
+    "games": 190,
+    "mean": 0.9365704286964129,
+    "ref": 0.937007874015748,
+    "diff": -0.0004374453193350831,
+    "ci": [
+     -0.005686975970973405,
+     0.004376511448171109
+    ]
+   },
+   "blind": {
+    "n": 2286,
+    "games": 190,
+    "mean": 0.8928258967629047,
+    "ref": 0.937007874015748,
+    "diff": -0.044181977252843396,
+    "ci": [
+     -0.07005029571037653,
+     -0.02170767957000924
+    ]
+   },
+   "visual": {
+    "n": 2286,
+    "games": 190,
+    "mean": 0.8923884514435696,
+    "ref": 0.937007874015748,
+    "diff": -0.04461942257217848,
+    "ci": [
+     -0.07040671184871612,
+     -0.022143888706299512
+    ]
+   },
+   "six_mode": {
+    "n": 2286,
+    "games": 190,
+    "mean": 0.9365704286964129,
+    "ref": 0.9383202099737533,
+    "diff": -0.0017497812773403325,
+    "ci": [
+     -0.005483082597241832,
+     0.0017913121361397223
+    ]
+   }
+  },
+  "blind_probe": {
+   "mode": {
+    "n": 2145,
+    "games": 187,
+    "mean": 0.9981351981351981,
+    "ref": 1.0,
+    "diff": -0.0018648018648018648,
+    "ci": [
+     -0.0038480501425640985,
+     -0.00044146709728570143
+    ]
+   },
+   "six": {
+    "n": 2145,
+    "games": 187,
+    "mean": 0.9953379953379954,
+    "ref": 1.0,
+    "diff": -0.004662004662004662,
+    "ci": [
+     -0.009232404608164612,
+     -0.001018771796031019
+    ]
+   },
+   "blind": {
+    "n": 2145,
+    "games": 187,
+    "mean": 0.9459207459207459,
+    "ref": 1.0,
+    "diff": -0.05407925407925408,
+    "ci": [
+     -0.08306050443349051,
+     -0.029174603429231432
+    ]
+   },
+   "visual": {
+    "n": 2145,
+    "games": 187,
+    "mean": 0.9463869463869464,
+    "ref": 1.0,
+    "diff": -0.053613053613053616,
+    "ci": [
+     -0.08300192266716488,
+     -0.02887419487362175
+    ]
+   },
+   "six_mode": {
+    "n": 2145,
+    "games": 187,
+    "mean": 0.9953379953379954,
+    "ref": 0.9981351981351981,
+    "diff": -0.002797202797202797,
+    "ci": [
+     -0.00625,
+     0.0
+    ]
+   }
+  },
+  "error_archive_identical_shifts": {
+   "n": 4626,
+   "games": 121,
+   "mean": 0.7057933419801125,
+   "ref": 0.8910505836575876,
+   "diff": -0.18525724167747515,
+   "ci": [
+    -0.21381818268977504,
+    -0.1577651153919512
+   ]
+  },
+  "error_through_stop": {
+   "n": 384,
+   "games": 192,
+   "mean": 0.0,
+   "ref": 0.6197916666666666,
+   "diff": -0.6197916666666666,
+   "ci": [
+    -0.6822916666666666,
+    -0.5546875
+   ]
+  },
+  "inside_archive_identical_shifts": {
+   "n": 5364,
+   "games": 124,
+   "mean": 0.87248322147651,
+   "ref": 0.877889634601044,
+   "diff": -0.00540641312453393,
+   "ci": [
+    -0.009137510423682606,
+    -0.001893207238807433
+   ]
+  },
+  "inside_through_stop": {
+   "n": 384,
+   "games": 192,
+   "mean": 0.6276041666666666,
+   "ref": 0.6197916666666666,
+   "diff": 0.0078125,
+   "ci": [
+    -0.015625,
+    0.03125
+   ]
+  },
+  "mode_archive_identical_shifts": {
+   "n": 5576,
+   "games": 126,
+   "mean": 0.8782281205164992,
+   "ref": 0.8782281205164992,
+   "diff": 0.0,
+   "ci": [
+    -0.0028682337283722254,
+    0.0023250140539353165
+   ]
+  },
+  "mode_through_stop": {
+   "n": 384,
+   "games": 192,
+   "mean": 0.6223958333333334,
+   "ref": 0.6197916666666666,
+   "diff": 0.0026041666666666665,
+   "ci": [
+    -0.010416666666666666,
+    0.015625
+   ]
+  },
+  "delay_archive_identical_shifts": {
+   "n": 5411,
+   "games": 125,
+   "mean": 0.8710035113657365,
+   "ref": 0.8769173905008316,
+   "diff": -0.005913879135095177,
+   "ci": [
+    -0.009485350985917103,
+    -0.002465452171382802
+   ]
+  },
+  "delay_through_stop": {
+   "n": 384,
+   "games": 192,
+   "mean": 0.6302083333333334,
+   "ref": 0.6197916666666666,
+   "diff": 0.010416666666666666,
+   "ci": [
+    -0.0078125,
+    0.03125
+   ]
+  },
+  "address_archive_identical_shifts": {
+   "n": 5523,
+   "games": 125,
+   "mean": 0.877602752127467,
+   "ref": 0.8777838131450298,
+   "diff": -0.0001810610175629187,
+   "ci": [
+    -0.0017392213617833817,
+    0.0014142119796460013
+   ]
+  },
+  "address_through_stop": {
+   "n": 384,
+   "games": 192,
+   "mean": 0.5911458333333334,
+   "ref": 0.6197916666666666,
+   "diff": -0.028645833333333332,
+   "ci": [
+    -0.0546875,
+    -0.005208333333333333
+   ]
+  },
+  "visual_archive_identical_shifts": {
+   "n": 5398,
+   "games": 124,
+   "mean": 0.8868099296035569,
+   "ref": 0.8879214523897739,
+   "diff": -0.0011115227862171174,
+   "ci": [
+    -0.0036908313748994495,
+    0.0
+   ]
+  },
+  "visual_through_stop": {
+   "n": 384,
+   "games": 192,
+   "mean": 0.6171875,
+   "ref": 0.6197916666666666,
+   "diff": -0.0026041666666666665,
+   "ci": [
+    -0.0078125,
+    0.0
+   ]
+  }
+ }
+}

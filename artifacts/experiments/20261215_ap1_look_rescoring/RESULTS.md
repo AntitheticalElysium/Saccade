@@ -39,3 +39,26 @@
      - the HUD at 24.5% in total. Uniform puts 28.6% there.
    - **Why the release still passed it:** its guards (outcome and interior visual likelihood over rollouts) do not
      include one-step G1. From checkpoint 4 on, training uses 80% v2271 looks.
+
+## Checkpoint 5 (12-16, after S1)
+
+The question from checkpoint 5: did its uniform drop (0.00200 to 0.00175, −12.5%; P1.5 −5% over the same frames) come
+from the 40% eye's looks resembling uniform, or from a better world?
+- Command: `rescore.py ckpt_05.pt ckpt_03.pt --out rescore_ckpt05.json`. The shared tape is checkpoint 3's, v1021.
+- It ran after the route promotion with `smoke=True`, so only the source-digest check is skipped.
+- Checkpoint 5's uniform arm reproduces the logged monitor (0.0017491 against 0.0017491). Checkpoint 3 reproduces its
+  12-15 readings exactly: uniform 0.002131, own 0.001829.
+
+| Checkpoint | Uniform | Own eye | v1021's looks |
+|---|---:|---:|---:|
+| 3 | 0.002131 | 0.001829 (v1021) | 0.001829 |
+| 4 | 0.001998 | 0.002106 (v2271) | 0.001747 |
+| 5 | 0.001749 | 0.001746 (v2896) | **0.001620** |
+
+**Readings:**
+1. On identical looks the world improved 7.3% from checkpoint 4 to 5, more than P1.5's uniform 5%. Most of
+   checkpoint 5's drop is a better world. The rest of the uniform drop (about 5 points) is consistent with the training
+   looks moving toward uniform; this run does not isolate it.
+2. The 50% eye's looks are worth nothing for one-step prediction (0.001746 against uniform 0.001749). v1021's are worth
+   −7%. The served eyes after v1021 moved to looks that help the outcome forecasts the release test scores (S1: reward
+   −0.009 nats, termination halved) but not the next frame.

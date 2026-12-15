@@ -188,6 +188,7 @@ def test_stream_matches_native_and_never_commits_a_query(monkeypatch):
             cfg,
             R.generator(ev.dev, 7300000 + i),
             place=bank,
+            pos=bank.frame[0],
         )
         rec = model.record.scan(get("p"), torch.zeros(1, 1, dtype=torch.bool), rec)[1][:, -1]
     direct = R.draw(ev, model, cache, bank, get("prev_action"), get("bp"), rec[:, None], 5000000 + t * 5)

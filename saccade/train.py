@@ -186,7 +186,8 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
         memory = model.belief.memory(b_pred) if rin is None else (model.belief.memory(b_pred), rin)
         run = None if place is None else model.denoiser.place.run(place, t["position"], t["ts"], fix, t["episode"], t["valid"], P)
         g1 = M.shortcut_loss(model.denoiser, x0, t["prev_action"], memory, fix, t["episode"], t["valid"], sc,
-                             torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run)[:, P:].mean()
+                             torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run,
+                             pos=t.get("position"))[:, P:].mean()
         if gaze_credit is not None:
             gaze_credit(x0, t["prev_action"], memory, fix, run)
         bp, cells = b_pred[:, P:], M.window(fix[:, P:])
@@ -367,7 +368,7 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                     run = place.run(st, get(c["position"]), get(c["ts"]), get(c["fixation"]), get(c["episode"]), ok, P)
                     M.place_context(model.denoiser, tuple(get(z) for z in Pe.parts()), get(c["prev_action"]),
                                     mc if rin is None else (mc, torch.stack([rin[u] for u in j.tolist()], 1).to(dev)),
-                                    get(c["fixation"]), get(c["episode"]), ok, run, cfg, gc)
+                                    get(c["fixation"]), get(c["episode"]), ok, run, cfg, gc, pos=get(c["position"]))
                     for s_, r in run.reads.items():
                         reads.setdefault(s_, []).append(r[:, P:])
                     st = run.next_state()
@@ -387,7 +388,8 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                 l = M.shortcut_loss(model.denoiser, x0, rep(c["prev_action"]), mem if rin is None else (mem, rw),
                                     rep(c["fixation"]), rep(c["episode"]), rep(c["valid"]), e["shortcut"],
                                     torch.zeros(len(levels), dtype=torch.bool, device=dev), False, lv, noise,
-                                    place=M.PlaceReads(place, {s_: rep(r) for s_, r in reads.items()}) if place else None)
+                                    place=M.PlaceReads(place, {s_: rep(r) for s_, r in reads.items()}) if place else None,
+                                    pos=rep(c["position"]) if "position" in c else None)
                 losses.append(l[:, -1].float().cpu())
     L = torch.stack(losses)                                              # [windows, levels]
     tok = torch.cat(toks)

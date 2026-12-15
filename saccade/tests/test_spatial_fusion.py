@@ -65,7 +65,7 @@ def test_native_future_gradient_after_real_full_objective_warmup():
     b=M.M0(cfg).to(dev); rng=torch.cuda.get_rng_state()
     M.SpatialFusion(16,64,8,128,3.)
     assert torch.equal(rng,torch.cuda.get_rng_state())
-    split=D.load_split(cfg); streams=D.Streams(split['train'][:16],2,8,seed=1)
+    split=D.load_split(cfg); streams=D.Streams(split['train'][:16],2,8,seed=1,sensor=cfg['memory']['sensor'])
     opt=torch.optim.AdamW(b.param_groups(),lr=cfg['optimizer']['lr'])
     carry=b.belief.initial(2,dev); cache=torch.zeros(2,9,256,device=dev); record=b.record.zero(2,dev)
     for _ in range(8):

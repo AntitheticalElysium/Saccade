@@ -49,7 +49,9 @@ def rotate(x,cos,sin):
     return torch.stack((a*cos-b*sin,a*sin+b*cos),-1).flatten(-2).to(x.dtype)
 
 
-def current_tokens(den,base,belief,rotary):
+def current_tokens(den,base,belief,rotary,spatial=None):
+    """The frame's physical tokens through the eight blocks, as Denoiser.step computes them for this frame alone.
+    rotary: the spatial layers' (cos, sin); spatial: the temporal layers' per stream (spatial RoPE), or None."""
     coarse,light,*mods=base
     x=torch.cat((coarse,light,belief+den.kind[3]),-2)
     mix=FU.eye_modulate                                                  # x*(1+m)+y, or x+m*y; fused on CUDA (fused.py)
@@ -61,7 +63,8 @@ def current_tokens(den,base,belief,rotary):
         q,k=attn.qn(q),attn.kn(k)
         if not blk.temporal:
             q,k=rotate(q,*rotary),rotate(k,*rotary)
-        # With one frame, temporal relative phase is zero.
+        elif spatial is not None:                                        # one frame: its frame bands cancel, its cells'
+            q,k=rotate(q,*spatial),rotate(k,*spatial)                    # location phases don't
         x=mix(x,gate,attn.attend(q,k,v),True)
         x=mix(x,gate2,blk.mlp(mix(blk.n2(x),scale2,shift2,False)),True)
     return den.final_norm(x)[:,0,:M.N]
@@ -105,7 +108,7 @@ class Rollout:
             width=len(base)
 
             def run():
-                raw,p,v,rst,pred,first,valid,reward,done,action,uniform,*tail=self.buffers
+                raw,p,v,rst,pred,first,valid,reward,done,action,uniform,pos,*tail=self.buffers
                 fixed=tail[:width]
                 tail=tail[width:]
                 carry=[]
@@ -114,7 +117,11 @@ class Rollout:
                     tail=tail[n:]
                 with torch.autocast("cuda",torch.bfloat16,enabled=self.autocast,cache_enabled=False):
                     memory=model.belief.memory((pred*(~first)[:,None])[:,None])
-                    feature=take_windows(current_tokens(den,fixed,memory,self.rotary), self.windows)
+                    spatial=None
+                    if den.spatial:
+                        a=den.time_angles(pos.new_zeros((),dtype=torch.float),pos[:,None]).unsqueeze(-3)
+                        spatial=a.cos(),a.sin()
+                    feature=take_windows(current_tokens(den,fixed,memory,self.rotary,spatial), self.windows)
                     with torch.autocast("cuda",enabled=False):
                         prob=probabilities(self.head,feature,self.mean,self.std,self.temperature,self.mixture)
                         prob=torch.where((valid&~first)[:,None],prob,torch.full_like(prob,1/len(self.centres)))
@@ -167,7 +174,8 @@ class Rollout:
                 current=rst[:,t-left:t-left+1].contiguous()
                 args=(data["frames"][:,t].contiguous(),sl(p),sl(v),current,pred,data["first"][:,t].contiguous(),
                       data["valid"][:,t].contiguous(),*(sl(data[k]) for k in ("reward","terminated","action")),
-                      uniform[:,t-pre].contiguous())
+                      uniform[:,t-pre].contiguous(),data["position"][:,t].contiguous() if "position" in data else
+                      torch.zeros((len(uniform),2),dtype=torch.long,device=self.device))
                 look,pr,pred,carry,feat=self.step(args,carry,tuple(z[t-left] for z in base))
                 audit.after(t,prev,feat,(sl(pc),sl(g0),sl(vc)),current)
                 selected.append(look.clone())

@@ -330,3 +330,10 @@ is AP1. That is P1.5's world, the four place stores and the past-glimpse route, 
 head. The eye is taught in shadow from the start, released at 80% learned / 20% uniform on its first qualified
 checkpoint and used at 100%. Training runs on fused CUDA kernels. Design: AGENT.md decision 3 item 7. The P1-F4 recipe
 with the chooser runs from commit c4db2683.
+
+### 2026-12-15 — Spatial RoPE in AP1
+
+The user: the temporal layers' 16 slowest frame bands carry the place memory's location phases at the frame's position
+(`denoiser.spatial_rope: 16`). Their reason: those bands are constant across the window's four-frame lag, so they were
+unused. Codex's continuations found no benefit of its own and a rollout cost; from scratch it is untested, and S1 reports
+the address-held control. The look pass applies the same rotations. Design: AGENT.md decision 3 item 7.

@@ -63,8 +63,6 @@ def pick_bank(bank, ix, fix):
     # Only the query is used. The gathered fork is never advanced or committed.
     out = bank.fork()
     out.frame = tuple(x.index_select(0, ix) for x in bank.frame)
-    if hasattr(bank, "pos"):
-        out.pos = out.frame[0]
     out.values = [v.index_select(0, ix) for v in bank.values]
     out.look(fix)
     return out
@@ -90,7 +88,7 @@ def draw(evaluation, model, cache, bank, command, bp, record, seed):
         g = generator(device, seed + 1)
         pc, vc = M.context_noise((p, v), eye.context / den.k_max, g)
         u = torch.rand(command.shape, dtype=torch.float64, generator=g, device=device)
-        return sample_fixation(eye, pc, vc, command, memory, u)
+        return sample_fixation(eye, pc, vc, command, memory, u, bank.frame[0])
 
     shape = [(M.N, den.inp[0].in_features), (M.G, den.inp[1].in_features), (den.inp[2].in_features,)]
     head = model.outcome
@@ -109,6 +107,7 @@ def draw(evaluation, model, cache, bank, command, bp, record, seed):
         generator(device, seed),
         choose=choose,
         place=bank,
+        pos=bank.frame[0],
     )
     return dict(p=p[:, 0], v=v[:, 0], g=crop[:, 0], fix=fix[:, 0], r=reward[:, 0], term=stop[:, 0])
 
@@ -316,6 +315,7 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
                         cfg,
                         generator(dev, 7300000 + gidx * 50000 + t),
                         place=bank,
+                        pos=bank.frame[0],
                     )
                     previous = pos
                 if controls or tests:

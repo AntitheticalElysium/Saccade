@@ -77,12 +77,16 @@ def groups(lengths, lanes=16, limit=4096):
         left += size
 
 
-def sample_fixation(rollout, pc, vc, command, memory, u):
+def sample_fixation(rollout, pc, vc, command, memory, u, pos):
     den = rollout.model.denoiser
     tc = rollout.context
     code = torch.full_like(command, M.shortcut_code(tc, den.k_max.bit_length() - 1, den.k_max))
     base = GR.physical_base(den, pc, vc, memory[1], code, command)
-    features = GR.take_windows(GR.current_tokens(den, base, memory[0], rollout.rotary), rollout.windows)
+    spatial = None
+    if den.spatial:                                                      # the look pass's temporal rotations (spatial RoPE)
+        a = den.time_angles(pos.new_zeros((), dtype=torch.float), pos).unsqueeze(-3)
+        spatial = a.cos(), a.sin()
+    features = GR.take_windows(GR.current_tokens(den, base, memory[0], rollout.rotary, spatial), rollout.windows)
     with torch.autocast(pc.device.type, enabled=False):
         probs = GR.probabilities(
             rollout.head, features, rollout.mean, rollout.std, rollout.temperature, rollout.mixture
@@ -160,7 +164,7 @@ class Evaluation:
                 [(i, i + 1, t, 1, 1) if t <= ep.T else None for t in range(width)]
                 for i, ep in enumerate(group)
             ]
-            data = T.tensors(D.gather(group, rows), self.dev)
+            data = T.tensors(D.gather(group, rows, sensor=self.cfg["memory"]["sensor"]), self.dev)
             # Rebuilding the small recording graph when batch size changes keeps its state shapes exact.
             if b != size:
                 eye = self.rollout(model)

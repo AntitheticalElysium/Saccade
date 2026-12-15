@@ -14,6 +14,7 @@ def historical_cfg():
         cfg.pop(key)                                                     # Mamba-2, unrouted (AP1 adds them, 12-10)
     for key in ('mixer','mamba3'):
         cfg['belief'].pop(key)
+    cfg['denoiser'].pop('spatial_rope')
     for key in ('route_by_role','harmoniser_fixed_point_rate'):
         cfg['losses'].pop(key)
     cfg['p1']['change_targets_dir']='artifacts/saccade_full_frame_change/targets';return cfg

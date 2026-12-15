@@ -155,8 +155,8 @@ def test_zero_gates_are_the_world_without_memory_and_train(mem):
     with torch.no_grad():
         for gate in den.place.gate:
             gate.zero_()
-        plain = den(x, (code, code), act, belief, fix, uid, valid)
-        with_memory = den(x, (code, code), act, belief, fix, uid, valid, run())
+        plain = den(x, (code, code), act, belief, fix, uid, valid, pos=pos)
+        with_memory = den(x, (code, code), act, belief, fix, uid, valid, run(), pos=pos)
     assert all(torch.equal(a, b) for a, b in zip(plain, with_memory))
     with torch.no_grad():
         for gate in den.place.gate:
@@ -165,7 +165,7 @@ def test_zero_gates_are_the_world_without_memory_and_train(mem):
     den.checkpoint = True
     sc = cfg["edm"]["shortcut"]
     boot = torch.tensor([False, True])
-    loss = M.shortcut_loss(den, x, act, belief, fix, uid, valid, sc, boot, True, place=run())
+    loss = M.shortcut_loss(den, x, act, belief, fix, uid, valid, sc, boot, True, place=run(), pos=pos)
     loss.sum().backward()
     grads = {n: p.grad for n, p in den.place.named_parameters()}
     assert all(v is not None and v.isfinite().all() and v.abs().sum() > 0 for v in grads.values()), \

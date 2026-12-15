@@ -176,7 +176,7 @@ def test_prefix_uses_cached_beliefs_and_is_never_replayed(cfg, split, monkeypatc
     torch.manual_seed(0)
     model = M.M0(cfg).cuda()
     eps = sorted(split["train"], key=lambda e: e.T)[:3]                 # short episodes: the chunks cross resets
-    s = D.Streams(eps, 1, 8, seed=0)
+    s = D.Streams(eps, 1, 8, seed=0, sensor=cfg["memory"]["sensor"])
     chunks = [s.next(20) for _ in range(3)]
     seen, lengths = [], []
     orig_mem, orig_fwd = model.belief.memory, model.belief.forward
@@ -285,7 +285,7 @@ def test_gradient_routes_per_loss(forecast_cfg, split, monkeypatch):
     for m in model.denoiser.out:
         torch.nn.init.normal_(m.weight, std=0.02)
     eps = split["train"][:4]
-    s = D.Streams(eps, 2, 8, seed=0, targets_offsets=D.frame_offsets(eps))
+    s = D.Streams(eps, 2, 8, seed=0, targets_offsets=D.frame_offsets(eps), sensor=cfg["memory"]["sensor"])
     s.next(8)
     chunk = s.next(16)
     targets = np.random.default_rng(0).random((int(D.frame_offsets(eps)[-1]), 9, 9, 2)).astype(np.float16)
@@ -337,7 +337,7 @@ def test_forecasts_never_read_the_frame_they_forecast(forecast_cfg, split, monke
     torch.manual_seed(0)
     model = M.M0(cfg).cuda()
     eps = split["train"][:4]
-    s = D.Streams(eps, 2, 8, seed=0, targets_offsets=D.frame_offsets(eps))
+    s = D.Streams(eps, 2, 8, seed=0, targets_offsets=D.frame_offsets(eps), sensor=cfg["memory"]["sensor"])
     s.next(8)
     chunk = s.next(16)
     fw = np.random.default_rng(0).integers(49, size=(2, 16))
@@ -380,7 +380,7 @@ def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkey
     model = M.M0(cfg).cuda()
     model.denoiser.checkpoint = True
     eps = sorted(split["train"], key=lambda e: e.T)[:4]
-    streams = D.Streams(eps, 2, 8, seed=0)
+    streams = D.Streams(eps, 2, 8, seed=0, sensor=cfg["memory"]["sensor"])
     chunk = streams.next(8)
     terms = TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"), torch.zeros(2, 9, cfg["belief"]["width"],
                          device="cuda"), None, cfg, np.zeros(2, bool), 0, record=model.record.zero(2, "cuda"))[0]
@@ -479,6 +479,7 @@ def _f4(cfg):
     """The canonical denoiser with non-trivial adaLN, final modulation and output heads (zero-initialised heads would
     pass a broken mask vacuously, Codex)."""
     c = copy.deepcopy(cfg)
+    c["denoiser"]["spatial_rope"] = 0                                    # the mechanics, time-only (spatial: test_spatial_rope)
     torch.manual_seed(0)
     den = M.Denoiser(c).eval()
     for blk in den.blocks:
@@ -768,11 +769,11 @@ def test_shortcut_sampler_equals_dreamer4_reimplementation(cfg):
     class Stub:
         k_max = 8
 
-        def step(self, x, code, *a):
+        def step(self, x, code, *a, **kw):
             cp, cg = code if isinstance(code, tuple) else (code, code)
             return (f(x[0], cp), f(x[1], cg), f(x[2], cp)), []
 
-        def glimpse_step(self, g, code, *a):
+        def glimpse_step(self, g, code, *a, **kw):
             return f(g, code)
 
     dims = [(5,), (3, 2), (4,)]

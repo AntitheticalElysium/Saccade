@@ -49,9 +49,10 @@ def scores(model,cfg,obs,data,ri,rs,rows,t,windows,probe,seed,inputs,memory,cach
     outcome = reward_logp + F.logsigmoid(torch.where(alive, continue_logit, -continue_logit))
     ctx=subset_cache(cache,rows,spread)
     now=place_now(focus[:,None]) if place_now is not None else None
+    where=lambda u:data["position"][r,u,None] if "position" in data else None   # spatial RoPE: the frame's position
     _,kv=den.step((spread(inputs[0]),spread(inputs[1])+(tc/k)*g[:,None],spread(inputs[2])),
                   pct,data["prev_action"][r,tt,None],tuple(spread(z) for z in memory),
-                  focus[:,None],ctx,place=now)
+                  focus[:,None],ctx,place=now,pos=where(tt))
     ctx=den.commit(ctx,kv)
     gen=torch.Generator(device=device).manual_seed(seed)
     def noise(x,signal):
@@ -65,7 +66,7 @@ def scores(model,cfg,obs,data,ri,rs,rows,t,windows,probe,seed,inputs,memory,cach
     _,step,_=M.shortcut_ladder(cfg)
     qcode=torch.full_like(pct,M.shortcut_code(0,step,k))
     pred=den.step(x,(pct,qcode),data["prev_action"][r,tt+1,None],
-                  (model.belief.memory(y[:,1:2]),ri[r,tt+1,None]),targetfix,ctx,place=following)[0][1]
+                  (model.belief.memory(y[:,1:2]),ri[r,tt+1,None]),targetfix,ctx,place=following,pos=where(tt+1))[0][1]
     v=obs.v[r,tt+1]
     cells=M.window(targetfix[:,0])
     truth=spread(M.cell_pixels(M.crop(data["frames"][rows,t+1],target)))
@@ -73,16 +74,17 @@ def scores(model,cfg,obs,data,ri,rs,rows,t,windows,probe,seed,inputs,memory,cach
     return torch.stack((outcome,visual),-1).reshape(len(rows),n,2)
 
 
-def prefix_cache(den,history,code,pa,mem,fix,reads):
+def prefix_cache(den,history,code,pa,mem,fix,reads,pos=None):
     token,space=den.embed(history,mem,fix)
     cond=den.conds(code,pa)
     valid=torch.ones_like(code,dtype=torch.bool)
-    win,angle=den._window(code.shape[1],valid.long(),valid,code.device)
+    win=den._window(code.shape[1],valid.long(),valid,code.device)
+    angle=den.time_angles(torch.arange(code.shape[1],device=code.device),pos,fix)
     kv=[]
     for i,blk in enumerate(den.blocks):
         place=None if reads is None else (lambda x:reads(i,x))
         if blk.temporal:
-            token,new=blk(token,cond,angle.expand(len(code),-1,-1),win,None,den.phys,place=place)
+            token,new=blk(token,cond,angle,win,None,den.phys,place=place)
             kv.append(tuple(z[:,-den.window:] for z in new))
         else:
             token=blk(token,cond,space,None,None,den.phys,place=place)[0]
@@ -148,7 +150,7 @@ class Credit:
         reads=None if order[0][-1] is None else {s:cat(z[-1][s] for z in order) for s in order[0][-1]}
         slots=times[:,None]+np.arange(-8,2)[None,:]
         data={k:torch.as_tensor(self.chunk[k][rows[:,None],slots],device=self.device)
-              for k in ("frames","prev_action","reward","terminated","action")}
+              for k in ("frames","prev_action","reward","terminated","action","position") if k in self.chunk}
         assert self.chunk["valid"][rows[:,None],slots].all()
         assert (self.chunk["episode"][rows,times,None]==self.chunk["episode"][rows[:,None],slots]).all()
         obs=M.Percept(*x0,fix)
@@ -173,7 +175,8 @@ class Credit:
         with torch.autocast(self.device.type,torch.bfloat16,enabled=cfg["p1"]["precision"]=="bf16_autocast"):
             memory=den.place
             pr=M.PlaceReads(memory,{s:z[:,:8] for s,z in reads.items()}) if reads is not None else None
-            cache=prefix_cache(den,past,code,pa[:,:8],tuple(z[:,:8] for z in mem),fix[:,:8],pr)
+            cache=prefix_cache(den,past,code,pa[:,:8],tuple(z[:,:8] for z in mem),fix[:,:8],pr,
+                               data["position"][:,:8] if "position" in data else None)
             src_mem=model.belief.memory(pred[:,None]),mem[1][:,8:9]
             args=model,cfg,obs,data,mem[1],rst,idx,t
             results=[]

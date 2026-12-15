@@ -15,6 +15,8 @@ def denoiser(seed=3):
     with torch.no_grad():                                                # leave adaLN-Zero's zeros: every route active
         for m in [b.mod for b in den.blocks] + [den.final_mod, *den.out, den.record_read[-1]]:
             m.weight.normal_(std=.03), m.bias.normal_(std=.03)
+        loc = den.place.location                                         # spatial RoPE's phases, non-trivial
+        loc.W.normal_(), loc.psi.normal_(), loc.world.copy_(torch.rand(M.N, device="cuda") > .3)
     return cfg, den
 
 
@@ -52,12 +54,13 @@ def test_training_pass_matches_native_forward_and_backward():
     valid = torch.ones(B, T, dtype=torch.bool, device="cuda")
     valid[1, 3] = False
     weight = [torch.randn(z.shape, device="cuda", generator=g) for z in x]
+    pos = torch.randint(-1, 2, (B, T, 2), device="cuda", generator=g).cumsum(1)
 
     def run():
         den.zero_grad(set_to_none=True)
         xs = tuple(z.clone().requires_grad_(True) for z in x)
         with torch.autocast("cuda", torch.bfloat16):
-            out = den(xs, code, prev, memory, fix, episode, valid)
+            out = den(xs, code, prev, memory, fix, episode, valid, pos=pos)
         sum((o.float() * w).sum() for o, w in zip(out, weight)).backward()
         return ([o.detach() for o in out], [z.grad for z in xs],
                 {n: p.grad.clone() for n, p in den.named_parameters() if p.grad is not None})
@@ -84,9 +87,10 @@ def test_look_pass_matches_native():
     _, angle = den.embed((p, torch.zeros(B, 1, M.G, den.inp[1].in_features, device="cuda"), v), (b, rec), fix)
     a = angle.index_select(-2, den.phys)[:1].unsqueeze(-3)
     rotary = (a.cos().contiguous(), a.sin().contiguous())
+    t = den.time_angles(torch.tensor(0., device="cuda"), torch.randint(-9, 9, (B, 1, 2), device="cuda", generator=g)).unsqueeze(-3)
 
     def run():
         with torch.no_grad(), torch.autocast("cuda", torch.bfloat16):
-            return current_tokens(den, physical_base(den, p, v, rec, code, code), b, rotary).float()
+            return current_tokens(den, physical_base(den, p, v, rec, code, code), b, rotary, (t.cos(), t.sin())).float()
     native, fused = native_and_fused(run)
     assert close(fused, native, 1e-2)

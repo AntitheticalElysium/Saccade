@@ -91,9 +91,12 @@ denoiser:                                     # D4-style factorised space-time t
   temporal_every: 4                           # D4: temporal attention once every 4 layers (layers 4 and 8)
   temporal_window: 4                          # past frames per temporal layer -> effective reach 8 frames
   memory_tokens: 4                            # working; predicted belief -> K tokens per frame
-  positions: {spatial: rope_2d_axial_plus_absolute, temporal: rope_1d}   # D4 (RoPE); Heo (APE + RoPE at 7 x 7)
+  positions: {spatial: rope_2d_axial_plus_absolute, temporal: rope_1d_and_location_phases}   # D4 (RoPE); Heo (APE + RoPE
+                                              # at 7 x 7); temporal: spatial_rope below
   rope_theta_space: 100.0                     # Heo et al. code, compute_axial_cis default (naver-ai/rope-vit)
   rope_theta_time: 10000.0                    # RoPE (Su et al.) standard base
+  spatial_rope: 16                            # the user 12-15 (AGENT.md decision 3 item 7): the temporal layers' 16 slowest
+                                              # frame bands carry the last 16 location phases (Codex, 20261214_spatial_motion)
   cond_channels: 256                          # D4: discrete signal-level and step-size embeddings + the action embedding,
                                               # projected (DIAMOND's sum-then-project)
   qk_norm: true                               # D4

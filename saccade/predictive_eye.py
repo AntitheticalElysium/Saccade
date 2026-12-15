@@ -157,7 +157,7 @@ class Controller:
         served=self.served_version>0
         if len(sites) or served:
             data={k:torch.as_tensor(chunk[k],device=self.device) for k in
-                  ("frames","prev_action","first","valid","reward","terminated","action")}
+                  ("frames","prev_action","first","valid","reward","terminated","action","position") if k in chunk}
             gen=torch.Generator(device=self.device).manual_seed(seed+3)
             u=torch.rand(ix.shape,device=self.device,dtype=torch.float64,generator=gen) if served else \
                 (torch.as_tensor(ix,device=self.device,dtype=torch.float64)+.5)/len(C.CENTRES)
@@ -303,7 +303,8 @@ def qualify(model,eye,episodes):
                 batch,seed=roots[b:b+n],r["seed"]*1_000_003+pair*10_007+b
                 look=D.fixation_prior(np.random.default_rng(seed),(n,L))
                 recs=[[(int(e),j+1,t,*xy) for t,xy in zip(range(end-L+1,end+1),look[j])] for j,(e,end,_) in enumerate(batch)]
-                d={k:torch.as_tensor(v,device=dev) for k,v in D.gather(episodes,recs).items() if k!="target"}
+                d={k:torch.as_tensor(v,device=dev) for k,v in D.gather(episodes,recs,sensor=cfg["memory"]["sensor"]).items()
+                   if k!="target"}
                 d["first"][:,0]=True
                 gen=torch.Generator(device=dev).manual_seed(seed)
                 tapes=torch.rand((2,n,L-warm),dtype=torch.float64,device=dev,generator=gen)
@@ -336,7 +337,7 @@ def qualify(model,eye,episodes):
                         fine=model.perception.sharp(M.crop(d["frames"][:,past],xy).flatten(0,1)).unflatten(0,(n,8))
                         cache=GC.prefix_cache(den,(pc[:,past],tau*fine+ng[:,past],vc[:,past]),
                                               torch.full_like(d["prev_action"][:,past],code),d["prev_action"][:,past],
-                                              (model.belief.memory(b_[:,-10:-2]),reads[:,past]),xy,None)
+                                              (model.belief.memory(b_[:,-10:-2]),reads[:,past]),xy,None,d["position"][:,past])
                         idx=torch.arange(n,device=dev)
                         visual=GC.scores(model,cfg,M.Percept(p,ng,v,d["fixation"]),d,reads,rs,idx,torch.full_like(idx,t),
                                          choice[:,-1:],probe,seed,(pc[:,t:t+1],ng[:,t:t+1],vc[:,t:t+1]),

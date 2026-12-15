@@ -214,6 +214,19 @@ track; they don't shape this design (the user, 11-22).
    `20261208_ap1_handoff_speed`; locked).** Stage 1 above, from scratch, in `saccade/m0.yaml`.
    - **The world:** P1.5's recipe (Mamba-3, the coarse record, the forecasts, route by role), the four place stores
      (decision 6) and the past-glimpse route (decision 1), all from initialisation.
+   - **Spatial RoPE (the user, 12-15).** In the two temporal attention layers the 16 slowest of the 32 frame
+     rotary bands turn by under 1e-3 rad across the window's four-frame lag, so they carry no time. They carry
+     instead the last 16 phases of the place memory's learned location code at the frame's position, plus each cell's
+     learned camera offset (zero off the world cells). Glimpse tokens take their cells' phases; lighting and memory
+     tokens take zero. The rotation between two sightings then depends on their places, as the memory's address does.
+     Awake, the position is the sensed one; in a dream, the sampled one. The look pass applies the same rotations.
+     - Codex's measurements (`20261214_spatial_motion`, `20261214_shared_motion_variable`, continuations of a time-only
+       world): alone, it neither steered the scene by motion nor improved scene/address agreement, and rollout error
+       rose. With a paired-viewpoint conditioning layer (not part of AP1) the rotations added +1.8 points of paired
+       motion control at fixed weights. Cost: none measurable. Its own benefit from scratch is untested; AP1's S1
+       reports the address-held control (`saccade/design/AP1_S1.md`).
+     - The record stays screen-relative: aligning it to the next viewpoint raised error 11-12x on a frozen world
+       (`20261215_record_read`).
    - **The eye's drive is the predictive teacher** (decision 1): future visual credit and the joint outcome, equally
      weighted. It is item 4's predictive gain on two one-step targets, with the recorded action held. Relevance (item 4.1)
      waits for the motor choice.

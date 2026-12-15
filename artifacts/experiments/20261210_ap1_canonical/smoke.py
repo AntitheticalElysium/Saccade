@@ -2,7 +2,7 @@
 shrunk to minutes. Every mechanism is the canonical one; only these numbers change (SMOKE):
   - 98,304 frames: 48 updates at 16 x 64, then 12 at 16 x 256; checkpoints (releases) every quarter;
   - the eye teaches from the first update, one packet per update, bootstrap at 64 sites (all 49 windows, 50 steps);
-  - the release guards are forced open (margins 1e9) and the test takes one draw, so the 80% path and its refreshes
+  - the release guards are forced open (margins 1e9) and the test takes one reciprocal pair, so the 80% path and its refreshes
     run on an untrained world: the real test runs and is logged, its verdict and power are qualify_check.py's question;
   - the monitor reads 200 windows.
 Modes: full (one process), split (stops at update 30, after the first release, then resumes in a new process: run it
@@ -22,6 +22,7 @@ from saccade import predictive_eye as PE, train as TR
 
 HERE = Path(__file__).resolve().parent
 SEED, STOP = 1, 30
+TAG = "spatial_smoke_"                                                   # 12-15, spatial RoPE; smoke_* is the 12-10 recipe
 TIMING = ("sec_per_update", "peak_gib", "eye_release_seconds")
 
 
@@ -31,7 +32,7 @@ def recipe():
     cfg["p1"]["monitor"]["windows"] = 200
     eye = cfg["fixation"]["predictive_eye"]
     eye.update(label_after_frames=0, label_interval=1024, bootstrap_sites=64, bootstrap_steps=50, replay_sites=128)
-    eye["release"].update(outcome_margin=1e9, visual_margin=1e9, draws=1)
+    eye["release"].update(outcome_margin=1e9, visual_margin=1e9, draws=2)
     return cfg
 
 
@@ -45,7 +46,7 @@ def rows(path):
 
 
 def compare():
-    full, split = HERE / "run/smoke_full", HERE / "run/smoke_split"
+    full, split = HERE / f"run/{TAG}full", HERE / f"run/{TAG}split"
     a, b = (torch.load(d / "latest.pt", map_location="cpu", weights_only=False) for d in (full, split))
     report = {"state": a["state"], "split_state": b["state"]}
     report["model_equal"] = all(torch.equal(a["model"][k], b["model"][k]) for k in a["model"])
@@ -75,14 +76,14 @@ def compare():
                            if r.get("steps") == s] for s in (64, 256)}
     report["release_seconds"] = [r["eye_release_seconds"] for r in map(json.loads, (full / "log.jsonl").read_text().splitlines())
                                  if "eye_release_seconds" in r]
-    (HERE / "run/smoke_compare.json").write_text(json.dumps(report, indent=2) + "\n")
+    (HERE / f"run/{TAG}compare.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "release_readings"}, indent=1))
 
 
 def main(mode):
     if mode == "compare":
         return compare()
-    out = HERE / "run" / f"smoke_{mode}"
+    out = HERE / "run" / f"{TAG}{mode}"
     stop = STOP if mode == "split" and not (out / "latest.pt").exists() else None
     TR.p1(recipe(), SEED, out, updates=stop, log_every=1)
 

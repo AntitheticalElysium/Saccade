@@ -15,18 +15,21 @@ def test_predictive_eye_rejects_reward_only_checkpoint_labels():
 
 
 def test_gaze_physical_tokens_match_native_current_frame():
+    """The look pass is the world's own current-frame computation, spatial RoPE included (AGENT.md decision 3 item 7):
+    its temporal layers rotate by the cells' location phases, which within one frame don't cancel."""
     cfg=TR.load_cfg()
-    cfg.pop("memory",None)
     cfg["record"]={"read":"mlp","modes":2,"read_init_seed":29}
-    cfg["denoiser"].update(width=32,heads=2,cond_channels=32,mlp_hidden=64,past_glimpses=True)
+    cfg["denoiser"].update(width=32,heads=2,cond_channels=32,mlp_hidden=64,past_glimpses=True,spatial_rope=4)
     torch.manual_seed(18)
     den=M.Denoiser(cfg).eval()
-    # Exercise actual attention and record reads, even at an untrained checkpoint.
+    # Exercise actual attention, record reads and location phases, even at an untrained checkpoint.
     with torch.no_grad():
         for block in den.blocks:
             block.mod.weight.normal_(std=.04)
             block.mod.bias.normal_(std=.04)
         den.record_read[-1].weight.normal_(std=.02)
+        loc=den.place.location
+        loc.W.normal_(),loc.psi.normal_(),loc.world.copy_(torch.rand(M.N)>.3)
         p=torch.randn(2,1,M.N,den.inp[0].in_features)
         g=torch.randn(2,1,M.G,den.inp[1].in_features)
         v=torch.randn(2,1,den.inp[2].in_features)
@@ -34,18 +37,22 @@ def test_gaze_physical_tokens_match_native_current_frame():
         rec=torch.randn(2,1,M.N,den.record_read[0].in_features)
         code=torch.ones(2,1,dtype=torch.long)
         fix=torch.tensor([[[3,4]],[[6,3]]])
+        pos=torch.tensor([[[5,-2]],[[-7,11]]])
         _,angle=den.embed((p,g,v),(b,rec),fix)
         a=angle.index_select(-2,den.phys).unsqueeze(-3)
-        fast=current_tokens(den,physical_base(den,p,v,rec,code,code),b,(a.cos(),a.sin()))
+        t=den.time_angles(torch.tensor(0.),pos).unsqueeze(-3)
+        base=physical_base(den,p,v,rec,code,code)
+        fast=current_tokens(den,base,b,(a.cos(),a.sin()),(t.cos(),t.sin()))
         seen=[]
         handle=den.final_norm.register_forward_hook(lambda _m,_x,y:seen.append(y[:,0,:M.N]))
         try:
-            den.step((p,g,v),code,code,(b,rec),fix,den.new_cache())
-            den.step((p,-3*g,v),code,code,(b,rec),fix.flip(0),den.new_cache())
+            den.step((p,g,v),code,code,(b,rec),fix,den.new_cache(),pos=pos)
+            den.step((p,-3*g,v),code,code,(b,rec),fix.flip(0),den.new_cache(),pos=pos)
         finally:
             handle.remove()
         torch.testing.assert_close(fast,seen[0],atol=2e-5,rtol=2e-5)
         torch.testing.assert_close(seen[0],seen[1],atol=0,rtol=0)
+        assert (current_tokens(den,base,b,(a.cos(),a.sin()))-fast).abs().max()>1e-3   # the rotations are not vacuous
 
 
 def test_interrupted_checkpoint_keeps_previous_complete_state(tmp_path,monkeypatch):

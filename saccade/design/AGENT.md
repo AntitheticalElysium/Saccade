@@ -215,8 +215,9 @@ track; they don't shape this design (the user, 11-22).
    - **The world:** P1.5's recipe (Mamba-3, the coarse record, the forecasts, route by role), the four place stores
      (decision 6) and the past-glimpse route (decision 1), all from initialisation.
    - **Spatial RoPE (the user, 12-15).** In the two temporal attention layers the 16 slowest of the 32 frame
-     rotary bands turn by under 1e-3 rad across the window's four-frame lag, so they carry no time. They carry
-     instead the last 16 phases of the place memory's learned location code at the frame's position, plus each cell's
+     rotary bands turn by only 0.0005-0.04 rad across the window's four-frame lag (the fastest by 4 rad), so they
+     carry little time. (12-15 Codex's review: this first said all 16 turn by under 1e-3 rad; only the slowest three
+     do.) They carry instead the last 16 phases of the place memory's learned location code at the frame's position, plus each cell's
      learned camera offset (zero off the world cells). Glimpse tokens take their cells' phases; lighting and memory
      tokens take zero. The rotation between two sightings then depends on their places, as the memory's address does.
      Awake, the position is the sensed one; in a dream, the sampled one. The look pass applies the same rotations.

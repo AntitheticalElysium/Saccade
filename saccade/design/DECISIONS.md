@@ -334,6 +334,6 @@ with the chooser runs from commit c4db2683.
 ### 2026-12-15 — Spatial RoPE in AP1
 
 The user: the temporal layers' 16 slowest frame bands carry the place memory's location phases at the frame's position
-(`denoiser.spatial_rope: 16`). Their reason: those bands are constant across the window's four-frame lag, so they were
-unused. Codex's continuations found no benefit of its own and a rollout cost; from scratch it is untested, and S1 reports
+(`denoiser.spatial_rope: 16`). Their reason: those bands turn by only 0.0005-0.04 rad across the window's four-frame
+lag, so they carry little time. Codex's continuations found no benefit of its own and a rollout cost; from scratch it is untested, and S1 reports
 the address-held control. The look pass applies the same rotations. Design: AGENT.md decision 3 item 7.

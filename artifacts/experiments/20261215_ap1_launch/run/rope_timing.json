@@ -1,0 +1,66 @@
+{
+ "what": "matched short runs of the smoke recipe (20261210_ap1_canonical/smoke.py), seed 1, 8 updates, eye in shadow teaching every update; median of updates 5-8; one process per arm, same session, 12-15",
+ "runs": [
+  {
+   "spatial": 16,
+   "steps": 256,
+   "times": [
+    39.775,
+    9.003,
+    8.996,
+    9.191,
+    8.246,
+    8.231,
+    8.442,
+    8.184
+   ],
+   "median_after_4": 8.238
+  },
+  {
+   "spatial": 0,
+   "steps": 256,
+   "times": [
+    39.444,
+    8.938,
+    8.944,
+    9.145,
+    8.181,
+    8.182,
+    8.186,
+    8.4
+   ],
+   "median_after_4": 8.184
+  },
+  {
+   "spatial": 16,
+   "steps": 64,
+   "times": [
+    33.737,
+    3.045,
+    3.059,
+    3.16,
+    2.18,
+    2.187,
+    2.191,
+    2.184
+   ],
+   "median_after_4": 2.185
+  },
+  {
+   "spatial": 0,
+   "steps": 64,
+   "times": [
+    33.758,
+    3.027,
+    3.044,
+    3.13,
+    2.166,
+    2.174,
+    2.178,
+    2.171
+   ],
+   "median_after_4": 2.172
+  }
+ ],
+ "reading": "spatial RoPE +0.6% at 64 steps, +0.7% at 256; four medians of four updates each, one pair per shape: an estimate, not a resolved difference"
+}

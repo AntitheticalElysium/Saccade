@@ -1,0 +1,22 @@
+profile: ovrtx_full_mdl_newpipe
+  preset: ovrtx_renderer,simple_shading_full_mdl
+  min-pipe: True
+Failed with exit code 139, see /home/antithetical/.cache/sims/IsaacLab/benchmarks/ovrtx_full_mdl_newpipe.log for details.
+
+{
+  "task": "Isaac-RenderBenchmark-Franka-Cabinet",
+  "num_envs": 64,
+  "num_frames": 20,
+  "resolution": 128,
+  "profiles": [
+    {
+      "name": "ovrtx_full_mdl_newpipe",
+      "preset": "ovrtx_renderer,simple_shading_full_mdl",
+      "settings": {
+        "min-pipe": true
+      },
+      "status": "failed",
+      "log": "/home/antithetical/.cache/sims/IsaacLab/benchmarks/ovrtx_full_mdl_newpipe.log"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+ "newton": "1.6.1",
+ "warp": "1.17.0",
+ "16": {
+  "build_s": 0.43940259400005743,
+  "physics_s_per_frame": 0.026832092300014664,
+  "render_s_per_frame": 0.0010528100000101403,
+  "agent_frames_per_s": 573.7871995336261,
+  "physics_only_frames_per_s": 596.3008706552212,
+  "render_only_frames_per_s": 15197.424036479417,
+  "gpu_mib_above_baseline": 249
+ },
+ "64": {
+  "build_s": 0.10382667799990486,
+  "physics_s_per_frame": 0.032161743300002855,
+  "render_s_per_frame": 0.004306154799996876,
+  "agent_frames_per_s": 1754.9681592425113,
+  "physics_only_frames_per_s": 1989.9418822857876,
+  "render_only_frames_per_s": 14862.447583177092,
+  "gpu_mib_above_baseline": 312
+ },
+ "256": {
+  "build_s": 0.30646314999989954,
+  "physics_s_per_frame": 0.045449579699993595,
+  "render_s_per_frame": 0.021033632499984377,
+  "agent_frames_per_s": 3850.5961359081994,
+  "physics_only_frames_per_s": 5632.615344076242,
+  "render_only_frames_per_s": 12170.983780390294,
+  "gpu_mib_above_baseline": 504
+ }
+}

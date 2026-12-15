@@ -1,0 +1,20 @@
+profile: newton_lbvh_lbvh
+  preset: newton_renderer,rgb
+  tlas: lbvh
+  blas: lbvh
+Traceback (most recent call last):
+  File "/home/antithetical/.cache/sims/IsaacLab/scripts/benchmarks/benchmark_renderer.py", line 438, in <module>
+    main()
+  File "/home/antithetical/.cache/sims/IsaacLab/scripts/benchmarks/benchmark_renderer.py", line 402, in main
+    results = run_profile(profile, args)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/.cache/sims/IsaacLab/scripts/benchmarks/benchmark_renderer.py", line 342, in run_profile
+    return parse_profile(profile_filename, args.num_frames)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/.cache/sims/IsaacLab/scripts/benchmarks/benchmark_renderer.py", line 245, in parse_profile
+    frames = parse_frames(filename, scopes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antithetical/.cache/sims/IsaacLab/scripts/benchmarks/benchmark_renderer.py", line 204, in parse_frames
+    with open(filename) as file:
+         ^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/antithetical/.cache/sims/IsaacLab/benchmarks/newton_lbvh_lbvh/profile_timings.json'

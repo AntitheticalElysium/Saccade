@@ -1,0 +1,20 @@
+{
+ "warp": "1.20.1",
+ "mujoco_warp": "4.1.0",
+ "16": {
+  "physics_s_per_frame": 0.029797538200000417,
+  "render_s_per_frame": 0.0009375925000028928,
+  "agent_frames_per_s": 520.5769305545291,
+  "physics_only_frames_per_s": 536.9571101011215,
+  "render_only_frames_per_s": 17064.982921632407,
+  "gpu_mib_above_baseline": 252
+ },
+ "256": {
+  "physics_s_per_frame": 0.04382674569999949,
+  "render_s_per_frame": 0.015570266600002469,
+  "agent_frames_per_s": 4309.981093106118,
+  "physics_only_frames_per_s": 5841.18204332025,
+  "render_only_frames_per_s": 16441.593877394458,
+  "gpu_mib_above_baseline": 572
+ }
+}

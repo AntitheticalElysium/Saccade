@@ -1,0 +1,22 @@
+profile: ovrtx_constant_diffuse_newpipe
+  preset: ovrtx_renderer,simple_shading_constant_diffuse
+  min-pipe: True
+Failed with exit code 139, see /home/antithetical/.cache/sims/IsaacLab/benchmarks/ovrtx_constant_diffuse_newpipe.log for details.
+
+{
+  "task": "Isaac-RenderBenchmark-Franka-Cabinet",
+  "num_envs": 16,
+  "num_frames": 20,
+  "resolution": 128,
+  "profiles": [
+    {
+      "name": "ovrtx_constant_diffuse_newpipe",
+      "preset": "ovrtx_renderer,simple_shading_constant_diffuse",
+      "settings": {
+        "min-pipe": true
+      },
+      "status": "failed",
+      "log": "/home/antithetical/.cache/sims/IsaacLab/benchmarks/ovrtx_constant_diffuse_newpipe.log"
+    }
+  ]
+}

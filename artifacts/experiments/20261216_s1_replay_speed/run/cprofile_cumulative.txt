@@ -1,0 +1,53 @@
+         23365921 function calls (21761438 primitive calls) in 208.802 seconds
+
+   Ordered by: cumulative time
+   List reduced from 828 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000  213.701  213.701 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261216_s1_replay_speed/profile_replay.py:92(timed)
+   2038/1    0.062    0.000  213.693  213.693 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py:120(decorate_context)
+        1    0.215    0.215  213.693  213.693 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/eval/ap1_replay.py:191(replay)
+      764    0.108    0.000  145.739    0.191 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/eval/ap1_replay.py:77(draw)
+      764    0.213    0.000  144.158    0.189 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:1314(sample)
+915813/232647    4.299    0.000  140.986    0.001 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1774(_wrapped_call_impl)
+915813/232647    6.659    0.000  139.868    0.001 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1782(_call_impl)
+    52664    6.539    0.000  117.221    0.002 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:439(forward)
+      611    0.008    0.000  116.667    0.191 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/eval/ap1_replay.py:287(sample)
+     4291    0.506    0.000  101.799    0.024 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:727(step)
+      753    0.902    0.001   42.610    0.057 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:1150(read)
+       17    0.022    0.001   40.115    2.360 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/eval/ap1_replay.py:130(branch)
+      753    0.034    0.000   38.004    0.050 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/amp/autocast_mode.py:41(decorate_autocast)
+      753   14.722    0.020   37.923    0.050 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:956(route)
+     2292    0.583    0.000   35.119    0.015 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:751(glimpse_step)
+    52664    2.183    0.000   32.661    0.001 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:402(project)
+   526468    3.844    0.000   25.138    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:130(forward)
+   526468   19.318    0.000   19.318    0.000 {built-in method torch._C._nn.linear}
+    13166    0.898    0.000   16.942    0.001 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:500(dense_time)
+      764    0.031    0.000   16.853    0.022 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/eval/ap1_replay.py:87(choose)
+      764    0.078    0.000   16.705    0.022 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/eval/ap1.py:80(sample_fixation)
+   137312    3.785    0.000   16.322    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:472(<lambda>)
+   105328    8.533    0.000   16.317    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:387(rope)
+      764    0.534    0.001   14.325    0.019 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/gaze_rollout.py:52(current_tokens)
+      471    0.022    0.000   14.021    0.030 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:1358(context_pass)
+    71356    2.000    0.000   13.743    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:414(attend)
+    52664    0.270    0.000   12.165    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:1197(__call__)
+    52664    0.272    0.000   11.895    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:1045(__call__)
+    52664    2.885    0.000   11.624    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:879(inject)
+   243284    1.419    0.000   11.344    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py:423(forward)
+    37978    0.218    0.000   11.180    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/triton/runtime/jit.py:370(<lambda>)
+    58776    1.574    0.000   11.046    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:435(mlp)
+   243284    1.354    0.000    9.452    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/functional.py:2992(rms_norm)
+    41819    1.573    0.000    8.972    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/triton/runtime/jit.py:708(run)
+       17    0.008    0.000    8.530    0.502 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/eval/ap1_replay.py:115(branch_beliefs)
+      119    0.021    0.000    8.502    0.071 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:363(forward)
+      714    0.190    0.000    8.408    0.012 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:239(forward)
+    34328    0.141    0.000    8.384    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:738(<lambda>)
+   243284    7.658    0.000    7.658    0.000 {built-in method torch.rms_norm}
+   102984    1.022    0.000    7.334    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:471(<genexpr>)
+    43833    2.003    0.000    7.008    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:803(phase)
+     2142    0.024    0.000    6.883    0.003 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/autograd/function.py:609(apply)
+     2142    0.046    0.000    6.619    0.003 {built-in method apply}
+      714    0.013    0.000    6.235    0.009 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/ops/triton/mamba3/mamba3_siso_combined.py:291(mamba3_siso_combined)
+      714    0.017    0.000    6.032    0.008 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/ops/triton/mamba3/mamba3_siso_combined.py:53(forward)
+
+

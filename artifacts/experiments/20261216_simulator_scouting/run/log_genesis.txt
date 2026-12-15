@@ -1,0 +1,13 @@
+init {'seconds': 0.8182589470000039, 'version': '1.6.0', 'gpu_mib_used': 480}
+[38;5;226m[Genesis] [08:50:33] [WARNING] Mesh is not watertight. Falling back to convex hull for estimating inertial properties.[0m
+[38;5;226m[Genesis] [08:50:33] [WARNING] Mesh is not watertight. Skipping the refinement of its SDF grid to its walls.[0m
+[W 12/16/26 08:50:56.801 8778] QuadrantsWarning
+While compiling `kernel_detection_c244_0`, File "/home/antithetical/.cache/sims/genesis-venv/lib/python3.12/site-packages/genesis/engine/solvers/rigid/collider/narrowphase.py", line 1594, in func_convex_hull_insert:
+                n_backward = n_verts_hull - 1 - (31 - qd.math.clz(edges_unseen))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Assign may lose precision: i32 <- u32
+n16 {'build_s': 142.23460770100007, 'physics_s_per_frame': 0.02016706066668424, 'render_s_per_frame': 0.002177644200003215, 'agent_frames_per_s': 716.0533153361788, 'physics_only_frames_per_s': 793.3729294736453, 'gpu_mib_above_baseline': 4662, 'gpu_mib_used': 5142}
+[38;5;226m[Genesis] [08:52:57] [WARNING] Mesh is not watertight. Skipping the refinement of its SDF grid to its walls.[0m
+Error at /project/src/mw/cuda_exec.cpp:1511 in void madrona::mapGPUMemory(CUdevice, CUdeviceptr, uint64_t)
+CUDA_ERROR_OUT_OF_MEMORY: out of memory
+timeout: the monitored command dumped core

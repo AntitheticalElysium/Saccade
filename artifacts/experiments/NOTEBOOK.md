@@ -17060,3 +17060,15 @@ On all 384 original paired paths, training with paired viewpoints and factual pr
 On 192 new simulator forks the native scene followed the real action in 97.8% of directional trials. When the separate motion sample was wrong the scene still followed the engine in 69/75, falling to 7/75 under visual correction. On 192 other games, AP1 departed from the recorded movement path by step 15 in 38.0% of live rollouts, compared with 22.7% for 12,288 actual simulator continuations. About half the excess involved places outside the observed prefix. Both camera readers agreed with the predictor on 134/145 first directional misses. Changing the preceding destination token alone restored 126/145 recorded draws. The block-six movement head improved internal agreement but lost 0.81 points of archived terrain, accounted for by delaying the place read. No established four-step ranking benefit. Keep the four ridge stores and native training. Separate uncertainty over unknown places from contradictions of known evidence.
 
 [Results](20261215_motion_diagnosis/RESULTS.md) · [Engine controls](20261215_motion_diagnosis/run/stochastic.json) · [Neuroscience](20261215_motion_diagnosis/SOURCES.md) · [Verification](20261215_motion_diagnosis/run/verified.json).
+
+### 2026-12-15 · Which viewpoint should S4D describe?
+
+On the same 96 DEV games with two seeds each, transporting the frozen record into the upcoming view increased error on overlapping terrain after motion by 12.02× native and 11.40× with spatial RoPE. Clearing only the uncovered region and shifting only the overlapping region each contributed. Transport to the previous observed viewpoint left whole-map error within 1% of the original. This is a frozen intervention on the current read, with earlier context intact. Keep the sensory record and the world-relative store distinct. Joint retraining was not tested.
+
+[Plan](20261215_record_read/PLAN.md) · [Results](20261215_record_read/RESULTS.md) · [Cluster receipts](20261215_record_read/episodes.npz).
+
+### 2026-12-15 · AP1 S1 evaluation
+
+S1 now exercises the published predictive eye, S4D, complete real history, four ridge stores and the sampler. Separate the sensed-motion conditional score from address-held action forks. Compare current stored evidence with prior-only reads. Score the representative 30,000 draws separately from the census of 65 clear archived returns whose terrain differs from the last sighting. The repeat and full-width checks are for the evaluator. No AP1 world launched.
+
+[Protocol](../../saccade/design/AP1_S1.md) · [Validation](20261215_ap1_s1/RESULTS.md) · [Panel support](20261215_ap1_s1/census.json).

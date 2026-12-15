@@ -1,0 +1,75 @@
+{
+ "scope": "smoke",
+ "checkpoint_sha256": "95dbbb955e52cc00edd14d8f52dcd3e82a4fd8cd454268c7360a6a9215cc6838",
+ "sources": {
+  "s1.py": "7162833981b41c5a485bd65b67d968592fe45d546441d4fb9907be4c9626f796",
+  "ap1.py": "6de387b9b5adb82228ae27b25acf0080f028cac288d0f94239198ba674542ab1",
+  "ap1_metrics.py": "7181acc0abc557c167a2d601248fcbdc52a118439f0b73a726a732002c45f2fe",
+  "ap1_replay.py": "a0039eb52679502dcc4da8a3d8404aa1939162628ad2bf28b00449e96ac8c604",
+  "gates.py": "a81d816b188ec4b56d4dc98a5cb3934ec21c142fde7ca229a8e833ee01a134c2",
+  "calib.py": "d6106ce13dfd1acb02eeac22f9e4888a2894ce647773f9e98d4379eb67996681",
+  "probe.py": "30c6e190a936b4ae2836f6b0b310427f5d135e7079195f85d1cf3fa81cd3e151",
+  "after_p1.py": "46c309af49fc19db3f7f51600acfe580efd632f57b8b6d1f1e49ab6e0db0d49e"
+ },
+ "train_episodes": 10,
+ "dev_episodes": 20,
+ "elapsed_seconds": 240.3048775979987,
+ "peak_gpu_bytes": 1253042176,
+ "peak_host_kib": 4102728,
+ "supplement": {
+  "status": "descriptive_only",
+  "cells": 1,
+  "episodes": 1,
+  "real_previous": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real_current": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "both_readable": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "old_ground_intact_vs_prior": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "reference": 0.0,
+   "difference": 0.0,
+   "ci95": null
+  },
+  "new_ground_intact_vs_prior": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "reference": 0.0,
+   "difference": 0.0,
+   "ci95": null
+  },
+  "old_ground_readable": null,
+  "new_ground_readable": null
+ },
+ "untouched_main_draws": 192,
+ "alternative_games": 3,
+ "eye": "published",
+ "archive": {
+  "n": 178,
+  "episodes": 7,
+  "mean": 0.8539325842696629,
+  "ci95": [
+   0.6938383045525902,
+   0.9881674208144797
+  ]
+ },
+ "reader_hash": "f69c44a8097e75bc812675603a9661def53a4f89917fd461637ada45e3fb39bd",
+ "samples_hash": "0896b9af342b01812bca0f26033ce89ec6276e44082bffc4af3dc6b030eb91a6",
+ "power": "insufficient"
+}

@@ -13,7 +13,7 @@ probe fitting; simulator labels for evaluation only.
    its power on corrupted real tuples; entity counts through the frozen reader (the S1.1 probe, seed 0); reward and
    continuation calibration on real percepts beside the S0 references (s0_calib.json).
 4. TSP (S1.4): glimpse likelihood, nats per pixel, beside copy-previous and per-position-mean baselines.
-Fixations: the random prior with a fixed seed per episode. Probe protocol (all probes): MLP 256-256 GELU, AdamW 1e-3
+AP1: see design/AP1_S1.md. Earlier worlds: the random prior with a fixed seed per episode. Probe protocol (all probes): MLP 256-256 GELU, AdamW 1e-3
 (wd 1e-4), batch 4096, held-out 10% of train-400 episodes, stop after 3 epochs without held-out improvement (<= 30).
 Usage (project venv, GPU): python -m saccade.eval.s1 CHECKPOINT OUT_JSON
   [MAX_DEV_EPISODES MAX_TRAIN_EPISODES] (limits for smoke tests only)
@@ -128,7 +128,7 @@ def episodes(L):
 
 
 @torch.no_grad()
-def encode(model, L, cfg, untrained=None, windows=None):
+def encode(model, L, cfg, untrained=None, windows=None, *, ap1=None, retain=True):
     """Per episode of a labels file: periphery / glimpse / lighting tokens, fixation, corrected and predicted beliefs,
     the outcome heads on the real next percept (P of the recorded reward bin, P(unlock | observed health change),
     P(continue)) and the TSP
@@ -139,6 +139,10 @@ def encode(model, L, cfg, untrained=None, windows=None):
     for e, ep in enumerate(episodes(L)):
         rng = np.random.default_rng([cfg["p1"]["monitor"]["fixed_fixation_seed"], ep.shard, ep.slot])
         fx = [D.fixation_prior(rng, ()) for t in range(ep.T + 1)]
+        if ap1 is not None:
+            if windows is not None:
+                raise ValueError("AP1 acquires its own looks")
+            fx = ap1[e]
         if windows is not None:
             w = windows[offsets[e]:offsets[e + 1]]
             fx = fx[:1] + [tuple(int(x) for x in w[t - 1]) if w[t - 1, 0] >= 0 else fx[t] for t in range(1, ep.T + 1)]
@@ -147,7 +151,7 @@ def encode(model, L, cfg, untrained=None, windows=None):
         with TR.autocast(DEV, cfg):
             parts = [model.perception(c["frames"][:, a:a + 512], c["fixation"][:, a:a + 512]) for a in range(0, ep.T + 1, 512)]
             P = M.Percept(*(torch.cat(z, 1) for z in zip(*[p.parts() for p in parts])), c["fixation"])
-            reads, every, _ = history(model, P.p, keep=range(0, ep.T + 1, EVERY), g=P.g, fix=P.fix)
+            reads, every, _ = history(model, P.p, keep=range(0, ep.T + 1, EVERY) if retain else (), g=P.g, fix=P.fix)
             emb = embed(model, P, reads)
             y, _ = model.belief(model.belief.tokens(emb, c["reward"], c["terminated"], c["action"]), model.belief.initial(1, DEV))
             b, bp = y[:, 0::2], torch.cat([torch.zeros_like(y[:, :1]), y[:, 1::2][:, :-1]], 1)
@@ -170,7 +174,20 @@ def encode(model, L, cfg, untrained=None, windows=None):
             with TR.autocast(DEV, cfg):
                 U = [untrained(c["frames"][:, a:a + 512], c["fixation"][:, a:a + 512]) for a in range(0, ep.T + 1, 512)]
             rec["p_u"], rec["v_u"] = torch.cat([u.p for u in U], 1)[0].half().cpu(), torch.cat([u.v for u in U], 1)[0].half().cpu()
-        if reads is not None:                                            # Mamba's read of the record after each frame;
+        if cfg.get("memory"):
+            from .ap1 import forecasts
+            rec.update(forecasts(model, cfg, bp, c))
+            # Identical, independent probe locations for the TSP comparison. Never passed back to the eye.
+            probe_rng = np.random.default_rng([17761, ep.shard, ep.slot])
+            centres = torch.as_tensor(D.fixation_prior(probe_rng, (1,ep.T+1)),device=DEV)
+            with TR.autocast(DEV, cfg):
+                locations = M.window(centres)
+                targets = M.cell_pixels(M.crop(c["frames"], centres))
+                output = model.pixels(model.tsp.predict(bp, P.p, P.v, locations), P.v, locations)
+                rec["common_tsp"] = M.pixel_nll(*output, targets).mean((-1,-2))[0].float().cpu()
+            rec["embed"] = emb[0].detach().half().cpu()
+            rec["pos"] = torch.from_numpy(D.position(cfg["memory"]["sensor"], ep, np.arange(ep.T + 1)))
+        if reads is not None and retain:                            # Mamba's read of the record after each frame;
             rec["reads"], rec["record_every"] = reads[0].half().cpu(), every[0].cpu()   # the record before every 64th
         out.append(rec)
         if e % 200 == 0:
@@ -444,6 +461,8 @@ def belief_probe(Xtr, Ytr, ep_tr, Xdv, Ydv, ep_dv, seed, window=None, first_tr=N
 @torch.no_grad()
 def one_step(model, enc, cfg, n_tuples, rng):
     """Sample next percepts (and outcomes) for random (episode, t >= 1) tuples of dev, from their real histories."""
+    if cfg.get("memory"):
+        raise ValueError("Use AP1 replay with the saved eye and place history")
     P = cfg["data"]["context_prefix"]
     lens = np.array([len(r["p"]) for r in enc])
     eps_ = rng.choice(len(enc), n_tuples, p=(lens - 1) / (lens - 1).sum())
@@ -482,7 +501,7 @@ def one_step(model, enc, cfg, n_tuples, rng):
     return eps_, ts, {k: torch.cat(v) for k, v in out.items()}
 
 
-def conditioning_features(enc, eps_, ts, history):
+def conditioning_features(enc, eps_, ts, history, *, sensed=False):
     """Full generator conditioning: history percepts/signals/actions/fixations and every predicted belief.
 
     Keep the common context once in FP16; only classifier training/prediction batches expand to FP32.
@@ -490,7 +509,7 @@ def conditioning_features(enc, eps_, ts, history):
     """
     features = [torch.cat([frame_features([r]), r["bp"]], 1).numpy() for r in enc]
     width = features[0].shape[1]
-    rows = np.zeros((len(eps_), history * (width + 1) + enc[0]["bp"].shape[1] + 17 + 49), np.float16)
+    rows = np.zeros((len(eps_), history * (width + 1) + enc[0]["bp"].shape[1] + 17 + (2 if sensed else 49)), np.float16)
     for i, (e, t) in enumerate(zip(eps_, ts)):
         start = max(0, t - history)
         ctx = np.zeros((history, width + 1), np.float16)
@@ -501,18 +520,25 @@ def conditioning_features(enc, eps_, ts, history):
         previous_action = int(enc[e]["prev_action"][t])
         if previous_action >= 0:
             act[previous_action] = 1
-        fix[(int(enc[e]["fix"][t, 0]) - 1) * 7 + int(enc[e]["fix"][t, 1]) - 1] = 1
+        if sensed:  # the current look depends on the current sample, so it belongs to the outcome
+            fix = (enc[e]["pos"][t] - enc[e]["pos"][t - 1]).numpy()
+        else:
+            fix[(int(enc[e]["fix"][t, 0]) - 1) * 7 + int(enc[e]["fix"][t, 1]) - 1] = 1
         rows[i] = np.concatenate([ctx.ravel(), enc[e]["bp"][t].numpy(), act, fix])
     return rows
 
 
 def outcome_features(nxt):
     """Identical FP16 observation precision for real and generated classifier examples."""
-    return torch.cat([nxt[k].reshape(len(nxt[k]), -1).half() for k in ("p", "g", "v")] +
+    gaze = []
+    if "fix" in nxt:
+        centre = (nxt["fix"][:, 0] - 1) * 7 + nxt["fix"][:, 1] - 1
+        gaze = [F.one_hot(centre.long(), 49).half()]
+    return torch.cat([nxt[k].reshape(len(nxt[k]), -1).half() for k in ("p", "g", "v")] + gaze +
                      [M.SYMLOG(nxt["r"]).half()[:, None], nxt["term"].half()[:, None]], 1).numpy()
 
 
-def c2st(context, real, generated, ep, rng, corruption=None, context_blocks=None):
+def c2st(context, real, generated, ep, rng, corruption=None, context_blocks=None, *, tail=49):
     """Episode-held-out neural C2ST; same MLP/fit schedule as the other probes.
 
     Train-only standardisation and equal expected energy per input group avoid scalar-count domination. Inputs
@@ -540,7 +566,7 @@ def c2st(context, real, generated, ep, rng, corruption=None, context_blocks=None
         if corruption == "shuffled_history":
             ctx[synthetic] = context[donors[rows[synthetic]]]
         elif corruption == "mismatched_actions":
-            ctx[synthetic, -66:-49] = context[donors[rows[synthetic]], -66:-49]
+            ctx[synthetic, -tail-17:-tail] = context[donors[rows[synthetic]], -tail-17:-tail]
         outcome[synthetic] = generated[rows[synthetic]]
         return np.concatenate([ctx, outcome], 1).astype(np.float32)
 
@@ -569,15 +595,19 @@ def c2st(context, real, generated, ep, rng, corruption=None, context_blocks=None
         return F.cross_entropy(output["domain"], (index >= len(partitions[int(val)])).long())
 
     model, log = fit(mx, loss, len(partitions[0]) * 2, len(partitions[1]) * 2, {"domain": 2}, 0, device)
-    correct, count = 0, 0
+    correct, count, paired = 0, 0, []
     with torch.no_grad():
         for rows in np.array_split(partitions[2], max(1, len(partitions[2]) // 512 + 1)):
+            hits = []
             for synthetic in (False, True):
                 x = torch.as_tensor(inputs(rows, np.full(len(rows), synthetic)), device=device)
                 prediction = model((x - mean) / scale)["domain"].argmax(1)
                 correct += int((prediction == int(synthetic)).sum())
+                hits.append((prediction == int(synthetic)).float().cpu().numpy())
                 count += len(rows)
-    return {"accuracy": correct / count, "n_test": count, "conditioning_features": context.shape[1],
+            paired.append((hits[0] + hits[1]) / 2)
+    acc = G.estimate(np.concatenate(paired), np.ones(len(partitions[2]), bool), ep[partitions[2]])
+    return {"accuracy": correct / count, "episode_se": acc["se"], "reject_chance": acc["est"] > 0.5 + 3 * acc["se"] + 1e-9, "n_test": count, "conditioning_features": context.shape[1],
             "outcome_features": real.shape[1], "precision": "float16_both_domains", "classifier": "MLP256x2",
             "feature_group_widths": blocks, "heldout_loss_by_epoch": log}
 
@@ -594,8 +624,22 @@ def main():
     out_path.parent.mkdir(parents=True, exist_ok=True)
     max_dev = int(sys.argv[3]) if len(sys.argv) > 3 else None
     max_tr = int(sys.argv[4]) if len(sys.argv) > 4 else None             # smoke tests only
-    ck = torch.load(ckpt, weights_only=False, map_location="cpu")
+    ck = torch.load(ckpt, weights_only=False, map_location="cpu", mmap=True)
     cfg, seed = ck["cfg"], ck["world_seed"]
+    ap1 = None
+    if cfg.get("memory"):
+        from .ap1 import Evaluation, source_digest
+        selected = out_path.parent / "selection.json"
+        if selected.exists():
+            choice = json.loads(selected.read_text())
+            if (choice["evaluation_source_sha256"] != source_digest()
+                    or choice["checkpoint_sha256"] != TR.file_sha256(ckpt)):
+                raise ValueError("S1 evaluator or selected checkpoint changed after selection")
+        if any(p.exists() for p in (out_path, out_path.with_suffix(".reader.pt"), out_path.with_suffix(".samples.npz"))):
+            raise FileExistsError("Preserve the existing evaluation. Use a fresh output path.")
+        if (max_dev is not None and max_dev < 4) or (max_tr is not None and max_tr < 10):
+            raise ValueError("S1 needs at least four dev and ten TRAIN episodes for its probe partitions")
+        ap1 = Evaluation(ck, out_path, max_dev is not None or max_tr is not None, DEV)
     model = M.M0(cfg).to(DEV); model.load_state_dict(ck["model"]); model.eval()
     torch.manual_seed(seed)
     untrained = M.M0(cfg).perception.to(DEV).eval()                     # the same initialisation as the run
@@ -606,7 +650,11 @@ def main():
            "frames": ck["state"]["frames"], "evaluation_version": 3,
            "departed_target": "visible_kind_history_v2", "side_target": "nearest_edge_at_last_visible_sighting"}
     del ck
-    enc_tr, enc_dv = encode(model, Ltr, cfg, untrained), encode(model, Ldv, cfg, untrained)
+    if ap1 is not None:
+        enc_tr, enc_dv = ap1.encode(model, Ltr, Ldv, untrained)
+        res.update(ap1.identity, evaluation_version=4)
+    else:
+        enc_tr, enc_dv = encode(model, Ltr, cfg, untrained), encode(model, Ldv, cfg, untrained)
     ep_tr = np.concatenate([np.full(len(r["p"]), e) for e, r in enumerate(enc_tr)])
     ep_dv = np.concatenate([np.full(len(r["p"]), e) for e, r in enumerate(enc_dv)])
 
@@ -649,20 +697,28 @@ def main():
 
     # S1.3
     rng = np.random.default_rng(0)
-    n_tuples = min(30000, int(sum(len(r["p"]) - 1 for r in enc_dv)))
-    eps_, ts, gen = one_step(model, enc_dv, cfg, n_tuples, rng)
+    n_tuples = min(192 if ap1 is not None and ap1.smoke else 30000, int(sum(len(r["p"]) - 1 for r in enc_dv)))
+    if ap1 is None:
+        eps_, ts, gen = one_step(model, enc_dv, cfg, n_tuples, rng)
+    else:
+        eps_, ts, gen = ap1.replay(model, enc_dv, Ldv, reader, n_tuples, rng, res)
     real = {k: torch.stack([enc_dv[e][kk][t].float() for e, t in zip(eps_, ts)]) for k, kk in (("p", "p"), ("g", "g"), ("v", "v"))}
     real["r"] = torch.tensor([float(enc_dv[e]["reward"][t]) for e, t in zip(eps_, ts)])
     real["term"] = torch.tensor([bool(enc_dv[e]["terminated"][t]) for e, t in zip(eps_, ts)])
-    context = conditioning_features(enc_dv, eps_, ts, cfg["data"]["context_prefix"])
+    if ap1 is not None:
+        real["fix"] = torch.stack([enc_dv[e]["fix"][t] for e, t in zip(eps_, ts)])
+    context = conditioning_features(enc_dv, eps_, ts, cfg["data"]["context_prefix"], sensed=ap1 is not None)
     width = cfg["belief"]["width"]
-    blocks = [context.shape[1] - width - 17 - 49, width, 17, 49]
+    tail = 2 if ap1 is not None else 49
+    blocks = [context.shape[1] - width - 17 - tail, width, 17, tail]
     Xr, Xg = outcome_features(real), outcome_features(gen)
-    res["s1_3"] = {"c2st_generated": c2st(context, Xr, Xg, eps_, np.random.default_rng(1), context_blocks=blocks), "power": {}}
+    res["s1_3"] = {"c2st_generated": c2st(context, Xr, Xg, eps_, np.random.default_rng(1), context_blocks=blocks, tail=tail), "power": {}}
     prev = {k: torch.stack([enc_dv[e][k][t - 1].float() for e, t in zip(eps_, ts)]) for k in ("p", "g", "v")}
+    if ap1 is not None:
+        prev["fix"] = torch.stack([enc_dv[e]["fix"][t - 1] for e, t in zip(eps_, ts)])
     for kind, nxt in (("shuffled_history", real), ("frozen_time", {**real, **prev}), ("mismatched_actions", real)):
         res["s1_3"]["power"][kind] = c2st(context, Xr, outcome_features(nxt), eps_, np.random.default_rng(1),
-                                          corruption=kind, context_blocks=blocks)
+                                          corruption=kind, context_blocks=blocks, tail=tail)
     del context, Xr, Xg
     with torch.no_grad():
         read = lambda p, v: torch.cat([reader(torch.cat([p[i][:, :63].reshape(-1, p.shape[-1]).half().to(DEV),
@@ -690,7 +746,11 @@ def main():
     res["s1_4"] = {"tsp_nats_per_pixel": {"all": G.estimate(tsp, np.ones(len(tsp), bool), ept), "day": G.estimate(tsp, ~night, ept),
                                           "night": G.estimate(tsp, night, ept)},
                    "baselines": tsp_baselines(enc_tr, enc_dv, Ltr, Ldv)}
-    out_path.write_text(json.dumps(res, indent=1))
+    if ap1 is not None:
+        ap1.finish(res)
+    tmp = out_path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(res, indent=1, allow_nan=False))
+    tmp.replace(out_path)
     print("saved", out_path, flush=True)
 
 

@@ -1,0 +1,131 @@
+{
+  "train": {
+    "episodes": 7672,
+    "max_distinct": 613,
+    "revisits": 2724310,
+    "over": {
+      "32": {
+        "episode_fraction": 0.6230448383733055,
+        "revisit_fraction": 0.7572732178056095
+      },
+      "64": {
+        "episode_fraction": 0.4135818561001043,
+        "revisit_fraction": 0.5710961674699282
+      },
+      "128": {
+        "episode_fraction": 0.18561001042752867,
+        "revisit_fraction": 0.35700379178581
+      },
+      "192": {
+        "episode_fraction": 0.09697601668404589,
+        "revisit_fraction": 0.2112736803080413
+      },
+      "224": {
+        "episode_fraction": 0.07260166840458811,
+        "revisit_fraction": 0.15842837268886434
+      },
+      "256": {
+        "episode_fraction": 0.05278936392075078,
+        "revisit_fraction": 0.1143592322459632
+      },
+      "300": {
+        "episode_fraction": 0.034801876955161626,
+        "revisit_fraction": 0.07172274814540196
+      },
+      "512": {
+        "episode_fraction": 0.0018248175182481751,
+        "revisit_fraction": 0.0016165561187970533
+      },
+      "702": {
+        "episode_fraction": 0.0,
+        "revisit_fraction": 0.0
+      }
+    }
+  },
+  "monitor": {
+    "episodes": 397,
+    "max_distinct": 535,
+    "revisits": 145363,
+    "over": {
+      "32": {
+        "episode_fraction": 0.6347607052896725,
+        "revisit_fraction": 0.7642040959528904
+      },
+      "64": {
+        "episode_fraction": 0.4080604534005038,
+        "revisit_fraction": 0.5796316806890337
+      },
+      "128": {
+        "episode_fraction": 0.19143576826196473,
+        "revisit_fraction": 0.38643946533849743
+      },
+      "192": {
+        "episode_fraction": 0.09571788413098237,
+        "revisit_fraction": 0.2495201667549514
+      },
+      "224": {
+        "episode_fraction": 0.08060453400503778,
+        "revisit_fraction": 0.19965190591828733
+      },
+      "256": {
+        "episode_fraction": 0.0654911838790932,
+        "revisit_fraction": 0.15643595688036158
+      },
+      "300": {
+        "episode_fraction": 0.04030226700251889,
+        "revisit_fraction": 0.09959205575008771
+      },
+      "512": {
+        "episode_fraction": 0.005037783375314861,
+        "revisit_fraction": 0.0038661832791012842
+      },
+      "702": {
+        "episode_fraction": 0.0,
+        "revisit_fraction": 0.0
+      }
+    }
+  },
+  "dev": {
+    "episodes": 1009,
+    "max_distinct": 580,
+    "revisits": 344332,
+    "over": {
+      "32": {
+        "episode_fraction": 0.6075322101090188,
+        "revisit_fraction": 0.7508015519905208
+      },
+      "64": {
+        "episode_fraction": 0.3904856293359762,
+        "revisit_fraction": 0.54578720537156
+      },
+      "128": {
+        "episode_fraction": 0.1694747274529237,
+        "revisit_fraction": 0.34504489852816467
+      },
+      "192": {
+        "episode_fraction": 0.08225966303270565,
+        "revisit_fraction": 0.2068759220752065
+      },
+      "224": {
+        "episode_fraction": 0.06640237859266601,
+        "revisit_fraction": 0.15396768235307784
+      },
+      "256": {
+        "episode_fraction": 0.048562933597621406,
+        "revisit_fraction": 0.11136925990032875
+      },
+      "300": {
+        "episode_fraction": 0.027750247770069375,
+        "revisit_fraction": 0.07082699255369818
+      },
+      "512": {
+        "episode_fraction": 0.002973240832507433,
+        "revisit_fraction": 0.004004855778725184
+      },
+      "702": {
+        "episode_fraction": 0.0,
+        "revisit_fraction": 0.0
+      }
+    }
+  }
+}

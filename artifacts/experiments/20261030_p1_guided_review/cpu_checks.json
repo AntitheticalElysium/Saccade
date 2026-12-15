@@ -1,0 +1,48 @@
+{
+  "baseline_config_matches": true,
+  "baseline_provenance_matches": {
+    "source_sha256": true,
+    "manifest_sha256": true,
+    "targets_sha256": true,
+    "torch": true
+  },
+  "placement": {
+    "matches_regenerated_rule": true,
+    "frames": 2439791,
+    "placed": 319344,
+    "first_frames_unplaced": true,
+    "hash_matches": true
+  },
+  "streams": {
+    "frames": 2785280,
+    "prefix_rows": 336512,
+    "placed": 364222,
+    "episodes_started": 8739,
+    "phase_transition_checked": true,
+    "whole_queue_pass_crossed": true,
+    "placed_share": 0.13076674517463235
+  },
+  "first_launch_different_baseline_recipe_accepted": true,
+  "existing_checkpoint_without_identity_reaches_trainer": true,
+  "changed_arm_rejected": true,
+  "canonical_validator_accepts_random_checkpoint_for_guided_recipe": true,
+  "perfect_bernoulli_metric_counterexample": {
+    "true_probability": 0.1,
+    "predicted_probability": 0.1,
+    "mass_on_observed_negative_fraction": 0.9
+  },
+  "reward_threshold_vs_unlock": {
+    "transitions": 304898,
+    "unlocks": 10528,
+    "reward_above_point5": 10405,
+    "unlock_below_threshold": 123,
+    "nonunlock_above_threshold": 0
+  },
+  "sources_sha256": {
+    "artifacts/experiments/20261030_p1_guided/train_guided.py": "6262282dc467f3cf2740b7ee3b5b518147de50c6d409065e6d35ae28fb05e544",
+    "artifacts/experiments/20261030_fovea_placement/finetune.py": "154f7881ffca034d97499e2d45aae032548cf8fe1b4473ceabb486a993e1a4e0",
+    "artifacts/experiments/20261030_m05_guided_fovea/finetune.py": "770c9f997fde1e8c2404159a3f0fef2b67192db7c81eaeca00c5b0ae853de505",
+    "saccade/train.py": "97d6b99e9d0b2cf6d3c55269315310e06b090d19495f89769038e77a33ded146",
+    "artifacts/experiments/20261030_actor_interface/interface.py": "c2732394592eabe4b339d6dea0cb5d84a1d8aef50e89c95c51f84bfaf479c9f4"
+  }
+}

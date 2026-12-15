@@ -16934,4 +16934,141 @@ smoke with the saved v2 recipe passed the initial update at both 64 and 256
 steps. The launch helper and display edits from that audit were withdrawn.
 The overnight arm and its display qualification are separate.
 
-[Matched findings, launcher, evaluator and refit preflight](20261206_demo_failure_audit/RESULTS.md).
+[Earlier diagnostic evidence](20261206_demo_failure_audit/RESULTS.md).
+
+### 2026-12-06 — Clock and visual-transition localization
+
+The display and its fitters were restored, and the separate audit launcher was
+withdrawn. The overnight arm remains a separate experiment. Frozen v2 probes
+localize READY timing to the Mamba belief by reciprocal conditioned swaps.
+The same model crosses the READY boundary unreliably from factual history and
+almost always predicts READY again after seeing one real READY observation.
+Clipping the death onset increases early READY scores while leaving the
+transition-frame mean similar. V4 has 3,141 distinct complete restart clocks to
+v2's 2,312, with 20,123 vs 27,813 intact-clock exposures at the matched budget.
+
+On 24 true game-over boundaries and their matched pre-terminal frames, the
+continuation head separates the event accurately under real observations.
+Conditioning on generated observations puts termination probability around
+0.13–0.14 at both times. Extra sampler steps leave ghost localization at
+49/64 from factual history. V4 and v2 have similar raw ghost-persistence rates.
+On continuous same-key movement in v2 the predicted median speed is near real
+speed while a lower tail still stalls or moves incorrectly. The major lag in
+the previous sealed study is concentrated at the junction decision frame.
+
+[Controlled interventions and v2/v4 coverage](20261206_pacman_failure_localization/RESULTS.md).
+
+### 2026-12-06 — Paired transition fidelity across Craftax and Pac-Man
+
+Paper-CAER strengthens Craftax stone 2→3 at the first sampling call and weakens
+it at the last. On 12 exact DO/NOOP pairs the CAER contrast moves 0.420→0.322
+along the true digit step. It reaches 0.925 with the oracle-noised future,
+assessing a different input distribution. CAER's half-signal forecast is also
+weaker than the control on the matched teacher-noised paths. Coal retains the
+gain, and the due/delayed energy contrast improves with identical NOOP commands.
+
+Pac-Man v2 recovers late ghost persistence when only the denoiser reads the
+real-frame spatial record. Named-ghost misses fall from 21.5% to 5.6%, compared
+with 5.3% for full factual feedback. Cache and belief-record replacements have
+little effect. This reproduces the main Craftax S2 feedback route. Bitwise
+identical first frames keep this result separate from one-step prediction.
+
+Freezing the representation and cross-fitting the existing output matrix with
+actual paired differences sometimes helps and sometimes harms held-out branches
+or quiet regions. In the last-call screen, native-state paired fitting improves
+stone 2→3 assignment, while an easier stone transition loses some fidelity.
+No recipe is promoted. Keep absolute successor supervision, test signed effects
+on matched action and timed-state pairs, keep quiet controls, and assess both
+initial and final sampler calls. AP1-P4 continued on its own GPU run throughout
+this separate CPU audit.
+
+[Paired effects, solver stages and ghost route reproduction](20261206_transition_contrast/RESULTS.md).
+
+### 2026-12-06 — Shared transition and record failures across Craftax and Pac-Man
+
+Same-history Craftax pairs separate the effects of paper CAER on the first
+prediction and the complete sample. Coal's increased action contrast survives.
+On stone 2→3 the CAER-minus-control contrast goes from +0.166 at the first call
+to −0.094 at the last, with a weaker half-signal estimate even on the matched
+teacher-noised path. Exact due/delayed energy with the same NOOP also improves,
+from a final contrast of 0.809 to 1.006, without a false delayed midpoint call
+on this small bank. This makes a blanket account in terms of key gain too narrow.
+
+Pac-Man's direct denoiser record oracle lowers late ghost misses from 21.5% to
+5.6%, close to 5.3% with full factual feedback. Cache and belief-side oracles
+have little effect. The first frames are identical. This reproduces the main
+feedback route from Craftax S2 and leaves the first-frame failures separate.
+
+A frozen output-layer screen gives some support to paired change supervision
+with an absolute anchor and some benefit from fitting native intermediate
+states. It also worsens other controls. No full-model fix is qualified. AP1-P4
+continued on the GPU with no changes to its run or the canonical model.
+
+[Audit, paired contrasts and proposed acceptance checks](20261206_transition_contrast/RESULTS.md).
+
+### 2026-12-08 · Craftax eye handoff and AP1 throughput
+
+On 736 held-out episodes, a direct 40% learned share after shadow teaching
+improved ordinary visual and nonzero-reward forecasts relative to uniform.
+The short ramp helped terminal continuation relative to direct 40%. The
+first release time for a world trained from scratch remains untested.
+Fused training projected to 14.96 h including ten monitors for world and
+eye. This excludes motor training and several startup and evaluation costs.
+Repeated 16-update trials showed small loss differences and measurable
+gradient drift. Canonical training was left unchanged.
+
+[Schedule comparisons, repeat checks and cost model](20261208_ap1_handoff_speed/RESULTS.md).
+
+### 2026-12-11 · Linear attention capacity and Saccade's place memory
+
+Fixed TRAIN whitening raised raw Hebbian top-1 on real high-load store payloads from 0.34% to 92.35%, with substantial continuous reconstruction error. Halving the 256-dimensional ridge keys looked harmless on ordinary archived cells but raised error by 68% on the stress panel. A byte-matched 702-address continuous-value table retained the learned alignment and reduced archived-cell error by 13.0% and 4.9% on disjoint high-load panels and different trained checkpoints. Eight matched conditional dreams per high-load root left long-rollout benefit unresolved. A separate full-width rank-one implementation reduced single-stream memory time from 11.8 to 4.3 ms over 1,024 frames. The standalone math note verifies v1's normalized-exact capacity under the supplied argument and gives an explicit bounded-reuse extension with a 320-key witness at width 256.
+
+[Report, proof, portable verifier and controls](20261211_linear_capacity/RESULTS.md).
+
+### 2026-12-11 · Guo et al.'s real bases in the four-store Saccade world
+
+The experimental writer uses a 256-dimensional mutually unbiased basis code for continuous view features and selects an unused code by the required write correction. Paired AP1 continuations reduced archived-cell pixel error on the high-load monitor by 27.5% and 16.9% against native ridge using 2.80 vs 7.47 MB of fast state per stream. The largest rise in an older view's reconstruction loss at each new binding fell 50.6% versus a matched sum-preserving random codebook on real store payloads. Unflagged motion loss reversed the pixel advantage. The separate full-width RLS streaming optimization is canonical in `96287f66` after parity tests and a passing 96-test suite.
+
+[Experiment, alternatives and rollout comparisons](20261211_orthogonal_place/RESULTS.md).
+
+### 2026-12-12 · Which location error hurts place memory
+
+Craftax's recorded sensor matched all 2,872,416 audited TRAIN/monitor and DEV frames. The compact and ridge memories share identical location buffers. On a corrupt trajectory, restoring donor selection alone cut archived pixel error 60–64% for the compact writer. In a fixed ridge world the compact excess came from physically wrong donors showing a different terrain type. Actual AP1 dreams also showed high-confidence camera motion disagreeing with their supplied displacement on about 7–8% of scored steps for both writers. The investigation includes paired outage recovery, a real-engine replay, read-strength interventions and a continuous-input probe.
+
+[Results and scope](20261212_location_diagnosis/RESULTS.md) · [Paired measurements](20261212_location_diagnosis/BENCHMARKS.md).
+
+### 2026-12-14 · One displacement for the dreamed scene and memory
+
+Across 512 matched 32-step trajectories on 64 Craftax episodes, correcting the visual displacement already present in the provisional denoiser estimate raised scene-to-memory endpoint agreement from 51.8% to 72.7% with ridge and 54.9% to 79.7% with compact. On independently generated paths, agreement with the recorded game endpoint changed from 40.2% to 41.8%. The correction improved both writers. Its change in the compact-minus-ridge archived-terrain gap was −0.14 points [−0.78, +0.41]. Separately adapted compact worlds recalled 6.25–6.42 points more old terrain under higher load. The four fixed-backbone swaps gave −2.59 points [−8.98, +3.26] for compact versus ridge. Keep ridge for AP1. The visual correction remains experimental.
+
+[Study and design](20261212_shared_dream_motion/RESULTS.md) · [Paired decisions](20261212_shared_dream_motion/DECISION.md).
+
+### 2026-12-14 · Learned spatial attention for one dreamed movement
+
+Two matched pairs of 280 full updates with four ridge stores redirected temporal attention but failed the 15-step adoption test. Scene and memory agreed on 79.4% native, 79.9% spatial and 83.3% corrected paths at 15. At 32 these were 61.5%, 58.6% and 75.0%. Spatial raised recorded-motion image error 18.8% through 32. Measured training overhead was below timing variation. Keep the native recipe and the visual correction as a reference.
+
+[Study and gates](20261214_spatial_motion/RESULTS.md) · [Paired estimates](20261214_spatial_motion/run/results.json) · [Full cost](20261214_spatial_motion/run/price.json).
+
+### 2026-12-14 · A conditional movement variable inside AP1
+
+On all 384 original paired paths, training with paired viewpoints and factual preservation gave the spatial ridge model 85.7% scene-to-address agreement at 15 and 77.3% at 32, against 79.4% and 61.5% native. This required no visual correction. Independent replay position and archived terrain regressed. First errors included failing to clear a destination after an interaction. A fixed-weight intervention removed the early clearing problem and restored 15-step path accuracy but retained the terrain cost. Keep spatial RoPE experimental and leave canonical AP1 unchanged.
+
+[Study, controls and costs](20261214_shared_motion_variable/RESULTS.md) · [Intervention basis](20261214_shared_motion_variable/SOURCES.md) · [Independent counts](20261214_shared_motion_variable/run/verified.json).
+
+### 2026-12-15 · Does AP1 know when movement will work?
+
+On 192 new simulator forks the native scene followed the real action in 97.8% of directional trials. When the separate motion sample was wrong the scene still followed the engine in 69/75, falling to 7/75 under visual correction. On 192 other games, AP1 departed from the recorded movement path by step 15 in 38.0% of live rollouts, compared with 22.7% for 12,288 actual simulator continuations. About half the excess involved places outside the observed prefix. Both camera readers agreed with the predictor on 134/145 first directional misses. Changing the preceding destination token alone restored 126/145 recorded draws. The block-six movement head improved internal agreement but lost 0.81 points of archived terrain, accounted for by delaying the place read. No established four-step ranking benefit. Keep the four ridge stores and native training. Separate uncertainty over unknown places from contradictions of known evidence.
+
+[Results](20261215_motion_diagnosis/RESULTS.md) · [Engine controls](20261215_motion_diagnosis/run/stochastic.json) · [Neuroscience](20261215_motion_diagnosis/SOURCES.md) · [Verification](20261215_motion_diagnosis/run/verified.json).
+
+### 2026-12-15 · Which viewpoint should S4D describe?
+
+On the same 96 DEV games with two seeds each, transporting the frozen record into the upcoming view increased error on overlapping terrain after motion by 12.02× native and 11.40× with spatial RoPE. Clearing only the uncovered region and shifting only the overlapping region each contributed. Transport to the previous observed viewpoint left whole-map error within 1% of the original. This is a frozen intervention on the current read, with earlier context intact. Keep the sensory record and the world-relative store distinct. Joint retraining was not tested.
+
+[Plan](20261215_record_read/PLAN.md) · [Results](20261215_record_read/RESULTS.md) · [Cluster receipts](20261215_record_read/episodes.npz).
+
+### 2026-12-15 · AP1 S1 evaluation
+
+S1 now exercises the published predictive eye, S4D, complete real history, four ridge stores and the sampler. Separate the sensed-motion conditional score from address-held action forks. Compare current stored evidence with prior-only reads. Score the representative 30,000 draws separately from the census of 65 clear archived returns whose terrain differs from the last sighting. The repeat and full-width checks are for the evaluator. No AP1 world launched.
+
+[Protocol](../../saccade/design/AP1_S1.md) · [Validation](20261215_ap1_s1/RESULTS.md) · [Panel support](20261215_ap1_s1/census.json).

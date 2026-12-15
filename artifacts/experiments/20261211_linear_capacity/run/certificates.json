@@ -1,0 +1,159 @@
+{
+  "brute": [
+    {
+      "permutation": 0.63,
+      "one_replacement": 0.020000000000000018,
+      "max_frequency_2": -0.18999999999999995
+    },
+    {
+      "permutation": -0.4920000000000001,
+      "one_replacement": -0.6180000000000002,
+      "max_frequency_2": -0.6940000000000001
+    }
+  ],
+  "paper64": {
+    "d": 64,
+    "N": 128,
+    "permutation": {
+      "gap": 0.75,
+      "witness": [
+        0,
+        0,
+        1
+      ]
+    },
+    "one_replacement": {
+      "gap": 0.0,
+      "witness": [
+        0,
+        0,
+        73,
+        -1.0
+      ]
+    },
+    "max_frequency_2": {
+      "gap": 0.0,
+      "witness": [
+        0,
+        0,
+        73
+      ]
+    }
+  },
+  "pentagon64": {
+    "d": 64,
+    "N": 160,
+    "permutation": {
+      "gap": 0.12284738414078755,
+      "witness": [
+        0,
+        0,
+        64
+      ]
+    },
+    "one_replacement": {
+      "gap": -0.41229673453097504,
+      "witness": [
+        0,
+        0,
+        73,
+        -0.8090169943749
+      ]
+    },
+    "max_frequency_2": {
+      "gap": -0.6826866046090125,
+      "witness": [
+        0,
+        0,
+        73
+      ]
+    }
+  },
+  "paper256": {
+    "d": 256,
+    "N": 768,
+    "permutation": {
+      "gap": 0.15625,
+      "witness": [
+        0,
+        0,
+        256
+      ]
+    },
+    "one_replacement": {
+      "gap": -0.71875,
+      "witness": [
+        0,
+        0,
+        280,
+        -1.0
+      ]
+    },
+    "max_frequency_2": {
+      "gap": -1.1875,
+      "witness": [
+        0,
+        0,
+        280
+      ]
+    }
+  },
+  "icosa256": {
+    "d": 256,
+    "N": 852,
+    "permutation": {
+      "gap": 0.0019253581562499456,
+      "witness": [
+        0,
+        0,
+        256
+      ]
+    },
+    "one_replacement": {
+      "gap": -0.8664763412812501,
+      "witness": [
+        0,
+        0,
+        280,
+        -1.0
+      ]
+    },
+    "max_frequency_2": {
+      "gap": -1.2857390870624994,
+      "witness": [
+        0,
+        0,
+        280
+      ]
+    }
+  },
+  "lines256": {
+    "d": 256,
+    "N": 320,
+    "permutation": {
+      "gap": 0.28125,
+      "witness": [
+        0,
+        0,
+        4
+      ]
+    },
+    "one_replacement": {
+      "gap": 0.0625,
+      "witness": [
+        0,
+        0,
+        4,
+        0.25
+      ]
+    },
+    "max_frequency_2": {
+      "gap": 0.0625,
+      "witness": [
+        0,
+        0,
+        4
+      ]
+    }
+  }
+}

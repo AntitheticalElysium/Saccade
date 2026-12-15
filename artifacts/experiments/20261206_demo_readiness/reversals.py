@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.world import WorldSession,load_world
+from artifacts.pacman_display.world import WorldSession,load_world
 
 from .rehearse import EXPS,F,HERE,S
 

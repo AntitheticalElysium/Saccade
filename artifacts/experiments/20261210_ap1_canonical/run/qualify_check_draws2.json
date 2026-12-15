@@ -1,0 +1,82 @@
+{
+  "monitor_episodes": 397,
+  "settings": {
+    "warm": 32,
+    "looks": 32,
+    "draws": 2,
+    "outcome_margin": 0.01005,
+    "visual_margin": 0.0002,
+    "bootstrap": 4000,
+    "seed": 1210
+  },
+  "trained": {
+    "seconds": 68.34280636499989,
+    "readings": {
+      "visual": {
+        "mean": 0.0027965267654508352,
+        "lower": 0.0008125336385435528,
+        "episodes": 362,
+        "events": 1440
+      },
+      "reward": {
+        "mean": -0.00028881296748295426,
+        "lower": -0.002188015030490412,
+        "episodes": 362,
+        "events": 41638
+      },
+      "changed_reward": {
+        "mean": 0.000799017958343029,
+        "lower": -0.00941194459368541,
+        "episodes": 359,
+        "events": 3726
+      },
+      "continued": {
+        "mean": -8.409548900090158e-05,
+        "lower": -0.0003110809569398559,
+        "episodes": 362,
+        "events": 45364
+      },
+      "termination": {
+        "mean": 0.03220217302441597,
+        "lower": 0.009630316850585364,
+        "episodes": 358,
+        "events": 716
+      }
+    }
+  },
+  "null": {
+    "seconds": 54.687803626999994,
+    "readings": {
+      "visual": {
+        "mean": 0.001100584282539785,
+        "lower": -0.00041256835139727964,
+        "episodes": 362,
+        "events": 1440
+      },
+      "reward": {
+        "mean": 5.182577751838835e-06,
+        "lower": -0.0016472731548263543,
+        "episodes": 362,
+        "events": 41638
+      },
+      "changed_reward": {
+        "mean": -0.008888277225196362,
+        "lower": -0.01772924229580902,
+        "episodes": 359,
+        "events": 3726
+      },
+      "continued": {
+        "mean": 3.159174957545474e-05,
+        "lower": -0.00017254850213975026,
+        "episodes": 362,
+        "events": 45364
+      },
+      "termination": {
+        "mean": 0.0073119462467730045,
+        "lower": -0.01152049732095064,
+        "episodes": 358,
+        "events": 716
+      }
+    }
+  }
+}

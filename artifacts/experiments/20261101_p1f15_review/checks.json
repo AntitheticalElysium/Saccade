@@ -1,0 +1,106 @@
+{
+  "scope": "CPU mechanical checks, not a learned-model experiment",
+  "sources": {
+    "saccade/model.py": "94ccc8ec06fc66aa03851bc3df9d24500f19dcf5bc13296bf2c01cfb6d6475dc",
+    "saccade/train.py": "3eeda34a11c2c56209a3285c4c42c555a5a5a2eac4fbe5dcaedca7a9c506c850",
+    "saccade/eval/s1.py": "d08184057326d1ed1a0c885a9e5073c3ca5400e12110e5bc4ff38c0036f9039f",
+    "saccade/tests/test_m0.py": "512598efbe1a062ee200a1311f9eb68008757827f4e6bf02f30ad8721cfefbee",
+    "saccade/m0.yaml": "cfe6adeea4ea3699409c6b441ba588a02724ef056eaf78ef1cbc8fc9b31c7fcb",
+    "artifacts/experiments/20261101_p1f15/train_p1f15.py": "5a23bfd2b56a2f6da6cc65a1b46be0f19d58cbd0bdafeffae0535ee52505ab20",
+    "artifacts/experiments/20261101_p1f15/checks.py": "dc211de18949e62300dd66b406f4a791687dcf94a16f21ed6e96d55955ce3324",
+    "artifacts/experiments/20261101_p1f15/PLAN.md": "e6e1ab8bb8dde6412f70a4a74d76099cf8d627bb0b830af095a491a2ebf5cb4a"
+  },
+  "commit": "7d14957f272719c0737894683fe4668e70b50ffb",
+  "uncached_source_sha256": "f769fedfadc17a13f3c54ec71d3330b01b875de9354d77826af1c68103edf034",
+  "historical_cache_equal": true,
+  "complete_cascade": [
+    {
+      "history": "empty",
+      "physical_equal": true,
+      "g_max_abs": 0.0,
+      "losses": [
+        0.3237273097038269,
+        0.3237273097038269
+      ],
+      "param_gradients": {
+        "max_abs": 4.656612873077393e-10,
+        "relative_l2": 8.44351927300234e-09,
+        "keys": 93
+      },
+      "memory_gradients": {
+        "max_abs": 1.4779288903810084e-12,
+        "relative_l2": 3.508808348483888e-07,
+        "keys": 1
+      },
+      "physical_input_projection_gradient_nonzero": true
+    },
+    {
+      "history": "full",
+      "physical_equal": true,
+      "g_max_abs": 0.0,
+      "losses": [
+        0.32313230633735657,
+        0.32313230633735657
+      ],
+      "param_gradients": {
+        "max_abs": 4.656612873077393e-10,
+        "relative_l2": 7.857381817246108e-09,
+        "keys": 93
+      },
+      "memory_gradients": {
+        "max_abs": 1.2505552149377763e-12,
+        "relative_l2": 3.4809674666379537e-07,
+        "keys": 1
+      },
+      "physical_input_projection_gradient_nonzero": true
+    }
+  ],
+  "successive_frames": [
+    {
+      "frame": 0,
+      "episode_reset": false,
+      "max_abs_difference": 0.0,
+      "cache_t": [
+        11,
+        11
+      ]
+    },
+    {
+      "frame": 1,
+      "episode_reset": false,
+      "max_abs_difference": 0.0,
+      "cache_t": [
+        12,
+        12
+      ]
+    },
+    {
+      "frame": 2,
+      "episode_reset": true,
+      "max_abs_difference": 0.0,
+      "cache_t": [
+        1,
+        1
+      ]
+    },
+    {
+      "frame": 3,
+      "episode_reset": false,
+      "max_abs_difference": 0.0,
+      "cache_t": [
+        2,
+        2
+      ]
+    }
+  ],
+  "launcher_cpu_stub": {
+    "config_matches_declared_changes_only": true,
+    "faithful_tsp_and_reconstruction": true,
+    "no_guided_stream_setting": true,
+    "correct_call_into_native_p1": true,
+    "repeated_identity_accepted": true,
+    "altered_identity_rejected": true,
+    "scope": "wiring/identity only; TR.p1 replaced, no training performed"
+  },
+  "source_changes_since_start": []
+}

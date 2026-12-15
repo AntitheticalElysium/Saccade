@@ -54,6 +54,10 @@ Rules
   power of the operational one-step gates on multi-step rollouts.
 
 ## S1 — M0 one-step (phase P1 of CURRICULUM)
+
+For AP1 use the [S1 extension](AP1_S1.md). It preserves the declared reader and perception blocker, conditions
+awake predictions on sensed displacement and treats the current acquired look as an outcome. Earlier recipes
+used the prescribed fixation as a condition.
 1. Entity retention in percept tokens: presence, kind and position per cell, by light and ring, beside random-feature
    and pixel-probe references.
 2. Belief contents (specified 10-27, before any P1 result). Features: the corrected belief b_t (Mamba output after

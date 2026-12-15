@@ -1,0 +1,131 @@
+{
+  "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261105_p1f3/run/ckpt_10.pt",
+  "updates": 750,
+  "counts": {
+    "emitted": 3072000,
+    "reset_frames": 9666,
+    "transitions": 3062334,
+    "asleep": 564758,
+    "asleep_e9": 19663,
+    "asleep_e9_wakes": 19663,
+    "asleep_below9": 545095,
+    "asleep_below9_wakes": 9333
+  },
+  "unique_episodes": 6739,
+  "unique_e9_episodes": 5623,
+  "probability_sigma_above10": {
+    "C": 0.012156263189070848,
+    "H": 0.2591171973918031,
+    "F_given_asleep": 0.8024312526378142
+  },
+  "expected_target_draws_above10": {
+    "C": {
+      "asleep": 6865.346886133274,
+      "asleep_e9": 239.0286030867001,
+      "asleep_e9_wakes": 239.0286030867001,
+      "asleep_below9": 6626.318283046574
+    },
+    "H": {
+      "asleep": 146338.51016459995,
+      "asleep_e9": 5095.021452315024,
+      "asleep_e9_wakes": 5095.021452315024,
+      "asleep_below9": 141243.48871228492
+    },
+    "F_given_asleep": {
+      "asleep": 453179.46937722666,
+      "asleep_e9": 15778.205720617341,
+      "asleep_e9_wakes": 15778.205720617341,
+      "asleep_below9": 437401.26365660934
+    }
+  },
+  "by_update": [
+    {
+      "update": 100,
+      "emitted": 409600,
+      "reset_frames": 1270,
+      "transitions": 408330,
+      "asleep": 75349,
+      "asleep_e9": 2670,
+      "asleep_e9_wakes": 2670,
+      "asleep_below9": 72679,
+      "asleep_below9_wakes": 1174
+    },
+    {
+      "update": 200,
+      "emitted": 819200,
+      "reset_frames": 2594,
+      "transitions": 816606,
+      "asleep": 150866,
+      "asleep_e9": 5332,
+      "asleep_e9_wakes": 5332,
+      "asleep_below9": 145534,
+      "asleep_below9_wakes": 2465
+    },
+    {
+      "update": 300,
+      "emitted": 1228800,
+      "reset_frames": 3849,
+      "transitions": 1224951,
+      "asleep": 225704,
+      "asleep_e9": 7899,
+      "asleep_e9_wakes": 7899,
+      "asleep_below9": 217805,
+      "asleep_below9_wakes": 3693
+    },
+    {
+      "update": 400,
+      "emitted": 1638400,
+      "reset_frames": 5193,
+      "transitions": 1633207,
+      "asleep": 300671,
+      "asleep_e9": 10535,
+      "asleep_e9_wakes": 10535,
+      "asleep_below9": 290136,
+      "asleep_below9_wakes": 4993
+    },
+    {
+      "update": 500,
+      "emitted": 2048000,
+      "reset_frames": 6412,
+      "transitions": 2041588,
+      "asleep": 376795,
+      "asleep_e9": 13077,
+      "asleep_e9_wakes": 13077,
+      "asleep_below9": 363718,
+      "asleep_below9_wakes": 6200
+    },
+    {
+      "update": 600,
+      "emitted": 2457600,
+      "reset_frames": 7679,
+      "transitions": 2449921,
+      "asleep": 452604,
+      "asleep_e9": 15637,
+      "asleep_e9_wakes": 15637,
+      "asleep_below9": 436967,
+      "asleep_below9_wakes": 7448
+    },
+    {
+      "update": 700,
+      "emitted": 2867200,
+      "reset_frames": 8984,
+      "transitions": 2858216,
+      "asleep": 528063,
+      "asleep_e9": 18282,
+      "asleep_e9_wakes": 18282,
+      "asleep_below9": 509781,
+      "asleep_below9_wakes": 8721
+    },
+    {
+      "update": 750,
+      "emitted": 3072000,
+      "reset_frames": 9666,
+      "transitions": 3062334,
+      "asleep": 564758,
+      "asleep_e9": 19663,
+      "asleep_e9_wakes": 19663,
+      "asleep_below9": 545095,
+      "asleep_below9_wakes": 9333
+    }
+  ]
+}

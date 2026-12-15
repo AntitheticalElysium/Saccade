@@ -8,7 +8,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from saccade import data as D
-from saccade.demo_display.readers import ghost_read
+from artifacts.pacman_display.readers import ghost_read
 
 from .native_fit import SOURCE
 from .play import load_reader

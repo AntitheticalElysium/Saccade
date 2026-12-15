@@ -1,0 +1,82 @@
+{
+  "notebook": {
+    "path": "artifacts/experiments/NOTEBOOK.md",
+    "sha256": "96d5d1cd46bd334a2bf0d6f6d386fae695a043f8a5f7a4dd3002e78aef4b8f91",
+    "total_lines": 13529,
+    "required_range": [
+      3001,
+      6500
+    ],
+    "read_chunks": [
+      [
+        3001,
+        3350
+      ],
+      [
+        3351,
+        3700
+      ],
+      [
+        3701,
+        4050
+      ],
+      [
+        4051,
+        4400
+      ],
+      [
+        4401,
+        4750
+      ],
+      [
+        4751,
+        5100
+      ],
+      [
+        5101,
+        5450
+      ],
+      [
+        5451,
+        5800
+      ],
+      [
+        5801,
+        6150
+      ],
+      [
+        6151,
+        6500
+      ]
+    ],
+    "complete": true
+  },
+  "whiteboard": {
+    "path": "artifacts/experiments/WHITEBOARD.md",
+    "sha256": "1dee0de2e323d625ded081b31930ab4f0afc10f7afb68b745d6df97b0c65d8ae",
+    "read_sections": [
+      8,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "read_ranges": [
+      [
+        228,
+        256
+      ],
+      [
+        612,
+        799
+      ],
+      [
+        800,
+        939
+      ]
+    ]
+  },
+  "scope": "Read-only source/artifact inspection; no GPU, inference, training, NOTEBOOK or WHITEBOARD edits."
+}

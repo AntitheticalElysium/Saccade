@@ -1,0 +1,78 @@
+{
+ "update": 2000,
+ "dream_motion_right": 0.564453125,
+ "agreement": {
+  "empty/17-64/pose_right": {
+   "agree": 0.28431372549019607,
+   "cells": 102
+  },
+  "empty/17-64/pose_wrong": {
+   "agree": 0.3684210526315789,
+   "cells": 114
+  },
+  "empty/65+/pose_right": {
+   "agree": 0.2857142857142857,
+   "cells": 7
+  },
+  "empty/65+/pose_wrong": {
+   "agree": 0.14606741573033707,
+   "cells": 89
+  },
+  "empty/le16/pose_right": {
+   "agree": 0.7931034482758621,
+   "cells": 116
+  },
+  "empty/le16/pose_wrong": {
+   "agree": 0.532051282051282,
+   "cells": 156
+  },
+  "inferred/17-64/pose_right": {
+   "agree": 0.3431372549019608,
+   "cells": 102
+  },
+  "inferred/17-64/pose_wrong": {
+   "agree": 0.5964912280701754,
+   "cells": 114
+  },
+  "inferred/65+/pose_right": {
+   "agree": 0.5714285714285714,
+   "cells": 7
+  },
+  "inferred/65+/pose_wrong": {
+   "agree": 0.5393258426966292,
+   "cells": 89
+  },
+  "inferred/le16/pose_right": {
+   "agree": 0.7586206896551724,
+   "cells": 116
+  },
+  "inferred/le16/pose_wrong": {
+   "agree": 0.6153846153846154,
+   "cells": 156
+  },
+  "oracle/17-64/pose_right": {
+   "agree": 0.27450980392156865,
+   "cells": 102
+  },
+  "oracle/17-64/pose_wrong": {
+   "agree": 0.6140350877192983,
+   "cells": 114
+  },
+  "oracle/65+/pose_right": {
+   "agree": 0.2857142857142857,
+   "cells": 7
+  },
+  "oracle/65+/pose_wrong": {
+   "agree": 0.651685393258427,
+   "cells": 89
+  },
+  "oracle/le16/pose_right": {
+   "agree": 0.7758620689655172,
+   "cells": 116
+  },
+  "oracle/le16/pose_wrong": {
+   "agree": 0.7307692307692307,
+   "cells": 156
+  }
+ }
+}

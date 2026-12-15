@@ -1,0 +1,329 @@
+{
+  "reviewed_files": {
+    "artifacts/experiments/20261106_determinant_routes/PLAN.md": "1e66effab4fcec83fa9cabd99b3dfaa323069899a7ff7f3fbac4b471d080d192",
+    "artifacts/experiments/20261106_determinant_routes/routes.py": "355315acf82ca3c4dff44d6600e79c4a22751a7dfe0b1c186b477946c55304f3",
+    "artifacts/experiments/20261106_determinant_routes/smoke/routes.json": "c82851d905b4560f1fe3240f3aa1f22428395e0bf6062bc61f5b5aaaf414569e",
+    "artifacts/experiments/20261106_determinant_curves/curves.py": "7be3d726f0ae191eb9d32bdd9970ba964db8f9e97b2286040ed040acd7acc48b",
+    "artifacts/experiments/20261106_determinant_curves/readings/raw.npz": "41ba1a7f38ec829c4d57b4ed36ce8192cbcd4443224721de31bb86cd79e6febd",
+    "artifacts/experiments/20261106_determinant_curves/readings/geometry.json": "f7b3cd11787833ce7fd22139854967f8f89da346247fb6994a7890a7bd395f3b",
+    "artifacts/experiments/20261106_mamba_hostile_path_review/REVIEW.md": "012d91a351f585c78d5457e3352aeb91321d1e8fa8736aa2fd44d18b772dfe0e",
+    "artifacts/experiments/20261106_mamba_hostile_path_review/paired.py": "ee9d86d28e512d598050668adceb3f36632a5aa47c623f8767455c564ae178f8",
+    "artifacts/experiments/20261106_mamba_hostile_path_review/fusion_split.py": "92f0025f6bdbdf0b1ec19eace290f2275df2544ab534ce8b0e6c335aa40c284c"
+  },
+  "verdict_checks": {
+    "xor_returns_none_despite_both_routes_changing_output": {
+      "N": {
+        "est": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "C": {
+        "est": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "M": {
+        "est": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "true_contrast": 1.0,
+      "conditions": [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "verdict": "NONE"
+    },
+    "actual_smoke_energy": {
+      "locus": "NOT AT INPUT: s2",
+      "determinant_cache_accuracy": 1.0,
+      "consequence_mean_cache_accuracy": 0.5
+    },
+    "pooling_counterexample": {
+      "full": {
+        "accuracy": 1.0,
+        "control": 0.6,
+        "paired_ratio": 30.739736063073703,
+        "class": "READABLE"
+      },
+      "pooled": {
+        "accuracy": 0.5,
+        "control": 0.5,
+        "paired_ratio": 0.0,
+        "class": "ABSENT"
+      }
+    }
+  },
+  "matched_binary_probes": {
+    "fine": {
+      "zombie_cow_absolute": {
+        "accuracy": 0.98,
+        "auroc": 1.0
+      },
+      "zombie_cow_paired_reference": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "zombie_empty_absolute": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "zombie_empty_paired_reference": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "pair_rank_reference_cancels_exactly": true,
+      "pair_rank_accuracy": 1.0
+    },
+    "embedding": {
+      "zombie_cow_absolute": {
+        "accuracy": 0.81,
+        "auroc": 0.884
+      },
+      "zombie_cow_paired_reference": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "zombie_empty_absolute": {
+        "accuracy": 0.77,
+        "auroc": 0.8748
+      },
+      "zombie_empty_paired_reference": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "pair_rank_reference_cancels_exactly": true,
+      "pair_rank_accuracy": 1.0
+    },
+    "belief": {
+      "zombie_cow_absolute": {
+        "accuracy": 0.61,
+        "auroc": 0.5963999999999999
+      },
+      "zombie_cow_paired_reference": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "zombie_empty_absolute": {
+        "accuracy": 0.57,
+        "auroc": 0.5900000000000001
+      },
+      "zombie_empty_paired_reference": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "pair_rank_reference_cancels_exactly": true,
+      "pair_rank_accuracy": 1.0
+    },
+    "memory": {
+      "zombie_cow_absolute": {
+        "accuracy": 0.56,
+        "auroc": 0.5848
+      },
+      "zombie_cow_paired_reference": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "zombie_empty_absolute": {
+        "accuracy": 0.52,
+        "auroc": 0.5688
+      },
+      "zombie_empty_paired_reference": {
+        "accuracy": 1.0,
+        "auroc": 1.0
+      },
+      "pair_rank_reference_cancels_exactly": true,
+      "pair_rank_accuracy": 1.0
+    }
+  },
+  "population_audit": {
+    "source_counts": {
+      "sleep": {
+        "selected_pairs_before_simulator_check": 240,
+        "episodes": 188,
+        "max_pairs_per_episode": 2,
+        "count_histogram": null
+      },
+      "energy": {
+        "selected_pairs_before_simulator_check": 200,
+        "episodes": 200,
+        "max_pairs_per_episode": 1,
+        "count_histogram": null
+      },
+      "coal": {
+        "selected_pairs_before_simulator_check": 200,
+        "episodes": 127,
+        "max_pairs_per_episode": 2,
+        "count_histogram": {
+          "1": 140,
+          "2": 60
+        }
+      },
+      "wood": {
+        "selected_pairs_before_simulator_check": 200,
+        "episodes": 104,
+        "max_pairs_per_episode": 2,
+        "count_histogram": {
+          "1": 107,
+          "2": 89,
+          "3": 4
+        }
+      }
+    },
+    "six_curve_point_checks": {
+      "wake_value": {
+        "world": [
+          0.53825,
+          0.5172521957340025
+        ],
+        "recorded": [
+          1.0,
+          0.012547051442910916
+        ],
+        "T": 0.021264612452350718,
+        "matches": true
+      },
+      "cooldown": {
+        "world": [
+          0.14175,
+          0.06925
+        ],
+        "recorded": [
+          0.321,
+          0.005
+        ],
+        "T": 0.2294303797468354,
+        "matches": true
+      },
+      "lethality": {
+        "world": [
+          0.0905,
+          0.00125
+        ],
+        "recorded": [
+          0.335,
+          0.001
+        ],
+        "T": 0.26721556886227543,
+        "matches": true
+      },
+      "sleep_attack": {
+        "world": [
+          0.3811576354679803,
+          0.3026641883519207
+        ],
+        "recorded": [
+          1.0,
+          0.004956629491945477
+        ],
+        "T": 0.07888444809795779,
+        "matches": true
+      },
+      "cow_kill": {
+        "world": [
+          0.7453125,
+          0.64375
+        ],
+        "recorded": [
+          0.99875,
+          0.38125
+        ],
+        "T": 0.1644736842105263,
+        "matches": true
+      },
+      "zombie_kill": {
+        "world": [
+          0.5885,
+          0.45975
+        ],
+        "recorded": [
+          0.979,
+          0.205
+        ],
+        "T": 0.16634366925064603,
+        "matches": true
+      }
+    },
+    "head_probability_mass": {
+      "asleep_gen_unlock_p": {
+        "expected_probability": 0.33189457654953003,
+        "frame_event_rate": 0.4210088691796009,
+        "head_mass_without_frame_event": 2.334242162760347e-05,
+        "threshold_precision": 1.0
+      },
+      "zombie_gen_term_p": {
+        "expected_probability": 0.08512689918279648,
+        "frame_event_rate": 0.08511300943228332,
+        "head_mass_without_frame_event": 0.00027167913503944874,
+        "threshold_precision": 1.0
+      },
+      "zombie_gen_neg_p": {
+        "expected_probability": 0.1629856824874878,
+        "frame_event_rate": 0.17102687310909415,
+        "head_mass_without_frame_event": 0.04011296108365059,
+        "threshold_precision": 0.9669579464773348
+      }
+    },
+    "exposure_correlation": {
+      "steps": 27,
+      "pooled_spearman": 0.9047619047619047,
+      "within_item": {
+        "coal": {
+          "steps": 6,
+          "spearman": 0.8285714285714287
+        },
+        "iron": {
+          "steps": 4,
+          "spearman": 0.7999999999999999
+        },
+        "wood": {
+          "steps": 8,
+          "spearman": 0.7142857142857144
+        },
+        "stone": {
+          "steps": 9,
+          "spearman": 0.5
+        }
+      }
+    },
+    "transfer_majority_baselines": {
+      "wood": 0.4198653198653199,
+      "stone": 0.30606060606060603,
+      "coal": 0.425,
+      "iron": 0.7365319865319865
+    },
+    "history_heuristic": {
+      "kill_rows": 3600,
+      "rows_with_invisible_interval_followed_by_same_global_slot": 3269,
+      "rows_using_hits_before_invisible_interval": 47,
+      "examples": [
+        {
+          "j": 4142,
+          "ep": 9,
+          "frame": 143,
+          "kind": "zombies"
+        },
+        {
+          "j": 6040,
+          "ep": 17,
+          "frame": 835,
+          "kind": "zombies"
+        },
+        {
+          "j": 8002,
+          "ep": 19,
+          "frame": 77,
+          "kind": "cows"
+        }
+      ]
+    }
+  }
+}

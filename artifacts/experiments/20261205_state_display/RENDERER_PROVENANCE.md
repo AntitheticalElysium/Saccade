@@ -14,4 +14,4 @@ The current presentation emits marker types and positions, coarse region densiti
 
 CPU check on 768 playing frames across 16 v2 DEV episodes. Using the existing factual pixel judge, group pellets by the display's 9×9 cells, retain observations with every pellet in that cell unoccluded, and group by display cell and exact count. Of 196 observed cell-and-count groups, 30 contained different pellet arrangements. Those groups account for 2,747 of 32,301 complete cell observations. The best in-sample static lookup per location and count gets 31,660 of 32,301 exact arrangements. This readout test uses perfect counts and does not establish what per-pellet state is recoverable from Saccade's latents. No frames or assets were exported by the check.
 
-[State contract](../../../saccade/demo_display/state.py) · [Density labels](fit.py) · [Factual pixel judge](../20261204_ap1p_world_test/judge.py).
+[State contract](../../../artifacts/pacman_display/state.py) · [Density labels](fit.py) · [Factual pixel judge](../20261204_ap1p_world_test/judge.py).

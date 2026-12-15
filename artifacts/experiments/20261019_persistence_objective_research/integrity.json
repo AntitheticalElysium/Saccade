@@ -1,0 +1,32 @@
+{
+  "complete": true,
+  "time_utc": "2026-10-18T23:21:27.949632+00:00",
+  "branch": "craftax-clean-baseline",
+  "archived_pdf_versions": 20,
+  "active_queue_sources_verified": 29,
+  "active_queue_source_mismatches": [],
+  "source_and_link_errors": [],
+  "logical_checks": "counterexamples.json verified; no training/model/data access",
+  "files_sha256": {
+    "third_party/SOURCES.lock": "e28af969bd86f10f274f1b47dc55bf1f0d6a5208ba1ba535897d964d8b04afdd",
+    "third_party/sources/NM512__r2dreamer/rssm.py": "9fd1171c39cad2faa7edb3065bdd36b5d39fad343a00e358636a72c8473001f6",
+    "third_party/sources/NM512__r2dreamer/dreamer.py": "7114e03ce5a0d4abe500823de7d7f7bedddfbd0fff5323c19251ba8e0d4a7547",
+    "third_party/sources/facebookresearch__deep_bisim4control/agent/bisim_agent.py": "7ac1545267ec2838a4b3df96777d4ea5039d7382692acadf5408d253bc4b8ac4",
+    "third_party/sources/FrankZheng2022__TACO/agents/taco.py": "3419e372e4c7934512c254c3c10f08cf7e0375e44a1ae1a29fc0dd544a3a87c5",
+    "artifacts/experiments/20261015_whiteboard/pi_model.py": "93ba5f85e68d1f41c74b823fdd338045e45a1153a54f5aed3b3af941453d2ed7",
+    "artifacts/experiments/20261015_whiteboard/pi_train.py": "0689cdab49eddf251731af580903c1a9a9ba2c2d47ed8e5f10cb0573412145e1",
+    "artifacts/experiments/20260927_levers/tworld.py": "2c31cce7eff9ceb58a59d3244180656f5d9b3ea36d7be96a9801ae7e860df935",
+    "artifacts/experiments/20261019_pi_memory/evaluate_gpu.py": "6621e337b4da431d2ab14f152e83d77f0854fdc706c77c7ebddc7dfdcd3bab46",
+    "artifacts/experiments/WHITEBOARD.md": "1dee0de2e323d625ded081b31930ab4f0afc10f7afb68b745d6df97b0c65d8ae",
+    "artifacts/experiments/NOTEBOOK.md": "11b6ca5e7c1b66046a8ef8f994c9bf772d2448df099c4d5769612628fb9263a8",
+    "artifacts/experiments/20261019_persistence_objective_research/counterexamples.json": "0c5d694ddbfed72cd34c7a1b275037ecdabdc6be1190f9ed7bf94b2534514252",
+    "artifacts/experiments/20261019_persistence_objective_research/counterexamples_cpu.py": "7a0ff2db48301e1658d24368fcce13d53f46f5a6e805c3936db67cb65d677aa0",
+    "artifacts/experiments/20261019_persistence_objective_research/REPORT.md": "91e6dd08cd51b7399344a1595b604979c2decfac24004689f6b36bc4ddecf946",
+    "artifacts/experiments/20261019_persistence_objective_research/OBJECTIVE_CONTRACT.md": "1039ca9b94715708e25c5ade3e03470b5410a9816a54391b47fc7235d7ea4431",
+    "artifacts/experiments/20261019_persistence_objective_research/PLAN.md": "5b3304690800b48b4a7a11fd45a91b0eb59e1520134cfbd3069543e8534ba5ec",
+    "artifacts/experiments/20261019_persistence_objective_research/SOURCES.md": "d417ed92ce55ae8359560b9dd58115e398cc252462b8ba7bffdbc9a7a2862236",
+    "artifacts/experiments/20261019_persistence_objective_research/fetch_sources.py": "e72ededf9c813e7c90bbc1970e9a5cbf1adda6442f3c615b821282a8d0321654",
+    "artifacts/experiments/20261019_persistence_objective_research/source_archive.json": "4045c6b147f143f114475ec10aaece7b8bb80ac48ff71c945c8ed289968e02c4",
+    "artifacts/experiments/20261019_persistence_objective_research/source_versions.json": "d7cd68208cd4632d8052fb7e1a82f22ac1c5831d0d2c6284dfd5c28ccf83ba57"
+  }
+}

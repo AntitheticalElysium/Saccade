@@ -1,0 +1,92 @@
+{
+  "models": {
+    "base1_seed11": {
+      "valid_view_swap_probability_RMSE": 0.0,
+      "original_signal_probability_std": 0.39492520689964294,
+      "swapped_signal_probability_std": 0.39492520689964294
+    },
+    "static16_seed11": {
+      "valid_view_swap_probability_RMSE": 0.0646495670080185,
+      "original_signal_probability_std": 0.38366830348968506,
+      "swapped_signal_probability_std": 0.38451072573661804
+    },
+    "static64_seed11": {
+      "valid_view_swap_probability_RMSE": 0.03633640706539154,
+      "original_signal_probability_std": 0.02591594308614731,
+      "swapped_signal_probability_std": 0.025107357650995255,
+      "common_sameview64_target_BCE": 0.320801705121994
+    },
+    "crossview64_seed11": {
+      "valid_view_swap_probability_RMSE": 0.06757189333438873,
+      "original_signal_probability_std": 0.38251110911369324,
+      "swapped_signal_probability_std": 0.3817625343799591,
+      "common_sameview64_target_BCE": 0.6882215142250061
+    },
+    "signal_target64_seed11": {
+      "valid_view_swap_probability_RMSE": 0.08266620337963104,
+      "original_signal_probability_std": 0.3949532210826874,
+      "swapped_signal_probability_std": 0.3948914110660553,
+      "common_sameview64_target_BCE": 0.7030282616615295
+    },
+    "base1_seed29": {
+      "valid_view_swap_probability_RMSE": 0.0,
+      "original_signal_probability_std": 0.374509334564209,
+      "swapped_signal_probability_std": 0.374509334564209
+    },
+    "static16_seed29": {
+      "valid_view_swap_probability_RMSE": 0.06163465604186058,
+      "original_signal_probability_std": 0.3690478801727295,
+      "swapped_signal_probability_std": 0.36976319551467896
+    },
+    "static64_seed29": {
+      "valid_view_swap_probability_RMSE": 0.03351247310638428,
+      "original_signal_probability_std": 0.023210672661662102,
+      "swapped_signal_probability_std": 0.02382569946348667,
+      "common_sameview64_target_BCE": 0.32320332527160645
+    },
+    "crossview64_seed29": {
+      "valid_view_swap_probability_RMSE": 0.0646694228053093,
+      "original_signal_probability_std": 0.36742913722991943,
+      "swapped_signal_probability_std": 0.36664971709251404,
+      "common_sameview64_target_BCE": 0.6884477138519287
+    },
+    "signal_target64_seed29": {
+      "valid_view_swap_probability_RMSE": 0.07319321483373642,
+      "original_signal_probability_std": 0.37871262431144714,
+      "swapped_signal_probability_std": 0.37752702832221985,
+      "common_sameview64_target_BCE": 0.7071840167045593
+    },
+    "base1_seed47": {
+      "valid_view_swap_probability_RMSE": 0.0,
+      "original_signal_probability_std": 0.3856685161590576,
+      "swapped_signal_probability_std": 0.3856685161590576
+    },
+    "static16_seed47": {
+      "valid_view_swap_probability_RMSE": 0.06275136023759842,
+      "original_signal_probability_std": 0.379590779542923,
+      "swapped_signal_probability_std": 0.38016611337661743
+    },
+    "static64_seed47": {
+      "valid_view_swap_probability_RMSE": 0.027487093582749367,
+      "original_signal_probability_std": 0.01969650387763977,
+      "swapped_signal_probability_std": 0.01929302141070366,
+      "common_sameview64_target_BCE": 0.32566744089126587
+    },
+    "crossview64_seed47": {
+      "valid_view_swap_probability_RMSE": 0.0645068809390068,
+      "original_signal_probability_std": 0.3869267404079437,
+      "swapped_signal_probability_std": 0.38769692182540894,
+      "common_sameview64_target_BCE": 0.6880943775177002
+    },
+    "signal_target64_seed47": {
+      "valid_view_swap_probability_RMSE": 0.07192882150411606,
+      "original_signal_probability_std": 0.3901687562465668,
+      "swapped_signal_probability_std": 0.3909927308559418,
+      "common_sameview64_target_BCE": 0.706131100654602
+    }
+  },
+  "source_sha256": {
+    "SCORING_NOTE.md": "8ac64f338479bb7d63e7666234f2ce7da9320632d434720d7019aae60713999f",
+    "secondary_cpu.py": "aacbe92bf22344533f4f0cadf46f800e8962b6ccda990407655a41c910f29ae4"
+  }
+}

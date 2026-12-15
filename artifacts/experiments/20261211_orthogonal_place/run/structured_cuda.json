@@ -1,0 +1,40 @@
+{
+  "entries_exact": 114176,
+  "extra_factor_bytes": 3072,
+  "1_256": {
+    "dense_ms": 0.0783033499828889,
+    "butterfly_ms": 0.042555049985821825,
+    "tf32_ms": 0.07174384998506866,
+    "relative_error": 1.9432047793088714e-07,
+    "tf32_relative_error": 1.8337892981890036e-07,
+    "tensorcore_ms": 0.05412007998529589,
+    "tensorcore_relative_error": 1.8337892981890036e-07
+  },
+  "1_190": {
+    "dense_ms": 0.07708113000262529,
+    "butterfly_ms": 0.04443028999958187,
+    "tf32_ms": 0.0724262099902262,
+    "relative_error": 1.8389701494925248e-07,
+    "tf32_relative_error": 1.918024707947552e-07,
+    "tensorcore_ms": 0.05511323000973789,
+    "tensorcore_relative_error": 1.918024707947552e-07
+  },
+  "4_256": {
+    "dense_ms": 0.22892048000358045,
+    "butterfly_ms": 0.06558524000865873,
+    "tf32_ms": 0.20692114001576556,
+    "relative_error": 2.071615341492361e-07,
+    "tf32_relative_error": 1.9301904785606894e-07,
+    "tensorcore_ms": 0.16386672999942675,
+    "tensorcore_relative_error": 1.9301904785606894e-07
+  },
+  "4_190": {
+    "dense_ms": 0.19061248000070918,
+    "butterfly_ms": 0.06263095998292556,
+    "tf32_ms": 0.13301220002176706,
+    "relative_error": 1.950261321326252e-07,
+    "tf32_relative_error": 1.9986840982255671e-07,
+    "tensorcore_ms": 0.11924367998290109,
+    "tensorcore_relative_error": 1.9986840982255671e-07
+  }
+}

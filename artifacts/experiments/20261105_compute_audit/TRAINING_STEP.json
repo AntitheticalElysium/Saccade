@@ -1,0 +1,14 @@
+{
+  "execution": "CPU/reference Mamba/FP32, both sides",
+  "scope": "One real-data full objective/backward/clipped AdamW step with trained moments; not GPU timing or long-training equivalence.",
+  "world_checkpoint_sha256": "e0f6a24ec51d2bf021ca88ba8080f804595800dc9295aecf0e37c7da7d7e1234",
+  "terms_max_abs": 0.0,
+  "total_loss_abs": 0.0,
+  "raw_gradient_max_abs": 2.9802322387695312e-08,
+  "clip_norm_abs": 0.0,
+  "updated_parameter_or_buffer_max_abs": 1.4901161193847656e-08,
+  "predicted_belief_cache_max_abs": 0.0,
+  "rng_equal": true,
+  "nonzero_gradient_tensors": 216,
+  "passed": true
+}

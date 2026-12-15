@@ -1,8 +1,9 @@
 """One-shot OnSuccess handler: select the declared P1 checkpoint and exec full S1.
 
-Only the bound, successfully completed training invocation may trigger this handler. It does not start training,
+Automatic use requires a bound successful training invocation. Manual use requires a complete run. Never starts training,
 retry evaluation or proceed to P2. CPU-only validation happens before S1 acquires the GPU.
-Usage: python -m saccade.eval.after_p1 RUN_DIR WORLD_SEED
+Usage: python -m saccade.eval.after_p1 [--completed] RUN_DIR WORLD_SEED
+AP1 OnSuccess pins the complete evaluator with python -m saccade.eval.after_p1 --digest.
 """
 import json
 import math
@@ -59,21 +60,25 @@ def exec_s1(command, log_path):
     os.execv(sys.executable, command)
 
 
-def main():
-    parent = require_success(os.environ)
-    run, seed = Path(sys.argv[1]).resolve(), int(sys.argv[2])
+def run_selected(run, seed, parent, expected):
+    """One selection path for an explicit completed run and a bound service exit."""
+    from saccade import train as TR
+    import torch
+
+    cfg = TR.load_cfg()
+    if cfg.get("memory"):
+        from .ap1 import source_digest
+        source = source_digest()
+    else:
+        source = TR.file_sha256(TR.ROOT / "saccade/eval/s1.py")
+    if expected is not None and expected != source:
+        raise RuntimeError("S1 source changed after the follow-up was queued")
     out = run / "s1"
     out.mkdir(exist_ok=True)
     selection, result = out / "selection.json", out / "results.json"
     if selection.exists() or result.exists():
         raise RuntimeError("S1 follow-up already attempted; inspect its artifacts before a manual retry")
 
-    from saccade import train as TR
-    import torch
-
-    cfg = TR.load_cfg()
-    if TR.file_sha256(TR.ROOT / "saccade/eval/s1.py") != os.environ["SACCADE_S1_SHA256"]:
-        raise RuntimeError("S1 source changed after the follow-up was queued")
     records = [r for line in (run / "log.jsonl").read_text().splitlines()
                if "monitor" in (r := json.loads(line))]
     decision = select_checkpoint(records, cfg)
@@ -81,16 +86,47 @@ def main():
         if not (run / f"ckpt_{r['checkpoint']:02d}.pt").is_file():
             raise FileNotFoundError(f"Missing numbered checkpoint {r['checkpoint']}")
     final = torch.load(run / f"ckpt_{len(records):02d}.pt", map_location="cpu", weights_only=False)
-    TR.validate_resume(final, cfg, seed, TR.run_provenance(cfg))
+    provenance = TR.run_provenance(cfg)
+    TR.validate_resume(final, cfg, seed, provenance)
     if final["state"]["frames"] < cfg["p1"]["frames"]:
         raise ValueError("Final checkpoint has not completed P1")
     chosen = run / f"ckpt_{decision['checkpoint']:02d}.pt"
+    if cfg.get("memory"):
+        from .ap1 import validate_eye
+        selected = final if decision["checkpoint"] == len(records) else torch.load(
+            chosen, map_location="cpu", weights_only=False, mmap=True)
+        TR.validate_resume(selected, cfg, seed, provenance)
+        for payload, number in ((selected, decision["checkpoint"]), (final, len(records))):
+            verify_boundary(payload, records[number - 1])
+            validate_eye(payload)
     command = [sys.executable, "-u", "-m", "saccade.eval.s1", str(chosen), str(result)]
     decision.update(parent=parent, checkpoint_path=str(chosen), checkpoint_sha256=TR.file_sha256(chosen),
-                    evaluation_source_sha256=os.environ["SACCADE_S1_SHA256"], command=command)
-    selection.write_text(json.dumps(decision, indent=2) + "\n")
+                    evaluation_source_sha256=source, command=command)
+    with selection.open("x") as f:
+        f.write(json.dumps(decision, indent=2) + "\n")
     print(f"Selected {chosen.name} by the declared monitor rule; starting full S1 (no episode limits)", flush=True)
     exec_s1(command, out / "eval.log")
+
+
+def verify_boundary(payload, record):
+    state = payload["state"]
+    if (state["next_ckpt"] != record["checkpoint"] + 1 or state["frames"] != record["frames"]
+            or state["update"] != record["update"]):
+        raise ValueError("Checkpoint does not match the numbered monitor reading")
+
+
+def main():
+    if sys.argv[1:] == ["--digest"]:
+        from .ap1 import source_digest
+        print(source_digest())
+        return
+    manual = sys.argv[1:2] == ["--completed"]
+    args = sys.argv[2:] if manual else sys.argv[1:]
+    if len(args) != 2:
+        raise SystemExit("after_p1 [--completed] RUN_DIR WORLD_SEED | --digest")
+    parent = {"manual": True} if manual else require_success(os.environ)
+    expected = None if manual else os.environ["SACCADE_S1_SHA256"]
+    run_selected(Path(args[0]).resolve(), int(args[1]), parent, expected)
 
 
 if __name__ == "__main__":

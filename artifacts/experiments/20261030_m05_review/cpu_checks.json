@@ -1,0 +1,80 @@
+{
+  "generated_support_censoring": {
+    "eligible": 100,
+    "verified_successes": 10,
+    "unknown_generated_samples": 90,
+    "reported_success": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 10
+    },
+    "reported_unreadable_share": {
+      "est": 0.9,
+      "se": 0.029620558738821932,
+      "n_cond": 100
+    },
+    "verified_success_fraction_of_eligible": 0.1
+  },
+  "recorded_rate_selected_by_generator": {
+    "fixed_recorded_rate": 0.1,
+    "reported_recorded_rate": 1.0
+  },
+  "perception_nonconsecutive": {
+    "backend": "CPU",
+    "episode": 471,
+    "times": [
+      515,
+      1499
+    ],
+    "finite": true,
+    "rec_cell": [
+      1.291881799697876,
+      1.263089656829834
+    ],
+    "tsp_cell": [
+      1.3154244422912598,
+      1.276735544204712
+    ]
+  },
+  "health_real_reference": {
+    "adjacent": {
+      "rows": 1000,
+      "actual_real_values_misrepresented": 30,
+      "example": {
+        "start": 3,
+        "event_end": 1,
+        "actual": 4,
+        "code_reference": 3
+      }
+    },
+    "risky": {
+      "rows": 1000,
+      "actual_real_values_misrepresented": 30,
+      "example": {
+        "start": 2,
+        "event_end": 0,
+        "actual": 3,
+        "code_reference": 2
+      }
+    }
+  },
+  "per_centre_reader_interface": {
+    "values": [
+      1,
+      1
+    ],
+    "read_ok": [
+      true,
+      true
+    ]
+  },
+  "q1_streams": {
+    "records": 16384,
+    "eligible_attempts": 2020,
+    "fixations_changed": 1979,
+    "every_attempt_placed": true,
+    "same_episode_order_and_rng": true,
+    "resume_matches": true,
+    "cached_place_matches_rebuilt": true
+  }
+}

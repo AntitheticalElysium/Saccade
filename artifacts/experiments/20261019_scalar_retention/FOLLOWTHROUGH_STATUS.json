@@ -1,0 +1,44 @@
+{
+  "status": "complete_no_retention_win_reward_assay_limited",
+  "old_reference_gate_pass": false,
+  "new_learned_reference_updates": 0,
+  "corrected_support": 7379,
+  "valid_budget_per_arm": 1000,
+  "arms": [
+    {
+      "seed": 1,
+      "arm": "simple",
+      "update": 1000,
+      "source_pins_match": true
+    },
+    {
+      "seed": 1,
+      "arm": "regret",
+      "update": 1000,
+      "source_pins_match": true
+    },
+    {
+      "seed": 2,
+      "arm": "simple",
+      "update": 1000,
+      "source_pins_match": true
+    },
+    {
+      "seed": 2,
+      "arm": "regret",
+      "update": 1000,
+      "source_pins_match": true
+    }
+  ],
+  "raw_partial_attempt": "preserved; intentionally interrupted after confirmed baseline defect",
+  "native_readers": "all fixed readers fit and scored; reward positive control and state-blind baseline checks fail",
+  "registered_retention_support": false,
+  "fit_monitor_regret_simple": [1.496504545211792, 1.5882892608642578],
+  "fit_monitor_regret_treatment": [1.7930963039398193, 1.6814393997192383],
+  "native_reward_alias": "verified CPU native fork: identical current/H1/H4 RGB and physical statistics; reward 1 versus 0",
+  "report": "CORRECTED_REPORT.md",
+  "remaining_jobs": 0,
+  "next_assay_launched_or_queued": false,
+  "world_or_decision_improvement": "not established",
+  "automation_created": false
+}

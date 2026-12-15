@@ -1,0 +1,949 @@
+{
+ "files": {
+  "timeline/beta01_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/beta01_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/beta03_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/beta03_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/beta05_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/beta05_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/beta10_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/beta10_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/original01_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/original01_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/original05_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/original05_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/original10_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/original10_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/p1f01_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/p1f01_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/p1f03_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/p1f03_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/p1f05_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/p1f05_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/p1f10_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "timeline/p1f10_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_guided_e32c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_guided_e3c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_guided_e3c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_guided_e8c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_guided_e8c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_random_e32c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_random_e3c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_random_e3c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_random_e8c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/beta_random_e8c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_guided_e32c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_guided_e3c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_guided_e3c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_guided_e8c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_guided_e8c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_random_e32c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_random_e3c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_random_e3c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_random_e8c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/original_random_e8c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_guided_e32c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_guided_e3c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_guided_e3c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_guided_e8c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_guided_e8c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_random_e32c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_random_e3c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_random_e3c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_random_e8c0.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "solver/p1f_random_e8c1.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "controls/beta_guided_guided_611120.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_guided_guided_611121.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_guided_native.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_guided_random_611120.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_guided_random_611121.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_random_guided_611120.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_random_guided_611121.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_random_native.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_random_random_611120.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/beta_random_random_611121.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_guided_guided_611120.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_guided_guided_611121.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_guided_native.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_guided_random_611120.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_guided_random_611121.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_random_guided_611120.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_random_guided_611121.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_random_native.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_random_random_611120.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "controls/p1f_random_random_611121.npz": {
+   "sleep_first": 512,
+   "sleep_first_e8": 512,
+   "table_already": 512,
+   "table_attempt": 512
+  },
+  "readout/beta_guided_611120_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_guided_611120_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_guided_611121_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_guided_611121_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_native_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_native_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_random_611120_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_random_611120_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_random_611121_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/beta_random_611121_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_guided_611120_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_guided_611120_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_guided_611121_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_guided_611121_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_native_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_native_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_random_611120_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_random_611120_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_random_611121_guided.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "readout/p1f_random_611121_random.npz": {
+   "ach_DEFEAT_SKELETON": 66,
+   "ach_DEFEAT_ZOMBIE": 113,
+   "ach_EAT_COW": 119,
+   "ach_PLACE_TABLE": 152,
+   "ach_WAKE_UP": 196,
+   "adjacent": 256,
+   "random": 512,
+   "risky": 256,
+   "sapling_context": 256
+  },
+  "initialization/max20_e32_c0.npz": {
+   "random": 512,
+   "risky": 256,
+   "stay8": 256,
+   "wake9": 160
+  },
+  "initialization/max20_e8_c0.npz": {
+   "random": 512,
+   "risky": 256,
+   "stay8": 256,
+   "wake9": 160
+  },
+  "initialization/max5_e32_c0.npz": {
+   "random": 512,
+   "risky": 256,
+   "stay8": 256,
+   "wake9": 160
+  },
+  "initialization/production.npz": {
+   "random": 512,
+   "risky": 256,
+   "stay8": 256,
+   "wake9": 160
+  }
+ },
+ "real_sampler_reference_max_difference": 0.0,
+ "source": {
+  "saccade/model.py": "7ea04a4957d2915c5dfbfb9a69ed5e44ae275d555bbea8e629edaa00330db148",
+  "saccade/train.py": "4fc5658c79c87c2a014cc720775c8c909c28120d93d2bc2e87535e9c208e1e25",
+  "saccade/data.py": "d4c865124e0cdf8819fb5cc258d519c5dcfb7ec05985eedcf821e2b632907698",
+  "saccade/eval/s1.py": "d08184057326d1ed1a0c885a9e5073c3ca5400e12110e5bc4ff38c0036f9039f",
+  "artifacts/experiments/20261030_actor_interface/interface.py": "e519729caaebc411f0ae5e49c5701d6a819a59ef4a5db2d07135fd090e05b1bb"
+ },
+ "passed": true
+}

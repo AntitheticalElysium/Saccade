@@ -1,0 +1,184 @@
+{
+  "base": {
+    "drink": {
+      "template_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "zero_real_samples": 102,
+      "zero_real_accuracy": 1.0,
+      "zero_raw_accuracy": 1.0,
+      "appearance": {
+        "real_successor_accuracy": 1.0,
+        "real_decoded_values": {
+          "1": 204
+        },
+        "generated_decoded_values": {
+          "0": 118,
+          "1": 86
+        },
+        "raw_to_reconstructed_mse": 3101.451171875,
+        "qualified_for_exact_transition": false,
+        "generated_binary_presence": 0.4215686274509804,
+        "token_accepted_binary_presence": 0.3235294117647059
+      },
+      "increment": {
+        "real_successor_accuracy": 0.0,
+        "real_decoded_values": {
+          "1": 1582
+        },
+        "generated_decoded_values": {
+          "1": 1582
+        },
+        "raw_to_reconstructed_mse": 9211.6396484375,
+        "qualified_for_exact_transition": false
+      },
+      "all_real_successor_exact_accuracy": 0.11422172452407615,
+      "qualified_for_exact_values": false,
+      "qualified_for_binary_presence": true
+    },
+    "wood": {
+      "template_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "zero_real_samples": 228,
+      "zero_real_accuracy": 1.0,
+      "zero_raw_accuracy": 1.0,
+      "appearance": {
+        "real_successor_accuracy": 1.0,
+        "real_decoded_values": {
+          "1": 456
+        },
+        "generated_decoded_values": {
+          "0": 308,
+          "1": 148
+        },
+        "raw_to_reconstructed_mse": 184.8708038330078,
+        "qualified_for_exact_transition": false,
+        "generated_binary_presence": 0.32456140350877194,
+        "token_accepted_binary_presence": 0.18201754385964913
+      },
+      "increment": {
+        "real_successor_accuracy": 0.0,
+        "real_decoded_values": {
+          "1": 1514
+        },
+        "generated_decoded_values": {
+          "1": 1514
+        },
+        "raw_to_reconstructed_mse": 4250.775390625,
+        "qualified_for_exact_transition": false
+      },
+      "all_real_successor_exact_accuracy": 0.23147208121827412,
+      "qualified_for_exact_values": false,
+      "qualified_for_binary_presence": true
+    }
+  },
+  "guided_1500": {
+    "drink": {
+      "template_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "zero_real_samples": 102,
+      "zero_real_accuracy": 1.0,
+      "zero_raw_accuracy": 1.0,
+      "appearance": {
+        "real_successor_accuracy": 1.0,
+        "real_decoded_values": {
+          "1": 204
+        },
+        "generated_decoded_values": {
+          "0": 53,
+          "1": 151
+        },
+        "raw_to_reconstructed_mse": 3118.67529296875,
+        "qualified_for_exact_transition": false,
+        "generated_binary_presence": 0.7401960784313726,
+        "token_accepted_binary_presence": 0.6029411764705882
+      },
+      "increment": {
+        "real_successor_accuracy": 0.0,
+        "real_decoded_values": {
+          "1": 1582
+        },
+        "generated_decoded_values": {
+          "1": 1582
+        },
+        "raw_to_reconstructed_mse": 9210.3134765625,
+        "qualified_for_exact_transition": false
+      },
+      "all_real_successor_exact_accuracy": 0.11422172452407615,
+      "qualified_for_exact_values": false,
+      "qualified_for_binary_presence": true
+    },
+    "wood": {
+      "template_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "zero_real_samples": 228,
+      "zero_real_accuracy": 1.0,
+      "zero_raw_accuracy": 1.0,
+      "appearance": {
+        "real_successor_accuracy": 1.0,
+        "real_decoded_values": {
+          "1": 456
+        },
+        "generated_decoded_values": {
+          "0": 121,
+          "1": 335
+        },
+        "raw_to_reconstructed_mse": 218.53167724609375,
+        "qualified_for_exact_transition": false,
+        "generated_binary_presence": 0.7346491228070176,
+        "token_accepted_binary_presence": 0.48903508771929827
+      },
+      "increment": {
+        "real_successor_accuracy": 0.0,
+        "real_decoded_values": {
+          "1": 1514
+        },
+        "generated_decoded_values": {
+          "1": 1514
+        },
+        "raw_to_reconstructed_mse": 4244.84521484375,
+        "qualified_for_exact_transition": false
+      },
+      "all_real_successor_exact_accuracy": 0.23147208121827412,
+      "qualified_for_exact_values": false,
+      "qualified_for_binary_presence": true
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "failed_drink_control": {
+    "random_rows": 1000,
+    "drink_attempts": 18,
+    "failed_drink_attempts": 1,
+    "hallucination_denominator": 941,
+    "false_change_increase_if_every_failed_drink_is_wrong": 0.0010626992561105207,
+    "would_pass_point_estimate_0_01_bound": true
+  },
+  "all_dev_drink_attempts": {
+    "attempts": 4830,
+    "unchanged": 141
+  },
+  "invalid_glimpse_projection": {
+    "recorded_event_rate": 1.0,
+    "real_projection": 0.0,
+    "nevertheless_reported": true
+  },
+  "coverage_by_actual_target_cell": {
+    "drink_up": {
+      "frames": 39435,
+      "reported_prior": 0.12244897959183672,
+      "actual_prior": 0.12244897959183672,
+      "reported_guided": 0.5612244897959184,
+      "actual_guided": 0.5612244897959184
+    },
+    "wood_up": {
+      "frames": 64952,
+      "reported_prior": 0.12257780313751312,
+      "actual_prior": 0.12244897959183669,
+      "reported_guided": 0.5612889015687567,
+      "actual_guided": 0.5612244897959184
+    },
+    "sapling_up": {
+      "frames": 6110,
+      "reported_prior": 0.12294331808009619,
+      "actual_prior": 0.12244897959183673,
+      "reported_guided": 0.5535338521660711,
+      "actual_guided": 0.5472310364407629
+    },
+    "table_placed": {
+      "frames": 17084,
+      "reported_prior": 0.184347211139197,
+      "actual_prior": 0.1836734693877551,
+      "reported_guided": 0.5861845909049643,
+      "actual_guided": 0.5775943835740808
+    },
+    "zombie_hit": {
+      "frames": 34572,
+      "reported_prior": 0.04348216204218586,
+      "actual_prior": 0.04081632653061225,
+      "reported_guided": 0.4136345444113083,
+      "actual_guided": 0.4093367996278691
+    }
+  }
+}

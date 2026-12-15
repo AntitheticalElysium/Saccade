@@ -1,0 +1,43 @@
+{
+  "1": {
+    "same_allocations": true,
+    "norm_read_error": 1.0000218543463099e-06,
+    "max_abs": 0.00048828125,
+    "state_relative_error": 0.0,
+    "counts": [
+      369
+    ],
+    "milliseconds": {
+      "fast": [
+        5.432237192380285,
+        5.369334440427309
+      ],
+      "reference": [
+        8.468762820314168,
+        8.594892126954079
+      ]
+    }
+  },
+  "4": {
+    "same_allocations": true,
+    "norm_read_error": 1.0771134194724228e-06,
+    "max_abs": 0.00048828125,
+    "state_relative_error": 0.0,
+    "counts": [
+      311,
+      259,
+      274,
+      266
+    ],
+    "milliseconds": {
+      "fast": [
+        10.94068560416872,
+        10.847027511720361
+      ],
+      "reference": [
+        14.168052897138258,
+        14.293504539063898
+      ]
+    }
+  }
+}

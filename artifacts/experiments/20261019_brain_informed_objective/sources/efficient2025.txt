@@ -1,0 +1,1187 @@
+                                    Article                                                                                                    https://doi.org/10.1038/s41467-025-58848-6
+
+
+                                    Humans learn generalizable representations
+                                    through efﬁcient coding
+                                                                                                            1,2
+                                    Received: 14 December 2023                           Zeming Fang               & Chris R. Sims3
+
+                                    Accepted: 1 April 2025
+
+                                                                                         Reinforcement learning theory explains human behavior as driven by the goal
+                                                                                         of maximizing reward. Conventional approaches, however, offer limited
+                                        Check for updates
+                                                                                         insights into how people generalize from past experiences to new situations.
+                                                                                         Here, we propose reﬁning the classical reinforcement learning framework by
+
+
+1234567890():,;   1234567890():,;
+                                                                                         incorporating an efﬁcient coding principle, which emphasizes maximizing
+                                                                                         reward using the simplest necessary representations. This reﬁned framework
+                                                                                         predicts that intelligent agents, constrained by simpler representations, will
+                                                                                         inevitably: 1) distill environmental stimuli into fewer, abstract internal states,
+                                                                                         and 2) detect and utilize rewarding environmental features. Consequently,
+                                                                                         complex stimuli are mapped to compact representations, forming the foun-
+                                                                                         dation for generalization. We tested this idea in two experiments that exam-
+                                                                                         ined human generalization. Our ﬁndings reveal that while conventional models
+                                                                                         fall short in generalization, models incorporating efﬁcient coding achieve
+                                                                                         human-level performance. We argue that the classical RL objective, aug-
+                                                                                         mented with efﬁcient coding, represents a more comprehensive computa-
+                                                                                         tional framework for understanding human behavior in both learning and
+                                                                                         generalization.
+
+
+
+                                    The aphorism “A man can never step into the same river twice”                  patterns and regularities in the raw data. For example, riding a bike and
+                                    speaks to the ever-changing nature of the world. Making sense of this          scooter may be conceptually abstracted into one activity, enabling a
+                                    dynamic reality requires the ability to generalize; that is, to extract        child to realize they can transfer balancing skills previously learned from
+                                    knowledge from past experiences and apply it to new, unseen                    riding a bicycle to a scooter. In addition, effective representations can
+                                    futures. Effective generalization remarkably improves the capacity of          detect and extract a subset of the most informative and rewarding
+                                    intelligent agents to adapt to rapid changes. For example, consider a          features within environments (“rewarding feature extraction”). For
+                                    child learning to ride a bike. She makes numerous attempts, falling            instance, although bicycles and scooters have distinct designs, their
+                                    and adjusting her balance through trial and error. Once bike riding is         shared feature of having two wheels requires similar balancing skills.
+                                    mastered, the child can then generalize those balancing skills to ride         Historically, there has been a gap in the theoretical and comprehensive
+                                    a scooter, allowing her to quickly master the scooter without having           understanding of how to constitute effective representations. Bridging
+                                    to learn from scratch. Given its importance to adaptive learning,              this gap and developing algorithms that learn generalizable repre-
+                                    generalization has been the focus of study in both cognitive                   sentations has become a central pursuit in recent research on human
+                                    neuroscience1–3 and machine learning4–6.                                       cognitive neuroscience9–12 and artiﬁcial intelligence7,13–16.
+                                         Recent research illustrates that representation learning is one of the          This paper focuses on understanding how humans learn effective
+                                    cornerstones that support generalization7–9. Representation learning           representations that enhance their generalization abilities. One inﬂuen-
+                                    involves the transformation of raw environmental stimuli or events into        tial framework for understanding human behavioral learning is reinfor-
+                                    robust abstract states (“state abstraction”), which summarize underlying       cement learning (RL), which views intelligent behavior as seeking to
+
+
+                                    1
+                                     Brain Health Institute, National Center for Mental Disorders, Shanghai Mental Health Center, Shanghai Jiao Tong University School of Medicine and School of
+                                    Psychology, Shanghai 200030, China. 2Key Laboratory of Brain-Machine Intelligence for Information Behavior-Ministry of Education, Shanghai International
+                                    Studies University, Shanghai, China. 3Department of Cognitive Science, Rensselaer Polytechnic Institute, Troy, NY, USA.     e-mail: zemingfang11@gmail.com
+
+
+                                    Nature Communications | (2025)16:3989                                                                                                                     1
+Article                                                                                               https://doi.org/10.1038/s41467-025-58848-6
+
+
+maximize expected reward17,18. This framework provides a normative                 Speciﬁcally, participants performed a two-stage task. In each
+understanding of a spectrum of human learning processes19–26 and offers      trial, participants were shown an alien (stimulus s) and were told that
+theories on the underlying neural mechanisms27–30. However, by itself,       different aliens preferred to visit different locations. For a given sti-
+the traditional RL framework provides very limited insights into human       mulus, participants were required to choose one of two places
+representation learning and generalization10,20,31–33. The framework often   (action a) that they believed the alien would prefer to visit (Fig. 1A).
+assumes a predeﬁned, ﬁxed set of task representations on which               During the training stage, participants were trained on six stimulus-
+learning can operate directly, without the need for additional repre-        action associations, each repeated ten times to learn the equivalence
+sentation learning17. However, in real-world decision-making, humans         between stimuli based on their associated actions (Figs. 1B and 1C).
+are not provided with predeﬁned representations. Instead, they must          For example, if aliens s1 and s2 both preferred to visit a desert (a1)
+infer these representations from complex and dynamic environmental           rather than a forest (a2), then they are equivalent and the psycho-
+observations.                                                                logical similarity of the two aliens may increase. During the training
+      Here, we propose augmenting the classical RL theory to incor-          stage, participants received feedback (reward r, taking a value of
+porate the principle of efﬁcient coding34: while maximizing reward,          either 0 or 1) after every choice.
+intelligent agents should use the simplest necessary representations.              In the testing stage, participants were tested on eight associa-
+The origin of this approach lies in the basic fact that the human brain,     tions: the six trained associations plus two untrained associations
+as a biological information processing system, possesses ﬁnite cogni-        that were not presented in the training stage. The untrained asso-
+tive resources35. The idea of efﬁcient use of cognitive resources has had    ciations were used to evaluate people’s generalization performance.
+profound impacts across many domains in psychology and neu-                  For example, if the participant learned during the training stage that
+roscience, including perception36–38, working memory39,40, perceptual-       s1 and s2 were similar to each other (had similar preferences), then
+based generalization3, and motor control41. Furthermore, our                 participants might generalize other preferences from s1 to s2 , even
+approach aligns with Botvinick’s42 proposal that the efﬁcient coding         though no feedback was given about those preferences. No feedback
+principle can be instrumental in understanding the representation of         was provided during the testing stage, and each association was
+problems in learning and decision-making. Our work extends their             repeated six times.
+proposal by concretely operationalizing efﬁcient coding using infor-               To quantify human generalization ability, we calculate the
+mation theory, providing a calculable measure within the RL frame-           “untrained accuracy”, which is the response accuracy for the untrained
+work, and validating this idea on human data.                                associations that were not presented during training. The higher the
+      Critically, our proposed approach suggests that, driven by the         untrained accuracy, the better a participant’s generalization ability.
+principle of efﬁcient coding, an intelligent agent can autonomously          Similarly, “trained accuracy”—the response accuracy for trained asso-
+learn appropriate simpliﬁed representations, which enables both state        ciations that were presented in the training stage—serves as a measure
+abstraction and the extraction of rewarding features, naturally resulting    of human learning performance. Both metrics are crucial and will be
+in generalization. To validate these predictions, we designed two            used extensively throughout this paper.
+experiments focusing on learning and generalization. Participants ﬁrst             All data were collected online via Amazon Mechanical Turk.
+learned a set of stimulus-action associations and were then tested on
+their ability to generalize to a new set of associations they had not        Modeling human behavior at the computational level
+encountered before. The ﬁrst experiment investigates the emergence of        David Marr47 famously argued that the human brain can be understood
+state abstraction, while the second explores the extraction of rewarding     at three levels: the computational level, which deﬁnes the goals to be
+features. Human participants displayed strong generalization abilities in    achieved; the algorithmic level, which details the speciﬁc algorithms
+both experiments, correctly responding to new associations without           the human brain used to reach these goals; and the implementational
+additional training. We developed a principled model based on efﬁcient       level, which describes how these algorithms are physically realized. In
+coding and demonstrated its capacity to achieve human-level general-         psychology and cognitive science, researchers often build models at
+ization performance in both experiments—performance that classical RL        the algorithmic level. They typically postulate speciﬁc cognitive
+models have not accomplished. These ﬁndings lead us to conclude that         mechanisms within the human brain, describe these mechanisms using
+generalization is an inherent outcome of efﬁcient coding. Given humans’      computer programs, and demonstrate their explanatory power over
+remarkable capacity for generalization, we assert that the classical RL      human behavioral data45,46,48.
+objective augmented with efﬁcient coding and reward maximization                  However, the question of whether the human brain reconstructs
+presents a more comprehensive computational objective for human              efﬁcient representations for task stimuli is situated at the computa-
+learning.                                                                    tional level. Therefore, we need to construct models at this same
+                                                                             level. In concrete, we formalized our hypotheses—with or without
+Results                                                                      efﬁcient coding—as distinct computational goals, each addressed
+Humans exhibit two types of generalizations: perceptual-based and            using the simplest possible algorithm. Unlike algorithmic-level
+functional-based generalizations. Perceptual-based generalization            models, computational-level models do not presume speciﬁc
+occurs when two stimuli share a similar appearance1,38,39. Functional-       mechanisms; Instead, these mechanisms naturally emerge during the
+based generalization, in contrast, occurs between stimuli that have          process of achieving the deﬁned computational goal. Thus,
+similar functions (e.g. linked to the same actions), even when they do       computational-level models not only explain human behaviors but
+not look alike2,43–46. The latter type of generalization is more complex     also shed light on the potential cognitive mechanisms underlying
+because it necessitates the acquisition of unseen environmental sta-         these behaviors, thereby demonstrating superior explanatory power
+tistics before it can occur.                                                 over algorithmic-level models.
+      To investigate both types of generalization, we leveraged the               We built three computational-level models. First, we established a
+acquired equivalence paradigm2,43,44. This experimental framework            classical RL baseline, named Reinforcement Learning Policy Gradient
+ﬁrst links two visually distinct stimuli with identical actions, then        (RLPG; see Fig. 1F and “Method-Models-RLPG”), which assumes that
+assesses the increase in generalization between these stimuli based          humans do not learn simpliﬁed representations. The computational
+on their shared actions. This approach effectively establishes the           goal is formulated as follows:
+functional similarity between the two stimuli, enabling a controlled
+experimental investigation into participants’ ability of functional-                                                     
+                                                                                                      max E π r st , at  b                        ð1Þ
+based generalization.                                                                                   π
+
+
+
+
+Nature Communications | (2025)16:3989                                                                                                               2
+Article                                                                                                                   https://doi.org/10.1038/s41467-025-58848-6
+
+
+
+
+Fig. 1 | Acquired equivalence experimental paradigm and model architectures.               stimuli is not disclosed to participants. D Stimuli used in Experiment 1 are designed
+The alien stimuli were used with modiﬁcations with permission from Isabel Gau-             to be the same color but with different shapes and appendages to control for
+thier and Michael Tarr. Please cite85,86 as the original sources. The scene stimuli were   perceptual similarity. The four stimuli are referred to as x, x 0 , y, y0 , with x and x 0
+adopted without modiﬁcations from Zhou et al.87. A One trial consists of three             associating with the same actions, as do y and y0 . E Stimuli used in Experiment 2.
+screens: a 500-ms ﬁxation screen, a 10-s response screen, and a 1-s feedback screen.       Each block contains a different type of perceptual similarity. F The model archi-
+Each response screen displays an alien stimulus, as well as two location pictures          tectures. The classical reinforcement learning policy gradient (RLPG) model learns
+representing different actions. B One block contains two stages. The training stage        a policy that maps from stimuli s to a distribution of action a. Due to the intro-
+trains three associations with feedback. The testing stage tests an untrained asso-        duction of representation r, the policies of the cascade policy gradient (CPG) and
+ciation (dashed line) in addition to the three trained associations without feedback.      the efﬁcient coding policy gradient (ECPG) model are broken into an encoder ψ and
+C One block contains two groups, each with two stimuli. The incorrect actions of           decoder ρ. The ECPG and CPG model have the same architecture except that the
+one group correspond to the correct actions of the other. The structure of the             ECPG model optimizes to use simpler representations z.
+
+
+
+
+where πðajsÞ is a policy that maps a stimulus, s, to a distribution of                     in modeling this principle lies in deﬁning the complexity (or simplicity)
+actions, a. On each trial, an agent had to choose between two possible                     of representations. Recent studies on human perception have con-
+actions, each with a 50% chance of being correct. Prior to making a                        ceptualized perception as an information transmission process, where
+decision, the agent was expected to have a baseline reward expecta-                        an encoder transmits environmental sensory signals (s) into internal
+tion of b = 0.5. This baseline was used to evaluate the “goodness” of the                  representation (z)3,39,40. These studies measure the complexity of
+actual reward received. A reward was considered positive if it excee-                      representations by the amount of information transmitted by the
+ded the agent’s expectation, otherwise negative. The RLPG model                            encoder, quantiﬁed by the mutual information between stimuli and
+interpreted human behavior as involving the search for the policy that                     representations I ψ ðS; Z Þ. Based on these works, the computational goal
+yielded the greatest reward (above the baseline) in the process of                         of efﬁcient coding is formalized as maximizing reward while mini-
+interacting with the environment.                                                          mizing the representation complexity,
+     Second, we developed an Efﬁcient Coding Policy Gradient model
+(ECPG; Fig. 1F and “Method-Models-ECPG”), which posits that humans                                                                     
+                                                                                                                  max E ψ, ρ r st , at  b  λI ψ ðS; Z Þ                        ð2Þ
+learn simpler representations through efﬁcient coding. The challenge                                               ψ, ρ
+
+
+
+
+Nature Communications | (2025)16:3989                                                                                                                                              3
+Article                                                                                             https://doi.org/10.1038/s41467-025-58848-6
+
+
+      The critical parameter λ ≥ 0, referred to as the simplicity para-   Abstract states inevitably merge in simpliﬁed representations,
+meter, controls for the tradeoff between the classical RL objective       resulting in generalization
+and representation simplicity. When λ = 0, the agent does not             Experiment 1 studies human generalization using the standard
+compress stimuli representations for simplicity, and the efﬁcient         acquired equivalence paradigm. In this setting, the four alien stimuli
+coding goal reduces to the RL goal. Conversely, as λ ! 1, the agent       within each block share the same color but differ in shapes and
+learns the simplest set of representations, encoding all stimuli into a   appendages (Fig. 1D). This design allows us to speciﬁcally study
+single, identical representation. Therefore, the optimal λ should be a    functional-based generalization, because the perceptual features
+moderate value, balancing compressing without oversimpliﬁcation.          (color, shape, and appendage) provide no cues for generalization.
+Due to the introduction of latent representation z, the policy needs           Why can humans generalize? The proposed efﬁcient coding
+to be broken down into an encoder, ψ, and a decoder, ρ, which are         principle posits that, to achieve simpliﬁed representations, an agent
+simultaneously optimized according to Eq. 2 (Fig. 1F).                    must appropriately abstract environmental stimuli into robust latent
+      To test whether humans learn compact representations, the           states. Within each of these abstract states, the stimuli can then
+establishment of the RLPG and ECPG models would typically be sufﬁ-        mutually generalize. To illustrate this, we simulated the ECPG model at
+cient, because the contrasting hypotheses they represent (RLPG stands     different levels of simplicity, controlled by the parameter λ (0, 0.07,
+for “No”, ECPG stands for “Yes”) together cover the entire hypothesis     0.1, 0.2, 0.5), while keeping other parameters constant (See simulation
+space. One concern, however, is that the introduction of the repre-       details in “Method-Simulation”). Note that when λ = 0, the ECPG model
+sentation in ECPG has changed the model architecture, potentially         reduces to the CPG model, which does not employ efﬁcient coding.
+introducing confounding factors. To control these confounders, we              The simulations ﬁrst demonstrate that efﬁcient coding drives
+implemented a third model, Cascade Policy Gradient (CPG; “Method-         state abstraction. As shown in Fig. 2A (λ = 0.1), representation com-
+Models-CPG”), which also supports the non-efﬁcient coding hypoth-         plexity decreases signiﬁcantly from the beginning of training (t = 0)
+esis. The CPG is a special case of the ECPG model which sets the sim-     to the end (t = 60). This representation simpliﬁcation signiﬁcantly
+plicity parameters to 0 (λ = 0 in Eq. 2) (Fig. 1F),                       affects the model’s internal representations (λ = 0.1). Before training,
+                                                                          when representations are complex, each stimulus is encoded in an
+                                                                          unstructured way, with a one-to-one correspondence in representa-
+                                                                      tion space (Fig. 2D, t = 0). Driven by efﬁcient coding, the ECPG model
+                        max E ψ, ρ r st , at  b                    ð3Þ
+                        ψ, ρ                                              compresses representations, discarding redundant information and
+                                                                          mapping stimuli associated with the same actions into similar
+                                                                          representations, forming abstract states (Fig. 2D, t > 20, red arrows).
+     This model serves as an intermediary between the RLPG and ECPG       We quantify the degree of the state abstraction using the Silhouette
+models, optimizing for the classical RL objective while concurrently      score50, which measures an object’s (x) similarity to its own latent
+updating the representations.                                             state (x 0 ) relative to other states (y and y0 ). A score close to 0 indi-
+     To ensure that observed behavioral differences result only from      cates poor abstraction, while a score close to 1 indicates strong
+optimizing different computational goals, we carefully controlled         abstraction—stimuli within each abstract state (x and x 0 ) are encoded
+for all other model components. First, all three models address their     similarly and associate with each other, while stimuli across abstract
+computational goals using the same policy gradient approach, where        states (x and y) remain distinct. Figure 2B (λ = 0.1) shows the Sil-
+models explicitly learn and maintain a parameterized policy17,49. The     houette score increasing from 0 toward 1, indicating emergence of
+method was selected over the more commonly used value function            stable, meaningful abstract states from the initially unstructured set
+approach in psychology and neuroscience because it introduces a           of representations. The stimuli shared the same preferences became
+minimum number of parameters, therefore better distilling the             associated with each other.
+computational essence of each computational goal. Second, the                  We further show that stimuli within the same abstract state can
+three models were initialized to (nearly) the same state. Due to the      generalize to each other. After abstract states stabilize (t > 40), the
+distinct appearances of stimuli in the experiments, we pretrained         model begins to decode policies from the structured representations,
+the encoders of the CPG and ECPG models to achieve a 99% initial          and changes in representation complexity become more nuanced
+discrimination accuracy among the four stimuli (see “Method-Pre-          (Fig. 2A, λ = 0.1). Policies decoded from stimuli within the same
+train an encoder”). We chose a threshold of 99% instead of 100% for       abstract state are similar (Fig. 2E, red arrows), illustrating the ECPG
+two reasons: ﬁrst, to model the perceptual noise present in the           model’s ability to generalize from training to testing associations. This
+human visual system, and second, to prevent gradient vanishing,           is reﬂected by the model’s signiﬁcantly above-chance untrained
+which is an engineering concern. The RLPG model implicitly                accuracy (Fig. 2C, λ = 0.1), despite being exposed to only a subset of the
+assumes perfect discrimination between stimuli and, therefore,            associations during training (Fig. 2F). Similar results can be observed
+does not require the same pretraining as others. Lastly, we used the      when λ is set to 0.2 (Supplementary Note 1.2).
+same model ﬁtting method for all three models, ﬁtting the para-                Note that the degree of state abstraction is critical; both insuf-
+meters to each participant separately using maximum-a-posteriori          ﬁcient and excessive abstraction impair generalization. As λ increa-
+(MAP) estimation (“Method-Model ﬁtting”), based on behavioral             ses, the model prioritizes representation simpliﬁcation over reward
+data from both the training and the testing stages.                       maximization, resulting in more intense and rapid abstraction
+     In the following sections, we demonstrate that, at the compu-        (Fig. 2A). For lower λ (0 or 0.07), the ECPG model becomes more
+tational level, only the ECPG model—which incorporates repre-             reward-focused and exhibits little or no reduction in representation
+sentation simpliﬁcation—can qualitatively account for human               complexity (Fig. 2A, λ = 0.07 and 0). The insufﬁcient compression
+generalization behaviors. We also compare the ECPG model to sev-          prevents the model from associating stimuli that share the same
+eral published algorithmic-level models and show that, even without       actions, leading to a failure in state abstraction (Fig. 2B, λ = 0.07 and
+presuming any speciﬁc algorithmic details about cognitive mechan-         0) and, consequently, compromised generalization performance
+isms, the ECPG model surpasses models with handcrafted cognitive          (Fig. 2C, λ = 0.07 and 0). Conversely, overly compressed repre-
+mechanisms in describing human behavior. Overall, our ﬁndings             sentations (Fig. 2A, λ = 0.5) tend to oversimplify abstraction, assign-
+show that integrating efﬁcient coding into the classical RL objective     ing all stimuli to a single internal state. This results in signiﬁcant
+provides a more comprehensive computational framework for                 reward loss and unstable state abstraction, as reﬂected by the
+understanding human learning and generalization.                          oscillating Silhouette score (Fig. 2B, λ = 0.5). Such oversimpliﬁed
+
+
+Nature Communications | (2025)16:3989                                                                                                              4
+Article                                                                                                                 https://doi.org/10.1038/s41467-025-58848-6
+
+
+
+
+Fig. 2 | The internal dynamics of the ECPG model during training. A–E are               distribution of internal representations z 1 - z 4 . Each row stands for a categorical
+generated by averaging over 400 simulations. A Representation complexity I ψ ðS; Z Þ    distribution that sums to 1. Darker shades indicate higher probability values. See
+throughout the training process. The cross makers at t = 0, 10, 20, 40, 60 indicate     Supplementary Note 1.2 for encoders for other λs. E Policies πðajsÞ with λ = 0.1 at
+the trials that are sampled for detailed analysis. B Throughout the training process,   the sampled training trials. A policy maps a stimulus s 2 fx, x 0 , x, y0 g to a distribution
+the effectiveness of state abstraction is measured by the silhouette score. C The       of actions a1 - a4 . In each row, actions (a1 , a2 ) and (a3 , a4 ) form a probability
+proportion of correct responses for associations that were presented (trained) and      distribution. See Supplementary Note 1.2 for policies for other λs. F Predeﬁned
+not presented (untrained) during the training stage reﬂects learning and general-       correct associations in the training and testing stages. The dark tiles indicate the
+ization performance, respectively. This ﬁgure includes only data from the testing       correct associations, and the pink tiles stand for the associations not shown to the
+stage. Dashed lines represent the 50% chance level. D Encoders ψðzjsÞ with λ = 0.1 at   participants.
+the sampled training trials. An encoder maps a stimulus s 2 fx, x 0 , x, y0 g to a
+
+
+
+abstraction can be detrimental to both generalization and learning                      estimated using the BIC)51. As expected, the ECPG model again was
+performance (Fig. 2C, λ = 0.5).                                                         ranked ﬁrst among the three models (PXP > 0.999; Fig. 1B). These
+     So far, our theoretical framework has outlined how efﬁcient                        ﬁndings underscore the unique capability of the ECPG model in cap-
+coding could result in functional-based generalization. To verify                       turing human learning and generalization performance.
+whether these principles in humans, we collected behavioral data from                        To show that only the ECPG model learns simpliﬁed representa-
+165 participants performing two blocks of the standard acquired                         tions, we computed the change in representation complexity during
+equivalence task. We ﬁtted all three models to the data and evaluated                   training, which was quantiﬁed as the difference in the mutual infor-
+them using the Bayesian Information Criterion (BIC). The ECPG model                     mation I ψ ðS; Z Þ before and after training (Fig. 3C). The ECPG model
+best described the majority of participants (Fig. 3A), with a stronger                  successfully reduced complexity, indicating that it learned simpliﬁed
+advantage in the testing stage, where generalization occurs (Table 1).                  representations as expected. In contrast, the two control models did
+Some participants’ behaviors were poorly captured by the ECPG                           not compress their representations. Furthermore, we examined the
+model, primarily due to their low effort, which resulted in poor                        simplicity parameter λ of the ECPG model and found it to be sig-
+learning (Pearson’s r(165) = −0.96, p < 0.001, 95% CI = [−0.97, −0.94])                 niﬁcantly greater than 0 (two-sided t(164) = 4.29, p < 0.001, Cohen’s
+and generalization performance (Pearson’s r(165) = −0.52, p < 0.001,                    d = 0.33, 95% CI = [0.11, 0.29]) (see Supplementary Note 1.1 for model
+95% CI = [−0.63, −0.40]). We also conducted a Bayesian group-level                      parameters). This ﬁnding suggests that the representation simpliﬁca-
+comparison and reported the protected exceedance probability (PXP)                      tion plays an important role in capturing human behaviors.
+—the probability that a model accounts for the data better than the                          Human participants generalized effectively. Despite receiving
+others, beyond the chance level (the log model evidence was                             no training, the untrained accuracy for human participants is
+
+
+Nature Communications | (2025)16:3989                                                                                                                                              5
+Article                                                                                                                 https://doi.org/10.1038/s41467-025-58848-6
+
+
+
+
+Fig. 3 | Behaviors of humans and models in Experiment 1. Models were ﬁt to all            (SD) across 165 valid participants. D Proportion of correct responses for trained and
+behavioral data of each participant in both training and testing stages. A Models’        untrained associations in the testing stage, representing learning and generalization
+Bayesian information criterion (BIC) for each participant. The RLPG model has 1           performance, respectively. Only data from the testing stage is included. The dashed
+parameter, the CPG model has 2 parameters, and the ECPG model has 3 parameters.           lines indicate the 50% chance level. Error bars reﬂect the mean ± SD across 165 valid
+Also, see Table 1 for the exact value. B Protected exceedance probability (PXP) tallies   participants. E Proportion of correct responses over the number of trials for each
+for each model. C Change in representation complexity after training. Scatterplot         association. The dashed line splits the experiment into two stages: on the left is the
+data located above the horizontal dashed line indicate representation expansion,          training stage, and on the right is the testing stage. Data from untrained associations
+while those below the line indicate representation compression. The RLPG model            is excluded from this learning curve analysis. Error bars represent the 95% con-
+assumes that environmental stimuli are always perfectly reconstructed and, there-         ﬁdence interval (CI) of the mean across 165 human participants, while the shaded
+fore, yield no change in complexity. Error bars reﬂect the mean ± standard deviation      areas represent the 95% CI of the mean for the corresponding model simulations.
+
+
+
+signiﬁcantly greater than the 50% chance level, though slightly lower                     models cannot generalize at all, with the untrained accuracy
+than trained accuracy (Fig. 3D, blue). This observation, consistent                       remaining at the 50% chance level (Fig. 3D, gray and orange). More
+with many prior studies2,43,44, indicates that human participants                         importantly, the ECPG model’s strong performance in capturing
+effectively generalized from prior learning. The ECPG model closely                       human generalization did not compromise its explanatory power for
+captures this generalization phenomenon, whereas the two control                          human learning behavior. It offers a description as precise as that of
+
+
+Nature Communications | (2025)16:3989                                                                                                                                          6
+Article                                                                                                                          https://doi.org/10.1038/s41467-025-58848-6
+
+
+Table 1 | Model Fitting in Experiment 1
+             Overall                                                     Training stage                                             Testing stage
+             RLPG(1)             CPG(2)             ECPG(3)              RLPG(1)            CPG(2)              ECPG(3)             RLPG(1)             CPG(2)             ECPG(3)
+ NLL          114.562              111.16            101.202              66.196             64.235              62.061              48.366              46.925            39.141
+ AIC          231.124            226.319            208.403              134.392            132.47              130.121              98.732              97.85             84.282
+ BIC         234.499             233.07              218.529             137.179            138.045              138.484            101.52              103.425            92.644
+Bold values indicate the best for each criterion.
+NLL negative log likelihood, AIC Akaike information criterion, BIC Bayesian information criterion. The parameter number is shown in the brackets. For example, ECPG(3) means ECPG has 3
+parameters.
+
+
+the two control models concerning the human learning curve                                      models used in Experiment 2 as feature RLPG (fRLPG; “Method-Mod-
+throughout the training stage (Fig. 3E).                                                        els-fRLPG”), feature CPG (fCPG; “Method-Models-fCPG”), and feature
+     Based on both quantitative and qualitative evidence, we conclude                           ECPG (fECPG; “Method-Models-fECPG”) models to highlight their
+that humans’ ability to generalize originates from their computational                          integration of the feature embedding construct.
+goal of efﬁcient coding. This process promotes the emergence of                                       To evaluate the model’s feature extraction ability, we analyzed the
+abstract latent states, which form the foundational basis for                                   importance assigned to each feature by perturbing one feature
+generalization.                                                                                 dimension and measuring changes in representations52,53. A larger
+                                                                                                change in the representations indicated a higher feature importance
+Efﬁcient coding automatically extracts rewarding features                                       (see “Method-Perturbation-based feature importance”). Therefore, in
+throughout learning simpliﬁed representations                                                   this experiment, if a model consistently assigns more importance to
+Experiment 2 extended the standard paradigm to examine both                                     the predeﬁned rewarding perceptual cue across all three conditions,
+functional-based and perceptual-based generalizations in humans. The                            we conclude that this model can effectively detect and extract
+experiment featured two primary modiﬁcations. First, we manipulated                             rewarding features.
+the stimuli’s perceptual cues--shape, color, and appendage--to ensure                                 Now that the stage is set, we can focus on answering three central
+each feature provided a different amount of information about the                               research questions. First, does the principle of efﬁcient coding drive a
+environment’s rewards. We designed three experimental conditions,                               model to extract rewarding features? Second, if so, how can we vali-
+each with a distinct rewarding conﬁguration (Fig. 1E):                                          date that humans follow this principle in their learning processes?
+  • In the consistent condition, the alien stimuli with the same color                          Third, how does the rewarding feature extraction interact with the
+     were associated with the same actions, making the color the most                           state abstraction ability examined in Experiment 1?
+     rewarding feature.                                                                               For the ﬁrst question, we ran stimulations and showed that efﬁcient
+  • In the control condition, the colors of the stimuli were mutually                           coding does promote reward feature extraction. As designed in the
+     different, and all features were equally rewarding. This condition,                        experiment, color served as the rewarding feature in the consistent
+     like Experiment 1, only tested the functional-based generalization                         condition, while it yielded negative rewards in the conﬂict condition.
+     and the state abstraction ability of an agent.                                             Driven by the need for simpler representations—reﬂected in a focus on
+  • In the conﬂict condition, stimuli with the same color were asso-                            fewer features—the fECPG model (λ = 0.2) must selectively assign more
+     ciated with different actions, making shapes and appendages the                            importance to the color cue in the consistent case; and less importance
+     rewarding features, while the color cue yielded a negative reward.                         when the color becomes unrewarding (Fig. 4B, consistent). Conversely,
+                                                                                                in the conﬂict condition, the model had to ﬁrst deemphasize the salient
+      These three conditions also indicated three levels of difﬁculty in                        cue color, due to its negative rewards, and then reallocate importance
+rewarding feature extraction. In the consistent and conﬂict condition,                          to the other features contributing to positive rewards (Fig. 4B, conﬂict).
+the four stimuli shared two colors, making color cues more frequent                             The demand for simplicity drives the model to focus on a subset of
+and salient. For example, while the “cylinder” shape was associated                             features, and the goal of maximizing reward ensures that these focused
+with rewards twice during training, the color “red” might have been                             features must be rewarding. In contrast, a model without efﬁcient
+rewarded four times. The consistent condition was the easiest because                           coding (λ = 0) cannot adaptively reallocate feature importance during
+this salient feature yielded positive rewards, while the conﬂict condi-                         its interaction with the environment. The model exhibits nearly the
+tion was the most difﬁcult because the agent needed to ﬁrst suppress                            same feature importance assignment for both consistent and conﬂict
+the color cue, the salient feature, before being able to detect                                 cases (Fig. 4A), indicating its inability to detect rewarding information. It
+rewarding ones.                                                                                 is worth noting that the fECPG model unintuitively predicts that shape
+      The second primary modiﬁcation in Experiment 2 was the incor-                             and appendage are rewarding features before training. We believe this is
+poration of a probe stimulus during the testing stage; this stimulus was                        caused by our simplistic approach to encoder initialization. We will
+entirely new and had not been encountered during training. This probe                           further elaborate this point in the discussion section. However, this
+was used to assess humans’ ability to extract informative and                                   observation does not undermine our conclusion.
+rewarding features at a behavioral level. A more detailed introduction                                To address the second question, we adopted a “probe” design.
+to the use of this probe design follows below, along with the pre-                              The probe stimulus, introduced only during the testing stage and not
+sentation of our model’s predictions. All other aspects of the experi-                          present in the training, was designed to always share the same color as
+ment remained identical to those in Experiment 1.                                               stimulus x and the same shape as stimulus y0 . In the consistent con-
+      We reused the three models in Experiment 1, only adding a feature                         dition, where color was the most important feature, the probe stimulus
+embedding function to encode perceptual information. Each of the                                should be perceived as similar to stimulus x (Fig. 4C, consistent,
+three visual features was encoded into a ﬁve-dimensional one-hot                                encoder), leading to a response that coincides with the one for sti-
+code, where each dimension indicated a speciﬁc feature value. For                               mulus x (Fig. 4C, consistent, policy). In this scenario, it is expected that
+example, the shape “cylinder” was [1, 0, 0, 0, 0], the color “purple” was                       human participants will demonstrate a higher preference for actions a1
+[1, 0, 0, 0, 0], and the color “yellow” was [0, 1, 0, 0, 0]. Each stimulus                      and a3 when responding to the probe stimuli. Conversely, in the
+was represented by a combination of three such codes, concatenated                              conﬂict condition where color was neglected, the probe stimulus
+into a 15-dimensional vector to form the model’s input. We refer to the                         should be perceived as more similar to stimulus y0 (Fig. 4C, conﬂict,
+
+
+Nature Communications | (2025)16:3989                                                                                                                                                     7
+Article                                                                                                                 https://doi.org/10.1038/s41467-025-58848-6
+
+
+
+
+Fig. 4 | Predictions of the fECPG model in Experiment 2. All panels are generated       internal representations z 1 - z 4 , and a policy maps a stimulus s 2 fx, x 0 , x, y0 g to a
+by averaging over 400 simulations. A Simulated feature importance along with            distribution of internal representations a1 - a4 . Darker tiles denote higher values.
+training of the fECPG model with λ = 0, which collapses to the fCPG model. Note         The policies for the control and conﬂict conditions are more stochastic than are
+that the “shape” and “appendage” curves always overlap. B Simulated feature             those in the consistent condition. The predictive policies applied to the probe
+importance along with training of the fECPG model with λ = 0.2. C The predictive        stimuli are visualized in both a heatmap and a bar plot. D Representation com-
+“probe” representation and policy of the fECPG agent (λ = 0.2) at the end of the        plexity throughout learning. E Learning and generalization performance for the
+training stage. An encoder maps a stimulus s 2 fx, x 0 , x, y0 g to a distribution of   fECPG model with different levels of simplicity, λ = 0, 07, 0.1, 0.2, 0.5.
+
+
+
+encoder), which should be also reﬂected in the response (Fig. 4C,                             For the third question, we observed that the efﬁciency of
+conﬂict, policy). Therefore, human participants would be likely to use                  rewarding feature extraction extends or shortens the time it takes to
+a2 and a4 . In the control condition, given the lack of a dominant                      form stable abstract states, inﬂuencing the agent’s learning and gen-
+rewarding feature, the response to the probe stimulus should not show                   eralization. In the consistent condition, the fECPG model rapidly
+a strong preference, being distributed between those for stimuli x and                  identiﬁed the rewarding feature and formed stable abstract states
+y0 (Fig. 4C, control, policy).                                                          (Fig. 4D, consistent), enabling a high degree of generalization (Fig. 4E,
+
+
+Nature Communications | (2025)16:3989                                                                                                                                              8
+Article                                                                                                              https://doi.org/10.1038/s41467-025-58848-6
+
+
+
+
+Fig. 5 | Behaviors of human participants and models in Experiment 2 (part 1).            and generalization performance. See Table 2 for the exact value. B Protected
+Models were ﬁt to all behavioral data of each participant in both training and testing   exceedance probability (PXP) tallies for each model. C Learning and generalization
+stages. A Models’ Bayesian information criterion (BIC) for each participant. The         performance of human participants and models for each experimental condition.
+fRLPG model has 1 parameter, the fCPG model has 2 parameters, and the fECPG              Dashed lines indicate the 50% chance level. Only data from the testing stage is
+model has 3 parameters. The BICs for a fully random policy are represented by            included in the analysis. Error bars reﬂect the mean ± SD across 313 valid
+dashed lines. Participants with lower BIC scores generally exhibit better learning       participants.
+
+
+
+consistent). However, in the control condition, where no salient cue                     more rapid improvement in the consistent condition than in the con-
+dominates, the model experienced a slower state abstraction process                      trol and conﬂict conditions. Speciﬁcally, the learning curve in the
+(Fig. 4D, control). In the conﬂict condition, the need to suppress color                 conﬂict condition was markedly slower when compared to the other
+prolonged the time required to extract rewarding features, thereby                       conditions. Only the fECPG model captured the signiﬁcantly slower
+further extending the state abstraction period (Fig. 4D, conﬂict).                       trend (Fig. 6A).
+Consequently, the time available for policy decoding was reduced,                             The probe design further validated the human participant’s ability
+resulting in poorer learning and generalization performance in the                       to extract rewarding features as predicted by the efﬁcient coding
+conﬂict case (Fig. 4E, control, conﬂict).                                                principle. Human participants’ responses to the probe stimuli were
+      To validate these model predictions, we collected behavioral data                  consistent with the fECPG model predictions (Fig. 6B, C; Spearman’s
+from 313 participants who each completed three task blocks corre-                        r > 0.60, p < 0.001 for all conditions; see “Method-Correlation between
+sponding to consistent, control, and conﬂict conditions. We ﬁt all three                 humans’ and models’ probe response” for the correlation calculation).
+feature-based models and found that both BIC and PXP preferred the                       In contrast, models without efﬁcient coding, fRLPG and fCPG, failed to
+fECPG model as the best model for capturing human behavioral data,                       replicate such behavioral patterns (see Supplementary Note 1.5 for
+consistent with the ﬁndings from Experiment 1 (Fig. 5A, B and Table 2).                  their probe responses), exhibiting signiﬁcantly weaker correlations
+      More importantly, as the principle of efﬁcient coding predicts,                    with human behavioral data (Fig. 6C).
+human participants exhibit different levels of generalization across                          It is important to note that there is a discrepancy between our
+experimental conditions. They achieved high untrained accuracy in                        prediction and human behavior in the control condition. Human par-
+the consistent condition, lower in the control condition, and lowest in                  ticipants were likely to use the policy of stimulus x rather than a ran-
+the conﬂict condition (Fig. 5C, blue). Beyond the overall trend,                         dom policy in response to the probe. This phenomenon could have
+humans’ generalization behaviors are also characterized by high                          arisen from two potential factors. First, during training, the experiment
+variability. Some participants generalized effectively across all condi-                 might not have adequately balanced the presentation frequency of the
+tions, while others always negatively transferred their knowledge. This                  stimuli. Participants learned two associations with stimulus x and one
+variability is also accurately captured by the fECPG model (Fig. 5C,                     with stimulus y0 (with the other association tested in the testing stage),
+red), but not by the two classical RL models without efﬁcient coding                     which implies that stimulus x was shown twice as frequently as was
+(Fig. 5C, gray and orange).                                                              stimulus y0 . Consequently, participants might have adaptively adjusted
+      To our surprise, the ECPG model shows a signiﬁcant advantage in                    their encoding and decision-making on these statistics and placed
+predicting human learning performance—an area where classical RL                         more attention on stimulus x. Second, the color feature might have
+models have traditionally been preferred. Participants demonstrated a                    been inherently more salient to humans. When the three features were
+
+
+Nature Communications | (2025)16:3989                                                                                                                                    9
+Article                                                                                                                             https://doi.org/10.1038/s41467-025-58848-6
+
+
+Table 2 | Model Fitting in Experiment 2
+                              fRLPG (1)        fCPG (2)         fECPG (3)         LC (3)             MA (3)       ACL (5)       fL1PG (3)      fL2PG (3)      fRNDPG (3)        fDCPG (3)
+ Overall           NLL        196.291          190.74           170.913           180.222            176.958      171.557       176.716        172.168        191.569           190.792
+                   AIC        394.583          385.48           347.826           366.445            361.917      353.114       359.433        350.336        389.138           387.585
+                   BIC        398.469          393.252          359.484           378.103            377.461      372.545       371.091        361.994        400.797           399.243
+ Consistent        NLL        56.465           55.154           47.357            51.416             48.993       44.073        48.151         47.412         55.628            55.166
+                   AIC        114.929          114.307          100.715           108.831            105.986      98.147        102.302        100.823        117.255           116.333
+                   BIC        117.717          119.882          109.077           117.194            117.136      112.084       110.664        109.186        125.618           124.695
+ Control           NLL        64.176           61.41            56.948            59.687             57.689       58.525        59.253         57.944         62.399            61.425
+                   AIC        130.351          126.821          119.897           125.375            123.379      127.05        124.506        121.887        130.798           128.851
+                   BIC        133.139          132.395          128.259           133.737            134.529      140.988       132.869        130.25         139.161           137.213
+ Conﬂict           NLL        75.651           74.176           66.607            69.119             70.276       68.959        69.312         66.813         73.542            74.201
+                   AIC        153.302          152.352          139.215           144.239            148.552      147.917       144.625        139.625        153.085           154.402
+                   BIC        156.089          157.927          147.577           152.601            159.702      161.855       152.987        147.988        161.447           162.764
+Bold values indicate the best for each criterion.
+NLL negative log likelihood, AIC Akaike information criterion, BIC Bayesian information criterion.
+
+
+
+
+Fig. 6 | Behaviors of human participants and models in Experiment 2 (part 2).                          areas represent the 95% CI of the mean for the corresponding model simulations.
+Models were ﬁt to all behavioral data of each participant in both training and testing                 B Humans and the fECPG model respond to the probe stimuli. Error bars indicate the
+stages. A Proportion of correct responses over the number of times that each asso-                     95% conﬁdence interval for the mean estimate. C Correlation between model predic-
+ciation is shown. Dashed lines split the experiment into training and testing stages. The              tions and human responses to probe stimuli. The annotated value represents Spear-
+analysis excludes responses to the untrained associations and the probe stimulus. Error                man’s correlation coefﬁcient under different experimental conditions. The bold values
+bars represent the 95% CI of the mean across 165 human participants, while the shaded                  highlight the highest correlation under each speciﬁc learning condition.
+
+
+
+
+Nature Communications | (2025)16:3989                                                                                                                                                     10
+Article                                                                                                https://doi.org/10.1038/s41467-025-58848-6
+
+
+equally informative, participants may have naturally prioritized the         model, these participants displayed distinct behavioral dynamics:
+color feature. However, this gap does not undermine our conclusion           compared to participants better captured by the fECPG model, they
+that the fECPG model best captures human participants’ responses to          tended to learn more slowly and showed weaker generalization (see
+the probe stimulus.                                                          Supplementary Note 3.3 for further details). This suggests that the
+     All evidence leads to one conclusion: during learning, humans           ECPG model has a unique capability in capturing humans’ fast learning
+strive to distill representations into their simplest and most essential     and strong generalization patterns. For completeness, we also tested a
+forms. Driven by this goal, humans learn representations using a             Random Regularizer Policy Gradient (RNDPG; “Method-Models-
+small subset of rewarding features within their environments. They           RNDPG”), which injects noise into the encoder weights58, as well as a
+further simplify these representations by abstracting them into              Decoder Complexity Policy Gradient (DCPG), which constrains decoder
+compact, lower-dimensional internal states, which naturally leads to         complexity. However, both models failed to generalize in the control
+generalization.                                                              condition or extracting rewarding features (Fig. 7B, C, D).
+                                                                                  Finally, we validated our conclusions by performing a model
+The human brain optimizes efﬁcient coding to enhance learning                recovery analysis to test our ability to differentiate between models
+and generalization                                                           (Supplementary Note 1.6). Importantly, we found that the ECPG model
+A potential argument is that the classical RL objective is still sufﬁcient   can be uniquely distinguished from the other models. The low false
+to explain human behavior once it is augmented with cognitive                positive rate (with other models unlikely to be misidentiﬁed as ECPG)
+mechanisms at the algorithmic level. We oppose this view for two             indicates that the ECPG model’s superior performance over the control
+reasons. First, a range of current algorithmic-level models fail to cap-     models is not due to its expressiveness but to its accurate description
+ture human behaviors as effectively as the ECPG model (as detailed           of human behavior. Thus, these ﬁndings support our conclusion that
+below). Second, the mechanisms embedded in these models inher-               the ECPG model, with its efﬁcient coding-augmented RL objective,
+ently simplify representations, essentially pursuing efﬁcient coding.        best accounts for human learning and generalization.
+      We developed and compared three algorithmic-level models
+(Fig. 7A). The ﬁrst model, the Latent Cause model45,46,54,55 (LC; “Method-   Discussion
+Models-LC”) employs a hierarchical nonparametric Bayesian process            The classical RL framework has limitations in terms of its ability to
+to simulate human state abstraction. During the learning period, the         explain human representation learning and generalization. In this paper,
+LC model categorizes observed stimuli into latent clusters and learns        we proposed augmenting the classical RL objective with the efﬁcient
+the decision policy for these clusters. The second model, called the         coding principle: an intelligent agent should distill the simplest neces-
+Memory-Association model (MA; “Method-Models-MA”), memorizes all             sary representations that enable it to achieve its behavioral objectives. A
+stimuli and their preferred actions, establishing associations between       computational-level model derived from the revised framework (Ef®-
+stimuli that share the same actions. These associations facilitate the       cient Coding Policy Gradient; ECPG), predicts that an intelligent agent
+inference of correct actions in untrained tasks, thereby enabling gen-       automatically learns to construct representations with a small set of
+eralization. The third model, Attention at Choice and Learning48,56,57       rewarding features with the environment. These representations are
+(ACL; “Method-Models-ACL”) learns the value of each feature and              further simpliﬁed by abstracting them into compact, lower-dimensional
+calculates the feature importance based on these values. The model           internal states, which naturally results in generalization. These predic-
+uses a linearly weighted feature value for decision-making. Notably,         tions were validated in two behavioral experiments, where the ECPG
+the LC and MA models emphasize state abstraction ability, whereas the        model consistently provided a more accurate description of human
+ACL model is designed to extract and prioritize rewarding features.          behavior than two classical RL models without efﬁcient coding as well as
+Both abilities could emerge by optimizing for the efﬁcient coding goal,      several published human representation learning models. These ﬁnd-
+but in a different computational formulation.                                ings indicate that efﬁcient coding offers a more suitable computational
+      We tested these algorithmic-level models on Experiment 2, with a       objective in understanding human behavior.
+focus on two qualitative metrics: generalization in the control case to           In this paper, we examine whether the classical RL objective alone,
+examine their latent cause abstraction ability (Fig. 7C) and response to     or in combination with efﬁcient coding, better aligns with Marr’s
+probe stimuli to evaluate their rewarding feature extraction (Fig. 7D).      computational level in explaining human behavior. A potential critique
+All three models underperformed the fECPG model in terms of BIC and          of our approach in section “The human brain optimizes efﬁcient
+PXP (Fig. 7B, Table 2). The LC and MA models failed to account for           coding to enhance learning and generalization” is the lack of com-
+human responses to probe stimuli (Fig. 7D) due to lacking feature            parison with an alternative model capable of generalizing without
+extraction mechanism. The ACL model struggled with generalizing in           representation simpliﬁcation. However, we found no such model in the
+the control case (Fig. 7C) as well as extracting rewarding features in       existing literature. This absence reﬂects the historical context of the
+both the control and conﬂict cases (Fig. 7D), because its feature            acquired equivalence paradigm on which our study builds. Although
+importance calculations cannot deemphasize the negatively-rewarded           generalization within this paradigm has long been documented59,
+feature effectively (see Supplementary Note 3.2 for further discussion).     previous       explanations—including      categorization60,      stimulus
+These results underscore the superior performance of the fECPG               association , and selective attention —are all encompassed by our
+                                                                                          2                          61
+
+model, a computational-level model, in modeling human behaviors              efﬁcient coding framework. In other words, algorithmic models based
+and support our hypothesis that human participants learn simpliﬁed           on selective attention, for example, inherently implement mechanisms
+representations when maximizing rewards.                                     predicted by the computational-level goal of efﬁcient coding.
+      From a machine learning perspective, the fECPG model proposed               Previous research using the acquired equivalence paradigm has
+here deﬁnes a regularized optimization objective. This raises a ﬁnal         demonstrated that people with schizophrenia62,63, mild Alzheimer’s
+question: can the efﬁcient-coding term be substituted by other com-          disease64, hippocampal atrophy43, and Parkinson’s disease43 exhibit
+monly used machine learning regularizers? We implemented an L1-              dysfunction in performing acquired equivalence task. Despite these
+Norm Policy Gradient (L1PG; “Method-Models-L1PG, L2PG, and DCPG”)            ﬁndings, the neurocognitive mechanisms underlying these impair-
+and an L2-Norm Policy Gradient (L2PG), incorporating L1 or L2 norms as       ments remain incomplete understanding. The ECPG model, which
+heuristic approximations for representation complexity. While the            provides a detailed computational representation of human learning
+L1PG model underperformed, the L2PG model showed comparable                  and generalization within this paradigm, may offer a framework for
+performance to fECPG (Fig. 7B, C, and D). Although a substantial             investigating the cognitive and neural processes underlying these
+portion ( ~ 36%) of participants were better described by the L2PG           cognitive anomalies. However, this potential application of the ECPG
+
+
+Nature Communications | (2025)16:3989                                                                                                                11
+Article                                                                                             https://doi.org/10.1038/s41467-025-58848-6
+
+
+model remains untested and requires empirical validation through           making requires agents to generalize effectively from past experi-
+experimental studies.                                                      ences to earn rewards in unseen scenarios. Moreover, the human brain
+     Beyond serving as a better empirical model for human learning,        is innately capacity-constrained35; it has inherent limitations in pro-
+the proposed computational objective could potentially represent a         cessing and storing information, which requires the efﬁcient use of
+rational strategy (speciﬁcally, a resource-rational strategy; see below)   cognitive resources. Therefore, learning simpler representations that
+for humans. The classical RL objective was designed to maximize            facilitate generalization is a crucial component in the pursuit of max-
+expected reward in narrowly deﬁned settings, where agents focus on         imizing reward in real-world decision-making. We believe that this
+learning a single, well-deﬁned task17. However, humans live in more        insight can also improve learning and generalization in artiﬁcial intel-
+complex and dynamic real-world environments, where decision-               ligence operating under real-world conditions.
+
+
+
+
+Nature Communications | (2025)16:3989                                                                                                           12
+Article                                                                                                         https://doi.org/10.1038/s41467-025-58848-6
+
+Fig. 7 | Comparison of the (f)ECPG model with other algorithmic-level models in     terms of BIC and PXP in Experiment 2. Error bars reﬂect the mean ± SD across 313
+Experiment 2. A An overview of models across hierarchical levels. The central       participants. Refer to Supplementary Note 1.3 for the model comparison in
+research question explores whether the human brain optimizes for efﬁcient coding    Experiment 1. Additionally, see Supplementary Note 3 for an analysis of why other
+to enhance generalization. At the computational level, the ECPG model afﬁrms this   models perform worse in ﬁtting. C Learning and generalization performances
+hypothesis (“Yes”), whereas the RLPG and CPG models represent the opposing          across all models in the control case of Experiment 2. Error bars reﬂect the
+viewpoint (“No”). These models collectively represent the entire hypothesis space   mean ± SD across 313 participants. See Supplementary Note 1.4 for generalizations
+at the computational level. Below this, the ECPG model is contrasted with various   in other conditions. D Correlation between model predictions and human
+algorithmic-level models (LC, MA, ACL), each designed with speciﬁc cognitive        responses to probe stimuli at different experimental conditions. See Supplemen-
+mechanisms. Additionally, the ECPG model is compared against several common         tary Note 1.5 for the bar plots. The bold values highlight the highest correlation
+machine learning regularizers (L2PG, L1PG, DCPG) that also aim to reduce model      under each speciﬁc learning condition.
+complexity, but through different methods. B Model comparisons for all models in
+
+
+
+     The idea of linking RL to efﬁcient coding has been applied to                  Methods
+understand learning and generalization in various contexts22,42,65–69. For          Ethics statement
+example, this approach has been shown to better explain monkeys’                    Participants gave informed consent. The experimental protocol was
+neural activity in frontal areas65, humans’ risky choice behavior67, and            approved by the University Committee on Activities involving Human
+meta-level generalization between tasks66. Here, we present a speciﬁc               Subjects at Rensselaer Polytechnic Institute (IRB-2055). Our experi-
+formalization of efﬁcient coding using information-theoretic mea-                   ment did not collect any demographical information from partici-
+sures. We demonstrate that this approach provides a better empirical                pants, including gender.
+description of both human learning and generalization behaviors
+compared to several alternatives.                                                   Materials
+     Our study also helps bridge the gap between representation                     The experiments were designed based on the paradigm of acquired
+learning in the human brain and machine learning. In cognitive science,             equivalence (AE)2,43,44. The experiment included two types of pictures:
+researchers have applied latent cause clustering (LC) and Association-              alien and scene. For the alien pictures, we utilized the “greebles” stimuli
+Choice Learning (ACL) models to understand a variety of phenomena9.                 reported by Gauthier and Tarr85,86 (http://www.tarrlab.org/). The ori-
+Latent cause clustering can explain Pavlovian conditioning and                      ginal greeble stimuli are purple. We created several new variants by
+extinction55, memory modiﬁcation54, social classiﬁcation70, and                     modifying their color. Regarding the scene pictures, we sampled from
+functional-based generalization45,46,71. Selective attention, on the other          the “Places205” picture database, as reported in Zhou et al.87 (http://
+hand, has been used to explain concept formation72, the evolution of                places.csail.mit.edu/downloadData.html).
+beliefs73, and has received neural evidence from eye-tracking and                         In the main experiment blocks, aliens and scenes were organized
+functional Magnetic Resonance Imaging (fMRI) studies48,56. In machine               into sets. Each set comprised four alien stimuli (x, x 0 , y, y0 ) and four
+learning, researchers have focused on how information-theoretic                     scenes (a1 , a2 , a3 , a4 ), resulting in eight unique associations per set. Six
+regularizers facilitate an artiﬁcial agent performing complex cognitive             of these associations were trained during the association stage, while
+tasks. For example, information-theoretic regularizers may help an                  all eight were tested in the testing stage. It is important to note that the
+agent learn robust state abstractions that enhance learning speed74–76              stimuli in the AE task are deﬁned to be “superﬁcially dissimilar”. In our
+and form a simple but informative world model77,78. Our study                       experiment, the greeble stimuli within a block were required to have
+demonstrates that in a simple cognitive task, both mechanisms serve                 the same color but exhibit mutually different shapes and appendages.
+the uniﬁed objective of minimizing representation complexity, guided                There was no correlation between the alien’s shape (the conﬁguration
+by an information-theoretic regularizer. This ﬁnding facilitates com-               of its appendages) and the correct response.
+munication between the two ﬁelds and contributes to a uniﬁed
+research framework for understanding both machine and human                         Experiments
+intelligence. Building on this line of thought, we plan to extend the               Experiment 1. We recruited 302 participants from Amazon Mechanical
+current framework in future research to more complex task settings,                 Turk (MTurk)88. No statistical method was used to predetermine
+such as multi-step Markov Decision Processes (MDPs), and explore                    sample size. All participants gave informed consent before starting the
+whether complex human behaviors like planning and multi-task                        experiment. Each participant completed two practice blocks. To
+learning align with the predictions of information-theoretic regular-               ensure a comprehensive understanding of the experiment, partici-
+izers within machine learning.                                                      pants were required to achieve at least 70% accuracy in the second
+     Recent research has suggested that human intelligence is more                  practice block to progress to the main experimental stage. Those who
+accurately described by the principle of resource-rationality79,80 than by          did not meet this criterion were allowed to repeat the second practice
+the classical notion of rationality81. The resource-rationality principle           block until they achieved the necessary performance level; otherwise,
+emphasizes the need to consider computational costs in the pursuit of               they could not proceed to the main experiment. Participants received
+maximum reward, building on the classical notion of rationality. The                a base payment of $2 plus a bonus of up to $3 based on their response
+combination of efﬁcient coding and reward maximization principles                   accuracy in this 20-minute experiment.
+applied in this study encapsulates the idea of resource-rationality, with                This project aimed to study generalization within the learning
+reward maximization representing the notion of rationality and                      process, meaning participants who did not learn were outside the
+representation complexity representing computational costs. The                     scope of this study. Consequently, we excluded 137 participants who
+basic idea is that information transmission in the brain incurs sig-                failed a screening criterion (average accuracy lower than 60% for the
+niﬁcant metabolic costs, thus minimizing representation complexity (a               last 24 trials, equating to 4 repetitions, in the training stage). All ana-
+quantiﬁcation of average information transmitted into the brain)                    lyzes in Experiment 1 were conducted with the remaining 165 qualiﬁed
+serves as a reasonable proxy to minimize computational costs82.                     participants.
+Notably, while numerous studies have employed resource-rationality                       The experiment consisted of two types of trials: training and
+to explain deviations from pure rationality in human behavior38,83,84,              testing. Each training trial comprised three screens. Following a
+our research further emphasizes the advantages conferred by the                     500 ms ﬁxation screen, the trial presented an alien stimulus in the
+principle, particularly in accounting for state abstraction, rewarding              upper middle of the screen, along with photographs of scenes, offering
+feature extraction, and generalization.                                             one correct and one incorrect choice. Participants were instructed,
+
+
+Nature Communications | (2025)16:3989                                                                                                                              13
+Article                                                                                                  https://doi.org/10.1038/s41467-025-58848-6
+
+
+“Which scene is associated with this alien?” and asked to respond by                After completing the same practice blocks as in Experiment 1,
+pressing the “F” or “J” key. These choices’ left-right order was coun-        participants were required to complete three main experimental
+terbalanced across trials. The stimulus screen remained visible for ten       blocks: a consistent block, a control block, and a conﬂict block. The
+seconds, followed by a one-second feedback screen displaying either           sequence of these blocks was counterbalanced among participants.
+“Correct! You got 1 point.” or “Incorrect! You got 0 point”. The test         The three blocks were almost identical; the only difference lay in the
+stage trials were identical, except that no feedback was provided after       stimuli’s appearance.
+responses. In the testing stage, the experiment was directed to the next            Within each block, participants were required to complete a 60-
+ﬁxation screen following the participant’s response or after a max-           trial training stage, which was the same as in Experiment 1. They then
+imum duration of ten seconds.                                                 entered the testing stage, where they had to respond to eight regular
+      Experiment 1 included two experimental blocks. Each block               testing associations plus an additional probe stimulus. Consequently,
+consisted of a training stage, during which participants learned the          the testing stage comprised 9 (associations) × 6 (repetitions) = 54
+stimulus-action associations, and a testing stage, during which par-          trials.
+ticipants were tested on the learned associations as well as an                     The remaining details of Experiment 2 were identical to Experi-
+untrained generalization probe (the dashed associations). The                 ment 1. Note that, unlike the untrained associations, we did not pre-
+training stage involved each association being trained ten times with         deﬁne a correct answer for the probe stimulus. We simply record
+feedback, resulting in 6 (associations) × 10 (repetitions) = 60 training      participants’ responses and hope to uncover which feature people
+trials. The testing stage tested both the trained and untrained asso-         were attending to by analyzing the response distribution.
+ciations six times, resulting in 8 (associations) × 6 (repetitions) = 48
+testing trials. Participants were explicitly informed of the transition       Models
+between the two experimental stages, and they were also reminded              To set the stage, we ﬁrst formalize a dynamic decision process in the
+to keep and reapply their training experiences to achieve better              AE paradigm. For consistency, we adopt a notation system similar to
+performance.                                                                  that used in the experimental paradigm.
+      Before the main blocks, each participant was required to com-                 We refer to a participant or decision maker as an agent. In each
+plete two practice blocks. The ﬁrst practice block contained a simple         trial t, an agent is presented with an alien stimulus st from the set
+trial-and-error learning task, where participants were trained to learn       fx, x 0 , y, y0 g. The agent’s task is to select an action, speciﬁcally a scene
+the correct answer through feedback. They were asked to correctly             picture at , from the set fa1 , a2 , a3 , a4 g, with the objective of max-
+associate x  a1 and y  a2 without being asked to build any between-         imizing the reward rðst , at Þ based on the feedback received. The sub-
+stimuli equivalence. This block provided a gentle introduction to the         script t denotes the variable at a particular trial. Both the stimulus S
+experiment, with ten trials and unlimited response time. The primary          and action A are deﬁned as categorical variables.
+goal of the ﬁrst practice was to familiarize participants with the trial-
+and-error training process. The second practice served as a quiz. This        RLPG: reinforcement learning policy gradient. RLPG is a computa-
+block included a simpliﬁed version of the main training stage, where          tional level model. The goal of the RLPG model is to identify a policy π
+participants were presented with four stimuli but only required to            that optimizes the classical RL goal.
+choose from two actions. It contained 4 (associations) × 10 (repeti-                                                       
+tions) = 40 training trials. Participants needed to achieve 70% accuracy                                    maxE π r st , at                             ð4Þ
+                                                                                                               π
+to pass the quiz; otherwise, they were required to repeat the second
+practice block before progressing to the main experimental blocks.                In the AE experiment, an agent was required to choose from two
+The practice blocks were designed to help participants learn to               possible actions; before receiving any feedback, each action had a 50%
+establish between-stimuli equivalence in preparation for the main             chance of being correct. The agent should have had a baseline esti-
+experimental blocks and used similar materials as the main blocks.            mation of reward, denoted as b, prior to making a decision. An action is
+                                                                              considered positive when it yields a reward higher than the baseline
+Experiment 2. We recruited 497 participants from MTurk. No statis-            and negative when the reward is lower. We revised Eq. 4 to include this
+tical method was used to predetermine sample size. All participants           baseline reward estimation b,
+gave informed consent prior to the experiment. Each participant                                                             
+completed two practice blocks. To ensure full understanding of the                                       max E π r st , at  b                           ð5Þ
+                                                                                                           π
+experiment, they needed to achieve at least 70% accuracy in the sec-
+                                                                                    The formula indicates that the RL baseline learns to adjust the
+ond practice block to proceed to the main experimental stage. Those
+                                                                              policy π(a|s) to maximize received reward subtracted by the baseline
+who did not meet this criterion were given the opportunity to repeat
+                                                                              r(st,at)-b. The reward subtracted by the baseline is commonly called
+the second practice block until they reached the required accuracy. All
+                                                                              advantage in the machine learning community. In this AE task, we
+participants received a $3 base payment plus up to a $4.5 bonus based
+                                                                              assumed b = 0.5, corresponding to an expected reward of 0.5 (reward
+on their response accuracy in this 30-minute experiment.
+                                                                              of 1 with 50% probability).
+      We ﬁltered the participants’ data using the same screening cri-
+                                                                                    The objective function can theoretically be tackled by any RL
+terion as in Experiment 1. A total of 184 participants were excluded
+                                                                              algorithm, but we have chosen a particular approach for its simplicity:
+because they did not achieve an average accuracy of 60% for the last 24
+                                                                              the policy gradient method. We assume the policy follows a para-
+trials (equivalent to 4 repetitions) in the training stage. All analyzes in
+                                                                              meterized softmax distribution, transforming the optimization pro-
+Experiment 2 were conducted with the remaining 313 qualiﬁed
+                                                                              blem into a parameter search:
+participants.
+      Note that Experiment 2 included twice as many qualiﬁed partici-
+                                                                                                                    exp½ϕðs, aÞ
+pants as Experiment 1. This is because each participant in Experiment 1                               π ðajs;ϕÞ = P                                      ð6Þ
+                                                                                                                    a0 exp½ϕðs, a Þ
+                                                                                                                                 0
+completed two identical experimental blocks, while in Experiment 2,
+participants completed three different blocks, each corresponding to          where ϕ denotes the parameters of the policy. Here, ϕ is a 4-by-4 table
+a different experimental condition. To ensure that each condition in          (4 stimuli by 4 action). See Supplementary Note 2.1 for a graphical
+Experiment 2 had a comparable amount of data to Experiment 1, we              illustration of the model architecture. For simplicity, we will denote
+increased participant enrollment.                                             this softmax formula as softmaxðϕðs, aÞÞ:
+
+
+
+Nature Communications | (2025)16:3989                                                                                                                     14
+Article                                                                                                     https://doi.org/10.1038/s41467-025-58848-6
+
+                                 
+    Let J ðϕÞ = maxϕ E r st , at  b , then the policy parameters were           probability pðzÞ was updated according to the deﬁnition of marginal
+updated based on the gradient of the objective function ∇ϕ JðϕÞ,                 probability. In practice, we also experimented with updating the prior
+                                                                                 in the gradient formula but found it made no signiﬁcant difference in
+                     ϕðs, aÞ = ϕðs, aÞ + απ ∇ϕ J ðϕÞðs, aÞ                 ð7Þ   modeling human behavior. Therefore, we adopted the current scheme
+                                                                                 to reduce the number of free parameters.
+where α π ≥ 0 is the learning rate of policy π. This policy learning rate is          The initialization of the representation variable z is critical. In this
+the only parameter in the RL baseline model. The policy parameters ϕ             article, z is a categorical variable that shares the same sample space as
+were initialized to 0 before the experiment. Equation 7 updates the              the stimulus. The encoder parameters θ are initialized by passing the
+policy via its gradient, which gives the name “policy gradient”. We have         product of an identity matrix and an initial value through a softmax
+derived the analytical gradient for both models and veriﬁed the deri-            function,
+vation using pyTorch package89. See supplementary material for
+                                                                                                                                  
+detailed derivation. The RLPG model features a single parameter: the                                   ψ zjs;θ0 = softmax θ0 Iðs, z Þ                     ð11Þ
+policy’s learning rate, απ .
+     There are two remarks related to this simple model. First, though
+                                                                                 where I is an identity indicator Iðs, z Þ = 1 if z = s otherwise 0. We pre-
+not explicitly shown, the RLPG assumes a perfect representation that
+                                                                                 trained the encoders to reach 99% discrimination accuracy by tuning
+fully reconstructs the stimulus. If we construct a model that explicitly
+                                                                                 the initial value θ0 . The initial encoder in this case encoded stimuli
+includes the representation z and assume that each stimulus s deter-
+                                                                                 almost orthogonally, reﬂecting the “superﬁcially dissimilarity” in the
+ministically maps to a unique representation z, the model nevertheless
+                                                                                 deﬁnition of AE. See “Method-Pretrain an encoder” for more details.
+collapses to the RLPG model described above. Second, the RLPG
+                                                                                      In summary, the ECPG model has three parameters: an encoder
+model introduced in this study behaves similarly to the classic
+                                                                                 learning rate α ψ , a decoder learning rate αρ , a simplicity parameter λ.
+Q-learning model which is extensively used in psychology25. The most
+                                                                                 The stimulus encoder parameters were initialized through pretraining,
+signiﬁcant advantage of RLPG is its simplicity. The model has a single
+                                                                                 and the parameters of the decoder were initialized to 0.
+learning rate parameter, simultaneously approximating the effects of
+                                                                                      The ECPG model’s encoder acts as a generative component,
+both the “learning rate” and “inverse temperature” parameters in the
+                                                                                 similar to the encoder in the beta variational autoencoder (βVAE) as
+classic model. This allows for a more effective distillation of the
+                                                                                 described by Higgins et al.13 but with a categorical hidden layer instead
+computational essence underlying representation compression.
+                                                                                 of a continuous Gaussian distribution. This design facilitates the
+                                                                                 computation of mutual information and the quantiﬁcation of repre-
+ECPG: efﬁcient coding policy gradient. The ECPG model is designed
+                                                                                 sentation complexity, building upon the work of Lu et al.90.
+with a dual computational goal: to maximize reward while minimizing
+representation complexity.
+                                                                                 CPG: the intermediary model. The cascade policy gradient (CPG)
+                                                                             model is a special case of the ECPG model, with the simplicity ﬁxed at
+                   max E ψ, ρ r st , at  b  λI ψ ðS; Z Þ                 ð8Þ
+                    ψ, ρ                                                         0, λ = 0. Therefore, the model has only two parameters: the learning
+                                                                                 rate for the encoder α ψ and the learning rate for the decoder α ρ .
+      The parameter λ ≥ 0, referred to as the simplicity parameter,
+controls for the tradeoff between the classical RL objective and
+                                                                                 fRLPG: the feature-based RLPG model. The feature-based models we
+representation simplicity. When λ = 0, the agent does not compress
+                                                                                 developed are extensions of the models previously introduced. The
+stimuli representations for simplicity, focusing solely on reward max-
+                                                                                 primary difference lies in the incorporation of a feature embedding
+imization. Conversely, as λ ! 1, the agent learns the simplest set of
+                                                                                 function F that maps a stimulus s onto a set of features f . We crafted a
+representations, encoding all stimuli into a single, identical repre-
+                                                                                 feature embedding function to decompose a greeble stimulus into
+sentation. Therefore, an optimal λ balances compression and
+                                                                                 three distinct features: shape, color, and appendage, using “one-hot
+oversimpliﬁcation.
+                                                                                 encoding” for clear differentiation. For instance, the color “purple” is
+      The introduction of latent representation z divides the policy into
+                                                                                 represented as [1, 0, 0, 0, 0] and “yellow” as [0, 1, 0, 0, 0]. The feature
+an encoder, ψ, and a decoder, ρ, both of which are optimized
+                                                                                 function F each input stimulus with its one-hot code and concatenates
+according to Eq. 8. Like the RLPG, we solve Eq. 8 using the policy
+                                                                                 these codes into a 15-dimensional vector f , which serves as the model’s
+gradient. Here, we considered a parameterized softmax encoder
+                                                                                 input (See Supplementary Fig. S7C).
+ψðzjs;θÞ and a decoder ρ(a│z;ϕ). The encoder parameter θ is a 4-by-4
+                                                                                      We modiﬁed the policy of the fRLPG model to create a feature-
+table (4 stimuli by 4 representations) and the decoder parameter ϕ is
+                                                                                 based baseline RL model that does not compress stimuli. This model
+also a 4-by-4 table (See Supplementary Note 2.3.3 for a graphical
+                                                                                 proposes that visual similarity alone could account for human gen-
+illustration of the model architecture). The policy π is derived from the
+                                                                                 eralization performance, without the need for a representation com-
+combination of the encoder and decoder:
+                                                                                 pression mechanism. With the feature embedding function F deﬁned,
+                            X                                              the policy at trial t can be expressed as follows,
+                    π at jst = ϕ zjst ; θ ρ at jz;ϕ                        ð9Þ
+                                 z                                                                                            
+                                                                                                    π ajF st ; ϕ = softmax ϕ f t , a                     ð12Þ
+    We iteratively update the encoder and decoder to optimize Eq. 8
+using the following scheme:                                                           The parameter ϕ now is a 15-by-4 table. As before, the parameter ϕ
+  8                           h                                     i          was updated using the policy gradient method Eq. 7, and actions are
+  >                   P                               ψðzjs ;θÞ
+  >
+  > max J ðθÞ = max ψ zjst ; θ ρ at jz r st ; at  b  λ log pðztÞ               selected by sampling from the softmax policy, Eq. 12. The model has
+  >
+  >
+  < θ              θ   z
+                      P                                                one parameter, the learning rate of policy απ .
+    max J ðϕÞ = max ρ at jz;ϕ ψ zjst r st , at  b                        ð10Þ
+  >
+  >  ϕ             ϕ   z
+  >
+  >          P
+  >
+  : pð z Þ =   ψð zjsÞpðsÞ                                                       fECPG: the feature-based ECPG model. We modiﬁed the ECPG
+           s
+                                                                                 encoder to include the feature embedding function and preserved the
+                                                                                 previous ECPG decoder formulation (See Supplementary Fig. S7D),
+Here, pðzÞ indicates the prior preference to the representation z. The
+ﬁrst two optimization problems were solved using gradient ascent with                                                           
+learning rate parameters, αψ and αρ . The prior representation                                       ψ zjF st ; θ = softmax θ f t , z                    ð13Þ
+
+
+Nature Communications | (2025)16:3989                                                                                                                      15
+Article                                                                                                       https://doi.org/10.1038/s41467-025-58848-6
+
+
+     The parameter θ now is a 15-by-4 table. The decoder ρðajz;ϕÞ                directly applied to the current generalization task. We modiﬁed the
+remains unchanged.                                                               ACL model to include a feature-action value Qðf , aÞ design as in Ballard
+     A new challenge we faced was initializing the encoder parameters            et al.57. Second, instead of using the attention weights calculated from
+for the feature-based model. The previous method, which relied on an             the eye-tracking and functional MRI data, we estimated the attention
+identity matrix, was no longer suitable because stimuli with over-               weight using an attention model. The original authors constructed two
+lapping features naturally appear more similar. For instance, a purple           types of models to examine the bidirectional relationship between
+greeble should be more similar to another purple greeble than to a               learning and attention. The “choice models” utilize attention data,
+yellow one.                                                                      collected through eye tracking and fMRI, to predict human behaviors.
+     To address this, we introduced a new initialization technique:              Conversely, the “attention models” use human behavioral data as input
+     First, we measured the visual similarity between a stimulus s and           and predict the recorded attention data. In this study, we implemented
+all possible stimuli z (including stimuli s itself) by calculating the dot       the ACL model by combining the best choice model (the ACL model in
+product of their feature embeddings,                                             the original paper) and the best attention model (the VALUE model in
+                                                                                 the original paper). We chose this approach because our study lacks
+                                               
+                 simðs, z Þ = F ðsÞ, F ð z Þ 8z 2 x, x 0 , y, y0         ð14Þ    attention data, such that we have to use the best attention model to
+                                                                                 provide reasonable estimation of the attention weights. See more
+    Second, we multiplied these similarity scores by a scalar θ0 and             implementation details in Supplementary Note 2.6.
+passed them through a softmax function to form the representation of
+stimuli s,                                                                       L1PG, L2PG, and DCPG. The three models have similar computational
+                                                                               goals with the ECPG model, except that the representation complexity
+                        ð zjsÞ = softmax θ simðs, z Þ
+                       ψ                                                  ð15Þ   I ψ ðS; Z ;θÞ terms in Eqs. 8 and 13 was respectively replaced by L1 norm
+                                           0
+                                                                                 ( θ 1 ), L2 norm ( θ 2 ), and decoder complexity I ρ ðZ ; A;ϕÞ.
+     As before, the initial value θ0 is tuned through pretraining. This
+value controls the perceived similarity between stimuli. When θ0 is
+                                                                                 RNDPG: random regularizer policy gradient. The RNDPG considers
+small, stimuli with overlapping features look similar.
+                                           ð z, j, sÞ as supervised labels to   replacing the mutual information regularizer I ψ ðS; Z Þ with a random
+     Finally, we used the representation ψ
+                                                                                 noise penalty Rψ ðεÞ on the encoder weights,
+train the model encoder ψð zF ðsÞ, θÞ by minimizing their cross-entropy
+loss                                                                                                                      
+                                                                                                     max E ψ, ρ r st , at  b + λRψ ðεÞ               ð17Þ
+                                                                                                       ψ, ρ
+                             X
+                     min           ð zjsÞ log ψð zjF ðsÞ, θÞ
+                                   ψ
+                       θ
+                                                                         ð16Þ    where Rψ ðεÞ is a Gaussian noise injected to the encoder weights58.
+                               z
+                                                                                 Unlike the other regularized policy gradient models, such as ECPG and
+    Once the training has converged, the encoder for the fECPG                   L1PG, there is no close-form solution for the RNDPG model. Instead, we
+model is considered initialized. The subsequent learning and decision-           implemented this model using a sampling method. Please see more
+making processes are consistent with the original ECPG model.                    implementation details in Supplementary Note 2.7.
+    The model has three parameters fαψ , αρ , λg: the learning rate for
+the encoder α ψ , the learning rate decoder α ρ , and the simplicity             Pretrain an encoder
+parameter λ.                                                                     AE describes the phenomenon where generalization between two
+                                                                                 “superﬁcially dissimilar” stimuli increases after they have been paired
+fCPG: the feature-based CPG model. The fCPG model is special case                with the same actions. To ensure their dissimilarity, we selected stimuli
+of the fECPG with the simplicity parameter ﬁx to 0, λ = 0. The model             that are easily distinguishable by human participants. We operationally
+has two parameters α ψ and α ρ : the learning rate for the encoder αψ , the      deﬁned this dissimilarity by setting a criterion: all four input stimuli
+learning rate for decoder α ρ .                                                  must be classiﬁable with an accuracy of 99%. In order to accurately
+                                                                                 model human behaviors in the AE task, all models should undergo
+LC: latent-cause clustering. The LC model is an algorithmic-level                pretraining to achieve this level of discrimination accuracy.
+model, adopted and modiﬁed from Gershman et al.54. The central idea                   The key step of the pretraining is to search for an appropriate θ0 .
+of the LC model is to use a non-parametric Bayesian process—Chinese              This is because all models’ encoders were specially designed such that
+Restaurant Process—to model the cognitive process of latent-cause                they can be initialized once the θ0 is decided,
+clustering. The original model cannot be directly applied to the
+acquired equivalence task, as it is a model of associative learning, not                               (                       
+                                                                                                           softmax θ0 Iðs, z Þ , for ECPG=CPG
+instrumental learning. We modiﬁed the model to learn a stimulus-                          
+                                                                                          ψ zjs;θ0 =                                                ð18Þ
+action value function that allows instrumental learning. See more                                          softmax θ0 simðs, z Þ , for fECPG=fCPG
+implementation details in Supplementary Note 2.4.
+                                                                                     The initial discrimination accuracy of the encoder can be quanti-
+                                                                                 ﬁed as follows:
+MA: memory-association model. The MA model is an algorithmic-
+level model that combines memory and association mechanisms. It                                                  X
+                                                                                                       1                                      
+memorizes stimuli-action pairs and forms associations between stimuli                             acc θ0 =                      
+                                                                                                                                ψ z = ijs = i;θ0
+                                                                                                           4 i2fx, x0 , y, y0 g                       ð19Þ
+with shared actions or features, using these associations to infer
+actions for untrained tasks. Stimuli with salient shared features (like
+“color”) are more easily associated. See more implementation details                 Given these constructs, we can search for an appropriate θ0 by
+in Supplementary Note 2.5.                                                       addressing the following objective,
+
+ACL: attention at choice and learning. The ACL model is an                                                            1            2
+                                                                                                    θ*0 = arg min        0:99  acc θ0               ð20Þ
+algorithmic-level model that model humans’ rewarding feature                                                     θ0   2
+extraction ability using a linear selective attention mechanism. The
+model was from Leong et al.56 with two modiﬁcations. First, the original             Addressing this optimization objective, we initialized ECPG and
+ACL model was developed on a different paradigm and could not be                 CPG model using θ*0 = 5:232. To initialize the fECPG and fCPG, we used
+
+
+Nature Communications | (2025)16:3989                                                                                                                  16
+Article                                                                                                  https://doi.org/10.1038/s41467-025-58848-6
+
+ *                                                                 *
+θ0 = 1:459 for the consistent and conﬂict case; θ0 = 1:329 for the             biasing estimation. This prior is uninformative yet ensures that para-
+control case.                                                                  meter estimates remain within a reasonable range. Parameters with a
+                                                                               range of ð0, 1Þ used a uniform prior.
+Generate an action                                                                  Parameter estimation was performed using the BFGS algorithm,
+A standard RL problem considers   decision-making as sampling an             implemented with the Python package scipy.minimize. For each
+action from the policy π a, j, st , a categorical distribution over the        participant, we ran the algorithm with 50 different randomly chosen
+possible action space. In the AE problem, the possible action space            parameter initializations to avoid local minima in the non-convex
+varied from trial to trial. Participants were instructed to choose             landscape.
+between a1 and a2 in one trial, while they were presented with a3 and
+a4 in another trial. To run both RL-base models in the AE task, we             Simulation
+applied a technique called invalid action masking91.                           The parameter we are interested in is the simplicity degree (λ). We
+     The simplest masking is to add a large negative number ζ (in this         simulated the ECPG model’s learning and generalization behaviors by
+work, ζ =  1e12) to logits of the actions that are not presented in the       varying λ, while keeping the other two learning rate parameters con-
+current trial. That is, when an RLPG agent needs to choose between a1          stant. In Experiment 1, the learning rate of the encoder was ﬁxed at
+and a2 , we can calculate its renormalized policy as,                          α ψ = 40, and that of the decoder was ﬁx at α ρ = 4. In Experiment 2, the
+                                                                               learning rate of the encoder was ﬁxed at α ψ = 8, and that of the decoder
+                                                  
+                        π        e = softmax ϕ
+                        e ajst ; ϕ           e s ,a                     ð21Þ   was ﬁx at αρ = 4.
+                                                 t
+
+      e is,
+where ϕ                                                                        Correlation between humans’ and models’ probe response
+                                                                               For each participant within a block, we calculated the frequency for
+              e                  ϕðs, aÞ, if a is valid action at t            each action as an estimation of human probe policy. We applied the
+              ϕðs, aÞ =                                                 ð22Þ
+                            ϕðs, aÞ + ζ , if a is invalid action at t          same method to the simulated data to obtain models’ probe policy.
+                                                                               Subsequently, we computed the Spearman’s correlation between
+    We then sampled from this renormalized policy to model human               human participants and models based on the probability of selecting
+decision-making.                                                               actions a1 and a3 . These two actions sufﬁciently characterize a policy.
+    For the ECPG and CPG models, we masked and re-normalized the
+decoder for all representations z,                                             Reporting summary
+                                                                               Further information on research design is available in the Nature
+                          e     e = softmax ϕ
+                          ρ ajz;ϕ           e ð z, aÞ                   ð23Þ   Portfolio Reporting Summary linked to this article.
+
+                                                                               Data availability
+Perturbation-based feature importance                                          All data generated in this study, including the raw data and pre-
+To investigate the importance of different features (color, shape,             processed data, are publicly available on OSF: https://doi.org/10.
+appendages) to humans, we adopted a perturbation-based measure-                17605/OSF.IO/UCTDB.
+ment approach52,53, applied to our model ﬁtted to human behavior.
+This method calculates the importance of each feature by theorizing            Code availability
+that if an agent focuses heavily on a particular feature, then a minor         The source code for this study is publicly available on Github: https://
+perturbation in that feature might lead to signiﬁcant changes in the           doi.org/10.5281/zenodo.15087038.
+output. This perturbation-based importance has been applied to
+extract measures of attention from large-scale deep reinforcement              References
+learning models in artiﬁcial intelligence, which was shown to be similar       1.   Shepard, R. N. Toward a universal law of generalization for psy-
+to human eye-tracking attention data53.                                             chological science. Science 237, 1317–1323 (1987).
+     In the present work, we calculated the perturbation-based feature         2.   Shohamy, D. & Wagner, A. D. Integrating memories in the human
+importance following the pseudo-algorithm 1 (Supplementary                          brain: hippocampal-midbrain encoding of overlapping events.
+Note 2.2), modiﬁed based on the feature importance algorithm                        Neuron 60, 378–389 (2008).
+described in92.                                                                3.   Sims, C. R. Efﬁcient coding explains the universal law of general-
+                                                                                    ization in human perception. Science 360, 652–656 (2018).
+Model ﬁtting                                                                   4.   Li, F-F. et al. A Bayesian approach to unsupervised one-shot learning
+For each model, we estimated its free parameters separately for each                of object categories. in proceedings ninth IEEE international con-
+subject, using all behavioral data from both the training and testing               ference on computer vision. 1134–1141 https://doi.org/10.1109/
+trials without cross-validation. This approach is consistent with many              ICCV.2003.1238476 (2003).
+previous human learning studies, which are often structured with 2 to          5.   Asadi, A., Abbe, E. & Verdú, S. Chaining mutual information and
+4 parallel blocks due to various practical constraints e.g84,93–95. Given           tightening generalization bounds. In Advances in Neural Information
+the insufﬁcient number of blocks, these studies, including ours, do not             Processing Systems 7245–7254 (NIPS, 2018).
+meet the prerequisites for effective cross-validation.                         6.   Pensia, A., Jog, V. & Loh, P.-L. Generalization error bounds for noisy,
+      The parameters were estimated via maximum a posteriori (MAP):                 iterative algorithms. in 2018 IEEE International Symposium on
+                                                                                    Information Theory. 546–550 https://doi.org/10.1109/ISIT.2018.
+                          X
+                          N                                                       8437571 (2018).
+                  max            log π ai , j, si , M, ξ + log pðξ Þ    ð24Þ   7.   Bengio, Y., Courville, A. & Vincent, P. Representation learning: a
+                    ξ
+                           i=1
+                                                                                    review and new perspectives. IEEE Trans. Pattern Anal. Mach. Intell.
+where M refers to the model architecture, and ξ the model parameters.               35, 1798–1828 (2013).
+N is the number of trials for each participant. si and ai are the pre-         8.   Goodfellow, I., Bengio, Y. & Courville, A. Deep learning. (MIT
+sented stimuli and human responses recorded on each trial. We                       Press, 2016).
+selected a very ﬂat prior pðξ Þ = Halfnormð0, 50Þ for all parameters with      9.   Radulescu, A., Shin, Y. S. & Niv, Y. Human representation learning.
+a range of ð0, 1Þ only to avoid extreme parameter values without                    Annu. Rev. Neurosci. 44, 253–273 (2021).
+
+
+Nature Communications | (2025)16:3989                                                                                                                   17
+Article                                                                                                https://doi.org/10.1038/s41467-025-58848-6
+
+
+10. Niv, Y. Learning task-state representations. Nat. Neurosci. 22,          36. Wei, X. X. & Stocker, A. A. A Bayesian observer model constrained
+    1544–1553 (2019).                                                            by efﬁcient coding can explain ‘anti-Bayesian’ percepts. Nat. Neu-
+11. Flesch, T., Juechems, K., Dumbalska, T., Saxe, A. & Summerﬁeld, C.           rosci. 18, 1509–1517 (2015).
+    Orthogonal representations for robust context-dependent task             37. Simoncelli, E. P. & Olshausen, B. A. Natural image statistics and
+    performance in brains and neural networks. Neuron 110,                       neural representation. Annu. Rev. Neurosci. 24, 1193–1216 (2001).
+    4212–4219 (2022).                                                        38. Sims, C. R. Rate-distortion theory and human perception. Cognition
+12. Nelli, S., Braun, L., Dumbalska, T., Saxe, A. & Summerﬁeld, C. Neural        152, 181–198 (2016).
+    knowledge assembly in humans and neural networks. Neuron 111,            39. Sims, C. R., Jacobs, R. A. & Knill, D. C. An ideal observer analysis of
+    1504–1516 e1509 (2023).                                                      visual working memory. Psychol. Rev. 119, 807–830 (2012).
+13. Higgins, I. et al. Beta-vae: Learning Basic Visual Concepts With A       40. Bates, C. J., Lerch, R. A., Sims, C. R. & Jacobs, R. A. Adaptive allo-
+    Constrained Variational Framework. in International conference on            cation of human visual working memory capacity during statistical
+    learning representations (2016).                                             and categorical learning. J. Vis. 19, 11 (2019).
+14. Li, L., Walsh, T. J. & Littman, M. L. Towards a uniﬁed theory of state   41. Lerch, R. & Sims, C. R. Modeling associative motor learning through
+    abstraction for MDPs. in Proceedings of the International Symposium          capacity-limited reinforcement learning. J. Vis. 21,
+    on Artiﬁcial Intelligence and Mathematics (2006).                            2782–2782 (2021).
+15. Shwartz-Ziv, R. Information ﬂow in deep neural networks. Ph.D.           42. Botvinick, M., Weinstein, A., Solway, A. & Barto, A. Reinforcement
+    thesis, Hebrew University, (2022).                                           learning, efﬁcient coding, and the statistics of natural tasks. Curr.
+16. Tishby, N., Pereira, F. C. & Bialek, W. The information bottleneck           Opin. Behav. Sci. 5, 71–77 (2015).
+    method. In 37th Annual Allerton Conference on Communication,             43. Myers, C. E. et al. Dissociating medial temporal and basal ganglia
+    Control, and Computing 368–377 (Springer, 2000).                             memory systems with a latent learning task. Neuropsychologia 41,
+17. Sutton, R. S. & Barto, A. G. Reinforcement learning: An introduction.        1919–1928 (2003).
+    (MIT Press, 2018).                                                       44. Meeter, M., Shohamy, D. & Myers, C. E. Acquired equivalence
+18. Silver, D., Singh, S., Precup, D. & Sutton, R. S. Reward is enough.          changes stimulus representations. J. Exp. Anal. Behav. 91,
+    Artif. Intell. 299, 103535 (2021).                                           127–141 (2009).
+19. Rescorla, R. A. A. Theory of pavlovian conditioning: Variations in the   45. Collins, A. G. E. & Frank, M. J. Neural signature of hierarchically
+    effectiveness of reinforcement and non-reinforcement. Classical              structured expectations predicts clustering and transfer of rule sets
+    conditioning. Curr. Res. theory 2, 64–69 (1972).                             in reinforcement learning. Cognition 152, 160–169 (2016).
+20. Niv, Y. & Langdon, A. Reinforcement learning with Marr. Curr. Opin.      46. Collins, A. G. & Frank, M. J. Cognitive control over learning: creat-
+    Behav. Sci. 11, 67–73 (2016).                                                ing, clustering, and generalizing task-set structure. Psychol. Rev.
+21. Ribas-Fernandes, J. J. et al. A neural signature of hierarchical rein-       120, 190–229 (2013).
+    forcement learning. Neuron 71, 370–379 (2011).                           47. Marr, D. Vision: A computational investigation into the human
+22. Xia, L. & Collins, A. G. E. Temporal and state abstractions for efﬁ-         representation and processing of visual information. (MIT
+    cient learning, transfer, and composition in humans. Psychol. Rev.           Press, 1982).
+    128, 643–666 (2021).                                                     48. Niv, Y. et al. Reinforcement learning in multidimensional environ-
+23. Tomov, M. S., Schulz, E. & Gershman, S. J. Multi-task reinforcement          ments relies on attention mechanisms. J. Neurosci. 35,
+    learning in humans. Nat. Hum. Behav. 5, 764–773 (2021).                      8145–8157 (2015).
+24. Jiang, Y., Mi, Q. & Zhu, L. Neurocomputational mechanism of real-        49. Williams, R. J. Simple statistical gradient-following algorithms for
+    time distributed learning on social networks. Nat. Neurosci. 26,             connectionist reinforcement learning. Mach. Learn. 8,
+    506–516 (2023).                                                              229–256 (1992).
+25. Daw, N. D., Gershman, S. J., Seymour, B., Dayan, P. & Dolan, R. J.       50. Rousseeuw, P. J. Silhouettes: a graphical aid to the interpretation
+    Model-based inﬂuences on humans’ choices and striatal prediction             and validation of cluster analysis. J. Comput. Appl. Math. 20,
+    errors. Neuron 69, 1204–1215 (2011).                                         53–65 (1987).
+26. van Opheusden, B. et al. Expertise increases planning depth in           51. Rigoux, L., Stephan, K. E., Friston, K. J. & Daunizeau, J. Bayesian
+    human gameplay. Nature 618, 1000–1005 (2023).                                model selection for group studies—revisited. Neuroimage 84,
+27. Barto, A. G. et al. Adaptive Critics And The Basal Ganglia. in Models        971–985 (2014).
+    of information processing in the basal ganglia. 215–232 (1995).          52. Greydanus, S., Koul, A., Dodge, J. & Fern, A. Visualizing and
+28. Montague, P. R., Dayan, P. & Sejnowski, T. J. A framework for                understanding atari agents. in International conference on machine
+    mesencephalic dopamine systems based on predictive Hebbian                   learning. 1792–1801 (2018).
+    learning. J. Neurosci. 16, 1936–1947 (1996).                             53. Guo, S. S. et al. Machine versus human attention in deep reinfor-
+29. Niv, Y. Reinforcement learning in the brain. J. Math. Psychol. 53,           cement learning tasks. in Adv. Neural Information Processing Sys-
+    139–154 (2009).                                                              tems. 25370–25385 (2021).
+30. Schultz, W., Dayan, P. & Montague, P. R. A neural substrate of pre-      54. Gershman, S. J., Monﬁls, M. H., Norman, K. A. & Niv, Y. The com-
+    diction and reward. Science 275, 1593–1599 (1997).                           putational nature of memory modiﬁcation. Elife 6, e23763 (2017).
+31. Gershman, S. J. & Daw, N. D. Reinforcement learning and episodic             https://doi.org/10.7554/eLife.23763
+    memory in humans and animals: an integrative framework. Annu.            55. Gershman, S. J., Blei, D. M. & Niv, Y. Context, learning, and extinc-
+    Rev. Psychol. 68, 101–128 (2017).                                            tion. Psychol. Rev. 117, 197–209 (2010).
+32. Mnih, V. et al. Human-level control through deep reinforcement           56. Leong, Y. C., Radulescu, A., Daniel, R., DeWoskin, V. & Niv, Y.
+    learning. Nature 518, 529–533 (2015).                                        Dynamic Interaction between Reinforcement Learning and Atten-
+33. Ho, M. K. et al. People construct simpliﬁed mental representations           tion in Multidimensional Environments. Neuron 93, 451–463 (2017).
+    to plan. Nature 606, 129–136 (2022).                                     57. Ballard, I., Miller, E. M., Piantadosi, S. T., Goodman, N. D. & McClure,
+34. Barlow, H. B. Possible principles underlying the transformation of           S. M. Beyond reward prediction errors: human striatum updates
+    sensory messages. Sens. Commun. 1, 217–233 (1961).                           rule values during learning. Cereb. Cortex 28, 3965–3975 (2018).
+35. Miller, G. A. The magical number seven plus or minus two: some           58. Noh, H., You, T., Mun, J. & Han, B. Regularizing deep neural net-
+    limits on our capacity for processing information. Psychol. Rev. 63,         works by noise: Its interpretation and optimization. in Advances in
+    81–97 (1956).                                                                neural information processing systems. 5115–5124 (2017).
+
+
+Nature Communications | (2025)16:3989                                                                                                                 18
+Article                                                                                                   https://doi.org/10.1038/s41467-025-58848-6
+
+
+59. Hall, G. Perceptual and Associative Learning. (Oxford University           81. Von Neumann, J. & Morgenstern, O. Theory of games and economic
+    Press, 1991).                                                                  behavior, 2nd rev. (1947).
+60. Urcuioli, P. J. & Vasconcelos, M. Effects of within-class differences in   82. Zenon, A., Solopchuk, O. & Pezzulo, G. An information-theoretic
+    sample responding on acquired sample equivalence. J. Exp. Anal.                perspective on the costs of cognition. Neuropsychologia 123,
+    Behav. 89, 341–358 (2008).                                                     5–18 (2019).
+61. Bonardi, C., Graham, S., Hall, G. & Mitchell, C. Acquired distinc-         83. Lieder, F. & Grifﬁths, T. L. Resource-rational analysis: understanding
+    tiveness and equivalence in human discrimination learning: evi-                human cognition as the optimal use of limited computational
+    dence for an attentional process. Psychon. Bull. Rev. 12,                      resources. Behav. Brain Sci. 43, e1 (2020).
+    88–92 (2005).                                                              84. Gershman, S. J. Origin of perseveration in the trade-off between
+62. Farkas, M. et al. Associative learning in deﬁcit and nondeﬁcit schi-           reward and complexity. Cognition 204, 104394 (2020).
+    zophrenia. Neuroreport 19, 55–58 (2008).                                   85. Gauthier, I. & Tarr, M. J. Becoming a “Greeble” expert: exploring
+63. Keri, S., Nagy, O., Kelemen, O., Myers, C. E. & Gluck, M. A. Dis-              mechanisms for face recognition. Vis. Res. 37, 1673–1682 (1997).
+    sociation between medial temporal lobe and basal ganglia memory            86. Gauthier, I., Tarr, M. J., Anderson, A. W., Skudlarski, P. & Gore, J. C.
+    systems in schizophrenia. Schizophr. Res. 77, 321–328 (2005).                  Activation of the middle fusiform ‘face area’ increases with exper-
+64. Bodi, N., Csibri, E., Myers, C. E., Gluck, M. A. & Keri, S. Associative        tise in recognizing novel objects. Nat. Neurosci. 2, 568–573
+    learning, acquired equivalence, and ﬂexible generalization of                  (1999).
+    knowledge in mild Alzheimer disease. Cogn. Behav. Neurol. 22,              87. Zhou, B., Lapedriza, A., Xiao, J., Torralba, A. & Oliva, A. Learning
+    89–94 (2009).                                                                  deep features for scene recognition using places database. in
+65. Berger, S. & Machens, C. K. Compact task representations as a                  Proceedings of the 28th International Conference on Neural Infor-
+    normative model for higher-order brain activity. in Advances in                mation Processing Systems - 1, 487–495 (2014).
+    Neural Information Processing Systems. 3209–3219 (2020).                   88. Crowston, K. Amazon mechanical turk: A research tool for organi-
+66. Franklin, N. T. & Frank, M. J. Generalizing to generalize: humans              zations and information systems scholars. in Shaping the Future of
+    ﬂexibly switch between compositional and conjunctive structures                ICT Research. Methods and Approaches: IFIP WG 8.2, Working
+    during reinforcement learning. PLoS Comput. Biol. 16,                          Conference, Tampa, FL, USA, 210–221 (2012).
+    e1007720 (2020).                                                           89. Paszke, A. et al. Pytorch: An imperative style, high-performance
+67. Frydman, C. & Jin, L. J. Efﬁcient coding and risky choice. Q. J. Econ.         deep learning library. in Advances in neural information processing
+    137, 161–213 (2022).                                                           systems. 8026–8037 (2019).
+68. Jaskir, A. & Frank, M. J. On the normative advantages of dopamine          90. Lu, X., Lee, K., Abbeel, P. & Tiomkin, S. Dynamics generalization via
+    and striatal opponency for learning and choice. Elife 12 (2023).               information bottleneck in deep reinforcement learning. In
+    https://doi.org/10.7554/eLife.85107                                            CoRR (2020).
+69. Luettgau, L. et al. Decomposing dynamical subprocesses for                 91. Huang, S. & Ontañón, S. A closer look at invalid action masking in
+    compositional generalization. Proc. Natl Acad. Sci. 121,                       policy gradient algorithms. In Proc. Thirty-Fifth International Florida
+    e2408134121 (2024).                                                            Artiﬁcial Intelligence Research Society Conference (2022).
+70. Gershman, S. J. & Cikara, M. Structure learning principles of ste-         92. Fisher, A., Rudin, C. & Dominici, F. All models are wrong, but many
+    reotype change. Psychon. Bull. Rev. 30, 1273–1293 (2023).                      are useful: learning a variable’s importance by studying an entire
+71. Lehnert, L., Littman, M. L. & Frank, M. J. Reward-predictive repre-            class of prediction models simultaneously. J. Mach. Learn. Res. 20,
+    sentations generalize across tasks in reinforcement learning. PLoS             1–81 (2019).
+    Comput. Biol. 16, e1008317 (2020).                                         93. Daw, N. D. Trial-by-trial data analysis using computational models.
+72. Mack, M. L., Love, B. C. & Preston, A. R. Dynamic updating of hip-             Decis. Mak., affect, Learn.: Atten. Perform. XXIII 23, 3–38 (2011).
+    pocampal object representations reﬂects new conceptual knowl-              94. Browning, M., Behrens, T. E., Jocham, G., O’Reilly, J. X. & Bishop, S. J.
+    edge. Proc. Natl Acad. Sci. 113, 13203–13208 (2016).                           Anxious individuals have difﬁculty learning the causal statistics of
+73. Markovic, D., Glascher, J., Bossaerts, P., O’Doherty, J. & Kiebel, S. J.       aversive environments. Nat. Neurosci. 18, 590–596 (2015).
+    Modeling the evolution of beliefs using an attentional focus               95. Rac-Lubashevsky, R., Cremer, A., Collins, A. G. E., Frank, M. J. &
+    mechanism. PLoS Comput. Biol. 11, e1004558 (2015).                             Schwabe, L. Neural index of reinforcement learning predicts
+74. Konidaris, G. On the necessity of abstraction. Curr. Opin. Behav. Sci.         improved stimulus-response retention under high working memory
+    29, 1–7 (2019).                                                                load. J. Neurosci. 43, 3131–3143 (2023).
+75. Chelombiev, I., Houghton, C. & O’Donnell, C. Adaptive estimators
+    show information compression in deep neural networks. In Proc.             Acknowledgements
+    International Conference on Learning Representations (ICLR, 2019).         We thank Isabel Gauthier and Michael Tarr for granting permission to use
+76. Islam, R. et al. Representation learning in deep RL via discrete           their “greebles” stimuli, originally sourced from http://www.tarrlab.org/.
+    information bottleneck. In Proc. 26th International Conference on          We also thank Bolei Zhou et al. for making their data set publicly avail-
+    Artiﬁcial Intelligence and Statistics 8699–8722 (AISTATS, 2023).           able at http://places.csail.mit.edu/downloadData.html. This research is
+77. Rakelly, K., Gupta, A., Florensa, C. & Levine, S. Which Mutual-            supported by the National Natural Science Foundation of China
+    Information Representation Learning Objectives are Sufﬁcient for           (32441102 [Z.F.]), Shanghai Municipal Education Commission
+    Control? in Advances in Neural Information Processing Systems.             (2024AIZD014 [Z.F.]), Key Laboratory of Brain-Machine Intelligence for
+    26345-26357 (2021).                                                        Information Behavior- Ministry of Education (2023JYBKFKT005 [Z.F.]),
+78. Ferns, N. & Precup, D. Bisimulation metrics are optimal value              and the China Postdoctoral Science Foundation (2024M761999 [Z.F.]).
+    functions. in Proceedings of the Thirtieth Conference on Uncertainty
+    in Artiﬁcial Intelligence. 210–219 (2014).                                 Author contributions
+79. Gershman, S. J., Horvitz, E. J. & Tenenbaum, J. B. Computational           Z.F. performed experiments. C.R.S supervised the work. Both authors
+    rationality: a converging paradigm for intelligence in brains, minds,      designed research, analyzed data, discussed the results and wrote
+    and machines. Science 349, 273–278 (2015).                                 the paper.
+80. Grifﬁths, T. L., Lieder, F. & Goodman, N. D. Rational use of cognitive
+    resources: levels of analysis between the computational and the            Competing interests
+    algorithmic. Top. Cogn. Sci. 7, 217–229 (2015).                            The authors declare no competing interests.
+
+
+Nature Communications | (2025)16:3989                                                                                                                    19
+Article                                                                                               https://doi.org/10.1038/s41467-025-58848-6
+
+
+Additional information                                                      Open Access This article is licensed under a Creative Commons
+Supplementary information The online version contains                       Attribution-NonCommercial-NoDerivatives 4.0 International License,
+supplementary material available at                                         which permits any non-commercial use, sharing, distribution and
+https://doi.org/10.1038/s41467-025-58848-6.                                 reproduction in any medium or format, as long as you give appropriate
+                                                                            credit to the original author(s) and the source, provide a link to the
+Correspondence and requests for materials should be addressed to            Creative Commons licence, and indicate if you modiﬁed the licensed
+Zeming Fang.                                                                material. You do not have permission under this licence to share adapted
+                                                                            material derived from this article or parts of it. The images or other third
+Peer review information Nature Communications thanks the anon-              party material in this article are included in the article’s Creative
+ymous reviewers for their contribution to the peer review of this work. A   Commons licence, unless indicated otherwise in a credit line to the
+peer review ﬁle is available.                                               material. If material is not included in the article’s Creative Commons
+                                                                            licence and your intended use is not permitted by statutory regulation or
+Reprints and permissions information is available at                        exceeds the permitted use, you will need to obtain permission directly
+http://www.nature.com/reprints                                              from the copyright holder. To view a copy of this licence, visit http://
+                                                                            creativecommons.org/licenses/by-nc-nd/4.0/.
+Publisher’s note Springer Nature remains neutral with regard to jur-
+isdictional claims in published maps and institutional afﬁliations.         © The Author(s) 2025
+
+
+
+
+Nature Communications | (2025)16:3989                                                                                                               20
+

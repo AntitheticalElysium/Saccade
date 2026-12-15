@@ -1,0 +1,260 @@
+{
+  "base05": {
+    "weighted_route_norms": {
+      "g1": {
+        "periphery": 0.08338011056184769,
+        "fovea": 0.006543715484440327,
+        "lighting": 0.006913358345627785
+      },
+      "change": {
+        "periphery": 1.2463291883468628,
+        "fovea": 0.006154627539217472,
+        "lighting": 0.07043568044900894
+      },
+      "tsp": {
+        "periphery": 53.48488998413086,
+        "fovea": 1.5721642971038818,
+        "lighting": 5.325926780700684
+      },
+      "rec": {
+        "periphery": 0.0,
+        "fovea": 25.300750732421875,
+        "lighting": 4.268872261047363
+      },
+      "reward": {
+        "periphery": 4.1501030921936035,
+        "fovea": 0.8383732438087463,
+        "lighting": 0.1918690949678421
+      },
+      "cont": {
+        "periphery": 0.0,
+        "fovea": 0.0,
+        "lighting": 0.0
+      }
+    },
+    "relationships": {
+      "periphery": {
+        "combined_gradient_norm": 54.891361236572266,
+        "cosine_tsp_reward": 0.2622937560081482,
+        "cosine_rec_reward": 0.0
+      },
+      "fovea": {
+        "combined_gradient_norm": 25.179658889770508,
+        "cosine_tsp_reward": -0.2905060350894928,
+        "cosine_rec_reward": -0.2542773485183716
+      },
+      "lighting": {
+        "combined_gradient_norm": 8.802645683288574,
+        "cosine_tsp_reward": 0.7448411583900452,
+        "cosine_rec_reward": 0.6731162667274475
+      }
+    },
+    "loss_weight": {
+      "g1": 2.1958647675174308,
+      "change": 0.5424435517751938,
+      "tsp": 0.5424435517751938,
+      "rec": 0.5424435517751938,
+      "reward": 1.6009423271220204,
+      "cont": 1.6009423271220204,
+      "noise": 1.0
+    },
+    "checkpoint_sha256": "fe2aee881e061278096120734f982dff65d44d5719d2dbc8495884edfbfab09e",
+    "scope": "two native streams, next 64 frames, full temporal paths; no optimizer step"
+  },
+  "base10": {
+    "weighted_route_norms": {
+      "g1": {
+        "periphery": 1.0274778604507446,
+        "fovea": 0.10772456973791122,
+        "lighting": 0.13244666159152985
+      },
+      "change": {
+        "periphery": 1.7711971998214722,
+        "fovea": 0.02374821901321411,
+        "lighting": 0.10356784611940384
+      },
+      "tsp": {
+        "periphery": 30.433046340942383,
+        "fovea": 0.4866240322589874,
+        "lighting": 3.48514723777771
+      },
+      "rec": {
+        "periphery": 0.0,
+        "fovea": 5.880242824554443,
+        "lighting": 2.1091511249542236
+      },
+      "reward": {
+        "periphery": 2.392988443374634,
+        "fovea": 0.1462382823228836,
+        "lighting": 0.18699632585048676
+      },
+      "cont": {
+        "periphery": 0.00014242132601793855,
+        "fovea": 7.8115572250681e-06,
+        "lighting": 7.762652785459068e-06
+      }
+    },
+    "relationships": {
+      "periphery": {
+        "combined_gradient_norm": 30.899749755859375,
+        "cosine_tsp_reward": -0.0010875500738620758,
+        "cosine_rec_reward": 0.0
+      },
+      "fovea": {
+        "combined_gradient_norm": 5.816488742828369,
+        "cosine_tsp_reward": 0.32556504011154175,
+        "cosine_rec_reward": -0.09462003409862518
+      },
+      "lighting": {
+        "combined_gradient_norm": 4.712469577789307,
+        "cosine_tsp_reward": -0.32434704899787903,
+        "cosine_rec_reward": -0.3956015110015869
+      }
+    },
+    "loss_weight": {
+      "g1": 2.4192212636097468,
+      "change": 0.49498793185569967,
+      "tsp": 0.49498793185569967,
+      "rec": 0.49498793185569967,
+      "reward": 1.777306763943924,
+      "cont": 1.777306763943924,
+      "noise": 1.0
+    },
+    "checkpoint_sha256": "74eccc433bf5a785edd6d565edc1a970f8b468510abf2c0b07e24d28b547ebe5",
+    "scope": "two native streams, next 64 frames, full temporal paths; no optimizer step"
+  },
+  "p1f05": {
+    "weighted_route_norms": {
+      "g1": {
+        "periphery": 0.13959722220897675,
+        "fovea": 0.00486713508144021,
+        "lighting": 0.005278336815536022
+      },
+      "change": {
+        "periphery": 1.33578622341156,
+        "fovea": 0.0033580658491700888,
+        "lighting": 0.045348357409238815
+      },
+      "tsp": {
+        "periphery": 1.7072170972824097,
+        "fovea": 0.0003680734953377396,
+        "lighting": 0.020385513082146645
+      },
+      "rec": {
+        "periphery": 0.0,
+        "fovea": 0.12176797538995743,
+        "lighting": 0.003981608431786299
+      },
+      "reward": {
+        "periphery": 5.8010334968566895,
+        "fovea": 0.5816144943237305,
+        "lighting": 0.11903850734233856
+      },
+      "cont": {
+        "periphery": 0.0,
+        "fovea": 0.0,
+        "lighting": 0.0
+      },
+      "noise": {
+        "periphery": 0.0,
+        "fovea": 0.0,
+        "lighting": 0.0
+      }
+    },
+    "relationships": {
+      "periphery": {
+        "combined_gradient_norm": 5.901758670806885,
+        "cosine_tsp_reward": -0.04008553922176361,
+        "cosine_rec_reward": 0.0
+      },
+      "fovea": {
+        "combined_gradient_norm": 0.6042553782463074,
+        "cosine_tsp_reward": 0.05662982538342476,
+        "cosine_rec_reward": 0.08290063589811325
+      },
+      "lighting": {
+        "combined_gradient_norm": 0.13195769488811493,
+        "cosine_tsp_reward": 0.22774146497249603,
+        "cosine_rec_reward": 0.07717949151992798
+      }
+    },
+    "loss_weight": {
+      "g1": 2.4590091875649343,
+      "change": 2.5131578454618815,
+      "tsp": 2.5131578454618815,
+      "rec": 2.5131578454618815,
+      "reward": 2.3466579088325976,
+      "cont": 2.3466579088325976,
+      "noise": 1.0
+    },
+    "checkpoint_sha256": "b8f39b10d20a32b669e4a0ef9cb36037f43298c0c8fe6155a6d67ebe10da60ea",
+    "scope": "two native streams, next 64 frames, full temporal paths; no optimizer step"
+  },
+  "p1f10": {
+    "weighted_route_norms": {
+      "g1": {
+        "periphery": 0.1145608201622963,
+        "fovea": 0.00424905214458704,
+        "lighting": 0.0041940477676689625
+      },
+      "change": {
+        "periphery": 1.5150989294052124,
+        "fovea": 0.00849832035601139,
+        "lighting": 0.0955287292599678
+      },
+      "tsp": {
+        "periphery": 0.44231706857681274,
+        "fovea": 0.00020510188187472522,
+        "lighting": 0.009463105350732803
+      },
+      "rec": {
+        "periphery": 0.0,
+        "fovea": 0.051931433379650116,
+        "lighting": 0.0023200984578579664
+      },
+      "reward": {
+        "periphery": 1.1237037181854248,
+        "fovea": 0.048849496990442276,
+        "lighting": 0.06064019724726677
+      },
+      "cont": {
+        "periphery": 1.5236224504278084e-09,
+        "fovea": 1.3449055757952522e-10,
+        "lighting": 2.168321078244162e-11
+      },
+      "noise": {
+        "periphery": 0.0,
+        "fovea": 0.0,
+        "lighting": 0.0
+      }
+    },
+    "relationships": {
+      "periphery": {
+        "combined_gradient_norm": 2.248746633529663,
+        "cosine_tsp_reward": -0.24423792958259583,
+        "cosine_rec_reward": 0.0
+      },
+      "fovea": {
+        "combined_gradient_norm": 0.0663904994726181,
+        "cosine_tsp_reward": 0.44300028681755066,
+        "cosine_rec_reward": -0.21548086404800415
+      },
+      "lighting": {
+        "combined_gradient_norm": 0.15160995721817017,
+        "cosine_tsp_reward": -0.6853869557380676,
+        "cosine_rec_reward": 0.5154088735580444
+      }
+    },
+    "loss_weight": {
+      "g1": 2.720523374154712,
+      "change": 2.7782763018748695,
+      "tsp": 2.7782763018748695,
+      "rec": 2.7782763018748695,
+      "reward": 2.5998341594626035,
+      "cont": 2.5998341594626035,
+      "noise": 1.0
+    },
+    "checkpoint_sha256": "82b0ecc037a5d538597ed0639fe3823ca73046448cc9c6837704f8aada6e6271",
+    "scope": "two native streams, next 64 frames, full temporal paths; no optimizer step"
+  }
+}

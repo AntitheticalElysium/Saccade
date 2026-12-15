@@ -322,3 +322,18 @@ mixer diagnosis is on hold pending those results. Launched22:38AEDT,
 `saccade-p1f2.service`, invocation`08ad625927a347fd927753069220097f`.
 No recipe amendment. Frozen pre-launch PLAN remains historical; launch identity,
 source archive and live status reside in`artifacts/experiments/20261103_p1f2/`.
+
+### 2026-12-10 — AP1 becomes the canonical recipe
+
+The user, on Codex's 12-08..12-10 measurements (`artifacts/experiments/20261208_ap1_handoff_speed`): `saccade/m0.yaml`
+is AP1. That is P1.5's world, the four place stores and the past-glimpse route, plus the predictive eye with its look
+head. The eye is taught in shadow from the start, released at 80% learned / 20% uniform on its first qualified
+checkpoint and used at 100%. Training runs on fused CUDA kernels. Design: AGENT.md decision 3 item 7. The P1-F4 recipe
+with the chooser runs from commit c4db2683.
+
+### 2026-12-15 — Spatial RoPE in AP1
+
+The user: the temporal layers' 16 slowest frame bands carry the place memory's location phases at the frame's position
+(`denoiser.spatial_rope: 16`). Their reason: those bands turn by only 0.0005-0.04 rad across the window's four-frame
+lag, so they carry little time. Codex's continuations found no benefit of its own and a rollout cost; from scratch it is untested, and S1 reports
+the address-held control. The look pass applies the same rotations. Design: AGENT.md decision 3 item 7.

@@ -1,0 +1,47 @@
+{
+ "native": {
+  "first_misses": 77,
+  "same_draw_on_real_correct": 74,
+  "mean_real_probability": 0.9837450766331189,
+  "median_time": 17.0,
+  "all_steps_on_real": 0.996826171875,
+  "real_all15": 124,
+  "real_all32": 115
+ },
+ "spatial": {
+  "first_misses": 80,
+  "same_draw_on_real_correct": 76,
+  "mean_real_probability": 0.9821074163541198,
+  "median_time": 18.0,
+  "all_steps_on_real": 0.997314453125,
+  "real_all15": 126,
+  "real_all32": 117
+ },
+ "correction": {
+  "first_misses": 77,
+  "same_draw_on_real_correct": 74,
+  "mean_real_probability": 0.9837450766331189,
+  "median_time": 17.0,
+  "all_steps_on_real": 0.996826171875,
+  "real_all15": 124,
+  "real_all32": 115
+ },
+ "learned": {
+  "first_misses": 88,
+  "same_draw_on_real_correct": 83,
+  "mean_real_probability": 0.9764796680008824,
+  "median_time": 7.0,
+  "all_steps_on_real": 0.996826171875,
+  "real_all15": 124,
+  "real_all32": 115
+ },
+ "rope": {
+  "first_misses": 89,
+  "same_draw_on_real_correct": 84,
+  "mean_real_probability": 0.9780652260177591,
+  "median_time": 10.0,
+  "all_steps_on_real": 0.997314453125,
+  "real_all15": 126,
+  "real_all32": 117
+ }
+}

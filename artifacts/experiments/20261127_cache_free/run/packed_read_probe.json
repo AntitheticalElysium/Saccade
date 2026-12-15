@@ -1,0 +1,13 @@
+{
+  "requests": 64,
+  "groups": 12,
+  "padded_union_frames": 16,
+  "mean_union_frames": 7.890625,
+  "fp32_max_error": 1.862645149230957e-08,
+  "times_ms": {
+    "dense_forward": 1.465482491767034,
+    "packed_gather_forward": 8.271809027064592,
+    "dense_forward_backward": 5.526063498109579,
+    "packed_gather_forward_backward": 26.963260461343452
+  }
+}

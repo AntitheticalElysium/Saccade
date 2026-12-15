@@ -1,0 +1,7 @@
+# Execution amendment — before accepting teacher-versus-recursive results
+
+The initial new evaluator failed its exact depth1 check on D (first8roots): max token difference0.01953125, MSE2.56e−7. Its predictions were not accepted. The failed script and log are preserved as `teacher_gpu_attempt1.py` and `teacher_attempt1.log`.
+
+A separating forward test reproduces the original `transport_recursion.py` result **bit for bit** using `torch.no_grad()` and the loaded checkpoint's original parameter gradient flags. Both input-construction variants agree exactly. In this runtime, using `torch.inference_mode()` or explicitly setting every parameter's `requires_grad=False` selects a numerically different path; the first eight roots differ by one bank-reader mob flag and up to0.00315 decoded health units. This is a defect in the new comparison wrapper's execution matching, not evidence of checkpoint drift or a defect in the historical experiment. The precise internal kernel responsible is not established.
+
+The evaluator now preserves the original flags and uses `torch.no_grad()`, with eval mode, no backward/optimizer, and before/after module-state digests. No checkpoint values or original source are changed. The existing strict depth1 equality gate remains unchanged and must pass on all200roots for each world. No scientific threshold or protocol endpoint is relaxed. Raw evidence: `artifacts/eda/world_candidate_assessment_v1/parity_diagnostic.{json,pt}`.

@@ -1,0 +1,30 @@
+[
+  {
+    "mamba": 2,
+    "autocast": "None",
+    "checked": 32,
+    "extra_encoder_grad": false,
+    "errors": {}
+  },
+  {
+    "mamba": 2,
+    "autocast": "torch.bfloat16",
+    "checked": 32,
+    "extra_encoder_grad": false,
+    "errors": {}
+  },
+  {
+    "mamba": 3,
+    "autocast": "None",
+    "checked": 32,
+    "extra_encoder_grad": false,
+    "errors": {}
+  },
+  {
+    "mamba": 3,
+    "autocast": "torch.bfloat16",
+    "checked": 32,
+    "extra_encoder_grad": false,
+    "errors": {}
+  }
+]

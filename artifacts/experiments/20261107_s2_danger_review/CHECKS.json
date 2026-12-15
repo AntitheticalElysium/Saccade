@@ -1,0 +1,184 @@
+{
+  "dev_windows": {
+    "windows": 2236,
+    "source_episodes": 257,
+    "recorded_termination_positions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12
+    ],
+    "terminations_with_positive_health": 0,
+    "examples": []
+  },
+  "evaluator_counterexamples": {
+    "partial_observability": {
+      "hidden_state_Q": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "exact_belief_Q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "ranking_accuracy_vs_privileged_oracle": 0.5,
+      "policy_value": 0.5,
+      "optimal_observation_policy_value": 0.5
+    },
+    "finite_sampling": {
+      "rewarding_action_true_mean": 0.1,
+      "safe_action_mean": 0.05,
+      "model_draws": 4,
+      "oracle_draws": 8,
+      "perfect_model_vs_oracle_rank_agreement": 0.478291862962,
+      "oracle8_vs_independent_oracle8_agreement": 0.5096696177703681,
+      "no_rare_event_model4": 0.6561,
+      "no_rare_event_oracle8": 0.4304672100000001,
+      "oracle_gap_weighted_perfect_model_vs_oracle_agreement": 0.41611740944637904
+    },
+    "diverged_trajectory": {
+      "model_reward_given_model_state0": 0.0,
+      "simulator_reward_given_simulator_state0": 0.0,
+      "simulator_reward_given_independent_model_state0": 0.5
+    }
+  },
+  "danger": {
+    "timers": {
+      "food_down_awake": {
+        "F4": {
+          "gen": 0.02,
+          "true": 0.042,
+          "gen_over_true": 0.47619047619047616
+        },
+        "F3": {
+          "gen": 0.03025,
+          "true": 0.042,
+          "gen_over_true": 0.7202380952380951
+        }
+      },
+      "food_down_asleep": {
+        "F4": {
+          "gen": 0.00775,
+          "true": 0.016,
+          "gen_over_true": 0.484375
+        },
+        "F3": {
+          "gen": 0.0225,
+          "true": 0.016,
+          "gen_over_true": 1.40625
+        }
+      },
+      "drink_down_awake": {
+        "F4": {
+          "gen": 0.023,
+          "true": 0.031,
+          "gen_over_true": 0.7419354838709677
+        },
+        "F3": {
+          "gen": 0.04225,
+          "true": 0.031,
+          "gen_over_true": 1.3629032258064517
+        }
+      },
+      "drink_down_asleep": {
+        "F4": {
+          "gen": 0.01175,
+          "true": 0.02,
+          "gen_over_true": 0.5875
+        },
+        "F3": {
+          "gen": 0.03225,
+          "true": 0.02,
+          "gen_over_true": 1.6125
+        }
+      },
+      "energy_down_awake": {
+        "F4": {
+          "gen": 0.01025,
+          "true": 0.019,
+          "gen_over_true": 0.5394736842105263
+        },
+        "F3": {
+          "gen": 0.0195,
+          "true": 0.019,
+          "gen_over_true": 1.0263157894736843
+        }
+      },
+      "energy_up_asleep": {
+        "F4": {
+          "gen": 0.02775,
+          "true": 0.101,
+          "gen_over_true": 0.2747524752475247
+        },
+        "F3": {
+          "gen": 0.1015,
+          "true": 0.101,
+          "gen_over_true": 1.004950495049505
+        }
+      }
+    },
+    "stratified_exposure_correlations": {
+      "f4_k4": {
+        "awake": {
+          "cells": 9,
+          "rho": 0.6359888306543495,
+          "p_descriptive": 0.06559475746297287
+        },
+        "asleep": {
+          "cells": 9,
+          "rho": -0.3,
+          "p_descriptive": 0.43284532670948234
+        }
+      },
+      "f3_16": {
+        "awake": {
+          "cells": 9,
+          "rho": 0.23431167445160245,
+          "p_descriptive": 0.5439670667628357
+        },
+        "asleep": {
+          "cells": 9,
+          "rho": 0.049999999999999996,
+          "p_descriptive": 0.8983528043506303
+        }
+      }
+    },
+    "F3_F4_zombie_curve_rows_identical": true,
+    "caveat": "C2 health strata use a different capped RNG sample than F4 M1; timer strata match by construction. Exposure correlations condition on recorded hits and have only nine cells per sleep state."
+  },
+  "input_sha256": {
+    "saccade/design/S2_PROPOSAL.md": "ea5c5ae8cd3447174afc2ccf0edccfaad8eab312ee6b31754b78b55dcf31c079",
+    "saccade/design/TEST_SPEC.md": "c80ba835947c98d3811fe100c2049bf8ad24daf34bef61d8e7c178d6ed0a1de8",
+    "artifacts/experiments/20261107_f4_followups/RESULTS.md": "b88131dd6ebe4cc5d7f9d349174d782e03eec9892a33f063e7570cd67cb5adcc",
+    "artifacts/experiments/20261107_f4_followups/danger_checks.py": "0c04a37bf66a2e8860aaa42f5262b38574c9c5ea35e8db79285ef865f8be5ce6",
+    "artifacts/experiments/20261107_f4_followups/danger_m.py": "ed8d48e32166650dc909b4a377987cc1308553fc1e5519289b1bda24ef4ee7cc",
+    "artifacts/experiments/20261107_f4_followups/readings/danger/c1_f4.json": "9532a1b0ccb734204dbabd9b58b47a04e2a80fe7dc42deac7a18b23efb14e413",
+    "artifacts/experiments/20261107_f4_followups/readings/danger/c2_f3.json": "ac3a80895d39cc2aff08baabfb60fb1dcf0122fd5329057f8bd3ab3ed1c0ab0e",
+    "artifacts/experiments/20261107_f4_followups/readings/danger/c3_f4.json": "a666c4699b965b8792b9f6b07378605f6b72c013203ffc95e775293f7738e0b8",
+    "artifacts/experiments/20261107_f4_followups/readings/danger/c3_f3.json": "55d4f2dbb5fdb37b5f52239830804f16a1a1404705e94eb2b059d06e71f413ff"
+  }
+}

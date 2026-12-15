@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display.readers import StateReader
+from artifacts.pacman_display.readers import StateReader
 
 HERE = Path(__file__).resolve().parent
 PANEL = importlib.import_module("artifacts.experiments.20261206_demo_failure_audit.panel")

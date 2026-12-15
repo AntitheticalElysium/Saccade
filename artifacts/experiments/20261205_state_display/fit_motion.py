@@ -6,8 +6,8 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from saccade.demo_display.detail import HeadingMotion
-from saccade.demo_display.readers import ARCHIVE, StateReader
+from artifacts.pacman_display.detail import HeadingMotion
+from artifacts.pacman_display.readers import ARCHIVE, StateReader
 
 from .fit import positions
 from .fit_detail import HERE, predict, readings

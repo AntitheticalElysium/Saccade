@@ -1,0 +1,837 @@
+                            Bootstrap Latent-Predictive Representations
+                              for Multitask Reinforcement Learning
+
+
+         Zhaohan Daniel Guo * 1 Bernardo Avila Pires * 1 Bilal Piot 1 Jean-Bastien Grill 2 Florent Altché 2
+                                 Rémi Munos 2 Mohammad Gheshlaghi Azar 1
+
+
+                         Abstract                              titask and partially observable environments. Previous
+                                                               work (Mirowski et al., 2017; Jaderberg et al., 2017; Hes-
+      Learning a good representation is an essential
+                                                               sel et al., 2019; Gregor et al., 2019) has demonstrated that
+      component for deep reinforcement learning (RL).
+                                                               augmenting deep RL agents with auxiliary tasks for rep-
+      Representation learning is especially important in
+                                                               resentation learning helps improve RL task performance.
+      multitask and partially observable settings where
+                                                               Representation learning has also had broader impact in deep
+      building a representation of the unknown environ-
+                                                               RL, as representations have been used to generate intrinsic
+      ment is crucial to solve the tasks. Here we intro-
+                                                               motivation signal for exploration (Houthooft et al., 2016;
+      duce Predictions of Bootstrapped Latents (PBL),
+                                                               Pathak et al., 2017; Burda et al., 2019; Azar et al., 2019;
+      a simple and flexible self-supervised representa-
+                                                               Puigdomènech Badia et al., 2020) and as the basis for search
+      tion learning algorithm for multitask deep RL.
+                                                               models in planning agents (Oh et al., 2017; Amos et al.,
+      PBL builds on multistep predictive representa-
+                                                               2018; Hafner et al., 2019; Schrittwieser et al., 2019).
+      tions of future observations, and focuses on cap-
+      turing structured information about environment          A common approach for representation learning is through
+      dynamics. Specifically, PBL trains its represen-         training a (recurrent) neural network (RNN) to make predic-
+      tation by predicting latent embeddings of future         tions on future observations in a self-supervised fashion (Oh
+      observations. These latent embeddings are them-          et al., 2017; Amos et al., 2018; Moreno et al., 2018; Guo
+      selves trained to be predictive of the aforemen-         et al., 2018; Hafner et al., 2019; Schrittwieser et al., 2019;
+      tioned representations. These predictions form a         Gregor et al., 2019). Predictive models for representation
+      bootstrapping effect, allowing the agent to learn        learning have been widely used as auxiliary tasks for deep
+      more about the key aspects of the environment dy-        RL (Jaderberg et al., 2017; Oord et al., 2018; Zhang et al.,
+      namics. In addition, by defining prediction tasks        2019; Aytar et al., 2018; Gregor et al., 2019; Song et al.,
+      completely in latent space, PBL provides the flexi-      2020). However, to learn a rich and useful representation,
+      bility of using multimodal observations involving        these methods may demand a high-degree of accuracy in
+      pixel images, language instructions, rewards and         multistep prediction of future observations (Gregor et al.,
+      more. We show in our experiments that PBL deliv-         2015; 2019). This degree of accuracy can be difficult to
+      ers across-the-board improved performance over           achieve in many problems, especially in partially observable
+      state of the art deep RL agents in the DMLab-30          and multitask settings, where uncertainty in the agent state
+      and Atari-57 multitask suites.                           and complex, diverse observations make prediction more
+                                                               challenging. In these settings, instead of trying to predict
+                                                               everything accurately, we would ideally want to predict a
+1. Introduction                                                latent embedding of future observations that focuses on the
+                                                               key, structural information of the tasks.
+Deep reinforcement learning (RL) has seen many successes
+in the recent years (Mnih et al., 2015; Levine et al., 2016;   In this paper, we introduce Predictions of Bootstrapped
+Silver et al., 2017; Vinyals et al., 2019). However, there     Latents (PBL, “pebble”), a new representation learning tech-
+are still many improvements to be made in complex, mul-        nique for deep RL agents. PBL learns a representation of the
+                                                               history (agent state, Sutton & Barto, 2018) by predicting
+  *
+   Equal contribution 1 DeepMind, London, UK 2 DeepMind        the future latent embeddings of observations. The novel
+Paris, France. Correspondence to: Mohammad Gheshlaghi Azar     contribution is in how we train these latent embeddings,
+<mazar@google.com>.
+                                                               which we do by having the latent observation embedding
+Proceedings of the 37 th International Conference on Machine   at each timestep be predictive of the agent state at the same
+Learning, Online, PMLR 119, 2020. Copyright 2020 by the au-    timestep. This leads to a bootstrapping effect, where the
+thor(s).
+                                          Bootstrap Latent-Predictive Representations
+
+agent states learn to predict future latent observations, and      does not directly perceive the underlying states but only
+future latent observations learn to predict the corresponding      a partial view of the underlying states. More formally, a
+future agent states. As an example, consider a task where          POMDP is a tuple (S, A, O, pS , pO , r, γ), where S is the
+an agent must find a key and use it to unlock a door. All          state space, A the action space and O the observation space.
+histories that lead to an unlocked door must also contain          The transition probability kernel pS determines the prob-
+the observation of finding the key. PBL trains the latent          ability of the next state St+1 given the current state and
+embedding of observations of the unlocked door to predict          action (St , At ): pS (St+1 = s0 |St = s, At = a). The
+the agent states that capture these histories, which means         observation kernel pO dictates the observation process:
+the latent embedding is encouraged to encode information           pO (Ot = o|St = s). r ∈ RS×A represents the reward
+pertaining to the key. This example illustrate how represen-       function and γ is the discount factor. 1
+tations trained with PBL may capture contextual, structured
+                                                                   Policies dictate the action process: A policy is a mapping
+information about the dynamics of the environment. This is
+                                                                   from sequences of observations and actions to a distribution
+especially beneficial in settings with diverse and complex
+                                                                   over actions, that is, π : {O × (A × O)n : n ∈ N} → ∆(A),
+observations. Furthermore, PBL allows for bootstrapping in-
+                                                                   where ∆(A) denotes the space of action distributions. For a
+formation from the far future, since the predicted agent state
+                                                                   fixed policy π and for all t ≥ 0, we define recursively, the
+is also predictive of future. Finally, by making predictions
+                                                                   states Stπ , the observations Otπ , the histories Htπ and actions
+solely in latent space, PBL makes it easier to incorporate
+                                                                   Aπt starting form some initial distribution ρ and following
+observations with multiple modalities such as images, voice
+                                                                   π:
+and language instruction.                                                            π
+                                                                                       S0 ∼ ρ, O0π ∼ pO (S0π ),
+We evaluate PBL in the challenging partially observable,           Initialization:          .
+                                                                                       H0π = O0π , Aπ0 ∼ π(H0π ).
+multitask setting, where the task indices are kept hidden                            π
+from the agent (Brunskill & Li, 2013). The multitask setting                         St+1 ∼ pS (Stπ , Aπt ), Ot+1  π            π
+                                                                                                                        ∼ pO (St+1  ),
+                                                                                          π    .    π     π    π
+is the standard setting to evaluate deep RL agents as it is          Recurrence:       Ht+1 = (Ht , At , Ot+1 ),
+                                                                                     π                π
+important for an AI agent to perform well, across the board,                           At+1 ∼ π(Ht+1      ).
+on a variety of tasks (Finn et al., 2017; Rothfuss et al., 2018;                           π   .
+Espeholt et al., 2018; Hessel et al., 2019; Song et al., 2020).    The partial history Ht,k    = (Htπ , Aπt , . . . , Aπt+k−1 ) is
+                                                                                             π
+As the benchmark, we use DMLab-30 (Beattie et al., 2016)           formed by the history Ht and the k subsequent actions
+task suite as a standard partially observable and multitask        Aπt , . . . , Aπt+k−1 .
+RL domain, and compare the performance of various repre-           The RL (Sutton & Barto, 2018; Szepesvári, 2010) problem
+sentation learning techniques when they are used as auxil-         in the POMDP setting is finding the policy that maximizes
+iary representation learning tasks for the PopArt-IMPALA           the expected and discounted sum of rewards:
+agent (Hessel et al., 2019), i.e., both RL and representation
+                                                                                           ∞
+                                                                                                           !
+learning techniques train the same RNN. In particular we                                  X
+                                                                                                t    π   π
+report the performance of PBL, pixel control (state-of-the-                      max E        γ r(St , At ) .
+                                                                                     π
+                                                                                              t=0
+art), DRAW (Gregor et al., 2019) and contrastive predictive
+coding (CPC) (Oord et al., 2018) in this setting. We also
+evaluate our approach on multi-task Atari-57 suite (Belle-         A common strategy for RL in partially observable domains
+mare et al., 2013), comparing its performance with the RL          is to compress the full history Htπ as the agent state Btπ
+baseline (PopArt-IMPALA) with various auxiliary repre-             (Sutton & Barto, 2018) using a neural network and solve
+sentation learning task. We show, in section 4, that PBL,                                    X∞
+                                                                                                          !
+is able to outperform all these methods both in terms of                                           t   π
+                                                                                   max E         γ r(Bt ) ,
+                                                                                         π
+final performance and sample efficiency in DMLab-30 suite.                                      t=0
+PBL also slightly improves the performance in comparison                           .
+with the other methods in Atari-57 suite. This result sug-         where r(Btπ ) = E(r(Stπ , Aπt )|Btπ ). Accordingly we con-
+gests that PBL can be used as an alternative for the existing      sider the policy π as a mapping from the agent state Btπ to
+representation learning methods in the context of multitask        distributions over actions as well. To avoid clutter, we will
+deep RL.                                                           drop the π superscript from the POMDP variables.
+
+                                                                   Predictive Representations. Deep RL methods use neu-
+2. Background                                                      ral networks to produce the agent state, and learn it from
+Partially Observable Environments. We model envi-                     1
+                                                                        We note that the multitask learning setting (Brunskill & Li,
+ronments as partially observable Markov decision pro-              2013), where the identity of task is kept hidden from the agent, is
+cesses (POMDP, Cassandra et al., 1994) where an agent              absorbed into the POMDP formulation, since the unobserved state
+                                                                   can also index different per-task dynamics and reward functions.
+                                            Bootstrap Latent-Predictive Representations
+
+RL and self-supervised auxiliary tasks (Mnih et al., 2016;            3. Predictions of Bootstrapped Latents (PBL)
+Jaderberg et al., 2017). A common approach to learn agent
+states is to learn predictive representations (Oh et al., 2015;       Our method, Predictions of Bootstrapped Latents (PBL,
+Jaderberg et al., 2017; Oh et al., 2017; Amos et al., 2018;           “pebble”), consists of two auxiliary prediction tasks: 1) a
+Guo et al., 2018; Ha & Schmidhuber, 2018; Moreno et al.,              forward, action-conditional prediction from compressed par-
+2018; Oord et al., 2018; Gregor et al., 2019; Hafner et al.,          tial histories to future latent observations; and 2) a reverse
+2019; Schrittwieser et al., 2019). One way to do so is to train       prediction from latent observations to agent states.
+representations to predict statistics of future observations          The forward, action-conditional prediction task of PBL con-
+conditioned on partial histories (Guo et al., 2018; Gregor            sists of predicting latent embeddings, Zt+k = f (Ot+k ), of
+et al., 2019). This technique uses RNNs to compress full his-         future observations, from a compressed partial history Bt,k :
+tories Ht as Bt and partial histories Ht,k as Bt,k , as inputs
+to auxiliary prediction tasks.                                            E(Zt+k |Bt,k ) ≈ E(Zt+k |Ht,k )                             (1)
+                                                                                           = E(Zt+k |Ht , At , . . . , At+k−1 ).      (2)
+Figure 1 outlines the RNN architecture for compress-
+ing histories. The horizontal direction shows the RNN                 To learn rich representations we make many predictions into
+                                                                      the future—we take k to range from one to a maximum
+                                                                      index in the future, which we call the horizon.
+             Bt,2
+                                                                      To predict Zt+k , we solve:
+                                                                                            X
+     At+1     hp                                                                    min         kg(Bt,k ) − Zt+k k22 ,                (3)
+                                                                                     h∈H,g∈G
+                                                                                                t,k
+
+             Bt,1                Bt+1,1                               where H and G are hypothesis spaces induced by neural
+                                                                      networks, g is a feed-forward neural network, and h =
+      At      hp         At+1      hp                                 (hf , hp ) are the RNN networks that compute Bt and Bt,k .
+                                                                      We call this problem a forward prediction (from compressed
+                                                                      partial histories to latents), and its schematic is given in fig. 2.
+              Bt                 Bt+1                Bt+2
+
+ Bt−1         hf       Bt          hf     Bt+1         hf    Bt+2                                     Ot+k
+
+
+           Ot , At−1            Ot+1 , At        Ot+2 , At+1                                           f
+
+                                                                                      Forward                  Reverse
+Figure 1. Recurrent architecture for compressing partial histories.                                   Zt+k
+Networks used for processing observations and actions have been
+omitted, and dashed lines connect histories and partial histories
+                                                                                                                  g0
+aligned in time.
+
+                                                                                           `                       `
+hf compressing full histories, with actions and observa-
+                                                      .
+tions as inputs. The agent state is updated as Bt+1 =
+                                                                                          g
+hf (Bt , Ot+1 , At ) (with B0 equal zero).
+The vertical direction shows the RNN hp compressing par-
+                                                                                         Bt,k                    Bt+k
+tial histories, starting from agent states, and continuing with
+actions as the only inputs. The state of hp is updated as
+                                                                                          hp                      hf
+                          .
+                     Bt,1 = hp (Bt , At )
+                          .                                                                            Bt
+                   Bt,k+1 = hp (Bt,k , At+k ),
+                                                                      Figure 2. Architecture diagram for PBL, forward prediction (left)
+                                                                      and reverse prediction (right). Crossed arrows block gradients and
+One can use the agent state Bt as the basis (input) for the                   .
+                                                                      `(x, y) = kx − yk22 .
+decision making of the RL algorithm (Jaderberg et al., 2017;
+Espeholt et al., 2018; Hessel et al., 2019). The partial history
+RNN hp is only used for predictions about the future.                 The choice of Zt is an essential part of our representation
+                                               Bootstrap Latent-Predictive Representations
+
+learning. By picking Zt to be a latent embedding of observa-          4. Experiments
+tions, we are able to learn meaningful observation features,
+as well as combine multiple modalities of observations (im-           In this section, we present our main experimental results
+ages and natural language sentences, for example) into a              (section 4.1) where we show that PBL, when used as the
+single representation. Specifically, PBL trains the latent            auxiliary task to shape the representation, outperforms other
+embedding neural network f by predicting the learned Bt               representation learning auxiliary tasks in DMLab 30 bench-
+from Zt . Concretely, we solve                                        mark. Then we empirically investigate the scalability of
+                                                                      PBL with the horizon of prediction and the effect of the
+                                                                      reverse prediction in section 4.2, the stability of PBL in
+                                       Zt                             section 4.3, the neural network architecture choice in sec-
+                            X
+                                  0
+                                    z }| {                            tion 4.4, and what is captured by the learned representation
+                min             kg (f (Ot )) − Bt k22 ,        (4)
+             f ∈F,g 0 ∈G0                                             in section 4.6. We discuss implementation details in sec-
+                            t
+                                                                      tion 4.7. Additionally, we performed experiments in the
+                                                                      standard Atari-57 domain (Bellemare et al., 2013), which
+where F and G0 are hypothesis spaces induced by neural                we report in section 4.5.
+networks, and g 0 is another feed-forward neural network.
+We call this problem reverse prediction, from latents to              4.1. DMLab 30
+compressed histories, and its schematic is also given in              We evaluated PBL in the DMLab 30 task set (Beattie et al.,
+fig. 2. See algorithm 1 for a high-level overview of the              2016). In this benchmark the agent must perform navigation
+algorithm.                                                            and puzzle-solving tasks in 3D environments. There are a
+Forward prediction trains agent states to predict future la-          total of 30 tasks, each with a number of procedural variations
+tent observations. Reverse prediction trains latent obser-            over episodes. In the multitask setup of DMLab 30 each
+vations to predict immediate agent states. Together, they             episode may come from a different task, and the agent does
+can form a cycle, bootstrapping useful information between            not receive the task identifier as an input. The only input
+compressed histories and latent observations.                         the agent receives is an image of the first-person view of the
+                                                                      environment, a natural language instruction (in some tasks),
+Because of the bootstrapping effect, the reverse prediction           and the reward.
+has the potential to train meaningful latent embeddings of
+observations that encode structural information about the             We compared PBL with different representation learning
+paths that the agent takes to reach these observations. Fur-          techniques, when they are used as auxiliary tasks for the
+thermore, since we are training agent states to be predictive,        deep RL agent. Pixel control (Jaderberg et al., 2017) is the
+this bootstrapping effect may also bootstrap useful informa-          current state-of-the-art self-supervised representation learn-
+tion from far into the future.                                        ing technique used in DMLab 30, having been applied to
+                                                                      PopArt-IMPALA (Hessel et al., 2019) and, more recently,
+Note that both forward and reverse predictions are one-way,           V-MPO (Song et al., 2020). CPC has been successful for rep-
+i.e., we do not pass gradients into the targets of the predic-        resentation learning in different settings (Oord et al., 2018).
+tions. In practice, we optimize both objectives together, as          One advantage of CPC is its simplicity; it is lightweight
+they optimize disjoint sets of parameters. A natural question         and easy to incorporate in different applications. Simcore
+that arises is what makes the bootstrapped predictions work,          DRAW (Gregor et al., 2019) has achieved strong perfor-
+as it seems like there is the possibility that the prediction         mance in some of the DMLab 30 tasks in the single-task
+tasks collapse into trivial solutions. We hypothesize that due        regime. It is also a good method to compare with PBL,
+to forward and reverse predictions being one-way, the train-          since it learns the representation with multistep predictions
+ing dynamics actively move away from the trivial solution.            of the future. In contrast to CPC (which uses a contrastive
+Initially, the latent embedding of observations and agent             approach for representation learning), Simcore DRAW uses
+states are the output of randomly initialized neural networks,        a strong generative model of frames (Gregor et al., 2015).
+which can be considered as random, non-linear projections.
+The forward prediction encourages the agent state to move             All the representation learning techniques have been com-
+away from collapsing in order to accurately predict future            bined with PopArt-IMPALA (Hessel et al., 2019) as the
+random projections of observations. Similarly, the reverse            base RL algorithm. PopArt-IMPALA has been shown to
+prediction encourages the latent observation away from col-           perform well in DMLab 30, where the use of PopArt makes
+lapsing in order to accurately predict the random projection          the agent suitable for handling different reward scales across
+of a full history. As we continue to train forward and reverse        tasks. For PBL, Simcore DRAW, and CPC, we predict up
+predictions, this seems to result in a virtuous cycle that con-       to 20 steps into the future.
+tinuously enriches both representations. In section 4.3, we           The most common performance measure for DMLab 30
+empirically analyze this issue.
+                                                                  Bootstrap Latent-Predictive Representations
+
+Algorithm 1 Training Step Pseudocode for PBL
+                                                                       (i)     (i)       (i)
+Require: Minibatch of trajectories B = {Ot , At , Rt }, RNN hp , RNN hf , MLPs g, g 0 , f , future prediction horizon k,
+  RLLoss (reinforcement learning loss)
+                         (i) .     (i)
+  Encode observation Zt = f (Ot )
+       (i) .          (i) .      (i)     (i) (i)  . (i)     (i) .    (i)     (i)
+  Let B0 = 0 and Bt = hf (Bt−1 , Ot , At−1 ) = Bt,0 and Bt,k = hp (Bt,k−1 , At+k−1 )
+              (i) .    Pk           (i)                 (i)
+  Forward(Bt ) = k1 j=1 kg(Bt,j ) − StopGradient(Zt+j )k22
+             (i) .         (i)                   (i) 2
+  Reverse(Zt ) = kg 0 (Zt ) − StopGradient(B
+                                                t )k2                                       
+                               1
+                                 P                (i)            (i)             (i)    (i)
+  Take gradient step of min |B|    i,t Forward(Bt ) + Reverse(Zt ) + RLLoss(Bt , Rt )
+
+
+
+
+is the mean over tasks of the capped human normalized                                           techniques lead to performance improvement, it is worth
+score. The human normalized score of an agent on a task                                         comparing how each method improves over the RL only
+i is calculated as 100 · (ai − ui )/(hi − ui ), where ai is                                     baseline. The mean capped human normalized score of this
+the agent’s expected return on that task, ui is the expected                                    baseline, over the last 5% (5 · 108 frames) of training, is
+return of an agent that selects actions uniformly at random,                                    76.70. Pixel control, the previous published state of the art
+and hi is the expected return of a human performing the task.                                   in DMLab 30, improves final performance from to 77.59.
+Reference values for the random and human scores can be                                         PBL achieves 81.80, which is 5.31 times the gain with pixel
+found in the work of Espeholt et al. (2018). The capped                                         control. By comparison, Simcore DRAW, the second best in
+human normalized score of an agent on a task is the hu-                                         fig. 3, attains 78.62—2.16 times the gain with pixel control,
+man normalized score capped at 100. Therefore, the mean                                         and thus only half of the gains obtained by using PBL.
+capped human normalized emphasizes performance gains
+                                                                                                While Simcore DRAW has been show to deliver strong im-
+toward attaining human performance across tasks and disre-
+                                                                                                provements when training in single tasks, we believe that it
+gards improvements that are superhuman. In this work, we
+                                                                                                may struggle with the large variety of tasks. The large diver-
+primarily report this score when aggregating results across
+                                                                                                sity of images in multitask environments greatly increases
+tasks, but the mean human normalized score can be found
+                                                                                                the challenge of pixel prediction. Also, losses in pixel space
+in appendix B.
+                                                                                                can overlook details that are small but important for solving
+Figure 3 shows the mean capped human normalized score                                           the tasks. Similarly, diverse images produced by different
+for PBL and our baselines, averaged across 16 independent                                       tasks are easy to distinguish from each other, meaning that
+runs, and with 95% confidence intervals. Appendix A.10                                          CPC may not require a rich and informative representation
+gives additional details on the plotting protocol for our ex-                                   to distinguish between the positive and negative examples,
+periments. We see that PBL outperforms all other methods                                        resulting in worse overall performance.
+                                                                                                We show a per-task breakdown of PBL final performance
+                                                                                                relative to pixel control in fig. 4. We see that PBL is able to
+
+
+
+
+Mean Capped Human Normalized Score
+                                     80
+                                                                                                boost performance across the majority of the tasks, while
+                                                                                                achieving parity with pixel control on the rest of the tasks.
+                                     70                                                         This result shows that the representation learned by PBL
+                                                                                                encodes meaningful information which is useful to improve
+                                                                     Method                     the performance of the agent across the board.
+                                     60                                  PBL
+                                                                         Simcore DRAW
+                                                                                                4.2. Scalability with the Horizon of Prediction
+                                                                         Pixel Control
+                                     50                                  CPC                    To have a better understanding of the effect of horizon on
+                                                                         RL only                the performance of PBL we tried different horizon lengths
+                                     40
+                                                                                                for forward prediction in DMLab-30. Figure 5 shows that
+                                          0   0.25e10   0.50e10     0.75e10              1e10   indeed, the performance improves monotonically as we pre-
+                                                        Frames                                  dict farther into the future. However, as we increase the
+                                                                                                horizon, we get diminishing performance gains. Interest-
+Figure 3. Mean capped human normalized score for compared                                       ingly, predicting only one step into the future matches the
+methods.                                                                                        performance of pixel control. This shows that multistep
+                                                                                                prediction enables PBL to encode crucial information for
+throughout the whole training process by a significant mar-                                     solving the tasks in its representation. To gain a better
+gin. Since we are comparing how representation learning
+                                                                                                Bootstrap Latent-Predictive Representations
+
+                                                            natlab fixed large map                                            4.3. Stability of PBL
+                                                    explore object locations large
+                                                     lasertag one opponent small
+                                                      explore goal locations small                                            From our experimental results, PBL is perfectly stable, and
+                                                   explore object locations small
+                                                    natlab varying map regrowth                                               indeed does not collapse into a trivial solution. To further
+                                                  explore obstructed goals small
+                                                       explore goal locations large                                           investigate this issue, we have tested a variant of PBL com-
+                                                  language execute random task
+                                                      lasertag one opponent large                                             bined with random projection—we predict two separate
+                                                   language select located object
+                                                  lasertag three opponents large                                              latent observation embeddings where one is learned as usual
+
+
+       Task name
+                                                          rooms keys doors puzzle                                             and the other is a random projection. This variant grounds
+                                                 lasertag three opponents small
+                                        language answer quantitative question                                                 the forward prediction, which explicitly prevents collapsing.
+                                       psychlab arbitrary visuomotor mapping
+                                                    explore object rewards many                                               Interestingly, this variant achieves identical performance to
+                                                   explore obstructed goals large
+                                               language select described object
+                                                 skymaze irreversible path hard
+                                                                                                                              PBL. This suggests that the training dynamics coupled with
+                                               skymaze irreversible path varied
+                                                       explore object rewards few
+                                                                                                                              randomly initialized neural networks provide enough signal
+                                                                 rooms watermaze                                              at the beginning to move away from collapse. As mentioned
+                                           rooms exploit deferred effects train
+                                               natlab varying map randomized                                                  in section 3, we suspect that the forward and reverse pre-
+                                               psychlab continuous recognition
+                                               rooms collect good objects train                                               dictions seem to form a virtuous cycle that continuously
+                                                            psychlab visual search
+                                                psychlab sequential comparison                                                enriches both the compressed full history and the latent
+                                              rooms select nonmatching object
+                                                                                                                              observations, instead of driving them to a trivial solution.
+                                                                                      -20   0      20     40     60
+                                                       Human normalized score (PBL - Pixel Control)                           One subtle note is that for these experiments in DMLab-
+                                                                                                                              30, the agent state Bt is simultaneously trained with the
+Figure 4. Difference in Human Normalized Score per Task be-                                                                   RL loss as well as with PBL. However we have performed
+tween PBL and pixel control. Error bars denote 95% confidence                                                                 alternative experiments that also do not collapse where we
+intervals.                                                                                                                    have tried training two separate agent states where one is
+                                                                                                                              trained solely through PBL, and another is trained solely
+                                                                                                                              through RL but with the PBL agent state inputted as an extra
+understanding on the effect of the prediction horizon, we                                                                     observation (without passing gradients back). Also, in the
+investigate the case where we disable reverse prediction (see                                                                 upcoming section 4.6, the experiments have no RL at all,
+fig. 2), which means the latents are mere random projections                                                                  and the representations are purely trained using PBL.
+of the observations. Interestingly, we found that increasing
+the horizon makes no difference to performance, so we only                                                                    While it might seem from these experiments that it is easy to
+report the performance for horizon 20 in fig. 5. Overall,                                                                     avoid collapse, we have also tried to see what happens if in-
+it is slightly worse than pixel control during training, but                                                                  stead of predicting future latent observations, we directly try
+achieves the same final performance. These results empha-                                                                     predict future agent states using the forward prediction, i.e.
+size that it is not enough to only try to predict farther into                                                                predict Bt+k from Bt (without passing gradients through
+the future, but that it is crucial to predict meaningful latents                                                              to the target). Unfortunately, even with the the additional
+about the future. This suggests that reverse prediction in                                                                    signal from the RL loss, the representation collapses and the
+PBL is able to learn a meaningful representation of future                                                                    agent performance is completely flat.
+observations that does extends far into the future.
+                                                                                                                              4.4. Architecture Choice
+                                                                                                                              In our experiments, we used a variant of the architecture
+                                                                                                                              used by Gregor et al. (2019); Song et al. (2020) (see table 1
+
+
+
+
+  Mean Capped Human Normalized Score
+                                       80
+                                                                                                                              in appendix A for full details). We compared the base RL
+                                                                                                                              method (PopArt-IMPALA with no auxiliary tasks) with
+                                       70
+                                                                                                                              this larger architecture, against the same method with the
+                                                                                                                              architecture used by Hessel et al. (2019).
+                                                                                                 Method (Horizon)
+                                       60
+                                                                                                    PBL (20)                  Figure 6 shows the mean capped human normalized score of
+                                                                                                    PBL (5)
+                                                                                                                              the base RL method with the two architectures, across four
+                                                                                                    PBL (1)
+                                       50                                                                                     different independent runs. We chose to adopt the larger
+                                                                                                    Pixel Control (–)
+                                                                                                    rand. proj. (20)
+                                                                                                                              architecture because it gives a significant boost in overall
+                                       40
+                                                                                                                              performance.
+                                            0            0.25e10            0.50e10             0.75e10                1e10
+                                                                           Frames
+
+
+Figure 5. PBL Performance Across Forward Prediction Horizon,
+compared to pixel control and random projection.
+                                                                           Bootstrap Latent-Predictive Representations
+
+                                                                                                                                           140
+
+
+
+
+  Mean Capped Human Normalized Score
+                                       80
+
+
+
+
+                                                                                                           Median Human Normalized Score
+                                                                                                                                           120
+
+
+                                       70
+                                                                                                                                           100
+
+
+
+                                       60
+                                                                                                                                            80                              Method
+                                                                                                                                                                                 PBL
+
+                                       50
+                                                                    Method (Architecture)                                                                                        Pixel Control
+                                                                                                                                            60
+                                                                       RL only (Table 1)                                                                                         CPC
+
+                                                                       RL only (Hessel et al., 2019)                                                                             RL only
+
+                                       40                                                                                                   40
+                                            0   0.25e10   0.50e10           0.75e10               1e10                                           0.25e10   0.50e10     0.75e10                   1e10
+                                                          Frames                                                                                              Frames
+
+
+
+Figure 6. Mean capped human normalized score for compared                                                Figure 7. Median human normalized score for compared methods
+architectures.                                                                                           on Atari57.
+
+
+                                                                                                         4.6. Decoding the PBL Representation
+                                                                                                         In this section, we try to shed some light on what infor-
+                                                                                                         mation is being learned by the representation trained with
+4.5. Atari-57                                                                                            PBL. We designed a simple DMLab-like 3D environment
+We also ran PBL along with pixel control, CPC and RL-                                                    in which the agent is in a small room. There is a single
+only on the Atari-57 (Bellemare et al., 2013) in a multitask                                             red cube that spawns in a random location in the room. We
+setup (Espeholt et al., 2018; Hessel et al., 2019). The main                                             use a fixed, uniformly random policy and only train the
+goal of this experiment is to show that PBL is a general                                                 representation without any reinforcement learning.
+representation approach that can be useful in benchmarks                                                 Our criteria for a good representation is one that is able to
+other than DMLab 30. We choose Atari-57 since it is a                                                    encode the position of the red cube once the agent has seen
+standard benchmark in deep RL.                                                                           it. To measure this, we train (in tandem with the agent’s
+The result from Simcore DRAW is omitted as it is designed                                                representation) a predictor from the agent’s representation
+to output RGB images in the DMLab 30 format, and is in-                                                  to the indicator of the position of the object in a top-down
+compatible with standard stacked, greyscale Atari frames                                                 view of the environment. This position predictor does not
+format. We only changed two hyperparameters from DM-                                                     affect the agent’s representation (that is, no gradients pass
+Lab 30: one is the entropy cost, which is now set to 0.01;                                               from the predictor to the representation)—this type of pre-
+the second is the unroll length, which is set to 30. In Es-                                              dictor is known as a probe (Amos et al., 2018) or a glass-box
+peholt et al. (2018), the unroll length was set to 20, but we                                            evaluator (Guo et al., 2018). Figure 8 shows a first-person
+increased it to 30 which facilitates multistep prediction in                                             view of the room and a top-down grid-view of the environ-
+the case of PBL and CPC. We also clip the rewards to be                                                  ment indicating the ground-truth position of the object. We
+between −1 and 1 which is standard for Atari-57 benchmark
+Espeholt et al. (2018).
+Figure 7 shows the human normalized score (median across
+all 57 levels) for the compared approaches. We see that PBL
+is able to improve the overall performance in this bench-
+mark. Interestingly, it seems that adding auxiliary tasks
+for representation learning only offers at most minimal im-
+provements in performance. This may be due to Atari being
+                                                                                                         Figure 8. 3D room example: Agent’s first-person view (left) and
+essentially a fully observable domain as opposed to the
+                                                                                                         top-down grid-view indicating the object position (right).
+partially observable nature of DMLab.
+Table 10 shows the performance of different methods across                                               compared PBL against the random projection version where
+the 57 Atari tasks with 95% confidence intervals. PBL out-                                               reverse prediction is disabled. Figure 9 shows the loss for
+performs the other methods, including pixel control, for                                                 the object position predictor between these two methods,
+seven tasks. In the other tasks, no method statistically out-                                            and clearly indicates that PBL is learning a representation
+performs PBL.                                                                                            that is significantly better at encoding the position of the
+                                                                   Bootstrap Latent-Predictive Representations
+
+object. Taking a qualitative look at what happens during                                      (PBT). Instead, we picked the optimizer parameters and
+                                                                                              entropy penalty that worked best for the base RL agent
+                                    4                                                         (without any representation learning). For all representation
+                                                                     Method                   learning methods, the only hyperparameter we tuned was
+                                                                        PBL
+                                                                                              the scale of the representation loss relative to the RL loss.
+
+
+
+
+  Object position prediction loss
+                                    3                                   rand. proj.
+
+                                                                                              Computationally, predicting every future latent from one
+                                                                                              step ahead to the horizon from every timestep can be very
+                                    2                                                         expensive. We mitigate this issue by subsampling from
+                                                                                              which timesteps we do the forward prediction, and which
+                                                                                              future latents we predict (Gregor et al., 2019). This does not
+                                    1
+                                                                                              change the objective, and in practice can greatly speed up
+                                                                                              computation with minimal loss of performance.
+                                    0
+                                        0   0.5e8            1e8                      1.5e8
+                                                    Frames                                    5. Related Work
+                                                                                              Littman et al. (2001); Singh et al. (2003) introduced pre-
+Figure 9. Object position prediction loss for random projection vs
+PBL. Light lines denote different independent runs.
+                                                                                              dictive state representations (PSRs) and an algorithm for
+                                                                                              learning such representations. PSRs are akin to action-
+                                                                                              conditional predictions of the future where the prediction
+individual episodes, we see that in videos of the glass-box                                   tasks are indicators of events on the finite observation space.
+evaluation, all methods are able to accurately localize the                                   The power of PSRs is the ability to act as a compact replace-
+object right after the agent sees the object. However after                                   ment for the state that can be constructed from observable
+the agent turns away, PBL’s representation is able to remem-                                  quantities. That is, PSRs are compact sufficient statistics of
+ber the position of the object, while RP’s representation                                     the history. Inspired by this line of research, we focus on
+quickly forgets. This shows an intimate connection between                                    learning neural representations that are predictive of obser-
+predicting the future and effectively compressing the past                                    vations multiple timesteps into the future, conditioned on
+history—if the agent can predict that at some point far in                                    the agent’s actions.
+the future, it will turn around and see the object again, then
+that means the representation has remembered the position                                     A number of other works investigated learning predictive
+of the object.                                                                                representations (with action-conditional predictions of the
+                                                                                              future) to improve RL performance. Oh et al. (2015) use
+4.7. Implementation Overview                                                                  generated observations in addition to the actions when com-
+                                                                                              pressing partial histories. Amos et al. (2018) learned repre-
+In this section, we give an overview of the most relevant                                     sentations by maximizing the likelihood of future proprio-
+implementation details. A full account of our method, with                                    ceptive observations using a PreCo model, which interleaves
+details on architecture choices and parameters, can be found                                  an action-dependent (predictor) RNN with an observation
+in appendix A.                                                                                dependent (corrector) RNN for compressing full histories,
+For the agent architecture (used in all methods), we use                                      and uses the predictor RNN for the action-only sequences
+the same as Hessel et al. (2019) except for the following                                     in partial histories (cf. fig. 1, where one RNN is used for
+changes: 1) We increased the LSTM from one 256 unit hid-                                      the full histories, and another for the partial histories). Oh
+den layer to two 512 unit hidden layers; 2) We changed the                                    et al. (2017); Schrittwieser et al. (2019) learn to predict the
+linear policy and value heads to have each an additional 512                                  base elements needed for Monte Carlo tree search condi-
+unit hidden layer. This is in fact akin to Gregor et al. (2019)                               tioned on actions (Schrittwieser et al., 2019) or options (Oh
+but with wider layers. We duplicate the LSTM architecture                                     et al., 2015): Rewards, values, logits of the search prior
+to use for the partial history unroll. Our larger architecture                                policy (in the case of Schrittwieser et al., 2019), and ter-
+resulted in strictly better performance for all methods.                                      mination/discount (in the case of Oh et al., 2017). Guo
+                                                                                              et al. (2018); Moreno et al. (2018); Gregor et al. (2019) used
+For PBL, we duplicate the agent’s observation-processing                                      an architecture similar to fig. 1 with a particular focus on
+architecture to use for the latent embedding (f in fig. 2). For                               learning representations of belief state.
+the forward and reverse prediction networks (g and g 0 in
+fig. 2) we use MLPs with 2 hidden layers of 512 units each.                                   Ha & Schmidhuber (2018); Hafner et al. (2019) used vari-
+                                                                                              ational autoencoders (VAEs, Kingma & Welling, 2014;
+Most hyperparameters (e.g. PopArt hyperparameters) match                                      Gregor et al., 2015) to shape the full history RNN represen-
+the ones in Hessel et al. (2019). However, one significant                                    tation, and trained latent models from the partial histories
+difference is that we do not use population-based training
+                                           Bootstrap Latent-Predictive Representations
+
+to maximize likelihood of the respective full histories. The        benefit from learning to predict a meaningful representation
+Simcore DRAW technique (Gregor et al., 2019) is a demon-            of the future in response to its actions. This is highlighted
+strably strong VAE-based representation learning technique          in the fact that when we simply used random projections of
+for single task deep RL. DRAW trains the representation             future observations, there was no benefit in trying to predict
+by trying to autoencode observations. In contrast PBL tries         farther into the future. On the other hand, by learning mean-
+to learn meaningful features of observations related to im-         ingful latent embeddings of observations, PBL continued
+portant dynamics, rather than a generative model of pixel           to improve as we increased the horizon. Going forward, a
+images.                                                             promising direction would be to investigate ways to predict
+                                                                    more relevant and diverse information, over long horizons.
+Jaderberg et al. (2017) introduced pixel control as a rep-
+resentation learning task for reinforcement learning. This          Latent-space prediction is an easy way to combine multi-
+technique applies Q-learning for controlling the change in          ple observation modalities. It would be worth seeing how
+pixels, which can be considered as a technique for learning         far we can push the quality of learned representations by
+predictive representations based on future pixel changes.           incorporating richer sources of observation. To name a
+                                                                    few, proprioception in robotics and control tasks (Levine
+(CPC Oord et al., 2018) is a powerful and lightweight al-
+                                                                    et al., 2016; Tassa et al., 2018), more sophisticated natural
+ternative to generative models in representation learning.
+                                                                    language, and even other sensory inputs like touch, smell,
+Similar to PBL, CPC operates in latent space. In contrast
+                                                                    sound and temperature. In fact, the ability to learn represen-
+to our approach, which is based on predicting latent embed-
+                                                                    tations from multimodal data makes PBL a good candidate
+dings, CPC uses a contrastive approach to representation
+                                                                    for evaluation in other machine learning domains, beyond
+learning. (For an overview of CPC, see appendix A.5).
+                                                                    RL, such as the settings considered by Oord et al. (2018).
+Other work that strives to learn a latent agent state represen-
+                                                                    A promising extension to PBL may be to generalize the
+tation include (DeepMDP Gelada et al., 2019) and (CRAR
+                                                                    forward and reverse predictions from learning mean pre-
+François-Lavet et al., 2019) that try to learn a transition
+                                                                    dictions (with squared loss) to learning generative models
+model entirely in latent space. However DeepMDP relies
+                                                                    of latents. While this may not necessarily help in DMLab-
+on learning the reward function to ground its representation,
+                                                                    30 where dynamics are deterministic, it may help in other
+making it very difficult to learn in sparse reward settings,
+                                                                    settings where the dynamics are stochastic. Having a gener-
+and CRAR explicitly depends on a form of entropy maximi-
+                                                                    ative model may also be used to generate rollouts for Monte
+sation to prevent collapse.
+                                                                    Carlo planning (similar to Schrittwieser et al., 2019).
+The idea of using bootstrapped latent embeddings to train
+                                                                    We think it would be fruitful to evaluate PBL in a transfer
+the representations have been used recently in the con-
+                                                                    learning setting. Since PBL improves performance virtually
+text self-supervised learning of image representations (Grill
+                                                                    across all DMLab-30 tasks, it may have learned a represen-
+et al., 2020). In this case Grill et al. (2020) show that one can
+                                                                    tation that better captures the shared, latent structure across
+improve the quality of the learned representation by using
+                                                                    tasks, with the potential to generalize to new unseen tasks
+only one network for the latent embedding. The prediction
+task then consists of an online embedding network aiming            Interesting future work also includes a more in-depth study
+at predicting the output of a target embedding network. The         of what predictive representations learn to encode, perhaps
+target network in this case is essentially a moving average         using a glass-box approach (Guo et al., 2018; Amos et al.,
+of the previous copies of the online network. Thus Grill            2018). In particular, it is worth finding out how much infor-
+et al. (2020) remove the need to train separate embeddings          mation about the POMDP state is captured and preserved
+of the observations.                                                by these representations.
+
+6. Conclusion                                                       Acknowledgements
+We considered the problem of representation learning for            We thank Hamza Merzic, Hubert Soyer and Satinder Singh
+deep RL agents in partially observable, multitask settings.         Baveja for their support and useful feedback, and the ICML
+We introduced Predictions of Bootstrapped Latents (PBL), a          2020 anonymous reviewers and program committee for their
+representation learning technique that provides a novel way         feedback and discussions.
+of learning meaningful future latent observations through
+bootstrapped forward and reverse predictions. We demon-             References
+strated that PBL outperforms the state-of-the-art representa-
+tion learning technique in DMLab-30.                                Abadi, M., Agarwal, A., Barham, P., Brevdo, E., Chen, Z.,
+                                                                      Citro, C., Corrado, G. S., Davis, A., Dean, J., Devin, M.,
+Our results show that agents in multitask setting significantly       Ghemawat, S., Goodfellow, I., Harp, A., Irving, G., Isard,
+                                         Bootstrap Latent-Predictive Representations
+
+  M., Jia, Y., Jozefowicz, R., Kaiser, L., Kudlur, M., Lev-      Espeholt, L., Soyer, H., Munos, R., Simonyan, K., Mnih, V.,
+  enberg, J., Mané, D., Monga, R., Moore, S., Murray, D.,          Ward, T., Doron, Y., Firoiu, V., Harley, T., Dunning, I.,
+  Olah, C., Schuster, M., Shlens, J., Steiner, B., Sutskever,      Legg, S., and Kavukcuoglu, K. IMPALA: scalable dis-
+  I., Talwar, K., Tucker, P., Vanhoucke, V., Vasudevan,            tributed deep-RL with importance weighted actor-learner
+  V., Viégas, F., Vinyals, O., Warden, P., Wattenberg, M.,         architectures. In Proceedings of the 35th International
+  Wicke, M., Yu, Y., and Zheng, X. TensorFlow: Large-              Conference on Machine Learning, ICML 2018, Stock-
+  scale machine learning on heterogeneous systems, 2015.           holmsmässan, Stockholm, Sweden, July 10-15, 2018, pp.
+  Software available from tensorflow.org.                          1406–1415, 2018.
+
+Amos, B., Dinh, L., Cabi, S., Rothörl, T., Colmenarejo,          Finn, C., Abbeel, P., and Levine, S. Model-agnostic meta-
+ S. G., Muldal, A., Erez, T., Tassa, Y., de Freitas, N., and       learning for fast adaptation of deep networks. arXiv
+ Denil, M. Learning awareness models. In 6th Interna-              preprint arXiv:1703.03400, 2017.
+ tional Conference on Learning Representations, ICLR
+ 2018, Vancouver, BC, Canada, April 30 - May 3, 2018,            François-Lavet, V., Bengio, Y., Precup, D., and Pineau, J.
+ Conference Track Proceedings, 2018.                               Combined reinforcement learning via abstract representa-
+                                                                   tions. In Proceedings of the AAAI Conference on Artificial
+Aytar, Y., Pfaff, T., Budden, D., Paine, T. L., Wang, Z.,          Intelligence, volume 33, pp. 3582–3589, 2019.
+  and de Freitas, N. Playing hard exploration games by
+                                                                 Gelada, C., Kumar, S., Buckman, J., Nachum, O., and
+  watching YouTube. In Advances in Neural Information
+                                                                   Bellemare, M. G. Deepmdp: Learning continuous latent
+  Processing Systems 31: Annual Conference on Neural
+                                                                   space models for representation learning. arXiv preprint
+  Information Processing Systems 2018, NeurIPS 2018, 3-
+                                                                   arXiv:1906.02736, 2019.
+  8 December 2018, Montréal, Canada, pp. 2935–2945,
+  2018.                                                          Gregor, K., Danihelka, I., Graves, A., Rezende, D. J., and
+                                                                   Wierstra, D. DRAW: A recurrent neural network for
+Azar, M. G., Piot, B., Pires, B. A., Grill, J.-B., Altché, F.,
+                                                                   image generation. In Proceedings of the 32nd Interna-
+  and Munos, R. World discovery models. arXiv preprint
+                                                                   tional Conference on Machine Learning, ICML 2015,
+  arXiv:1902.07685, 2019.
+                                                                   Lille, France, 6-11 July 2015, pp. 1462–1471, 2015.
+Beattie, C., Leibo, J. Z., Teplyashin, D., Ward, T., Wain-       Gregor, K., Jimenez Rezende, D., Besse, F., Wu, Y., Merzic,
+  wright, M., Küttler, H., Lefrancq, A., Green, S., Valdés,        H., and van den Oord, A. Shaping belief states with
+  V., Sadik, A., Schrittwieser, J., Anderson, K., York, S.,        generative environment models for RL. In Wallach, H.,
+  Cant, M., Cain, A., Bolton, A., Gaffney, S., King, H.,           Larochelle, H., Beygelzimer, A., d'Alché-Buc, F., Fox,
+  Hassabis, D., Legg, S., and Petersen, S. DeepMind lab,           E., and Garnett, R. (eds.), Advances in Neural Informa-
+  2016.                                                            tion Processing Systems 32, pp. 13475–13487. Curran
+                                                                   Associates, Inc., 2019.
+Bellemare, M. G., Naddaf, Y., Veness, J., and Bowling, M.
+  The arcade learning environment: An evaluation plat-           Grill, J.-B., Strub, F., Altché, F., Tallec, C., Richemond,
+  form for general agents. Journal of Artificial Intelligence      P. H., Buchatskaya, E., Doersch, C., Pires, B. A., Guo,
+  Research, 47:253–279, 2013.                                      Z. D., Azar, M. G., et al. Bootstrap your own latent: A
+                                                                   new approach to self-supervised learning. arXiv preprint
+Brunskill, E. and Li, L. Sample complexity of multi-task
+                                                                   arXiv:2006.07733, 2020.
+  reinforcement learning. In Proceedings of the Twenty-
+  Ninth Conference on Uncertainty in Artificial Intelligence,    Guo, Z. D., Azar, M. G., Piot, B., Pires, B. A., Pohlen, T.,
+  UAI’13, pp. 122–131, Arlington, Virginia, USA, 2013.             and Munos, R. Neural predictive belief representations.
+  AUAI Press.                                                      arXiv preprint arXiv:1811.06407, 2018.
+Burda, Y., Edwards, H., Storkey, A. J., and Klimov, O.           Ha, D. and Schmidhuber, J. Recurrent world models facili-
+  Exploration by random network distillation. In 7th Inter-        tate policy evolution. In Advances in Neural Information
+  national Conference on Learning Representations, ICLR            Processing Systems 31: Annual Conference on Neural
+  2019, New Orleans, LA, USA, May 6-9, 2019, 2019.                 Information Processing Systems 2018, NeurIPS 2018, 3-
+                                                                   8 December 2018, Montréal, Canada, pp. 2455–2467,
+Cassandra, A. R., Kaelbling, L. P., and Littman, M. L. Act-        2018.
+  ing optimally in partially observable stochastic domains.
+  In Proceedings of the 12th National Conference on Arti-        Hafner, D., Lillicrap, T., Fischer, I., Villegas, R., Ha, D., Lee,
+  ficial Intelligence, Seattle, WA, USA, July 31 - August 4,       H., and Davidson, J. Learning latent dynamics for plan-
+  1994, Volume 2, pp. 1023–1028, 1994.                             ning from pixels. In Chaudhuri, K. and Salakhutdinov, R.
+                                          Bootstrap Latent-Predictive Representations
+
+  (eds.), Proceedings of the 36th International Conference        Mirowski, P., Pascanu, R., Viola, F., Soyer, H., Ballard,
+  on Machine Learning, volume 97 of Proceedings of Ma-             A., Banino, A., Denil, M., Goroshin, R., Sifre, L.,
+  chine Learning Research, pp. 2555–2565, Long Beach,              Kavukcuoglu, K., Kumaran, D., and Hadsell, R. Learn-
+  California, USA, 09–15 Jun 2019. PMLR.                           ing to navigate in complex environments. In 5th Inter-
+                                                                   national Conference on Learning Representations, ICLR
+He, K., Zhang, X., Ren, S., and Sun, J. Deep residual              2017, Toulon, France, April 24-26, 2017, Conference
+  learning for image recognition. In 2016 IEEE Conference          Track Proceedings, 2017.
+  on Computer Vision and Pattern Recognition, CVPR 2016,
+  Las Vegas, NV, USA, June 27-30, 2016, pp. 770–778,              Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness,
+  2016a. doi: 10.1109/CVPR.2016.90.                                J., Bellemare, M. G., Graves, A., Riedmiller, M., Fidje-
+                                                                   land, A. K., Ostrovski, G., et al. Human-level control
+He, K., Zhang, X., Ren, S., and Sun, J. Identity mappings          through deep reinforcement learning. Nature, 518(7540):
+  in deep residual networks. In European conference on             529, 2015.
+  computer vision, pp. 630–645. Springer, 2016b.                  Mnih, V., Badia, A. P., Mirza, M., Graves, A., Lillicrap,
+                                                                   T. P., Harley, T., Silver, D., and Kavukcuoglu, K. Asyn-
+Hessel, M., Soyer, H., Espeholt, L., Czarnecki, W., Schmitt,       chronous methods for deep reinforcement learning. In
+  S., and van Hasselt, H. Multi-task deep reinforcement            Proceedings of the 33nd International Conference on Ma-
+  learning with PopArt. In Proceedings of the AAAI Confer-         chine Learning, ICML 2016, New York City, NY, USA,
+  ence on Artificial Intelligence, volume 33, pp. 3796–3803,       June 19-24, 2016, pp. 1928–1937, 2016.
+  2019.
+                                                                  Moreno, P., Humplik, J., Papamakarios, G., Pires, B. A.,
+Hochreiter, S. and Schmidhuber, J. Long short-term memory.         Buesing, L., Heess, N., and Weber, T. Neural belief
+  Neural Computation, 9(8):1735–1780, 1997. doi: 10.               states for partially observed domains. In NeurIPS 2018
+ 1162/neco.1997.9.8.1735.                                          workshop on Reinforcement Learning under Partial Ob-
+                                                                   servability, 2018.
+Houthooft, R., Chen, X., Duan, Y., Schulman, J., Turck,
+  F. D., and Abbeel, P. VIME: variational information max-        Nair, V. and Hinton, G. E. Rectified linear units improve
+  imizing exploration. In Advances in Neural Information            restricted boltzmann machines. In Proceedings of the 27th
+ Processing Systems 29: Annual Conference on Neural                 International Conference on Machine Learning (ICML-
+ Information Processing Systems 2016, December 5-10,               10), June 21-24, 2010, Haifa, Israel, pp. 807–814, 2010.
+ 2016, Barcelona, Spain, pp. 1109–1117, 2016.                     Oh, J., Guo, X., Lee, H., Lewis, R. L., and Singh, S. P.
+                                                                   Action-conditional video prediction using deep networks
+Jaderberg, M., Mnih, V., Czarnecki, W. M., Schaul, T.,              in Atari games. In Advances in Neural Information Pro-
+  Leibo, J. Z., Silver, D., and Kavukcuoglu, K. Reinforce-          cessing Systems 28: Annual Conference on Neural Infor-
+  ment learning with unsupervised auxiliary tasks. In 5th           mation Processing Systems 2015, December 7-12, 2015,
+  International Conference on Learning Representations,            Montreal, Quebec, Canada, pp. 2863–2871, 2015.
+  ICLR 2017, Toulon, France, April 24-26, 2017, Confer-
+  ence Track Proceedings, 2017.                                   Oh, J., Singh, S., and Lee, H. Value prediction network. In
+                                                                   Advances in Neural Information Processing Systems 30:
+Kingma, D. P. and Welling, M. Auto-encoding variational            Annual Conference on Neural Information Processing
+  bayes. In 2nd International Conference on Learning                Systems 2017, 4-9 December 2017, Long Beach, CA,
+  Representations, ICLR 2014, Banff, AB, Canada, April             USA, pp. 6118–6128, 2017.
+  14-16, 2014, Conference Track Proceedings, 2014.
+                                                                  Oord, A. v. d., Li, Y., and Vinyals, O. Representation learn-
+Levine, S., Finn, C., Darrell, T., and Abbeel, P. End-to-           ing with contrastive predictive coding. arXiv preprint
+  end training of deep visuomotor policies. Journal of              arXiv:1807.03748, 2018.
+  Machine Learning Research, 17(1):1334–1373, January             Pathak, D., Agrawal, P., Efros, A. A., and Darrell, T.
+  2016. ISSN 1532-4435.                                             Curiosity-driven exploration by self-supervised predic-
+                                                                    tion. In Proceedings of the 34th International Conference
+Littman, M. L., Sutton, R. S., and Singh, S. P. Predictive rep-     on Machine Learning, ICML 2017, Sydney, NSW, Aus-
+  resentations of state. In Advances in Neural Information          tralia, 6-11 August 2017, pp. 2778–2787, 2017.
+  Processing Systems 14 [Neural Information Processing
+  Systems: Natural and Synthetic, NIPS 2001, December             Puigdomènech Badia, A., Sprechmann, P., Vitvitskyi, A.,
+  3-8, 2001, Vancouver, British Columbia, Canada], pp.              Guo, D., Piot, B., Kapturowski, S., Tieleman, O., Ar-
+  1555–1561, 2001.                                                  jovsky, M., Pritzel, A., Bolt, A., and Blundell, C. Never
+                                        Bootstrap Latent-Predictive Representations
+
+  give up: Learning directed exploration strategies. In
+  International Conference on Learning Representations,
+  2020.
+Rothfuss, J., Lee, D., Clavera, I., Asfour, T., and Abbeel,
+  P. Promp: Proximal meta-policy search. arXiv preprint
+  arXiv:1810.06784, 2018.
+
+Schrittwieser, J., Antonoglou, I., Hubert, T., Simonyan, K.,
+  Sifre, L., Schmitt, S., Guez, A., Lockhart, E., Hassabis,
+  D., Graepel, T., et al. Mastering atari, go, chess and
+  shogi by planning with a learned model. arXiv preprint
+  arXiv:1911.08265, 2019.
+
+Silver, D., Schrittwieser, J., Simonyan, K., Antonoglou,
+   I., Huang, A., Guez, A., Hubert, T., Baker, L., Lai, M.,
+   Bolton, A., et al. Mastering the game of Go without
+   human knowledge. nature, 550(7676):354–359, 2017.
+Singh, S. P., Littman, M. L., Jong, N. K., Pardoe, D., and
+  Stone, P. Learning predictive state representations. In
+  Machine Learning, Proceedings of the Twentieth Inter-
+  national Conference (ICML 2003), August 21-24, 2003,
+  Washington, DC, USA, pp. 712–719, 2003.
+Song, H. F., Abdolmaleki, A., Springenberg, J. T., Clark,
+  A., Soyer, H., Rae, J. W., Noury, S., Ahuja, A., Liu,
+  S., Tirumala, D., Heess, N., Belov, D., Riedmiller, M.,
+  and Botvinick, M. M. V-MPO: On-policy maximum a
+  posteriori policy optimization for discrete and continuous
+  control. In (to appear) 8th International Conference on
+  Learning Representations, ICLR 2020, 2020.
+
+Sutton, R. S. and Barto, A. G. Reinforcement learning: An
+  introduction. MIT press, 2018.
+Szepesvári, C. Algorithms for reinforcement learning. Syn-
+  thesis lectures on artificial intelligence and machine
+  learning, 4(1):1–103, 2010.
+
+Tassa, Y., Doron, Y., Muldal, A., Erez, T., Li, Y., Casas, D.
+  d. L., Budden, D., Abdolmaleki, A., Merel, J., Lefrancq,
+  A., et al. DeepMind control suite. arXiv preprint
+  arXiv:1801.00690, 2018.
+Vinyals, O., Babuschkin, I., Czarnecki, W. M., Mathieu, M.,
+  Dudzik, A., Chung, J., Choi, D. H., Powell, R., Ewalds,
+  T., Georgiev, P., et al. Grandmaster level in StarCraft II
+  using multi-agent reinforcement learning. Nature, 575
+  (7782):350–354, 2019.
+Zhang, M., Vikram, S., Smith, L., Abbeel, P., Johnson, M. J.,
+  and Levine, S. SOLAR: Deep structured representations
+  for model-based reinforcement learning. In Proceedings
+  of the 36th International Conference on Machine Learn-
+  ing, ICML 2019, 9-15 June 2019, Long Beach, California,
+  USA, pp. 7444–7453, 2019.
+

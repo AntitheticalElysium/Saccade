@@ -4,7 +4,7 @@
 tell they're playing inside Saccade's imagination. Codex's schematic display is replaced; the state readers it fitted
 (`20261205_state_display`) are kept.
 
-## How it works (`saccade/demo_display/`)
+## How it works (`artifacts/pacman_display/`)
 
 - **The world** (`world.py`, Codex's loop): AP1-P v2 warmed on a DEV game's real frames, then every frame dreamed
   from the held key alone.
@@ -103,7 +103,7 @@ about 9 ms, so the CPU plays at roughly 0.75× game speed. The GPU is not measur
 ## Play
 
 ```bash
-.venv/bin/python -m saccade.demo_display --episode 4 --prefix 1032 [--device cuda] [--record out.mp4]
+.venv/bin/python -m artifacts.pacman_display --episode 4 --prefix 1032 [--device cuda] [--record out.mp4]
 ```
 
 Arrows / WASD steer, Space pauses, R restarts, Esc quits. `--headless N` dreams N frames with the episode's own keys.

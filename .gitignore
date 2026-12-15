@@ -241,6 +241,7 @@ m3_hjwm_reference.zip
 third_party/sources/
 third_party/Drama/
 third_party/vjepa2/
+third_party/refs/
 
 # Support corpus and run outputs: large artifacts, reproduced by artifacts/*.py
 artifacts/*.pt
@@ -307,3 +308,25 @@ artifacts/saccade_m0/**/*.log
 artifacts/experiments/20261026_saccade_review/*.npz
 artifacts/experiments/20261029_generation_diagnosis/**/*.npz
 artifacts/experiments/20261029_fovea_probes/run/*.npz
+
+# --- Bulk experiment data and scratch (never tracked; 12-10 clean-up) ---
+*.deflate
+*.rgb
+*.u8
+*.bin
+*.part
+*.done
+.pytest_tmp/
+**/mpl/
+# Run-time locks and probes left by experiment scripts
+artifacts/**/*.lock
+artifacts/**/lock
+artifacts/**/.quota_probe
+artifacts/**/*.flag
+
+# --- Not part of this project (the user's other sites) ---
+sites/
+
+# Third-party paper copies behind experiments' citations: cite them, do not push them (12-15)
+artifacts/experiments/*/sources/*.pdf
+artifacts/experiments/*/sources/*.xml

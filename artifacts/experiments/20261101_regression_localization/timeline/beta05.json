@@ -1,0 +1,2271 @@
+{
+ "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261101_beta_tsp/run/ckpt_05.pt",
+ "sha256": "4594716502ba6280e91157e06e8033ffb6977ba3592f2ba017fe4eee68291e51",
+ "noise": [
+  {
+   "episode": 12,
+   "t": 24,
+   "stratum": "bright",
+   "light": 0.9501133561134338,
+   "shard": 6,
+   "slot": 18,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 175,
+   "t": 115,
+   "stratum": "bright",
+   "light": 0.8384426236152649,
+   "shard": 77,
+   "slot": 1,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 78,
+   "t": 19,
+   "stratum": "bright",
+   "light": 0.9278628826141357,
+   "shard": 34,
+   "slot": 18,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 56,
+   "t": 74,
+   "stratum": "bright",
+   "light": 0.9968825578689575,
+   "shard": 26,
+   "slot": 7,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 91,
+   "t": 52,
+   "stratum": "bright",
+   "light": 0.9994140863418579,
+   "shard": 39,
+   "slot": 15,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 136,
+   "t": 109,
+   "stratum": "bright",
+   "light": 0.8816986680030823,
+   "shard": 59,
+   "slot": 8,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 61,
+   "t": 102,
+   "stratum": "bright",
+   "light": 0.9228112697601318,
+   "shard": 28,
+   "slot": 19,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 36,
+   "t": 65,
+   "stratum": "bright",
+   "light": 0.9998566508293152,
+   "shard": 17,
+   "slot": 13,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 94,
+   "t": 105,
+   "stratum": "bright",
+   "light": 0.9064292907714844,
+   "shard": 40,
+   "slot": 14,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 55,
+   "t": 90,
+   "stratum": "bright",
+   "light": 0.9704914689064026,
+   "shard": 26,
+   "slot": 5,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 39,
+   "t": 25,
+   "stratum": "bright",
+   "light": 0.9539756774902344,
+   "shard": 19,
+   "slot": 17,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 54,
+   "t": 27,
+   "stratum": "bright",
+   "light": 0.9611321091651917,
+   "shard": 25,
+   "slot": 21,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 10,
+   "t": 69,
+   "stratum": "bright",
+   "light": 0.9991665482521057,
+   "shard": 5,
+   "slot": 16,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 32,
+   "t": 326,
+   "stratum": "bright",
+   "light": 0.9576476812362671,
+   "shard": 16,
+   "slot": 0,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 99,
+   "t": 942,
+   "stratum": "bright",
+   "light": 0.9934207797050476,
+   "shard": 41,
+   "slot": 18,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 59,
+   "t": 35,
+   "stratum": "bright",
+   "light": 0.9826624393463135,
+   "shard": 27,
+   "slot": 4,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0
+  },
+  {
+   "episode": 125,
+   "t": 533,
+   "stratum": "dark",
+   "light": 0.08412197977304459,
+   "shard": 52,
+   "slot": 22,
+   "replay_pixel_max": 0,
+   "p_variance": 0.033776625990867615
+  },
+  {
+   "episode": 17,
+   "t": 1139,
+   "stratum": "dark",
+   "light": 0.13109348714351654,
+   "shard": 8,
+   "slot": 1,
+   "replay_pixel_max": 0,
+   "p_variance": 0.02119191735982895
+  },
+  {
+   "episode": 29,
+   "t": 200,
+   "stratum": "dark",
+   "light": 0.01634441688656807,
+   "shard": 14,
+   "slot": 13,
+   "replay_pixel_max": 0,
+   "p_variance": 0.05366918817162514
+  },
+  {
+   "episode": 191,
+   "t": 184,
+   "stratum": "dark",
+   "light": 0.10649117827415466,
+   "shard": 82,
+   "slot": 23,
+   "replay_pixel_max": 0,
+   "p_variance": 0.0075750271789729595
+  },
+  {
+   "episode": 151,
+   "t": 197,
+   "stratum": "dark",
+   "light": 0.027500389143824577,
+   "shard": 66,
+   "slot": 12,
+   "replay_pixel_max": 0,
+   "p_variance": 0.05120963975787163
+  },
+  {
+   "episode": 99,
+   "t": 230,
+   "stratum": "dark",
+   "light": 0.06413529813289642,
+   "shard": 41,
+   "slot": 18,
+   "replay_pixel_max": 0,
+   "p_variance": 0.03795617073774338
+  },
+  {
+   "episode": 84,
+   "t": 238,
+   "stratum": "dark",
+   "light": 0.12265453487634659,
+   "shard": 37,
+   "slot": 20,
+   "replay_pixel_max": 0,
+   "p_variance": 0.02843295782804489
+  },
+  {
+   "episode": 6,
+   "t": 232,
+   "stratum": "dark",
+   "light": 0.07718759030103683,
+   "shard": 4,
+   "slot": 5,
+   "replay_pixel_max": 0,
+   "p_variance": 0.03774601221084595
+  },
+  {
+   "episode": 100,
+   "t": 202,
+   "stratum": "dark",
+   "light": 0.010484576225280762,
+   "shard": 42,
+   "slot": 1,
+   "replay_pixel_max": 0,
+   "p_variance": 0.055903609842061996
+  },
+  {
+   "episode": 32,
+   "t": 226,
+   "stratum": "dark",
+   "light": 0.0414263978600502,
+   "shard": 16,
+   "slot": 0,
+   "replay_pixel_max": 0,
+   "p_variance": 0.04579850658774376
+  },
+  {
+   "episode": 75,
+   "t": 181,
+   "stratum": "dark",
+   "light": 0.13109271228313446,
+   "shard": 33,
+   "slot": 21,
+   "replay_pixel_max": 0,
+   "p_variance": 0.02856038697063923
+  },
+  {
+   "episode": 26,
+   "t": 223,
+   "stratum": "dark",
+   "light": 0.027500389143824577,
+   "shard": 11,
+   "slot": 3,
+   "replay_pixel_max": 0,
+   "p_variance": 0.050369393080472946
+  },
+  {
+   "episode": 10,
+   "t": 203,
+   "stratum": "dark",
+   "light": 0.008034844882786274,
+   "shard": 5,
+   "slot": 16,
+   "replay_pixel_max": 0,
+   "p_variance": 0.05678258091211319
+  },
+  {
+   "episode": 11,
+   "t": 241,
+   "stratum": "dark",
+   "light": 0.14865288138389587,
+   "shard": 6,
+   "slot": 3,
+   "replay_pixel_max": 0,
+   "p_variance": 0.021097933873534203
+  },
+  {
+   "episode": 62,
+   "t": 221,
+   "stratum": "dark",
+   "light": 0.019750306382775307,
+   "shard": 28,
+   "slot": 21,
+   "replay_pixel_max": 0,
+   "p_variance": 0.052963465452194214
+  },
+  {
+   "episode": 133,
+   "t": 189,
+   "stratum": "dark",
+   "light": 0.0705237165093422,
+   "shard": 57,
+   "slot": 0,
+   "replay_pixel_max": 0,
+   "p_variance": 0.03951926529407501
+  }
+ ],
+ "policies": {
+  "random": {
+   "classes": {
+    "random": {
+     "real_reward_pos": {
+      "est": 0.041251043610655985,
+      "se": 0.007298786151554133,
+      "n_cond": 512
+     },
+     "real_reward_neg": {
+      "est": 0.01568909137128898,
+      "se": 0.0048993204973967865,
+      "n_cond": 512
+     },
+     "real_reward_mean": {
+      "est": 0.0406370319726158,
+      "se": 0.0074351025297122,
+      "n_cond": 512
+     },
+     "real_death_joint": {
+      "est": 0.0019531284959417583,
+      "se": 0.001781246792929209,
+      "n_cond": 512
+     },
+     "real_death_oracle_reward": {
+      "est": 0.001953128259629011,
+      "se": 0.0017812465798491123,
+      "n_cond": 512
+     },
+     "real_reward_true_p": {
+      "est": 0.9903611582558369,
+      "se": 0.002836153037728657,
+      "n_cond": 512
+     },
+     "gen_reward_pos": {
+      "est": 0.046084829697804475,
+      "se": 0.009627303701236925,
+      "n_cond": 512
+     },
+     "gen_reward_neg": {
+      "est": 0.0063048615059895004,
+      "se": 0.0029966419398854654,
+      "n_cond": 512
+     },
+     "gen_reward_mean": {
+      "est": 0.044525938753567855,
+      "se": 0.009621251011316828,
+      "n_cond": 512
+     },
+     "gen_death_joint": {
+      "est": 0.0010085112895490411,
+      "se": 0.001134032564402066,
+      "n_cond": 512
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0010039162589237094,
+      "se": 0.001128865376141427,
+      "n_cond": 512
+     },
+     "gen_reward_true_p": {
+      "est": 0.9036014043708505,
+      "se": 0.012845258174118909,
+      "n_cond": 512
+     },
+     "histories": 512,
+     "episodes": 146,
+     "recorded_death": {
+      "est": 0.001953125,
+      "se": 0.0017812458880308566,
+      "n_cond": 512
+     },
+     "recorded_positive_reward": {
+      "est": 0.041015625,
+      "se": 0.0073452629673063825,
+      "n_cond": 512
+     },
+     "real_reward_brier": {
+      "est": 0.005013528382885564,
+      "se": 0.001984896732032146,
+      "n_cond": 512
+     },
+     "real_death_brier": {
+      "est": 5.47947731161175e-15,
+      "se": 6.375633354920946e-15,
+      "n_cond": 512
+     },
+     "real_reward_nll": {
+      "est": 0.015488955288404993,
+      "se": 0.005416197834802038,
+      "n_cond": 512
+     },
+     "gen_reward_brier": {
+      "est": 0.03502085361734698,
+      "se": 0.006941942598215682,
+      "n_cond": 512
+     },
+     "gen_death_brier": {
+      "est": 0.002473867731169116,
+      "se": 0.001943396564623268,
+      "n_cond": 512
+     },
+     "gen_reward_nll": {
+      "est": 0.8545310375747961,
+      "se": 0.1469739210568754,
+      "n_cond": 512
+     }
+    },
+    "risky": {
+     "real_reward_pos": {
+      "est": 0.020123181902155268,
+      "se": 0.006613750437000674,
+      "n_cond": 256
+     },
+     "real_reward_neg": {
+      "est": 0.14094322206795112,
+      "se": 0.01802864580523612,
+      "n_cond": 256
+     },
+     "real_reward_mean": {
+      "est": -0.0023723886662448644,
+      "se": 0.00708876812785617,
+      "n_cond": 256
+     },
+     "real_death_joint": {
+      "est": 0.14448843151330948,
+      "se": 0.0185826945693628,
+      "n_cond": 256
+     },
+     "real_death_oracle_reward": {
+      "est": 0.14448842080309987,
+      "se": 0.01858269246610167,
+      "n_cond": 256
+     },
+     "real_reward_true_p": {
+      "est": 0.9812925309670391,
+      "se": 0.005879295254556397,
+      "n_cond": 256
+     },
+     "gen_reward_pos": {
+      "est": 0.023451319915393537,
+      "se": 0.009982111541605354,
+      "n_cond": 256
+     },
+     "gen_reward_neg": {
+      "est": 0.028029204374048624,
+      "se": 0.007367053649046116,
+      "n_cond": 256
+     },
+     "gen_reward_mean": {
+      "est": 0.019343911406613318,
+      "se": 0.010003089470837749,
+      "n_cond": 256
+     },
+     "gen_death_joint": {
+      "est": 0.017339369049295783,
+      "se": 0.005566561010590543,
+      "n_cond": 256
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.017340581980533898,
+      "se": 0.005567000817119905,
+      "n_cond": 256
+     },
+     "gen_reward_true_p": {
+      "est": 0.7707692802268358,
+      "se": 0.02657781386288886,
+      "n_cond": 256
+     },
+     "histories": 256,
+     "episodes": 107,
+     "recorded_death": {
+      "est": 0.14453125,
+      "se": 0.01858588121336747,
+      "n_cond": 256
+     },
+     "recorded_positive_reward": {
+      "est": 0.01953125,
+      "se": 0.008232172735108538,
+      "n_cond": 256
+     },
+     "real_reward_brier": {
+      "est": 0.008828324614537508,
+      "se": 0.004514786656322668,
+      "n_cond": 256
+     },
+     "real_death_brier": {
+      "est": 4.1716529543267544e-07,
+      "se": 3.6064158677525867e-07,
+      "n_cond": 256
+     },
+     "real_reward_nll": {
+      "est": 0.03258994270762483,
+      "se": 0.014579734839725786,
+      "n_cond": 256
+     },
+     "gen_reward_brier": {
+      "est": 0.024159979806714776,
+      "se": 0.009805277865584473,
+      "n_cond": 256
+     },
+     "gen_death_brier": {
+      "est": 0.13793522591004148,
+      "se": 0.018239362249777364,
+      "n_cond": 256
+     },
+     "gen_reward_nll": {
+      "est": 2.520521916815102,
+      "se": 0.32557581003659064,
+      "n_cond": 256
+     }
+    },
+    "adjacent": {
+     "real_reward_pos": {
+      "est": 0.0255281815112878,
+      "se": 0.007926279695146457,
+      "n_cond": 256
+     },
+     "real_reward_neg": {
+      "est": 0.12787437641685256,
+      "se": 0.023201527462181334,
+      "n_cond": 256
+     },
+     "real_reward_mean": {
+      "est": 0.002185205833609476,
+      "se": 0.008079084100704412,
+      "n_cond": 256
+     },
+     "real_death_joint": {
+      "est": 9.493222319356676e-08,
+      "se": 7.256532317530166e-08,
+      "n_cond": 256
+     },
+     "real_death_oracle_reward": {
+      "est": 9.499490261077881e-08,
+      "se": 7.256464299202656e-08,
+      "n_cond": 256
+     },
+     "real_reward_true_p": {
+      "est": 0.9787294323323295,
+      "se": 0.005374727042744728,
+      "n_cond": 256
+     },
+     "gen_reward_pos": {
+      "est": 0.024666625448305262,
+      "se": 0.00746354397751283,
+      "n_cond": 256
+     },
+     "gen_reward_neg": {
+      "est": 0.0066154619196694756,
+      "se": 0.003383360939966006,
+      "n_cond": 256
+     },
+     "gen_reward_mean": {
+      "est": 0.024047569115810595,
+      "se": 0.0074355818719734484,
+      "n_cond": 256
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "gen_reward_true_p": {
+      "est": 0.8131822029729444,
+      "se": 0.02549095052733387,
+      "n_cond": 256
+     },
+     "histories": 256,
+     "episodes": 102,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "recorded_positive_reward": {
+      "est": 0.0234375,
+      "se": 0.010444123700508286,
+      "n_cond": 256
+     },
+     "real_reward_brier": {
+      "est": 0.008595955868087275,
+      "se": 0.0033718813766625694,
+      "n_cond": 256
+     },
+     "real_death_brier": {
+      "est": 1.3471019753181662e-12,
+      "se": 1.2195505691403498e-12,
+      "n_cond": 256
+     },
+     "real_reward_nll": {
+      "est": 0.02962278063996171,
+      "se": 0.008737632257643712,
+      "n_cond": 256
+     },
+     "gen_reward_brier": {
+      "est": 0.02039494600418029,
+      "se": 0.007565130960952919,
+      "n_cond": 256
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "gen_reward_nll": {
+      "est": 2.119323730330399,
+      "se": 0.3340608535551016,
+      "n_cond": 256
+     }
+    },
+    "sapling_context": {
+     "real_reward_pos": {
+      "est": 0.12051253820631591,
+      "se": 0.016260801996793285,
+      "n_cond": 256
+     },
+     "real_reward_neg": {
+      "est": 0.021109162597077145,
+      "se": 0.008159244341629051,
+      "n_cond": 256
+     },
+     "real_reward_mean": {
+      "est": 0.1162007736847514,
+      "se": 0.016719694643414343,
+      "n_cond": 256
+     },
+     "real_death_joint": {
+      "est": 0.00390612636692822,
+      "se": 0.004017262536653494,
+      "n_cond": 256
+     },
+     "real_death_oracle_reward": {
+      "est": 0.003906128229573369,
+      "se": 0.004017264452294176,
+      "n_cond": 256
+     },
+     "real_reward_true_p": {
+      "est": 0.8938716723841935,
+      "se": 0.015892975922886562,
+      "n_cond": 256
+     },
+     "gen_reward_pos": {
+      "est": 0.09205168293882912,
+      "se": 0.015332783729165442,
+      "n_cond": 256
+     },
+     "gen_reward_neg": {
+      "est": 0.00503213049319363,
+      "se": 0.0026881854858582634,
+      "n_cond": 256
+     },
+     "gen_reward_mean": {
+      "est": 0.09096958182957518,
+      "se": 0.01513619089885376,
+      "n_cond": 256
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "gen_reward_true_p": {
+      "est": 0.7879406394374188,
+      "se": 0.02255669241734434,
+      "n_cond": 256
+     },
+     "histories": 256,
+     "episodes": 98,
+     "recorded_death": {
+      "est": 0.00390625,
+      "se": 0.004017389687303754,
+      "n_cond": 256
+     },
+     "recorded_positive_reward": {
+      "est": 0.1484375,
+      "se": 0.024097793259083768,
+      "n_cond": 256
+     },
+     "real_reward_brier": {
+      "est": 0.06999816249442982,
+      "se": 0.01276862357931019,
+      "n_cond": 256
+     },
+     "real_death_brier": {
+      "est": 3.912994928079172e-12,
+      "se": 4.024326520457513e-12,
+      "n_cond": 256
+     },
+     "real_reward_nll": {
+      "est": 0.23257734857517248,
+      "se": 0.04500489081298783,
+      "n_cond": 256
+     },
+     "gen_reward_brier": {
+      "est": 0.15024295543164184,
+      "se": 0.021394590880124627,
+      "n_cond": 256
+     },
+     "gen_death_brier": {
+      "est": 0.00390625,
+      "se": 0.004017389687303754,
+      "n_cond": 256
+     },
+     "gen_reward_nll": {
+      "est": 1.49405718278924,
+      "se": 0.21356155229712617,
+      "n_cond": 256
+     }
+    },
+    "ach_PLACE_TABLE": {
+     "real_reward_pos": {
+      "est": 0.2230920822230952,
+      "se": 0.02439042390219611,
+      "n_cond": 152
+     },
+     "real_reward_neg": {
+      "est": 1.7285476216810063e-05,
+      "se": 1.4384844752847929e-05,
+      "n_cond": 152
+     },
+     "real_reward_mean": {
+      "est": 0.22370740977164946,
+      "se": 0.024369768092441253,
+      "n_cond": 152
+     },
+     "real_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "real_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "real_reward_true_p": {
+      "est": 0.22284462279180603,
+      "se": 0.024311269103637283,
+      "n_cond": 152
+     },
+     "gen_reward_pos": {
+      "est": 0.08304571353966439,
+      "se": 0.014522658560807207,
+      "n_cond": 152
+     },
+     "gen_reward_neg": {
+      "est": 2.6871785278223974e-06,
+      "se": 2.5786046623089785e-06,
+      "n_cond": 152
+     },
+     "gen_reward_mean": {
+      "est": 0.08304493864096385,
+      "se": 0.01452268701328061,
+      "n_cond": 152
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "gen_reward_true_p": {
+      "est": 0.08227651364635628,
+      "se": 0.014439113729007436,
+      "n_cond": 152
+     },
+     "histories": 152,
+     "episodes": 152,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "recorded_positive_reward": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "real_reward_brier": {
+      "est": 0.6825652796447164,
+      "se": 0.02821374571966575,
+      "n_cond": 152
+     },
+     "real_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "real_reward_nll": {
+      "est": 2.4423318034479102,
+      "se": 0.1260356586276252,
+      "n_cond": 152
+     },
+     "gen_reward_brier": {
+      "est": 0.8693183634102177,
+      "se": 0.01961908016322151,
+      "n_cond": 152
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "gen_reward_nll": {
+      "est": 4.133620882400703,
+      "se": 0.18427749180762398,
+      "n_cond": 152
+     }
+    },
+    "ach_WAKE_UP": {
+     "real_reward_pos": {
+      "est": 0.8160102341700659,
+      "se": 0.02656329549023148,
+      "n_cond": 196
+     },
+     "real_reward_neg": {
+      "est": 0.019157796418598484,
+      "se": 0.006685406786197453,
+      "n_cond": 196
+     },
+     "real_reward_mean": {
+      "est": 0.8348867539886613,
+      "se": 0.023374426548839956,
+      "n_cond": 196
+     },
+     "real_death_joint": {
+      "est": 0.0714206854750549,
+      "se": 0.019788026920422714,
+      "n_cond": 196
+     },
+     "real_death_oracle_reward": {
+      "est": 0.07142068901840522,
+      "se": 0.019788026382166025,
+      "n_cond": 196
+     },
+     "real_reward_true_p": {
+      "est": 0.9061616539280406,
+      "se": 0.016510128848694447,
+      "n_cond": 196
+     },
+     "gen_reward_pos": {
+      "est": 0.5643416073253182,
+      "se": 0.02501141451014552,
+      "n_cond": 196
+     },
+     "gen_reward_neg": {
+      "est": 0.006177410177353851,
+      "se": 0.0036595842313006644,
+      "n_cond": 196
+     },
+     "gen_reward_mean": {
+      "est": 0.5633050756997866,
+      "se": 0.02504486009820197,
+      "n_cond": 196
+     },
+     "gen_death_joint": {
+      "est": 0.0025507920250600518,
+      "se": 0.0024648819275881234,
+      "n_cond": 196
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0025507386545745693,
+      "se": 0.002464830354602415,
+      "n_cond": 196
+     },
+     "gen_reward_true_p": {
+      "est": 0.4897417745113036,
+      "se": 0.027290050825141878,
+      "n_cond": 196
+     },
+     "histories": 196,
+     "episodes": 196,
+     "recorded_death": {
+      "est": 0.07142857142857142,
+      "se": 0.019789720652993864,
+      "n_cond": 196
+     },
+     "recorded_positive_reward": {
+      "est": 0.8775510204081632,
+      "se": 0.023666871001614905,
+      "n_cond": 196
+     },
+     "real_reward_brier": {
+      "est": 0.055091793770698554,
+      "se": 0.013747550491348997,
+      "n_cond": 196
+     },
+     "real_death_brier": {
+      "est": 1.1577433031510061e-08,
+      "se": 1.1463067684499414e-08,
+      "n_cond": 196
+     },
+     "real_reward_nll": {
+      "est": 0.2525521238429027,
+      "se": 0.06024748340309819,
+      "n_cond": 196
+     },
+     "gen_reward_brier": {
+      "est": 0.3294754055286118,
+      "se": 0.02767200303534035,
+      "n_cond": 196
+     },
+     "gen_death_brier": {
+      "est": 0.06760226889532439,
+      "se": 0.018872317800731717,
+      "n_cond": 196
+     },
+     "gen_reward_nll": {
+      "est": 3.312761982146426,
+      "se": 0.35576002979742954,
+      "n_cond": 196
+     }
+    },
+    "ach_DEFEAT_ZOMBIE": {
+     "real_reward_pos": {
+      "est": 0.7608392679800107,
+      "se": 0.02346106947227244,
+      "n_cond": 113
+     },
+     "real_reward_neg": {
+      "est": 4.009971665696772e-05,
+      "se": 2.3327292162763182e-05,
+      "n_cond": 113
+     },
+     "real_reward_mean": {
+      "est": 0.7651956880020093,
+      "se": 0.02390518350298265,
+      "n_cond": 113
+     },
+     "real_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "real_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "real_reward_true_p": {
+      "est": 0.760162803383577,
+      "se": 0.023431525464129306,
+      "n_cond": 113
+     },
+     "gen_reward_pos": {
+      "est": 0.33850931074627133,
+      "se": 0.02484680458152009,
+      "n_cond": 113
+     },
+     "gen_reward_neg": {
+      "est": 0.006010014710225539,
+      "se": 0.004394563949363316,
+      "n_cond": 113
+     },
+     "gen_reward_mean": {
+      "est": 0.3376789938986731,
+      "se": 0.02486762581255043,
+      "n_cond": 113
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "gen_reward_true_p": {
+      "est": 0.30781256837914867,
+      "se": 0.02498934850084078,
+      "n_cond": 113
+     },
+     "histories": 113,
+     "episodes": 113,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "recorded_positive_reward": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "real_reward_brier": {
+      "est": 0.13075983687083428,
+      "se": 0.02087087982772394,
+      "n_cond": 113
+     },
+     "real_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "real_reward_nll": {
+      "est": 0.4619820025642361,
+      "se": 0.08100340529298297,
+      "n_cond": 113
+     },
+     "gen_reward_brier": {
+      "est": 0.5173613098037916,
+      "se": 0.03004829428373619,
+      "n_cond": 113
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "gen_reward_nll": {
+      "est": 2.3082047741101905,
+      "se": 0.20999007966045635,
+      "n_cond": 113
+     }
+    },
+    "ach_EAT_COW": {
+     "real_reward_pos": {
+      "est": 0.7701492591297837,
+      "se": 0.02522380203477112,
+      "n_cond": 119
+     },
+     "real_reward_neg": {
+      "est": 0.017091194440630966,
+      "se": 0.01222030467611102,
+      "n_cond": 119
+     },
+     "real_reward_mean": {
+      "est": 0.7675343291193713,
+      "se": 0.025903463288220144,
+      "n_cond": 119
+     },
+     "real_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "real_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "real_reward_true_p": {
+      "est": 0.7696697392832085,
+      "se": 0.02531866280955558,
+      "n_cond": 119
+     },
+     "gen_reward_pos": {
+      "est": 0.33754190910723014,
+      "se": 0.026481697272694282,
+      "n_cond": 119
+     },
+     "gen_reward_neg": {
+      "est": 0.0014102047220559285,
+      "se": 0.0008868701782860276,
+      "n_cond": 119
+     },
+     "gen_reward_mean": {
+      "est": 0.3376256217090501,
+      "se": 0.026485441355524032,
+      "n_cond": 119
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "gen_reward_true_p": {
+      "est": 0.31978397777238116,
+      "se": 0.026680401976129444,
+      "n_cond": 119
+     },
+     "histories": 119,
+     "episodes": 119,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "recorded_positive_reward": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "real_reward_brier": {
+      "est": 0.13362852324124005,
+      "se": 0.02169943907303495,
+      "n_cond": 119
+     },
+     "real_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "real_reward_nll": {
+      "est": 0.46967499411519137,
+      "se": 0.08819262843857227,
+      "n_cond": 119
+     },
+     "gen_reward_brier": {
+      "est": 0.5176140374627293,
+      "se": 0.03031660150792115,
+      "n_cond": 119
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "gen_reward_nll": {
+      "est": 2.261687120516636,
+      "se": 0.25087834397283854,
+      "n_cond": 119
+     }
+    },
+    "ach_DEFEAT_SKELETON": {
+     "real_reward_pos": {
+      "est": 0.5820913546379994,
+      "se": 0.03962494918237648,
+      "n_cond": 66
+     },
+     "real_reward_neg": {
+      "est": 0.0001977712146728399,
+      "se": 7.597843078447868e-05,
+      "n_cond": 66
+     },
+     "real_reward_mean": {
+      "est": 0.5909721318378367,
+      "se": 0.0394918660221848,
+      "n_cond": 66
+     },
+     "real_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "real_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "real_reward_true_p": {
+      "est": 0.5808847165934629,
+      "se": 0.039503838247570096,
+      "n_cond": 66
+     },
+     "gen_reward_pos": {
+      "est": 0.4405871784397415,
+      "se": 0.03676122077936403,
+      "n_cond": 66
+     },
+     "gen_reward_neg": {
+      "est": 0.0047739802303125725,
+      "se": 0.0038708850545523888,
+      "n_cond": 66
+     },
+     "gen_reward_mean": {
+      "est": 0.4387146087832331,
+      "se": 0.03652865752992636,
+      "n_cond": 66
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "gen_reward_true_p": {
+      "est": 0.39331967537851625,
+      "se": 0.04129893877071326,
+      "n_cond": 66
+     },
+     "histories": 66,
+     "episodes": 66,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "recorded_positive_reward": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "real_reward_brier": {
+      "est": 0.27733551975424314,
+      "se": 0.04032881040175937,
+      "n_cond": 66
+     },
+     "real_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "real_reward_nll": {
+      "est": 0.9041892396511905,
+      "se": 0.1503025428296959,
+      "n_cond": 66
+     },
+     "gen_reward_brier": {
+      "est": 0.3918610019353571,
+      "se": 0.040183587201859806,
+      "n_cond": 66
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "gen_reward_nll": {
+      "est": 2.1056088603129894,
+      "se": 0.4336322474143214,
+      "n_cond": 66
+     }
+    }
+   },
+   "checks": {
+    "real_head_repeat_max": 0.0,
+    "marginal_mc": [
+     {
+      "exact": 0.0,
+      "mc": 0.0,
+      "mc_se": 0.0,
+      "absolute_error": 0.0
+     },
+     {
+      "exact": 0.0,
+      "mc": 0.0,
+      "mc_se": 0.0,
+      "absolute_error": 0.0
+     },
+     {
+      "exact": 0.0,
+      "mc": 0.0,
+      "mc_se": 0.0,
+      "absolute_error": 0.0
+     },
+     {
+      "exact": 0.0,
+      "mc": 0.0,
+      "mc_se": 0.0,
+      "absolute_error": 0.0
+     }
+    ]
+   },
+   "encode_seconds": 3.453988790512085,
+   "seconds": 24.811417818069458
+  },
+  "guided": {
+   "classes": {
+    "random": {
+     "real_reward_pos": {
+      "est": 0.04354025221563763,
+      "se": 0.007226838836094684,
+      "n_cond": 512
+     },
+     "real_reward_neg": {
+      "est": 0.01565416820517562,
+      "se": 0.004900047862542275,
+      "n_cond": 512
+     },
+     "real_reward_mean": {
+      "est": 0.04294128085035489,
+      "se": 0.007379282567827969,
+      "n_cond": 512
+     },
+     "real_death_joint": {
+      "est": 0.0019531284956832984,
+      "se": 0.0017812466299491885,
+      "n_cond": 512
+     },
+     "real_death_oracle_reward": {
+      "est": 0.001953128492459655,
+      "se": 0.0017812466292650032,
+      "n_cond": 512
+     },
+     "real_reward_true_p": {
+      "est": 0.9939698440721259,
+      "se": 0.002085065647153354,
+      "n_cond": 512
+     },
+     "gen_reward_pos": {
+      "est": 0.054001904092836873,
+      "se": 0.010196918701787882,
+      "n_cond": 512
+     },
+     "gen_reward_neg": {
+      "est": 0.005289352408185408,
+      "se": 0.002854341484069564,
+      "n_cond": 512
+     },
+     "gen_reward_mean": {
+      "est": 0.0524703143706396,
+      "se": 0.010322567315973207,
+      "n_cond": 512
+     },
+     "gen_death_joint": {
+      "est": 0.0019530088043744898,
+      "se": 0.002196090420568855,
+      "n_cond": 512
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0019529929850250483,
+      "se": 0.0021960726189836784,
+      "n_cond": 512
+     },
+     "gen_reward_true_p": {
+      "est": 0.9086778130359452,
+      "se": 0.01322578310891232,
+      "n_cond": 512
+     },
+     "histories": 512,
+     "episodes": 146,
+     "recorded_death": {
+      "est": 0.001953125,
+      "se": 0.0017812458880308566,
+      "n_cond": 512
+     },
+     "recorded_positive_reward": {
+      "est": 0.041015625,
+      "se": 0.0073452629673063825,
+      "n_cond": 512
+     },
+     "real_reward_brier": {
+      "est": 0.0022828434252365176,
+      "se": 0.0010940081050167553,
+      "n_cond": 512
+     },
+     "real_death_brier": {
+      "est": 6.256538561159267e-15,
+      "se": 7.311512097399045e-15,
+      "n_cond": 512
+     },
+     "real_reward_nll": {
+      "est": 0.007841750686308574,
+      "se": 0.002982464217780255,
+      "n_cond": 512
+     },
+     "gen_reward_brier": {
+      "est": 0.03269661796382198,
+      "se": 0.0075701096317717575,
+      "n_cond": 512
+     },
+     "gen_death_brier": {
+      "est": 0.0039060139097273627,
+      "se": 0.002995694806067901,
+      "n_cond": 512
+     },
+     "gen_reward_nll": {
+      "est": 0.861297265144013,
+      "se": 0.15241422469036808,
+      "n_cond": 512
+     }
+    },
+    "risky": {
+     "real_reward_pos": {
+      "est": 0.016981546418145615,
+      "se": 0.006225063710155238,
+      "n_cond": 256
+     },
+     "real_reward_neg": {
+      "est": 0.14084588406395182,
+      "se": 0.018014263480945873,
+      "n_cond": 256
+     },
+     "real_reward_mean": {
+      "est": -0.005213986791874865,
+      "se": 0.006567316133209503,
+      "n_cond": 256
+     },
+     "real_death_joint": {
+      "est": 0.14452955918386579,
+      "se": 0.018585698363896352,
+      "n_cond": 256
+     },
+     "real_death_oracle_reward": {
+      "est": 0.1445296190213412,
+      "se": 0.01858570239834765,
+      "n_cond": 256
+     },
+     "real_reward_true_p": {
+      "est": 0.986020073913096,
+      "se": 0.005075386260183521,
+      "n_cond": 256
+     },
+     "gen_reward_pos": {
+      "est": 0.024173225336332156,
+      "se": 0.012742397536395748,
+      "n_cond": 256
+     },
+     "gen_reward_neg": {
+      "est": 0.10011903363511677,
+      "se": 0.017708214541004522,
+      "n_cond": 256
+     },
+     "gen_reward_mean": {
+      "est": 0.009198269404016348,
+      "se": 0.012801027804762954,
+      "n_cond": 256
+     },
+     "gen_death_joint": {
+      "est": 0.04213828010217065,
+      "se": 0.008866633598673563,
+      "n_cond": 256
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.042160365264862776,
+      "se": 0.008846409580681842,
+      "n_cond": 256
+     },
+     "gen_reward_true_p": {
+      "est": 0.7453131864153248,
+      "se": 0.026690752212447575,
+      "n_cond": 256
+     },
+     "histories": 256,
+     "episodes": 107,
+     "recorded_death": {
+      "est": 0.14453125,
+      "se": 0.01858588121336747,
+      "n_cond": 256
+     },
+     "recorded_positive_reward": {
+      "est": 0.01953125,
+      "se": 0.008232172735108538,
+      "n_cond": 256
+     },
+     "real_reward_brier": {
+      "est": 0.007126079466366849,
+      "se": 0.004258590180744535,
+      "n_cond": 256
+     },
+     "real_death_brier": {
+      "est": 2.901899276430697e-10,
+      "se": 2.3173120722527353e-10,
+      "n_cond": 256
+     },
+     "real_reward_nll": {
+      "est": 0.030282782653100637,
+      "se": 0.01831468811895292,
+      "n_cond": 256
+     },
+     "gen_reward_brier": {
+      "est": 0.026275989849895674,
+      "se": 0.010507833109913175,
+      "n_cond": 256
+     },
+     "gen_death_brier": {
+      "est": 0.13363847906453477,
+      "se": 0.01802996671972721,
+      "n_cond": 256
+     },
+     "gen_reward_nll": {
+      "est": 2.2231405458649247,
+      "se": 0.32409474709378183,
+      "n_cond": 256
+     }
+    },
+    "adjacent": {
+     "real_reward_pos": {
+      "est": 0.023921189538737203,
+      "se": 0.00802322465307208,
+      "n_cond": 256
+     },
+     "real_reward_neg": {
+      "est": 0.12886724563475763,
+      "se": 0.02335648386488851,
+      "n_cond": 256
+     },
+     "real_reward_mean": {
+      "est": 0.00026429889631933304,
+      "se": 0.008274857962167238,
+      "n_cond": 256
+     },
+     "real_death_joint": {
+      "est": 1.491321938162926e-08,
+      "se": 9.75479120680378e-09,
+      "n_cond": 256
+     },
+     "real_death_oracle_reward": {
+      "est": 1.4901161193847656e-08,
+      "se": 9.745828423203994e-09,
+      "n_cond": 256
+     },
+     "real_reward_true_p": {
+      "est": 0.9827840990619734,
+      "se": 0.004969472089443566,
+      "n_cond": 256
+     },
+     "gen_reward_pos": {
+      "est": 0.022603952797687944,
+      "se": 0.007588838880242883,
+      "n_cond": 256
+     },
+     "gen_reward_neg": {
+      "est": 0.03679515555136499,
+      "se": 0.008803265720503954,
+      "n_cond": 256
+     },
+     "gen_reward_mean": {
+      "est": 0.016097947797461064,
+      "se": 0.007101387551094912,
+      "n_cond": 256
+     },
+     "gen_death_joint": {
+      "est": 2.2713211866864924e-10,
+      "se": 2.2147473359097665e-10,
+      "n_cond": 256
+     },
+     "gen_death_oracle_reward": {
+      "est": 2.3283064365386963e-10,
+      "se": 2.2703132026115338e-10,
+      "n_cond": 256
+     },
+     "gen_reward_true_p": {
+      "est": 0.8067043433256496,
+      "se": 0.0255956448754894,
+      "n_cond": 256
+     },
+     "histories": 256,
+     "episodes": 102,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "recorded_positive_reward": {
+      "est": 0.0234375,
+      "se": 0.010444123700508286,
+      "n_cond": 256
+     },
+     "real_reward_brier": {
+      "est": 0.007280736376234227,
+      "se": 0.0030901560089748766,
+      "n_cond": 256
+     },
+     "real_death_brier": {
+      "est": 2.5693408392833805e-14,
+      "se": 1.821456862086085e-14,
+      "n_cond": 256
+     },
+     "real_reward_nll": {
+      "est": 0.024047829176431335,
+      "se": 0.008081982374781313,
+      "n_cond": 256
+     },
+     "gen_reward_brier": {
+      "est": 0.027244917678215363,
+      "se": 0.009371793380537181,
+      "n_cond": 256
+     },
+     "gen_death_brier": {
+      "est": 1.3206783857995116e-17,
+      "se": 1.2877830549408812e-17,
+      "n_cond": 256
+     },
+     "gen_reward_nll": {
+      "est": 1.7729830335699335,
+      "se": 0.3030266884616453,
+      "n_cond": 256
+     }
+    },
+    "sapling_context": {
+     "real_reward_pos": {
+      "est": 0.14693165616920584,
+      "se": 0.01939662138613555,
+      "n_cond": 256
+     },
+     "real_reward_neg": {
+      "est": 0.022474000566346963,
+      "se": 0.00846825161236165,
+      "n_cond": 256
+     },
+     "real_reward_mean": {
+      "est": 0.14207329441586314,
+      "se": 0.019986589302940665,
+      "n_cond": 256
+     },
+     "real_death_joint": {
+      "est": 0.003906175959855318,
+      "se": 0.004017313540586649,
+      "n_cond": 256
+     },
+     "real_death_oracle_reward": {
+      "est": 0.003906175959855318,
+      "se": 0.004017313540586649,
+      "n_cond": 256
+     },
+     "real_reward_true_p": {
+      "est": 0.9487263458468078,
+      "se": 0.010715855545836577,
+      "n_cond": 256
+     },
+     "gen_reward_pos": {
+      "est": 0.06972820739583796,
+      "se": 0.011701168945696143,
+      "n_cond": 256
+     },
+     "gen_reward_neg": {
+      "est": 0.00913724993765049,
+      "se": 0.003458733227230407,
+      "n_cond": 256
+     },
+     "gen_reward_mean": {
+      "est": 0.06771919536213133,
+      "se": 0.01137192642072802,
+      "n_cond": 256
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 256
+     },
+     "gen_reward_true_p": {
+      "est": 0.8023211666772627,
+      "se": 0.022607282136612287,
+      "n_cond": 256
+     },
+     "histories": 256,
+     "episodes": 98,
+     "recorded_death": {
+      "est": 0.00390625,
+      "se": 0.004017389687303754,
+      "n_cond": 256
+     },
+     "recorded_positive_reward": {
+      "est": 0.1484375,
+      "se": 0.024097793259083768,
+      "n_cond": 256
+     },
+     "real_reward_brier": {
+      "est": 0.026428290112266207,
+      "se": 0.007580201710558454,
+      "n_cond": 256
+     },
+     "real_death_brier": {
+      "est": 1.4033774142774291e-12,
+      "se": 1.4433059715873668e-12,
+      "n_cond": 256
+     },
+     "real_reward_nll": {
+      "est": 0.0945981193762715,
+      "se": 0.026064271820140972,
+      "n_cond": 256
+     },
+     "gen_reward_brier": {
+      "est": 0.13712804706330128,
+      "se": 0.020291308495467352,
+      "n_cond": 256
+     },
+     "gen_death_brier": {
+      "est": 0.00390625,
+      "se": 0.004017389687303754,
+      "n_cond": 256
+     },
+     "gen_reward_nll": {
+      "est": 1.4001643437431983,
+      "se": 0.23592662582433332,
+      "n_cond": 256
+     }
+    },
+    "ach_PLACE_TABLE": {
+     "real_reward_pos": {
+      "est": 0.9979658569944533,
+      "se": 0.0005861033794775881,
+      "n_cond": 152
+     },
+     "real_reward_neg": {
+      "est": 4.309898245875927e-06,
+      "se": 4.074106429493788e-06,
+      "n_cond": 152
+     },
+     "real_reward_mean": {
+      "est": 0.9985421417575133,
+      "se": 0.0010003521957029679,
+      "n_cond": 152
+     },
+     "real_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "real_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "real_reward_true_p": {
+      "est": 0.9974063164309451,
+      "se": 0.000789807115666492,
+      "n_cond": 152
+     },
+     "gen_reward_pos": {
+      "est": 0.9224120933856619,
+      "se": 0.014033762386655352,
+      "n_cond": 152
+     },
+     "gen_reward_neg": {
+      "est": 2.85696693627219e-06,
+      "se": 2.854237442698966e-06,
+      "n_cond": 152
+     },
+     "gen_reward_mean": {
+      "est": 0.9224065411835909,
+      "se": 0.01403575040766927,
+      "n_cond": 152
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "gen_reward_true_p": {
+      "est": 0.9158541019785748,
+      "se": 0.014822294276151107,
+      "n_cond": 152
+     },
+     "histories": 152,
+     "episodes": 152,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "recorded_positive_reward": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "real_reward_brier": {
+      "est": 4.66243100835855e-05,
+      "se": 3.859553851734731e-05,
+      "n_cond": 152
+     },
+     "real_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "real_reward_nll": {
+      "est": 0.002644217948536128,
+      "se": 0.0008226789475851784,
+      "n_cond": 152
+     },
+     "gen_reward_brier": {
+      "est": 0.03326444543626778,
+      "se": 0.009288932834493238,
+      "n_cond": 152
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 152
+     },
+     "gen_reward_nll": {
+      "est": 0.16421591447952347,
+      "se": 0.06446093509106844,
+      "n_cond": 152
+     }
+    },
+    "ach_WAKE_UP": {
+     "real_reward_pos": {
+      "est": 0.8386564123676942,
+      "se": 0.025079952368216543,
+      "n_cond": 196
+     },
+     "real_reward_neg": {
+      "est": 0.013036388704652077,
+      "se": 0.005622068844488873,
+      "n_cond": 196
+     },
+     "real_reward_mean": {
+      "est": 0.8612776794470847,
+      "se": 0.021035125220769182,
+      "n_cond": 196
+     },
+     "real_death_joint": {
+      "est": 0.07141638928385877,
+      "se": 0.01978712593949226,
+      "n_cond": 196
+     },
+     "real_death_oracle_reward": {
+      "est": 0.07141648354578992,
+      "se": 0.019787144096123213,
+      "n_cond": 196
+     },
+     "real_reward_true_p": {
+      "est": 0.9346376829739061,
+      "se": 0.01357107658883302,
+      "n_cond": 196
+     },
+     "gen_reward_pos": {
+      "est": 0.5826774410636186,
+      "se": 0.025787996550601107,
+      "n_cond": 196
+     },
+     "gen_reward_neg": {
+      "est": 0.00968583757405562,
+      "se": 0.004754110767473549,
+      "n_cond": 196
+     },
+     "gen_reward_mean": {
+      "est": 0.5808963390191416,
+      "se": 0.025639430516452674,
+      "n_cond": 196
+     },
+     "gen_death_joint": {
+      "est": 0.005442683839422179,
+      "se": 0.0038941596612391692,
+      "n_cond": 196
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.005397560949228248,
+      "se": 0.003864504818072138,
+      "n_cond": 196
+     },
+     "gen_reward_true_p": {
+      "est": 0.505787543642231,
+      "se": 0.027123920818624542,
+      "n_cond": 196
+     },
+     "histories": 196,
+     "episodes": 196,
+     "recorded_death": {
+      "est": 0.07142857142857142,
+      "se": 0.019789720652993864,
+      "n_cond": 196
+     },
+     "recorded_positive_reward": {
+      "est": 0.8775510204081632,
+      "se": 0.023666871001614905,
+      "n_cond": 196
+     },
+     "real_reward_brier": {
+      "est": 0.0340828985818354,
+      "se": 0.010573437342487994,
+      "n_cond": 196
+     },
+     "real_death_brier": {
+      "est": 2.8051036946062473e-08,
+      "se": 2.7774625815320684e-08,
+      "n_cond": 196
+     },
+     "real_reward_nll": {
+      "est": 0.16246710604271505,
+      "se": 0.049267385975290845,
+      "n_cond": 196
+     },
+     "gen_reward_brier": {
+      "est": 0.31164131706038295,
+      "se": 0.02600992950183261,
+      "n_cond": 196
+     },
+     "gen_death_brier": {
+      "est": 0.06345760966746175,
+      "se": 0.018423433670414848,
+      "n_cond": 196
+     },
+     "gen_reward_nll": {
+      "est": 2.976876050929697,
+      "se": 0.3434810931307021,
+      "n_cond": 196
+     }
+    },
+    "ach_DEFEAT_ZOMBIE": {
+     "real_reward_pos": {
+      "est": 0.7679824986602221,
+      "se": 0.022989908846640605,
+      "n_cond": 113
+     },
+     "real_reward_neg": {
+      "est": 1.935821689431352e-05,
+      "se": 5.425680747681718e-06,
+      "n_cond": 113
+     },
+     "real_reward_mean": {
+      "est": 0.7723398001543123,
+      "se": 0.023308544625148652,
+      "n_cond": 113
+     },
+     "real_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "real_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "real_reward_true_p": {
+      "est": 0.7674279051474336,
+      "se": 0.022970197927601008,
+      "n_cond": 113
+     },
+     "gen_reward_pos": {
+      "est": 0.2569910975933421,
+      "se": 0.025938555403985646,
+      "n_cond": 113
+     },
+     "gen_reward_neg": {
+      "est": 0.018979067461698827,
+      "se": 0.00773393679650045,
+      "n_cond": 113
+     },
+     "gen_reward_mean": {
+      "est": 0.2536056812180915,
+      "se": 0.02603743096551725,
+      "n_cond": 113
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "gen_reward_true_p": {
+      "est": 0.22865052109983405,
+      "se": 0.026048774267770768,
+      "n_cond": 113
+     },
+     "histories": 113,
+     "episodes": 113,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "recorded_positive_reward": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "real_reward_brier": {
+      "est": 0.12068443932946292,
+      "se": 0.01963641764276741,
+      "n_cond": 113
+     },
+     "real_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "real_reward_nll": {
+      "est": 0.42639829930066403,
+      "se": 0.07215202290737113,
+      "n_cond": 113
+     },
+     "gen_reward_brier": {
+      "est": 0.6248884398770411,
+      "se": 0.03258100605686207,
+      "n_cond": 113
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 113
+     },
+     "gen_reward_nll": {
+      "est": 2.9838349594347244,
+      "se": 0.25037755038526166,
+      "n_cond": 113
+     }
+    },
+    "ach_EAT_COW": {
+     "real_reward_pos": {
+      "est": 0.7897970502695485,
+      "se": 0.023489807874394943,
+      "n_cond": 119
+     },
+     "real_reward_neg": {
+      "est": 0.016927683994750226,
+      "se": 0.012266412263234083,
+      "n_cond": 119
+     },
+     "real_reward_mean": {
+      "est": 0.7871177193950597,
+      "se": 0.024338464417488867,
+      "n_cond": 119
+     },
+     "real_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "real_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "real_reward_true_p": {
+      "est": 0.7893228653017158,
+      "se": 0.023597190876523146,
+      "n_cond": 119
+     },
+     "gen_reward_pos": {
+      "est": 0.3941778226275224,
+      "se": 0.024125881407289666,
+      "n_cond": 119
+     },
+     "gen_reward_neg": {
+      "est": 0.0010729046069040593,
+      "se": 0.0010579177341429736,
+      "n_cond": 119
+     },
+     "gen_reward_mean": {
+      "est": 0.39307787965204444,
+      "se": 0.02395616815992961,
+      "n_cond": 119
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "gen_reward_true_p": {
+      "est": 0.384687078900164,
+      "se": 0.02422515078143297,
+      "n_cond": 119
+     },
+     "histories": 119,
+     "episodes": 119,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "recorded_positive_reward": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "real_reward_brier": {
+      "est": 0.11693124563689426,
+      "se": 0.020304149751400068,
+      "n_cond": 119
+     },
+     "real_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "real_reward_nll": {
+      "est": 0.42935304498390936,
+      "se": 0.08794778432144168,
+      "n_cond": 119
+     },
+     "gen_reward_brier": {
+      "est": 0.43960344285225816,
+      "se": 0.026894904016682816,
+      "n_cond": 119
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 119
+     },
+     "gen_reward_nll": {
+      "est": 1.6682668224196224,
+      "se": 0.19500697467891523,
+      "n_cond": 119
+     }
+    },
+    "ach_DEFEAT_SKELETON": {
+     "real_reward_pos": {
+      "est": 0.5720847028406393,
+      "se": 0.03920403492483814,
+      "n_cond": 66
+     },
+     "real_reward_neg": {
+      "est": 0.00025195845427666,
+      "se": 8.832996794091445e-05,
+      "n_cond": 66
+     },
+     "real_reward_mean": {
+      "est": 0.5809407426594672,
+      "se": 0.0392933430827139,
+      "n_cond": 66
+     },
+     "real_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "real_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "real_reward_true_p": {
+      "est": 0.5708428082959445,
+      "se": 0.03908959751744849,
+      "n_cond": 66
+     },
+     "gen_reward_pos": {
+      "est": 0.4488714210068186,
+      "se": 0.03498827713122942,
+      "n_cond": 66
+     },
+     "gen_reward_neg": {
+      "est": 0.001220419091198592,
+      "se": 0.000852386648794284,
+      "n_cond": 66
+     },
+     "gen_reward_mean": {
+      "est": 0.4491937171992366,
+      "se": 0.03487234189749907,
+      "n_cond": 66
+     },
+     "gen_death_joint": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "gen_death_oracle_reward": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "gen_reward_true_p": {
+      "est": 0.40155154516520325,
+      "se": 0.04131470965281782,
+      "n_cond": 66
+     },
+     "histories": 66,
+     "episodes": 66,
+     "recorded_death": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "recorded_positive_reward": {
+      "est": 1.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "real_reward_brier": {
+      "est": 0.2849927149125671,
+      "se": 0.03995898248837469,
+      "n_cond": 66
+     },
+     "real_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "real_reward_nll": {
+      "est": 0.9375735589331298,
+      "se": 0.15351654601494008,
+      "n_cond": 66
+     },
+     "gen_reward_brier": {
+      "est": 0.3834765487223525,
+      "se": 0.03795884057234876,
+      "n_cond": 66
+     },
+     "gen_death_brier": {
+      "est": 0.0,
+      "se": 0.0,
+      "n_cond": 66
+     },
+     "gen_reward_nll": {
+      "est": 2.0312157639612756,
+      "se": 0.3773035227104292,
+      "n_cond": 66
+     }
+    }
+   },
+   "checks": {
+    "real_head_repeat_max": 0.0,
+    "marginal_mc": [
+     {
+      "exact": 0.0,
+      "mc": 0.0,
+      "mc_se": 0.0,
+      "absolute_error": 0.0
+     },
+     {
+      "exact": 0.0,
+      "mc": 0.0,
+      "mc_se": 0.0,
+      "absolute_error": 0.0
+     },
+     {
+      "exact": 0.0,
+      "mc": 0.0,
+      "mc_se": 0.0,
+      "absolute_error": 0.0
+     },
+     {
+      "exact": 0.0,
+      "mc": 0.0,
+      "mc_se": 0.0,
+      "absolute_error": 0.0
+     }
+    ]
+   },
+   "encode_seconds": 3.4964520931243896,
+   "seconds": 24.875950574874878
+  }
+ },
+ "seconds": 50.12310767173767
+}

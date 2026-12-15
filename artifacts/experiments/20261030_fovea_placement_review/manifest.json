@@ -1,0 +1,22 @@
+{
+  "reviewed_commit": "d46471e8bd4b8df597dae76b4990565d8ba7e558",
+  "sources": {
+    "artifacts/experiments/20261030_fovea_placement/placement_map.py": "34f461a7f58758650b51589dc95c5c2e0487c67c031b974fe4272c0899968e58",
+    "artifacts/experiments/20261030_fovea_placement/finetune.py": "154f7881ffca034d97499e2d45aae032548cf8fe1b4473ceabb486a993e1a4e0",
+    "artifacts/experiments/20261030_fovea_placement/evaluate.py": "ba9565151379687c479144015a247d08f49843cf6af90e4b7806217011b99074",
+    "artifacts/experiments/20261030_fovea_placement/PLAN.md": "1e883bc0d7f2e2fd028f51d453f729f885c627c673673e9e4d66a65509630fca",
+    "artifacts/experiments/20261030_fovea_placement/map.json": "b8555379263cb53f2b563c23579421120931be94aa8a667284c4c15cbc90eee5",
+    "artifacts/saccade_m0/p1_world1/ckpt_10.pt": "74eccc433bf5a785edd6d565edc1a970f8b468510abf2c0b07e24d28b547ebe5",
+    "artifacts/experiments/20261029_generation_diagnosis/catalogue.py": "e82a7a8e95c97fa50c05cfe45a0c6699b6225b5048841aa1f57a3129e1cf99d2",
+    "artifacts/experiments/20261029_generation_diagnosis/field_calibration.py": "7d54dfc446778036e5f640a98b3effe14836043967531ea2d94b241a0ca1c465"
+  },
+  "review_scripts": {
+    "artifacts/experiments/20261030_fovea_placement_review/check_gpu.py": "1714930fed157b13df667aab8a73110b2ac2e55110d0e1e9f08295e8389233a3",
+    "artifacts/experiments/20261030_fovea_placement_review/check_semantics.py": "e9dd0ff3fa523e8eb02d5ec21550d27d005436a84855497ca0f1c02f63d388e8",
+    "artifacts/experiments/20261030_fovea_placement_review/check_cpu.py": "c7d90429ba4df5c7b45e642f03560a3cc8b35d77eda74eac7c73267b3ea04207",
+    "artifacts/experiments/20261030_fovea_placement_review/check_full_readers.py": "8716242dd5654d83ea26b209d65363ac5780b4a93a03330e2d45cd7ae9e0fe3a"
+  },
+  "no_world_model_optimizer_steps": true,
+  "canonical_saccade_edited": false,
+  "pytest": "3 passed, 11 deselected in 5.47s"
+}

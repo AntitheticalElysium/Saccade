@@ -7,8 +7,8 @@ import numpy as np
 import torch
 
 from saccade import data as D, train as T
-from saccade.demo_display.readers import StateReader
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.readers import StateReader
+from artifacts.pacman_display.world import load_world
 
 HERE = Path(__file__).resolve().parent
 H = importlib.import_module("artifacts.experiments.20261206_steering_decision.held_motion")

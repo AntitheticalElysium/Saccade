@@ -1,0 +1,955 @@
+                  ARTICLE
+                  DOI: 10.1038/s41467-018-07280-0               OPEN
+
+                  Retroactive and graded prioritization of memory by
+                  reward
+                  Erin Kendall Braun           1, G. Elliott Wimmer            2 & Daphna Shohamy1,3
+
+
+
+
+                  Many decisions are based on an internal model of the world. Yet, how such a model is
+                  constructed from experience and represented in memory remains unknown. We test the
+
+1234567890():,;
+                  hypothesis that reward shapes memory for sequences of events by retroactively prioritizing
+                  memory for objects as a function of their distance from reward. Human participants
+                  encountered neutral objects while exploring a series of mazes for reward. Across six data
+                  sets, we ﬁnd that reward systematically modulates memory for neutral objects, retroactively
+                  prioritizing memory for objects closest to the reward. This effect of reward on memory
+                  emerges only after a 24-hour delay and is stronger for mazes followed by a longer rest
+                  interval, suggesting a role for post-reward replay and overnight consolidation, as predicted by
+                  neurobiological data in animals. These ﬁndings demonstrate that reward retroactively
+                  prioritizes memory along a sequential gradient, consistent with the role of memory in sup-
+                  porting adaptive decision-making.
+
+
+
+
+                  1 Department of Psychology, Columbia University, 406 Schermerhorn Hall, 1190 Amsterdam Ave MC 5501, New York, NY 10027, USA. 2 Max Planck
+
+                  University College London Centre for Computational Psychiatry and Ageing Research and Wellcome Centre for Human Neuroimaging, University College
+                  London, London WC1B 5EH, UK. 3 Zuckerman Mind Brain Behavior Institute and Kavli Institute for Brain Science, Columbia University, 3327 Broadway, New
+                  York, NY 10027, USA. Correspondence and requests for materials should be addressed to E.K.B. (email: eb2464@columbia.edu)
+
+                  NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications                                       1
+ARTICLE                                                                         NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0
+
+
+
+
+D
+         ecisions are shaped by memory for past experiences.               strongest for those events closest in time and space to the reward
+         There has been substantial progress in understanding the          itself.
+         mechanisms by which the brain prioritizes memory for                 The retroactive effects of reward on memory may require time
+events that were themselves rewarding1–4. However, for memory              for consolidation19–21. In humans, fMRI studies have shown that
+to be useful in guiding decisions, it is essential not only to             brain reactivation immediately following encoding predicts later
+remember an event that was rewarding, but also—perhaps even                long-term memory33–35, and extensive research has demonstrated
+more so—the sequence of events that led to it. Indeed, many                the importance of sleep for memory consolidation, speciﬁcally for
+experiences unfold over multiple steps before a reward is obtained         motivationally relevant information36–39. Similarly, in animals,
+—such as when a rodent explores a maze for reward or when a                post-encoding replay has been shown in periods of quiescence
+person explores a new city for a café. This poses an interesting           immediately following exploration22,23,40 and also during
+problem, because in such situations, memory for the reward itself          sleep41,42, and experiments have shown that replay at both time
+is not enough to know which steps are necessary to obtain the              points is necessary for learning43–45. Such ﬁndings suggest that
+reward in the future. Computational models and physiological               the time window immediately after reward receipt (seconds) as
+data offer possible solutions to this problem, but the implications        well as the longer time window during sleep after learning (hours)
+for human memory have remained untested.                                   may work jointly to prioritize sequences of events that lead to
+   Computational models of goal-directed decision-making have              subsequent reward.
+proposed a family of theories, known as model-based reinforce-                Collectively, these ﬁndings offer a uniﬁed framework that
+ment learning, which evaluates actions by integrating information          makes predictions about which particular events will be prior-
+from a learned model of the environment5–8. Memory is theo-                itized by reward and under which circumstances. Reward would
+rized to play a key role in such model-based behaviour                     be expected to prioritize memory for events in a sequence that are
+because it offers a mechanism for encoding the associative                 most proximal to the reward itself; these effects would be
+structure of the environment, essentially offering an answer to the        expected to depend on post-encoding processes and to emerge
+critical question of how the model in model-based decisions is             only after consolidation. Recent experiments in humans have
+constructed9–13. The hippocampus, known for its role in long-              demonstrated that motivationally relevant information modulates
+term episodic and spatial memory, is likely to contribute to the           memory2,46,47 and that post-encoding processes may also support
+sort of structured associations that underlie the construction of a        memory modulation4,19,20,33–35,37,39,48–50. Yet, the critical pre-
+world model1,9,13–17. Moreover, theoretical work has suggested             diction linking motivationally relevant outcomes and post-
+that the role of the hippocampus in building a world model may             encoding consolidation to memory—speciﬁcally that reward
+be speciﬁcally linked to its broader role in relational and temporal       will retroactively enhance memory for items as a function of their
+memories for individual events18. However, it remains unknown              distance from the reward—has not been tested.
+whether and how memory for sequences of events is shaped by                   Guided by this framework, we tested three hypotheses
+reward in humans.                                                          regarding the effect of reward on memory during sequential goal-
+   There is substantial evidence that reward prioritizes events for        directed exploration in humans. First, we hypothesized that
+storage in long-term memory in both animals and humans.                    reward will selectively enhance memory for sequences of events
+When the reward value of an upcoming event is known in                     leading to reward, as a function of their proximity to the outcome.
+advance, the beneﬁcial effects of reward have been shown to be             Second, we hypothesized that the enhancing effects of reward on
+related to the anticipation of reward, before reward onset2,3. In          memory will depend on consolidation and therefore will emerge
+many cases, however, the reward value is surprising and becomes            only after a delay of 24 h. Third, we hypothesized that retroactive
+known only afterwards. In such cases, effects of reward on                 effects of reward on memory will depend on processes occurring
+memory must necessarily take place after encoding. Post-                   immediately after encoding and therefore predicted that the
+encoding and retroactive effects have been observed both in                amount of time for rest immediately following sequences of
+behaviour, with the demonstration that motivationally relevant             exploration will modulate the effect of reward on memory.
+outcomes can retroactively affect events that preceded them19–21,             To test these predictions, we developed a task, shown in Fig. 1,
+as well as in the responses of hippocampal neurons following               in which participants explored a series of grid mazes, one square
+reward22,23. Following encoding, hippocampal neurons replay                at a time, searching for a hidden reward (a gold coin worth $1).
+sequences of activity that reﬂect earlier encoding, a process which        Critically, during each navigational step, participants encountered
+is thought to result in physiological strengthening of the memory          an incidental, trial-unique object picture. To test the effect of
+trace24–26. Hippocampal replay often happens in reverse, begin-            reward on memory, we manipulated the maze outcomes so that
+ning with the most recent events and playing back the trajectory           half of the mazes ended in reward and half ended without reward.
+from that point, rewinding the path that was taken. Crucially,             Later, we administered a surprise recognition memory test for the
+rewards have been shown to increase the amount of reverse                  objects to examine whether the maze outcome (reward or no
+replay, suggesting a mechanism by which rewards could selec-               reward) retroactively modulated memory for the preceding
+tively strengthen memory for the preceding neutral events22,23.            objects. Importantly, during maze exploration, which was when
+   These data offer predictions about how reward could retro-              objects were encountered, participants did not know whether that
+actively modulate sequences of events in humans and about                  maze would end in reward or not. Thus, any reward-based
+which speciﬁc past events are likely to be prioritized in mem-             modulation of memory must occur retroactively and cannot be
+ory27–30. Hippocampal replay following maze navigation in                  due to differences in navigation or attention. To test the effect of
+rodents has been shown to occur concurrently with the ﬁring of             consolidation on reward-modulated memory, some participants
+midbrain dopamine neurons, potentially allowing reward infor-              completed the memory test 24 h after encoding (24-hour condi-
+mation to back-propagate to more distal spatial locations or               tion), while others were tested 15 min after encoding (15-minute
+decision points that preceded it31. This dopaminergic input may            condition). Additionally, to test the effect of post-encoding pro-
+also selectively increase plasticity for the sequence of events that       cesses immediately following encoding, we manipulated the
+precede reward27,32. Together, these results suggest a mechanism           amount of rest time (15, 20 or 25 s) following each maze. Finally,
+by which reward could retroactively enhance memory for                     we ran three additional control experiments, designed to test the
+sequences of neutral events that preceded it and suggest that there        reliability of the results and to rule out alternative interpretations.
+should be a graded effect of reward on memory that would be                Together, this series of studies reveals that reward systematically
+
+2                        NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications
+NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0                                                                                                    ARTICLE
+
+   a Phase 1: Maze exploration (incidental encoding)
+                                                                                                        Outcome                   Rest
+                    Step 6        Step 5        Step 4         Step 3       Step 2        Step 1    (Reward or no reward) (15 s, 20 s, or 25 s)   Step 8
+
+
+
+
+   …                                                                                                                        +                                         …
+
+
+
+
+                                                                            Time
+
+
+   b Phase 1: Single trial timing                                                    c    Phase 2: Surprise memory test (15-min or 24-hour)
+
+
+
+
+                                                                                                                                           Guess? Pretty certain?
+                                                  Jitter                                           Old? new?
+                     Choice                                   Choice                                                                  Very certain? Completely certain?
+                                                0 – 12 s
+                      2s                                       2s
+                                             (average 2 s)
+
+                                    Time
+
+Fig. 1 Experimental design to test the retroactive effect of reward on memory. The task consisted of maze exploration followed by a surprise memory test. a
+In the maze exploration phase, participants explored a series of mazes searching for a gold coin (each worth a bonus $1; 2007 Presidential $1 Coin image
+from the United States Mint). Mazes varied in length, ranging from 3 to 15 steps. Participants explored a total of 22 mazes. Half of the mazes ended in
+reward and half ended with no reward. During exploration, participants encountered trial-unique object pictures, appearing one at a time in the participants’
+current location. The objects were not related to the maze outcome and each object only appeared in one location within one maze during the entire task.
+The outcome of the maze was not known at the time the object was presented; therefore, any effect of reward on object memory must be due to
+retroactive modulation. A ﬁxation interval of 15, 20 or 25 s followed each maze. During this time, participants were instructed to rest. b At each step,
+participants had 2 s to choose which adjacent square to navigate to next, and after taking that step, they saw a picture of an object appear in the chosen
+location for 2.5 s, after which the object was replaced with a white square for a brief interval. After that, the square turned grey, indicating that the
+participant should make his or her next navigational choice. c In the second phase, participants were given a surprise memory test after a delay of either 15
+minutes or 24 hours. Participants were presented with a series of objects, one at a time, and were asked to indicate if the object was old (presented during
+the maze) or new (a lure) and the conﬁdence of their response
+
+
+prioritizes memory for neutral objects, retroactively enhancing                 β = −0.16, SE = 0.049, CI95 = [−0.25, −0.065], p < 0.0004; no-
+memory for objects closest to the reward. This effect of reward on              reward mazes: β = −0.054, SE = 0.045, CI95 = [−0.32, 0.14],
+memory selectively emerges after a 24-hour delay and is stronger                p = 0.23). Together, these ﬁndings indicate that the reward-
+for mazes followed by a longer rest interval, suggesting a role for             driven reprioritization of memory varies as a function of the
+post-reward replay and overnight consolidation. These ﬁndings                   proximity of an object relative to the reward: the more proximal
+demonstrate that reward retroactively prioritizes memory along a                an object was to reward, the more likely it was to be remembered
+sequential gradient, consistent with the role of memory in sup-                 later.
+porting adaptive decision-making.                                                  In Experiment 2, we repeated the 24-hour condition of
+                                                                                Experiment 1 in a new and separate sample of participants. The
+                                                                                retroactive and graded effect of reward on memory was replicated
+Results                                                                         (multi-level logistic regression; Experiment 2 (n = 21): reward ×
+Retroactive prioritization of memory by reward after con-                       proximity: β = −0.12, SE = 0.033, CI95 = [−0.18, −0.059],
+solidation. Our ﬁrst hypothesis was that long-term memory                       p = 0.004; proximity: reward mazes: β = −0.15, SE = 0.048,
+would be prioritized for objects that were most proximal to the                 CI95 = [−0.25, −0.050], p = 0.00080; no-reward mazes:
+reward. Supporting this prediction, in Experiment 1, we found                   β = 0.098, SE = −0.052, CI95 = [−0.0053, 0.20], p = 0.066); see
+that when memory was tested after 24 hours of consolidation,                    Supplementary Figure 1b and Supplementary Figure 3a, Supple-
+reward had a retroactive and selective effect on memory as a                    mentary Note 1, for post hoc tests see Supplementary Table 2).
+function of proximity of the objects to reward (multi-level logistic            Experiment 3 sought to further replicate the reward proximity
+regression; 24-hour condition (n = 23): reward × proximity: β =                 effect and to determine whether the result was affected by the
+−0.11, SE = 0.035, CI95 = [−0.18, −0.036], p = 0.004). Speciﬁ-                  location of the outcome. Speciﬁcally, in Experiments 1 and 2, on
+cally, the closer an object was to the reward, the more likely it was           reward trials the gold coin was presented inside the maze, while
+to be remembered later, as shown in Fig. 2a (see also Supple-                   on no-reward trials, the “maze over” outcome was presented
+mentary Figure 1a, Supplementary Figure 2a,c, Supplementary                     outside of the maze. Consequently the reward proximity effect
+Note 1). This interaction reﬂected a negative effect of proximity               could simply have been caused by the outcome location and not
+on memory in the rewarded mazes but not the non-rewarded                        reward per se. In Experiment 3, we repeated the 24-hour
+mazes (multi-level logistic regression; proximity: reward mazes:                condition of Experiments 1 and 2, but controlled for the location
+
+NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications                                                              3
+ARTICLE                                                                                                           NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0
+
+
+
+                a                                        24-hour condition                   b                                  15-minute condition
+                                     0.7                                                                          0.7
+                                                                           No reward
+                                                                           Reward
+
+                                     0.6                                                                          0.6
+
+
+
+
+                Memory (hit rate)                                                            Memory (hit rate)
+                                     0.5                                                                          0.5
+
+
+
+                                     0.4                                                                          0.4
+
+
+
+                                     0.3                                                                          0.3
+                                             1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                                        1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+                                                   Proximity (steps to end)                                                   Proximity (steps to end)
+
+                                     0.6                                                                          0.6
+
+
+                                     0.3                                                                          0.3
+
+
+                                     0.0                                                                          0.0
+                Beta                                                                         Beta
+                                    −0.3                                                                         −0.3
+
+
+                                    −0.6                                                                         −0.6
+
+
+                                    −0.9                                                                         −0.9
+                                                  No reward             Reward                                              No reward         Reward
+
+                                     0.6                                                                          0.6
+
+
+
+                                     0.3                                                                          0.3
+
+
+
+
+                Delta hit rate                                                               Delta hit rate
+                                     0.0                                                                          0.0
+
+
+
+                                    −0.3                                                                         −0.3
+
+
+
+                                    −0.6                                                                         −0.6
+                                             1 2 3 4 5 6 7 8 9 101112131415                                             1 2 3 4 5 6 7 8 9 1011 12 13 1415
+                                                   Proximity (steps to end)                                                  Proximity (steps to end)
+
+
+
+
+of the maze outcome: either a high reward (a gold coin worth $1)                             Supplementary Note 1, for post hoc tests see Supplementary
+or low reward (a dime worth $0.10) was always presented in a                                 Table 2). This indicates that the effect of reward on memory is
+maze square. When controlling for the location of the maze                                   not explained simply by differences in the maze outcome location
+outcome, we again found the reward proximity effect (multi-level                             but is due instead to retroactive reward modulation.
+logistic regression; Experiment 3 (n = 32): reward × proximity: β                               Importantly, this effect of reward and proximity on memory
+= −0.12, SE = 0.027, CI95 = [−0.17, −0.071], p < 0.0004; proxi-                              cannot be explained by simple primacy or recency effects (i.e.
+mity: reward (gold coin) mazes: β = −0.16, SE = 0.038, z =                                   improved memory for the ﬁrst or last items), as memory was
+−4.15, CI95 = [−0.24, −0.085], p < 0.0004; low reward (dime)                                 modulated by the interaction of relative proximity and reward,
+mazes: β = 0.082, SE = 0.038, z = 2.17, CI95 = [0.0084, 0.16], p =                           rather than a main effect of either (see Supplementary Note 2).
+0.030; see Supplementary Figure 1c and Supplementary Figure 3b,                              Additionally, the reward proximity effect is not confounded by
+
+4                                          NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications
+NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0                                                                                    ARTICLE
+
+Fig. 2 Selective retroactive modulation of memory by reward and proximity (Experiment 1). a 24-hour condition (n = 23). Rewards retroactively modulated
+memory, such that participants were more likely to remember objects that were more proximal to the reward. The top panel depicts the model predictions,
+showing how the proximity of the object was positively related to participants’ memory for objects in rewarded vs. unrewarded mazes. The middle panel
+depicts the beta coefﬁcients for the reward and no-reward conditions. The error bars represent the standard error of the reward × proximity interaction,
+and the dot plot overlay shows the reward and no-reward betas for each participant. The bottom panel depicts the interaction term representing the
+difference between the slopes in the reward and no-reward condition by proximity; the group level is shown in black, and individual participants are in light
+grey. b 15-minute condition (n = 21). For this condition there was no evidence for a reward by proximity interaction and a signiﬁcant interaction with delay
+condition was observed, indicating a signiﬁcantly greater reward proximity memory effect in the 24-hour condition. The top panel depicts the model
+predictions, showing the relationship between the proximity of the object and participants’ memory for objects in rewarded vs. unrewarded mazes. The
+middle panel depicts the beta coefﬁcients for the reward and no-reward conditions. The error bars represent the standard error of the reward × proximity
+interaction, and the dot plot overlay shows the reward and no-reward betas for each participants. The bottom panel depicts the interaction term
+representing the difference between the slopes in the reward and no-reward condition by proximity; the group level is shown with the black line and
+individual participants are in light grey
+
+
+
+maze length, time elapsed between encoding and maze end,                        reward × proximity × rest duration: β = −0.067, SE = 0.031, CI95
+whether the reward stimulus was presented on the perimeter vs.                  = [−0.13, −0.0054], p = 0.033); we found no effect of rest
+inside of the maze, or the number of previous objects or rewards                duration on the reward proximity effect among the participants
+encoded in that maze square location (see Supplementary                         tested after 15 minute (multi-level logistic regression; 15-minute
+Note 2).                                                                        condition (n = 21): reward × proximity × rest duration: β = 0.012,
+   Our second hypothesis was that the effect of reward on                       SE = 0.050, CI95 = [−0.081, 0.12], p = 0.74; Fig. 3b). These results
+memory would depend on consolidation. To test whether                           suggest that the rest breaks immediately following encoding are
+consolidation is necessary for the retroactive effect of reward on              critical for the retroactive effects of reward on memory that
+memory, we compared the data from participants who performed                    emerge after consolidation.
+the memory test 24 hours after maze exploration with a separate                    These post-maze interval effects replicated in Experiment 2
+group that performed the memory test 15 minutes after maze                      (multi-level logistic regression; reward × proximity × rest dura-
+exploration. As shown in Fig. 2, the reward × proximity                         tion: β = −0.14, SE = 0.044, CI95 = [−0.23, −0.062], p = 0.0016;
+interaction in the 24-hour group was signiﬁcantly greater than                  chi-square test; χ2(8) = 33.50, p = 0.000050; see Supplementary
+in the 15-minute group (multi-level logistic regression; delay                  Figure 3c) and Experiment 3 (multi-level logistic regression;
+condition × reward × proximity: β = −0.061, SE = 0.024, CI95 =                  reward × proximity × rest duration: β = −0.018, SE = 0.035, z =
+[−0.11, −0.013], p = 0.012). Indeed, among those tested after 15                −5.06, CI95 = [−0.25, −0.11], p < 0.0004; chi-square test; χ2(8) =
+minutes, we found no interaction between reward and sequential                  38.90, p = 0.0000051; see Supplementary Figure 3d).
+proximity (multi-level logistic regression; 15-minute condition:
+reward × proximity: β = −0.014, SE = 0.034, CI95 = [−0.051,                     Reward proximity effect is not due to strategic rehearsal. Par-
+0.079], p = 0.68; proximity: reward mazes: β = −0.039, SE =                     ticipants were not told of the memory tests before the maze
+0.048, CI95 = [−0.13, 0.058], p = 0.41; no-reward maze: β =                     exploration task. Nonetheless, it is possible that the effect of
+−0.067, SE = 0.054, CI95 = [−0.17, 0.033], p = 0.19; Fig. 2b, see               reward on memory could be related to strategic rehearsal or other
+also Supplementary Figure 1, Supplementary Figure 2b,d and                      explicit post-reward processes during the rest breaks. That is, an
+Supplementary Note 2). These results support the hypothesis that                alternative explanation for the reward proximity effect is that
+the retroactive effects of reward on proximal experiences emerge                during the rest intervals participants rehearse objects more when
+selectively after consolidation.                                                they are recent and from rewarded mazes. To test this possibility,
+                                                                                we ran a follow-up experiment that investigated whether the
+Reward proximity effect increases with longer rest intervals.                   opportunity to strategically rehearse during the post-encoding
+Our third hypothesis was that the reward proximity effect would                 rest breaks is related to the reward proximity memory effect. This
+depend on processes that occur immediately after encoding, and                  experiment was identical to the 24-hour condition, except that
+therefore, we predicted that the amount of rest immediately fol-                participants performed a secondary distractor task during the
+lowing sequences of exploration would modulate the reward                       post-encoding rest interval, designed to prohibit strategic
+proximity effect on memory. To test this hypothesis, we examined                rehearsal during this time.
+whether the duration of rest following incidental encoding in each                 Participants were assigned to one of three conditions that
+maze modulated the effect of reward and proximity on memory.                    varied the level of cognitive load of the distractor task (from low
+We manipulated the length of the post-encoding rest breaks to                   to high); this allowed us to test the effect of different levels of
+test if longer rest durations were associated with stronger retro-              cognitive load during the rest interval on later memory. As shown
+active reward modulation of memory for proximal objects. In the                 in Fig. 4, one group of participants performed a target detection
+24-hour condition, we found a signiﬁcant interaction of proxi-                  task, a second group of participants performed a spatial
+mity by reward by rest duration: for mazes followed by a longer                 navigation task, and a third group of participants performed a
+break, the reward proximity effect was stronger (multi-level                    working memory task. In all three groups, we replicated the main
+logistic regression; 24-hour condition: reward × proximity × rest               ﬁndings of an interaction of proximity and reward: we found a
+duration: β = −0.12, SE = 0.042, CI95 = [−0.20, −0.036], p =                    graded and retroactive effect of reward on memory after
+0.0048; Fig. 3a). To further explore the effect of the rest duration            consolidation (multi-level logistic regression; target detection
+interval in the delay condition, we compared model ﬁts to the                   condition (n = 27): reward × proximity: β = −0.14, SE = 0.029,
+data. In a formal model comparison, we found that the model                     CI95 = [−0.19, −0.082], p < 0.004; navigation condition (n = 27):
+including rest duration explained the data signiﬁcantly better                  reward × proximity: β = −0.15, SE = 0.029, CI95 = [−0.21,
+than the simpler model omitting rest duration (chi-square test; χ2              −0.089], p < 0.004; working memory condition (n = 23):
+(8) = 30.89, p = 0.014). This effect was selective to the 24-hour               reward × proximity: β = −0.13, SE = 0.032, CI95 = [−0.19,
+condition (multi-level logistic regression; delay condition ×                   −0.064], p < 0.004, for post hoc tests see Supplementary Table 3,
+
+NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications                                               5
+ARTICLE                                                                                                                      NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0
+
+
+
+    a                    24-hour condition
+                                                           15 seconds                                               20 seconds                                               25 seconds
+                        0.8                                              No reward
+                                                                         Reward
+
+                        0.6
+
+
+
+
+    Memory (hit rate)
+                        0.4
+                                      1                                                         1                                                         1
+
+                                      0                                                         0                                                         0
+
+                        0.2   Beta   −1                                                 Beta   −1                                                Beta    −1
+
+                                     −2                                                        −2                                                        −2
+
+                                     −3                                                        −3                                                        −3
+
+                        0.0               No reward   Reward                                        No reward   Reward                                        No reward   Reward
+
+
+                              1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                       1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                      1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+                                                                                                            Proximity (steps to end)
+
+    b                    15-minute condition
+                                                           15 seconds                                               20 seconds                                               25 seconds
+                        0.8
+                                                                         No reward
+                                                                         Reward
+
+                        0.6
+
+
+
+
+    Memory (hit rate)
+                        0.4
+                                      1                                                         1                                                         1
+
+                                      0                                                         0                                                         0
+
+                        0.2   Beta   −1                                                 Beta   −1
+                                                                                                                                                  Beta   −1
+
+                                     −2                                                        −2                                                        −2
+
+                                     −3                                                        −3                                                        −3
+
+                        0.0               No reward   Reward                                        No reward   Reward                                        No reward   Reward
+
+
+                              1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                       1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                      1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+                                                                                               Proximity (steps to end)
+
+Fig. 3 Reward proximity effect increases with longer post-encoding rest. (Experiment 1). a In the 24-hour condition (n = 23), we found that the duration of
+the rest break following each maze modulated the reward proximity effect, such that the interaction was stronger if the rest break following the maze was
+longer. b In the 15-minute condition (n = 21), we did not ﬁnd an effect of the duration of the rest break modulating the reward by proximity interaction. The
+direct comparison of the 24-hour and 15-minute conditions showed a signiﬁcant interaction (see Supplementary Table 1b for post hoc tests). The insets
+depict the beta coefﬁcients for the reward and no-reward conditions. The error bars represent the standard error of the reward × proximity interaction, and
+the dot plot overlay shows the reward and no-reward betas across participants
+
+
+
+see also Supplementary Note 1). The replication of this effect in                                                        during rest, as the effect was robust to three different distractor
+all three conditions, even under challenging cognitive loads,                                                            tasks during the rest period.
+suggests that the effect of reward on memory cannot be explained
+by rehearsal during these breaks.
+   Further, in all three conditions, we again found that the                                                             Retroactive prioritization of spatial memory by reward. If
+retroactive reward proximity effect was related to the duration of                                                       rewards retroactively prioritize memory to facilitate future deci-
+post-maze rest: speciﬁcally, the longer duration of the post-maze                                                        sions, in addition to affecting memory for the object seen in each
+interval was related to a stronger reward proximity effect,                                                              square, reward might also affect the location of each object,
+irrespective of the distractor task condition (see Supplementary                                                         contributing to the formation of a cognitive map of the maze
+Figure 4). Additionally, again we found that the model including                                                         environment. To test the retroactive effect of reward on spatial
+rest duration explained object memory performance better than                                                            memory, after participants completed the recognition memory
+the model without rest both in the target detection and working                                                          test, we administered a surprise memory test for the objects’
+memory conditions (chi-square test; target detection: χ2(8) =                                                            spatial location during memory encoding (Phase 3). In the spatial
+39.86, p = 0.0000034; working memory: χ2(8) = 45.41, p =                                                                 location memory test, an old object was randomly placed in the
+0.00000031) with a weaker effect in the same direction in the                                                            maze and the participant was instructed to move the object back
+navigation condition (navigation: χ2(8) = 13.57, p = 0.094). These                                                       to the square where the object was originally encoded (Fig. 5a).
+results replicate the previous ﬁnding that the duration of the post-                                                     We then transformed the number of steps between the original
+maze rest period increases the reward by proximity interaction                                                           (encoded) location and the remembered location into a con-
+and demonstrate that the effect of rest duration on the reward                                                           tinuous proportion correct measure (such that returning the
+proximity effect was not related to explicit rehearsal of objects                                                        object to the correct square was scored as a 1, and returning the
+
+
+6                                                        NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications
+NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0                                                                                                                                                                              ARTICLE
+
+    a                                               Target detection
+                                                                              b                                                          Navigation
+                                                                                                                                                                  c                                                Working memory
+
+
+
+
+                        0.7                                                                       0.7                                                                                  0.7
+
+
+
+                        0.6                                                                       0.6                                                                                  0.6
+
+
+
+
+    Memory (hit rate)                                                         Memory (hit rate)                                                                    Memory (hit rate)
+                        0.5                                                                       0.5                                                                                  0.5
+
+
+                                      0.6                                                                       0.6                                                                                  0.6
+
+                        0.4           0.3                                                         0.4           0.3                                                                    0.4           0.3
+
+                              Beta                                                                      Beta
+                                      0.0
+                                                                                                                                                                                             Beta
+                                                                                                                0.0                                                                                  0.0
+
+                                     −0.3                                                                      −0.3                                                                                 −0.3
+
+                                     −0.6                                                                      −0.6                                                                                 −0.6
+
+                        0.3                 No reward Reward                                      0.3                 No reward Reward                                                 0.3                 No reward Reward
+
+
+                              1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                                        1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                                                  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+                                        Sequential proximity (steps to end)                                           Sequential proximity (steps to end)                                                  Sequential proximity (steps to end)
+
+Fig. 4 Reward proximity effect is not due to strategic rehearsal. (Experiment 3) To rule out the possibility that the reward proximity effect was due to
+strategic rehearsal during the rest intervals, we conducted a follow-up experiment in which participants completed one of three distractor tasks during the
+rest breaks. a In the target detection condition (n = 27), participants were instructed to make a key response every time a target image appeared in a maze
+square, but not when a lure image (a dark grey square) appeared (top). Despite the distractor task, we found that rewards retroactively modulated
+memory, such that participants were more likely to remember objects that were more proximal to the reward (bottom). b In the navigation condition
+(n = 27), participants used the arrow keys to navigate to a target (top). We again replicated the reward proximity effect. c In the working memory condition
+(n = 23), participants were presented with a target (a conﬁguration of four randomly chosen colours in four randomly chosen squares) at the beginning of
+the rest interval and were instructed to make a key response to every presentation of this target conﬁguration, but no responses to non-target
+conﬁgurations (other combinations of colours and squares) (top). In the working memory condition, we again replicated the reward proximity effect
+(bottom). We did not ﬁnd a signiﬁcant effect of distractor condition on the reward by proximity interaction (target detection condition vs. navigation
+condition × reward × proximity; target detection condition vs. working memory condition × reward × proximity (see Supplementary Table 3a for post hoc
+tests). The insets depict the beta coefﬁcients for the reward and no-reward conditions. The error bars represent the standard error of the reward ×
+proximity interaction and the dot plot overlay shows the reward and no-reward betas across participants
+
+
+object to a square as far away as possible was scored as a 0, with                                                                          signiﬁcantly better than in the non-rewarded mazes. We found
+intermediary values in between).                                                                                                            qualitatively similar results when we repeated these analyses
+   We found that participants’ spatial memory performance was                                                                               measuring the memory performance in steps instead of the
+above chance (one-sample t test; chance = 0.5; data from all                                                                                proportion correct measure (see Supplement Note 3). While these
+Experiments combined: mean spatial memory (se) = 0.55 ±                                                                                     effects are small, in combination with the parallel effects of
+0.00030, t(145) = 13.35, p < 0.001). Paralleling the results from                                                                           reward on recognition memory, they suggest that spatial memory
+the recognition memory test, we found that reward retroactively                                                                             for the map of the environment is retroactively modulated by
+modulated spatial memory for sequentially proximal objects                                                                                  reward.
+(multi-level logistic regression; data from Experiments 1, 2, 3 and
+4, combined: reward × proximity: β = −0.0062, SE = 0.0022, t =
+−2.83, CI95 = [−0.010, −0.0018], p = 0.0032; Fig. 5b), such that                                                                            Discussion
+spatial location memory decreased as proximity to the end of the                                                                            Together, these ﬁndings demonstrate that both recognition
+maze increased for the no (or low) reward mazes (multi-level                                                                                memory and spatial memory for neutral events encountered
+logistic regression; Experiments 1–4 combined; 24-hour condi-                                                                               during goal-directed exploration are retroactively modulated by
+tions only; n = 146: proximity—reward mazes: β = −0.0047, SE                                                                                reward. The retroactive effect of reward on memory was graded,
+= 0.0032, t = −1.48; proximity—no (or low) reward mazes: β =                                                                                such that the objects closest to the reward were remembered best,
+0.0076, SE = 0.0031; t = 2.41). Additionally, in this model, we                                                                             and these effects only emerged after 24 hours. Moreover, this
+detected a main effect of reward (multi-level logistic regression;                                                                          selective prioritization of memory by reward was positively
+data from all four experiments combined: β = 0.0054, SE =                                                                                   modulated by the duration of brief rest periods immediately
+0.0022, t = 2.47, CI95 = [0.0011, 0.0095], p = 0.0032) such that                                                                            following exploration. These effects were replicated in six separate
+spatial location memory for objects from rewarded mazes was                                                                                 data sets in which we also demonstrated that the reward
+
+NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications                                                                                                                                     7
+ARTICLE                                                                            NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0
+
+
+
+    a                                                                                          b
+
+                                                                                                                0.65                                            No reward
+                                                                                                                                                                Reward
+
+                                                                                                                0.64
+
+
+
+
+                                                                                               Spatial memory
+                                                                                                                0.63
+
+
+                                                                                                                0.62
+                                                                                                                              4
+
+
+
+                                                                                                                       Beta
+                                                                                                                              2
+                                                                                                                0.61
+                                                                                                                              0
+
+
+
+                                                                                                                0.60              No reward   Reward
+                           Tim
+                              e                     Space
+                                                                                                                       1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+                                                                                                                                          Proximity (steps to end)
+
+
+Fig. 5 Rewards retroactively modulate spatial location memory. a Schematic of surprise spatial location memory test. An old object was randomly placed in
+a maze square, and participants were instructed to move the object back to the square where they originally saw the object by using arrow keys to move
+through the maze and then pressing the space bar to indicate the chosen location (self-paced). b Reward retroactively modulated spatial memory for
+sequentially proximal objects such that spatial location memory decreased as proximity to the end of the maze increased for the no (or low) reward mazes
+(Experiments 1–4 combined, 24-hour conditions only, n = 146). The inset depicts the beta coefﬁcients for the reward and no-reward conditions. The error
+bars represent the standard error of the reward × proximity interaction and the dot plot overlay shows the reward and no-reward betas across participants
+
+
+
+proximity effect on memory was not due the location of the maze               decision points that preceded it31. Together, these ﬁndings sug-
+outcome or to active rehearsal during the post-encoding periods.              gest a physiological mechanism by which reward could retro-
+   Our ﬁnding that memory is biased by sequential distance from               actively enhance memory for preceding sequences of neutral
+reward offers new insights into the mechanisms of both memory                 events. Our ﬁndings provide behavioural evidence in humans that
+and decision-making. First, our ﬁndings offer an important link               is consistent with this mechanism, demonstrating that reward has
+between goal-directed exploration, memory, and reward. Second,                a graded effect on memory, enhancing memory for events closer
+our ﬁndings are consistent with the idea that memories do not                 in time and space to the reward itself27.
+form a veridical representation of the world but instead are sys-                Replay ﬁndings in rodents also suggest that retroactive effects
+tematically modulated by motivationally signiﬁcant events. In                 of reward on memory may require time for consolidation before
+offering an explanation as to how memories are prioritized, our               their effects manifest in behaviour. In rodents, replay has also
+ﬁndings address fundamental questions in memory research                      been shown in periods of quiescence immediately following
+about what we remember and why. Our results speciﬁcally                       exploration22,23,40 and also during sleep67. Studies suggest that
+demonstrate that objects that were closest to reward outcomes                 replay at both time points is necessary for learning43–45. There-
+were retroactively prioritized in memory, rather than a general               fore, the time window immediately after reward receipt (seconds)
+and immediate reprioritization of memory. This selective prior-               as well as the longer time window during sleep after learning
+itization may help build world models that are well-suited to                 (hours) may work jointly to prioritize sequences of events that led
+support adaptive behaviour by facilitating efﬁcient, ﬂexible, pro-            to subsequent reward. Our behavioural data are consistent with
+spective choices in the future, such as ﬁnding a shortcut to get              the hypothesis that replay that occurs immediately after encoding
+back to a rewarded location faster28–30,51–57.                                may tag events for later consolidation61,63,68–70. Although each
+   These results raise questions about the speciﬁc brain                      replay event may occur very rapidly, questions remain regarding
+mechanisms that facilitate the retroactive reward proximity effect.           the necessary and sufﬁcient duration of rest and sleep post
+It is well established that the neurotransmitter dopamine signals             encoding. Our data suggest that the duration of the time window
+unexpected rewards58 and other motivationally relevant events59.              post encoding has an effect on later memory, even on the order of
+Dopamine is also known to facilitate synaptic long-term poten-                several seconds (ranging from 15 to 25). Indeed, there is some
+tiation, possibly through midbrain-hippocampal circuits1,60–63.               evidence that both replay in rodents23 and post-encoding reac-
+Our study further highlights the critical question of how unpre-              tivation in humans persist for prolonged durations following
+dictable reward information could retroactively modulate mem-                 encoding33–35.
+ory traces for previously neutral information. In spatial                        Finally, in addition to ﬁnding that memory is prioritized for
+navigation, hippocampal place cells replay the sequence of activity           items close to the reward, we also found some evidence for
+that unfolded during navigation during periods of rest that follow            deprioritized memory for objects that were closest to the no-
+it24,25,64,65, a process that is thought to facilitate memory con-            reward (or low reward) outcomes—in Experiments 2, 3 and 4 and
+solidation26. Replay activity has been linked to reward in previous           as a trend in Experiment 1. Although this ﬁnding was unexpected,
+animal research in two ways: ﬁrst, reward has been shown to                   it may be related to a recent report regarding the effects of reward
+increase reverse replay23,40,66. Second, replay immediately fol-              on neuronal replay23. Ambrose et al. found that increasing or
+lowing receipt of a reward in a maze has been shown to occur                  decreasing reward led to corresponding changes in the rate of
+concurrently with the ﬁring of midbrain dopamine neurons,                     reverse replay, while the rate of forward replay remained
+potentially providing a mechanism for reward information to                   unchanged. To the extent that similar processes may be hap-
+retroactively affect traces of the preceding spatial locations or             pening in our task, this may help explain why reward vs. no-
+
+8                          NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications
+NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0                                                                                                      ARTICLE
+
+reward outcomes would predominately affect memory for events                                 To create a subjective sense of exploration, we varied the number of objects
+                                                                                         presented within each maze, such that participants saw 3–15 unique objects per
+at the beginning of the maze, rather than only at maze end,                              maze (mean: 8.7 objects), with lengths matched across the reward and no-reward
+leading to a within-maze primacy effect for the no-reward (or low                        conditions. In total, participants were presented with 192 objects during the maze
+reward) mazes. Further studies are needed to test this possibility                       exploration phase. We pseudo-randomized the order of objects, maze lengths and
+directly.                                                                                maze outcomes.
+   In summary, our ﬁndings demonstrate that motivationally                                   Each maze was followed by a 15, 20 or 25 s rest break, designated by a ﬁxation
+                                                                                         cross. Participants were instructed to rest during this time. Following the rest break,
+relevant events retroactively prioritize memories for preceding                          the next maze began automatically.
+neutral experiences along a temporal-spatial gradient. As such,                              If, within a particular maze, a participant re-explored a square, the same object
+our ﬁndings provide important support for mechanisms of                                  was revealed so that the maze environment remained stable; however, we removed
+memory in service of decisions, and for how relational memory                            any object presented more than once from all analyses. If participants did not make
+                                                                                         a valid response within the allotted time (2 s), “Too Late” appeared at the top of the
+representations are modulated by reward to construct a world                             maze, and participants had to wait a full turn for their next move. Participants had
+model that can support ﬂexible, adaptive behaviour.                                      a low rate of repeated objects (3.18 ± 3.29% of all trials on average) or “Too Late”
+                                                                                         missed trials (4.75 ± 5.04% of all trials on average). If participants tried to navigate
+                                                                                         outside of the maze, beyond the 5 × 5 grid, the response was not accepted.
+Methods                                                                                      At the beginning of the experiment, participants completed two practice mazes
+Experiment 1. We designed Experiment 1 to answer three questions. (1) Do
+                                                                                         (one that ended with a gold coin and one that did not) with abstract shapes instead
+rewards exert a retroactive and graded effect on memory that varies as a function of
+                                                                                         of objects. They were then paid a bonus $1 for the gold coin found during the
+the object’s sequential proximity to reward? (2) Does the reward proximity effect
+                                                                                         practice, and the experimenter answered any questions.
+depend on consolidation? and (3) Do longer post-encoding rest intervals result in a
+                                                                                             After completing the maze exploration task, participants received an $11 bonus
+greater reward proximity effect? To address these questions, we designed a task in
+                                                                                         for the 11 gold coins found. Then, participants completed the tridimensional
+which participants explored a series of mazes, half of which ended in reward and
+                                                                                         personality questionnaire (TPQ) so that the participants in the 15-minute
+half of which ended with no reward. Critically, at each step of the maze participants
+                                                                                         condition would have a brief intermission between encoding and test. The results
+were incidentally presented with pictures of trial-unique objects; in this way,
+                                                                                         of the TPQ have not been analysed.
+objects varied in their proximity to the end of the maze (either reward or no
+                                                                                             In the 15-minute condition, participants began the memory test after
+reward). Then, either 15 min or 24 h later, we gave a surprise recognition memory
+                                                                                         completing the TPQ (∼15 min after the completion of encoding); in the 24-hour
+test for these objects. Since participants did not know the outcome of the maze at
+                                                                                         condition, participants began the memory test 24 h (± 2 h) from the beginning of
+the time of incidental object encoding, any modulation of memory by reward is
+                                                                                         the maze exploration (incidental encoding) task.
+necessarily retroactive.
+                                                                                             Phase 2—Surprise recognition memory test: In the second phase, we surprised
+    Participants: We recruited and tested participants from the Columbia
+                                                                                         participants with a recognition memory test for the object pictures incidentally
+University community in accordance with a protocol approved by Columbia
+                                                                                         presented during the maze exploration task. We presented the participant with 288
+University’s Morningside Institutional Review Board. All participants provided
+                                                                                         objects one at a time, consisting of all 192 old objects displayed during the maze
+informed consent. Participants were excluded if they reported any psychiatric
+                                                                                         exploration task and only 96 new lure objects to shorten duration of the memory
+diagnoses and/or use of psychoactive medications, had previously participated in a
+                                                                                         test. On each trial, the object appeared for 1.5 s. Then, “Old” and “New” appeared
+similar experiment, were non-compliant with the experimental protocol (e.g. did
+                                                                                         on the bottom of the screen, under the picture, to prompt the participant to
+not show for the second session of the experiment), or if there were technical errors
+                                                                                         indicate his or her memory response, using the left and right arrow keys,
+in data collection. Participants were compensated $12/h for their time and were
+                                                                                         respectively. After responding, we queried the participant’s conﬁdence, as is
+paid a cash bonus based on the number of gold coins found (unbeknownst to the
+                                                                                         standard practice for subsequent memory tasks. The scale “guess (1) pretty certain
+participants, this was always one gold coin during the practice and 11 gold coins
+                                                                                         (2) very certain (3) completely certain (4)” appeared at the bottom of the screen,
+during the task, for $12 total).
+                                                                                         and the participant indicated the conﬁdence of his or her memory judgement using
+    For Experiment 1, we recruited 51 participants. We excluded ﬁve participants
+                                                                                         the 1 to 4 keys (see Supplementary Methods for instructions). Participant responses
+due to technical errors, one participant for a self-reported psychiatric diagnosis and
+                                                                                         in the recognition memory test were self-paced.
+psychoactive medication, and one participant for previously participating in a
+                                                                                             Phase 3—Surprise spatial location memory test: In the third phase, we
+similar task, leaving 44 participants (29 female, mean age (SD): 24.6 ± 6.3 years). Of
+                                                                                         administered a surprise spatial location memory test to see if participants’ memory
+these participants, 23 were assigned to the 24-hour condition, and 21 were assigned
+                                                                                         for a given object’s encoded location was retroactively modulated by reward. We
+to the 15-minute condition.
+                                                                                         presented an old object in an otherwise blank maze, and the participants’ task was
+    Materials: We tested participants in individual testing rooms and presented the
+                                                                                         to move the object back to its encoded location. Participants were instructed that if
+computerized tasks on a 21-inch iMac, using the Psychtoolbox (Brainard, D.H.
+                                                                                         they did not remember the exact square, they should move the object as close as
+(1997)) package in MATLAB. Participants indicated their responses on a standard
+                                                                                         possible to the encoded location to minimize the distance between the remembered
+keyboard. The experiment included a total of 288 unique object pictures: 192
+                                                                                         location and actual encoded location (see Supplementary Methods for
+objects displayed during the maze exploration task and an additional 96 objects
+                                                                                         instructions).
+presented as lures for the subsequent memory task. The gold coin stimulus was a
+                                                                                             On each trial, an old object appeared in a randomly chosen maze square; the
+picture of the Liberty side of a United States Zachary Taylor gold dollar (image
+                                                                                         encoded location was never chosen as the initial square. Then the participant used
+from the United States Mint) presented on a white background.
+                                                                                         the arrow keys to move the object through the maze until the object was in the
+    Procedure: Participants completed the maze exploration incidental encoding
+                                                                                         remembered maze square, which the participant indicated by pressing the space
+task (Phase 1; Fig. 1a, b), a surprise recognition memory test (Phase 2; Fig. 1c),
+                                                                                         bar. After making a choice, the participant indicated his or her conﬁdence on the
+which began either 15 minutes or 24 hours after the maze exploration task and a
+                                                                                         scale “guess (1) pretty certain (2) very certain (3) completely certain (4)”, which
+surprise spatial location memory test (Phase 3, Fig. 5a).
+                                                                                         appeared at the bottom of the screen, using the 1 to 4 keys. The spatial location
+    Phase 1—Maze exploration (incidental encoding) task: The experimenter
+                                                                                         memory test was self-paced.
+instructed participants that the goal of the task was to explore a series of mazes
+                                                                                             For Experiment 1, participants completed 60 spatial location memory trials. We
+(5 × 5 grids) searching for a gold coin, each worth a $1 reward (see Supplementary
+                                                                                         randomly selected 60 objects that were correctly identiﬁed as old objects during the
+Methods for instructions). Participants explored 22 mazes. Unbeknownst to them,
+                                                                                         Phase 2: recognition memory test. If a participant did not have enough hit trials (in
+we controlled the outcomes so that they found the gold coin in half of the mazes
+                                                                                         Experiment 1, this applied to two participants in the 24-hour condition), the
+(11 reward mazes, 11 no-reward mazes).
+                                                                                         balance of trials was ﬁlled with miss trials, and these trials were removed from
+    Each maze began by displaying the 5 × 5 grid with all 25 locations ﬁlled with
+                                                                                         subsequent analyses.
+blank, grey-patterned squares. The participants’ square location was indicated with
+                                                                                             A subset of participants completed a reward memory test (results not reported).
+a black frame. A square was randomly chosen for the participants’ start location; no
+                                                                                         Then, each participant completed a written post-test questionnaire, which veriﬁed
+object was revealed in this start square. Then participants freely navigated to an
+                                                                                         that the participant understood the task instructions and assessed their subjective
+adjacent square—up, down, left or right—by pressing the corresponding arrow key.
+                                                                                         experiences of the experiment, as well as a demographic form. Finally, participants
+This choice shifted the black location frame to the selected location and revealed an
+                                                                                         were compensated for their time for all phases of the task.
+object in that square. Each object was presented for 2.5 s, after which we replaced
+the object with a white square for 0–12 s (jittered, mean 2 s). The next choice
+period was signalled by the square returning to the grey background colour, after        Experiment 2. We conducted Experiment 2 to test if both the reward proximity
+which the participant had 2 s to choose where to move next. Participants were            effect and reward proximity modulation by rest duration results from the 24-hour
+unaware that each maze had a predetermined length and outcome. After a                   condition of Experiment 1 replicated in a second sample. We repeated the exact
+participant explored the pre-allocated number of steps (i.e. squares explored or         same experiment in a second sample of participants. For Experiment 2, Phase 1
+objects seen) for a given maze, he or she was presented with the maze outcome: for       (maze exploration incidental encoding task) and Phase 2 (surprise recognition
+rewarded mazes, this was a gold coin; for non-rewarded mazes, “MAZE OVER”                memory test) were identical to Experiment 1; Phase 3 (surprise spatial location
+appeared at top of the screen. The outcome (the gold coin or “MAZE OVER”)                memory test) was the same as Experiment 1, except that participants completed
+appeared for 2 s.                                                                        90 spatial location memory trials, instead of 60.
+
+NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications                                                                   9
+ARTICLE                                                                                         NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0
+
+
+    In Experiment 2, participants had a low rate of repeated objects (2.42 ± 3.04% of     of the screen. A jittered interval (mean: 2.3 s) with a blank maze grid separated
+all trials on average) or “Too Late” missed trials (4.61 ± 5.36% of all trials on         trials.
+average).                                                                                     Spatial navigation task: Participants were instructed that a target would appear
+    Participants: For Experiment 2, we recruited 25 participants. We excluded two         in a blank maze and that they should use the up, down, left and right arrow keys to
+participants due to self-reported psychiatric diagnoses and/or psychoactive               navigate to the target (again, a black and white bulls eye image). Throughout the
+medication, one participant for not showing up to the second session (i.e. the            post-maze interval, a blank maze was presented, in which a target would appear in
+memory test), and one participant for refusing to turn off his mobile phone during        a randomly chosen square within the maze. The participants’ starting location was
+the maze encoding task, resulting in 21 participants (12 female; mean age (SD):           indicated with a white frame surrounding another randomly chosen square.
+25.7 ± 5.1 years). Due to technical errors, only 20 participants completed the Phase      Participants had 2 s to make a navigational choice. If participants did not make a
+3: surprise spatial location memory test.                                                 choice within the response window, a warning appeared at the top of the screen.
+                                                                                          The next location square would turn white for 0.5–1.5 s (mean: 1.25 s). The next
+                                                                                          choice period was signalled by the square returning to the grey background colour.
+Experiment 3. In Experiments 1 and 2, the reward maze outcome (i.e. gold coin)            Participants navigated to a series of targets for the duration of the inter-maze
+was always presented in a maze square and the no-reward outcome (i.e. maze over)          interval.
+was always presented above the maze. In these experiments we cannot dis-                      Working memory task: Participants were instructed that at the beginning of the
+ambiguate whether the reward proximity effect was caused by reward or by the              post-maze interval, a target would appear and that they should press the up arrow
+location of the maze outcome, and consequently, we conducted Experiment 3 to              any time an identical probe appeared during the series of probe stimuli that
+test whether the reward proximity effect was due to reward modulation by com-             followed. The target was a blank maze with four randomly chosen squares
+paring high vs. low rewards, always presented in the last square of the maze. In          appearing in colour (any combination of red, orange, yellow, green, blue or purple,
+Experiment 3, participants had a low rate of repeated objects (2.34 ± 3.89% of all        randomly chosen). Next, a series of probe stimuli appeared for 1.75 s: targets (20%),
+trials on average) or “Too Late” missed trials (6.13 ± 2.57% of all trials on average).   location lures (the same locations as the target, but different colours, 10%), colour
+    Participants: For Experiment 3, we recruited 42 participants. We excluded one         lures (the same colours as the target, but different locations, 10%), and other lures
+participant due to technical error, six participants due to self-reported psychiatric     (50%). A novel target was used after each maze.
+diagnoses and/or psychoactive medication, one participant for not showing up to
+the second session (i.e. the memory tests), one participant for previously                Analyses. We conducted all pre-processing in Matlab and analyses in R. Since our
+participating in a similar task, and one participant for misrepresenting his or her       goal was to relate memory for a single item based on trial-by-trial variables such as
+age (older than 35-years-old), resulting in 32 participants (20 female; mean age          reward and proximity, the majority of the recognition memory analyses we report
+(SD): 24.0 ± 4.7 years). Due to technical errors, only 28 participants completed the      in the manuscript include only responses for old objects, as the lures were not
+Phase 3 surprise spatial location memory test. For Experiment 3, participants were        associated with the necessary trial-by-trial variables. For the analyses of recognition
+compensated $12/h for their time and $13.20 bonus ($1.10 for the practice and             memory (Phase 2), we used a multi-level logistic regression model to predict hits
+$12.10 for the maze exploration encoding task).                                           (i.e. an old object correctly identiﬁed as old) in R (glmer, in the lmer4 package).
+    Materials: For Experiment 3, the stimuli were identical to the stimuli used in            For the analyses of spatial location memory (Phase 3), we operationalized
+Experiment 1, except that participants were additionally presented with a small           spatial memory by measuring the number of steps between the encoded location
+dime (heads side on a white background) to signify the end of a low reward maze.          and the remembered location, and then, because the maximum possible error
+    Procedure: To control for the effect of outcome location on the retroactive effect    varied as a function of the object’s original encoding location (i.e. it is possible to
+of reward effect, we conducted Experiment 3, which replicated the 24-hour                 have an error of eight steps for an object encoded in the corner, but only four steps
+condition of Experiment 1, except that we replaced the no-reward maze over                away from an object encoded in the centre of the maze), we scaled each error by the
+condition with a low reward condition. This way, the maze outcome—either a gold           maximum possible error for that encoded location. Then we subtracted this score
+coin (still worth a bonus $1) or a dime (worth a bonus $0.10)—was always                  from 1 so that each trial was given a location memory score ranging from 0 (the
+presented in a maze square. The instructions were the same, except that the               remembered location was as far away as possible from the encoded location) to 1
+instructions for the Phase 1 maze exploration (incidental encoding) task were             (the encoded location was remembered correctly). Additionally, we also ran a
+modiﬁed: “In each maze, either a gold dollar coin or a dime is hidden. You will           parallel set of analyses that used the raw spatial location memory error. For the
+navigate through each maze to ﬁnd the hidden coin. You will be paid a $1 bonus            spatial location memory analyses, we only included trials for which the participant
+for every gold coin that you ﬁnd. You will be paid 10 cents for every dime that you       correctly identiﬁed the object as an old object (i.e. a hit) during the recognition
+ﬁnd.”                                                                                     memory test (Phase 2).
+                                                                                              We operationalized proximity as the number of sequential steps between the
+                                                                                          object and the outcome (reward or no reward), such that the object seen
+Experiment 4. We conducted Experiment 4 to test whether the reward proximity              immediately before the maze end was one step away, the object before that was two
+effect and the reward proximity by rest duration effect were supported by strategic       steps away, and so forth up to ﬁfteen steps away. We operationalized spatial
+rehearsal during the post-encoding rest breaks. Experiment 4 was identical to the         proximity as the number of maze steps, in any direction, between an object and the
+24-hour condition of Experiment 1 and to Experiment 2, except that during the             end square (minimum one step, maximum eight steps). Any object seen more than
+maze encoding task, we replaced the rest breaks with one of three distractor tasks        once during maze exploration due to a participant retracing his or her step was
+designed to interfere with strategic rehearsal at different levels of cognitive difﬁ-     removed from all analyses.
+culty: a target detection task, a spatial navigation task, and a working memory task.         For the models, reward was effect-coded (1 for reward, −1 for no reward or low
+In Experiment 4, participants had a low rate of repeated objects (2.25 ± 2.62% of all     reward), proximity was mean-centred and scaled by subject, spatial proximity was
+trials on average) or “Too Late” missed trials (4.70 ± 5.03% of all trials on average).   mean-centred and scaled by subject, and rest duration was mean-centred and
+    Participants: For Experiment 4, we recruited 88 participants. We excluded ﬁve         scaled by subject. In Experiment 1, the delay condition was effect-coded (1 for 24
+participants due to self-reported psychiatric diagnoses and/or psychoactive               hour, −1 for 15 minute), and in Experiment 4, the distractor condition was coded
+medication, four participants due to technical errors, and two participants for           as a factor. For the spatial location memory test, we additionally included
+previously participating in a similar task, resulting in 77 participants (43 female,      Experiment, coded as a factor, as a predictor.
+mean age (SD): 23.9 ± 5.0 years). Of these, we assigned 27 participants to the target         In the main reward × proximity interactions, we ﬁt separate intercept, reward,
+detection task, 27 participants to the spatial navigation condition, and 23               proximity, and reward × proximity interaction effects for each subject. For the
+participants to the working memory condition. Due to technical errors, only 75            models that included rest duration, we additionally added random effects for rest,
+participants completed the Phase 3: surprise spatial location memory test.                the rest × reward interaction, the rest × proximity interaction, and the rest ×
+    Procedure: Experiment 4 was identical to the 24-hour condition of Experiment          reward × proximity interaction. We did not model correlations between the
+1, except that during the 15, 20 or 25-s intervals following each maze, participants      random effects across subjects. Models that did not converge were rerun using the
+performed one of three distractor tasks with varying levels of cognitive load             bobyqa optimizer increased to 1,000,000 iterations.
+(described below) designed to prohibit strategic rehearsal during the breaks. In the          We estimated the conﬁdence intervals using the conﬁnt.merMod function and
+practice session, participants practiced the distractor task following each of the two    the p-values using the bootMer function (both from the lmer4 package) run with
+practice mazes. To help participants differentiate between the maze encoding task         2500 iterations. All p-values are two-tailed. To compare the model ﬁts, we used
+and the distractor task, at the onset of the distractor task, the screen’s background     likelihood ratio tests implemented with the anova function.
+colour changed from the light grey used during the maze exploration to a darker               To ensure that our results were not due to modelling the data using a mixed
+grey.                                                                                     effect model, we additionally ﬁt a separate reward × proximity model to each
+    Target detection task: Participants were instructed to press the up arrow key         participant’s data so that subject is treated as a ﬁxed effect. We then used a linear
+each time a target (a black and white bulls eye image) appeared. Throughout the           regression model to ﬁt the reward × proximity interaction effect by group (1 for 24
+post-maze interval, a blank maze grid was presented. Intermittently, a stimulus—          hour, −1 for 15 minute) across subjects.
+either the target (25% of trials) or a lure (a different coloured grey square, 75% of
+trials)—appeared in a randomly determined square within the maze. The stimulus
+was presented for 2 s, and the participant needed to respond to the target while the      Data availability
+stimulus remained on the screen. If the participant did not respond within the            The data sets collected for these experiments and data analysis code are available in
+allotted time or if an inaccurate response was made, a warning appeared at the top        the Open Science Framework repository, https://doi.org/10.17605/OSF.IO/GZ9XE.
+
+10                              NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications
+NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0                                                                                                  ARTICLE
+
+Received: 15 September 2017 Accepted: 24 October 2018                                   29. Pfeiffer, B. E. & Foster, D. J. Hippocampal place-cell sequences depict future
+                                                                                            paths to remembered goals. Nature 497, 74–81 (2014).
+                                                                                        30. Ólafsdóttir, H. F., Barry, C., Saleem, A. B., Hassabis, D. & Spiers, H. J.
+                                                                                            Hippocampal place cells construct reward related sequences through
+                                                                                            unexplored space. eLife 4, 682 (2015).
+                                                                                        31. Gomperts, S. N., Kloosterman, F., Wilson, M. A. & Eichenbaum, H. VTA
+References                                                                                  neurons coordinate with the hippocampal reactivation of spatial experience.
+1.    Shohamy, D. & Adcock, R. A. Dopamine and adaptive memory. Trends Cog.                 eLife 4, e05360 (2015).
+      Sci. 14, 464–472 (2010).                                                          32. Brzosko, Z., Schultz, W., Paulsen, O. & Bartos, M. Retroactive modulation of
+2.    Adcock, R. A., Thangavel, A., Whitﬁeld-Gabrieli, S., Knutson, B. & Gabrieli, J.       spike timing-dependent plasticity by dopamine. eLife 4, e09685 (2015).
+      D. E. Reward-motivated learning: mesolimbic activation precedes memory            33. Tambini, A., Ketz, N. & Davachi, L. Enhanced brain correlations during rest
+      formation. Neuron 50, 507–517 (2006).                                                 are related to memory for recent experiences. Neuron 65, 280–290 (2010).
+3.    Wittmann, B. C., Bunzeck, N., Dolan, R. J. & Duzel, E. Anticipation of novelty    34. Tambini, A. & Davachi, L. Persistence of hippocampal multivoxel patterns
+      recruits reward system and hippocampus while promoting recollection.                  into postencoding rest is related to memory. Proc. Natl Acad. Sci. USA 110,
+      Neuroimage 38, 194–202 (2007).                                                        19591–19596 (2013).
+4.    Gruber, M. J., Ritchey, M., Wang, S.-F., Doss, M. K. & Ranganath, C. Post-        35. Staresina, B. P., Alink, A., Kriegeskorte, N. & Henson, R. N. Awake
+      learning hippocampal dynamics promote preferential retention of rewarding             reactivation predicts memory in humans. Proc. Natl Acad. Sci. USA 110,
+      Events. Neuron 89, 1110–1120 (2016).                                                  21159–21164 (2013).
+5.    Daw, N. D., Gershman, S. J., Seymour, B., Dayan, P. & Dolan, R. J. Model-         36. Stickgold, R. & Walker, M. P. Sleep-dependent memory triage: evolving
+      based inﬂuences on humans’ choices and striatal prediction errors. Neuron 69,         generalization through selective processing. Nat. Neurosci. 16, 139–145
+      1204–1215 (2011).                                                                     (2013).
+6.    Daw, N. D., Niv, Y. & Dayan, P. Uncertainty-based competition between             37. Payne, J. D., Stickgold, R., Swanberg, K. & Kensinger, E. A. Sleep preferentially
+      prefrontal and dorsolateral striatal systems for behavioral control. Nat.             enhances memory for emotional Components of Scenes. Psychol. Sci. 19,
+      Neurosci. 8, 1704–1711 (2005).                                                        781–788 (2008).
+7.    Dolan, R. J. & Dayan, P. Goals and habits in the brain. Neuron 80, 312–325        38. Bendor, D. & Wilson, M. A. Biasing the content of hippocampal replay during
+      (2013).                                                                               sleep. Nat. Neurosci. 15, 1439–1444 (2012).
+8.    Shohamy, D. & Daw, N. D. Integrating memories to guide decisions. Curr.           39. Oudiette, D., Antony, J. W., Creery, J. D. & Paller, K. A. The role of memory
+      Opin. Behav. Sci. 5, 85–90 (2015).                                                    reactivation during wakefulness and sleep in determining which memories
+9.    Gershman, S. J. & Daw, N. D. Reinforcement learning and episodic memory in            endure. J. Neurosci. 33, 6672–6678 (2013).
+      humans and animals: an integrative framework. Annu. Rev. Psychol. 68,             40. Foster, D. J. & Wilson, M. A. Reverse replay of behavioural sequences in
+      101–128 (2017).                                                                       hippocampal place cells during the awake state. Nature 440, 680–683 (2006).
+10.   Stachenfeld, K. L., Botvinick, M. M. & Gershman, S. J. The hippocampus as a       41. Wilson, M. & McNaughton, B. Reactivation of hippocampal ensemble
+      predictive map. Nat. Neurosci. 20, 1643–1653 (2017).                                  memories during sleep. Science 265, 676–679 (1994).
+11.   Graves, A. et al. Hybrid computing using a neural network with dynamic            42. Ji, D. & Wilson, M. A. Coordinated memory replay in the visual cortex and
+      external memory. Nature 538, 471–476 (2016).                                          hippocampus during sleep. Nat. Neurosci. 10, 100–107 (2007).
+12.   Mnih, V. et al. Human-level control through deep reinforcement learning.          43. Jadhav, S. P., Kemere, C., German, P. W. & Frank, L. M. Awake hippocampal
+      Nature 518, 529–533 (2015).                                                           sharp-wave ripples support spatial memory. Science 336, 1454–1458 (2012).
+13.   Wimmer, G. E. & Shohamy, D. Preference by association: how memory                 44. Girardeau, G., Benchenane, K., Wiener, S. I., Buzsáki, G. & Zugaro, M. B.
+      mechanisms in the hippocampus bias decisions. Science 338, 270–273 (2012).            Selective suppression of hippocampal ripples impairs spatial memory. Nat.
+14.   Konkel, A. & Cohen, N. J. Relational memory and the hippocampus:                      Neurosci. 12, 1222–1223 (2009).
+      representations and methods. Front. Neurosci. 3, 166–174 (2009).                  45. Ego-Stengel, V. & Wilson, M. A. Disruption of ripple-associated hippocampal
+15.   Davachi, L. Item, context and relational episodic encoding in humans. Curr.           activity during rest impairs spatial learning in the rat. Hippocampus 20, 1–10
+      Opin. Neurobiol. 16, 693–700 (2006).                                                  (2009).
+16.   Miller, K. J., Botvinick, M. M. & Brody, C. D. Dorsal hippocampus contributes     46. Murty, V. P., LaBar, K. S. & Adcock, R. A. Threat of punishment motivates
+      to model-based planning. Nat. Neurosci. 20, 1269–1276 (2017).                         memory encoding via amygdala, not midbrain, interactions with the medial
+17.   Dusek, J. A. & Eichenbaum, H. The hippocampus and memory for orderly                  temporal lobe. J. Neurosci. 32, 8969–8976 (2012).
+      stimulus relations. Proc. Natl Acad. Sci. USA 94, 7109–7114 (1997).               47. Ritchey, M., Murty, V. P. & Dunsmoor, J. E. Adaptive memory systems for
+18.   Gershman, S. J., Moore, C. D., Todd, M. T., Norman, K. A. & Sederberg, P. B.          remembering the salient and the seemingly mundane. Behav. Brain Sci. 39,
+      The successor representation and temporal context. Neural Comput. 24,                 391 (2016).
+      1553–1568 (2012).                                                                 48. Craig, M., Dewar, M., Sala, Della, S. & Wolbers, T. Rest boosts the long‐term
+19.   Dunsmoor, J. E., Murty, V. P., Davachi, L. & Phelps, E. A. Emotional learning         retention of spatial associative and temporal order information. Hippocampus
+      selectively and retroactively strengthens memories for related events. Nature         25, 1017–1027 (2015).
+      520, 345–348 (2015).                                                              49. Schlichting, M. L. & Preston, A. R. Hippocampal–medial prefrontal circuit
+20.   Patil, A., Murty, V. P., Dunsmoor, J. E., Phelps, E. A. & Davachi, L. Reward          supports memory updating during learning and post-encoding rest. Neurobiol.
+      retroactively enhances memory consolidation for related items. Learn. Mem.            Learn. Mem. 134, 91–106 (2016).
+      24, 65–69 (2017).                                                                 50. Rudoy, J. D., Voss, J. L., Westerberg, C. E. & Paller, K. A. Strengthening
+21.   Murayama, K. & Kuhbandner, C. Money enhances memory consolidation—                    individual memories by reactivating them during sleep. Science 326,
+      but only for boring material. Cognition 119, 120–124 (2011).                          1079–1079 (2009).
+22.   Singer, A. C. & Frank, L. M. Rewarded outcomes enhance reactivation of            51. Gupta, A. S., van der Meer, M. & Touretzky, D. S. Hippocampal replay is not a
+      experience in the hippocampus. Neuron 64, 910–921 (2009).                             simple function of experience. Neuron 65, 695–705 (2010).
+23.   Ambrose, R. E., Pfeiffer, B. E. & Foster, D. J. Reverse replay of hippocampal     52. Brown, T. I. et al. Prospective representation of navigational goals in the
+      place cells is uniquely modulated by changing reward. Neuron 91, 1–26                 human hippocampus. Science 352, 1323–1326 (2016).
+      (2016).                                                                           53. George Dragoi, S. T. Preplay of future place cell sequences by hippocampal
+24.   O’Neill, J., Pleydell-Bouverie, B., Dupret, D. & Csicsvari, J. Play it again:         cellular assemblies. Nature 469, 397–401 (2011).
+      reactivation of waking experience and memory. Trends Neurosci. 33, 220–229        54. Dragoi, G. & Tonegawa, S. Distinct preplay of multiple novel spatial
+      (2010).                                                                               experiences in the rat. Proc. Natl Acad. Sci. USA 110, 9100–9105 (2013).
+25.   Roumis, D. K. & Frank, L. M. Hippocampal sharp-wave ripples in waking and         55. Redish, A. D. Vicarious trial and error. Nat. Rev. Neurosci. 17, 147–159
+      sleeping states. Curr. Opin. Neurobiol. 35, 6–12 (2015).                              (2016).
+26.   Carr, M. F., Jadhav, S. P. & Frank, L. M. Hippocampal replay in the awake         56. Buckner, R. L. The role of the hippocampus in prediction and imagination.
+      state: a potential substrate for memory consolidation and retrieval. Nat.             Annu. Rev. Psychol. 61, 27–48 (2010).
+      Neurosci. 14, 147–153 (2011).                                                     57. Silva, D., Feng, T. & Foster, D. J. Trajectory events across hippocampal place
+27.   Atherton, L. A., Dupret, D. & Mellor, J. R. Memory trace replay: the shaping of       cells require previous experience. Nat. Neurosci. 18, 1772–9 (2015).
+      memory consolidation by neuromodulation. Trends Neurosci. 38, 560–570             58. Schultz, W., Dayan, P. & Montague, P. R. A neural substrate of prediction and
+      (2015).                                                                               reward. Science 275, 1593–1599 (1997).
+28.   Johnson, A. & Redish, A. D. Neural ensembles in CA3 transiently encode            59. Bromberg-Martin, E. S., Matsumoto, M. & Hikosaka, O. Dopamine in
+      paths forward of the animal at a decision point. J. Neurosci. 27, 12176–12189         motivational control: rewarding, aversive, and alerting. Neuron 68, 815–834
+      (2007).                                                                               (2010).
+
+
+
+NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications                                                              11
+ARTICLE                                                                                         NATURE COMMUNICATIONS | DOI: 10.1038/s41467-018-07280-0
+
+
+60. Rossato, J. I., Bevilaqua, L. R. M., Izquierdo, I., Medina, J. H. & Cammarota,        and Camilla van Geen for their help with data collection; and Eileen Hartnett and
+    M. Dopamine controls persistence of long-term memory storage. Science 325,            Camilla van Geen for comments on an earlier draft.
+    1017–1020 (2009).
+61. Bethus, I., Tse, D. & Morris, R. G. M. Dopamine and memory: modulation of             Author contributions
+    the persistence of memory for novel hippocampal NMDA receptor-dependent               E.K.B., G.E.W and D.S designed the experiment. G.E.W and E.K.B. programmed the
+    paired associates. J. Neurosci. 30, 1610–1618 (2010).                                 experiment. E.K.B. supervised data collection. E.K.B. performed the data analysis. E.K.B.,
+62. O’Carroll, C. M., Martin, S. J., Sandin, J., Frenguelli, B. & Morris, R. G. M.        G.E.W. and D.S. wrote the manuscript.
+    Dopaminergic modulation of the persistence of one-trial hippocampus-
+    dependent memory. Learn. Mem. 13, 760–769 (2006).
+63. Lisman, J., Grace, A. A. & Duzel, E. A neoHebbian framework for episodic              Additional information
+    memory; role of dopamine-dependent late LTP. Trends Neurosci. 34, 536–547             Supplementary Information accompanies this paper at https://doi.org/10.1038/s41467-
+    (2011).                                                                               018-07280-0.
+64. Pastalkova, E., Itskov, V., Amarasingham, A. & Buzsáki, G. Internally
+    generated cell assembly sequences in the rat hippocampus. Science 321,                Competing interests: The authors declare no competing interests.
+    1322–1327 (2008).
+65. Nakashiba, T., Buhl, D. L., McHugh, T. J. & Tonegawa, S. Hippocampal CA3              Reprints and permission information is available online at http://npg.nature.com/
+    output Is crucial for ripple-associated reactivation and consolidation of             reprintsandpermissions/
+    memory. Neuron 62, 781–787 (2009).
+66. Diba, K. & Buzsáki, G. Forward and reverse hippocampal place-cell sequences
+    during ripples. Nat. Neurosci. 10, 1241–1242 (2007).
+                                                                                          Publisher’s note: Springer Nature remains neutral with regard to jurisdictional claims in
+67. McNamara, C. G., Tejero-Cantero, Á., Trouche, S., Campo-Urriza, N. &
+                                                                                          published maps and institutional afﬁliations.
+    Dupret, D. Dopaminergic neurons promote hippocampal reactivation and
+    spatial memory persistence. Nat. Neurosci. 17, 1658–1660 (2014).
+68. Frey, S. & Frey, J. U. In Essence of Memory 169, 117–143 (Elsevier,
+    Amsterdam, 2008).
+                                                                                                            Open Access This article is licensed under a Creative Commons
+69. Redondo, R. L. & Morris, R. G. M. Making memories last: the synaptic tagging
+                                                                                                            Attribution 4.0 International License, which permits use, sharing,
+    and capture hypothesis. Nat. Rev. Neurosci. 12, 17–30 (2011).
+                                                                                          adaptation, distribution and reproduction in any medium or format, as long as you give
+70. Frey, U. & Morris, R. G. M. Synaptic tagging and long-term potentiation.
+                                                                                          appropriate credit to the original author(s) and the source, provide a link to the Creative
+    Nature 385, 533–536 (1997).
+                                                                                          Commons license, and indicate if changes were made. The images or other third party
+                                                                                          material in this article are included in the article’s Creative Commons license, unless
+                                                                                          indicated otherwise in a credit line to the material. If material is not included in the
+Acknowledgements                                                                          article’s Creative Commons license and your intended use is not permitted by statutory
+This research was supported by the National Institute of Health (5R01DA038891 to D.       regulation or exceeds the permitted use, you will need to obtain permission directly from
+S.), the McKnight Foundation (MCKNGT CU16-0460 to D.S.) and the National Science          the copyright holder. To view a copy of this license, visit http://creativecommons.org/
+Foundation (Career Award BCS-0955494 to D.S. and Graduate Research Fellowship             licenses/by/4.0/.
+DGE-1144155 to E.K.B.). We thank Mariam Aly, Niall Bolger, Nathaniel Daw, Katherine
+Duncan, Raphael Gerraty, Greg Jensen, Dave Krantz, and Travis Riddle for insightful
+conversations and advice; Sadie Bennett, Adam Litt, Lucy Owen, Anuya Patil, Blair Vail,   © The Author(s) 2018
+
+
+
+
+12                              NATURE COMMUNICATIONS | (2018)9:4886 | DOI: 10.1038/s41467-018-07280-0 | www.nature.com/naturecommunications
+

@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display.readers import StateReader, ghost_read
+from artifacts.pacman_display.readers import StateReader, ghost_read
 
 HERE = Path(__file__).resolve().parent
 IMP = importlib.import_module

@@ -1,0 +1,108 @@
+{
+  "codes": 256,
+  "optimum_sum": 1.1645406673700396,
+  "optimal_codes": [
+    {
+      "code": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "observation_risk": 0.6931471805599453,
+      "outcome_risk": 0.47139348681009424,
+      "sum_risk": 1.1645406673700396,
+      "decision_accuracy": 0.9
+    },
+    {
+      "code": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "observation_risk": 0.6931471805599453,
+      "outcome_risk": 0.47139348681009424,
+      "sum_risk": 1.1645406673700396,
+      "decision_accuracy": 0.9
+    },
+    {
+      "code": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "observation_risk": 0.6931471805599453,
+      "outcome_risk": 0.47139348681009424,
+      "sum_risk": 1.1645406673700396,
+      "decision_accuracy": 0.9
+    },
+    {
+      "code": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "observation_risk": 0.6931471805599453,
+      "outcome_risk": 0.47139348681009424,
+      "sum_risk": 1.1645406673700396,
+      "decision_accuracy": 0.9
+    }
+  ],
+  "feasible_at_population_tolerance": [
+    {
+      "code": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "observation_risk": 1.3862943611198906,
+      "outcome_risk": 0.32508297339144826,
+      "sum_risk": 1.7113773345113388,
+      "decision_accuracy": 1.0
+    },
+    {
+      "code": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observation_risk": 1.3862943611198906,
+      "outcome_risk": 0.32508297339144826,
+      "sum_risk": 1.7113773345113388,
+      "decision_accuracy": 1.0
+    }
+  ],
+  "bayes_outcome_entropy": 0.3250829733914482,
+  "risk_if_S_discarded": 0.4713934868100941,
+  "wrong_choice_KL_floor": 0.3680642071684971,
+  "regret_bound_coefficient": 2.173533813989595
+}

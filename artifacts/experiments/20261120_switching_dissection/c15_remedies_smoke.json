@@ -1,0 +1,230 @@
+{
+ "units": 60,
+ "draws": 8,
+ "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261116_p15/run/ckpt_10.pt",
+ "smoke_checks": {
+  "A0_vs_sampler": 0.0,
+  "guidance_w1": 0.0
+ },
+ "arms": {
+  "A0_unguided": {
+   "keep": {
+    "zombies|day": {
+     "world": 0.9642857142857143,
+     "real_frame": 1.0,
+     "units": 7
+    },
+    "zombies|night": {
+     "world": 0.9583333333333334,
+     "real_frame": 1.0,
+     "units": 3
+    },
+    "zombies|night_edge": {
+     "world": 0.875,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "zombies|night_inner": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 2
+    },
+    "cows|day": {
+     "world": 0.9525862068965517,
+     "real_frame": 1.0,
+     "units": 29
+    },
+    "cows|night": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "cows|night_edge": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "skeletons|day": {
+     "world": 0.875,
+     "real_frame": 1.0,
+     "units": 13
+    }
+   },
+   "stay": {
+    "zombies": {
+     "world_share_of_kept_draws": 0.7142857142857143,
+     "real_frame": 0.9,
+     "units": 10
+    },
+    "cows": {
+     "world_share_of_kept_draws": 0.6244541484716157,
+     "real_frame": 0.6333333333333333,
+     "units": 30
+    }
+   },
+   "spurious_mobs_per_frame": 1.0823171138763428,
+   "token_error_by_region": {
+    "mob": 8.054933777222267,
+    "changed_hud": 5.763866133160061,
+    "hud_static": 0.026772900812828654,
+    "entering_map": 3.492925492544023,
+    "terrain_edit": 0.0,
+    "map_static": 0.7287742846525662
+   },
+   "spread_by_region": {
+    "mob": 2.246090427423135,
+    "changed_hud": 1.2063184179795725,
+    "hud_static": 0.017808670088708203,
+    "entering_map": 1.784219469342913,
+    "terrain_edit": 0.0,
+    "map_static": 0.16738161017521788
+   }
+  },
+  "A1_interval_guidance_w2": {
+   "keep": {
+    "zombies|day": {
+     "world": 0.9821428571428571,
+     "real_frame": 1.0,
+     "units": 7
+    },
+    "zombies|night": {
+     "world": 0.9583333333333334,
+     "real_frame": 1.0,
+     "units": 3
+    },
+    "zombies|night_edge": {
+     "world": 0.875,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "zombies|night_inner": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 2
+    },
+    "cows|day": {
+     "world": 0.9741379310344828,
+     "real_frame": 1.0,
+     "units": 29
+    },
+    "cows|night": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "cows|night_edge": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "skeletons|day": {
+     "world": 0.875,
+     "real_frame": 1.0,
+     "units": 13
+    }
+   },
+   "stay": {
+    "zombies": {
+     "world_share_of_kept_draws": 0.7307692307692307,
+     "real_frame": 0.9,
+     "units": 10
+    },
+    "cows": {
+     "world_share_of_kept_draws": 0.6282051282051282,
+     "real_frame": 0.6333333333333333,
+     "units": 30
+    }
+   },
+   "spurious_mobs_per_frame": 1.1615853309631348,
+   "token_error_by_region": {
+    "mob": 8.042687144034948,
+    "changed_hud": 10.06903600692749,
+    "hud_static": 1.0811293671324094,
+    "entering_map": 3.732932620578342,
+    "terrain_edit": 0.0,
+    "map_static": 0.8551056457288337
+   },
+   "spread_by_region": {
+    "mob": 2.5616183983973966,
+    "changed_hud": 2.3129258832325124,
+    "hud_static": 0.12566014580602344,
+    "entering_map": 1.8290664430648562,
+    "terrain_edit": 0.0,
+    "map_static": 0.19460800102165154
+   }
+  },
+  "A2_restart_K2": {
+   "keep": {
+    "zombies|day": {
+     "world": 0.9821428571428571,
+     "real_frame": 1.0,
+     "units": 7
+    },
+    "zombies|night": {
+     "world": 0.9583333333333334,
+     "real_frame": 1.0,
+     "units": 3
+    },
+    "zombies|night_edge": {
+     "world": 0.875,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "zombies|night_inner": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 2
+    },
+    "cows|day": {
+     "world": 0.9353448275862069,
+     "real_frame": 1.0,
+     "units": 29
+    },
+    "cows|night": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "cows|night_edge": {
+     "world": 1.0,
+     "real_frame": 1.0,
+     "units": 1
+    },
+    "skeletons|day": {
+     "world": 0.8557692307692307,
+     "real_frame": 1.0,
+     "units": 13
+    }
+   },
+   "stay": {
+    "zombies": {
+     "world_share_of_kept_draws": 0.8076923076923077,
+     "real_frame": 0.9,
+     "units": 10
+    },
+    "cows": {
+     "world_share_of_kept_draws": 0.6311111111111111,
+     "real_frame": 0.6333333333333333,
+     "units": 30
+    }
+   },
+   "spurious_mobs_per_frame": 1.0609755516052246,
+   "token_error_by_region": {
+    "mob": 8.1471223342113,
+    "changed_hud": 5.060309528217961,
+    "hud_static": 0.015020279778456328,
+    "entering_map": 3.5609247116815474,
+    "terrain_edit": 0.0,
+    "map_static": 0.7331504601127881
+   },
+   "spread_by_region": {
+    "mob": 2.2563377618789673,
+    "changed_hud": 0.32006148136052714,
+    "hud_static": 0.009307570976175787,
+    "entering_map": 1.6543835231236048,
+    "terrain_edit": 0.0,
+    "map_static": 0.17310127266892442
+   }
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "all_parameters_trainable": true,
+  "adam_moments_load": true,
+  "random": {
+    "total_loss": 4.2295050621032715,
+    "raw_module_gradient_norms": {
+      "perception": 13.824271674781118,
+      "belief": 1.386806454172354,
+      "denoiser": 1.4413501226139138,
+      "pixels": 1.8812143099472098,
+      "tsp": 1.6655836725068893,
+      "change": 0.23886784074010706,
+      "outcome": 0.7055668196771823,
+      "harmoniser": 1.621675538603667
+    },
+    "global_gradient_norm": 14.304162979125977,
+    "all_finite": true
+  },
+  "raw_gradient_norms_by_route": {
+    "g1": {
+      "perception": 0.5636130078232743,
+      "belief": 0.05896981594693004,
+      "denoiser": 0.5970505546112427
+    },
+    "change": {
+      "perception": 11.62001773581887,
+      "belief": 0.14207151914255003,
+      "change": 0.48117097763504724
+    },
+    "tsp": {
+      "perception": 25.591987230115652,
+      "belief": 0.9675347131674329,
+      "pixels": 2.3634769373088127,
+      "tsp": 2.971092384525139
+    },
+    "rec": {
+      "perception": 8.68466979604346,
+      "pixels": 2.0995734675935434,
+      "tsp": 1.7742480110501815
+    },
+    "reward": {
+      "perception": 2.1768675277607707,
+      "belief": 0.7467891794429633,
+      "outcome": 0.40363351453965857
+    },
+    "cont": {
+      "perception": 0.0,
+      "belief": 0.0,
+      "outcome": 0.0
+    }
+  },
+  "guided": {
+    "total_loss": 4.198977470397949,
+    "raw_module_gradient_norms": {
+      "perception": 14.393254185332395,
+      "belief": 1.4063162953722717,
+      "denoiser": 1.444746169874769,
+      "pixels": 1.8693567366673383,
+      "tsp": 1.7132727735550697,
+      "change": 0.23792218248181363,
+      "outcome": 0.7180342377694127,
+      "harmoniser": 1.5769019344658821
+    },
+    "global_gradient_norm": 14.856627464294434,
+    "all_finite": true
+  },
+  "matched_cuda_rng": true,
+  "memory_intervention": {
+    "context": [
+      0,
+      109
+    ],
+    "visual_inputs_identical": true,
+    "denoiser_action_identical": true,
+    "earlier_belief_max_difference": 0.0,
+    "current_belief_max_difference": 1.2609467506408691
+  },
+  "peak_gpu_gib": 0.8313431739807129
+}

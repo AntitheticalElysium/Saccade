@@ -1,0 +1,58 @@
+{
+  "checkpoint": "artifacts/experiments/20261207_ap1p4_joint_look/run/look_scheduled/ckpt_35.pt",
+  "sha256": "7e862b02a7599be6a9b648ea3bd577abf555634203a76dee5475ad185d218216",
+  "training_frames": 1944,
+  "calibration_frames": 476,
+  "heldout_frames": 476,
+  "old_bundle": {
+    "frames": 476,
+    "player": {
+      "visible": 345,
+      "misses": 32,
+      "false": 10,
+      "within8": 310
+    },
+    "ghosts": {
+      "visible": 1056,
+      "misses": 34,
+      "false": 9,
+      "within8": 994
+    },
+    "phase": 0.2857142857142857,
+    "lives": 0.9978991596638656
+  },
+  "calibrated_input": {
+    "frames": 476,
+    "player": {
+      "visible": 345,
+      "misses": 7,
+      "false": 16,
+      "within8": 329
+    },
+    "ghosts": {
+      "visible": 1056,
+      "misses": 3,
+      "false": 26,
+      "within8": 1043
+    },
+    "phase": 0.8676470588235294,
+    "lives": 0.9957983193277311
+  },
+  "refitted": {
+    "frames": 476,
+    "player": {
+      "visible": 345,
+      "misses": 6,
+      "false": 22,
+      "within8": 334
+    },
+    "ghosts": {
+      "visible": 1056,
+      "misses": 3,
+      "false": 7,
+      "within8": 1041
+    },
+    "phase": 0.8991596638655462,
+    "lives": 0.9978991596638656
+  }
+}

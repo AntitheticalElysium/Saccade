@@ -1,0 +1,104 @@
+{
+ "update": 30,
+ "memory_motion_position_right": 0.76953125,
+ "agreement": {
+  "memory/le16": {
+   "agree": 0.6397058823529411,
+   "cells": 272
+  },
+  "empty/le16": {
+   "agree": 0.6397058823529411,
+   "cells": 272
+  },
+  "recorded/le16": {
+   "agree": 0.6397058823529411,
+   "cells": 272
+  },
+  "memory/17-64": {
+   "agree": 0.18981481481481483,
+   "cells": 216
+  },
+  "empty/17-64": {
+   "agree": 0.18981481481481483,
+   "cells": 216
+  },
+  "recorded/17-64": {
+   "agree": 0.18981481481481483,
+   "cells": 216
+  },
+  "memory/65+": {
+   "agree": 0.09375,
+   "cells": 96
+  },
+  "empty/65+": {
+   "agree": 0.09375,
+   "cells": 96
+  },
+  "recorded/65+": {
+   "agree": 0.09375,
+   "cells": 96
+  }
+ },
+ "paired": {
+  "memory_minus_empty/le16": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recorded_minus_memory/le16": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "memory_minus_empty/17-64": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recorded_minus_memory/17-64": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "memory_minus_empty/65+": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "recorded_minus_memory/65+": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "drawn_shift_follows_told": {
+  "opposite/told_moved": {
+   "share": 0.03125,
+   "steps": 64
+  },
+  "opposite/told_still": {
+   "share": 0.05701754385964912,
+   "steps": 228
+  },
+  "recorded/told_moved": {
+   "share": 0.9429824561403509,
+   "steps": 228
+  },
+  "recorded/told_still": {
+   "share": 0.96875,
+   "steps": 64
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+  "real": {
+    "raw": {
+      "known_sites": 58128,
+      "misses": 788,
+      "false": 1449,
+      "returned": 891,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 24,
+      "present_before_removal": 52
+    },
+    "current": {
+      "known_sites": 58128,
+      "misses": 1113,
+      "false": 1148,
+      "returned": 873,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 23,
+      "present_before_removal": 52
+    },
+    "causal": {
+      "known_sites": 58128,
+      "misses": 737,
+      "false": 1200,
+      "returned": 453,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 12,
+      "present_before_removal": 57
+    }
+  },
+  "uniform": {
+    "raw": {
+      "known_sites": 58128,
+      "misses": 844,
+      "false": 2450,
+      "returned": 489,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 11,
+      "present_before_removal": 53
+    },
+    "current": {
+      "known_sites": 58128,
+      "misses": 954,
+      "false": 2172,
+      "returned": 494,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 10,
+      "present_before_removal": 53
+    },
+    "causal": {
+      "known_sites": 58128,
+      "misses": 765,
+      "false": 2278,
+      "returned": 217,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 7,
+      "present_before_removal": 58
+    }
+  },
+  "eye20": {
+    "raw": {
+      "known_sites": 58128,
+      "misses": 717,
+      "false": 3659,
+      "returned": 589,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 7,
+      "present_before_removal": 55
+    },
+    "current": {
+      "known_sites": 58128,
+      "misses": 850,
+      "false": 3468,
+      "returned": 576,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 6,
+      "present_before_removal": 55
+    },
+    "causal": {
+      "known_sites": 58128,
+      "misses": 688,
+      "false": 3527,
+      "returned": 284,
+      "transitions": 239,
+      "removed": 3,
+      "exact_removal": 0,
+      "known_removals": 61,
+      "absent_on_reveal": 4,
+      "present_before_removal": 60
+    }
+  }
+}

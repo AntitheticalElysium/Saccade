@@ -1,0 +1,80 @@
+{
+  "base": {
+    "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/saccade_m0/p1_world1/ckpt_10.pt",
+    "checkpoint_sha256": "74eccc433bf5a785edd6d565edc1a970f8b468510abf2c0b07e24d28b547ebe5",
+    "reader_sha256": "d4d33cf1c5aa2333051d16ddb5633e2d87876cf4426cd573191fb5a11b9eea20",
+    "replay_fidelity": [
+      {
+        "history": "guided",
+        "episode": 58,
+        "t": 23,
+        "max_abs": 0.03123331069946289,
+        "relative_l2": 0.005564393009990454
+      },
+      {
+        "history": "guided",
+        "episode": 141,
+        "t": 207,
+        "max_abs": 0.03789854049682617,
+        "relative_l2": 0.006050496827811003
+      },
+      {
+        "history": "random",
+        "episode": 58,
+        "t": 23,
+        "max_abs": 0.017791032791137695,
+        "relative_l2": 0.004294397309422493
+      },
+      {
+        "history": "random",
+        "episode": 141,
+        "t": 207,
+        "max_abs": 0.016943931579589844,
+        "relative_l2": 0.005111414007842541
+      }
+    ]
+  },
+  "p1f": {
+    "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261030_p1_guided/run/ckpt_10.pt",
+    "checkpoint_sha256": "82b0ecc037a5d538597ed0639fe3823ca73046448cc9c6837704f8aada6e6271",
+    "reader_sha256": "c0d13fe2d6f542ad3667cef20862c260bd4994877db654689c82f9fa60336086",
+    "replay_fidelity": [
+      {
+        "history": "guided",
+        "episode": 58,
+        "t": 23,
+        "max_abs": 0.028024673461914062,
+        "relative_l2": 0.006302901543676853
+      },
+      {
+        "history": "guided",
+        "episode": 141,
+        "t": 207,
+        "max_abs": 0.01689589023590088,
+        "relative_l2": 0.006587813142687082
+      },
+      {
+        "history": "random",
+        "episode": 58,
+        "t": 23,
+        "max_abs": 0.02731025218963623,
+        "relative_l2": 0.006736136972904205
+      },
+      {
+        "history": "random",
+        "episode": 141,
+        "t": 207,
+        "max_abs": 0.016131043434143066,
+        "relative_l2": 0.005813552998006344
+      }
+    ]
+  },
+  "sources_sha256": {
+    "artifacts/experiments/20261031_fovea_shortcut_review/evaluate.py": "e54fd216720ac0f448741dccab4d4c0493289c5c900d423c334bdf888e44dac4",
+    "artifacts/experiments/20261031_fovea_shortcut_review/prepare.py": "9cedb60c00102c1d5fd90fb0d140af0779c9ac5ef9ee58d7da944256653cb089",
+    "artifacts/experiments/20261031_fovea_shortcut_review/PLAN.md": "1502d76092b55acce317b7fe77e181ffe9ffa984b5485f6b27ba1ea504d30426",
+    "saccade/model.py": "7ea04a4957d2915c5dfbfb9a69ed5e44ae275d555bbea8e629edaa00330db148",
+    "saccade/train.py": "a1f6d55ecaa349e0815e868c184df831e79375ef91b1b1a3e76b68b29c60fa7f",
+    "saccade/eval/s1.py": "d08184057326d1ed1a0c885a9e5073c3ca5400e12110e5bc4ff38c0036f9039f"
+  }
+}

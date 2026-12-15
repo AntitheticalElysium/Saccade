@@ -1,0 +1,41 @@
+{
+  "scope": "Exact AST chooser branch on synthetic CPU tensors, not performance on the learned world.",
+  "source_sha256": "e7a28c048d5a6f74afc9df59220f310dd79672f03b92db183e3dfa2b634638f3",
+  "source_branch": "if arm == 'need':\n    w = torch.where(coin, w, X['need'][idx].to(DEV).argmax(1))\nelif arm != 'uniform':\n    score = loss_all(tsp, pixd, X, idx, mode, cfg).to(DEV)\n    if arm == 'learnability':\n        score = score - loss_all(*il, X, idx, mode, cfg).to(DEV)\n    elif arm == 'progress':\n        score = (loss_all(*ema, X, idx, mode, cfg).to(DEV) - score).abs()\n    elif arm == 'need_learnability':\n        score = X['need'][idx].to(DEV) * (score - loss_all(*il, X, idx, mode, cfg).to(DEV))\n    w = torch.where(coin, w, score.argmax(1))",
+  "tied_need": {
+    "draws": 10000,
+    "uniform_floor": 0.2,
+    "first_window_fraction": 0.8073999881744385,
+    "expected_fraction": 0.8040816326530613
+  },
+  "signed_product": {
+    "plain_learnability_choice": 1,
+    "need_product_choice": 0,
+    "window01_need": [
+      1.0,
+      5.0
+    ],
+    "window01_learnability": [
+      -0.019999980926513672,
+      -0.009999990463256836
+    ]
+  },
+  "tiny_contingency": {
+    "raw_max": 9.999999717180685e-10,
+    "normalized_max": 50.0,
+    "normalized_mean": 2.0
+  },
+  "retrospective_selection_counterexample": {
+    "scope": "Separate exact population construction, not a measured H/P1-F2 effect.",
+    "exploration_floor": 0.2,
+    "logged_reward_probability_at_query1": 0.9,
+    "passive_query_truth": 0.5
+  },
+  "fit_corpus": {
+    "frames": 62113,
+    "noop_frames": 1878,
+    "noop_fraction": 0.030235216460322317,
+    "before_eight_frame_context": 1400,
+    "early_fraction": 0.02253956498639576
+  }
+}

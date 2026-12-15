@@ -1,0 +1,64 @@
+[
+  {
+    "lanes": 8,
+    "steps": 64,
+    "precision": "mixed",
+    "changing": true,
+    "reads": 0.001153018674813211,
+    "weights": 0.00014814786845818162,
+    "covariance": 8.444962418252544e-08,
+    "readout": 0.0009069203515537083,
+    "gate_gradient": 0.004169709049165249,
+    "gate_bias_gradient": 0.005866137333214283,
+    "value_gradient": 0.001552122994326055,
+    "future_read_max": 0.0,
+    "future_weight_max": 0.0,
+    "times": {
+      "reference": {
+        "eager_ms": 0.26024760156251325,
+        "graph_ms": 0.259270091796715,
+        "eager_h": 1.8506496111112054,
+        "graph_h": 1.8436984305544177,
+        "eager_peak_gib": 1.2045741081237793
+      },
+      "compact": {
+        "eager_ms": 0.24251031640631915,
+        "graph_ms": 0.13756450390634,
+        "eager_h": 1.7245178055560473,
+        "graph_h": 0.9782364722228623,
+        "eager_peak_gib": 1.0622410774230957
+      }
+    }
+  },
+  {
+    "lanes": 2,
+    "steps": 256,
+    "precision": "mixed",
+    "changing": true,
+    "reads": 0.002240527421236038,
+    "weights": 0.0007172873592935503,
+    "covariance": 2.5675722099549603e-06,
+    "readout": 0.00229109195061028,
+    "gate_gradient": 0.0009197966428473592,
+    "gate_bias_gradient": 0.00038505595875903964,
+    "value_gradient": 0.0007407956873066723,
+    "future_read_max": 0.0,
+    "future_weight_max": 0.0,
+    "times": {
+      "reference": {
+        "eager_ms": 0.9296432304688462,
+        "graph_ms": 0.6917668535155741,
+        "eager_h": 6.61079630555624,
+        "graph_h": 4.919230958332971,
+        "eager_peak_gib": 1.4737615585327148
+      },
+      "compact": {
+        "eager_ms": 0.9142901640626366,
+        "graph_ms": 0.5169019257813545,
+        "eager_h": 6.501618944445416,
+        "graph_h": 3.675747027778521,
+        "eager_peak_gib": 1.1779251098632812
+      }
+    }
+  }
+]

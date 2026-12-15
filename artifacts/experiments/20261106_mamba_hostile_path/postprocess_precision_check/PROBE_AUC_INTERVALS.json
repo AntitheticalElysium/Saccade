@@ -1,0 +1,362 @@
+{
+  "fine_both_semantic_linear_3": {
+    "zombie_auroc_ci95": [
+      1.0,
+      1.0
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.9964,
+      1.0
+    ]
+  },
+  "fine_both_semantic_mlp_3": {
+    "zombie_auroc_ci95": [
+      1.0,
+      1.0
+    ],
+    "zombie_cow_auroc_ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "fine_both_semantic_mlp_7": {
+    "zombie_auroc_ci95": [
+      1.0,
+      1.0
+    ],
+    "zombie_cow_auroc_ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "fine_both_control_linear_3": {
+    "zombie_auroc_ci95": [
+      0.4078,
+      0.5492049999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.3796,
+      0.57721
+    ]
+  },
+  "fine_both_control_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.35658999999999996,
+      0.5536099999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.31357999999999997,
+      0.53281
+    ]
+  },
+  "fine_both_control_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.35699,
+      0.5476074999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.3356,
+      0.5388099999999999
+    ]
+  },
+  "fine_fine_semantic_linear_3": {
+    "zombie_auroc_ci95": [
+      1.0,
+      1.0
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.9964,
+      1.0
+    ]
+  },
+  "fine_fine_semantic_mlp_3": {
+    "zombie_auroc_ci95": [
+      1.0,
+      1.0
+    ],
+    "zombie_cow_auroc_ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "fine_fine_semantic_mlp_7": {
+    "zombie_auroc_ci95": [
+      1.0,
+      1.0
+    ],
+    "zombie_cow_auroc_ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "fine_fine_control_linear_3": {
+    "zombie_auroc_ci95": [
+      0.4078,
+      0.5492049999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.3796,
+      0.57721
+    ]
+  },
+  "fine_fine_control_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.35658999999999996,
+      0.5536099999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.31357999999999997,
+      0.53281
+    ]
+  },
+  "fine_fine_control_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.35699,
+      0.5476074999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.3356,
+      0.5388099999999999
+    ]
+  },
+  "fine_coarse_semantic_linear_3": {
+    "zombie_auroc_ci95": [
+      0.5,
+      0.5
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.5,
+      0.5
+    ]
+  },
+  "fine_coarse_semantic_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.5,
+      0.5
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.5,
+      0.5
+    ]
+  },
+  "fine_coarse_semantic_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.5,
+      0.5
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.5,
+      0.5
+    ]
+  },
+  "fine_coarse_control_linear_3": {
+    "zombie_auroc_ci95": [
+      0.5,
+      0.5
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.5,
+      0.5
+    ]
+  },
+  "fine_coarse_control_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.5,
+      0.5
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.5,
+      0.5
+    ]
+  },
+  "fine_coarse_control_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.5,
+      0.5
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.5,
+      0.5
+    ]
+  },
+  "memory_both_semantic_linear_3": {
+    "zombie_auroc_ci95": [
+      0.879795,
+      0.941205
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.7768,
+      0.8856
+    ]
+  },
+  "memory_both_semantic_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.897,
+      0.9586
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.82199,
+      0.924
+    ]
+  },
+  "memory_both_semantic_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.9009975,
+      0.9584025
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.81677,
+      0.918
+    ]
+  },
+  "memory_both_control_linear_3": {
+    "zombie_auroc_ci95": [
+      0.4544,
+      0.5236049999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.47239,
+      0.548
+    ]
+  },
+  "memory_both_control_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.37599,
+      0.58021
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.41078,
+      0.64801
+    ]
+  },
+  "memory_both_control_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.394185,
+      0.5494049999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.40958,
+      0.6172
+    ]
+  },
+  "memory_fine_semantic_linear_3": {
+    "zombie_auroc_ci95": [
+      0.5596,
+      0.5926049999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.5712,
+      0.6136
+    ]
+  },
+  "memory_fine_semantic_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.5609975,
+      0.6264
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.567195,
+      0.6532
+    ]
+  },
+  "memory_fine_semantic_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.5586975,
+      0.6219025
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.585395,
+      0.6612049999999999
+    ]
+  },
+  "memory_fine_control_linear_3": {
+    "zombie_auroc_ci95": [
+      0.4928,
+      0.5226049999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.48,
+      0.5164
+    ]
+  },
+  "memory_fine_control_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.5014,
+      0.5422025
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.4864,
+      0.5376
+    ]
+  },
+  "memory_fine_control_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.4893975,
+      0.5216
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.4708,
+      0.5224
+    ]
+  },
+  "memory_coarse_semantic_linear_3": {
+    "zombie_auroc_ci95": [
+      0.8415900000000001,
+      0.9068
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.7116,
+      0.81961
+    ]
+  },
+  "memory_coarse_semantic_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.8706925,
+      0.9368025
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.76678,
+      0.8756299999999999
+    ]
+  },
+  "memory_coarse_semantic_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.8601975,
+      0.932
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.763995,
+      0.8772199999999999
+    ]
+  },
+  "memory_coarse_control_linear_3": {
+    "zombie_auroc_ci95": [
+      0.4564,
+      0.5286099999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.4656,
+      0.5504
+    ]
+  },
+  "memory_coarse_control_mlp_3": {
+    "zombie_auroc_ci95": [
+      0.41158500000000003,
+      0.5898049999999999
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.4772,
+      0.6712
+    ]
+  },
+  "memory_coarse_control_mlp_7": {
+    "zombie_auroc_ci95": [
+      0.38799,
+      0.566205
+    ],
+    "zombie_cow_auroc_ci95": [
+      0.426,
+      0.6376099999999999
+    ]
+  }
+}

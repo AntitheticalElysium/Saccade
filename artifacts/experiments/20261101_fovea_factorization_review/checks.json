@@ -1,0 +1,25 @@
+{
+  "scope": "Deterministic logical/implementation-contract checks only. No trained world evaluated or changed.",
+  "multi_query": {
+    "single_view_p_object": 0.5,
+    "independent_queries_disagree": 0.5,
+    "same_hidden_object_queries_disagree": 0.0,
+    "interpretation": "A correct single-query conditional is insufficient to specify coherent repeated queries."
+  },
+  "reward": {
+    "uniform_look_mean": 0.5,
+    "choose_first_look_mean": 0.9,
+    "true_passive_reward_mean": 0.5,
+    "interpretation": "An averaged-over-looks check alone can conceal a view-dependent reward model. This example is not a conditionally calibrated head."
+  },
+  "rare_event": {
+    "average_loss_increase": 0.005,
+    "subgroup_recall_drop": 1.0,
+    "interpretation": "A small average proxy-loss change is not a numerical bound on rare-event or decision loss."
+  },
+  "edm_sigma_zero": {
+    "c_out": 0.0,
+    "c_noise_finite": false,
+    "interpretation": "Clean conditioning needs an explicit convention; native log(sigma)/4 and the raw-target division do not support sigma zero."
+  }
+}

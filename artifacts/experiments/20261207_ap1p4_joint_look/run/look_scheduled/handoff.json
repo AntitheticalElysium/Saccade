@@ -1,0 +1,51 @@
+{
+  "source_review": {
+    "update": 9313,
+    "frames": 14338048,
+    "checkpoint": 28,
+    "latest_sha256": "33b102e7c0cb596cf49b44e90b366c141026e1035e09dc2440a9b86c9b0842ea",
+    "eye_version": 338,
+    "served_version": 0,
+    "eye_rung": 0,
+    "credit_targets": [
+      "joint_outcome",
+      "future_visual"
+    ],
+    "trace_rows": 1536000,
+    "frames_by_learned_mixture": {
+      "0.0": 1536000
+    }
+  },
+  "policy": {
+    "mode": "approved_schedule",
+    "passed_by_1000": false,
+    "initial_rung": 0,
+    "stages": [
+      [
+        1500,
+        1
+      ],
+      [
+        2500,
+        2
+      ],
+      [
+        3500,
+        3
+      ],
+      [
+        4500,
+        4
+      ]
+    ]
+  },
+  "initial": {
+    "relative_update": 1500,
+    "frames": 14338048,
+    "old_rung": 0,
+    "rung": 1,
+    "fraction": 0.2,
+    "version": 338,
+    "reason": "scheduled_handoff"
+  }
+}

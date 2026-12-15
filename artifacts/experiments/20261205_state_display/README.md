@@ -11,7 +11,7 @@ pellets) was replaced by the remake's own renderer: `../20261205_remake_display/
 ## Play the native checkpoint
 
 ```bash
-.venv/bin/python -m saccade.demo_display --episode 4 --prefix 1032 [--device cuda]
+.venv/bin/python -m artifacts.pacman_display --episode 4 --prefix 1032 [--device cuda]
 ```
 
 Arrows / WASD steer, Space pauses, R restarts, Esc quits. The world loads no real frame after its warm prefix; the held

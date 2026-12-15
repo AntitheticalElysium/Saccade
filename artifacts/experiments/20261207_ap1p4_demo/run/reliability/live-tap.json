@@ -1,0 +1,38 @@
+{
+  "world_sha256": "0a957e4c8b6c691c9e80ed3415aa30dd64806bd59c3f4f5397938f19754a72d9",
+  "eye_share": 0,
+  "stable_sampling": true,
+  "episode": "pc4-dev-000001-0",
+  "prefix": 42,
+  "commands": {
+    "Release": 5,
+    "Up": 1,
+    "Left": 1,
+    "Down": 1,
+    "Right": 1
+  },
+  "pellet_reader": "artifacts/experiments/20261207_display_bundle/run/ft4000/pellet-qualified.pt",
+  "threads": 2,
+  "device": "cpu",
+  "world": {
+    "frames": 8,
+    "p50_ms": 162.62884150637547,
+    "p95_ms": 169.0833565990033
+  },
+  "step_to_display": {
+    "frames": 8,
+    "p50_ms": 176.54356799903326,
+    "p95_ms": 183.46101659481064
+  },
+  "non_world": {
+    "frames": 8,
+    "p50_ms": 14.058913991902955,
+    "p95_ms": 15.06700209865812
+  },
+  "input_to_display": {
+    "frames": 4,
+    "p50_ms": 353.8140814998769,
+    "p95_ms": 357.02134844614193
+  },
+  "rendered_fps_uncapped": 5.615454769389141
+}

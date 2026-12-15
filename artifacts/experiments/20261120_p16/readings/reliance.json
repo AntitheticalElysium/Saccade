@@ -1,0 +1,515 @@
+{
+ "frames": 3000,
+ "arms": [
+  "intact",
+  "fovea_zeroed_denoiser_read",
+  "fovea_zeroed_both_reads"
+ ],
+ "smoke_checks": {},
+ "by": {
+  "mob|day|all": {
+   "cells": 2398,
+   "intact": 0.26125943372406696,
+   "rel_increase_denoiser": 0.0052135606549046365,
+   "rel_increase_both": 0.00529208312314422
+  },
+  "mob|day|looked_1": {
+   "cells": 357,
+   "intact": 0.22749591474773503,
+   "rel_increase_denoiser": 0.014313468040700883,
+   "rel_increase_both": 0.013706149157705516
+  },
+  "mob|day|looked_8": {
+   "cells": 1495,
+   "intact": 0.24802117491246864,
+   "rel_increase_denoiser": 0.008193676743921685,
+   "rel_increase_both": 0.008402893111752796
+  },
+  "mob|day|unlooked_8": {
+   "cells": 903,
+   "intact": 0.28317652773091434,
+   "rel_increase_denoiser": 0.0008927023137339507,
+   "rel_increase_both": 0.0007810548519027183
+  },
+  "mob|night|all": {
+   "cells": 1080,
+   "intact": 0.16737860220449943,
+   "rel_increase_denoiser": 0.012407496663675577,
+   "rel_increase_both": 0.011526926521519876
+  },
+  "mob|night|looked_1": {
+   "cells": 134,
+   "intact": 0.1637808671638147,
+   "rel_increase_denoiser": 0.026458415425628212,
+   "rel_increase_both": 0.024916659120114426
+  },
+  "mob|night|looked_8": {
+   "cells": 697,
+   "intact": 0.16478537692230094,
+   "rel_increase_denoiser": 0.01770480887622483,
+   "rel_increase_both": 0.01634553199584854
+  },
+  "mob|night|unlooked_8": {
+   "cells": 383,
+   "intact": 0.17209790580888953,
+   "rel_increase_denoiser": 0.003176835836319336,
+   "rel_increase_both": 0.0031306521483980276
+  },
+  "mob|camera_still|all": {
+   "cells": 2285,
+   "intact": 0.2122450947500684,
+   "rel_increase_denoiser": 0.005782910031861599,
+   "rel_increase_both": 0.005969043456680145
+  },
+  "mob|camera_still|looked_1": {
+   "cells": 328,
+   "intact": 0.18589310529755382,
+   "rel_increase_denoiser": 0.015883253491528082,
+   "rel_increase_both": 0.015444306039469113
+  },
+  "mob|camera_still|looked_8": {
+   "cells": 1419,
+   "intact": 0.20340830377494054,
+   "rel_increase_denoiser": 0.009333860715495135,
+   "rel_increase_both": 0.009730666099107
+  },
+  "mob|camera_still|unlooked_8": {
+   "cells": 866,
+   "intact": 0.2267248140471637,
+   "rel_increase_denoiser": 0.0005621880726600637,
+   "rel_increase_both": 0.00043924343194290394
+  },
+  "mob|camera_moved|all": {
+   "cells": 1193,
+   "intact": 0.27014996639740935,
+   "rel_increase_denoiser": 0.00839229135243369,
+   "rel_increase_both": 0.007770366591883793
+  },
+  "mob|camera_moved|looked_1": {
+   "cells": 163,
+   "intact": 0.25883277939872507,
+   "rel_increase_denoiser": 0.018362286872044997,
+   "rel_increase_both": 0.017025461970880507
+  },
+  "mob|camera_moved|looked_8": {
+   "cells": 773,
+   "intact": 0.25486516520708685,
+   "rel_increase_denoiser": 0.012067570588177867,
+   "rel_increase_both": 0.011087653619334059
+  },
+  "mob|camera_moved|unlooked_8": {
+   "cells": 420,
+   "intact": 0.2982814425513858,
+   "rel_increase_denoiser": 0.0026122280946367926,
+   "rel_increase_both": 0.002553338166732866
+  },
+  "changed_hud|day|all": {
+   "cells": 615,
+   "intact": 0.12367800580776804,
+   "rel_increase_denoiser": 0.013474067903460396,
+   "rel_increase_both": 0.008458919344266125
+  },
+  "changed_hud|day|looked_1": {
+   "cells": 55,
+   "intact": 0.12884265726262872,
+   "rel_increase_denoiser": 0.04079503968233955,
+   "rel_increase_both": 0.03465372284571622
+  },
+  "changed_hud|day|looked_8": {
+   "cells": 334,
+   "intact": 0.11321630877648999,
+   "rel_increase_denoiser": 0.017395325508147153,
+   "rel_increase_both": 0.011906753081729615
+  },
+  "changed_hud|day|unlooked_8": {
+   "cells": 281,
+   "intact": 0.13611287833108596,
+   "rel_increase_denoiser": 0.009597153916506729,
+   "rel_increase_both": 0.005050461730569555
+  },
+  "changed_hud|night|all": {
+   "cells": 169,
+   "intact": 0.19364055656117096,
+   "rel_increase_denoiser": 0.0015160753999805543,
+   "rel_increase_both": 0.010668596711703948
+  },
+  "changed_hud|night|looked_8": {
+   "cells": 85,
+   "intact": 0.1756352705114028,
+   "rel_increase_denoiser": -0.007816182620511203,
+   "rel_increase_both": -0.004562548720984494
+  },
+  "changed_hud|night|unlooked_8": {
+   "cells": 84,
+   "intact": 0.21186022531418575,
+   "rel_increase_denoiser": 0.009344436150139801,
+   "rel_increase_both": 0.023445492218149955
+  },
+  "changed_hud|camera_still|all": {
+   "cells": 659,
+   "intact": 0.13000018245714387,
+   "rel_increase_denoiser": 0.0059885364211127445,
+   "rel_increase_both": 0.004138497673068953
+  },
+  "changed_hud|camera_still|looked_1": {
+   "cells": 60,
+   "intact": 0.14306195576985678,
+   "rel_increase_denoiser": 0.010455210050796193,
+   "rel_increase_both": 0.005025175875600363
+  },
+  "changed_hud|camera_still|looked_8": {
+   "cells": 362,
+   "intact": 0.12185701612609526,
+   "rel_increase_denoiser": 0.0035341449091077504,
+   "rel_increase_both": 0.0011137381884211983
+  },
+  "changed_hud|camera_still|unlooked_8": {
+   "cells": 297,
+   "intact": 0.13992553608184713,
+   "rel_increase_denoiser": 0.008594061950679688,
+   "rel_increase_both": 0.0073488064695272914
+  },
+  "changed_hud|camera_moved|all": {
+   "cells": 125,
+   "intact": 0.18493678283691406,
+   "rel_increase_denoiser": 0.024286187057328323,
+   "rel_increase_both": 0.027599053697696885
+  },
+  "changed_hud|camera_moved|looked_8": {
+   "cells": 57,
+   "intact": 0.1514211286578262,
+   "rel_increase_denoiser": 0.044631405227516074,
+   "rel_increase_both": 0.03858196843760586
+  },
+  "changed_hud|camera_moved|unlooked_8": {
+   "cells": 68,
+   "intact": 0.21303081512451172,
+   "rel_increase_denoiser": 0.01216423788322829,
+   "rel_increase_both": 0.021054891409824972
+  },
+  "hud_static|day|all": {
+   "cells": 41253,
+   "intact": 0.001569733175714588,
+   "rel_increase_denoiser": -0.0013769296248404839,
+   "rel_increase_both": -0.00016647570462047234
+  },
+  "hud_static|day|looked_1": {
+   "cells": 2885,
+   "intact": 0.0016092346693862042,
+   "rel_increase_denoiser": 0.01235188714921831,
+   "rel_increase_both": 0.01820676505696306
+  },
+  "hud_static|day|looked_8": {
+   "cells": 17473,
+   "intact": 0.0019089969453149592,
+   "rel_increase_denoiser": -0.0031422510164054174,
+   "rel_increase_both": -0.004390070962540293
+  },
+  "hud_static|day|unlooked_8": {
+   "cells": 23780,
+   "intact": 0.0013204499991427358,
+   "rel_increase_denoiser": 0.000498335611297307,
+   "rel_increase_both": 0.004319981757660685
+  },
+  "hud_static|night|all": {
+   "cells": 11963,
+   "intact": 0.0017972263934709332,
+   "rel_increase_denoiser": 0.03798956149792576,
+   "rel_increase_both": 0.040102970935763205
+  },
+  "hud_static|night|looked_1": {
+   "cells": 918,
+   "intact": 0.0018899114822769996,
+   "rel_increase_denoiser": 0.0585289494006378,
+   "rel_increase_both": 0.07538649394199615
+  },
+  "hud_static|night|looked_8": {
+   "cells": 5080,
+   "intact": 0.0022356176000880444,
+   "rel_increase_denoiser": 0.04842008455729352,
+   "rel_increase_both": 0.04283748601432302
+  },
+  "hud_static|night|unlooked_8": {
+   "cells": 6883,
+   "intact": 0.0014736712299320874,
+   "rel_increase_denoiser": 0.0263112096945477,
+   "rel_increase_both": 0.03704165447928309
+  },
+  "hud_static|camera_still|all": {
+   "cells": 35305,
+   "intact": 0.001852286035861599,
+   "rel_increase_denoiser": 0.007064150654591872,
+   "rel_increase_both": 0.009259579011620778
+  },
+  "hud_static|camera_still|looked_1": {
+   "cells": 2439,
+   "intact": 0.001722576677823663,
+   "rel_increase_denoiser": 0.026368134923787645,
+   "rel_increase_both": 0.040563620061514705
+  },
+  "hud_static|camera_still|looked_8": {
+   "cells": 14824,
+   "intact": 0.0022943731391359135,
+   "rel_increase_denoiser": 0.0065366859032753855,
+   "rel_increase_both": 0.004048682893849298
+  },
+  "hud_static|camera_still|unlooked_8": {
+   "cells": 20481,
+   "intact": 0.0015323065808086993,
+   "rel_increase_denoiser": 0.007635795213512653,
+   "rel_increase_both": 0.01490711579438675
+  },
+  "hud_static|camera_moved|all": {
+   "cells": 17911,
+   "intact": 0.0011647290290550108,
+   "rel_increase_denoiser": 0.012734728702781029,
+   "rel_increase_both": 0.01178797840147583
+  },
+  "hud_static|camera_moved|looked_1": {
+   "cells": 1364,
+   "intact": 0.0015954663676600303,
+   "rel_increase_denoiser": 0.02210663526631862,
+   "rel_increase_both": 0.020630252137666005
+  },
+  "hud_static|camera_moved|looked_8": {
+   "cells": 7729,
+   "intact": 0.0013845328726949258,
+   "rel_increase_denoiser": 0.020818084588635655,
+   "rel_increase_both": 0.018911102161517146
+  },
+  "hud_static|camera_moved|unlooked_8": {
+   "cells": 10182,
+   "intact": 0.0009978793969769723,
+   "rel_increase_denoiser": 0.0042214350344849105,
+   "rel_increase_both": 0.004286199685375136
+  },
+  "entering_map|day|all": {
+   "cells": 5762,
+   "intact": 0.11719451236956568,
+   "rel_increase_denoiser": 0.0008780062948188228,
+   "rel_increase_both": 0.0008785486087750094
+  },
+  "entering_map|day|looked_1": {
+   "cells": 505,
+   "intact": 0.10717898831509128,
+   "rel_increase_denoiser": 0.0010166579672226117,
+   "rel_increase_both": 0.00038756340809409373
+  },
+  "entering_map|day|looked_8": {
+   "cells": 2573,
+   "intact": 0.1171492018034335,
+   "rel_increase_denoiser": 0.0019359951224504623,
+   "rel_increase_both": 0.0020178005852127257
+  },
+  "entering_map|day|unlooked_8": {
+   "cells": 3189,
+   "intact": 0.1172310514261671,
+   "rel_increase_denoiser": 2.530547999946009e-05,
+   "rel_increase_both": -3.9754092773791605e-05
+  },
+  "entering_map|night|all": {
+   "cells": 2161,
+   "intact": 0.09488116277141298,
+   "rel_increase_denoiser": 0.000967450284032223,
+   "rel_increase_both": 0.001012473931865987
+  },
+  "entering_map|night|looked_1": {
+   "cells": 198,
+   "intact": 0.08344808250966698,
+   "rel_increase_denoiser": -0.001402109097155324,
+   "rel_increase_both": -0.001251693474432436
+  },
+  "entering_map|night|looked_8": {
+   "cells": 958,
+   "intact": 0.08821258067089233,
+   "rel_increase_denoiser": 0.0010019331767086026,
+   "rel_increase_both": 0.001282434742759575
+  },
+  "entering_map|night|unlooked_8": {
+   "cells": 1203,
+   "intact": 0.10019164430233012,
+   "rel_increase_denoiser": 0.0009435264062063187,
+   "rel_increase_both": 0.0008231960896760704
+  },
+  "entering_map|camera_moved|all": {
+   "cells": 7923,
+   "intact": 0.11110854326407295,
+   "rel_increase_denoiser": 0.0008989084692778704,
+   "rel_increase_both": 0.0009097244909674895
+  },
+  "entering_map|camera_moved|looked_1": {
+   "cells": 703,
+   "intact": 0.10049518785978619,
+   "rel_increase_denoiser": 0.00045075642630276747,
+   "rel_increase_both": 3.995684660473842e-06
+  },
+  "entering_map|camera_moved|looked_8": {
+   "cells": 3531,
+   "intact": 0.10929839059402435,
+   "rel_increase_denoiser": 0.0017314237275269928,
+   "rel_increase_both": 0.0018564411240020728
+  },
+  "entering_map|camera_moved|unlooked_8": {
+   "cells": 4392,
+   "intact": 0.11256383676997951,
+   "rel_increase_denoiser": 0.0002492614749167732,
+   "rel_increase_both": 0.00017049534267465916
+  },
+  "terrain_edit|day|all": {
+   "cells": 177,
+   "intact": 0.012864608549128818,
+   "rel_increase_denoiser": 0.13766881173708834,
+   "rel_increase_both": 0.10712616406542841
+  },
+  "terrain_edit|day|looked_1": {
+   "cells": 36,
+   "intact": 0.0026199492729372447,
+   "rel_increase_denoiser": 0.037404503027884006,
+   "rel_increase_both": 0.03235820102280007
+  },
+  "terrain_edit|day|looked_8": {
+   "cells": 153,
+   "intact": 0.009211805131700303,
+   "rel_increase_denoiser": 0.22134066979526956,
+   "rel_increase_both": 0.17230614746430595
+  },
+  "terrain_edit|day|unlooked_8": {
+   "cells": 24,
+   "intact": 0.03615123530228933,
+   "rel_increase_denoiser": 0.001750019407257719,
+   "rel_increase_both": 0.0012452246123872968
+  },
+  "terrain_edit|night|all": {
+   "cells": 68,
+   "intact": 0.021202069871565875,
+   "rel_increase_denoiser": 0.047062732063754886,
+   "rel_increase_both": 0.01584189377418821
+  },
+  "terrain_edit|night|looked_8": {
+   "cells": 54,
+   "intact": 0.016696114231038978,
+   "rel_increase_denoiser": 0.07131347763905649,
+   "rel_increase_both": 0.020348636763575234
+  },
+  "terrain_edit|camera_still|all": {
+   "cells": 243,
+   "intact": 0.01285707214732229,
+   "rel_increase_denoiser": 0.1195820524396427,
+   "rel_increase_both": 0.0828502795912005
+  },
+  "terrain_edit|camera_still|looked_1": {
+   "cells": 45,
+   "intact": 0.006628266970316569,
+   "rel_increase_denoiser": 0.0823609450830447,
+   "rel_increase_both": 0.05132135693123385
+  },
+  "terrain_edit|camera_still|looked_8": {
+   "cells": 206,
+   "intact": 0.010331740657102715,
+   "rel_increase_denoiser": 0.17520854666329266,
+   "rel_increase_both": 0.12105760354183448
+  },
+  "terrain_edit|camera_still|unlooked_8": {
+   "cells": 37,
+   "intact": 0.026917035515243944,
+   "rel_increase_denoiser": 0.0007061490083930533,
+   "rel_increase_both": 0.0011991186992255098
+  },
+  "map_static|day|all": {
+   "cells": 138201,
+   "intact": 0.002915464689098103,
+   "rel_increase_denoiser": 0.0043383693278598034,
+   "rel_increase_both": -0.004978456605740922
+  },
+  "map_static|day|looked_1": {
+   "cells": 17096,
+   "intact": 0.0030309949793657187,
+   "rel_increase_denoiser": -0.0015687127316618144,
+   "rel_increase_both": -0.012169688942279433
+  },
+  "map_static|day|looked_8": {
+   "cells": 83699,
+   "intact": 0.003001037866739186,
+   "rel_increase_denoiser": -0.00013242952410530417,
+   "rel_increase_both": -0.007860785710441243
+  },
+  "map_static|day|unlooked_8": {
+   "cells": 54502,
+   "intact": 0.002784048682864419,
+   "rel_increase_denoiser": 0.011739624715348729,
+   "rel_increase_both": -0.00020735736513355363
+  },
+  "map_static|night|all": {
+   "cells": 39153,
+   "intact": 0.0286556948611457,
+   "rel_increase_denoiser": 0.003527773217190111,
+   "rel_increase_both": 0.004412110149996762
+  },
+  "map_static|night|looked_1": {
+   "cells": 4795,
+   "intact": 0.023478095698033434,
+   "rel_increase_denoiser": 0.00997949681188759,
+   "rel_increase_both": 0.012656757492704118
+  },
+  "map_static|night|looked_8": {
+   "cells": 24244,
+   "intact": 0.025474403581491813,
+   "rel_increase_denoiser": 0.004132216703552016,
+   "rel_increase_both": 0.005422391746358279
+  },
+  "map_static|night|unlooked_8": {
+   "cells": 14909,
+   "intact": 0.033828902175804046,
+   "rel_increase_denoiser": 0.002787427477994875,
+   "rel_increase_both": 0.0031752845152224207
+  },
+  "map_static|camera_still|all": {
+   "cells": 123346,
+   "intact": 0.0076901268522590925,
+   "rel_increase_denoiser": 0.0049641000852971295,
+   "rel_increase_both": 0.0019991655612023873
+  },
+  "map_static|camera_still|looked_1": {
+   "cells": 15110,
+   "intact": 0.006828331331951109,
+   "rel_increase_denoiser": 0.008287871716011752,
+   "rel_increase_both": 0.005908901071143058
+  },
+  "map_static|camera_still|looked_8": {
+   "cells": 74108,
+   "intact": 0.007170592303051375,
+   "rel_increase_denoiser": 0.004916826404947283,
+   "rel_increase_both": 0.0025560422074306643
+  },
+  "map_static|camera_still|unlooked_8": {
+   "cells": 49238,
+   "intact": 0.00847207524211959,
+   "rel_increase_denoiser": 0.005024468679629024,
+   "rel_increase_both": 0.0012901354858074754
+  },
+  "map_static|camera_moved|all": {
+   "cells": 54008,
+   "intact": 0.010671201696609183,
+   "rel_increase_denoiser": 0.0017304565111602166,
+   "rel_increase_both": 0.0018183560769045037
+  },
+  "map_static|camera_moved|looked_1": {
+   "cells": 6781,
+   "intact": 0.00902806135638065,
+   "rel_increase_denoiser": 0.003055532223165791,
+   "rel_increase_both": 0.003015527906189197
+  },
+  "map_static|camera_moved|looked_8": {
+   "cells": 33835,
+   "intact": 0.0099715381530428,
+   "rel_increase_denoiser": -0.00027832308217334845,
+   "rel_increase_both": 4.784949966518681e-05
+  },
+  "map_static|camera_moved|unlooked_8": {
+   "cells": 20173,
+   "intact": 0.011844706678345591,
+   "rel_increase_denoiser": 0.004567165021668096,
+   "rel_increase_both": 0.004318176970667942
+  }
+ }
+}

@@ -9,7 +9,15 @@ from saccade import data as D,model as M,train as TR
 def historical_cfg():
     """The 11-08 full-frame change recipe (P1-F5 removed the head from m0.yaml; historical checkpoints still build it)."""
     cfg=TR.load_cfg();cfg['heads']['change_map']={'target':'full_frame_a9b_v2','hidden':256,'position_dim':32,'belief_dim':128}
-    cfg['heads'].pop('forecast',None);cfg['losses']['groups']=['G1','G2','G3'];return cfg
+    cfg['heads'].pop('forecast',None);cfg['losses']['groups']=['G1','G2','G3']
+    for key in ('record','memory'):                                     # the 11-08 world: no record, no place memory,
+        cfg.pop(key)                                                     # Mamba-2, unrouted (AP1 adds them, 12-10)
+    for key in ('mixer','mamba3'):
+        cfg['belief'].pop(key)
+    cfg['denoiser'].pop('spatial_rope')
+    for key in ('route_by_role','harmoniser_fixed_point_rate'):
+        cfg['losses'].pop(key)
+    cfg['p1']['change_targets_dir']='artifacts/saccade_full_frame_change/targets';return cfg
 
 
 def test_change_head_covers_every_screen_cell_and_has_gradient():

@@ -20,8 +20,8 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display import world as W
-from saccade.demo_display.readers import StateReader, ghost_read
+from artifacts.pacman_display import world as W
+from artifacts.pacman_display.readers import StateReader, ghost_read
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent

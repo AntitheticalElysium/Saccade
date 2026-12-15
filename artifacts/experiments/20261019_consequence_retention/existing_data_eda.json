@@ -1,0 +1,60 @@
+{
+  "roots": 200,
+  "episodes": 143,
+  "actions_per_root": 17,
+  "single_branch_per_action": true,
+  "source_sha256": {
+    "artifacts/eda/pi_outcome_evaluation_v1/reward_dev.pt": "6efd5c251fe18e9fae3a3b609c45f7388a024a71434d8a2754fe3d4584982227",
+    "artifacts/eda/pi_outcome_evaluation_v1/dev_label_structure.json": "533028e416257acf2cc81ca8e8390d3eabc999b3ec6d1868185e919101ea4728"
+  },
+  "reward_formula_max_error": 2.2351741790771484e-08,
+  "nonzero_reward_branches": 1782,
+  "terminated_branches": 185,
+  "roots_action_varying_reward": 200,
+  "roots_action_varying_terminal": 22,
+  "roots_all_actions_same_reward_and_continuation": 0,
+  "those_with_different_successor_pixels": 0,
+  "caveat": "Same one-step outcome labels do not establish equivalence of future dynamics; no new Craftax labels or fits.",
+  "existing_delayed_terminal_audit": {
+    "1": {
+      "mean_death": 0.054411764705882354,
+      "branches_with_key_disagreement": 0,
+      "total_branches": 3400,
+      "sleep_mean_death": 0.055,
+      "noop_mean_death": 0.06,
+      "sleep_minus_noop": -0.005,
+      "uniform_safe": 0.9455882352941176,
+      "empirical_label_oracle_safe": 1.0
+    },
+    "4": {
+      "mean_death": 0.09783088235294117,
+      "branches_with_key_disagreement": 191,
+      "total_branches": 3400,
+      "sleep_mean_death": 0.25703125,
+      "noop_mean_death": 0.0915625,
+      "sleep_minus_noop": 0.16546875,
+      "uniform_safe": 0.9021691176470589,
+      "empirical_label_oracle_safe": 0.96984375
+    },
+    "8": {
+      "mean_death": 0.24221507352941177,
+      "branches_with_key_disagreement": 930,
+      "total_branches": 3400,
+      "sleep_mean_death": 0.72734375,
+      "noop_mean_death": 0.22375,
+      "sleep_minus_noop": 0.50359375,
+      "uniform_safe": 0.7577849264705883,
+      "empirical_label_oracle_safe": 0.91859375
+    },
+    "16": {
+      "mean_death": 0.48775735294117645,
+      "branches_with_key_disagreement": 1707,
+      "total_branches": 3400,
+      "sleep_mean_death": 0.85890625,
+      "noop_mean_death": 0.47703125,
+      "sleep_minus_noop": 0.381875,
+      "uniform_safe": 0.5122426470588235,
+      "empirical_label_oracle_safe": 0.70234375
+    }
+  }
+}

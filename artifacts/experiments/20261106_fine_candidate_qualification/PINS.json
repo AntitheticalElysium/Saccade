@@ -1,0 +1,19 @@
+{
+  "models": {
+    "f2": {
+      "checkpoint": "artifacts/experiments/20261103_p1f2/run/ckpt_10.pt",
+      "sha256": "e0f6a24ec51d2bf021ca88ba8080f804595800dc9295aecf0e37c7da7d7e1234",
+      "reader": "artifacts/experiments/20261103_p1f2/run/s1/results.reader.pt",
+      "reader_sha256": "ad40654f4579e2b38933e08dcac041f00335f88b87ff25779f6a3611edead906"
+    },
+    "f3": {
+      "checkpoint": "artifacts/experiments/20261105_p1f3/run/ckpt_10.pt",
+      "sha256": "9695c6d65b1b5a50d32460f18b9ca4a2d683da7e50745a7e8122b6cb1744d544",
+      "reader": "artifacts/experiments/20261105_p1f3/run/s1/results.reader.pt",
+      "reader_sha256": "babc83ec90ec82a8f42c39ca67f3e6efcf4642e41bd4ce2631cda626c4e72046"
+    }
+  },
+  "labels_sha256": "80ed73c7ffb7882c5952bdab90a7b27a764c7d41239275f8f70c701450eb1d54",
+  "script_sha256": "6a0a57bb3de75afbd3d549eed62d43751781333087ce75b1bbb3b8d6d273de86",
+  "plan_sha256": "80cd9392c3d31038cf4980fdafea9e88bba308e6e2597eeeabf4f1ec0fe25526"
+}

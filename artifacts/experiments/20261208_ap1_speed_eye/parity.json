@@ -1,0 +1,25 @@
+{
+  "batches": [
+    {
+      "decisions": 36,
+      "exact_tensors": 30,
+      "live_probability_change": null,
+      "cpu_seconds": [
+        2.2390555179999865,
+        2.2408109520001744
+      ]
+    },
+    {
+      "decisions": 36,
+      "exact_tensors": 30,
+      "live_probability_change": 0.15321674942970276,
+      "cpu_seconds": [
+        2.2265069570000833,
+        2.241307773000017
+      ]
+    }
+  ],
+  "cache_tensors": 126,
+  "cache_elements": 14218432,
+  "cache_bytes": 28436864
+}

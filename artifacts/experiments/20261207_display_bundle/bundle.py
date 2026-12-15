@@ -1,6 +1,6 @@
 """The demo display's reader bundle, refitted for any Pac-Man checkpoint (the user, 12-07: AP1-P4 and its fine-tune).
 
-The 12-05 bundle (`20261205_remake_display/run/display_ghosts.pt`, read by `saccade/demo_display`) was fitted on v2.
+The 12-05 bundle (`20261205_remake_display/run/display_ghosts.pt`, read by `artifacts/pacman_display`) was fitted on v2.
 Every stage read its tokens from the world test's archive (`ARCHIVE/tokens_{train,dev}.npz`: every frame of 88 TRAIN
 and 167 DEV v2-corpus games, with the games' own positions and frightened labels). Here the same frames are encoded by
 the new checkpoint's encoder into a parallel archive. The same stages then run unchanged, pointed at it, in their 12-05
@@ -30,7 +30,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display import readers as R
+from artifacts.pacman_display import readers as R
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent

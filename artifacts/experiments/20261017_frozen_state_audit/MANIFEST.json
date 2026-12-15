@@ -1,0 +1,123 @@
+{
+  "date": "2026-10-17",
+  "device": "CPU only",
+  "real_model_forward_passes": 0,
+  "model_optimizer_steps": 0,
+  "simulator_calls": 0,
+  "active_experiment_edits": false,
+  "sealed_data_access": false,
+  "snapshot_integrity_verified": true,
+  "own_python_syntax_verified": 5,
+  "source_versions": {
+    "artifacts/experiments/WHITEBOARD.md": {
+      "reviewed_sha256": "946d7a50e010dcf599879a187385e9f2bea1c8af91ffb8c390181895831c047c",
+      "live_sha256_at_seal": "946d7a50e010dcf599879a187385e9f2bea1c8af91ffb8c390181895831c047c"
+    },
+    "artifacts/experiments/NOTEBOOK.md": {
+      "reviewed_sha256": "9347f5e7aa8339d5e4af34d55aea83ee9b3c70e8977ca07465b8589e9e16b08a",
+      "live_sha256_at_seal": "9347f5e7aa8339d5e4af34d55aea83ee9b3c70e8977ca07465b8589e9e16b08a"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/FROZEN_STATE_CONTROL_PREREG.md": {
+      "reviewed_sha256": "708a2ce6e2c577a9cfa5a603cbd36737313399750f0c7523b09243f8625e2ea7",
+      "live_sha256_at_seal": "708a2ce6e2c577a9cfa5a603cbd36737313399750f0c7523b09243f8625e2ea7"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/FROZEN_STATE_CONTROL_PROPOSAL.md": {
+      "reviewed_sha256": "36d4c4dbf90ebbae1fd1bc4f9d3a67c22112c8626a65867bb9f853b704995b87",
+      "live_sha256_at_seal": "36d4c4dbf90ebbae1fd1bc4f9d3a67c22112c8626a65867bb9f853b704995b87"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/raw_predictor.py": {
+      "reviewed_sha256": "37f2b3ab4afea57d40d43f0024507e810640f0087b05e5909663f03a7be5f4ed",
+      "live_sha256_at_seal": "37f2b3ab4afea57d40d43f0024507e810640f0087b05e5909663f03a7be5f4ed"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/spatial_encoder.py": {
+      "reviewed_sha256": "8fb9fd6300d3b95e55c98c8ef89c8262912f58aa8a8ffc513e1ec4b2cf840c98",
+      "live_sha256_at_seal": "8fb9fd6300d3b95e55c98c8ef89c8262912f58aa8a8ffc513e1ec4b2cf840c98"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/spatial_eval.py": {
+      "reviewed_sha256": "2e000b61b0c7b0f34f9102be730643c7d1716a8fc056e94b37d307dae5849a82",
+      "live_sha256_at_seal": "2e000b61b0c7b0f34f9102be730643c7d1716a8fc056e94b37d307dae5849a82"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/spatial_eval_v2.py": {
+      "reviewed_sha256": "e322fa357f6cab4bd29271419767dda12028c1d78b92284454bcb86f219c7b0a",
+      "live_sha256_at_seal": "e322fa357f6cab4bd29271419767dda12028c1d78b92284454bcb86f219c7b0a"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/erasure_diagnosis.py": {
+      "reviewed_sha256": "4e05d24cde32fc66964dc25c9d54200acc67e011e360544c978d48a857715856",
+      "live_sha256_at_seal": "4e05d24cde32fc66964dc25c9d54200acc67e011e360544c978d48a857715856"
+    },
+    "artifacts/experiments/20261015_whiteboard/objective_audit.py": {
+      "reviewed_sha256": "2a2c568aa50b4aae1903eb80e08ae212635f3c0ef6814fe496e9943b671483dc",
+      "live_sha256_at_seal": "2a2c568aa50b4aae1903eb80e08ae212635f3c0ef6814fe496e9943b671483dc"
+    },
+    "d4mj/world_api.py": {
+      "reviewed_sha256": "f8dfcbe26ea1b1ded73c023d19e9de31962039e4845afabacecef59567dc878c",
+      "live_sha256_at_seal": "f8dfcbe26ea1b1ded73c023d19e9de31962039e4845afabacecef59567dc878c"
+    },
+    "d4mj/lewm.py": {
+      "reviewed_sha256": "682117426d0fd84e6babe2185002e0bf50d7fbcdeeb4d458eb06efe893b91256",
+      "live_sha256_at_seal": "682117426d0fd84e6babe2185002e0bf50d7fbcdeeb4d458eb06efe893b91256"
+    },
+    "d4mj/data.py": {
+      "reviewed_sha256": "1c624aa9676a4005a586dd6ab1a5c2b69f0060ad932b578397cf8dcb247166c9",
+      "live_sha256_at_seal": "1c624aa9676a4005a586dd6ab1a5c2b69f0060ad932b578397cf8dcb247166c9"
+    },
+    "d4mj/train.py": {
+      "reviewed_sha256": "95af8574bb7621813c122cb775e214fac3d629690e286561338fef485b2f5234",
+      "live_sha256_at_seal": "95af8574bb7621813c122cb775e214fac3d629690e286561338fef485b2f5234"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/consequence_check.py": {
+      "reviewed_sha256": "47597ea1dcfb217618001f5bd2f50d15ba5138963680b5ec8580e86f41c31380",
+      "live_sha256_at_seal": "47c6161629b8d093723d145b8183fcc626e3cdbbad382a542b9163b21d84da12"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/run_frozen_state_A.sh": {
+      "reviewed_sha256": "72de8df04f98c27addfaa5476ab4e5c342fcaeb220e65ce345ac9c421f692a9f",
+      "live_sha256_at_seal": "72de8df04f98c27addfaa5476ab4e5c342fcaeb220e65ce345ac9c421f692a9f"
+    },
+    "artifacts/experiments/20261016_spatial_encoder/tierb_eval.py": {
+      "reviewed_sha256": "a6e75ccb42cec5923d58a797ab8d4e07297ee9aa04d7e568f55ddd603ecc0f9d",
+      "live_sha256_at_seal": "a6e75ccb42cec5923d58a797ab8d4e07297ee9aa04d7e568f55ddd603ecc0f9d"
+    }
+  },
+  "existing_log_inputs_sha256": {
+    "artifacts/eda/spatial_encoder_v1/stage2_full_sig_s1/metrics.jsonl": "f6e95cdbdd14254111cc4d09c4861130fef30ba00f6fe35cf689f505877f2fc3",
+    "artifacts/eda/spatial_encoder_v1/stage2_full_sig_s2/metrics.jsonl": "124758447963a210989f120a8277ba970ec2fcee8648e9e298f17bf66f0451d9",
+    "artifacts/eda/spatial_encoder_v1/stage2_rawpred_s1/metrics.jsonl": "bb0070624db1e8c4b185393d59341f7406fa12c981dfb32dd902344dd7c2a20f",
+    "artifacts/eda/spatial_encoder_v1/stage2_rawpred_s2/metrics.jsonl": "103381f5abb31055c02f9857bc319289d4c2f9bc4a198796cba980ba16013a6b"
+  },
+  "new_evidence_sha256": {
+    "artifacts/experiments/20261017_frozen_state_audit/ADDITIONAL_SOURCES.json": "b7187a0e4a7054dab7bc94b73dc7c9b61f625c259887f40fdb1753ef5dce630b",
+    "artifacts/experiments/20261017_frozen_state_audit/ASSESSMENT.md": "c90205c948598a7c3da77b509fce786e55da36a26aec99f183edff7b3bf4f0f0",
+    "artifacts/experiments/20261017_frozen_state_audit/LIVE_REVIEW_NOTE.json": "c627ad1de18a898887d5451e2f7923d8eddc7c7c39aac32cbdeda58fc3345dbb",
+    "artifacts/experiments/20261017_frozen_state_audit/SOURCE_SNAPSHOT.json": "213cf68642d12ffacc5b90d5af92fd88363bd1779defbe094212e44fb337fe43",
+    "artifacts/experiments/20261017_frozen_state_audit/consequence_label_control.py": "91f4dfd3b330c7f37f746efcbf709487a87ae8fd1fe17cbc11de27d61387bf62",
+    "artifacts/experiments/20261017_frozen_state_audit/initialization_cpu.py": "394ebe55711dd86a3c7430b5202fb5931741971a1c04bea93cbc48108484227e",
+    "artifacts/experiments/20261017_frozen_state_audit/metric_falsifiers.py": "63ed0df4614ce21e03a89f15ee919ed2100a0ba7fd43613a1a5fef561cce2770",
+    "artifacts/experiments/20261017_frozen_state_audit/sampling_counterexample.py": "9268683f69ddc590f5e5435fececd15d72275d5bd266ec692a1a6748c4783995",
+    "artifacts/experiments/20261017_frozen_state_audit/seal_evidence.py": "a81b9cf0e6edb51b841de8ac74da88093f470bc37d2326e88e5ec86a45d3429a",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261015_whiteboard/objective_audit.py": "2a2c568aa50b4aae1903eb80e08ae212635f3c0ef6814fe496e9943b671483dc",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/FROZEN_STATE_CONTROL_PREREG.md": "708a2ce6e2c577a9cfa5a603cbd36737313399750f0c7523b09243f8625e2ea7",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/FROZEN_STATE_CONTROL_PROPOSAL.md": "36d4c4dbf90ebbae1fd1bc4f9d3a67c22112c8626a65867bb9f853b704995b87",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/consequence_check.py": "47597ea1dcfb217618001f5bd2f50d15ba5138963680b5ec8580e86f41c31380",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/erasure_diagnosis.py": "4e05d24cde32fc66964dc25c9d54200acc67e011e360544c978d48a857715856",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/raw_predictor.py": "37f2b3ab4afea57d40d43f0024507e810640f0087b05e5909663f03a7be5f4ed",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/run_frozen_state_A.sh": "72de8df04f98c27addfaa5476ab4e5c342fcaeb220e65ce345ac9c421f692a9f",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/spatial_encoder.py": "8fb9fd6300d3b95e55c98c8ef89c8262912f58aa8a8ffc513e1ec4b2cf840c98",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/spatial_eval.py": "2e000b61b0c7b0f34f9102be730643c7d1716a8fc056e94b37d307dae5849a82",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/spatial_eval_v2.py": "e322fa357f6cab4bd29271419767dda12028c1d78b92284454bcb86f219c7b0a",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/20261016_spatial_encoder/tierb_eval.py": "a6e75ccb42cec5923d58a797ab8d4e07297ee9aa04d7e568f55ddd603ecc0f9d",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/NOTEBOOK.md": "9347f5e7aa8339d5e4af34d55aea83ee9b3c70e8977ca07465b8589e9e16b08a",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/artifacts/experiments/WHITEBOARD.md": "946d7a50e010dcf599879a187385e9f2bea1c8af91ffb8c390181895831c047c",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/consequence_check_memory_revision.py": "47c6161629b8d093723d145b8183fcc626e3cdbbad382a542b9163b21d84da12",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/d4mj/data.py": "1c624aa9676a4005a586dd6ab1a5c2b69f0060ad932b578397cf8dcb247166c9",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/d4mj/lewm.py": "682117426d0fd84e6babe2185002e0bf50d7fbcdeeb4d458eb06efe893b91256",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/d4mj/train.py": "95af8574bb7621813c122cb775e214fac3d629690e286561338fef485b2f5234",
+    "artifacts/experiments/20261017_frozen_state_audit/source_snapshot/d4mj/world_api.py": "f8dfcbe26ea1b1ded73c023d19e9de31962039e4845afabacecef59567dc878c",
+    "artifacts/eda/frozen_state_audit_v1/consequence_labels.json": "1424cfda71586732308c071cd854de2281507e2eef247b75064eaa5a80117deb",
+    "artifacts/eda/frozen_state_audit_v1/consequence_summary.json": "0465fe7ed577118ffe4d0272555cca36ebde71c711369f20ebd434a6844eb393",
+    "artifacts/eda/frozen_state_audit_v1/initialization_cpu.json": "9b68f7e8a6dab4b229eb3972020b3a41872eb4f8a326842da66fc0a8e71d340a",
+    "artifacts/eda/frozen_state_audit_v1/metric_falsifiers.json": "411278c07b1c6d901e6630d71de6fea0e29c442f456c7e9a89df439debb56796",
+    "artifacts/eda/frozen_state_audit_v1/optimizer_log_audit.json": "2c35269d73017ec61e139fe57aa726b6759c8962158de9f1f69bb0773b7314ee",
+    "artifacts/eda/frozen_state_audit_v1/sampling_counterexample.json": "4040bc2cfd87e55b9a45e97deaefb750eded48346d0922bc5b43e3700c96e6c9"
+  },
+  "limits": "Live source changes may originate from concurrent work. Reviewed snapshots are preserved. Diagnosis label-file inventory is in consequence_labels.json; large stores were not fully rehashed."
+}

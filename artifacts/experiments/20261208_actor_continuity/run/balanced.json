@@ -1,0 +1,351 @@
+{
+  "0": {
+    "frames": 658,
+    "baseline": {
+      "opportunities": [
+        285,
+        1124
+      ],
+      "missing": [
+        56,
+        78
+      ],
+      "switches": [
+        17,
+        59
+      ],
+      "jumps": [
+        1,
+        7
+      ],
+      "moving": [
+        118,
+        669
+      ],
+      "returns": [
+        5,
+        25
+      ],
+      "long_returns": [
+        9,
+        20
+      ],
+      "large": [
+        3,
+        14
+      ],
+      "real": [
+        437,
+        1246
+      ],
+      "correct": [
+        16,
+        341
+      ],
+      "false": [
+        21,
+        409
+      ],
+      "absent": [
+        64,
+        129
+      ]
+    },
+    "attribution": [
+      {
+        "absent": 56,
+        "missed_local": 1,
+        "jumps": 1,
+        "raw_phase_bypass": 1,
+        "fright_bypass": 0,
+        "track_phase": 1,
+        "near1": 1,
+        "destination2": 1
+      },
+      {
+        "absent": 78,
+        "missed_local": 14,
+        "jumps": 7,
+        "raw_phase_bypass": 4,
+        "fright_bypass": 3,
+        "track_phase": 7,
+        "near0": 7,
+        "destination1": 1,
+        "destination2": 6
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        285,
+        1124
+      ],
+      "missing": [
+        30,
+        123
+      ],
+      "switches": [
+        21,
+        64
+      ],
+      "jumps": [
+        9,
+        39
+      ],
+      "moving": [
+        143,
+        641
+      ],
+      "returns": [
+        5,
+        22
+      ],
+      "long_returns": [
+        6,
+        19
+      ],
+      "large": [
+        9,
+        45
+      ],
+      "real": [
+        437,
+        1246
+      ],
+      "correct": [
+        15,
+        335
+      ],
+      "false": [
+        20,
+        347
+      ],
+      "absent": [
+        84,
+        259
+      ]
+    },
+    "motion_balanced": {
+      "opportunities": [
+        337,
+        1328
+      ],
+      "missing": [
+        43,
+        60
+      ],
+      "switches": [
+        17,
+        24
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        148,
+        840
+      ],
+      "returns": [
+        2,
+        7
+      ],
+      "long_returns": [
+        5,
+        9
+      ],
+      "large": [
+        2,
+        7
+      ],
+      "real": [
+        437,
+        1246
+      ],
+      "correct": [
+        17,
+        339
+      ],
+      "false": [
+        19,
+        496
+      ],
+      "absent": [
+        52,
+        69
+      ]
+    }
+  },
+  "1": {
+    "frames": 420,
+    "baseline": {
+      "opportunities": [
+        108,
+        280
+      ],
+      "missing": [
+        3,
+        13
+      ],
+      "switches": [
+        6,
+        9
+      ],
+      "jumps": [
+        0,
+        9
+      ],
+      "moving": [
+        77,
+        175
+      ],
+      "returns": [
+        5,
+        13
+      ],
+      "long_returns": [
+        3,
+        8
+      ],
+      "large": [
+        1,
+        17
+      ],
+      "real": [
+        391,
+        884
+      ],
+      "correct": [
+        24,
+        40
+      ],
+      "false": [
+        26,
+        546
+      ],
+      "absent": [
+        20,
+        187
+      ]
+    },
+    "attribution": [
+      {
+        "absent": 3
+      },
+      {
+        "absent": 13,
+        "jumps": 9,
+        "raw_phase_bypass": 8,
+        "fright_bypass": 1,
+        "track_phase": 7,
+        "near0": 5,
+        "destination1": 4,
+        "near1": 2,
+        "track_alternate": 1,
+        "near2": 2,
+        "destination2": 5,
+        "missed_local": 2,
+        "track_direct": 1
+      }
+    ],
+    "raw": {
+      "opportunities": [
+        108,
+        280
+      ],
+      "missing": [
+        1,
+        31
+      ],
+      "switches": [
+        2,
+        15
+      ],
+      "jumps": [
+        6,
+        6
+      ],
+      "moving": [
+        79,
+        167
+      ],
+      "returns": [
+        4,
+        15
+      ],
+      "long_returns": [
+        3,
+        8
+      ],
+      "large": [
+        5,
+        16
+      ],
+      "real": [
+        391,
+        884
+      ],
+      "correct": [
+        27,
+        38
+      ],
+      "false": [
+        26,
+        432
+      ],
+      "absent": [
+        30,
+        384
+      ]
+    },
+    "motion_balanced": {
+      "opportunities": [
+        146,
+        432
+      ],
+      "missing": [
+        10,
+        9
+      ],
+      "switches": [
+        2,
+        6
+      ],
+      "jumps": [
+        0,
+        0
+      ],
+      "moving": [
+        103,
+        321
+      ],
+      "returns": [
+        0,
+        3
+      ],
+      "long_returns": [
+        2,
+        8
+      ],
+      "large": [
+        0,
+        1
+      ],
+      "real": [
+        391,
+        884
+      ],
+      "correct": [
+        24,
+        41
+      ],
+      "false": [
+        27,
+        556
+      ],
+      "absent": [
+        13,
+        132
+      ]
+    }
+  }
+}

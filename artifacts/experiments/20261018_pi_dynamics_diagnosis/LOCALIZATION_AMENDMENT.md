@@ -1,0 +1,5 @@
+# Fresh-history and visible-clock sensitivity
+
+Declared after resource forecast degradation was observed, before this sensitivity was scored. Reuse the completed, matched fresh-history outputs for all 3,200 real transitions. Score local health/food/drink/energy changes relative to the decoded previous real frame, with the actual-state reader control and episode bootstrap.
+
+For a narrow test of the missing-older-history explanation, identify a within-15-frame visible food/drink decrement after which there is no DO action or sleep through the action being scored. The decrement resets its counter to zero; elapsed awake actions then determine the phase. Verify this reconstructed phase against the replayed simulator counter in every eligible state before using the stratum. Exclude zero resource levels. This is an evaluation-only identifiability control, not a hand-coded model input, proposed solution or proof of belief accessibility. Report support and do not extrapolate to all events or the general memory question.

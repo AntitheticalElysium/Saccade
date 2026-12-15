@@ -1,0 +1,632 @@
+{
+  "oracle": {
+    "episodes": 128,
+    "frames": 39918,
+    "moved": 14629,
+    "overlap_cells": 804074,
+    "copy_mse_overlap": 0.2543501255330101,
+    "head_mse_overlap": 0.2461660554391076,
+    "oracle_shift_mse_overlap": 0.1338032220457269,
+    "fraction_moved_map_head_error_in_overlap": 0.8667724417385118
+  },
+  "2": {
+    "checkpoint": 2,
+    "chunk_length": 64,
+    "streams": [
+      {
+        "loss": {
+          "total": 0.09224338084459305,
+          "moved_map": 0.08060995489358902,
+          "pixel_digits": 0.0004153055779170245,
+          "asleep_energy_rises": 2.873665107472334e-05,
+          "reward_forecast": 0.07955148816108704
+        },
+        "norm": {
+          "total": 0.04383346810936928,
+          "moved_map": 0.01473365630954504,
+          "pixel_digits": 0.00010597716027405113,
+          "asleep_energy_rises": 1.707721094135195e-05,
+          "reward_forecast": 3.029792070388794
+        },
+        "moved_cos_total": 0.2182070016860962,
+        "digit_cos_total": 0.06963041424751282,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.043843068182468414,
+          "moved_map": 0.02666078321635723,
+          "pixel_digits": 0.0009695205953903496,
+          "asleep_energy_rises": 0.0004862687783315778,
+          "reward_forecast": 0.23593932390213013
+        },
+        "norm": {
+          "total": 0.016819391399621964,
+          "moved_map": 0.0065727028995752335,
+          "pixel_digits": 0.00010222753189736977,
+          "asleep_energy_rises": 5.880957905901596e-05,
+          "reward_forecast": 5.811197280883789
+        },
+        "moved_cos_total": 0.31915900111198425,
+        "digit_cos_total": -0.15268540382385254,
+        "energy_events": 2
+      },
+      {
+        "loss": {
+          "total": 0.20561055839061737,
+          "moved_map": 0.19061298668384552,
+          "pixel_digits": 0.001695950049906969,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.1937127709388733
+        },
+        "norm": {
+          "total": 0.06479848921298981,
+          "moved_map": 0.056323789060115814,
+          "pixel_digits": 0.00016451346164103597,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 3.63192081451416
+        },
+        "moved_cos_total": 0.9923169612884521,
+        "digit_cos_total": 0.009470604360103607,
+        "energy_events": 0
+      },
+      {
+        "loss": {
+          "total": 0.07510244846343994,
+          "moved_map": 0.05434350669384003,
+          "pixel_digits": 0.00053978874348104,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.3920627236366272
+        },
+        "norm": {
+          "total": 0.05255841091275215,
+          "moved_map": 0.021464021876454353,
+          "pixel_digits": 0.00014334748266264796,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 3.07269024848938
+        },
+        "moved_cos_total": 0.4508855938911438,
+        "digit_cos_total": 0.0719781368970871,
+        "energy_events": 0
+      },
+      {
+        "loss": {
+          "total": 0.03438178822398186,
+          "moved_map": 0.01660679653286934,
+          "pixel_digits": 0.0005235657445155084,
+          "asleep_energy_rises": 5.70338852412533e-05,
+          "reward_forecast": 0.010644068941473961
+        },
+        "norm": {
+          "total": 0.10861721634864807,
+          "moved_map": 0.0061751846224069595,
+          "pixel_digits": 0.0003447361523285508,
+          "asleep_energy_rises": 2.4198876417358406e-05,
+          "reward_forecast": 0.5395783185958862
+        },
+        "moved_cos_total": -0.17216013371944427,
+        "digit_cos_total": -0.8267311453819275,
+        "energy_events": 2
+      },
+      {
+        "loss": {
+          "total": 0.09274269640445709,
+          "moved_map": 0.05741367116570473,
+          "pixel_digits": 0.000367035623639822,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.031051453202962875
+        },
+        "norm": {
+          "total": 0.00780475651845336,
+          "moved_map": 0.007299654185771942,
+          "pixel_digits": 4.823739800485782e-05,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.9030336737632751
+        },
+        "moved_cos_total": 0.9064253568649292,
+        "digit_cos_total": -0.23529040813446045,
+        "energy_events": 0
+      },
+      {
+        "loss": {
+          "total": 0.06380703300237656,
+          "moved_map": 0.04423433169722557,
+          "pixel_digits": 0.0006114377756603062,
+          "asleep_energy_rises": 0.0001289052452193573,
+          "reward_forecast": 0.1579897701740265
+        },
+        "norm": {
+          "total": 0.05552249774336815,
+          "moved_map": 0.01909431628882885,
+          "pixel_digits": 9.615204180590808e-05,
+          "asleep_energy_rises": 2.4658873371663503e-05,
+          "reward_forecast": 5.349338531494141
+        },
+        "moved_cos_total": 0.183444082736969,
+        "digit_cos_total": 0.12140627950429916,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.0681854858994484,
+          "moved_map": 0.0585855096578598,
+          "pixel_digits": 0.000864921894390136,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.08167994022369385
+        },
+        "norm": {
+          "total": 0.009655232541263103,
+          "moved_map": 0.009725546464323997,
+          "pixel_digits": 0.0001925005199154839,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 1.677596926689148
+        },
+        "moved_cos_total": 0.9516040086746216,
+        "digit_cos_total": -0.07835210859775543,
+        "energy_events": 0
+      },
+      {
+        "loss": {
+          "total": 0.10035134851932526,
+          "moved_map": 0.08470060676336288,
+          "pixel_digits": 0.0004829585086554289,
+          "asleep_energy_rises": 2.84323759842664e-05,
+          "reward_forecast": 0.01819533482193947
+        },
+        "norm": {
+          "total": 0.035459358245134354,
+          "moved_map": 0.010602744296193123,
+          "pixel_digits": 0.00018326558347325772,
+          "asleep_energy_rises": 1.322414664173266e-05,
+          "reward_forecast": 0.7396300435066223
+        },
+        "moved_cos_total": 0.24996981024742126,
+        "digit_cos_total": 0.012886298820376396,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.07072170078754425,
+          "moved_map": 0.060222942382097244,
+          "pixel_digits": 0.0005275121657177806,
+          "asleep_energy_rises": 2.8713551728287712e-05,
+          "reward_forecast": 0.052519574761390686
+        },
+        "norm": {
+          "total": 0.027284318581223488,
+          "moved_map": 0.024190165102481842,
+          "pixel_digits": 9.396910172654316e-05,
+          "asleep_energy_rises": 1.4019990885572042e-05,
+          "reward_forecast": 1.8019895553588867
+        },
+        "moved_cos_total": 0.6604785323143005,
+        "digit_cos_total": -0.008321256376802921,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.09249083697795868,
+          "moved_map": 0.0770198404788971,
+          "pixel_digits": 7.809408998582512e-05,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.1330912858247757
+        },
+        "norm": {
+          "total": 0.05258920043706894,
+          "moved_map": 0.015280241146683693,
+          "pixel_digits": 3.62212595064193e-05,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 1.2342976331710815
+        },
+        "moved_cos_total": 0.25217291712760925,
+        "digit_cos_total": -0.10434310138225555,
+        "energy_events": 0
+      },
+      {
+        "loss": {
+          "total": 0.08453145623207092,
+          "moved_map": 0.040611397475004196,
+          "pixel_digits": 0.0006816884852014482,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.1669405698776245
+        },
+        "norm": {
+          "total": 0.009672299027442932,
+          "moved_map": 0.008239712566137314,
+          "pixel_digits": 8.190926746465266e-05,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 3.226088047027588
+        },
+        "moved_cos_total": 0.9621829986572266,
+        "digit_cos_total": 0.10151530057191849,
+        "energy_events": 0
+      },
+      {
+        "loss": {
+          "total": 0.07041572034358978,
+          "moved_map": 0.05350228026509285,
+          "pixel_digits": 0.0007339110597968102,
+          "asleep_energy_rises": 2.9394685043371283e-05,
+          "reward_forecast": 0.21215000748634338
+        },
+        "norm": {
+          "total": 0.0555109977722168,
+          "moved_map": 0.009913445450365543,
+          "pixel_digits": 0.00010293585364706814,
+          "asleep_energy_rises": 1.854473703133408e-05,
+          "reward_forecast": 2.6614034175872803
+        },
+        "moved_cos_total": 0.1504732072353363,
+        "digit_cos_total": 0.0683855339884758,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.07249357551336288,
+          "moved_map": 0.059180766344070435,
+          "pixel_digits": 0.00028694799402728677,
+          "asleep_energy_rises": 2.957909782708157e-05,
+          "reward_forecast": 0.0391027070581913
+        },
+        "norm": {
+          "total": 0.08563431352376938,
+          "moved_map": 0.024325722828507423,
+          "pixel_digits": 7.669471233384684e-05,
+          "asleep_energy_rises": 1.5162561794568319e-05,
+          "reward_forecast": 2.6729350090026855
+        },
+        "moved_cos_total": 0.3031651973724365,
+        "digit_cos_total": 0.1833438277244568,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.06622808426618576,
+          "moved_map": 0.05715574696660042,
+          "pixel_digits": 0.0005715879960916936,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.08340910822153091
+        },
+        "norm": {
+          "total": 0.022701984271407127,
+          "moved_map": 0.014145944267511368,
+          "pixel_digits": 9.943445911630988e-05,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 1.2232756614685059
+        },
+        "moved_cos_total": 0.6262557506561279,
+        "digit_cos_total": 0.16597165167331696,
+        "energy_events": 0
+      },
+      {
+        "loss": {
+          "total": 0.09400401264429092,
+          "moved_map": 0.04505458474159241,
+          "pixel_digits": 0.0010237963870167732,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.00522717647254467
+        },
+        "norm": {
+          "total": 0.005011726636439562,
+          "moved_map": 0.004872087389230728,
+          "pixel_digits": 8.063777931965888e-05,
+          "asleep_energy_rises": 0.0,
+          "reward_forecast": 0.24429281055927277
+        },
+        "moved_cos_total": 0.9233949780464172,
+        "digit_cos_total": -0.10345807671546936,
+        "energy_events": 0
+      }
+    ]
+  },
+  "10": {
+    "checkpoint": 10,
+    "chunk_length": 256,
+    "streams": [
+      {
+        "loss": {
+          "total": 0.06595983356237411,
+          "moved_map": 0.04989948868751526,
+          "pixel_digits": 0.0006988781387917697,
+          "asleep_energy_rises": 5.382025119615719e-05,
+          "reward_forecast": 0.08418721705675125
+        },
+        "norm": {
+          "total": 0.018333276733756065,
+          "moved_map": 0.010587897151708603,
+          "pixel_digits": 0.00013060086348559707,
+          "asleep_energy_rises": 9.929746738635004e-06,
+          "reward_forecast": 0.9346911907196045
+        },
+        "moved_cos_total": 0.4753161668777466,
+        "digit_cos_total": -0.03008812852203846,
+        "energy_events": 2
+      },
+      {
+        "loss": {
+          "total": 0.09121932089328766,
+          "moved_map": 0.0743928849697113,
+          "pixel_digits": 0.0007060127099975944,
+          "asleep_energy_rises": 1.0590540114208125e-05,
+          "reward_forecast": 0.06558852642774582
+        },
+        "norm": {
+          "total": 0.023498011752963066,
+          "moved_map": 0.012846255674958229,
+          "pixel_digits": 0.0003245323896408081,
+          "asleep_energy_rises": 4.522530161921168e-06,
+          "reward_forecast": 0.8388022184371948
+        },
+        "moved_cos_total": 0.5139375329017639,
+        "digit_cos_total": 0.35907986760139465,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.11930535733699799,
+          "moved_map": 0.09178974479436874,
+          "pixel_digits": 0.0008092066855169833,
+          "asleep_energy_rises": 2.0922310795867816e-05,
+          "reward_forecast": 0.067463718354702
+        },
+        "norm": {
+          "total": 0.016671523451805115,
+          "moved_map": 0.010147757828235626,
+          "pixel_digits": 5.903790952288546e-05,
+          "asleep_energy_rises": 9.674078683019616e-06,
+          "reward_forecast": 2.0595741271972656
+        },
+        "moved_cos_total": 0.6132339239120483,
+        "digit_cos_total": -0.09346775710582733,
+        "energy_events": 2
+      },
+      {
+        "loss": {
+          "total": 0.12145606428384781,
+          "moved_map": 0.08635000884532928,
+          "pixel_digits": 0.0012787322048097849,
+          "asleep_energy_rises": 7.358768925769255e-05,
+          "reward_forecast": 0.007862482219934464
+        },
+        "norm": {
+          "total": 0.04833628237247467,
+          "moved_map": 0.010079419240355492,
+          "pixel_digits": 8.031128527363762e-05,
+          "asleep_energy_rises": 1.8216091120848432e-05,
+          "reward_forecast": 0.29013949632644653
+        },
+        "moved_cos_total": 0.1692269742488861,
+        "digit_cos_total": -0.041994839906692505,
+        "energy_events": 2
+      },
+      {
+        "loss": {
+          "total": 0.12253981828689575,
+          "moved_map": 0.0947616696357727,
+          "pixel_digits": 0.00171448546461761,
+          "asleep_energy_rises": 9.809008042793721e-05,
+          "reward_forecast": 0.09603795409202576
+        },
+        "norm": {
+          "total": 0.0168794933706522,
+          "moved_map": 0.014642656780779362,
+          "pixel_digits": 0.00010625417780829594,
+          "asleep_energy_rises": 1.8201584680355154e-05,
+          "reward_forecast": 3.4726028442382812
+        },
+        "moved_cos_total": 0.920009195804596,
+        "digit_cos_total": 0.05925743654370308,
+        "energy_events": 2
+      },
+      {
+        "loss": {
+          "total": 0.12115538865327835,
+          "moved_map": 0.09935535490512848,
+          "pixel_digits": 0.0010052050929516554,
+          "asleep_energy_rises": 1.0655511687218677e-05,
+          "reward_forecast": 0.05249818414449692
+        },
+        "norm": {
+          "total": 0.019052738323807716,
+          "moved_map": 0.016766194254159927,
+          "pixel_digits": 7.43546916055493e-05,
+          "asleep_energy_rises": 4.421995072334539e-06,
+          "reward_forecast": 1.9322885274887085
+        },
+        "moved_cos_total": 0.828204333782196,
+        "digit_cos_total": 0.08906575292348862,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.11702433228492737,
+          "moved_map": 0.08787740767002106,
+          "pixel_digits": 0.0008454548078589141,
+          "asleep_energy_rises": 1.0443641258461867e-05,
+          "reward_forecast": 0.07017599046230316
+        },
+        "norm": {
+          "total": 0.015018176287412643,
+          "moved_map": 0.009710419923067093,
+          "pixel_digits": 6.13158626947552e-05,
+          "asleep_energy_rises": 5.474069894262357e-06,
+          "reward_forecast": 2.467050552368164
+        },
+        "moved_cos_total": 0.6916430592536926,
+        "digit_cos_total": 0.032799649983644485,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.08701923489570618,
+          "moved_map": 0.06623812019824982,
+          "pixel_digits": 0.0017962411511689425,
+          "asleep_energy_rises": 1.0383328117313795e-05,
+          "reward_forecast": 0.04596501961350441
+        },
+        "norm": {
+          "total": 0.016983749344944954,
+          "moved_map": 0.01367975678294897,
+          "pixel_digits": 0.00011526105663506314,
+          "asleep_energy_rises": 4.482183612708468e-06,
+          "reward_forecast": 3.2713704109191895
+        },
+        "moved_cos_total": 0.7810675501823425,
+        "digit_cos_total": 0.04032234102487564,
+        "energy_events": 1
+      },
+      {
+        "loss": {
+          "total": 0.08591917902231216,
+          "moved_map": 0.061458174139261246,
+          "pixel_digits": 0.0005037113442085683,
+          "asleep_energy_rises": 7.475032907677814e-05,
+          "reward_forecast": 0.10005609691143036
+        },
+        "norm": {
+          "total": 0.030659465119242668,
+          "moved_map": 0.018128417432308197,
+          "pixel_digits": 7.765249029034749e-05,
+          "asleep_energy_rises": 1.3170001693652011e-05,
+          "reward_forecast": 1.845100998878479
+        },
+        "moved_cos_total": 0.631906270980835,
+        "digit_cos_total": 0.05298149213194847,
+        "energy_events": 4
+      },
+      {
+        "loss": {
+          "total": 0.08395654708147049,
+          "moved_map": 0.0612998865544796,
+          "pixel_digits": 0.0011957872193306684,
+          "asleep_energy_rises": 0.00023635540856048465,
+          "reward_forecast": 0.06186104193329811
+        },
+        "norm": {
+          "total": 0.01944636180996895,
+          "moved_map": 0.0065197814255952835,
+          "pixel_digits": 8.145890024024993e-05,
+          "asleep_energy_rises": 2.711695196921937e-05,
+          "reward_forecast": 4.3816351890563965
+        },
+        "moved_cos_total": 0.3380172550678253,
+        "digit_cos_total": 0.0590597465634346,
+        "energy_events": 8
+      },
+      {
+        "loss": {
+          "total": 0.10595154762268066,
+          "moved_map": 0.08465917408466339,
+          "pixel_digits": 0.0005899479147046804,
+          "asleep_energy_rises": 2.1255029423628002e-05,
+          "reward_forecast": 0.0915924459695816
+        },
+        "norm": {
+          "total": 0.02640702947974205,
+          "moved_map": 0.01828564889729023,
+          "pixel_digits": 8.810601138975471e-05,
+          "asleep_energy_rises": 1.1710981198120862e-05,
+          "reward_forecast": 1.2666782140731812
+        },
+        "moved_cos_total": 0.40322840213775635,
+        "digit_cos_total": 0.1452816277742386,
+        "energy_events": 2
+      },
+      {
+        "loss": {
+          "total": 0.12882156670093536,
+          "moved_map": 0.07508188486099243,
+          "pixel_digits": 0.0012814330402761698,
+          "asleep_energy_rises": 7.814822311047465e-05,
+          "reward_forecast": 0.11690957099199295
+        },
+        "norm": {
+          "total": 0.014460280537605286,
+          "moved_map": 0.008677173405885696,
+          "pixel_digits": 0.0001667569304117933,
+          "asleep_energy_rises": 1.5041771803225856e-05,
+          "reward_forecast": 2.9841949939727783
+        },
+        "moved_cos_total": 0.6362165808677673,
+        "digit_cos_total": 0.11249125003814697,
+        "energy_events": 3
+      },
+      {
+        "loss": {
+          "total": 0.09991972893476486,
+          "moved_map": 0.07463409751653671,
+          "pixel_digits": 0.0012779023963958025,
+          "asleep_energy_rises": 0.00023897898790892214,
+          "reward_forecast": 0.042811498045921326
+        },
+        "norm": {
+          "total": 0.021234745159745216,
+          "moved_map": 0.006882401183247566,
+          "pixel_digits": 9.146220691036433e-05,
+          "asleep_energy_rises": 1.801086364139337e-05,
+          "reward_forecast": 1.9950379133224487
+        },
+        "moved_cos_total": 0.39398524165153503,
+        "digit_cos_total": -0.028129184618592262,
+        "energy_events": 8
+      },
+      {
+        "loss": {
+          "total": 0.11857590824365616,
+          "moved_map": 0.08324539661407471,
+          "pixel_digits": 0.0013881959021091461,
+          "asleep_energy_rises": 0.00012747042637784034,
+          "reward_forecast": 0.0834817960858345
+        },
+        "norm": {
+          "total": 0.14754341542720795,
+          "moved_map": 0.016937144100666046,
+          "pixel_digits": 8.902506669983268e-05,
+          "asleep_energy_rises": 2.57078845606884e-05,
+          "reward_forecast": 7.843498706817627
+        },
+        "moved_cos_total": 0.07645424455404282,
+        "digit_cos_total": 0.0035315074492245913,
+        "energy_events": 6
+      },
+      {
+        "loss": {
+          "total": 0.08997391164302826,
+          "moved_map": 0.053890060633420944,
+          "pixel_digits": 0.0006711361347697675,
+          "asleep_energy_rises": 7.513318996643648e-05,
+          "reward_forecast": 0.03841257095336914
+        },
+        "norm": {
+          "total": 0.04917997494339943,
+          "moved_map": 0.012622745707631111,
+          "pixel_digits": 0.00013735974789597094,
+          "asleep_energy_rises": 1.0891902093135286e-05,
+          "reward_forecast": 1.3958033323287964
+        },
+        "moved_cos_total": 0.282184362411499,
+        "digit_cos_total": 0.0645257830619812,
+        "energy_events": 4
+      },
+      {
+        "loss": {
+          "total": 0.10086295008659363,
+          "moved_map": 0.08177313208580017,
+          "pixel_digits": 0.0018830084009096026,
+          "asleep_energy_rises": 6.428283813875169e-05,
+          "reward_forecast": 0.13633598387241364
+        },
+        "norm": {
+          "total": 0.03735018149018288,
+          "moved_map": 0.012849649414420128,
+          "pixel_digits": 0.00014137638208922,
+          "asleep_energy_rises": 1.1253980119363405e-05,
+          "reward_forecast": 3.4774460792541504
+        },
+        "moved_cos_total": 0.3410651683807373,
+        "digit_cos_total": 0.01612788252532482,
+        "energy_events": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,1694 @@
+                                        SplitJEPA: Learning Invariant and Variant Latent
+                                        Worlds without Reconstruction
+                                            Ruijin Hua1 , Zichuan Liu2 , Zhuokai Zhao3 , Yujia Zheng1
+                                            1 University of Illinois Urbana-Champaign 2 Carnegie Mellon University 3 University of Chicago
+
+
+
+                                                                                       Abstract
+                                                   Understanding a dynamical world calls for more than a latent state that summarizes
+                                                   its observations: the state should also be organized into the factors that stay shared
+
+
+
+
+arXiv:2610.12349v1 [cs.LG] 8 Oct 2026
+                                                   across related observations and the factors that vary between them. For example,
+                                                   a robot pushing a cube to a goal should take the same action when the camera
+                                                   shifts or the lights dim, since nothing in the scene has moved. Existing approaches
+                                                   to this decomposition commonly obtain it through reconstruction, so the latent
+                                                   variables must first explain the entire observational world before their organization
+                                                   can be trusted. Joint embedding predictive architectures (JEPAs) model the latent
+                                                   state directly and never reconstruct, yet no existing result recovers the invariant and
+                                                   variant parts of the state they learn. How to learn the invariant-variant structure
+                                                   of the latent world without paying for its reconstruction therefore remains open.
+                                                   To close this gap, we introduce SplitJEPA, a JEPA that jointly recovers the latent
+                                                   state and its invariant and variant organization directly in representation space,
+                                                   without any reconstruction. We prove that, under stationary Gaussian predictive
+                                                   dynamics and a full-rank variation condition, SplitJEPA identifies the invariant and
+                                                   variant subspaces up to independent block-wise isometries, without introducing
+                                                   an observation decoder. Since the guarantee needs no decoder, the result extends
+                                                   reconstruction-free latent recovery to invariant-variant block identification. Exper-
+                                                   iments on synthetic nonlinear systems and robotic manipulation tasks support the
+                                                   theoretical results and show their practical value for both robustness and efficiency.
+
+                                        1     Introduction
+                                        Learning a useful representation of a dynamical world requires more than preserving information
+                                        about its observations. The representation should also reveal how the latent state is structured into
+                                        factors that remain stable and factors that vary across relevant changes (Schölkopf et al., 2021;
+                                        Kügelgen et al., 2021). Robot manipulation provides an example. Different executions of the same
+                                        task may vary in robot configuration, local motion, viewpoint, illumination, and object appearance.
+                                        A useful representation should retain the invariant content while separating the sources of variation,
+                                        allowing downstream computations to use stable information without discarding variation when it is
+                                        useful. This motivates structured representation learning: recovering not only the global latent state,
+                                        but also its invariant–variant decomposition.
+                                        This objective has inspired invariant representation learning from multiview and temporal robotic
+                                        data (Sermanet et al., 2018; Nair et al., 2022), as well as content-style approaches that seek to separate
+                                        shared information from varying factors (Shrestha & Fu, 2025; Timilsina et al., 2026; Wang et al.,
+                                        2025). These approaches commonly rely on reconstruction or related generative objectives: an
+                                        encoder maps observations into latent variables, while the decoder requires those variables to keep
+                                        enough information to reproduce the observations. Although effective, reconstruction introduces
+                                        additional modeling and computational costs and can direct representation capacity toward noise and
+                                        observation details that are unnecessary for downstream tasks. More fundamentally, reconstruction
+                                        encourages the representation to preserve information needed to reproduce the observations, but
+                                        it does not by itself specify how that information should be partitioned into invariant and variant
+                                        structure. Indeed, an invertible nonlinear reparameterization may preserve the complete observation
+                                        distribution while mixing the underlying latent factors (Hyvärinen & Pajunen, 1999; Locatello et al.,
+                                        2019). Identifiable generative models address this ambiguity by introducing additional supervision
+                                              Project website: https://splitjepa.github.io/
+
+
+                                                                                             1
+                   Reconstruction-Based
+    Observations
+
+
+                             Encoder
+
+
+
+
+                                                Identifiable             Observation
+                   Ours: Reconstruction-Free      Blocks                  Decoder
+
+
+
+
+                                   Encoder
+                                               Robust
+
+
+
+
+Figure 1: Block identifiability without observation reconstruction. Reconstruction-based iden-
+tifiable models recover structured latent factors through an encoder-decoder pathway together with
+additional structural assumptions. SplitJEPA combines prediction in latent space with block consis-
+tency to recover invariant and variant structure directly in representation space.
+or functional constraints (Hyvärinen et al., 2024; Moran & Aragam, 2026), illustrating that these
+additional structures determine the latent organization. Our goal is to explore whether suitable
+structure can identify the desired decomposition directly in representation space without requiring
+an observation decoder. This raises the core question of our work: can the invariant–variant structure
+of a dynamical latent state be identified without reconstructing observations?
+Reconstruction-free learning offers a promising foundation. Joint-Embedding Predictive Architec-
+tures (JEPAs) learn informative representations by making predictions directly in representation
+space without reconstruction (Assran et al., 2023; Bardes et al., 2024; Dawid & LeCun, 2024). Re-
+lated robotic studies further show that useful invariances can be learned without pixel reconstruction
+and that separating view-invariant from view-dependent information can improve visual world mod-
+els (Zhang et al., 2021; Pang et al., 2025). However, these empirical results do not guarantee recovery
+of the ground-truth latent structure or its invariant-variant decomposition. Contrastive objectives can
+reduce nonlinear latent ambiguities by exploiting relationships between observations under asym-
+metry assumptions (Hyvärinen & Morioka, 2016; Hyvarinen & Morioka, 2017; Zimmermann et al.,
+2021). At the same time, block identification does not significantly require identifying individual
+coordinates within each block. LeJEPA provides a complementary result in this direction. Under
+stationary Gaussian predictive dynamics and appropriate representation normalization, it identifies
+the complete latent process (Balestriero & LeCun, 2025; Klindt et al., 2026). Nevertheless, the resid-
+ual linear mixing can still entangle invariant and variant directions and therefore does not identify
+their decomposition. Consequently, whether the invariant-variant structure can be identified without
+reconstruction still remains an open question.
+We introduce SplitJEPA, a JEPA that provably learns separate invariant and variant representations of
+a latent world without reconstruction. Our key insight is that prediction in representation space and
+consistency across invariant pairs resolve distinct levels of latent ambiguity. We achieve prediction in
+latent space, while block consistency under sufficient variation resolves the mixing between invariant
+and variant factors. We establish conditions under which SplitJEPA identifies both latent blocks up
+to within-block orthogonal transformations, using only predictive and invariant correspondences
+without reconstructing observations. We further show that downstream predictions based on the
+invariant block are insensitive to variant perturbations when other inputs remain fixed. These results
+guide a framework that combines latent prediction, invariant-block agreement, and representation
+normalization. Experiments on controlled nonlinear systems and robotic manipulation tasks validate
+the proposed theory and demonstrate principled block recovery and improved downstream control.
+2     Problem Background and Formulation
+We consider a latent world observed through an unknown nonlinear process,
+                                            
+                                            𝑧
+                        ℎ = 𝑓 (𝑧),     𝑧 = 𝐻 ∈ R𝑑 ,      𝑑 = 𝑑𝐻 + 𝑑𝐿 ,                              (1)
+                                            𝑧𝐿
+
+                                                    2
+where 𝑧 𝐻 ∈ R𝑑𝐻 and 𝑧 𝐿 ∈ R𝑑𝐿 denote factors that remain shared and factors that may change across
+related observations. An encoder 𝜙 : H → R𝑑 induces
+                                                                   
+                                                                   𝑟
+                         𝑟 = 𝜙(ℎ) = 𝑔(𝑧),      𝑔 = 𝜙 ◦ 𝑓,     𝑟= 𝐻 .                           (2)
+                                                                    𝑟𝐿
+We study whether 𝑟 𝐻 and 𝑟 𝐿 recover the corresponding latent blocks without reconstructing ℎ.
+Following nonlinear identifiability settings, we take 𝑓 to be a smooth embedding on the connected
+latent support and 𝑔 to be continuously differentiable (Kügelgen et al., 2021; Daunhawer et al., 2023).
+This preserves latent-state information while leaving its parameterization undetermined, the central
+ambiguity of nonlinear latent-variable models (Hyvärinen & Pajunen, 1999).
+
+Predictive structure. Temporal and contrastive identifiability results constrain latent parameteri-
+zations through relations between observations (Hyvärinen & Morioka, 2016; Hyvarinen & Morioka,
+2017; Zimmermann et al., 2021). For LeJEPA, this connection yields linear recovery under station-
+ary Gaussian latent dynamics (Klindt et al., 2026; Balestriero & LeCun, 2025). We build on this
+predictive setting:                                             √︃
+                          𝑧 (1) | 𝑋 ∼ N (0, 𝐼 𝑑 ),     𝑧 (2) = 𝜌 𝑋 𝑧 (1) +   1 − 𝜌 2𝑋 𝜖,                     (3)
+where 0 < 𝜌 𝑋 < 1, 𝜖 | 𝑋 ∼ N (0, 𝐼 𝑑     ), and 𝜖 ⊥ 𝑧 (1) | 𝑋. We denote this distribution by D
+                                                                                            pred . The
+context 𝑋 controls the predictive correlation, while both states have the same marginal distribution.
+
+Invariant correspondences. Content-style learning supplies a complementary distinction: paired
+views preserve content while style may change (Kügelgen et al., 2021). Multiview and multi-
+modal identifiability results similarly use shared factors to link observations with view-specific
+variation (Lyu et al., 2022; Daunhawer et al., 2023). Following this principle, let Dinv denote a
+distribution over pairs
+                               𝑧 (1) = (𝑧 𝐻 , 𝑧 𝐿(1) ), 𝑧 (2) = (𝑧 𝐻 , 𝑧 𝐿(2) ).                (4)
+                                  (1)      (2)
+                                                  
+The learner observes only 𝑓 (𝑧 ), 𝑓 (𝑧 ) . The invariance is specific to this correspondence: 𝑧 𝐻
+is shared within an invariant pair but may change across predictive pairs. Whereas Dpred constrains
+predictive dependence, Dinv gives the partition its meaning; the extent of variation within these
+correspondences determines whether they suffice to identify it.
+
+Identification target. Prior content-style and multimodal results identify shared factors up to a
+within-block invertible transformation (Kügelgen et al., 2021; Daunhawer et al., 2023). We seek the
+block-orthogonal form
+                                𝑔 𝐻 (𝑧) = 𝐴11 𝑧 𝐻 ,   𝑔 𝐿 (𝑧) = 𝐴22 𝑧 𝐿 ,                        (5)
+        ⊤ 𝐴 = 𝐼
+where 𝐴11            and  𝐴 ⊤ 𝐴 = 𝐼 . This identifies the two subspaces while allowing coordinates
+            11    𝑑𝐻        22 22     𝑑𝐿
+to mix within each block. The total latent dimension and both block dimensions are taken as given.
+Recovering this organization is stronger than retaining the complete latent state. The following
+construction illustrates the distinction at the level of observations alone.
+Theorem 1 (Nonlinear Latent Ambiguity). Let ℎ = 𝑓 (𝑧 𝐻 , 𝑧 𝐿 ). For any smooth nonlinear function
+𝜓 : R𝑑𝐿 → R𝑑𝐻 , define 𝑧˜ 𝐻 = 𝑧 𝐻 + 𝜓(𝑧 𝐿 ), 𝑧˜ 𝐿 = 𝑧 𝐿 , and 𝑓˜( 𝑧˜ 𝐻 , 𝑧˜ 𝐿 ) = 𝑓 𝑧˜ 𝐻 − 𝜓( 𝑧˜ 𝐿 ), 𝑧˜ 𝐿 . Then
+                                                                                                          
+e  𝑧 ) = 𝑓 (𝑧), while 𝜕e
+𝑓 (e                   𝑧𝐻
+                      𝜕𝑧 𝐿 = 𝐽 𝜓 (𝑧 𝐿 ). Whenever this derivative is nonzero, the alternative first block
+depends on the variant factor.
+
+Structure.      Letting 𝑧˜ = 𝑉leak(𝑧), the transforma-
+                                                    
+                                    𝐼 𝑑𝐻 𝐽 𝜓 (𝑧 𝐿 )
+tion has Jacobian 𝐽𝑉leak (𝑧) =                        . Its                        6
+                                      0      𝐼 𝑑𝐿
+off-diagonal block introduces variant information
+into the first block, while the explicit inverse pre-                              3
+                                                            2
+serves the complete latent state.
+Example 1. Let 𝑑 𝐻 = 𝑑 𝐿 = 1 and 𝜓(𝑧 𝐿 ) = 𝑧 2𝐿 .
+                                                                1    2                     1    2
+The states (𝑧 𝐻 , 𝑧 𝐿 ) = (2, 1) and (2, 2) share the
+same invariant 𝑧 𝐻 = 2. After the transformation,
+they become ( 𝑧˜ 𝐻 , 𝑧˜ 𝐿 ) = (3, 1) and (6, 2). Thus, Figure 2: Nonlinear mixing of the latent blocks.
+the transformed first coordinate varies with 𝑧 𝐿 , though the original invariant factor is unchanged.
+
+
+                                                       3
+Proposition 1 (Ambiguity under the Basic Setup). Under the smooth observation model above, the
+invariant-variant decomposition is not identifiable from observations alone. The parameterizations
+( 𝑓 , 𝑧) and ( 𝑓˜, 𝑧˜) in Theorem 1 are observationally equivalent but are not related by independent
+within-block transformations when 𝐽 𝜓 is nonzero somewhere on the latent support. Consequently,
+information preservation does not imply recovery of the block-structured target.
+
+This ambiguity concerns observation equivalence, where the transformed parameterization need
+not preserve the relational structure specified above for all such admissible transformations. Recent
+work similarly studies which latent structures remain recoverable when full nonlinear identification is
+unavailable, using diversity in latent-observation dependencies as an identifying signal (Zheng et al.,
+2026). Our setting uses a different source of structure: prediction first reduces the ambiguity to a
+global orthogonal transformation, and variation across correspondences identifies its block partition.
+
+3     SplitJEPA: Learning Invariant and Variant Latent Worlds without
+      Reconstruction
+SplitJEPA resolves two levels of ambiguity: predictive identification recovers the complete latent
+state, and sufficiently diverse correspondences determine its invariant-variant partition. We first
+characterize the ambiguity remaining after predictive identification (Section 3.1), then show how
+sufficient variation resolves the latent partition (Section 3.2). We subsequently discuss the resulting
+robustness (Section 3.3) and formulate the estimation conditions (Section 3.4).
+
+3.1   Predictive Identification and the Remaining Ambiguity
+
+JEPA learns from statistical relations between observations without reconstructing them (Assran
+et al., 2023; Bardes et al., 2024). LeJEPA provides a reconstruction-free instance of this princi-
+ple (Balestriero & LeCun, 2025). Under the predictive setting in Section 2, its identifiability analysis
+characterizes global latent recovery through a linear representation (Klindt et al., 2026). For centered
+and whitened population solutions, this takes the form 𝑔(𝑧) = 𝑄𝑧, where 𝑄 ⊤ 𝑄 = 𝐼 𝑑 . This result
+excludes the nonlinear mixing in Theorem 1, but a global rotation may still mix the two latent blocks.
+Proposition 2 (Block Ambiguity of LeJEPA). Suppose a representation belongs to the globally
+identified equivalence class, so that 𝑔(𝑧) = 𝑄𝑧, 𝑄 ⊤ 𝑄 = 𝐼 𝑑 . For any orthogonal matrix 𝑅 ∈
+R𝑑×𝑑 , the representation ˜𝑔(𝑧) = 𝑅𝑔(𝑧) belongs to the same equivalence class. Since this class
+contains transformations with nonzero cross-block components, predictive identification alone does
+not determine the invariant-variant partition.
+
+Orthogonal transformations preserve distances, covariance, and the isotropic predictive structure. As
+a result, global recovery does not select the orientation associated with the correspondence defining
+𝑧 𝐻 . Nevertheless, reducing the original nonlinear ambiguity to an unknown linear transformation
+substantially simplifies the remaining problem.
+Proposition 3 (Recovery up to Orthogonal Transformation). Under global predictive identification
+in the centered and whitened representation class, the learned partition admits
+                                                  
+                                         𝐴11 𝐴12 𝑧 𝐻
+                            𝑟 = 𝑄𝑧 =                      ,     𝑄 ⊤𝑄 = 𝐼𝑑 .                        (6)
+                                         𝐴21 𝐴22 𝑧 𝐿
+The complete latent state is linearly recoverable as 𝑧 = 𝑄 ⊤ 𝑟. The block-orthogonal target in
+Equation 5 holds if and only if 𝐴12 = 0 and 𝐴21 = 0.
+
+It locates the remaining ambiguity in 𝐴12 and 𝐴21 . Predictive recovery preserves the complete
+state, but it does not determine which directions should remain unchanged under the correspondence
+defining 𝑧 𝐻 . The question is whether observed changes suffice to determine the desired partition.
+
+3.2   Identifying the Partition through Variation
+
+Once the representation is globally linear, agreement across correspondences constrains its depen-
+dence on the variant state. The strength of this constraint depends on which directions actually
+change. We formalize the required coverage below.
+
+
+                                                   4
+a) Matched PushCube Inputs                        b) Latent Factors and Observations c) Reconstruction-free Objectives d) Block-identifiable Representation
+            Trajectory A                                     Z = [ Z H | Z L]                                                           r = [ r H| rL ]
+                                                               ZH       ZL      H = f (Z) Predictive                                        rH      rL
+                                                                                                       Encoder
+                                                                                                Pair
+
+                                                  Group 1                                                                     Group 1
+
+     Invariant task content
+  Variant execution/environment                   Group 2
+                                                                                             Invariant
+                                                                                                                              Group 2                                        0
+            Trajectory B                                                                       Pair
+                                                                                                       Encoder        =   ≠
+
+                                                  Group 3                                                                     Group 3
+                                                                                                                                                               Block     0
+                                                                                                                                                              Recovery
+
+
+
+                                                  Group 4                                                                     Group 4
+                                                                                                Decoder
+    = cube (Invariant)       = goal (Invariant)
+
+    = robot (Variant)        = camera (Variant)
+
+
+e) From Reconstruction Ambiguity to Block Identification
+                         Reconstruction Alone                                             Prediction Alone                                             Ours
+
+                                                                                                                                                          0
+                                                    Same h
+                                                                                                                                                   0
+         Same observation, different block structure                             Global recovery, unresolved blocks                           Block identifiable
+
+
+
+Figure 3: Overview of reconstruction-free block identifiability. (a) Matched PushCube trajec-
+tories share invariant task content while varying in execution and environmental factors. (b) The
+ground-truth latent state consists of invariant and variant blocks that jointly generate the observations.
+(c) Predictive alignment and variance preservation identify the complete latent state, while block
+consistency determines its partition without an observation decoder. (d) The resulting representation
+recovers the invariant and variant subspaces. (e) Reconstruction alone permits observationally equiv-
+alent latent parameterizations, and prediction alone leaves a global orthogonal ambiguity; additional
+consistency structure resolves this ambiguity and yields reconstruction-free block identification.
+Assumption 1 (Sufficient Variation). For (𝑧 (1) , 𝑧 (2) ) ∼ Dinv , let Δ𝑧 𝐿 = 𝑧 𝐿(1) − 𝑧 𝐿(2) . The second-
+moment matrix of the variant changes satisfies
+                                  ΣΔ𝐿 = E Dinv Δ𝑧 𝐿 Δ𝑧⊤𝐿 ≻ 0.
+                                                           
+                                                                                                        (7)
+
+Positive definiteness means that E[(𝑣 ⊤ Δ𝑧 𝐿 ) 2 ] > 0 for every nonzero 𝑣 ∈ R𝑑𝐿 : no linear direction
+in the variant block remains unchanged across all available pairs. A single pair need not vary every
+coordinate, and the coordinates of Δ𝑧 𝐿 need not be independent.
+
+Intuition. Predictive learning first recovers the complete latent state up to a global orthogonal
+transformation 𝑔★ (𝑧) = 𝑄𝑧. After partitioning 𝑄 according to the invariant and variant latent blocks,
+the off-diagonal matrices 𝐴12 and 𝐴21 describe the remaining cross-block mixing. For matched
+pairs sharing 𝑧 𝐻 , the invariant-representation difference is 𝑔★𝐻 (𝑧 (1) ) − 𝑔★𝐻 (𝑧 (2) ) = 𝐴12 Δ𝑧 𝐿 . If the
+variant differences have a full-rank second moment, agreement of 𝑔★𝐻 across the matched pairs forces
+𝐴12 = 0. The orthogonality of 𝑄 then forces 𝐴21 = 0, leaving a block-diagonal transformation.
+Theorem 2 (Reconstruction-free Block Identifiability). Under the predictive model in Equation 3
+and Assumption 1, let 𝑔★ be a global population minimizer of Lpred over the centered and whitened
+representation class specified in Section 3.4. If 𝑔★𝐻 (𝑧 (1) ) = 𝑔★𝐻 (𝑧 (2) ) almost surely under Dinv , then
+                                                                
+                                                    𝐴         0    𝑧𝐻
+                                   𝑔★ (𝑧) = 𝑄𝑧 = 11                      ,                                 (8)
+                                                     0      𝐴22 𝑧 𝐿
+         ⊤ 𝐴                 ⊤
+where 𝐴11    11 = 𝐼 𝑑𝐻 and 𝐴22 𝐴22 = 𝐼 𝑑𝐿 . Hence, the invariant and variant latent subspaces are
+identified up to independent within-block orthogonal transformations without reconstruction.
+
+Identifying what can change. An invariant representation ignores every change exposed by the
+correspondence. However, agreement on a limited set of changes may leave other variant directions
+undetected. A correspondence is informative not merely because it preserves 𝑧 𝐻 , but because
+its variation covers the directions in 𝑧 𝐿 . Sufficient variation ensures that every nonzero linear
+dependence on 𝑧 𝐿 is exposed somewhere in the pair distribution. This condition becomes significant
+after global predictive recovery: the remaining dependence on 𝑧 𝐿 is described by a matrix.
+
+Interpretation. Theorem 2 separates recovery of the complete latent state from identification
+of its organization. Predictive information determines which latent information is retained, while
+
+
+                                                                                                  5
+agreement across matched correspondences determines how that information is partitioned into
+invariant and variant subspaces. The resulting identification is block-wise: invariant factors may
+remain mixed within 𝑟 𝐻 , and variant factors may remain mixed within 𝑟 𝐿 . What is excluded is
+mixing across the two blocks. Thus, the theorem identifies the invariant-variant decomposition up
+to independent within-block isometries, without requiring an observation decoder or access to the
+ground-truth latent variables. The proof is provided in Appendix B.2.
+Remark 1 (Stability under approximate invariant consistency). The sufficient-variation condition
+also provides a quantitative stability guarantee when invariant consistency is approximate. Suppose
+that global recovery
+                 h    gives 𝑔(𝑧) = 𝑄𝑧 with  i 𝑄 orthogonal, and   that the matched-pair consistency
+                                          2
+error satisfies E 𝑔 𝐻 (𝑧 ) − 𝑔 𝐻 (𝑧 ) 2 ≤ 𝜀. If ΣΔ𝐿 = E Δ𝑧 𝐿 Δ𝑧⊤𝐿 ⪰ 𝜇𝐼 for some 𝜇 > 0, then
+                        (1)          (2)
+                                                                      
+                                                           √︃
+                 ⊤ ≥ 𝜇∥ 𝐴 ∥ 2 . Consequently, ∥ 𝐴 ∥ ≤
+                                                             𝜀
+𝜀 ≥ tr 𝐴12 ΣΔ𝐿 𝐴12          12 𝐹                    12 𝐹      𝜇.
+
+Example 2. Let 𝑧 𝐻 = 𝑐 and 𝑧 𝐿 = (𝑢, 𝑣) ⊤ . For fixed 𝑐, varying (𝑢, 𝑣) traces a two-dimensional latent
+sheet. One family of correspondences changes 𝑢, while another changes 𝑣, possibly at different values
+of 𝑐. Although neither spans the variant plane alone, their combined changes do. Since prediction in
+latent space constrains 𝑟 to be an orthogonal transform of 𝑧, agreement of 𝑟 𝐻 along both directions
+removes its dependence on 𝑧 𝐿 ; orthogonality assigns the complementary variant subspace to 𝑟 𝐿 .
+
+Learning from separate changes. Example 2 illus-
+trates the role of complementary evidence. A direction
+that remains unchanged in one collection may change in
+                                                                                  Δv        zH = c2
+another. The differences determine which directions can
+belong to the invariant representation. A single differ-
+ence generally rules out only a subset of possible cross-                                           zH
+block transformations. Different pairs contribute different              Δu
+constraints. What matters is whether the collection of                                      zH = c1
+differences spans the variant subspace. This condition
+is relevant in practical settings. For example, in robot Figure 4: Complementary changes span
+manipulation, if viewpoint and lighting always change in the variant subspace.
+a fixed linear combination, another combination may re-
+main unchanged and therefore indistinguishable from invariant content. Thus, the condition concerns
+the directions revealed by the changes and their aggregate coverage.
+
+Why sufficient variation is plausible. Complementary changes can arise from combining repeated
+measurements of invariant content. In a robotic environment, observations from different cameras
+and lighting conditions expose different visual directions. Matched robotic states may additionally
+differ in arm configuration or approach, provided that the factors assigned to 𝑧 𝐻 remain fixed.
+Related to this, different policies have been used to recover environmental features in identifiable skill
+learning (Reizinger et al., 2026). Here, diversity plays a more specific role: individual sources need
+not be sufficient, but their combined changes within correspondences that preserve 𝑧 𝐻 must span the
+variant subspace. The relevant diversity is therefore measured within the specified correspondence.
+Observations must preserve the shared state while revealing different directions of variation. The
+learner need not observe these latent changes directly; they only need to be present in the paired
+data. This also explains the role of Assumption 1. A variant direction that never changes across the
+available pairs cannot be distinguished from invariant content. A direction that changes only weakly
+provides less reliable evidence in finite samples. Sufficient variation ensures that every variant
+direction contributes information for determining the partition.
+
+3.3   Robustness under Variant Perturbations
+
+Block identifiability is not only a representation-level guarantee; it also has an operational con-
+sequence for downstream prediction. When a downstream computation uses only the invariant
+representation, changes confined to the variant latent factor have no path through its representation.
+Theorem 3 (Gradient Isolation). Under the block identifiability established in Theorem 2, suppose
+a differentiable downstream predictor depends solely on the invariant representation 𝑟 𝐻 . Then
+                                                                𝜕𝑌
+the prediction is locally insensitive to perturbations in 𝑧 𝐿 : 𝜕𝑧 𝐿
+                                                                     = 0. Consequently, local variant
+perturbations cannot propagate through the invariant representation.
+
+
+                                                    6
+Interpretation. Theorem 3 gives block identifiability an operational meaning: a predictor using
+𝑟 𝐻 can respond to changes in the shared state without being affected by how the variant factors realize
+that state. Indeed, 𝑔 𝐻 (𝑧) = 𝐴11 𝑧 𝐻 implies that all admissible states with the same 𝑧 𝐻 produce the
+same invariant representation, even when their observations differ substantially. The zero gradient
+is the local expression of this invariance. The invariance guarantee is specific to variant changes,
+which do not require insensitivity to changes in 𝑧 𝐻 . Once 𝑔 𝐻 depends only on 𝑧 𝐻 , a change in 𝑧 𝐿 has
+no path into the invariant representation. The result applies to finite variant perturbations, as long as
+the perturbed state remains within the modeled support. The proof is provided in Appendix B.3.
+Example 3. Continuing Example 2, fix a sheet 𝑧 𝐻 = 𝑐 and the downstream context, and move
+locally along 𝑧(𝑡) = (𝑐, 𝑢 + 𝑡𝛿𝑢 , 𝑣 + 𝑡𝛿 𝑣 ). The observation and 𝑟 𝐿 may change, but Theorem 2 gives
+𝑟 𝐻 (𝑡) = 𝐴11 𝑐 along this path. Hence any predictor 𝑌 (𝑡) = Ψ(Context, 𝑟 𝐻 (𝑡)) has zero directional
+derivative at 𝑡 = 0 for every variant direction (𝛿𝑢 , 𝛿 𝑣 ).
+
+Task-relative robustness. In robotic manipulation, changes in camera pose or illumination leave
+predictions based on 𝑟 𝐻 unchanged when they affect only 𝑧 𝐿 . If a perturbation also modifies the
+shared task content, the invariance guarantee no longer applies, and the resulting prediction change
+depends on the magnitude of the change in the invariant factor and the sensitivity of the downstream
+map. This guarantee is relative to the specified correspondence: a camera change may be variant
+for object recognition but relevant for viewpoint estimation. Perturbations that also change 𝑧 𝐻 fall
+outside this invariance guarantee. With imperfect block recovery, downstream sensitivity additionally
+depends on residual cross-block dependence and the predictor’s sensitivity.
+
+3.4   Estimation and Normalization
+
+We now translate these theoretical conditions into representation-space objectives. For pairs drawn
+from the corresponding relational distribution, write 𝑔 = 𝜙 ◦ 𝑓 , with 𝑔(𝑧 (𝑖) ) = 𝜙(ℎ (𝑖) ) for each
+observed pair. The losses are evaluated using the observed pairs alone.
+
+Representation and consistency losses.              We use
+                  1
+                    E Dpred ∥𝑔(𝑧 (1) ) − 𝑔(𝑧 (2) ) ∥ 22 ,   Linv (𝑔) = E Dinv ∥𝑔 𝐻 (𝑧 (1) ) − 𝑔 𝐻 (𝑧 (2) ) ∥ 22 .
+                                                                                                            
+    Lpred (𝑔) =                                                                                                      (9)
+                  2
+For estimation, predictive alignment and invariant consistency are combined with a variance-
+preserving regularizer:
+
+                   Lrepr (𝑔) = Lpred (𝑔) + 𝜆inv Linv (𝑔) + 𝜆 var Lvar (𝑔),          𝜆 inv , 𝜆var > 0.               (10)
+
+The variance regularizer discourages collapse, while Linv encourages agreement of the designated
+invariant block across matched pairs. Empirical versions replace expectations with sample averages.
+
+Normalization constraint. The exact analysis additionally restricts the full representation under
+the predictive marginal to satisfy
+
+                           E[𝑔(𝑧)] = 0,          Cov(𝑔(𝑧)) = 𝐼 𝑑 ,         𝑧 ∼ N (0, 𝐼 𝑑 ).                         (11)
+
+Finite-weight variance regularization encourages this normalized geometry but does not by itself
+impose exact whitening. Full whitening includes zero cross-covariance between the designated
+blocks. Once predictive optimality yields 𝑔★ (𝑧) = 𝑄𝑧, normalization gives 𝑄𝑄 ⊤ = 𝐼 𝑑 . Since 𝑄 is
+square, it is orthogonal, providing the geometry used to eliminate both cross-block components.
+
+
+4     Experiments
+
+We test two implications of the theory: whether correspondences resolve the ambiguity left by
+predictive recovery, and whether the resulting blocks support control in robotic manipulation under
+varying conditions. Synthetic experiments isolate the identification mechanism; robotic experiments
+evaluate a practical implementation across manipulation tasks and evaluation settings.
+
+
+                                                            7
+Table 1: Block recovery on the synthetic OU system. All methods reuse the same frozen
+reconstruction-free encoder and differ only in the information available to the spectral recovery
+stage. Results are the mean ± standard deviation over five seeds. Global 𝑅 2 is approximately
+0.9977 ± 0.0016 for all methods.
+
+  Method                                               Invariant 𝑅 2                                  Variant 𝑅 2                                        ∥ 𝐴12 ∥ 𝐹                   ∥ 𝐴21 ∥ 𝐹                                      Block Purity
+  LeJEPA           0.9613 ± 0.0334 0.9612 ± 0.0328 0.3292 ± 0.2145 0.3299 ± 0.2137 0.9635 ± 0.0318
+  Shuffled Pairs   0.7134 ± 0.0714 0.7102 ± 0.0736 1.0600 ± 0.1415 1.0606 ± 0.1394 0.7142 ± 0.0734
+  SplitJEPA (Ours) 0.9979 ± 0.0014 0.9973 ± 0.0019 0.0031 ± 0.0018 0.0236 ± 0.0021 0.99993 ± 0.00001
+
+                              (a) Predictive identification                                      (b) Block recovery                                            (c) Block diagonalization                                    (d) Variance preservation
+                                                                                                  Invariant          Variant                                                         ‖A12‖F                          0.05
+                       1.00                                                       1.000
+                                                                                                                                                         0.5
+
+
+
+
+                                                                                                                                   Cross-block leakage
+                                                                                                                                                                                     ‖A21‖F
+
+
+
+
+Global linearity R 2                                          Matched block R 2
+                                                                                  0.975                                                                                                                              0.04
+                       0.99
+
+
+
+
+                                                                                                                                                                                                 ‖Cov(h) − I‖F/√ d
+                                                                                                                                                         0.4
+                                                                                  0.950
+                       0.98                                                                                                                                                                                          0.03
+                                                                                  0.925                                                                  0.3
+                       0.97
+                                                                                  0.900                                                                                                                              0.02
+                                                                                                                                                         0.2
+                       0.96                                                       0.875
+                                                                                                                                                         0.1                                                         0.01
+                       0.95                                                       0.850
+                                                                                                                                                         0.0                                                         0.00
+                                Full    w/o    w/o    w/o                                 Full       w/o      w/o       w/o                                    Full    w/o    w/o     w/o                                    Full      w/o    w/o    w/o
+                                       Pred.   Inv.   Var.                                          Pred.     Inv.      Var.                                          Pred.   Inv.    Var.                                            Pred.   Inv.   Var.
+
+
+
+
+Figure 5: Ablation of the predictive, invariance, and variance-preserving components. Bars
+show mean ± standard deviation over five seeds. (a) Removing predictive alignment reduces global
+linear recovery. (b)–(c) Removing invariant-pair recovery leaves global identification unchanged but
+degrades block recovery and increases cross-block leakage. (d) Removing variance regularization
+and ZCA normalization increases the representation covariance error.
+
+4.1                           Synthetic Evaluation
+
+Simulation Setup. We train a reconstruction-free predictive encoder on a nonlinear Gaussian
+OU system, and all methods share the encoder. We report Global 𝑅 2 , Invariant and Variant 𝑅 2 ,
+cross-block leakage ∥ 𝐴12 ∥ 𝐹 and ∥ 𝐴21 ∥ 𝐹 , and block purity over five seeds. Ground-truth latents are
+used only for evaluation. This shared-encoder comparison isolates organization of the recovered
+information from encoder quality. Data generation and estimation details appear in Appendix C.1.
+
+Main Results. Table 1 illustrates the distinction in Proposition 2: equally informative representa-
+tions can differ substantially in how they organize latent factors. With the predictive encoder fixed,
+SplitJEPA achieves near-perfect block recovery with little cross-block leakage, whereas LeJEPA
+retains mixing between the designated blocks. Shuffling the pairs disrupts this separation with-
+out changing the globally available information. These results support the SplitJEPA mechanism:
+meaningful correspondences resolve an ambiguity that global latent recovery alone leaves open.
+
+Ablations and Scaling. Figure 5 distinguishes the roles of prediction, correspondence and nor-
+malization. Removing prediction impairs global recovery, while removing invariant-pair recovery
+primarily disrupts the latent partition. Removing variance regularization and ZCA normalization
+increases covariance error and makes complementary-block recovery less stable. Scaling illustrated
+in Figures 7–11 reveals a corresponding distinction: more predictive training improves global recov-
+ery, whereas more recovery samples improve block separation even with the encoder fixed. Larger
+latent spaces make complementary-block estimation more sensitive, highlighting the finite-sample
+demands of recovering the full partition. Full results appear in Appendix C.
+
+4.2                           Robotic Manipulation Evaluation
+
+Robotic manipulation Setup. We evaluate PickCube and PushCube in ManiSkill (Tao et al.,
+2025)0 using 800 successful trajectories per task. Matched trajectories provide approximate cross-
+execution correspondences, while same-state base/side-camera views provide viewpoint correspon-
+dences. Behavior-cloning policies use either 𝑟 𝐻 or 𝑟 𝐻 + 𝑟 𝐿 ; we compare them with Raw, frozen
+R3M (Nair et al., 2022), and LeJEPA (Balestriero & LeCun, 2025). We report validation action
+                        0 https://maniskill.readthedocs.io/en/latest/
+
+
+
+
+                                                                                                                               8
+                                                      PickCube                                                                                                     PushCube
+                         0.90                                                                                                         0.90
+                                                                                    Method                                                                                                        Method
+                         0.80                                                                                                         0.80
+                                                                                     Raw                                                                                                           Raw
+
+
+
+
+ Validation Action MSE                                                                                        Validation Action MSE
+                                                                                     R3M                                                                                                           R3M
+                         0.70                                                                                                         0.70
+                                                                                     LeJEPA                                                                                                        LeJEPA
+                         0.60                                                        Ours-rH                                          0.60                                                         Ours-rH
+                                                                                     Ours-rH + rL                                                                                                  Ours-rH + rL
+                         0.50                                                                                                         0.50
+
+                         0.40                                                                                                         0.40
+
+                         0.30                                                                                                         0.30
+
+                         0.20                                                                                                         0.20
+
+                         0.10                                                                                                         0.10
+
+                         0.00                                                                                                         0.00
+                                0    20          40              60            80                   100                                      0       20           40          60             80                   100
+
+                                           Training Progress (%)                                                                                               Training Progress (%)
+
+
+Figure 6: Offline action prediction performance. Validation action MSE during offline behavior
+cloning training on PickCube and PushCube.
+
+Table 2: Robotic manipulation performance. Results on PickCube and PushCube under ID and
+OOD conditions. CONTACT and GRASP are reported for ID; all OOD columns report SR@10cm.
+
+                                                         PushCube Manipulation                                                                                 PickCube Manipulation
+Method                                      ID                                         OOD                                                                ID                            OOD
+                                    CONTACT      SR@10cm              Camera         Lighting                 Visual                             GRASP     SR@10cm      Camera         Lighting          Visual
+Raw                                 100.0±0.0 98.0±1.0 12.8±6.8 98.3±1.5 12.7±7.0 23.0±1.6                                                                 14.0±1.4    10.3±0.5    11.7±0.9         10.7±0.5
+R3M                                 100.0±0.0 97.7±1.2 48.0±7.5 90.7±2.1 25.8±1.8 73.0±1.6                                                                 32.0±1.4    14.3±0.5    10.0±0.0         10.0±0.0
+LeJEPA                              90.3±14.2 67.3±20.1 25.0±2.6 31.0±31.2 28.7±17.5 33.3±3.3                                                              16.3±0.9    10.0±0.0    10.0±0.0         10.0±0.0
+Ours-𝑟𝐻                             100.0±0.0 99.3±0.6 71.5±10.4 99.7±0.6 64.5±12.7 97.0±1.4                                                               45.0±2.4    30.3±6.1    42.7±4.5         28.3±3.9
+Ours-𝑟𝐻 + 𝑟𝐿                        100.0±0.0 99.3±0.6 75.3±8.1 98.3±1.5 70.2±12.9 96.7±0.5                                                                46.3±4.9    27.7±0.9    43.3±2.9         30.3±1.7
+
+
+MSE and closed-loop SR@10cm under ID, camera, lighting, and combined visual shifts. Full data
+construction, training and evaluation details appear in Appendix D.1.
+Action prediction and control. Both proposed representations improve validation action predic-
+tion over the baselines (Figure 6). Their similar errors suggest that 𝑟 𝐻 retains much of the information
+needed for this task, despite excluding the designated variant block.
+The clearest closed-loop benefits appear under visual shifts (Table 2), where camera and lighting
+changes alter observations without changing the physical control objective. The gains are especially
+pronounced on PushCube; PickCube remains more challenging, indicating that separating visual
+variation does not remove the demands of grasping and transport. The relative performance of 𝑟 𝐻
+and 𝑟 𝐻 + 𝑟 𝐿 also depends on the shift: retaining both blocks benefits some conditions.
+
+Ablation and Robustness Experiments. Table 6 tests prediction in latent space, invariance and
+cross-trajectory diversity. Removing prediction reduces performance under camera and combined
+shifts, despite relatively small ID changes on PushCube. Removing invariance produces the largest
+PushCube degradation: Camera SR@10cm falls while ID success remains high. PickCube also
+loses combined-shift performance, although camera and lighting effects are less uniform. The
+diversity ablation reveals a task-dependent trade-off: removing the diversity mechanism is neutral or
+beneficial in several PushCube conditions, but reduces PickCube camera and combined-shift success
+for both representation inputs. In contrast, the population guarantee requires informative variation
+among exact invariant correspondences, and practical cross-trajectory pairing trades broader variation
+coverage against approximate alignment quality. Additional experiments appear in Appendix D.2.
+
+5                          Conclusion
+We present SplitJEPA, a reconstruction-free framework for recovering invariant and variant latent
+structure. We show that prediction in representation space and invariant-block consistency jointly
+yield block identifiability under sufficient variation, and that the recovered structure isolates compu-
+tations based on the invariant block from variant perturbations. Experiments on controlled nonlinear
+systems and robotic manipulation tasks demonstrate improved block recovery, prediction and con-
+trol. Their scale is the main limitation of this work, and scaling SplitJEPA to large-scale complex
+real-world scenarios is an important next step. More broadly, our results suggest that representation
+learning can recover not only the information in a latent world but also how it is organized.
+
+
+                                                                                                          9
+References
+Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat,
+ Yann LeCun, and Nicolas Ballas. Self-supervised learning from images with a joint-embedding
+ predictive architecture. arXiv preprint arXiv:2301.08243, 2023.
+Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Mojtaba, Komeili,
+ Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, Sergio Arnaud,
+ Abha Gejji, Ada Martin, Francois Robert Hogan, Daniel Dugas, Piotr Bojanowski, Vasil Khalidov,
+ Patrick Labatut, Francisco Massa, Marc Szafraniec, Kapil Krishnakumar, Yong Li, Xiaodong Ma,
+ Sarath Chandar, Franziska Meier, Yann LeCun, Michael Rabbat, and Nicolas Ballas. V-jepa
+ 2: Self-supervised video models enable understanding, prediction and planning. arXiv preprint
+ arXiv:2506.09985, 2025.
+Randall Balestriero and Yann LeCun. Lejepa: Provable and scalable self-supervised learning without
+  the heuristics. arXiv preprint arXiv:2511.08544, 2025.
+Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mido
+  Assran, and Nicolas Ballas. Revisiting feature prediction for learning visual representations from
+  video. Transactions on Machine Learning Research, pp. 1–28, 2024.
+Imant Daunhawer, Alice Bizeul, Emanuele Palumbo, Alexander Marx, and Julia E Vogt. Identifia-
+  bility results for multimodal contrastive learning. In ICLR, 2023.
+Anna Dawid and Yann LeCun. Introduction to latent variable energy-based models: a path toward
+  autonomous machine intelligence. Journal of Statistical Mechanics: Theory and Experiment, pp.
+  1–32, 2024.
+Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick. Masked
+  autoencoders are scalable vision learners. In CVPR, 2022.
+Aapo Hyvarinen and Hiroshi Morioka. Nonlinear ica of temporally dependent stationary sources. In
+  AISTATS, 2017.
+Aapo Hyvärinen and Petteri Pajunen. Nonlinear independent component analysis: Existence and
+  uniqueness results. Neural Networks, pp. 429–439, 1999.
+Aapo Hyvärinen, Ilyes Khemakhem, and Ricardo Monti. Identifiability of latent-variable and
+  structural-equation models: from linear to nonlinear: A. hyvärinen et al. Annals of the Insti-
+  tute of Statistical Mathematics, pp. 1–33, 2024.
+Aapo Hyvärinen and Hiroshi Morioka. Unsupervised feature extraction by time-contrastive learning
+  and nonlinear ica. In NeurIPS, 2016.
+Diederik P Kingma and Max Welling. Auto-encoding variational bayes. In ICLR, 2014.
+David Klindt, Yann LeCun, and Randall Balestriero. When does lejepa learn a world model? arXiv
+  preprint arXiv:2605.26379, 2026.
+Julius Von Kügelgen, Yash Sharma, Luigi Gresele, Wieland Brendel, Bernhard Schölkopf, Michel
+  Besserve, and Francesco Locatello. Self-supervised learning with data augmentations provably
+  isolates content from style. In NeurIPS, 2021.
+Francesco Locatello, Stefan Bauer, Mario Lucic, Gunnar Rätsch, Sylvain Gelly, Bernhard Schölkopf,
+  and Olivier Bachem. Challenging common assumptions in the unsupervised learning of disentan-
+  gled representations. arXiv preprint arXiv:1811.12359, 2019.
+Qi Lyu, Xiao Fu, Weiran Wang, and Songtao Lu. Understanding latent correlation-based multiview
+  learning and self-supervision: An identifiability perspective. In ICLR, 2022.
+Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero. Leworld-
+  model: Stable end-to-end joint-embedding predictive architecture from pixels. arXiv preprint
+  arXiv:2603.19312, 2026.
+
+
+                                                10
+Gemma Moran and Bryon Aragam. Toward interpretable deep generative models via causal repre-
+  sentation learning. Journal of the American Statistical Association, pp. 259–275, 2026.
+
+Suraj Nair, Aravind Rajeswaran, Vikash Kumar, Chelsea Finn, and Abhinav Gupta. R3m: A universal
+  visual representation for robot manipulation. In CoRL, 2022.
+
+Jing-Cheng Pang, Nan Tang, Kaiyuan Li, Yuting Tang, Xin-Qiang Cai, Zhen-Yu Zhang, Gang
+   Niu, Masashi Sugiyama, and Yang Yu. Learning view-invariant world models for visual robotic
+   manipulation. In ICLR, 2025.
+
+Patrik Reizinger, Bálint Mucsányi, Siyuan Guo, Benjamin Eysenbach, Bernhard Schölkopf, and
+  Wieland Brendel. Skill learning via policy diversity yields identifiable representations for rein-
+  forcement learning. In ICLR, 2026.
+
+Bernhard Schölkopf, Francesco Locatello, Stefan Bauer, Nan Rosemary Ke, Nal Kalchbrenner,
+  Anirudh Goyal, and Yoshua Bengio. Towards causal representation learning. arXiv preprint
+  arXiv:2102.11107, 2021.
+
+Pierre Sermanet, Corey Lynch, Yevgen Chebotar, Jasmine Hsu, Eric Jang, Stefan Schaal, Sergey
+  Levine, and Google Brain. Time-contrastive networks: Self-supervised learning from video. In
+  ICRA, 2018.
+
+Sagar Shrestha and Xiao Fu. Content-style learning from unaligned domains: Identifiability under
+  unknown latent dimensions. In ICLR, 2025.
+
+Stone Tao, Fanbo Xiang, Arth Shukla, Yuzhe Qin, Xander Hinrichsen, Xiaodi Yuan, Chen Bao,
+  Xinsong Lin, Yulin Liu, Tse-Kai Chan, Yuan Gao, Xuanlin Li, Tongzhou Mu, Nan Xiao, Ar-
+  nav Gurha, Viswesh N, Yong Woo Choi, Yen-Ru Chen, Zhiao Huang, Roberto Calandra, Rui
+  Chen, Shan Luo, and Hao Su. Maniskill3: GPU parallelized robot simulation and rendering for
+  generalizable embodied AI. In 7th Robot Learning Workshop, 2025.
+
+Subash Timilsina, Sagar Shrestha, and Xiao Fu. Identifiable shared component analysis of unpaired
+  multimodal mixtures. In NeurIPS, 2024.
+
+Subash Timilsina, Hoang-Son Nguyen, Sagar Shrestha, and Xiao Fu. Content-style identification via
+  differential independence. In ICML, 2026.
+
+Chenyu Wang, Sharut Gupta, Xinyi Zhang, Sana Tonekaboni, Stefanie Jegelka, Tommi Jaakkola,
+  and Caroline Uhler. An information criterion for controlled disentanglement of multimodal data.
+  In ICLR, 2025.
+
+Yuxuan Wu, Ziyu Wang, Bhiksha Raj, and Gus Xia. Unsupervised disentanglement of content and
+  style via variance-invariance constraints. In ICLR, 2025.
+
+Hanqi Yan, Lingjing Kong, Lin Gui, Yuejie Chi, Eric Xing, Yulan He, and Kun Zhang. Counterfactual
+  generation with identifiability guarantees. In NeurIPS, 2023.
+
+Amy Zhang, Rowan Thomas McAllister, Roberto Calandra, Yarin Gal, and Sergey Levine. Learning
+ invariant representations for reinforcement learning without reconstruction. In ICLR, 2021.
+
+Yujia Zheng, Zijian Li, Shunxing Fan, Andrew Gordon Wilson, and Kun Zhang. Diverse dictionary
+  learning. In ICLR, 2026.
+
+Roland S. Zimmermann, Yash Sharma, Steffen Schneider, Matthias Bethge, and Wieland Brendel.
+  Contrastive learning inverts the data generating process. In ICML, 2021.
+
+
+                                                11
+A      Related Work
+Reconstruction-Free Predictive Learning departs from reconstruction-based representation learn-
+ing by constraining latent representations through predictive relationships between observations
+rather than by reconstructing the observations themselves (He et al., 2022; Kingma & Welling,
+2014). This perspective also appears in nonlinear ICA, where contrastive and predictive objectives
+can achieve component-wise identifiability by exploiting temporal variation and additional sources
+of asymmetry, such as non-Gaussianity (Hyvärinen & Morioka, 2016; Hyvarinen & Morioka, 2017).
+JEPAs (Assran et al., 2023; 2025; Bardes et al., 2024; Dawid & LeCun, 2024; Maes et al., 2026)
+follow this principle by predicting target representations from contextual observations, allowing the
+learned state to emphasize information that is predictive across observations. LeJEPA (Balestriero
+& LeCun, 2025; Klindt et al., 2026) further connects reconstruction-free prediction to identifiability
+through predictive alignment and an explicit Gaussianity regularizer. Under stationary Gaussian pre-
+dictive dynamics and appropriate normalization, its population representation recovers the complete
+latent state up to a global orthogonal transformation. SplitJEPA builds on this global recovery result
+but considers a finer identification target: the remaining orthogonal transformation can preserve the
+complete latent state while still mixing its invariant and variant subspaces.
+Content-Style Disentanglement seeks to decompose observations into a shared component that
+remains stable across related observations and a variation-specific component. With paired or
+aligned observations, discriminative learning can identify shared content, and in some settings
+can further separate shared and private factors, without reconstructing observations (Kügelgen et al.,
+2021; Lyu et al., 2022; Daunhawer et al., 2023). Recent work also characterizes controlled separation
+through variance–invariance constraints and information criteria (Wu et al., 2025; Wang et al., 2025).
+Other approaches study identification from unpaired domains using distributional variation together
+with additional statistical or structural conditions (Timilsina et al., 2024; Shrestha & Fu, 2025; Yan
+et al., 2023). In particular, differential independence constrains the geometry of content- and style-
+induced changes, enabling identification without assuming statistical independence between the two
+factors (Timilsina et al., 2026). We adopt the paired-correspondence structure established in this
+literature and use it to resolve the residual mixing left by predictive identification. Our work thereby
+recovers both invariant and variant subspaces within the complete predictive representation, up to
+independent block-wise isometries and without an observation decoder.
+
+B     Proof
+B.1    Proof of Theorem 1
+
+Theorem (Nonlinear Latent Ambiguity). Let ℎ = 𝑓 (𝑧 𝐻 , 𝑧 𝐿 ). For any smooth nonlinear function
+𝜓 : R𝑑𝐿 → R𝑑𝐻 , define 𝑧˜ 𝐻 = 𝑧 𝐻 + 𝜓(𝑧 𝐿 ), 𝑧˜ 𝐿 = 𝑧 𝐿 , and 𝑓˜( 𝑧˜ 𝐻 , 𝑧˜ 𝐿 ) = 𝑓 𝑧˜ 𝐻 − 𝜓( 𝑧˜ 𝐿 ), 𝑧˜ 𝐿 . Then
+                                                                                                          
+e  𝑧 ) = 𝑓 (𝑧), while 𝜕e
+𝑓 (e                   𝑧𝐻
+                      𝜕𝑧 𝐿 = 𝐽 𝜓 (𝑧 𝐿 ). Whenever this derivative is nonzero, the alternative first block
+depends on the variant factor.
+
+Proof. Let the continuous random vector be 𝑧 = [𝑧 ⊤𝐻 , 𝑧⊤𝐿 ] ⊤ ∈ R𝑑 , where 𝑑 = 𝑑 𝐻 + 𝑑 𝐿 and ℎ = 𝑓 (𝑧).
+We first construct a transformation that induces explicit variant-factor leakage. Choose an arbitrary
+smooth nonconstant function 𝜓 : R𝑑𝐿 → R𝑑𝐻 , and define 𝑧e = 𝑉leak (𝑧) by
+                                     𝑧e𝐻 = 𝑧 𝐻 + 𝜓(𝑧 𝐿 ),            𝑧e𝐿 = 𝑧 𝐿 .                            (12)
+The Jacobian matrix of this transformation is
+                                                                         
+                                                     𝐼         𝐽 𝜓 (𝑧 𝐿 )
+                                        𝐽𝑉leak (𝑧) = 𝑑𝐻                     .                               (13)
+                                                       0          𝐼 𝑑𝐿
+Since det 𝐽𝑉leak (𝑧) = 1, the mapping preserves volume.                                  −1 (e
+                                                                           Furthermore,𝑉leak 𝑧 𝐻 , 𝑧e𝐿 ) = 𝑧e𝐻 −
+             
+𝜓(e𝑧 𝐿 ), 𝑧e𝐿 , so 𝑉leak is a global smooth diffeomorphism.
+Returning to the explicit leakage construction, define the alternative observation-generating map
+                                            𝑓e = 𝑓 ◦ 𝑉 −1 .   leak                              (14)
+Then
+                                                      −1     
+                                      ℎ = 𝑓 (𝑧) = 𝑓 𝑉leak (e
+                                                           𝑧) = e
+                                                                𝑓 (e
+                                                                   𝑧 ).                                     (15)
+
+
+                                                         12
+Therefore, if the alternative latent is the pushforward 𝑃 𝑧e = (𝑉leak )# 𝑃 𝑧 , the pairs ( 𝑓 , 𝑃 𝑧 ) and ( 𝑓e, 𝑃 𝑧e)
+induce the same observed marginal distribution 𝑝(ℎ).
+
+Conclusion. The true latent model ( 𝑓 , 𝑃 𝑧 ) and the alternative latent model ( e  𝑓 , 𝑃 𝑧e) generate the
+same observed marginal distribution 𝑝(ℎ). Consequently, observations of ℎ alone cannot distinguish
+the true invariant latent factor 𝑧 𝐻 from the alternative factor 𝑧e𝐻 = 𝑧 𝐻 + 𝜓(𝑧 𝐿 ), which contains
+nonlinear information from the variant latent factor 𝑧 𝐿 . Accordingly, an encoder 𝜙 : H → R𝑑 cannot
+identify the learned invariant representation 𝑟 𝐻 = [𝜙(ℎ)] 𝐻 with the true 𝑧 𝐻 from the observation
+law alone.
+
+B.2    Proof of Theorem 2
+
+Theorem (Reconstruction-free Block Identifiability). Under the predictive model in Equation 3 and
+Assumption 1, let 𝑔★ be a global population minimizer of Lpred over the centered and whitened
+representation class specified in Section 3.4. If 𝑔★𝐻 (𝑧 (1) ) = 𝑔★𝐻 (𝑧 (2) ) almost surely under Dinv , then
+                                                                
+                                   ★                𝐴11       0    𝑧𝐻
+                                  𝑔 (𝑧) = 𝑄𝑧 =                           ,                               (16)
+                                                     0      𝐴22 𝑧 𝐿
+         ⊤ 𝐴                ⊤
+where 𝐴11    11 = 𝐼 𝑑𝐻 and 𝐴22 𝐴22 = 𝐼 𝑑𝐿 . Hence, the invariant and variant latent subspaces are
+identified up to independent within-block orthogonal transformations without observation recon-
+struction.
+
+Proof. The proof follows the identifiability decomposition induced by the predictive objective and
+the shared trajectory structure. We first show that the predictive dynamics restrict the optimal
+representation to a linear metric-preserving embedding through Hermite spectral analysis. Subse-
+quently, the shared invariance removes the cross-block dependency, while orthogonality removes the
+remaining residual leakage.
+Step 1. Predictive Dynamics Strictly Isolates the Linear Eigenspace.
+We analyze the reconstruction-free predictive objective defined on the positive pairs intro-
+duced in Section 2. By the normalization constraint in Equation 11, Cov(𝑔(𝑧)) = 𝐼 𝑑 and
+E[𝑔(𝑧)] = 0. Therefore, E∥𝑔(𝑧) ∥ 22 = 𝑑. The Hermite expansion energy is globally normalized:
+Í𝑑 Í             (𝑖) 2
+  𝑖=1 | 𝛼| ≥1 (𝑐 𝛼 ) = 𝑑. Under this constraint, minimizing the predictive distance is equivalent to
+maximizing E[⟨𝑔(𝑧 (1) ), 𝑔(𝑧 (2) )⟩].
+Following the reconstruction-free predictive learning framework introduced in JEPA-style represen-
+tation learning (Assran et al., 2023; Bardes et al., 2024), and its theoretical analysis in LeJEPA (Klindt
+et al., 2026) and the predictive model in Equation 3, we models the context-conditioned transition as
+                                               √︃
+                            𝑧 (2) = 𝜌 𝑋 𝑧 (1) + 1 − 𝜌 2𝑋 𝜖,     𝜖 ∼ N (0, 𝐼 𝑑 ),                      (17)
+
+where conditionally on 𝑋, 𝜖 is independent of 𝑧 (1) and 0 < 𝜌 𝑋 < 1. Stationarity means 𝑧 (1) | 𝑋 ∼
+N (0, 𝐼 𝑑 ) and hence also 𝑧 (2) | 𝑋 ∼ N (0, 𝐼 𝑑 ).
+Because the representation is centered by the normalization constraint in Equation 11, the degree-0
+                                                                                            2
+constant term vanishes (𝑐 0(𝑖) = 0). The same constraint gives Var(𝑔𝑖 (𝑧)) = | 𝛼| ≥1 𝑐 (𝑖)
+                                                                                       Í
+                                                                                         𝛼     = 1.
+                                                              2
+Grouping by total degree 𝑘 = |𝛼|, let 𝑤 𝑘(𝑖) = | 𝛼|=𝑘 𝑐 (𝑖)                   (𝑖)
+                                              Í                      Í
+                                                        𝛼       , and       𝑤
+                                                                        𝑘 ≥1 𝑘    = 1.
+To compute the cross-trajectory correlation exactly, the calculation proceeds in three steps:
+(a) The transition attenuates each Hermite degree by 𝜌 𝑋𝑘 conditionally on 𝑋. Consider the univariate
+                                                  √︃
+case for the 𝑗-th coordinate, 𝑧 (2)
+                                𝑗   = 𝜌 𝑋 𝑧 (1)
+                                            𝑗   +   1 − 𝜌 2𝑋 𝜖 𝑗 . We use the exponential generating function
+for Hermite polynomials:
+                                      ∞
+                                                                       𝑠2
+                                                                         
+                                     ∑︁   𝑠𝑘
+                                              𝐻𝑒 𝑘 (𝑥) = exp 𝑠𝑥 −
+                                     𝑘=0
+                                          𝑘!                            2
+
+
+                                                        13
+evaluating at 𝑧 (2)
+                𝑗 , and taking conditional expectation over 𝜖 𝑗 gives
+
+                                         𝑠2 (1)                            (𝑠𝜌 𝑋 ) 2
+                                                                                
+                                                                     (1)
+                      E 𝜖 𝑗 exp 𝑠𝑧 (2) −     𝑧   , 𝑋   = exp   𝑠𝜌  𝑧
+                                                                  𝑋 𝑗    −             .                 (18)
+                                   𝑗     2     𝑗                              2
+Matching coefficients gives
+                                     h                   i                
+                               E 𝜖 𝑗 𝐻𝑒 𝑘 𝑧 (2)
+                                            𝑗     | 𝑧 (1)       𝑘        (1)
+                                                      𝑗 , 𝑋 = 𝜌 𝑋 𝐻𝑒 𝑘 𝑧 𝑗     .                         (19)
+
+(b) Different Hermite components do not interact across views. In the multivariate case, conditional
+independence across coordinates and iterated expectation give
+               E[𝐻 𝛼 (𝑧 (2) )𝐻 𝛽 (𝑧 (1) ) | 𝑋] = 𝜌 𝑋| 𝛼| E[𝐻 𝛼 (𝑧 (1) )𝐻 𝛽 (𝑧 (1) ) | 𝑋] = 𝜌 𝑋| 𝛼| 𝛿 𝛼𝛽 . (20)
+                                                                        Î𝑑                 √︁
+We use the normalized multivariate Hermite basis 𝐻 𝛼 (𝑧) = 𝑗=1 He 𝛼 𝑗 (𝑧 𝑗 )/ 𝛼 𝑗 !. After averaging
+over 𝑋, define
+                                                𝜆 𝑘 = E𝑋 [𝜌 𝑋𝑘 ],                                         (21)
+so that
+                                     E[𝐻 𝛼 (𝑧 (2) )𝐻 𝛽 (𝑧 (1) )] = 𝜆 | 𝛼| 𝛿 𝛼𝛽 .                          (22)
+
+(c) Nonlinearity strictly reduces correlation. The total cross-trajectory correlation of coordinate 𝑖 is
+                                                              ∑︁
+                                  E[𝑔𝑖 (𝑧 (2) )𝑔𝑖 (𝑧 (1) )] =    𝑤 𝑘(𝑖) 𝜆 𝑘 .                     (23)
+                                                                  𝑘 ≥1
+
+Since 0 < 𝜌 𝑋 < 1, we have 𝜆 𝑘 < 𝜆1 for every 𝑘 ≥ 2. Therefore,
+                                  ∑︁                  ∑︁
+                                      𝑤 𝑘(𝑖) 𝜆 𝑘 ≤ 𝜆1    𝑤 𝑘(𝑖) = 𝜆1 ,                                   (24)
+                                      𝑘 ≥1                 𝑘 ≥1
+
+and equality requires 𝑤 𝑘(𝑖) = 0 for all 𝑘 ≥ 2. Thus all variance at a global optimum lies in degree
+one. Since the degree-1 Hermite basis consists of the linear coordinate functions, 𝑟 = 𝑔(𝑧) = 𝑄𝑧.
+The normalization constraint in Equation 11 now gives 𝐼 𝑑 = Cov(𝑔(𝑧)) = 𝑄𝑄 ⊤ . Because 𝑔 has
+output dimension 𝑑, the matrix 𝑄 ∈ R𝑑×𝑑 is square; hence 𝑄 is orthogonal and also satisfies
+𝑄 ⊤ 𝑄 = 𝐼 𝑑 . Partition it as                       
+                                             𝐴11 𝐴12
+                                       𝑄=              ,                                (25)
+                                             𝐴21 𝐴22
+where 𝐴11 ∈ R𝑑𝐻 ×𝑑𝐻 , 𝐴12 ∈ R𝑑𝐻 ×𝑑𝐿 , 𝐴21 ∈ R𝑑𝐿 ×𝑑𝐻 , and 𝐴22 ∈ R𝑑𝐿 ×𝑑𝐿 . The Hermite argument
+establishes 𝑔(𝑧) = 𝑄𝑧 almost everywhere under the Gaussian marginal. Since 𝑔 is continuous and
+the Gaussian distribution has full support on R𝑑 , the equality extends to every point in the latent
+support, including the endpoints occurring under Dinv .
+
+Step 2. Content Invariance Eliminates the Upper-Right Block(𝐴12 = 0).
+Since Step 1 establishes 𝑟 = 𝑔(𝑧) = 𝑄𝑧, the learned invariant block is 𝑟 𝐻 = 𝑔 𝐻 (𝑧) = 𝐴11 𝑧 𝐻 + 𝐴12 𝑧 𝐿 ,
+𝜕𝑟𝐻
+𝜕𝑧 𝐿 = 𝐴12 , and the elimination of cross-block dependence follows the identifiability arguments
+developed in recent content-style separation theory (Shrestha & Fu, 2025).
+We want to establish that the extracted invariant block does not depend on the variant factor, which
+is equivalent to proving that the partial derivative strictly vanishes:
+                                               𝜕𝑟 𝐻
+                                                    = 𝐴12 = 0
+                                               𝜕𝑧 𝐿
+
+Because 𝑔★ satisfies Linv (𝑔★) = 0, we have 𝑔★𝐻 (𝑧 (1) ) = 𝑔★𝐻 (𝑧 (2) ) almost           (1) (2)
+                                                                            surely for (𝑧 , 𝑧 ) ∼ Dinv .
+                            (1)    (2)
+Since these pairs satisfy 𝑧 𝐻   = 𝑧𝐻   , it follows that 𝐴12 𝑧 𝐿(1) − 𝑧 𝐿(2) = 𝐴12 Δ𝑧 𝐿 = 0 almost surely.
+
+By Assumption 1, ΣΔ𝐿 = E[Δ𝑧 𝐿 Δ𝑧⊤𝐿 ] ≻ 0. Hence
+                                                               ⊤             1/2 2
+                           0 = E∥ 𝐴12 Δ𝑧 𝐿 ∥ 22 = Tr( 𝐴12 ΣΔ𝐿 𝐴12 ) = ∥ 𝐴12 ΣΔ𝐿 ∥𝐹                       (26)
+
+
+                                                      14
+       1/2
+Since ΣΔ𝐿  is invertible, 𝐴12 = 0.
+
+Step 3. Metric Preservation Removes the Remaining Cross Block (𝐴21 = 0).
+With 𝐴12 = 0, the upper-left block of 𝑄𝑄 ⊤ = 𝐼 𝑑 is
+                                                   ⊤
+                                              𝐴11 𝐴11 = 𝐼 𝑑𝐻 .                                     (27)
+
+Thus the square matrix 𝐴11 is invertible. The upper-right block of 𝑄𝑄 ⊤ = 𝐼 𝑑 is
+                                          ⊤         ⊤         ⊤
+                                     𝐴11 𝐴21 + 𝐴12 𝐴22 = 𝐴11 𝐴21 = 0.                              (28)
+                 −1 gives 𝐴 = 0. Finally, the lower-right block gives 𝐴 𝐴⊤ = 𝐼 . Because 𝐴
+Multiplying by 𝐴11         21                                          22 22  𝑑𝐿           11
+and 𝐴22 are square, we equivalently have
+                                   ⊤                         ⊤
+                                  𝐴11 𝐴11 = 𝐼 𝑑𝐻 ,          𝐴22 𝐴22 = 𝐼 𝑑𝐿 .                       (29)
+
+
+
+
+Conclusion.    Substituting 𝐴12 = 0 and 𝐴21 = 0 into 𝑄 gives
+                                                         
+                                                 𝐴11    0
+                                     𝐽𝑔 = 𝑄 =               .                                      (30)
+                                                  0   𝐴22
+
+Therefore, the learned representation 𝑟 = 𝑔(𝑧) decomposes as
+
+                                     𝑟 𝐻 = 𝐴11 𝑧 𝐻 ,        𝑟 𝐿 = 𝐴22 𝑧 𝐿 ,                        (31)
+         ⊤ 𝐴 = 𝐼            ⊤
+where 𝐴11   11      𝑑𝐻 and 𝐴22 𝐴22 = 𝐼 𝑑𝐿 . Hence, 𝑟 𝐻 recovers the invariant latent subspace associated
+with 𝑧 𝐻 , while 𝑟 𝐿 recovers the variant latent subspace associated with 𝑧 𝐿 , in each case up to an
+independent orthogonal transformation.
+
+B.3   Proof of Theorem 3
+
+Theorem (Gradient Isolation). Under the block identifiability established in Theorem 2, suppose
+a differentiable downstream predictor depends solely on the invariant representation 𝑟 𝐻 . Then
+                                                                𝜕𝑌
+the prediction is locally insensitive to perturbations in 𝑧 𝐿 : 𝜕𝑧 𝐿
+                                                                     = 0. Consequently, local variant
+perturbations cannot propagate through the invariant representation.
+
+
+Proof. By Theorem 2, the learned representation admits the block-diagonal decomposition
+                                                        
+                                               𝐴     0    𝑧𝐻
+                                 𝑟 = 𝑔(𝑧) = 11
+                                                0  𝐴22 𝑧 𝐿
+
+which implies 𝜕𝑟
+              𝜕𝑧 𝐿 = 0. Consider a downstream predictor
+                 𝐻
+
+
+
+                                          𝑌 = Ψ(Context, 𝑟 𝐻 )
+
+whose prediction depends only on the invariant representation. Applying the multivariate chain rule,
+                                          𝜕𝑌     𝜕𝑌 𝜕𝑟 𝐻
+                                               =           =0
+                                          𝜕𝑧 𝐿   𝜕𝑟 𝐻 𝜕𝑧 𝐿
+
+Conclusion. Because 𝑟 𝐻 = 𝐴11 𝑧 𝐻 is independent of 𝑧 𝐿 , its Jacobian satisfies 𝜕𝑟
+                                                                                  𝜕𝑧 𝐿 = 0. Therefore,
+                                                                                    𝐻
+
+for any differentiable downstream predictor 𝑌 = Ψ(Context, 𝑟 𝐻 ) whose context is held fixed, we
+      𝜕𝑌
+have 𝜕𝑧 𝐿
+          = 0. Therefore, perturbations confined to the variant latent factor 𝑧 𝐿 cannot propagate to
+𝑌 through the learned invariant representation 𝑟 𝐻 .
+
+
+                                                       15
+C     Synthetic Evaluation Additional Details
+
+C.1   Synthetic Setting Details
+
+We consider an 8-dimensional latent state 𝑧 = [𝑧⊤𝐻 , 𝑧⊤𝐿 ] ⊤ , where 𝑧 𝐻 , 𝑧 𝐿 ∈ R4 are independently
+distributed as N (0, 𝐼4 ). Observations are generated as ℎ = 𝑓 (𝑧) using a four-layer smooth nonlinear
+coupling map with coupling strength 0.5. For predictive training, we generate stationary Gaussian
+OU pairs with correlation 𝜌 = 0.5. The encoder is trained with the reconstruction-free alignment–
+SIGReg objective for 10,000 updates using batch size 256, learning rate 3×10−3 , and SIGReg weight
+10−6 . The encoder is then frozen for all subsequent experiments. No ground-truth latent variables,
+decoder, or reconstruction objective is used during training. For each trained encoder, we first fit a
+centered ZCA whitening transformation using 30,000 unlabeled representations. Let 𝑟¯ denote the
+resulting whitened representation. We then construct 𝑁 = 30,000 matched invariant pairs and define
+Δ𝑟¯𝑖 = 𝑟¯𝑖(1) − 𝑟¯𝑖(2) . To match the sufficient-variation condition in Assumption 1, we estimate the
+uncentered second-moment matrix 𝑀      bΔ𝑟 = 1 Í 𝑁 Δ𝑟¯𝑖 Δ𝑟¯⊤ . Under the exact block model, invariant
+                                                𝑁   𝑖=1      𝑖
+correspondences satisfy Δ𝑧 𝐻 = 0, so the null space of the population difference moment is the
+invariant subspace. We therefore recover the invariant block from the bottom 𝑑 𝐻 eigenspace of 𝑀  bΔ𝑟
+and use its orthogonal complement as the 𝑑 𝐿 -dimensional variant subspace. The resulting spectral
+transformation is applied to the frozen whitened representation.
+SplitJEPA uses the correctly matched invariant pairs, LeJEPA retains the centered ZCA representation
+without the spectral rotation, and Shuffled Pairs randomly permutes the second member of each pair,
+destroying the shared-invariant correspondence. We omit No Diversity as a separate numerical
+baseline because it is operationally identical to LeJEPA in the present implementation. Specifically,
+setting the paired variant states equal gives Δ𝑧 𝐿 = 0, so the difference covariance contains no
+informative direction for spectral recovery. The resulting recovery transformation defaults to the
+identity head and produces exactly the LeJEPA representation. This is an implementation-specific
+realization of the boundary case in which the full-rank variation assumption fails; the invariant
+subspace is not uniquely determined by the pair differences.
+Evaluation uses independent sets of 15,000 probe samples, 15,000 held-out samples, and 15,000
+held-out invariant pairs. We report Global 𝑅 2 for linear recovery of the complete latent state,
+block-level 𝑅 2 for the invariant and variant subspaces, and the cross-block leakage terms ∥ 𝐴12 ∥ 𝐹√and
+∥ 𝐴21 ∥ 𝐹 . For comparisons
+                √            across latent dimensions, we normalize the leakage terms as ∥ 𝐴12 ∥ 𝐹 / 𝑑 𝐻
+and ∥ 𝐴21 ∥ 𝐹 / 𝑑 𝐿 . Block purity summarizes separation between the two recovered blocks, defined
+                              2 +∥ 𝐴 ∥ 2
+                      ∥ 𝐴12 ∥ 𝐹     21 𝐹
+as Purity( 𝐴) = 1 −               2
+                             ∥ 𝐴∥ 𝐹
+                                         , where a value of one indicates perfect block separation.   Main
+comparisons are aggregated over five seeds (0–4); the single-seed scaling experiments are intended
+only as finite-sample diagnostics.
+
+C.2   Loss Ablations
+
+We isolate the three mechanisms associated with the identifiability pipeline. The Full model uses
+predictive alignment and SIGReg during encoder training, centered ZCA normalization, and the
+matched-pair spectral head. For w/o Predictive, the encoder is trained using SIGReg alone, with
+the OU-pair alignment term removed. For w/o Invariance, we retain the full encoder and ZCA
+normalization but remove the matched-pair spectral rotation. For w/o Variance, we remove both
+SIGReg during encoder training and ZCA normalization during head fitting, retaining only centering,
+predictive alignment, and matched-pair recovery, testing the variance-preserving feasible geometry
+implemented by SIGReg and ZCA. Because this ablation removes two coupled components, it
+evaluates their combined contribution to variance-preserving geometry.
+As shown in Fig. 5, removing predictive alignment decreases Global 𝑅 2 . The invariant and variant
+scores remain relatively high, but they are no longer meaningful evidence of Theorem 2 because
+the preceding global-identification condition has failed. Without matched-pair recovery the com-
+plementary failure mode is produced: Global 𝑅 2 remains 0.9977 ± 0.0016, whereas Invariant and
+Variant 𝑅 2 fall, and the leakage terms increase to 0.3320 ± 0.2152 and 0.3300 ± 0.2149. Removing
+the variance preservation leaves the mean block scores near those of the full model but increases
+the covariance error and increases the variability of 𝐴21 . Thus, in this synthetic setting, predictive
+
+
+                                                   16
+                                                                           Global Identification
+
+                                                                                          Ours
+
+
+
+                         (a) Latent dimension                               (b) Encoder training samples                                       (c) Head-fitting samples
+                                                                  1.000
+             1.000                                                                                                               1.000
+                                                                  0.998
+                                                                                                                                 0.999
+
+
+
+Global R 2                                           Global R 2                                                     Global R 2
+             0.998                                                0.996
+                                                                                                                                 0.998
+                                                                  0.994
+             0.996                                                                                                               0.997
+                                                                  0.992
+                                                                                                                                 0.996
+                                                                  0.990
+             0.994
+                                                                                                                                 0.995
+                     4     8      16      32    64                        256k     640k     1.28M   2.56M   5.12M
+                                                                                                                                         250   500   1k   3k      10k     30k
+                           Total variables d                                     Encoder training pairs
+                                                                                                                                          ZCA observations / shared pairs
+
+
+
+Figure 7: Global linear identification under three scaling regimes. Higher Global 𝑅 2 indicates
+more accurate linear identification of the complete latent representation.
+
+
+and invariance information determine the two recovery stages, while variance preservation mainly
+improves normalization and finite-sample stability.
+
+C.3                  Scaling Diagnostics
+
+We conduct three scaling studies by varying the latent dimension, the predictive training budget, and
+the sample budget used for whitening and spectral-head fitting. In each of the scaling figures, panels
+(a)–(c) correspond to latent-dimension scaling, encoder training-sample scaling, and head-fitting
+sample scaling, respectively. Every panel compares Ours, LeJEPA, and Shuffled Pairs (except for
+Global 𝑅 2 , which remains consistent because of the experiment setting). All curves use seed 0 to
+diagnose trends. Together, these diagnostics characterize how predictive training and finite-sample
+moment estimation approach the population recovery conditions as their respective data budgets
+increase.
+
+Latent-dimension scaling. We vary the total latent dimension over 𝑑 ∈ {4, 8, 16, 32, 64}, 𝑑 𝐻 =
+𝑑 𝐿 = 𝑑/2, and increase the representation dimension accordingly while keeping the remaining
+settings fixed. Panel (a) of Figs. 7–11 shows that Global 𝑅 2 remains high and exceeds 0.9999 for
+𝑑 ≥ 16. For our method, both block-level 𝑅 2 values remain above 0.994 and normalized ∥ 𝐴12 ∥ 𝐹
+remains below 1.5 × 10−3 . Normalized ∥ 𝐴21 ∥ 𝐹 , however, increases from 0.0053 at 𝑑 = 4 to 0.0325
+at 𝑑 = 64. This asymmetry indicates that increasing dimension has little effect on global recovery
+but makes estimation of the complementary block more sensitive.
+
+Encoder training-sample scaling. We vary the number of online OU training pairs over {2.56 ×
+105 , 6.40 × 105 , 1.28 × 106 , 2.56 × 106 , 5.12 × 106 }, while keeping the latent dimension, observation
+map, optimization configuration, and downstream recovery procedure fixed. As shown in panel (b)
+of Figs. 7–11, Global 𝑅 2 increases with the training budget, with a clear transition around 1.28 × 106
+pairs and limited improvement beyond 2.56 × 106 . The block-level leakage decreases in parallel,
+indicating that insufficient predictive training primarily manifests as imperfect recovery of the global
+representation.
+
+Head-fitting sample scaling. With the predictive encoder fixed, we vary the common sample
+budget for ZCA whitening and matched-pair recovery over {250, 500, 1000, 3000, 10000, 30000}.
+Panel (c) of Figs. 7–11 shows a strong reduction in normalized ∥ 𝐴21 ∥ 𝐹 , from 0.156 with 250
+samples to 0.012 with 30000 samples, while normalized ∥ 𝐴12 ∥ 𝐹 remains below 0.005 throughout.
+The Global and block-level 𝑅 2 curves remain comparatively stable. This performance indicates that
+the matched-pair covariance already identifies the invariant nullspace reliably, while more samples
+are primarily needed to estimate whitening and the complementary block accurately.
+
+C.4                  Efficiency at Matched Recovery Quality
+
+Efficiency Protocol. We compare the end-to-end efficiency of our reconstruction-free imple-
+mentation with V3 (Wu et al., 2025), a content-style method based on variance-invariance con-
+
+
+                                                                                      17
+                                                         Invariant Component Recovery
+
+                                                                        Ours         LeJEPA                Shuffled pairs
+
+
+
+                          (a) Latent dimension                                 (b) Encoder training samples                                                                                    (c) Head-fitting samples
+                1.0                                                   1.0                                                                                                          1.0
+
+
+                0.9                                                   0.9                                                                                                          0.9
+
+
+
+
+Invariant R 2                                         Invariant R 2                                                                                                Invariant R 2
+                0.8
+                                                                      0.8                                                                                                          0.8
+
+                0.7
+                                                                      0.7                                                                                                          0.7
+                0.6
+                                                                      0.6                                                                                                          0.6
+                      4     8      16      32    64                         256k     640k     1.28M                           2.56M                    5.12M
+                                                                                                                                                                                         250   500   1k            3k   10k   30k
+                            Total variables d                                      Encoder training pairs
+                                                                                                                                                                                          ZCA observations / shared pairs
+
+
+
+Figure 8: Recovery of the invariant latent block under three scaling regimes. Invariant 𝑅 2
+measures the linear recoverability of the ground-truth invariant factors from the learned invariant
+representation.
+                                                               Variant Component Recovery
+
+                                                                        Ours         LeJEPA                Shuffled pairs
+
+
+
+                          (a) Latent dimension                                 (b) Encoder training samples                                                                                    (c) Head-fitting samples
+                1.0                                                   1.0                                                                                                          1.0
+
+
+                0.9                                                   0.9                                                                                                          0.9
+
+
+
+
+Variant R 2                                           Variant R 2                                                                                                  Variant R 2
+                0.8
+                                                                      0.8                                                                                                          0.8
+
+                0.7
+                                                                      0.7                                                                                                          0.7
+
+                0.6
+                                                                      0.6                                                                                                          0.6
+                      4     8      16      32    64                         256k     640k     1.28M                           2.56M                    5.12M
+                                                                                                                                                                                         250   500   1k            3k   10k   30k
+                            Total variables d                                      Encoder training pairs
+                                                                                                                                                                                          ZCA observations / shared pairs
+
+
+
+Figure 9: Recovery of the variant latent block under three scaling regimes. Variant 𝑅 2 measures
+the linear recoverability of the ground-truth variant factors from the learned variant representation.
+straints. Both implementations use the same latent dimension, nonlinear observation map, five
+random seeds and 256 atomic observations per optimization step. Each method receives its na-
+tive grouping structure: SplitJEPA uses matched pairs with shared content and varying style,
+whereas V3 uses groups with shared style and varying content. The two protocols share the
+same marginal latent distribution and total observation budget. We evaluate the content and
+style branches of V3 against 𝑧 𝐻 and 𝑧 𝐿 , respectively. Runtime was measured using a mono-
+tonic wall-clock timer. For SplitJEPA, it includes data generation, predictive training, whitening,
+and matched-pair block recovery. For V3, it includes data generation, encoder-decoder training,
+vector quantization, and all variance-invariance losses. Model construction and held-out eval-
+uation are excluded for both methods, and no training iterations are discarded as warm-up.
+
+
+
+
+                                                                                                  Capped observations to target (millions)
+We evaluate both methods at 5%, 10%, 20%, 40%,                                                                                                         Efficiency frontier at mean block R 2 0.99
+60%, 80%, and 100% of a 10,000-step training bud-                                                                                                                                                         V3
+                                                                                                                                                                                                          60% success
+                                                                                                                                             2.5
+get. The common recovery target is 12 (𝑅Invariant
+                                            2       +
+  2
+𝑅Variant ) ≥ 0.99. Every run completes the full train-                                                                                       2.0
+ing budget. We report the cumulative runtime and                                                                                             1.5
+                                                                                                                                                                                          2.70× faster
+observation count at the first evaluated checkpoint                                                                                                                                 6.33× fewer observations
+                                                                                                                                             1.0
+that reaches the target. Runs that never reach it are                                                                                                   Ours
+                                                                                                                                                        100% success
+retained and assigned their full-budget runtime and                                                                                          0.5
+observation count, yielding capped time-to-target
+                                                                                                                                             0.0
+and observation-cost metrics. Checkpoint evaluation                                                                                                0           2                    4           6              8        10    12
+                                                                                                                                                               Capped wall-clock time to target (s)
+time is excluded for both methods.
+                                                      Figure 12: Simulation efficiency comparison.
+Efficiency Results. As shown in Fig. 12, SplitJEPA reaches the recovery target in all five runs,
+whereas V3 reaches it in three. The capped time-to-target is 3.16 ± 1.14 seconds for SplitJEPA and
+8.54 ± 3.05 seconds for V3, corresponding to a 2.70× lower capped runtime for SplitJEPA. The
+difference in observation cost is larger: SplitJEPA uses 0.307 ± 0.114 million observations under
+
+
+                                                                                         18
+                                                           Normalized Cross-block Leakage A12
+
+                                                                                Ours         LeJEPA           Shuffled pairs
+
+
+
+                               (a) Latent dimension                                    (b) Encoder training samples                                            (c) Head-fitting samples
+                  100
+
+
+                 10−1
+
+
+
+
+normalized A12                                              normalized A12                                                       normalized A12
+                                                                             10−1                                                                 10−1
+
+                      −2
+                 10
+
+                                                                                                                                                  10−2
+                                                                             10−2
+                 10−3
+
+
+                 10−4                                                                                                                             10−3
+                                                                             10−3
+                           4     8      16      32    64                            256k     640k     1.28M     2.56M    5.12M
+                                                                                                                                                         250   500   1k   3k      10k     30k
+                                 Total variables d                                         Encoder training pairs
+                                                                                                                                                          ZCA observations / shared pairs
+
+
+
+Figure 10: Normalized cross-block leakage 𝐴12 under three scaling regimes. The normalized
+𝐴12 score quantifies√leakage from the variant latent block into the recovered invariant block and is
+defined as ∥ 𝐴12 ∥ 𝐹 / 𝑑 𝐻 .
+                                                           Normalized Cross-block Leakage A21
+
+                                                                                Ours         LeJEPA           Shuffled pairs
+
+
+
+                               (a) Latent dimension                                    (b) Encoder training samples                                            (c) Head-fitting samples
+
+
+
+
+normalized A21                                              normalized A21                                                       normalized A21
+                 10−1                                                        10−1
+                                                                                                                                                  10−1
+
+
+
+
+                 10−2
+                                                                             10−2
+                                                                                                                                                  10−2
+                           4     8      16      32    64                            256k     640k     1.28M     2.56M    5.12M
+                                                                                                                                                         250   500   1k   3k      10k     30k
+                                 Total variables d                                         Encoder training pairs
+                                                                                                                                                          ZCA observations / shared pairs
+
+
+
+Figure 11: Normalized cross-block leakage 𝐴21 under three scaling regimes. The normalized
+𝐴21 score quantifies√leakage from the invariant latent block into the recovered variant block and is
+defined as ∥ 𝐴21 ∥ 𝐹 / 𝑑 𝐿 .
+
+the same capped protocol, compared with 1.946 ± 0.668 million for V3, a 6.33× reduction. The
+implementations contain 64 and 272 trainable parameters, respectively. The result demonstrates that
+SplitJEPA achieves a higher target attainment rate with lower capped runtime, lower observation
+cost, and fewer trainable parameters.
+
+C.5                        Additional Robustness
+
+Full-coordinate Nonlinear MLP. To test the block-recovery mechanism beyond the default cou-
+pling structure, we concatenate the latent blocks, apply a dense orthogonal affine transformation
+that mixes the two blocks, and then apply the elementwise map 𝜂(𝑢) = 𝑢 + 𝛼 tanh(𝑢) for 𝛼 ≥ 0.
+Because 𝜂 ′ (𝑢) = 1 + 𝛼 sech2 (𝑢) ≥ 1, the elementwise map is smooth and injective. We use the
+same reconstruction-free training and block-recovery pipeline as in the main synthetic experiment.
+After training, the encoder is frozen and all block controls are applied to the same frozen encoder
+for each seed. Table 3 reports the five-seed results. Our recovery achieves the best invariant and
+variant 𝑅 2 values, with ∥ 𝐴12 ∥ 𝐹 = 0.0056 ± 0.0007, ∥ 𝐴21 ∥ 𝐹 = 0.0187 ± 0.0037. In contrast, the
+LeJEPA condition retains substantially larger cross-block leakage despite using the same frozen
+encoder. Shuffled Pairs further degrades both block alignment and purity. These results show that
+the proposed representation-only recovery remains effective under joint nonlinear mixing, provided
+that the preceding predictive encoder reaches a sufficiently informative global representation.
+
+Coupling-strength sensitivity. We further vary the nonlinear coupling strength in the default syn-
+thetic configuration while keeping the training and recovery procedure fixed. We consider coupling
+strengths 0.5, 1.0 and 2.0. Table 4 reports the resulting global identification and block-structure
+measures. Increasing the coupling strength reduces Global 𝑅 2 and increases the orthogonality error,
+while the normalized cross-block terms become 0.0572 and 0.0210. At strength 2.0, Global 𝑅 2
+further decreases to 0.8765, with orthogonality error and cross-block terms further increasing. The-
+
+
+                                                                                                19
+Table 3: Reconstruction-free block recovery under joint nonlinear MLP mixing (mean ± standard
+deviation over five seeds). All methods reuse the same frozen MLP encoder and differ only in the
+information available during spectral recovery. Global 𝑅 2 is approximately 0.977 for all methods.
+
+Method                Invariant 𝑅 2      Variant 𝑅 2           ∥ 𝐴12 ∥ 𝐹           ∥ 𝐴21 ∥ 𝐹       Block Purity
+LeJEPA           0.6778 ± 0.0360 0.6769 ± 0.0387 1.0940 ± 0.0696 1.0910 ± 0.0710 0.6936 ± 0.0393
+Shuffled Pairs   0.6598 ± 0.0555 0.6606 ± 0.0567 1.1243 ± 0.0997 1.1220 ± 0.1013 0.6750 ± 0.0581
+SplitJEPA (Ours) 0.9770 ± 0.0003 0.9769 ± 0.0002 0.0056 ± 0.0007 0.0187 ± 0.0037 0.99995 ± 0.00002
+
+Table 4: Sensitivity to nonlinear coupling strength. Seed-0 diagnostic under the default synthetic
+configuration. Increasing the coupling strength progressively degrades the global identification stage.
+                                                                    √
+                  Coupling Strength    Global 𝑅 2   ∥𝑄 ⊤ 𝑄 − 𝐼 ∥ 𝐹 / 𝑑     ∥ 𝐴12 ∥ 𝐹   ∥ 𝐴21 ∥ 𝐹
+                         0.5            0.9979              0.0199         0.0026      0.0155
+                         1.0            0.9565              0.0586         0.0572      0.0210
+                         2.0            0.8765              0.1507         0.1393      0.0289
+
+orem 2 conditions on the predictive encoder attaining the globally identifiable linear solution class.
+This experiment shows how departures from that geometry under finite optimization appear jointly
+as increased orthogonality error and cross-block leakage.
+
+D     Robotic Manipulation Experiments Additional Details
+
+D.1   Robotic Manipulation Setting Details
+
+Data Processing. We evaluate PickCube-v11 and PushCube-v12 in ManiSkill3. PickCube requires
+the robot to grasp a cube, transport it in 3 dimensions, and place it at a target pose, whereas PushCube
+requires the robot to establish contact and move the cube into a planar goal region. The visual input
+is a 128 × 128 RGB image from the third-person base camera. At each control step, the policy
+receives the four most recent images and predicts an 8-dimensional action. The same manipulation
+dynamics, object initialization distribution, action space, controller, and episode horizon are used
+for ID and OOD evaluation; only the specified visual nuisance is changed. For each task, the offline
+dataset contains 800 successful trajectories organized into 100 matched groups of eight. Trajectories
+within a group share object identity, initial object pose, and goal pose, while differing in robot
+initialization, execution trajectory, approach or contact direction, and timing. We use two forms
+of correspondence. Cross-view pairs render the same physical state from the fixed base and side
+cameras and therefore provide state-matched visual variation. Cross-trajectory pairs are weaker
+correspondences: frames are approximately aligned by normalized execution progress and preserve
+group-level task content. These pairs broaden the coverage of trajectory variation while relaxing
+exact state alignment, allowing the diversity ablation to examine the trade-off between variation
+coverage and correspondence precision. We reserve 20% of the trajectories within each group for
+validation.
+
+Representation Learning. The robotic implementation follows the same identification decompo-
+sition as the synthetic study: prediction in latent space preserves the evolving state, normalization
+regularizes the geometry of the complete representation, and matched correspondences determine the
+invariant block. The controlled synthetic setting estimates the final block transform explicitly through
+ZCA whitening and eigendecomposition. In the visual robotic setting, we optimize counterparts of
+these components jointly. Both tasks use an ImageNet-initialized ResNet-50 encoder operating on
+128 × 128 RGB observations. The encoder produces a partitioned representation 𝑟 = [𝑟 𝐻 ; 𝑟 𝐿 ], with
+𝑑 𝐻 = 𝑑 𝐿 = 64 for PickCube and 𝑑 𝐻 = 𝑑 𝐿 = 128 for PushCube. For robotic representation learning,
+an action-conditioned predictor maps (𝑟 𝑡 , 𝑎 𝑡 ) to a stop-gradient target 𝑟 𝑡+1 , while the invariance loss
+  1 https://maniskill.readthedocs.io/en/latest/tasks/table_top_gripper/
+
+index.html#pickcube-v1
+  2 https://maniskill.readthedocs.io/en/latest/tasks/table_top_gripper/
+
+index.html#pushcube-v1
+
+
+                                                       20
+                                                   PushCube                                                                                            PickCube
+                                  Raw         LeJEPA   R3M      Ours-rH       Ours-rH + rL                                            Raw         LeJEPA   R3M      Ours-rH       Ours-rH + rL
+
+
+                   100
+                                         ID                               Camera OOD                                   100
+                                                                                                                                             ID                               Camera OOD
+
+
+
+Success rate (%)
+                    80                                                                                                  80
+
+
+                                                                                                         SR@10cm (%)
+                    60                                                                                                  60
+                    40                                                                                                  40
+                    20                                                                                                  20
+                     0                                                                                                   0
+
+                   100
+                                   Lighting OOD                           Visual OOD                                   100
+                                                                                                                                       Lighting OOD                           Visual OOD
+
+
+
+Success rate (%)
+                    80                                                                                                  80
+
+
+                                                                                                         SR@10cm (%)
+                    60                                                                                                  60
+                    40                                                                                                  40
+                    20                                                                                                  20
+                     0                                                                                                   0
+                      10   25           50        75   100 10    25          50              75   100                     10   25           50        75   100 10    25          50              75   100
+                                Training samples (%)                  Training samples (%)                                          Training samples (%)                  Training samples (%)
+
+
+ Figure 13: Sample efficiency of learned representations. Performance of different representations
+ under varying amounts of training data on PushCube and PickCube, evaluated under ID and OOD
+ settings.
+
+ is applied only to 𝑟 𝐻 . Variance and covariance regularization are used to prevent representation
+ collapse. Each optimization step combines a batch of 32 adjacent temporal transitions with an
+ independently shuffled batch of 32 matched pairs. Cross-trajectory and cross-view pairs are pooled
+ for training, so their relative frequency follows the number of available pairs. Random pairs with
+ different matched-group identities are excluded from the main training objective and are used only
+ as diagnostic controls and in the shuffled-correspondence ablation. Held-out cross-trajectory and
+ cross-view pairs are used for block validation. We optimize with AdamW using an initial learning
+ rate of 3 × 10−4 , weight decay 10−4 , cosine learning-rate decay, and gradient clipping at norm 10.
+ PickCube is trained for 200 epochs and PushCube for 100 epochs. Ours-𝑟 𝐻 exposes only the learned
+ invariant block to the downstream policy, whereas Ours-𝑟 𝐻 + 𝑟 𝐿 exposes the complete partitioned
+ representation.
+
+ Downstream Policies and Evaluation. All downstream policies are trained by behavior cloning
+ on ID demonstrations. The policy head is a two-layer MLP with hidden dimensions 512 and
+ 256. Raw learns directly from RGB observations, R3M uses a frozen pretrained R3M visual
+ feature, and LeJEPA uses a frozen reconstruction-free representation without the proposed block
+ decomposition. These method-specific visual frontends are retained throughout the comparison, and
+ the demonstration budget, temporal context, action target, and evaluation protocol are held fixed.
+ Each trained policy is evaluated on 100 closed-loop episodes under one ID and three OOD visual
+ conditions. We report SR@10cm as the fraction of episodes in which the object reaches within 10
+ cm of the goal at any time, using the three-dimensional object-goal distance for PickCube and the
+ planar distance for PushCube. GRASP is the fraction of PickCube episodes in which the environment
+ reports the object as grasped at least once, while CONTACT is the fraction of PushCube episodes
+ in which the TCP comes within 4.5 cm of the object at least once, serving as a consistent proxy for
+ contact. Camera OOD rotates the base-camera azimuth by 10◦ , and the reported value averages the
+ paired −10◦ and +10◦ conditions. Lighting OOD scales the intensity of the official scene lighting
+ to 0.6, while Visual OOD combines the camera and lighting interventions. The same physical reset
+ seeds are shared across methods within each task, and no policy is fine-tuned or adapted using
+ OOD observations. Unless stated otherwise, results are the mean ± standard deviation over three
+ downstream training seeds.
+
+ D.2                       Robustness Experiments
+
+ Sample Efficiency. We examine whether the advantage of the learned representations persists
+ when the amount of downstream supervision is reduced. We vary the fraction of behavior-cloning
+ demonstrations from 10% to 100%. As shown in Figure 13, the proposed representations remain
+ effective across training budgets with the clearest advantage appearing under visual distribution
+ shifts. On PushCube, both Ours-𝑟 𝐻 and Ours-𝑟 𝐻 + 𝑟 𝐿 already achieve above 90% ID SR@10cm
+ with only 10% of the demonstrations. Their Camera and Visual OOD performance further improves
+ as the training budget increases. In contrast, the baseline representations either require substantially
+
+
+                                                                                                        21
+                                      Table 5: Performance retention under representation interventions
+
+                                                          PushCube                                                                                   PickCube
+       Intervention                         𝑟𝐻 + 𝑟𝐿           𝑟𝐻                  𝑟 𝐻 advantage                               𝑟𝐻 + 𝑟𝐿                  𝑟𝐻         𝑟 𝐻 advantage
+       Zero 𝑟 𝐿                          93.7 ± 3.4%     99.9 ± 0.2%                +6.1 pp                               61.4 ± 5.1%           99.7 ± 0.5%            +38.4 pp
+       Noise 0.5𝜎                        99.0 ± 1.0%     100.0 ± 0.0%               +1.0 pp                               87.9 ± 0.8%          100.0 ± 0.0%            +12.1 pp
+       Noise 1.0𝜎                        90.2 ± 0.5%      99.9 ± 0.2%               +9.7 pp                               62.2 ± 4.6%          100.0 ± 0.0%            +37.8 pp
+       Noise 2.0𝜎                        44.1 ± 4.0%      99.9 ± 0.2%               +55.8 pp                              29.6 ± 0.8%          100.0 ± 0.0%            +70.4 pp
+
+                                              PickCube                                                                                      PushCube
+                           1.75   8.4× larger in rL                                                                    1.75
+
+
+
+
+Normalized pair distance                                                                    Normalized pair distance
+                                                                   Representation                                               14.0× larger in rL                     Representation
+                                              1.51
+                                                                           rH                                                                1.45                              rH
+                           1.50                                                                                        1.50
+                                                                             rL                                                                                                 rL
+                           1.25                                                                                        1.25
+
+                           1.00                                                                                        1.00
+
+                           0.75                              2.1× larger in rL                                         0.75
+                                                                         0.49                                                                                   3.1× larger in rL
+                           0.50                                                                                        0.50
+                                                                                                                                                                            0.33
+                                                            0.24
+                           0.25   0.18                                                                                 0.25     0.10                            0.11
+
+                           0.00                                                                                        0.00
+                                    Viewpoint                   Matched                                                            Viewpoint                       Matched
+                                                               trajectory                                                                                         trajectory
+
+
+Figure 14: Empirical validation of invariant-variant block specialization. Representation re-
+sponses to matched viewpoint and trajectory variations on PickCube and PushCube. The learned
+invariant block 𝑟 𝐻 changes substantially less than the variant block 𝑟 𝐿 under the same variations.
+
+more demonstrations to approach the ID performance of our method or remain sensitive to the visual
+shifts. PickCube exhibits a stronger dependence on the amount of policy-training data because
+the task requires grasping, transporting, and accurately approaching the goal. The ID performance
+of baseline methods increases with data volume, but under OOD conditions most baselines do
+not improve with more data, instead reaching a low-performance plateau under these visual shifts.
+Nevertheless, our two representations consistently outperform the baselines across the evaluated
+budgets. Neither of our representation inputs dominates uniformly: Ours-𝑟 𝐻 is preferable in several
+low-data or camera-shift settings, whereas Ours-𝑟 𝐻 + 𝑟 𝐿 becomes competitive or stronger when
+additional execution-specific information is useful. Overall, the results show that the recovered
+blocks remain usable under limited downstream supervision and that the robustness improvement is
+not restricted to the full-data condition.
+
+Block Validation. To verify whether our 𝑟 𝐻 and 𝑟 𝐿 exhibit the intended differential sensitivity, we
+measure the representation distance separately in 𝑟 𝐻 and 𝑟 𝐿 normalized by the corresponding distance
+                                     ′
+𝐷 𝐵 (𝑥, 𝑥 ′ ) = √𝑑1 𝑟𝐵 ( 𝑥 )𝜎−𝑟𝐵𝐵 ( 𝑥 ) between randomly paired observations for each pair type, where 𝜎𝐵
+                   𝐵                    2
+is the coordinate-wise standard deviation estimated from the held-out pair endpoints. Figure 14 shows
+a consistent separation between the two blocks. On PickCube, the normalized response to a viewpoint
+change is 0.18 in 𝑟 𝐻 and 1.51 in 𝑟 𝐿 , making the response of the variant block 8.4× larger. Across
+matched trajectories, the corresponding distances yield a 2.1× difference. The same pattern is more
+pronounced on PushCube: the viewpoint and the matched-trajectory responses correspond to 14.0×
+and 3.1× larger changes in 𝑟 𝐿 , respectively. These results provide a representation validation that is
+distinct from downstream SR. The invariant block remains comparatively stable when viewpoint and
+execution factors change, whereas the variant block responds more strongly to the same interventions.
+It is consistent with the intended block structure in which task-level information is retained in 𝑟 𝐻 ,
+while viewpoint and trajectory variation is preferentially expressed through 𝑟 𝐿 .
+
+Controlled Intervention. To evaluate the robustness implication of Theorem 3, we compare two
+representation interfaces: one exposes only the invariant block 𝑟 𝐻 , while the other exposes both
+𝑟 𝐻 and the variant block 𝑟 𝐿 . We hold the environment state and all other policy inputs fixed and
+intervene only on 𝑟 𝐿 . Across both tasks, the 𝑟 𝐻 -only policy retains approximately 100% of its clean
+performance, whereas the 𝑟 𝐻 + 𝑟 𝐿 policy becomes progressively more sensitive as the magnitude of
+corruption increases. Table 5 shows that routing predictions through 𝑟 𝐻 provides a robust interface
+
+
+                                                                                       22
+Table 6: Robot manipulation representation ablation results. Values report the mean ± stan-
+dard deviation over three training seeds. All variants retain the same partitioned architecture and
+downstream pipeline as the Full model and remove only the indicated component. ID is evaluated
+using SR@10cm and the task-specific interaction rate (CONTACT for PushCube and GRASP for
+PickCube); all OOD columns report SR@10cm.
+                                                                                       PushCube                                                  PickCube
+ Method                                                                  ID                          OOD                           ID                         OOD
+                                                               SR@10cm CONTACT           Camera     Lighting    Visual      SR@10cm     GRASP     Camera     Lighting   Visual
+ Full (𝑟 𝐻 )                                                    99.3 ± 0.6 100.0 ± 0.0 71.5 ± 10.4 99.7 ± 0.6 64.5 ± 12.7 45.0 ± 2.4 97.0 ± 1.4 30.3 ± 6.1 42.7 ± 4.5 28.3 ± 3.9
+ Full (𝑟 𝐻 + 𝑟 𝐿 )                                              99.3 ± 0.6 100.0 ± 0.0 75.3 ± 8.1 98.3 ± 1.5 70.2 ± 12.9 46.3 ± 4.9 96.7 ± 0.5 27.7 ± 0.9 43.3 ± 2.9 30.3 ± 1.7
+ w/o Predictive (𝑟 𝐻 )                                          98.7 ± 0.6 100.0 ± 0.0 65.7 ± 6.4 99.7 ± 0.6 54.0 ± 14.3 39.7 ± 4.5 92.7 ± 1.2 20.7 ± 0.9 35.7 ± 3.9 19.0 ± 0.8
+ w/o Predictive (𝑟 𝐻 + 𝑟 𝐿 )                                    98.7 ± 0.6 100.0 ± 0.0 65.3 ± 8.8 98.0 ± 1.0 59.8 ± 12.4 39.3 ± 2.5 94.0 ± 1.4 18.3 ± 1.7 39.3 ± 3.4 18.7 ± 1.2
+ w/o Invariance (𝑟 𝐻 )       98.7 ± 0.6 100.0 ± 0.0 19.7 ± 9.5 88.7 ± 6.7 15.7 ± 11.0 44.3 ± 1.2 92.0 ± 4.2 24.0 ± 3.6 45.3 ± 1.9 15.3 ± 0.9
+ w/o Invariance (𝑟 𝐻 + 𝑟 𝐿 ) 98.0 ± 1.0 99.7 ± 0.6 15.7 ± 10.1 93.3 ± 1.5 6.5 ± 4.5 41.0 ± 3.7 92.3 ± 0.9 24.0 ± 3.3 41.7 ± 3.4 13.0 ± 0.8
+ w/o Diversity (𝑟 𝐻 )                                          100.0 ± 0.0 100.0 ± 0.0 78.0 ± 4.8 99.7 ± 0.6 67.0 ± 9.5 45.0 ± 2.8 99.0 ± 0.0 21.7 ± 1.2 44.0 ± 1.4 18.7 ± 3.1
+ w/o Diversity (𝑟 𝐻 + 𝑟 𝐿 )                                    100.0 ± 0.0 100.0 ± 0.0 79.3 ± 6.8 99.7 ± 0.6 67.8 ± 15.3 43.3 ± 0.5 98.0 ± 0.8 21.3 ± 2.9 47.0 ± 3.3 20.3 ± 2.1
+
+
+
+                                                                                                     rH           rL
+
+
+
+
+                     Normalized representation change
+                                                                              PickCube                                           PushCube
+                                                        0.6
+
+
+
+
+                                                        0.4
+
+
+
+
+                                                        0.2
+
+
+
+
+                                                        0.0
+                                                              Small             Medium              Large           Small               Medium              Large
+                                                                         Temporal gap Δt                                       Temporal gap Δt
+
+
+Figure 15: Temporal transferability. Normalized representation changes between state-matched
+observations from different trajectories and timesteps averaged over three seeds.
+
+to perturbations confined to 𝑟 𝐿 , while exposing the variant block introduces an additional pathway
+through which such perturbations can affect downstream decisions. These results support Theorem 3
+that once the invariant block is separated from variation, predictions based only on 𝑟 𝐻 are substantially
+more robust to perturbations of the variant component.
+
+Temporal Transferability We evaluate whether 𝑟 𝐻 transfers more consistently than 𝑟 𝐿 across
+execution time using state-matched asynchronous pairs. Each pair is drawn from different validation
+trajectories in the same 𝐻-group and at different normalized timesteps. Simulator states are used only
+to construct the pairs, while the encoder receives observations alone. We group the pairs into small,
+medium and large normalized timestep gaps and measure each block’s representation change relative
+to its random-pair distance. For each block, we measure its standardized representation distance 𝐷 𝐵
+between the paired observations and normalize it by the mean distance between observations with
+                          E ( 𝑥 ,𝑥𝑏 )∼𝑣 [𝐷 𝐵 ( 𝑥𝑎 ,𝑥𝑏 ) ]
+different 𝐻: 𝑆 𝐵 (𝑣) = E ( 𝑥 ,𝑥𝑎 )∼random [𝐷 𝐵 ( 𝑥𝑎 ,𝑥𝑏 ) ] . A smaller 𝑆 𝐵 indicates that block 𝐵 transfers more
+                            𝑎 𝑏
+consistently across the tested temporal variation. We use 𝑆 𝐻 /𝑆 𝐿 as the relative stability measure,
+where a value below one indicates greater temporal stability in 𝑟 𝐻 .All results are averaged over three
+independently trained seeds without additional training.
+Figure 15 shows a consistent separation between the two representation blocks. Across both tasks and
+all temporal gaps, 𝑟 𝐻 changes less than 𝑟 𝐿 between state-matched. As the temporal gap increases,
+both representations exhibit larger changes, reflecting the increasing difference between observations
+collected farther apart in execution, while the representation shift in 𝑟 𝐻 is always smaller than that
+in 𝑟 𝐿 . The asynchronous pairs preserve the shared task condition and current physical state while
+changing the trajectory-specific temporal context. Accordingly, the relative stability of 𝑟 𝐻 indicates
+that it captures the information invariant across these observations, whereas the greater variation in
+𝑟 𝐿 reflects its sensitivity to execution-specific factors. Since a downstream predictor operating on
+𝑟 𝐻 encounters a smaller representation shift across timesteps, the learned invariant block provides a
+more transferable interface for prediction throughout task execution.
+
+
+                                                                                                          23
+

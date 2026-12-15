@@ -1,0 +1,390 @@
+{
+  "dream_camera_ridge_73034": {
+    "real_1": {
+      "high_conf_steps": 31,
+      "different_steps": 0,
+      "all_steps": 32,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 31,
+      "full_path_confident_at_supplied_end": 31,
+      "readers_agree_end": 31,
+      "token_at_supplied_end": 31,
+      "drawn_paths": 32
+    },
+    "real_8": {
+      "high_conf_steps": 250,
+      "different_steps": 0,
+      "all_steps": 256,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 26,
+      "full_path_confident_at_supplied_end": 26,
+      "readers_agree_end": 31,
+      "token_at_supplied_end": 31,
+      "drawn_paths": 32
+    },
+    "real_16": {
+      "high_conf_steps": 501,
+      "different_steps": 0,
+      "all_steps": 512,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 24,
+      "full_path_confident_at_supplied_end": 24,
+      "readers_agree_end": 30,
+      "token_at_supplied_end": 30,
+      "drawn_paths": 32
+    },
+    "real_32": {
+      "high_conf_steps": 1005,
+      "different_steps": 0,
+      "all_steps": 1024,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 22,
+      "full_path_confident_at_supplied_end": 22,
+      "readers_agree_end": 29,
+      "token_at_supplied_end": 29,
+      "drawn_paths": 32
+    },
+    "supplied_1": {
+      "high_conf_steps": 62,
+      "different_steps": 0,
+      "all_steps": 64,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 62,
+      "full_path_confident_at_supplied_end": 62,
+      "readers_agree_end": 63,
+      "token_at_supplied_end": 63,
+      "drawn_paths": 64
+    },
+    "supplied_8": {
+      "high_conf_steps": 502,
+      "different_steps": 21,
+      "all_steps": 512,
+      "difference_ci": [
+        0.018071383731318058,
+        0.07142857142857142
+      ],
+      "per_episode_with_disagreement": 11,
+      "episodes": 32,
+      "full_path_confident": 54,
+      "full_path_confident_at_supplied_end": 42,
+      "readers_agree_end": 63,
+      "token_at_supplied_end": 50,
+      "drawn_paths": 64
+    },
+    "supplied_16": {
+      "high_conf_steps": 1008,
+      "different_steps": 56,
+      "all_steps": 1024,
+      "difference_ci": [
+        0.029880478087649404,
+        0.08712871287128712
+      ],
+      "per_episode_with_disagreement": 19,
+      "episodes": 32,
+      "full_path_confident": 49,
+      "full_path_confident_at_supplied_end": 31,
+      "readers_agree_end": 62,
+      "token_at_supplied_end": 40,
+      "drawn_paths": 64
+    },
+    "supplied_32": {
+      "high_conf_steps": 1992,
+      "different_steps": 151,
+      "all_steps": 2048,
+      "difference_ci": [
+        0.05064700914043847,
+        0.10241031255803922
+      ],
+      "per_episode_with_disagreement": 23,
+      "episodes": 32,
+      "full_path_confident": 36,
+      "full_path_confident_at_supplied_end": 16,
+      "readers_agree_end": 58,
+      "token_at_supplied_end": 24,
+      "drawn_paths": 64
+    },
+    "held_pose_1": {
+      "high_conf_steps": 61,
+      "different_steps": 25,
+      "all_steps": 64,
+      "difference_ci": [
+        0.23809523809523808,
+        0.5806451612903226
+      ],
+      "per_episode_with_disagreement": 13,
+      "episodes": 32,
+      "full_path_confident": 61,
+      "full_path_confident_at_supplied_end": 36,
+      "readers_agree_end": 62,
+      "token_at_supplied_end": 37,
+      "drawn_paths": 64
+    },
+    "held_pose_8": {
+      "high_conf_steps": 497,
+      "different_steps": 208,
+      "all_steps": 512,
+      "difference_ci": [
+        0.32121027346637104,
+        0.5120024193548387
+      ],
+      "per_episode_with_disagreement": 26,
+      "episodes": 32,
+      "full_path_confident": 49,
+      "full_path_confident_at_supplied_end": 8,
+      "readers_agree_end": 60,
+      "token_at_supplied_end": 12,
+      "drawn_paths": 64
+    },
+    "held_pose_16": {
+      "high_conf_steps": 991,
+      "different_steps": 399,
+      "all_steps": 1024,
+      "difference_ci": [
+        0.31306509268376215,
+        0.48449434817882403
+      ],
+      "per_episode_with_disagreement": 28,
+      "episodes": 32,
+      "full_path_confident": 40,
+      "full_path_confident_at_supplied_end": 6,
+      "readers_agree_end": 57,
+      "token_at_supplied_end": 9,
+      "drawn_paths": 64
+    },
+    "held_pose_32": {
+      "high_conf_steps": 1946,
+      "different_steps": 726,
+      "all_steps": 2048,
+      "difference_ci": [
+        0.30798837759728936,
+        0.4353088757043619
+      ],
+      "per_episode_with_disagreement": 31,
+      "episodes": 32,
+      "full_path_confident": 21,
+      "full_path_confident_at_supplied_end": 2,
+      "readers_agree_end": 43,
+      "token_at_supplied_end": 2,
+      "drawn_paths": 64
+    }
+  },
+  "dream_camera_mub_min_73034": {
+    "real_1": {
+      "high_conf_steps": 31,
+      "different_steps": 0,
+      "all_steps": 32,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 31,
+      "full_path_confident_at_supplied_end": 31,
+      "readers_agree_end": 31,
+      "token_at_supplied_end": 31,
+      "drawn_paths": 32
+    },
+    "real_8": {
+      "high_conf_steps": 250,
+      "different_steps": 0,
+      "all_steps": 256,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 26,
+      "full_path_confident_at_supplied_end": 26,
+      "readers_agree_end": 31,
+      "token_at_supplied_end": 31,
+      "drawn_paths": 32
+    },
+    "real_16": {
+      "high_conf_steps": 501,
+      "different_steps": 0,
+      "all_steps": 512,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 24,
+      "full_path_confident_at_supplied_end": 24,
+      "readers_agree_end": 30,
+      "token_at_supplied_end": 30,
+      "drawn_paths": 32
+    },
+    "real_32": {
+      "high_conf_steps": 1005,
+      "different_steps": 0,
+      "all_steps": 1024,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 22,
+      "full_path_confident_at_supplied_end": 22,
+      "readers_agree_end": 29,
+      "token_at_supplied_end": 29,
+      "drawn_paths": 32
+    },
+    "supplied_1": {
+      "high_conf_steps": 62,
+      "different_steps": 0,
+      "all_steps": 64,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "per_episode_with_disagreement": 0,
+      "episodes": 32,
+      "full_path_confident": 62,
+      "full_path_confident_at_supplied_end": 62,
+      "readers_agree_end": 64,
+      "token_at_supplied_end": 64,
+      "drawn_paths": 64
+    },
+    "supplied_8": {
+      "high_conf_steps": 499,
+      "different_steps": 21,
+      "all_steps": 512,
+      "difference_ci": [
+        0.017892644135188866,
+        0.07258064516129033
+      ],
+      "per_episode_with_disagreement": 10,
+      "episodes": 32,
+      "full_path_confident": 51,
+      "full_path_confident_at_supplied_end": 41,
+      "readers_agree_end": 62,
+      "token_at_supplied_end": 50,
+      "drawn_paths": 64
+    },
+    "supplied_16": {
+      "high_conf_steps": 1004,
+      "different_steps": 57,
+      "all_steps": 1024,
+      "difference_ci": [
+        0.028999275724275728,
+        0.0904595066417416
+      ],
+      "per_episode_with_disagreement": 16,
+      "episodes": 32,
+      "full_path_confident": 46,
+      "full_path_confident_at_supplied_end": 29,
+      "readers_agree_end": 59,
+      "token_at_supplied_end": 40,
+      "drawn_paths": 64
+    },
+    "supplied_32": {
+      "high_conf_steps": 2009,
+      "different_steps": 147,
+      "all_steps": 2048,
+      "difference_ci": [
+        0.04481960218826188,
+        0.10401188707280833
+      ],
+      "per_episode_with_disagreement": 23,
+      "episodes": 32,
+      "full_path_confident": 38,
+      "full_path_confident_at_supplied_end": 18,
+      "readers_agree_end": 56,
+      "token_at_supplied_end": 29,
+      "drawn_paths": 64
+    },
+    "held_pose_1": {
+      "high_conf_steps": 61,
+      "different_steps": 25,
+      "all_steps": 64,
+      "difference_ci": [
+        0.23809523809523808,
+        0.5806451612903226
+      ],
+      "per_episode_with_disagreement": 13,
+      "episodes": 32,
+      "full_path_confident": 61,
+      "full_path_confident_at_supplied_end": 36,
+      "readers_agree_end": 63,
+      "token_at_supplied_end": 38,
+      "drawn_paths": 64
+    },
+    "held_pose_8": {
+      "high_conf_steps": 496,
+      "different_steps": 205,
+      "all_steps": 512,
+      "difference_ci": [
+        0.31671763359784005,
+        0.5060240963855421
+      ],
+      "per_episode_with_disagreement": 26,
+      "episodes": 32,
+      "full_path_confident": 48,
+      "full_path_confident_at_supplied_end": 8,
+      "readers_agree_end": 62,
+      "token_at_supplied_end": 13,
+      "drawn_paths": 64
+    },
+    "held_pose_16": {
+      "high_conf_steps": 994,
+      "different_steps": 393,
+      "all_steps": 1024,
+      "difference_ci": [
+        0.3088512660219643,
+        0.47777889784946237
+      ],
+      "per_episode_with_disagreement": 28,
+      "episodes": 32,
+      "full_path_confident": 39,
+      "full_path_confident_at_supplied_end": 6,
+      "readers_agree_end": 56,
+      "token_at_supplied_end": 10,
+      "drawn_paths": 64
+    },
+    "held_pose_32": {
+      "high_conf_steps": 1976,
+      "different_steps": 730,
+      "all_steps": 2048,
+      "difference_ci": [
+        0.30726580839833345,
+        0.43183314913189463
+      ],
+      "per_episode_with_disagreement": 31,
+      "episodes": 32,
+      "full_path_confident": 23,
+      "full_path_confident_at_supplied_end": 2,
+      "readers_agree_end": 49,
+      "token_at_supplied_end": 3,
+      "drawn_paths": 64
+    }
+  }
+}

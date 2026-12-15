@@ -6,7 +6,7 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.state import Scene
+from artifacts.pacman_display.state import Scene
 
 from .actor_bridge import ActorBridge
 from .actor_evidence import Supplement

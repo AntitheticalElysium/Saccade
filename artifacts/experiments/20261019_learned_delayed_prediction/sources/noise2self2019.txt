@@ -1,0 +1,644 @@
+                         Noise2Self: Blind Denoising by Self-Supervision
+
+
+                                             Joshua Batson * 1 Loic Royer * 1
+
+
+                         Abstract                              highly correlated. Speaking loosely, if the “latent dimen-
+      We propose a general framework for denoising             sion” of the space of objects under study is much lower than
+      high-dimensional measurements which requires             the dimension of the measurement, it may be possible to
+      no prior on the signal, no estimate of the noise,        implicitly learn that structure, denoise the measurements,
+      and no clean training data. The only assumption          and recover the signal without any prior knowledge of the
+      is that the noise exhibits statistical independence      signal or the noise.
+      across different dimensions of the measurement,          Traditional denoising methods each exploit a property of
+      while the true signal exhibits some correlation.         the noise, such as Gaussianity, or structure in the signal,
+      For a broad class of functions (“J -invariant”), it      such as spatiotemporal smoothness, self-similarity, or hav-
+      is then possible to estimate the performance of          ing low-rank. The performance of these methods is limited
+      a denoiser from noisy data alone. This allows            by the accuracy of their assumptions. For example, if the
+      us to calibrate J -invariant versions of any pa-         data are genuinely not low rank, then a low rank model
+      rameterised denoising algorithm, from the single         will fit it poorly. This requires prior knowledge of the sig-
+      hyperparameter of a median filter to the millions        nal structure, which limits application to new domains and
+      of weights of a deep neural network. We demon-           modalities. These methods also require calibration, as hy-
+      strate this on natural image and microscopy data,        perparameters such as the degree of smoothness, the scale of
+      where we exploit noise independence between              self-similarity, or the rank of a matrix have dramatic impacts
+      pixels, and on single-cell gene expression data,         on performance.
+      where we exploit independence between detec-
+      tions of individual molecules. This framework            In contrast, a data-driven prior, such as pairs (xi , yi ) of
+      generalizes recent work on training neural nets          noisy and clean measurements of the same target, can be
+      from noisy images and on cross-validation for            used to set up a supervised learning problem. A neural
+      matrix factorization.                                    net trained to predict yi from xi may be used to denoise
+                                                               new noisy measurements (Weigert et al., 2018). As long
+                                                               as the new data are drawn from the same distribution, one
+1. Introduction                                                can expect performance similar to that observed during
+                                                               training. Lehtinen et al. demonstrated that clean targets are
+We would often like to reconstruct a signal from high-         unnecessary (2018). A neural net trained on pairs (xi , x0i )
+dimensional measurements that are corrupted, under-            of independent noisy measurements of the same target will,
+sampled, or otherwise noisy. Devices like high-resolution      under certain distributional assumptions, learn to predict the
+cameras, electron microscopes, and DNA sequencers are          clean signal. These supervised approaches extend to image
+capable of producing measurements in the thousands to mil-     denoising the success of convolutional neural nets, which
+lions of feature dimensions. But when these devices are        currently give state-of-the-art performance for a vast range
+pushed to their limits, taking videos with ultra-fast frame    of image-to-image tasks. Both of these methods require an
+rates at very low-illumination, probing individual molecules   experimental setup in which each target may be measured
+with electron microscopes, or sequencing tens of thousands     multiple times, which can be difficult in practice.
+of cells simultaneously, each individual feature can become
+quite noisy. Nevertheless, the objects being studied are of-   In this paper, we propose a framework for blind denoising
+ten very structured and the values of different features are   based on self-supervision. We use groups of features whose
+                                                               noise is independent conditional on the true signal to predict
+  *
+   Equal contribution 1 Chan-Zuckerberg Biohub. Correspon-     one another. This allows us to learn denoising functions
+dence to: Joshua Batson <joshua.batson@czbiohub.org>, Loic     from single noisy measurements of each object, with per-
+Royer <loic.royer@czbiohub.org>.
+                                                               formance close to that of supervised methods. The same
+Proceedings of the 36 th International Conference on Machine   approach can also be used to calibrate traditional image de-
+Learning, Long Beach, California, PMLR 97, 2019. Copyright     noising methods such as median filters and non-local means,
+2019 by the author(s).
+                                             Noise2Self: Blind Denoising by Self-Supervision
+
+      a                                      b                                         c                         d        ACCT...TGAG
+                                                                                                                      ACTG...TGAC
+                                                                                                                                TAGC...CTCA
+                                                                                                                     ATAT...CGTC
+                                                                                                                                 TTAG...GAGC
+                                                                                                                      CGCA...ACAC
+                                                                                                                                   ACCT...GGTT
+                                                                                                                     ACCT...TGAC ACCG...TGTA
+                                                                                                                      GCGT...CGAC
+                                                                                                                                  ACCT...GATC
+                                                                                                                      TTCG...AGAT
+                                                                                                                               CGCT...GTGT
+                                                                                                                           ACAT...GAGG
+
+
+
+          independent                            independent                               independent              independent
+          feature dimensions                     images                                    pixels                   molecules
+
+Figure 1. (a) The box represents the dimensions of the measurement x. J is a subset of the dimensions, and f is a J-invariant function: it
+has the property that the value of f (x) restricted to dimensions in J, f (x)J , does not depend on the value of x restricted to J, xJ . This
+enables self-supervision when the noise in the data is conditionally independent between sets of dimensions. Here are 3 examples of
+dimension partitioning: (b) two independent image acquisitions, (c) independent pixels of a single image, (d) independently detected RNA
+molecules from a single cell.
+
+
+and, using a different independence structure, denoise highly            we may search over all J -invariant functions for the global
+under-sampled single-cell gene expression data.                          optimum:
+We model the signal y and its noisy measurement x as a pair              Proposition 2. The J -invariant function fJ∗ minimizing (1)
+of random variables in Rm . If J ⊂ {1, . . . , m} is a subset            satisfies
+of the dimensions, we write xJ for x restricted to J.                                     fJ∗ (x)J = E[yJ |xJ c ]
+Definition. Let J be a partition of the dimensions                       for each subset J ∈ J .
+{1, . . . , m} and let J ∈ J . A function f : Rm → Rm
+                                                                         That is, the optimal J -invariant predictor for the dimensions
+is J-invariant if f (x)J does not depend on the value of xJ .
+                                                                         of y in some J ∈ J is their expected value conditional on
+It is J -invariant if it is J-invariant for each J ∈ J .
+                                                                         observing the dimensions of x outside of J.
+We propose minimizing the self-supervised loss                           In §4, we use analytical examples to illustrate how the opti-
+                                              2                          mal J -invariant denoising function approaches the optimal
+                   L(f ) = E kf (x) − xk ,                      (1)      general denoising function as the amount of correlation
+                                                                         between features in the data increases.
+over J -invariant functions f . Since f has to use information
+from outside of each subset of dimensions J to predict the               In practice, we may attempt to approximate the optimal
+values inside of J, it cannot merely be the identity.                    denoiser by searching over a very large class of functions,
+Proposition 1. Suppose x is an unbiased estimator of y, i.e.             such as deep neural networks with millions of parameters. In
+E[x|y] = y, and the noise in each subset J ∈ J is indepen-               §5, we show that a deep convolutional network, modified to
+dent from the noise in its complement J c , conditional on y.            become J -invariant using a masking procedure, can achieve
+Let f be J -invariant. Then                                              state-of-the-art blind denoising performance on three diverse
+                                                                         datasets.
+                    2                    2                2
+    E kf (x) − xk = E kf (x) − yk + E kx − yk .                 (2)      Sample code is available on GitHub1 and deferred proofs
+                                                                         are contained in the Supplement.
+That is, the self-supervised loss is the sum of the ordinary
+supervised loss and the variance of the noise. By minimizing             2. Related Work
+the self-supervised loss over a class of J -invariant functions,
+one may find the optimal denoiser for a given dataset.                   Each approach to blind denoising relies on assumptions
+                                                                         about the structure of the signal and/or the noise. We re-
+For example, if the signal is an image with independent,                 view the major categories of assumption below, and the
+mean-zero noise in each pixel, we may choose J =                         traditional and modern methods that utilize them. Most of
+{{1}, . . . , {m}} to be the singletons of each coordinate.              the methods below are described in terms of application to
+Then “donut” median filters, with a hole in the center, form             image denoising, which has the richest literature, but some
+a class of J -invariant functions, and by comparing the value            have natural extensions to other spatiotemporal signals and
+of the self-supervised loss at different filter radii, we are            to generic measurements of vectors.
+able to select the optimal radius for denoising the image at
+hand (See §3).                                                           Smoothness: Natural images and other spatiotemporal sig-
+                                                                         nals are often assumed to vary smoothly (Buades et al.,
+The donut median filter has just one parameter and therefore
+                                                                            1
+limited ability to adapt to the data. At the other extreme,                     https://github.com/czbiohub/noise2self
+                                       Noise2Self: Blind Denoising by Self-Supervision
+
+2005b). Local averaging, using a Gaussian, median, or            eral framework for learnable compression. Each sample
+some other filter, is a simple way to smooth out a noisy         is mapped to a low-dimensional representation—the value
+input. The degree of smoothing to use, e.g., the width of a      of the neural net at the bottleneck layer— then back to the
+filter, is a hyperparameter often tuned by visual inspection.    original space (Gallinari et al., 1987; Vincent et al., 2010).
+                                                                 An autoencoder trained on noisy data may produce cleaner
+Self-Similarity: Natural images are often self-similar, in
+                                                                 data as its output. The degree of compression is determined
+that each patch in an image is similar to many other patches
+                                                                 by the width of the bottleneck layer.
+from the same image. The classic non-local means algo-
+rithm replaces the center pixel of each patch with a weighted    UNet architectures, in which skip connections are added to
+average of central pixels from similar patches (Buades et al.,   a typical autoencoder architecture, can capture high-level
+2005a). The more robust BM3D algorithm makes stacks              spatially coarse representations and also reproduce fine
+of similar patches, and performs thresholding in frequency       detail; they can, in particular, learn the identity function
+space (Dabov et al., 2007). The hyperparameters of these         (Ronneberger et al., 2015). Trained directly on noisy data,
+methods have a large effect on performance (Lebrun, 2012),       they will do no denoising. Trained with clean targets, they
+and on a new dataset with an unknown noise distribution it       can learn very accurate denoising functions (Weigert et al.,
+is difficult to evaluate their effects in a principled way.      2018).
+Convolutional neural nets can produce images with another        Statistical Independence: Lehtinen et al. observed that a
+form of self-similarity, as linear combinations of the same      UNet trained to predict one noisy measurement of a signal
+small filters are used to produce each output. The “deep         from an independent noisy measurement of the same signal
+image prior” of (Ulyanov et al., 2017) exploits this by train-   will in fact learn to predict the true signal (Lehtinen et al.,
+ing a generative CNN to produce a single output image and        2018). We may reformulate the Noise2Noise procedure
+stopping training before the net fits the noise.                 in terms of J -invariant functions: if x1 = y + n1 and
+                                                                 x2 = y + n2 are the two measurements, we consider the
+Generative: Given a differentiable, generative model of
+                                                                 composite measurement x = (x1 , x2 ) of a composite signal
+the data, e.g. a neural net G trained using a generative
+                                                                 (y, y) in R2m and set J = {J1 , J2 } = {{1, . . . , m}, {m +
+adversarial loss, data can be denoised through projection
+                                                                 1, . . . , 2m}}. Then fJ∗ (x)J2 = E[y|x1 ].
+onto the range of the net (Tripathi et al., 2018).
+                                                                 An extension to video, in which one frame is used to com-
+Gaussianity: Recent work (Zhussip et al., 2018; Metzler
+                                                                 pute the pullback under optical flow of another, was ex-
+et al., 2018) uses a loss based on Stein’s unbiased risk esti-
+                                                                 plored in (Ehret et al., 2018).
+mator to train denoising neural nets in the special case that
+noise is i.i.d. Gaussian.                                        In concurrent work, Krull et al. train a UNet to predict a col-
+                                                                 lection of held-out pixels of an image from a version of that
+Sparsity: Natural images are often close to sparse in e.g. a
+                                                                 image with those pixels replaced (2018). A key difference
+wavelet or DCT basis (Chang et al., 2000). Compression
+                                                                 between their approach and our neural net examples in §5
+algorithms such as JPEG exploit this feature by thresholding
+                                                                 is in that their replacement strategy is not quite J -invariant.
+small transform coefficients (Pennebaker & Mitchell, 1992).
+                                                                 (With some probability a given pixel is replaced by itself.)
+This is also a denoising strategy, but artifacts familiar from
+                                                                 While their method lacks a theoretical guarantee against
+poor compression (like the ringing around sharp edges)
+                                                                 fitting the noise, it performs well in practice, on natural and
+may occur. Hyperparameters include the choice of basis
+                                                                 microscopy images with synthetic and real noise.
+and the degree of thresholding. Other methods learn an
+overcomplete dictionary from the data and seek sparsity in       Finally, we note that the “fully emphasized denoising au-
+that basis (Elad & Aharon, 2006; Papyan et al., 2017).           toencoders” in (Vincent et al., 2010) used the MSE between
+                                                                 an autoencoder evaluated on masked input data and the true
+Compressibility: A generic approach to denoising is to
+                                                                 value of the masked pixels, but with the goal of learning
+lossily compress and then decompress the data. The accu-
+                                                                 robust representations, not denoising.
+racy of this approach depends on the applicability of the
+compression scheme used to the signal at hand and its ro-
+bustness to the form of noise. It also depends on choosing       3. Calibrating Traditional Models
+the degree of compression correctly: too much will lose
+                                                                 Many denoising models have a hyperparameter controlling
+important features of the signal, too little will preserve all
+                                                                 the degree of the denoising—the size of a filter, the thresh-
+of the noise. For the sparsity methods, this “knob” is the
+                                                                 old for sparsity, the number of principal components. If
+degree of sparsity, while for low-rank matrix factorizations,
+                                                                 ground truth data were available, the optimal parameter θ
+it is the rank of the matrix.
+                                                                 for a family of denoisers fθ could be chosen by minimizing
+                                                                              2
+Autoencoder architectures for neural nets provide a gen-         kfθ (x) − yk . Without ground truth, we may nevertheless
+                                                        Noise2Self: Blind Denoising by Self-Supervision
+
+
+                                                                                                                                   noisy
+                                                                                           self-supervised
+                                                                                                  donut
+
+
+
+
+          Mean square error (MSE)
+                                                                                                  classic
+
+
+                                             donut   classic
+
+                                                                                           ground truth
+                                                                                                 donut                    ground truth
+                                                r                                                classic
+
+
+
+
+                                                                                   Radius of median ﬁlter
+
+
+                                       r=1              r=2               r=3                r=4                 r=5                   r=6
+
+
+
+
+                                more noisy                                                         more blurry
+
+Figure 2. Calibrating a median filter without ground truth. Different median filters may be obtained by varying the filter’s radius. Which is
+optimal for a given image? The optimal parameter for J -invariant functions such as the donut median can be read off (red arrows) from
+the self-supervised loss.
+
+                                                               2
+compute the self-supervised loss kfθ (x) − xk . For general                      More generally, let gθ be any classical denoiser, and let J be
+fθ , it is unrelated to the ground truth loss, but if fθ is J -                  any partition of the pixels such that neighboring pixels are
+invariant, then it is equal to the ground truth loss plus the                    in different subsets. Let s(x) be the function replacing each
+noise variance (Eqn. 2), and will have the same minimizer.                       pixel with the average of its neighbors. Then the function
+                                                                                 fθ defined by
+In Figure 2, we compare both losses for the median filter
+gr , which replaces each pixel with the median over a disk
+                                                                                             fθ (x)J := gθ (1J · s(x) + 1J c · x)J ,         (3)
+of radius r surrounding it, and the “donut” median filter fr ,
+which replaces each pixel with the median over the same
+                                                                                 for each J ∈ J , is a J -invariant version of gθ . Indeed,
+disk excluding the center, on an image with i.i.d. Gaussian
+                                                                                 since the pixels of x in J are replaced before applying gθ ,
+noise. For J = {{1}, . . . , {m}} the partition into single
+                                                                                 the output cannot depend on xJ .
+pixels, the donut median is J -invariant. For the donut me-
+                                                            2
+dian, the minimum of the self-supervised loss kfr (x) − xk                       In Supp. Figure 1, we show the corresponding loss curves
+(solid blue) sits directly above the minimum of the ground                       for J -invariant versions of a wavelet filter, where we tune
+                         2
+truth loss kfr (x) − yk (dashed blue), and selects the op-                       the threshold σ, and NL-means, where we tune a cut-off
+timal radius r = 3. The vertical displacement is equal to                        distance h (Buades et al., 2005a; Chang et al., 2000; van der
+the variance of the noise. In contrast, the self-supervised                      Walt et al., 2014). The partition J used is a 4x4 grid. Note
+                   2
+loss kgr (x) − xk (solid orange) is strictly increasing and                      that in all these examples, the function fθ is genuinely differ-
+                                                            2                    ent than gθ , and, because the simple interpolation procedure
+tells us nothing about the ground truth loss kgr (x) − yk
+(dashed orange). Note that the median and donut median are                       may itself be helpful, it sometimes performs better.
+genuinely different functions with slightly different perfor-                    In Table 1, we compare all three J -invariant denoisers on a
+mance, but while the former can only be tuned by inspecting                      single image. As expected, the denoiser with the best self-
+the output images, the latter can be tuned using a principled                    supervised loss also has the best performance as measured
+loss.                                                                            by Peak Signal to Noise Ratio (PSNR).
+                                         Noise2Self: Blind Denoising by Self-Supervision
+
+
+Table 1. Comparison of optimally tuned J -invariant versions of    Klf1      a               Iﬁtm1   4    raw    b       under-corrected
+                                                                                                     3
+classical denoising models. Performance is better than original                                      2
+                                                                                                     1
+method at default parameter values, and can be further improved      1
+(+) by adding an optimal amount of the noisy input to the J -
+invariant output (§4.2).
+
+  M ETHOD           L OSS               PSNR
+                   J- INVT   J- INVT   J- INVT +   D EFAULT         0
+
+  M EDIAN          0.0107     27.5       28.2        27.1                                                  Mpo 0              4                Mpo
+  WAVELET          0.0113     26.0       26.9        24.6
+  NL-M EANS        0.0098     30.4       30.8        28.9          Klf1      c               over-corrected     d                     optimal
+                                                                                                                                  erythroid cells
+
+                                                                     1                                                            stem cells
+
+                                                                                                                                        myeloid
+3.1. Single-Cell                                                                                                                          cells
+                                                                                 4
+In single-cell transcriptomic experiments, thousands of in-                      3
+
+dividual cells are isolated, lysed, and their mRNA are ex-          0
+                                                                                 2
+                                                                                 1
+tracted, barcoded, and sequenced. Each mRNA molecule is                          0   Iﬁtm1
+mapped to a gene, and that ∼20,000-dimensional vector of                     0                  4         Mpo   0             4                Mpo
+
+counts is an approximation to the gene expression of that          MSE       e
+cell. In modern, highly parallel experiments, only a few
+                                                                    0.0878
+thousand of the hundreds of thousands of mRNA molecules
+present in a cell are successfully captured and sequenced
+(Milo et al., 2010). Thus the expression vectors are very un-
+dersampled, and genes expressed at low levels will appear
+as zeros. This makes simple relationships among genes,              0.0872
+
+such as co-expression or transitions during development,
+                                                                             5               number of principal components                    30
+difficult to see.
+If we think of the measurement as a set of molecules cap-         Figure 3. Self-supervised loss calibrates a linear denoiser for single
+tured from a given cell, then we may partition the molecules      cell data. (a) Raw expression of three genes: a myeloid cell marker
+at random into two sets J1 and J2 . Summing (and normaliz-        (Mpo), an erythroid cell marker (Klf1), and a stem cell marker
+                                                                  (Ifitm1). Each point corresponds to a cell. (e) Self-supervised
+ing) the gene counts in each set produces expression vectors
+                                                                  loss for principal component regression. In (d) we show the the
+xJ1 and xJ2 which are independent conditional on the true
+                                                                  denoised data for the optimal number of principal components (17,
+mRNA content y. We may now attempt to denoise x by                red arrow). In (c) we show the result of using too few compo-
+training a model to predict xJ2 from xJ1 and vice versa.          nents and in (b) that of using too many. X-axes show square-root
+We demonstrate this on a dataset of 2730 bone marrow              normalised counts.
+cells from Paul et al. using principal component regression
+(Paul et al., 2015), where we use the self-supervised loss
+                                                                  3.2. PCA
+to find an optimal number of principal components. The
+data contain a population of stem cells which differentiate       Cross-validation for choosing the rank of a PCA requires
+either into erythroid or myeloid lineages. The expression         some care, since adding more principal components will
+of genes preferentially expressed in each of these cell types     always produce a better fit, even on held-out samples (Bro
+is shown in Figure 3 for both the (normalized) noisy data         et al., 2008). Owen and Perry recommend splitting the
+and data denoised with too many, too few, and an optimal          feature dimensions into two sets J1 and J2 as well as
+number of principal components. In the raw data, it is            splitting the samples into train and validation sets (Owen
+difficult to discern any population structure. When the data      & Perry, 2009). For a given k, they fit a rank k princi-
+is under-corrected, the stem cell marker Ifitm1 is still not      pal component regression fk : Xtrain,J1 7→ Xtrain,J2 and
+visible. When it is over-corrected, the stem population           evaluate its predictions on the validation set, computing
+                                                                                                2
+appears to express substantial amounts of Klf1 and Mpo. In        kfk (Xvalid,J1 ) − Xvalid,J2 k . They repeat this, permuting
+the optimally corrected version, Ifitm1 expression coincides      train and validation sets and J1 and J2 . Simulations show
+with low expression of the other markers, identifying the         that if X is actually a sum of a low-rank matrix plus Gaus-
+stem population, and its transition to the two more mature        sian noise, then the k minimizing the total validation loss
+states is easy to see.                                            is often the optimal choice (Owen & Perry, 2009; Owen
+                                             Noise2Self: Blind Denoising by Self-Supervision
+
+& Wang, 2016). This calculation corresponds to using the                a                  b
+                                                                                                       optimal
+self-supervised loss to train and cross-validate a {J1 , J2 }-
+invariant principal component regression.
+
+
+                                                                                               optimal J-inv.
+                                                                       0.5
+4. Theory
+In an ideal situation for signal reconstruction, we have a
+prior p(y) for the signal and a probabilistic model of the
+noisy measurement process p(x|y). After observing some
+                                                                                                     noisy
+                                                                       MSE
+measurement x, the posterior distribution for y is given by
+Bayes’ rule:
+
+
+                                                                                                     clean
+                              p(x|y)p(y)
+                p(y|x) = R                 .
+                              p(x|y)p(y)dy
+                                                                       0.1                                       1 pixel    2 pixels 3 pixels
+In practice, one seeks some function f (x) approximating a
+relevant statistic of y|x, such as its mean or median. The                       optimal
+                                                                                 optimal J-invariant
+mean is provided by the function minimizing the loss:
+                                                                                1.0                 length scale (pixels)                 3.0
+                                         2
+                        Ex kf (x) − yk
+                                                                      Figure 4. The optimal J -invariant predictor converges to the opti-
+(The L1 norm would produce the median) (Murphy, 2012).                mal predictor. Example images for Gaussian processes of different
+                                                                      length scales. The gap in image quality between the two predictors
+Fix a partition J of the dimensions {1, . . . , n} of x and           tends to zero as the length scale increases.
+suppose that for each J ∈ J , we have
+
+                p(x|y) = p(xJ |y)p(xJ c |y),                          Figure 4 illustrates this phenomenon for the example of
+                                                                      Gaussian Processes, a computationally tractable model of
+i.e., xJ and xJ c are independent conditional on y. We                signals with correlated features. We consider a process on
+consider the loss                                                     a 33 × 33 toroidal grid. The value of y at each node is
+                    2
+    Ex kf (x) − xk = Ex,y kf (x) − yk + kx − yk
+                                               2            2         standard normal and the correlation between the values at
+                                                                      p and q depends on the distance between them: Kp,q =
+                               − 2hf (x) − y, x − yi.                                2
+                                                                      exp(− kp − qk /2`2 ), where ` is the length scale. The
+If f is J -invariant, then for each j the random variables            noisy measurement x = y + n, where n is white Gaussian
+fP(x)j |y and xj |y are independent. The third term reduces to        noise with standard deviation 0.5.
+   j Ey (Ex|y [f (x)j − yj ])(Ex|y [xj − yj ]), which vanishes        While
+when E[x|y] = y. This proves Prop. 1.                                                 E y − fJ∗ (x)
+                                                                                                                 2
+                                                                                                                     ≥ E y − E[y|x]
+                                                                                                                                      2
+
+Any J -invariant function can be written as a collection of           for all `, the gap decreases quickly as the length scale in-
+                             c
+ordinary functions fJ : R|J | → R|J| , where we separate              creases.
+the output dimensions of f based on which input dimensions
+they depend on. Then                                                  The Gaussian process is more than a convenient example; it
+                     X                                                actually represents a worst case for the recovery error as a
+                                              2
+             L(f ) =      E kfJ (xJ c ) − xJ k .                      function of correlation.
+                        J∈J
+                                                                      Proposition 3. Let x, y be random variables and let xG and
+This is minimized at                                                  y G be Gaussian random variables with the same covariance
+                                                                      matrix. Let fJ∗ and fJ∗,G be the corresponding optimal J -
+           fJ∗ (xJ c ) = E[xJ |xJ c ] = E[yJ |xJ c ].                 invariant predictors. Then
+We bundle these functions into fJ∗ , proving Prop. 2.                                                      2                          2
+                                                                                 E y − fJ∗ (x)                   ≤ E y − fJ∗,G (x)        .
+
+4.1. How good is the optimum?
+                                                                      Proof. See Supplement.
+How much information do we lose by giving up xJ when
+trying to predict yJ ? Roughly speaking, the more the fea-            Gaussian processes represent a kind of local texture with no
+tures in J are correlated with those outside of it, the closer        higher structure, and the functions fJ∗,G turn out to be linear
+fJ∗ (x) will be to E[y|x] and the better both will estimate y.        (Murphy, 2012).
+                                            Noise2Self: Blind Denoising by Self-Supervision
+
+                                                            Alphabet                                                                      MSE
+                                                                                    Gaussian Process
+                                                                                    Alphabet                                         0.03
+
+
+
+
+                                                            Gaussian
+                                                            Process
+                                                                                                                                      0.01
+                                                            of same
+                                                            covariance
+
+                                                                                                               Noise standard deviation
+      noisy             clean             optimally denoised                     0.2     0.4     0.6     0.8       1.0       1.2      1.4
+
+
+Figure 5. For any dataset, the error of the optimal predictor (blue) is lower than that for a Gaussian Process (red) with the same covariance
+matrix. We show this for a dataset of noisy digits: the quality of the denoising is visibly better for the Alphabet than the Gaussian Process
+(samples at σ = 0.8).
+
+
+At the other extreme is data drawn from finite collec-                   a dataset. We show this on three datasets from different do-
+tion of templates, like symbols in an alphabet. If the                   mains (see Figure 6) with strong and varied heteroscedastic
+alphabet consists of {a1 , . . . , ar } ∈ Rm and the noise               synthetic noise applied independently to each pixel. For the
+is i.i.d. mean-zero Gaussian with variance σ 2 , then the                datasets Hànzı̀ and ImageNet we use a mixture of Poisson,
+optimal J-invariant prediction independent is a weighted                 Gaussian, and Bernoulli noise. For the CellNet microscopy
+sum of the letters from the alphabet. The weights wi =                   dataset we simulate realistic sCMOS camera noise. We use
+                          2
+exp(− k(ai − x) · 1J c k /2σ 2 ) are proportional to the pos-            a random partition of 25 subsets for J , and we make the
+terior probabilities of each letter. When the noise is low, the          neural net J -invariant as in Eq. 3, except we replace the
+output concentrates on a copy of the closest letter; when the            masked pixels with random values instead of local averages.
+noise is high, the output averages many letters.                         We train two neural net architectures, a UNet and a purely
+                                                                         convolutional net, DnCNN (Zhang et al., 2017). To acceler-
+In Figure 5, we demonstrate this phenomenon for an alpha-
+                                                                         ate training, we only compute the net outputs and loss for
+bet consisting of 30 16x16 handwritten digits drawn from
+                                                                         one partition J ∈ J per minibatch.
+MNIST (LeCun et al., 1998). Note that almost exact re-
+covery is possible at much higher levels of noise than the               As shown in Table 2, both neural nets trained with self-
+Gaussian process with covariance matrix given by the em-                 supervision (Noise2Self) achieve superior performance to
+pirical covariance matrix of the alphabet. Any real-world                the classic unsupervised denoisers NLM and BM3D (at
+dataset will exhibit more structure than a Gaussian process,             default parameter values), and comparable performance to
+so nonlinear functions can generate significantly better pre-            the same neural net architectures trained with clean tar-
+dictions.                                                                gets (Noise2Truth) and with independently noisy targets
+                                                                         (Noise2Noise).
+4.2. Doing better                                                        The result of training is a neural net gθ , which, when
+If f is J -invariant, then by definition f (x)j contains no              converted into a J -invariant function fθ , has low self-
+information from xj , and the right linear combination                   supervised loss. We found that applying gθ directly to the
+λf (x)j + (1 − λ)xj will produce an estimate of yj with                  noisy input gave slightly better (0.5 dB) performance than
+lower variance than either. The optimal value of λ is given              using fθ . The images in Figure 6 use gθ .
+by the variance of the noise divided by the value of the                 Remarkably, it is also possible to train a deep CNN to
+self-supervised loss. The performance gain depends on the                denoise a single noisy image. The DnCNN architecture,
+quality of f : for example, if f improves the PSNR by 10 dB,             with 560,000 parameters, trained with self-supervision on
+then mixing in the optimal amount of x will yield another                the noisy camera image from §3, with 260,000 pixels,
+0.4 dB. (See Table 1 for an example and Supplement for                   achieves a PSNR of 31.2.
+proofs.)
+
+                                                                         6. Discussion
+5. Deep Learning Denoisers
+                                                                         We have demonstrated a general framework for denoising
+The self-supervised loss can be used to train a deep convolu-            high-dimensional measurements whose noise exhibits some
+tional neural net with just one noisy sample of each image in            conditional independence structure. We have shown how
+                                             Noise2Self: Blind Denoising by Self-Supervision
+
+                               noisy   NLM    BM3D       N2S (UNet)   N2S (DnCNN)      N2N (UNet)      N2T (DnCNN)        true
+
+
+
+
+     Chinese Characters
+
+
+
+
+     Fluorescence Microscopy
+
+
+
+
+     Natural Images
+
+
+
+
+Figure 6. Performance of classic, supervised, and self-supervised denoising methods on natural images, Chinese characters, and fluores-
+cence microscopy images. Blind denoisers are NLM, BM3D, and neural nets (UNet and DnCNN) trained with self-supervision (N2S).
+We compare to neural nets supervised with a second noisy image (N2N) and with the ground truth (N2T).
+
+
+to use a self-supervised loss to calibrate or train any J -
+invariant class of denoising functions.
+There remain many open questions about the optimal choice
+                                                                      Table 2. Performance of different denoising methods by Peak Sig-
+of partition J for a given problem. The structure of J must           nal to Noise Ratio (PSNR) on held-out test data. Error bars for
+reflect the patterns of dependence in the signal and indepen-         CNNs from training five models.
+dence in the noise. The relative sizes of each subset J ∈ J
+and its complement creates a bias-variance tradeoff in the
+loss, exchanging information used to make a prediction for              M ETHOD                H ÀNZ Ì    I MAGE N ET      C ELL N ET
+information about the quality of that prediction.
+                                                                        R AW                   6.5               9.4            15.1
+For example, the measurements of single-cell gene expres-               NLM                    8.4              15.7            29.0
+sion could be partitioned by molecule, gene, or even path-              BM3D                   11.8             17.8            31.4
+                                                                        UN ET    (N2S)      13.8 ± 0.3          18.6         32.8 ± 0.2
+way, reflecting different assumptions about the kind of
+                                                                        D N CNN ( N 2 S )   13.4 ± 0.3          18.7         33.7 ± 0.2
+stochasticity occurring in transcription.
+                                                                        UN ET    (N2N)      13.3 ± 0.5          17.8         34.4 ± 0.1
+We hope this framework will find application to other do-               D N CNN ( N 2 N )   13.6 ± 0.2          18.8         34.4 ± 0.1
+mains, such as sensor networks in agriculture or geology,               UN ET    (N2T)      13.1 ± 0.7          21.1         34.5 ± 0.1
+time series of whole brain neuronal activity, or telescope              D N CNN ( N 2 T )   13.9 ± 0.6          22.0         34.4 ± 0.4
+observations of distant celestial bodies.
+                                       Noise2Self: Blind Denoising by Self-Supervision
+
+Acknowledgements                                                 LeCun, Y., Bottou, L., Bengio, Y., and Haffner, P. Gradient-
+                                                                   based learning applied to document recognition. Proceed-
+Thank you to James Webber, Jeremy Freeman, David                   ings of the IEEE, 86(11):2278–2324, 1998.
+Dynerman, Nicholas Sofroniew, Jaakko Lehtinen, Jenny
+Folkesson, Anitha Krishnan, and Vedran Hadziosmanovic            Lehtinen, J., Munkberg, J., Hasselgren, J., Laine, S., Karras,
+for valuable conversations. Thank you to Jack Kamm for             T., Aittala, M., and Aila, T. Noise2Noise: Learning
+discussions on Gaussian Processes and shrinkage estima-            image restoration without clean data. In International
+tors. Thank you to Martin Weigert for his help running             Conference on Machine Learning, pp. 2971–2980, 2018.
+BM3D. Thank you to the referees for suggesting valuable
+clarifications. Thank you to the Chan Zuckerberg Biohub          Ljosa, V., Sokolnicki, K. L., and Carpenter, A. E. Annotated
+for financial support.                                             high-throughput microscopy image sets for validation.
+                                                                   Nature Methods, 9(7):637–637, July 2012.
+References                                                       Metzler, C. A., Mousavi, A., Heckel, R., and Baraniuk,
+                                                                  R. G. Unsupervised learning with Stein’s unbiased risk
+Bro, R., Kjeldahl, K., Smilde, A. K., and Kiers, H. A. L.
+                                                                  estimator. arXiv:1805.10531 [cs, stat], May 2018.
+  Cross-validation of component models: A critical look at
+  current methods. Analytical and Bioanalytical Chemistry,       Milo, R., Jorgensen, P., Moran, U., Weber, G., and Springer,
+  390(5):1241–1251, March 2008.                                   M. BioNumbers – the database of key numbers in molecu-
+Buades, A., Coll, B., and Morel, J.-M. A non-local algo-          lar and cell biology. Nucleic Acids Research, 38(suppl 1):
+  rithm for image denoising. In 2005 IEEE Computer Soci-          D750–D753, January 2010.
+  ety Conference on Computer Vision and Pattern Recogni-         Murphy, K. P. Machine Learning: a Probabilistic Perspec-
+  tion (CVPR’05), volume 2, pp. 60–65. IEEE, 2005a.               tive. Adaptive computation and machine learning series.
+Buades, A., Coll, B., and Morel, J.-M. A review of im-            MIT Press, Cambridge, MA, 2012. ISBN 978-0-262-
+  age denoising algorithms, with a new one. Multiscale            01802-9.
+  Modeling & Simulation, 4(2):490–530, 2005b.                    Owen, A. B. and Perry, P. O. Bi-cross-validation of the SVD
+Chang, S. G., Yu, B., and Vetterli, M. Adaptive wavelet           and the nonnegative matrix factorization. The Annals of
+  thresholding for image denoising and compression. IEEE          Applied Statistics, 3(2):564–594, June 2009.
+  transactions on image processing, 9(9):1532–1546, 2000.
+                                                                 Owen, A. B. and Wang, J. Bi-cross-validation for factor
+Dabov, K., Foi, A., Katkovnik, V., and Egiazarian, K. Image       analysis. Statistical Science, 31(1):119–139, 2016.
+  denoising by sparse 3-D transform-domain collaborative
+                                                                 Papyan, V., Romano, Y., Sulam, J., and Elad, M. Con-
+  filtering. IEEE Transactions on Image Processing, 16(8):
+                                                                   volutional dictionary learning via local processing.
+  2080–2095, August 2007.
+                                                                   arXiv:1705.03239 [cs], May 2017.
+Ehret, T., Davy, A., Facciolo, G., Morel, J.-M., and Arias, P.
+                                                                 Paszke, A., Gross, S., Chintala, S., Chanan, G., Yang, E.,
+  Model-blind video denoising via frame-to-frame training.
+                                                                   DeVito, Z., Lin, Z., Desmaison, A., Antiga, L., and Lerer,
+  arXiv:1811.12766 [cs], November 2018.
+                                                                   A. Automatic differentiation in PyTorch. In NIPS-W,
+Elad, M. and Aharon, M. Image denoising via sparse and             2017.
+  redundant representations over learned dictionaries. IEEE
+                                                                 Paul, F., Arkin, Y., Giladi, A., Jaitin, D., Kenigsberg, E.,
+  Transactions on Image Processing, 15(12):3736–3745,
+                                                                   Keren-Shaul, H., Winter, D., Lara-Astiaso, D., Gury, M.,
+  December 2006.
+                                                                   Weiner, A., David, E., Cohen, N., Lauridsen, F., Haas, S.,
+Gallinari, P., Lecun, Y., Thiria, S., and Soulie, F. Memoires      Schlitzer, A., Mildner, A., Ginhoux, F., Jung, S., Trumpp,
+  associatives distribuees: Une comparaison (Distributed           A., Porse, B., Tanay, A., and Amit, I. Transcriptional
+  associative memories: A comparison). Proceedings of              heterogeneity and lineage commitment in myeloid pro-
+  COGNITIVA 87, Paris, La Villette, May 1987, 1987.                genitors. Cell, 163(7):1663–1677, December 2015.
+
+Krull, A., Buchholz, T.-O., and Jug, F. Noise2Void               Pennebaker, W. B. and Mitchell, J. L. JPEG still image data
+ - learning denoising from single noisy images.                    compression standard. Van Nostrand Reinhold, New
+  arXiv:1811.10980 [cs], November 2018.                            York, 1992. ISBN 978-0-442-01272-4.
+
+Lebrun, M. An analysis and implementation of the BM3D            Ronneberger, O., Fischer, P., and Brox, T. U-Net: Con-
+  image denoising method. Image Processing On Line, 2:             volutional networks for biomedical image segmentation.
+  175–213, August 2012.                                            arXiv:1505.04597 [cs], May 2015.
+                                       Noise2Self: Blind Denoising by Self-Supervision
+
+Tripathi, S., Lipton, Z. C., and Nguyen, T. Q. Correction by
+  projection: Denoising images with generative adversarial
+  networks. arXiv:1803.04477 [cs], March 2018.
+Ulyanov, D., Vedaldi, A., and Lempitsky, V. Deep image
+  prior. arXiv:1711.10925 [cs, stat], November 2017.
+van der Walt, S., Schnberger, J. L., Nunez-Iglesias, J.,
+  Boulogne, F., Warner, J. D., Yager, N., Gouillart, E.,
+  Yu, T., and contributors, t. s.-i. scikit-image: image pro-
+  cessing in Python. PeerJ, 2:e453, 2014.
+van Dijk, D., Sharma, R., Nainys, J., Yim, K., Kathail, P.,
+  Carr, A. J., Burdziak, C., Moon, K. R., Chaffer, C. L.,
+  Pattabiraman, D., Bierie, B., Mazutis, L., Wolf, G., Krish-
+  naswamy, S., and Peer, D. Recovering gene interactions
+  from single-cell data using data diffusion. Cell, 174(3):
+  716–729.e27, July 2018.
+Vincent, P., Larochelle, H., Lajoie, I., Bengio, Y., and Man-
+  zagol, P.-A. Stacked denoising autoencoders: Learning
+  useful representations in a deep network with a local de-
+  noising criterion. Journal of machine learning research,
+  11(Dec):3371–3408, 2010.
+Weigert, M., Schmidt, U., Boothe, T., Mller, A., Dibrov,
+ A., Jain, A., Wilhelm, B., Schmidt, D., Broaddus, C.,
+ Culley, S., Rocha-Martins, M., Segovia-Miranda, F., Nor-
+ den, C., Henriques, R., Zerial, M., Solimena, M., Rink,
+ J., Tomancak, P., Royer, L., Jug, F., and Myers, E. W.
+ Content-Aware image restoration: Pushing the limits of
+ fluorescence microscopy. July 2018.
+
+Zhang, K., Zuo, W., Chen, Y., Meng, D., and Zhang, L.
+  Beyond a Gaussian denoiser: Residual learning of deep
+  CNN for image denoising. IEEE Transactions on Image
+  Processing, 26(7):3142–3155, July 2017.
+Zhussip, M., Soltanayev, S., and Chun, S. Y. Training
+  deep learning based image denoisers from undersampled
+  measurements without ground truth and without image
+  prior. arXiv:1806.00961 [cs], June 2018.
+

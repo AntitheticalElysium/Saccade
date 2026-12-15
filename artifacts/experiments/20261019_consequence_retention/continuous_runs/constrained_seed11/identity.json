@@ -1,0 +1,25 @@
+{
+  "arm": "constrained",
+  "seed": 11,
+  "pins": {
+    "continuous_controls.py": "c555cf4e6ae923925a306a3d431ae429f5f586211a32c7c5470533be1cbf3aae",
+    "CONTINUOUS_CONTROLS.md": "f1ba8a9dae4755efdbb8bcb8ff737481b06da0342510f7858d94fbbfe89239f4",
+    "target_learnability.py": "d0048ef2083b2db83b1a91fb99f39242e2c48ce529588d3c4f065ab75339bed6",
+    "study.py": "d30651c52a07569269992718f0a260d847e9ec77c6f749bf0eaf45d7297866ef",
+    "data_manifest.json": "f4a6f2467452f473bbf348a57ce1361f8e942484d872585097ad8bb724bf24ca",
+    "continuous_calibration.json": "4a2e76c78d1df729121638db155fb9d4092058a272306b2b3ea9381f554ae91b",
+    "data/train_audit.npz": "395b8b106b048a6a572106b2725d57caca4864b527857fafb241fa8a7ff4f79f",
+    "data/test32_audit.npz": "6868af35f7237b34613fa80580167817441b8693bf0f08d49f62e784bd115dd9",
+    "data/cal_audit.npz": "47446ae812a1c0486ca01aa164acb92ab1d9212978aeb60c71e4ffc6eb4b6125",
+    "data/test16_observations.npz": "b5a99ee31339df04558af17931ea37c42c4510ca0218025c06c0584d84ccaaeb",
+    "data/cal_observations.npz": "8ac8cfbf86a66929fe30777b20029c347c5979ca0ea42a1d69ee4de70a01018c",
+    "data/dev_observations.npz": "22a82063832dfa7b190fb681542be7fc2e89b4ec964218f947c813f80f9ef432",
+    "data/train_observations.npz": "5da282f7c9e8ffcb9014b8d5697a8794d16d8d34733737797fe781f73b186a07",
+    "data/test32_observations.npz": "324bdd358b1c021a2e5f6c0f115bd3ec2992c006761c724e9470253d21b345ee",
+    "data/test16_audit.npz": "7c8e65b62d38c7911f02adf1095f8d13c1fae07970036ebc5a87f453917699e9",
+    "data/dev_audit.npz": "bda69b1c5a8a08c5569e8c0b30efea8c92d6b4f1f586e760321c00d472487c97"
+  },
+  "initial_sha256": "4ebbd173d420e1d9578976f0e83e6bf7b6d92731e4df967c0c15e7ab69fe64c1",
+  "steps": 4000,
+  "parameters": 911
+}

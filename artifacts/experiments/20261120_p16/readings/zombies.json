@@ -1,0 +1,49 @@
+{
+ "fit_episodes": 807,
+ "held_episodes": 202,
+ "held_frames": 22113,
+ "base_rate": {
+  "adjacent": 0.13033057477501922,
+  "within_2": 0.19716908605797495,
+  "on_screen": 0.28557861891195224,
+  "per_cell_within_2": 0.009279986131837984
+ },
+ "ap": {
+  "belief_b_t": {
+   "adjacent": 0.9252059627282003,
+   "within_2": 0.8289504105061253,
+   "on_screen": 0.782994828614017,
+   "per_cell_within_2": 0.11825769726246346
+  },
+  "predicted_belief_bp_t": {
+   "adjacent": 0.83071117342484,
+   "within_2": 0.7919521314255393,
+   "on_screen": 0.7674641461610395,
+   "per_cell_within_2": 0.07193641954821535
+  },
+  "reader_frame_t": {
+   "adjacent": 1.0,
+   "within_2": 0.9997047210714957,
+   "on_screen": 0.996273794141849,
+   "per_cell_within_2": 0.9883116796432408
+  },
+  "reader_frame_t_minus_1": {
+   "adjacent": 0.885224200777309,
+   "within_2": 0.9449541616732564,
+   "on_screen": 0.9609119949993142,
+   "per_cell_within_2": 0.3419871307146812
+  },
+  "reader_frame_t_unfitted": {
+   "adjacent": 1.0,
+   "within_2": 0.9999339538395942,
+   "on_screen": 0.9988059693391691,
+   "per_cell_within_2": 0.9995333120888954
+  },
+  "reader_frame_t_minus_1_unfitted": {
+   "adjacent": 0.7968905383775893,
+   "within_2": 0.8820621911163226,
+   "on_screen": 0.9305095468054252,
+   "per_cell_within_2": 0.3336816336986241
+  }
+ }
+}

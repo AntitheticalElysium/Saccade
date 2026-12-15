@@ -1,0 +1,935 @@
+                                                                                                      Article
+
+Dynamic Interaction between Reinforcement
+Learning and Attention in Multidimensional
+Environments
+Highlights                                                             Authors
+d   Attention constrains reinforcement learning processes to           Yuan Chang Leong, Angela Radulescu,
+    relevant task dimensions                                           Reka Daniel, Vivian DeWoskin, Yael Niv
+
+d   Learned values of stimulus features drive shifts in the focus of   Correspondence
+    attention
+                                                                       ycleong@stanford.edu (Y.C.L.),
+                                                                       angelar@princeton.edu (A.R.),
+d   Attention biases value and reward prediction error signals in
+                                                                       yael@princeton.edu (Y.N.)
+    the brain
+
+d   Dynamic control of attention is associated with activity in
+                                                                       In Brief
+    frontoparietal network                                             Leong, Radulescu et al. used eye tracking
+                                                                       and fMRI to empirically measure
+                                                                       fluctuations of attention in a
+                                                                       multidimensional decision-making task.
+                                                                       The authors demonstrate that decision
+                                                                       making in multidimensional environments
+                                                                       is facilitated by a bidirectional interaction
+                                                                       between attention and trial-and-error
+                                                                       reinforcement learning processes.
+
+
+
+
+            Leong et al., 2017, Neuron 93, 451–463
+            January 18, 2017 ª 2017 Elsevier Inc.
+            http://dx.doi.org/10.1016/j.neuron.2016.12.040
+Neuron
+
+Article
+
+Dynamic Interaction
+between Reinforcement Learning and Attention
+in Multidimensional Environments
+Yuan Chang Leong,1,6,* Angela Radulescu,2,6,* Reka Daniel,3 Vivian DeWoskin,4 and Yael Niv2,5,7,*
+1Department of Psychology, Stanford University, Stanford, CA 94305, USA
+2Department of Psychology, Princeton University, Princeton, NJ 08544, USA
+3Dstillery, New York, NY 10016, USA
+4Trinity Partners, San Francisco, CA 94111, USA
+5Princeton Neuroscience Institute, Princeton University, Princeton, NJ 08544, USA
+6Co-first author
+7Lead Contact
+
+*Correspondence: ycleong@stanford.edu (Y.C.L.), angelar@princeton.edu (A.R.), yael@princeton.edu (Y.N.)
+http://dx.doi.org/10.1016/j.neuron.2016.12.040
+
+
+
+
+SUMMARY                                                              with high-dimensional learning problems on a daily basis seem
+                                                                     to solve them with ease.
+Little is known about the relationship between                          How do we learn efficiently in complex environments?
+attention and learning during decision making. Us-                   One possibility is to employ selective attention to narrow
+ing eye tracking and multivariate pattern analysis                   down the dimensionality of the task (Jones and Cañas, 2010;
+of fMRI data, we measured participants’ dimen-                       Niv et al., 2015; Wilson and Niv, 2012). Selective attention pri-
+sional attention as they performed a trial-and-error                 oritizes a subset of environmental dimensions for learning
+                                                                     while generalizing over others, thereby reducing the number
+learning task in which only one of three stimulus
+                                                                     of different states or stimulus configurations that the agent
+dimensions was relevant for reward at any given
+                                                                     must consider. However, attention must be directed toward
+time. Analysis of participants’ choices revealed                     dimensions of the environment that are important for the
+that attention biased both value computation dur-                    task at hand (i.e., dimensions that predict reward) to provide
+ing choice and value update during learning. Value                   learning processes with a suitable state representation (Gersh-
+signals in the ventromedial prefrontal cortex and                    man and Niv, 2010; Wilson et al., 2014). What dimensions are
+prediction errors in the striatum were similarly                     relevant to any particular task is not always known and might
+biased by attention. In turn, participants’ focus of                 itself be learned through experience. In other words, for atten-
+attention was dynamically modulated by ongoing                       tion to facilitate learning, we might first have to learn what to
+learning. Attentional switches across dimensions                     attend to. We therefore hypothesize that a bidirectional inter-
+correlated with activity in a frontoparietal attention               action exists between attention and learning in high-dimen-
+                                                                     sional environments.
+network, which showed enhanced connectivity
+                                                                        To test this, we had human participants perform a RL task with
+with the ventromedial prefrontal cortex between
+                                                                     compound stimuli—each comprised of a face, a landmark, and a
+switches. Our results suggest a bidirectional inter-                 tool—while we scanned their brain using fMRI. At any one time,
+action between attention and learning: attention                     only one of the three stimulus dimensions was relevant to pre-
+constrains learning to relevant dimensions of the                    dicting reward, mimicking real-world learning problems where
+environment, while we learn what to attend to via                    only a subset of dimensions in the environment is relevant for
+trial and error.                                                     the task at hand. Using eye tracking and multivariate pattern
+                                                                     analysis (MVPA) of fMRI data, we obtained a quantitative mea-
+                                                                     sure of participants’ attention to different stimulus dimensions
+INTRODUCTION                                                         on each trial. We then used trial-by-trial choice data to test
+                                                                     whether attention biased participants’ valuation of stimuli, their
+The framework of reinforcement learning (RL) has been instru-        learning from prediction errors, or both processes. We generated
+mental in advancing our understanding of the neurobiology of         estimates of participants’ choice value and outcome-related pre-
+trial-and-error learning and decision making (Lee et al., 2012).     diction errors using the best-fitting model and regressed these
+Yet, despite the widespread success of RL algorithms in explain-     against brain data to further determine the influence of attention
+ing behavior and neural activity on simple learning tasks, these     on neural value and prediction error signals. Finally, we analyzed
+same algorithms become notoriously inefficient as the number         trial-by-trial changes in the focus of attention to study how atten-
+of dimensions in the environment increases (Bellman, 1957; Sut-      tion was modulated by ongoing experience and to search for
+ton and Barto, 1998). Nevertheless, animals and humans faced         neural areas involved in the control of attention.
+
+
+                                                                       Neuron 93, 451–463, January 18, 2017 ª 2017 Elsevier Inc. 451
+                                                                                                Figure 1. The Dimensions Task
+ A                                                                                              (A) Schematic illustration of the task. On each trial,
+                                                                                                the participant was presented with three stimuli,
+                                                                                                each defined along face, landmark, and tool
+                                                                                                dimensions. The participant chose one of the
+                                                                                                stimuli, received feedback, and continued to the
+                                                                                                next trial.
+                                                                                                (B) The fraction of trials on which participants
+                                                                                                chose the stimulus containing the target feature
+                                                                                                (i.e., the most rewarding feature) increased
+                                                                                                throughout games. Dashed line: random choice,
+                                                                                                shading: SEM.
+                                                                                                (C) Participants (dots) chose the stimulus that
+                                                                                                included the target feature (correct stimulus)
+                                                                                                significantly more often in the last five trials of a
+                                                                                                game as compared to the first five trials (t24 =
+                                                                                                15.42, p < 0.001). Diagonal: equality line.
+
+ B                                                C
+
+                                                                                                fied face-, landmark-, and tool-selective
+                                                                                                neural activity on each trial (Norman
+                                                                                                et al., 2006; see Experimental Proced-
+                                                                                                ures). Each measure provided a vector
+                                                                                                of three ‘‘attention weights’’ per trial, de-
+                                                                                                noting the proportion of attention toward
+                                                                                                each of the dimensions on that trial.
+                                                                                                Average attention weights were similar
+                                                                                                across dimensions (Figures S1 and S2),
+                                                                                                indicating that neither measure was
+                                                                                                biased toward a particular dimension.
+                                                                                                The two measures were only moderately
+                                                                                                correlated (r = 0.34, SE = 0.03), suggest-
+RESULTS                                                                 ing that the separate measures were not redundant. We there-
+                                                                        fore used their smoothed product as a composite measure of
+25 participants performed a learning task with multidimensional         attention on each trial, which we incorporated into different RL
+stimuli and probabilistic reward (‘‘Dimensions Task,’’ Figure 1A).      models (see Experimental Procedures).
+On each trial, participants chose one of three compound stim-              Attention can modulate RL in two ways. First, attention can
+uli—each comprised of a face, a landmark, and a tool—receiving          bias choice by differentially weighing features in different dimen-
+point rewards. In any one game, only one stimulus dimension             sions when computing the value of a composite, multidimen-
+(e.g., tools) was relevant for predicting reward. Within that           sional stimulus. Second, attention can bias learning such that
+dimension, one ‘‘target feature’’ (e.g., wrench) was associated         the values of features on attended dimensions are updated
+with a high probability of reward (p = 0.75) and other features         more as a result of a prediction error. To test whether and how
+were associated with a low probability of reward (p = 0.25).            attention modulated learning in our task, we fit four different RL
+The relevant dimension and target feature changed every 25 tri-         models to the trial-by-trial choice data. In all four models, we
+als, and this change was signaled to participants (‘‘New game           assumed that participants chose between the available stimuli
+starting’’). Through trial and error, participants learned to choose    based on their expected value, computed as a linear combina-
+the stimulus containing the target feature over the course of a         tion of ‘‘feature values’’ associated with the three features of
+game (Figures 1B and 1C). We defined a learned game as one              each stimulus, and that feature values were updated after every
+in which participants chose the target feature on every one of          trial using a prediction error signal (Figure 2) (Rescorla and
+the last five trials. By this metric, participants learned on average   Wagner, 1972; Sutton and Barto, 1998). In the ‘‘uniform atten-
+11.3 (SE = 0.7) out of 25 games. The number of learned games            tion’’ (UA) model, all dimensions were weighted equally when
+did not depend on the relevant dimension (F(2,24) = 0.886,              computing and updating values. That is, the value of a stimulus
+p = 0.42).                                                              was the average values of all its features, and once the outcome
+                                                                        of the choice was revealed, the prediction error was equally
+Attention-Modulated Reinforcement Learning                              divided among all features of the chosen stimulus. In the ‘‘atten-
+We obtained two quantitative trial-by-trial measures of partici-        tion at choice’’ (AC) model, the value of each stimulus was
+pants’ attention to each dimension. First, using eye tracking,          computed as a weighted sum of feature values, with attention
+we computed the proportion of time participants looked at               to the respective dimensions on that trial serving as weights.
+each dimension on each trial. Second, using MVPA, we quanti-            All dimensions were still weighted equally at learning. In contrast,
+
+
+452 Neuron 93, 451–463, January 18, 2017
+                                                                                      the average likelihood per trial of the ACL model diverged signif-
+                                                                                      icantly from that of the other models early in the game, when per-
+                                                                                      formance was still well below asymptote (as early as trial 2 for AL
+                                                                                      and UA and from trial 7 for AC; Figure 3C). These results were not
+                                                                                      driven by the learned portion of games (in which participants may
+                                                                                      have focused solely on the relevant dimension), as they held
+                                                                                      when tested on unlearned games only (Figure S5).
+                                                                                         The ACL model used the same set of attention weights for
+                                                                                      choice and learning; however, previous theoretical and empirical
+                                                                                      work suggest that attention at choice might focus on stimuli or
+                                                                                      features that are most predictive of reward (Mackintosh, 1975),
+                                                                                      whereas at learning, one might focus on features for which there
+                                                                                      is highest uncertainty (Pearce and Hall, 1980). To test whether
+                                                                                      attention at learning and attention at choice were separable,
+Figure 2. Schematic of the Learning Models
+                                                                                      we took advantage of the higher temporal resolution of the
+At the time of choice, the value of a stimulus (V) is a linear combination of its
+feature values (v), weighted by attention weights of the corresponding                eye-tracking measure. We considered eye positions from
+dimension (fF, fL, fT = attention weights to faces, landmarks, and tools,             200 ms after stimulus onset to choice as indicating ‘‘attention
+respectively). In the UA and AL models, attention weights for choice were one-        at choice’’ and eye positions during the 500 ms of outcome pre-
+third for all dimensions. Following feedback, a prediction error (d) is calculated.   sentation as a measurement of ‘‘attention at learning.’’ Attention
+The prediction error is then used to update the values of the three features of       at choice and attention at learning on the same trial were moder-
+the chosen stimulus (illustrated here only for the face feature), weighted
+                                                                                      ately correlated (average r = 0.56), becoming increasingly corre-
+by attention to that dimension and scaled by the learning rate (h). In the UA and
+AC models, all attention weights were one-third at learning.
+                                                                                      lated over the course of a game (F(24,24) = 4.95, p < 0.001;
+                                                                                      Figure S6). This suggests that as participants figured out the rele-
+                                                                                      vant dimension, they attended to the same dimension in both
+in the ‘‘attention at learning’’ (AL) model, the update of feature                    phases of the trial. When we fit the ACL model using attention
+values was differentially weighted by attention; however, all di-                     at choice to bias value computation and attention at learning to
+mensions were equally weighted when computing the value of                            bias value update, the model performed slightly, but signifi-
+stimuli for choice. Finally, the ‘‘attention at choice and learning’’                 cantly, better than the ACL model that used whole-trial attention
+(ACL) model combined the AC and AL models so that both                                weights for both choice and learning (Figure S7). This suggests
+choice and learning were biased by attention. The free parame-                        that attentional processes at choice and at learning may reflect
+ters of each model were fit to each participant’s choices (see                        dissociable contributions to decision making (see also Supple-
+Experimental Procedures; Table S1).                                                   mental Experimental Procedures).
+                                                                                         Overall, these results suggest that attention processes biased
+Both Choice and Learning Are Biased by Attention                                      both how values were computed during choice and how values
+To assess how well the models explained participants’ behavior,                       were updated during learning. Notably, the partial attention
+we used a leave-one-game-out cross-validation procedure to                            models (AC and AL) also explained participants’ behavior better
+compute the likelihood per choice for each participant (Experi-                       than the model that assumed uniform attention across dimen-
+mental Procedures). The higher the average choice likelihood,                         sions (UA), providing additional support for the role of attention
+the better the model predicted the data of that participant. As                       in participants’ learning and decision-making processes.
+a second metric for model comparison, we computed the
+Bayesian information criterion (BIC; Schwarz, 1978) for each                          Neural Value Signals and Reward Prediction Errors Are
+model. In all cases, using the composite attention measure pro-                       Biased by Attention
+vided a better fit to the data than if we used the MVPA measure or                    Having found behavioral evidence that attention biased both
+the eye-tracking measure alone (Figure S4); hence, we use the                         choice and learning, we hypothesized that neural computations
+composite attention measure in subsequent analyses unless                             would exhibit similar biases. Previous work has identified two
+otherwise noted (see Figures S1–S3 for characterization of the                        neural signals important for RL processes—an expected value
+three attention measures).                                                            signal in the ventromedial prefrontal cortex (vmPFC; e.g., Hare
+   Both model-performance metrics showed that the ACL model,                          et al., 2011; Krajbich et al., 2010; Lim et al., 2011) and a reward
+in which attention modulated both choice and learning, outper-                        prediction error signal in the striatum (e.g., O’Doherty et al.,
+formed the other three models (Figure 3). Average likelihood                          2004; Seymour et al., 2004). Our four models made different as-
+per trial for the ACL model was highest for 21 of 25 subjects,                        sumptions about how attention biases choice and learning and,
+on average significantly higher than that for the AC (t24 = 4.72,                     as such, generated different estimates of expected value and
+p < 0.001), AL (t24 = 6.70, p < 0.001), and UA (t24 = 8.61,                           prediction error on each trial.
+p < 0.001) models (Figure 3A). Both the AC and AL models                                 To test which model was most consistent with the neural value
+also yielded significantly higher average likelihood per trial than                   representation, we entered the trial-by-trial value estimates of
+the UA model (AC: t24 = 8.03, p < 0.001; AL: t24 = 7.20, p <                          the chosen stimulus generated by all four models into a single
+0.001). Model comparison using BIC confirmed that the ACL                             GLM (GLM1 in Experimental Procedures). This allowed us to
+model has the lowest (i.e., best) BIC score (Figure 3B). Moreover,                    search the whole brain for clusters of brain activity whose
+
+
+                                                                                                             Neuron 93, 451–463, January 18, 2017 453
+A                                                                                                                                           Figure 3. The ‘‘Attention at Choice and
+                          0.7
+                                                                                                                                            Learning’’ Model Explains Participants’
+                         0.65                                                                                                               Choice Data Best
+
+
+
+
+    Average Likelihood
+                                                                                                                                            (A) Average choice likelihood per trial for each
+                          0.6                                                                                                      ACL      model and each participant (ordered by likelihood
+                                                                                                                                   AC       of the model that best explained their data) shows
+                         0.55                                                                                                      AL
+                                                                                                                                   UA
+                                                                                                                                            that the Attention at Choice and Learning (ACL)
+                          0.5                                                                                                               model predicted the data significantly better than
+                                                                                                                                            other models (paired t tests, p < 0.001). This
+                         0.45
+                                                                                                                                            suggests that attention biased both choice and
+                          0.4                                                                                                               learning in our task. Solid lines: mean for each
+                             0             5        10                                      15        20                25
+                                                                              Participant                                                   model across all participants.
+                                                                                                                                            (B) BIC scores aggregated over all participants
+                                                                                                                                            also support the ACL model (lower scores indicate
+B 10500                                             C
+                                                                                                                                            better fits to data).
+                                                                              0.7                                                           (C) Average choice likelihood of the ACL model
+             10000                                                                                                                          was significantly higher than that of the AL and UA
+
+
+
+
+                                                         Average Likelihood
+                                                                              0.6                                                           models from the second trial of a game and on-
+                         9500
+                                                                                                                                            ward (paired t tests, p < 0.05) and was higher than
+BIC                                                                                                                                         that of the AC model from as early as trial 7 (paired
+                                                                              0.5
+                         9000
+                                                                                                                                            t tests against AC model, *p < 0.05). By the end
+                                                                              0.4                                                           of the game, the ACL model could predict choice
+                         8500
+                                                                                                                                            with 70% accuracy. Error bars, within-sub-
+                                                                                                                                            ject SE.
+                         8000                                                 0.3
+                                 UA   AL   AC ACL                                0               5   10            15        20      25
+                                                                                                           Trial
+
+
+
+variance was uniquely explained by one of the models while                                                             Participants’ attention bias increased over the course of a
+simultaneously controlling for the value estimates of the other                                                     game (linear mixed effects model, main effect of trial: t(24) =
+models. Results showed that activity in the vmPFC was signifi-                                                      2.79, p = 0.01), and the increase was marginally greater for
+cantly correlated with the value estimates of the ACL model (Fig-                                                   learned games than for unlearned games (trial number 3 learned
+ure 4A), suggesting that the computation and update of the value                                                    games interaction: t(22.5) = 1.8, p = 0.08, Figure S3A), as ex-
+representation in vmPFC was biased by attention. No clusters                                                        pected from a narrowing of attention when participants learn
+were significantly correlated with the value estimates of the AC                                                    the target feature and relevant dimension. In parallel, the corre-
+and AL model; one cluster in the visual cortex was significantly                                                    lation between the vectors of attention weights for consecutive
+correlated with the value estimates of the UA model (Table S2).                                                     trials increased steadily over the course of a game, consistent
+   Next, we investigated whether neural prediction error signals                                                    with attention becoming increasingly consistent across trials
+were also biased by attention. For this, we entered trial-by-                                                       (main effect of trial number: t(24.0) = 5.6, p < 0.001, Figure S3B).
+trial prediction error regressors generated by each of the four                                                     This effect was also more pronounced for learned games than for
+models into a single whole-brain GLM (GLM2 in Experimental                                                          unlearned games (trial 3 learned games interaction: t(36.5) =
+Procedures). Prediction errors generated by the ACL model                                                           2.96, p = 0.005).
+were significantly correlated with activity in the striatum (Fig-                                                      Next, we asked whether learned value (i.e., expected reward)
+ure 4B; Table S2), the area most commonly associated with                                                           modulated where participants directed their attention. We
+prediction error signals in fMRI studies. Prediction error esti-                                                    found that the most strongly attended dimension was often
+mates of the other models were not significantly correlated                                                         also the dimension with the feature of highest value (M = 0.61,
+with any cluster in the brain. Together, these results provide                                                      SE = 0.02; significantly higher than chance, p < 0.001 bootstrap
+neural evidence that attention biases both the computation of                                                       test, see Supplemental Experimental Procedures), suggesting
+subjective value as well as the prediction errors that drive the                                                    that attention was often directed toward aspects of the stimuli
+updating of those values.                                                                                           that had acquired high value. We then tested the interaction be-
+                                                                                                                    tween expected reward and the strength of the attention bias. A
+Attention Is Modulated by Value and Reward                                                                          tercile split on the trials based on the strength of attention bias
+In our previous analyses, we demonstrated that attention biased                                                     revealed that the proportion of trials in which attention was
+both choice and learning. In the subsequent analyses, we focus                                                      directed to the dimension with the highest feature value was
+on the other side of the bidirectional relationship, examining                                                      higher when attention bias was strong (first tercile, M = 0.72,
+how learning modulates attention. As a measure of participants’                                                     SE = 0.03) than when attention bias was moderate (second
+attention bias (i.e., how strongly participants were attending to                                                   tercile, M = 0.61, SE = 0.02) and weak (third tercile, M = 0.49,
+one dimension rather than the other two), we computed the stan-                                                     SE = 0.02) (p < 0.001 for all differences, Figure 5A).
+dard deviation (SD) of the three attention weights on each trial.                                                      We also predicted that feature values would modulate atten-
+Low SD corresponded to relatively uniform attention, while high                                                     tion such that the greater the difference in feature values across
+SD implied that attention was more strongly directed to a subset                                                    dimensions, the greater the attention bias toward the feature of
+of dimensions.                                                                                                      the highest value. To test this prediction, we performed a tercile
+
+
+454 Neuron 93, 451–463, January 18, 2017
+A                                            B                                   attention allocation could be better explained by choice history
+                                                                                 (i.e., attention was enhanced for features that have been previ-
+                                                                                 ously chosen), reward history (i.e., attention was enhanced for
+                                                                                 features that had been previously rewarded), or learned value
+                                                                                 (i.e., attention was enhanced for features associated with higher
+                                                                                 value over the course of a game). Cross-validated model com-
+                                                                                 parison revealed that the empirical attention data were best ex-
+                                                                                 plained by a model that tracked feature values. In particular, the
+                                                                                 ‘‘Value’’ model outperformed the next-best ‘‘Recent Reward
+                                                                                 History’’ model for both the eye-tracking (lowest root-mean-
+                   x = -2                                   z=4
+                                                                                 square deviation [RMSD] in 17/25 subjects, paired-sample t
+                                                                                 test, t(24) = 2.77, p < 0.05, Figure 5E) and composite attention
+                         3.09                      4.26
+                                         z                                       (lowest RMSD in 18/25 subjects, paired-sample t test, t(24) =
+                                                                                 2.41, p < 0.05, Figure S8) measures. For the MVPA data, the
+Figure 4. Neural Value and Reward Prediction Error Signals Are                   Value model did not significantly improve upon the predictions
+Biased Both by Attention for Choice and by Attention for Learning                of the Recent Reward History model (lowest RMSD in 16/25
+(A) BOLD activity in the vmPFC was significantly correlated with the value
+                                                                                 subjects, paired-sample t test, t(24) = 1.02, p = 0.31, Figure 5F);
+estimates of the ACL model, controlling for the value estimates of the AC, AL,
+and UA models.
+                                                                                 however, it still performed significantly better than the ‘‘Recent
+(B) BOLD activity in the striatum correlated with reward prediction errors       Choice History’’ model (paired-sample t test, t(24) = 3.83,
+generated by the ACL model, controlling for reward prediction error estimates    p < 0.001).
+from the AC, AL, and UA models. In sum, the ACL model’s predictions for value       In summary, both model-based and model-free results sug-
+and prediction errors best corresponded to their respective neural correlates.   gest that attention was dynamically modulated by ongoing
+                                                                                 learning. As participants learned to associate value with features
+                                                                                 over the course of a game, attention was directed toward di-
+split of each participant’s data based on the standard deviation                 mensions with features that acquired high value (which, in our
+of the values (SDV) of the highest-valued feature in each dimen-                 task, are also the features that are most predictive of reward)
+sion, a measure of the difference in feature values across dimen-                in accord with Mackintosh’s theory of attention (Mackintosh,
+sions. Attention bias was stronger on high SDV trials than on                    1975). The greater the feature values in a dimension, the stron-
+middle (p = 0.030) and low (p = 0.027) SDV trials (Figure 5B)                    ger the attention bias was toward that dimension. Conversely,
+and marginally higher for the middle SDV trials compared to                      when feature values across dimensions were similar, attention
+the low SDV trials (p = 0.067). Taken together, these results sug-               was less focused and switches between dimensions were
+gest that learned values modulated where participants attended                   more likely. Finally, attention was better explained as a function
+to and the strength of their attention bias.                                     of learned value rather than simpler models of reward or choice
+   Building on these results, we hypothesized that attention                     history.
+switches would be more likely when feature values were similar
+across dimensions. We defined an attention switch as a change                    Attention Switches Correlate with Activity in a
+in the maximally attended dimension. Our attention measure-                      Frontoparietal Control Network
+ments suggested that participants switched their focus of atten-                 Our results suggest that ongoing learning and feedback dynam-
+tion on approximately one-third of the trials (M = 8.28 [SE = 0.4]               ically modulated participants’ deployment of attention. How
+switch trials per 25-trial game). Switches were more frequent on                 might the brain be realizing these attention dynamics? To
+low SDV trials than on middle (p = 0.014) and high (p = 0.004)                   answer this, we searched for brain areas that were more active
+SDV trials. Switches were also more frequent on middle SDV tri-                  during switches in attention. As in our previous analyses, we
+als than on high SDV trials (p = 0.002) (Figure 5C). To determine                labeled trials on which the maximally attended dimension was
+the influence of recent reward on attention switches, we ran a lo-               different from that of the preceding trial as switch trials and
+gistic regression predicting attention switches from outcome                     the rest as stay trials. A contrast searching for more activity
+(reward versus no reward) on the preceding five trials. We found                 on switch rather than stay trials (GLM3 in Experimental Proced-
+that absence of reward in previous trials (up to four trials back)               ures) showed clusters in the dorsolateral prefrontal cortex
+was a significant predictor of attention switches on the current                 (dlPFC), intraparietal sulcus (IPS), frontal eye fields (FEF), pre-
+trial t (p < 0.01), with regression coefficients decreasing and no               supplementary motor area (preSMA), precuneus, and fusiform
+longer significantly different from zero at trial t-5 (t24 = 1.72,               gyrus (Figure 6; Table S3). These brain regions are part of a fron-
+p = 0.09; Figure 5D). In other words, participants were more likely              toparietal network that has been implicated in the executive
+to switch their focus of attention after a string of no reward, and              control of attention (Corbetta and Shulman, 2002; Petersen
+feedback on more recent trials had a greater influence than trials               and Posner, 2012). Our results suggest that this attentional-
+further back in the past.                                                        control system also supports top-down allocation of attention
+   Finally, we complemented these analyses with a model-                         during learning and decision making in multidimensional
+based analysis of attention. Here, we compared different                         environments.
+models of the trial-by-trial dynamic allocation of attention (see                   We next asked whether this network was activated only
+Experimental Procedures). In particular, we tested whether                       by attention switches, or perhaps it was involved in the
+
+
+                                                                                                       Neuron 93, 451–463, January 18, 2017 455
+A                            B                                C                            Figure 5. Attention Is Modulated by Ongoing
+                                                                                           Learning
+                                                                                           (A) Proportion of trials in which the most attended
+                                                                                           dimension was the dimension that included the
+                                                                                           highest-valued feature. This proportion, in all cases
+                                                                                           significantly above chance, was highest in trials with
+                                                                                           strong attention bias as compared to those with
+                                                                                           moderate and weak attention bias.
+                                                                                           (B) Trials with a higher SD of the highest values across
+                                                                                           dimensions (SDV) showed stronger attention bias.
+                                                                                           (C) The probability of an attention switch was highest
+                                                                                           on low SDV trials. Overall, the greater the difference
+                                                                                           between feature values, the stronger the attention
+                                                                                           bias and the less likely participants were to switch
+                                                                                           attention. Black lines: means of corresponding null
+                                                                                           distributions generated from a bootstrap procedure
+D                                                                                          in which attention weights for each game were re-
+                                                                                           placed by weights from a randomly selected game
+                                                                                           from the same participant.
+                                                                                           (D) Coefficients of a logistic regression predicting
+                                                                                           attention switches from absence of reward on the
+                                                                                           preceding trials. Outcomes of the past four trials
+                                                                                           predicted attention switches reliably.
+                                                                                           (E and F) Comparison of models of attention fitted
+                                                                                           separately to the eye-tracking (E) and the MVPA (F)
+                                                                                           measures, according to the root-mean-square de-
+                                                                                           viation (RMSD) of the model’s predictions from the
+                                                                                           empirical data (lower values indicate a better model).
+                                                                                           Plotted is the subject-wise average per-trial RMSD
+                                                                                           calculated from holdout games in leave-one-game-
+                                                                                           out cross-validation (Experimental Procedures). The
+E                                            F                                             Value model (dark grey) has the lowest RMSD. Error
+                                                                                           bars, 1 SEM. ***p < 0.001; **p < 0.01; *p < 0.05.
+
+
+
+
+                                                                                           Enhanced Functional Connectivity
+                                                                                           between vmPFC and Frontoparietal
+                                                                                           Network between Switches
+                                                                                           Finally, we searched for the neural mecha-
+                                                                                           nism mediating the interaction between
+                                                                                           learning and attention. For this, we per-
+                                                                                           formed a psychophysiological interaction
+                                                                                           (PPI) analysis that searched for brain areas
+                                                                                           that exhibit enhanced functional connectiv-
+                                                                                           ity with the vmPFC that is specific to switch
+                                                                                           trials or to stay trials (GLM5 in Experimental
+                                                                                           Procedures). This showed that connectivity
+                                                                                           between parts of the frontoparietal atten-
+accumulation of evidence leading up to an attention switch. The     tion network and vmPFC differed according to whether partici-
+latter hypothesis would predict that activity in these regions      pants switched attention on the current trial or not: bilateral
+would ramp up on trials prior to a switch. To test for this, we     dlPFC and preSMA (as well as the striatum and ventrolateral
+defined regions of interest (ROIs) in the dlPFC, IPS, and preSMA    PFC) were significantly anti-correlated with vmPFC on stay trials,
+using Neurosynth (http://neurosynth.org). For each ROI, we ex-      above and beyond the baseline functional connectivity between
+tracted the mean time course during each run and modeled            these regions (Figure 8; Table S4). This suggests that as value—
+these data using a GLM with regressors for attention switch tri-    signaled by the vmPFC—increased, activity in the dlPFC and
+als, as well as four trials preceding each switch (GLM4 in Exper-   preSMA decreased, reducing the tendency to switch attention
+imental Procedures). In all three ROIs, we found that activity      between task dimensions (and vice versa when the value signal
+increased only on attention-switch trials and not the trials pre-   decreased). The connectivity on switch trials was not signifi-
+ceding them, suggesting that this network was involved in           cantly different from baseline. However, we note that interpreta-
+switching attention rather than accumulating evidence for the       tions of the direction of interaction are difficult as they are relative
+switch (Figure 7).                                                  to the baseline connectivity between vmPFC and other regions
+
+
+456 Neuron 93, 451–463, January 18, 2017
+                                                                                              Figure 6. Neural Correlates of Attention
+                                                                                              Switches
+precuneus              preSMA               dlPFC                                             BOLD activity in a frontoparietal network was
+                                                                                              higher on switch trials than on stay trials.
+
+
+
+
+                                                                                               How can the RL framework be
+                                                                                            extended to provide a more complete ac-
+                                                                                            count of real-world learning? A key insight
+                                                                                            is that learning can be facilitated by taking
+                                                                           IPS              advantage of regularities in tasks. For
+                x = -4                          y = 34                   z = 40             example, humans can aggregate tempo-
+                                                                                            rally extended actions into subroutines
+                                                                                            that reduce the number of decision points
+                                3.09               z            4.26                        for which policies have to be learned (Bot-
+                                                                                            vinick, 2012). Here, we highlight a parallel
+                                                                                            strategy whereby participants employ se-
+(as modeled in the GLM), and therefore the above interpretation lective attention to simplify the state representation of the task.
+should be treated with caution.                                      While real-world decisions often involve multidimensional op-
+                                                                     tions, not all dimensions are relevant to the task at hand. By
+DISCUSSION                                                           attending to only the task-relevant dimensions, one can effec-
+                                                                     tively reduce the number of environmental states to learn about.
+Learning and attention play complementary roles in facilitating In our task, for example, attending to only the face dimension sim-
+adaptive decision making (Niv et al., 2015; Wilson and Niv, plifies the learning problem to one with three states (each of the
+2012). Yet, there has been surprisingly little work in cognitive faces) rather than 27 states corresponding to all possible stimulus
+neuroscience addressing how attention and learning interact. configurations. Selective attention thus performs a similar
+Here, we combined computational modeling, eye tracking, and function as dimensionality-reduction algorithms that are
+fMRI to study the interaction between trial-and-error learning often applied to solve computationally complex problems in the
+and attention in a decision-making task. We used eye tracking fields of machine learning and artificial intelligence (Ponsen
+and pattern classification of multivariate fMRI data to measure et al., 2010).
+participants’ focus of attention as they learned which of three di-     Drawing on theories of visuospatial attention (Desimone and
+mensions of task stimuli was instrumental to predicting and ob- Duncan, 1995), we conceptualized attention as weights that
+taining reward. Model-based analysis of both choice and neural determine how processing resources are allocated to different
+data indicated that attention biased how participants computed aspects of the environment. In our computational models of
+the values of stimuli and how they updated these values when choice behavior, these weights influenced value computation
+obtained reward deviated from expectations. The strength and in choice and value update in learning. Several previous studies
+focus of the attention bias was, in turn, dynamically modulated have taken a similar approach to investigate the relationship be-
+by ongoing learning, with trial-by-trial allocation of attention tween attention and learning (Jones and Cañas, 2010; Markovic         
+best explained as following learned value rather than the history et al., 2015; Wilson and Niv, 2012; Wunderlich et al., 2011), and
+of reward or choices. Blood-oxygen-level-dependent (BOLD) recently, we demonstrated that neural regions involved in control
+activity in a frontoparietal executive control network correlated of attention are also engaged during learning in multidimensional
+with switches in attention, suggesting that this network is environments, providing neural evidence for the role of attention
+involved in the control of attention during reinforcement learning. in learning (Niv et al., 2015). These prior studies, however,
+   Our study builds on a growing body of literature in which RL have relied on inferring attention weights indirectly from choice
+models are applied to behavioral and neural data. Converging behavior or from self-report.
+evidence suggests that the firing of midbrain dopamine neurons          Here, we obtained a direct measure of attention, independent
+during reward-driven learning corresponds to a prediction error of choice behavior, using eye tracking and MVPA analysis of fMRI
+signal that is key to learning (Lee et al., 2012; Schultz et al., data. Attention and eye movements are functionally related
+1997; Steinberg et al., 2013). The dopamine prediction error (Kowler et al., 1995; Smith et al., 2004) and share underlying neu-
+hypothesis has generated much excitement, as it suggests ral mechanisms (Corbetta et al., 1998; Moore and Fallah, 2001).
+that RL algorithms provide a formal description of the mecha- Attention is also known to enhance the neural representation
+nisms underlying learning. However, it is becoming increasingly of the attended object category (O’Craven et al., 1999), which
+apparent that this story is far from complete (Dayan and Niv, can be decoded from fMRI data using pattern classification (Nor-
+2008; O’Doherty, 2012). In particular, RL algorithms suffer from man et al., 2006). Therefore, as a second proxy for attention, we
+the ‘‘curse of dimensionality’’: they are notoriously inefficient in quantified the level of category-selective neural patterns of
+realistic, high-dimensional environments (Bellman, 1957; Sutton activity on each trial. By incorporating attention weights derived
+and Barto, 1998).                                                    from the two measures into computational models fitted to
+
+
+                                                                                            Neuron 93, 451–463, January 18, 2017 457
+                                                                                                Figure 7. The Frontoparietal Attention
+                                                                                                Network Is Selectively Activated on Switch
+                                                                                                Trials
+                                                                                                Left: ROIs in the frontoparietal attention network
+                                                                                                defined using Neurosynth. Right: regression co-
+                                                                                                efficients for switch trials (t) and four trials pre-
+                                                                                                ceding a switch (t-1 to t-4). Mean ROI activity
+                                                                                                increased at switch trials (regression weights for
+                                                                                                trial t are significantly positive), but not trials
+                                                                                                preceding a switch. Error bars, SEM. **p < 0.01,
+                                                                                                *p < 0.05, Tp < 0.1.
+
+
+
+
+                                                                                                 dimensions that are relevant to obtaining
+                                                                                                 reward, such that learning processes op-
+                                                                                                 erate on the correct state representation
+                                                                                                 of the task. However, at the beginning of
+                                                                                                 each game in our task, participants did
+                                                                                                 not know which dimension is relevant.
+                                                                                                 Our results suggest that without explicit
+                                                                                                 cues, participants can learn to attend to
+                                                                                                 the dimension that best predicts reward
+                                                                                                 and dynamically modulate both what
+                                                                                                 they attend to and how strongly they
+                                                                                                 attend based on ongoing feedback.
+                                                                                                 These findings are consistent with the
+                                                                                                 view of attention as an information-
+                                                                                                 seeking mechanism that selects informa-
+                                                                                                 tion that best informs behavior (Gottlieb,
+                                                                                                 2012). In particular, a model in which
+                                                                                                 attention was allocated based on learned
+                                                                                                 value provided the best fit to the empir-
+                                                                                                 ical attention measures. Notably, this
+                                                                                                 model is closely related to Mackintosh
+                                                                                                 (1975)’s model of associative learning,
+                                                                                                 which assumes that attention is directed
+participants’ choices, we provide evidence for the influence of          to features that are most predictive of reward.
+attention processes on both value computation and value updat-             An alternative view of how attention changes with learning was
+ing during RL.                                                           suggested by Pearce and Hall (1980). According to their model,
+    Previous work has shown that value computation is guided by          attention should be directed to the most uncertain features in the
+attention (Krajbich et al., 2010) and that value signals in the          environment—that is, the features that participants know the
+vmPFC are biased by attention at the time of choice (Hare                least about and that have been associated with more prediction
+et al., 2011; Lim et al., 2011). For example, Hare et al. (2011) found   errors. In support of this theory, errors in prediction have been
+that when attention was called to the health aspects of food             shown to enhance attention to a stimulus and increase the
+choices, value signals in the vmPFC were more responsive to              learning rate for that stimulus (Esber et al., 2012; Holland and
+the healthiness of food options, and participants were more likely       Gallagher, 2006). The seemingly contradictory Mackintosh and
+to make healthy choices. Here, we extend those findings and              Pearce-Hall theories of attention have both received extensive
+demonstrate that attention biases not only value computation             empirical support (Pearce and Mackintosh, 2010). Dayan et al.
+during choice, but also the update of those values following feed-       (2000) offered a resolution by suggesting that when making
+back. Another neural signal guiding decision making is the reward        choices, one should attend to the most reward-predictive fea-
+prediction error signal, which is reflected in BOLD activity in the      tures, whereas when learning from prediction errors, one should
+striatum, a major site of efferent dopaminergic connections              attend to the most uncertain features. When we separately as-
+(O’Doherty et al., 2004; Seymour et al., 2004). We found that            sessed attention at choice and attention at learning in our task,
+this prediction error signal was also biased by attention, providing     we found that the two measures were correlated. Nevertheless,
+additional evidence that RL signals in the brain are attentionally       a model with separate attention weights at choice and learning fit
+filtered.                                                                participants’ data better than the same model that used the
+    But how does the brain know what to attend to? To facilitate         same whole-trial attention weights at both phases. Our results
+choice and learning, attention has to be directed toward stimulus        thus support a dissociation between attention at choice and
+
+
+458 Neuron 93, 451–463, January 18, 2017
+                                                                                                         Figure 8. vmPFC and Frontal Attention Re-
+                                                                                preSMA                   gions Were Anticorrelated on Stay Trials
+                                                                                                         A PPI analysis with vmPFC activity as seed re-
+                                                                                     dlPFC               gressor and two task regressors (and PPI
+                                                                                                         regressors) for switch trials and for stay trials
+                                                                                                         revealed that activity in the dlPFC, preSMA,
+                                                                                                         vlPFC, and striatum (not shown) was anti-
+                                                                                                         correlated with activity in the vmPFC specifically
+             vmPFC                                                                                       on stay trials, above and beyond the baseline
+                                                                                                         connectivity between these areas.
+
+                                                                      z = 30
+                                         Stay Trials
+                                                                                                    evidence for the switch. Given our
+                                                                                                    finding that learned value influenced the
+                                                                                                    focus and magnitude of attention bias,
+                                                                                                    we also tested for a functional interaction
+                                                                                                    between value representations in the
+                x=-2                                                                v  lPFC         vmPFC and attentional switches. We
+                                                                                                    found evidence of increased anti-corre-
+                                                                                                    lation between vmPFC and a subset of
+                                                                 x = 32                             areas in the frontoparietal network on tri-
+                  3.09            z          4.26                                                   als in which attention was not switched,
+                                                                                                    supporting a role for high learned values
+                                                                                                    in decreasing the tendency to switch
+learning, although further work is clearly warranted to determine attention, and of low values in instigating attentional switches.
+how attention in each phase is determined. In particular, our task However, we note that the temporal resolution of the BOLD
+was not optimally designed for separately measuring attention at signal prevents us from making strong claims about the direc-
+choice and attention at learning as the outcome was only pre- tionality of information flow.
+sented for 500 ms, during which participants also had to                   In summary, our study provides behavioral and neural evi-
+saccade to the outcome. Our task is also not well suited to test dence for a dynamic relationship between attention and
+the Pearce-Hall framework for attention at learning because, in learning—attention biases what we learn about, but we also
+our task, the features associated with more prediction errors learn what to attend to. By incorporating attention into the rein-
+are features in the irrelevant dimensions that participants were forcement learning framework, we provide a solution for the
+explicitly instructed to try to ignore.                                 seemingly computationally intractable task of learning and deci-
+   Neurally, our results suggest that the flexible deployment of sion making in high-dimensional environments. Our study also
+attention during learning and decision making is controlled by demonstrates the potential of using eye tracking and MVPA to
+a frontoparietal network that includes the IPS, FEF, precuneus, measure trial-by-trial attention in cognitive tasks. Combining
+dlPFC, and preSMA. This network has been implicated in the ex- such measures of attention with computational modeling of
+ecutive control of attention in a variety of cognitive tasks (Cor- behavior and neural data will be useful in future studies of how
+betta and Shulman, 2002; Petersen and Posner, 2012), and the attention interacts with other cognitive processes to facilitate
+dlPFC in particular is thought to be involved in switching among adaptive behavior.
+‘‘task sets’’ by inhibiting irrelevant task representations when
+task demands change (Dias et al., 1996; Hyafil et al., 2009). EXPERIMENTAL PROCEDURES
+Our findings demonstrate that the same neural mechanisms
+involved in making cued attention switches can also be triggered Participants
+in response to internal signals that result from learning from feed- 29 participants were recruited from the Princeton community (10 male, 19 fe-
+                                                                        male, ages 18–31, mean age = 21.1). Participants were right handed and pro-
+back over time. We interpret these findings as suggesting that
+                                                                        vided written, informed consent. Experimental procedures were approved by
+the frontoparietal executive control network flexibly adjusts the the Princeton University Institutional Review Board. Participants received $40
+focus of attention in response to ongoing feedback, such that for their time and a performance bonus of up to $8. Data from four participants
+learning can operate on the correct task representation in multi- were discarded because of excessive head motion (>3 mm) (one participant)
+dimensional environments.                                               or because the participant fell asleep (three participants), yielding an effective
+   How does the frontoparietal network know when to initiate an sample size of 25 participants.
+attention switch? Behavioral data suggested that outcomes on
+preceding trials influenced participants’ decision to switch their Stimuli
+                                                                        Stimuli were comprised of nine gray-scale images consisting of three famous
+focus of attention. BOLD activity in this network, however, was
+                                                                        faces, three famous landmarks, and three common tools. Stimuli were pre-
+only higher on the trial of the switch and not on the preceding sented using MATLAB software (MathWorks) and the Psychophysics Toolbox
+trials, suggesting that the frontoparietal network was involved (Brainard, 1997). The display was projected to a translucent screen, which par-
+in mediating attention switches rather than accumulating ticipants could view through a mirror attached to the head coil.
+
+
+                                                                                                        Neuron 93, 451–463, January 18, 2017 459
+Experimental Task                                                                         (10 Hz cutoff) to reduce high-frequency noise, discarding data from the first
+On each trial, participants were presented with three compound stimuli, each              200 ms after the onset of each trial to account for saccade latency and taking
+defined by a feature on each of the three dimensions (faces, landmarks, and               the proportion of time participants’ point of gaze resided within each AOI as a
+tools), vertically arranged into a column. Row positions for the dimensions               measure of attention to the corresponding dimension. The level of noise in the
+were fixed for each participant and counterbalanced across participants.                  eye-tracking measure can vary systematically between participants. To account
+Stimuli were generated by randomly assigning a feature (without replacement)              for subject-specific noise, we computed a weighted sum between the raw mea-
+on each dimension to the corresponding row of each stimulus. Participants                 sure and uniform attention (one-third to each dimension). The weight uET, which
+had 1.5 s to choose one of the stimuli, after which the outcome was presented             served to smoothly interpolate between uniform attention and the empirical eye-
+for 0.5 s. If participants did not respond within 1.5 s, the trial timed out. The in-     tracking measure, was a free parameter fit to each subject’s behavioral data. As
+ter-trial interval (ITI) was 2 s, 4 s, or 6 s (truncated geometric distribution,          uET decreased, the empirical measure contributed less to the final attention
+mean = 3.5 s), during which a fixation cross was presented. Stimulus presen-              vector. Fitting a subject-specific uET parameter provided us with a data-driven
+tations were timelocked to the beginning of a repetition time (TR). In any one            method to weigh the empirical measure based on how much it contributed to ex-
+game, only one dimension was relevant for predicting reward. Within that                  plaining choices. For model comparison, the parameter was fit using leave-one-
+dimension, one target feature predicted reward with high probability. If partic-          game-out cross-validation to avoid over-fitting. For the fMRI analyses, the
+ipants chose the stimulus containing the target feature, they had a 0.75 prob-            parameter was fit to all games (see ‘‘Choice Models’’ below).
+ability of receiving reward. If they chose otherwise, they had a 0.25 probability         MVPA
+of receiving reward. The relevant dimension and target feature were randomly              A linear support vector machine (SVM) was trained on data from the localizer
+determined for each game. Participants were told when a new game started                  task to classify the dimension that participants were attending to on each trial
+but were not told which dimension was relevant or which feature was the target            based on patterns of BOLD activity. Analysis was restricted to voxels in a
+feature. Participants performed four functional runs of the task, each consist-           ventral visual stream mask consisting of the bilateral occipital lobe and
+ing of six games of 25 trials each.                                                       ventral temporal cortex. The mask was created in MNI space using anatom-
+                                                                                          ical masks defined by the Harvard-Oxford Cortical Structural Atlas as imple-
+Localizer Task                                                                            mented in FSL. The mask was then transformed into each participant’s native
+We used a modified one-back task to identify patterns of fMRI activation in               space using FSL’s FLIRT implementation, and classification was performed
+the ventral visual stream that were associated with attention to faces, landmarks,        in participants’ native space. Cross-validation classification accuracy on
+or tools. Participants observed a display of the nine images similar to that used         the localizer task was 87.4% (SE = 0.9%; chance level: 33%). The SVM
+for the main task. On each trial, they had to attend to one particular dimension.         was then applied to data from the Dimensions Task to classify participants’
+Participants were instructed to respond with a button press if the horizontal order       trial-by-trial attention to the three dimensions. Classification was performed
+of the three images in the attended dimension repeated between consecutive tri-           using the SVM routine LinearNuSVMC (Nu = 0.5) implemented in the PyMVPA
+als. The order of the images on each trial was pseudo-randomly assigned so that           package (Hanke et al., 2009; see also Supplemental Experimental Proced-
+participants would respond on average every three trials. Participants were told          ures). On each trial, the classifier returned the probability that the participant
+which dimension to attend to at the start of each run, and the attended dimension         was attending to each of the dimensions (three numbers summing to 1).
+changed every one to five trials, signaled by a red horizontal box around the new         Similar to the eye-tracking measure of attention, we computed a weighted
+attended dimension. The sequence of attended dimensions was counterbal-                   sum between the probabilities and uniformly distribution attention, where
+anced (Latin square design) to minimize order effects. On each trial, the stimulus        the weight uMVPA was a free parameter fit to each participant’s behav-
+display was presented for 1.4 s, during which participants could make their               ioral data.
+response. Participants received feedback (500 ms) for hits, misses, and false             Composite Measure
+alarms, but not for correct rejections (where a fixation cross was presented for          To combine the two measures of attention, we computed a composite mea-
+500 ms instead). Each trial was followed by a variable ITI (2 s, 4 s, or 6 s, truncated   sure as the product of eye-tracking and MVPA measures of attention, renor-
+geometric distribution, mean = 3.51 s). Participants performed two runs of the            malized to sum to 1. Taking a product means that each of the two measures
+localizer task (135 trials each) after completing the main task.                          contributes to the composite according to how strongly the measure is biased
+                                                                                          toward one dimension and not others. For example, a uniform (1/3, 1/3, 1/3)
+Eye Tracking                                                                              measure contributes nothing to the composite measure for that trial. In
+Eye-tracking data were acquired using an iView X MRI-LR system (SMI                       contrast, if one measure is extremely biased to one dimension (e.g., 1, 0, 0),
+SensoMotoric Instruments) with a sampling rate of 60 Hz. System output                    it overrides the other measure completely.
+files were analyzed using in-house MATLAB code (see ‘‘Measures of Atten-
+tion’’ below).                                                                            Behavioral Performance
+                                                                                          Trials were scored as correct if the participant chose the stimulus containing
+fMRI Data Acquisition and Preprocessing                                                   the target feature of that game. We computed individual learning curves by
+MRI data were collected using a 3T MRI scanner (Siemens Skyra). Anatomical                averaging the number of correct trials in each trial position across all games.
+images were acquired at the beginning of the session (T1-weighted MPRAGE,                 We then computed the group learning curve by averaging the individual
+TR = 2.3 s, echo time [TE] = 3.1 s, flip angle = 9 , voxel size 1 mm3). Functional       learning curves over all participants. Overall performance was assessed with
+images were acquired in interleaved order using a T2*-weighted echo planar im-            a paired t test that tested whether the fraction of correct trials was significantly
+aging (EPI) pulse sequence (34 transverse slices, TR = 2 s, TE = 30 ms, flip angle =      higher on the last five trials than on the first five trials. We defined a learned
+71 , voxel size 3 mm3). Image volumes were preprocessed using FSL/FEAT                   game as a game in which the participant chose the stimulus containing the
+v.5.98 (FMRIB software library, FMRIB). Preprocessing included motion correc-             target feature on each of the last five trials of the game. A one-way
+tion, slice-timing correction, and removal of low-frequency drifts using a tempo-         repeated-measures ANOVA was used to test whether learning a game de-
+ral high-pass filter (100 ms cutoff). For MVPA analyses, we trained and tested our        pended on the relevant dimension of that game.
+classifier in each participant’s native space. For all other analyses, functional
+volumes were first registered to participants’ anatomical image (rigid-body               Choice Models
+transformation with 6 of freedom) and then to a template brain in Montreal               We tested four RL models (Sutton and Barto, 1998). All four models assumed
+Neurological Institute (MNI) space (affine transformation with 12 of freedom).           that participants learned to associate each feature with a value and linearly
+                                                                                          combined the values of features to obtain the value of a compound stimulus:
+Measures of Attention
+Eye Tracking
+                                                                                                                                    X
+A horizontal rectangular area of interest (AOI) was defined around each horizon-                                     VðtÞ ðSi Þ =       ft ðdÞ,vt ðd; Si Þ        Equation 1
+tal dimension in the visual display. Data were preprocessed by low-pass filtering                                                   d
+
+
+
+
+460 Neuron 93, 451–463, January 18, 2017
+where Vt(Si) is the value of stimulus i on trial t, ft(d) is the attention weight of   each dimension and passed them through a softmax function (see Equation 4)
+dimension d and vt(d, Si) denotes the value of the feature in dimension d of           to obtain three attention weights that sum up to 1.
+stimulus Si. Following feedback, a prediction error, dt, was calculated as the            The ‘‘Recent Choice History’’ model used a delta-rule update to adjust
+difference between observed reward, rt, and the expected value of the chosen           the weights of the chosen features toward 1. For each chosen feature, the
+stimulus Vt(Sc):                                                                       weight wt ðd; Schosen Þ was updated as wt + 1 ðd; Schosen Þ = wt ðd; Schosen Þ +
+                                                                                       ha ½1  wt ðd; Schosen Þ, where ha is a free update rate parameter. Here, too,
+                                   dt = rt  Vt ðSc Þ                   Equation 2     the weights of unchosen features were decayed toward 0 at a subject-specific
+                                                                                       decay rate, and the predicted attention weights were determined using soft-
+dt was then used to update the feature values of the chosen stimulus                   max on the maximum weights in each dimension.
+                                                                                          The ‘‘Full Reward History’’ model allocated attention based on a leaky reward
+                       vt + 1 ðd; Sc Þ = vt ðd; Sc Þ + h,ft ðdÞ,dt      Equation 3     count: on rewarded trials, counts of chosen features were incremented by 1
+                                                                                       and counts of unchosen features were decayed toward 0 at a subject-specific
+where the update is weighted by attention to the respective dimensions and             decay rate. No learning or decay occurred on unrewarded trials. Again, softmax
+scaled by a learning rate or step-size parameter h, which was fit to each par-         was applied to the maximum counts in each dimension to determine attention.
+ticipants’ behavioral data. Because we computed one prediction error and one              In the ‘‘Recent Reward History’’ model, analogous to the Recent Choice
+update per trial, this model is an instance of Rescorla and Wagner (1972)’s            History model, on each rewarded trial a delta-rule update adjusted the weights
+learning rule.                                                                         of the chosen features toward 1, and weights of the unchosen features were
+   In the ACL model, both value computation and value update were biased by            decayed toward 0.
+attention weights. In the AC model, the attention measure was used for value              Finally, in the ‘‘Value’’ model, attention tracked feature values. The value of
+computation, but all ft(d) were set to one-third during value update such that         each stimulus was assumed to be the sum of the values of all its features.
+the three dimensions were updated equally during learning. In the AL model,            Feature values were initialized at 0 and updated via reinforcement learning
+the attention measure was used for value update, but all ft(d) were set to             with decay (see also Niv et al., 2015): on each trial, a prediction error was calcu-
+one-third for value computation, weighting all dimensions equally at choice.           lated as the difference between the obtained reward and the value of the
+In the UA model, ft(d) were set to one-third for both value computation and            chosen stimulus. The value of chosen features was updated based on the pre-
+value update.                                                                          diction error scaled by a subject-specific update rate, while the value of un-
+   For all models, choice probabilities were computed according to a softmax           chosen features was decayed toward 0 at a subject-specific decay rate. As
+action selection rule:                                                                 in the other models, the maximum feature value in each dimension was then
+                                                                                       passed through a softmax function to obtain the predicted attention vector.
+                                           ebVt ðSc Þ                                  Unlike the Recent Reward History model, this model learned not only from
+                                 pt ðcÞ = P bV ðSa Þ                    Equation 4     positive, but also from negative prediction errors and based error-driven
+                                            ae
+                                                  t
+
+                                                                                       learning on a stimulus-level prediction error.
+                                                                                          In sum, the Full Choice and Recent Choice models allocated attention
+where pt(c) is the probability of choosing stimulus c, a enumerates over
+                                                                                       based on prior choices, whereas in the Full Reward, Recent Reward, and
+the three available stimuli, and b is a free inverse-temperature parameter
+                                                                                       Value models, the history of reinforcement determined fluctuations in atten-
+that determines how strongly choice is biased toward the maximal-valued
+                                                                                       tion. The Full Choice and Full Reward models had two free parameters—
+stimulus.
+                                                                                       decay rate and softmax gain. The Recent Choice, Recent History, and Value
+   The three attention models (ACL, AL, and AC) had four free parameters—
+                                                                                       models had an additional free parameter—the update rate. We also compared
+uMVPA, uET, b, and h—while the uniform attention model had two free param-
+                                                                                       the models to a baseline zero-parameter model in which attention is always
+eters, b and h. Model comparison used a leave-one-game-out cross-valida-
+                                                                                       uniform (1/3, 1/3, 1/3). As with our models of choice behavior, we evaluated
+tion procedure: for each participant and for each game, we fit the model to
+                                                                                       the attention models using leave-one-game-out cross-validation: for each
+participants’ choices from all other games by minimizing the negative log likeli-
+                                                                                       participant and for each game, we fit the free parameters of the model to all
+hood of the choices. Given these parameters, we then calculated the likelihood
+                                                                                       but that game by minimizing the RMSD of the predicted attention weights
+of each choice in the held-out game. The total likelihood of the data of each
+                                                                                       from the measured attention weights. We then used the model to predict
+participant, computed for each game as it was held out, was then divided
+                                                                                       attention weights for the left-out game to determine the mean RMSD per trial
+by the number of trials that the participant played to obtain the geometric
+                                                                                       for each model. We fit the models separately for the raw (preprocessed but
+average of the likelihood per trial. Because we used cross-validation, we could
+                                                                                       not smoothed) eye-tracking attention measure, the raw (unsmoothed)
+compare between models based on their likelihood per trial without fear of
+                                                                                       MVPA attention measure, and the composite measure (with smoothing pa-
+over-fitting and did not need to correct for model complexity. Best-fit model
+                                                                                       rameters uET and uMVPA determined according to the best fit to choice
+parameters (fitted to all games to maximize power) are reported in Table S1.
+                                                                                       behavior).
+As a second metric, we compared the models using the BIC (Schwarz,
+1978; see Supplemental Experimental Procedures).
+                                                                                       fMRI Analyses
+                                                                                       We implemented five linear models (GLMs) as design matrices for analysis of
+Modulation of Attention                                                                the fMRI data:
+We analyzed the attention weights used in the ACL model and investigated                  GLM1 served to investigate whether the computation and update of the ex-
+how they changed over time, as well as how they were modulated by value                pected value signal in the brain was biased by attention. For each participant,
+and reward (Figures S1–S3). These analyses are described in detail in the Sup-         we generated estimates for the expected value of the chosen stimulus on each
+plemental Experimental Procedures.                                                     trial using the UA, AC, AL, and ACL models. We entered these value estimates
+                                                                                       into the GLM as parametric modulators of the stimulus onset regressor. We did
+Attention Models                                                                       not orthogonalize the regressors because, in linear regression, variance
+We developed a series of computational models that made predictions about              shared by different regressors is automatically not attributed to any of the re-
+the allocation of attention to face, landmark, and tool dimensions on each trial.      gressors. GLM1 could therefore identify regions that are associated with the
+The ‘‘Full Choice History’’ model allocated attention based on a leaky choice          value estimates of each model, while simultaneously controlling for the value
+count. On each trial, counts for each of the three chosen features were incre-         estimates of the other models. Reaction time, trial outcome, outcome onset,
+mented by 1, and counts for the remaining six unchosen features were de-               and head movement parameters were also added as nuisance regressors.
+cayed toward 0 at a subject-specific decay rate. Attention to each dimension           With the exception of head movement parameters, all regressors were
+was then determined by the softmax of the maximal count on each dimension.             convolved with the hemodynamic response function. Missed-response trials
+That is, on each trial, we took the highest count among the three features of          were not modeled as there was no chosen stimulus in those trials. The GLM
+
+
+
+                                                                                                                   Neuron 93, 451–463, January 18, 2017 461
+was estimated throughout the whole brain using FSL/FEAT v.5.98 available as            Received: March 18, 2016
+part of the FMRIB software library (FMRIB). We imposed a family-wise error             Revised: November 3, 2016
+cluster-corrected threshold of p < 0.05 (FSL FLAME 1), with a cluster-forming          Accepted: December 28, 2016
+threshold of p < 0.001. Unless otherwise stated, all GLM analyses included the         Published: January 18, 2017
+same nuisance regressors and were corrected for multiple comparisons using
+the same procedure.
+                                                                                       REFERENCES
+   GLM2 served to investigate whether prediction error signals were also
+biased by attention. This GLM was identical to GLM1 except that instead of
+                                                                                       Bellman, R. (1957). Dynamic Programming (Princeton University Press).
+generating estimates of expected values, we generated estimates of trial-
+by-trial prediction errors using the four models and entered them into the             Botvinick, M.M. (2012). Hierarchical reinforcement learning and decision mak-
+GLM as parametric modulators of the outcome onset regressor.                           ing. Curr. Opin. Neurobiol. 22, 956–962.
+   GLM3 modeled switch and stay trials as stick functions at the onset of the          Brainard, D.H. (1997). The psychophysics toolbox. Spat. Vis. 10, 433–436.
+respective trials. We defined switch trials as trials in which the maximally at-
+                                                                                       Corbetta, M., and Shulman, G.L. (2002). Control of goal-directed and stimulus-
+tended dimension was different from the previous trial and all the rest as
+                                                                                       driven attention in the brain. Nat. Rev. Neurosci. 3, 201–215.
+stay trials. A contrast identified clusters that were more active during switch
+versus stay trials.                                                                    Corbetta, M., Akbudak, E., Conturo, T.E., Snyder, A.Z., Ollinger, J.M., Drury,
+   GLM4 included one regressor with stick functions at the onset of all switch         H.A., Linenweber, M.R., Petersen, S.E., Raichle, M.E., Van Essen, D.C., and
+trials, another with stick functions at the onset of all trials immediately preced-    Shulman, G.L. (1998). A common network of functional areas for attention
+ing a switch trial, and so forth for the four trials preceding each switch, totaling   and eye movements. Neuron 21, 761–773.
+to five trial-onset regressors. We used this GLM to analyze a set of ROIs in the       Dayan, P., and Niv, Y. (2008). Reinforcement learning: the good, the bad and
+frontoparietal attention network, dlPFC, IPS, and preSMA, pre-defined using            the ugly. Curr. Opin. Neurobiol. 18, 185–196.
+the online meta-analytical tool Neurosynth (http://neurosynth.org). For each
+                                                                                       Dayan, P., Kakade, S., and Montague, P.R. (2000). Learning and selective
+region, we generated a meta-analytic reverse inference map (dlpfc: 362
+                                                                                       attention. Nat. Neurosci. 3, 1218–1223.
+studies; ips: 173 studies; pre-sma: 125 studies). We thresholded each map
+at z > 5 and retained only the cluster containing the peak voxel in each hemi-         Desimone, R., and Duncan, J. (1995). Neural mechanisms of selective visual
+sphere. For each ROI, we then extracted the activity time course averaged              attention. Annu. Rev. Neurosci. 18, 193–222.
+across voxels. Since we ran the GLM on average ROI activity (one test for              Dias, R., Robbins, T.W., and Roberts, A.C. (1996). Dissociation in prefrontal
+each ROI), we report uncorrected p values, though we note that most of the             cortex of affective and attentional shifts. Nature 380, 69–72.
+results would survive a Bonferroni corrected threshold of p < 0.016 (0.05/3).          Esber, G.R., Roesch, M.R., Bali, S., Trageser, J., Bissonette, G.B., Puche,
+   GLM5 was used for a PPI analysis to find areas in the brain exhibiting differ-      A.C., Holland, P.C., and Schoenbaum, G. (2012). Attention-related Pearce-
+ences in functional connectivity with the vmPFC on switch trials versus stay tri-      Kaye-Hall signals in basolateral amygdala require the midbrain dopaminergic
+als. A separate GLM first identified clusters in the brain that were associated        system. Biol. Psychiatry 72, 1012–1019.
+with the value of the chosen stimulus on each trial, as estimated using the
+ACL model. This map was thresholded at p < 0.001 to obtain a group-level               Gershman, S.J., and Niv, Y. (2010). Learning latent structure: carving nature at
+vmPFC ROI. We then defined a participant-specific vmPFC ROI by threshold-              its joints. Curr. Opin. Neurobiol. 20, 251–256.
+ing the participant-level map at p < 0.01 and retaining clusters that fell within      Gottlieb, J. (2012). Attention, learning, and the value of information. Neuron 76,
+the group-level ROI. For each participant, we extracted the mean time course           281–295.
+from this ROI and used it as the seed regressor for the PPI. We generated two          Hanke, M., Halchenko, Y.O., Sederberg, P.B., Hanson, S.J., Haxby, J.V., and
+task regressors—one for switch trials, one for stay trials—each modeled as a           Pollmann, S. (2009). PyMVPA: a python toolbox for multivariate pattern anal-
+stick function with value of +1 at stimulus onset and 0 otherwise and convolved        ysis of fMRI data. Neuroinformatics 7, 37–53.
+with the hemodynamic function. We then generated two PPI regressors by tak-
+                                                                                       Hare, T.A., Malmaud, J., and Rangel, A. (2011). Focusing attention on the
+ing the product of each task regressor and the vmPFC time course.
+                                                                                       health aspects of foods changes value signals in vmPFC and improves dietary
+                                                                                       choice. J. Neurosci. 31, 11077–11087.
+SUPPLEMENTAL INFORMATION
+                                                                                       Holland, P.C., and Gallagher, M. (2006). Different roles for amygdala central
+                                                                                       nucleus and substantia innominata in the surprise-induced enhancement of
+Supplemental Information includes Supplemental Experimental Procedures,
+                                                                                       learning. J. Neurosci. 26, 3791–3797.
+eight figures, and four tables and can be found with this article online at
+http://dx.doi.org/10.1016/j.neuron.2016.12.040.                                        Hyafil, A., Summerfield, C., and Koechlin, E. (2009). Two mechanisms for task
+                                                                                       switching in the prefrontal cortex. J. Neurosci. 29, 5135–5142.
+
+AUTHOR CONTRIBUTIONS                                                                   Jones, M., and Cañas, F. (2010). Integrating reinforcement learning with models
+                                                                                       of representation learning. In Proceedings of the 32nd Annual Conference of the
+All authors conceived and designed the experiment. Y.C.L. and V.D. piloted             Cognitive Science Society, S. Ohlsson and R. Catrambone, eds. (Cognitive
+the experiment. Y.C.L. and A.R. ran the experiment. Y.C.L. and R.D. analyzed           Science Society), pp. 1258–1263.
+fMRI data. Y.C.L. performed computational modeling of choice data. A.R. per-           Kowler, E., Anderson, E., Dosher, B., and Blaser, E. (1995). The role of attention
+formed computational modeling of attention data. Y.C.L., A.R., and Y.N. wrote          in the programming of saccades. Vision Res. 35, 1897–1916.
+the paper. Y.N. supervised the project and acquired funding.
+                                                                                       Krajbich, I., Armel, C., and Rangel, A. (2010). Visual fixations and the
+                                                                                       computation and comparison of value in simple choice. Nat. Neurosci. 13,
+ACKNOWLEDGMENTS                                                                        1292–1298.
+                                                                                       Lee, D., Seo, H., and Jung, M.W. (2012). Neural basis of reinforcement learning
+We thank Jamil Zaki and Ian Ballard for scientific discussions and helpful com-
+                                                                                       and decision making. Annu. Rev. Neurosci. 35, 287–308.
+ments on earlier versions of the manuscript and members of the Y.N. lab for
+their comments and support. This work was supported by the Human Frontier              Lim, S.-L., O’Doherty, J.P., and Rangel, A. (2011). The decision value compu-
+Science Program Organization, grant R01MH098861 from the National Insti-               tations in the vmPFC and striatum use a relative value code that is guided by
+tute for Mental Health, and grant W911NF-14-1-0101 from the Army Research              visual attention. J. Neurosci. 31, 13214–13223.
+Office. The views expressed do not necessarily reflect the opinion or policy of        Mackintosh, N.J. (1975). A theory of attention: variations in the associability of
+the federal government and no official endorsement should be inferred.                 stimuli with reinforcement. Psychol. Rev. 82, 276–298.
+
+
+
+462 Neuron 93, 451–463, January 18, 2017
+Markovi         €scher, J., Bossaerts, P., O’Doherty, J., and Kiebel, S.J.
+        c, D., Gla                                                                 Ponsen, M., Taylor, M.E., and Tuyls, K. (2010). Abstraction and generalization in
+(2015). Modeling the evolution of beliefs using an attentional focus mecha-        reinforcement learning: a summary and framework. In Adaptive and Learning
+nism. PLoS Comput. Biol. 11, e1004558.                                             Agents, M.E. Taylor and K. Tuyls, eds. (Springer Berlin Heidelberg), pp. 1–32.
+Moore, T., and Fallah, M. (2001). Control of eye movements and spatial atten-      Rescorla, R.A., and Wagner, A.R. (1972). A theory of Pavlovian conditioning:
+tion. Proc. Natl. Acad. Sci. USA 98, 1273–1276.                                    variations in the effectiveness of reinforcement and nonreinforcement. In
+                                                                                   Classical Conditioning II: Current Research and Theory, A.H. Black and W.F.
+Niv, Y., Daniel, R., Geana, A., Gershman, S.J., Leong, Y.C., Radulescu, A., and    Prokasy, eds. (Appleton-Century-Crofts), pp. 64–99.
+Wilson, R.C. (2015). Reinforcement learning in multidimensional environments
+                                                                                   Schultz, W., Dayan, P., and Montague, P.R. (1997). A neural substrate of pre-
+relies on attention mechanisms. J. Neurosci. 35, 8145–8157.
+                                                                                   diction and reward. Science 275, 1593–1599.
+Norman, K.A., Polyn, S.M., Detre, G.J., and Haxby, J.V. (2006). Beyond             Schwarz, G. (1978). Estimating the dimension of a model. Ann. Stat. 6,
+mind-reading: multi-voxel pattern analysis of fMRI data. Trends Cogn. Sci.         461–464.
+10, 424–430.
+                                                                                   Seymour, B., O’Doherty, J.P., Dayan, P., Koltzenburg, M., Jones, A.K., Dolan,
+O’Craven, K.M., Downing, P.E., and Kanwisher, N. (1999). fMRI evidence for         R.J., Friston, K.J., and Frackowiak, R.S. (2004). Temporal difference models
+objects as the units of attentional selection. Nature 401, 584–587.                describe higher-order learning in humans. Nature 429, 664–667.
+O’Doherty, J.P. (2012). Beyond simple reinforcement learning: the computa-         Smith, D.T., Rorden, C., and Jackson, S.R. (2004). Exogenous orienting of
+tional neurobiology of reward-learning and valuation. Eur. J. Neurosci. 35,        attention depends upon the ability to execute eye movements. Curr. Biol.
+987–990.                                                                           14, 792–795.
+                                                                                   Steinberg, E.E., Keiflin, R., Boivin, J.R., Witten, I.B., Deisseroth, K., and Janak,
+O’Doherty, J., Dayan, P., Schultz, J., Deichmann, R., Friston, K., and Dolan,
+                                                                                   P.H. (2013). A causal link between prediction errors, dopamine neurons and
+R.J. (2004). Dissociable roles of ventral and dorsal striatum in instrumental
+                                                                                   learning. Nat. Neurosci. 16, 966–973.
+conditioning. Science 304, 452–454.
+                                                                                   Sutton, R.S., and Barto, A.G. (1998). Introduction to Reinforcement Learning
+Pearce, J.M., and Hall, G. (1980). A model for Pavlovian learning: variations in   (MIT Press).
+the effectiveness of conditioned but not of unconditioned stimuli. Psychol.
+                                                                                   Wilson, R.C., and Niv, Y. (2012). Inferring relevance in a changing world. Front.
+Rev. 87, 532–552.
+                                                                                   Hum. Neurosci. 5, 189.
+Pearce, J.M., and Mackintosh, N.J. (2010). Two theories of attention: a review     Wilson, R.C., Takahashi, Y.K., Schoenbaum, G., and Niv, Y. (2014).
+and possible integration. In Attention and Associative Learning, C.J. Mitchell     Orbitofrontal cortex as a cognitive map of task space. Neuron 81, 267–279.
+and M.E. LePelley, eds. (Oxford University Press), pp. 11–14.
+                                                                                   Wunderlich, K., Beierholm, U.R., Bossaerts, P., and O’Doherty, J.P. (2011).
+Petersen, S.E., and Posner, M.I. (2012). The attention system of the human         The human prefrontal cortex mediates integration of potential causes behind
+brain: 20 years after. Annu. Rev. Neurosci. 35, 73–89.                             observed outcomes. J. Neurophysiol. 106, 1558–1569.
+
+
+
+
+                                                                                                               Neuron 93, 451–463, January 18, 2017 463
+

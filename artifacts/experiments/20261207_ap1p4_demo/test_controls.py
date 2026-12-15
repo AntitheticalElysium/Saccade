@@ -1,6 +1,7 @@
 """Check display input and presentation while a world step is outstanding."""
 import os
 from threading import Event
+from time import perf_counter
 from types import SimpleNamespace
 import unittest
 
@@ -102,8 +103,9 @@ class ControlsTest(unittest.TestCase):
         with patch.object(play.D, "episode_fields", lambda ep: fields[0 if ep is episodes[0] else 1]):
             self.assertEqual(opening_episode(episodes), (1, 4))
 
-    def test_manual_single_step_and_six_step_burst(self):
+    def test_step_mode_advances_once_per_direction_press(self):
         calls,shown=[],[]
+        deadline = perf_counter() + 5
 
         class World:
             terminal=False
@@ -126,8 +128,12 @@ class ControlsTest(unittest.TestCase):
 
         class Replay(Loop):
             stage=0
+            idle_polls=0
 
             def poll(self):
+                if perf_counter() > deadline:
+                    raise TimeoutError("Step mode did not deliver the queued inputs")
+
                 def press(key, mod=0):
                     pg.event.post(pg.event.Event(pg.KEYDOWN,key=key,mod=mod))
 
@@ -135,24 +141,28 @@ class ControlsTest(unittest.TestCase):
                     press(pg.K_TAB)
                     press(pg.K_LEFT)
                     self.stage=1
-                elif self.stage==1:
-                    assert not calls
-                    press(pg.K_PERIOD)
+                elif self.stage==1 and self.future is not None:
+                    # Release before the worker is ever asked to consume this tap.
+                    press(pg.K_RIGHT)
+                    pg.event.post(pg.event.Event(pg.KEYUP,key=pg.K_RIGHT))
                     self.stage=2
-                elif self.stage==2 and self.tick==1:
+                elif self.stage==2 and self.tick==2:
                     press(pg.K_UP)
-                    press(pg.K_PERIOD,pg.KMOD_SHIFT)
                     self.stage=3
-                elif self.stage==3 and self.tick==7:
-                    pg.event.post(pg.event.Event(pg.QUIT))
-                    self.stage=4
+                elif self.stage==3 and self.tick>=3:
+                    press(pg.K_PERIOD)
+                    press(pg.K_PERIOD, pg.KMOD_SHIFT)
+                    press(pg.K_UP)  # Holding or repeating the same press gives no extra step.
+                    self.idle_polls += 1
+                    if self.idle_polls == 8:
+                        pg.event.post(pg.event.Event(pg.QUIT))
                 super().poll()
 
         app=Replay(World,Display(),self.screen,600,True,paused=True)
         app.live()
-        self.assertEqual(calls,[2]+[1]*6)
-        self.assertEqual(shown,[(2,3)]*7)
-        self.assertEqual(app.steps_left,0)
+        self.assertEqual(calls,[2,4,1])
+        self.assertEqual(shown,[(2,3)]*3)
+        self.assertIsNone(app.controls.tap)
 
     def test_only_distant_returns_fade_and_reset_clears_history(self):
         from .reappearance import Reappearance

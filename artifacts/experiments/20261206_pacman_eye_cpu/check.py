@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 
 from saccade import chooser as C, gaze_rollout as E, model as M
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 from .measure import NATIVE, RUN, panel, prepare, reward_matrix, visuals
 

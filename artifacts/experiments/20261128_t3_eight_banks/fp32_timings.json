@@ -1,0 +1,126 @@
+[
+  {
+    "streams": 2,
+    "steps": 32,
+    "banks": 8,
+    "width": 32,
+    "value_width": 32,
+    "dtype": "torch.float64",
+    "check": {
+      "read": 8.728233560237874e-13,
+      "covariance": 7.155420531027644e-13,
+      "readout": 1.941518443282383e-12,
+      "key_grad": 1.462637083053928e-12,
+      "value_grad": 1.295898384035758e-12,
+      "weight_grad": 1.6709413097289963e-12
+    },
+    "runs": [
+      {
+        "method": "sequential",
+        "ms_per_stream_frame": 0.7885665472713299,
+        "hours": 5.607584336151679,
+        "test_peak_gib": 0.027641773223876953
+      },
+      {
+        "method": "prefix",
+        "ms_per_stream_frame": 0.05034817149862647,
+        "hours": 0.35803144176801044,
+        "test_peak_gib": 0.020154953002929688
+      }
+    ]
+  },
+  {
+    "streams": 8,
+    "steps": 64,
+    "banks": 8,
+    "width": 256,
+    "value_width": 256,
+    "dtype": "torch.float32",
+    "check": {
+      "read": 0.0012379990657791495,
+      "covariance": 0.0005850938614457846,
+      "readout": 0.002125403843820095,
+      "key_grad": 0.003120230045169592,
+      "value_grad": 0.0018534105038270354,
+      "weight_grad": 0.0021650325506925583
+    },
+    "runs": [
+      {
+        "method": "sequential",
+        "ms_per_stream_frame": 0.31109834571907413,
+        "hours": 2.212254902891194,
+        "test_peak_gib": 2.151874542236328
+      },
+      {
+        "method": "prefix",
+        "ms_per_stream_frame": 0.009960751981452631,
+        "hours": 0.07083201409032983,
+        "test_peak_gib": 0.12646150588989258
+      }
+    ]
+  },
+  {
+    "streams": 2,
+    "steps": 256,
+    "banks": 8,
+    "width": 256,
+    "value_width": 256,
+    "dtype": "torch.float32",
+    "check": {
+      "read": 0.011034412309527397,
+      "covariance": 0.013102974742650986,
+      "readout": 0.021244239062070847,
+      "key_grad": 0.028917791321873665,
+      "value_grad": 0.015866927802562714,
+      "weight_grad": 0.013697914779186249
+    },
+    "runs": [
+      {
+        "method": "sequential",
+        "ms_per_stream_frame": 0.8483224668225375,
+        "hours": 6.032515319626934,
+        "test_peak_gib": 2.0933074951171875
+      },
+      {
+        "method": "prefix",
+        "ms_per_stream_frame": 0.012999273508285114,
+        "hours": 0.09243927828113858,
+        "test_peak_gib": 0.10473775863647461
+      }
+    ]
+  },
+  {
+    "streams": 8,
+    "steps": 64,
+    "banks": 8,
+    "width": 256,
+    "value_width": 1024,
+    "dtype": "torch.float32",
+    "check": {},
+    "runs": [
+      {
+        "method": "prefix",
+        "ms_per_stream_frame": 0.02428524226161244,
+        "hours": 0.17269505608257735,
+        "test_peak_gib": 0.3140072822570801
+      }
+    ]
+  },
+  {
+    "streams": 2,
+    "steps": 256,
+    "banks": 8,
+    "width": 256,
+    "value_width": 1024,
+    "dtype": "torch.float32",
+    "check": {},
+    "runs": [
+      {
+        "method": "prefix",
+        "ms_per_stream_frame": 0.026066749910569342,
+        "hours": 0.1853635549196042,
+        "test_peak_gib": 0.18880605697631836
+      }
+    ]
+  }
+]

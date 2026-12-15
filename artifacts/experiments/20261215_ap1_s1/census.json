@@ -1,0 +1,91 @@
+{
+ "train400": {
+  "train": 383,
+  "monitor": 17,
+  "dev": 0,
+  "final": 0
+ },
+ "episodes": 1009,
+ "dev_transitions": 304898,
+ "n_draws": 30000,
+ "unique": 28579,
+ "sample_games": 1009,
+ "paired": 4096,
+ "paired_cells": {
+  "clear": {
+   "cells": 247969,
+   "games": 884
+  },
+  "unseen": {
+   "cells": 5020,
+   "games": 485
+  },
+  "recent": {
+   "cells": 238310,
+   "games": 884
+  },
+  "archive": {
+   "cells": 4639,
+   "games": 404
+  },
+  "stable_archive": {
+   "cells": 4639,
+   "games": 404
+  },
+  "archive_changed": {
+   "cells": 0,
+   "games": 0
+  },
+  "archive_after_seen_change": {
+   "cells": 310,
+   "games": 117
+  },
+  "stable_recent_after_seen_change": {
+   "cells": 16597,
+   "games": 751
+  },
+  "exact_archive": {
+   "cells": 2032,
+   "games": 206
+  },
+  "shifted_archive": {
+   "cells": 2607,
+   "games": 307
+  },
+  "gap_9_16": {
+   "cells": 1112,
+   "games": 202
+  },
+  "gap_17_64": {
+   "cells": 1990,
+   "games": 284
+  },
+  "gap_65_256": {
+   "cells": 1049,
+   "games": 162
+  },
+  "gap_257_plus": {
+   "cells": 488,
+   "games": 55
+  },
+  "changed": {
+   "cells": 449,
+   "games": 280
+  }
+ },
+ "open": 10648,
+ "blocked": 2902,
+ "death_draws": 84,
+ "death_total": 1004,
+ "engine": {
+  "games": 192,
+  "mixed": 141,
+  "two_open": 173
+ },
+ "all_dev_different_on_return": {
+  "cells": 65,
+  "games": 58,
+  "distinct_frames": 65,
+  "smoke_count": 0
+ }
+}

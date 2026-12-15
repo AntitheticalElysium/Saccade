@@ -1,0 +1,465 @@
+{
+  "scope": "Native P1 connectivity on two carried streams; no optimizer step or whole-run attribution.",
+  "models": {
+    "p1f": {
+      "checkpoint_sha256": "b8f39b10d20a32b669e4a0ef9cb36037f43298c0c8fe6155a6d67ebe10da60ea",
+      "terms": {
+        "g1": {
+          "value": 0.03360448777675629,
+          "groups": {
+            "perception": {
+              "connected_tensors": 22,
+              "nonzero_tensors": 22,
+              "squared_norm": 0.0032313258457579153
+            },
+            "belief": {
+              "connected_tensors": 62,
+              "nonzero_tensors": 62,
+              "squared_norm": 0.0002224133367090403
+            },
+            "denoiser": {
+              "connected_tensors": 93,
+              "nonzero_tensors": 93,
+              "squared_norm": 0.021996815975924733
+            },
+            "pixels": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "tsp": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        },
+        "reward": {
+          "value": 0.014767898246645927,
+          "groups": {
+            "perception": {
+              "connected_tensors": 22,
+              "nonzero_tensors": 22,
+              "squared_norm": 6.174989192808425
+            },
+            "belief": {
+              "connected_tensors": 60,
+              "nonzero_tensors": 60,
+              "squared_norm": 0.6762748096414839
+            },
+            "denoiser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "pixels": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "tsp": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 6,
+              "nonzero_tensors": 6,
+              "squared_norm": 0.29519955637078965
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        },
+        "cont": {
+          "value": 7.0280396086142005e-12,
+          "groups": {
+            "perception": {
+              "connected_tensors": 22,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "belief": {
+              "connected_tensors": 60,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "denoiser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "pixels": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "tsp": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 8,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        },
+        "tsp": {
+          "value": 0.00116146809887141,
+          "groups": {
+            "perception": {
+              "connected_tensors": 22,
+              "nonzero_tensors": 22,
+              "squared_norm": 0.4615300290902269
+            },
+            "belief": {
+              "connected_tensors": 60,
+              "nonzero_tensors": 60,
+              "squared_norm": 2.7600780959261906e-06
+            },
+            "denoiser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "pixels": {
+              "connected_tensors": 4,
+              "nonzero_tensors": 4,
+              "squared_norm": 0.00045499529846892983
+            },
+            "tsp": {
+              "connected_tensors": 7,
+              "nonzero_tensors": 7,
+              "squared_norm": 0.0006830534093182905
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        },
+        "rec": {
+          "value": 0.0006657387129962444,
+          "groups": {
+            "perception": {
+              "connected_tensors": 12,
+              "nonzero_tensors": 12,
+              "squared_norm": 0.002350135088917682
+            },
+            "belief": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "denoiser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "pixels": {
+              "connected_tensors": 4,
+              "nonzero_tensors": 4,
+              "squared_norm": 7.054497262970472e-05
+            },
+            "tsp": {
+              "connected_tensors": 5,
+              "nonzero_tensors": 5,
+              "squared_norm": 3.1344035563929395e-05
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        }
+      }
+    },
+    "beta": {
+      "checkpoint_sha256": "4594716502ba6280e91157e06e8033ffb6977ba3592f2ba017fe4eee68291e51",
+      "terms": {
+        "g1": {
+          "value": 0.03209327906370163,
+          "groups": {
+            "perception": {
+              "connected_tensors": 22,
+              "nonzero_tensors": 22,
+              "squared_norm": 0.0021637108768128854
+            },
+            "belief": {
+              "connected_tensors": 62,
+              "nonzero_tensors": 62,
+              "squared_norm": 0.00018825609384755249
+            },
+            "denoiser": {
+              "connected_tensors": 93,
+              "nonzero_tensors": 93,
+              "squared_norm": 0.03732282207550508
+            },
+            "pixels": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "tsp": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        },
+        "reward": {
+          "value": 0.016786819323897362,
+          "groups": {
+            "perception": {
+              "connected_tensors": 22,
+              "nonzero_tensors": 22,
+              "squared_norm": 1.5820559842250077
+            },
+            "belief": {
+              "connected_tensors": 60,
+              "nonzero_tensors": 60,
+              "squared_norm": 0.4159286359597161
+            },
+            "denoiser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "pixels": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "tsp": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 6,
+              "nonzero_tensors": 6,
+              "squared_norm": 0.37843204611635883
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        },
+        "cont": {
+          "value": 9.112028927888653e-15,
+          "groups": {
+            "perception": {
+              "connected_tensors": 22,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "belief": {
+              "connected_tensors": 60,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "denoiser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "pixels": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "tsp": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 8,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        },
+        "tsp": {
+          "value": 0.03555386886000633,
+          "groups": {
+            "perception": {
+              "connected_tensors": 22,
+              "nonzero_tensors": 22,
+              "squared_norm": 19.754175304145427
+            },
+            "belief": {
+              "connected_tensors": 60,
+              "nonzero_tensors": 60,
+              "squared_norm": 0.00017574696379783934
+            },
+            "denoiser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "pixels": {
+              "connected_tensors": 4,
+              "nonzero_tensors": 4,
+              "squared_norm": 0.03307266844785772
+            },
+            "tsp": {
+              "connected_tensors": 7,
+              "nonzero_tensors": 7,
+              "squared_norm": 0.07274886340246667
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        },
+        "rec": {
+          "value": 0.0011410167207941413,
+          "groups": {
+            "perception": {
+              "connected_tensors": 12,
+              "nonzero_tensors": 12,
+              "squared_norm": 0.00032792645842150137
+            },
+            "belief": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "denoiser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "pixels": {
+              "connected_tensors": 4,
+              "nonzero_tensors": 4,
+              "squared_norm": 8.405597759519878e-05
+            },
+            "tsp": {
+              "connected_tensors": 5,
+              "nonzero_tensors": 5,
+              "squared_norm": 6.361964989309854e-05
+            },
+            "change": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "outcome": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            },
+            "harmoniser": {
+              "connected_tensors": 0,
+              "nonzero_tensors": 0,
+              "squared_norm": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

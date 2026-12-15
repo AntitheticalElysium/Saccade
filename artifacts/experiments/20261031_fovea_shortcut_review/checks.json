@@ -1,0 +1,5401 @@
+{
+  "base": {
+    "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/saccade_m0/p1_world1/ckpt_10.pt",
+    "checkpoint_sha256": "74eccc433bf5a785edd6d565edc1a970f8b468510abf2c0b07e24d28b547ebe5",
+    "reader_sha256": "d4d33cf1c5aa2333051d16ddb5633e2d87876cf4426cd573191fb5a11b9eea20",
+    "replay_fidelity": [
+      {
+        "history": "guided",
+        "episode": 58,
+        "t": 23,
+        "max_abs": 0.03123331069946289,
+        "relative_l2": 0.005564393009990454
+      },
+      {
+        "history": "guided",
+        "episode": 93,
+        "t": 1550,
+        "max_abs": 0.01669001579284668,
+        "relative_l2": 0.003668316174298525
+      },
+      {
+        "history": "guided",
+        "episode": 141,
+        "t": 63,
+        "max_abs": 0.018100261688232422,
+        "relative_l2": 0.00425728689879179
+      },
+      {
+        "history": "guided",
+        "episode": 276,
+        "t": 17,
+        "max_abs": 0.017867565155029297,
+        "relative_l2": 0.004183938726782799
+      },
+      {
+        "history": "guided",
+        "episode": 68,
+        "t": 151,
+        "max_abs": 0.018515348434448242,
+        "relative_l2": 0.0038727375213056803
+      },
+      {
+        "history": "guided",
+        "episode": 97,
+        "t": 9,
+        "max_abs": 0.029372215270996094,
+        "relative_l2": 0.006414737086743116
+      },
+      {
+        "history": "guided",
+        "episode": 88,
+        "t": 60,
+        "max_abs": 0.030506134033203125,
+        "relative_l2": 0.004501743242144585
+      },
+      {
+        "history": "guided",
+        "episode": 82,
+        "t": 9,
+        "max_abs": 0.020816326141357422,
+        "relative_l2": 0.005331896245479584
+      },
+      {
+        "history": "guided",
+        "episode": 236,
+        "t": 20,
+        "max_abs": 0.018214821815490723,
+        "relative_l2": 0.004349523689597845
+      },
+      {
+        "history": "guided",
+        "episode": 266,
+        "t": 38,
+        "max_abs": 0.015061616897583008,
+        "relative_l2": 0.0035513907205313444
+      },
+      {
+        "history": "guided",
+        "episode": 30,
+        "t": 17,
+        "max_abs": 0.01667332649230957,
+        "relative_l2": 0.004471294116228819
+      },
+      {
+        "history": "guided",
+        "episode": 115,
+        "t": 1045,
+        "max_abs": 0.03241920471191406,
+        "relative_l2": 0.004051789175719023
+      },
+      {
+        "history": "guided",
+        "episode": 190,
+        "t": 13,
+        "max_abs": 0.020319223403930664,
+        "relative_l2": 0.00489389942958951
+      },
+      {
+        "history": "guided",
+        "episode": 164,
+        "t": 81,
+        "max_abs": 0.01398533582687378,
+        "relative_l2": 0.004337838850915432
+      },
+      {
+        "history": "guided",
+        "episode": 14,
+        "t": 126,
+        "max_abs": 0.018993139266967773,
+        "relative_l2": 0.005115292966365814
+      },
+      {
+        "history": "guided",
+        "episode": 213,
+        "t": 19,
+        "max_abs": 0.03261446952819824,
+        "relative_l2": 0.005084543954581022
+      },
+      {
+        "history": "guided",
+        "episode": 90,
+        "t": 11,
+        "max_abs": 0.020552992820739746,
+        "relative_l2": 0.004952130373567343
+      },
+      {
+        "history": "guided",
+        "episode": 24,
+        "t": 19,
+        "max_abs": 0.03211808204650879,
+        "relative_l2": 0.004671238362789154
+      },
+      {
+        "history": "guided",
+        "episode": 189,
+        "t": 76,
+        "max_abs": 0.01703953742980957,
+        "relative_l2": 0.004252582788467407
+      },
+      {
+        "history": "guided",
+        "episode": 280,
+        "t": 15,
+        "max_abs": 0.017140865325927734,
+        "relative_l2": 0.004258049186319113
+      },
+      {
+        "history": "guided",
+        "episode": 94,
+        "t": 259,
+        "max_abs": 0.017173051834106445,
+        "relative_l2": 0.0037864274345338345
+      },
+      {
+        "history": "guided",
+        "episode": 167,
+        "t": 10,
+        "max_abs": 0.016006946563720703,
+        "relative_l2": 0.0046322098933160305
+      },
+      {
+        "history": "guided",
+        "episode": 289,
+        "t": 14,
+        "max_abs": 0.0199739933013916,
+        "relative_l2": 0.004677230957895517
+      },
+      {
+        "history": "guided",
+        "episode": 100,
+        "t": 50,
+        "max_abs": 0.01870107650756836,
+        "relative_l2": 0.00477735185995698
+      },
+      {
+        "history": "guided",
+        "episode": 182,
+        "t": 29,
+        "max_abs": 0.01737964153289795,
+        "relative_l2": 0.00391891784965992
+      },
+      {
+        "history": "guided",
+        "episode": 1,
+        "t": 80,
+        "max_abs": 0.015943169593811035,
+        "relative_l2": 0.00397729454562068
+      },
+      {
+        "history": "guided",
+        "episode": 226,
+        "t": 14,
+        "max_abs": 0.019161581993103027,
+        "relative_l2": 0.004692972172051668
+      },
+      {
+        "history": "guided",
+        "episode": 230,
+        "t": 11,
+        "max_abs": 0.019371509552001953,
+        "relative_l2": 0.005615420639514923
+      },
+      {
+        "history": "guided",
+        "episode": 26,
+        "t": 104,
+        "max_abs": 0.017010927200317383,
+        "relative_l2": 0.0036206739023327827
+      },
+      {
+        "history": "guided",
+        "episode": 17,
+        "t": 33,
+        "max_abs": 0.01605224609375,
+        "relative_l2": 0.0037996431346982718
+      },
+      {
+        "history": "guided",
+        "episode": 22,
+        "t": 10,
+        "max_abs": 0.0196455717086792,
+        "relative_l2": 0.004884322173893452
+      },
+      {
+        "history": "guided",
+        "episode": 27,
+        "t": 8,
+        "max_abs": 0.0204007625579834,
+        "relative_l2": 0.004285756498575211
+      },
+      {
+        "history": "guided",
+        "episode": 238,
+        "t": 15,
+        "max_abs": 0.01776599884033203,
+        "relative_l2": 0.004640226252377033
+      },
+      {
+        "history": "guided",
+        "episode": 89,
+        "t": 166,
+        "max_abs": 0.026993513107299805,
+        "relative_l2": 0.005521812941879034
+      },
+      {
+        "history": "guided",
+        "episode": 126,
+        "t": 11,
+        "max_abs": 0.017313718795776367,
+        "relative_l2": 0.0053670648485422134
+      },
+      {
+        "history": "guided",
+        "episode": 224,
+        "t": 41,
+        "max_abs": 0.015060782432556152,
+        "relative_l2": 0.004017839208245277
+      },
+      {
+        "history": "guided",
+        "episode": 71,
+        "t": 148,
+        "max_abs": 0.015639901161193848,
+        "relative_l2": 0.003652275539934635
+      },
+      {
+        "history": "guided",
+        "episode": 252,
+        "t": 9,
+        "max_abs": 0.018259286880493164,
+        "relative_l2": 0.004060880281031132
+      },
+      {
+        "history": "guided",
+        "episode": 3,
+        "t": 39,
+        "max_abs": 0.015816807746887207,
+        "relative_l2": 0.00320748845115304
+      },
+      {
+        "history": "guided",
+        "episode": 241,
+        "t": 12,
+        "max_abs": 0.01860332489013672,
+        "relative_l2": 0.004647173453122377
+      },
+      {
+        "history": "guided",
+        "episode": 248,
+        "t": 176,
+        "max_abs": 0.023658156394958496,
+        "relative_l2": 0.0054306406527757645
+      },
+      {
+        "history": "guided",
+        "episode": 111,
+        "t": 8,
+        "max_abs": 0.03006124496459961,
+        "relative_l2": 0.004936972167342901
+      },
+      {
+        "history": "guided",
+        "episode": 38,
+        "t": 13,
+        "max_abs": 0.016652464866638184,
+        "relative_l2": 0.005175306927412748
+      },
+      {
+        "history": "guided",
+        "episode": 159,
+        "t": 134,
+        "max_abs": 0.02910614013671875,
+        "relative_l2": 0.004103156737983227
+      },
+      {
+        "history": "guided",
+        "episode": 12,
+        "t": 65,
+        "max_abs": 0.017724037170410156,
+        "relative_l2": 0.004146052524447441
+      },
+      {
+        "history": "guided",
+        "episode": 143,
+        "t": 117,
+        "max_abs": 0.022891521453857422,
+        "relative_l2": 0.0042152744717895985
+      },
+      {
+        "history": "guided",
+        "episode": 273,
+        "t": 8,
+        "max_abs": 0.019673824310302734,
+        "relative_l2": 0.0046808370389044285
+      },
+      {
+        "history": "guided",
+        "episode": 109,
+        "t": 33,
+        "max_abs": 0.017987728118896484,
+        "relative_l2": 0.0041890256106853485
+      },
+      {
+        "history": "guided",
+        "episode": 159,
+        "t": 20,
+        "max_abs": 0.01625847816467285,
+        "relative_l2": 0.003917647060006857
+      },
+      {
+        "history": "guided",
+        "episode": 158,
+        "t": 208,
+        "max_abs": 0.0214235782623291,
+        "relative_l2": 0.004968640394508839
+      },
+      {
+        "history": "guided",
+        "episode": 34,
+        "t": 56,
+        "max_abs": 0.01714146137237549,
+        "relative_l2": 0.003752612741664052
+      },
+      {
+        "history": "guided",
+        "episode": 24,
+        "t": 184,
+        "max_abs": 0.017079830169677734,
+        "relative_l2": 0.004778158850967884
+      },
+      {
+        "history": "guided",
+        "episode": 224,
+        "t": 29,
+        "max_abs": 0.016501903533935547,
+        "relative_l2": 0.003590249689295888
+      },
+      {
+        "history": "guided",
+        "episode": 130,
+        "t": 34,
+        "max_abs": 0.01562047004699707,
+        "relative_l2": 0.0037300961557775736
+      },
+      {
+        "history": "guided",
+        "episode": 147,
+        "t": 1038,
+        "max_abs": 0.014893293380737305,
+        "relative_l2": 0.002967414679005742
+      },
+      {
+        "history": "guided",
+        "episode": 262,
+        "t": 80,
+        "max_abs": 0.025774478912353516,
+        "relative_l2": 0.004572934936732054
+      },
+      {
+        "history": "guided",
+        "episode": 263,
+        "t": 165,
+        "max_abs": 0.017734050750732422,
+        "relative_l2": 0.0038172039203345776
+      },
+      {
+        "history": "guided",
+        "episode": 40,
+        "t": 94,
+        "max_abs": 0.027999162673950195,
+        "relative_l2": 0.0036888110917061567
+      },
+      {
+        "history": "guided",
+        "episode": 242,
+        "t": 129,
+        "max_abs": 0.018684029579162598,
+        "relative_l2": 0.004119103774428368
+      },
+      {
+        "history": "guided",
+        "episode": 87,
+        "t": 73,
+        "max_abs": 0.016326427459716797,
+        "relative_l2": 0.0035531013272702694
+      },
+      {
+        "history": "guided",
+        "episode": 155,
+        "t": 49,
+        "max_abs": 0.015855073928833008,
+        "relative_l2": 0.0036845002323389053
+      },
+      {
+        "history": "guided",
+        "episode": 243,
+        "t": 22,
+        "max_abs": 0.016101717948913574,
+        "relative_l2": 0.003757637459784746
+      },
+      {
+        "history": "guided",
+        "episode": 165,
+        "t": 54,
+        "max_abs": 0.01562952995300293,
+        "relative_l2": 0.003941949922591448
+      },
+      {
+        "history": "guided",
+        "episode": 240,
+        "t": 35,
+        "max_abs": 0.015744924545288086,
+        "relative_l2": 0.003367714351043105
+      },
+      {
+        "history": "guided",
+        "episode": 214,
+        "t": 12,
+        "max_abs": 0.01667618751525879,
+        "relative_l2": 0.003628811566159129
+      },
+      {
+        "history": "guided",
+        "episode": 254,
+        "t": 257,
+        "max_abs": 0.018706321716308594,
+        "relative_l2": 0.004263187758624554
+      },
+      {
+        "history": "guided",
+        "episode": 98,
+        "t": 14,
+        "max_abs": 0.016427278518676758,
+        "relative_l2": 0.0037870858795940876
+      },
+      {
+        "history": "guided",
+        "episode": 220,
+        "t": 23,
+        "max_abs": 0.02558135986328125,
+        "relative_l2": 0.004480377305299044
+      },
+      {
+        "history": "guided",
+        "episode": 36,
+        "t": 127,
+        "max_abs": 0.015738368034362793,
+        "relative_l2": 0.004084518179297447
+      },
+      {
+        "history": "guided",
+        "episode": 119,
+        "t": 12,
+        "max_abs": 0.016450166702270508,
+        "relative_l2": 0.00383556354790926
+      },
+      {
+        "history": "guided",
+        "episode": 211,
+        "t": 15,
+        "max_abs": 0.015474557876586914,
+        "relative_l2": 0.0031717640813440084
+      },
+      {
+        "history": "guided",
+        "episode": 139,
+        "t": 28,
+        "max_abs": 0.015920162200927734,
+        "relative_l2": 0.0038374655414372683
+      },
+      {
+        "history": "guided",
+        "episode": 140,
+        "t": 41,
+        "max_abs": 0.016049623489379883,
+        "relative_l2": 0.003380415728315711
+      },
+      {
+        "history": "guided",
+        "episode": 128,
+        "t": 73,
+        "max_abs": 0.015932798385620117,
+        "relative_l2": 0.0034121947828680277
+      },
+      {
+        "history": "guided",
+        "episode": 105,
+        "t": 59,
+        "max_abs": 0.017317533493041992,
+        "relative_l2": 0.0041652582585811615
+      },
+      {
+        "history": "guided",
+        "episode": 151,
+        "t": 206,
+        "max_abs": 0.026479721069335938,
+        "relative_l2": 0.004779256880283356
+      },
+      {
+        "history": "guided",
+        "episode": 64,
+        "t": 14,
+        "max_abs": 0.0158766508102417,
+        "relative_l2": 0.0039021673146635294
+      },
+      {
+        "history": "guided",
+        "episode": 233,
+        "t": 28,
+        "max_abs": 0.01640486717224121,
+        "relative_l2": 0.003775720950216055
+      },
+      {
+        "history": "guided",
+        "episode": 298,
+        "t": 97,
+        "max_abs": 0.014945507049560547,
+        "relative_l2": 0.0035729175433516502
+      },
+      {
+        "history": "guided",
+        "episode": 88,
+        "t": 24,
+        "max_abs": 0.015480875968933105,
+        "relative_l2": 0.0037952400743961334
+      },
+      {
+        "history": "guided",
+        "episode": 293,
+        "t": 27,
+        "max_abs": 0.015732765197753906,
+        "relative_l2": 0.004098859149962664
+      },
+      {
+        "history": "guided",
+        "episode": 121,
+        "t": 153,
+        "max_abs": 0.015979290008544922,
+        "relative_l2": 0.0039018939714878798
+      },
+      {
+        "history": "guided",
+        "episode": 232,
+        "t": 8,
+        "max_abs": 0.02753734588623047,
+        "relative_l2": 0.004839388187974691
+      },
+      {
+        "history": "guided",
+        "episode": 269,
+        "t": 118,
+        "max_abs": 0.013863801956176758,
+        "relative_l2": 0.003390484256669879
+      },
+      {
+        "history": "guided",
+        "episode": 35,
+        "t": 62,
+        "max_abs": 0.017438650131225586,
+        "relative_l2": 0.003557439660653472
+      },
+      {
+        "history": "guided",
+        "episode": 122,
+        "t": 226,
+        "max_abs": 0.019654393196105957,
+        "relative_l2": 0.005397218279540539
+      },
+      {
+        "history": "guided",
+        "episode": 228,
+        "t": 20,
+        "max_abs": 0.016405344009399414,
+        "relative_l2": 0.0037251757457852364
+      },
+      {
+        "history": "guided",
+        "episode": 116,
+        "t": 508,
+        "max_abs": 0.012234210968017578,
+        "relative_l2": 0.0035850873682647943
+      },
+      {
+        "history": "guided",
+        "episode": 289,
+        "t": 111,
+        "max_abs": 0.014882147312164307,
+        "relative_l2": 0.0036408687010407448
+      },
+      {
+        "history": "guided",
+        "episode": 55,
+        "t": 38,
+        "max_abs": 0.018062591552734375,
+        "relative_l2": 0.004122310783714056
+      },
+      {
+        "history": "guided",
+        "episode": 8,
+        "t": 161,
+        "max_abs": 0.018299102783203125,
+        "relative_l2": 0.005186457186937332
+      },
+      {
+        "history": "guided",
+        "episode": 114,
+        "t": 150,
+        "max_abs": 0.017173290252685547,
+        "relative_l2": 0.0037158727645874023
+      },
+      {
+        "history": "guided",
+        "episode": 296,
+        "t": 80,
+        "max_abs": 0.014261007308959961,
+        "relative_l2": 0.003444140776991844
+      },
+      {
+        "history": "guided",
+        "episode": 288,
+        "t": 136,
+        "max_abs": 0.0295562744140625,
+        "relative_l2": 0.004914476536214352
+      },
+      {
+        "history": "guided",
+        "episode": 157,
+        "t": 109,
+        "max_abs": 0.015550851821899414,
+        "relative_l2": 0.004011875484138727
+      },
+      {
+        "history": "guided",
+        "episode": 112,
+        "t": 25,
+        "max_abs": 0.01571822166442871,
+        "relative_l2": 0.0035780430771410465
+      },
+      {
+        "history": "guided",
+        "episode": 141,
+        "t": 207,
+        "max_abs": 0.03789854049682617,
+        "relative_l2": 0.006050496827811003
+      },
+      {
+        "history": "guided",
+        "episode": 96,
+        "t": 244,
+        "max_abs": 0.02226555347442627,
+        "relative_l2": 0.005271086469292641
+      },
+      {
+        "history": "guided",
+        "episode": 63,
+        "t": 215,
+        "max_abs": 0.03764009475708008,
+        "relative_l2": 0.006452970672398806
+      },
+      {
+        "history": "guided",
+        "episode": 209,
+        "t": 237,
+        "max_abs": 0.013693809509277344,
+        "relative_l2": 0.005188481882214546
+      },
+      {
+        "history": "guided",
+        "episode": 295,
+        "t": 268,
+        "max_abs": 0.015232086181640625,
+        "relative_l2": 0.004345270339399576
+      },
+      {
+        "history": "guided",
+        "episode": 155,
+        "t": 501,
+        "max_abs": 0.017666935920715332,
+        "relative_l2": 0.0038101254031062126
+      },
+      {
+        "history": "guided",
+        "episode": 117,
+        "t": 273,
+        "max_abs": 0.015719175338745117,
+        "relative_l2": 0.0038092711474746466
+      },
+      {
+        "history": "guided",
+        "episode": 10,
+        "t": 236,
+        "max_abs": 0.019426703453063965,
+        "relative_l2": 0.005454082041978836
+      },
+      {
+        "history": "guided",
+        "episode": 18,
+        "t": 412,
+        "max_abs": 0.01835179328918457,
+        "relative_l2": 0.003738255240023136
+      },
+      {
+        "history": "guided",
+        "episode": 140,
+        "t": 256,
+        "max_abs": 0.019577741622924805,
+        "relative_l2": 0.004542971029877663
+      },
+      {
+        "history": "guided",
+        "episode": 153,
+        "t": 334,
+        "max_abs": 0.01644587516784668,
+        "relative_l2": 0.0036138328723609447
+      },
+      {
+        "history": "guided",
+        "episode": 94,
+        "t": 582,
+        "max_abs": 0.021008014678955078,
+        "relative_l2": 0.005302158650010824
+      },
+      {
+        "history": "guided",
+        "episode": 285,
+        "t": 277,
+        "max_abs": 0.018081188201904297,
+        "relative_l2": 0.0040596467442810535
+      },
+      {
+        "history": "guided",
+        "episode": 89,
+        "t": 255,
+        "max_abs": 0.019614219665527344,
+        "relative_l2": 0.005245549604296684
+      },
+      {
+        "history": "guided",
+        "episode": 237,
+        "t": 496,
+        "max_abs": 0.02244853973388672,
+        "relative_l2": 0.005573449190706015
+      },
+      {
+        "history": "guided",
+        "episode": 110,
+        "t": 251,
+        "max_abs": 0.021255135536193848,
+        "relative_l2": 0.005469151772558689
+      },
+      {
+        "history": "guided",
+        "episode": 99,
+        "t": 755,
+        "max_abs": 0.01870119571685791,
+        "relative_l2": 0.0041119069792330265
+      },
+      {
+        "history": "guided",
+        "episode": 226,
+        "t": 254,
+        "max_abs": 0.01900506019592285,
+        "relative_l2": 0.003797759534791112
+      },
+      {
+        "history": "guided",
+        "episode": 17,
+        "t": 1220,
+        "max_abs": 0.016108036041259766,
+        "relative_l2": 0.003985615912824869
+      },
+      {
+        "history": "guided",
+        "episode": 21,
+        "t": 346,
+        "max_abs": 0.017719507217407227,
+        "relative_l2": 0.003989895340055227
+      },
+      {
+        "history": "guided",
+        "episode": 60,
+        "t": 543,
+        "max_abs": 0.011552929878234863,
+        "relative_l2": 0.0035913826432079077
+      },
+      {
+        "history": "guided",
+        "episode": 149,
+        "t": 302,
+        "max_abs": 0.03432273864746094,
+        "relative_l2": 0.005406545475125313
+      },
+      {
+        "history": "guided",
+        "episode": 269,
+        "t": 230,
+        "max_abs": 0.02184903621673584,
+        "relative_l2": 0.005269053392112255
+      },
+      {
+        "history": "guided",
+        "episode": 40,
+        "t": 364,
+        "max_abs": 0.026146888732910156,
+        "relative_l2": 0.004390399903059006
+      },
+      {
+        "history": "guided",
+        "episode": 218,
+        "t": 279,
+        "max_abs": 0.01643049716949463,
+        "relative_l2": 0.0040893470868468285
+      },
+      {
+        "history": "guided",
+        "episode": 288,
+        "t": 377,
+        "max_abs": 0.01721358299255371,
+        "relative_l2": 0.004291315097361803
+      },
+      {
+        "history": "guided",
+        "episode": 51,
+        "t": 222,
+        "max_abs": 0.019230306148529053,
+        "relative_l2": 0.006110529415309429
+      },
+      {
+        "history": "guided",
+        "episode": 2,
+        "t": 527,
+        "max_abs": 0.02260303497314453,
+        "relative_l2": 0.004861144348978996
+      },
+      {
+        "history": "guided",
+        "episode": 186,
+        "t": 386,
+        "max_abs": 0.017423033714294434,
+        "relative_l2": 0.00441509997472167
+      },
+      {
+        "history": "guided",
+        "episode": 172,
+        "t": 482,
+        "max_abs": 0.020322203636169434,
+        "relative_l2": 0.004567818250507116
+      },
+      {
+        "history": "guided",
+        "episode": 71,
+        "t": 320,
+        "max_abs": 0.012179732322692871,
+        "relative_l2": 0.0034123098012059927
+      },
+      {
+        "history": "guided",
+        "episode": 24,
+        "t": 266,
+        "max_abs": 0.015804171562194824,
+        "relative_l2": 0.0048247952945530415
+      },
+      {
+        "history": "guided",
+        "episode": 147,
+        "t": 366,
+        "max_abs": 0.025742292404174805,
+        "relative_l2": 0.004540696740150452
+      },
+      {
+        "history": "guided",
+        "episode": 290,
+        "t": 248,
+        "max_abs": 0.025599002838134766,
+        "relative_l2": 0.005354705732315779
+      },
+      {
+        "history": "guided",
+        "episode": 102,
+        "t": 397,
+        "max_abs": 0.03289461135864258,
+        "relative_l2": 0.004557547625154257
+      },
+      {
+        "history": "guided",
+        "episode": 52,
+        "t": 239,
+        "max_abs": 0.018537402153015137,
+        "relative_l2": 0.004994624760001898
+      },
+      {
+        "history": "guided",
+        "episode": 280,
+        "t": 318,
+        "max_abs": 0.016894102096557617,
+        "relative_l2": 0.004166885279119015
+      },
+      {
+        "history": "guided",
+        "episode": 1,
+        "t": 401,
+        "max_abs": 0.015709638595581055,
+        "relative_l2": 0.0036279382184147835
+      },
+      {
+        "history": "guided",
+        "episode": 93,
+        "t": 1356,
+        "max_abs": 0.016010046005249023,
+        "relative_l2": 0.004569531884044409
+      },
+      {
+        "history": "guided",
+        "episode": 299,
+        "t": 255,
+        "max_abs": 0.022438764572143555,
+        "relative_l2": 0.004829150624573231
+      },
+      {
+        "history": "guided",
+        "episode": 95,
+        "t": 254,
+        "max_abs": 0.03475809097290039,
+        "relative_l2": 0.005885689985007048
+      },
+      {
+        "history": "guided",
+        "episode": 174,
+        "t": 290,
+        "max_abs": 0.018718838691711426,
+        "relative_l2": 0.0044343736954033375
+      },
+      {
+        "history": "guided",
+        "episode": 139,
+        "t": 228,
+        "max_abs": 0.015629291534423828,
+        "relative_l2": 0.0035613439977169037
+      },
+      {
+        "history": "guided",
+        "episode": 263,
+        "t": 305,
+        "max_abs": 0.01921701431274414,
+        "relative_l2": 0.004099536221474409
+      },
+      {
+        "history": "guided",
+        "episode": 20,
+        "t": 428,
+        "max_abs": 0.01597076654434204,
+        "relative_l2": 0.00437616091221571
+      },
+      {
+        "history": "guided",
+        "episode": 123,
+        "t": 273,
+        "max_abs": 0.017140865325927734,
+        "relative_l2": 0.0035124090500175953
+      },
+      {
+        "history": "guided",
+        "episode": 278,
+        "t": 248,
+        "max_abs": 0.022030353546142578,
+        "relative_l2": 0.0054342737421393394
+      },
+      {
+        "history": "guided",
+        "episode": 125,
+        "t": 713,
+        "max_abs": 0.032135009765625,
+        "relative_l2": 0.004728503059595823
+      },
+      {
+        "history": "guided",
+        "episode": 280,
+        "t": 319,
+        "max_abs": 0.01603841781616211,
+        "relative_l2": 0.0040477425791323185
+      },
+      {
+        "history": "guided",
+        "episode": 240,
+        "t": 147,
+        "max_abs": 0.0191192626953125,
+        "relative_l2": 0.0044857836328446865
+      },
+      {
+        "history": "guided",
+        "episode": 200,
+        "t": 231,
+        "max_abs": 0.020677566528320312,
+        "relative_l2": 0.005989010911434889
+      },
+      {
+        "history": "guided",
+        "episode": 123,
+        "t": 282,
+        "max_abs": 0.017254352569580078,
+        "relative_l2": 0.003427844261750579
+      },
+      {
+        "history": "guided",
+        "episode": 24,
+        "t": 269,
+        "max_abs": 0.016753435134887695,
+        "relative_l2": 0.004114288836717606
+      },
+      {
+        "history": "guided",
+        "episode": 231,
+        "t": 196,
+        "max_abs": 0.020906686782836914,
+        "relative_l2": 0.005858631804585457
+      },
+      {
+        "history": "guided",
+        "episode": 262,
+        "t": 275,
+        "max_abs": 0.0180513858795166,
+        "relative_l2": 0.004224237985908985
+      },
+      {
+        "history": "guided",
+        "episode": 94,
+        "t": 100,
+        "max_abs": 0.01631033420562744,
+        "relative_l2": 0.003652671817690134
+      },
+      {
+        "history": "guided",
+        "episode": 102,
+        "t": 206,
+        "max_abs": 0.02600574493408203,
+        "relative_l2": 0.00544522562995553
+      },
+      {
+        "history": "guided",
+        "episode": 258,
+        "t": 187,
+        "max_abs": 0.021712422370910645,
+        "relative_l2": 0.005695006810128689
+      },
+      {
+        "history": "guided",
+        "episode": 233,
+        "t": 155,
+        "max_abs": 0.017454147338867188,
+        "relative_l2": 0.003518021432682872
+      },
+      {
+        "history": "guided",
+        "episode": 52,
+        "t": 124,
+        "max_abs": 0.01746082305908203,
+        "relative_l2": 0.004320077132433653
+      },
+      {
+        "history": "guided",
+        "episode": 177,
+        "t": 57,
+        "max_abs": 0.03946280479431152,
+        "relative_l2": 0.0055705588310956955
+      },
+      {
+        "history": "guided",
+        "episode": 242,
+        "t": 48,
+        "max_abs": 0.01367175579071045,
+        "relative_l2": 0.0033857030794024467
+      },
+      {
+        "history": "guided",
+        "episode": 265,
+        "t": 207,
+        "max_abs": 0.020539045333862305,
+        "relative_l2": 0.004714951850473881
+      },
+      {
+        "history": "guided",
+        "episode": 45,
+        "t": 132,
+        "max_abs": 0.03585481643676758,
+        "relative_l2": 0.004104787018150091
+      },
+      {
+        "history": "guided",
+        "episode": 209,
+        "t": 449,
+        "max_abs": 0.019936323165893555,
+        "relative_l2": 0.0038912033196538687
+      },
+      {
+        "history": "guided",
+        "episode": 172,
+        "t": 927,
+        "max_abs": 0.02702617645263672,
+        "relative_l2": 0.004090006463229656
+      },
+      {
+        "history": "guided",
+        "episode": 64,
+        "t": 106,
+        "max_abs": 0.02903580665588379,
+        "relative_l2": 0.004447281826287508
+      },
+      {
+        "history": "guided",
+        "episode": 289,
+        "t": 238,
+        "max_abs": 0.023900151252746582,
+        "relative_l2": 0.005246457643806934
+      },
+      {
+        "history": "guided",
+        "episode": 162,
+        "t": 221,
+        "max_abs": 0.024026155471801758,
+        "relative_l2": 0.005436433479189873
+      },
+      {
+        "history": "guided",
+        "episode": 126,
+        "t": 172,
+        "max_abs": 0.016324281692504883,
+        "relative_l2": 0.0036227586679160595
+      },
+      {
+        "history": "guided",
+        "episode": 295,
+        "t": 270,
+        "max_abs": 0.018937110900878906,
+        "relative_l2": 0.00338058453053236
+      },
+      {
+        "history": "guided",
+        "episode": 208,
+        "t": 262,
+        "max_abs": 0.020007848739624023,
+        "relative_l2": 0.004485677927732468
+      },
+      {
+        "history": "guided",
+        "episode": 124,
+        "t": 211,
+        "max_abs": 0.01949024200439453,
+        "relative_l2": 0.004292448051273823
+      },
+      {
+        "history": "guided",
+        "episode": 84,
+        "t": 163,
+        "max_abs": 0.019699811935424805,
+        "relative_l2": 0.005359502509236336
+      },
+      {
+        "history": "guided",
+        "episode": 159,
+        "t": 107,
+        "max_abs": 0.017079174518585205,
+        "relative_l2": 0.004113900940865278
+      },
+      {
+        "history": "guided",
+        "episode": 141,
+        "t": 209,
+        "max_abs": 0.02577972412109375,
+        "relative_l2": 0.00584123469889164
+      },
+      {
+        "history": "guided",
+        "episode": 61,
+        "t": 321,
+        "max_abs": 0.03393197059631348,
+        "relative_l2": 0.004917833488434553
+      },
+      {
+        "history": "guided",
+        "episode": 218,
+        "t": 280,
+        "max_abs": 0.01807689666748047,
+        "relative_l2": 0.00388819701038301
+      },
+      {
+        "history": "guided",
+        "episode": 86,
+        "t": 193,
+        "max_abs": 0.013777017593383789,
+        "relative_l2": 0.005228663329035044
+      },
+      {
+        "history": "guided",
+        "episode": 20,
+        "t": 197,
+        "max_abs": 0.02263033390045166,
+        "relative_l2": 0.004517817869782448
+      },
+      {
+        "history": "guided",
+        "episode": 72,
+        "t": 74,
+        "max_abs": 0.016461968421936035,
+        "relative_l2": 0.003338010050356388
+      },
+      {
+        "history": "guided",
+        "episode": 44,
+        "t": 198,
+        "max_abs": 0.02419734001159668,
+        "relative_l2": 0.0064186216332018375
+      },
+      {
+        "history": "guided",
+        "episode": 41,
+        "t": 390,
+        "max_abs": 0.03015422821044922,
+        "relative_l2": 0.004901934415102005
+      },
+      {
+        "history": "guided",
+        "episode": 264,
+        "t": 1114,
+        "max_abs": 0.02246713638305664,
+        "relative_l2": 0.005281427875161171
+      },
+      {
+        "history": "guided",
+        "episode": 21,
+        "t": 348,
+        "max_abs": 0.017152786254882812,
+        "relative_l2": 0.003842779202386737
+      },
+      {
+        "history": "guided",
+        "episode": 198,
+        "t": 54,
+        "max_abs": 0.01824808120727539,
+        "relative_l2": 0.004464802332222462
+      },
+      {
+        "history": "guided",
+        "episode": 114,
+        "t": 111,
+        "max_abs": 0.016614198684692383,
+        "relative_l2": 0.003839309560135007
+      },
+      {
+        "history": "guided",
+        "episode": 109,
+        "t": 24,
+        "max_abs": 0.020108699798583984,
+        "relative_l2": 0.004537996836006641
+      },
+      {
+        "history": "guided",
+        "episode": 263,
+        "t": 306,
+        "max_abs": 0.017361164093017578,
+        "relative_l2": 0.0040864646434783936
+      },
+      {
+        "history": "guided",
+        "episode": 115,
+        "t": 1010,
+        "max_abs": 0.014612674713134766,
+        "relative_l2": 0.0033740894868969917
+      },
+      {
+        "history": "guided",
+        "episode": 51,
+        "t": 231,
+        "max_abs": 0.022487640380859375,
+        "relative_l2": 0.005151823628693819
+      },
+      {
+        "history": "guided",
+        "episode": 237,
+        "t": 498,
+        "max_abs": 0.023386001586914062,
+        "relative_l2": 0.004221623297780752
+      },
+      {
+        "history": "guided",
+        "episode": 96,
+        "t": 246,
+        "max_abs": 0.017606735229492188,
+        "relative_l2": 0.005312907975167036
+      },
+      {
+        "history": "guided",
+        "episode": 266,
+        "t": 246,
+        "max_abs": 0.021035194396972656,
+        "relative_l2": 0.004382392391562462
+      },
+      {
+        "history": "guided",
+        "episode": 188,
+        "t": 56,
+        "max_abs": 0.018019556999206543,
+        "relative_l2": 0.0037848076317459345
+      },
+      {
+        "history": "guided",
+        "episode": 122,
+        "t": 1094,
+        "max_abs": 0.03637552261352539,
+        "relative_l2": 0.004884691908955574
+      },
+      {
+        "history": "random",
+        "episode": 58,
+        "t": 23,
+        "max_abs": 0.017791032791137695,
+        "relative_l2": 0.004294397309422493
+      },
+      {
+        "history": "random",
+        "episode": 93,
+        "t": 1550,
+        "max_abs": 0.015979766845703125,
+        "relative_l2": 0.003166163805872202
+      },
+      {
+        "history": "random",
+        "episode": 141,
+        "t": 63,
+        "max_abs": 0.03062582015991211,
+        "relative_l2": 0.004960111808031797
+      },
+      {
+        "history": "random",
+        "episode": 276,
+        "t": 17,
+        "max_abs": 0.017867565155029297,
+        "relative_l2": 0.004183938726782799
+      },
+      {
+        "history": "random",
+        "episode": 68,
+        "t": 151,
+        "max_abs": 0.017441153526306152,
+        "relative_l2": 0.00402698153629899
+      },
+      {
+        "history": "random",
+        "episode": 97,
+        "t": 9,
+        "max_abs": 0.019048690795898438,
+        "relative_l2": 0.004874801728874445
+      },
+      {
+        "history": "random",
+        "episode": 88,
+        "t": 60,
+        "max_abs": 0.01703667640686035,
+        "relative_l2": 0.0031697703525424004
+      },
+      {
+        "history": "random",
+        "episode": 82,
+        "t": 9,
+        "max_abs": 0.020816326141357422,
+        "relative_l2": 0.005331896245479584
+      },
+      {
+        "history": "random",
+        "episode": 236,
+        "t": 20,
+        "max_abs": 0.01811349391937256,
+        "relative_l2": 0.004650114569813013
+      },
+      {
+        "history": "random",
+        "episode": 266,
+        "t": 38,
+        "max_abs": 0.014714717864990234,
+        "relative_l2": 0.0031255665235221386
+      },
+      {
+        "history": "random",
+        "episode": 30,
+        "t": 17,
+        "max_abs": 0.018364906311035156,
+        "relative_l2": 0.004562647547572851
+      },
+      {
+        "history": "random",
+        "episode": 115,
+        "t": 1045,
+        "max_abs": 0.028890609741210938,
+        "relative_l2": 0.004273922648280859
+      },
+      {
+        "history": "random",
+        "episode": 190,
+        "t": 13,
+        "max_abs": 0.01905643939971924,
+        "relative_l2": 0.004655445925891399
+      },
+      {
+        "history": "random",
+        "episode": 164,
+        "t": 81,
+        "max_abs": 0.032210588455200195,
+        "relative_l2": 0.004866571631282568
+      },
+      {
+        "history": "random",
+        "episode": 14,
+        "t": 126,
+        "max_abs": 0.021410703659057617,
+        "relative_l2": 0.005515106022357941
+      },
+      {
+        "history": "random",
+        "episode": 213,
+        "t": 19,
+        "max_abs": 0.019597530364990234,
+        "relative_l2": 0.004929966293275356
+      },
+      {
+        "history": "random",
+        "episode": 90,
+        "t": 11,
+        "max_abs": 0.019232988357543945,
+        "relative_l2": 0.004211707506328821
+      },
+      {
+        "history": "random",
+        "episode": 24,
+        "t": 19,
+        "max_abs": 0.01894211769104004,
+        "relative_l2": 0.00438624108210206
+      },
+      {
+        "history": "random",
+        "episode": 189,
+        "t": 76,
+        "max_abs": 0.015839338302612305,
+        "relative_l2": 0.003535312367603183
+      },
+      {
+        "history": "random",
+        "episode": 280,
+        "t": 15,
+        "max_abs": 0.01972198486328125,
+        "relative_l2": 0.0050459932535886765
+      },
+      {
+        "history": "random",
+        "episode": 94,
+        "t": 259,
+        "max_abs": 0.019576549530029297,
+        "relative_l2": 0.00512611772865057
+      },
+      {
+        "history": "random",
+        "episode": 167,
+        "t": 10,
+        "max_abs": 0.032217979431152344,
+        "relative_l2": 0.005050601903349161
+      },
+      {
+        "history": "random",
+        "episode": 289,
+        "t": 14,
+        "max_abs": 0.0358126163482666,
+        "relative_l2": 0.004663228988647461
+      },
+      {
+        "history": "random",
+        "episode": 100,
+        "t": 50,
+        "max_abs": 0.03365683555603027,
+        "relative_l2": 0.0044634719379246235
+      },
+      {
+        "history": "random",
+        "episode": 182,
+        "t": 29,
+        "max_abs": 0.017442941665649414,
+        "relative_l2": 0.004759167321026325
+      },
+      {
+        "history": "random",
+        "episode": 1,
+        "t": 80,
+        "max_abs": 0.015871286392211914,
+        "relative_l2": 0.0035197287797927856
+      },
+      {
+        "history": "random",
+        "episode": 226,
+        "t": 14,
+        "max_abs": 0.016824960708618164,
+        "relative_l2": 0.004861929919570684
+      },
+      {
+        "history": "random",
+        "episode": 230,
+        "t": 11,
+        "max_abs": 0.01819455623626709,
+        "relative_l2": 0.004564265720546246
+      },
+      {
+        "history": "random",
+        "episode": 26,
+        "t": 104,
+        "max_abs": 0.018769264221191406,
+        "relative_l2": 0.004142928868532181
+      },
+      {
+        "history": "random",
+        "episode": 17,
+        "t": 33,
+        "max_abs": 0.022507429122924805,
+        "relative_l2": 0.0038736967835575342
+      },
+      {
+        "history": "random",
+        "episode": 22,
+        "t": 10,
+        "max_abs": 0.016971111297607422,
+        "relative_l2": 0.0045248763635754585
+      },
+      {
+        "history": "random",
+        "episode": 27,
+        "t": 8,
+        "max_abs": 0.0204007625579834,
+        "relative_l2": 0.004285756498575211
+      },
+      {
+        "history": "random",
+        "episode": 238,
+        "t": 15,
+        "max_abs": 0.01778101921081543,
+        "relative_l2": 0.0037444662302732468
+      },
+      {
+        "history": "random",
+        "episode": 89,
+        "t": 166,
+        "max_abs": 0.036452293395996094,
+        "relative_l2": 0.00552291190251708
+      },
+      {
+        "history": "random",
+        "episode": 126,
+        "t": 11,
+        "max_abs": 0.016281843185424805,
+        "relative_l2": 0.004160641692578793
+      },
+      {
+        "history": "random",
+        "episode": 224,
+        "t": 41,
+        "max_abs": 0.01675558090209961,
+        "relative_l2": 0.004108491353690624
+      },
+      {
+        "history": "random",
+        "episode": 71,
+        "t": 148,
+        "max_abs": 0.020178794860839844,
+        "relative_l2": 0.004204088822007179
+      },
+      {
+        "history": "random",
+        "episode": 252,
+        "t": 9,
+        "max_abs": 0.019393205642700195,
+        "relative_l2": 0.004314401187002659
+      },
+      {
+        "history": "random",
+        "episode": 3,
+        "t": 39,
+        "max_abs": 0.024708032608032227,
+        "relative_l2": 0.004532515071332455
+      },
+      {
+        "history": "random",
+        "episode": 241,
+        "t": 12,
+        "max_abs": 0.018916845321655273,
+        "relative_l2": 0.0050195022486150265
+      },
+      {
+        "history": "random",
+        "episode": 248,
+        "t": 176,
+        "max_abs": 0.035665154457092285,
+        "relative_l2": 0.005692652892321348
+      },
+      {
+        "history": "random",
+        "episode": 111,
+        "t": 8,
+        "max_abs": 0.03248882293701172,
+        "relative_l2": 0.004584880080074072
+      },
+      {
+        "history": "random",
+        "episode": 38,
+        "t": 13,
+        "max_abs": 0.016652464866638184,
+        "relative_l2": 0.005175306927412748
+      },
+      {
+        "history": "random",
+        "episode": 159,
+        "t": 134,
+        "max_abs": 0.01597762107849121,
+        "relative_l2": 0.0036618674639612436
+      },
+      {
+        "history": "random",
+        "episode": 12,
+        "t": 65,
+        "max_abs": 0.0161130428314209,
+        "relative_l2": 0.004233581945300102
+      },
+      {
+        "history": "random",
+        "episode": 143,
+        "t": 117,
+        "max_abs": 0.016422271728515625,
+        "relative_l2": 0.004644447006285191
+      },
+      {
+        "history": "random",
+        "episode": 273,
+        "t": 8,
+        "max_abs": 0.019673824310302734,
+        "relative_l2": 0.0046808370389044285
+      },
+      {
+        "history": "random",
+        "episode": 109,
+        "t": 33,
+        "max_abs": 0.027386903762817383,
+        "relative_l2": 0.004998454358428717
+      },
+      {
+        "history": "random",
+        "episode": 159,
+        "t": 20,
+        "max_abs": 0.016440629959106445,
+        "relative_l2": 0.003936395980417728
+      },
+      {
+        "history": "random",
+        "episode": 158,
+        "t": 208,
+        "max_abs": 0.021981239318847656,
+        "relative_l2": 0.004223117139190435
+      },
+      {
+        "history": "random",
+        "episode": 34,
+        "t": 56,
+        "max_abs": 0.02835822105407715,
+        "relative_l2": 0.0038188472390174866
+      },
+      {
+        "history": "random",
+        "episode": 24,
+        "t": 184,
+        "max_abs": 0.02263164520263672,
+        "relative_l2": 0.0060798185877501965
+      },
+      {
+        "history": "random",
+        "episode": 224,
+        "t": 29,
+        "max_abs": 0.01563847064971924,
+        "relative_l2": 0.0036687380634248257
+      },
+      {
+        "history": "random",
+        "episode": 130,
+        "t": 34,
+        "max_abs": 0.016929149627685547,
+        "relative_l2": 0.004213209263980389
+      },
+      {
+        "history": "random",
+        "episode": 147,
+        "t": 1038,
+        "max_abs": 0.008269250392913818,
+        "relative_l2": 0.003157954663038254
+      },
+      {
+        "history": "random",
+        "episode": 262,
+        "t": 80,
+        "max_abs": 0.029056549072265625,
+        "relative_l2": 0.004237857181578875
+      },
+      {
+        "history": "random",
+        "episode": 263,
+        "t": 165,
+        "max_abs": 0.02024555206298828,
+        "relative_l2": 0.005023154430091381
+      },
+      {
+        "history": "random",
+        "episode": 40,
+        "t": 94,
+        "max_abs": 0.014442920684814453,
+        "relative_l2": 0.0029900684021413326
+      },
+      {
+        "history": "random",
+        "episode": 242,
+        "t": 129,
+        "max_abs": 0.028107285499572754,
+        "relative_l2": 0.004543758928775787
+      },
+      {
+        "history": "random",
+        "episode": 87,
+        "t": 73,
+        "max_abs": 0.016133546829223633,
+        "relative_l2": 0.004089342430233955
+      },
+      {
+        "history": "random",
+        "episode": 155,
+        "t": 49,
+        "max_abs": 0.015965700149536133,
+        "relative_l2": 0.004331519827246666
+      },
+      {
+        "history": "random",
+        "episode": 243,
+        "t": 22,
+        "max_abs": 0.016140460968017578,
+        "relative_l2": 0.003888852195814252
+      },
+      {
+        "history": "random",
+        "episode": 165,
+        "t": 54,
+        "max_abs": 0.014149665832519531,
+        "relative_l2": 0.0036251593846827745
+      },
+      {
+        "history": "random",
+        "episode": 240,
+        "t": 35,
+        "max_abs": 0.016042232513427734,
+        "relative_l2": 0.00360989011824131
+      },
+      {
+        "history": "random",
+        "episode": 214,
+        "t": 12,
+        "max_abs": 0.014080166816711426,
+        "relative_l2": 0.004002890083938837
+      },
+      {
+        "history": "random",
+        "episode": 254,
+        "t": 257,
+        "max_abs": 0.018043994903564453,
+        "relative_l2": 0.004087613895535469
+      },
+      {
+        "history": "random",
+        "episode": 98,
+        "t": 14,
+        "max_abs": 0.01569211483001709,
+        "relative_l2": 0.003845804138109088
+      },
+      {
+        "history": "random",
+        "episode": 220,
+        "t": 23,
+        "max_abs": 0.01657247543334961,
+        "relative_l2": 0.004821357782930136
+      },
+      {
+        "history": "random",
+        "episode": 36,
+        "t": 127,
+        "max_abs": 0.016681194305419922,
+        "relative_l2": 0.0037220814265310764
+      },
+      {
+        "history": "random",
+        "episode": 119,
+        "t": 12,
+        "max_abs": 0.01600337028503418,
+        "relative_l2": 0.0034475033171474934
+      },
+      {
+        "history": "random",
+        "episode": 211,
+        "t": 15,
+        "max_abs": 0.01726365089416504,
+        "relative_l2": 0.004797750618308783
+      },
+      {
+        "history": "random",
+        "episode": 139,
+        "t": 28,
+        "max_abs": 0.014772891998291016,
+        "relative_l2": 0.0039119110442698
+      },
+      {
+        "history": "random",
+        "episode": 140,
+        "t": 41,
+        "max_abs": 0.03062295913696289,
+        "relative_l2": 0.004581525456160307
+      },
+      {
+        "history": "random",
+        "episode": 128,
+        "t": 73,
+        "max_abs": 0.016838788986206055,
+        "relative_l2": 0.004569572396576405
+      },
+      {
+        "history": "random",
+        "episode": 105,
+        "t": 59,
+        "max_abs": 0.03031778335571289,
+        "relative_l2": 0.004374598618596792
+      },
+      {
+        "history": "random",
+        "episode": 151,
+        "t": 206,
+        "max_abs": 0.022222399711608887,
+        "relative_l2": 0.004639182705432177
+      },
+      {
+        "history": "random",
+        "episode": 64,
+        "t": 14,
+        "max_abs": 0.016411542892456055,
+        "relative_l2": 0.004297296516597271
+      },
+      {
+        "history": "random",
+        "episode": 233,
+        "t": 28,
+        "max_abs": 0.014184713363647461,
+        "relative_l2": 0.004076751880347729
+      },
+      {
+        "history": "random",
+        "episode": 298,
+        "t": 97,
+        "max_abs": 0.015071511268615723,
+        "relative_l2": 0.0033777542412281036
+      },
+      {
+        "history": "random",
+        "episode": 88,
+        "t": 24,
+        "max_abs": 0.014997482299804688,
+        "relative_l2": 0.0036784878466278315
+      },
+      {
+        "history": "random",
+        "episode": 293,
+        "t": 27,
+        "max_abs": 0.028229475021362305,
+        "relative_l2": 0.003941443748772144
+      },
+      {
+        "history": "random",
+        "episode": 121,
+        "t": 153,
+        "max_abs": 0.017351388931274414,
+        "relative_l2": 0.0043759471736848354
+      },
+      {
+        "history": "random",
+        "episode": 232,
+        "t": 8,
+        "max_abs": 0.015093326568603516,
+        "relative_l2": 0.0035169427283108234
+      },
+      {
+        "history": "random",
+        "episode": 269,
+        "t": 118,
+        "max_abs": 0.0304262638092041,
+        "relative_l2": 0.0042777229100465775
+      },
+      {
+        "history": "random",
+        "episode": 35,
+        "t": 62,
+        "max_abs": 0.015358448028564453,
+        "relative_l2": 0.0036584867630153894
+      },
+      {
+        "history": "random",
+        "episode": 122,
+        "t": 226,
+        "max_abs": 0.016649723052978516,
+        "relative_l2": 0.004565148148685694
+      },
+      {
+        "history": "random",
+        "episode": 228,
+        "t": 20,
+        "max_abs": 0.016408920288085938,
+        "relative_l2": 0.004141124896705151
+      },
+      {
+        "history": "random",
+        "episode": 116,
+        "t": 508,
+        "max_abs": 0.016505956649780273,
+        "relative_l2": 0.004759679548442364
+      },
+      {
+        "history": "random",
+        "episode": 289,
+        "t": 111,
+        "max_abs": 0.02602410316467285,
+        "relative_l2": 0.003646482015028596
+      },
+      {
+        "history": "random",
+        "episode": 55,
+        "t": 38,
+        "max_abs": 0.015086770057678223,
+        "relative_l2": 0.003784731263294816
+      },
+      {
+        "history": "random",
+        "episode": 8,
+        "t": 161,
+        "max_abs": 0.03748273849487305,
+        "relative_l2": 0.005948859266936779
+      },
+      {
+        "history": "random",
+        "episode": 114,
+        "t": 150,
+        "max_abs": 0.016142606735229492,
+        "relative_l2": 0.0032123972196131945
+      },
+      {
+        "history": "random",
+        "episode": 296,
+        "t": 80,
+        "max_abs": 0.015141963958740234,
+        "relative_l2": 0.0032149518374353647
+      },
+      {
+        "history": "random",
+        "episode": 288,
+        "t": 136,
+        "max_abs": 0.015005946159362793,
+        "relative_l2": 0.0038411340210586786
+      },
+      {
+        "history": "random",
+        "episode": 157,
+        "t": 109,
+        "max_abs": 0.015143632888793945,
+        "relative_l2": 0.0037421253509819508
+      },
+      {
+        "history": "random",
+        "episode": 112,
+        "t": 25,
+        "max_abs": 0.015764951705932617,
+        "relative_l2": 0.003500461345538497
+      },
+      {
+        "history": "random",
+        "episode": 141,
+        "t": 207,
+        "max_abs": 0.016943931579589844,
+        "relative_l2": 0.005111414007842541
+      },
+      {
+        "history": "random",
+        "episode": 96,
+        "t": 244,
+        "max_abs": 0.025409936904907227,
+        "relative_l2": 0.0050653028301894665
+      },
+      {
+        "history": "random",
+        "episode": 63,
+        "t": 215,
+        "max_abs": 0.02097916603088379,
+        "relative_l2": 0.005745419766753912
+      },
+      {
+        "history": "random",
+        "episode": 209,
+        "t": 237,
+        "max_abs": 0.02247798442840576,
+        "relative_l2": 0.004947945941239595
+      },
+      {
+        "history": "random",
+        "episode": 295,
+        "t": 268,
+        "max_abs": 0.01548147201538086,
+        "relative_l2": 0.003910642117261887
+      },
+      {
+        "history": "random",
+        "episode": 155,
+        "t": 501,
+        "max_abs": 0.02319490909576416,
+        "relative_l2": 0.005226595792919397
+      },
+      {
+        "history": "random",
+        "episode": 117,
+        "t": 273,
+        "max_abs": 0.020833253860473633,
+        "relative_l2": 0.004400475881993771
+      },
+      {
+        "history": "random",
+        "episode": 10,
+        "t": 236,
+        "max_abs": 0.02416527271270752,
+        "relative_l2": 0.005946759134531021
+      },
+      {
+        "history": "random",
+        "episode": 18,
+        "t": 412,
+        "max_abs": 0.01703929901123047,
+        "relative_l2": 0.003989111166447401
+      },
+      {
+        "history": "random",
+        "episode": 140,
+        "t": 256,
+        "max_abs": 0.0175248384475708,
+        "relative_l2": 0.004857114516198635
+      },
+      {
+        "history": "random",
+        "episode": 153,
+        "t": 334,
+        "max_abs": 0.01716327667236328,
+        "relative_l2": 0.0038808872923254967
+      },
+      {
+        "history": "random",
+        "episode": 94,
+        "t": 582,
+        "max_abs": 0.01772618293762207,
+        "relative_l2": 0.0038954669144004583
+      },
+      {
+        "history": "random",
+        "episode": 285,
+        "t": 277,
+        "max_abs": 0.02931046485900879,
+        "relative_l2": 0.004657759331166744
+      },
+      {
+        "history": "random",
+        "episode": 89,
+        "t": 255,
+        "max_abs": 0.0185546875,
+        "relative_l2": 0.004994341172277927
+      },
+      {
+        "history": "random",
+        "episode": 237,
+        "t": 496,
+        "max_abs": 0.02396857738494873,
+        "relative_l2": 0.0049949451349675655
+      },
+      {
+        "history": "random",
+        "episode": 110,
+        "t": 251,
+        "max_abs": 0.021622657775878906,
+        "relative_l2": 0.005258664954453707
+      },
+      {
+        "history": "random",
+        "episode": 99,
+        "t": 755,
+        "max_abs": 0.016822099685668945,
+        "relative_l2": 0.003717947518453002
+      },
+      {
+        "history": "random",
+        "episode": 226,
+        "t": 254,
+        "max_abs": 0.019232749938964844,
+        "relative_l2": 0.004157660529017448
+      },
+      {
+        "history": "random",
+        "episode": 17,
+        "t": 1220,
+        "max_abs": 0.01543128490447998,
+        "relative_l2": 0.0032418204937130213
+      },
+      {
+        "history": "random",
+        "episode": 21,
+        "t": 346,
+        "max_abs": 0.019208908081054688,
+        "relative_l2": 0.004541800357401371
+      },
+      {
+        "history": "random",
+        "episode": 60,
+        "t": 543,
+        "max_abs": 0.01961517333984375,
+        "relative_l2": 0.004362254869192839
+      },
+      {
+        "history": "random",
+        "episode": 149,
+        "t": 302,
+        "max_abs": 0.019429445266723633,
+        "relative_l2": 0.004296169616281986
+      },
+      {
+        "history": "random",
+        "episode": 269,
+        "t": 230,
+        "max_abs": 0.02039313316345215,
+        "relative_l2": 0.004929345566779375
+      },
+      {
+        "history": "random",
+        "episode": 40,
+        "t": 364,
+        "max_abs": 0.016237854957580566,
+        "relative_l2": 0.003773652482777834
+      },
+      {
+        "history": "random",
+        "episode": 218,
+        "t": 279,
+        "max_abs": 0.017688512802124023,
+        "relative_l2": 0.0038222752045840025
+      },
+      {
+        "history": "random",
+        "episode": 288,
+        "t": 377,
+        "max_abs": 0.014424800872802734,
+        "relative_l2": 0.003887687809765339
+      },
+      {
+        "history": "random",
+        "episode": 51,
+        "t": 222,
+        "max_abs": 0.015275835990905762,
+        "relative_l2": 0.005222155712544918
+      },
+      {
+        "history": "random",
+        "episode": 2,
+        "t": 527,
+        "max_abs": 0.042095184326171875,
+        "relative_l2": 0.0054624672047793865
+      },
+      {
+        "history": "random",
+        "episode": 186,
+        "t": 386,
+        "max_abs": 0.013675093650817871,
+        "relative_l2": 0.0037838518619537354
+      },
+      {
+        "history": "random",
+        "episode": 172,
+        "t": 482,
+        "max_abs": 0.02082008123397827,
+        "relative_l2": 0.005156098399311304
+      },
+      {
+        "history": "random",
+        "episode": 71,
+        "t": 320,
+        "max_abs": 0.033127784729003906,
+        "relative_l2": 0.004684183280915022
+      },
+      {
+        "history": "random",
+        "episode": 24,
+        "t": 266,
+        "max_abs": 0.01929759979248047,
+        "relative_l2": 0.004280142020434141
+      },
+      {
+        "history": "random",
+        "episode": 147,
+        "t": 366,
+        "max_abs": 0.0166245698928833,
+        "relative_l2": 0.004268798045814037
+      },
+      {
+        "history": "random",
+        "episode": 290,
+        "t": 248,
+        "max_abs": 0.022864818572998047,
+        "relative_l2": 0.004758318420499563
+      },
+      {
+        "history": "random",
+        "episode": 102,
+        "t": 397,
+        "max_abs": 0.027195453643798828,
+        "relative_l2": 0.004919022787362337
+      },
+      {
+        "history": "random",
+        "episode": 52,
+        "t": 239,
+        "max_abs": 0.023629307746887207,
+        "relative_l2": 0.0054900976829230785
+      },
+      {
+        "history": "random",
+        "episode": 280,
+        "t": 318,
+        "max_abs": 0.02532339096069336,
+        "relative_l2": 0.004641745239496231
+      },
+      {
+        "history": "random",
+        "episode": 1,
+        "t": 401,
+        "max_abs": 0.0157700777053833,
+        "relative_l2": 0.0035108784213662148
+      },
+      {
+        "history": "random",
+        "episode": 93,
+        "t": 1356,
+        "max_abs": 0.015914201736450195,
+        "relative_l2": 0.0043056500144302845
+      },
+      {
+        "history": "random",
+        "episode": 299,
+        "t": 255,
+        "max_abs": 0.023135662078857422,
+        "relative_l2": 0.005474682431668043
+      },
+      {
+        "history": "random",
+        "episode": 95,
+        "t": 254,
+        "max_abs": 0.03341102600097656,
+        "relative_l2": 0.005711207166314125
+      },
+      {
+        "history": "random",
+        "episode": 174,
+        "t": 290,
+        "max_abs": 0.01782405376434326,
+        "relative_l2": 0.00419378187507391
+      },
+      {
+        "history": "random",
+        "episode": 139,
+        "t": 228,
+        "max_abs": 0.021902084350585938,
+        "relative_l2": 0.0046858531422913074
+      },
+      {
+        "history": "random",
+        "episode": 263,
+        "t": 305,
+        "max_abs": 0.00933694839477539,
+        "relative_l2": 0.003054967150092125
+      },
+      {
+        "history": "random",
+        "episode": 20,
+        "t": 428,
+        "max_abs": 0.01549530029296875,
+        "relative_l2": 0.004075923468917608
+      },
+      {
+        "history": "random",
+        "episode": 123,
+        "t": 273,
+        "max_abs": 0.01735973358154297,
+        "relative_l2": 0.005039421375840902
+      },
+      {
+        "history": "random",
+        "episode": 278,
+        "t": 248,
+        "max_abs": 0.02249610424041748,
+        "relative_l2": 0.005828388035297394
+      },
+      {
+        "history": "random",
+        "episode": 125,
+        "t": 713,
+        "max_abs": 0.03011608123779297,
+        "relative_l2": 0.004523466806858778
+      },
+      {
+        "history": "random",
+        "episode": 280,
+        "t": 319,
+        "max_abs": 0.0178145170211792,
+        "relative_l2": 0.004110271576792002
+      },
+      {
+        "history": "random",
+        "episode": 240,
+        "t": 147,
+        "max_abs": 0.017327308654785156,
+        "relative_l2": 0.00446015689522028
+      },
+      {
+        "history": "random",
+        "episode": 200,
+        "t": 231,
+        "max_abs": 0.021630287170410156,
+        "relative_l2": 0.0058286795392632484
+      },
+      {
+        "history": "random",
+        "episode": 123,
+        "t": 282,
+        "max_abs": 0.03024148941040039,
+        "relative_l2": 0.0038188097532838583
+      },
+      {
+        "history": "random",
+        "episode": 24,
+        "t": 269,
+        "max_abs": 0.017293214797973633,
+        "relative_l2": 0.003525021718814969
+      },
+      {
+        "history": "random",
+        "episode": 231,
+        "t": 196,
+        "max_abs": 0.022240489721298218,
+        "relative_l2": 0.005150905344635248
+      },
+      {
+        "history": "random",
+        "episode": 262,
+        "t": 275,
+        "max_abs": 0.015710115432739258,
+        "relative_l2": 0.003299987642094493
+      },
+      {
+        "history": "random",
+        "episode": 94,
+        "t": 100,
+        "max_abs": 0.018153071403503418,
+        "relative_l2": 0.0044664302840828896
+      },
+      {
+        "history": "random",
+        "episode": 102,
+        "t": 206,
+        "max_abs": 0.016808032989501953,
+        "relative_l2": 0.006457371637225151
+      },
+      {
+        "history": "random",
+        "episode": 258,
+        "t": 187,
+        "max_abs": 0.02530086040496826,
+        "relative_l2": 0.005284851882606745
+      },
+      {
+        "history": "random",
+        "episode": 233,
+        "t": 155,
+        "max_abs": 0.018664121627807617,
+        "relative_l2": 0.004020311404019594
+      },
+      {
+        "history": "random",
+        "episode": 52,
+        "t": 124,
+        "max_abs": 0.03255510330200195,
+        "relative_l2": 0.004941557999700308
+      },
+      {
+        "history": "random",
+        "episode": 177,
+        "t": 57,
+        "max_abs": 0.01884782314300537,
+        "relative_l2": 0.004660137463361025
+      },
+      {
+        "history": "random",
+        "episode": 242,
+        "t": 48,
+        "max_abs": 0.01466679573059082,
+        "relative_l2": 0.0036816541105508804
+      },
+      {
+        "history": "random",
+        "episode": 265,
+        "t": 207,
+        "max_abs": 0.02027273178100586,
+        "relative_l2": 0.0053290510550141335
+      },
+      {
+        "history": "random",
+        "episode": 45,
+        "t": 132,
+        "max_abs": 0.01801884174346924,
+        "relative_l2": 0.00367621798068285
+      },
+      {
+        "history": "random",
+        "episode": 209,
+        "t": 449,
+        "max_abs": 0.0203855037689209,
+        "relative_l2": 0.00490072276443243
+      },
+      {
+        "history": "random",
+        "episode": 172,
+        "t": 927,
+        "max_abs": 0.013884305953979492,
+        "relative_l2": 0.0032028253190219402
+      },
+      {
+        "history": "random",
+        "episode": 64,
+        "t": 106,
+        "max_abs": 0.01686382293701172,
+        "relative_l2": 0.003974604420363903
+      },
+      {
+        "history": "random",
+        "episode": 289,
+        "t": 238,
+        "max_abs": 0.014736711978912354,
+        "relative_l2": 0.005214250180870295
+      },
+      {
+        "history": "random",
+        "episode": 162,
+        "t": 221,
+        "max_abs": 0.02270638942718506,
+        "relative_l2": 0.004861968569457531
+      },
+      {
+        "history": "random",
+        "episode": 126,
+        "t": 172,
+        "max_abs": 0.02129387855529785,
+        "relative_l2": 0.004035537131130695
+      },
+      {
+        "history": "random",
+        "episode": 295,
+        "t": 270,
+        "max_abs": 0.01858997344970703,
+        "relative_l2": 0.004042024724185467
+      },
+      {
+        "history": "random",
+        "episode": 208,
+        "t": 262,
+        "max_abs": 0.018513917922973633,
+        "relative_l2": 0.00449342979118228
+      },
+      {
+        "history": "random",
+        "episode": 124,
+        "t": 211,
+        "max_abs": 0.024008750915527344,
+        "relative_l2": 0.005200228653848171
+      },
+      {
+        "history": "random",
+        "episode": 84,
+        "t": 163,
+        "max_abs": 0.017590999603271484,
+        "relative_l2": 0.003966545686125755
+      },
+      {
+        "history": "random",
+        "episode": 159,
+        "t": 107,
+        "max_abs": 0.015588521957397461,
+        "relative_l2": 0.0038613006472587585
+      },
+      {
+        "history": "random",
+        "episode": 141,
+        "t": 209,
+        "max_abs": 0.022075653076171875,
+        "relative_l2": 0.0049606808461248875
+      },
+      {
+        "history": "random",
+        "episode": 61,
+        "t": 321,
+        "max_abs": 0.030295133590698242,
+        "relative_l2": 0.0047831786796450615
+      },
+      {
+        "history": "random",
+        "episode": 218,
+        "t": 280,
+        "max_abs": 0.015027999877929688,
+        "relative_l2": 0.004687645938247442
+      },
+      {
+        "history": "random",
+        "episode": 86,
+        "t": 193,
+        "max_abs": 0.024539947509765625,
+        "relative_l2": 0.005646192003041506
+      },
+      {
+        "history": "random",
+        "episode": 20,
+        "t": 197,
+        "max_abs": 0.021813631057739258,
+        "relative_l2": 0.004804770927876234
+      },
+      {
+        "history": "random",
+        "episode": 72,
+        "t": 74,
+        "max_abs": 0.01697087287902832,
+        "relative_l2": 0.0036882769782096148
+      },
+      {
+        "history": "random",
+        "episode": 44,
+        "t": 198,
+        "max_abs": 0.023095369338989258,
+        "relative_l2": 0.006264013238251209
+      },
+      {
+        "history": "random",
+        "episode": 41,
+        "t": 390,
+        "max_abs": 0.030367374420166016,
+        "relative_l2": 0.0045486935414373875
+      },
+      {
+        "history": "random",
+        "episode": 264,
+        "t": 1114,
+        "max_abs": 0.022401094436645508,
+        "relative_l2": 0.004634338431060314
+      },
+      {
+        "history": "random",
+        "episode": 21,
+        "t": 348,
+        "max_abs": 0.018488168716430664,
+        "relative_l2": 0.004465716890990734
+      },
+      {
+        "history": "random",
+        "episode": 198,
+        "t": 54,
+        "max_abs": 0.015593528747558594,
+        "relative_l2": 0.003667130833491683
+      },
+      {
+        "history": "random",
+        "episode": 114,
+        "t": 111,
+        "max_abs": 0.027252674102783203,
+        "relative_l2": 0.00419996865093708
+      },
+      {
+        "history": "random",
+        "episode": 109,
+        "t": 24,
+        "max_abs": 0.01824951171875,
+        "relative_l2": 0.0034639195073395967
+      },
+      {
+        "history": "random",
+        "episode": 263,
+        "t": 306,
+        "max_abs": 0.016933441162109375,
+        "relative_l2": 0.004380339756608009
+      },
+      {
+        "history": "random",
+        "episode": 115,
+        "t": 1010,
+        "max_abs": 0.01690506935119629,
+        "relative_l2": 0.003948913887143135
+      },
+      {
+        "history": "random",
+        "episode": 51,
+        "t": 231,
+        "max_abs": 0.011880278587341309,
+        "relative_l2": 0.003996177576482296
+      },
+      {
+        "history": "random",
+        "episode": 237,
+        "t": 498,
+        "max_abs": 0.012672185897827148,
+        "relative_l2": 0.004150083288550377
+      },
+      {
+        "history": "random",
+        "episode": 96,
+        "t": 246,
+        "max_abs": 0.012920379638671875,
+        "relative_l2": 0.005079606547951698
+      },
+      {
+        "history": "random",
+        "episode": 266,
+        "t": 246,
+        "max_abs": 0.019812583923339844,
+        "relative_l2": 0.005395619198679924
+      },
+      {
+        "history": "random",
+        "episode": 188,
+        "t": 56,
+        "max_abs": 0.018784284591674805,
+        "relative_l2": 0.00481782341375947
+      },
+      {
+        "history": "random",
+        "episode": 122,
+        "t": 1094,
+        "max_abs": 0.021425843238830566,
+        "relative_l2": 0.004844194743782282
+      }
+    ]
+  },
+  "p1f": {
+    "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261030_p1_guided/run/ckpt_10.pt",
+    "checkpoint_sha256": "82b0ecc037a5d538597ed0639fe3823ca73046448cc9c6837704f8aada6e6271",
+    "reader_sha256": "c0d13fe2d6f542ad3667cef20862c260bd4994877db654689c82f9fa60336086",
+    "replay_fidelity": [
+      {
+        "history": "guided",
+        "episode": 58,
+        "t": 23,
+        "max_abs": 0.028024673461914062,
+        "relative_l2": 0.006302901543676853
+      },
+      {
+        "history": "guided",
+        "episode": 93,
+        "t": 1550,
+        "max_abs": 0.018379151821136475,
+        "relative_l2": 0.005465414375066757
+      },
+      {
+        "history": "guided",
+        "episode": 141,
+        "t": 63,
+        "max_abs": 0.02398049831390381,
+        "relative_l2": 0.0059456974267959595
+      },
+      {
+        "history": "guided",
+        "episode": 276,
+        "t": 17,
+        "max_abs": 0.024608612060546875,
+        "relative_l2": 0.0050303153693675995
+      },
+      {
+        "history": "guided",
+        "episode": 68,
+        "t": 151,
+        "max_abs": 0.02603316307067871,
+        "relative_l2": 0.005936395842581987
+      },
+      {
+        "history": "guided",
+        "episode": 97,
+        "t": 9,
+        "max_abs": 0.01989579200744629,
+        "relative_l2": 0.005346906371414661
+      },
+      {
+        "history": "guided",
+        "episode": 88,
+        "t": 60,
+        "max_abs": 0.020565390586853027,
+        "relative_l2": 0.006740403827279806
+      },
+      {
+        "history": "guided",
+        "episode": 82,
+        "t": 9,
+        "max_abs": 0.02475261688232422,
+        "relative_l2": 0.005242766812443733
+      },
+      {
+        "history": "guided",
+        "episode": 236,
+        "t": 20,
+        "max_abs": 0.026730060577392578,
+        "relative_l2": 0.005431313067674637
+      },
+      {
+        "history": "guided",
+        "episode": 266,
+        "t": 38,
+        "max_abs": 0.015991270542144775,
+        "relative_l2": 0.005696525331586599
+      },
+      {
+        "history": "guided",
+        "episode": 30,
+        "t": 17,
+        "max_abs": 0.025869250297546387,
+        "relative_l2": 0.0063921548426151276
+      },
+      {
+        "history": "guided",
+        "episode": 115,
+        "t": 1045,
+        "max_abs": 0.013514786958694458,
+        "relative_l2": 0.004544475115835667
+      },
+      {
+        "history": "guided",
+        "episode": 190,
+        "t": 13,
+        "max_abs": 0.02683568000793457,
+        "relative_l2": 0.00558600714430213
+      },
+      {
+        "history": "guided",
+        "episode": 164,
+        "t": 81,
+        "max_abs": 0.01745985448360443,
+        "relative_l2": 0.005698643624782562
+      },
+      {
+        "history": "guided",
+        "episode": 14,
+        "t": 126,
+        "max_abs": 0.028549671173095703,
+        "relative_l2": 0.0072419350035488605
+      },
+      {
+        "history": "guided",
+        "episode": 213,
+        "t": 19,
+        "max_abs": 0.024621963500976562,
+        "relative_l2": 0.0050512622110545635
+      },
+      {
+        "history": "guided",
+        "episode": 90,
+        "t": 11,
+        "max_abs": 0.018609166145324707,
+        "relative_l2": 0.0050524212419986725
+      },
+      {
+        "history": "guided",
+        "episode": 24,
+        "t": 19,
+        "max_abs": 0.0279843807220459,
+        "relative_l2": 0.005564730614423752
+      },
+      {
+        "history": "guided",
+        "episode": 189,
+        "t": 76,
+        "max_abs": 0.01575547456741333,
+        "relative_l2": 0.00508975051343441
+      },
+      {
+        "history": "guided",
+        "episode": 280,
+        "t": 15,
+        "max_abs": 0.01950216293334961,
+        "relative_l2": 0.005015787668526173
+      },
+      {
+        "history": "guided",
+        "episode": 94,
+        "t": 259,
+        "max_abs": 0.025302886962890625,
+        "relative_l2": 0.005890010856091976
+      },
+      {
+        "history": "guided",
+        "episode": 167,
+        "t": 10,
+        "max_abs": 0.023560762405395508,
+        "relative_l2": 0.005175212398171425
+      },
+      {
+        "history": "guided",
+        "episode": 289,
+        "t": 14,
+        "max_abs": 0.029539823532104492,
+        "relative_l2": 0.005862439516931772
+      },
+      {
+        "history": "guided",
+        "episode": 100,
+        "t": 50,
+        "max_abs": 0.01675313711166382,
+        "relative_l2": 0.006221537943929434
+      },
+      {
+        "history": "guided",
+        "episode": 182,
+        "t": 29,
+        "max_abs": 0.01429891586303711,
+        "relative_l2": 0.005251000169664621
+      },
+      {
+        "history": "guided",
+        "episode": 1,
+        "t": 80,
+        "max_abs": 0.02152431011199951,
+        "relative_l2": 0.007821016013622284
+      },
+      {
+        "history": "guided",
+        "episode": 226,
+        "t": 14,
+        "max_abs": 0.028378963470458984,
+        "relative_l2": 0.005406957119703293
+      },
+      {
+        "history": "guided",
+        "episode": 230,
+        "t": 11,
+        "max_abs": 0.02116680145263672,
+        "relative_l2": 0.005847449414432049
+      },
+      {
+        "history": "guided",
+        "episode": 26,
+        "t": 104,
+        "max_abs": 0.026875734329223633,
+        "relative_l2": 0.0055450755171477795
+      },
+      {
+        "history": "guided",
+        "episode": 17,
+        "t": 33,
+        "max_abs": 0.02478480339050293,
+        "relative_l2": 0.005793505348265171
+      },
+      {
+        "history": "guided",
+        "episode": 22,
+        "t": 10,
+        "max_abs": 0.01915419101715088,
+        "relative_l2": 0.00523106474429369
+      },
+      {
+        "history": "guided",
+        "episode": 27,
+        "t": 8,
+        "max_abs": 0.0271914005279541,
+        "relative_l2": 0.006022572051733732
+      },
+      {
+        "history": "guided",
+        "episode": 238,
+        "t": 15,
+        "max_abs": 0.023939132690429688,
+        "relative_l2": 0.005788098555058241
+      },
+      {
+        "history": "guided",
+        "episode": 89,
+        "t": 166,
+        "max_abs": 0.020822644233703613,
+        "relative_l2": 0.006203280761837959
+      },
+      {
+        "history": "guided",
+        "episode": 126,
+        "t": 11,
+        "max_abs": 0.023256778717041016,
+        "relative_l2": 0.005932532250881195
+      },
+      {
+        "history": "guided",
+        "episode": 224,
+        "t": 41,
+        "max_abs": 0.02326977252960205,
+        "relative_l2": 0.0061523765325546265
+      },
+      {
+        "history": "guided",
+        "episode": 71,
+        "t": 148,
+        "max_abs": 0.018612921237945557,
+        "relative_l2": 0.006297250743955374
+      },
+      {
+        "history": "guided",
+        "episode": 252,
+        "t": 9,
+        "max_abs": 0.020367145538330078,
+        "relative_l2": 0.005980390589684248
+      },
+      {
+        "history": "guided",
+        "episode": 3,
+        "t": 39,
+        "max_abs": 0.021059274673461914,
+        "relative_l2": 0.006546259857714176
+      },
+      {
+        "history": "guided",
+        "episode": 241,
+        "t": 12,
+        "max_abs": 0.023863911628723145,
+        "relative_l2": 0.0061221797950565815
+      },
+      {
+        "history": "guided",
+        "episode": 248,
+        "t": 176,
+        "max_abs": 0.02027428150177002,
+        "relative_l2": 0.005573035683482885
+      },
+      {
+        "history": "guided",
+        "episode": 111,
+        "t": 8,
+        "max_abs": 0.016845613718032837,
+        "relative_l2": 0.005638417322188616
+      },
+      {
+        "history": "guided",
+        "episode": 38,
+        "t": 13,
+        "max_abs": 0.014134049415588379,
+        "relative_l2": 0.005011485889554024
+      },
+      {
+        "history": "guided",
+        "episode": 159,
+        "t": 134,
+        "max_abs": 0.020090103149414062,
+        "relative_l2": 0.0067527624778449535
+      },
+      {
+        "history": "guided",
+        "episode": 12,
+        "t": 65,
+        "max_abs": 0.02750563621520996,
+        "relative_l2": 0.008280784823000431
+      },
+      {
+        "history": "guided",
+        "episode": 143,
+        "t": 117,
+        "max_abs": 0.01763021945953369,
+        "relative_l2": 0.005616345908492804
+      },
+      {
+        "history": "guided",
+        "episode": 273,
+        "t": 8,
+        "max_abs": 0.024563074111938477,
+        "relative_l2": 0.005489442031830549
+      },
+      {
+        "history": "guided",
+        "episode": 109,
+        "t": 33,
+        "max_abs": 0.028678178787231445,
+        "relative_l2": 0.006488445680588484
+      },
+      {
+        "history": "guided",
+        "episode": 159,
+        "t": 20,
+        "max_abs": 0.026005148887634277,
+        "relative_l2": 0.006231318693608046
+      },
+      {
+        "history": "guided",
+        "episode": 158,
+        "t": 208,
+        "max_abs": 0.0294802188873291,
+        "relative_l2": 0.005328265484422445
+      },
+      {
+        "history": "guided",
+        "episode": 34,
+        "t": 56,
+        "max_abs": 0.0263521671295166,
+        "relative_l2": 0.006137486081570387
+      },
+      {
+        "history": "guided",
+        "episode": 24,
+        "t": 184,
+        "max_abs": 0.017666101455688477,
+        "relative_l2": 0.005401165224611759
+      },
+      {
+        "history": "guided",
+        "episode": 224,
+        "t": 29,
+        "max_abs": 0.018040776252746582,
+        "relative_l2": 0.006864315364509821
+      },
+      {
+        "history": "guided",
+        "episode": 130,
+        "t": 34,
+        "max_abs": 0.026955246925354004,
+        "relative_l2": 0.005842768121510744
+      },
+      {
+        "history": "guided",
+        "episode": 147,
+        "t": 1038,
+        "max_abs": 0.021839141845703125,
+        "relative_l2": 0.004816006403416395
+      },
+      {
+        "history": "guided",
+        "episode": 262,
+        "t": 80,
+        "max_abs": 0.02825188636779785,
+        "relative_l2": 0.005392976105213165
+      },
+      {
+        "history": "guided",
+        "episode": 263,
+        "t": 165,
+        "max_abs": 0.02181708812713623,
+        "relative_l2": 0.006490250118076801
+      },
+      {
+        "history": "guided",
+        "episode": 40,
+        "t": 94,
+        "max_abs": 0.021681547164916992,
+        "relative_l2": 0.006240712478756905
+      },
+      {
+        "history": "guided",
+        "episode": 242,
+        "t": 129,
+        "max_abs": 0.015358000993728638,
+        "relative_l2": 0.004580690059810877
+      },
+      {
+        "history": "guided",
+        "episode": 87,
+        "t": 73,
+        "max_abs": 0.028391122817993164,
+        "relative_l2": 0.0057607851922512054
+      },
+      {
+        "history": "guided",
+        "episode": 155,
+        "t": 49,
+        "max_abs": 0.024106740951538086,
+        "relative_l2": 0.005557248834520578
+      },
+      {
+        "history": "guided",
+        "episode": 243,
+        "t": 22,
+        "max_abs": 0.02414834499359131,
+        "relative_l2": 0.006823999807238579
+      },
+      {
+        "history": "guided",
+        "episode": 165,
+        "t": 54,
+        "max_abs": 0.020832538604736328,
+        "relative_l2": 0.006845470052212477
+      },
+      {
+        "history": "guided",
+        "episode": 240,
+        "t": 35,
+        "max_abs": 0.024225234985351562,
+        "relative_l2": 0.005899972282350063
+      },
+      {
+        "history": "guided",
+        "episode": 214,
+        "t": 12,
+        "max_abs": 0.024728059768676758,
+        "relative_l2": 0.006252175197005272
+      },
+      {
+        "history": "guided",
+        "episode": 254,
+        "t": 257,
+        "max_abs": 0.017417430877685547,
+        "relative_l2": 0.0049862926825881
+      },
+      {
+        "history": "guided",
+        "episode": 98,
+        "t": 14,
+        "max_abs": 0.040231943130493164,
+        "relative_l2": 0.0072202617302536964
+      },
+      {
+        "history": "guided",
+        "episode": 220,
+        "t": 23,
+        "max_abs": 0.02352452278137207,
+        "relative_l2": 0.006656791549175978
+      },
+      {
+        "history": "guided",
+        "episode": 36,
+        "t": 127,
+        "max_abs": 0.021977663040161133,
+        "relative_l2": 0.005729304626584053
+      },
+      {
+        "history": "guided",
+        "episode": 119,
+        "t": 12,
+        "max_abs": 0.018566012382507324,
+        "relative_l2": 0.005143605172634125
+      },
+      {
+        "history": "guided",
+        "episode": 211,
+        "t": 15,
+        "max_abs": 0.026280641555786133,
+        "relative_l2": 0.005216657184064388
+      },
+      {
+        "history": "guided",
+        "episode": 139,
+        "t": 28,
+        "max_abs": 0.02432382106781006,
+        "relative_l2": 0.006142765749245882
+      },
+      {
+        "history": "guided",
+        "episode": 140,
+        "t": 41,
+        "max_abs": 0.026749610900878906,
+        "relative_l2": 0.006132124457508326
+      },
+      {
+        "history": "guided",
+        "episode": 128,
+        "t": 73,
+        "max_abs": 0.0268402099609375,
+        "relative_l2": 0.005971251986920834
+      },
+      {
+        "history": "guided",
+        "episode": 105,
+        "t": 59,
+        "max_abs": 0.024411439895629883,
+        "relative_l2": 0.005744048859924078
+      },
+      {
+        "history": "guided",
+        "episode": 151,
+        "t": 206,
+        "max_abs": 0.02524566650390625,
+        "relative_l2": 0.005671551451086998
+      },
+      {
+        "history": "guided",
+        "episode": 64,
+        "t": 14,
+        "max_abs": 0.020514488220214844,
+        "relative_l2": 0.005272190552204847
+      },
+      {
+        "history": "guided",
+        "episode": 233,
+        "t": 28,
+        "max_abs": 0.026449918746948242,
+        "relative_l2": 0.006019102409482002
+      },
+      {
+        "history": "guided",
+        "episode": 298,
+        "t": 97,
+        "max_abs": 0.021071672439575195,
+        "relative_l2": 0.005860866978764534
+      },
+      {
+        "history": "guided",
+        "episode": 88,
+        "t": 24,
+        "max_abs": 0.024652957916259766,
+        "relative_l2": 0.006341158412396908
+      },
+      {
+        "history": "guided",
+        "episode": 293,
+        "t": 27,
+        "max_abs": 0.020987987518310547,
+        "relative_l2": 0.006592798512428999
+      },
+      {
+        "history": "guided",
+        "episode": 121,
+        "t": 153,
+        "max_abs": 0.021820664405822754,
+        "relative_l2": 0.005743538029491901
+      },
+      {
+        "history": "guided",
+        "episode": 232,
+        "t": 8,
+        "max_abs": 0.01895296573638916,
+        "relative_l2": 0.0051784822717309
+      },
+      {
+        "history": "guided",
+        "episode": 269,
+        "t": 118,
+        "max_abs": 0.025224804878234863,
+        "relative_l2": 0.006016094237565994
+      },
+      {
+        "history": "guided",
+        "episode": 35,
+        "t": 62,
+        "max_abs": 0.02977299690246582,
+        "relative_l2": 0.007351817097514868
+      },
+      {
+        "history": "guided",
+        "episode": 122,
+        "t": 226,
+        "max_abs": 0.025409460067749023,
+        "relative_l2": 0.006429461296647787
+      },
+      {
+        "history": "guided",
+        "episode": 228,
+        "t": 20,
+        "max_abs": 0.027234435081481934,
+        "relative_l2": 0.007799278479069471
+      },
+      {
+        "history": "guided",
+        "episode": 116,
+        "t": 508,
+        "max_abs": 0.025293588638305664,
+        "relative_l2": 0.005749601870775223
+      },
+      {
+        "history": "guided",
+        "episode": 289,
+        "t": 111,
+        "max_abs": 0.02039170265197754,
+        "relative_l2": 0.005971256177872419
+      },
+      {
+        "history": "guided",
+        "episode": 55,
+        "t": 38,
+        "max_abs": 0.025122404098510742,
+        "relative_l2": 0.004628305323421955
+      },
+      {
+        "history": "guided",
+        "episode": 8,
+        "t": 161,
+        "max_abs": 0.02984476089477539,
+        "relative_l2": 0.006462405435740948
+      },
+      {
+        "history": "guided",
+        "episode": 114,
+        "t": 150,
+        "max_abs": 0.021317124366760254,
+        "relative_l2": 0.0055199251510202885
+      },
+      {
+        "history": "guided",
+        "episode": 296,
+        "t": 80,
+        "max_abs": 0.016724348068237305,
+        "relative_l2": 0.005301737692207098
+      },
+      {
+        "history": "guided",
+        "episode": 288,
+        "t": 136,
+        "max_abs": 0.020641207695007324,
+        "relative_l2": 0.005387331824749708
+      },
+      {
+        "history": "guided",
+        "episode": 157,
+        "t": 109,
+        "max_abs": 0.021066665649414062,
+        "relative_l2": 0.005570275709033012
+      },
+      {
+        "history": "guided",
+        "episode": 112,
+        "t": 25,
+        "max_abs": 0.024845600128173828,
+        "relative_l2": 0.005471616517752409
+      },
+      {
+        "history": "guided",
+        "episode": 141,
+        "t": 207,
+        "max_abs": 0.01689589023590088,
+        "relative_l2": 0.006587813142687082
+      },
+      {
+        "history": "guided",
+        "episode": 96,
+        "t": 244,
+        "max_abs": 0.020110249519348145,
+        "relative_l2": 0.005738243460655212
+      },
+      {
+        "history": "guided",
+        "episode": 63,
+        "t": 215,
+        "max_abs": 0.030323505401611328,
+        "relative_l2": 0.006411723792552948
+      },
+      {
+        "history": "guided",
+        "episode": 209,
+        "t": 237,
+        "max_abs": 0.02912616729736328,
+        "relative_l2": 0.006637807469815016
+      },
+      {
+        "history": "guided",
+        "episode": 295,
+        "t": 268,
+        "max_abs": 0.022014856338500977,
+        "relative_l2": 0.005484245717525482
+      },
+      {
+        "history": "guided",
+        "episode": 155,
+        "t": 501,
+        "max_abs": 0.025875091552734375,
+        "relative_l2": 0.005423467140644789
+      },
+      {
+        "history": "guided",
+        "episode": 117,
+        "t": 273,
+        "max_abs": 0.02203845977783203,
+        "relative_l2": 0.005883662961423397
+      },
+      {
+        "history": "guided",
+        "episode": 10,
+        "t": 236,
+        "max_abs": 0.022563695907592773,
+        "relative_l2": 0.006568034645169973
+      },
+      {
+        "history": "guided",
+        "episode": 18,
+        "t": 412,
+        "max_abs": 0.025053739547729492,
+        "relative_l2": 0.004906915593892336
+      },
+      {
+        "history": "guided",
+        "episode": 140,
+        "t": 256,
+        "max_abs": 0.021059036254882812,
+        "relative_l2": 0.005726337898522615
+      },
+      {
+        "history": "guided",
+        "episode": 153,
+        "t": 334,
+        "max_abs": 0.021984338760375977,
+        "relative_l2": 0.0062825665809214115
+      },
+      {
+        "history": "guided",
+        "episode": 94,
+        "t": 582,
+        "max_abs": 0.020370006561279297,
+        "relative_l2": 0.005793172400444746
+      },
+      {
+        "history": "guided",
+        "episode": 285,
+        "t": 277,
+        "max_abs": 0.016912460327148438,
+        "relative_l2": 0.0056099365465343
+      },
+      {
+        "history": "guided",
+        "episode": 89,
+        "t": 255,
+        "max_abs": 0.016345500946044922,
+        "relative_l2": 0.006085905246436596
+      },
+      {
+        "history": "guided",
+        "episode": 237,
+        "t": 496,
+        "max_abs": 0.028079986572265625,
+        "relative_l2": 0.005668935365974903
+      },
+      {
+        "history": "guided",
+        "episode": 110,
+        "t": 251,
+        "max_abs": 0.01600825786590576,
+        "relative_l2": 0.005217624828219414
+      },
+      {
+        "history": "guided",
+        "episode": 99,
+        "t": 755,
+        "max_abs": 0.024940967559814453,
+        "relative_l2": 0.005765979178249836
+      },
+      {
+        "history": "guided",
+        "episode": 226,
+        "t": 254,
+        "max_abs": 0.029733896255493164,
+        "relative_l2": 0.005633748136460781
+      },
+      {
+        "history": "guided",
+        "episode": 17,
+        "t": 1220,
+        "max_abs": 0.012688040733337402,
+        "relative_l2": 0.004849748685956001
+      },
+      {
+        "history": "guided",
+        "episode": 21,
+        "t": 346,
+        "max_abs": 0.019619107246398926,
+        "relative_l2": 0.005705466493964195
+      },
+      {
+        "history": "guided",
+        "episode": 60,
+        "t": 543,
+        "max_abs": 0.025635361671447754,
+        "relative_l2": 0.006048189010471106
+      },
+      {
+        "history": "guided",
+        "episode": 149,
+        "t": 302,
+        "max_abs": 0.027435779571533203,
+        "relative_l2": 0.006627043709158897
+      },
+      {
+        "history": "guided",
+        "episode": 269,
+        "t": 230,
+        "max_abs": 0.021767735481262207,
+        "relative_l2": 0.006013845093548298
+      },
+      {
+        "history": "guided",
+        "episode": 40,
+        "t": 364,
+        "max_abs": 0.023972153663635254,
+        "relative_l2": 0.005351442843675613
+      },
+      {
+        "history": "guided",
+        "episode": 218,
+        "t": 279,
+        "max_abs": 0.022339463233947754,
+        "relative_l2": 0.005144165363162756
+      },
+      {
+        "history": "guided",
+        "episode": 288,
+        "t": 377,
+        "max_abs": 0.016121387481689453,
+        "relative_l2": 0.005353146232664585
+      },
+      {
+        "history": "guided",
+        "episode": 51,
+        "t": 222,
+        "max_abs": 0.017984986305236816,
+        "relative_l2": 0.006198581773787737
+      },
+      {
+        "history": "guided",
+        "episode": 2,
+        "t": 527,
+        "max_abs": 0.014957666397094727,
+        "relative_l2": 0.004865703638643026
+      },
+      {
+        "history": "guided",
+        "episode": 186,
+        "t": 386,
+        "max_abs": 0.03193473815917969,
+        "relative_l2": 0.006871932186186314
+      },
+      {
+        "history": "guided",
+        "episode": 172,
+        "t": 482,
+        "max_abs": 0.016180753707885742,
+        "relative_l2": 0.005463415756821632
+      },
+      {
+        "history": "guided",
+        "episode": 71,
+        "t": 320,
+        "max_abs": 0.015345335006713867,
+        "relative_l2": 0.005483303684741259
+      },
+      {
+        "history": "guided",
+        "episode": 24,
+        "t": 266,
+        "max_abs": 0.016400694847106934,
+        "relative_l2": 0.0054538799449801445
+      },
+      {
+        "history": "guided",
+        "episode": 147,
+        "t": 366,
+        "max_abs": 0.022772789001464844,
+        "relative_l2": 0.005373201332986355
+      },
+      {
+        "history": "guided",
+        "episode": 290,
+        "t": 248,
+        "max_abs": 0.031768083572387695,
+        "relative_l2": 0.006034698337316513
+      },
+      {
+        "history": "guided",
+        "episode": 102,
+        "t": 397,
+        "max_abs": 0.019004106521606445,
+        "relative_l2": 0.005396910943090916
+      },
+      {
+        "history": "guided",
+        "episode": 52,
+        "t": 239,
+        "max_abs": 0.01957935094833374,
+        "relative_l2": 0.006442553363740444
+      },
+      {
+        "history": "guided",
+        "episode": 280,
+        "t": 318,
+        "max_abs": 0.027138471603393555,
+        "relative_l2": 0.006474179215729237
+      },
+      {
+        "history": "guided",
+        "episode": 1,
+        "t": 401,
+        "max_abs": 0.023520231246948242,
+        "relative_l2": 0.005821730475872755
+      },
+      {
+        "history": "guided",
+        "episode": 93,
+        "t": 1356,
+        "max_abs": 0.022593975067138672,
+        "relative_l2": 0.005668530706316233
+      },
+      {
+        "history": "guided",
+        "episode": 299,
+        "t": 255,
+        "max_abs": 0.020877838134765625,
+        "relative_l2": 0.006067077629268169
+      },
+      {
+        "history": "guided",
+        "episode": 95,
+        "t": 254,
+        "max_abs": 0.02426135540008545,
+        "relative_l2": 0.006408453918993473
+      },
+      {
+        "history": "guided",
+        "episode": 174,
+        "t": 290,
+        "max_abs": 0.022058486938476562,
+        "relative_l2": 0.0062828692607581615
+      },
+      {
+        "history": "guided",
+        "episode": 139,
+        "t": 228,
+        "max_abs": 0.018574655055999756,
+        "relative_l2": 0.0056879413314163685
+      },
+      {
+        "history": "guided",
+        "episode": 263,
+        "t": 305,
+        "max_abs": 0.0228196382522583,
+        "relative_l2": 0.00565418740734458
+      },
+      {
+        "history": "guided",
+        "episode": 20,
+        "t": 428,
+        "max_abs": 0.01393844187259674,
+        "relative_l2": 0.005118992645293474
+      },
+      {
+        "history": "guided",
+        "episode": 123,
+        "t": 273,
+        "max_abs": 0.02089512348175049,
+        "relative_l2": 0.005472938995808363
+      },
+      {
+        "history": "guided",
+        "episode": 278,
+        "t": 248,
+        "max_abs": 0.025405049324035645,
+        "relative_l2": 0.0076733739115297794
+      },
+      {
+        "history": "guided",
+        "episode": 125,
+        "t": 713,
+        "max_abs": 0.018072903156280518,
+        "relative_l2": 0.005108531564474106
+      },
+      {
+        "history": "guided",
+        "episode": 280,
+        "t": 319,
+        "max_abs": 0.025585412979125977,
+        "relative_l2": 0.005712029058486223
+      },
+      {
+        "history": "guided",
+        "episode": 240,
+        "t": 147,
+        "max_abs": 0.022101879119873047,
+        "relative_l2": 0.006049920804798603
+      },
+      {
+        "history": "guided",
+        "episode": 200,
+        "t": 231,
+        "max_abs": 0.027842044830322266,
+        "relative_l2": 0.0059160832315683365
+      },
+      {
+        "history": "guided",
+        "episode": 123,
+        "t": 282,
+        "max_abs": 0.01821756362915039,
+        "relative_l2": 0.00520293228328228
+      },
+      {
+        "history": "guided",
+        "episode": 24,
+        "t": 269,
+        "max_abs": 0.016427040100097656,
+        "relative_l2": 0.005043227691203356
+      },
+      {
+        "history": "guided",
+        "episode": 231,
+        "t": 196,
+        "max_abs": 0.019747257232666016,
+        "relative_l2": 0.005192812532186508
+      },
+      {
+        "history": "guided",
+        "episode": 262,
+        "t": 275,
+        "max_abs": 0.015927523374557495,
+        "relative_l2": 0.004794993903487921
+      },
+      {
+        "history": "guided",
+        "episode": 94,
+        "t": 100,
+        "max_abs": 0.02583456039428711,
+        "relative_l2": 0.005621736403554678
+      },
+      {
+        "history": "guided",
+        "episode": 102,
+        "t": 206,
+        "max_abs": 0.027611494064331055,
+        "relative_l2": 0.005968041252344847
+      },
+      {
+        "history": "guided",
+        "episode": 258,
+        "t": 187,
+        "max_abs": 0.02401113510131836,
+        "relative_l2": 0.006313077174127102
+      },
+      {
+        "history": "guided",
+        "episode": 233,
+        "t": 155,
+        "max_abs": 0.02612161636352539,
+        "relative_l2": 0.004969631787389517
+      },
+      {
+        "history": "guided",
+        "episode": 52,
+        "t": 124,
+        "max_abs": 0.02904224395751953,
+        "relative_l2": 0.006681057158857584
+      },
+      {
+        "history": "guided",
+        "episode": 177,
+        "t": 57,
+        "max_abs": 0.028464794158935547,
+        "relative_l2": 0.006227508652955294
+      },
+      {
+        "history": "guided",
+        "episode": 242,
+        "t": 48,
+        "max_abs": 0.03135263919830322,
+        "relative_l2": 0.007045017555356026
+      },
+      {
+        "history": "guided",
+        "episode": 265,
+        "t": 207,
+        "max_abs": 0.022304534912109375,
+        "relative_l2": 0.005899803712964058
+      },
+      {
+        "history": "guided",
+        "episode": 45,
+        "t": 132,
+        "max_abs": 0.018825292587280273,
+        "relative_l2": 0.004937432240694761
+      },
+      {
+        "history": "guided",
+        "episode": 209,
+        "t": 449,
+        "max_abs": 0.026602745056152344,
+        "relative_l2": 0.005607199855148792
+      },
+      {
+        "history": "guided",
+        "episode": 172,
+        "t": 927,
+        "max_abs": 0.018098577857017517,
+        "relative_l2": 0.00518597848713398
+      },
+      {
+        "history": "guided",
+        "episode": 64,
+        "t": 106,
+        "max_abs": 0.02863311767578125,
+        "relative_l2": 0.005888494197279215
+      },
+      {
+        "history": "guided",
+        "episode": 289,
+        "t": 238,
+        "max_abs": 0.01986706256866455,
+        "relative_l2": 0.006426394451409578
+      },
+      {
+        "history": "guided",
+        "episode": 162,
+        "t": 221,
+        "max_abs": 0.02147674560546875,
+        "relative_l2": 0.006151153240352869
+      },
+      {
+        "history": "guided",
+        "episode": 126,
+        "t": 172,
+        "max_abs": 0.015503168106079102,
+        "relative_l2": 0.005030937492847443
+      },
+      {
+        "history": "guided",
+        "episode": 295,
+        "t": 270,
+        "max_abs": 0.017779454588890076,
+        "relative_l2": 0.00530004920437932
+      },
+      {
+        "history": "guided",
+        "episode": 208,
+        "t": 262,
+        "max_abs": 0.02416205406188965,
+        "relative_l2": 0.005220605060458183
+      },
+      {
+        "history": "guided",
+        "episode": 124,
+        "t": 211,
+        "max_abs": 0.023482561111450195,
+        "relative_l2": 0.006304264068603516
+      },
+      {
+        "history": "guided",
+        "episode": 84,
+        "t": 163,
+        "max_abs": 0.02876412868499756,
+        "relative_l2": 0.007684298325330019
+      },
+      {
+        "history": "guided",
+        "episode": 159,
+        "t": 107,
+        "max_abs": 0.024340152740478516,
+        "relative_l2": 0.006519875954836607
+      },
+      {
+        "history": "guided",
+        "episode": 141,
+        "t": 209,
+        "max_abs": 0.025720953941345215,
+        "relative_l2": 0.005930569488555193
+      },
+      {
+        "history": "guided",
+        "episode": 61,
+        "t": 321,
+        "max_abs": 0.013598203659057617,
+        "relative_l2": 0.004390008747577667
+      },
+      {
+        "history": "guided",
+        "episode": 218,
+        "t": 280,
+        "max_abs": 0.018514692783355713,
+        "relative_l2": 0.005371253937482834
+      },
+      {
+        "history": "guided",
+        "episode": 86,
+        "t": 193,
+        "max_abs": 0.017065823078155518,
+        "relative_l2": 0.0058120316825807095
+      },
+      {
+        "history": "guided",
+        "episode": 20,
+        "t": 197,
+        "max_abs": 0.025021076202392578,
+        "relative_l2": 0.006583438254892826
+      },
+      {
+        "history": "guided",
+        "episode": 72,
+        "t": 74,
+        "max_abs": 0.03007197380065918,
+        "relative_l2": 0.006225330755114555
+      },
+      {
+        "history": "guided",
+        "episode": 44,
+        "t": 198,
+        "max_abs": 0.014988422393798828,
+        "relative_l2": 0.005405870266258717
+      },
+      {
+        "history": "guided",
+        "episode": 41,
+        "t": 390,
+        "max_abs": 0.013959765434265137,
+        "relative_l2": 0.004347987473011017
+      },
+      {
+        "history": "guided",
+        "episode": 264,
+        "t": 1114,
+        "max_abs": 0.022030234336853027,
+        "relative_l2": 0.004868637770414352
+      },
+      {
+        "history": "guided",
+        "episode": 21,
+        "t": 348,
+        "max_abs": 0.02676546573638916,
+        "relative_l2": 0.005469638854265213
+      },
+      {
+        "history": "guided",
+        "episode": 198,
+        "t": 54,
+        "max_abs": 0.02787107229232788,
+        "relative_l2": 0.0055885617621243
+      },
+      {
+        "history": "guided",
+        "episode": 114,
+        "t": 111,
+        "max_abs": 0.016492843627929688,
+        "relative_l2": 0.005891895852982998
+      },
+      {
+        "history": "guided",
+        "episode": 109,
+        "t": 24,
+        "max_abs": 0.01693129539489746,
+        "relative_l2": 0.006182197481393814
+      },
+      {
+        "history": "guided",
+        "episode": 263,
+        "t": 306,
+        "max_abs": 0.02307736873626709,
+        "relative_l2": 0.004744853358715773
+      },
+      {
+        "history": "guided",
+        "episode": 115,
+        "t": 1010,
+        "max_abs": 0.02227616310119629,
+        "relative_l2": 0.00498513737693429
+      },
+      {
+        "history": "guided",
+        "episode": 51,
+        "t": 231,
+        "max_abs": 0.03269839286804199,
+        "relative_l2": 0.006789798848330975
+      },
+      {
+        "history": "guided",
+        "episode": 237,
+        "t": 498,
+        "max_abs": 0.022909164428710938,
+        "relative_l2": 0.005336248781532049
+      },
+      {
+        "history": "guided",
+        "episode": 96,
+        "t": 246,
+        "max_abs": 0.026412010192871094,
+        "relative_l2": 0.005729315802454948
+      },
+      {
+        "history": "guided",
+        "episode": 266,
+        "t": 246,
+        "max_abs": 0.01882070302963257,
+        "relative_l2": 0.00483205309137702
+      },
+      {
+        "history": "guided",
+        "episode": 188,
+        "t": 56,
+        "max_abs": 0.016485273838043213,
+        "relative_l2": 0.006257876753807068
+      },
+      {
+        "history": "guided",
+        "episode": 122,
+        "t": 1094,
+        "max_abs": 0.023795127868652344,
+        "relative_l2": 0.004986148327589035
+      },
+      {
+        "history": "random",
+        "episode": 58,
+        "t": 23,
+        "max_abs": 0.02731025218963623,
+        "relative_l2": 0.006736136972904205
+      },
+      {
+        "history": "random",
+        "episode": 93,
+        "t": 1550,
+        "max_abs": 0.01553797721862793,
+        "relative_l2": 0.005268205422908068
+      },
+      {
+        "history": "random",
+        "episode": 141,
+        "t": 63,
+        "max_abs": 0.028804302215576172,
+        "relative_l2": 0.006193831097334623
+      },
+      {
+        "history": "random",
+        "episode": 276,
+        "t": 17,
+        "max_abs": 0.024608612060546875,
+        "relative_l2": 0.0050303153693675995
+      },
+      {
+        "history": "random",
+        "episode": 68,
+        "t": 151,
+        "max_abs": 0.027701139450073242,
+        "relative_l2": 0.0049730874598026276
+      },
+      {
+        "history": "random",
+        "episode": 97,
+        "t": 9,
+        "max_abs": 0.014024734497070312,
+        "relative_l2": 0.004840997979044914
+      },
+      {
+        "history": "random",
+        "episode": 88,
+        "t": 60,
+        "max_abs": 0.018807053565979004,
+        "relative_l2": 0.005568565335124731
+      },
+      {
+        "history": "random",
+        "episode": 82,
+        "t": 9,
+        "max_abs": 0.02475261688232422,
+        "relative_l2": 0.005242766812443733
+      },
+      {
+        "history": "random",
+        "episode": 236,
+        "t": 20,
+        "max_abs": 0.023174524307250977,
+        "relative_l2": 0.0054246834479272366
+      },
+      {
+        "history": "random",
+        "episode": 266,
+        "t": 38,
+        "max_abs": 0.018991172313690186,
+        "relative_l2": 0.005360163748264313
+      },
+      {
+        "history": "random",
+        "episode": 30,
+        "t": 17,
+        "max_abs": 0.0233687162399292,
+        "relative_l2": 0.006495373789221048
+      },
+      {
+        "history": "random",
+        "episode": 115,
+        "t": 1045,
+        "max_abs": 0.01766514778137207,
+        "relative_l2": 0.004722384735941887
+      },
+      {
+        "history": "random",
+        "episode": 190,
+        "t": 13,
+        "max_abs": 0.02284109592437744,
+        "relative_l2": 0.0060134571976959705
+      },
+      {
+        "history": "random",
+        "episode": 164,
+        "t": 81,
+        "max_abs": 0.029494762420654297,
+        "relative_l2": 0.005877476651221514
+      },
+      {
+        "history": "random",
+        "episode": 14,
+        "t": 126,
+        "max_abs": 0.027984142303466797,
+        "relative_l2": 0.006734651979058981
+      },
+      {
+        "history": "random",
+        "episode": 213,
+        "t": 19,
+        "max_abs": 0.018585801124572754,
+        "relative_l2": 0.005430966150015593
+      },
+      {
+        "history": "random",
+        "episode": 90,
+        "t": 11,
+        "max_abs": 0.03369331359863281,
+        "relative_l2": 0.008874120190739632
+      },
+      {
+        "history": "random",
+        "episode": 24,
+        "t": 19,
+        "max_abs": 0.024562835693359375,
+        "relative_l2": 0.006314604077488184
+      },
+      {
+        "history": "random",
+        "episode": 189,
+        "t": 76,
+        "max_abs": 0.015897631645202637,
+        "relative_l2": 0.005717401392757893
+      },
+      {
+        "history": "random",
+        "episode": 280,
+        "t": 15,
+        "max_abs": 0.02296757698059082,
+        "relative_l2": 0.005843524355441332
+      },
+      {
+        "history": "random",
+        "episode": 94,
+        "t": 259,
+        "max_abs": 0.02208685874938965,
+        "relative_l2": 0.005401523783802986
+      },
+      {
+        "history": "random",
+        "episode": 167,
+        "t": 10,
+        "max_abs": 0.036333322525024414,
+        "relative_l2": 0.006221004296094179
+      },
+      {
+        "history": "random",
+        "episode": 289,
+        "t": 14,
+        "max_abs": 0.024477481842041016,
+        "relative_l2": 0.0054667312651872635
+      },
+      {
+        "history": "random",
+        "episode": 100,
+        "t": 50,
+        "max_abs": 0.01702803373336792,
+        "relative_l2": 0.006515737622976303
+      },
+      {
+        "history": "random",
+        "episode": 182,
+        "t": 29,
+        "max_abs": 0.026014328002929688,
+        "relative_l2": 0.0059312256053090096
+      },
+      {
+        "history": "random",
+        "episode": 1,
+        "t": 80,
+        "max_abs": 0.01908046007156372,
+        "relative_l2": 0.006376910489052534
+      },
+      {
+        "history": "random",
+        "episode": 226,
+        "t": 14,
+        "max_abs": 0.025295734405517578,
+        "relative_l2": 0.005382079165428877
+      },
+      {
+        "history": "random",
+        "episode": 230,
+        "t": 11,
+        "max_abs": 0.024264931678771973,
+        "relative_l2": 0.005908471532166004
+      },
+      {
+        "history": "random",
+        "episode": 26,
+        "t": 104,
+        "max_abs": 0.02684605121612549,
+        "relative_l2": 0.0062347413040697575
+      },
+      {
+        "history": "random",
+        "episode": 17,
+        "t": 33,
+        "max_abs": 0.025814294815063477,
+        "relative_l2": 0.005423558410257101
+      },
+      {
+        "history": "random",
+        "episode": 22,
+        "t": 10,
+        "max_abs": 0.016908958554267883,
+        "relative_l2": 0.005933945532888174
+      },
+      {
+        "history": "random",
+        "episode": 27,
+        "t": 8,
+        "max_abs": 0.0271914005279541,
+        "relative_l2": 0.006022572051733732
+      },
+      {
+        "history": "random",
+        "episode": 238,
+        "t": 15,
+        "max_abs": 0.025521397590637207,
+        "relative_l2": 0.0059388563968241215
+      },
+      {
+        "history": "random",
+        "episode": 89,
+        "t": 166,
+        "max_abs": 0.02802252769470215,
+        "relative_l2": 0.0054363710805773735
+      },
+      {
+        "history": "random",
+        "episode": 126,
+        "t": 11,
+        "max_abs": 0.02614879608154297,
+        "relative_l2": 0.006550154183059931
+      },
+      {
+        "history": "random",
+        "episode": 224,
+        "t": 41,
+        "max_abs": 0.020783305168151855,
+        "relative_l2": 0.005452347919344902
+      },
+      {
+        "history": "random",
+        "episode": 71,
+        "t": 148,
+        "max_abs": 0.028185129165649414,
+        "relative_l2": 0.005901120137423277
+      },
+      {
+        "history": "random",
+        "episode": 252,
+        "t": 9,
+        "max_abs": 0.015770673751831055,
+        "relative_l2": 0.005501904524862766
+      },
+      {
+        "history": "random",
+        "episode": 3,
+        "t": 39,
+        "max_abs": 0.02076256275177002,
+        "relative_l2": 0.005947081837803125
+      },
+      {
+        "history": "random",
+        "episode": 241,
+        "t": 12,
+        "max_abs": 0.017940998077392578,
+        "relative_l2": 0.00526982918381691
+      },
+      {
+        "history": "random",
+        "episode": 248,
+        "t": 176,
+        "max_abs": 0.02686166763305664,
+        "relative_l2": 0.006261908914893866
+      },
+      {
+        "history": "random",
+        "episode": 111,
+        "t": 8,
+        "max_abs": 0.02368628978729248,
+        "relative_l2": 0.0054196384735405445
+      },
+      {
+        "history": "random",
+        "episode": 38,
+        "t": 13,
+        "max_abs": 0.014134049415588379,
+        "relative_l2": 0.005011485889554024
+      },
+      {
+        "history": "random",
+        "episode": 159,
+        "t": 134,
+        "max_abs": 0.01748371124267578,
+        "relative_l2": 0.006384272128343582
+      },
+      {
+        "history": "random",
+        "episode": 12,
+        "t": 65,
+        "max_abs": 0.02922224998474121,
+        "relative_l2": 0.007411100901663303
+      },
+      {
+        "history": "random",
+        "episode": 143,
+        "t": 117,
+        "max_abs": 0.026706457138061523,
+        "relative_l2": 0.006502415519207716
+      },
+      {
+        "history": "random",
+        "episode": 273,
+        "t": 8,
+        "max_abs": 0.024563074111938477,
+        "relative_l2": 0.005489442031830549
+      },
+      {
+        "history": "random",
+        "episode": 109,
+        "t": 33,
+        "max_abs": 0.01988595724105835,
+        "relative_l2": 0.005634260829538107
+      },
+      {
+        "history": "random",
+        "episode": 159,
+        "t": 20,
+        "max_abs": 0.0283963680267334,
+        "relative_l2": 0.005852018017321825
+      },
+      {
+        "history": "random",
+        "episode": 158,
+        "t": 208,
+        "max_abs": 0.015738487243652344,
+        "relative_l2": 0.004887974821031094
+      },
+      {
+        "history": "random",
+        "episode": 34,
+        "t": 56,
+        "max_abs": 0.01442408561706543,
+        "relative_l2": 0.0049062566831707954
+      },
+      {
+        "history": "random",
+        "episode": 24,
+        "t": 184,
+        "max_abs": 0.02572333812713623,
+        "relative_l2": 0.005854005925357342
+      },
+      {
+        "history": "random",
+        "episode": 224,
+        "t": 29,
+        "max_abs": 0.026571989059448242,
+        "relative_l2": 0.005469391588121653
+      },
+      {
+        "history": "random",
+        "episode": 130,
+        "t": 34,
+        "max_abs": 0.026416540145874023,
+        "relative_l2": 0.006384012755006552
+      },
+      {
+        "history": "random",
+        "episode": 147,
+        "t": 1038,
+        "max_abs": 0.02393364906311035,
+        "relative_l2": 0.00587813975289464
+      },
+      {
+        "history": "random",
+        "episode": 262,
+        "t": 80,
+        "max_abs": 0.020623445510864258,
+        "relative_l2": 0.005548935383558273
+      },
+      {
+        "history": "random",
+        "episode": 263,
+        "t": 165,
+        "max_abs": 0.01623392105102539,
+        "relative_l2": 0.005861632525920868
+      },
+      {
+        "history": "random",
+        "episode": 40,
+        "t": 94,
+        "max_abs": 0.023089170455932617,
+        "relative_l2": 0.005987240932881832
+      },
+      {
+        "history": "random",
+        "episode": 242,
+        "t": 129,
+        "max_abs": 0.01512889564037323,
+        "relative_l2": 0.004417920019477606
+      },
+      {
+        "history": "random",
+        "episode": 87,
+        "t": 73,
+        "max_abs": 0.01607757806777954,
+        "relative_l2": 0.005507536232471466
+      },
+      {
+        "history": "random",
+        "episode": 155,
+        "t": 49,
+        "max_abs": 0.018341541290283203,
+        "relative_l2": 0.005637736525386572
+      },
+      {
+        "history": "random",
+        "episode": 243,
+        "t": 22,
+        "max_abs": 0.029553890228271484,
+        "relative_l2": 0.006398156750947237
+      },
+      {
+        "history": "random",
+        "episode": 165,
+        "t": 54,
+        "max_abs": 0.02611684799194336,
+        "relative_l2": 0.006794435903429985
+      },
+      {
+        "history": "random",
+        "episode": 240,
+        "t": 35,
+        "max_abs": 0.016547977924346924,
+        "relative_l2": 0.005781129933893681
+      },
+      {
+        "history": "random",
+        "episode": 214,
+        "t": 12,
+        "max_abs": 0.024030089378356934,
+        "relative_l2": 0.006408630404621363
+      },
+      {
+        "history": "random",
+        "episode": 254,
+        "t": 257,
+        "max_abs": 0.023564934730529785,
+        "relative_l2": 0.005710306577384472
+      },
+      {
+        "history": "random",
+        "episode": 98,
+        "t": 14,
+        "max_abs": 0.024908781051635742,
+        "relative_l2": 0.006052036304026842
+      },
+      {
+        "history": "random",
+        "episode": 220,
+        "t": 23,
+        "max_abs": 0.025292038917541504,
+        "relative_l2": 0.005910493899136782
+      },
+      {
+        "history": "random",
+        "episode": 36,
+        "t": 127,
+        "max_abs": 0.014783024787902832,
+        "relative_l2": 0.005247465334832668
+      },
+      {
+        "history": "random",
+        "episode": 119,
+        "t": 12,
+        "max_abs": 0.02274799346923828,
+        "relative_l2": 0.005517631769180298
+      },
+      {
+        "history": "random",
+        "episode": 211,
+        "t": 15,
+        "max_abs": 0.028675317764282227,
+        "relative_l2": 0.00787300430238247
+      },
+      {
+        "history": "random",
+        "episode": 139,
+        "t": 28,
+        "max_abs": 0.025217771530151367,
+        "relative_l2": 0.006059081293642521
+      },
+      {
+        "history": "random",
+        "episode": 140,
+        "t": 41,
+        "max_abs": 0.026451587677001953,
+        "relative_l2": 0.005808582529425621
+      },
+      {
+        "history": "random",
+        "episode": 128,
+        "t": 73,
+        "max_abs": 0.027073383331298828,
+        "relative_l2": 0.005466815084218979
+      },
+      {
+        "history": "random",
+        "episode": 105,
+        "t": 59,
+        "max_abs": 0.023072242736816406,
+        "relative_l2": 0.0054070912301540375
+      },
+      {
+        "history": "random",
+        "episode": 151,
+        "t": 206,
+        "max_abs": 0.01732313632965088,
+        "relative_l2": 0.004953235387802124
+      },
+      {
+        "history": "random",
+        "episode": 64,
+        "t": 14,
+        "max_abs": 0.019737601280212402,
+        "relative_l2": 0.005459249019622803
+      },
+      {
+        "history": "random",
+        "episode": 233,
+        "t": 28,
+        "max_abs": 0.018408656120300293,
+        "relative_l2": 0.004888767842203379
+      },
+      {
+        "history": "random",
+        "episode": 298,
+        "t": 97,
+        "max_abs": 0.01624584197998047,
+        "relative_l2": 0.005541840102523565
+      },
+      {
+        "history": "random",
+        "episode": 88,
+        "t": 24,
+        "max_abs": 0.019703269004821777,
+        "relative_l2": 0.005846671760082245
+      },
+      {
+        "history": "random",
+        "episode": 293,
+        "t": 27,
+        "max_abs": 0.026544570922851562,
+        "relative_l2": 0.006039659027010202
+      },
+      {
+        "history": "random",
+        "episode": 121,
+        "t": 153,
+        "max_abs": 0.0206449031829834,
+        "relative_l2": 0.00605642469599843
+      },
+      {
+        "history": "random",
+        "episode": 232,
+        "t": 8,
+        "max_abs": 0.027419447898864746,
+        "relative_l2": 0.00552964024245739
+      },
+      {
+        "history": "random",
+        "episode": 269,
+        "t": 118,
+        "max_abs": 0.026147425174713135,
+        "relative_l2": 0.006469070445746183
+      },
+      {
+        "history": "random",
+        "episode": 35,
+        "t": 62,
+        "max_abs": 0.026917457580566406,
+        "relative_l2": 0.0057027749717235565
+      },
+      {
+        "history": "random",
+        "episode": 122,
+        "t": 226,
+        "max_abs": 0.025553464889526367,
+        "relative_l2": 0.00599162932485342
+      },
+      {
+        "history": "random",
+        "episode": 228,
+        "t": 20,
+        "max_abs": 0.02400350570678711,
+        "relative_l2": 0.0061900801956653595
+      },
+      {
+        "history": "random",
+        "episode": 116,
+        "t": 508,
+        "max_abs": 0.02603936195373535,
+        "relative_l2": 0.005135838408023119
+      },
+      {
+        "history": "random",
+        "episode": 289,
+        "t": 111,
+        "max_abs": 0.020283222198486328,
+        "relative_l2": 0.005599733907729387
+      },
+      {
+        "history": "random",
+        "episode": 55,
+        "t": 38,
+        "max_abs": 0.024556875228881836,
+        "relative_l2": 0.004909298848360777
+      },
+      {
+        "history": "random",
+        "episode": 8,
+        "t": 161,
+        "max_abs": 0.021822452545166016,
+        "relative_l2": 0.006233761087059975
+      },
+      {
+        "history": "random",
+        "episode": 114,
+        "t": 150,
+        "max_abs": 0.027090072631835938,
+        "relative_l2": 0.005923225078731775
+      },
+      {
+        "history": "random",
+        "episode": 296,
+        "t": 80,
+        "max_abs": 0.01814889907836914,
+        "relative_l2": 0.004955767188221216
+      },
+      {
+        "history": "random",
+        "episode": 288,
+        "t": 136,
+        "max_abs": 0.020691633224487305,
+        "relative_l2": 0.005345204845070839
+      },
+      {
+        "history": "random",
+        "episode": 157,
+        "t": 109,
+        "max_abs": 0.02679729461669922,
+        "relative_l2": 0.005129946395754814
+      },
+      {
+        "history": "random",
+        "episode": 112,
+        "t": 25,
+        "max_abs": 0.025751233100891113,
+        "relative_l2": 0.0061727482825517654
+      },
+      {
+        "history": "random",
+        "episode": 141,
+        "t": 207,
+        "max_abs": 0.016131043434143066,
+        "relative_l2": 0.005813552998006344
+      },
+      {
+        "history": "random",
+        "episode": 96,
+        "t": 244,
+        "max_abs": 0.015272855758666992,
+        "relative_l2": 0.005326858256012201
+      },
+      {
+        "history": "random",
+        "episode": 63,
+        "t": 215,
+        "max_abs": 0.015325546264648438,
+        "relative_l2": 0.005311599001288414
+      },
+      {
+        "history": "random",
+        "episode": 209,
+        "t": 237,
+        "max_abs": 0.028299808502197266,
+        "relative_l2": 0.006239344831556082
+      },
+      {
+        "history": "random",
+        "episode": 295,
+        "t": 268,
+        "max_abs": 0.016347289085388184,
+        "relative_l2": 0.004989060573279858
+      },
+      {
+        "history": "random",
+        "episode": 155,
+        "t": 501,
+        "max_abs": 0.027094244956970215,
+        "relative_l2": 0.005288891028612852
+      },
+      {
+        "history": "random",
+        "episode": 117,
+        "t": 273,
+        "max_abs": 0.019954442977905273,
+        "relative_l2": 0.005349556915462017
+      },
+      {
+        "history": "random",
+        "episode": 10,
+        "t": 236,
+        "max_abs": 0.021839141845703125,
+        "relative_l2": 0.0053397733718156815
+      },
+      {
+        "history": "random",
+        "episode": 18,
+        "t": 412,
+        "max_abs": 0.024871826171875,
+        "relative_l2": 0.005466993432492018
+      },
+      {
+        "history": "random",
+        "episode": 140,
+        "t": 256,
+        "max_abs": 0.020085632801055908,
+        "relative_l2": 0.005940043367445469
+      },
+      {
+        "history": "random",
+        "episode": 153,
+        "t": 334,
+        "max_abs": 0.013965725898742676,
+        "relative_l2": 0.005087483208626509
+      },
+      {
+        "history": "random",
+        "episode": 94,
+        "t": 582,
+        "max_abs": 0.02337050437927246,
+        "relative_l2": 0.006035989616066217
+      },
+      {
+        "history": "random",
+        "episode": 285,
+        "t": 277,
+        "max_abs": 0.017088651657104492,
+        "relative_l2": 0.005317790433764458
+      },
+      {
+        "history": "random",
+        "episode": 89,
+        "t": 255,
+        "max_abs": 0.017658591270446777,
+        "relative_l2": 0.0053478446789085865
+      },
+      {
+        "history": "random",
+        "episode": 237,
+        "t": 496,
+        "max_abs": 0.01571965217590332,
+        "relative_l2": 0.0049875578843057156
+      },
+      {
+        "history": "random",
+        "episode": 110,
+        "t": 251,
+        "max_abs": 0.016344428062438965,
+        "relative_l2": 0.0054175155237317085
+      },
+      {
+        "history": "random",
+        "episode": 99,
+        "t": 755,
+        "max_abs": 0.01959925889968872,
+        "relative_l2": 0.0061197467148303986
+      },
+      {
+        "history": "random",
+        "episode": 226,
+        "t": 254,
+        "max_abs": 0.02491295337677002,
+        "relative_l2": 0.006265620701014996
+      },
+      {
+        "history": "random",
+        "episode": 17,
+        "t": 1220,
+        "max_abs": 0.023042917251586914,
+        "relative_l2": 0.005193064920604229
+      },
+      {
+        "history": "random",
+        "episode": 21,
+        "t": 346,
+        "max_abs": 0.026615262031555176,
+        "relative_l2": 0.005168117582798004
+      },
+      {
+        "history": "random",
+        "episode": 60,
+        "t": 543,
+        "max_abs": 0.016334593296051025,
+        "relative_l2": 0.005000523757189512
+      },
+      {
+        "history": "random",
+        "episode": 149,
+        "t": 302,
+        "max_abs": 0.027129173278808594,
+        "relative_l2": 0.005477690603584051
+      },
+      {
+        "history": "random",
+        "episode": 269,
+        "t": 230,
+        "max_abs": 0.01858222484588623,
+        "relative_l2": 0.0058494023978710175
+      },
+      {
+        "history": "random",
+        "episode": 40,
+        "t": 364,
+        "max_abs": 0.01958322525024414,
+        "relative_l2": 0.005423721391707659
+      },
+      {
+        "history": "random",
+        "episode": 218,
+        "t": 279,
+        "max_abs": 0.015566349029541016,
+        "relative_l2": 0.004328845534473658
+      },
+      {
+        "history": "random",
+        "episode": 288,
+        "t": 377,
+        "max_abs": 0.02127021551132202,
+        "relative_l2": 0.005158701445907354
+      },
+      {
+        "history": "random",
+        "episode": 51,
+        "t": 222,
+        "max_abs": 0.016730308532714844,
+        "relative_l2": 0.006004963535815477
+      },
+      {
+        "history": "random",
+        "episode": 2,
+        "t": 527,
+        "max_abs": 0.019811272621154785,
+        "relative_l2": 0.005392066668719053
+      },
+      {
+        "history": "random",
+        "episode": 186,
+        "t": 386,
+        "max_abs": 0.02442067861557007,
+        "relative_l2": 0.008601795881986618
+      },
+      {
+        "history": "random",
+        "episode": 172,
+        "t": 482,
+        "max_abs": 0.02800440788269043,
+        "relative_l2": 0.005159443709999323
+      },
+      {
+        "history": "random",
+        "episode": 71,
+        "t": 320,
+        "max_abs": 0.030719518661499023,
+        "relative_l2": 0.007102890871465206
+      },
+      {
+        "history": "random",
+        "episode": 24,
+        "t": 266,
+        "max_abs": 0.0237119197845459,
+        "relative_l2": 0.005746711976826191
+      },
+      {
+        "history": "random",
+        "episode": 147,
+        "t": 366,
+        "max_abs": 0.01655779778957367,
+        "relative_l2": 0.005685446783900261
+      },
+      {
+        "history": "random",
+        "episode": 290,
+        "t": 248,
+        "max_abs": 0.023179054260253906,
+        "relative_l2": 0.007039650809019804
+      },
+      {
+        "history": "random",
+        "episode": 102,
+        "t": 397,
+        "max_abs": 0.014872074127197266,
+        "relative_l2": 0.005460461135953665
+      },
+      {
+        "history": "random",
+        "episode": 52,
+        "t": 239,
+        "max_abs": 0.02115422487258911,
+        "relative_l2": 0.005884978454560041
+      },
+      {
+        "history": "random",
+        "episode": 280,
+        "t": 318,
+        "max_abs": 0.021139711141586304,
+        "relative_l2": 0.005999633576720953
+      },
+      {
+        "history": "random",
+        "episode": 1,
+        "t": 401,
+        "max_abs": 0.018960893154144287,
+        "relative_l2": 0.005220954772084951
+      },
+      {
+        "history": "random",
+        "episode": 93,
+        "t": 1356,
+        "max_abs": 0.014439105987548828,
+        "relative_l2": 0.004993313457816839
+      },
+      {
+        "history": "random",
+        "episode": 299,
+        "t": 255,
+        "max_abs": 0.025290966033935547,
+        "relative_l2": 0.005720827728509903
+      },
+      {
+        "history": "random",
+        "episode": 95,
+        "t": 254,
+        "max_abs": 0.01676177978515625,
+        "relative_l2": 0.00613084202632308
+      },
+      {
+        "history": "random",
+        "episode": 174,
+        "t": 290,
+        "max_abs": 0.020025134086608887,
+        "relative_l2": 0.0053847297094762325
+      },
+      {
+        "history": "random",
+        "episode": 139,
+        "t": 228,
+        "max_abs": 0.029308557510375977,
+        "relative_l2": 0.005168583709746599
+      },
+      {
+        "history": "random",
+        "episode": 263,
+        "t": 305,
+        "max_abs": 0.029605865478515625,
+        "relative_l2": 0.004875879734754562
+      },
+      {
+        "history": "random",
+        "episode": 20,
+        "t": 428,
+        "max_abs": 0.02019190788269043,
+        "relative_l2": 0.005337778013199568
+      },
+      {
+        "history": "random",
+        "episode": 123,
+        "t": 273,
+        "max_abs": 0.02774965763092041,
+        "relative_l2": 0.006029081996530294
+      },
+      {
+        "history": "random",
+        "episode": 278,
+        "t": 248,
+        "max_abs": 0.01577162742614746,
+        "relative_l2": 0.005341933108866215
+      },
+      {
+        "history": "random",
+        "episode": 125,
+        "t": 713,
+        "max_abs": 0.026081323623657227,
+        "relative_l2": 0.005067695863544941
+      },
+      {
+        "history": "random",
+        "episode": 280,
+        "t": 319,
+        "max_abs": 0.015575647354125977,
+        "relative_l2": 0.005136528052389622
+      },
+      {
+        "history": "random",
+        "episode": 240,
+        "t": 147,
+        "max_abs": 0.021602511405944824,
+        "relative_l2": 0.005943752825260162
+      },
+      {
+        "history": "random",
+        "episode": 200,
+        "t": 231,
+        "max_abs": 0.018365919589996338,
+        "relative_l2": 0.006032095290720463
+      },
+      {
+        "history": "random",
+        "episode": 123,
+        "t": 282,
+        "max_abs": 0.024403691291809082,
+        "relative_l2": 0.005460467655211687
+      },
+      {
+        "history": "random",
+        "episode": 24,
+        "t": 269,
+        "max_abs": 0.019281327724456787,
+        "relative_l2": 0.0058301291428506374
+      },
+      {
+        "history": "random",
+        "episode": 231,
+        "t": 196,
+        "max_abs": 0.019098281860351562,
+        "relative_l2": 0.00609094463288784
+      },
+      {
+        "history": "random",
+        "episode": 262,
+        "t": 275,
+        "max_abs": 0.0233609676361084,
+        "relative_l2": 0.005478336475789547
+      },
+      {
+        "history": "random",
+        "episode": 94,
+        "t": 100,
+        "max_abs": 0.026253461837768555,
+        "relative_l2": 0.006352722179144621
+      },
+      {
+        "history": "random",
+        "episode": 102,
+        "t": 206,
+        "max_abs": 0.025561094284057617,
+        "relative_l2": 0.006245337426662445
+      },
+      {
+        "history": "random",
+        "episode": 258,
+        "t": 187,
+        "max_abs": 0.02475566416978836,
+        "relative_l2": 0.005901487544178963
+      },
+      {
+        "history": "random",
+        "episode": 233,
+        "t": 155,
+        "max_abs": 0.012839436531066895,
+        "relative_l2": 0.004062491934746504
+      },
+      {
+        "history": "random",
+        "episode": 52,
+        "t": 124,
+        "max_abs": 0.017738401889801025,
+        "relative_l2": 0.00557680381461978
+      },
+      {
+        "history": "random",
+        "episode": 177,
+        "t": 57,
+        "max_abs": 0.01685357093811035,
+        "relative_l2": 0.005886629689484835
+      },
+      {
+        "history": "random",
+        "episode": 242,
+        "t": 48,
+        "max_abs": 0.0295870304107666,
+        "relative_l2": 0.005959554109722376
+      },
+      {
+        "history": "random",
+        "episode": 265,
+        "t": 207,
+        "max_abs": 0.023629307746887207,
+        "relative_l2": 0.006872220430523157
+      },
+      {
+        "history": "random",
+        "episode": 45,
+        "t": 132,
+        "max_abs": 0.02216237783432007,
+        "relative_l2": 0.0058758738450706005
+      },
+      {
+        "history": "random",
+        "episode": 209,
+        "t": 449,
+        "max_abs": 0.030590295791625977,
+        "relative_l2": 0.005594228394329548
+      },
+      {
+        "history": "random",
+        "episode": 172,
+        "t": 927,
+        "max_abs": 0.023749351501464844,
+        "relative_l2": 0.0050542913377285
+      },
+      {
+        "history": "random",
+        "episode": 64,
+        "t": 106,
+        "max_abs": 0.025830626487731934,
+        "relative_l2": 0.005136920604854822
+      },
+      {
+        "history": "random",
+        "episode": 289,
+        "t": 238,
+        "max_abs": 0.024753212928771973,
+        "relative_l2": 0.005444861948490143
+      },
+      {
+        "history": "random",
+        "episode": 162,
+        "t": 221,
+        "max_abs": 0.016936540603637695,
+        "relative_l2": 0.006001219153404236
+      },
+      {
+        "history": "random",
+        "episode": 126,
+        "t": 172,
+        "max_abs": 0.01778799295425415,
+        "relative_l2": 0.00583706796169281
+      },
+      {
+        "history": "random",
+        "episode": 295,
+        "t": 270,
+        "max_abs": 0.027226686477661133,
+        "relative_l2": 0.005903138779103756
+      },
+      {
+        "history": "random",
+        "episode": 208,
+        "t": 262,
+        "max_abs": 0.026507139205932617,
+        "relative_l2": 0.006020409055054188
+      },
+      {
+        "history": "random",
+        "episode": 124,
+        "t": 211,
+        "max_abs": 0.016756832599639893,
+        "relative_l2": 0.005105406511574984
+      },
+      {
+        "history": "random",
+        "episode": 84,
+        "t": 163,
+        "max_abs": 0.030239105224609375,
+        "relative_l2": 0.0061435094103217125
+      },
+      {
+        "history": "random",
+        "episode": 159,
+        "t": 107,
+        "max_abs": 0.025484323501586914,
+        "relative_l2": 0.007271754555404186
+      },
+      {
+        "history": "random",
+        "episode": 141,
+        "t": 209,
+        "max_abs": 0.0216062068939209,
+        "relative_l2": 0.006446165032684803
+      },
+      {
+        "history": "random",
+        "episode": 61,
+        "t": 321,
+        "max_abs": 0.013438105583190918,
+        "relative_l2": 0.00421643303707242
+      },
+      {
+        "history": "random",
+        "episode": 218,
+        "t": 280,
+        "max_abs": 0.022861361503601074,
+        "relative_l2": 0.00648666825145483
+      },
+      {
+        "history": "random",
+        "episode": 86,
+        "t": 193,
+        "max_abs": 0.026477336883544922,
+        "relative_l2": 0.0068199774250388145
+      },
+      {
+        "history": "random",
+        "episode": 20,
+        "t": 197,
+        "max_abs": 0.036041259765625,
+        "relative_l2": 0.006729598622769117
+      },
+      {
+        "history": "random",
+        "episode": 72,
+        "t": 74,
+        "max_abs": 0.025795936584472656,
+        "relative_l2": 0.006141666788607836
+      },
+      {
+        "history": "random",
+        "episode": 44,
+        "t": 198,
+        "max_abs": 0.0263216495513916,
+        "relative_l2": 0.005990660283714533
+      },
+      {
+        "history": "random",
+        "episode": 41,
+        "t": 390,
+        "max_abs": 0.020573854446411133,
+        "relative_l2": 0.005036562215536833
+      },
+      {
+        "history": "random",
+        "episode": 264,
+        "t": 1114,
+        "max_abs": 0.02383565902709961,
+        "relative_l2": 0.005264317616820335
+      },
+      {
+        "history": "random",
+        "episode": 21,
+        "t": 348,
+        "max_abs": 0.02595806121826172,
+        "relative_l2": 0.005112767219543457
+      },
+      {
+        "history": "random",
+        "episode": 198,
+        "t": 54,
+        "max_abs": 0.013723134994506836,
+        "relative_l2": 0.004706298001110554
+      },
+      {
+        "history": "random",
+        "episode": 114,
+        "t": 111,
+        "max_abs": 0.022322535514831543,
+        "relative_l2": 0.005915455054491758
+      },
+      {
+        "history": "random",
+        "episode": 109,
+        "t": 24,
+        "max_abs": 0.028544187545776367,
+        "relative_l2": 0.005913946777582169
+      },
+      {
+        "history": "random",
+        "episode": 263,
+        "t": 306,
+        "max_abs": 0.02007541060447693,
+        "relative_l2": 0.006116129923611879
+      },
+      {
+        "history": "random",
+        "episode": 115,
+        "t": 1010,
+        "max_abs": 0.020842432975769043,
+        "relative_l2": 0.004989034961909056
+      },
+      {
+        "history": "random",
+        "episode": 51,
+        "t": 231,
+        "max_abs": 0.021536588668823242,
+        "relative_l2": 0.00622981321066618
+      },
+      {
+        "history": "random",
+        "episode": 237,
+        "t": 498,
+        "max_abs": 0.025201797485351562,
+        "relative_l2": 0.005589490756392479
+      },
+      {
+        "history": "random",
+        "episode": 96,
+        "t": 246,
+        "max_abs": 0.028149843215942383,
+        "relative_l2": 0.005112910643219948
+      },
+      {
+        "history": "random",
+        "episode": 266,
+        "t": 246,
+        "max_abs": 0.019517064094543457,
+        "relative_l2": 0.0055540925823152065
+      },
+      {
+        "history": "random",
+        "episode": 188,
+        "t": 56,
+        "max_abs": 0.029239654541015625,
+        "relative_l2": 0.006411456037312746
+      },
+      {
+        "history": "random",
+        "episode": 122,
+        "t": 1094,
+        "max_abs": 0.01430809497833252,
+        "relative_l2": 0.005765827372670174
+      }
+    ]
+  },
+  "sources_sha256": {
+    "artifacts/experiments/20261031_fovea_shortcut_review/evaluate.py": "ac93a9f845f3d89ce58da27b2311256ca07aafda4ab183f821f5ef5dfb04c6fc",
+    "artifacts/experiments/20261031_fovea_shortcut_review/prepare.py": "9cedb60c00102c1d5fd90fb0d140af0779c9ac5ef9ee58d7da944256653cb089",
+    "artifacts/experiments/20261031_fovea_shortcut_review/PLAN.md": "1502d76092b55acce317b7fe77e181ffe9ffa984b5485f6b27ba1ea504d30426",
+    "saccade/model.py": "7ea04a4957d2915c5dfbfb9a69ed5e44ae275d555bbea8e629edaa00330db148",
+    "saccade/train.py": "a1f6d55ecaa349e0815e868c184df831e79375ef91b1b1a3e76b68b29c60fa7f",
+    "saccade/eval/s1.py": "d08184057326d1ed1a0c885a9e5073c3ca5400e12110e5bc4ff38c0036f9039f"
+  },
+  "peak_cuda_allocated_gib": 0.4689488410949707
+}

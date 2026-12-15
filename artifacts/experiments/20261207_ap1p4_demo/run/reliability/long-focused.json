@@ -1,0 +1,305 @@
+{
+  "focused": [
+    {
+      "name": "live",
+      "episode": "pc4-dev-000001-0",
+      "index": 1,
+      "prefix": 42,
+      "terminal": false,
+      "total_reward": 530.0,
+      "p50_ms": 193.23891300882678,
+      "p95_ms": 248.81698949757265,
+      "learned_looks": 0,
+      "frames": 96,
+      "actual_active": 96,
+      "visible": [
+        96,
+        75,
+        75,
+        75,
+        75
+      ],
+      "misses": [
+        2,
+        33,
+        0,
+        2,
+        0
+      ],
+      "within_8px": [
+        49,
+        15,
+        48,
+        42,
+        75
+      ],
+      "longest_pacman_miss": 1,
+      "ghost_switches": 17,
+      "factual_ghost_switches": 4,
+      "phase_non_play_when_actual_play": 8,
+      "pac_gap": 1,
+      "ghost_gap": 12,
+      "pac_toggles": 4,
+      "ghost_toggles": 10,
+      "ghost_false": 71
+    },
+    {
+      "name": "fresh_80",
+      "episode": "pc4-dev-000080-0",
+      "index": 80,
+      "prefix": 42,
+      "terminal": false,
+      "total_reward": 370.0,
+      "p50_ms": 188.79070300317835,
+      "p95_ms": 249.57319219829512,
+      "learned_looks": 0,
+      "frames": 96,
+      "actual_active": 96,
+      "visible": [
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "misses": [
+        6,
+        55,
+        82,
+        73,
+        14
+      ],
+      "within_8px": [
+        22,
+        16,
+        13,
+        0,
+        81
+      ],
+      "longest_pacman_miss": 2,
+      "ghost_switches": 18,
+      "factual_ghost_switches": 0,
+      "phase_non_play_when_actual_play": 39,
+      "pac_gap": 2,
+      "ghost_gap": 71,
+      "pac_toggles": 9,
+      "ghost_toggles": 18,
+      "ghost_false": 0
+    },
+    {
+      "name": "fresh_6",
+      "episode": "pc4-dev-000006-0",
+      "index": 6,
+      "prefix": 42,
+      "terminal": false,
+      "total_reward": 620.0,
+      "p50_ms": 178.36063299910165,
+      "p95_ms": 208.91986019851174,
+      "learned_looks": 0,
+      "frames": 96,
+      "actual_active": 96,
+      "visible": [
+        81,
+        57,
+        61,
+        57,
+        57
+      ],
+      "misses": [
+        1,
+        6,
+        4,
+        0,
+        0
+      ],
+      "within_8px": [
+        27,
+        38,
+        14,
+        0,
+        57
+      ],
+      "longest_pacman_miss": 1,
+      "ghost_switches": 24,
+      "factual_ghost_switches": 5,
+      "phase_non_play_when_actual_play": 0,
+      "pac_gap": 1,
+      "ghost_gap": 4,
+      "pac_toggles": 2,
+      "ghost_toggles": 8,
+      "ghost_false": 80
+    },
+    {
+      "name": "fresh_96",
+      "episode": "pc4-dev-000096-0",
+      "index": 96,
+      "prefix": 42,
+      "terminal": false,
+      "total_reward": 430.0,
+      "p50_ms": 154.88534499309026,
+      "p95_ms": 168.13197859592034,
+      "learned_looks": 0,
+      "frames": 96,
+      "actual_active": 96,
+      "visible": [
+        81,
+        57,
+        61,
+        57,
+        57
+      ],
+      "misses": [
+        47,
+        14,
+        3,
+        0,
+        0
+      ],
+      "within_8px": [
+        23,
+        17,
+        26,
+        57,
+        57
+      ],
+      "longest_pacman_miss": 35,
+      "ghost_switches": 20,
+      "factual_ghost_switches": 5,
+      "phase_non_play_when_actual_play": 24,
+      "pac_gap": 35,
+      "ghost_gap": 9,
+      "pac_toggles": 9,
+      "ghost_toggles": 11,
+      "ghost_false": 72
+    },
+    {
+      "name": "midgame_70",
+      "episode": "pc4-dev-000070-0",
+      "index": 70,
+      "prefix": 480,
+      "terminal": false,
+      "total_reward": 520.0,
+      "p50_ms": 157.1781730017392,
+      "p95_ms": 182.82625390420435,
+      "learned_looks": 0,
+      "frames": 96,
+      "actual_active": 78,
+      "visible": [
+        77,
+        57,
+        57,
+        57,
+        53
+      ],
+      "misses": [
+        11,
+        23,
+        7,
+        17,
+        39
+      ],
+      "within_8px": [
+        0,
+        1,
+        3,
+        5,
+        3
+      ],
+      "longest_pacman_miss": 4,
+      "ghost_switches": 63,
+      "factual_ghost_switches": 26,
+      "phase_non_play_when_actual_play": 20,
+      "pac_gap": 4,
+      "ghost_gap": 15,
+      "pac_toggles": 15,
+      "ghost_toggles": 37,
+      "ghost_false": 53
+    },
+    {
+      "name": "midgame_38",
+      "episode": "pc4-dev-000038-0",
+      "index": 38,
+      "prefix": 398,
+      "terminal": false,
+      "total_reward": 500.0,
+      "p50_ms": 155.6275509938132,
+      "p95_ms": 170.7270544982748,
+      "learned_looks": 0,
+      "frames": 96,
+      "actual_active": 85,
+      "visible": [
+        84,
+        85,
+        85,
+        85,
+        85
+      ],
+      "misses": [
+        9,
+        3,
+        0,
+        0,
+        0
+      ],
+      "within_8px": [
+        4,
+        7,
+        23,
+        36,
+        55
+      ],
+      "longest_pacman_miss": 4,
+      "ghost_switches": 2,
+      "factual_ghost_switches": 4,
+      "phase_non_play_when_actual_play": 0,
+      "pac_gap": 4,
+      "ghost_gap": 3,
+      "pac_toggles": 10,
+      "ghost_toggles": 2,
+      "ghost_false": 0
+    },
+    {
+      "name": "midgame_39",
+      "episode": "pc4-dev-000039-0",
+      "index": 39,
+      "prefix": 203,
+      "terminal": false,
+      "total_reward": 220.0,
+      "p50_ms": 156.24404299887829,
+      "p95_ms": 168.86541340936674,
+      "learned_looks": 0,
+      "frames": 96,
+      "actual_active": 40,
+      "visible": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "misses": [
+        0,
+        14,
+        6,
+        7,
+        9
+      ],
+      "within_8px": [
+        23,
+        7,
+        6,
+        9,
+        28
+      ],
+      "longest_pacman_miss": 0,
+      "ghost_switches": 60,
+      "factual_ghost_switches": 8,
+      "phase_non_play_when_actual_play": 0,
+      "pac_gap": 1,
+      "ghost_gap": 9,
+      "pac_toggles": 2,
+      "ghost_toggles": 53,
+      "ghost_false": 0
+    }
+  ]
+}

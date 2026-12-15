@@ -1,0 +1,32 @@
+{
+ "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261116_p15/run/ckpt_10.pt",
+ "sampler_steps": 4,
+ "checkpoint_sha256": "5b849b2a01036d868e685553fdcf6744f030129a30f373ef1719ff6e914d1702",
+ "script_sha256": "5dd6b3e5de2ad62be1e7abb3b349d1e8aa8bc332b5842e9f4f283496c4eee034",
+ "plan_sha256": "1f7bd4e5788ae9fdeb7645d6e3c4218197da961e270b3f932479e194f429afbf",
+ "windows": [
+  [
+   25,
+   112
+  ],
+  [
+   202,
+   80
+  ],
+  [
+   203,
+   16
+  ],
+  [
+   544,
+   160
+  ]
+ ],
+ "candidate_windows": 1979,
+ "draws": 4,
+ "first_step_equal": true,
+ "prefix_belief_rms_error_max": 0.007416985463351011,
+ "prefix_belief_rms_error_mean": 0.006102604325860739,
+ "real_replay_belief_rms_error_max": 0.009620738215744495,
+ "real_replay_belief_rms_error_mean": 0.006348230239624778
+}

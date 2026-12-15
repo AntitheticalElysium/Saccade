@@ -10,7 +10,7 @@ import torch
 from torch.nn import functional as F
 
 from saccade import chooser as C, data as D, gaze_credit as G, model as M, train as T
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 E = importlib.import_module("artifacts.experiments.20261206_pacman_eye_cpu.measure")
 HERE = Path(__file__).resolve().parent

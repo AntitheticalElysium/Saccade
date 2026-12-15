@@ -1,0 +1,648 @@
+                                         Generalization in Reinforcement Learning by Soft Data Augmentation
+                                                                                           Nicklas Hansen∗† , Xiaolong Wang∗
+
+
+                                           Abstract— Extensive efforts have been made to improve
+                                        the generalization ability of Reinforcement Learning (RL)
+                                                                                                                              test
+                                        methods via domain randomization and data augmentation.
+                                        However, as more factors of variation are introduced dur-
+                                        ing training, optimization becomes increasingly challenging,
+                                                                                                                   training          random colors   video backgrounds
+                                        and empirically may result in lower sample efficiency and
+                                        unstable training. Instead of learning policies directly from          (a) Environments for DeepMind Control tasks. We consider
+
+
+
+
+arXiv:2011.13389v2 [cs.LG] 9 Apr 2021
+                                        augmented data, we propose SOft Data Augmentation (SODA),              5 challenging continuous control tasks from this benchmark.
+                                        a method that decouples augmentation from policy learning.
+                                        Specifically, SODA imposes a soft constraint on the encoder
+                                        that aims to maximize the mutual information between latent
+                                                                                                                              test
+                                        representations of augmented and non-augmented data, while
+                                        the RL optimization process uses strictly non-augmented data.
+                                        Empirical evaluations are performed on diverse tasks from
+                                        DeepMind Control suite as well as a robotic manipulation task,             training          random colors   video backgrounds
+                                        and we find SODA to significantly advance sample efficiency,           (b) Environments for robotic manipulation. The task is to
+                                        generalization, and stability in training over state-of-the-art        push the yellow cube to the location of the red disc.
+                                        vision-based RL methods.1
+                                                                                                             Fig. 1. Generalization in RL. Agents are trained in a fixed
+                                                             I. INTRODUCTION                                 environment (denoted the training environment) and we mea-
+                                                                                                             sure generalization to unseen environments with (i) random
+                                           Reinforcement Learning (RL) from visual observations
+                                                                                                             colors and (ii) video backgrounds. To simulate real-world
+                                        has achieved tremendous success in many areas, including
+                                                                                                             deployment, we additionally randomize camera, lighting, and
+                                        game-playing [1], robotic manipulation [2]–[4], and navi-
+                                                                                                             texture during evaluation in the robotic manipulation task.
+                                        gation tasks [5], [6]. While this combination of learning
+                                                                                                             Additional samples are shown in appendix I.
+                                        both representation and decision-making jointly with RL has
+                                        led to great success, numerous studies have shown that RL            to unstable training and poor performance [9], [17]. It is
+                                        agents fail to generalize to new environments [7]–[11], which        therefore natural to ask whether we can obtain the benefits
+                                        is only exacerbated by the high-dimensional nature of images         of data augmentation while interfering minimally with the
+                                        in practical applications.                                           RL optimization process.
+                                           To improve generalization in RL, domain randomiza-                   In this paper, we propose SOft Data Augmentation
+                                        tion [12]–[15] has been widely applied to learn robust repre-        (SODA), a method that stabilizes training by decoupling data
+                                        sentations invariant to visual changes. The assumption made          augmentation from policy learning. While previous work
+                                        in these approaches is that the distribution of randomized           attempts to learn policies directly from augmented data,
+                                        environments sufficiently cover factors of variation encoun-         SODA uses strictly non-augmented data for policy learning,
+                                        tered at test-time. However, as more factors of variation            and instead performs auxiliary representation learning using
+                                        are introduced during training, RL optimization becomes              augmented data. Through its auxiliary task, SODA learns to
+                                        increasingly challenging, and empirically may lead to lower          generalize by maximizing the mutual information between
+                                        sample efficiency and unstable training. If we constrain             latent representations of augmented and non-augmented data.
+                                        the randomization to be small, the distribution is unlikely          The proposed auxiliary task shares a learned encoder with
+                                        to cover variations in the test environment. Finding the             the policy, and SODA therefore imposes a soft constraint
+                                        right balance between sample efficiency and generalization           on the learned representation. As the policy is learned only
+                                        therefore requires extensive engineering efforts.                    from non-augmented data, the difficulty of RL optimization
+                                           Similarly, recent studies also show that by using the right       is greatly reduced, while SODA still benefits substantially
+                                        kinds of data augmentation, both sample efficiency and gen-          from data augmentation through representation learning.
+                                        eralization of RL policies can be improved substantially [9],
+                                                                                                                We perform visual representation learning by projecting
+                                        [16], [17]. Determining which data augmentations to use (and
+                                                                                                             augmented observations into a compact latent space using
+                                        to which degree) is however found to be task-dependent,
+                                                                                                             the shared encoder and a learned projection, and similarly
+                                        and a naı̈ve application of data augmentation may lead
+                                                                                                             projecting non-augmented observations using a moving av-
+                                          ∗ University of California, San Diego, CA, USA                     erage of the learned network. The SODA objective is then
+                                          † Technical University of Denmark, Denmark                         to learn a mapping from latent features of the augmented
+                                          1 Webpage: https://nicklashansen.github.io/SODA/                   observation to those of the original observation. With strong
+and varied data augmentation, SODA learns to ignore factors          Self-Supervised Visual Learning for RL. Inspired by
+of variation that are irrelevant to the RL task, which greatly    the success of self-supervised visual representation learning,
+reduces observational overfitting [10]. Our visual represen-      researchers have proposed to perform joint learning with
+tation learning task is a self-supervised learning task. Our      self-supervision and RL to improve sample efficiency and
+approach is related to recent work on joint learning with self-   performance [18], [19], [34]. For example, Yarats et al. [18]
+supervision and RL [18]–[20], where two tasks are trained         show that jointly training an auto-encoder together with RL
+jointly on the same augmented observations. However, our          improves the sample efficiency of model-free RL. Srinivas
+method is fundamentally different. We decouple the training       et al. [19] further extend this idea by performing auxiliary
+data flow by using non-augmented data for RL and using            contrastive learning together with RL, and nearly match
+augmented data only for representation learning. Besides,         state-based RL in sample efficiency. While the proposed
+instead of learning invariance by contrasting two augmented       contrastive learning task uses data augmentation in training,
+instances of the same image to a batch of negative sam-           the same augmented data is used for RL as well. In contrast
+ples [19], [21], [22], SODA learns to map augmented images        to these approaches, we separate the training data into two
+to their non-augmented counterparts in latent space, without      data streams and strictly use the non-augmented data for
+the need for negative samples. Because we strictly use data       RL, which helps stabilize training, decrease sensitivity to the
+augmentation for representation learning and instead impose       choice of data augmentation, and allows us to benefit from
+a soft constraint on the shared encoder through joint training,   stronger data augmentation in the self-supervised learning.
+we call it soft data augmentation.                                Recent work also attempts to close the generalization gap by
+   Empirical evaluations are performed on the novel DM-           adapting a learned policy using observations collected from a
+Control Generalization Benchmark (DMControl-GB) based             target environment [35]–[37]. Instead, SODA learns a single
+on continuous control tasks from DeepMind Control suite           policy that generalizes without data from test environments.
+(DMControl) [23], as well as a robotic manipulation task.            Data Augmentation and Randomization. Our work is
+We train in a fixed environment and evaluate generalization       inspired by research on generalization by domain random-
+to environments that are unseen during training, as shown in      ization [12]–[15], [38]. For example, Tobin et al. [13] render
+Figure 1. Our method improves both sample efficiency and          scenes with random textures for object localization in simu-
+generalization over state-of-the-art vision-based RL methods      lation, and show that the learned networks transfer to the real
+in 9 out of 10 environments from DMControl-GB and all 3           world. Similar generalization across environments have been
+types of test environments in robotic manipulation.               shown in recent work on RL with data augmentation [9],
+   We highlight our main contributions as follows:                [16], [17], [39]. In these works, policies are trained to be
+  • We present SODA, a stable and efficient representation        invariant to certain visual perturbations by augmenting obser-
+    learning method for vision-based RL.                          vations. However, it is unpredictable and task-dependent how
+  • We propose the DMControl Generalization Benchmark,
+                                                                  much randomization can be applied. Instead of training RL
+    a new benchmark for generalization in vision-based RL.        policies directly on augmented observations, we propose soft
+  • We show that SODA outperforms prior state-of-the-
+                                                                  data augmentation that decouples training into two objectives
+    art methods significantly in test-time generalization to      with separate data streams.
+    unseen and visually diverse environments.                                            III. METHOD
+
+                  II. RELATED WORK                                   We propose SOft Data Augmentation (SODA), a novel
+                                                                  approach to data augmentation in RL that exhibits significant
+   Learning Visual Invariance with Self-Supervision. Self-        improvements in sample efficiency and stability over prior
+supervision for visual representation learning has proven         work. SODA is a general framework for data augmenta-
+highly successful in computer vision [24]–[28]. Recently,         tion that can be implemented on top of any standard RL
+contrastive learning for self-supervised pre-training has         algorithm. It aims to learn representations that effectively
+achieved very compelling results for many downstream vi-          encode information shared between an observation and its
+sual recognition tasks [21], [22], [29]–[32]. For example,        augmented counterpart, while interfering minimally with the
+Chen et al. [21] perform an extensive study on different          RL objective. In the following, we present the individual
+augmentations (e.g. random cropping, color distortion, rota-      components of SODA in detail.
+tion) and show that learned representations invariant to these
+transformations can make good initializations for down-           A. Architectural Overview
+stream tasks. Instead of learning with a contrastive objective,      SODA is implemented as a self-supervised auxiliary task
+Grill et al. [33] show that invariance can also be learned        that shares a common encoder f with an RL policy. For
+via a prediction error without using any negative samples.        a given policy network parameterized by a collection of
+Our method also learns invariant feature representations, but     parameters θ, we split the network and corresponding param-
+rather than aligning two different augmented views of the         eters sequentially into an encoder fθ and a policy πθ such
+same instance as in previous work, we instead learn to align      that a = πθ (fθ (o)) outputs a distribution over actions (and
+the representation of augmented and non-augmented views.          any other algorithm-specific values) for an input observation
+As in Grill et al., SODA does not require negative samples.       o. SODA then consists of the following three components:
+                       representation learning on augmented data                        reinforcement learning on non-augmented data
+
+                            encoder         projection         predictor                                         encoder   policy
+
+
+
+
+                                      ema                ema
+                                                                       consistency
+
+
+
+
+                                                                                                 feature space              = stop-gradient
+
+
+Fig. 2. SODA architecture. Left: an observation o is augmented to produce a view o0 , which is then encoded and projected
+into z 0 = gθ (fθ (o0 )). Likewise, o is encoded by fψ and projected by gψ to produce features z ? . The SODA objective is then
+to predict z ? from z 0 by hθ formulated as a consistency loss. Right: Reinforcement Learning in SODA. The RL task remains
+unchanged and is trained directly on the non-augmented observations o. ema denotes an exponential moving average.
+
+
+the shared encoder fθ , a projection gθ , and a prediction                       The policy πθ (including any algorithm-specific task
+head hθ . We additionally consider an architecturally identical               heads) uses fθ to extract features and is optimized with no
+encoder fψ and projection gψ where ψ denotes a collection                     modifications to architecture nor inputs, i.e. we optimize the
+of parameters separate from θ. We denote fθ as the online                     RL objective LRL directly on non-augmented observations o
+encoder and fψ as the target encoder, and similarly for                       and update πθ , fθ by gradient descent, as shown in Figure 2
+projections gθ , gψ . We then define the parameters ψ as an                   (right). During training, we continuously alternate between
+exponential moving average (EMA) of θ, and update ψ with                      optimizing LRL and LSODA . At test-time, we only use
+every iteration of SODA using the update rule,                                the encoder fθ and policy πθ . The training procedure is
+                                                                              summarized in Algorithm 1, and we further motivate the
+                  ψn+1 ←− (1 − τ )ψn + τ θn                            (1)    algorithmic design in section III-C.
+for an iteration step n and a momentum coefficient τ ∈
+                                                                              Algorithm 1 Soft Data Augmentation (SODA)
+(0, 1], such that only parameters θ are updated by gradient
+descent [22], [33], [40]. Figure 2 provides an overview of the                     θ, ψ: randomly initialized network parameters
+architecture, and the SODA task is detailed in the following.                      ω: RL updates per iteration
+                                                                                   τ : momentum coefficient
+B. Representation Learning by SODA                                              1: for every iteration do
+                                                                                2:     for update = 1, 2, ..., ω do
+   Given an observation o ∈ RC×H×W , we sample a data
+                                                                                3:         Sample batch of transitions ν ∼ B
+augmentation t ∼ T and apply it to produce an aug-
+                                                                                4:         Optimize LRL (ν) wrt θ
+mented observation o0 , t(o). As such, o and o0 can be
+considered different views of the same observation, where                       5:     Sample batch of observations o ∼ B
+o is the original observation and o0 is corrupted by some                       6:     Augment observations o0 = t(o), t ∼ T
+noise source. If we assume f : RC×H×W → RC ×H ×W
+                                                      0 0   0
+                                                                                7:     Compute online predictions ẑ = hθ (gθ (fθ (o0 )))
+such that H 0 × W 0 is a feature map down-sampled from                          8:     Compute target projections z ? = gψ (fψ (o))
+H × W , then both projections gθ , gψ are learned mappings                      9:     Optimize LSODA (ẑ, z ? ) wrt θ
+       0   0    0
+g : RC ×H ×W → RK where K  C 0 × H 0 × W 0 . Given                            10:     Update ψ ← (1 − τ )ψ + τ θ
+a feature vector z 0 , gθ (fθ (o0 )), the proposed SODA task
+is then to learn a mapping hθ : RK → RK that predicts
+the target projection z ? , gψ (fψ (o)) of the non-augmented                  C. Data Augmentation as a Mutual Information Problem
+observation o, as shown in Figure 2 (left). We optimize                          SODA reformulates the problem of generalization as a
+projection gθ , predictor hθ , and shared encoder fθ jointly                  representational consistency learning problem: the encoder f
+together with the RL task(s), and employ a consistency loss                   should learn to map different views of the same underlying
+                                        h           i                         state to similar feature vectors. This encourages the encoder
+                                                  2
+           LSODA (ẑ, z ? ; θ) = Et∼T kẑ◦ − z◦? k2       (2)                 to learn features that are shared across views, e.g. physical
+                                                                              quantities and object interactions, and discard information
+where ẑ , hθ (z 0 ), and ẑ◦ , ẑ/kẑk2 , z◦? , z ? /kz ? k2 are `2 -        that yields no predictive power such as background, lighting,
+normalizations of ẑ and z ? , respectively. We use a predictor               and high-frequency noise. Given an observation o and a data
+hθ rather than mapping z 0 directly to z ? as we find it to                   augmentation t, we seek to encode o and o0 = t(o) into
+improve expressiveness in the learned representations, which                  compact feature vectors z 0 , z ? ∈ RK , respectively, by learned
+is consistent with prior work [21], [33], [34].                               mappings fθ , gθ and fψ , gψ such that the mutual information
+                                                                                distinct test distributions: (1) environments with random-
+                                                                                ized colors; and (2) environments with natural videos as
+                                                                                background, first proposed by [42]. These test distributions
+                                    random            random
+                                                                                correspond to the color hard and video easy bench-
+                unmodified                                                      marks from DMControl-GB; we provide results for the full
+                                  convolution         overlay
+
+Fig. 3. Data augmentation. We consider the following two                        DMControl-GB benchmark in appendix I.
+data augmentations: random convolution (as proposed by                             While DMControl-GB provides a good platform for
+[9], [16]) and random overlay (novel). See appendix III for                     benchmarking algorithms, we are ultimately interested in
+additional data augmentation samples.                                           developing algorithms that solve real-world problems with
+                                                                                vision-based RL. To better emulate real-world deployment
+                                                                                scenarios, we also consider a robotic manipulation task on a
+I between o and o0 is maximally preserved. The mutual                           robotic arm (in simulation). As in DMControl-GB, agents are
+information between z ? and z 0 is then given by                                trained in a fixed environment and evaluated on environments
+                             XX                            p(z ? |z 0 )         with randomized colors and video backgrounds, and we ad-
+           I(z ? ; z 0 ) =             p(z ? , z 0 ) log                  (3)   ditionally perform random perturbations of camera, lighting,
+                                  z?
+                                                            p(z ? )
+                             z0                                                 and texture to simulate real-world conditions during testing.
+ and is naturally bounded by the mutual information between                     Samples from DMControl-GB and robotic manipulation are
+o and o0 , i.e. I(z ? ; z 0 ) ≤ I(o; o0 ). As I(z ? ; z 0 ) is impractical      shown in Figure 1, and additional samples are shown in
+to optimize directly, we approximate I as a simple consis-                      appendix I.
+tency loss defined in (2) by the following intuition. If we
+                                                                                A. Implementation Details
+assume fψ , gψ to maximally preserve information in o, then
+I(z ? ; z 0 ) ∝ I(o; o0 ), and minimizing LSODA thus maximizes                     SODA is a general framework that can be implemented
+I(z ? ; z 0 |o0 ). In other words, by learning a mapping from z 0               on top of any standard RL algorithm using parameterized
+to z ? , we maximally preserve information in o by learning                     policies. In this work we implement SODA using Soft
+to discard noise added by the data augmentation t(·). With                      Actor-Critic (SAC) [43] as the base algorithm. We adopt
+strong and varied data augmentation, fθ learns to ignore fac-                   network architecture and hyperparameters from [42], which
+tors of variation that are irrelevant to the RL task, and reduces               implements fθ as 11 convolutional layers and πθ as a multi-
+observational overfitting [10], [41]. While the assumption of                   layer perceptron (MLP). Both gθ , hθ are implemented as
+maximally preserved information may not hold in practice,                       MLPs with batch normalization [44] and we use a batch
+we find Equation 2 to be a good enough approximation                            size of 256 for the SODA task. Projections are of dimension
+for expressive representation learning. Although the SODA                       K = 100, and the target components fψ , gψ are updated
+objective does not explicitly prevent trivial solutions, e.g.                   with a momentum coefficient τ = 0.005. LRL and LSODA
+fθ (·) = 0, such behavior is implicitly discouraged, and the                    are optimized using Adam [45], and in practice we find it
+reason for that is two-fold: (i) trivial equilibria in LSODA                    sufficient to only make a SODA update after every second
+are shown to be unstable due to updates in the targets fψ , gψ                  RL update, i.e. ω = 2. In all tasks considered, observations
+[33]; and (ii) fθ is jointly optimized between SODA and the                     are stacks of k consecutive frames (k = 3 for DMControl-
+RL objective(s), and trivial equilibria are in direct conflict                  GB and k = 1 for robotic manipulation) of size 100 × 100
+with the RL objective since they entail that fθ then would                      and with no access to state information. See appendix II for
+preserve no information in o. While the predictor hθ is not                     further implementation details and a list of hyper-parameters.
+strictly needed, we empirically find it to improve the sample
+                                                                                B. Data Augmentation
+efficiency of our method, which we conjecture is due to non-
+stationarity of the target projection z ? .                                        While SODA makes no assumptions about the data aug-
+                                                                                mentation used, it is useful to distinguish between weak aug-
+                       IV. EXPERIMENTS                                          mentations that may improve sample efficiency but contribute
+                                                                                minimally to generalization, and strong augmentations that
+   We evaluate SODA on 5 tasks from DeepMind control
+                                                                                improve generalization at the cost of sample efficiency [46].
+suite (DMControl) [23], as well as in robotic manipulation.
+                                                                                An example of the former is random cropping [9], [39],
+DMControl is comprised of diverse and challenging con-
+                                                                                whereas examples of the latter are domain randomization
+tinuous control tasks and is a widely used benchmark for
+                                                                                [12], [13] and random convolution [9], [16]. Consistent with
+vision-based RL [9], [18], [19], [39], [42]. To quantify the
+                                                                                previous work [9], [19], [42], we apply temporally consistent
+generalization ability of SODA, we propose DMControl Gen-
+                                                                                random cropping (down to 84 × 84) by default in SODA and
+eralization Benchmark (DMControl-GB)2 , a new benchmark
+                                                                                all baselines, and we refer to the cropped images as non-
+for generalization in vision-based RL, based on DMControl.
+                                                                                augmented observations.
+Agents are trained in a fixed environment (denoted the
+                                                                                   We additionally seek to stabilize training with strong aug-
+training environment), and we measure generalization to two
+                                                                                mentations for generalization, and consider the following two
+  2 SODA and benchmark is open-sourced at: https://github.com/                  data augmentations: random convolution, where a randomly
+nicklashansen/dmcontrol-generalization-benchmark                                initialized convolutional layer is applied; and a novel random
+                 1000      walker_walk (training)               walker_stand (training)              cartpole_swingup (training)                          ball_in_cup_catch (training)               finger_spin (training)
+
+                  800
+
+
+average return
+                  600
+                  400
+                  200
+                    0
+                 1000     walker_walk (evaluation)             walker_stand (evaluation)         cartpole_swingup (evaluation)                        ball_in_cup_catch (evaluation)                finger_spin (evaluation)
+
+                  800
+
+
+average return
+                  600
+                  400
+                  200
+                    0
+                    0.0    0.1    0.2   0.3   0.4    0.5 0.0    0.1   0.2    0.3   0.4     0.5 0.0     0.1    0.2    0.3               0.4      0.5 0.0     0.1    0.2   0.3    0.4      0.5 0.0    0.1     0.2     0.3     0.4     0.5
+                           number of frames (M)                 number of frames (M)                   number of frames (M)                                 number of frames (M)                    number of frames (M)
+                                                                            SAC            SAC (DR)                 SAC (conv)                            SODA (conv)
+
+Fig. 4. Random convolution. Top: average return on the training environment during training. Bottom: periodic evaluation
+of generalization ability measured by average return on the random color environment. SODA exhibits sample efficiency
+and convergence similar to SAC but improves generalization significantly. Average of 5 runs, shaded area is std. deviation.
+
+overlay that linearly interpolates between an observation o                                                                            1000        walker_walk (training)                    walker_stand (training)
+and an image ε to produce an augmented view                                                                                             800
+
+
+                                                                                                                      average return
+                                 toverlay (o) = (1 − α)o + αε, ε ∼ D                                    (4)                             600
+                                                                                                                                        400
+where α ∈ [0, 1) is the interpolation coefficient and D is an
+                                                                                                                                        200
+unrelated dataset. In practice, we use α = 0.5 and sample
+images from Places [47], a dataset containing 1.8M diverse                                                                                0
+                                                                                                                                          0.0      0.1      0.2    0.3    0.4    0.5 0.0      0.1     0.2     0.3     0.4     0.5
+scenes. Samples of both data augmentations are shown in                                                                                            number of frames (M)                       number of frames (M)
+Figure 3, and additional samples are shown in Appendix III.                                                                                   Augment RL                  Augment both                      Augment SODA
+
+C. Baselines                                                                                                        Fig. 5. Soft data augmentation. Average return on the train-
+                                                                                                                    ing environment for walker walk and walker stand
+  We compare SODA to the following baselines: (i) a                                                                 tasks. Augment RL corresponds to the SAC (conv) baseline,
+baseline SAC that is equivalent to RAD [9] as we apply                                                              Augment both applies random convolution in both SODA
+random cropping to all baselines; (ii) SAC trained with                                                             and RL, and Augment SODA is the proposed formulation of
+domain randomization on the random colors test distribution                                                         SODA. Average of 5 runs, shaded area is std. deviation.
+(denoted SAC (DR)); (iii) SAC using random convolution
+as data augmentation (denoted SAC (conv); and (iv) SAC
+using random overlay as data augmentation (denoted SAC                                                              augmentation is applied in both representation learning and
+(overlay)). Likewise, our method is denoted SODA (conv)                                                             RL, and we summarize our findings in Figure 5. While
+and SODA (overlay). Data augmentation baselines perform                                                             using data augmentation in both objectives (Augment both)
+RL on augmented observations, whereas SODA does not; we                                                             improves significantly over only applying data augmentation
+ablate this decision in section IV-D.                                                                               in RL (Augment RL), we find the proposed formulation of
+                                                                                                                    SODA (Augment SODA) superior in both sample efficiency
+D. Stability under Strong Data Augmentation                                                                         and end-performance.
+   Domain randomization and data augmentation is known to
+decrease sample efficiency and can destabilize the RL train-                                                        E. Generalization to Unseen Environments
+ing. Figure 4 shows training performance and generalization                                                            We evaluate the generalization ability of SODA on
+of baselines and SODA using random convolution. While                                                               the challenging random colors and video backgrounds
+SAC converges in training, its generalization remains poor.                                                         benchmarks from DMControl-GB (color hard and
+SODA improves generalization substantially without desta-                                                           video easy, respectively), and additionally compare to a
+bilizing the RL training, and exhibits a sample efficiency                                                          number of recent state-of-the-art methods: (i) CURL [19],
+similar to the SAC baseline. Both SAC trained with domain                                                           a contrastive representation learning method; (ii) RAD [9],
+randomization and SAC (conv) either fail to solve the tasks                                                         a study on data augmentation for RL that uses random
+or converge to sub-optimal policies.                                                                                cropping and is equivalent to the SAC baseline in section IV-
+   To further investigate the effect of soft data augmentation,                                                     C; and (iii) PAD [42], a method for self-supervised policy
+we consider a variant of SODA in which random convolution                                                           adaptation. Results are shown in Table I. We find SODA
+TABLE I. Generalization. Average return of methods trained in a fixed environment and evaluated on: (left) DMControl-GB
+with natural videos as background; and (right) DMControl-GB with random colors. Mean and std. deviation of 5 runs.
+                                                                                     video backgrounds                                                                                 random colors
+                        DMControl-GB          CURL         RAD         PAD          SAC        SAC             SODA                    SAC              SODA             CURL          RAD         PAD          SODA
+                        (generalization)       [19]         [9]        [42]         (DR)      (conv)           (conv)                (overlay)         (overlay)          [19]          [9]        [42]        (overlay)
+                        walker,                 556         606         717         520        169              635                      718              768             445          400          468            692
+                        walk                   ±133         ±63         ±79         ±107       ±124             ±48                      ±47              ±38            ±99           ±61          ±47            ±68
+                        walker,                 852         745         935         839        435              903                      960              955             662          644          797            893
+                        stand                   ±75        ±146         ±20         ±58        ±100             ±56                       ±2              ±13            ±54           ±88          ±46            ±12
+                        cartpole,               404         373         521         524        176              474                      718              758             454          590          630            805
+                        swingup                 ±67         ±72         ±76         ±184       ±62             ±143                      ±30              ±62            ±110          ±53          ±63            ±28
+                        ball in cup,            316         481         436         232        249              539                      713              875             231          541          563            949
+                        catch                  ±119         ±26         ±55         ±135       ±190            ±111                      ±125             ±56            ±92           ±29          ±50            ±19
+                        finger,                 502         400         691         402        355              363                      607              695             691          667         803              793
+                        spin                    ±19         ±64         ±80         ±208       ±88             ±185                      ±68              ±97            ±12           ±154        ±72             ±128
+
+
+
+                 1000       walker_walk (training)               walker_stand (training)               cartpole_swingup (training)                        ball_in_cup_catch (training)               finger_spin (training)
+
+                  800
+
+
+average return
+                  600
+                  400
+                  200
+                    0
+                 1000      walker_walk (evaluation)             walker_stand (evaluation)          cartpole_swingup (evaluation)                       ball_in_cup_catch (evaluation)               finger_spin (evaluation)
+
+                  800
+
+
+average return
+                  600
+                  400
+                  200
+                    0
+                    0.0     0.1   0.2   0.3    0.4    0.5 0.0    0.1   0.2    0.3    0.4     0.5 0.0     0.1     0.2        0.3           0.4   0.5 0.0     0.1    0.2    0.3    0.4     0.5 0.0    0.1      0.2     0.3     0.4    0.5
+                            number of frames (M)                 number of frames (M)                    number of frames (M)                               number of frames (M)                    number of frames (M)
+                                                                        SAC                SAC (DR)               SAC (overlay)                           SODA (overlay)
+
+Fig. 6. Random overlay. Top: average return on the training environment during training. Bottom: periodic evaluation of
+generalization ability measured by average return on the random color environment. SODA offers better sample-efficiency
+than the novel SAC (overlay) baseline and similar generalization to SODA (conv) even though there is minimal visual
+similarity between random overlays and the random color environment. Average of 5 runs, shaded area is std. deviation.
+
+
+to outperform previous methods in 9 out of 10 instances,
+and by as much as 81% on ball in cup catch (video
+                                                                                                                                         30      robot_push (training)                        robot_push (evaluation)
+backgrounds). Further, SODA also outperforms the baselines
+from section IV-C in all tasks except walker stand on                                                                                    25
+                                                                                                                                         20
+
+
+                                                                                                                        average return
+video backgrounds.                                                                                                                       15
+   While SODA with random convolution data augmentation                                                                                  10
+generalizes well to the random colors distribution, it gener-                                                                             5
+alizes comparably worse to videos. We conjecture that this is                                                                             0
+                                                                                                                                          5
+because random convolution captures less factors of variation                                                                            10
+than overlay (e.g. textures and local color changes), which                                                                               0.0    0.1      0.2     0.3    0.4     0.5 0.0      0.1      0.2         0.3     0.4     0.5
+                                                                                                                                                 number of frames (M)                          number of frames (M)
+is in line with the findings of [8], [42]. SODA (overlay) is                                                                                                    SAC                      SAC (overlay)
+found to generalize well to both test distributions even though                                                                                                 SAC (DR)                 SODA (overlay)
+there is minimal visual similarity between random overlays
+and the random color environment. This shows that SODA                                                                 Fig. 7. Robotic manipulation. Left: average return on the
+benefits from strong and varied data augmentation, and we                                                              training environment during training. Right: periodic evalu-
+leave it to future work to explore additional (soft) data                                                              ation of generalization measured by average return on the
+augmentations. For completeness, training and generalization                                                           random color environment. SODA outperforms all baselines
+curves for the random overlay data augmentation are shown                                                              in both sample efficiency and generalization, and reduces
+in Figure 6, and we provide results and comparisons on two                                                             variance. Average of 5 runs, shaded area is std. deviation.
+additional benchmarks, color easy and video hard,
+from DMControl-GB in appendix I.
+TABLE II. Generalization in robotic manipulation. Aver-                        [2] S. Levine, C. Finn, T. Darrell, and P. Abbeel, “End-to-end training
+age return of SODA and baselines in the training and test                          of deep visuomotor policies,” The Journal of Machine Learning
+environments. Mean and std. deviation of 5 runs.                                   Research, vol. 17, no. 1, pp. 1334–1373, 2016. 1
+                                                                               [3] A. V. Nair, V. Pong, M. Dalal, S. Bahl, S. Lin, and S. Levine, “Visual
+ robot,       SAC     SAC      SAC      SODA        SAC         SODA               reinforcement learning with imagined goals,” in Advances in Neural
+ push                 (DR)    (conv)    (conv)    (overlay)    (overlay)           Information Processing Systems, 2018, pp. 9191–9200. 1
+                                                                               [4] D. Kalashnikov, A. Irpan, P. Pastor, J. Ibarz, A. Herzog, E. Jang,
+ training     14.5     9.3      0.2      14.4        15.8       21.3               D. Quillen, E. Holly, M. Kalakrishnan, V. Vanhoucke, and S. Levine,
+              ±5.2    ±7.5     ±1.7      ±4.6        ±7.3       ±5.0
+                                                                                   “Qt-opt: Scalable deep reinforcement learning for vision-based robotic
+ random       7.2      7.8     −3.1       1.4        13.5       18.0               manipulation,” ArXiv, vol. abs/1806.10293, 2018. 1
+ colors       ±3.4    ±7.0     ±1.4      ±3.4        ±4.4       ±3.7
+                                                                               [5] Y. Zhu, R. Mottaghi, E. Kolve, J. J. Lim, A. Gupta, L. Fei-Fei, and
+ video        0.9      7.0     −4.9      −4.5        7.6        13.9               A. Farhadi, “Target-driven visual navigation in indoor scenes using
+ bg.          ±6.0    ±7.4     ±1.9      ±1.1        ±7.1        ±2.6
+                                                                                   deep reinforcement learning,” in ICRA. IEEE, 2017, pp. 3357–3364.
+                                                                                   1
+                                                                               [6] W. Yang, X. Wang, A. Farhadi, A. Gupta, and R. Mottaghi, “Visual
+F. Robotic manipulation                                                            semantic navigation using scene priors,” in ICLR, 2019. 1
+                                                                               [7] S. Gamrian and Y. Goldberg, “Transfer learning for related rein-
+   We additionally consider a robotic manipulation task in                         forcement learning tasks via image-to-image translation,” ArXiv, vol.
+                                                                                   abs/1806.07377, 2019. 1
+which the goal is for a robotic arm to push a yellow cube                      [8] K. Cobbe, O. Klimov, C. Hesse, T. Kim, and J. Schulman, “Quanti-
+to the location of a red disc (as illustrated in Figure 1).                        fying generalization in reinforcement learning,” 2018. 1, 6
+Observations are 100 × 100 images and agents are trained                       [9] M. Laskin, K. Lee, A. Stooke, L. Pinto, P. Abbeel, and A. Srini-
+                                                                                   vas, “Reinforcement learning with augmented data,” arXiv preprint
+using dense rewards. Episodes consist of 50 time steps, and                        arXiv:2004.14990, 2020. 1, 2, 4, 5, 6, 8, 9
+at each time step there is a positive reward of 1 for having                  [10] X. Song, Y. Jiang, S. Tu, Y. Du, and B. Neyshabur, “Observational
+the cube at the goal location (disc), and a small penalty                          overfitting in reinforcement learning,” 2019. 1, 2, 4, 8
+proportional to the distance between the cube and goal. An                    [11] K. Cobbe, C. Hesse, J. Hilton, and J. Schulman, “Leveraging pro-
+                                                                                   cedural generation to benchmark reinforcement learning,” ArXiv, vol.
+average return of 25 therefore means that the cube is in goal                      abs/1912.01588, 2019. 1
+position for more than half of all time steps.                                [12] L. Pinto, M. Andrychowicz, P. Welinder, W. Zaremba, and P. Abbeel,
+   As in DMControl-GB, we consider generalization to envi-                         “Asymmetric actor critic for image-based robot learning,” arXiv
+                                                                                   preprint arXiv:1710.06542, 2017. 1, 2, 4
+ronments with (i) random colors; and (ii) video backgrounds.                  [13] J. Tobin, R. Fong, A. Ray, J. Schneider, W. Zaremba, and P. Abbeel,
+To simulate real-world deployment, we also randomize cam-                          “Domain randomization for transferring deep neural networks from
+era, lighting, and texture during testing. Training and gener-                     simulation to the real world,” 2017 IEEE/RSJ International Conference
+                                                                                   on Intelligent Robots and Systems (IROS), Sep 2017. 1, 2, 4
+alization curves are shown in Figure 7, and results are sum-                  [14] X. B. Peng, M. Andrychowicz, W. Zaremba, and P. Abbeel, “Sim-to-
+marized in Table II. We find SODA to outperform baselines                          real transfer of robotic control with dynamics randomization,” 2018
+in both sample efficiency and generalization to all considered                     IEEE International Conference on Robotics and Automation (ICRA),
+                                                                                   May 2018. 1, 2
+test environments, which suggests that SODA may be a                          [15] J. Yang, B. Petersen, H. Zha, and D. Faissol, “Single episode policy
+suitable method for reducing observational overfitting in real-                    transfer in reinforcement learning,” 2019. 1, 2
+world deployment of policies for robotic manipulation.                        [16] K. Lee, K. Lee, J. Shin, and H. Lee, “A simple randomization
+                                                                                   technique for generalization in deep reinforcement learning,” ArXiv,
+                                                                                   vol. abs/1910.05396, 2019. 1, 2, 4, 9
+                        V. CONCLUSION                                         [17] R. Raileanu, M. Goldstein, D. Yarats, I. Kostrikov, and R. Fergus,
+                                                                                   “Automatic data augmentation for generalization in deep reinforcement
+   We show empirically that SODA improves stability,                               learning,” ArXiv, vol. abs/2006.12862, 2020. 1, 2
+sample efficiency, and generalization significantly over                      [18] D. Yarats, A. Zhang, I. Kostrikov, B. Amos, J. Pineau, and R. Fergus,
+previous methods and a set of strong baselines. We dissect                         “Improving sample efficiency in model-free reinforcement learning
+                                                                                   from images,” 2019. 2, 4
+the success of SODA and find that it benefits substantially
+                                                                              [19] A. Srinivas, M. Laskin, and P. Abbeel, “Curl: Contrastive unsu-
+from (i) not learning policies on augmented data; (ii) its                         pervised representations for reinforcement learning,” arXiv preprint
+representational consistency learning formulation; and (iii)                       arXiv:2004.04136, 2020. 2, 4, 5, 6, 8, 9
+strong and varied data augmentation for representation                        [20] A. Stooke, K. Lee, P. Abbeel, and M. Laskin, “Decoupling represen-
+                                                                                   tation learning from reinforcement learning,” arXiv:2004.14990. 2
+learning.                                                                     [21] T. Chen, S. Kornblith, M. Norouzi, and G. Hinton, “A simple frame-
+                                                                                   work for contrastive learning of visual representations,” 2020. 2, 3
+                                                                              [22] K. He, H. Fan, Y. Wu, S. Xie, and R. B. Girshick, “Momentum contrast
+                      ACKNOWLEDGEMENTS                                             for unsupervised visual representation learning,” 2020 IEEE/CVF
+                                                                                   Conference on Computer Vision and Pattern Recognition (CVPR), pp.
+   This work was supported, in part, by grants from                                9726–9735, 2020. 2, 3
+                                                                              [23] Y. Tassa, Y. Doron, A. Muldal, T. Erez, Y. Li, D. de Las Casas, D. Bud-
+DARPA LwLL, NSF 1730158 CI-New: Cognitive Hard-                                    den, A. Abdolmaleki, J. Merel, A. Lefrancq, T. Lillicrap, and M. Ried-
+ware and Software Ecosystem Community Infrastructure                               miller, “DeepMind control suite,” https://arxiv.org/abs/1801.00690,
+(CHASE-CI), NSF ACI-1541349 CC*DNI Pacific Research                                DeepMind, Tech. Rep., Jan. 2018. 2, 4, 8
+                                                                              [24] X. Wang and A. Gupta, “Unsupervised learning of visual repre-
+Platform, as well as gifts from Qualcomm and TuSim-                                sentations using videos,” in Proceedings of the IEEE International
+ple.                                                                               Conference on Computer Vision, 2015, pp. 2794–2802. 2
+                                                                              [25] C. Doersch, A. Gupta, and A. A. Efros, “Unsupervised visual repre-
+                             R EFERENCES                                           sentation learning by context prediction,” in Proceedings of the IEEE
+                                                                                   International Conference on Computer Vision, 2015, pp. 1422–1430.
+ [1] V. Mnih, K. Kavukcuoglu, D. Silver, A. Graves, I. Antonoglou,                 2
+     D. Wierstra, and M. Riedmiller, “Playing atari with deep reinforcement   [26] D. Pathak, P. Krahenbuhl, J. Donahue, T. Darrell, and A. A. Efros,
+     learning,” arXiv preprint arXiv:1312.5602, 2013. 1                            “Context encoders: Feature learning by inpainting,” in Proceedings
+     of the IEEE conference on computer vision and pattern recognition,
+     2016, pp. 2536–2544. 2
+[27] M. Noroozi and P. Favaro, “Unsupervised learning of visual repre-
+     sentations by solving jigsaw puzzles,” in European Conference on
+                                                                                                     (a) color easy
+     Computer Vision. Springer, 2016, pp. 69–84. 2
+[28] R. Zhang, P. Isola, and A. A. Efros, “Colorful image colorization,”
+     in European conference on computer vision. Springer, 2016, pp.
+     649–666. 2
+[29] Z. Wu, Y. Xiong, S. X. Yu, and D. Lin, “Unsupervised feature learning
+     via non-parametric instance discrimination,” in Proceedings of the
+     IEEE Conference on Computer Vision and Pattern Recognition, 2018,                               (b) color hard
+     pp. 3733–3742. 2
+[30] A. van den Oord, Y. Li, and O. Vinyals, “Representation learning with
+     contrastive predictive coding,” 2018. 2
+[31] Y. Tian, D. Krishnan, and P. Isola, “Contrastive multiview coding,”
+     arXiv preprint arXiv:1906.05849, 2019. 2
+[32] I. Misra and L. van der Maaten, “Self-supervised learning of pretext-                           (c) video easy
+     invariant representations,” in CVPR, 2020. 2
+[33] J.-B. Grill, F. Strub, F. Altché, C. Tallec, P. H. Richemond,
+     E. Buchatskaya, C. Doersch, B. A. Pires, Z. D. Guo, M. G. Azar,
+     B. Piot, K. Kavukcuoglu, R. Munos, and M. Valko, “Bootstrap your
+     own latent: A new approach to self-supervised learning,” ArXiv, vol.
+     abs/2006.07733, 2020. 2, 3, 4                                                                   (d) video hard
+[34] M. Schwarzer, A. Anand, R. Goel, R. D. Hjelm, A. Courville, and
+     P. Bachman, “Data-efficient reinforcement learning with momentum          Fig. 8. Samples from DMControl-GB. Agents are trained in
+     predictive representations,” arXiv preprint arXiv:2007.05929, 2020. 2,    a fixed environment (denoted the training environment), and
+     3
+[35] T. Carr, M. Chli, and G. Vogiatzis, “Domain adaptation for reinforce-     the generalization ability of agents is evaluated on the test
+     ment learning on the atari,” in AAMAS, 2019. 2                            distributions shown in (a-d). Environments (a-b) randomize
+[36] X. Chen, A. Ghadirzadeh, M. Björkman, and P. Jensfelt, “Adversarial      the color of background, floor, and the agent itself, while
+     feature training for generalizable robotic visuomotor control,” 2020
+     IEEE International Conference on Robotics and Automation (ICRA),          (c-d) replaces the background with natural videos. In (c),
+     pp. 1142–1148, 2020. 2                                                    only the skybox is replaced, whereas the entirety of the
+[37] R. Julian, B. Swanson, G. Sukhatme, S. Levine, C. Finn, and K. Haus-      background is replaced in (d). Our main results, Figure
+     man, “Never stop learning: The effectiveness of fine-tuning in robotic
+     reinforcement learning,” arXiv: Learning, 2020. 2                         4, Figure 6, and Table I, consider the color hard and
+[38] F. Ramos, R. Possas, and D. Fox, “Bayessim: Adaptive domain               video easy benchmarks of DMControl-GB.
+     randomization via probabilistic inference for robotics simulators,”
+     Robotics: Science and Systems XV, Jun 2019. 2                             distributions. Samples from each of the proposed benchmarks
+[39] I. Kostrikov, D. Yarats, and R. Fergus, “Image augmentation is all you
+     need: Regularizing deep reinforcement learning from pixels,” 2020. 2,     are shown in Figure 8. We benchmark a number of recent,
+     4                                                                         state-of-the-art methods for sample-efficiency and general-
+[40] T. Lillicrap, J. Hunt, A. Pritzel, N. Heess, T. Erez, Y. Tassa, D. Sil-   ization: (i) CURL [19], a contrastive representation learning
+     ver, and D. Wierstra, “Continuous control with deep reinforcement
+     learning,” CoRR, vol. abs/1509.02971, 2016. 3                             method; (ii) RAD [9], a study on data augmentation for RL
+[41] C. Packer, K. Gao, J. Kos, P. Krähenbühl, V. Koltun, and D. Song,       that uses random cropping; and (iii) PAD [42], a method for
+     “Assessing generalization in deep reinforcement learning,” 2018. 4        self-supervised policy adaptation. All algorithms are imple-
+[42] N. Hansen, Y. Sun, P. Abbeel, A. A. Efros, L. Pinto, and X. Wang,
+     “Self-supervised policy adaptation during deployment,” 2020. 4, 5, 6,     mented in a unified framework using standardized architec-
+     8, 9                                                                      ture and hyper-parameters, wherever applicable. DMControl-
+[43] T. Haarnoja, A. Zhou, K. Hartikainen, G. Tucker, S. Ha, J. Tan,           GB, SODA, and implementations of the baselines are open-
+     V. Kumar, H. Zhu, A. Gupta, P. Abbeel, and S. Levine, “Soft actor-
+     critic algorithms and applications,” 2018. 4, 9                           sourced at https://github.com/nicklashansen/
+[44] S. Ioffe and C. Szegedy, “Batch normalization: Accelerating deep          dmcontrol-generalization-benchmark.
+     network training by reducing internal covariate shift,” ArXiv, vol.
+     abs/1502.03167, 2015. 4, 9
+[45] D. P. Kingma and J. Ba, “Adam: A method for stochastic optimiza-
+                                                                               A. Additional results on DMControl-GB
+     tion,” CoRR, vol. abs/1412.6980, 2015. 4, 9                                  Our main results, Figure 4, Figure 6, and Table I,
+[46] Y. Tian, C. Sun, B. Poole, D. Krishnan, C. Schmid, and P. Isola,
+     “What makes for good views for contrastive learning,” ArXiv, vol.         consider the color hard and video easy benchmarks
+     abs/2005.10243, 2020. 4                                                   of DMControl-GB. Results from our experiments on two
+[47] B. Zhou, A. Lapedriza, A. Khosla, A. Oliva, and A. Torralba, “Places:     additional benchmarks from DMControl-GB are shown in
+     A 10 million image database for scene recognition,” IEEE Transac-
+     tions on Pattern Analysis and Machine Intelligence, 2017. 5, 9            Table III. SODA outperforms all previous state-of-the-art
+                                                                               methods in 9 out of 10 environments and achieves near-
+              A PPENDIX I                                                      optimal generalization on the color easy benchmark. On
+ DMCONTROL GENERALIZATION BENCHMARK                                            the extremely challenging video hard benchmark, SODA
+  We open-source DMControl Generalization Benchmark                            shows substantial improvements over baselines, but there is
+(DMControl-GB), a benchmark for generalization in vision-                      still room for improvement on the majority of tasks. We
+based RL, based on the DeepMind Control suite [23]. In                         conjecture that the considerable performance gap between
+DMControl-GB, agents are trained in a fixed environment                        the training environment and video hard is due to obser-
+(denoted the training environment), and the generalization                     vational overfitting [10], and in our experiments we find that
+ability of agents is evaluated on unseen, visually diverse test                our baseline methods tend to rely on visual features such as
+TABLE III. Average return of SODA and state-of-the-art          TABLE IV. Hyper-parameters for the DMControl-GB tasks.
+methods on the color easy and video hard environ-
+ments from DMControl-GB. Mean and std. deviation of 5           Hyper-parameter               Value
+runs. Results for color hard and video easy are shown           Frame rendering               3 × 100 × 100
+in Table I.                                                     Frame after crop              3 × 84 × 84
+                                                                Stacked frames                3
+     DMControl-GB     CURL     RAD     PAD     SODA             Number of conv. layers        11
+     (color easy)      [19]     [9]    [42]   (overlay)         Number of filters in conv.    32
+     walker,           645     636     687      811             Action repeat                 2 (finger spin)
+     walk              ±55     ±33     ±119     ±41                                           8 (cartpole swingup)
+     walker,           866     807     894      960                                           4 (otherwise)
+     stand             ±46     ±67     ±39      ±4              Discount factor γ             0.99
+     cartpole,         668     763     812      859             Episode time steps            1,000
+     swingup           ±74     ±29     ±20      ±15             Learning algorithm            Soft Actor-Critic
+     ball in cup,      565     727     775      969             Number of training steps      500,000
+     catch             ±168    ±87     ±159     ±3
+                                                                Replay buffer size            500,000
+     finger,           781     789     870      855             Optimizer (RL/aux.)           Adam (β1 = 0.9, β2 = 0.999)
+     spin              ±139    ±160    ±54      ±93
+                                                                Optimizer (α)                 Adam (β1 = 0.5, β2 = 0.999)
+                                                                Learning rate (RL)            1e-3
+     DMControl-GB     CURL     RAD     PAD     SODA             Learning rate (α)             1e-4
+     (video hard)      [19]     [9]    [42]   (overlay)
+                                                                Learning rate (SODA)          3e-4
+     walker,            58      56      93      381             Batch size (RL)               128
+     walk              ±18      ±9     ±29      ±72
+                                                                Batch size (SODA)             256
+     walker,            45     231     278      771             Actor update freq.            2
+     stand              ±5     ±39     ±72      ±83
+                                                                Critic update freq.           1
+     cartpole,         114     110     123      429             Auxiliary update freq.        1 (CURL)
+     swingup           ±15     ±16     ±24      ±64
+                                                                                              2 (PAD/SODA)
+     ball in cup,      115      97      66      327                                           N/A (otherwise)
+     catch             ±33     ±29     ±61     ±100
+                                                                Momentum coef. τ (SODA)       0.005
+     finger,            27      34      56      302
+     spin              ±21     ±11     ±18      ±41
+
+
+
+
+shadows that may be correlated with the reward signal, but
+are not necessarily present at test-time.                                  (a) Random convolution data augmentation.
+
+                   A PPENDIX II
+             IMPLEMENTATION DETAILS
+   Table IV summarizes the hyper-parameters of SODA and                      (b) Random overlay data augmentation.
+baselines used in our DMControl-GB experiments. We use
+                                                                Fig. 9. Samples from data augmentation. In this work, we
+identical algorithms, architectures, and hyper-parameters for
+                                                                consider the random convolution data augmentation shown
+robotic manipulation, but opt for observations as stacks of
+                                                                in (a), as well as the novel random overlay shown in (b).
+k = 3 frames in DMControl-GB and k = 1 in robotic
+manipulation. We implement SODA and baselines using             the target components fψ , gψ are updated with a momentum
+Soft Actor-Critic (SAC) [43] as the base algorithm, and         coefficient τ = 0.005. LRL and LSODA are optimized using
+adopt network architecture and hyperparameters from [42].       Adam [45], and in practice we find it sufficient to only make
+We apply the same architecture and hyperparameters in           a SODA update after every second RL update, i.e. ω = 2.
+all methods, wherever applicable. As the action spaces of
+both DMControl-GB and the robotic manipulation task are                                A PPENDIX III
+continuous, the policy learned by SAC outputs the mean and                        DATA AUGMENTATIONS
+variance of a Gaussian distribution over actions. Frames are       Section IV-B discusses two data augmentations that we
+RGB images rendered at 100 × 100 and cropped to 84 × 84         consider in this work: (1) random convolution [9], [16],
+as in [9], [19], [42], such that inputs to the network are      where a randomly initialized convolutional layer is applied;
+of size 3k × 84 × 84, where the first dimension indicates       and (2) random overlay, where we linearly interpolate be-
+the color channels and the following dimensions represent       tween an observation o and an image ε to produce an
+spatial dimensions. The same crop is applied to all frames      augmented view o0 = toverlay (o), as formalized in Equation
+in a stack. The shared encoder consists of 11 convolutional     4. In practice, we use an interpolation coefficient of α = 0.5
+layers and outputs features of size 32×21×21. In our SODA       and sample images from Places [47], a dataset containing
+implementation, both gθ , hθ are implemented as MLPs with       1.8M diverse scenes. Samples from the two data augmenta-
+batch normalization [44] and we use a batch size of 256 for     tions are shown in Figure 9.
+the SODA task. Projections are of dimension K = 100, and
+

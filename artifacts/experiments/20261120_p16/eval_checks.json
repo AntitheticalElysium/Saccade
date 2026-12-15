@@ -1,0 +1,52 @@
+{
+ "history_chunked_reads": 2.554026821144362e-07,
+ "history_chunked_kept": 0.0,
+ "history_chunked_state": 0.0,
+ "encode_states_vs_stored_tokens": 6.507044599857181e-05,
+ "before": 5.2254799811635166e-05,
+ "window": 3.1891086109681055e-05,
+ "window_zero_before_episode": 0.0,
+ "embed_vs_percept_embed": 0.0,
+ "dependence_denoiser_record_at_t_unchanged": 0.0,
+ "dependence_read_after_t_changed": 0.05926606059074402,
+ "futures_context_record": 3.233945608371869e-05,
+ "futures_draw_record": 2.315387064300012e-05,
+ "futures_generated_frame_is_drawn": 0.0,
+ "futures_head_generated_read": 0.0,
+ "futures_head_recorded_read": 0.0,
+ "futures_generated_read_uses_glimpse": 0.015625,
+ "futures_recorded_frame_is_t": 0.0,
+ "guard_refuses_tokens_alone": true,
+ "tolerances": {
+  "exact": [
+   [
+    "history_chunked_reads",
+    "history_chunked_kept",
+    "history_chunked_state",
+    "embed_vs_percept_embed",
+    "futures_generated_frame_is_drawn",
+    "futures_head_generated_read",
+    "futures_head_recorded_read",
+    "futures_recorded_frame_is_t"
+   ],
+   1e-05
+  ],
+  "against stored fp16 tokens (a wrong frame is O(1))": [
+   [
+    "encode_states_vs_stored_tokens",
+    "before",
+    "window",
+    "futures_context_record",
+    "futures_draw_record"
+   ],
+   0.01
+  ]
+ },
+ "passed": true,
+ "episodes": [
+  3,
+  7
+ ],
+ "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261120_p16/run/ckpt_10.pt",
+ "checkpoint_sha256": "07a5fe4c78650c38755a2fcb9018aa4834f14b2546c624fd8705d24edfa8b88b"
+}

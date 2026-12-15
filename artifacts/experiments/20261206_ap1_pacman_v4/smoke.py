@@ -13,7 +13,7 @@ from pathlib import Path
 import torch
 
 from saccade import data as D, train as TR
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 V4 = importlib.import_module("artifacts.experiments.20261206_ap1_pacman_v4.train")
 

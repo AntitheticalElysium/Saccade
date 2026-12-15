@@ -1,0 +1,57 @@
+[
+  {
+    "layers": 8,
+    "width": 256,
+    "value_width": 256,
+    "lanes": 16,
+    "frames": 64,
+    "ms_per_frame_stream": 0.24867852243914967,
+    "gpu_ms_per_frame_stream": 0.24864499270915985,
+    "h_for_25_6m_frames": 1.768380604011731,
+    "total_test_peak_gib": 4.197694778442383
+  },
+  {
+    "layers": 1,
+    "width": 256,
+    "value_width": 256,
+    "lanes": 16,
+    "frames": 64,
+    "ms_per_frame_stream": 0.08196991797149167,
+    "gpu_ms_per_frame_stream": 0.08193600177764893,
+    "h_for_25_6m_frames": 0.5828971944639407,
+    "total_test_peak_gib": 0.5387058258056641
+  },
+  {
+    "layers": 1,
+    "width": 256,
+    "value_width": 1024,
+    "lanes": 16,
+    "frames": 64,
+    "ms_per_frame_stream": 0.08435366993353455,
+    "gpu_ms_per_frame_stream": 0.08432000130414963,
+    "h_for_25_6m_frames": 0.5998483195273567,
+    "total_test_peak_gib": 1.3179936408996582
+  },
+  {
+    "layers": 1,
+    "width": 512,
+    "value_width": 256,
+    "lanes": 16,
+    "frames": 64,
+    "ms_per_frame_stream": 0.10779547267247835,
+    "gpu_ms_per_frame_stream": 0.10774603486061096,
+    "h_for_25_6m_frames": 0.7665455834487349,
+    "total_test_peak_gib": 1.581735610961914
+  },
+  {
+    "layers": 1,
+    "width": 512,
+    "value_width": 1024,
+    "lanes": 16,
+    "frames": 64,
+    "ms_per_frame_stream": 0.16629098632847672,
+    "gpu_ms_per_frame_stream": 0.1662379950284958,
+    "h_for_25_6m_frames": 1.1825136805580567,
+    "total_test_peak_gib": 3.1159520149230957
+  }
+]

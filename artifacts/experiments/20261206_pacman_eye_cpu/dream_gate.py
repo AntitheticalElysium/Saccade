@@ -13,7 +13,7 @@ import numpy as np
 import torch
 
 from saccade import chooser as C, data as D, model as M, train as T
-from saccade.demo_display.world import WorldSession, load_world
+from artifacts.pacman_display.world import WorldSession, load_world
 
 from .closed import draw
 from .fit_and_read import load

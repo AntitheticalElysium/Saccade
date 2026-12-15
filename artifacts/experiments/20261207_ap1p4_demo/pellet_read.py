@@ -9,7 +9,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from saccade import data as D, train as T
-from saccade.demo_display.readers import pellet_sites
+from artifacts.pacman_display.readers import pellet_sites
 
 from .checkpoint_audit import RUN
 from .play import load_reader

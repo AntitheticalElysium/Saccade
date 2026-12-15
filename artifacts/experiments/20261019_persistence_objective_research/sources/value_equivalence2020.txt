@@ -1,0 +1,1774 @@
+                                                        The Value Equivalence Principle
+                                                    for Model-Based Reinforcement Learning
+
+
+                                                Christopher Grimm                    André Barreto, Satinder Singh, David Silver
+                                            Computer Science & Engineering                           DeepMind
+                                               University of Michigan            {andrebarreto,baveja,davidsilver}@google.com
+
+
+
+
+arXiv:2011.03506v1 [cs.LG] 6 Nov 2020
+                                                crgrimm@umich.edu
+
+
+
+                                                                                      Abstract
+
+                                                  Learning models of the environment from data is often viewed as an essential com-
+                                                  ponent to building intelligent reinforcement learning (RL) agents. The common
+                                                  practice is to separate the learning of the model from its use, by constructing a
+                                                  model of the environment’s dynamics that correctly predicts the observed state
+                                                  transitions. In this paper we argue that the limited representational resources of
+                                                  model-based RL agents are better used to build models that are directly useful
+                                                  for value-based planning. As our main contribution, we introduce the principle
+                                                  of value equivalence: two models are value equivalent with respect to a set of
+                                                  functions and policies if they yield the same Bellman updates. We propose a for-
+                                                  mulation of the model learning problem based on the value equivalence principle
+                                                  and analyze how the set of feasible solutions is impacted by the choice of policies
+                                                  and functions. Specifically, we show that, as we augment the set of policies and
+                                                  functions considered, the class of value equivalent models shrinks, until eventu-
+                                                  ally collapsing to a single point corresponding to a model that perfectly describes
+                                                  the environment. In many problems, directly modelling state-to-state transitions
+                                                  may be both difficult and unnecessary. By leveraging the value-equivalence prin-
+                                                  ciple one may find simpler models without compromising performance, saving
+                                                  computation and memory. We illustrate the benefits of value-equivalent model
+                                                  learning with experiments comparing it against more traditional counterparts like
+                                                  maximum likelihood estimation. More generally, we argue that the principle of
+                                                  value equivalence underlies a number of recent empirical successes in RL, such as
+                                                  Value Iteration Networks, the Predictron, Value Prediction Networks, TreeQN, and
+                                                  MuZero, and provides a first theoretical underpinning of those results.
+
+
+                                        1     Introduction
+                                        Reinforcement learning (RL) provides a conceptual framework to tackle a fundamental challenge in
+                                        artificial intelligence: how to design agents that learn while interacting with the environment [36]. It
+                                        has been argued that truly general agents should be able to learn a model of the environment that
+                                        allows for fast re-planning and counterfactual reasoning [32]. Although this is not a particularly
+                                        contentious statement, the question of how to learn such a model is far from being resolved. The
+                                        common practice in model-based RL is to conceptually separate the learning of the model from its
+                                        use. In this paper we argue that the limited representational capacity of model-based RL agents is
+                                        better allocated if the future use of the model (e.g., value-based planning) is also taken into account
+                                        during its construction [22, 15, 13].
+                                        Our primary contribution is to formalize and analyze a clear principle that underlies this new approach
+                                        to model-based RL. Specifically, we show that, when the model is to be used for value-based planning,
+                                        requirements on the model can be naturally captured by an equivalence relation induced by a set
+
+                                        34th Conference on Neural Information Processing Systems (NeurIPS 2020), Vancouver, Canada.
+of policies and functions. This leads to the principle of value equivalence: two models are value
+equivalent with respect to a set of functions and a set of policies if they yield the same updates under
+corresponding Bellman operators. The policies and functions then become the mechanism through
+which one incorporates information about the intended use of the model during its construction.
+We propose a formulation of the model learning problem based on the value equivalence principle
+and analyze how the set of feasible solutions is impacted by the choice of policies and functions.
+Specifically, we show that, as we augment the set of policies and functions considered, the class
+of value equivalent models shrinks, until eventually collapsing to a single point corresponding to a
+model that perfectly describes the environment.
+We also discuss cases in which one can meaningfully restrict the class of policies and functions
+used to tailor the model. One common case is when the construction of an optimal policy through
+value-based planning only requires that a model predicts a subset of value functions. We show that
+in this case the resulting value equivalent models can perform well under much more restrictive
+conditions than their traditional counterparts. Another common case is when the agent has limited
+representational capacity. We show that in this scenario it suffices for a model to be value equivalent
+with respect to appropriately-defined bases of the spaces of representable policies and functions.
+This allows models to be found with less memory or computation than conventional model-based
+approaches that aim at predicting all state transitions, such as maximum likelihood estimation. We
+illustrate the benefits of value-equivalent model learning in experiments that compare it against more
+conventional counterparts. More generally, we argue that the principle of value equivalence underlies
+a number of recent empirical successes in RL and provides a first theoretical underpinning of those
+results [40, 34, 26, 16, 33].
+
+2   Background
+As usual, we will model the agent’s interaction with the environment using a Markov Decision
+Process (MDP) M ≡ hS, A, r, p, γi where S is the state space, A is the action space, r(s, a, s0 )
+is the reward associated with a transition to state s0 following the execution of action a in state s,
+p(s0 |s, a) is the transition kernel and γ ∈ [0, 1) is a discount factor [30]. For convenience we also
+define r(s, a) = ES 0 ∼p(·|s,a) [r(s, a, S 0 )].
+A policy is a mapping π : S 7→ P(A), where P(A) is the space of probability distributions over A.
+We define Π ≡ {π | π : S 7→ P(A)} as the set of all possible policies. The agent’s goal is to find a
+policy π ∈ Π that maximizes the value of every state, defined as
+                                       "∞                               #
+                                        X
+                           vπ (s) ≡ Eπ      γ i r(St+i , At+i ) | St = s ,                       (1)
+                                           i=0
+
+where St and At are random variables indicating the state occupied and the action selected by the
+agent at time step t and Eπ [·] denotes expectation over the trajectories induced by π.
+Many methods are available to carry out the search for a good policy [36, 39]. Typically, a crucial step
+in these methods is the computation of the value function of candidate policies—a process usually
+referred to as policy evaluation. One way to evaluate a policy π is through its Bellman operator:
+                        Tπ [v](s) ≡ EA∼π(·|s),S 0 ∼p(·|s,A) [r(s, A) + γv(S 0 )] ,                  (2)
+                                                                                              n
+where v is any function in the space V ≡ {f | f : S 7→ R}. It is known that limn→∞ (Tπ ) v = vπ ,
+that is, starting from any v ∈ V, the repeated application of Tπ will eventually converge to vπ [30].
+In RL it is generally assumed that the agent does not know p and r, and thus cannot directly
+compute (2). In model-free RL this is resolved by replacing vπ with an action-value function and
+estimating the expectation on the right-hand-side of (2) through sampling [35]. In model-based RL,
+the focus of this paper, the agent learns approximations r̃ ≈ r and p̃ ≈ p and use them to compute (2)
+with p and r replaced by p̃ and r̃ [36].
+
+3   Value equivalence
+Given a state space S and an action space A, we call the tuple m ≡ (r, p) a model. Note that a model
+plus a discount factor γ induces a Bellman operator (2) for every policy π ∈ Π. In this paper we
+
+
+                                                    2
+are interested in computing an approximate model m̃ = (r̃, p̃) such that the induced operators T̃π ,
+defined analogously to (2), are good approximations of the true Tπ . Our main argument is that models
+should only be distinguished with respect to the policies and functions they will actually be applied
+to. This leads to the following definition:
+Definition 1 (Value equivalence). Let Π ⊆ Π be a set of policies and let V ⊆ V be a set of functions.
+We say that models m and m̃ are value equivalent with respect to Π and V if and only if
+                              Tπ v = T̃π v for all π ∈ Π and all v ∈ V,
+where Tπ and T̃π are the Bellman operators induced by m and m̃, respectively.
+
+Two models are value equivalent with respect to Π and V if the effect of the Bellman operator induced
+by any policy π ∈ Π on any function v ∈ V is the same for both models. Thus, if we are only
+interested in Π and V, value-equivalent models are functionally identical. This can be seen as an
+equivalence relation that partitions the space of models conditioned on Π and V:
+Definition 2 (Space of value-equivalent models). Let Π and V be defined as above and let M be a
+space of models. Given a model m, the space of value-equivalent models Mm (Π, V) ⊆ M is the set
+of all models m̃ ∈ M that are value equivalent to m with respect to Π and V.
+
+Let M be a space of models containing at least one model m∗ which perfectly describes the interaction
+of the agent with the environment. More formally, m∗ induces the true Bellman operators Tπ defined
+in (2). Given a space of models M ⊆ M, often one is interested in models m ∈ M that are value
+equivalent to m∗ . We will thus simplify the notation by defining M(Π, V) ≡ Mm∗ (Π, V).
+
+3.1   The topology of the space of value-equivalent models
+
+The space M(Π, V) contains all the models in M that are value equivalent to the true model m∗ with
+respect to Π and V. Since any two models m, m0 ∈ M(Π, V) are equally suitable for value-based
+planning using Π and V, we are free to use other criteria to choose between them. For example, if m
+is much simpler to represent or learn than m0 , it can be preferred without compromises.
+Clearly, the principle of value equivalence can be useful if leveraged in the appropriate way. In order
+for that to happen, it is important to understand the space of value-equivalent models M(Π, V). We
+now provide intuition for this space by analyzing some of its core properties. We refer the reader to
+Figure 1 for an illustration of the concepts to be discussed in this section. We start with a property
+that follows directly from Definitions 1 and 2:
+Property 1. Given M0 ⊆ M, we have that M0 (Π, V) ⊆ M(Π, V).
+
+The proofs of all theoretical results are in Ap-
+pendix A.1. Property 1 states that, given a set of
+policies Π and a set of functions V, reducing the size
+of the space of models M also reduces the space of
+value-equivalent models M(Π, V). One immediate
+consequence of this property is that, if we consider
+the space of all policies Π and the space of all func-
+tions V, we have one of two possibilities: either we
+end up with a perfect model or we end up with no
+model at all. Or, more formally:
+                                                     Figure 1: Understanding the space of value-
+Property 2. M(Π, V) either contains m∗ or is the equivalent models for a fixed Π, M0 ⊂
+empty set.                                           M and V 0 ⊂ V. Denote M(V) ≡
+                                                     M(V, Π). Property 1: M0 (V) ⊂ M(V)
+Property 1 describes what happens to M(Π, V) when and M0 (V 0 ) ⊂ M(V 0 ). Property 3:
+we vary M with fixed Π and V. It is also interesting M(V) ⊂ M(V 0 ) and M0 (V) ⊂ M0 (V 0 ).
+to ask what happens when we fix the former and vary Property 4: if m∗ ∈ M, then m∗ ∈ M(V).
+the latter. This leads to the next property:
+Property 3. Given Π0 ⊆ Π and V 0 ⊆ V, we have that M(Π, V) ⊆ M(Π0 , V 0 ).
+
+According to Property 3, as we increase the size of Π or V the size of M(Π, V) decreases. Although
+this makes intuitive sense, it is reassuring to know that value equivalence is a sound principle for
+
+
+                                                  3
+model selection, since by adding more policies to Π or more values to V we can progressively restrict
+the set of feasible solutions. Thus, if M contains the true model, we eventually pin it down. Indeed,
+in this case the true model belongs to all spaces of value equivalent models, as formalized below:
+Property 4. If m∗ ∈ M, then m∗ ∈ M(Π, V) for all Π and all V.
+
+3.2   A basis for the space of value-equivalent models
+
+As discussed, it is possible to use the sets Π and V to control the size of M(Π, V). But what exactly
+is the effect of Π and V on M(Π, V)? How much does M(Π, V) decrease in size when we, say, add
+one function to V? In this section we address this and similar questions.
+We start by showing that, whenever a model is value equivalent to m∗ with respect to discrete Π and
+V, it is automatically value equivalent to m∗ with respect to much larger sets. In order to state this
+fact more concretely we will need two definitions. Given a discrete set H, we define span(H) as the
+set formed by all linear combinations of the elements in H. Similarly, given a discrete set H in which
+each element is a function defined over a domain X , we define the pointwise span of H as
+                  (                           )
+                                X
+   p-span(H) ≡ h : h(x) =           αxi hi (x) , with αxi ∈ R for all x ∈ X , i ∈ {1, . . . , |H|} (3)
+                                  i
+
+where hi ∈ H. Pointwise span can alternatively be characterized by considering each element in the
+domain separately: g ∈ p-span(H) ⇐⇒ g(x) ∈ span{h(x) : h ∈ H} for all x ∈ X . Equipped
+with these concepts we present the following result:
+Proposition 1. For discrete Π and V, we have that M(Π, V) = M(p-span(Π) ∩ Π, span(V)).
+Proposition 1 provides one possible answer to the question posed at the beginning of this section: the
+contraction of M(Π, V) resulting from the addition of one policy to Π or one function to V depends
+on their effect on p-span(Π) and span(V). For instance, if a function v can be obtained as a linear
+combination of the functions in V, adding it to this set will have no effect on the space of equivalent
+models M(Π, V). More generally, Proposition 1 suggests a strategy to build the set V: one should
+find a set of functions that form a basis for the space of interest. When S is finite, for example, having
+V be a basis for R|S| means that the value equivalence principle will apply to every function v ∈ R|S| .
+The same reasoning applies to Π. In fact, because p-span(Π) grows independently pointwise, it is
+relatively simple to build a set Π that covers the space of policies one is interested in. In particular,
+when A is finite, it is easy to define a set Π for which p-span(Π) ⊇ Π: it suffices to have for every
+state-action pair (s, a) ∈ S × A at least one policy π ∈ Π such that π(a|s) = 1. This means that we
+can apply the value equivalence principle to the entire set Π using |A| policies only.
+Combining Proposition 1 and Property 2 we see that by defining Π and V appropriately we can focus
+on the subset of M whose models perfectly describe the environment:
+Remark 1. If Π ⊆ p-span(Π) and V = span(V), then M(Π, V) = m∗ or M(Π, V) = ∅.
+We have shown how Π and V have an impact on the number of value equivalent models in M(Π, V);
+to make the discussion more concrete, we now focus on a specific model space M and analyze the
+rate at which this space shrinks as we add more elements to Π and V. Before proceeding we define a
+set of functions H as pointwise linearly independent if h ∈
+                                                          / p-span(H \ {h}) for all h ∈ H.
+Suppose both S and A are finite. In this case a model can be defined as m = (r, P ), where
+r ∈ R|S||A| and P ∈ R|S|×|S|×|A| . A policy can then be thought of as a vector π ∈ R|S||A| .
+We denote the set of all transition matrices induced by transition kernels as P. To simplify the
+analysis we will consider that r is known and we are interested in finding a model P̃ ∈ P. In this
+setting, we write P(Π, V) to denote the set of transition matrices that are value equivalent to the true
+transition matrix P ∗ . We define the dimension of a set X as the lowest possible Hamel dimension
+of a vector-space enclosing some translated version of it: dim[X ] = minW,c∈W (X ) H-dim[W]
+where W (X ) = {(W, c) : X + c ⊆ W}, W is a vector-space, c is an offset and H-dim[·] denotes
+the Hamel dimension. Recall that the Hamel dimension of a vector-space is the size of the smallest
+set of mutually linearly independent vectors that spans the space (this corresponds to the usual notion
+of dimension, that is, the minimal number of coordinates required to uniquely specify each point). So,
+under no restrictions imposed by Π and V, we have that dim[P] = (|S| − 1)|S||A|. We now show
+how fast the size of P(Π, V) decreases as we extend the ranges of Π and V:
+
+
+                                                    4
+Proposition 2. Let Π be a set of m pointwise linearly independent policies π i ∈ R|S||A| and let V
+be a set of k linearly independent vectors v i ∈ R|S| . Then,
+                                  dim [P(Π, V)] ≤ |S| (|S||A| − mk) .
+
+Interestingly, Proposition 2 shows that the elements of Π and V interact in a multiplicative way:
+when there are m pointwise linearly independent policies, enlarging V with a single function v that
+is linearly independent of its counterparts will decrease the bound on the dimension of P(Π, V) by
+a factor of m. This makes intuitive sense if we note that by definition m ≤ |A|: for an expressive
+enough Π, each v ∈ V will provide information about the effect of all actions in a ∈ A. Conversely,
+because span(V) = k ≤ |S|, we can only go so far in pinning down the model when m < |A|—
+which also makes sense, since in this case we cannot possibly know about the effect of all actions, no
+matter how big V is. Note that when m = |A| and k = |S| the space P(Π, V) reduces to {P ∗ }.
+
+4    Model learning based on the value-equivalence principle
+We now discuss how the principle of value equivalence can be incorporated into model-based
+RL. Often in model-based RL one learns a model m̃ = (r̃, p̃) without taking the space M(Π, V)
+into account. The usual practice is to cast the approximations r̃ ≈ r and p̃ ≈ p as optimization
+problems over a model-space M that do not involve the sets Π and V. Given a space R of possible
+approximations r̃, we can formulate the approximation of the rewards as argminr̃∈R `r (r, r̃), where
+`r is a loss function that measures the dissimilarity between r and r̃. The approximation of the
+transition dynamics can be formalized in an analogous way: argminp̃∈P `p (p, p̃), where P is the
+space of possible approximations p̃.
+A common choice for `r is
+                            `r,D (r, r̃) ≡ E(S,A)∼D (r(S, A) − r̃(S, A))2 ,
+                                                                        
+                                                                                                         (4)
+where D is a distribution over S × A. The loss `p is usually defined based on the principle of
+maximum likelihood estimation (MLE):
+                         `p,D (p, p̃) ≡ E(S,A)∼D [DKL (p(·|S, A) || p̃(·|S, A))] ,                       (5)
+where DKL is the Kullback-Leibler (KL) divergence. Since we normally do not have access to r and
+p, the losses (4) and (5) are usually minimized using transitions sampled from the environment [38].
+There exist several other criteria to approximate p based on state transitions, such as maximum a
+posteriori estimation, maximum entropy estimation, and Bayesian posterior inference [13]. Although
+we focus on MLE for simplicity, our arguments should extend to these other criteria as well.
+Both (4) and (5) have desirable properties that justify their widespread adoption [24]. However, we
+argue that ignoring the future use of r̃ and p̃ may not always be the best choice [22, 15]. To illustrate
+this point, we now show that, by doing so, one might end up with an approximate model when an
+exact one were possible. Let P(Π, V) be the set of value equivalent transition kernels in P. Then,
+Proposition 3. The maximum-likelihood estimate of p∗ in P may not belong to a P(Π, V) 6= ∅.
+
+Proposition 3 states that, even when there exist models in P that are value equivalent to p∗ with
+respect to Π and V, the minimizer of (5) may not be in P(Π, V). In other words, even when it is
+possible to perfectly handle the policies in Π and the values in V, the model that achieves the smallest
+MLE loss will do so only approximately. This is unsurprising since the loss (5) is agnostic of Π and
+V, providing instead a model that represents a compromise across all policies Π and all functions V.
+We now define a value-equivalence loss that explicitly takes into account the sets Π and V:
+                                              XX
+                            `Π,V (m∗ , m̃) ≡            kTπ v − T̃π v||,                                 (6)
+                                                  π∈Π v∈V
+
+where T̃π are Bellman operators induced by m̃ and || · || is a norm. Given (6), the problem of learning
+a model based on the value equivalence principle can be formulated as argminm̃∈M `Π,V (m∗ , m̃).
+As noted above, we usually do not have access to Tπ , and thus the loss (6) will normally be minimized
+based on sample transitions. Let Sπ ≡ {(sπi , aπi , riπ , ŝπi )|i = 1, 2, ..., nπ } be nπ sample transitions
+associated with policy π ∈ Π. We assume that the initial states sπi were sampled according to some
+
+
+                                                     5
+distribution D0 over S and the actions were sampled according to the policy π, aπi ∼ π(·|sπi ) (note
+that D0 can be the distribution resulting from a direct interaction of the agent with the environment).
+When k · k appearing in (6) is a p-norm , we can write its empirical version as
+                                                  π                                        #p
+                              X X X Pn 1{sπ = s}(rπ + γv(ŝπ ))
+                                             "
+                    ∗                            i=1     i         i         i
+          `Π,V,D0 (m , m̃) ≡                                                     − T̃π v[s] ,      (7)
+                                                         i=1 1{si = s}
+                                                      Pnπ        π
+                              π∈Π v∈V      0
+                                         s∈Sπ
+
+where Sπ is a set containing only the initial states sπi ∈ Sπ and 1{·} is the indicator function. We
+         0
+
+
+argue that, when we know policies Π and functions V that are sufficient for planning, the appropriate
+goal for model-learning is to minimize the value-equivalence loss (6). As shown in Proposition 3,
+the model m̃ that minimizes (4) and (5) may not achieve zero loss on (6) even when such a model
+exists in M. In general, though, we should not expect there to be a model m̃ ∈ M that leads to zero
+value-equivalence loss. Even then, value equivalence may lead to a better model than conventional
+counterparts (see Figure 2 for intuition and Appendix A.1.2 for a concrete example).
+4.1   Restricting the sets of policies and functions
+
+The main argument of this paper is that, rather than
+learning a model that suits all policies Π and all func-
+tions V, we should instead focus on the sets of policies
+Π and functions V that are necessary for planning.
+But how can we know these sets a priori? We now
+show that it is possible to exploit structure on both
+the problem and the solution sides.
+First, we consider structure in the problem. Suppose
+we had access to the true model m∗ . Then, given an
+initial function v, a value-based planning algorithm         Figure 2: When the hypothesis space M0 and
+that makes use of m∗ will generate a sequence of             the space of value-equivalent models M(V)
+functions V~ v ≡ {v1 , v2 , ...} [10]. Clearly, if we re-    intersect, the resulting model m̃VE has zero
+         ∗                             ~ v ), the behavior   loss (6), while the corresponding MLE model
+place m with any model in M(Π, V
+                                                             m̃MLE may not (Proposition 3). But even
+of the algorithm starting from v remains unaltered.
+                                                             when M0 and M(V 0 ) do not intersect, the
+This allows us to state the following:
+                                                             resulting m̃0VE can outperform m̃MLE with the
+Proposition 4. Suppose v ∈ V 0 =⇒ Tπ v ∈ V 0 for             appropriate choices of Π and V, as we illus-
+all π ∈ Π. Let p-span(Π) ⊇ Π and span(V) = V 0 .             trate in the experiments of Section 5.
+Then, starting from any v 0 ∈ V 0 , any m̃ ∈ M(Π, V)
+yields the same solution as m∗ .
+Because Tπ are contraction mappings, it is always possible to define a V 0 ⊂ V such that the condition
+of Proposition 4 holds: we only need to make V 0 sufficiently large to encompass v and the operators’
+fixed points. But in some cases there exist more structured V 0 : in Appendix A.1 we give an example
+of a finite state-space MDP in which a sequence v 1 , v 2 = Tπ v 1 , v 3 = Tπ0 v 2 , ... that reaches a
+specific k-dimensional subspace of R|S| stays there forever. The value equivalence principle provides
+a mechanism to exploit this type of structure, while conventional model-learning approaches, like
+MLE, are oblivious to this fact. Although in general we do not have access to V 0 , in some cases this
+set will be revealed through the very process of enforcing value equivalence. For example, if m̃ is
+being learned online based on a sequence v1 , v2 = Tπ v1 , v3 = Tπ0 v2 , ..., as long as the sequence
+reaches a vi ∈ V 0 we should expect m̃ to eventually specialize to V 0 [13, 33].
+Another possibility is to exploit geometric properties of the value functions V ~ v . It is known that the
+set of all value functions of a given MDP forms a polytope V̈ ⊂ V [11]. Even though the sequence V      ~v
+an algorithm generates may not be strictly inside the polytope V̈, this set can still serve as a reference
+in the definition of V. For example, based on Proposition 1, we may want to define a V that spans as
+much of the polytope V̈ as possible [5]. This suggests that the functions in V should be actual value
+functions vπ associated with policies π ∈ Π. In Section 5 we show experiments that explore this idea.
+We now consider structure in the solution. Most large-scale applications of model-based RL use
+function approximation. Suppose the agent can only represent policies π ∈ Π̃ and value functions
+v ∈ Ṽ. Then, a value equivalent model m̃ ∈ M(Π̃, Ṽ) is as good as any model. To build intuition,
+suppose the agent uses state aggregation to approximate the value function. In this case two models
+
+
+                                                      6
+with the same transition probabilities between clusters of states are indistinguishable from the agent’s
+point of view. It thus makes sense to build V using piecewise-constant functions that belong to the
+space of function representable by the agent, v ∈ Ṽ. The following remark generalises this intuition:
+Remark 2. Suppose the agent represents the value function using a linear function approximation:
+                   Pd
+Ṽ = {ṽ | ṽ(s) = i=1 φi (s)wi }, where φi : S 7→ R are fixed features and w ∈ Rd are learnable
+parameters. In addition, suppose the agent can only represent policies π ∈ Π̃. Then, Proposition 1
+implies that if we use the features themselves as the functions adopted with value equivalence,
+V = {φi }di=1 , we have that M(Π̃, {φi }di=1 ) = M(Π̃, Ṽ). In other words, models that are value
+equivalent with respect to the features are indiscernible to the agent.
+
+According to the remark above, when using linear function approximation, a model that is value
+equivalent with respect to the approximator’s features will perform no worse than any other model.
+This prescribes a concrete way to leverage the value equivalence principle in practice, since the set of
+functions V is automatically defined by the choice of function approximator. Note that, although the
+remark is specific to linear value function approximation, it applies equally to linear and non-linear
+models (this is in contrast with previous work showing the equivalence between model-free RL using
+linear function approximation and model-based RL with a linear model for expected features [27, 38]).
+The principle of finding a basis for Ṽ also extends to non-linear value function approximation, though
+in this case it is less clear how to define a set V that spans Ṽ. One strategy is to sample the functions
+to be included in V from the set Ṽ of (non-linear) functions the agent can represent. Despite its
+simplicity, this strategy can lead to good performance in practice, as we show next.
+
+5   Experiments
+We now present experiments illustrating the usefulness of the value equivalence principle in practice.
+Specifically, we compare models computed based on value equivalence (VE) with models resulting
+from maximum likelihood estimation (MLE). All our experiments followed the same protocol: (i)
+we collected sample transitions from the environment using a policy that picks actions uniformly
+at random, (ii) we used this data to learn an approximation r̃ using (4) as well as approximations
+p̃ using either MLE (5) or VE (7), (iii) we learned a policy π̃ based on m̃ = (r̃, p̃), and (iv) we
+evaluated π̃ on the actual environment. The specific way each step was carried out varied according
+to the characteristics of the environment and function approximation used; see App. A.2 for details.
+One of the central arguments of this paper is that the value equivalence principle can yield a better
+allocation of the limited resources of model-based agents. In order to verify this claim, we varied the
+representational capacity of the agent’s models m̃ and assessed how well MLE and VE performed
+under different constraints. As discussed, VE requires the definition of two sets: Π and V. It is
+usually easy to define a set of policies Π such that p-span(Π) ⊇ Π; since all the environments used in
+our experiments have a finite action space A, we accomplished that by defining Π = {π a }a∈A where
+π a (a|s) = 1 for all s ∈ S. We will thus restrict our attention to the impact of the set of functions V.
+As discussed, one possible strategy to define V is to use actual value functions in an attempt to span
+as much as possible of the value polytope V̈ [5]. Figure 3 shows results of VE when using this
+strategy. Specifically, we compare VE’s performance with MLE’s on two well known domains: “four
+rooms” [37] and “catch” [25]. For each domain, we show two types of results: we either fix the
+capacity of the model p̃ and vary the size of V or vice-versa (in the Appendix we show results with
+all possible combinations of model capacities and sizes of V). Note how the models produced by VE
+outperform MLE’s counterparts across all scenarios, and especially so under stricter restrictions on
+the model. This corroborates our hypothesis that VE yields models that are tailored to future use.
+Another strategy to define V is to use functions from Ṽ, the space of functions representable by the
+agent, in order to capture as much as possible of this space. In Figure 4 we compare VE using this
+strategy with MLE. Here we use as domains catch and “cart-pole” [4] (but see Appendix for the same
+type of result on the four-rooms environment). As before, VE largely outperforms MLE, in some
+cases with a significant improvement in performance. We call attention to the fact that in cart-pole
+we used neural networks to represent both the transition models p̃ and the value functions ṽ, which
+indicates that VE can be naturally applied with nonlinear function approximation.
+It is important to note the broader significance of our experiments. While our theoretical analysis
+of value equivalence focused on the case where M contained a value equivalent model, this is not
+
+
+                                                    7
+                                                                       100                                                  10                                                 10
+                                                                        80                                                   9                                                  9
+
+
+
+                                                 Average State Value                                Average State Value                                Average State Value
+                                                                                                                             8                                                  8
+                                                                        60
+                                                                                                                             7                                                  7
+                                                                        40
+                                                                                                                             6                                                  6
+                                                                        20                                                   5                                                  5
+                                   0 0 5 10 15 20 25 30 35 40                                                                4 0 50 100 150 200 250                             4 0 5 10 15 20 25 30 35 40
+                                       size( ) (# policies)                                                                          rank(m)                                         size( ) (# policies)
+      (a) Four rooms (fixed V) (b) Four rooms (fixed m̃)                                                                     (c) Catch (fixed V)                                (d) Catch (fixed m̃)
+
+Figure 3: Results with V composed of true value functions of randomly-generated policies. The
+models p̃ are rank-constrained transition matrices P̃ = DK, with D ∈ R|S|×k , K ∈ Rk×|S| , and
+k < |S|. Error bars are one standard deviation over 30 runs.
+                      10                                               10                                                   1000                                               1000
+
+
+
+
+                                                                                                   Average Episode Return                             Average Episode Return
+                       9                                                9
+
+
+
+                                                 Average State Value
+                                                                                                                             800                                                800
+
+
+
+Average State Value
+                       8                                                8
+                                                                                                                             600                                                600
+                       7                                                7
+                                           MLE
+                                           VE                                                                                400                                                400
+                       6                                                6
+                       5                                                5                                                    200                                                200
+                       4 0 50 100 150 200 250                           4  50 100 150 200 250                                  0                                      00         500      1000
+                                                                                                                                   5
+                                                                                                                               10 15 20
+                               rank(m)                                      size( ) (# clusters)                             rank(m)                                   size( ) (# hidden units)
+                       (a) Catch (fixed V)                             (b) Catch (fixed m̃)                       (c) Cart-pole (fixed V)                         (d) Cart-pole (fixed m̃)
+
+Figure 4: Results with V composed of functions sampled from the agent’s representational space Ṽ.
+(a–b) Functions in V are the features of the linear function approximation (state aggregation), as per
+Remark 2. Models p̃ are rank-constrained transition matrices (cf. Figure 3). (c–d) Functions in V
+are randomly-generated neural networks. Models p̃ are neural networks with rank-constrained linear
+transformations between layers (Appendix A.2). Error bars are one standard deviation over 30 runs.
+
+guaranteed in practice. Our experiments illustrate that, in spite of lacking such a guarantee, we see a
+considerable gap in performance between VE and MLE, indicating that VE models still offer a strong
+benefit. Our goal here was to provide insight into the value equivalence principle; in the next section
+we point to prior work to demonstrate the utility of value equivalence in large-scale settings.
+
+6                      The value-equivalence principle in practice
+Recently, there have been several successful empirical works that can potentially be understood as
+applications of the value-equivalence principle, like Silver et al.’s [34] Predictron, Oh et al.’s [26]
+Value Prediction Networks, Farquhar et al.’s [16] TreeQN, and Schrittwieser et al.’s [33] MuZero.
+Specifically, the model-learning aspect of these prior methods can be understood, with some abuse
+of notation, as a value equivalence principle of the form T v = T̃ v, where T is a Bellman operator
+applied with the true model m∗ and T̃ is a Bellman operator applied with an approximate model m̃.
+There are many possible forms for the operators T and T̃ . First, value equivalence can be applied to an
+uncontrolled Markov reward process; the resulting operator Tπ is analogous to having a single policy
+in Π. Second, it can be applied over n steps, using a Bellman operator Tπn that rolls the model forward
+n steps: Tπn [v](s) = Eπ [Rt+1 + ... + γ n−1 Rt+n + γ n vπ (St+n )|St = s], or a λ-weighted average
+Tπλ [6]. Third, a special case of the n-step operator Ta1 ...an can be applied to an open-loop action
+sequence {a1 , ..., an }. Fourth, it can be applied to the Bellman optimality operator, TGv , where Gv is
+the “greedy” policy induced by v defined as Gv (a|s) = 1{a = argmaxa0 E[R + γv(S 0 )|s, a0 ]}. This
+idea can also be extended to an n-step greedy search operator, TGnv [v](s) = maxa1 ,...,an E[Rt+1 +
+... + γ n−1 Rt+n + γ n v(St+n )|St = s, At = a1 , ..., At+n = an ]. Finally, instead of applying value
+equivalence over a fixed set of value functions V, we can have a set Vt that varies over time—for
+example, Vt can be a singleton with an estimate of the value function of the current greedy policy.
+The two operators T and T̃ can also differ. For example, on the environment side we can use the
+optimal value function, which can be interpreted as T ∞ v = v ∗ [40, 34], while the approximate
+operator can be T̃πλ [34] or T̃Gnv [40]. We can also use approximate values T̃ v ≈ T v 0 where v 0 ≈ v,
+                                                                             t
+
+
+
+
+                                                                                                   8
+for example by applying n-step operators to approximate value functions, T̃ n v ≈ T n v 0 = T n T k v =
+T n+k v [26, 33] or T̃ n v ≈ T n v 0 = T n T̃ k v [16], or even to approximate policies, T̃ n va ≈ T n va0
+where va = π(a|s) ≈ π 0 (a|s) = va0 for all a ∈ A [33]. The table below characterises the type of
+value equivalence principle used in prior work. We conjecture that this captures the essential idea
+underlying each method for model-learning, acknowledging that we ignore many important details.
+    Algorithm         Operator T̃      Policies Π             Functions V
+    Predictron [34]   T̃ λ vt          None                   Value functions for pseudo-rewards
+    VIN [40]          T̃Gnv vt         Gvt                    Value function
+                            t
+    TreeQN [16]       T̃Gnnv vt        Gnvt                   Value function
+                           t
+ VPN [26]             T̃an1 ..an vt    {a1 , ..., an } ∼ πt   Value function
+ MuZero [33]          T̃an1 ...an vt   {a1 , ..., an } ∼ πt   Distributional value bins, policy components
+All of these methods, with the exception of VIN, sample the Bellman operator, rather than computing
+full expectations (c.f. (7)). In addition, all of the above methods jointly learn the state representation
+alongside a value-equivalent model based upon that representation. Only MuZero includes both many
+policies and many functions, which may be sufficient to approximately span the policy and function
+space required to plan in complex environments; this perhaps explains its stronger performance.
+7     Related work
+Farahmand et al.’s [14, 15] value-aware model learning (VAML) is based on a premise similar to
+ours. They study a robust variant of (6) that considers the worst-case choice of v ∈ V and provide the
+gradient when the value-function approximation ṽ is linear and the model p̃ belongs to the exponential
+family. Later, Farahmand [13] also considered the case where the model is learned iteratively. Both
+versions of VAML come with finite sample-error upper bound guarantees [14, 15, 13]. More
+recently, Asadi et al. [2] showed that minimizing the VAML objective is equivalent to minimizing the
+Wasserstein metric. Abachi et al. [1] applied the VAML principle to policy gradient methods. The
+theory of VAML is complementary to ours: we characterise the space of value-equivalent models,
+while VAML focuses on the solution and analysis of the induced optimization problem.
+Joseph et al. [22] note that minimizing prediction error is not the same as maximizing the performance
+of the resulting policy, and propose an algorithm that optimizes the parameters of the model rather
+than the policy’s. Ayoub et al. [3] proposes an algorithm that keeps a set of models that are consistent
+with the most recent value function estimate. They derive regret bounds for the algorithm which
+suggest that value-targeted regression estimation is both sufficient and efficient for model-based RL.
+More broadly, other notions of equivalence between MDPs have been proposed in the literature [12,
+28, 20, 31, 17, 23, 41, 29, 8, 42]. Any notion of equivalence over states can be recast as a form of
+state aggregation; in this case the functions mapping states to clusters can (and probably should) be
+used to enforce value equivalence (Remark 2). But the principle of value equivalence is more general:
+it can be applied with function approximations other than state aggregation and can be used to exploit
+structure in the problem even when there is no clear notion of state abstraction (Appendix A.1.2).
+In this paper we have assumed that the agent has access to a well-defined notion of state s ∈ S. More
+generally, the agent only receives observations from the environment and must construct its own state
+function—that is, a mapping from histories of observations to features representing states. This is
+an instantiation of the problem known as representation learning [43, 21, 9, 18, 45, 44, 19, 7]. An
+intriguing question which arises in this context is whether a model learned through value equivalence
+induces a space of “compatible” state representations, which would suggest that the loss (6) could also
+be used for representation learning. This may be an interesting direction for future investigations.
+
+8     Conclusion
+We introduced the principle of value equivalence: two models are value equivalent with respect to a
+set of functions and a set of policies if they yield the same updates of the former on the latter. Value
+equivalence formalizes the notion that models should be tailored to their future use and provides
+a mechanism to incorporate such knowledge into the model learning process. It also unifies some
+important recent work in the literature, shedding light on their empirical success. Besides helping
+to explain some past initiatives, we believe the concept of value equivalence may also give rise to
+theoretical and algorithmic innovations that leverage the insights presented.
+
+
+                                                        9
+Broader impact
+The bulk of the research presented in this paper consists of foundational theoretical results about the
+learning of models for model-based reinforcement learning agents. While applications of these agents
+can have social impacts depending upon their use, our results merely serve to illuminate desirable
+properties of models and facilitate the subsequent training of agents using them. In short, this work
+is largely theoretical and does not present any foreseeable societal impact, except in the general
+concerns over progress in artificial intelligence.
+
+Acknowledgements
+We would like to thank Gregory Farquhar and Eszter Vertes for the great discussions regarding
+the value equivalence principle. We also thank the anonymous reviewers for their comments and
+suggestions to improve the paper.
+
+References
+ [1] Romina Abachi, Mohammad Ghavamzadeh, and Amir massoud Farahmand. Policy-Aware
+     Model Learning for Policy Gradient Methods. arXiv preprint cs.AI:2003.00030, 2020.
+
+ [2] Kavosh Asadi, Evan Cater, Dipendra Misra, and Michael L. Littman. Equivalence Between
+     Wasserstein and Value-Aware Model-Based Reinforcement Learning. In FAIM Workshop on
+     Prediction and Generative Modeling in Reinforcement Learning, 2018.
+
+ [3] Alex Ayoub, Zeyu Jia, Csaba Szepesvári, Mengdi Wang, and Lin Yang. Model-Based Reinforce-
+     ment Learning with Value-Targeted Regression. In Proceedings of the International Conference
+     on Machine Learning (ICML), 2020.
+
+ [4] Andrew G. Barto, Richard S. Sutton, and Charles W Anderson. Neuronlike Adaptive Elements
+     That Can Solve Difficult Learning Control Problems. IEEE Transactions on Systems, Man, and
+     Cybernetics, pages 834–846, 1983.
+
+ [5] Marc Bellemare, Will Dabney, Robert Dadashi, Adrien Ali Taiga, Pablo Samuel Castro, Nicolas
+     Le Roux, Dale Schuurmans, Tor Lattimore, and Clare Lyle. A Geometric Perspective on
+     Optimal Representations for Reinforcement Learning. In Advances in Neural Information
+     Processing Systems, pages 4360–4371, 2019.
+
+ [6] Dimitri P. Bertsekas and John N. Tsitsiklis. Neuro-Dynamic Programming. Athena Scientific,
+     1996.
+
+ [7] Ondrej Biza, Robert Platt, Jan-Willem van de Meent, and Lawson LS Wong. Learning Discrete
+     State Abstractions with Deep Variational Inference. arXiv preprint arXiv:2003.04300, 2020.
+
+ [8] Pablo Samuel Castro. Scalable Methods for Computing State Similarity in Deterministic
+     Markov Decision Processes. In Proceedings of the AAAI Conference on Artificial Intelligence,
+     volume 34, pages 10069–10076, 2020.
+
+ [9] Dane Corneil, Wulfram Gerstner, and Johanni Brea. Efficient Model-Based Deep Reinforcement
+     Learning with Variational State Tabulation. arXiv preprint arXiv:1802.04325, 2018.
+
+[10] Will Dabney, André Barreto, Mark Rowland, Robert Dadashi, John Quan, Marc G. Belle-
+     mare, and David Silver. The Value-Improvement Path: Towards Better Representations for
+     Reinforcement Learning, 2020.
+
+[11] Robert Dadashi, Adrien Ali Taiga, Nicolas Le Roux, Dale Schuurmans, and Marc G. Bellemare.
+     The Value Function Polytope in Reinforcement Learning. In Proceedings of the International
+     Conference on Machine Learning (ICML), volume 97, pages 1486–1495, 2019.
+
+[12] Thomas Dean and Robert Givan. Model Minimization in Markov Decision Processes. In
+     AAAI/IAAI, pages 106–111, 1997.
+
+
+                                                  10
+[13] Amir-massoud Farahmand. Iterative Value-Aware Model Learning. In Advances in Neural
+     Information Processing Systems (NeurIPS), pages 9090–9101, 2018.
+[14] Amir-Massoud Farahmand, André Barreto, and Daniel Nikovski. Value-Aware Loss Function
+     for Model Learning in Reinforcement Learning. In Proceedings of the European Workshop on
+     Reinforcement Learning (EWRL), 2013.
+[15] Amir-Massoud Farahmand, André Barreto, and Daniel Nikovski. Value-Aware Loss Function
+     for Model-Based Reinforcement Learning. In Proceedings of the International Conference on
+     Artificial Intelligence and Statistics (AISTATS), volume 54, pages 1486–1494, 2017.
+[16] G Farquhar, T Rocktäschel, M Igl, and S Whiteson. TreeQN and ATreeC: Differentiable
+     Tree-Structured Models for Deep Reinforcement Learning. In 6th International Conference on
+     Learning Representations, ICLR 2018-Conference Track Proceedings, volume 6. ICLR, 2018.
+[17] Norm Ferns, Prakash Panangaden, and Doina Precup. Metrics for Finite Markov Decision
+     Processes. In UAI, volume 4, pages 162–169, 2004.
+[18] Vincent François-Lavet, Yoshua Bengio, Doina Precup, and Joelle Pineau. Combined Rein-
+     forcement Learning via Abstract Representations. In Proceedings of the AAAI Conference on
+     Artificial Intelligence, volume 33, pages 3582–3589, 2019.
+[19] Carles Gelada, Saurabh Kumar, Jacob Buckman, Ofir Nachum, and Marc G Bellemare. Deep-
+     MDP: Learning Continuous Latent Space Models for Representation Learning. In International
+     Conference on Machine Learning, pages 2170–2179, 2019.
+[20] Robert Givan, Thomas Dean, and Matthew Greig. Equivalence Notions and Model Minimization
+     in Markov Decision Processes. Artificial Intelligence, 147(1-2):163–223, 2003.
+[21] Maximillian Igl, Luisa Zintgraf, Tuan Anh Le, Frank Wood, and Shimon Whiteson. Deep
+     Variational Reinforcement Learning for POMDPs. In ICML 2018: Proceedings of the Thirty-
+     Fifth International Conference on Machine Learning, July 2018. URL http://www.cs.ox.
+     ac.uk/people/shimon.whiteson/pubs/iglicml18.pdf.
+[22] Joshua Joseph, Alborz Geramifard, John W Roberts, Jonathan P How, and Nicholas Roy. Rein-
+     forcement Learning with Misspecified Model Classes. In 2013 IEEE International Conference
+     on Robotics and Automation, pages 939–946. IEEE, 2013.
+[23] Lihong Li, Thomas J. Walsh, and Michael L. Littman. Towards a Unified Theory of State
+     Abstraction for MDPs. In Proceedings of the International Symposium on Artificial Intelligence
+     and Mathematics, pages 531–539, 2006.
+[24] Russell B. Millar. Maximum Likelihood Estimation and Inference. Hoboken: Wiley, 2011.
+[25] Volodymyr Mnih, Nicolas Heess, Alex Graves, and Koray Kavukcuoglu. Recurrent Models
+     of Visual Attention. In Advances in Neural Information Processing Systems (NIPS), pages
+     2204–2212, 2014.
+[26] Junhyuk Oh, Satinder Singh, and Honglak Lee. Value Prediction Networks. In Advances in
+     Neural Information Processing Systems, pages 6118–6128, 2017.
+[27] Ronald Parr, Lihong Li, Gavin Taylor, Christopher Painter-Wakefield, and Michael L. Littman.
+     An Analysis of Linear Models, Linear Value-Function Approximation, and Feature Selection for
+     Reinforcement Learning. In Proceedings of the International Conference on Machine Learning
+     (ICML), pages 752–759, 2008.
+[28] Pascal Poupart and Craig Boutilier. Value-Directed Compression of POMDPs. In Advances in
+     Neural Information Processing Systems (NIPS), pages 1547–1554. MIT Press, 2002.
+[29] Pascal Poupart and Craig Boutilier. Value-Directed Belief State Approximation for POMDPs.
+     CoRR, abs/1301.3887, 2013. URL http://arxiv.org/abs/1301.3887.
+[30] Martin L. Puterman. Markov Decision Processes—Discrete Stochastic Dynamic Programming.
+     John Wiley & Sons, Inc., 1994.
+
+
+                                                11
+[31] Balaraman Ravindran and Andrew G Barto. Approximate Homomorphisms: A Framework for
+     Non-Exact Minimization in Markov Decision Processes. 2004.
+[32] Stuart J. Russell and Peter Norvig. Artificial Intelligence: A Modern Approach. Pearson
+     Education, 3 edition, 2003.
+[33] Julian Schrittwieser, Ioannis Antonoglou, Thomas Hubert, Karen Simonyan, Laurent Sifre, Si-
+     mon Schmitt, Arthur Guez, Edward Lockhart, Demis Hassabis, Thore Graepel, et al. Mastering
+     Atari, Go, Chess and Shogi by Planning with a Learned Model. arXiv preprint arXiv:1911.08265,
+     2019.
+[34] David Silver, Hado van Hasselt, Matteo Hessel, Tom Schaul, Arthur Guez, Tim Harley, Gabriel
+     Dulac-Arnold, David Reichert, Neil Rabinowitz, Andre Barreto, et al. The Predictron: End-to-
+     End Learning and Planning. In Proceedings of the 34th International Conference on Machine
+     Learning-Volume 70, pages 3191–3199. JMLR. org, 2017.
+[35] Richard S. Sutton. Learning to Predict by the Methods of Temporal Differences. Machine
+     Learning, 3:9–44, 1988.
+[36] Richard S. Sutton and Andrew G. Barto.      Reinforcement Learning: An In-
+     troduction.   MIT Press, 2018.     URL https://mitpress.mit.edu/books/
+     reinforcement-learning-second-edition. 2nd edition.
+[37] Richard S Sutton, Doina Precup, and Satinder Singh. Between MDPs and Semi-MDPs: A
+     Framework for Temporal Abstraction in Reinforcement Learning. Artificial intelligence, 112
+     (1-2):181–211, 1999.
+[38] Richard S. Sutton, Csaba Szepesvári, Alborz Geramifard, and Michael Bowling. Dyna-Style
+     Planning with Linear Function Approximation and Prioritized Sweeping. In Proceedings of the
+     Conference on Uncertainty in Artificial Intelligence (UAI), page 528–536, 2008.
+[39] Csaba Szepesvári. Algorithms for Reinforcement Learning. Synthesis Lectures on Artificial
+     Intelligence and Machine Learning. Morgan & Claypool Publishers, 2010.
+[40] Aviv Tamar, Yi Wu, Garrett Thomas, Sergey Levine, and Pieter Abbeel. Value Iteration
+     Networks. In Advances in Neural Information Processing Systems, pages 2154–2162, 2016.
+[41] Jonathan Taylor, Doina Precup, and Prakash Panagaden. Bounding Performance Loss in
+     Approximate MDP Homomorphisms. In Advances in Neural Information Processing Systems
+     (NIPS), pages 1649–1656, 2009.
+[42] Elise van der Pol, Thomas Kipf, Frans A Oliehoek, and Max Welling. Plannable Approximations
+     to MDP Homomorphisms: Equivariance under Actions. In International Conference on
+     Autonomous Agents and MultiAgent Systems, 2020.
+[43] Manuel Watter, Jost Springenberg, Joschka Boedecker, and Martin Riedmiller. Embed to
+     Control: A Locally Linear Latent Dynamics Model for Control from Raw Images. In Advances
+     in Neural Information Processing Systems (NIPS), pages 2746–2754, 2015.
+[44] Amy Zhang, Zachary C Lipton, Luis Pineda, Kamyar Azizzadenesheli, Anima Anandkumar,
+     Laurent Itti, Joelle Pineau, and Tommaso Furlanello. Learning Causal State Representations of
+     Partially Observable Environments. arXiv preprint arXiv:1906.10437, 2019.
+[45] Marvin Zhang, Sharad Vikram, Laura Smith, Pieter Abbeel, Matthew Johnson, and Sergey
+     Levine. SOLAR: Deep Structured Representations for Model-Based Reinforcement Learning.
+     In International Conference on Machine Learning (ICML), pages 7444–7453. PMLR, 2019.
+
+
+
+
+                                               12
+                The Value-Equivalence Principle
+            for Model-Based Reinforcement Learning
+                                Supplementary Material
+
+        Christopher Grimm                     André Barreto, Satinder Singh, David Silver
+    Computer Science & Engineering                            DeepMind
+       University of Michigan             {andrebarreto,baveja,davidsilver}@google.com
+        crgrimm@umich.edu
+
+In this supplement we give details of our theoretical results and experiments that had to be left out
+of the main paper due to space constraints. We prove our theoretical results and provide a detailed
+description of our experimental procedure. Importantly, we present an illustrative example showing
+how value equivalence (VE) may lead to a better solution for a Markov decision process (MDP) than
+maximum-likelihood estimate (MLE). We show this to be true both in the exact case, when there exist
+a value-equivalent model in the model class considered, and in the approximate case, when such a
+model does not exist in the model class. Our appendix is organized as follows:
+
+        • Section A.1.1 contains derivations of the properties and propositions presented in the main
+          text.
+        • Section A.1.2 contains a sequence of examples using a toy MDP that illustrate points made
+          in the discussion surrounding Propositions 3 and 4. Moreover, we include an additional
+          result which illustrates a situation in which approximate VE models can outperform the
+          MLE model.
+        • Section A.2 provides a detailed outline of the pipeline used across our experiments in the
+          main text. We also report several additional results that had to be left out of the main paper
+          due to space constraints.
+
+The numbering of equations, figures and citations resume from what is used in the main paper.
+
+A     Appendix
+A.1     Proofs of theoretical results and illustrative examples
+
+A.1.1    Proofs
+Property 1. Given M0 ⊆ M, we have that M0 (Π, V) ⊆ M(Π, V).
+
+Proof. This result directly follows from Definitions 1 and 2.
+Property 2. M(Π, V) either contains m∗ or is the empty set.
+
+Proof. M(Π, V) ⊆ M(Π, V) = {m∗ } (Property 1).
+Property 3. Given Π0 ⊆ Π and V 0 ⊆ V, we have that M(Π, V) ⊆ M(Π0 , V 0 ).
+
+Proof. We will show the result by contradiction. Suppose there is a model m̃ ∈ M(Π, V) such that
+   / M(Π0 , V 0 ). This means that there exists a π ∈ Π0 and a v ∈ V 0 for which T̃π v 6= Tπ v. But
+m̃ ∈
+since Π0 ⊆ Π and V 0 ⊆ V, it must be the case that π ∈ Π and v ∈ V, which contradicts the claim
+that m̃ ∈ M(Π, V).
+Property 4. If m∗ ∈ M, then m∗ ∈ M(Π, V) for all Π and all V.
+
+Proof. m∗ ∈ M(Π, V) ⊆ M(Π, V) (Property 3).
+
+
+                                                   13
+Proposition 1. For discrete Π and V, we have that M(Π, V) = M(p-span(Π) ∩ Π, span(V)).
+
+                                                                             |Π|
+        Pπ ∈ p-span(Π) ∩ Π. Based on (3), we know that there exists an αs ∈ R such that
+Proof. Let
+π(·|s) = i αsi πi (·|s), where πi ∈ Π. Thus, for m̃ ∈ M(Π, V), we can write
+                                                                         0
+                    T̃π [v](s)
+                           =ER A∼π(·|s),S 0 ∼p̃(·|s,A) [r̃(s, A) + γv(S0 )]
+                           = R π(a|s)E  S 0 ∼p̃(·|s,a) [r̃(s, a) + γv(S )] da
+                                                                                0
+                               P
+                           = P i αsi R i (a|s)ES 0 ∼p̃(·|s,a) [r̃(s, a) + γv(S 0)] da
+                                       π
+                           = Pi αsi πi (a|s)ES 0 ∼p̃(·|s,a) [r̃(s, a) + γv(S )] da
+                           = Pi αsi EA∼πi (·|s),S 0 ∼p̃(·|s,a) [r̃(s, a) + γv(S 0 )]
+                           = i αsi T πi [v](s).
+
+Let v ∈ span(V). We know there is a β ∈ R|V| such that v = i βi v i , with vi ∈ V.
+                                                                  P
+
+                                                                                   0
+                                                                        P
+                 T̃π [v](s) = EPA∼π(·|s),S 0 ∼p̃(·|s,A) [r̃(s, A) + γ i βi vi (S0 )]
+                            = i βi EA∼π(·|s),S 0 ∼p̃(·|s,A) [r̃(s, A) + γvi (S )]
+                               P
+                            = i βi T̃π [vi ](s).
+
+
+
+In order to prove Proposition 2 we will need four lemmas which we state and prove below.
+Lemma 1. For arbitrary matrices A ∈ Rk×n , C ∈ Rm×` , we can construct a vector-space
+B = {B ∈ Rn×m : ABC = 0} where 0 denotes a k × ` matrix of zeros. It follows that
+                                 H-dim[B] = nm − rank(A) · rank(C).                                            (8)
+
+Proof. We begin by converting the condition ABC = 0 into a matrix-vector product. Let ai and cj
+denote the i’th row of A and j’th column of C respectively. Observe that (ABC)ij = ai Bcj =
+       i j
+P
+  x,y ax cy B xy , which implies that
+                                        X
+                       ABC = 0 ⇐⇒           aix cjy B xy = 0 ∀i ∈ [k], j ∈ [`]              (9)
+                                                x,y
+
+where [k] denotes {1, . . . , k}.
+For each (i, j) pair, the above expression is suggestive of a dot-product between two n × m
+vectors: a combination of ai and cj , and a “flattened” version of B. Define the former com-
+bination of vectors as dij = [ai1 cj1 , ai1 cj2 , · · · , ain cjm ]> ∈ Rnm×1 , and stack them as rows as:
+D = [d11 , d12 , · · · , dnm ]> ∈ Rk`×nm . To flatten B, simply define b = [B 11 , B 12 , · · · , B nm ]> ∈
+Rnm×1 .
+We now have that ABC = 0 ⇐⇒ Db = 0. Moreover, unravelling the matrices in B does not
+change the dimension of the space, thus:
+                  H-dim[B] = H-dim[{b ∈ Rnm×1 : Db = 0}] = nm − rank(D)                                      (10)
+where the last equality comes from a application of the rank-nullity theorem.
+Finally notice that the construction of dij can be thought of as vertically stacking n copies of cj
+each scaled by a different entry in ai . We can also find scaled copies of ai by cjk in dij by selecting
+indices from the combined vector at regular intervals of m: dij                j    i
+                                                                k+(`−1)m = ck · a` for ` ∈ {1, . . . n}.
+
+This means that scaled copies of both ai and cj can be found by selecting specific groups of
+indices in dij . It follows that if a1 , . . . , an are linearly independent then so are d1j , . . . , dnj for
+any j. And similarly, if c1 , . . . , cm are linearly independent then so are di1 , . . . , dim for any i.
+Hence if a1 , . . . an and c1 , . . . , cm are both linearly independent sets, then so is d11 , d12 , . . . , dnm .
+Since these ai and cj vectors form the rows and columns of rank n and m matrices: A and C,
+their corresponding sets of row and column vectors are linearly independent. Thus we have that
+rank(D) = rank(A) · rank(C), completing the proof.
+Lemma 2. For any c and Y + c = {y + c : y ∈ Y} it follows that dim[Y + c] = dim[Y].
+
+
+                                                       14
+Proof.
+         dim[Y + c] =          min            H-dim[W] =        min          H-dim[W] = dim[Y]
+                        (V,c0 ):Y+(c+c0 )⊆W                (W,c0 ):Y+c0 ⊆W
+
+
+
+
+Lemma 3. If Y is a vector-space then H-dim[Y] = dim[Y].
+
+Proof. Recall the definition of dim[Y]:
+                                  dim[Y] =        min        H-dim[W]
+                                               (W,c):Y+c⊆W
+
+where W is a vector-space. By choosing W = Y and c = 0 we see that dim[Y] ≤ H-dim[Y].
+Suppose then that dim[Y] < H-dim[Y]. This implies that there is a vector space W and offset c
+with d = H-dim[W] < H-dim[Y] and Y + c ⊆ W. This means that for every y ∈ Y: y + c =
+Pd      y
+   i=1 αi w i for some αy where w1:d are a basis of W. Since Y is a vector space it must contain the
+                     Pd1:d 0                                                   Pd
+0 vector, hence c = i=1 αi wi . Accordingly any y ∈ Y can be written as y = i=1 (αiy − αi0 )wi .
+However, this is a contradiction since H-dim[W] < H-dim[Y]. Hence dim[Y] = H-dim[Y].
+
+Lemma 4. If X ⊆ Y then dim[X ] ≤ dim[Y].
+
+Proof. If X ⊆ Y then for any c, X + c ⊆ Y + c. Because of the above, for any vector-space W:
+W ⊇ Y + c =⇒ W ⊇ X + c, hence: {(W, c) : X + c ⊂ W} ⊇ {(W, c) : Y + c ⊂ W}. Notice
+that this last set-relation corresponds the set of vector-spaces that dim[·] is minimizing over for X
+and Y respectively. Hence dim[X ] ≤ dim[Y].
+
+Proposition 2. Let Π be a set of m pointwise linearly independent policies π i ∈ R|S||A| and let V
+be a set of k linearly independent vectors v i ∈ R|S| . Then,
+                                  dim [P(Π, V)] ≤ |S| (|S||A| − mk) .
+
+Proof. First note that if π i ∈
+                              / p-span(Π \ {π i }) then π i ∈
+                                                            / span(Π \ {π i }). Hence, pointwise linear
+independence implies linear independence.
+Since |S| and |A| are finite, we can assume that A = {1, . . . , |A||} and S = {1, . . . , |S|}.
+For any transition probability kernel p̃(s0 |s, a) we can construct matrix P̃ ∈ R|S||A|×|S| with
+P̃ (a−1)|S|+s,s0 = p̃(s0 |s, a). Denote the constructed matrix corresponding to the true dynamics
+as P . For any π i we can construct a matrix Πi ∈ R|S|×|S||A| with (Πi )s,(a−1)|S|+s = πi (a|s).
+Vertically stack these m Πi matrices to construct Π ∈ Rm|S|×|S||A| . Additionally we construct
+V ∈ R|S|×k with V j,` = (v ` )j . Note that P(Π, V) = {P̃ ∈ P : Π(P̃ − P )V = 0}. Define the
+sets X = {X ∈ R|S||A|×|S| : P XV = 0} and Y = {P̃ ∈ R|S||A|×|S| : Π(P̃ − P )V = 0}.
+Note the following three facts:
+
+      1. dim[X ] = dim[Y] since our notion of dimension is translation-invariant (Lemma 2).
+      2. dim[X ] = H-dim[X ] since X is a vector-space (Lemma 3).
+      3. P(Π, V) ⊆ Y which implies that dim[P(Π, V)] ≤ dim[Y] (Lemma 4).
+
+Taken together this gives us that
+                                dim[P(Π, V)] ≤ dim[Y] = H-dim[X ].
+
+We can now apply Lemma 1 to obtain dim[X ] = |S|2 |A| − k · rank(Π). Notice that rank(Π) =
+min{|S||A|, m|S|}. Thus dim[P(Π, V)] ≤ |S|(|S||A| − mk) as needed.
+
+Proposition 3. The maximum-likelihood estimate of p∗ in P may not belong to a P(Π, V) 6= ∅.
+
+
+                                                   15
+Proof. Suppose we are trying to estimate a transition matrix P ∈ Rn×n and choose to use one
+parameter θi ∈ R per row. Specifically, we parametrize the distribution on the i-th row as
+                  p̃ii = θi and p̃ij = (1 − θi )/(n − 1), for i 6= j, with θi ∈ [0, 1],
+where pij = p(sj |si ). We can then write the expected likelihood function for θ ∈ Rn as
+                         P h              P                        P                    i
+             m(θ) = i pii ln θi + j6=i pij ln(1 − θi ) − j6=i pij ln(n − 1)
+                         P
+                        = i [pii ln θi + (1 − pii ) ln(1 − θi ) − (1 − pii ) ln(n − 1)] ,
+which leads to the likelihood equation
+                  ∂m(θ)   pii   1 − pii   pii (θi − 1) + (1 − pii )θi    θi − pii
+             0=         =     +         =                             =             .
+                   θi     θi    θi − 1             θi (θi − 1)          θi (θi − 1)
+The MLE solution is thus to have θi = pii for i = 1, 2, ..., n. This means that the solution provided
+by MLE will not be exact if and only if
+                           pij 6= pik for any (i, j, k) such that i 6= j 6= k.                    (11)
+Now, suppose we have V = {v} with vi = 1 for some i and vj = 0 for j 6= i. In this case it is
+possible to get an exact value-equivalent solution—that is, P v = P̃ v— by making θi = pii and
+θj = 1 − (n − 1)pii for j 6= i, regardless of whether (11) is true or not.
+Proposition 4. Suppose v ∈ V 0 =⇒ Tπ v ∈ V 0 for all π ∈ Π. Let p-span(Π) ⊇ Π and
+span(V) = V 0 . Then, starting from any v 0 ∈ V 0 , any m̃ ∈ M(Π, V) yields the same solution as m∗ .
+
+
+Proof. Denote the Bellman operator under a policy that always selects action a as Ta , the greedy
+Bellman operator as T v = maxa Ta v and the Bellman operator under a policy π as Tπ , as before.
+Let T (n) v represent n successive applications of operator T on value v.
+Note that for any v ∈ V we can construct a πv (s) = argmaxa (Ta v)(s) such that T v = maxa Ta v =
+Tπv v. This implies that the greedy Bellman operator is included in the assumption of our proposition:
+
+                                         v ∈ V 0 =⇒ T v ∈ V 0 .                                   (12)
+We now begin by showing that:
+                       T (n) v = T̃ (n) v ∈ V 0 =⇒ T (n+1) v = T̃ (n+1) v ∈ V 0                   (13)
+for any v ∈ V and any n > 0. Assume that T (n) v = T̃ (n) v ∈ V 0 . Since T (n) v ∈ V 0 and
+V 0 = span(V), we can use use value equivalence to obtain:
+                                         Ta T (n) v = T̃a T (n) v.
+for any a ∈ A. Next, since T (n) v = T̃ (n) v we can write:
+                                         Ta T (n) v = T̃a T̃ (n) v.                               (14)
+
+Since (14) holds for any a ∈ A, we can write:
+                      T (n+1) v = max Ta T (n) v = max T̃a T̃ (n) v = T̃ (n+1) v.
+                                     a                     a
+
+We know from (12) that the fact that T    (n)
+                                                v ∈ V implies that T (n+1) v ∈ V 0 . Thus we have shown
+                                                     0
+
+that (13) is true.
+Finally, by choosing v ∈ V 0 and using analogous reasoning as as above, we can show that Ta v = T̃a v
+and T v = maxa Ta v = maxa T̃a v = T̃ v, and since v ∈ V 0 , T̃ v = T v ∈ V 0 . Thus T (n) v = T (n) v
+for all n ∈ N. This is sufficient to conclude that
+                              ṽ ∗ = lim T̃ (n) v 0 = lim T (n) v 0 = v ∗ ,
+                                    n→∞                   n→∞
+as needed.
+
+
+A.1.2   Examples with a simple MDP
+
+
+                                                     16
+Consider the 3 state MDP with states s1 , s2 , s3 and actions
+A = {a1 , a2 }. Transitioning to state s1 always incurs a
+reward of 1, taking any action in states s2 and s3 always
+results in transitioning to s1 and taking action a ∈ A
+from s1 transitions among the other states according to
+action-dependent distribution (pa11 , pa12 , pa13 ). This MDP
+is depicted in Figure 5. We now use this MDP to illustrate
+several points made in the main text.
+                                                                                    Figure 5
+Closure under Bellman updates We now address the
+discussion surrounding Proposition 4 in the main text.
+Consider a the following two-dimensional subspace of value functions R = {[x, y, y]> : x, y ∈ R}.
+We now show that, for the MDP described above, R exhibits closure under arbitrary Bellman updates.
+For an arbitrary policy π : S 7→ P(A) the Bellman update for a value function v ∈ R3 is given by
+T π v = Rπ + γP π v where
+       "P                a #        "P               a                   a                   a #
+                                                         P                    P
+           a∈A π(a|s1 )p11              a∈A π(a|s1 )p11    a∈A π(a|s2 )p12      a∈A π(a|s3 )p13
+  π                             π
+R =              1           ,P =             1                   0                   0
+                 1                            1                   0                   0
+
+Suppose v ∈ R, then v = [a, b, b]> for some a, b ∈ R. Notice that for such a value function the
+following holds:
+                                " π
+                                 R1 + γ[aP π11 + b(1 − P π11 )]
+                                                               #
+                       T πv =               1 + γa               ∈ R,
+                                            1 + γa
+thus we have illustrated that the two-dimensional subspace R is closed under arbitrary Bellman
+updates in our 3 state MDP. This means that, once a sequence v 1 , v 2 = Tπ v 1 , v 3 = Tπ0 v 2 ... reaches
+a v i ∈ R, it stays in R. We can then exploit this property finding value-equivalent models with
+respect to R, as we show next.
+
+A model class for which exact VE outperforms MLE We now provide an example of the scenario
+discussed around Proposition 3 in the main text by examining the setting where a model, from a
+restricted class, must be learned to approximate the dynamics of our MDP. We restrict our model class
+by requiring that for each action a ∈ A we represent (pa11 , pa12 , pa13 ) as ((1 − θa )/2, θa , (1 − θa )/2).
+Before continuing we note a few properties of value functions of our MDP. Notice that for any v π we
+can write:                     X
+                        v π1 =      π(a|s1 )[pa11 (1 + γv π1 ) + (1 − pa11 )(γ 2 v π1 )],
+                                a∈A
+                         v π2 = 1 + γv π1 ,
+                         v π3 = 1 + γv π1 ,
+which illustrates that v π exclusively depends on the value of P π11 ≡                      a
+                                                                            P
+                                                                               a∈A π(a|s1 )p11 .
+First we consider the MLE solution to this problem: it can be easily shown (see the proof of
+Proposition 3) that, for the model class defined above, θa = pa12 for all a ∈ A maximizes the
+likelihood. However notice that this implies that our approximation of pa11 equals (1 − pa12 )/2 which
+is clearly not true in general. Thus, there are settings of (pa11 , pa12 , pa13 ) and policies for which the
+value function produced by MLE, ṽ π , is not equivalent to the true value function v π .
+Next we consider learning a value-equivalent model with the same restricted model class. Suppose
+we wish our model to be value equivalent to value v = [1, 0, 0]> and all policies.
+                                                           a                       a
+Note that any VE model with respect to V = {v}: {P̃ }a∈A , must satisfy P̃ v = P a v. By requiring
+value equivalence with just v we have:
+                                         " a # " a #
+                                   a
+                                          p̃11     p11
+                                 P̃ v = p̃a21 = 1 = P a v
+                                          p̃a31     1
+which implies that p̃a11 = p11 , p̃a21 = p̃a31 = 1 and p̃a22 = p̃a23 = p̃a32 = p̃a33 = 0 for all a ∈ A.
+
+
+                                                      17
+Taking these constraints together restricts the class of VE models to those of the form:
+                                              " a
+                                               p11 p̃a12 p̃a13
+                                                               #
+                                       P̃ = 1          0    0
+                                                1      0    0
+where p̃a1i are “free variables” for all i = 2, 3 and a ∈ A.
+Notice that when pa11 ≤ 0.5 for all a ∈ A, we can find a value equivalent model by setting:
+(1 − θa )/2 = pa11 . This means that the values produced by these value equivalent models exactly
+match those of the environment: ṽ π = v π for all π (and thus the solution of this model also coincides
+with the optimal value function, ṽ ∗ = v ∗ ).
+
+A model class for which approximate VE outperforms MLE In the previous example we showed
+that it is possible to have an MDP and a restricted model class such that VE models are able to
+perfectly estimate v ∗ while MLE models fail to do so. Notice that in this example a value equivalent
+model actually existed, which is not guaranteed in general. We now show a related example where, in
+spite of an exactly value equivalent model not existing, an agent trained using an approximate value
+equivalent model will outperform its MLE counterpart.
+We use our example MDP from before, shown in Figure 5, and denote its actions A = {a, b} for
+later notational convenience. We set our environment’s transition dynamics accordingly: pa ≡
+(pa11 , pa12 , pa13 ) = (0.6, 0.4, 0.0) and pb ≡ (pb11 , pb12 , pb13 ) = (0.4, 0.2, 0.4). We also use the same
+model class as above: (p̃i11 , p̃i12 , p̃i13 ) = (0.5(1 − θi ), θi , 0.5(1 − θi )) for each i ∈ A, being mindful
+of the boundary conditions θi ∈ [0, 1].
+As we saw in the previous example, the MLE estimator for this problem will produce the following
+approximations: paMLE = (0.3, 0.4, 0.3), pbMLE = (0.4, 0.2, 0.4).
+We now consider what an approximate VE model will produce using the same value as before:
+v = [1, 0, 0]> and all policies. Recall that we’re optimizing the following loss:
+          3
+        X X             j                        X
+                    ((P̃ v)i − (P j v)i ))2 =             (p̃j11 − pj11 )2 + ((p̃j12 + p̃j13 ) − (pj12 + pj13 ))2
+      j∈{a,b} i=1                               j∈{a,b}
+                                                 X
+                                            =             (p̃j11 − pj11 )2 + ((1 − p̃j11 ) − (1 − pj11 ))2
+                                                j∈{a,b}
+                                                 X
+                                            =             2(p̃j11 − pj11 )2
+                                                j∈{a,b}
+
+                                            = 2(p̃a11 − pa11 )2 + 2(p̃b11 − pb11 )2 .
+
+The form of this loss indicates that VE will attempt to minimize the MSE of p̃a11 and p̃b11 separately.
+Notice that for action a, we cannot perfectly estimate p11 due to the boundary conditions on θa .
+However, VE will still find the closest possible p̃11 that respects the boundary condition, giving:
+p̃aVE = (0.5, 0.0, 0.5), p̃bVE = (0.4, 0.2, 0.4).
+We now display these models together in the following table:
+
+                                        p̃a11   p̃a12     p̃a13    p̃b11   p̃b12   p̃b13
+                               MDP      0.6     0.4       0.0      0.4     0.2     0.4
+                               MLE      0.3     0.4       0.3      0.4     0.2     0.4
+                               VE       0.5     0.0       0.5      0.4     0.2     0.4
+
+Notice that when optimally planning on this MDP, an agent can obtain the most reward by transitioning
+from s1 to s1 as often as possible. The agent can do this taking the action among {a, b} that is mostly
+likely to induce a self-transition each time it is at s1 . In the true environment and the VE model this
+action is a. However, notice that the MLE model would instead prefer the sub-optimal action b, since
+(p̃bMLE )11 > (p̃aMLE )11 .
+This is a concrete example where VE outperforms MLE even though there is no value-equivalent
+models in the model class considered (that is, VE can be enforced only approximately).
+
+
+                                                          18
+A.2     Experimental details
+
+
+
+
+                      (a) Catch             (b) Four Rooms              (c) Cart-pole
+
+Figure 6: (a) Catch: the agent has three actions corresponding to moving a paddle (orange) left, right
+and staying in place. Upon initialization, a ball (blue) is placed at a random square at the top of the
+environment and at each step it descends by one unit. Upon reaching the bottom of the environment
+the ball is returned to a random square at the top. The agent receives a reward of 1.0 if it moves its
+paddle and intercepts the ball. (b) Four Rooms: the agent (orange) has four actions corresponding to
+up, down, left and right movement. When the agent takes an action, it moves in its intended direction
+with 90% of the time and in an random other direction otherwise. There is a rewarding square in
+the right top corner (green). If the agent transitions into this square it receives a reward of 1.0. (c)
+Cart-pole: In Cart-pole, the agent may choose between three actions: pushing the cart to the left,
+right or not pushing the cart. There is a pole balanced on top of the cart that is at risk of tipping over.
+The agent is incentivized to keep the pole up-right through a reward of cos(θ) at each step where θ is
+the angle of the pole (θ = 0 implies the pole is perfectly up-right). If the pole’s height drops below a
+threshold, the episode terminates and the agent receives a reward of 0.0. The cart itself is resting on a
+table; if it falls off the table, the episode similarly terminates with a reward of 0.0.
+
+
+A.2.1     Environment description
+The environments used in our experiments are described in depth in Figure 6. In both Catch and Four
+Rooms a tabular representation is employed in which each of the environment’s finitely many states
+(250 and 68, respectively) is represented by an index. In Cart-pole we have a continuous state space
+S ⊂ R5 (so |S| = ∞). Each state s ∈ R5 consists of the cart position, cart velocity, sine / cosine of
+pole angle, and pole’s angular velocity.
+
+A.2.2     Experimental pipeline
+As mentioned in the main text, a common experimental pipeline is used across all of our results, with
+slight variations depending upon the experiment type and environment. This pipeline is described at
+a high-level below:
+
+       (i) Data collection: Data is collected using a policy which selects actions uniformly at random.
+      (ii) Model training: The collected data is used to train a model.
+      (iii) Policy construction: The model is used to produce a policy.
+      (iv) Policy evaluation: The policy is evaluated to assess the quality of the model.
+
+We now discuss steps (ii), (iii) and (iv) in detail.
+
+(ii) Model training All of our experiments involve restricting the capacity of the class of models
+that the agent can represent: M. In general we restrict the rank of the models in M, but, depending
+upon the nature of the model, this restriction is carried in different ways.
+
+        1. Tabular models: On domains with |S| < ∞, we employ tabular models. In what follows,
+           n × m matrices referred to as “row-stochastic” are ensured to be as such by the following
+           parameterization:
+            (a) A matrix F ∈ Rn×m is sampled with entries F ij ∼ Uniform([−1, 1]).
+
+
+                                                       19
+          (b) A new matrix P F is produced by applying row-wise softmax operations with tempera-
+              ture τ = 1 to F :
+                                                       exp(F ij )
+                                          (P F )ij = P               .
+                                                        k exp(F ik )
+               Here, F can be thought of as the parameters of P F , which often will suppress as P̃
+               for clarity.
+                                                                                             1        |A|
+         That is, a model is represented by |A| |S| × |S| row-stochastic matrices: P̃ , . . . , P̃ . We
+                                                                                     a
+         ensure that each of these matrices has rank k by factoring it as follows: P̃ = D a K a where
+         D a ∈ R|S|×k , K a ∈ Rk×|S| and both are row-stochastic as well.
+      2. Neural network models: On domains with |S| = ∞ we instead use a neural network
+         parameterized by θ: fθ : (S, A) 7→ (S, R). fθ takes a state and action as input and outputs
+         an approximation of the expected next state and next reward. As an analogue to the rank
+         restriction applied in the tabular case, we restrict the rank of weight matrices in all fully-
+         connected layers in fθ . Denote a fully-connected layer in fθ as L(x) = σ(W x + b) where
+         σ(·) is an activation function, W is a weight matrix and b is a bias term. We restrict fθ by
+         replacing each L(x) with Lk (x) = σ((DK)x + b) where D, K ∈ R|S|×k , Rk×|S| .
+The models with the restrictions above are trained based on data collected by a policy that selects
+actions uniformly at random. With a small abuse of notation, denote the collected data as D =
+(si , ai , ri , s0i )N
+                     i=1 . We will now describe how this data is used to train models in different contexts.
+
+      1. Tabular models: When training a tabular model with capacity restricted to rank k, we use
+         the following expressions:
+          (a) Reward: In our experiments rewards are represented in the same way for both VE and
+              MLE models:
+                                                       ri 1{si = s, ai = a}
+                                                PN
+                                       R̃s,a = Pi=1                         ,
+                                                    i=1 1{si = s, ai = a}
+                                                    N
+
+              where 1{·} is the indicator function.
+          (b) Transition dynamics (MLE): To learn the transition dynamics we first parameterize
+                 a
+              P̃ = D a K a for all a ∈ A, where D a and K a are row-stochastic matrices (see
+              item 1 in the section “Restricting Model Capacity” above). Because we are assuming S
+              to be finite, we can identify each state s ∈ S by an index. Let δ(s) ∈ {1, ..., |S|} be an
+                                                                           a
+              index that uniquely identifies state s. We then compute P̃ = D a K a by minimizing
+                                                     a        a
+              the following loss with respect to D and K :
+                                                     N
+                                            a
+                                                           1{ai = a} log (Da K a )δ(si )δ(s0i ) ,
+                                                     X
+                             `˜p,D (P a , P̃ ) ≡ −
+                                                                                                
+                                                     i=1
+
+               where (D a K a )ij is the element in the i-th row and j-th column of matrix D a K a . Note
+               that the expression above is the empirical version of expression (5) in the paper [15].
+           (c) Transition dynamics (VE): In the VE setting we have a set of value functions and
+                                                                               π
+               policies: V and Π. We have one transition matrix P̃ associated with each policy
+               π ∈ Π. As discussed in Section 5, in our experiments we used Π = {π a }a∈A , where
+               π a (a|s) = 1 for all s ∈ S. Thus, we end up with the same parameterized probability
+                                        a
+               matrices as above: P̃ = D a K a . Let Dia ⊆ D be the sample transitions starting in
+               state i where action a was taken, that is, (sj , aj , rj , s0j ) ∈ Dia if and only if δ(sj ) = i
+                                                 a
+               and aj = a. We computed P̃ = D a K a by minimizing the following loss with
+                             a         a
+               respect to D and K :
+                                                                                                         2
+                                    a     XX          1         X                     X
+                  `πa ,V,D (P a , P̃ ) ≡                                   vδ(s0 ) −     (D a K a )ij vj  .
+                                          i,a
+                                                    |D ia |       0                    j
+                                             v∈V              (s,a,r,s )∈Dia
+
+               Note that the expression above corresponds to equation (7) when learning transition
+               matrices associated with policies {π a }a∈A in an environment with finite state space S
+               (where states s can be associated with an index i) and p = 2.
+
+
+                                                      20
+      2. Neural network models: When training a neural network model with capacity restrictions
+         construct a network fθ : (S, A) 7→ (S, R). The network is fully connected and takes the
+         concatenation of S with the one-hot representation of A as input. For a given (s, a) pair we
+         denote it’s output as s̃0s,a , r̃s,a
+                                          0
+                                              = fθ (s, a). In all cases we train the neural network model
+         by sampling mini-batches uniformly from D. It is important to note that we only use these
+         neural network models on deterministic domains (e.g., Cart-pole) meaning that the output
+         of the model, s̃0 represents a single state rather than an expectation over states.
+          (a) Reward: For both VE and MLE models we train our neural network models to
+              accurately predict the reward associated with each state action transition:
+                                                          N
+                                                          X
+                                             `r,D (θ) =         (r̃si ,ai − ri )2 .
+                                                          i=1
+
+          (b) Transition dynamics (MSE): We learn models by encouraging fθ to accurately predict
+              the next state:
+                                                   N
+                                                   X
+                                      `s0 ,D (θ) =   (s̃0si ,ai − s0i )2 .
+                                                          i=1
+          (c) Transition dynamics (VE): For VE models use (7), disregarding reward terms to give:
+                                                    n X
+                                                    X
+                                       `V,D (θ) =             (v(s̃si ,ai ) − v(s0i ))2 .
+                                                    i=1 v∈V
+
+
+(iii) Policy construction In each experiment we present, after a model is constructed, we subse-
+quently use it to construct a policy. The manner in which we do this varies based upon the type of the
+experiment and the nature of the environment. There are three mechanisms for constructing policies
+from models:
+
+      1. Value iteration: For experiments with V = V (which are performed only with tabular
+         models), we use the learned model m̃ = (r̃, p̃) to perform value iteration until convergence,
+         yielding ṽ ∗ [30]. Here ṽ ∗ represents the optimal value functionP of the model m̃. We then
+         produce a policy according to π(s) = argmaxa (r̃(s, a) + γ s0 p̃(s0 |s, a)ṽ ∗ (s0 )).
+      2. Approximate policy iteration with least squares temporal-difference learning (LSTD):
+         For experiments on environments with finite S and V = Ṽ we used policy iteration combined
+         with least square policy evaluation using basis {φi }di=1 . Specifically, each iteration of policy
+         iteration involved the following steps:
+          (a) Collect experience tuples using the previous policy, π, leading to D =
+              (si , ai , ri , s0i )ni=1 .
+          (b) Replace the reward and next-states with those predicted by the model: r̃i , s̃0i =
+               fθ (si , ai ), leading to D0 = (si , ai , r̃i , s̃0i )ni=1 .
+                                      Pd
+          (c) Learn vw (s) = i=1 wi φi (s) ≈ vπ using LSTD with D0 .
+          (d) Construct a new policy π(s) = argmaxa (r̃s,a +γvw (s̃0s,a )) where r̃s,a , s̃0s,a are sampled
+               from the trained model conditioned on state s and action a.
+         This procedure is repeated for a fixed number of iterations.
+      3. Deep Q-networks (DQN): For experiments with V = Ṽ and infinite S we use Double Q-
+         Learning to produce policies. We incorporate our learned model, fθ , by replacing elements
+         in the replay buffer (s, a, r, s0 ) with (s, a, r̃s,a , s̃0s,a ) where r̃s,a , s̃0s,a = fθ (s, a).
+
+(iv) Policy evaluation There are two methods to evaluate the policies resulting from the policy
+construction stage described above:
+
+      1. For policies produced using value iteration or policy iteration plus LSTD the ensuing policy,
+         π, is exactly evaluated on the true environment, yielding vπ (s). Then the average value of
+         vπ (s) over all states is reported.
+      2. For policies produced using DQN, the average return over the last 100 episodes of training
+         is reported.
+
+
+                                                    21
+A.2.3   Classes of experiments
+In addition to varying the capacity of M, there are two primary classes of experiments that were run
+in our paper that assess different choices of V. We distinguish between these two classes below:
+
+span(V) ≈ V̈, Ṽ = V, Π = Π: In these experiments we consider that there is no limitation
+on the agent’s ability to represent value functions, and focus on achieving value equivalence with
+respect to the polytope of value functions V̈ induced by the environment. We enable the agent to
+represent arbitrary functions in V by restricting ourselves to tabular environments and using dynamic
+programming to perform exact value iteration in our Policy Construction step. We approximate the
+value polytope by randomly sampling deterministic policies: {π1 , . . . , πn } and evaluating them (again
+using dynamic programming) to produce {vπ1 , . . . , vπn }. We then choose V = {vπ1 , . . . , vπn }. In
+this setting we vary the number of policies generated.
+Corresponding experiments: the experiments in this class vary two dimensions: (1) the rank of the
+model and (2) the number of policies generated. In Figures 3(a) and 3(b) we depict plots for the Four
+Rooms environment that fix the number of policies while varying the rank of the model and plots that
+fix the rank of the model while varying the number of policies, respectively. Figures 3(c) and 3(d) are
+analogous plots for the Catch environment.
+
+span(V) ≈ Ṽ, Π = Π: In these experiments we explore the setting described in Remark 2. We
+assume that the agent has variable ability to represent value functions, Ṽ, and attempt to learn a model
+in M(Ṽ, Π). From Proposition 1 we only need to find V such that span(V) ⊇ Ṽ. Experiments in
+this class can further be broken down into two settings based upon the nature of Ṽ:
+     (a) Linear function approximation: In certain experiments our agent uses a class of linear
+                                                                                                 Pd
+         function approximators to represent value functions: Ṽ = {ṽ : ṽ(s) = i=1 φi (s)wi }
+         where φi (s) : S 7→ R and w ∈ Rd . In this setting achieving span(V) ⊇ Ṽ can be satisfied
+         by choosing V = {φi }di=1 . For experiments using linear function approximation, we
+         select our features {φi }di=1 to correspond to state aggregations. This entails the following
+         procedure:
+           (i) Collect data using a policy that selects actions uniformly at random.
+          (ii) For tabular domains (e.g., Catch, Four Rooms), convert tabular state representations
+               into coordinate-based representations. For Catch we convert each tabular state into the
+               positions of both the paddle and the ball: (xpaddle , ypaddle , xball , yball ). For Four Rooms
+               we use the position of the agent: (xagent , yagent ). Denote the function that performs
+               this conversion as: f : S 7→ Rn where n = 2 and n = 4 for Four Rooms and Catch
+               respectively.
+         (iii) Perform k-means clustering on these converted states to produce d centers c1:d .
+         (iv) Define φi (s) = 1{argminj kf (s) − cj k2 = i}, which corresponds to aggregating
+               states according to their proximity to the previously calculated centers.
+         Corresponding experiments: the experiments in this class vary two dimensions: (1) the
+         rank of the model and (2) the number of basis functions in {φi }di=1 . In Figures 4(a) and 4(b)
+         we depict plots of “slices” of this two-dimensional set of results on the Catch domain: 4(a)
+         depicts fixing the number of basis functions while varying model-rank and 4(b) depicts
+         fixing the model-rank while varying the number of basis functions.
+     (b) Neural network function approximation: When Neural Networks are used to approximate
+         the agent’s value functions we have Ṽ = {ṽ : ṽ(s) = gθ (s)} where gθ represents a neural
+         network with a particular architecture parameterized by θ. In our experiments we choose
+         the architecture of gθ to be a 2 layer neural network with a tanh activation for its hidden
+         layer. Unlike the linear function approximation setting, it is less obvious how to choose V
+         such that span(V) ⊇ Ṽ. One option is to use randomly initialized neural networks in Ṽ as
+         our basis. To randomly initialize a given layer in some network √ gθ , we select weights from
+         a truncated normal distribution where µ = 0 and σ = 1/ layer-input-size and initialize
+         biases to 0.
+         However, we found in practice that a large number of these randomly initialized networks
+         were required to achieve reasonable performance. Instead of maintaining a large set of
+
+
+                                                     22
+                             initializations in V, we allow the elements of V themselves to be stochastic. Every time
+                             we apply an update of gradient descent we sample a new set of randomly initialized neural
+                             networks to function as V. This is equivalent to minimizing EV [`Π,V,D0 (m∗ , m̃)] where
+                             `Π,V,D0 is defined in 7. We find that having more random elements in V decreases the
+                             variance in the performance of VE models; |V| = 5 in our experiments.
+
+
+                             Corresponding experiments: the experiments in this class vary two dimensions: (1) the
+                             rank of the model and (2) the width of the neural networks in Ṽ. In Figures 4(c) and 4(d)
+                             we depict plots of “slices” of this two-dimensional set of results on the Catch domain:
+                             4(c) depicts fixing the network width while varying model-rank and 4(d) depicts fixing the
+                             model-rank while the network width varies.
+
+
+
+
+A.2.4                       Additional results
+
+
+In the experimental section of the main text we showed that our theoretical claims about the value
+equivalence principle hold in practice through a series of bivariate experiments (e.g., varying model-
+rank and number of bases, varying model-rank and number of policies, varying model-rank and
+network width). We displayed our results as “slices” of these bivariate experiments, where one
+variable would be held fixed and the other would be allowed to vary. To keep the paper concise, we
+only displayed a subset of these slices where the “fixed” variable was selected as the median value
+over full set we experimented with. In what follows, we present the complete set of the experimental
+results we acquired. We indicate that a plot was included in the main text by printing its caption in
+bold font.
+
+
+
+
+                      10 size( ) (# clusters) = 20                          10 size( ) (# clusters) = 30                          10 size( ) (# clusters) = 40                          10 size( ) (# clusters) = 50
+                       9                                                     9                                                     9                                                     9
+
+
+
+Average State Value                                   Average State Value                                   Average State Value                                   Average State Value
+                       8                                                     8                                                     8                                                     8
+                       7     MLE
+                             VE
+                                                                             7                                                     7                                                     7
+                       6                                                     6                                                     6                                                     6
+                       5                                                     5                                                     5                                                     5
+                       4 0 50 100 150 200 250                                4 0 50 100 150 200 250                                4 0 50 100 150 200 250                                4 0 50 100 150 200 250
+                                  rank(m)                                               rank(m)                                               rank(m)                                               rank(m)
+                       (a) Catch (fixed V)                                   (b) Catch (fixed V)                                   (c) Catch (fixed V)                                   (d) Catch (fixed V)
+
+                      10 size( ) (# clusters) = 100                         10 size( ) (# clusters) = 150                         10 size( ) (# clusters) = 200                         10 size( ) (# clusters) = 250
+                       9                                                     9                                                     9                                                     9
+
+
+
+Average State Value                                   Average State Value                                   Average State Value                                   Average State Value
+                       8                                                     8                                                     8                                                     8
+                       7                                                     7                                                     7                                                     7
+                       6                                                     6                                                     6                                                     6
+                       5                                                     5                                                     5                                                     5
+                       4 0 50 100 150 200 250                                4 0 50 100 150 200 250                                4 0 50 100 150 200 250                                4 0 50 100 150 200 250
+                                  rank(m)                                               rank(m)                                               rank(m)                                               rank(m)
+                       (e) Catch (fixed V)                                   (f) Catch (fixed V)                                   (g) Catch (fixed V)                                   (h) Catch (fixed V)
+
+                                             Figure 7: All Catch results with fixed V and span(V) ≈ Ṽ.
+
+
+                                                                                                        23
+                      10      rank(m) = 20                                 10      rank(m) = 30                                 10      rank(m) = 40                                 10      rank(m) = 50
+                       9                                                    9                                                    9                                                    9
+
+
+
+Average State Value                                  Average State Value                                  Average State Value                                  Average State Value
+                       8                                                    8                                                    8                                                    8
+                       7                                                    7                                                    7                                                    7
+                       6                                                    6                                                    6                                                    6
+                       5                                                    5                                                    5                                                    5
+                       4   50 100 150 200 250                               4   50 100 150 200 250                               4   50 100 150 200 250                               4  50 100 150 200 250
+                           size( ) (# clusters)                                 size( ) (# clusters)                                 size( ) (# clusters)                                 size( ) (# clusters)
+                       (a) Catch (fixed m̃)                                 (b) Catch (fixed m̃)                                 (c) Catch (fixed m̃)                                (d) Catch (fixed m̃)
+
+                      10      rank(m) = 100                                10      rank(m) = 150                                10      rank(m) = 200                                10      rank(m) = 250
+                       9                                                    9                                                    9                                                    9
+
+
+
+Average State Value                                  Average State Value                                  Average State Value                                  Average State Value
+                       8                                                    8                                                    8                                                    8
+                       7                                                    7                                                    7                                                    7
+                       6                                                    6                                                    6                                                    6
+                       5                                                    5                                                    5                                                    5
+                       4   50 100 150 200 250                               4   50 100 150 200 250                               4   50 100 150 200 250                               4   50 100 150 200 250
+                           size( ) (# clusters)                                 size( ) (# clusters)                                 size( ) (# clusters)                                 size( ) (# clusters)
+                       (e) Catch (fixed m̃)                                 (f) Catch (fixed m̃)                                 (g) Catch (fixed m̃)                                 (h) Catch (fixed m̃)
+
+                                              Figure 8: All Catch results with fixed m̃ and span(V) ≈ Ṽ.
+
+
+
+
+                      10 size( ) (# policies) = 3                          10 size( ) (# policies) = 5                          10 size( ) (# policies) = 7                          10 size( ) (# policies) = 10
+                       9                                                    9                                                    9                                                    9
+
+
+
+Average State Value                                  Average State Value                                  Average State Value                                  Average State Value
+                       8                                                    8                                                    8                                                    8
+                       7    MLE
+                            VE
+                                                                            7                                                    7                                                    7
+                       6                                                    6                                                    6                                                    6
+                       5                                                    5                                                    5                                                    5
+                       4 0 50 100 150 200 250                               4 0 50 100 150 200 250                               4 0 50 100 150 200 250                               4 0 50 100 150 200 250
+                                 rank(m)                                              rank(m)                                              rank(m)                                               rank(m)
+                       (a) Catch (fixed V)                                  (b) Catch (fixed V)                                  (c) Catch (fixed V)                                  (d) Catch (fixed V)
+
+                      10 size( ) (# policies) = 15                         10 size( ) (# policies) = 20                         10 size( ) (# policies) = 30                         10 size( ) (# policies) = 40
+                       9                                                    9                                                    9                                                    9
+
+
+
+Average State Value                                  Average State Value                                  Average State Value                                  Average State Value
+                       8                                                    8                                                    8                                                    8
+                       7                                                    7                                                    7                                                    7
+                       6                                                    6                                                    6                                                    6
+                       5                                                    5                                                    5                                                    5
+                       4 0 50 100 150 200 250                               4 0 50 100 150 200 250                               4 0 50 100 150 200 250                               4 0 50 100 150 200 250
+                                  rank(m)                                              rank(m)                                              rank(m)                                              rank(m)
+                       (e) Catch (fixed V)                                  (f) Catch (fixed V)                                  (g) Catch (fixed V)                                  (h) Catch (fixed V)
+
+                                        Figure 9: All Catch results with fixed V and V = {vπ1 , . . . , vπn }.
+
+
+                                                                                                      24
+                      10        rank(m) = 20                                               10       rank(m) = 30                                                10       rank(m) = 40                                                10       rank(m) = 50
+                       9                                                                    9                                                                    9                                                                    9
+
+
+
+Average State Value                                                  Average State Value                                                  Average State Value                                                  Average State Value
+                       8                                                                    8                                                                    8                                                                    8
+                       7    MLE
+                            VE
+                                                                                            7                                                                    7                                                                    7
+                       6                                                                    6                                                                    6                                                                    6
+                       5                                                                    5                                                                    5                                                                    5
+                       4 0 5 10 15 20 25 30 35 40                                           4 0 5 10 15 20 25 30 35 40                                           4 0 5 10 15 20 25 30 35 40                                           4 0 5 10 15 20 25 30 35 40
+                            size( ) (# policies)                                                 size( ) (# policies)                                                 size( ) (# policies)                                                 size( ) (# policies)
+                       (a) Catch (fixed m̃)                                                 (b) Catch (fixed m̃)                                                 (c) Catch (fixed m̃)                                                (d) Catch (fixed m̃)
+
+                      10      rank(m) = 100                                                10      rank(m) = 150                                                10      rank(m) = 200                                                10      rank(m) = 250
+                       9                                                                    9                                                                    9                                                                    9
+
+
+
+Average State Value                                                  Average State Value                                                  Average State Value                                                  Average State Value
+                       8                                                                    8                                                                    8                                                                    8
+                       7                                                                    7                                                                    7                                                                    7
+                       6                                                                    6                                                                    6                                                                    6
+                       5                                                                    5                                                                    5                                                                    5
+                       4 0 5 10 15 20 25 30 35 40                                           4 0 5 10 15 20 25 30 35 40                                           4 0 5 10 15 20 25 30 35 40                                           4 0 5 10 15 20 25 30 35 40
+                            size( ) (# policies)                                                 size( ) (# policies)                                                 size( ) (# policies)                                                 size( ) (# policies)
+                       (e) Catch (fixed m̃)                                                 (f) Catch (fixed m̃)                                                 (g) Catch (fixed m̃)                                                 (h) Catch (fixed m̃)
+
+                                                        Figure 10: All Catch results with fixed m̃ and V = {vπ1 , . . . , vπn }.
+
+
+
+
+                                                        100 size( ) (# clusters) = 10                                        100 size( ) (# clusters) = 20                                        100 size( ) (# clusters) = 30
+
+
+
+
+                                  Average State Value                                                  Average State Value                                                  Average State Value
+                                                         80                                                                   80                                                                   80
+                                                         60                                                                   60                                                                   60
+                                                               MLE
+                                                         40    VE
+                                                                                                                              40                                                                   40
+                                                         20                                                                   20                                                                   20
+                                           0 20 30 40 50 60 70      0 20 30 40 50 60 70      0 20 30 40 50 60 70
+                                                  rank(m)                  rank(m)                  rank(m)
+                                       (a) Four Rooms (fixed V) (b) Four Rooms (fixed V) (c) Four Rooms (fixed V)
+
+                                                        100 size( ) (# clusters) = 40                                        100 size( ) (# clusters) = 50                                        100 size( ) (# clusters) = 60
+
+
+
+
+                                  Average State Value                                                  Average State Value                                                  Average State Value
+                                                         80                                                                   80                                                                   80
+                                                         60                                                                   60                                                                   60
+                                                         40                                                                   40                                                                   40
+                                                         20                                                                   20                                                                   20
+                                           0 20 30 40 50 60 70      0 20 30 40 50 60 70      0 20 30 40 50 60 70
+                                                  rank(m)                  rank(m)                  rank(m)
+                                       (d) Four Rooms (fixed V) (e) Four Rooms (fixed V) (f) Four Rooms (fixed V)
+
+                                                              Figure 11: All Four Rooms results with fixed V and V = Ṽ.
+
+
+                                                                                                                                         25
+                                                         100          rank(m) = 18                                               100   rank(m) = 28                                               100   rank(m) = 38
+
+
+
+
+                                   Average State Value                                                     Average State Value                                              Average State Value
+                                                          80                                                                      80                                                               80
+                                                          60                                                                      60                                                               60
+                                                                MLE
+                                                          40    VE
+                                                                                                                                  40                                                               40
+                                                          20                                                                      20                                                               20
+                                          0 10 20 30 40 50 60       0 10 20 30 40 50 60       0 10 20 30 40 50 60
+                                              size( ) (# clusters)      size( ) (# clusters)      size( ) (# clusters)
+                                      (a) Four Rooms (fixed m̃) (b) Four Rooms (fixed m̃) (c) Four Rooms (fixed m̃)
+
+                                                         100          rank(m) = 48                                               100   rank(m) = 58                                               100   rank(m) = 68
+
+
+
+
+                                   Average State Value                                                     Average State Value                                              Average State Value
+                                                          80                                                                      80                                                               80
+                                                          60                                                                      60                                                               60
+                                                          40                                                                      40                                                               40
+                                                          20                                                                      20                                                               20
+                                          0 10 20 30 40 50 60       0 10 20 30 40 50 60        0 10 20 30 40 50 60
+                                              size( ) (# clusters)      size( ) (# clusters)       size( ) (# clusters)
+                                      (d) Four Rooms (fixed m̃) (e) Four Rooms (fixed m̃) (f) Four Rooms (fixed m̃)
+
+                                                               Figure 12: All Four Rooms results with fixed m̃ and V = Ṽ.
+
+
+
+
+                      100 size( ) (# policies) = 3                                            100 size( ) (# policies) = 5                                     100 size( ) (# policies) = 7                                     100 size( ) (# policies) = 10
+
+
+
+
+Average State Value                                                     Average State Value                                              Average State Value                                              Average State Value
+                       80                                                                      80                                                               80                                                               80
+                       60                                                                      60                                                               60                                                               60
+                             MLE
+                       40    VE
+                                                                                               40                                                               40                                                               40
+                       20                                                                      20                                                               20                                                               20
+         0 20 30 40 50 60 70      0 20 30 40 50 60 70      0 20 30 40 50 60 70      0 20 30 40 50 60 70
+                rank(m)                  rank(m)                  rank(m)                  rank(m)
+     (a) Four Rooms (fixed V) (b) Four Rooms (fixed V) (c) Four Rooms (fixed V) (d) Four Rooms (fixed
+                                                                                V)
+
+                      100 size( ) (# policies) = 15                                           100 size( ) (# policies) = 20                                    100 size( ) (# policies) = 30                                    100 size( ) (# policies) = 40
+
+
+
+
+Average State Value                                                     Average State Value                                              Average State Value                                              Average State Value
+                       80                                                                      80                                                               80                                                               80
+                       60                                                                      60                                                               60                                                               60
+                       40                                                                      40                                                               40                                                               40
+                       20                                                                      20                                                               20                                                               20
+         0 20 30 40 50 60 70      0 20 30 40 50 60 70      0 20 30 40 50 60 70      0 20 30 40 50 60 70
+                rank(m)                  rank(m)                  rank(m)                  rank(m)
+     (e) Four Rooms (fixed V) (f) Four Rooms (fixed V) (g) Four Rooms (fixed V) (h) Four Rooms (fixed V)
+
+                                    Figure 13: All Four Rooms results with fixed V and V = {vπ1 , . . . , vπn }.
+
+
+                                                                                                                                        26
+                                      100             rank(m) = 23                            100       rank(m) = 28                                100       rank(m) = 38
+
+
+
+
+             Average State Value                                     Average State Value                                   Average State Value
+                                       80                                                      80                                                    80
+                                       60                                                      60                                                    60
+                                                MLE
+                                       40       VE
+                                                                                               40                                                    40
+                                       20                                                      20                                                    20
+                     0 0 5 10 15 20 25 30 35 40 0 0 5 10 15 20 25 30 35 40     0 0 5 10 15 20 25 30 35 40
+                         size( ) (# policies)       size( ) (# policies)           size( ) (# policies)
+                 (a) Four Rooms (fixed m̃) (b) Four Rooms (fixed m̃) (c) Four Rooms (fixed
+                                                                           m̃)
+
+                                      100             rank(m) = 48                            100       rank(m) = 58                                100       rank(m) = 68
+
+
+
+
+             Average State Value                                     Average State Value                                   Average State Value
+                                       80                                                      80                                                    80
+                                       60                                                      60                                                    60
+                                       40                                                      40                                                    40
+                                       20                                                      20                                                    20
+                     0 0 5 10 15 20 25 30 35 40 0 0 5 10 15 20 25 30 35 40 0 0 5 10 15 20 25 30 35 40
+                         size( ) (# policies)       size( ) (# policies)       size( ) (# policies)
+                 (d) Four Rooms (fixed m̃) (e) Four Rooms (fixed m̃) (f) Four Rooms (fixed m̃)
+
+             Figure 14: All Four Rooms results with fixed m̃ and V = {vπ1 , . . . , vπn }.
+
+
+
+                                      1000 size( ) (width) = 32                               1000 size( ) (width) = 64                             1000 size( ) (width) = 128
+
+
+
+
+             Average Episode Return                                  Average Episode Return                                Average Episode Return
+                                       800                                                     800                                                   800
+                                       600                                                     600                                                   600
+                                       400                                                     400                                                   400
+                                       200                                                     200                                                   200
+                                            0
+                                           10 15 20   5                                             0   5
+                                                                                                   10 15 20                                               0
+                                                                                                                                                    10 15 20  5
+                                         rank(m)                                                 rank(m)                                          rank(m)
+                              (a) Cart-pole (fixed V)                                 (b) Cart-pole (fixed V)                          (c) Cart-pole (fixed V)
+
+                                      1000 size( ) (width) = 256                              1000 size( ) (width) = 512                            1000 size( ) (width) = 1024
+
+
+
+
+             Average Episode Return                                  Average Episode Return                                Average Episode Return
+                                       800                                                     800                                                   800
+                                       600                                                     600                                                   600
+                                       400                                                     400                                                   400
+                                       200                                                     200                                                   200
+                                            0
+                                           10 15 20   5                                             0   5
+                                                                                                   10 15 20                                               0   5
+                                                                                                                                                          10 15 20
+                                         rank(m)                                                 rank(m)                                                rank(m)
+                              (d) Cart-pole (fixed V)                                 (e) Cart-pole (fixed V)                                (f) Cart-pole (fixed V)
+
+                        Figure 15: All Cart-pole results results with fixed V and span(V) ≈ Ṽ.
+
+
+A.2.5   Hyperparameters
+Table 1 provides a list detailing the different hyperparameters used throughout our pipeline.
+
+
+
+
+                                                                                                            27
+                         1000    rank(m) = 2                                 1000      rank(m) = 4                             1000    rank(m) = 6                             1000    rank(m) = 8
+
+
+
+
+Average Episode Return                              Average Episode Return                            Average Episode Return                          Average Episode Return
+                          800                                                 800                                               800                                             800
+                          600                                                 600                                               600                                             600
+                          400                                                 400                                               400                                             400
+                          200                                                 200                                               200                                             200
+                            00
+                             500        1000                                    00
+                                                                                 500        1000                                  00
+                                                                                                                                   500        1000                                00
+                                                                                                                                                                                   500        1000
+                        size( ) (width)                                     size( ) (width)                                   size( ) (width)                                 size( ) (width)
+               (a) Cart-pole (fixed m̃)                            (b) Cart-pole (fixed m̃)                          (c) Cart-pole (fixed m̃)                        (d) Cart-pole (fixed m̃)
+
+                         1000    rank(m) = 10                                1000      rank(m) = 12                            1000    rank(m) = 14                            1000    rank(m) = 16
+
+
+
+
+Average Episode Return                              Average Episode Return                            Average Episode Return                          Average Episode Return
+                          800                                                 800                                               800                                             800
+                          600                                                 600                                               600                                             600
+                          400                                                 400                                               400                                             400
+                          200                                                 200                                               200                                             200
+                        500 00     1000                                         00500        1000                                 00
+                                                                                                                                   500        1000                                00
+                                                                                                                                                                                   500        1000
+                   size( ) (width)                                           size( ) (width)                                  size( ) (width)                                 size( ) (width)
+          (e) Cart-pole (fixed m̃)                                  (f) Cart-pole (fixed m̃)                         (g) Cart-pole (fixed m̃)                        (h) Cart-pole (fixed m̃)
+
+                                     Figure 16: All Cart-pole results results with fixed m̃ and span(V) ≈ Ṽ.
+
+
+
+       Hyperparameter                                                               Value     Description
+       minibatch size                                                               32        Number of samples passed at a time during a training
+                                                                                              step of any learning method.
+       model learning rate                                                          5e-5      Learning rate used to train all models.
+       # model samples                                                              1,000,000 Number of transitions sampled by a random policy in
+                                                                                              the Data Collection phase.
+       model depth                                                                  2         Number of hidden layers in the model architecture.
+       model width                                                                  256       Number of units per hidden layer.
+       model activation                                                             tanh      Activation function following a hidden layer.
+       model learning max steps                                                     1,000,000 Maximum number of training iterations.
+       γ                                                                            0.99      Discount factor used across environments.
+       LSTD samples / policy                                                        10,000    Number of samples collected for each phase of policy
+                                                                                              evaluation using LSTD.
+       # policy iteration steps                                                     40        Number of steps of policy iteration in the policy con-
+                                                                                              struction phase, when applicable.
+       DQN learning rate                                                            5e-4      Learning rate for DQN.
+       DQN # environment steps                                                      2,500,000 Number of environment steps that DQN learns over.
+       DQN learning frequency                                                       4         A learning update is applied after this many environ-
+                                                                                              ment steps.
+       DQN depth                                                                    1         Number of hidden layers in the DQN.
+       DQN activation                                                               tanh      Activation function following a hidden layer.
+       DQN target update                                                            2000      Number of environment steps before the target network
+                                                                                              in the DQN is updated.
+       Tabular # eval episodes                                                      20        Number of episodes to average performance over to
+                                                                                              assess a policy in the tabular setting.
+       DQN # eval episodes                                                          100       Number of episodes to average DQN policy perfor-
+                                                                                              mance over at the end of training.
+       DQN                                                                         0.05      Chance of picking a random action during training.
+       Optimizer                                                                    Adam      Optimizer used for all learning operations. Default
+                                                                                              Adam parameters were used.
+                                                Table 1: List of hyperparameters used in the experiments.
+
+
+
+
+                                                                                                      28
+

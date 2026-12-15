@@ -1,0 +1,1696 @@
+{
+ "starts": 4000,
+ "episodes": 257,
+ "reader_error_on_simulator_frames": {
+  "hud_exact": {
+   "health": 0.9786,
+   "food": 0.9894,
+   "drink": 0.9999,
+   "energy": 0.9999,
+   "wood": 1.0,
+   "stone": 1.0,
+   "coal": 1.0,
+   "iron": 1.0,
+   "diamond": 1.0,
+   "sapling": 0.9889,
+   "wood_pickaxe": 1.0,
+   "stone_pickaxe": 1.0,
+   "iron_pickaxe": 1.0,
+   "wood_sword": 1.0,
+   "stone_sword": 1.0,
+   "iron_sword": 1.0
+  },
+  "asleep_accuracy": 0.9877481617647059,
+  "entity_cells": {
+   "zombies": {
+    "recall": 0.9519298780910642,
+    "precision": 0.9943846107040099
+   },
+   "cows": {
+    "recall": 0.9743543150947216,
+    "precision": 0.991655454549968
+   },
+   "skeletons": {
+    "recall": 0.9158127804916796,
+    "precision": 0.9967257402204452
+   },
+   "arrows": {
+    "recall": 0.9480308920695246,
+    "precision": 0.9865747460087083
+   }
+  },
+  "position_exact_at_16": 0.800046875
+ },
+ "label_level_null": {
+  "persistence": {
+   "diff": [
+    -0.00021,
+    0.00042,
+    0.0009,
+    0.00159
+   ],
+   "se": [
+    0.00018,
+    0.00036,
+    0.00055,
+    0.00079
+   ],
+   "rejects": false
+  },
+  "count": {
+   "diff": 0.00421,
+   "se": 0.00309,
+   "rejects": false
+  },
+  "terminated": {
+   "diff": 0.00069,
+   "se": 0.00085,
+   "rejects": false
+  },
+  "death_step": {
+   "diff": -0.00147,
+   "se": 0.00573,
+   "rejects": false
+  },
+  "level": {
+   "persistence": [
+    0.9878,
+    0.9702,
+    0.9563,
+    0.9445
+   ],
+   "count": 1.177472854533139,
+   "terminated": 0.1078125,
+   "reference_persistence": [
+    0.988,
+    0.9698,
+    0.9554,
+    0.9429
+   ],
+   "reference_count": 1.1732582124934576,
+   "reference_terminated": 0.107125
+  },
+  "event_gates_rejecting": {},
+  "event_gates_unmeasured": [],
+  "energy_score": {
+   "model": 5.868991665066438,
+   "reference": 5.850279285703944
+  },
+  "rejected_by": []
+ },
+ "null_A_vs_B_through_reader": {
+  "persistence": {
+   "diff": [
+    0.0002,
+    0.00108,
+    0.00215,
+    0.00309
+   ],
+   "se": [
+    0.00037,
+    0.00053,
+    0.0008,
+    0.00106
+   ],
+   "rejects": false
+  },
+  "count": {
+   "diff": 0.00477,
+   "se": 0.00285,
+   "rejects": false
+  },
+  "terminated": {
+   "diff": 0.00069,
+   "se": 0.00092,
+   "rejects": false
+  },
+  "death_step": {
+   "diff": -0.00147,
+   "se": 0.00561,
+   "rejects": false
+  },
+  "level": {
+   "persistence": [
+    0.9756,
+    0.9544,
+    0.9386,
+    0.9255
+   ],
+   "count": 1.1419035694492907,
+   "terminated": 0.1078125,
+   "reference_persistence": [
+    0.9754,
+    0.9533,
+    0.9364,
+    0.9224
+   ],
+   "reference_count": 1.1371345299303182,
+   "reference_terminated": 0.107125
+  },
+  "event_gates_rejecting": {},
+  "event_gates_unmeasured": [],
+  "energy_score": {
+   "model": 5.866632436531818,
+   "reference": 5.849508562741541
+  },
+  "rejected_by": []
+ },
+ "sanity_recorded_vs_B_through_reader": {
+  "persistence": {
+   "diff": [
+    0.00043,
+    0.00092,
+    3e-05,
+    -0.00205
+   ],
+   "se": [
+    0.00112,
+    0.00179,
+    0.00256,
+    0.00315
+   ],
+   "rejects": false
+  },
+  "count": {
+   "diff": -0.00484,
+   "se": 0.01076,
+   "rejects": false
+  },
+  "terminated": {
+   "diff": -0.00188,
+   "se": 0.00195,
+   "rejects": false
+  },
+  "death_step": {
+   "diff": 0.00941,
+   "se": 0.01345,
+   "rejects": false
+  },
+  "level": {
+   "persistence": [
+    0.9758,
+    0.9542,
+    0.9365,
+    0.9203
+   ],
+   "count": 1.132295017396442,
+   "terminated": 0.10525,
+   "reference_persistence": [
+    0.9754,
+    0.9533,
+    0.9364,
+    0.9224
+   ],
+   "reference_count": 1.1371345299303182,
+   "reference_terminated": 0.107125
+  },
+  "event_gates_rejecting": {},
+  "event_gates_unmeasured": [],
+  "energy_score": {
+   "model": null,
+   "reference": 5.849508562741541
+  },
+  "rejected_by": []
+ },
+ "power_through_reader": {
+  "fake_consequences": [
+   "events"
+  ],
+  "immortal": [
+   "count",
+   "terminated",
+   "death_step",
+   "events"
+  ],
+  "sudden_death": [
+   "persistence",
+   "terminated",
+   "death_step"
+  ]
+ },
+ "L1_model_vs_B": {
+  "persistence": {
+   "diff": [
+    -0.08439,
+    -0.11893,
+    -0.14816,
+    -0.17388
+   ],
+   "se": [
+    0.00253,
+    0.00342,
+    0.00411,
+    0.00468
+   ],
+   "rejects": true
+  },
+  "count": {
+   "diff": -0.44952,
+   "se": 0.02044,
+   "rejects": true
+  },
+  "terminated": {
+   "diff": -0.02172,
+   "se": 0.00267,
+   "rejects": true
+  },
+  "death_step": {
+   "diff": 0.13537,
+   "se": 0.02308,
+   "rejects": true
+  },
+  "level": {
+   "persistence": [
+    0.891,
+    0.8344,
+    0.7883,
+    0.7485
+   ],
+   "count": 0.6876105221125716,
+   "terminated": 0.08540625,
+   "reference_persistence": [
+    0.9754,
+    0.9533,
+    0.9364,
+    0.9224
+   ],
+   "reference_count": 1.1371345299303182,
+   "reference_terminated": 0.107125
+  },
+  "event_gates_rejecting": {
+   "appear_edge_zombies_day": [
+    0.0114,
+    0.0042
+   ],
+   "appear_interior_zombies_day": [
+    0.0011,
+    0.002
+   ],
+   "vanish_zombies_day": [
+    0.0003,
+    0.0035
+   ],
+   "diag_move_zombies_day": [
+    0.0012,
+    0.0022
+   ],
+   "count_zombies_day": [
+    0.1948,
+    0.1455
+   ],
+   "appear_edge_zombies_night": [
+    0.0386,
+    0.0157
+   ],
+   "vanish_zombies_night": [
+    0.0095,
+    0.0198
+   ],
+   "count_zombies_night": [
+    0.5695,
+    0.3512
+   ],
+   "appear_edge_cows_day": [
+    0.0454,
+    0.0187
+   ],
+   "appear_interior_cows_day": [
+    0.0042,
+    0.0064
+   ],
+   "vanish_cows_day": [
+    0.0011,
+    0.0189
+   ],
+   "diag_move_cows_day": [
+    0.0037,
+    0.0073
+   ],
+   "count_cows_day": [
+    0.7128,
+    0.4279
+   ],
+   "appear_edge_cows_night": [
+    0.0788,
+    0.016
+   ],
+   "vanish_cows_night": [
+    0.019,
+    0.0381
+   ],
+   "count_cows_night": [
+    0.8405,
+    0.3638
+   ],
+   "appear_interior_skeletons_day": [
+    0.0003,
+    0.0031
+   ],
+   "vanish_skeletons_day": [
+    0.0002,
+    0.0049
+   ],
+   "diag_move_skeletons_day": [
+    0.0004,
+    0.0017
+   ],
+   "appear_edge_skeletons_night": [
+    0.0188,
+    0.0105
+   ],
+   "appear_edge_arrows_day": [
+    0.0033,
+    0.0082
+   ],
+   "appear_interior_arrows_day": [
+    0.0081,
+    0.0132
+   ],
+   "vanish_arrows_day": [
+    0.0068,
+    0.0142
+   ],
+   "diag_move_arrows_day": [
+    0.0003,
+    0.0008
+   ],
+   "count_arrows_night": [
+    0.0682,
+    0.028
+   ],
+   "drop_given_adj_since5": [
+    0.0332,
+    0.0793
+   ],
+   "drop_given_adj_since6": [
+    0.6935,
+    0.5474
+   ],
+   "arrow_given_skel_range": [
+    0.2043,
+    0.0988
+   ],
+   "arrow_given_no_skel_range": [
+    0.0063,
+    0.0193
+   ]
+  },
+  "event_gates_unmeasured": [],
+  "energy_score": {
+   "model": 7.791206482526023,
+   "reference": 5.849508562741541
+  },
+  "rejected_by": [
+   "persistence",
+   "count",
+   "terminated",
+   "death_step",
+   "events"
+  ]
+ },
+ "L1_model_vs_recorded": {
+  "persistence": {
+   "diff": [
+    -0.08482,
+    -0.11985,
+    -0.1482,
+    -0.17183
+   ],
+   "se": [
+    0.00273,
+    0.0038,
+    0.00492,
+    0.00585
+   ],
+   "rejects": true
+  },
+  "count": {
+   "diff": -0.44468,
+   "se": 0.02387,
+   "rejects": true
+  },
+  "terminated": {
+   "diff": -0.01984,
+   "se": 0.00307,
+   "rejects": true
+  },
+  "death_step": {
+   "diff": 0.12597,
+   "se": 0.02429,
+   "rejects": true
+  },
+  "level": {
+   "persistence": [
+    0.891,
+    0.8344,
+    0.7883,
+    0.7485
+   ],
+   "count": 0.6876105221125716,
+   "terminated": 0.08540625,
+   "reference_persistence": [
+    0.9758,
+    0.9542,
+    0.9365,
+    0.9203
+   ],
+   "reference_count": 1.132295017396442,
+   "reference_terminated": 0.10525
+  },
+  "event_gates_rejecting": {
+   "appear_edge_zombies_day": [
+    0.0109,
+    0.0042
+   ],
+   "vanish_zombies_day": [
+    0.0004,
+    0.0035
+   ],
+   "diag_move_zombies_day": [
+    0.001,
+    0.0022
+   ],
+   "appear_edge_zombies_night": [
+    0.0416,
+    0.0157
+   ],
+   "vanish_zombies_night": [
+    0.0089,
+    0.0198
+   ],
+   "count_zombies_night": [
+    0.5567,
+    0.3512
+   ],
+   "appear_edge_cows_day": [
+    0.044,
+    0.0187
+   ],
+   "appear_interior_cows_day": [
+    0.0043,
+    0.0064
+   ],
+   "vanish_cows_day": [
+    0.0015,
+    0.0189
+   ],
+   "diag_move_cows_day": [
+    0.0039,
+    0.0073
+   ],
+   "count_cows_day": [
+    0.7147,
+    0.4279
+   ],
+   "appear_edge_cows_night": [
+    0.0752,
+    0.016
+   ],
+   "vanish_cows_night": [
+    0.017,
+    0.0381
+   ],
+   "count_cows_night": [
+    0.824,
+    0.3638
+   ],
+   "appear_interior_skeletons_day": [
+    0.0003,
+    0.0031
+   ],
+   "vanish_skeletons_day": [
+    0.0002,
+    0.0049
+   ],
+   "appear_edge_arrows_day": [
+    0.0032,
+    0.0082
+   ],
+   "appear_interior_arrows_day": [
+    0.0079,
+    0.0132
+   ],
+   "vanish_arrows_day": [
+    0.0069,
+    0.0142
+   ],
+   "count_arrows_night": [
+    0.0701,
+    0.028
+   ],
+   "drop_given_adj_since6": [
+    0.6719,
+    0.5474
+   ],
+   "arrow_given_skel_range": [
+    0.2056,
+    0.0988
+   ],
+   "arrow_given_no_skel_range": [
+    0.0063,
+    0.0193
+   ]
+  },
+  "event_gates_unmeasured": [],
+  "energy_score": {
+   "model": 7.791206482526023,
+   "reference": NaN
+  },
+  "rejected_by": [
+   "persistence",
+   "count",
+   "terminated",
+   "death_step",
+   "events"
+  ]
+ },
+ "S3_bookkeeping_blocker": {
+  "zombies": {
+   "count_model": 0.18672023339010538,
+   "count_reference": 0.26919737692805024,
+   "count_relative": -0.3063816760740167,
+   "count_se": 0.00636,
+   "persistence4_model": 0.8941064520800149,
+   "persistence4_reference": 0.9798986429033026,
+   "persistence4_se": 0.00409,
+   "fires": true
+  },
+  "cows": {
+   "count_model": 0.4150599366000342,
+   "count_reference": 0.7381464035384789,
+   "count_relative": -0.43769971023316445,
+   "count_se": 0.01572,
+   "persistence4_model": 0.7688460097414762,
+   "persistence4_reference": 0.9592880875792595,
+   "persistence4_se": 0.00479,
+   "fires": true
+  },
+  "skeletons": {
+   "count_model": 0.0501800950184577,
+   "count_reference": 0.08152458360272159,
+   "count_relative": -0.3844789779854515,
+   "count_se": 0.00644,
+   "persistence4_model": 0.3976986695433297,
+   "persistence4_reference": 0.8518873960332694,
+   "persistence4_se": 0.02179,
+   "fires": true
+  },
+  "arrows": {
+   "count_model": 0.03565025710397431,
+   "count_reference": 0.048266165861067495,
+   "count_relative": -0.26138203712736663,
+   "count_se": 0.0056,
+   "persistence4_model": 0.11681914144968332,
+   "persistence4_reference": 0.3457336665476615,
+   "persistence4_se": 0.01923,
+   "fires": false
+  }
+ },
+ "L2b_time_to_event": {
+  "damage|all": {
+   "starts": 4000,
+   "model_by_k": [
+    0.0208,
+    0.0847,
+    0.1427,
+    0.191
+   ],
+   "reference_by_k": [
+    0.0236,
+    0.0981,
+    0.1686,
+    0.2501
+   ],
+   "max_abs_diff": 0.059156249999999994,
+   "rejects_at_k": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "damage|zombie_within_2": {
+   "starts": 479,
+   "model_by_k": [
+    0.1527,
+    0.5386,
+    0.8105,
+    0.8841
+   ],
+   "reference_by_k": [
+    0.1688,
+    0.584,
+    0.8677,
+    0.9322
+   ],
+   "max_abs_diff": 0.07202505219206679,
+   "rejects_at_k": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "damage|no_zombie_within_2": {
+   "starts": 3521,
+   "model_by_k": [
+    0.0028,
+    0.023,
+    0.0518,
+    0.0967
+   ],
+   "reference_by_k": [
+    0.0038,
+    0.032,
+    0.0735,
+    0.1573
+   ],
+   "max_abs_diff": 0.060671684180630514,
+   "rejects_at_k": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "death|all": {
+   "starts": 4000,
+   "model_by_k": [
+    0.0065,
+    0.0228,
+    0.0444,
+    0.0854
+   ],
+   "reference_by_k": [
+    0.0069,
+    0.0243,
+    0.0508,
+    0.1071
+   ],
+   "max_abs_diff": 0.021718749999999995,
+   "rejects_at_k": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "death|zombie_within_2": {
+   "starts": 479,
+   "model_by_k": [
+    0.0496,
+    0.178,
+    0.3466,
+    0.6028
+   ],
+   "reference_by_k": [
+    0.0553,
+    0.1926,
+    0.3922,
+    0.7059
+   ],
+   "max_abs_diff": 0.10307933194154495,
+   "rejects_at_k": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "death|no_zombie_within_2": {
+   "starts": 3521,
+   "model_by_k": [
+    0.0006,
+    0.0016,
+    0.0033,
+    0.015
+   ],
+   "reference_by_k": [
+    0.0003,
+    0.0014,
+    0.0044,
+    0.0257
+   ],
+   "max_abs_diff": 0.0106503834138029,
+   "rejects_at_k": [
+    14,
+    15,
+    16
+   ]
+  },
+  "wake|asleep_at_start": {
+   "starts": 701,
+   "model_by_k": [
+    0.0728,
+    0.3336,
+    0.6086,
+    0.9042
+   ],
+   "reference_by_k": [
+    0.0745,
+    0.3486,
+    0.6277,
+    0.9212
+   ],
+   "max_abs_diff": 0.030670470756062773,
+   "rejects_at_k": [
+    10,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "unlock|all": {
+   "starts": 4000,
+   "model_by_k": [
+    0.0176,
+    0.0716,
+    0.1299,
+    0.2398
+   ],
+   "reference_by_k": [
+    0.0173,
+    0.0748,
+    0.1358,
+    0.255
+   ],
+   "max_abs_diff": 0.015218750000000003,
+   "rejects_at_k": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "food_drop|all": {
+   "starts": 4000,
+   "model_by_k": [
+    0.0252,
+    0.103,
+    0.2096,
+    0.4236
+   ],
+   "reference_by_k": [
+    0.034,
+    0.1343,
+    0.253,
+    0.5042
+   ],
+   "max_abs_diff": 0.08056249999999998,
+   "rejects_at_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "food_drop|food_since_last_drop_0_9": {
+   "starts": 1068,
+   "model_by_k": [
+    0.0008,
+    0.0022,
+    0.0059,
+    0.02
+   ],
+   "reference_by_k": [
+    0.0019,
+    0.002,
+    0.0037,
+    0.0063
+   ],
+   "max_abs_diff": 0.013693820224719102,
+   "rejects_at_k": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "food_drop|food_since_last_drop_10_19": {
+   "starts": 1125,
+   "model_by_k": [
+    0.0013,
+    0.0077,
+    0.0512,
+    0.4771
+   ],
+   "reference_by_k": [
+    0.0009,
+    0.0018,
+    0.0344,
+    0.5228
+   ],
+   "max_abs_diff": 0.04566666666666669,
+   "rejects_at_k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    16
+   ]
+  },
+  "food_drop|food_since_last_drop_20_98": {
+   "starts": 1085,
+   "model_by_k": [
+    0.0699,
+    0.2872,
+    0.5577,
+    0.7388
+   ],
+   "reference_by_k": [
+    0.0949,
+    0.377,
+    0.6896,
+    0.9279
+   ],
+   "max_abs_diff": 0.21716589861751157,
+   "rejects_at_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "food_drop|food_since_last_drop_99_99": {
+   "starts": 722,
+   "model_by_k": [
+    0.0312,
+    0.124,
+    0.2348,
+    0.4635
+   ],
+   "reference_by_k": [
+    0.0416,
+    0.1717,
+    0.3061,
+    0.5748
+   ],
+   "max_abs_diff": 0.1113227146814404,
+   "rejects_at_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "drink_drop|all": {
+   "starts": 4000,
+   "model_by_k": [
+    0.0283,
+    0.1229,
+    0.2553,
+    0.5516
+   ],
+   "reference_by_k": [
+    0.0342,
+    0.1511,
+    0.298,
+    0.6109
+   ],
+   "max_abs_diff": 0.05928124999999995,
+   "rejects_at_k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "drink_drop|drink_since_last_drop_0_9": {
+   "starts": 1309,
+   "model_by_k": [
+    0.0017,
+    0.0081,
+    0.0143,
+    0.2315
+   ],
+   "reference_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.2216
+   ],
+   "max_abs_diff": 0.033804430863254395,
+   "rejects_at_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  "drink_drop|drink_since_last_drop_10_19": {
+   "starts": 1386,
+   "model_by_k": [
+    0.0042,
+    0.1048,
+    0.3111,
+    0.7219
+   ],
+   "reference_by_k": [
+    0.0,
+    0.1027,
+    0.347,
+    0.8396
+   ],
+   "max_abs_diff": 0.12085137085137077,
+   "rejects_at_k": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "drink_drop|drink_since_last_drop_20_98": {
+   "starts": 703,
+   "model_by_k": [
+    0.1268,
+    0.3572,
+    0.5544,
+    0.6943
+   ],
+   "reference_by_k": [
+    0.1693,
+    0.5318,
+    0.7427,
+    0.8019
+   ],
+   "max_abs_diff": 0.18830014224751057,
+   "rejects_at_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "drink_drop|drink_since_last_drop_99_99": {
+   "starts": 602,
+   "model_by_k": [
+    0.0268,
+    0.1404,
+    0.3013,
+    0.6892
+   ],
+   "reference_by_k": [
+    0.0299,
+    0.1462,
+    0.314,
+    0.7076
+   ],
+   "max_abs_diff": 0.01848006644518274,
+   "rejects_at_k": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "energy_drop|all": {
+   "starts": 4000,
+   "model_by_k": [
+    0.0137,
+    0.0564,
+    0.1102,
+    0.2219
+   ],
+   "reference_by_k": [
+    0.0198,
+    0.0771,
+    0.1549,
+    0.3113
+   ],
+   "max_abs_diff": 0.08937500000000004,
+   "rejects_at_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "energy_drop|energy_since_last_drop_0_9": {
+   "starts": 721,
+   "model_by_k": [
+    0.0,
+    0.0003,
+    0.0003,
+    0.0023
+   ],
+   "reference_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_abs_diff": 0.0022538141470180304,
+   "rejects_at_k": [
+    16
+   ]
+  },
+  "energy_drop|energy_since_last_drop_10_19": {
+   "starts": 654,
+   "model_by_k": [
+    0.0,
+    0.0019,
+    0.0029,
+    0.0528
+   ],
+   "reference_by_k": [
+    0.0,
+    0.0,
+    0.0,
+    0.0419
+   ],
+   "max_abs_diff": 0.01089449541284404,
+   "rejects_at_k": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+   ]
+  },
+  "energy_drop|energy_since_last_drop_20_98": {
+   "starts": 1768,
+   "model_by_k": [
+    0.0194,
+    0.088,
+    0.1742,
+    0.3367
+   ],
+   "reference_by_k": [
+    0.0243,
+    0.1106,
+    0.2221,
+    0.4444
+   ],
+   "max_abs_diff": 0.10767816742081443,
+   "rejects_at_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "energy_drop|energy_since_last_drop_99_99": {
+   "starts": 857,
+   "model_by_k": [
+    0.0239,
+    0.0798,
+    0.1524,
+    0.2989
+   ],
+   "reference_by_k": [
+    0.042,
+    0.1319,
+    0.2649,
+    0.5041
+   ],
+   "max_abs_diff": 0.20522170361726955,
+   "rejects_at_k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  }
+ },
+ "L2b_return_per_future": {
+  "diff": 0.01031,
+  "se": 0.00524,
+  "rejects": false,
+  "model": 0.16672499918006362,
+  "reference": 0.15641874899994582
+ },
+ "L2b_internal_consistency": {
+  "health0_alive": {
+   "model": 0.00011472612211366491,
+   "reference": 0.0,
+   "diff": 0.00011472612211366491,
+   "se": 5.088212357424224e-05,
+   "rejects": false
+  },
+  "terminated_with_health": {
+   "model": 0.185876326381266,
+   "reference": 0.15256709451575262,
+   "diff": 0.03330923186551338,
+   "se": 0.018005924536101028,
+   "rejects": false
+  },
+  "reward_inconsistent": {
+   "model": 0.003557080341936062,
+   "reference": 0.0033989101320772144,
+   "diff": 0.00015817020985884776,
+   "se": 0.00020144359823623165,
+   "rejects": false
+  },
+  "wood_inc": {
+   "model": 0.004347542640144076,
+   "reference": 0.004685816323389058,
+   "diff": -0.00033827368324498234,
+   "se": 0.000289202930724325,
+   "rejects": false
+  },
+  "wood_dec": {
+   "model": 0.0013690481041128486,
+   "reference": 0.0012725388175651407,
+   "diff": 9.650928654770792e-05,
+   "se": 0.0001322031489016252,
+   "rejects": false
+  },
+  "wood_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "stone_inc": {
+   "model": 4.074547928907288e-05,
+   "reference": 3.283971142103589e-05,
+   "diff": 7.90576786803699e-06,
+   "se": 7.64734265426879e-06,
+   "rejects": false
+  },
+  "stone_dec": {
+   "model": 2.8521835502351013e-05,
+   "reference": 3.283971142103589e-05,
+   "diff": -4.3178759186848734e-06,
+   "se": 4.151617803502532e-06,
+   "rejects": false
+  },
+  "stone_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "coal_inc": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "coal_dec": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "coal_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_inc": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_dec": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "diamond_inc": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "diamond_dec": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "diamond_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "sapling_inc": {
+   "model": 0.0028521835502351013,
+   "reference": 0.002770850651149903,
+   "diff": 8.133289908519815e-05,
+   "se": 0.00013103105004080883,
+   "rejects": false
+  },
+  "sapling_dec": {
+   "model": 0.002346939607050598,
+   "reference": 0.0023521443305316954,
+   "diff": -5.204723481097486e-06,
+   "se": 0.00012952530503022449,
+   "rejects": false
+  },
+  "sapling_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "wood_pickaxe_inc": {
+   "model": 0.00017316828697855972,
+   "reference": 0.0001477787013946615,
+   "diff": 2.5389585583898222e-05,
+   "se": 5.756533826251046e-05,
+   "rejects": false
+  },
+  "wood_pickaxe_dec": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "wood_pickaxe_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "stone_pickaxe_inc": {
+   "model": 6.111821893360932e-06,
+   "reference": 0.0,
+   "diff": 6.111821893360932e-06,
+   "se": 3.485132180442167e-06,
+   "rejects": false
+  },
+  "stone_pickaxe_dec": {
+   "model": 2.0372739644536437e-06,
+   "reference": 0.0,
+   "diff": 2.0372739644536437e-06,
+   "se": 2.0372821789181794e-06,
+   "rejects": false
+  },
+  "stone_pickaxe_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_pickaxe_inc": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_pickaxe_dec": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_pickaxe_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "wood_sword_inc": {
+   "model": 8.556550650705304e-05,
+   "reference": 0.0001580411112137352,
+   "diff": -7.247560470668216e-05,
+   "se": 6.81125361172396e-05,
+   "rejects": false
+  },
+  "wood_sword_dec": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "wood_sword_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "stone_sword_inc": {
+   "model": 8.149095857814575e-06,
+   "reference": 0.0,
+   "diff": 8.149095857814575e-06,
+   "se": 6.344102630306053e-06,
+   "rejects": false
+  },
+  "stone_sword_dec": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "stone_sword_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_sword_inc": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_sword_dec": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  },
+  "iron_sword_jump": {
+   "model": 0.0,
+   "reference": 0.0,
+   "diff": 0.0,
+   "se": 0.0,
+   "rejects": false
+  }
+ },
+ "N5_belief_hud_exact": {
+  "health@1": {
+   "generated": 0.98253125,
+   "real": 0.983,
+   "diff": -0.00046875000000001776,
+   "se": 0.001114671212548474
+  },
+  "health@4": {
+   "generated": 0.9856506522430799,
+   "real": 0.9841877072175466,
+   "diff": 0.0014629450255333465,
+   "se": 0.0018008430170167518
+  },
+  "health@8": {
+   "generated": 0.9828629032258065,
+   "real": 0.9848563968668407,
+   "diff": -0.001993493641034183,
+   "se": 0.001887789314002042
+  },
+  "health@16": {
+   "generated": 0.9796826691129005,
+   "real": 0.9816971713810316,
+   "diff": -0.0020145022681311575,
+   "se": 0.002432347661901731
+  },
+  "food@1": {
+   "generated": 0.6245,
+   "real": 0.6305,
+   "diff": -0.005999999999999894,
+   "se": 0.003899182224058253
+  },
+  "food@4": {
+   "generated": 0.6098313713013045,
+   "real": 0.6222902320836521,
+   "diff": -0.012458860782347592,
+   "se": 0.005461543037865992
+  },
+  "food@8": {
+   "generated": 0.5940426638917794,
+   "real": 0.6075718015665796,
+   "diff": -0.01352913767480024,
+   "se": 0.005972274189577182
+  },
+  "food@16": {
+   "generated": 0.5461217001325044,
+   "real": 0.5759844703272324,
+   "diff": -0.02986277019472805,
+   "se": 0.007819776883335862
+  },
+  "drink@1": {
+   "generated": 0.60725,
+   "real": 0.60425,
+   "diff": 0.0030000000000000027,
+   "se": 0.00440090983491838
+  },
+  "drink@4": {
+   "generated": 0.5946547884187082,
+   "real": 0.5978066819688855,
+   "diff": -0.0031518935501773093,
+   "se": 0.005783813599928046
+  },
+  "drink@8": {
+   "generated": 0.5755723204994797,
+   "real": 0.5864229765013055,
+   "diff": -0.010850656001825776,
+   "se": 0.005965431751400302
+  },
+  "drink@16": {
+   "generated": 0.536880372371148,
+   "real": 0.5712701053799224,
+   "diff": -0.03438973300877435,
+   "se": 0.007423609163858932
+  },
+  "energy@1": {
+   "generated": 0.87721875,
+   "real": 0.87575,
+   "diff": 0.0014687500000000187,
+   "se": 0.0027292081010970412
+  },
+  "energy@4": {
+   "generated": 0.8658606426980592,
+   "real": 0.8735016577403724,
+   "diff": -0.007641015042313182,
+   "se": 0.0035766171154206113
+  },
+  "energy@8": {
+   "generated": 0.859813995837669,
+   "real": 0.8733681462140992,
+   "diff": -0.013554150376430152,
+   "se": 0.004865255870018876
+  },
+  "energy@16": {
+   "generated": 0.8148676655454762,
+   "real": 0.8724348308374931,
+   "diff": -0.057567165292016886,
+   "se": 0.006278178650154816
+  },
+  "inventory@1": {
+   "generated": 0.9758020833333333,
+   "real": 0.9757083333333333,
+   "diff": 9.375000000000355e-05,
+   "se": 0.00038184973355952234
+  },
+  "inventory@4": {
+   "generated": 0.9745704740693605,
+   "real": 0.9745813142905722,
+   "diff": -1.0840221211672052e-05,
+   "se": 0.0005804562055092261
+  },
+  "inventory@8": {
+   "generated": 0.9739610431841832,
+   "real": 0.9741079199303743,
+   "diff": -0.00014687674619107138,
+   "se": 0.0006424550759310036
+  },
+  "inventory@16": {
+   "generated": 0.9720665013193808,
+   "real": 0.9720604547975596,
+   "diff": 6.0465218211236404e-06,
+   "se": 0.0008197187347977724
+  }
+ }
+}

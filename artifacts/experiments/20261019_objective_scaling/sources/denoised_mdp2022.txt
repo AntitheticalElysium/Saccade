@@ -1,0 +1,1289 @@
+        Denoised MDPs: Learning World Models Better Than the World Itself
+
+
+        Tongzhou Wang 1 Simon S. Du 2 Antonio Torralba 1 Phillip Isola 1 Amy Zhang 3 4 Yuandong Tian 4
+
+                                                                                      Reward-             Reward-
+                          Abstract                                                    Relevant           Irrelevant
+       The ability to separate signal from noise, and
+       reason with clean abstractions, is critical to in-
+       telligence. With this ability, humans can effi-           Uncontrollable
+       ciently perform real world tasks without consider-
+       ing all possible nuisance factors. How can artifi-
+       cial agents do the same? What kind of information
+       can agents safely discard as noises? In this work,
+       we categorize information out in the wild into four
+       types based on controllability and relation with            Controllable
+       reward, and formulate useful information as that
+       which is both controllable and reward-relevant.
+       This framework clarifies the kinds information           (a) GOAL: Letting in as much sunlight as possible.
+       removed by various prior work on representation
+       learning in reinforcement learning (RL), and leads
+       to our proposed approach of learning a Denoised                                                                Denoise
+       MDP that explicitly factors out certain noise dis-
+       tractors. Extensive experiments on variants of
+       DeepMind Control Suite and RoboDesk demon-
+       strate superior performance of our denoised world
+       model over using raw observations alone, and             (b) Optimal control only relies on information that is both
+       over prior works, across policy optimization con-            controllable and reward-relevant. Good world models
+                                                                    should ignore other factors as noisy distractors.
+       trol tasks as well as the non-control task of joint
+       position regression.                                     Figure 1: Illustrative example: (a) Four distinct kinds of infor-
+                                                                mation in the scenario described in Section 1, where the person
+       Project Page:      ssnl.github.io/denoised_mdp           desires to increase the amount of sunlight let into the room. Their
+       Code: github.com/facebookresearch/denoised_mdp           opening of the curtain scares away the bird. (b) A denoised world
+                                                                model only includes a small subset of all information.
+
+1. Introduction
+                                                                away and you are pleasantly met with a beautiful sunny day.
+The real world provides us a plethora of information, from      Far away, a jet plane is slowly flying across the sky.
+microscopic physical interactions to abstracted semantic
+                                                                This may seem a simple activity, but in fact highlights four
+signals such as the latest COVID-19 news. Fortunately,
+                                                                distinct types of information (see Figure 1), with respect to
+processing each and every signal is unnecessary (and also
+                                                                the goal of letting in as much sunlight as possible:
+impossible). In fact, any particular reasoning or decision
+often only relies on a small portion of information.             • Controllable and reward-relevant: curtain, influenced
+                                                                   by actions and affecting incoming sunlight;
+Imagine waking up and wanting to embrace some sunlight.          • Controllable and reward-irrelevant: bird, influenced
+As you open the curtain, a nearby resting bird is scared           by actions but not affecting sunlight;
+   1
+    MIT CSAIL 2 University of Washington 3 UC Berkeley 4 Meta    • Uncontrollable and reward-relevant: weather, indepen-
+AI. Correspondence to: Tongzhou Wang <tongzhou@mit.edu>.           dent with actions but affecting sunlight;
+Work done while Tongzhou Wang was an intern at Meta AI.          • Uncontrollable and reward-irrelevant: plane, indepen-
+                                                                   dent with both actions and the sunlight.
+Proceedings of the 39 th International Conference on Machine
+Learning, Baltimore, Maryland, USA, PMLR 162, 2022. Copy-       Our optimal actions towards the goal, however, only in fact
+right 2022 by the author(s).                                    depend on information that is controllable and reward-
+                                                          Denoised MDPs
+
+relevant, and the three other kinds of information are merely       • We show that Denoised MDP is also beneficial beyond
+noise distractors. Indeed, no matter how much natural                 control objectives, improving the supervised task of robot
+sunlight there is outside, or how the plane and the bird              joint position regression (Section 5.1).
+move, the best plan is always to open up the curtain.
+When performing a particular task, we humans barely think           2. Different Types of Information in the Wild
+about the other three types of information, and usually only
+                                                                    In Section 1, we illustrated the four types of information
+plan on how our actions affect information that is control-
+                                                                    available in the wild w.r.t. a task. Here we make these
+lable and reward-relevant. Our mental model is an abstract
+                                                                    notions more concrete, and relate them to existing works.
+and condensed version of the real world that is actually bet-
+ter suited for the task.                                            For generality, we consider tasks in the form of Markov
+                                                                    Decision Processes (MDPs), described in the usual manner:
+The notion of better model/data is ubiquitous in data science
+                                                                    M ≜ (S, A, R, P, ps0 ) (Puterman, 1994), where S is the
+and machine learning. Algorithms rarely perform well on
+                                                                    state space, A is the action space, R : S → ∆([0, rmax ])
+raw noisy real data. The common approach is to perform
+                                                                    defines the reward random variable R(s′ ) received for ar-
+data cleaning and feature engineering, where we manually
+                                                                    riving at state s′ ∈ S, P : S × A → ∆(S) is the transition
+select the useful signals based on prior knowledge and/or
+                                                                    dynamics, and ps0 ∈ ∆(S) defines the distribution of initial
+heuristics. Years of research have identified ways to extract
+                                                                    state. We use ∆(A) to denote the set of all distributions
+good features for computer vision (Lowe, 1999; Donahue
+                                                                    over A. P and R define the most important components
+et al., 2014), natural language processing (Elman, 1990;
+                                                                    of a MDP: the transition dynamics P[s′ | s, a] and the re-
+Mikolov et al., 2013), reinforcement learning (RL) (Ma-
+                                                                    ward function P[r | s′ ]. Usually, the objective is to find a
+hadevan & Maggioni, 2007; Bellemare et al., 2019), etc.
+                                                                    policy π : S → ∆(A) acting based on current state, that
+Similarly, system identification aligns real observation with
+                                                                    maximizes the expected cumulative (discounted) reward.
+a predefined set of abstract signals/states. Yet for tasks in the
+wild (in the general form of (partially observable) Markov          Indeed, MDPs provide a general formulation that encom-
+Decision Processes), there can be very little prior knowledge       passes many tasks. In fact, the entire real world may be
+of the optimal set of signals. In this work, we ask: can we         viewed as an MDP with a rich state/observation space S
+infer and extract these signals automatically, in the form of       that contains all possible information/signal. For an artifi-
+a learned world model?                                              cial agent to successfully perform real world tasks, it must
+                                                                    be able to process observations that are incredibly rich and
+The general idea of a mental world model have long been un-
+                                                                    high-dimensional, such as visual or audio signals.
+der active research in philosophy and social science (Craik,
+1952; Dennett, 1975), cognitive science, where an intuitive         We characterize different types of information in such ob-
+physics model is hypothesized to be core in our planning            servations by considering two intuitive notions of “noisy
+capabilities (Spelke & Kinzler, 2007), and in reinforcement         and irrelevant” signals: (1) uncontrollable information and
+learning, where various methods investigate state abstrac-          (2) reward-irrelevant information. Such factors can often be
+tions for faster and better learning (Sutton, 1991; 1981).          ignored without affecting optimal control, and are referred
+                                                                    to as noise distractors.
+In this work, we explore this idea within the context of
+machine learning and reinforcement learning, where we               To understand their roles in MDPs, we study different for-
+aim to make concrete the different types of information             mulations of the transition dynamics and reward functions,
+in the wild, and automatically learn a world model that             and show how different structures naturally leads to decom-
+removes noise distractors and is beneficial for both control        positions that may help identify such distractors. Removing
+(i.e., policy optimization) and non-control tasks. Toward           these distractors can thus transform the original noisy MDP
+this goal, our contributions are                                    to a clean denoised one, to be used in downstream tasks.
+• We categorize information into four distinct kinds as in          For starters, the most generic transition model in Figure 2a
+  Figure 1, and review prior approaches under this frame-           has little to no structure. The state s can contain both the
+  work (Section 2).                                                 useful signals and noise distractors. Therefore, it is not
+• Based on the above framework, we propose Denoised                 directly useful for extracting important information.
+  MDPs, a method for learning world models with certain
+  distractors removed (Section 3).                                  2.1. Controllability
+• Through experiments in DeepMind Control Suite and
+                                                                    Intuitively, if something is not controllable, an agent might
+  RoboDesk environments, we demonstrate superior per-
+                                                                    be able to do well without considering it. Yet it is not enough
+  formance of policies learned our method, across many
+                                                                    to only require some variable to be unaffected by actions
+  distinct types of noise distractors (Sections 5.1 and 5.2).
+                                                                    (e.g., wind directions should not be ignored while sailing).
+                                                             Denoised MDPs
+
+
+          a                                          a                                                    a
+
+
+                                               x           x′       rx                              x            x′       rx
+                                                                            +      r                                             +       r
+                                              yR            ′       ry                              y                ′    ry
+                                                           yR                                                    y
+      a            r          Rew   Rew                                   Rew      Rew                                           Rew     Rew
+                                              yR            ′
+                                                           yR               x        x              z            z   ′            x       x
+                       Ctrl    s     s                             Ctrl y          yR yR                                 Ctrl
+                                                                            R yR                                                 y z     y z
+
+                               s     s                                      x        x                                            x       x
+  s           s′       Ctrl                    s           s′      Ctrl y          yR yR            s            s′      Ctrl
+                                                                            R yR                                                 y z     y z
+
+(a) Transition without useful structure. (b) Transition that factorizes out uncontrol- (c) Transition that factorizes out uncontrol-
+s may contain any type of information.        lable information in yR and yR .                lable y and reward-irrelevant z.
+Figure 2: MDP transition structures consisting of dynamics and reward functions. Unlike the regular structure of (a), (b, c) factorized (yet
+still general) structures inherently separate information into controllable (Ctrl) versus uncontrollable (Ctrl), and reward-relevant (Rew)
+versus reward-irrelevant (Rew). Presence of a variable in a cell means possible containing of respective information. E.g., in (c), z can
+only contain reward-irrelevant information. In (b, c), the x dynamics form an MDP with less noise and sufficient for optimal planning.
+Our Denoised MDP (see Section 3) is based on these two factorizations.
+
+
+Instead, we focus on factors that simply evolve on their own,                                                                        RewRew
+                                                                              Reconstruction-Based
+without influencing or being influenced by others.                               Model-Based RL                                 Ctrl ✓       ✓
+                                                                          (e.g., SLAC (Lee et al., 2019),      Model-Based
+Not all such information can be safely ignored, as they                   Dreamer (Hafner et al., 2019a))                       Ctrl ✓       ✓
+still may affect reward (e.g., traffic lights when driving).                                                                         RewRew
+Fortunately, in the usual objective of maximizing expected                           Bisimulation                                            ✗
+                                                                                                                                Ctrl ✓
+                                                                              (e.g., Ferns et al. (2004),      Model-Free
+return, we can ignore ones that only additively affect reward.           Castro (2020), Zhang et al. (2020))                    Ctrl ✓       ✗
+Concretely, if an MDP transition can be represented in the
+                                                                                                                                     RewRew
+form of Figure 2b, we say variables yR and yR are uncontrol-                     Task Informed                                  Ctrl ✓       ?
+lable information, as they evolve independently of actions                      Abstractions (TIA)             Model-Based
+and do not affect controllable x. Here yR (additively) af-                       (Fu et al., 2021)                              Ctrl ✓       ?
+fects reward, but can be ignored. One can safely discard                                                                             RewRew
+both yR and yR as noise distractors. Operating with the                           Denoised MDP                                  Ctrl ✓       ✓
+compressed MDP of only x is sufficient for optimal control.                     (Figure 2b variant)            Model-Based
+                                                                            (Our method from Section 3)                         Ctrl ✗       ✗
+2.2. Reward-Relevance                                                                                                                RewRew
+                                                                                  Denoised MDP                                  Ctrl ✓       ✗
+Among controllable information, there can still be some that                    (Figure 2c variant)            Model-Based
+                                                                            (Our method from Section 3)                         Ctrl ✗       ✗
+is completely unrelated to reward. In Figure 1, the bird is
+affected by the opening curtain, but is irrelevant to the task
+                                                                          Information Grid Legend:          ✓ Kept             ✗ Reduced
+of letting in sunlight. In such cases, the information can be
+safely discarded, as it does not affect the objective.                                                      ? Depending   on how the information
+                                                                                                              is integrated in observations
+If an MDP transition can be represented in the form of                   Figure 3: Categorization of information learned and removed by
+Figure 2c, we say z is reward-irrelevant because it evolves              various methods with distinct formulations.
+by potentially using everything (i.e., all latent variables and
+actions), but crucially does not affect anything but itself.
+                                                                         the framework described above, and show which kinds of
+Similar to uncontrollable information, z (and y) is a noise              information they learn to remove, summarized in Figure 3,
+distractor that can be discarded. The compressed MDP of                  together with our proposed method (explained in Section 3).
+only x contains all signals needed for optimal control.                  Below we discuss each prior work in detail.
+                                                                         Reconstruction-Based Model-Based RL. Many model-
+2.3. Which Information Do Existing Methods Learn?
+                                                                         based RL methods learn via reconstruction from a single
+In RL, many prior work have explored state abstractions in               latent code, often as a result of a variational formulation
+some form. Here we cast several representative ones under                (Hafner et al., 2019a;b; Lee et al., 2019). The latent code
+                                                        Denoised MDPs
+
+must try to compress all information present in the observa-      3. Denoised MDPs
+tion, and necessarily contains all types of information.
+                                                                  Figures 2b and 2c show two special MDP structures that au-
+Bisimulation. Bisimulation defines a state abstraction            tomatically identify certain information that can be ignored,
+where states aggregated together must have the same ex-           leaving x as the useful information (which also forms an
+pected return and transition dynamics up to the abstrac-          MDP). This suggests a naïve approach: directly fitting such
+tion (Givan et al., 2003), and is known to optimally ignore       structures to collected trajectories, and then extract x.
+reward-irrelevant information (Ferns et al., 2004). While its
+continuous version, bisimilation metric, is gaining popular-      However, the same MDP dynamics and rewards can be
+ity, learning them is computationally difficult (Modi et al.,     decomposed as Figures 2b and 2c in many different ways. In
+2020). Even with many additional assumptions, it is gen-          the extreme case, x may even contain all information in the
+erally only possible to learn an on-policy variant that loses     raw state s, and such extraction may not help at all. Instead,
+the above guarantee (Castro, 2020; Zhang et al., 2020).           we desire a fit with the minimal x, defined as being least
+                                                                  informative of s (so that removal of the other latent variables
+Task Informed Abstractions (TIA). TIA (Fu et al.,                 discards the most information possible). Concretely, we
+2021) extends Dreamer by modelling two independent la-            aim for a fit with least I({xt }Tt=1 ; {st }Tt=1 | {at }Tt=1 ), the
+tent MDPs, representing signal and noise. The noise latent        mutual information x contains about s over T steps. Then
+is enforced to be independent with reward and reconstruct         from this fit, we can extract a minimal Denoised MDP of
+the observation as well as possible. Reconstructions from         only x. For notation simplicity, we use bold symbols to
+each latent are composed together using an inferred mask          denote variable sequences, and thus write, e.g., I(x; s | a).
+in pixel-space, to form the full reconstruction for the re-
+construction loss. Because of its special structure, TIA can      Practically, we consider regularizing model-fitting with
+remove reward-irrelevant noise distractors that are present       I(x; s | a). As we show below, this amounts to a modifi-
+via pixel-wise composing two images from independent              cation to the well-established variational objective (Hafner
+processes (e.g., agent moving on a noisy background), but         et al., 2019a). The resulting method is easy-to-implement
+not general ones (e.g., a shaky camera affecting both the         yet effective, enabling clean removal of various noise distrac-
+agent and the noisy background).                                  tors the original formulation cannot handle (see Section 5).
+
+Predictive Information, Data Augmentation, etc. An-               We instantiate this idea with the structure in Figure 2c. The
+other set of researches learn state representation that only      Figure 2b formulation can be obtained by simply removing
+contains information useful for predicting future states (e.g.,   the z components and viewing y as combined yR and yR .
+CPC (Oord et al., 2018) and PI-SAC (Lee et al., 2020)) or         The transition structure is modeled with components:
+augmented views of the current state (e.g., CURL (Laskin                      (x )
+et al., 2020b)). These methods do not guarantee removal of                pθ t ≜ pθ (xt | xt−1 , a)                    (x dynamics)
+any of the three redundant piece of information identified                           pθ (rx | xt )                        (x reward)
+above. Non-i.i.d. noises (e.g., people moving in background)                  (y )
+are predictive of future and may be kept by CPC and PI-                   pθ t ≜ pθ (yt−1 | yt−1 )                      (y dynamics)
+SAC. The performance of augmentation-based methods can                               pθ (ry | yt )                        (y reward)
+critically rely on specific types of augmentation used and                  (z )
+                                                                           pθ t ≜ pθ (zt | xt , yt , zt−1 , a)          (z dynamics)
+relevance to the tasks. As we show in experiments (see Sec-
+tion 5), indeed they struggle to handle certain noise types.                         pθ (st | xt , yt , zt ).         (obs. emission)
+
+                                                                  Consider training data in the form of trajectory segments
+2.4. Possible Extensions to Further Factorizations
+                                                                  s, a, r sampled from some data distribution pdata (e.g.,
+The above framework is sufficient for characterizing most         stored agent experiences from a replay buffer). We perform
+prior work and related tasks, and can also be readily ex-         model learning by minimizing the negative log likelihood:
+tended with further factorized transition structures. E.g., if                                                     
+                                                                         LMLE (θ) ≜ −Es,a,r∼pdata log pθ (s, r | a) .
+an independent process confounds a signal process and a
+noise process, fitting the Figure 2c structure must group all     To obtain a tractable form, we jointly learn three variational
+three processes into x (to properly model the dependencies).      posterior components (i.e., encoders):
+However, a further factorization shows that only considering           (x )
+the signal and the confounding processes is theoretically            qψ t ≜ qψ (xt | xt−1 , yt−1 , zt−1 , st , at )     (x posterior)
+sufficient for control. We leave such extensions as future            (y )
+                                                                     qψ t ≜ qψ (yt | xt−1 , yt−1 , zt−1 , st , at )     (y posterior)
+work.
+                                                                      (z )
+                                                                     qψ t ≜ qψ (zt | xt , yt , st , at ),               (z posterior)
+                                                                              Denoised MDPs
+
+whose product defines the posterior qψ (x, y, z | s, a)1 . We                           Algorithm 1 Denoised MDP
+choose this factorized form based on the forward (prior)
+                                                                                        Input: Model pθ . Posterior encoder qψ . Policy π : X → ∆(A).
+model structure of Figure 2c.                                                                   Policy optimization algorithm P I -O PT.
+Then, the model can be optimized w.r.t. the standard varia-                             Output: Denoised MDP of x in pθ ; Encoder qψ ; Policy π.
+tional bound on log likelihood:                                                          1: while training do
+                                                                                        2:   // Exploration
+ LMLE (θ) = min E                E         − log pθ (s, r, x, y, z, | a)                 3:   Collect trajectories with π acting on qψ encoded outputs
+               ψ     s,a,r     x,y,z∼      |            {z             }                 4:   // Model learning
+                             qψ (·|s,a,r)
+                                                 ≜ Lrecon (θ, ψ)                         5:   Sample a batch of (s, a, r) segments from reply buffer
+               T
+               X                                 XT                                      6: Train pθ and qψ with Equation (4) on (s, a, r)
+                               (x )      (x )               (y )     (y ) 
+           +         DKL qψ t           pθ t +       DKL qψ t        pθ t                7:   // Policy optimization
+               t=1                                         t=1                           8:   Sample x ∼ qψ (x | s, a); Compute rx = E [pθ (rx | x)]
+               |          {z                   }           |          {z           }     9:   Train π by running P I -O PT on (x, a, rx )
+                     ≜ LKL-x (θ, ψ)                              ≜ LKL-y (θ, ψ)         10: end while
+               T
+               X                                   
+                               (z )      (z ) 
+           +         DKL qψ t           pθ t           ,                          (1)
+               t=1
+                                                                                        rameters:
+               |          {z                   }
+                     ≜ LKL-z (θ, ψ)
+                                                                                              min Lrecon + α · (LKL-x + βLKL-y + βLKL-z ) , (4)
+where equality is attained by optimal qψ that is compatible                                    θ,ψ
+with pθ , i.e., qψ is the exact posterior of pθ .
+                                                                                        where θ, ψ in arguments are omitted, and the hyperparame-
+The mutual information regularizer I(x; s | a), using a                                 ters are α > 0 and 0 < β ≤ 1. Here β is bounded, where
+variational formulation, can be written as                                              β = 1 represents no regularization. α is also generally small
+                                                                                        and simply chosen according to the state-space dimensional-
+                   I(x; s | a) = min LKL-x (θ, ψ),                                (2)
+                                         θ                                              ity (see the appendix; α ∈ {1, 2} in our experiments). This
+                                                                                        form is justified from the observation that in practice we
+with equality attained when qψ and pθ are compatible. The
+                                                                                        use isotropic Gaussians with fixed variance to parameter-
+appendix describes this derivation in detail.
+                                                                                        ize the distributions of observation pθ (s | . . . ) and reward
+Therefore, for a regularizer weight of c ≥ 0, we can opti-                              pθ (r | . . . ), where scaling log likelihoods is essentially
+mize Equations (1) and (2) together as                                                  changing the variance hyperparameter. Thus, Equation (4)
+                                                                                        is effectively a scaled Equation (3) with different variance
+             min LMLE (θ) + c · I(x; s | a)
+               θ                                                                        hyperparameters.
+         = min Lrecon (θ, ψ) + (1 + c) · LKL-x (θ, ψ)
+             θ,ψ                                                                        Online algorithm with policy optimization. The model
+                     + LKL-y (θ, ψ) + LKL-z (θ, ψ).                               (3)   fitting objective of Equation (4) can be used in various set-
+                                                                                        tings, e.g., offline over a collected trajectory dataset. With-
+Recall that we fit to the true MDP with the structure of Fig-
+                                                                                        out assuming existing data, we explore an online setting,
+ure 2c, which inherently guarantees all useful information
+                                                                                        where the training process iteratively performs (1) explo-
+in the x latent variable. As the regularizer ensures learning
+                                                                                        ration, (2) model-fitting, and (3) policy optimization, as
+the minimal x latents, the learned model extracts an MDP of
+                                                                                        shown in Algorithm 1. The policy π : X → ∆(A) soley
+condensed useful information with X as the denoised state
+                                                                                        operates on the Denoised MDP of x, which has all infor-
+space, pθ (x′ | x, a) as the transition dynamics, pθ (rx | x′ )
+                                                                                        mation sufficient for control. For policy optimization, the
+as the reward function. This MDP is called the Denoised
+                                                                                        learned posterior encoder qψ (x | s, a) is used to extract
+MDP, as it discards the noise distractors contained in y and
+                                                                                        x information from the raw trajectory (s, a, r), obtaining
+z. Additionally, we also obtain qψ (x | s, a) as the encoder
+                                                                                        transition sequences in X space. Paired with the pθ (rx | x)
+mapping from raw noisy observation s to the denoised x.
+                                                                                        rewards, we obtain (x, a, rx ) as trajectories collected from
+A loss variant for improved stability.        When using a                              the Denoised MDP on x. Any general-purpose MDP policy
+large c ≥ 0 (e.g. when the environment is expected to be                                optimization algorithm may be employed on these data, such
+very noisy), Equation (3) contains to a term with a large                               as Stochastic Actor-Critic (SAC) (Haarnoja et al., 2018). We
+weight. Thus Equation (3) often requires learning rates to                              can also utilize the learned differentiable Denoised MDP,
+be tuned for different c. To avoid this, we use the following                           e.g., optimizing policy by backpropagating through addi-
+loss form that empirically has better training stability and                            tional roll-outs from the model, as is done in Dreamer.
+does not require tuning learning rates w.r.t. other hyperpa-
+                                                                                        While presented in the fully observable setting, Denoised
+   1
+     Following Dreamer (Hafner et al., 2019a), we define pos-                           MDP readily handles partial observability without extra
+terior of first-step latents qψ (x1 , y1 , z1 | s1 ) ≜ qψ ( · , · , · |                 changes. In the appendix, we discuss this point in details,
+0, 0, 0, s1 , 0), where 0 is the all zeros vector of appropriate size.                  and provide a guideline for choosing hyperparameters α, β.
+                                                          Denoised MDPs
+
+4. Related Work                                                     Environments. We choose DeepMind Control (DMC)
+                                                                    Suite (Tunyasuvunakool et al., 2020) (Section 5.2) and
+Model-Based Learning for Control jointly learns a                   RoboDesk (Kannan et al., 2021) (Section 5.1) with image
+world model and a policy. Such methods often enjoy good             observations, where we explore adding various noise dis-
+sample efficiency on RL tasks with rich observations. Some          tractors. Information types in all evaluated environments are
+formulations rely on strong assumptions, e.g., deterministic        categorized in Table 2 of the appendix. Tasks include control
+transition in DeepMDP (Gelada et al., 2019) and bilinear            (policy optimization) and a non-control task of regressing
+transition in FLAMBE (Agarwal et al., 2020). Most general-          robot joint position from RoboDesk image observations.
+setting methods learn with a reconstruction-based objective
+(Hafner et al., 2019b; Kim et al., 2020; Ha & Schmidhuber,          Methods. We compare not only model-based RL meth-
+2018; Lee et al., 2019). Among them, Dreamer (Hafner                ods, but also model-free algorithms and general representa-
+et al., 2019a) trains world models with a variational formu-        tion learning approaches, when the task is suited:
+lation and optimizes policies by backpropagating through            • Model Learning: Denoised MDP (our method),
+latent-space rollouts. It has proven effective across a va-           Dreamer (Hafner et al., 2019a), and TIA (Fu et al., 2021);
+riety of environments with image observations. However,             • Model-Free: DBC (Zhang et al., 2020), CURL (Laskin
+such reconstruction-based approaches can struggle with the            et al., 2020b), PI-SAC (Lee et al., 2020) (without data
+presence of noise distractors. TIA (Fu et al., 2021) partially        augmentation for a fair comparison of its core predictive
+addresses this limitation (see Section 2.3) but can not handle        information regularization against other non-augmenting
+general distractors, unlike our method.                               methods), and SAC on true state-space (Haarnoja et al.,
+Representation Learning and Reinforcement Learning.                   2018) (instead of using image observation space, this is a
+Our work automates selecting useful signals from noisy                rough “upper bound”);
+MDPs by learning denoised world models, and can be                  • General Image Representation Learning for Non-
+viewed as an approach for learning general representations            Control Tasks: Contrastive learning with the Align-
+(Donahue et al., 2014; Mikolov et al., 2013; He et al., 2019;         ment+Uniformity loss (Wang & Isola, 2020) (a form of
+Huh et al., 2016). In model-free RL, various methods learn            contrastive loss theoretically and empirically comparable
+state embeddings that are related to value functions (Schaul          to the popular InfoNCE loss (Oord et al., 2018)).
+et al., 2015; Bellemare et al., 2019), transition dynamics          Model-learning methods can be used in combination with
+(Mahadevan & Maggioni, 2007; Lee et al., 2020), recent ac-          any policy optimization algorithm. For a complete com-
+tion (Pathak et al., 2017), bisimulation structure (Ferns et al.,   parison for general control, we compare the models trained
+2004; Castro, 2020; Zhang et al., 2020), data augmentations         with these two policy learning choices: (1) backpropagating
+(Laskin et al., 2020b) etc. Recently, Eysenbach et al. (2021)       via the learned dynamics and (2) SAC on the learned la-
+proposes a regularizer similar to ours but for the different        tent space (which roughly recovers SLAC (Lee et al., 2019)
+purpose of robust compressed policies. The theoretical work         when used with an unfactorized model such as Dreamer).
+by Efroni et al. (2021) is closest to our setting, but does not
+yield a practical algorithm and only discusses distractors          Most compared methods do not apply data augmentations,
+that are both uncontrollable and reward-irrelevant.                 which is known to strongly boost performance (Yarats et al.,
+                                                                    2021; Laskin et al., 2020a). Therefore, for a fair comparison,
+System Identification.       Our work is related to system          we run PI-SAC without augmentation to highlight its main
+identification, where an algorithm infers from real world an        contribution—representation of only predictive information.
+abstract state among a predefined limited state space, e.g.,
+pose estimation (Rıza Alp Güler, 2018; Yen-Chen et al.,             All results are aggregated from 5 runs, showing mean and
+2021) and material estimation (Hahn et al., 2019). Such             standard deviations. The appendix contains more details,
+results are useful for robotic manipulation (Manuelli et al.,       hyperparameter studies, and additional results. The supple-
+2019), image generation (Gu et al., 2019), etc. Our setting is      mentary video shows clearer video visualizations.
+not limited to a predefined abstract state space, but instead       For Denoised MDP, we use the Figure 2b variant. Empiri-
+focuses on automatic discovery of such valuable states.             cally, the Figure 2c variant leads to longer training time and
+                                                                    sometimes inferior performance (perhaps due to having to
+5. Experiments                                                      optimize extra components and fit a more complex model).
+                                                                    The appendix provides a comparison between them.
+In this section, we contrast our method with existing ap-
+proaches on environments with image observations and
+                                                                    5.1. RoboDesk with Various noise distractors
+many distinct types of noise distractors. Our experiments
+are designed to include a variety of noise distractors and to       We augment RoboDesk environment with many noise dis-
+confirm our analysis on various methods in Section 2.3.             tractors that models realistic noises (e.g., flickering lights
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Denoised MDPs
+
+Blocks on Desk: TV Image Green-ness: Green Button & Light: Robot Joints: TV Semantic Content: Shaky/Flickering Camera & Lights:
+  Ctrl & Rew         Ctrl & Rew          Ctrl & Rew         Ctrl & Rew        Ctrl & Rew                 Ctrl & Rew
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Env.       Obs.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       Rollout
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Reward
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Dreamer Recon.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (E[return] = 519)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         <latexit sha1_base64="2Iv/3i2hbQBcJJvODDrynrkogxE=">AAACaHicjVHLSgMxFE3Hd321uhBxEyyCLiwzoqgLQRTBpYJVoR0kk96xwSQzJHekZZgP8Gvc6qf4C36Fae1CrYIXAodzziU5J1EqhUXffyt5Y+MTk1PTM+XZufmFxUp16dommeHQ4IlMzG3ELEihoYECJdymBpiKJNxED6d9/eYRjBWJvsJeCqFi91rEgjN01F2lttlSDDtRlJ8VzRZCF22cG8DM6CKkR3QvONxyLr/uD4aOgmAIamQ4F3fV0narnfBMgUYumbXNwE8xzJlBwSUU5VZmIWX8gd1D00HNFNgwH6Qp6IZj2jROjDsa6YD9upF3/2tkytqeipyzn9H+1PrkXxp21G9SM8P4IMyFTjMEzT/fEGeSYkL79dK2MMBR9hxg3AiXl/IOM4yj+4Rvl1irpXKexBau4OBnnaPgeqce7NX9y93a8cmw6mmyRtbJJgnIPjkm5+SCNAgnT+SZvJDX0rtX8Va81U+rVxruLJNv461/AAe3u44=</latexit>
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Recon.
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                TIA
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         (E[return] = 436) Signal
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  <latexit sha1_base64="detSQHFar06ldxZUdWoplWvpw3s=">AAACaHicjVHLSgMxFE3H97vVhYibYBF0YZnxvRFEEVwqWBXaQTLpnTaYZIbkjrQM8wF+jVv9FH/BrzCtXfgELwQO55xLck6iVAqLvv9a8kZGx8YnJqemZ2bn5hfKlcVrm2SGQ50nMjG3EbMghYY6CpRwmxpgKpJwE92f9vWbBzBWJPoKeymEirW1iAVn6Ki7cnWjqRh2oig/KxpNhC7aODeAmdFFSI/o7s7+pnP5NX8w9CcIhqBKhnNxVyltNVsJzxRo5JJZ2wj8FMOcGRRcQjHdzCykjN+zNjQc1EyBDfNBmoKuO6ZF48S4o5EO2M8befe/Rqas7anIOfsZ7XetT/6lYUf9JjUyjA/DXOg0Q9D84w1xJikmtF8vbQkDHGXPAcaNcHkp7zDDOLpP+HKJtVoq50ls4QoOvtf5E1xv14K9mn+5Wz0+GVY9SVbJGtkgATkgx+ScXJA64eSRPJFn8lJ688resrfyYfVKw50l8mW8tXcD9buM</latexit>
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Noise
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Recon.
+
+   Denoised
+      MDP
+(E[return] = 628) Signal
+<latexit sha1_base64="ftE/OHSJy3ovK5tqHIptkB9eUHM=">AAACaHicjVHLSgMxFE3H97vqQsRNaBF0YZkRXxtBFMGlgtVCO0gmvWODSWZI7ohlmA/wa9zqp/gLfoVp7UJbBS8EDuecS3JOolQKi77/XvLGxicmp6ZnZufmFxaXyssrNzbJDIc6T2RiGhGzIIWGOgqU0EgNMBVJuI0eznr67SMYKxJ9jd0UQsXutYgFZ+iou3J1q6UYdqIoPy+aLYQntHFuADOji5Ae04Pdo23n8mt+f+goCAagSgZzebdc2mm1E54p0Mgls7YZ+CmGOTMouIRitpVZSBl/YPfQdFAzBTbM+2kKuumYNo0T445G2me/b+RP/zUyZW1XRc7Zy2iHtR75l4Yd9ZvUzDA+CnOh0wxB8683xJmkmNBevbQtDHCUXQcYN8LlpbzDDOPoPuHHJdZqqZwnsYUrOBiucxTc7NaC/Zp/tVc9OR1UPU02SIVskYAckhNyQS5JnXDyTF7IK3krfXhlb81b/7J6pcHOKvkxXuUTCZu7jw==</latexit>
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Noise
+
+Figure 4: Visualization of learned models for RoboDesk by using decoders to reconstruct from encoded latents. For TIA and Denoised
+MDP, we visualize how they separate information as signal versus noise. In each row, what changes over frames is the information
+modeled by the corresponding latent component. E.g., in the bottom row, only the TV content, camera pose and lighting condition change,
+so Denoised MDP considers these factors as noises, while modelling the TV hue as signal. See our website for clearer video visualizations.
+
+and shaky camera). Most importantly, we place a large TV                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           information is modeled as noises (see the Noise row). We
+in the scene, which plays natural RGB videos. A green                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              recommend viewing video visualizations on our website.
+button on the desk controls the TV’s hue (and a light on the
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Denoised models improve policy learning.         Figure 4
+desk). The agent is tasked with using this button to shift the
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   also shows the total episode return achieved by policies
+TV to a green hue. Its reward is directly affected by how
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   learned with each of the three models, where the cleanest
+green the TV image is. The first row of Figure 4 shows a
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   model from Denoised MDP achieves the best performance.
+trajectory with various distractors annotated. All four types
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Aggregating over 5 runs, the complete comparison in Fig-
+of information exist (see Table 2), with the controllable and
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ure 5 shows that Denoised MDP (with backpropagating via
+reward-relevant information being the robot arm, the green
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   dynamics) generally outperforms all baselines, suggesting
+button, the light on the desk, and the TV screen green-ness.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   that its clean models are helpful for control.
+Only Denoised MDP learns a clean denoised model.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Denoised models benefit non-control tasks. We evalu-
+Using learned decoders, Figure 4 visualizes how the mod-
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ate the learned representations on a supervised non-control
+els captures various information. As expected, Dreamer
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   task—regressing the robot arm joint position from observed
+model captures all information. TIA also fails to separate
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   images. Using various pretrained encoders, we finetune
+any noise distractors out (the Noise row fails to capture
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   on a labeled training set, and measure mean squared error
+anything), likely due to its limited ability to model differ-
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   (MSE) on a heldout test set. In addition to RL methods, we
+ent noises. In contrast, Denoised MDP cleanly extracts all
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   compare encoders learned via general contrastive learning
+controllable and reward-relevant information as signals—
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   on the same amount of data. In Figure 6, Denoised MDP
+the Signal row only tracks changes in robot arms, green
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   representations lead to best converged solutions across a
+button and light, and the TV screen green-ness. All other
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   wide range of training set sizes, achieve faster training, and
+                                                                         Denoised MDPs
+
+
+                                                                                                         State-Space SAC with Modified Reward
+
+
+
+                                                                                               Joint Position Regression                  Joint Position Regression
+                                                                                           Final Test MSE vs. Training Set Size        Learning Curve for |Train Set|=104
+
+
+
+
+Figure 5: Policy optimization on RoboDesk. We give state-space                        Figure 6: Performance of finetuning various encoders to infer joint
+SAC a less noisy reward so it can learn (see appendix).                               position from RoboDesk image observation.
+
+                     Policy Learning: Backprop via Dynamics         Policy Learning: SAC (Latent-Space)                          PI-SAC        CURL     State-Space SAC
+                                                                                                                    DBC
+                                                                                                                                (No Aug.)    (Use Aug.) (Upper Bound)
+                     Denoised MDP      Dreamer          TIA         Denoised MDP      Dreamer          TIA
+
+    Noiseless         801.4 ± 96.6    848.6 ± 137.1 769.7 ± 97.1     587.1 ± 98.7    575.4 ± 146.2 480.2 ± 125.5 297.4 ± 72.5 246.4 ± 56.6   417.3 ± 183.2   910.3 ± 28.2
+Video Background      597.7 ± 117.8   227.8 ± 102.7 407.1 ± 225.4    309.8 ± 153.0   188.7 ± 78.2 318.1 ± 123.7 188.0 ± 67.4 131.7 ± 20.1    478.0 ± 113.5   910.3 ± 28.2
+Video Background
+                      563.1 ± 143.0   212.4 ± 89.7 261.2 ± 200.4     288.2 ± 123.4   218.2 ± 58.1 197.3 ± 124.2   79.9 ± 36.0 152.5 ± 12.6   354.3 ± 119.9   919.8 ± 100.7
+  + Noisy Sensor
+Video Background
+                      254.1 ± 114.2    98.6 ± 27.7 151.7 ± 160.5     186.8 ± 47.7    105.2 ± 33.8 126.5 ± 125.6   68.0 ± 38.4   91.6 ± 7.6   390.4 ± 64.9    910.3 ± 28.2
++ Camera Jittering
+
+Table 1: DMC policy optimization results. For each variant, we aggregate performance across three tasks (Cheetah Run, Walker Walk,
+Reacher Easy) by averaging. Denoised MDP performs well across all four variants with distinct noise types. Bold numbers show the
+best model-learning result for specific policy learning choices, or the best overall result. On Camera Jittering, Denoised MDP greatly
+outperforms all other methods except for CURL, which potentially benefits from its specific data augmentation choice (random crop) on
+this task, and can be seen as using extra information (i.e., knowing the noise distractor form). In fact, Denoised MDP is the only method
+that consistently performs well across all tasks and noise variants, which can be seen from the full results in the appendix.
+
+
+avoid overfitting when the training set is small. DBC, CURL                            is reward-relevant noise that it cannot model, and the lat-
+and PI-SAC encoders, which take in stacked frames, are not                             ter (although reward-irrelevant) cannot be represented by
+directly comparable and thus absent from Figure 6. In the                              masking. Furthermore, it fails on Reacher Easy with Video
+appendix, we compare them with running Denoised MDP                                    Background, where the reward is given by the distance
+encoder on each frame and concatenating the output fea-                                between the agent and a randomly-located ball. TIA encour-
+tures, where Denoised MDP handily outperforms both DBC                                 ages its noise latent to be independent of reward, but does
+and CURL by a large margin.                                                            not prevent it from capturing the controllable agent. These
+                                                                                       failures lead to either TIA trying to model everything as
+5.2. DeepMind Control Suite (DMC)                                                      useful signals, or a badly-fit model (e.g., wrong agent pose
+                                                                                       in the last column). In contrast, Denoised MDP separates
+To evaluate a diverse set of noise distractors, we consider                            out noise in all cases, obtaining a clean and accurate MDP
+four variants for each DMC task (see Figure 7 top row):                                (its Signal rows only have the agent moving).
+• Noiseless: Original environment without distractors.
+                                                                                       Denoised models consistently improve policy learning.
+• Video Background: Replacing noiseless background                                     We evaluate the learned policies in Table 1, where results
+  with natural videos (Zhang et al., 2020) (Ctrl + Rew).                               are aggregated by the noise distractor variant. Other meth-
+• Video Background + Sensor Noise: Imperfect sensors                                   ods, while sometimes handling certain noise types well,
+  sensitive to intensity of a background patch (Ctrl+Rew).                             struggle to deal with all four distinct variants. TIA, as ex-
+• Video Background + Camera Jittering: Shifting the                                    pected, greatly underperforms Denoised MDP under Noisy
+  observation by a smooth random walk (Ctrl + Rew).                                    Sensor or Camera Jittering. CURL, whose augmentation
+Denoised MDP consistently removes noise distractors.                                   choice potentially helps handling Camera Jittering, under-
+In Figure 7, TIA struggles to learn clean separations in many                          performs in other three variants. In contrast, Denoised MDP
+settings. Consistent with analysis in Section 2.3, it cannot                           policies consistently perform well for all noisy variants and
+handle Sensor Noise or Camera Jittering, as the former                                 also the noiseless setting, regardless of the policy optimizer.
+                                                          Denoised MDPs
+
+                                                                                     Walker Walk                Cheetah Run
+                              Cheetah Run                Reacher Easy             Video Background           Video Background
+                               Noiseless              Video Background             + Noisy Sensor            + Camera Jittering
+
+   Env.           Obs.
+  Rollout
+               Reward
+
+
+                 Signal
+
+     TIA
+                 Noise
+
+
+
+                 Signal
+ Denoised
+   MDP
+                 Noise
+
+
+Figure 7: Visualization of the different DMC variants and factorizations learned by TIA and Denoised MDP. E.g., bottom Noise row often
+shows a static agent but varying background, indicating that only the background is modeled as noises in Denoised MDP. Visualizations
+of full reconstructions are in appendix. See our website for clearer video visualizations.
+
+
+Model-based approaches have a significant lead over the              or reward-irrelevant, in distinction to prior works. Empiri-
+model-free ones, as seen from the DBC results in Table 1             cally, it effectively identifies and removes a diverse set of
+and the well-known fact that direct model-free learning on           noise types, obtaining clean denoised world models (Sec-
+raw image observations usually fails (Laskin et al., 2020a;          tion 5). It may serve as an important step towards efficient
+Kostrikov et al., 2020; Yarats et al., 2021). These results          learning of general tasks in the noisy real world. Our ex-
+show that learning in a world model is useful, and that              periments also highlight benefits of cleanly denoised world
+learning in a denoised world model is even better.                   models on both standard control tasks as well as non-control
+                                                                     tasks. The success in both cases highlights the general use-
+6. Implications                                                      fulness of such models. Given the generality of MDPs, this
+                                                                     opens up the possibility of casting non-RL tasks as MDPs
+In this work we explore learning denoised and compressed             and automatically learn representations from denoised world
+world models in the presence of environment noises.                  models, as an alternative to manual feature engineering.
+As a step towards better understanding of such noises, we
+categorize of information in the wild into four types (Sec-          Acknowledgements
+tion 2). This provides a framework to contrast and under-
+                                                                     We thank Jiaxi Chen for the beautiful Figure 1 illustration.
+stand various methods, highlighting where they may be
+                                                                     We thank Daniel Jiang and Yen-Chen Lin for their helpful
+successful and where they will suffer (Section 2.3). Insights
+                                                                     comments and suggestions. We are grateful to the following
+gained this way empirically agrees with findings from exten-
+                                                                     organizations for providing computation resources to this
+sive experiments (Section 5). It can potentially assist better
+                                                                     project: IBM’s MIT Satori cluster, MIT Supercloud cluster,
+algorithm design and analysis of new MDP representation
+                                                                     and Google Cloud Computing with credits gifted by Google
+methods, as we have done in designing Denoised MDP
+                                                                     to MIT.
+(Section 3). We believe that this categorization will be a
+useful framework for investigation on learning under noises,
+revealing not just the (conceptual) success scenarios, but
+also the failure scenarios at the same time. Additionally, the
+framework can be readily extended with more sophisticated
+factorizations (Section 2.4), which can lead to correspond-
+ing Denoised MDP variants and/or new algorithms.
+Based on the framework, our proposed Denoised MDP nov-
+elly can remove all noise distractors that are uncontrollable
+                                                       Denoised MDPs
+
+References                                                       Fu, X., Yang, G., Agrawal, P., and Jaakkola, T. Learning
+                                                                   task informed abstractions. In International Conference
+Agarwal, A., Kakade, S., Krishnamurthy, A., and Sun,
+                                                                   on Machine Learning, pp. 3480–3491. PMLR, 2021.
+ W. FLAMBE: Structural complexity and represen-
+  tation learning of low rank mdps. arXiv preprint               Gelada, C., Kumar, S., Buckman, J., Nachum, O., and Belle-
+  arXiv:2006.10814, 2020.                                          mare, M. G. Deepmdp: Learning continuous latent space
+                                                                   models for representation learning. In International Con-
+Bellemare, M., Dabney, W., Dadashi, R., Ali Taiga, A.,
+                                                                   ference on Machine Learning, pp. 2170–2179. PMLR,
+  Castro, P. S., Le Roux, N., Schuurmans, D., Lattimore,
+                                                                   2019.
+  T., and Lyle, C. A geometric perspective on optimal
+  representations for reinforcement learning. Advances in
+                                                                 Givan, R., Dean, T., and Greig, M. Equivalence notions
+  neural information processing systems, 32:4358–4369,
+                                                                   and model minimization in markov decision processes.
+  2019.
+                                                                   Artificial Intelligence, 147(1-2):163–223, 2003.
+Castro, P. S. Scalable methods for computing state similarity
+                                                                 Gu, S., Bao, J., Yang, H., Chen, D., Wen, F., and Yuan, L.
+  in deterministic markov decision processes. In Proceed-
+                                                                   Mask-guided portrait editing with conditional gans. In
+  ings of the AAAI Conference on Artificial Intelligence,
+                                                                  Proceedings of the IEEE/CVF Conference on Computer
+  volume 34, pp. 10069–10076, 2020.
+                                                                  Vision and Pattern Recognition, pp. 3436–3445, 2019.
+Coates, A., Ng, A., and Lee, H. An analysis of single-
+                                                                 Ha, D. and Schmidhuber, J. World models. arXiv preprint
+  layer networks in unsupervised feature learning. In Pro-
+                                                                   arXiv:1803.10122, 2018.
+  ceedings of the fourteenth international conference on
+  artificial intelligence and statistics, pp. 215–223, 2011.     Haarnoja, T., Zhou, A., Hartikainen, K., Tucker, G., Ha,
+Craik, K. J. W. The nature of explanation, volume 445. CUP         S., Tan, J., Kumar, V., Zhu, H., Gupta, A., Abbeel, P.,
+  Archive, 1952.                                                   et al. Soft actor-critic algorithms and applications. arXiv
+                                                                   preprint arXiv:1812.05905, 2018.
+Dennett, D. C. Why the law of effect will not go away.
+ Journal for the Theory of Social Behaviour, 1975.               Hafner, D., Lillicrap, T., Ba, J., and Norouzi, M. Dream to
+                                                                   control: Learning behaviors by latent imagination. arXiv
+Donahue, J., Jia, Y., Vinyals, O., Hoffman, J., Zhang, N.,         preprint arXiv:1912.01603, 2019a.
+ Tzeng, E., and Darrell, T. Decaf: A deep convolutional
+  activation feature for generic visual recognition. In Inter-   Hafner, D., Lillicrap, T., Fischer, I., Villegas, R., Ha, D.,
+  national conference on machine learning, pp. 647–655.            Lee, H., and Davidson, J. Learning latent dynamics for
+  PMLR, 2014.                                                      planning from pixels. In International Conference on
+                                                                  Machine Learning, pp. 2555–2565. PMLR, 2019b.
+Du, S., Krishnamurthy, A., Jiang, N., Agarwal, A., Dudik,
+  M., and Langford, J. Provably efficient rl with rich obser-    Hahn, D., Banzet, P., Bern, J. M., and Coros, S. Real2sim:
+ vations via latent state decoding. In International Con-          Visco-elastic parameter estimation from dynamic motion.
+  ference on Machine Learning, pp. 1665–1674. PMLR,               ACM Transactions on Graphics (TOG), 38(6):1–13, 2019.
+  2019.
+                                                                 He, K., Fan, H., Wu, Y., Xie, S., and Girshick, R. Mo-
+Efroni, Y., Misra, D., Krishnamurthy, A., Agarwal, A.,             mentum contrast for unsupervised visual representation
+  and Langford, J. Provable rl with exogenous distrac-             learning. arXiv preprint arXiv:1911.05722, 2019.
+  tors via multistep inverse dynamics. arXiv preprint
+  arXiv:2110.08847, 2021.                                        Huh, M., Agrawal, P., and Efros, A. A. What makes
+                                                                   imagenet good for transfer learning? arXiv preprint
+Elman, J. L. Finding structure in time. Cognitive science,         arXiv:1608.08614, 2016.
+  14(2):179–211, 1990.
+                                                                 Kannan, H., Hafner, D., Finn, C., and Erhan, D. RoboDesk:
+Eysenbach, B., Salakhutdinov, R., and Levine, S. Robust            A multi-task reinforcement learning benchmark. https:
+  predictable control. arXiv preprint arXiv:2109.03214,            //github.com/google-research/robodesk, 2021.
+  2021.
+                                                                 Kim, S. W., Zhou, Y., Philion, J., Torralba, A., and Fidler,
+Ferns, N., Panangaden, P., and Precup, D. Metrics for finite       S. Learning to Simulate Dynamic Environments with
+  markov decision processes. In UAI, volume 4, pp. 162–            GameGAN. In IEEE Conference on Computer Vision
+  169, 2004.                                                       and Pattern Recognition (CVPR), Jun. 2020.
+                                                        Denoised MDPs
+
+Kostrikov, I., Yarats, D., and Fergus, R. Image augmentation       In International Conference on Machine Learning, pp.
+  is all you need: Regularizing deep reinforcement learning        5171–5180. PMLR, 2019.
+  from pixels. arXiv preprint arXiv:2004.13649, 2020.
+                                                                 Puterman, M. L. Markov Decision Processes: Discrete
+Laskin, M., Lee, K., Stooke, A., Pinto, L., Abbeel, P., and        Stochastic Dynamic Programming. John Wiley & Sons,
+  Srinivas, A. Reinforcement learning with augmented data.         Inc., USA, 1st edition, 1994. ISBN 0471619779.
+  Advances in Neural Information Processing Systems, 33:
+  19884–19895, 2020a.                                            Rıza Alp Güler, Natalia Neverova, I. K. Densepose: Dense
+                                                                   human pose estimation in the wild. 2018.
+Laskin, M., Srinivas, A., and Abbeel, P. Curl: Contrastive
+  unsupervised representations for reinforcement learning.       Schaul, T., Horgan, D., Gregor, K., and Silver, D. Universal
+  In International Conference on Machine Learning, pp.             value function approximators. In International conference
+  5639–5650. PMLR, 2020b.                                          on machine learning, pp. 1312–1320. PMLR, 2015.
+
+Lee, A. X., Nagabandi, A., Abbeel, P., and Levine,               Smaira, L., Carreira, J., Noland, E., Clancy, E., Wu, A.,
+  S. Stochastic latent actor-critic: Deep reinforcement            and Zisserman, A. A short note on the kinetics-700-2020
+  learning with a latent variable model. arXiv preprint            human action dataset. arXiv preprint arXiv:2010.10864,
+  arXiv:1907.00953, 2019.                                          2020.
+Lee, K.-H., Fischer, I., Liu, A., Guo, Y., Lee, H., Canny, J.,   Spelke, E. S. and Kinzler, K. D. Core knowledge. Develop-
+  and Guadarrama, S. Predictive information accelerates            mental science, 10(1):89–96, 2007.
+  learning in rl. Advances in Neural Information Processing
+  Systems, 33:11890–11901, 2020.                                 Sutton, R. S. An adaptive network that constructs and uses
+                                                                   and internal model of its world. Cognition and Brain
+Lowe, D. G. Object recognition from local scale-invariant          Theory, 4(3):217–246, 1981.
+  features. In Proceedings of the seventh IEEE interna-
+  tional conference on computer vision, volume 2, pp. 1150–      Sutton, R. S. Dyna, an integrated architecture for learning,
+  1157. Ieee, 1999.                                                planning, and reacting. ACM Sigart Bulletin, 2(4):160–
+                                                                   163, 1991.
+Mahadevan, S. and Maggioni, M. Proto-value functions:
+ A laplacian framework for learning representation and           Todorov, E., Erez, T., and Tassa, Y. Mujoco: A physics
+ control in markov decision processes. Journal of Machine          engine for model-based control. In 2012 IEEE/RSJ Inter-
+ Learning Research, 8(10), 2007.                                   national Conference on Intelligent Robots and Systems,
+                                                                   pp. 5026–5033. IEEE, 2012.
+Manuelli, L., Gao, W., Florence, P., and Tedrake, R. kpam:
+ Keypoint affordances for category-level robotic manipu-         Tunyasuvunakool, S., Muldal, A., Doron, Y., Liu, S., Bohez,
+ lation. arXiv preprint arXiv:1903.06684, 2019.                    S., Merel, J., Erez, T., Lillicrap, T., Heess, N., and Tassa,
+                                                                   Y. dm_control: Software and tasks for continuous control.
+Mikolov, T., Chen, K., Corrado, G., and Dean, J. Efficient
+                                                                   Software Impacts, 6:100022, 2020.
+ estimation of word representations in vector space. arXiv
+ preprint arXiv:1301.3781, 2013.                                 Wang, T. and Isola, P. Understanding contrastive represen-
+                                                                  tation learning through alignment and uniformity on the
+Modi, A., Jiang, N., Tewari, A., and Singh, S. Sample com-
+                                                                  hypersphere. In Proceedings of the 37th International
+ plexity of reinforcement learning using linearly combined
+                                                                  Conference on Machine Learning, volume 119 of Pro-
+ model ensembles. In International Conference on Artifi-
+                                                                  ceedings of Machine Learning Research, pp. 9929–9939.
+ cial Intelligence and Statistics, pp. 2010–2020. PMLR,
+                                                                  PMLR, 13–18 Jul 2020.
+ 2020.
+
+Oord, A. v. d., Li, Y., and Vinyals, O. Representation learn-    Yarats, D., Fergus, R., Lazaric, A., and Pinto, L. Mastering
+  ing with contrastive predictive coding. arXiv preprint           visual continuous control: Improved data-augmented re-
+  arXiv:1807.03748, 2018.                                          inforcement learning. arXiv preprint arXiv:2107.09645,
+                                                                   2021.
+Pathak, D., Agrawal, P., Efros, A. A., and Darrell, T.
+  Curiosity-driven exploration by self-supervised predic-        Yen-Chen, L., Florence, P., Barron, J. T., Rodriguez, A.,
+  tion. In ICML, 2017.                                             Isola, P., and Lin, T.-Y. iNeRF: Inverting neural radiance
+                                                                   fields for pose estimation. In IEEE/RSJ International
+Poole, B., Ozair, S., Van Den Oord, A., Alemi, A., and             Conference on Intelligent Robots and Systems (IROS),
+  Tucker, G. On variational bounds of mutual information.          2021.
+                                                     Denoised MDPs
+
+Zhang, A., McAllister, R., Calandra, R., Gal, Y., and
+  Levine, S. Learning invariant representations for rein-
+  forcement learning without reconstruction. arXiv preprint
+  arXiv:2006.10742, 2020.
+                                                        Denoised MDPs
+
+A. Denoised MDP Discussions
+A.1. Loss Derivation
+To apply our mutual information regularizer I(x; s | a), we can consider a form using another variational distribution ρ
+(see, e.g., Poole et al. (2019)),
+           I(x; s | a) = min Ea Epθ (s|a) [DKL (pθ (x | s, a) ∥ ρ(x | a))]
+                           ρ
+
+                      ≈ min Ea Eqψ (s|a) [DKL (qψ (x | s, a) ∥ ρ(x | a))]            (assume qψ is roughly the posterior of pθ )
+                           ρ
+
+                      = min
+                         ′
+                            LKL-x (ψ, θ′ ).                                                                                   (5)
+                          θ
+
+The assumption that qψ is roughly the posterior of pθ is acceptable because it is the natural consequence of optimizing the
+variational MLE objective in Equation (1) over θ, ψ.
+Alternatively, we can consider the MI defined by a joint conditional distribution P (x, s | a) not from the forward model pθ ,
+but from the data distribution and posterior model qψ (x | s, a). This is also sensible because the variational MLE objective
+in Equation (1) optimizes for compatible pθ and qψ that both fit data and consistently describe (conditionals of) the same
+underlying distribution. Thus regularizing either can encourage a low MI. This approach leads to exactly Equation (5),
+without approximation.
+Then, the total loss in Equation (3) from combining Equations (1) and (5) is given by
+     min LMLE (θ) + c · I(x; s | a) = min
+                                       ′
+                                          Lrecon (θ, ψ) + LKL-x (θ, ψ) + LKL-y (θ, ψ) + LKL-z + c · +LKL-x (θ′ , ψ)
+       θ                                 θ,θ ,ψ
+
+                                      = min Lrecon (θ, ψ) + (1 + c) · LKL-x (θ, ψ) + LKL-y (θ, ψ) + LKL-z (θ, ψ).
+                                          θ,ψ
+
+
+A.2. Discussions
+Posterior distributions of rx and ry . The pθ reward distributions pθ (rx | xt ) and pθ (ry | yt ) are modelled via Gaussians
+(as is done in usual world models, such as Dreamer (Hafner et al., 2019a)). By the transition structure of Denoised MDPs,
+these distributions are inherently independent. Recall that r = rx + ry . Therefore, we can easily compute the distribution of
+pθ (r | xt , yt ) and its log likelihoods. This enables easy optimization of the variational MLE objective, without letting the
+posterior model to also infer rx and ry .
+Partial observability. Sections 2 and 3 discussions are mostly based in the fully observable setting. Yet most benchmarks
+and real-world tasks are partially observable, e.g., robot joint speeds that can not be inferred from a single frame. Fortunately,
+the transition models used in Denoised MDP are fully capable of handle such cases, as long as the encoder qψ is not
+deterministic and the observation model pθ (s | . . . ) does not have the block structure (Du et al., 2019) (which would make
+x, y, z fully determined from s). In practice, we let both components to be generic conditional distributions (parameterized
+by regular deep neural networks). Therefore, Denoised MDP does not require full observability.
+Hyperparameter choice. The loss in Equation (4) has two hyperparameters α ∈ (0, ∞), β ∈ (0, 1). To maintain relative
+ratio with the observation reconstruction loss, we recommend scaling α roughly proportionally with dimensionality of
+observation space. A smaller β means stronger regularization. Therefore, β can be chosen based on training stability and
+the level of noise distractors in the task.
+
+B. Experiment Details
+All code (including code for our environment variants and code for our Denoised MDP method) will be released upon
+publication.
+
+B.1. Implementation Details
+B.1.1. E NVIRONMENTS AND TASKS
+In all environments, trajectories are capped at 1000 timesteps. Table 2 shows a summary of what kinds of information exist
+in each environment.
+                                                            Denoised MDPs
+
+
+                                  Ctrl + Rew           Ctrl + Rew            Ctrl + Rew                         Ctrl + Rew
+
+              Noiseless              Agent                 —                      —                                  —
+          Video Background           Agent                 —                      —                             Background
+
+          Video Background
+  DMC                                Agent                 —                 Background                              —
+           + Noisy Sensor
+
+          Video Background                                                                                      Background,
+                                     Agent                 —                      —
+          + Camera Jittering                                                                                  Jittering camera
+
+
+                                 Agent, Button,      Blocks on desk,
+                                                                             TV content,        Jittering and flickering environment lighting,
+          RoboDesk               Light on desk,      Handle on desk,
+                                                                          Button sensor noise                   Jittering camera
+                                Green hue of TV   Other movable objects
+
+
+                          Table 2: Categorization of various information in the environments we evaluated with.
+
+
+DeepMind Control Suite (DMC). Our Video Background implementation follows Deep Bisimulation for Control
+(Zhang et al., 2020) on most environments, using Kinetics-400 grayscale videos (Smaira et al., 2020), and replacing pixels
+where blue channel is strictly the greatest of three. This method, however, does not cleanly remove most of background in
+the Walker Walk environment, where we use an improved mask that replaces all pixels where the blue channel is among the
+greatest of three. For Camera Jittering, we shift the observation image according to a smooth random walk, implemented
+as, at each step, Gaussian-perturbing acceleration, decaying velocity, and adding a pulling force if the position is too far away
+from origin. For Sensor Noise, we select one sensor, and perturb it according to intensity of a patch of the natural video
+background (i.e., adding average patch value − 0.5). We perturb the speed sensor for Cheetah Run, the torso_height
+sensor for Walker Walk, and the normalized finger_to_target_dist sensor for Reacher Easy. These sensor values
+undergo non-linear (mostly piece-wise linear) transforms to compute rewards. While they can not be perfectly modelled by
+additive reward noise, such a model is usually sufficient in most cases when the sensor values are not too extreme and stay
+in one linear region.
+
+RoboDesk. We modify the original RoboDesk environment by adding a TV screen and two neighboring desks. The TV
+screen places (continuously horizontally shifting) natural RGB videos from the Kinetics-400 dataset (Smaira et al., 2020).
+The environment has three light sources from the above, to which we added random jittering and flickering. The viewing
+camera is placed further to allow better view of the noise distractors. Resolution is increased from 64 × 64 to 96 × 96 to
+compensate this change. Camera jittering is implemented by a 3D smooth random walk. Finally, the button sensor (i.e.,
+detected value of how much the button is pressed) is also offset by a random walk. Each of the three button affects the
+corresponding light on the desk. Additionally, pressing the green button also shifts the TV screen content to a green hue.
+Following RoboDesk reward design, we reward the agent for (1) placing arm close to the button, (2) pressing the button, and
+(3) how green the TV screen content is.
+
+RoboDesk Joint Position Regression Datasets. To generate training and test set, we use four policies trained by state-
+space SAC at different stages of training (which is not related to any of the compared methods) and a uniform random
+actor, to obtain five policies of different qualities. For each policy, we sample 100 trajectories, each containing 1001 pairs
+(from 1000 interactions) of image observation and groundtruth joint position (of dimension 9). This leads to a total of
+500.5 × 103 samples from each policy. From these, 100 × 103 samples are randomly selected as test set. Training sets of
+sizes 5 × 103 , 10 × 103 , 25 × 103 , 50 × 103 , 100 × 103 , 150 × 103 are sampled from the rest. For all test sets and training
+sets, we enforce each policy to strictly contribute an equal amount.
+
+B.1.2. M ODEL L EARNING M ETHODS
+For all experiments, we let the algorithms use 106 environment steps. For PI-SAC and CURL, we follow the original
+implementations (Laskin et al., 2020b; Lee et al., 2020) and use an action repeat of 4 for Cheetah Run and Reacher Easy,
+and an action repeat of 2 for Walker Walk. For Denoised MDP, Dreamer, TIA and DBC, we always use an action repeat of
+2, following prior works (Hafner et al., 2019a; Fu et al., 2021; Zhang et al., 2020).
+                                                                    Denoised MDPs
+
+                      Input        Kernel                                                                    Input      Kernel
+      Operator                      Size     Stride    Padding                     Operator                              Size         Stride    Padding
+                      Shape                                                                                  Shape
+
+        Input       [3, 96, 96]      —        —            —                          Input           [input_size]         —           —           —
+   Conv. + ReLU     [k, 47, 47]      4         2           0               FC + ReLU + Reshape           [m, 1, 1]         —           —           —
+   Conv. + ReLU     [2k, 22, 22]     4         2           0              Conv. Transpose + ReLU        [4k, 3, 3]           5          2          0
+   Conv. + ReLU     [4k, 10, 10]     4         2           0              Conv. Transpose + ReLU        [4k, 9, 9]           5          2          0
+   Conv. + ReLU      [8k, 4, 4]      4         2           0              Conv. Transpose + ReLU       [2k, 21, 21]          5          2          0
+   Conv. + ReLU      [8k, 2, 2]      3         1           0              Conv. Transpose + ReLU        [k, 46, 46]          6          2          0
+   Reshape + FC         [m]          —        —            —              Conv. Transpose + ReLU        [3, 96, 96]          6          2          0
+
+Table 3: Encoder architecture for 96 × 96-resolution observa-          Table 4: Decoder architecture for 96 × 96-resolution observation. m
+tion. The output of this encoder is then fed to other network          and k are two architectural hyperparameters. m controls width the fully
+for inferring posteriors. m and k are two architectural hyper-         connected part. k controls width of the convolutional part. They are the
+parameters. m controls the output size (unrelated to the actual        same values as in Table 3.
+latent variable sizes). k controls the network width.
+
+
+                                                   DMC                                                          RoboDesk
+
+                                                                      Total Number            Latent Sizes                             Total Number
+                              Latent Sizes             m       k      of Parameters                                    m         k     of Parameters
+      Dreamer               (220 + 33)                1024     32      7,479,789              (220 + 33)              1024       32         6,385,511
+        TIA           (120 + 20) + (120 + 20)          490     24      7,475,567        (120 + 20) + (120 + 20)        490       24         6,384,477
+    Denoised MDP      (120 + 20) + (120 + 20)         1024     32      7,478,826        (120 + 20) + (120 + 20)       1024       32         6,384,248
+
+Table 5: The specific architecture parameters for model learning methods. Since RSSM uses a deterministic part and a stochastic part
+to represent each latent variable, we use (deterministic_size + stochastic_size) to indicate size of a latent variable. TIA and
+Denoised MDP have more than one latent variable. Note that while TIA has lower m and k, it has multiple encoder and decoders, whereas
+Dreamer and Denoised MDP only have one encoder and one decoder. The total number of parameters is measured with the actor model,
+but without any additional components from policy optimization algorithm (e.g., critics in SAC). Total number of parameters is lower for
+RoboDesk as the encoder and decoder architecture is narrower than those of DMC for the purpose of reducing memory usage, despite
+with a higher resolution.
+
+
+
+Denoised MDP, Dreamer, TIA. Both Dreamer and TIA use the same training schedule and the Recurrent State-Space
+Model (RSSM) as the base architecture (Hafner et al., 2019b). Following them, Denoised MDP also uses these components,
+and follow the same prefilling and training schedule (see Dreamer (Hafner et al., 2019b) for details). These three model
+learning methods take in 64 × 64 RGB observations for DMC, and 96 × 96 RGB observations for RoboDesk. Dreamer only
+implements encoder and decoder for the former resolution. To handle the increased resolution, we modify the 64 × 64
+architectures and obtain convolutional encoder and decoder shown in Tables 3 and 4. For fair comparison, we ensure that
+each method has roughly equal number of parameters by using different latent variable sizes, encoder output sizes (m of
+Table 3) and convolutional net widths (k of Table 4). Details are shown in Table 5. For Denoised MDP, we also follow
+Hafner et al. (2019b;a) and allow 3 free nats for the LKL-x term. However, we do not allow this for the LKL-y and LKL-z
+terms, as these variables are to be discarded and information is not allowed to hide in them unless permitted by the structure.
+
+B.1.3. P OLICY O PTIMIZATION A LGORITHMS U SED WITH M ODEL L EARNING
+Backpropagate via Dynamics. We use the same setting as Dreamer (Hafner et al., 2019a), optimizing a λ-return over
+15-step-long rollouts with λ = 0.95, clipping gradients with norm greater than 100. TIA uses the same strategy, except that
+it groups different models together for gradient clipping. We strictly follow the official TIA implementation.
+
+
+Latent-Space SAC. We use the regular SAC with automatic entropy tuning, without gradient clipping. This works well
+for almost all settings, except for Walker Walk variant of DMC, where training often collapses after obtaining good return,
+regardless of the model learning algorithm. To address instability in this case, we reduce learning rates from 3 × 10−4 to
+1 × 10−4 and clip gradients with norm greater than 100 for all latent-space SAC run on these variants.
+                                                       Denoised MDPs
+
+B.1.4. M ODEL -F REE M ETHODS
+DBC. For DMC, we used 84 × 84-resolution observation following original work (even though other methods train on
+64 × 64-resolution observations). For RoboDesk, DBC uses the encoder in Table 3 for 96 × 96-resolution observation,
+for fair comparison with other methods. Following the original work, we stack 3 consecutive frames to approximate the
+required full observability. In the robot arm joint position regression experiment Section 5.1, DBC encoders also see stacked
+observations. For DMC evaluations, we use the data provided by Zhang et al. wherever possible, and run the official
+repository for other cases.
+
+
+State-Space SAC. The state space usually contains robot joint states, including position, velocity, etc. For DMC, when
+Sensor Noise is present, this is not the true optimal state space, as we do not supply it with the noisy background that affects
+the noisy reward. However, it still works well in practice. For RoboDesk, the TV’s effect on reward is likely stronger and
+direct state-space SAC fails to learn. Since this evaluation is to obtain a rough “upper bound”, we train state-space SAC with
+a modified reward with less noise— the agent is rewarded by pressing the button, independent of the TV content. This still
+encourages the optimal strategy of the task allows achieving good policies.
+
+B.1.5. N ON -RL METHODS
+Contrastive Learning. We used the Alignment+Uniformity contrastive learning loss from Wang & Isola (2020). The
+hyperparameters and data augmentations strictly follow their experiments on STL-10 (Coates et al., 2011), which also is of
+resolution 96 × 96. The exact loss form is Lalign (α = 2) + Luniform (t = 2), a high-performance setting for STL-10.
+
+B.2. Compute Resources
+All our experiments are run on a single GPU, requiring 8GB memory for DMC tasks, and 16GB memory for RoboDesk
+tasks. We use NVIDIA GPUs of the following types: 1080 Ti, 2080 Ti, 3080 Ti, P100, V100, Titan XP, Titan RTX. For
+MuJoCo (Todorov et al., 2012), we use the EGL rendering engine. Training time required for each run heavily depends on the
+CPU specification and availability. In general, a Denoised MDP run needs 12 ∼ 36 hours on DMC and 24 ∼ 50 hours on
+RoboDesk. TIA uses about 1.5× of these times, due to the adversarial losses. For a comparison between the two Denoised
+MDP variants, running the same DMC task on the same machine, the Figure 2b variant used 23 hours while the Figure 2c
+variant used 26 hours.
+
+B.3. Visualization Details
+Visualizations of components in learned models. We use different methods to visualize signal and noise information
+learned by TIA and Denoised MDP in Figures 4 and 7. For TIA, we used the reconstructions from the two latent (before
+mask-composing them together as the full reconstruction). For Denoised MDP, we only have one decoder (instead of three
+for TIA), and thus we decode (xt , const) and (const, yt ) to visualize information contained in each variable, with const
+chosen by visual clarity (usually as value of the other variable at a fixed timestep). Due to the fundamental different ways to
+obtain these visualizations, in DMC, TIA can prevent the agent from showing up in noise visualizations, while Denoised
+MDP cannot. However, as stated in Section 5.2, our focus should be on what evolves/changes in these images, rather
+than what is visually present, as static components are essentially not modelled by the corresponding transition dynamics.
+Visualizations in Figures 4 and 7 use trajectories generated by a policy trained with state-space SAC. To obtain diverse
+behaviors, policy outputs are randomly perturbed before being used as actions. From the same trajectory, we use the above
+described procedure to obtain visualizations. The specific used trajectory segments are chosen to showcase both the modified
+environment and representative behavior of each method. Please see the supplementary video for clearer visualizations.
+
+B.4. RoboDesk Result Details
+Environment modifications. The agent controls a robotic arm placed in front of a desk and a TV, and is tasked to push
+down the green button on the desk, which turns on a small green light and makes the TV display have a green hue. The
+intensity of the TV image’s green channel is given to the agent as part of their reward, in addition to distance between
+the arm to the button, and how much the button is pressed. Additionally, the environment contains other noise distractors,
+including moveable blocks on the desk (Ctrl + Rew), flickering environment light and camera jittering (Ctrl + Rew), TV
+screen hue (Ctrl + Rew), TV content (Ctrl + Rew), and noisy button sensors (Ctrl + Rew).
+                                                                                                                             Denoised MDPs
+
+                    Denoised MDP                         Dreamer                            TIA                       Contrastive
+
+
+
+
+Test Set MSE
+          10 1
+
+                                                                                                                                                                                                                TIA
+                      With Weight Decay
+                      No Weight Decay                                                                                                                          103                                       With Weight Decay + Only Signal Encoder
+          10 2                                                                                                                                                                                           No Weight Decay + Only Signal Encoder
+                                                                                                                        PI-SAC                                 102                                       With Weight Decay + Both Encoders
+
+
+                                                                                                                                                Test Set MSE
+                                                        DBC                              CURL                   without Augmentation                                                                     No Weight Decay + Both Encoders
+                     From Scratch                 (Stacked Frames)                 (Stacked Frames)               (Stacked Frames)
+                                                                                                                                                               101
+                                                                                                                                                               100
+
+Test Set MSE
+          10 1
+
+                                                                                                                                                          10 1
+                                                                                                                                                          10 2
+          10 2
+                      0.5     1.0         1.5        0.5         1.0        1.5       0.5         1.0     1.5         0.5      1.0     1.5                                        0.2        0.4         0.6      0.8            1.0           1.2           1.4
+                   Training Set Size1e5           Training Set Size1e5             Training Set Size1e5           Training Set Size1e5                                                                   Training Set Size                                     1e5
+          Figure 8: Effect of weight decay on RoboDesk joint position regres- Figure 9: Performance of all TIA settings on RoboDesk joint
+          sion. The curves show final test MSE for various training set sizes. position regression. Only using the signal encoder is necessary for
+          Weight decay generally helps when finetuning from a pretrained en- good performance.
+          coder, but hurts when training from scratch.
+                              Learning Curve for 104 Training Samples                       Learning Curve for 150 × 104 Training Samples    Learning Curve for 50 × 104 Training Samples                       Learning Curve for 150 × 104 Training Samples
+                 Denoised MDP 0.25                                                           0.40                                                 0.24
+                                                                                                                                                                                                                      0.20
+                 TIA          0.24                                                                                                                0.22
+                              0.23                                                           0.30                                                 0.20
+                 Dreamer                                                                                                                          0.18
+                 Contrastive  0.22
+                                                                                             0.20                                                 0.16                                                             0.100
+                 From Scratch 0.21                                                                                                                0.14
+                                                                                                                                                                                                                     0.09
+                                                                                                                                                                                                                     0.08
+                               0.20                                                                                                                                                                                  0.07
+                                                                                                                                                  0.12                                                               0.06
+                               0.19                                                                                                                                                                                  0.05
+                               0.18                                                         0.100                                               0.100                                                                0.04
+                                                                                              0.09
+                                      0     20      40      60         80    100                     0   20      40     60     80    100                  0          20      40         60   80    100                       0    20      40     60     80     100
+                                                 Training Epoch                                               Training Epoch                                              Training Epoch                                               Training Epoch
+                            Figure 10: Training curve comparisons for the RoboDesk joint position regression task across many training set sizes.
+
+
+          Denoised MDP hyperparameters. RoboDesk has roughly twice as many pixels as DMC has. For Denoised MDP, we
+          scale α with the observation space dimensionality (see Section 3) and use α = 2, with a fixed β = 0.125.
+
+          TIA hyperparameters. We follow recommendations in the TIA paper, setting λRadv = 25,000 to match reconstruction
+          loss in magnitude, and setting λOs = 2 where training is stable.
+
+           B.4.1. ROBOT A RM J OINT P OSITION R EGRESSION .
+          Training details. For this task, we jointly train the pre-trained backbone and a three-layer MLP head that has 256 hidden
+          units at each layer, with a learning rate of 8 × 10−5 . For finetuning from pretrained encoders, we follow common finetuning
+          practice and apply a weight decay of 3 × 10−5 whenever it is helpful (all cases except CURL and training from scratch).
+          See Figure 8 for comparisons for weight decay options over all methods.
+               • For model-based RL, we take encoders trained with backpropagating via dynamics as the policy optimization algorithm.
+               • In training the contrastive encoder, for a (more) fair comparison with RL-trained encoders that are optimized over 106
+                 environment steps, we train contrastive encoders on 106 samples, obtained in the exact same method of the training sets
+                 of this task. In a sense, these contrastive encoders have the advantage of training on the exact same distribution, and
+                 seeing more samples (since RL-trained encoders use action repeat of 2 and thus only ever see 0.5 × 106 samples).
+               • TIA has two sets of encoders. Using concatenated latents from both unfortunately hurts performance greatly (see
+                 Figure 9). So we use only the encoder for the signal latent.
+          We also compare training speeds over a wide range of training set sizes in Figure 10. Denoised MDP encoders lead to faster
+          and better training in all settings.
+
+          Additional comparison with frame-stacking encoders. Other pretrained encoders (DBC, CURL and PI-SAC) take in
+          stacked 3 consecutive frames, and are not directly comparable with the other methods. To compare, we also try running
+          Denoised MDP encoders on the 3 consecutive frames, whose feature vector is concatenated before feeding into the head.
+          The result in Figure 11 shows that our encoder outperforms all but PI-SAC encoders. Finally, for DBC, CURL and PI-SAC,
+          we attempted evaluating intermediate features, features before the final layer normalization, and the output space, and find
+          the last option best-performing for DBC and CURL, and the second option best-performing for PI-SAC (see Figures 12
+                                                                                       Denoised MDPs
+
+                                                                                                                                                  DBC
+                                                                                                                103                             With Weight Decay, Output Features
+                                                                                                                                                No Weight Decay, Output Features
+            10 1                                                                                                102                             With Weight Decay, No Layer Norm
+
+
+  Test Set MSE                                                                                   Test Set MSE
+                                                                                                                                                No Weight Decay, No Layer Norm
+                                                                                                                101                             With Weight Decay, Conv Features
+                       Ours (Stacked Frames)                                                                                                    No Weight Decay, Conv Features
+                       Ours (Single Frame)                                                                      100
+                       DBC (Stacked Frames)
+                       PI-SAC (Stacked Frames)
+                       CURL (Stacked Frames)                                                                10 1
+                       From Scratch (Stacked Frames)
+            10 2
+                       0.2      0.4       0.6          0.8    1.0          1.2   1.4                                   0.2      0.4       0.6       0.8       1.0       1.2   1.4
+                                           Training Set Size                           1e5                                               Training Set Size                      1e5
+Figure 11: Performance comparison of finetuning from Denoised                                  Figure 12: Performance of all DBC settings on RoboDesk joint
+MDP encoders and frame-stacked encoders that take in 3 consec-                                 position regression. Using the output features (after layer normal-
+utive frames. For Denoised MDP and training from scratch, the                                  ization) is necessary for good performance.
+encoders take in only a single frame and are applied for each of
+the frame, with output concatenated together before feeding to the
+prediction head.
+                                 CURL                                                                                                           PI-SAC
+                                      With Weight Decay, Output Features
+                 103                  No Weight Decay, Output Features
+                                      With Weight Decay, No Layer Norm
+                 102                  No Weight Decay, No Layer Norm                                       10 1
+
+
+
+  Test Set MSE                                                                                   Test Set MSE
+                                      With Weight Decay, Conv Features
+                 101                  No Weight Decay, Conv Features
+                                                                                                                      With Weight Decay, Output Features (Stacked Frames)
+                 100                                                                                                  No Weight Decay, Output Features (Stacked Frames)
+                                                                                                                      With Weight Decay, No Layer Norm (Stacked Frames)
+            10 1                                                                                                      No Weight Decay, No Layer Norm (Stacked Frames)
+                                                                                                                      With Weight Decay, Conv Features (Stacked Frames)
+                                                                                                           10 2       No Weight Decay, Conv Features (Stacked Frames)
+            10 2
+                       0.2      0.4       0.6          0.8    1.0          1.2   1.4                                  0.2      0.4       0.6        0.8       1.0       1.2   1.4
+                                           Training Set Size                           1e5                                                Training Set Size                         1e5
+Figure 13: Performance of all CURL settings on RoboDesk joint                                  Figure 14: Performance of all PI-SAC settings on RoboDesk joint
+position regression. Using the output features (after layer normal-                            position regression. Using the activations before layer normaliza-
+ization) is necessary for good performance.                                                    tion gives best performance.
+
+
+to 14). Therefore, we use these respective spaces, which arguably gives a further edge to these methods, as we essentially
+tune this additional option on test results. Notably, these respective choices are often the only one achieving relatively good
+performance, highlighting the necessity of tuning for these methods.
+
+B.5. DeepMind Control Suite (DMC) Result Details
+Full policy optimization results. Figure 15 presents the full results on each DMC environment (task + variant). For
+environment, a comparison plot is made based on which policy learning algorithm is used with the model learning method
+(with model-free baselines duplicated in both). Such separation is aimed to highlight the performance difference caused by
+model structure (rather than policy learning algorithm). Across most noisy environments, Denoised MDP performs the best.
+It also achieves high return on noiseless environments.
+
+Visualization of learned models. Figure 16 is the extended version of Figure 7 in main text, with full reconstructions
+from all three models. Please see the supplementary video for clearer visualizations.
+
+Comparison between Denoised MDP variants. We compare the two Denoised MDP variants based Figures 2b and 2c
+on Cheetah Run environments with policy trained by packpropagating via learned dynamics. The comparison is shown in
+the top row of Figure 15, where we see the Figure 2b variant often performing a bit better. We hypothesize that this may due
+to the more complex prior and posterior structure of Figure 2c, which may not learn as efficiently. This also makes Figure 2c
+variant needing longer (wall-clock) time to optimize, as mentioned above in Appendix B.2.
+
+TIA hyperparameters and instability. We strictly follow recommendations of the original paper, and use their suggested
+value for each DMC task. We also note that TIA runs sometimes collapse during training, leading to sharp drops in rewards.
+After closely inspecting the models before and after collapses, we note that in many cases, such collapses co-occur with
+sudden spikes in TIA’s reward disassociation loss, which is implemented as an adversarial minimax loss, and the noise latent
+                                                      Denoised MDPs
+
+space instantly becomes degenerate (i.e., not used in reconstruction). We hypothesize that this adversarial nature can cause
+training instability. However, a few collapses do not co-occur with such loss spikes, which maybe alternatively due to that
+TIA model structure cannot model the respective noise types and that better fitting the model naturally means a degenerate
+noise latent space.
+
+PI-SAC hyperparameters. For each task, we use the hyperparameters detailed in the original paper (Lee et al., 2020).
+PI-SAC is usually run with augmentations. However, unlike CURL, augmentation is not an integral part of the PI-SAC
+algorithm and is completely optional. For a fair comparisons with other methods and to highlight the effect of the predictive
+information regularizer, the main mechanism proposed by PI-SAC, we do not use augmentations for PI-SAC.
+
+Denoised MDP hyperparameters. For DMC, we always use fixed α = 1. β can be tune according to amount of noises in
+environment, and to training stability. In Figure 17, we compare effects of choosing different β’s. On noiseless environments,
+larger β (i.e., less regularization) performs often better. Whereas on noisy environments, sometimes stronger regularization
+can boost performance. However, overall good performance can be obtained by usually several β values. In Table 6, we
+summarize our β choices for each environment in Table 6.
+                                                          Denoised MDPs
+
+
+
+
+  Policy Optimization
+
+
+     Backpropagate
+
+
+      via Dynamics
+
+
+
+
+     Policy Optimization
+
+
+
+
+      SAC (Latent-Space)
+
+
+
+
+Figure 15: Policy optimization results on DMC. Each plot focuses on a single task variant, showing total episode return versus
+environment steps taken. For three model-based approaches, we use two policy optimization choices to train on the learned model:
+(top half) backpropagate via learned dynamics and (bottom half) SAC on the learned MDP. We also compare with DBC, a model-free
+baseline. For an “upper bound” (not plotted due to presentation clarity), SAC on true state-space (i.e., optimal representation) in 106
+environment steps reaches episode return ≈ 800 on Cheetah Run variants, ≈ 980 on Walker Walk variants, and ≈ 960 on Reacher Easy
+variants. CURL’s specific augmentation choice (random crop) potentially helps significantly for Reacher Easy (where the reacher and the
+target appear in random spatial locations) and Camera Jittering. However, unlike Denoised MDP, it does not generally perform well
+across all environments and noise variants.
+                                                        Denoised MDPs
+
+
+
+
+                                                                                   Walker Walk                Cheetah Run
+                             Cheetah Run                Reacher Easy            Video Background           Video Background
+                              Noiseless              Video Background            + Noisy Sensor            + Camera Jittering
+
+    Env.          Obs.
+   Rollout
+               Reward
+
+
+  Dreamer       Recon.
+
+
+
+                Recon.
+
+
+     TIA         Signal
+
+
+                 Noise
+
+
+
+                Recon.
+
+
+ Denoised        Signal
+   MDP
+
+                 Noise
+
+
+
+Figure 16: Complete visualization of the different DMC variants and factorizations learned by TIA and Denoised MDP. In addition to
+visualizations of Figure 7, we also visualize full reconstructions from Dreamer, TIA, and Denoised MDP.
+                                                                          Denoised MDPs
+
+
+
+
+   Policy Optimization
+
+
+      Backpropagate
+
+
+       via Dynamics
+
+
+
+
+      Policy Optimization
+
+
+
+
+       SAC (Latent-Space)
+
+
+
+
+Figure 17: Effect of choosing β in Denoised MDP on DMC policy optimization results. Setting β = 1 disables regularization and is only
+run on noiseless variants.
+
+
+                                                                                                  Video Background   Video Background
+                                                                   Noiseless   Video Background
+                                                                                                   + Noisy Sensor    + Camera Jittering
+
+                                                    Cheetah Run       1             0.125               0.25                0.25
+                              Policy Learning:
+                            Backprop via Dynamics   Walker Walk       1              0.25               0.25                0.5
+                                                    Reacher Easy      1              0.25               0.25                0.25
+
+                                                    Cheetah Run       1             0.125              0.125                0.25
+                              Policy Learning:
+                             SAC (Latent-Space)     Walker Walk       1              0.25              0.125                0.5
+                                                    Reacher Easy      1             0.125               0.25                0.25
+
+Table 6: β choices for Denoised MDP results shown in Table 1 and Figure 15. We choose β = 1 (i.e., disabling regularization) for all
+noiseless environments, and tuned others. However, as seen in Figure 17, the results often are not too sensitive to small β changes.
+

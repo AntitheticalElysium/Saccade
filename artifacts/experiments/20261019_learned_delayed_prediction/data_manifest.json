@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "enumeration_maxerr": 2.220446049250313e-16,
+    "correlation_matrix_maxerr": 1.6653345369377348e-16,
+    "observed_history_witness": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "witness_forecasts": [
+      0.515778171945845,
+      0.6298253901210658
+    ],
+    "equal_weight_Brier_merge_penalty": 0.003251691993376603,
+    "trainable_parameters": 4577
+  },
+  "splits": {
+    "train": {
+      "episodes": 131072,
+      "generator_seed": 2026101921,
+      "observed_sha256": "607ca3cf6c0517402d538672d61f2dc6b622bbba919745b21551f429d379333a",
+      "audit_sha256": "03a17e2ee01d2912e4d2ff7c429e7d924193546e1020f230a024ac4c74026ca5",
+      "id_namespace": "train",
+      "observations_per_episode": 72
+    },
+    "dev": {
+      "episodes": 8192,
+      "generator_seed": 2026101922,
+      "observed_sha256": "9a4f827b73f6b8ea523035869d9091267b75ed04181d6217bf329b874bad30e1",
+      "audit_sha256": "76391aa284e4bfc5bddd608e42d925c9f52d1647dfaa4b8ca21d1fff578387e0",
+      "id_namespace": "dev",
+      "observations_per_episode": 72
+    },
+    "test": {
+      "episodes": 32768,
+      "generator_seed": 2026101923,
+      "observed_sha256": "98397c130fe5f684221f0021ea31ee6ba1f92669e92af0ba7e4140711f32bb9d",
+      "audit_sha256": "bc1e7e68aba1fa3dea7ad2462645387831f0d7c8242e9e2cbe90fc317125fabd",
+      "id_namespace": "test",
+      "observations_per_episode": 72
+    }
+  }
+}

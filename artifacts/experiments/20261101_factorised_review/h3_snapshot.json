@@ -1,0 +1,94 @@
+{
+  "source_results": "artifacts/experiments/20261031_learned_fixation_sweep/selection_endo",
+  "results_sha256": "5ce842e8c0a6cbdc088382a28beb307c17f2670009f92556926935c9fc5fb01f",
+  "runs": [
+    "sr_il",
+    "sr_uniform",
+    "sr_excess",
+    "sr_priority",
+    "sr_priority_raw",
+    "fwd_il",
+    "fwd_uniform",
+    "fwd_excess",
+    "fwd_priority",
+    "fwd_priority_raw"
+  ],
+  "uniform_reproduction": {
+    "sr": {
+      "steps_equal": true,
+      "loss_equal": true,
+      "max_difference": 0.0
+    },
+    "fwd": {
+      "steps_equal": true,
+      "loss_equal": true,
+      "max_difference": 0.0
+    }
+  },
+  "natural_random_windows": {
+    "sr": {
+      "excess": {
+        "pct_at2000": 96.4084183117712,
+        "pct_final": 67.93749248779963,
+        "difference_final": {
+          "est": 0.0008429108497997125,
+          "se": 3.776474225545748e-05,
+          "n_cond": 600
+        },
+        "final_loss": 0.0020836261101067066
+      },
+      "priority": {
+        "pct_at2000": 58.171712573574254,
+        "pct_final": 75.08427504228648,
+        "difference_final": {
+          "est": 0.0009315820053598145,
+          "se": 3.4311161795367256e-05,
+          "n_cond": 600
+        },
+        "final_loss": 0.0021722973324358463
+      },
+      "priority_raw": {
+        "pct_at2000": -28.06300533987094,
+        "pct_final": 6.281555346608347,
+        "difference_final": {
+          "est": 7.793619275616947e-05,
+          "se": 1.5435147629690313e-05,
+          "n_cond": 600
+        },
+        "final_loss": 0.0013186514843255281
+      }
+    },
+    "fwd": {
+      "excess": {
+        "pct_at2000": 41.268344780980314,
+        "pct_final": 29.428838936449853,
+        "difference_final": {
+          "est": 0.0075981222737270095,
+          "se": 0.00037062611711678967,
+          "n_cond": 600
+        },
+        "final_loss": 0.033416759222745895
+      },
+      "priority": {
+        "pct_at2000": 16.707838179912105,
+        "pct_final": 13.219167300206314,
+        "difference_final": {
+          "est": 0.003413010119499328,
+          "se": 0.00022275971551790737,
+          "n_cond": 600
+        },
+        "final_loss": 0.029231643304228783
+      },
+      "priority_raw": {
+        "pct_at2000": 4.942582383559824,
+        "pct_final": 16.48461028906867,
+        "difference_final": {
+          "est": 0.004256097698525991,
+          "se": 0.00041536861782653765,
+          "n_cond": 600
+        },
+        "final_loss": 0.03007473610341549
+      }
+    }
+  }
+}

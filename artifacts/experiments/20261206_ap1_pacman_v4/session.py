@@ -10,7 +10,7 @@ import importlib
 import torch
 
 from saccade import model as M
-from saccade.demo_display import world as W
+from artifacts.pacman_display import world as W
 
 CR = importlib.import_module("artifacts.experiments.20261206_ap1_pacman_v4.capped_record")
 

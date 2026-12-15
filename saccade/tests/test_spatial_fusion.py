@@ -1,4 +1,6 @@
 """P1-F1.6 joint fusion route checks (canonical since F2; the unfused belief runs from commit fa6edd1a)."""
+from dataclasses import fields
+
 import numpy as np
 import pytest
 import torch
@@ -19,8 +21,8 @@ def test_fusion_draws_are_its_own_and_reload_exact():
     assert sum(p.numel() for p in b.belief.spatial_fusion.parameters()) == 19648
     clone = M.M0(cfg); clone.load_state_dict(b.state_dict(), strict=True)
     for shape in ((), (7,), (3,4)):
-        P = percept(shape)
-        assert torch.equal(b.belief.percept_embed(P), clone.belief.percept_embed(P))
+        P, rec = percept(shape), torch.randn(*shape, 81, M.Record.size(cfg))
+        assert torch.equal(b.belief.percept_embed(P, rec), clone.belief.percept_embed(P, rec))
 
 
 def test_fusion_is_shared_local_scale_bounded_and_observation_immutable():
@@ -44,8 +46,8 @@ def test_fusion_is_shared_local_scale_bounded_and_observation_immutable():
 def test_no_raw_fine_bypass_into_belief(monkeypatch):
     cfg=TR.load_cfg(); bel=M.Belief(cfg); P=percept((2,))
     monkeypatch.setattr(bel.spatial_fusion,'forward',lambda p,c:torch.zeros_like(p.g))
-    alternative=M.Percept(P.p,P.g+10,P.v,P.fix)
-    assert torch.equal(bel.percept_embed(P),bel.percept_embed(alternative))
+    alternative=M.Percept(P.p,P.g+10,P.v,P.fix); rec=torch.randn(2,81,M.Record.size(cfg))
+    assert torch.equal(bel.percept_embed(P,rec),bel.percept_embed(alternative,rec))
 
 
 def test_fusion_connects_all_three_inputs_and_parameters():
@@ -63,17 +65,17 @@ def test_native_future_gradient_after_real_full_objective_warmup():
     b=M.M0(cfg).to(dev); rng=torch.cuda.get_rng_state()
     M.SpatialFusion(16,64,8,128,3.)
     assert torch.equal(rng,torch.cuda.get_rng_state())
-    split=D.load_split(cfg); streams=D.Streams(split['train'][:16],2,8,seed=1)
+    split=D.load_split(cfg); streams=D.Streams(split['train'][:16],2,8,seed=1,sensor=cfg['memory']['sensor'])
     opt=torch.optim.AdamW(b.param_groups(),lr=cfg['optimizer']['lr'])
-    carry=b.belief.initial(2,dev); cache=torch.zeros(2,9,256,device=dev)
+    carry=b.belief.initial(2,dev); cache=torch.zeros(2,9,256,device=dev); record=b.record.zero(2,dev)
     for _ in range(8):
-        terms,carry,cache=TR.p1_losses(b,streams.next(8),carry,cache,None,cfg,np.zeros(2,bool),0)
+        terms,carry,cache,record=TR.p1_losses(b,streams.next(8),carry,cache,None,cfg,np.zeros(2,bool),0,record=record)
         opt.zero_grad(set_to_none=True)
         (b.harmoniser(TR.groups(terms))+terms['noise']).backward()
         torch.nn.utils.clip_grad_norm_(b.parameters(),cfg['optimizer']['grad_clip']);opt.step()
         # Match the production trainer's carry_put boundary; do not backpropagate through prior chunks twice.
-        carry=tuple(M.MambaCarry(c.conv.detach(),c.ssm.detach()) for c in carry)
-    terms,_,_=TR.p1_losses(b,streams.next(8),carry,cache,None,cfg,np.zeros(2,bool),0)
+        carry=tuple(type(c)(*(getattr(c,f.name).detach() for f in fields(c))) for c in carry)
+    terms=TR.p1_losses(b,streams.next(8),carry,cache,None,cfg,np.zeros(2,bool),0,record=record)[0]
     opt.zero_grad(set_to_none=True);terms['g1'].backward()
     for p in b.belief.spatial_fusion.parameters():
         assert p.grad is not None and torch.isfinite(p.grad).all() and p.grad.abs().sum()>0

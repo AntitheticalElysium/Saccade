@@ -1,0 +1,47 @@
+{
+  "total": 4906,
+  "fit": 4532,
+  "validation": 374,
+  "heldout_episodes": 10,
+  "temperature": 5.9744772443082184e-05,
+  "shared": {
+    "loss": 0.009612495079636574,
+    "delta_vs_original_fourth": 0.0,
+    "delta_episode_ci95": [
+      0.0,
+      0.0
+    ],
+    "hit_oracle": 0.22727273404598236,
+    "regret": 0.00046138634206727147
+  },
+  "predictive": {
+    "loss": 0.009255150333046913,
+    "delta_vs_original_fourth": -0.0003573457361198962,
+    "delta_episode_ci95": [
+      -0.0005712756904769624,
+      -7.650505073151902e-05
+    ],
+    "hit_oracle": 0.3021390438079834,
+    "regret": 0.00010404057684354484
+  },
+  "geometry_control": {
+    "loss": 0.009251159615814686,
+    "delta_vs_original_fourth": -0.0003613370645325631,
+    "delta_episode_ci95": [
+      -0.0005856979744644783,
+      -6.881570661732154e-05
+    ],
+    "hit_oracle": 0.3074866235256195,
+    "regret": 0.00010004927025875077
+  },
+  "original_fourth": {
+    "loss": 0.009612495079636574,
+    "delta_vs_original_fourth": 0.0,
+    "delta_episode_ci95": [
+      0.0,
+      0.0
+    ],
+    "hit_oracle": 0.22727273404598236,
+    "regret": 0.00046138634206727147
+  }
+}

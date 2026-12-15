@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, train as T
-from saccade.demo_display.readers import StateReader
+from artifacts.pacman_display.readers import StateReader
 
 HERE = Path(__file__).resolve().parent
 EXPS = HERE.parent

@@ -1,0 +1,10 @@
+# Full-width streaming integration
+
+The canonical constructor is saccade.model.PlaceStream. Its full-width readout is updated by a weighted rank-one recursive least-squares step across all four stores. The delayed pending writes, current-view and aligned donor reads, FP64 symmetric inverse covariance, copy-on-write fork and unsupported prior follow the same contracts as before. The chunked trainer and its checkpoint representation are unchanged. Reading Wd on a live stream reconstructs its diagnostic data-only readout on demand. When a slow prior changes, the live readout rebases by λ∆W₀P before processing the next observation. Different forks rebase independently. The historical solver remains pinned within the comparison experiment.
+
+- On 1,024 real frames, matrix-read relative discrepancy was 3.31e−6 and maximum absolute read difference 0.00122. Median batched update+read was 12.03 versus 4.41 ms for one lane. At eight lanes and 192 frames the corresponding clocks were 25.16 and 15.74 ms. Timings are for the bank including routing and precomputed incoming write features.
+- A separate real-value replay changed the learned prior twice, reset one lane midstream and alternated CUDA BF16 autocast and FP32. The largest stepwise relative read difference was 1.48e−7. Forking and writing to the dream left the parent state intact.
+- The five existing CPU place tests, a new dedicated fork/rebase test and all 96 canonical tests passed. The previous controlled full-world comparison included 24 episodes, 32 generated steps and identical motion, action and gaze. Its world-step timings were 143.6 versus 135.7 ms for four lanes. These are inference savings.
+- The full model code digest used by Saccade's resume-provenance check changes with this integration. The current change does not alter any slow model parameter, training state shape, or chunk-solver mathematics. Old weights load as before.
+
+[Integrated parity receipt](run/integrated_parity.json) · [Full test suite](run/suite.log)

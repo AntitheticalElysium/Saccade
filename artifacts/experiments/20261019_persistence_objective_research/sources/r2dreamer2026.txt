@@ -1,0 +1,1418 @@
+                                         Published as a conference paper at ICLR 2026
+
+
+
+
+                                         R2-D REAMER :  R EDUNDANCY-R EDUCED W ORLD
+                                         M ODELS WITHOUT D ECODERS OR AUGMENTATION
+                                           Naoki Morihira1,2    Amal Nahar1        Kartik Bharadwaj1    Yasuhiro Kato2
+                                           Akinobu Hayashi1,2    Tatsuya Harada2,3
+                                          1                        2                            3
+                                            Honda R&D Co., Ltd.      The University of Tokyo      RIKEN AIP
+
+
+
+                                                                                    A BSTRACT
+
+
+
+
+arXiv:2603.18202v2 [cs.LG] 20 Mar 2026
+                                                  A central challenge in image-based Model-Based Reinforcement Learning
+                                                  (MBRL) is to learn representations that distill essential information from irrel-
+                                                  evant visual details. While promising, reconstruction-based methods often waste
+                                                  capacity on large task-irrelevant regions. Decoder-free methods instead learn ro-
+                                                  bust representations by leveraging Data Augmentation (DA), but reliance on such
+                                                  external regularizers limits versatility. We propose R2-Dreamer, a decoder-free
+                                                  MBRL framework with a self-supervised objective that serves as an internal regu-
+                                                  larizer, preventing representation collapse without resorting to DA. The core of our
+                                                  method is a redundancy-reduction objective inspired by Barlow Twins, which can
+                                                  be easily integrated into existing frameworks. On DeepMind Control Suite and
+                                                  Meta-World, R2-Dreamer is competitive with strong baselines such as DreamerV3
+                                                  and TD-MPC2 while training 1.59× faster than DreamerV3, and yields substantial
+                                                  gains on DMC-Subtle with tiny task-relevant objects. These results suggest that an
+                                                  effective internal regularizer can enable versatile, high-performance decoder-free
+                                                  MBRL. Code is available at https://github.com/NM512/r2dreamer.
+
+
+                                         1   I NTRODUCTION
+                                         Learning effective latent representations is a cornerstone of world models in Model-Based Rein-
+                                         forcement Learning (MBRL), yet this poses a significant challenge: representations must capture
+                                         task-essential information without overfitting to irrelevant details. While architectures like the Re-
+                                         current State-Space Model (RSSM) have achieved remarkable success (Hafner et al., 2025), a fun-
+                                         damental question remains open: What is the optimal objective function for learning the rep-
+                                         resentation itself? This question is particularly important in image-based settings, where high-
+                                         dimensional observations make representation learning inherently challenging.
+                                         In practice, many leading methods learn representations by optimizing pixel-level reconstruction
+                                         objectives (Micheli et al., 2023; Zhang et al., 2023; Seo et al., 2023; Micheli et al., 2024; Alonso
+                                         et al., 2024; Hafner et al., 2025). This creates a critical issue: the learning signal is dominated by
+                                         spatially large but task-irrelevant parts of the observation, such as the background. Consequently,
+                                         the model is incentivized to meticulously reconstruct these details, wasting representational capacity
+                                         and computational resources at the expense of ignoring small but task-critical objects.
+                                         To address the limitations of pixel-wise reconstruction, decoder-free methods learn representations
+                                         via self-supervised losses (Deng et al., 2022; Okada & Taniguchi, 2022; Burchi & Timofte, 2025).
+                                         To prevent the representation collapse common in such approaches, they depend critically on Data
+                                         Augmentation (DA) as an external regularizer. This reliance on DA is a significant bottleneck
+                                         for general agents (Laskin et al., 2020; Ma et al., 2025), as the choice of transformation is task-
+                                         dependent: random shifting can discard crucial small objects, while color jittering can be detrimental
+                                         when color itself is a key feature.
+                                         In this work, we focus on the representation learning objective within the widely used RSSM frame-
+                                         work and propose R2-Dreamer that breaks the dependency on decoders and DA. To isolate the
+                                         impact of the learning objective itself, we build upon the well-established Dreamer architecture.
+                                         Inspired by Barlow Twins (Zbontar et al., 2021), we introduce a redundancy-reduction objective
+                                         between image embeddings and latent states to prevent representation collapse without external reg-
+                                         ularizers, providing a versatile and robust baseline capable of achieving competitive performance.
+
+
+                                                                                           1
+Published as a conference paper at ICLR 2026
+
+
+
+
+Our main contributions are:
+
+       • A new representation learning paradigm for RSSM-based decoder-free MBRL that replaces
+         heuristic DA, which risks distorting task-critical information, with an internal redundancy
+         reduction objective.
+       • Competitive performance across standard benchmarks, including DeepMind Control Suite
+         (DMC) and Meta-World, and superior performance on our new, challenging DMC-Subtle
+         benchmark, while enabling faster training by removing the decoder.
+       • The release of our unified PyTorch codebase, including implementations of our method and
+         baselines built on our DreamerV3 implementation, along with the DMC-Subtle benchmark
+         to facilitate future research.
+
+2     R ELATED W ORK
+Our work is positioned at the intersection of MBRL and Self-Supervised Learning (SSL). We con-
+textualize our approach by reviewing representation learning strategies in MBRL and how they
+address the challenge of regularization.
+
+2.1   R EPRESENTATION L EARNING IN W ORLD M ODELS
+
+Decoder-Based World Models A dominant paradigm in MBRL, popularized by the Dreamer
+series (Hafner et al., 2025), learns representations by reconstructing observations from a latent state.
+While successful, this reconstruction-based objective often forces the model to waste capacity on
+task-irrelevant details, such as backgrounds, motivating a shift towards decoder-free methods.
+
+Decoder-Free World Models and the Reliance on DA To address the limitations of reconstruc-
+tion, recent decoder-free methods learn representations through auxiliary objectives that do not in-
+volve pixel-wise reconstruction, such as predicting future rewards or learning via contrastive losses.
+However, despite the diversity in their learning signals, these prominent examples (Ye et al., 2021;
+Deng et al., 2022; Hansen et al., 2022; 2024; Wang et al., 2024; Burchi & Timofte, 2025) all critically
+rely on DA—typically random shifts—as an external regularizer to prevent representation collapse.
+This fundamental dependency on augmentations that may distort task-relevant details limits their
+versatility, a key bottleneck we address.
+Aside from DA, some methods mitigate visual distractions through architectural mechanisms; for
+instance, VAI (Wang et al., 2021) introduces additional attention modules but relies on motion cues,
+which can overlook static yet task-critical visual cues. Several works regularize representations more
+directly by injecting Gaussian noise into latent features (Shu et al., 2020; Nguyen et al., 2021). In
+contrast, we show that a single information-theoretic principle for redundancy reduction is sufficient
+for stable and effective representation learning in RSSM-based models without any DA.
+
+2.2   F ROM I NVARIANCE TO I NFORMATION -BASED R EGULARIZATION
+
+DA-Driven Invariance Many popular self-supervised representation learning methods, including
+those used in existing decoder-free agents, are invariance-based. They rely on DA to create positive
+pairs (e.g., augmented views of the same image) and train the model to produce similar represen-
+tations for them, as seen in contrastive (Chen et al., 2020; He et al., 2020; Caron et al., 2020) and
+non-contrastive (Grill et al., 2020; Chen & He, 2021) learning. In this paradigm, DA is essential to
+prevent collapse to trivial solutions.
+
+DA-Free Internal Regularization Our work adopts a different approach from the information-
+based SSL literature (Zbontar et al., 2021; Bardes et al., 2022), which focuses on reducing feature
+redundancy. While these methods still use DA in the computer vision domain, we adapt this prin-
+ciple to serve as a complete replacement for DA-based regularization in the reinforcement learning
+domain. Specifically, we apply the redundancy reduction objective between the image encoder’s
+output and the RSSM’s latent state. This yields an internal regularizer sufficient to prevent rep-
+resentation collapse, thereby allowing us to build a more versatile and robust learning framework
+without task-specific augmentations.
+
+
+                                                   2
+Published as a conference paper at ICLR 2026
+
+
+
+
+3     M ETHOD
+
+Our method, R2-Dreamer, redesigns the representation learning mechanism of the powerful Dream-
+erV3 (Hafner et al., 2025) framework to be decoder-free and DA-free. We achieve this by replacing
+its reconstruction-based objective with a self-supervised objective based on redundancy reduction,
+inspired by Barlow Twins (Zbontar et al., 2021). To isolate the impact of our proposed learning ob-
+jective, other components of the world model and the actor-critic implementation are kept identical
+to the original DreamerV3. This single change demonstrates notable improvements in computa-
+tional efficiency and robustness. This section first details the latent dynamics model, introduces our
+new world model learning objective, and reviews the actor-critic learning process.
+
+      𝒂𝒕−𝟏              𝒂𝒕               𝒂𝒕−𝟏                 𝒂𝒕              𝒂𝒕−𝟏                  𝒂𝒕
+     𝒔𝒕−𝟏       𝒉𝒕     𝒔𝒕               𝒔𝒕−𝟏         𝒉𝒕       𝒔𝒕             𝒔𝒕−𝟏           𝒉𝒕     𝒔𝒕
+
+                𝒛𝒕                                   𝒛𝒕                                     𝒛𝒕
+                                                                                                    Projector
+                                                                                           𝑳𝑻𝒆𝒎𝒑
+    Encoder    𝑳𝑩𝑻      Projector       Encoder             Decoder         Encoder
+                                                                                           𝑳𝑺𝒘𝑨𝑽    Encoder
+                                                                             (EMA)
+                                                  𝑳𝒓𝒆𝒄𝒐𝒏
+       𝒐𝒕                                  𝒐𝒕                      𝒐ෝ𝒕
+                                                                            aug(𝒐𝒕 )          𝒐𝒕        aug(𝒐𝒕 )
+
+       (a) R2-Dreamer (ours)                    (b) Dreamer                            (c) DreamerPro
+
+Figure 1: Comparison of representation learning mechanisms in world models. (a) R2-Dreamer
+learns representations without a decoder or DA. It uses an internal redundancy reduction objective
+LBT that aligns the latent state st (via a projector) with the embedding of the observation ot . (b)
+Dreamer relies on a decoder to learn representations by reconstructing the observation ôt from the
+latent state st , guided by a reconstruction loss Lrecon . (c) DreamerPro removes the decoder but
+depends on DA. It enforces consistency between augmented views of the observation aug(ot ) using
+a spatial loss LSwAV and a temporal loss LTemp that leverages an Exponential Moving Average
+(EMA) of the encoder weights.
+
+
+
+3.1     L ATENT DYNAMICS M ODEL
+
+Following DreamerV3, we use the RSSM (Hafner et al., 2019) with a composite latent state st =
+(ht , zt ), consisting of a deterministic state ht and a stochastic state zt . This state acts as the agent’s
+memory, aggregating the sequence of observations ot and actions at to model dynamics, and it is
+also used to predict rewards rt and continuation flags ct .
+The key architectural distinction of R2-Dreamer is the complete removal of the image decoder
+and the introduction of a lightweight linear projector head. While DreamerV3 relies on a decoder
+to reconstruct observations ôt ∼ pϕ (ôt | st ) for representation learning, our projector simply maps
+the latent state st to the feature space of the image embedding et . This design avoids the computa-
+tional cost of pixel-level reconstruction while enabling effective representation learning through the
+objective described in the next section. The components of our model are defined as follows:
+
+                             Image Encoder:        et = fϕ (ot )
+                             Sequence Model:       ht = fϕ (st−1 , at−1 )
+                             Dynamics Predictor:   ẑt ∼ pϕ (ẑt | ht )
+                             Representation Model: zt ∼ qϕ (zt | ht , et )                                   (1)
+                             Reward Predictor:     r̂t ∼ pϕ (r̂t | st )
+                             Continue Predictor:   ĉt ∼ pϕ (ĉt | st )
+                             Projector:            kt = fϕ (st )
+
+                                                     3
+Published as a conference paper at ICLR 2026
+
+
+
+
+3.2   W ORLD M ODEL L EARNING
+
+Our core contribution is a new learning objective for the world model that replaces the reconstruction
+loss of DreamerV3. As theoretically motivated in Appendix A, this new objective is a tractable
+surrogate for an extended Sequential Information Bottleneck objective. We now detail the practical
+implementation of this objective, adhering to the original loss components from DreamerV3 where
+applicable.
+
+DreamerV3 Objective The world model in DreamerV3 is trained by optimizing four distinct
+objectives: reconstruction, prediction, and two KL-divergence terms for regularizing the latent dy-
+namics. The overall loss, shown in Eq. equation 2, is a weighted sum of these components.
+                               "                                                              #
+                                X                                                          
+        LDreamerV3 (ϕ) = Eqϕ          Lrecon (t) + Lpred (t) + βdyn Ldyn (t) + βrep Lrep (t)    (2)
+                                  t
+
+The reconstruction and prediction losses are negative log-likelihoods. The dynamics and represen-
+tation losses are regularized using KL balancing (Hafner et al., 2021) and free bits (Kingma et al.,
+2016). Each component is defined as:
+                      Lrecon (t) = − log pϕ (ot |st )
+                      Lpred (t) = − log pϕ (rt |st ) − log pϕ (ct |st )
+                                                                                                (3)
+                       Ldyn (t) = max 1, KL sg(qϕ (zt |ht , et )) ∥ pϕ (zt |ht )
+                                                                                
+                       Lrep (t) = max 1, KL qϕ (zt |ht , et ) ∥ sg(pϕ (zt |ht ))
+where sg denotes the stop-gradient operator.
+
+R2-Dreamer Objective We remove the reconstruction term Lrecon and replace it with our pro-
+posed loss, LBT . The other components, including the KL balancing scheme and loss coefficients
+(βdyn = 1, βrep = 0.1), are adopted from DreamerV3:
+                            "                                                            #
+                                        X                                             
+          Lworld (ϕ) = Eqϕ βBT LBT +         Lpred (t) + βdyn Ldyn (t) + βrep Lrep (t)      (4)
+                                               t
+
+This formulation isolates the contribution of our method to the new representation learning signal
+provided by LBT .
+
+Representation Learning via Redundancy Reduction (LBT ) We adopt the Barlow Twins ob-
+jective as our redundancy reduction mechanism. Compared to other methods like VICReg (Bardes
+et al., 2022), it is chosen for its minimal implementation footprint and fewer hyperparameters, which
+reduces tuning effort. The objective is defined as:
+                                         X           2        X
+                                  LBT =       1 − Cii +α           C2ij                           (5)
+                                           i                        i̸=j
+                                       |           {z        }     | {z }
+                                           Invariance Term       Redundancy Term
+
+The indices i and j refer to the feature dimensions. Here, C is the cross-correlation matrix computed
+over a mini-batch between the projector output kt and the image embedding et (see Appendix G
+for details). This loss is governed by a single hyperparameter, α, which weights the redundancy
+reduction term. Instead of creating artificial views via DA, we form a natural pair of views from the
+model’s internal signals: the image embedding et and the projected latent state kt .
+In practice, we compute C over all time steps in a mini-batch (i.e., over B × T samples) after
+standardizing both kt and et along the batch dimension.
+In our implementation, we detach the target et to enhance stability, similar to strategies in TD-
+MPC2 (Hansen et al., 2024). Despite this, the encoder receives rich gradients backpropagating
+through the projector and RSSM, while the reward, episode continuation, dynamics, and value ob-
+jectives provide task-relevant supervision identical to DreamerV3.
+
+
+                                                        4
+Published as a conference paper at ICLR 2026
+
+
+
+
+3.3   ACTOR -C RITIC L EARNING
+
+To ensure our performance gains are attributable to the world model’s representation quality, the
+actor-critic learning process remains unchanged from DreamerV3. The critic is optimized on both
+imagined rollouts and replay trajectories, whereas the actor is optimized only on imagined trajecto-
+ries. Specifically, imagined rollouts start from latent states inferred from replayed trajectories and
+are unrolled using the learned dynamics model under the current policy.
+The critic is trained to predict the distribution of λ-returns, a robust estimate of future rewards. The
+critic’s loss is the maximum likelihood of predicting these returns:
+                                                      "H                    #
+                                                        X
+                                                                      λ
+                              Lcritic (ψ) = −Epϕ ,πθ        log pψ (Rt |st )                          (6)
+                                                       t=1
+                                                                                                    
+where the λ-return Rtλ is computed recursively as Rtλ = rt + γct (1 − λ)vψ (st+1 ) + λRt+1       λ
+                                                                                                      ,
+with discount γ and continuation flag ct . As in the original setup, this objective is applied to both
+imagined rollouts and replay trajectories from the buffer.
+The actor is trained to maximize these returns using the REINFORCE estimator (Williams, 1992),
+incorporating entropy regularization with a fixed scale η and robust return normalization:
+                              "H                                                            #
+                                          Rtλ − vψ (st )
+                               X                         
+        Lactor (θ) = −Epϕ ,πθ        sg                    log πθ (at |st ) + ηH[πθ (at |st )]   (7)
+                               t=1
+                                            max(1, S)
+
+where S is a dynamically scaled normalizer computed as an exponential moving average of the 5–
+                                          .
+95th percentile range of returns, i.e., S = EMA(Per(Rtλ , 95) − Per(Rtλ , 5), 0.99), which improves
+robustness to outliers across diverse environments.
+
+
+4     E XPERIMENTS
+
+In this section, we conduct a series of experiments to validate the core claims of our work: that
+R2-Dreamer learns high-quality representations in a decoder-free and DA-free manner, leading to a
+framework that is not only computationally efficient but also highly performant. Our evaluation is
+structured to answer the following key questions:
+
+      1. How does R2-Dreamer perform against leading decoder-based and decoder-free agents on
+         standard continuous control benchmarks? (Sec. 4.2, Sec. 4.3)
+      2. How does our internal regularization handle challenging scenarios where task-relevant in-
+         formation is subtle and easily missed by competing methods? (Sec. 4.4)
+      3. How does the learned representation qualitatively differ from baselines in focusing on task-
+         relevant information? (Sec. 4.5)
+      4. What is the direct impact of our proposed redundancy reduction objective compared to
+         other design choices, particularly DA? (Sec. 4.6)
+      5. What are the computational benefits of its decoder-free and DA-free design in practice?
+         (Sec. 4.7)
+
+We report task scores on DMC and DMC-Subtle and success rates on Meta-World, summarizing
+results with mean and median across tasks, and provide detailed per-task curves in the appendix. In
+all experiments, we conduct training over five random seeds, with 10 evaluation episodes per seed,
+and, unless otherwise stated, use the same hyperparameter configuration (see Appendix F) across all
+tasks and benchmark suites.
+
+4.1   E XPERIMENTAL S ETUP
+
+Baselines We compare R2-Dreamer against a carefully selected set of competitive baselines to
+cover the main paradigms of image-based reinforcement learning:
+
+
+                                                   5
+Published as a conference paper at ICLR 2026
+
+
+
+
+       • R2-Dreamer (ours): Implemented on top of our PyTorch-based DreamerV3 reproduction.
+         This unified codebase is used for all decoder-free variants to ensure that performance dif-
+         ferences are directly attributable to the representation learning objective.
+       • DreamerV3 (Hafner et al., 2025): A leading and highly competitive decoder-based world
+         model. To provide one of the strongest and most credible baselines, we use the author’s
+         official JAX implementation as our primary point of comparison, utilizing the latest version
+         which includes several algorithmic improvements made in April 2024.1
+       • Dreamer-InfoNCE: A contrastive learning baseline using the InfoNCE loss (van den Oord
+         et al., 2019) to investigate performance in the absence of DA, implemented on our Dream-
+         erV3 reproduction.
+       • DreamerPro (Deng et al., 2022): A leading decoder-free method that relies on DA, specifi-
+         cally random image shifts, to prevent representation collapse. Since the original implemen-
+         tation is based on DreamerV2, we re-implemented its core mechanism on our DreamerV3
+         reproduction to ensure a fair comparison. This re-implementation also improved its perfor-
+         mance.
+       • DrQ-v2 (Yarats et al., 2021): A strong and widely-used model-free agent for image-based
+         RL, included as a representative model-free baseline for performance reference. It relies
+         on DA as a key component of the method. We use the author’s official implementation.2
+       • TD-MPC2 (Hansen et al., 2024): A strong decoder-free model-based method that com-
+         bines TD learning with planning in latent space, and uses DA as an external regularizer to
+         prevent representation collapse. We use the author’s official implementation.3
+
+Environments All our benchmarks focus on continuous control from pixels. We evaluate our
+method on three benchmark suites:
+
+       • DeepMind Control Suite (DMC) (Tassa et al., 2018): A widely adopted benchmark suite
+         for continuous control tasks from pixels, encompassing both locomotion and manipulation
+         domains.
+       • Meta-World (Yu et al., 2021): A benchmark suite for evaluating performance on diverse
+         manipulation tasks using a robotic arm. We use the MT1 benchmark, where agents are
+         trained on 50 distinct tasks individually. These tasks involve interacting with various ob-
+         jects, including small ones, and require precise fine-grained manipulation.
+       • DMC-Subtle: A new benchmark designed as a controlled stress test for representation
+         learning in pixel-based control, where task-critical objects are scaled down to make task-
+         relevant visual cues subtle. For example, Figure 2 illustrates the Reacher task, where the
+         target is scaled down to one-third of its original size. This benchmark demands a higher
+         level of representational precision. Detailed modifications for all tasks are provided in
+         Appendix B.
+
+
+
+
+                                        Target                       Target
+
+
+Figure 2: Examples drawn from benchmark tasks. Left: Meta-World Assemble. Center: DMC
+Reacher (hard). Right: DMC-Subtle Reacher with a significantly smaller target.
+
+   1
+     https://github.com/danijar/dreamerv3
+   2
+     https://github.com/facebookresearch/drqv2
+   3
+     https://github.com/nicklashansen/tdmpc2
+
+
+                                                 6
+Published as a conference paper at ICLR 2026
+
+
+
+
+4.2   P ERFORMANCE ON D EEP M IND C ONTROL S UITE
+
+We first evaluate R2-Dreamer on 20 standard DMC tasks. Figure 3 summarizes performance across
+tasks using both the mean and the median. Our method is competitive with the decoder-based,
+decoder-free, and model-free baselines on average. This result indicates that our internal redundancy
+reduction objective is an effective learning signal, capable of achieving competitive performance
+without a decoder or an external regularizer like DA. Detailed per-task curves are in Appendix C.
+
+                                 Task mean                    Task median
+                      800
+                                                   800                           R2-Dreamer
+                      600                                                        Dreamer
+                                                   600
+                                                                                 Dreamer-InfoNCE
+       Return         400
+                                                   400                           DreamerPro
+                      200                          200
+                                                                                 DrQ-v2
+                                                                                 TD-MPC2
+                        0                            0
+                            0K       500K     1M         0K        500K     1M
+                                  Env steps                     Env steps
+
+Figure 3: Mean and median performance over 20 DMC tasks, with standard deviation across seeds.
+R2-Dreamer is competitive with the baselines on average without requiring a decoder or DA.
+
+
+4.3   P ERFORMANCE ON M ETA -W ORLD
+
+We evaluate R2-Dreamer on Meta-World MT1, which contains 50 robotic manipulation tasks trained
+independently. Figure 4 reports the mean and median success rate across tasks, with standard devia-
+tion across seeds. R2-Dreamer is competitive with the baselines in mean success rate across tasks on
+average, even on contact-rich manipulation tasks involving small objects. Detailed per-task curves
+are in Appendix D.
+
+                                 Task mean                    Task median
+                      1.0                          1.0
+                      0.8                          0.8
+                                                                                 R2-Dreamer
+                                                                                 Dreamer
+
+       Success Rate
+                      0.6                          0.6                           Dreamer-InfoNCE
+                      0.4                          0.4                           DreamerPro
+                      0.2                          0.2
+                                                                                 DrQ-v2
+                                                                                 TD-MPC2
+                      0.0                          0.0
+                            0K      500K      1M         0K       500K      1M
+                                  Env steps                     Env steps
+
+Figure 4: Aggregated performance on Meta-World 50 tasks using the mean and the median across
+tasks. R2-Dreamer achieves strong results even on contact-rich manipulation tasks, remaining com-
+petitive with the baselines on average.
+
+
+4.4   ROBUSTNESS IN C HALLENGING E NVIRONMENTS
+
+We now highlight the benefits of our approach on the DMC-Subtle benchmark, a challenging testbed
+designed to penalize methods that either overfit to irrelevant backgrounds or discard small, critical
+objects. We hypothesize that our redundancy reduction objective is particularly well-suited for these
+precision-demanding tasks. By not being driven by a reconstruction signal dominated by task-
+irrelevant backgrounds and avoiding the potential distortion of critical features from DA, our method
+should learn more focused representations. The results in Figure 5 confirm this hypothesis, showing
+a substantial performance gap over the baselines and demonstrating that R2-Dreamer can effectively
+isolate and attend to task-critical information, a crucial capability for real-world applications where
+salient cues may be sparse. We further analyze the learned representations to understand the source
+of this robustness.
+
+
+                                                                  7
+Published as a conference paper at ICLR 2026
+
+
+
+
+            Ball In Cup Catch Subtle Cartpole Swingup Subtle1000 Finger Turn Subtle
+           1200
+                                                                                                                    Point Mass Subtle
+           1000                              800                                                         800
+                                                                           800
+            800                              600                                                         600
+                                                                           600
+  Return    600
+                                             400                           400                           400
+            400
+                                             200                           200                           200
+            200
+             0                                 0                            0                             0
+                  0K         500K       1M         0K      500K       1M         0K       500K      1M         0K          500K         1M
+
+
+                       Reacher Subtle                   Task mean                     Task median
+            800                              800                           800                                         R2-Dreamer
+                                                                                                                       Dreamer
+            600                              600                           600
+                                                                                                                       Dreamer-InfoNCE
+   Return   400                              400                           400                                         DreamerPro
+                                                                                                                       DrQ-v2
+            200                              200                           200                                         TD-MPC2
+             0                                 0                            0
+                  0K         500K       1M         0K      500K       1M         0K       500K      1M
+                          Env steps                      Env steps                      Env steps
+
+Figure 5: Performance on five challenging DMC-Subtle tasks. R2-Dreamer substantially outper-
+forms the baselines, demonstrating its robustness to subtle but critical visual information.
+
+
+4.5         A NALYSIS OF L ATENT R EPRESENTATIONS
+
+We visualize the policy’s focus using an occlusion-based saliency method (Greydanus et al., 2018)
+to assess how well the learned representations capture task-relevant information. For this analysis
+on the DMC-Subtle Reacher task, we compute saliency maps on the first frame of each episode to
+isolate the spatial focus from temporal dynamics. The results in Figure 6 reveal a clear distinction:
+the saliency map for R2-Dreamer is sharply focused on the target, indicating its policy is grounded
+in task-critical visual evidence. In contrast, baselines exhibit more diffuse saliency, suggesting a
+less precise understanding of the task. This finding provides strong qualitative evidence that our
+redundancy reduction objective encourages learning compact and relevant representations.
+
+                                             R2-Dreamer              Dreamer           Dreamer-InfoNCE         DreamerPro
+
+
+                         Target
+                                             Target
+
+
+
+
+                                             Target
+                               Target
+
+
+
+
+Figure 6: Policy saliency maps on the DMC-Subtle Reacher task. For clarity, the target location is
+marked with a yellow dot. The two rows show results from two different environment seeds, which
+are identical across all methods.
+
+
+4.6         A BLATION S TUDIES
+
+To isolate our core contributions, we conduct a targeted ablation study on the effectiveness of our
+redundancy reduction objective against DA. We compare six variants: R2-Dreamer (our complete
+method), R2-Dreamer (half batch), R2-Dreamer with DA (adding random shift), DreamerPro
+(DA-reliant baseline), DreamerPro without DA, and Dreamer without Decoder (no visual auxil-
+iary objective).
+
+
+                                                                      8
+Published as a conference paper at ICLR 2026
+
+
+
+
+First, Figure 7 shows that adding DA to R2-Dreamer yields only marginal gains. In contrast, Dream-
+erPro collapses without DA, confirming its critical dependency on the external regularizer. Perfor-
+mance degrades close to that of Dreamer without Decoder, which has no explicit objective to learn
+visual representations.
+We also test batch-size sensitivity, as SSL objectives can be affected by correlation estimation. Con-
+sistent with the reported robustness of Barlow Twins (Zbontar et al., 2021), halving the batch size
+(B = 8 vs. B = 16) does not yield a significant performance drop.
+Detailed results are in Appendix E.
+
+
+                          Task mean                                      Task median
+         800
+                                                            800                                                               R2-Dreamer
+         600                                                                                                                  R2-Dreamer + DA
+                                                            600
+                                                                                                                              R2-Dreamer (half batch size)
+Return   400                                                400                                                               DreamerPro
+         200                                                200
+                                                                                                                              DreamerPro (no DA)
+                                                                                                                              Dreamer (no recon. loss)
+          0                                                  0
+               0K             500K          1M                    0K               500K                    1M
+                            Env steps                                           Env steps
+
+Figure 7: Ablation results on 20 DMC tasks using the mean and the median across tasks. Our
+internal redundancy reduction objective proves more effective and robust than reliance on heuristic
+DA.
+
+
+Second, we examine the same design choice in a setting where preserving fine-grained spatial infor-
+mation is essential. On the precision-demanding DMC-Subtle benchmark, DA proves detrimental.
+As shown in Figure 8, adding DA significantly degrades our method’s performance. This highlights
+a key risk of external regularizers: while generally applicable, they can distort subtle, task-critical
+information. Our DA-free, internal mechanism provides a more robust solution in such cases, rein-
+forcing its effectiveness as a principled regularizer for RSSM.
+
+
+               Ball In Cup Catch Subtle Cartpole Swingup Subtle1000 Finger Turn Subtle                                                          Point Mass Subtle
+             1000                                800                                                                                 800
+                                                                                               800
+               800
+                                                 600                                                                                 600
+                                                                                               600
+    Return
+               600
+                                                 400                                           400                                   400
+               400
+               200                               200                                           200                                   200
+
+                0                                 0                                              0                                    0
+                     0K        500K        1M          0K                500K             1M          0K            500K        1M         0K          500K         1M
+
+
+                          Reacher Subtle                           Task mean                                    Task median
+                                                                                               1000
+               800                               800
+                                                                                               800
+               600                               600                                           600                                                 R2-Dreamer
+     Return    400                               400                                           400
+                                                                                                                                                   R2-Dreamer + DA
+               200                               200                                           200
+
+                0                                 0                                              0
+                     0K        500K        1M          0K                500K             1M          0K            500K        1M
+                             Env steps                                 Env steps                                  Env steps
+
+Figure 8: Comparison of R2-Dreamer with and without DA on the DMC-Subtle benchmark. The
+results highlight that DA can be detrimental in tasks requiring high precision, as it may distort subtle
+but critical information, underscoring the importance of a DA-free approach for such environments.
+
+
+
+
+                                                                                           9
+Published as a conference paper at ICLR 2026
+
+
+
+
+4.7   C OMPUTATIONAL E FFICIENCY
+
+A core advantage of our decoder-free design is its computational efficiency. To ensure a fair com-
+parison, we measure the wall-clock training time of our method against baselines implemented on
+our unified DreamerV3 reproduction. As shown in Table 1, R2-Dreamer achieves a 1.59× speedup
+over our DreamerV3 reproduction by eliminating the computationally expensive image generation
+process. Furthermore, it demonstrates a 2.36× speedup compared to DreamerPro, which involves
+processing different augmented views of the input and subsequent relatively complex logic. We also
+include the training time of the original, highly optimized DreamerV3 JAX implementation. These
+results highlight that R2-Dreamer offers a more practical and scalable solution.
+
+Table 1: Computational efficiency comparison on the DMC Walker Walk task. Wall-clock time is
+measured for 1 million environment steps on a single NVIDIA GeForce RTX 3080 Ti GPU.
+
+                      Method                             Training Time (hours)
+                      R2-Dreamer                                   4.4
+                      Dreamer                                      7.0
+                      DreamerPro                                  10.4
+                      Dreamer (Author’s JAX impl.)                6.6
+
+
+5     C ONCLUSION
+
+We demonstrated that a principled internal regularization objective can supplant the need for image
+reconstruction in MBRL. Our framework, R2-Dreamer, learns representations focused on salient
+features without decoders or task-specific DA.
+The strength of this approach is most evident on our challenging DMC-Subtle benchmark, where
+R2-Dreamer substantially outperforms leading decoder-based and DA-reliant agents by isolating
+tiny, critical objects. On standard benchmarks across locomotion and manipulation domains, it is
+competitive with DreamerV3 while achieving 1.59× faster training.
+An important direction for future work is to evaluate R2-Dreamer in environments with dynamic
+and irrelevant backgrounds, such as the Distracting Control Suite (Stone et al., 2021). Our results
+on DMC-Subtle suggest that our internal redundancy reduction objective naturally avoids wasting
+representational capacity on irrelevant pixels, which may imply robustness to such dynamic distrac-
+tors. Verifying this hypothesis would further establish the efficacy of DA-free internal regularization
+for complex visual control tasks. Scaling to high-dimensional tasks like Humanoid is also a future
+direction.
+By shifting the focus from visual fidelity to informational efficiency, our work provides a scalable
+foundation for building agents where heuristic augmentations risk distorting task-critical informa-
+tion. This study opens a new inquiry into internal regularization as a principled path toward more
+general and capable learning agents.
+
+R EPRODUCIBILITY S TATEMENT
+
+To ensure reproducibility, we provide detailed methodology (Sec. 3), experimental setups (Sec. 4.1),
+and hyperparameters (Appendix F). Pseudocode is available in Appendix G, and we release the uni-
+fied PyTorch codebase including R2-Dreamer, baselines built on our DreamerV3 implementation,
+and the DMC-Subtle benchmark.
+
+R EFERENCES
+Alexander A. Alemi, Ian Fischer, Joshua V. Dillon, and Kevin Murphy. Deep variational information
+  bottleneck. In 5th International Conference on Learning Representations, ICLR 2017, Toulon,
+  France, April 24-26, 2017, Conference Track Proceedings. OpenReview.net, 2017. URL https:
+  //openreview.net/forum?id=HyxQzBceg.
+
+
+                                                  10
+Published as a conference paper at ICLR 2026
+
+
+
+
+Eloi Alonso, Adam Jelley, Vincent Micheli, Anssi Kanervisto, Amos J Storkey, Tim Pearce, and
+  François Fleuret. Diffusion for world modeling: Visual details matter in atari. Advances in
+  Neural Information Processing Systems, 37:58757–58791, 2024.
+Adrien Bardes, Jean Ponce, and Yann LeCun. Vicreg: Variance-invariance-covariance regularization
+  for self-supervised learning. In International Conference on Learning Representations, 2022.
+Maxime Burchi and Radu Timofte. Learning transformer-based world models with contrastive pre-
+ dictive coding, 2025. URL https://arxiv.org/abs/2503.04416.
+Mathilde Caron, Ishan Misra, Julien Mairal, Priya Goyal, Piotr Bojanowski, and Armand
+ Joulin. Unsupervised learning of visual features by contrasting cluster assignments. In
+ H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan, and H. Lin (eds.), Advances in Neu-
+ ral Information Processing Systems, volume 33, pp. 9912–9924. Curran Associates, Inc.,
+ 2020. URL https://proceedings.neurips.cc/paper_files/paper/2020/
+ file/70feb62b69f16e0238f741fab228fec2-Paper.pdf.
+Ting Chen, Simon Kornblith, Mohammad Norouzi, and Geoffrey Hinton. A simple framework for
+  contrastive learning of visual representations. In Proceedings of the 37th International Conference
+  on Machine Learning, 2020.
+Xinlei Chen and Kaiming He. Exploring simple siamese representation learning. In 2021 IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR), pp. 15745–15753, 2021. doi:
+  10.1109/CVPR46437.2021.01549.
+Fei Deng, Ingook Jang, and Sungjin Ahn. DreamerPro: Reconstruction-free model-based rein-
+  forcement learning with prototypical representations. In Kamalika Chaudhuri, Stefanie Jegelka,
+  Le Song, Csaba Szepesvari, Gang Niu, and Sivan Sabato (eds.), Proceedings of the 39th Inter-
+  national Conference on Machine Learning, volume 162 of Proceedings of Machine Learning
+  Research, pp. 4956–4975. PMLR, 17–23 Jul 2022. URL https://proceedings.mlr.
+  press/v162/deng22a.html.
+Samuel Greydanus, Anurag Koul, Jonathan Dodge, and Alan Fern. Visualizing and understanding
+  Atari agents. In Jennifer Dy and Andreas Krause (eds.), Proceedings of the 35th International
+  Conference on Machine Learning, volume 80 of Proceedings of Machine Learning Research, pp.
+  1792–1801. PMLR, 10–15 Jul 2018. URL https://proceedings.mlr.press/v80/
+  greydanus18a.html.
+Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin Tallec, Pierre Richemond, Elena
+  Buchatskaya, Carl Doersch, Bernardo Avila Pires, Zhaohan Guo, Mohammad Gheshlaghi Azar,
+  et al. Bootstrap your own latent-a new approach to self-supervised learning. Advances in neural
+  information processing systems, 33:21271–21284, 2020.
+Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, and James
+  Davidson. Learning latent dynamics for planning from pixels. In Kamalika Chaudhuri and Ruslan
+  Salakhutdinov (eds.), Proceedings of the 36th International Conference on Machine Learning,
+  volume 97 of Proceedings of Machine Learning Research, pp. 2555–2565. PMLR, 09–15 Jun
+  2019. URL https://proceedings.mlr.press/v97/hafner19a.html.
+Danijar Hafner, Timothy Lillicrap, Jimmy Ba, and Mohammad Norouzi. Dream to control: Learning
+  behaviors by latent imagination. In International Conference on Learning Representations, 2020.
+  URL https://openreview.net/forum?id=S1lOTC4tDS.
+Danijar Hafner, Timothy P Lillicrap, Mohammad Norouzi, and Jimmy Ba. Mastering atari with
+  discrete world models. In International Conference on Learning Representations, 2021. URL
+  https://openreview.net/forum?id=0oabwyZbOu.
+Danijar Hafner, Jurgis Pasukonis, Jimmy Ba, and Timothy Lillicrap. Mastering diverse control tasks
+  through world models. Nature, 640(8059):647–653, Apr 2025. ISSN 1476-4687. doi: 10.1038/
+  s41586-025-08744-2. URL https://doi.org/10.1038/s41586-025-08744-2.
+Nicklas Hansen, Hao Su, and Xiaolong Wang. TD-MPC2: Scalable, robust world models for contin-
+  uous control. In The Twelfth International Conference on Learning Representations, 2024. URL
+  https://openreview.net/forum?id=Oxh5CstDJU.
+
+
+                                                 11
+Published as a conference paper at ICLR 2026
+
+
+
+
+Nicklas A Hansen, Hao Su, and Xiaolong Wang. Temporal difference learning for model predictive
+  control. In Kamalika Chaudhuri, Stefanie Jegelka, Le Song, Csaba Szepesvari, Gang Niu, and
+  Sivan Sabato (eds.), Proceedings of the 39th International Conference on Machine Learning,
+  volume 162 of Proceedings of Machine Learning Research, pp. 8387–8406. PMLR, 17–23 Jul
+  2022. URL https://proceedings.mlr.press/v162/hansen22a.html.
+Kaiming He, Haoqi Fan, Yuxin Wu, Saining Xie, and Ross Girshick. Momentum contrast for
+  unsupervised visual representation learning. In 2020 IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR), pp. 9726–9735, 2020. doi: 10.1109/CVPR42600.2020.00975.
+Durk P Kingma, Tim Salimans, Rafal Jozefowicz, Xi Chen, Ilya Sutskever, and Max
+  Welling. Improved variational inference with inverse autoregressive flow. In D. Lee,
+  M. Sugiyama, U. Luxburg, I. Guyon, and R. Garnett (eds.), Advances in Neural In-
+  formation Processing Systems, volume 29. Curran Associates, Inc., 2016.         URL
+  https://proceedings.neurips.cc/paper_files/paper/2016/file/
+  ddeebdeefdb7e7e7a697e1c3e3d8ef54-Paper.pdf.
+Misha Laskin, Kimin Lee, Adam Stooke, Lerrel Pinto, Pieter Abbeel, and Aravind Srini-
+ vas.   Reinforcement learning with augmented data.   In H. Larochelle, M. Ranzato,
+ R. Hadsell, M.F. Balcan, and H. Lin (eds.), Advances in Neural Information Pro-
+ cessing Systems, volume 33, pp. 19884–19895. Curran Associates, Inc., 2020.    URL
+ https://proceedings.neurips.cc/paper_files/paper/2020/file/
+ e615c82aba461681ade82da2da38004a-Paper.pdf.
+Guozheng Ma, Zhen Wang, Zhecheng Yuan, Xueqian Wang, Bo Yuan, and Dacheng Tao. A com-
+  prehensive survey of data augmentation in visual reinforcement learning. International Journal
+  of Computer Vision, jul 2025. ISSN 1573-1405. doi: 10.1007/s11263-025-02472-w. URL
+  https://doi.org/10.1007/s11263-025-02472-w.
+Vincent Micheli, Eloi Alonso, and François Fleuret. Transformers are sample-efficient world
+  models. In The Eleventh International Conference on Learning Representations, 2023. URL
+  https://openreview.net/forum?id=vhFu1Acb0xb.
+Vincent Micheli, Eloi Alonso, and François Fleuret. Efficient world models with context-aware
+  tokenization. In Ruslan Salakhutdinov, Zico Kolter, Katherine Heller, Adrian Weller, Nuria
+  Oliver, Jonathan Scarlett, and Felix Berkenkamp (eds.), Proceedings of the 41st International
+  Conference on Machine Learning, volume 235 of Proceedings of Machine Learning Research,
+  pp. 35623–35638. PMLR, 21–27 Jul 2024. URL https://proceedings.mlr.press/
+  v235/micheli24a.html.
+Tung D Nguyen, Rui Shu, Tuan Pham, Hung Bui, and Stefano Ermon. Temporal predictive coding
+  for model-based planning in latent space. In Marina Meila and Tong Zhang (eds.), Proceedings of
+  the 38th International Conference on Machine Learning, volume 139 of Proceedings of Machine
+  Learning Research, pp. 8130–8139. PMLR, 18–24 Jul 2021. URL https://proceedings.
+  mlr.press/v139/nguyen21h.html.
+Masashi Okada and Tadahiro Taniguchi. Dreamingv2: Reinforcement learning with discrete world
+ models without reconstruction. In 2022 IEEE/RSJ International Conference on Intelligent Robots
+ and Systems (IROS), pp. 985–991, 2022. doi: 10.1109/IROS47612.2022.9981405.
+Younggyo Seo, Danijar Hafner, Hao Liu, Fangchen Liu, Stephen James, Kimin Lee, and Pieter
+  Abbeel. Masked world models for visual control. In Conference on Robot Learning, pp. 1332–
+  1344. PMLR, 2023.
+Rui Shu, Tung Nguyen, Yinlam Chow, Tuan Pham, Khoat Than, Mohammad Ghavamzadeh, Stefano
+  Ermon, and Hung Bui. Predictive coding for locally-linear control. In Hal Daumé III and Aarti
+  Singh (eds.), Proceedings of the 37th International Conference on Machine Learning, volume
+  119 of Proceedings of Machine Learning Research, pp. 8862–8871. PMLR, 13–18 Jul 2020.
+  URL https://proceedings.mlr.press/v119/shu20a.html.
+Austin Stone, Oscar Ramirez, Kurt Konolige, and Rico Jonschkowski. The distracting control
+  suite – a challenging benchmark for reinforcement learning from pixels, 2021. URL https:
+  //arxiv.org/abs/2101.02722.
+
+
+                                               12
+Published as a conference paper at ICLR 2026
+
+
+
+
+Yuval Tassa, Yotam Doron, Alistair Muldal, Tom Erez, Yazhe Li, Diego de Las Casas, David Bud-
+  den, Abbas Abdolmaleki, Josh Merel, Andrew Lefrancq, Timothy Lillicrap, and Martin Ried-
+  miller. Deepmind control suite, 2018. URL https://arxiv.org/abs/1801.00690.
+Naftali Tishby, Fernando C. Pereira, and William Bialek. The information bottleneck method, 2000.
+  URL https://arxiv.org/abs/physics/0004057.
+Aaron van den Oord, Yazhe Li, and Oriol Vinyals. Representation learning with contrastive predic-
+  tive coding, 2019. URL https://arxiv.org/abs/1807.03748.
+Shengjie Wang, Shaohuai Liu, Weirui Ye, Jiacheng You, and Yang Gao. EfficientZero v2: Mas-
+  tering discrete and continuous control with limited data. In Ruslan Salakhutdinov, Zico Kolter,
+  Katherine Heller, Adrian Weller, Nuria Oliver, Jonathan Scarlett, and Felix Berkenkamp (eds.),
+  Proceedings of the 41st International Conference on Machine Learning, volume 235 of Pro-
+  ceedings of Machine Learning Research, pp. 51041–51062. PMLR, 21–27 Jul 2024. URL
+  https://proceedings.mlr.press/v235/wang24at.html.
+Xudong Wang, Long Lian, and Stella X. Yu. Unsupervised visual attention and invariance for
+  reinforcement learning. In Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR), pp. 6677–6687, June 2021.
+Satosi Watanabe. Information theoretical analysis of multivariate correlation. IBM Journal of Re-
+  search and Development, 4(1):66–82, 1960. doi: 10.1147/rd.41.0066.
+Ronald J Williams. Simple statistical gradient-following algorithms for connectionist reinforcement
+  learning. Machine learning, 8(3):229–256, 1992.
+Denis Yarats, Rob Fergus, Alessandro Lazaric, and Lerrel Pinto. Mastering visual continuous con-
+  trol: Improved data-augmented reinforcement learning, 2021. URL https://arxiv.org/
+  abs/2107.09645.
+Weirui Ye, Shaohuai Liu, Thanard Kurutach, Pieter Abbeel, and Yang Gao.      Master-
+ ing atari games with limited data.   In M. Ranzato, A. Beygelzimer, Y. Dauphin,
+ P.S. Liang, and J. Wortman Vaughan (eds.), Advances in Neural Information Pro-
+ cessing Systems, volume 34, pp. 25476–25488. Curran Associates, Inc., 2021.  URL
+ https://proceedings.neurips.cc/paper_files/paper/2021/file/
+ d5eca8dc3820cad9fe56a3bafda65ca1-Paper.pdf.
+Tianhe Yu, Deirdre Quillen, Zhanpeng He, Ryan Julian, Avnish Narayan, Hayden Shively, Adithya
+  Bellathur, Karol Hausman, Chelsea Finn, and Sergey Levine. Meta-world: A benchmark and
+  evaluation for multi-task and meta reinforcement learning, 2021. URL https://arxiv.org/
+  abs/1910.10897.
+Jure Zbontar, Li Jing, Ishan Misra, Yann LeCun, and Stéphane Deny. Barlow twins: Self-supervised
+  learning via redundancy reduction. In Proceedings of the 38th International Conference on Ma-
+  chine Learning, 2021.
+Weipu Zhang, Gang Wang, Jian Sun, Yetian Yuan, and Gao Huang. STORM: Efficient stochastic
+ transformer based world models for reinforcement learning. In Thirty-seventh Conference on
+ Neural Information Processing Systems, 2023. URL https://openreview.net/forum?
+ id=WxnrX42rnS.
+
+
+
+
+                                                13
+Published as a conference paper at ICLR 2026
+
+
+
+
+A    C ONNECTING R EDUNDANCY R EDUCTION TO THE S EQUENTIAL
+     I NFORMATION B OTTLENECK
+Our World Model’s loss function optimizes a variational bound on an extended Sequential Informa-
+tion Bottleneck (SIB) objective (Tishby et al., 2000). Building on DreamerV1 (Hafner et al., 2020),
+our formulation incorporates a spatial compression term that encourages disentanglement by mini-
+mizing the Total Correlation (TC) (Watanabe, 1960) of the latent states. The full objective is defined
+as:
+                                                                                X T
+                                                                           
+        max I s1:T ; (o1:T , r1:T , c1:T ) | a1:T − β I s1:T ; i1:T | a1:T − γ      TC(st )         (8)
+                                                                                t=1
+               |              {z                 }  |           {z          }
+                            Fidelity                   Temporal Compression   |     {z     }
+                                                                                                Spatial Compression
+
+where s1:T is the latent state sequence, (o1:T , r1:T , c1:T ) are the observation, reward, and contin-
+uation sequences, and a1:T is the action sequence. Following (Alemi et al., 2017), it denotes the
+underlying data-generating index for the observation. The objective of compressing s1:T with re-
+spect to i1:T is to discard predictable information from the past, thereby encouraging the latent state
+to capture only novel information. Below, we derive tractable variational bounds for each term and
+demonstrate how our proposed loss function optimizes them.
+
+Lower Bound on Fidelity The fidelity term ensures that the latent state s1:T retains predictive
+information about observation, reward, and continuation. As this term is intractable, we maximize
+a variational lower bound. The derivation begins with the chain rule for mutual information. For
+simplicity, considering only observations o1:T :
+                                                          T
+                                                          X
+                           I(s1:T ; o1:T | a1:T ) =             I(s1:T ; ot | o1:t−1 , a1:T )
+                                                          t=1
+                                                          T
+                                                          X
+                                                      ≥         I(st ; ot | o1:t−1 , a1:T )
+                                                          t=1
+                                                                                                                       (9)
+                                                          T
+                                                          X
+                                                      ≥         I(st ; et | o1:t−1 , a1:T )
+                                                          t=1
+                                                          T
+                                                          X
+                                                      ≈         I(st ; et )
+                                                          t=1
+
+The first inequality holds as information cannot increase with a subset of variables, and the second
+follows from the data processing inequality (et = enc(ot )). The final step drops the conditioning on
+history under the common assumption that st is a sufficient statistic of the past (Hafner et al., 2019),
+under which the approximation preserves the inequality direction. A similar derivation, omitting the
+data processing inequality step, can be applied to rewards and continuation signals. This yields the
+final surrogate objective for the fidelity term:
+                                                          T                 T             T
+                                                         X               X            X            
+          I s1:T ; (o1:T , r1:T , c1:T ) | a1:T       ≳         I st ; et +   I st ; rt +   I st ; ct                 (10)
+                                                          t=1                 t=1                t=1
+
+Upper Bound on Temporal Compression Following prior work (Hafner et al., 2020), the tem-
+poral compression term is upper-bounded by the KL divergence between the posterior and prior
+dynamics:
+                                          T       h
+                                         X                                                        i
+           I s1:T ; i1:T | a1:T       ≤         Eq DKL q(st |st−1 , at−1 , ot ) p(st |st−1 , at−1 )                   (11)
+                                          t=1
+
+Unification via Barlow Twins Crucially, the extended SIB objective’s fidelity and spatial com-
+pression terms can be jointly optimized by a single surrogate loss based on the Barlow Twins objec-
+tive (Eq. equation 5). This loss is applied to the image embedding et and the projected state kt , and
+consists of two components:
+
+
+                                                           14
+Published as a conference paper at ICLR 2026
+
+
+
+
+         • Invariance: The loss penalizes the deviation of the diagonal elements of the cross-
+           correlation matrix from 1. This encourages the projected state kt to predict the image
+           embedding et , a surrogate for maximizing the fidelity term I(st ; et ).
+         • Redundancy Reduction: The loss penalizes the off-diagonal elements of the cross-
+           correlation matrix. This encourages the dimensions of kt to be uncorrelated. Since kt
+           is a linear projection of the latent state st = (ht , zt ), i.e., kt = W [ht ; zt ], this pressure
+           to decorrelate kt directly incentivizes the model to learn a factorized representation. This,
+           in turn, aligns the optimization to minimize the Total Correlation, thus approximating the
+           spatial compression objective.
+
+This unified objective provides a practical and theoretically motivated mechanism for representation
+learning. While the SIB framework (Eq. equation 8) uses theoretical coefficients β and γ, our prac-
+tical loss function (Eq. equation 4) implements these compression terms as a collection of weighted
+surrogate losses, including the KL balancing (Hafner et al., 2021).
+
+B       D ETAILED D ESCRIPTIONS OF DMC-S UBTLE TASKS
+This section details all five tasks in the DMC-Subtle benchmark introduced in Section 4.3. Figure 9
+compares the standard version of each task with our modified version, where task-critical objects
+have been intentionally scaled down to just a few pixels. The specific modifications are as follows:
+
+         • Ball in Cup Catch: The agent must swing a tethered ball into a cup. The ball size and
+           string width are reduced to 1/12 of the original.
+         • Cartpole Swingup: The agent must swing up and balance a pole on a cart. The pole width
+           is reduced to 1/20 of the original.
+         • Finger Turn: The agent must spin a two-link finger to touch a target. The target size is
+           reduced to 1/2 of the original.
+         • Point Mass: The agent must move a point mass to a target. The goal is removed as it is
+           always at the center, and the point mass size is reduced to 1/6 of the original.
+         • Reacher: The agent must guide a two-link arm to reach a target. The target size is reduced
+           to 1/3 of the original.
+
+                                                          Target
+                                                                      Point mass
+
+
+
+ Ball                     Pole
+                                                                                         Target
+
+
+                                                          Target
+                                                                      Point mass
+
+
+
+ Ball                     Pole
+                                                                                         Target
+
+
+
+Figure 9: DMC-Subtle benchmark. Top: original versions of the five tasks (left to right: Ball in
+Cup Catch, Cartpole Swingup, Finger Turn, Point Mass, Reacher). Bottom: modified versions with
+downscaled task-critical objects in the same order.
+
+
+
+
+                                                     15
+Published as a conference paper at ICLR 2026
+
+
+
+
+C          D ETAILED R ESULTS ON D EEP M IND C ONTROL S UITE
+This section provides the individual learning curves for all 20 tasks in the DMC benchmark (Fig-
+ure 10). The corresponding aggregated results (mean/median across tasks) are shown in Figure 3 in
+the main text.
+
+                 Acrobot Swingup                   Ball In Cup Catch                  Cartpole Balance        Cartpole Balance Sparse
+                                                                                                              1200
+          300                                                                1000
+                                           1000                                                               1000
+          250
+                                           800                               800                              800
+          200
+ Return                                    600                               600                              600
+          150
+          100                              400                               400                              400
+           50                              200                               200                              200
+            0                                0                                   0                              0
+                0K         500K       1M          0K        500K       1M            0K       500K       1M          0K            500K   1M
+
+                 Cartpole Swingup          Cartpole
+                                           1000
+                                                    Swingup Sparse                        Cheetah Run                       Finger Spin
+                                                                                                              1000
+          800                                                                800
+                                           800                                                                800
+          600                              600                               600
+ Return
+                                                                                                              600
+          400                              400                               400
+                                                                                                              400
+          200                              200                               200                              200
+           0                                 0                                   0                              0
+                0K         500K       1M          0K        500K       1M            0K       500K       1M          0K            500K   1M
+
+                     Finger Turn Easy              Finger Turn Hard                       Hopper Hop                      Hopper Stand
+         1000                              1000                                                               1000
+                                                                             400
+          800                              800                                                                800
+                                                                             300
+
+Return
+          600                              600                                                                600
+                                                                             200
+          400                              400                                                                400
+          200                              200                               100                              200
+           0                                 0                                   0                              0
+                0K         500K       1M          0K        500K       1M            0K       500K       1M          0K            500K   1M
+
+                Pendulum Swingup                       Quadruped Run                  Quadruped Walk                       Reacher Easy
+         1000                              700                               1000
+                                                                                                              1000
+                                           600
+          800                                                                800
+                                           500                                                                800
+
+Return
+          600                              400                               600                              600
+          400                              300                               400                              400
+                                           200
+          200                                                                200                              200
+                                           100
+           0                                 0                                   0                              0
+                0K         500K       1M          0K        500K       1M            0K       500K       1M          0K            500K   1M
+
+                      Reacher Hard                      Walker Run                        Walker Stand        1200
+                                                                                                                           Walker Walk
+         1000                              800
+                                                                             1000
+                                                                                                              1000
+          800                              600                               800                              800
+
+Return
+          600                                                                600
+                                           400                                                                600
+          400                                                                400                              400
+          200                              200
+                                                                             200                              200
+           0                                 0                                   0                              0
+                0K         500K       1M          0K        500K       1M            0K       500K       1M          0K            500K   1M
+                         Env steps                        Env steps                         Env steps                        Env steps
+            R2-Dreamer                  Dreamer               Dreamer-InfoNCE                 DreamerPro                  DrQ-v2          TD-MPC2
+
+                                     Figure 10: Per-task learning curves for all 20 DMC tasks.
+
+
+
+
+                                                                            16
+Published as a conference paper at ICLR 2026
+
+
+
+
+D             D ETAILED R ESULTS ON M ETA -W ORLD
+This section provides the individual learning curves for all 50 tasks in Meta-World (Figure 11). The
+corresponding aggregated results (mean/median success rate across tasks) are shown in Figure 4 in
+the main text.
+                                 Assembly                         Basketball                     Bin Picking                       Box Close                      Button Press          Button Press Topdown
+                   1.0                                1.0                            1.0                                1.0                           1.0                               1.0
+                   0.8                                0.8                            0.8                                0.8                           0.8                               0.8
+
+
+
+    Success Rate
+                   0.6                                0.6                            0.6                                0.6                           0.6                               0.6
+                   0.4                                0.4                            0.4                                0.4                           0.4                               0.4
+                   0.2                                0.2                            0.2                                0.2                           0.2                               0.2
+                   0.0                                0.0                            0.0                                0.0                           0.0                               0.0
+                         0K         500K         1M         0K        500K      1M         0K         500K        1M          0K       500K      1M         0K         500K        1M         0K        500K      1M
+
+       Button Press Topdown Wall Button Press Wall                                              Coffee Button                      Coffee Pull                    Coffee Push                        Dial Turn
+                   1.0                                1.0                            1.0                                1.0                           1.0                               1.0
+                   0.8                                0.8                            0.8                                0.8                           0.8                               0.8
+
+
+
+    Success Rate
+                   0.6                                0.6                            0.6                                0.6                           0.6                               0.6
+                   0.4                                0.4                            0.4                                0.4                           0.4                               0.4
+                   0.2                                0.2                            0.2                                0.2                           0.2                               0.2
+                   0.0                                0.0                            0.0                                0.0                           0.0                               0.0
+                         0K         500K         1M         0K        500K      1M         0K         500K        1M          0K       500K      1M         0K         500K        1M         0K        500K      1M
+
+                               Disassemble                        Door Close                      Door Lock                        Door Open                      Door Unlock                      Drawer Close
+                   1.0                                1.0                            1.0                                1.0                           1.0                               1.0
+                   0.8                                0.8                            0.8                                0.8                           0.8                               0.8
+
+
+
+    Success Rate
+                   0.6                                0.6                            0.6                                0.6                           0.6                               0.6
+                   0.4                                0.4                            0.4                                0.4                           0.4                               0.4
+                   0.2                                0.2                            0.2                                0.2                           0.2                               0.2
+                   0.0                                0.0                            0.0                                0.0                           0.0                               0.0
+                         0K         500K         1M         0K        500K      1M         0K         500K        1M          0K       500K      1M         0K         500K        1M         0K        500K      1M
+
+                               Drawer Open                       Faucet Close                    Faucet Open                        Hammer                        Hand Insert                      Handle Press
+                   1.0                                1.0                            1.0                                1.0                           1.0                               1.0
+                   0.8                                0.8                            0.8                                0.8                           0.8                               0.8
+
+
+
+    Success Rate
+                   0.6                                0.6                            0.6                                0.6                           0.6                               0.6
+                   0.4                                0.4                            0.4                                0.4                           0.4                               0.4
+                   0.2                                0.2                            0.2                                0.2                           0.2                               0.2
+                   0.0                                0.0                            0.0                                0.0                           0.0                               0.0
+                         0K         500K         1M         0K        500K      1M         0K         500K        1M          0K       500K      1M         0K         500K        1M         0K        500K      1M
+
+                         Handle Press Side                        Handle Pull               Handle Pull Side                       Lever Pull                    Peg Insert Side               Peg Unplug Side
+                   1.0                                1.0                            1.0                                1.0                           1.0                               1.0
+                   0.8                                0.8                            0.8                                0.8                           0.8                               0.8
+
+
+
+    Success Rate
+                   0.6                                0.6                            0.6                                0.6                           0.6                               0.6
+                   0.4                                0.4                            0.4                                0.4                           0.4                               0.4
+                   0.2                                0.2                            0.2                                0.2                           0.2                               0.2
+                   0.0                                0.0                            0.0                                0.0                           0.0                               0.0
+                         0K         500K         1M         0K        500K      1M         0K         500K        1M          0K       500K      1M         0K         500K        1M         0K        500K      1M
+
+                          Pick Out Of Hole                        Pick Place                    Pick Place Wall                    Plate Slide               Plate Slide Back            Plate Slide Back Side
+                   1.0                                1.0                            1.0                                1.0                           1.0                               1.0
+                   0.8                                0.8                            0.8                                0.8                           0.8                               0.8
+
+
+
+    Success Rate
+                   0.6                                0.6                            0.6                                0.6                           0.6                               0.6
+                   0.4                                0.4                            0.4                                0.4                           0.4                               0.4
+                   0.2                                0.2                            0.2                                0.2                           0.2                               0.2
+                   0.0                                0.0                            0.0                                0.0                           0.0                               0.0
+                         0K         500K         1M         0K        500K      1M         0K         500K        1M          0K       500K      1M         0K         500K        1M         0K        500K      1M
+
+                              Plate Slide Side                       Push                         Push Back                        Push Wall                         Reach                          Reach Wall
+                   1.0                                1.0                            1.0                                1.0                           1.0                               1.0
+                   0.8                                0.8                            0.8                                0.8                           0.8                               0.8
+
+
+
+    Success Rate
+                   0.6                                0.6                            0.6                                0.6                           0.6                               0.6
+                   0.4                                0.4                            0.4                                0.4                           0.4                               0.4
+                   0.2                                0.2                            0.2                                0.2                           0.2                               0.2
+                   0.0                                0.0                            0.0                                0.0                           0.0                               0.0
+                         0K         500K         1M         0K        500K      1M         0K         500K        1M          0K       500K      1M         0K         500K        1M         0K        500K      1M
+
+                                Shelf Place                         Soccer                        Stick Pull                       Stick Push                        Sweep                         Sweep Into
+                   1.0                                1.0                            1.0                                1.0                           1.0                               1.0
+                   0.8                                0.8                            0.8                                0.8                           0.8                               0.8
+
+
+
+    Success Rate
+                   0.6                                0.6                            0.6                                0.6                           0.6                               0.6
+                   0.4                                0.4                            0.4                                0.4                           0.4                               0.4
+                   0.2                                0.2                            0.2                                0.2                           0.2                               0.2
+                   0.0                                0.0                            0.0                                0.0                           0.0                               0.0
+                         0K         500K         1M         0K        500K      1M         0K         500K        1M          0K       500K      1M         0K         500K        1M         0K        500K      1M
+
+                              Window Close                       Window Open
+                   1.0                                1.0
+                   0.8                                0.8
+                                                                                                       R2-Dreamer                             Dreamer-InfoNCE                                  DrQ-v2
+    Success Rate
+                   0.6                                0.6
+                   0.4                                0.4                                              Dreamer                                DreamerPro                                       TD-MPC2
+                   0.2                                0.2
+                   0.0                                0.0
+                         0K         500K         1M         0K        500K      1M
+                                  Env steps                        Env steps
+
+
+                                                 Figure 11: Per-task learning curves for all 50 Meta-World tasks.
+
+
+
+
+                                                                                                                   17
+Published as a conference paper at ICLR 2026
+
+
+
+
+E           D ETAILED R ESULTS ON A BLATION S TUDIES
+This section provides the individual learning curves for all 20 tasks in our ablation study (Figure 12).
+The corresponding aggregated results (mean/median across tasks) are shown in Figure 7 in the main
+text.
+
+                 Acrobot Swingup            1200
+                                                    Ball In Cup Catch                     Cartpole Balance           Cartpole Balance Sparse
+                                                                                                                    1200
+          350                                                                     1000
+                                            1000                                                                    1000
+          300                                                                     800
+          250                               800                                                                      800
+
+ Return
+          200                               600                                   600
+                                                                                                                     600
+          150                                                                     400
+                                            400                                                                      400
+          100
+                                            200                                   200                                200
+           50
+            0                                 0                                     0                                  0
+                0K         500K        1M          0K        500K       1M               0K       500K         1M          0K        500K      1M
+
+                 Cartpole Swingup           Cartpole Swingup Sparse                           Cheetah Run                        Finger Spin
+                                                                                                                    1000
+          800                               800                                   800
+                                                                                                                     800
+          600                               600                                   600
+ Return
+                                                                                                                     600
+          400                               400                                   400                                400
+          200                               200                                   200                                200
+           0                                  0                                     0                                  0
+                0K         500K        1M          0K        500K       1M               0K       500K         1M          0K        500K      1M
+
+                     Finger Turn Easy               Finger Turn Hard                          Hopper Hop            1000
+                                                                                                                                Hopper Stand
+         1000                               1000
+                                                                                  400
+          800                               800                                                                      800
+                                                                                  300
+                                                                                                                     600
+Return
+          600                               600
+          400                                                                     200                                400
+                                            400
+          200                               200                                   100                                200
+           0                                  0                                     0                                  0
+                0K         500K        1M          0K        500K       1M               0K       500K         1M          0K        500K      1M
+
+                Pendulum Swingup                        Quadruped Run                     Quadruped Walk                        Reacher Easy
+         1000                                                                     1000                              1000
+                                            800
+          800                                                                     800                                800
+                                            600
+
+Return
+          600                                                                     600                                600
+                                            400
+          400                                                                     400                                400
+          200                               200                                   200                                200
+           0                                  0                                     0                                  0
+                0K         500K        1M          0K        500K       1M               0K       500K         1M          0K        500K      1M
+
+                      Reacher Hard          800
+                                                         Walker Run                           Walker Stand          1000
+                                                                                                                                Walker Walk
+         1000                                                                     1000
+          800                               600                                   800                                800
+                                                                                                                     600
+Return
+          600                                                                     600
+                                            400
+          400                                                                     400                                400
+                                            200
+          200                                                                     200                                200
+           0                                  0                                     0                                  0
+                0K         500K        1M          0K        500K       1M               0K       500K         1M          0K        500K      1M
+                         Env steps                         Env steps                            Env steps                         Env steps
+                                  R2-Dreamer                  R2-Dreamer (half batch size)                  DreamerPro (no DA)
+                                  R2-Dreamer + DA             DreamerPro                                    Dreamer (no recon. loss)
+
+                      Figure 12: Per-task learning curves for the ablation study across all 20 DMC tasks.
+
+
+
+
+                                                                             18
+Published as a conference paper at ICLR 2026
+
+
+
+
+F   H YPERPARAMETERS
+Table 2 summarizes the hyperparameters used in this study. These settings are based on those
+of DreamerV3, with minimal modifications related to the proposed representation learning objec-
+tive. We used a single fixed hyperparameter configuration across all benchmarks, without task- or
+environment-specific adjustments unless otherwise stated.
+
+Table 2: Main hyperparameters. Our settings are identical to DreamerV3, with key changes to the
+representation learning loss.
+
+                Name                        Symbol               Value
+                General
+                Replay capacity             —                  5 × 106
+                Batch size                  B                    16
+                Batch length                T                    64
+                Activation                  —             RMSNorm + SiLU
+                Learning rate               —                 4 × 10−5
+                Gradient clipping           —                AGC(0.3)
+                Optimizer                   —             LaProp(ϵ = 10−20 )
+                World Model
+                BT loss scale               βBT                   0.05
+                Redundancy loss scale       α                   5 × 10−4
+                Dynamics loss scale         βdyn                    1
+                Representation loss scale   βrep                   0.1
+                Latent unimix               —                      1%
+                Free nats                   —                       1
+                Actor-Critic
+                Imagination horizon         H                     15
+                Discount horizon            1/(1 − γ)            333
+                Return lambda               λ                    0.95
+                Critic loss scale           βval                   1
+                Critic replay loss scale    βrepval               0.3
+                Critic EMA regularizer      —                      1
+                Critic EMA decay            —                    0.98
+                Actor loss scale            βpol                   1
+                Actor entropy regularizer   η                 3 × 10−4
+                Actor unimix                —                    1%
+                Actor RetNorm scale         S           Per(R, 95) − Per(R, 5)
+                Actor RetNorm limit         L                      1
+                Actor RetNorm decay         —                    0.99
+
+
+
+
+                                                19
+Published as a conference paper at ICLR 2026
+
+
+
+
+G    P SEUDOCODE FOR R EPRESENTATION L OSS
+Algorithm 1 provides a PyTorch-style pseudocode for the core representation learning objective.
+
+Algorithm 1 R2-Dreamer Representation Loss (PyTorch-style Pseudocode)
+# alpha: weight on the off-diagonal terms
+# B: batch size, T: time steps, D: feature dimension
+# h: deterministic state from sequence model, [B, T, H_dim]
+# z: stochastic state from representation model, [B, T, Z_dim]
+# e: embeddings from image encoder, [B, T, E_dim]
+# projector: linear layer to project concatenated state to embedding
+    space
+
+# Project features from dynamics model
+state = torch.cat([h, z], dim=-1)
+k = projector(state) # [B, T, D]
+
+# Reshape for loss computation
+k = k.reshape(B * T, D)
+e = e.detach().reshape(B * T, D)             # Stop gradient to encoder
+
+# Normalize features along the batch dimension
+k_norm = (k - k.mean(dim=0)) / (k.std(dim=0) + 1e-5)
+e_norm = (e - e.mean(dim=0)) / (e.std(dim=0) + 1e-5)
+
+# Cross-correlation matrix
+C = (k_norm.T @ e_norm) / (B * T)              # [D, D]
+
+# Invariance loss
+invariance_loss = ((torch.diagonal(C) - 1)**2).sum()
+
+# Redundancy reduction loss
+off_diag = C.clone()
+off_diag.fill_diagonal_(0)
+redundancy_loss = (off_diag**2).sum()
+
+# Total loss
+loss = invariance_loss + alpha * redundancy_loss
+
+
+
+
+H    T HE U SE OF L ARGE L ANGUAGE M ODELS
+We utilized large language models to improve the grammar and readability of this manuscript.
+
+
+
+
+                                               20
+

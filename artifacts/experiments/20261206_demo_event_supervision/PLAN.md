@@ -1,0 +1,9 @@
+# Bounded, demo-specific event supervision screen
+
+CPU only. AP1-P4 and its GPU queue stay untouched. Freeze v2's world and its state reader. Use independently sampled TRAIN roots for a small refit of the existing periphery output matrix, with no changes to the display or other model parameters. Test on the existing DEV READY and game-over roots, with early negatives, factual decoder checks, and a separate sealed steering guard.
+
+Each training root has the exact event and an earlier still-dying target from the same death. All refits use the same histories, observed targets, noise, and original solver features at all four calls. Compare full-frame supervision on these event-dense windows against event-region losses. The region comes from the observed positive-versus-early periphery delta. Compare applying it only to the positive with applying the same region weight to both targets. Include 24 ordinary-play training scenes and the ordinary absolute error. Evaluate by running the actual four-call physical sampler with the fitted output matrix at every call. No event label enters evaluation or inference.
+
+A useful screen would improve held-out on-time predictions without increasing early calls or losing the existing steering response. It would qualify an event-specific pilot on the actual demo checkpoint, rather than a canonical architecture change.
+
+After the first screen's early false calls and steering drop, test one variant with both near and earlier negatives in TRAIN. Preserve the ordinary world function with an additional residual penalty on frozen features from ordinary commands and alternative commands from the same histories. That anchor carries twice the nominal weight mass of the event data, equally for the focused and full-window arms. Both arms use the same absolute target loss and the same fixed ridge fraction. Evaluate the model on a new set from V2 FINAL and the pre-existing steering guard.

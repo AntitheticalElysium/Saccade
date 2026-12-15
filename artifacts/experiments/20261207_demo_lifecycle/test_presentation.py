@@ -1,6 +1,6 @@
 import unittest
 
-from saccade.demo_display.state import Scene
+from artifacts.pacman_display.state import Scene
 
 from .presentation import ACTIVE, DEATH, GAME_OVER, READY, Lifecycle
 

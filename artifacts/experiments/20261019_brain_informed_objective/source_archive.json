@@ -1,0 +1,200 @@
+[
+  {
+    "key": "li2008",
+    "kind": "pdf",
+    "url": "https://www.cnbc.cmu.edu/braingroup/papers/li_dicarlo_2008.pdf",
+    "retrieved_utc": "2026-10-18T23:49:41.648482+00:00",
+    "complete": false,
+    "error": "SSLError: HTTPSConnectionPool(host='www.cnbc.cmu.edu', port=443): Max retries exceeded with url: /braingroup/papers/li_dicarlo_2008.pdf (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)')))"
+  },
+  {
+    "key": "li2010",
+    "kind": "pdf",
+    "url": "https://www.cell.com/article/S0896627310006392/pdf",
+    "retrieved_utc": "2026-10-18T23:49:41.648747+00:00",
+    "complete": false,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.cell.com/article/S0896627310006392/pdf"
+  },
+  {
+    "key": "niv2015",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444538/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:49:41.649083+00:00",
+    "complete": false,
+    "error": "HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4444538/fullTextXML"
+  },
+  {
+    "key": "leong2017",
+    "kind": "pdf",
+    "url": "https://ycleong.github.io/files/papers/LeongNeuron2017.pdf",
+    "retrieved_utc": "2026-10-18T23:49:43.261302+00:00",
+    "complete": true,
+    "resolved_url": "https://ycleong.github.io/files/papers/LeongNeuron2017.pdf",
+    "bytes": 1990138,
+    "raw_sha256": "847c3f25f0e7600e2dfc0ebb3308c65e8fc12d2d089e0381b720082f6a3988ae",
+    "text_sha256": "7c9a37ba83dfde492a59bc8510140e9949cdf708ef9c23e096872148c274cf0f"
+  },
+  {
+    "key": "nassar2019",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6716947/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:49:43.813011+00:00",
+    "complete": true,
+    "resolved_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6716947/fullTextXML",
+    "bytes": 273498,
+    "raw_sha256": "9ca896e64fb1384923ac8ca960326e4d465627e8702b16d1d9fe6180894c33b4",
+    "text_sha256": "b486f7c970c079c89ecb3ac47a37598a8618b8cb60715b3243bbce5baffdb6aa"
+  },
+  {
+    "key": "horner2015",
+    "kind": "pdf",
+    "url": "https://www.nature.com/articles/ncomms8462.pdf",
+    "retrieved_utc": "2026-10-18T23:49:44.141320+00:00",
+    "complete": true,
+    "resolved_url": "https://www.nature.com/articles/ncomms8462.pdf",
+    "bytes": 955610,
+    "raw_sha256": "681efb4e2d804b0512b15f93d28f5b93a7dfbea6f3fd127d787da57dcd665c7d",
+    "text_sha256": "cff678e5d663a69a451f6292456cda4c6423065dd3ee802fe9cbb4a8c7e60d51"
+  },
+  {
+    "key": "rose2016",
+    "kind": "pdf",
+    "url": "https://orbi.uliege.be/bitstream/2268/238844/1/nihms838742.pdf",
+    "retrieved_utc": "2026-10-18T23:49:46.309924+00:00",
+    "complete": true,
+    "resolved_url": "https://orbi.uliege.be/bitstream/2268/238844/1/nihms838742.pdf",
+    "bytes": 1050853,
+    "raw_sha256": "f75a13e9c11d9ce4bd8b959ab1f6670910a2ae627d8b3d770e1927f7b93c4fb8",
+    "text_sha256": "7f4067f3b084da4b38f37090bd2baac130b20353f913f5b2d8a91f1871de3a5b"
+  },
+  {
+    "key": "murray2014",
+    "kind": "pdf",
+    "url": "https://www.nature.com/articles/nn.3862.pdf",
+    "retrieved_utc": "2026-10-18T23:49:46.708250+00:00",
+    "complete": false,
+    "error": "AssertionError: Response is not a PDF"
+  },
+  {
+    "key": "mattar2018",
+    "kind": "pdf",
+    "url": "https://www.princeton.edu/~ndaw/md18.pdf",
+    "retrieved_utc": "2026-10-18T23:49:46.866290+00:00",
+    "complete": true,
+    "resolved_url": "https://www.princeton.edu/~ndaw/md18.pdf",
+    "bytes": 3259999,
+    "raw_sha256": "c5626629fb7494bd47e09615e6c1449541cb1b8509c039b36a13b1c46b588592",
+    "text_sha256": "d0f40537c5ebe9b574bec93d11e8686c129cb4baf7bab7335f659fc119bf9826"
+  },
+  {
+    "key": "gillespie2021",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8497431/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:49:49.237952+00:00",
+    "complete": false,
+    "error": "HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8497431/fullTextXML"
+  },
+  {
+    "key": "braun2018",
+    "kind": "pdf",
+    "url": "https://www.nature.com/articles/s41467-018-07280-0.pdf",
+    "retrieved_utc": "2026-10-18T23:49:50.827422+00:00",
+    "complete": true,
+    "resolved_url": "https://www.nature.com/articles/s41467-018-07280-0.pdf",
+    "bytes": 940239,
+    "raw_sha256": "af806eabe6457062efa5881cb0ca45641df6c2a78f5a86a5b69dddff95272874",
+    "text_sha256": "0a0160e9f9f1705fdc4e7769a8583a5cd6756b9617d374f59cf4359f6b89064d"
+  },
+  {
+    "key": "liu2019",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6657653/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:49:54.376240+00:00",
+    "complete": true,
+    "resolved_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6657653/fullTextXML",
+    "bytes": 192150,
+    "raw_sha256": "540efd332bcd22885f8bf3c44a5a16bd2b2cddde1bd3e31859e3b9ec6259b75c",
+    "text_sha256": "fdeadcf8c7bda745a1c2c443c7580f98d7279f2576eeea0c04f851cab1d8420a"
+  },
+  {
+    "key": "schuck2016",
+    "kind": "pdf",
+    "url": "https://schucklab.gitlab.io/docs/papers/Schuck_etal_2016_Neuron.pdf",
+    "retrieved_utc": "2026-10-18T23:49:56.320471+00:00",
+    "complete": true,
+    "resolved_url": "https://schucklab.gitlab.io/docs/papers/Schuck_etal_2016_Neuron.pdf",
+    "bytes": 1852492,
+    "raw_sha256": "7f66b7ea3faf4cb0fcb0c07fb2aae9c1ad11831001697b98ea78b98e833c64bd",
+    "text_sha256": "9d565482a6daabec9171ca7a3245200fcfda2783ba97daa94e8c04b2ff679797"
+  },
+  {
+    "key": "stachenfeld2017",
+    "kind": "pdf",
+    "url": "https://gershmanlab.com/pubs/Stachenfeld17.pdf",
+    "retrieved_utc": "2026-10-18T23:49:56.885340+00:00",
+    "complete": true,
+    "resolved_url": "https://gershmanlab.com/pubs/Stachenfeld17.pdf",
+    "bytes": 3955673,
+    "raw_sha256": "9e707ea48636a37154ad3600ccd431b39d4914646143e6f86339d3436df75c1c",
+    "text_sha256": "e539fdc4cd8d10d9ed6cd2f8819b3a349661bbc8e2524e3df14f6baf84ef959b"
+  },
+  {
+    "key": "keller2012",
+    "kind": "pdf",
+    "url": "https://www.cell.com/article/S0896627312003844/pdf",
+    "retrieved_utc": "2026-10-18T23:49:58.902462+00:00",
+    "complete": false,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.cell.com/article/S0896627312003844/pdf"
+  },
+  {
+    "key": "hassabis2007",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1773058/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:49:58.954737+00:00",
+    "complete": false,
+    "error": "HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1773058/fullTextXML"
+  },
+  {
+    "key": "squire2010",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2973863/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:50:00.186756+00:00",
+    "complete": false,
+    "error": "HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2973863/fullTextXML"
+  },
+  {
+    "key": "dabney2020",
+    "kind": "pdf",
+    "url": "https://www.nature.com/articles/s41586-019-1924-6.pdf",
+    "retrieved_utc": "2026-10-18T23:50:00.221001+00:00",
+    "complete": false,
+    "error": "AssertionError: Response is not a PDF"
+  },
+  {
+    "key": "efficient2025",
+    "kind": "pdf",
+    "url": "https://www.nature.com/articles/s41467-025-58848-6.pdf",
+    "retrieved_utc": "2026-10-18T23:50:00.300486+00:00",
+    "complete": true,
+    "resolved_url": "https://www.nature.com/articles/s41467-025-58848-6.pdf",
+    "bytes": 59865461,
+    "raw_sha256": "638c40d95b03e9ed076949c1c17f469bed4e1c3c9959ca8a84dc65c8a0744718",
+    "text_sha256": "a41e44aa6bdf4b236fb5ea3fa5aa78ec11acca884630395a2c8159f407cab110"
+  },
+  {
+    "key": "berkes2011",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3065813/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:50:01.468005+00:00",
+    "complete": false,
+    "error": "HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3065813/fullTextXML"
+  },
+  {
+    "key": "gruber2014",
+    "kind": "xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4252494/fullTextXML",
+    "retrieved_utc": "2026-10-18T23:50:02.949088+00:00",
+    "complete": false,
+    "error": "HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4252494/fullTextXML"
+  }
+]

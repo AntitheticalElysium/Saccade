@@ -1,0 +1,387 @@
+{
+  "H": 48,
+  "K": 8,
+  "readers_valid": {
+    "asleep": {
+      "accuracy": 1.0,
+      "per_value": {
+        "0": [
+          7772,
+          1.0
+        ],
+        "1": [
+          1646,
+          1.0
+        ]
+      },
+      "epochs": 30,
+      "valid": true
+    },
+    "66": {
+      "accuracy": 1.0,
+      "per_value": {
+        "0": [
+          44,
+          1.0
+        ],
+        "1": [
+          84,
+          1.0
+        ],
+        "2": [
+          157,
+          1.0
+        ],
+        "3": [
+          152,
+          1.0
+        ],
+        "4": [
+          257,
+          1.0
+        ],
+        "5": [
+          438,
+          1.0
+        ],
+        "6": [
+          693,
+          1.0
+        ],
+        "7": [
+          1190,
+          1.0
+        ],
+        "8": [
+          3035,
+          1.0
+        ],
+        "9": [
+          3368,
+          1.0
+        ]
+      },
+      "epochs": 30,
+      "valid": true
+    },
+    "63": {
+      "accuracy": 1.0,
+      "per_value": {
+        "0": [
+          32,
+          1.0
+        ],
+        "1": [
+          221,
+          1.0
+        ],
+        "2": [
+          275,
+          1.0
+        ],
+        "3": [
+          269,
+          1.0
+        ],
+        "4": [
+          385,
+          1.0
+        ],
+        "5": [
+          372,
+          1.0
+        ],
+        "6": [
+          538,
+          1.0
+        ],
+        "7": [
+          906,
+          1.0
+        ],
+        "8": [
+          975,
+          1.0
+        ],
+        "9": [
+          5445,
+          1.0
+        ]
+      },
+      "epochs": 30,
+      "valid": true
+    }
+  },
+  "prefix_sham_max": 0.018721526488661766,
+  "sources": 32,
+  "bank_sha256": "11053498ccf7e67eb298d27d5e5fc3406f1030450e0b3f23fd5d4cd56212395f",
+  "f5": {
+    "energy9": {
+      "probability_by_step": {
+        "12": {
+          "mean": 0.953125,
+          "ci95": [
+            0.890625,
+            1.0
+          ]
+        },
+        "16": {
+          "mean": 0.9921875,
+          "ci95": [
+            0.98046875,
+            1.0
+          ]
+        },
+        "32": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "48": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "median_step_or_Hplus1_if_unobserved": 7.0,
+      "restricted_mean_waiting_steps": {
+        "mean": 6.47265625,
+        "ci95": [
+          5.08984375,
+          7.7774414062499995
+        ]
+      },
+      "censored_fraction": 0.0
+    },
+    "awake": {
+      "probability_by_step": {
+        "12": {
+          "mean": 0.94921875,
+          "ci95": [
+            0.88662109375,
+            1.0
+          ]
+        },
+        "16": {
+          "mean": 0.98828125,
+          "ci95": [
+            0.96875,
+            1.0
+          ]
+        },
+        "32": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "48": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "median_step_or_Hplus1_if_unobserved": 8.0,
+      "restricted_mean_waiting_steps": {
+        "mean": 7.47265625,
+        "ci95": [
+          6.08984375,
+          8.777441406249999
+        ]
+      },
+      "censored_fraction": 0.0
+    },
+    "terminal": {
+      "probability_by_step": {
+        "12": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "16": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "48": {
+          "mean": 0.02734375,
+          "ci95": [
+            0.0078125,
+            0.05078125
+          ]
+        }
+      },
+      "median_step_or_Hplus1_if_unobserved": 49.0,
+      "restricted_mean_waiting_steps": {
+        "mean": 47.80078125,
+        "ci95": [
+          47.6015625,
+          47.953125
+        ]
+      },
+      "censored_fraction": 0.97265625
+    }
+  },
+  "simulator": {
+    "energy9": {
+      "probability_by_step": {
+        "12": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "16": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "32": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "48": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "median_step_or_Hplus1_if_unobserved": 6.5,
+      "restricted_mean_waiting_steps": {
+        "mean": 6.125,
+        "ci95": [
+          4.875,
+          7.313281249999996
+        ]
+      },
+      "censored_fraction": 0.0
+    },
+    "awake": {
+      "probability_by_step": {
+        "12": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "16": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "32": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "48": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "median_step_or_Hplus1_if_unobserved": 7.5,
+      "restricted_mean_waiting_steps": {
+        "mean": 7.125,
+        "ci95": [
+          5.875,
+          8.313281249999996
+        ]
+      },
+      "censored_fraction": 0.0
+    },
+    "terminal": {
+      "probability_by_step": {
+        "12": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "16": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "mean": 0.00390625,
+          "ci95": [
+            0.0,
+            0.01171875
+          ]
+        },
+        "48": {
+          "mean": 0.0625,
+          "ci95": [
+            0.0234375,
+            0.109375
+          ]
+        }
+      },
+      "median_step_or_Hplus1_if_unobserved": 49.0,
+      "restricted_mean_waiting_steps": {
+        "mean": 47.73828125,
+        "ci95": [
+          47.48046875,
+          47.93359375
+        ]
+      },
+      "censored_fraction": 0.9375
+    }
+  },
+  "energy9_restricted_wait_ratio": {
+    "mean": 1.0567602040816326,
+    "ci95": [
+      0.984576335352423,
+      1.1581981542617046
+    ]
+  },
+  "awake_restricted_wait_ratio": {
+    "mean": 1.0487938596491229,
+    "ci95": [
+      0.9864836845138978,
+      1.1349605598948262
+    ]
+  },
+  "generated_energy9_rule": {
+    "eligible_transitions": 256,
+    "next_awake_fraction": 1.0
+  },
+  "checkpoint_sha256": "07a5fe4c78650c38755a2fcb9018aa4834f14b2546c624fd8705d24edfa8b88b"
+}

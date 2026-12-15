@@ -1,0 +1,830 @@
+{
+  "fine_both_semantic_linear_3": {
+    "zombie_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.9992,
+      "ci95": [
+        0.9964,
+        1.0
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "fine_both_semantic_mlp_3": {
+    "zombie_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "fine_both_semantic_mlp_7": {
+    "zombie_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "fine_both_control_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.4774,
+      "ci95": [
+        0.4078,
+        0.5492049999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.4788,
+      "ci95": [
+        0.3796,
+        0.57721
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4636,
+      "ci95": [
+        0.3692,
+        0.5576099999999999
+      ]
+    }
+  },
+  "fine_both_control_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.4558,
+      "ci95": [
+        0.35658999999999996,
+        0.5536099999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.421,
+      "ci95": [
+        0.3114,
+        0.53301
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4232,
+      "ci95": [
+        0.31236,
+        0.539005
+      ]
+    }
+  },
+  "fine_both_control_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.4482,
+      "ci95": [
+        0.35699,
+        0.5476074999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.4364,
+      "ci95": [
+        0.3348,
+        0.5392049999999999
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4064,
+      "ci95": [
+        0.29658999999999996,
+        0.5182049999999999
+      ]
+    }
+  },
+  "fine_fine_semantic_linear_3": {
+    "zombie_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.9992,
+      "ci95": [
+        0.9964,
+        1.0
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "fine_fine_semantic_mlp_3": {
+    "zombie_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "fine_fine_semantic_mlp_7": {
+    "zombie_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "fine_fine_control_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.4774,
+      "ci95": [
+        0.4078,
+        0.5492049999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.4788,
+      "ci95": [
+        0.3796,
+        0.57721
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4636,
+      "ci95": [
+        0.3692,
+        0.5576099999999999
+      ]
+    }
+  },
+  "fine_fine_control_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.4558,
+      "ci95": [
+        0.35658999999999996,
+        0.5536099999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.421,
+      "ci95": [
+        0.3114,
+        0.53301
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4232,
+      "ci95": [
+        0.31236,
+        0.539005
+      ]
+    }
+  },
+  "fine_fine_control_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.4482,
+      "ci95": [
+        0.35699,
+        0.5476074999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.4364,
+      "ci95": [
+        0.3348,
+        0.5392049999999999
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4064,
+      "ci95": [
+        0.29658999999999996,
+        0.5182049999999999
+      ]
+    }
+  },
+  "fine_coarse_semantic_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "fine_coarse_semantic_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "fine_coarse_semantic_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "fine_coarse_control_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "fine_coarse_control_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "fine_coarse_control_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "memory_both_semantic_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.909,
+      "ci95": [
+        0.879795,
+        0.941205
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.8268,
+      "ci95": [
+        0.7768,
+        0.8856
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.8268,
+      "ci95": [
+        0.7768,
+        0.8856
+      ]
+    }
+  },
+  "memory_both_semantic_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.9284,
+      "ci95": [
+        0.897,
+        0.9586
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.8636,
+      "ci95": [
+        0.808395,
+        0.9192
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.864,
+      "ci95": [
+        0.8092,
+        0.91921
+      ]
+    }
+  },
+  "memory_both_semantic_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.93,
+      "ci95": [
+        0.9009975,
+        0.9584025
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.8652,
+      "ci95": [
+        0.8132,
+        0.918
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.866,
+      "ci95": [
+        0.8157949999999999,
+        0.9184049999999999
+      ]
+    }
+  },
+  "memory_both_control_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.487,
+      "ci95": [
+        0.4544,
+        0.5236049999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5076,
+      "ci95": [
+        0.47239,
+        0.548
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.482,
+      "ci95": [
+        0.4412,
+        0.5240299999999999
+      ]
+    }
+  },
+  "memory_both_control_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.4806,
+      "ci95": [
+        0.37599,
+        0.58021
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5312,
+      "ci95": [
+        0.41079,
+        0.6480249999999999
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4892,
+      "ci95": [
+        0.37277000000000005,
+        0.6112099999999999
+      ]
+    }
+  },
+  "memory_both_control_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.4718,
+      "ci95": [
+        0.394185,
+        0.5494049999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5132,
+      "ci95": [
+        0.40859500000000004,
+        0.6164049999999999
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4824,
+      "ci95": [
+        0.39115,
+        0.58161
+      ]
+    }
+  },
+  "memory_fine_semantic_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.5646,
+      "ci95": [
+        0.5596,
+        0.5926049999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.582,
+      "ci95": [
+        0.5712,
+        0.6136
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5748,
+      "ci95": [
+        0.5663900000000001,
+        0.6072
+      ]
+    }
+  },
+  "memory_fine_semantic_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.585,
+      "ci95": [
+        0.5609975,
+        0.6264
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5828,
+      "ci95": [
+        0.5471900000000001,
+        0.6344099999999999
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.6018,
+      "ci95": [
+        0.571195,
+        0.6494049999999999
+      ]
+    }
+  },
+  "memory_fine_semantic_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.5818,
+      "ci95": [
+        0.5586975,
+        0.6219025
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5776,
+      "ci95": [
+        0.5485949999999999,
+        0.6208149999999999
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5996,
+      "ci95": [
+        0.570595,
+        0.6466099999999999
+      ]
+    }
+  },
+  "memory_fine_control_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.5064,
+      "ci95": [
+        0.4928,
+        0.5226049999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.4988,
+      "ci95": [
+        0.48,
+        0.5164
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5028,
+      "ci95": [
+        0.4872,
+        0.5196
+      ]
+    }
+  },
+  "memory_fine_control_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.5188,
+      "ci95": [
+        0.5014,
+        0.5422025
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5102,
+      "ci95": [
+        0.486995,
+        0.5374
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5096,
+      "ci95": [
+        0.4852,
+        0.536805
+      ]
+    }
+  },
+  "memory_fine_control_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.5047,
+      "ci95": [
+        0.4893975,
+        0.5216
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.505,
+      "ci95": [
+        0.48319500000000004,
+        0.5282049999999999
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.51,
+      "ci95": [
+        0.4916,
+        0.53201
+      ]
+    }
+  },
+  "memory_coarse_semantic_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.8718,
+      "ci95": [
+        0.8415900000000001,
+        0.9068
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.7592,
+      "ci95": [
+        0.7116,
+        0.81961
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.7592,
+      "ci95": [
+        0.7116,
+        0.81961
+      ]
+    }
+  },
+  "memory_coarse_semantic_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.9032,
+      "ci95": [
+        0.8706925,
+        0.9368025
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.8146,
+      "ci95": [
+        0.7588,
+        0.876
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.8144,
+      "ci95": [
+        0.7584,
+        0.87561
+      ]
+    }
+  },
+  "memory_coarse_semantic_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.8957,
+      "ci95": [
+        0.8601975,
+        0.932
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.8028,
+      "ci95": [
+        0.741795,
+        0.86761
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.803,
+      "ci95": [
+        0.742185,
+        0.86761
+      ]
+    }
+  },
+  "memory_coarse_control_linear_3": {
+    "zombie_auroc": {
+      "mean": 0.492,
+      "ci95": [
+        0.4564,
+        0.5286099999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5076,
+      "ci95": [
+        0.4656,
+        0.5504
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.4832,
+      "ci95": [
+        0.4336,
+        0.5324
+      ]
+    }
+  },
+  "memory_coarse_control_mlp_3": {
+    "zombie_auroc": {
+      "mean": 0.5014,
+      "ci95": [
+        0.41158500000000003,
+        0.5898049999999999
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.572,
+      "ci95": [
+        0.478985,
+        0.67141
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.5504,
+      "ci95": [
+        0.44799,
+        0.6536
+      ]
+    }
+  },
+  "memory_coarse_control_mlp_7": {
+    "zombie_auroc": {
+      "mean": 0.4772,
+      "ci95": [
+        0.38799,
+        0.566205
+      ]
+    },
+    "zombie_cow_conditional_auroc": {
+      "mean": 0.5268,
+      "ci95": [
+        0.42279,
+        0.6364
+      ]
+    },
+    "zombie_cow_raw_score_auroc": {
+      "mean": 0.492,
+      "ci95": [
+        0.3892,
+        0.5956
+      ]
+    }
+  }
+}

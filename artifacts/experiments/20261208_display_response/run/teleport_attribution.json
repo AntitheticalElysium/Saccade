@@ -1,0 +1,5347 @@
+{
+  "mode": "response_onset_mix_middle_slew",
+  "observations": 4183,
+  "actors": {
+    "pacman": {
+      "active": 3371,
+      "absent": 245,
+      "absent_split_or_one_peak_elsewhere": 120,
+      "gap_starts_split_or_one_peak_elsewhere": 25,
+      "return": 50,
+      "short_return": 43,
+      "return_support_2": 39,
+      "return_nearby_alternative": 0,
+      "return_next_to_red": 7,
+      "return_support_1": 9,
+      "absent_two_peaks_agree_elsewhere": 119,
+      "gap_starts_two_peaks_agree_elsewhere": 40,
+      "long_return": 7,
+      "absent_no_confident_peak": 6,
+      "absent_both_heads_under_10pct": 1,
+      "return_support_0": 2,
+      "return_next_to_cyan": 1,
+      "return_next_to_orange": 2
+    },
+    "red": {
+      "active": 2939,
+      "absent": 602,
+      "absent_no_prior_active_track": 99,
+      "absent_two_peaks_agree_elsewhere": 172,
+      "gap_starts_two_peaks_agree_elsewhere": 27,
+      "return": 36,
+      "short_return": 18,
+      "return_support_2": 21,
+      "return_nearby_alternative": 0,
+      "absent_split_or_one_peak_elsewhere": 313,
+      "gap_starts_split_or_one_peak_elsewhere": 45,
+      "long_return": 18,
+      "absent_no_confident_peak": 17,
+      "return_support_0": 4,
+      "gap_starts_no_confident_peak": 3,
+      "return_to_player": 3,
+      "return_to_player_support_2": 2,
+      "return_to_player_nearby": 0,
+      "return_support_1": 11,
+      "absent_nearby_confident_peak": 1,
+      "gap_starts_nearby_confident_peak": 1,
+      "return_to_player_support_1": 1
+    },
+    "pink": {
+      "active": 2939,
+      "absent": 772,
+      "absent_no_prior_active_track": 233,
+      "absent_split_or_one_peak_elsewhere": 372,
+      "gap_starts_split_or_one_peak_elsewhere": 36,
+      "absent_two_peaks_agree_elsewhere": 143,
+      "return": 42,
+      "long_return": 20,
+      "return_support_2": 23,
+      "return_nearby_alternative": 0,
+      "short_return": 22,
+      "return_support_1": 13,
+      "absent_no_confident_peak": 24,
+      "gap_starts_no_confident_peak": 5,
+      "absent_both_heads_under_10pct": 7,
+      "gap_starts_two_peaks_agree_elsewhere": 26,
+      "return_support_0": 6
+    },
+    "cyan": {
+      "active": 2939,
+      "absent": 565,
+      "absent_no_prior_active_track": 122,
+      "absent_two_peaks_agree_elsewhere": 170,
+      "gap_starts_two_peaks_agree_elsewhere": 37,
+      "return": 34,
+      "short_return": 24,
+      "return_support_2": 27,
+      "return_nearby_alternative": 1,
+      "absent_split_or_one_peak_elsewhere": 235,
+      "gap_starts_split_or_one_peak_elsewhere": 23,
+      "absent_no_confident_peak": 38,
+      "gap_starts_no_confident_peak": 3,
+      "long_return": 10,
+      "return_support_1": 5,
+      "return_support_0": 2,
+      "return_to_player": 2,
+      "return_to_player_support_1": 1,
+      "return_to_player_nearby": 1,
+      "absent_both_heads_under_10pct": 1,
+      "return_to_player_support_0": 1
+    },
+    "orange": {
+      "active": 2939,
+      "absent": 493,
+      "absent_split_or_one_peak_elsewhere": 312,
+      "gap_starts_split_or_one_peak_elsewhere": 37,
+      "return": 23,
+      "short_return": 16,
+      "return_support_2": 8,
+      "return_nearby_alternative": 1,
+      "absent_two_peaks_agree_elsewhere": 86,
+      "long_return": 7,
+      "return_to_player": 2,
+      "return_to_player_support_2": 1,
+      "return_to_player_nearby": 0,
+      "absent_no_prior_active_track": 72,
+      "absent_no_confident_peak": 22,
+      "gap_starts_two_peaks_agree_elsewhere": 19,
+      "gap_starts_no_confident_peak": 3,
+      "return_support_0": 2,
+      "return_support_1": 13,
+      "return_to_player_support_1": 1,
+      "absent_both_heads_under_10pct": 4,
+      "absent_nearby_confident_peak": 1
+    }
+  },
+  "contacts": {
+    "red": {
+      "reader_jump_to_player": 203,
+      "reader_jump_kept_continuous": 193,
+      "reader_jump_withheld": 10,
+      "returns_within_10_active": 3,
+      "returns_within_14_active": 3,
+      "returns_within_10_phase_or_fright": 9,
+      "returns_within_14_phase_or_fright": 9
+    },
+    "pink": {
+      "reader_jump_to_player": 23,
+      "reader_jump_kept_continuous": 19,
+      "reader_jump_withheld": 4,
+      "returns_within_10_phase_or_fright": 1,
+      "returns_within_14_phase_or_fright": 2,
+      "returns_within_14_active": 1
+    },
+    "cyan": {
+      "reader_jump_to_player": 7,
+      "reader_jump_withheld": 2,
+      "reader_jump_kept_continuous": 5,
+      "returns_within_10_active": 2,
+      "returns_within_14_active": 2
+    },
+    "orange": {
+      "reader_jump_to_player": 111,
+      "reader_jump_kept_continuous": 101,
+      "reader_jump_withheld": 10,
+      "returns_within_10_active": 2,
+      "returns_within_14_active": 2,
+      "returns_within_10_phase_or_fright": 3,
+      "returns_within_14_phase_or_fright": 5
+    }
+  },
+  "tapes": [
+    {
+      "tape": 0,
+      "observations": 659,
+      "actors": {
+        "pacman": {
+          "active": 463,
+          "absent": 53,
+          "absent_split_or_one_peak_elsewhere": 44,
+          "gap_starts_split_or_one_peak_elsewhere": 6,
+          "return": 5,
+          "short_return": 4,
+          "return_support_2": 4,
+          "return_nearby_alternative": 0,
+          "return_next_to_red": 1,
+          "return_support_1": 1,
+          "absent_two_peaks_agree_elsewhere": 9,
+          "gap_starts_two_peaks_agree_elsewhere": 1,
+          "long_return": 1
+        },
+        "red": {
+          "active": 462,
+          "absent": 50,
+          "absent_no_prior_active_track": 2,
+          "absent_two_peaks_agree_elsewhere": 9,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "return": 6,
+          "short_return": 4,
+          "return_support_2": 5,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 34,
+          "gap_starts_split_or_one_peak_elsewhere": 3,
+          "long_return": 2,
+          "absent_no_confident_peak": 5,
+          "return_support_0": 1,
+          "gap_starts_no_confident_peak": 1,
+          "return_to_player": 1,
+          "return_to_player_support_2": 1,
+          "return_to_player_nearby": 0
+        },
+        "pink": {
+          "active": 462,
+          "absent": 140,
+          "absent_no_prior_active_track": 74,
+          "absent_split_or_one_peak_elsewhere": 62,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "absent_two_peaks_agree_elsewhere": 3,
+          "return": 3,
+          "long_return": 2,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "short_return": 1,
+          "return_support_1": 1,
+          "absent_no_confident_peak": 1,
+          "gap_starts_no_confident_peak": 1,
+          "absent_both_heads_under_10pct": 1
+        },
+        "cyan": {
+          "active": 462,
+          "absent": 63,
+          "absent_no_prior_active_track": 30,
+          "absent_two_peaks_agree_elsewhere": 8,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "return": 1,
+          "short_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 23,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_no_confident_peak": 2,
+          "gap_starts_no_confident_peak": 1
+        },
+        "orange": {
+          "active": 462,
+          "absent": 28,
+          "absent_split_or_one_peak_elsewhere": 26,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "return": 2,
+          "short_return": 1,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "absent_two_peaks_agree_elsewhere": 2,
+          "long_return": 1,
+          "return_to_player": 1,
+          "return_to_player_support_2": 1,
+          "return_to_player_nearby": 0
+        }
+      }
+    },
+    {
+      "tape": 1,
+      "observations": 421,
+      "actors": {
+        "pacman": {
+          "active": 302,
+          "absent": 12,
+          "absent_two_peaks_agree_elsewhere": 10,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "return": 2,
+          "short_return": 2,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 2,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "return_next_to_red": 1
+        },
+        "red": {
+          "active": 260,
+          "absent": 28,
+          "absent_no_prior_active_track": 8,
+          "absent_split_or_one_peak_elsewhere": 14,
+          "gap_starts_split_or_one_peak_elsewhere": 3,
+          "absent_two_peaks_agree_elsewhere": 5,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0,
+          "absent_no_confident_peak": 1,
+          "gap_starts_no_confident_peak": 1,
+          "gap_starts_two_peaks_agree_elsewhere": 1
+        },
+        "pink": {
+          "active": 260,
+          "absent": 109,
+          "absent_no_confident_peak": 7,
+          "gap_starts_no_confident_peak": 1,
+          "absent_both_heads_under_10pct": 3,
+          "absent_split_or_one_peak_elsewhere": 29,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_no_prior_active_track": 73
+        },
+        "cyan": {
+          "active": 260,
+          "absent": 70,
+          "absent_no_prior_active_track": 50,
+          "absent_split_or_one_peak_elsewhere": 18,
+          "gap_starts_split_or_one_peak_elsewhere": 3,
+          "absent_two_peaks_agree_elsewhere": 2,
+          "gap_starts_two_peaks_agree_elsewhere": 1,
+          "return": 1,
+          "short_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        },
+        "orange": {
+          "active": 260,
+          "absent": 37,
+          "absent_no_prior_active_track": 6,
+          "absent_split_or_one_peak_elsewhere": 27,
+          "gap_starts_split_or_one_peak_elsewhere": 2,
+          "absent_no_confident_peak": 4,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        }
+      }
+    },
+    {
+      "tape": 2,
+      "observations": 421,
+      "actors": {
+        "pacman": {
+          "active": 421,
+          "absent": 45,
+          "absent_split_or_one_peak_elsewhere": 30,
+          "gap_starts_split_or_one_peak_elsewhere": 6,
+          "absent_no_confident_peak": 3,
+          "return": 12,
+          "long_return": 3,
+          "return_support_1": 4,
+          "return_nearby_alternative": 0,
+          "absent_two_peaks_agree_elsewhere": 12,
+          "gap_starts_two_peaks_agree_elsewhere": 6,
+          "short_return": 9,
+          "return_support_2": 8,
+          "absent_both_heads_under_10pct": 1
+        },
+        "red": {
+          "active": 370,
+          "absent": 120,
+          "absent_no_prior_active_track": 23,
+          "absent_split_or_one_peak_elsewhere": 53,
+          "gap_starts_split_or_one_peak_elsewhere": 8,
+          "absent_two_peaks_agree_elsewhere": 42,
+          "return": 7,
+          "long_return": 6,
+          "return_support_1": 6,
+          "return_nearby_alternative": 0,
+          "gap_starts_two_peaks_agree_elsewhere": 5,
+          "absent_no_confident_peak": 2,
+          "short_return": 1,
+          "return_support_2": 1
+        },
+        "pink": {
+          "active": 370,
+          "absent": 98,
+          "absent_two_peaks_agree_elsewhere": 52,
+          "gap_starts_two_peaks_agree_elsewhere": 6,
+          "absent_split_or_one_peak_elsewhere": 44,
+          "return": 10,
+          "long_return": 7,
+          "return_support_1": 5,
+          "return_nearby_alternative": 0,
+          "gap_starts_split_or_one_peak_elsewhere": 9,
+          "short_return": 3,
+          "return_support_2": 5,
+          "absent_no_prior_active_track": 1,
+          "absent_no_confident_peak": 1
+        },
+        "cyan": {
+          "active": 370,
+          "absent": 93,
+          "absent_split_or_one_peak_elsewhere": 37,
+          "gap_starts_split_or_one_peak_elsewhere": 4,
+          "absent_no_confident_peak": 5,
+          "absent_two_peaks_agree_elsewhere": 48,
+          "return": 8,
+          "long_return": 4,
+          "return_support_2": 6,
+          "return_nearby_alternative": 0,
+          "gap_starts_two_peaks_agree_elsewhere": 7,
+          "short_return": 4,
+          "absent_no_prior_active_track": 3,
+          "return_support_1": 1,
+          "return_support_0": 1
+        },
+        "orange": {
+          "active": 370,
+          "absent": 96,
+          "absent_two_peaks_agree_elsewhere": 20,
+          "gap_starts_two_peaks_agree_elsewhere": 6,
+          "absent_no_confident_peak": 6,
+          "gap_starts_no_confident_peak": 1,
+          "absent_split_or_one_peak_elsewhere": 42,
+          "return": 3,
+          "short_return": 3,
+          "return_support_0": 2,
+          "return_nearby_alternative": 0,
+          "absent_no_prior_active_track": 28,
+          "gap_starts_split_or_one_peak_elsewhere": 6,
+          "return_support_1": 1
+        }
+      }
+    },
+    {
+      "tape": 3,
+      "observations": 182,
+      "actors": {
+        "pacman": {
+          "active": 132,
+          "absent": 11,
+          "absent_two_peaks_agree_elsewhere": 7,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "return": 4,
+          "short_return": 4,
+          "return_support_2": 4,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 3,
+          "gap_starts_split_or_one_peak_elsewhere": 2,
+          "absent_no_confident_peak": 1
+        },
+        "red": {
+          "active": 107,
+          "absent": 12,
+          "absent_split_or_one_peak_elsewhere": 6,
+          "gap_starts_split_or_one_peak_elsewhere": 2,
+          "absent_two_peaks_agree_elsewhere": 5,
+          "absent_no_prior_active_track": 1,
+          "gap_starts_two_peaks_agree_elsewhere": 2,
+          "return": 1,
+          "short_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        },
+        "pink": {
+          "active": 107,
+          "absent": 37,
+          "absent_no_prior_active_track": 8,
+          "absent_two_peaks_agree_elsewhere": 7,
+          "gap_starts_two_peaks_agree_elsewhere": 1,
+          "absent_split_or_one_peak_elsewhere": 22,
+          "return": 1,
+          "long_return": 1,
+          "return_support_0": 1,
+          "return_nearby_alternative": 0,
+          "gap_starts_split_or_one_peak_elsewhere": 1
+        },
+        "cyan": {
+          "active": 107,
+          "absent": 38,
+          "absent_no_prior_active_track": 1,
+          "absent_split_or_one_peak_elsewhere": 9,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_two_peaks_agree_elsewhere": 12,
+          "return": 2,
+          "long_return": 1,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "gap_starts_two_peaks_agree_elsewhere": 1,
+          "short_return": 1,
+          "absent_no_confident_peak": 16,
+          "gap_starts_no_confident_peak": 1
+        },
+        "orange": {
+          "active": 107,
+          "absent": 9,
+          "absent_no_prior_active_track": 4,
+          "absent_two_peaks_agree_elsewhere": 1,
+          "gap_starts_two_peaks_agree_elsewhere": 1,
+          "absent_split_or_one_peak_elsewhere": 4
+        }
+      }
+    },
+    {
+      "tape": 4,
+      "observations": 395,
+      "actors": {
+        "pacman": {
+          "active": 355,
+          "absent": 12,
+          "absent_two_peaks_agree_elsewhere": 5,
+          "gap_starts_two_peaks_agree_elsewhere": 2,
+          "absent_split_or_one_peak_elsewhere": 7,
+          "return": 2,
+          "short_return": 2,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "gap_starts_split_or_one_peak_elsewhere": 1
+        },
+        "red": {
+          "active": 296,
+          "absent": 90,
+          "absent_no_prior_active_track": 17,
+          "absent_split_or_one_peak_elsewhere": 54,
+          "gap_starts_split_or_one_peak_elsewhere": 3,
+          "absent_no_confident_peak": 2,
+          "absent_two_peaks_agree_elsewhere": 17,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        },
+        "pink": {
+          "active": 296,
+          "absent": 72,
+          "absent_no_confident_peak": 3,
+          "gap_starts_no_confident_peak": 1,
+          "absent_split_or_one_peak_elsewhere": 62,
+          "return": 3,
+          "short_return": 2,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "gap_starts_split_or_one_peak_elsewhere": 3,
+          "absent_no_prior_active_track": 4,
+          "absent_two_peaks_agree_elsewhere": 3,
+          "gap_starts_two_peaks_agree_elsewhere": 1,
+          "return_support_1": 1,
+          "long_return": 1
+        },
+        "cyan": {
+          "active": 296,
+          "absent": 74,
+          "absent_no_prior_active_track": 2,
+          "absent_two_peaks_agree_elsewhere": 7,
+          "gap_starts_two_peaks_agree_elsewhere": 2,
+          "absent_split_or_one_peak_elsewhere": 65,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0,
+          "gap_starts_split_or_one_peak_elsewhere": 1
+        },
+        "orange": {
+          "active": 296,
+          "absent": 46,
+          "absent_no_prior_active_track": 2,
+          "absent_split_or_one_peak_elsewhere": 42,
+          "gap_starts_split_or_one_peak_elsewhere": 2,
+          "absent_two_peaks_agree_elsewhere": 2,
+          "return": 1,
+          "short_return": 1,
+          "return_support_1": 1,
+          "return_nearby_alternative": 0
+        }
+      }
+    },
+    {
+      "tape": 5,
+      "observations": 421,
+      "actors": {
+        "pacman": {
+          "active": 276,
+          "absent": 29,
+          "absent_two_peaks_agree_elsewhere": 16,
+          "gap_starts_two_peaks_agree_elsewhere": 5,
+          "return": 8,
+          "short_return": 7,
+          "return_support_2": 6,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 13,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "return_support_0": 1,
+          "long_return": 1,
+          "return_next_to_red": 1,
+          "return_support_1": 1
+        },
+        "red": {
+          "active": 262,
+          "absent": 57,
+          "absent_split_or_one_peak_elsewhere": 28,
+          "gap_starts_split_or_one_peak_elsewhere": 8,
+          "absent_two_peaks_agree_elsewhere": 16,
+          "gap_starts_two_peaks_agree_elsewhere": 2,
+          "return": 6,
+          "short_return": 5,
+          "return_support_2": 3,
+          "return_nearby_alternative": 0,
+          "long_return": 1,
+          "return_support_1": 3,
+          "absent_nearby_confident_peak": 1,
+          "gap_starts_nearby_confident_peak": 1,
+          "absent_no_prior_active_track": 12
+        },
+        "pink": {
+          "active": 262,
+          "absent": 70,
+          "absent_no_prior_active_track": 9,
+          "absent_no_confident_peak": 4,
+          "gap_starts_no_confident_peak": 1,
+          "absent_both_heads_under_10pct": 1,
+          "absent_split_or_one_peak_elsewhere": 35,
+          "gap_starts_split_or_one_peak_elsewhere": 7,
+          "absent_two_peaks_agree_elsewhere": 22,
+          "return": 10,
+          "long_return": 4,
+          "return_support_2": 6,
+          "return_nearby_alternative": 0,
+          "short_return": 6,
+          "return_support_1": 3,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "return_support_0": 1
+        },
+        "cyan": {
+          "active": 262,
+          "absent": 76,
+          "absent_split_or_one_peak_elsewhere": 24,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "absent_two_peaks_agree_elsewhere": 33,
+          "return": 7,
+          "long_return": 2,
+          "return_support_2": 6,
+          "return_nearby_alternative": 0,
+          "gap_starts_two_peaks_agree_elsewhere": 5,
+          "short_return": 5,
+          "absent_no_confident_peak": 7,
+          "return_support_1": 1,
+          "return_to_player": 1,
+          "return_to_player_support_1": 1,
+          "return_to_player_nearby": 0,
+          "gap_starts_no_confident_peak": 1,
+          "absent_no_prior_active_track": 12
+        },
+        "orange": {
+          "active": 262,
+          "absent": 52,
+          "absent_split_or_one_peak_elsewhere": 23,
+          "gap_starts_split_or_one_peak_elsewhere": 8,
+          "absent_no_prior_active_track": 22,
+          "return": 4,
+          "short_return": 4,
+          "return_support_1": 4,
+          "return_nearby_alternative": 0,
+          "absent_two_peaks_agree_elsewhere": 7,
+          "return_to_player": 1,
+          "return_to_player_support_1": 1,
+          "return_to_player_nearby": 0
+        }
+      }
+    },
+    {
+      "tape": 6,
+      "observations": 421,
+      "actors": {
+        "pacman": {
+          "active": 329,
+          "absent": 21,
+          "absent_two_peaks_agree_elsewhere": 13,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "return": 4,
+          "short_return": 3,
+          "return_support_2": 4,
+          "return_nearby_alternative": 0,
+          "absent_no_confident_peak": 2,
+          "absent_split_or_one_peak_elsewhere": 6,
+          "return_next_to_cyan": 1,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "long_return": 1,
+          "return_next_to_red": 1
+        },
+        "red": {
+          "active": 302,
+          "absent": 71,
+          "absent_split_or_one_peak_elsewhere": 58,
+          "gap_starts_split_or_one_peak_elsewhere": 4,
+          "absent_no_confident_peak": 4,
+          "return": 3,
+          "long_return": 2,
+          "return_support_1": 1,
+          "return_nearby_alternative": 0,
+          "return_to_player": 1,
+          "return_to_player_support_1": 1,
+          "return_to_player_nearby": 0,
+          "absent_no_prior_active_track": 6,
+          "short_return": 1,
+          "return_support_0": 1,
+          "absent_two_peaks_agree_elsewhere": 3,
+          "return_support_2": 1
+        },
+        "pink": {
+          "active": 302,
+          "absent": 20,
+          "absent_two_peaks_agree_elsewhere": 8,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "return": 3,
+          "short_return": 3,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 11,
+          "return_support_0": 1,
+          "gap_starts_split_or_one_peak_elsewhere": 2,
+          "absent_no_prior_active_track": 1
+        },
+        "cyan": {
+          "active": 302,
+          "absent": 10,
+          "absent_no_prior_active_track": 4,
+          "absent_two_peaks_agree_elsewhere": 6,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "return": 2,
+          "short_return": 2,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0
+        },
+        "orange": {
+          "active": 302,
+          "absent": 59,
+          "absent_no_prior_active_track": 3,
+          "absent_split_or_one_peak_elsewhere": 53,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_two_peaks_agree_elsewhere": 3,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        }
+      }
+    },
+    {
+      "tape": 7,
+      "observations": 421,
+      "actors": {
+        "pacman": {
+          "active": 352,
+          "absent": 25,
+          "absent_two_peaks_agree_elsewhere": 16,
+          "gap_starts_two_peaks_agree_elsewhere": 9,
+          "absent_split_or_one_peak_elsewhere": 9,
+          "return": 8,
+          "short_return": 8,
+          "return_support_2": 5,
+          "return_nearby_alternative": 0,
+          "return_support_1": 3,
+          "return_next_to_red": 2,
+          "gap_starts_split_or_one_peak_elsewhere": 1
+        },
+        "red": {
+          "active": 287,
+          "absent": 72,
+          "absent_no_prior_active_track": 23,
+          "absent_two_peaks_agree_elsewhere": 22,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "absent_split_or_one_peak_elsewhere": 25,
+          "gap_starts_split_or_one_peak_elsewhere": 3,
+          "return": 4,
+          "short_return": 3,
+          "return_support_0": 2,
+          "return_nearby_alternative": 0,
+          "absent_no_confident_peak": 2,
+          "long_return": 1,
+          "return_support_1": 1,
+          "gap_starts_no_confident_peak": 1,
+          "return_support_2": 1
+        },
+        "pink": {
+          "active": 287,
+          "absent": 97,
+          "absent_no_prior_active_track": 16,
+          "absent_split_or_one_peak_elsewhere": 41,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "absent_no_confident_peak": 6,
+          "absent_two_peaks_agree_elsewhere": 34,
+          "gap_starts_two_peaks_agree_elsewhere": 6,
+          "return": 7,
+          "short_return": 5,
+          "return_support_0": 2,
+          "return_nearby_alternative": 0,
+          "return_support_2": 3,
+          "return_support_1": 2,
+          "long_return": 2
+        },
+        "cyan": {
+          "active": 287,
+          "absent": 25,
+          "absent_two_peaks_agree_elsewhere": 18,
+          "gap_starts_two_peaks_agree_elsewhere": 8,
+          "return": 5,
+          "short_return": 5,
+          "return_support_2": 4,
+          "return_nearby_alternative": 0,
+          "absent_split_or_one_peak_elsewhere": 2,
+          "return_support_1": 1,
+          "absent_no_prior_active_track": 5
+        },
+        "orange": {
+          "active": 287,
+          "absent": 83,
+          "absent_split_or_one_peak_elsewhere": 57,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "absent_two_peaks_agree_elsewhere": 23,
+          "gap_starts_two_peaks_agree_elsewhere": 5,
+          "return": 6,
+          "short_return": 2,
+          "return_support_1": 4,
+          "return_nearby_alternative": 0,
+          "absent_no_confident_peak": 3,
+          "long_return": 4,
+          "return_support_2": 2,
+          "absent_both_heads_under_10pct": 1
+        }
+      }
+    },
+    {
+      "tape": 8,
+      "observations": 421,
+      "actors": {
+        "pacman": {
+          "active": 378,
+          "absent": 25,
+          "absent_two_peaks_agree_elsewhere": 23,
+          "gap_starts_two_peaks_agree_elsewhere": 3,
+          "absent_split_or_one_peak_elsewhere": 2,
+          "return": 3,
+          "long_return": 1,
+          "return_support_0": 1,
+          "return_nearby_alternative": 0,
+          "return_next_to_red": 1,
+          "return_next_to_orange": 1,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "short_return": 2,
+          "return_support_2": 2
+        },
+        "red": {
+          "active": 292,
+          "absent": 44,
+          "absent_split_or_one_peak_elsewhere": 21,
+          "gap_starts_split_or_one_peak_elsewhere": 4,
+          "absent_two_peaks_agree_elsewhere": 17,
+          "return": 4,
+          "short_return": 1,
+          "return_support_2": 4,
+          "return_nearby_alternative": 0,
+          "gap_starts_two_peaks_agree_elsewhere": 2,
+          "absent_no_prior_active_track": 5,
+          "long_return": 3,
+          "absent_no_confident_peak": 1
+        },
+        "pink": {
+          "active": 292,
+          "absent": 45,
+          "absent_no_prior_active_track": 9,
+          "absent_split_or_one_peak_elsewhere": 34,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_two_peaks_agree_elsewhere": 2,
+          "return": 1,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0
+        },
+        "cyan": {
+          "active": 292,
+          "absent": 43,
+          "absent_no_prior_active_track": 3,
+          "absent_split_or_one_peak_elsewhere": 22,
+          "gap_starts_split_or_one_peak_elsewhere": 3,
+          "absent_two_peaks_agree_elsewhere": 18,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "return": 2,
+          "short_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0,
+          "long_return": 1,
+          "return_support_1": 1
+        },
+        "orange": {
+          "active": 292,
+          "absent": 33,
+          "absent_two_peaks_agree_elsewhere": 8,
+          "gap_starts_two_peaks_agree_elsewhere": 2,
+          "absent_no_prior_active_track": 3,
+          "absent_split_or_one_peak_elsewhere": 13,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "return": 2,
+          "short_return": 2,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0,
+          "absent_no_confident_peak": 9,
+          "gap_starts_no_confident_peak": 2,
+          "absent_both_heads_under_10pct": 3,
+          "return_support_1": 1
+        }
+      }
+    },
+    {
+      "tape": 9,
+      "observations": 421,
+      "actors": {
+        "pacman": {
+          "active": 363,
+          "absent": 12,
+          "absent_split_or_one_peak_elsewhere": 4,
+          "gap_starts_split_or_one_peak_elsewhere": 1,
+          "absent_two_peaks_agree_elsewhere": 8,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "return": 2,
+          "short_return": 2,
+          "return_support_2": 2,
+          "return_nearby_alternative": 0,
+          "return_next_to_orange": 1
+        },
+        "red": {
+          "active": 301,
+          "absent": 58,
+          "absent_no_prior_active_track": 2,
+          "absent_split_or_one_peak_elsewhere": 20,
+          "gap_starts_split_or_one_peak_elsewhere": 7,
+          "absent_two_peaks_agree_elsewhere": 36,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "return": 3,
+          "short_return": 2,
+          "return_support_2": 3,
+          "return_nearby_alternative": 0,
+          "long_return": 1,
+          "return_to_player": 1,
+          "return_to_player_support_2": 1,
+          "return_to_player_nearby": 0
+        },
+        "pink": {
+          "active": 301,
+          "absent": 84,
+          "absent_no_prior_active_track": 38,
+          "absent_two_peaks_agree_elsewhere": 12,
+          "gap_starts_two_peaks_agree_elsewhere": 4,
+          "absent_split_or_one_peak_elsewhere": 32,
+          "return": 3,
+          "long_return": 1,
+          "return_support_2": 1,
+          "return_nearby_alternative": 0,
+          "absent_no_confident_peak": 2,
+          "gap_starts_no_confident_peak": 1,
+          "absent_both_heads_under_10pct": 2,
+          "short_return": 2,
+          "return_support_1": 1,
+          "gap_starts_split_or_one_peak_elsewhere": 2,
+          "return_support_0": 1
+        },
+        "cyan": {
+          "active": 301,
+          "absent": 73,
+          "absent_split_or_one_peak_elsewhere": 35,
+          "gap_starts_split_or_one_peak_elsewhere": 5,
+          "absent_two_peaks_agree_elsewhere": 18,
+          "return": 5,
+          "long_return": 1,
+          "return_support_1": 1,
+          "return_nearby_alternative": 1,
+          "absent_no_confident_peak": 8,
+          "absent_both_heads_under_10pct": 1,
+          "absent_no_prior_active_track": 12,
+          "short_return": 4,
+          "return_support_2": 3,
+          "return_support_0": 1,
+          "return_to_player": 1,
+          "return_to_player_support_0": 1,
+          "return_to_player_nearby": 1,
+          "gap_starts_two_peaks_agree_elsewhere": 3
+        },
+        "orange": {
+          "active": 301,
+          "absent": 50,
+          "absent_two_peaks_agree_elsewhere": 20,
+          "gap_starts_two_peaks_agree_elsewhere": 5,
+          "absent_split_or_one_peak_elsewhere": 25,
+          "gap_starts_split_or_one_peak_elsewhere": 3,
+          "absent_no_prior_active_track": 4,
+          "absent_nearby_confident_peak": 1,
+          "return": 3,
+          "short_return": 3,
+          "return_support_1": 2,
+          "return_nearby_alternative": 1,
+          "return_support_2": 1
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 56,
+      "to_frame": 60,
+      "hidden_frames": 3,
+      "from_xy": [
+        118.57878112792969,
+        137.26783752441406
+      ],
+      "to_xy": [
+        132.0191650390625,
+        104.07294464111328
+      ],
+      "distance": 35.81263510567815,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        132.0191650390625,
+        104.07294464111328
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 79,
+      "to_frame": 84,
+      "hidden_frames": 4,
+      "from_xy": [
+        138.81649780273438,
+        113.42390441894531
+      ],
+      "to_xy": [
+        134.11961364746094,
+        202.71063232421875
+      ],
+      "distance": 89.4101811920678,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        134.11961364746094,
+        202.71063232421875
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 99,
+      "to_frame": 103,
+      "hidden_frames": 3,
+      "from_xy": [
+        181.81199645996094,
+        214.3740692138672
+      ],
+      "to_xy": [
+        107.87619018554688,
+        142.2681427001953
+      ],
+      "distance": 103.27520558121748,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        107.87619018554688,
+        142.2681427001953
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 137,
+      "to_frame": 140,
+      "hidden_frames": 2,
+      "from_xy": [
+        113.3364028930664,
+        164.4485626220703
+      ],
+      "to_xy": [
+        117.94148254394531,
+        211.46878051757812
+      ],
+      "distance": 47.24518652235349,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        117.94148254394531,
+        211.46878051757812
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 379,
+      "to_frame": 392,
+      "hidden_frames": 12,
+      "from_xy": [
+        182.9413604736328,
+        141.3668975830078
+      ],
+      "to_xy": [
+        90.22254180908203,
+        140.01260375976562
+      ],
+      "distance": 92.72870885712538,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        90.22254180908203,
+        140.01260375976562
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 79,
+      "to_frame": 82,
+      "hidden_frames": 2,
+      "from_xy": [
+        139.97979736328125,
+        112.42756652832031
+      ],
+      "to_xy": [
+        106.82506561279297,
+        144.3026885986328
+      ],
+      "distance": 45.991951952968456,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 137,
+      "to_frame": 140,
+      "hidden_frames": 2,
+      "from_xy": [
+        90.49765014648438,
+        143.53810119628906
+      ],
+      "to_xy": [
+        107.8119125366211,
+        77.93528747558594
+      ],
+      "distance": 67.84919196414779,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        117.94148254394531,
+        211.46878051757812
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 220,
+      "to_frame": 238,
+      "hidden_frames": 17,
+      "from_xy": [
+        112.25953674316406,
+        76.51812744140625
+      ],
+      "to_xy": [
+        143.1463623046875,
+        115.48868560791016
+      ],
+      "distance": 49.72625460535754,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 418,
+      "to_frame": 421,
+      "hidden_frames": 2,
+      "from_xy": [
+        84.4837646484375,
+        117.24958038330078
+      ],
+      "to_xy": [
+        107.5262680053711,
+        79.59966278076172
+      ],
+      "distance": 44.141513979838486,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.3382797241211,
+        76.14290618896484
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 570,
+      "to_frame": 575,
+      "hidden_frames": 4,
+      "from_xy": [
+        124.05888366699219,
+        91.0394287109375
+      ],
+      "to_xy": [
+        82.94483184814453,
+        138.77984619140625
+      ],
+      "distance": 63.004069060437175,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        129.99606323242188,
+        187.8366241455078
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 626,
+      "to_frame": 640,
+      "hidden_frames": 13,
+      "from_xy": [
+        109.6185531616211,
+        116.7073745727539
+      ],
+      "to_xy": [
+        104.96768188476562,
+        152.9687042236328
+      ],
+      "distance": 36.55837293539729,
+      "to_player": true,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        107.58273315429688,
+        153.9884033203125
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 95,
+      "to_frame": 103,
+      "hidden_frames": 7,
+      "from_xy": [
+        148.0527801513672,
+        115.76185607910156
+      ],
+      "to_xy": [
+        152.86367797851562,
+        200.9624786376953
+      ],
+      "distance": 85.33633940048762,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        107.87619018554688,
+        142.2681427001953
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 329,
+      "to_frame": 356,
+      "hidden_frames": 26,
+      "from_xy": [
+        148.36260986328125,
+        107.26553344726562
+      ],
+      "to_xy": [
+        142.78799438476562,
+        139.50181579589844
+      ],
+      "distance": 32.71474036874023,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        147.78628540039062,
+        164.477783203125
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 413,
+      "to_frame": 418,
+      "hidden_frames": 4,
+      "from_xy": [
+        85.83134460449219,
+        137.55274963378906
+      ],
+      "to_xy": [
+        144.50367736816406,
+        137.51097106933594
+      ],
+      "distance": 58.672347638214475,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.79542541503906,
+        91.6507797241211
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 106,
+      "to_frame": 109,
+      "hidden_frames": 2,
+      "from_xy": [
+        155.1745147705078,
+        204.62322998046875
+      ],
+      "to_xy": [
+        165.36257934570312,
+        163.19271850585938
+      ],
+      "distance": 42.66478572354593,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        119.29879760742188,
+        162.87496948242188
+      ]
+    },
+    {
+      "tape": 0,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 79,
+      "to_frame": 82,
+      "hidden_frames": 2,
+      "from_xy": [
+        143.34707641601562,
+        131.92312622070312
+      ],
+      "to_xy": [
+        107.4629898071289,
+        146.28366088867188
+      ],
+      "distance": 38.6509072041526,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 0,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 137,
+      "to_frame": 156,
+      "hidden_frames": 18,
+      "from_xy": [
+        106.72535705566406,
+        157.61888122558594
+      ],
+      "to_xy": [
+        81.1153793334961,
+        220.24005126953125
+      ],
+      "distance": 67.65561245456767,
+      "to_player": true,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        81.93226623535156,
+        224.38392639160156
+      ]
+    },
+    {
+      "tape": 1,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 66,
+      "to_frame": 69,
+      "hidden_frames": 2,
+      "from_xy": [
+        46.43178939819336,
+        197.33956909179688
+      ],
+      "to_xy": [
+        80.22377014160156,
+        35.98909378051758
+      ],
+      "distance": 164.85106564938735,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        80.22377014160156,
+        35.98909378051758
+      ]
+    },
+    {
+      "tape": 1,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 231,
+      "to_frame": 238,
+      "hidden_frames": 6,
+      "from_xy": [
+        79.44754028320312,
+        108.52213287353516
+      ],
+      "to_xy": [
+        202.70864868164062,
+        46.6829719543457
+      ],
+      "distance": 137.90352666556706,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        202.70864868164062,
+        46.6829719543457
+      ]
+    },
+    {
+      "tape": 1,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 96,
+      "to_frame": 105,
+      "hidden_frames": 8,
+      "from_xy": [
+        99.09757232666016,
+        142.4423065185547
+      ],
+      "to_xy": [
+        92.75433349609375,
+        39.136497497558594
+      ],
+      "distance": 103.50037128602062,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.59031677246094,
+        65.7256088256836
+      ]
+    },
+    {
+      "tape": 1,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 87,
+      "to_frame": 120,
+      "hidden_frames": 32,
+      "from_xy": [
+        103.62464904785156,
+        165.99212646484375
+      ],
+      "to_xy": [
+        142.99090576171875,
+        139.43629455566406
+      ],
+      "distance": 47.485938719274564,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 1,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 245,
+      "to_frame": 248,
+      "hidden_frames": 2,
+      "from_xy": [
+        97.5107650756836,
+        139.43382263183594
+      ],
+      "to_xy": [
+        65.9916000366211,
+        139.02182006835938
+      ],
+      "distance": 31.521857668480948,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        203.28115844726562,
+        44.82777404785156
+      ]
+    },
+    {
+      "tape": 1,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 92,
+      "to_frame": 120,
+      "hidden_frames": 27,
+      "from_xy": [
+        100.7827377319336,
+        137.89407348632812
+      ],
+      "to_xy": [
+        158.7236328125,
+        140.0337371826172
+      ],
+      "distance": 57.980388783367275,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 26,
+      "to_frame": 35,
+      "hidden_frames": 8,
+      "from_xy": [
+        82.33912658691406,
+        86.98094177246094
+      ],
+      "to_xy": [
+        164.42208862304688,
+        37.74829864501953
+      ],
+      "distance": 95.71554631270317,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        164.42208862304688,
+        37.74829864501953
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 57,
+      "to_frame": 60,
+      "hidden_frames": 2,
+      "from_xy": [
+        202.11427307128906,
+        85.14881134033203
+      ],
+      "to_xy": [
+        82.4360122680664,
+        177.9397430419922
+      ],
+      "distance": 151.4365976735688,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.4360122680664,
+        177.9397430419922
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 90,
+      "to_frame": 98,
+      "hidden_frames": 7,
+      "from_xy": [
+        36.146446228027344,
+        137.0604248046875
+      ],
+      "to_xy": [
+        58.92472457885742,
+        226.8407745361328
+      ],
+      "distance": 92.62484095818209,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        58.92472457885742,
+        226.8407745361328
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 151,
+      "to_frame": 154,
+      "hidden_frames": 2,
+      "from_xy": [
+        42.65864181518555,
+        205.97808837890625
+      ],
+      "to_xy": [
+        44.9742431640625,
+        54.87101745605469
+      ],
+      "distance": 151.1248122992734,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        44.9742431640625,
+        54.87101745605469
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 255,
+      "to_frame": 258,
+      "hidden_frames": 2,
+      "from_xy": [
+        81.4029769897461,
+        89.3363037109375
+      ],
+      "to_xy": [
+        42.880645751953125,
+        183.39877319335938
+      ],
+      "distance": 101.64505973792227,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        42.880645751953125,
+        183.39877319335938
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 304,
+      "to_frame": 307,
+      "hidden_frames": 2,
+      "from_xy": [
+        47.865196228027344,
+        196.0064239501953
+      ],
+      "to_xy": [
+        55.603416442871094,
+        35.4588737487793
+      ],
+      "distance": 160.73392898753397,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        55.603416442871094,
+        35.4588737487793
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 327,
+      "to_frame": 330,
+      "hidden_frames": 2,
+      "from_xy": [
+        138.75245666503906,
+        45.09629821777344
+      ],
+      "to_xy": [
+        43.293296813964844,
+        188.29977416992188
+      ],
+      "distance": 172.1037092111919,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        43.293296813964844,
+        188.29977416992188
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 351,
+      "to_frame": 359,
+      "hidden_frames": 7,
+      "from_xy": [
+        59.002071380615234,
+        186.3972625732422
+      ],
+      "to_xy": [
+        43.424983978271484,
+        253.65155029296875
+      ],
+      "distance": 69.03466425375022,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        43.424983978271484,
+        253.65155029296875
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 375,
+      "to_frame": 379,
+      "hidden_frames": 3,
+      "from_xy": [
+        70.34844970703125,
+        260.79254150390625
+      ],
+      "to_xy": [
+        82.82003784179688,
+        167.47276306152344
+      ],
+      "distance": 94.14946393441996,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.82003784179688,
+        167.47276306152344
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 389,
+      "to_frame": 396,
+      "hidden_frames": 6,
+      "from_xy": [
+        86.17707824707031,
+        132.365966796875
+      ],
+      "to_xy": [
+        46.335113525390625,
+        90.52332305908203
+      ],
+      "distance": 57.77706281779504,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        46.335113525390625,
+        90.52332305908203
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 401,
+      "to_frame": 404,
+      "hidden_frames": 2,
+      "from_xy": [
+        42.23797607421875,
+        90.22677612304688
+      ],
+      "to_xy": [
+        43.18688201904297,
+        169.77239990234375
+      ],
+      "distance": 79.55128336444085,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        43.18688201904297,
+        169.77239990234375
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 408,
+      "to_frame": 411,
+      "hidden_frames": 2,
+      "from_xy": [
+        45.96146774291992,
+        167.32528686523438
+      ],
+      "to_xy": [
+        85.2927017211914,
+        48.551490783691406
+      ],
+      "distance": 125.11658803641302,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        85.2927017211914,
+        48.551490783691406
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 35,
+      "to_frame": 44,
+      "hidden_frames": 8,
+      "from_xy": [
+        108.9078598022461,
+        122.83079528808594
+      ],
+      "to_xy": [
+        61.63035583496094,
+        138.68408203125
+      ],
+      "distance": 49.864707779527244,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        198.74847412109375,
+        36.86380386352539
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 58,
+      "to_frame": 72,
+      "hidden_frames": 13,
+      "from_xy": [
+        80.84326171875,
+        121.5419692993164
+      ],
+      "to_xy": [
+        46.01655578613281,
+        65.91184997558594
+      ],
+      "distance": 65.63238241972847,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.16516876220703,
+        181.8629150390625
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 191,
+      "to_frame": 210,
+      "hidden_frames": 18,
+      "from_xy": [
+        36.07611083984375,
+        146.99378967285156
+      ],
+      "to_xy": [
+        57.405921936035156,
+        260.5399475097656
+      ],
+      "distance": 115.53220676904172,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        108.02423095703125,
+        36.073646545410156
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 225,
+      "to_frame": 233,
+      "hidden_frames": 7,
+      "from_xy": [
+        53.12290954589844,
+        270.8144836425781
+      ],
+      "to_xy": [
+        53.68589782714844,
+        218.55633544921875
+      ],
+      "distance": 52.26118070235243,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.8125991821289,
+        38.07982635498047
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 310,
+      "to_frame": 333,
+      "hidden_frames": 22,
+      "from_xy": [
+        81.8124008178711,
+        261.8072509765625
+      ],
+      "to_xy": [
+        154.68612670898438,
+        54.06013488769531
+      ],
+      "distance": 220.1577710835899,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        42.68644714355469,
+        188.3122100830078
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 360,
+      "to_frame": 366,
+      "hidden_frames": 5,
+      "from_xy": [
+        118.43602752685547,
+        69.4297103881836
+      ],
+      "to_xy": [
+        178.79241943359375,
+        83.46708679199219
+      ],
+      "distance": 61.967265393124976,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        59.84050369262695,
+        259.83203125
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 396,
+      "to_frame": 409,
+      "hidden_frames": 12,
+      "from_xy": [
+        162.12582397460938,
+        116.64515686035156
+      ],
+      "to_xy": [
+        43.87690734863281,
+        44.73649978637695
+      ],
+      "distance": 138.39675301610092,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 62,
+      "to_frame": 70,
+      "hidden_frames": 7,
+      "from_xy": [
+        137.1450653076172,
+        117.58483123779297
+      ],
+      "to_xy": [
+        107.77183532714844,
+        176.56427001953125
+      ],
+      "distance": 65.88900392701593,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        78.73222351074219,
+        188.99057006835938
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 86,
+      "to_frame": 90,
+      "hidden_frames": 3,
+      "from_xy": [
+        119.68367004394531,
+        207.87359619140625
+      ],
+      "to_xy": [
+        82.63927459716797,
+        184.17494201660156
+      ],
+      "distance": 43.97628274097534,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        36.146446228027344,
+        137.0604248046875
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 194,
+      "to_frame": 207,
+      "hidden_frames": 12,
+      "from_xy": [
+        130.84690856933594,
+        193.88426208496094
+      ],
+      "to_xy": [
+        74.9969253540039,
+        67.416015625
+      ],
+      "distance": 138.2513579962609,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        100.69949340820312,
+        36.254520416259766
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 225,
+      "to_frame": 230,
+      "hidden_frames": 4,
+      "from_xy": [
+        56.181217193603516,
+        84.25049591064453
+      ],
+      "to_xy": [
+        81.82131958007812,
+        130.78282165527344
+      ],
+      "distance": 53.128826352491124,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        97.95337677001953,
+        36.513710021972656
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 248,
+      "to_frame": 253,
+      "hidden_frames": 4,
+      "from_xy": [
+        82.86892368108522,
+        77.92343325530891
+      ],
+      "to_xy": [
+        149.21604919433594,
+        86.79633331298828
+      ],
+      "distance": 66.93780261783778,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        81.4029769897461,
+        89.3363037109375
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 285,
+      "to_frame": 299,
+      "hidden_frames": 13,
+      "from_xy": [
+        204.20932006835938,
+        189.11151123046875
+      ],
+      "to_xy": [
+        82.46029663085938,
+        139.893798828125
+      ],
+      "distance": 131.32101096970257,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        48.6854362487793,
+        197.2783966064453
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 305,
+      "to_frame": 314,
+      "hidden_frames": 8,
+      "from_xy": [
+        91.23937225341797,
+        145.37559509277344
+      ],
+      "to_xy": [
+        43.220558166503906,
+        69.43768310546875
+      ],
+      "distance": 89.84638547713118,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        98.42269897460938,
+        35.87138366699219
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 325,
+      "to_frame": 334,
+      "hidden_frames": 8,
+      "from_xy": [
+        52.41594696044922,
+        37.15471267700195
+      ],
+      "to_xy": [
+        139.7054443359375,
+        67.55807495117188
+      ],
+      "distance": 92.43279066240397,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        45.0987548828125,
+        188.58316040039062
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 360,
+      "to_frame": 368,
+      "hidden_frames": 7,
+      "from_xy": [
+        120.42411804199219,
+        70.10122680664062
+      ],
+      "to_xy": [
+        108.32554626464844,
+        163.70338439941406
+      ],
+      "distance": 94.38082085399519,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        59.84050369262695,
+        259.83203125
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 401,
+      "to_frame": 419,
+      "hidden_frames": 17,
+      "from_xy": [
+        199.55178833007812,
+        119.43226623535156
+      ],
+      "to_xy": [
+        82.89241027832031,
+        172.92477416992188
+      ],
+      "distance": 128.33884405180305,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        84.928955078125,
+        42.333560943603516
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 34,
+      "to_frame": 48,
+      "hidden_frames": 13,
+      "from_xy": [
+        165.9083709716797,
+        35.57998275756836
+      ],
+      "to_xy": [
+        178.04928588867188,
+        185.36927795410156
+      ],
+      "distance": 150.28052026292633,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        203.62689208984375,
+        55.23548126220703
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 87,
+      "to_frame": 92,
+      "hidden_frames": 4,
+      "from_xy": [
+        165.21255493164062,
+        182.2598419189453
+      ],
+      "to_xy": [
+        129.900146484375,
+        235.296630859375
+      ],
+      "distance": 63.717086966199275,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 2,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 105,
+      "to_frame": 111,
+      "hidden_frames": 5,
+      "from_xy": [
+        103.37034606933594,
+        259.4833068847656
+      ],
+      "to_xy": [
+        84.24488830566406,
+        202.80445861816406
+      ],
+      "distance": 59.81868416722688,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        43.82942581176758,
+        207.46670532226562
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 177,
+      "to_frame": 180,
+      "hidden_frames": 2,
+      "from_xy": [
+        152.55406188964844,
+        93.0245590209961
+      ],
+      "to_xy": [
+        111.34715270996094,
+        187.18833923339844
+      ],
+      "distance": 102.78534364408492,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        43.75748825073242,
+        37.275413513183594
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 194,
+      "to_frame": 221,
+      "hidden_frames": 26,
+      "from_xy": [
+        129.91871643066406,
+        200.9433135986328
+      ],
+      "to_xy": [
+        46.97163009643555,
+        258.7124328613281
+      ],
+      "distance": 101.08160204372244,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        130.54067993164062,
+        55.59654998779297
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 277,
+      "to_frame": 296,
+      "hidden_frames": 18,
+      "from_xy": [
+        161.281005859375,
+        110.8217544555664
+      ],
+      "to_xy": [
+        81.91645812988281,
+        232.98956298828125
+      ],
+      "distance": 145.6835779283064,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        47.40524673461914,
+        198.1538543701172
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 341,
+      "to_frame": 353,
+      "hidden_frames": 11,
+      "from_xy": [
+        68.37434387207031,
+        261.7135925292969
+      ],
+      "to_xy": [
+        202.63131713867188,
+        166.70555114746094
+      ],
+      "distance": 164.47328901047007,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 2,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 412,
+      "to_frame": 417,
+      "hidden_frames": 4,
+      "from_xy": [
+        72.1477279663086,
+        233.64964294433594
+      ],
+      "to_xy": [
+        68.61974334716797,
+        198.8902587890625
+      ],
+      "distance": 34.93796591570217,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        84.928955078125,
+        42.333560943603516
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 35,
+      "to_frame": 41,
+      "hidden_frames": 5,
+      "from_xy": [
+        157.54920959472656,
+        140.3880615234375
+      ],
+      "to_xy": [
+        79.7519302368164,
+        141.75662231445312
+      ],
+      "distance": 77.8093158569809,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        179.17245483398438,
+        36.706703186035156
+      ]
+    },
+    {
+      "tape": 2,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 323,
+      "to_frame": 328,
+      "hidden_frames": 4,
+      "from_xy": [
+        143.45359802246094,
+        166.35537719726562
+      ],
+      "to_xy": [
+        158.44467163085938,
+        115.13540649414062
+      ],
+      "distance": 53.36869575660814,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 2,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 363,
+      "to_frame": 369,
+      "hidden_frames": 5,
+      "from_xy": [
+        157.75901794433594,
+        140.1680908203125
+      ],
+      "to_xy": [
+        173.26609802246094,
+        91.89781188964844
+      ],
+      "distance": 50.69999369421551,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        69.0249252319336,
+        261.0093078613281
+      ]
+    },
+    {
+      "tape": 3,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 16,
+      "to_frame": 19,
+      "hidden_frames": 2,
+      "from_xy": [
+        39.20967102050781,
+        69.87210845947266
+      ],
+      "to_xy": [
+        82.77831268310547,
+        234.24447631835938
+      ],
+      "distance": 170.04852793206126,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.77831268310547,
+        234.24447631835938
+      ]
+    },
+    {
+      "tape": 3,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 44,
+      "to_frame": 47,
+      "hidden_frames": 2,
+      "from_xy": [
+        109.4985122680664,
+        216.97805786132812
+      ],
+      "to_xy": [
+        203.09896850585938,
+        197.86416625976562
+      ],
+      "distance": 95.53212161403765,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        203.09896850585938,
+        197.86416625976562
+      ]
+    },
+    {
+      "tape": 3,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 64,
+      "to_frame": 67,
+      "hidden_frames": 2,
+      "from_xy": [
+        235.27474975585938,
+        188.45343017578125
+      ],
+      "to_xy": [
+        80.4218978881836,
+        235.77476501464844
+      ],
+      "distance": 161.92193941058304,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        80.4218978881836,
+        235.77476501464844
+      ]
+    },
+    {
+      "tape": 3,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 159,
+      "to_frame": 162,
+      "hidden_frames": 2,
+      "from_xy": [
+        44.30350875854492,
+        202.5835418701172
+      ],
+      "to_xy": [
+        78.5013198852539,
+        235.56082153320312
+      ],
+      "distance": 47.5078020943449,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        78.5013198852539,
+        235.56082153320312
+      ]
+    },
+    {
+      "tape": 3,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 146,
+      "to_frame": 149,
+      "hidden_frames": 2,
+      "from_xy": [
+        84.60540008544922,
+        201.14993286132812
+      ],
+      "to_xy": [
+        107.41857147216797,
+        233.11891174316406
+      ],
+      "distance": 39.274118697522354,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        47.59770225025621,
+        212.02301888822143
+      ]
+    },
+    {
+      "tape": 3,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 143,
+      "to_frame": 154,
+      "hidden_frames": 10,
+      "from_xy": [
+        152.7158966064453,
+        196.67686462402344
+      ],
+      "to_xy": [
+        78.56179809570312,
+        204.8925018310547
+      ],
+      "distance": 74.60782144425886,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        44.818904876708984,
+        201.05369567871094
+      ]
+    },
+    {
+      "tape": 3,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 66,
+      "to_frame": 83,
+      "hidden_frames": 16,
+      "from_xy": [
+        155.70045471191406,
+        50.86914825439453
+      ],
+      "to_xy": [
+        82.69857788085938,
+        195.79457092285156
+      ],
+      "distance": 162.27338708638393,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        52.059173583984375,
+        240.52859497070312
+      ]
+    },
+    {
+      "tape": 3,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 143,
+      "to_frame": 146,
+      "hidden_frames": 2,
+      "from_xy": [
+        44.1966667175293,
+        200.75088500976562
+      ],
+      "to_xy": [
+        91.3677749633789,
+        187.01156616210938
+      ],
+      "distance": 49.13127655108529,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 4,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 107,
+      "to_frame": 113,
+      "hidden_frames": 5,
+      "from_xy": [
+        240.1202392578125,
+        236.05775451660156
+      ],
+      "to_xy": [
+        78.47770690917969,
+        67.83098602294922
+      ],
+      "distance": 233.29927968576266,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        78.47770690917969,
+        67.83098602294922
+      ]
+    },
+    {
+      "tape": 4,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 305,
+      "to_frame": 308,
+      "hidden_frames": 2,
+      "from_xy": [
+        152.85400390625,
+        174.0972442626953
+      ],
+      "to_xy": [
+        240.1416778564453,
+        187.8262939453125
+      ],
+      "distance": 88.36076521184827,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        240.1416778564453,
+        187.8262939453125
+      ]
+    },
+    {
+      "tape": 4,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 82,
+      "to_frame": 93,
+      "hidden_frames": 10,
+      "from_xy": [
+        171.1781005859375,
+        153.0006561279297
+      ],
+      "to_xy": [
+        80.19841003417969,
+        71.53739166259766
+      ],
+      "distance": 122.1211183630507,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        241.09463500976562,
+        259.8653259277344
+      ]
+    },
+    {
+      "tape": 4,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 82,
+      "to_frame": 87,
+      "hidden_frames": 4,
+      "from_xy": [
+        79.01143646240234,
+        36.0536003112793
+      ],
+      "to_xy": [
+        77.8851547241211,
+        70.01407623291016
+      ],
+      "distance": 33.97914706665921,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        238.5537109375,
+        261.4208679199219
+      ]
+    },
+    {
+      "tape": 4,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 288,
+      "to_frame": 293,
+      "hidden_frames": 4,
+      "from_xy": [
+        79.7739486694336,
+        91.92913818359375
+      ],
+      "to_xy": [
+        82.35714721679688,
+        38.231529235839844
+      ],
+      "distance": 53.75970722986687,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        131.82493591308594,
+        206.738525390625
+      ]
+    },
+    {
+      "tape": 4,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 332,
+      "to_frame": 340,
+      "hidden_frames": 7,
+      "from_xy": [
+        68.84616088867188,
+        39.05885314941406
+      ],
+      "to_xy": [
+        206.32798767089844,
+        182.16641235351562
+      ],
+      "distance": 198.446532337387,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        225.19935607910156,
+        187.56190490722656
+      ]
+    },
+    {
+      "tape": 4,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 107,
+      "to_frame": 118,
+      "hidden_frames": 10,
+      "from_xy": [
+        141.8485870361328,
+        170.0625457763672
+      ],
+      "to_xy": [
+        238.67083740234375,
+        235.68031311035156
+      ],
+      "distance": 116.96255621297844,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        84.2645034790039,
+        68.25099182128906
+      ]
+    },
+    {
+      "tape": 4,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 280,
+      "to_frame": 285,
+      "hidden_frames": 4,
+      "from_xy": [
+        181.72406005859375,
+        112.1589584350586
+      ],
+      "to_xy": [
+        182.5865936279297,
+        147.94873046875
+      ],
+      "distance": 35.800164055236266,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        158.1466827392578,
+        213.29112243652344
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 35,
+      "to_frame": 38,
+      "hidden_frames": 2,
+      "from_xy": [
+        174.6212158203125,
+        68.01079559326172
+      ],
+      "to_xy": [
+        59.95332336425781,
+        188.599609375
+      ],
+      "distance": 166.40428951682728,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        59.95332336425781,
+        188.599609375
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 49,
+      "to_frame": 54,
+      "hidden_frames": 4,
+      "from_xy": [
+        60.12018585205078,
+        187.12478637695312
+      ],
+      "to_xy": [
+        117.07675170898438,
+        211.2360076904297
+      ],
+      "distance": 61.84982932428076,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        117.07675170898438,
+        211.2360076904297
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 82,
+      "to_frame": 85,
+      "hidden_frames": 2,
+      "from_xy": [
+        203.7800750732422,
+        201.6655731201172
+      ],
+      "to_xy": [
+        82.74100494384766,
+        233.0160369873047
+      ],
+      "distance": 125.03322791352832,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.74100494384766,
+        233.0160369873047
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 110,
+      "to_frame": 120,
+      "hidden_frames": 9,
+      "from_xy": [
+        42.89453125,
+        251.32861328125
+      ],
+      "to_xy": [
+        107.08831787109375,
+        82.29190063476562
+      ],
+      "distance": 180.81552052598983,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        107.08831787109375,
+        82.29190063476562
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 136,
+      "to_frame": 139,
+      "hidden_frames": 2,
+      "from_xy": [
+        86.35699462890625,
+        69.70556640625
+      ],
+      "to_xy": [
+        43.53706359863281,
+        187.33094787597656
+      ],
+      "distance": 125.17698214662337,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        43.53706359863281,
+        187.33094787597656
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 155,
+      "to_frame": 158,
+      "hidden_frames": 2,
+      "from_xy": [
+        72.58844757080078,
+        187.3234100341797
+      ],
+      "to_xy": [
+        116.28498840332031,
+        211.62002563476562
+      ],
+      "distance": 49.997132021453815,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        116.28498840332031,
+        211.62002563476562
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 183,
+      "to_frame": 186,
+      "hidden_frames": 2,
+      "from_xy": [
+        149.40000915527344,
+        203.54901123046875
+      ],
+      "to_xy": [
+        174.6308135986328,
+        235.2803192138672
+      ],
+      "distance": 40.53972618551251,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        174.6308135986328,
+        235.2803192138672
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 236,
+      "to_frame": 240,
+      "hidden_frames": 3,
+      "from_xy": [
+        182.9313201904297,
+        215.63177490234375
+      ],
+      "to_xy": [
+        144.25823974609375,
+        164.72315979003906
+      ],
+      "distance": 63.93195010092259,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        144.25823974609375,
+        164.72315979003906
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 82,
+      "to_frame": 85,
+      "hidden_frames": 2,
+      "from_xy": [
+        204.11953735351562,
+        123.75387573242188
+      ],
+      "to_xy": [
+        83.10885620117188,
+        72.6705322265625
+      ],
+      "distance": 131.35102944663902,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        82.74100494384766,
+        233.0160369873047
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 136,
+      "to_frame": 139,
+      "hidden_frames": 2,
+      "from_xy": [
+        84.02680969238281,
+        70.61067199707031
+      ],
+      "to_xy": [
+        203.7504119873047,
+        42.730430603027344
+      ],
+      "distance": 122.92700601032602,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        43.53706359863281,
+        187.33094787597656
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 147,
+      "to_frame": 162,
+      "hidden_frames": 14,
+      "from_xy": [
+        213.28897094726562,
+        69.0252914428711
+      ],
+      "to_xy": [
+        75.02848052978516,
+        138.6146240234375
+      ],
+      "distance": 154.78578235578,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        136.33848571777344,
+        206.8987579345703
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 255,
+      "to_frame": 261,
+      "hidden_frames": 5,
+      "from_xy": [
+        125.41598510742188,
+        235.20553588867188
+      ],
+      "to_xy": [
+        58.587127685546875,
+        236.01539611816406
+      ],
+      "distance": 66.83376435533621,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        144.2167510986328,
+        165.21287536621094
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 265,
+      "to_frame": 270,
+      "hidden_frames": 4,
+      "from_xy": [
+        58.587127685546875,
+        236.01539611816406
+      ],
+      "to_xy": [
+        108.58846282958984,
+        213.6086883544922
+      ],
+      "distance": 54.79228110777557,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.04165649414062,
+        164.5831298828125
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 301,
+      "to_frame": 304,
+      "hidden_frames": 2,
+      "from_xy": [
+        106.44464874267578,
+        218.694580078125
+      ],
+      "to_xy": [
+        162.1512908935547,
+        259.1249084472656
+      ],
+      "distance": 68.83197971700811,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.55227661132812,
+        164.6044158935547
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 56,
+      "to_frame": 67,
+      "hidden_frames": 10,
+      "from_xy": [
+        76.4837417602539,
+        101.9126968383789
+      ],
+      "to_xy": [
+        148.65673828125,
+        115.81402587890625
+      ],
+      "distance": 73.49958078732642,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        188.68637084960938,
+        212.17591857910156
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 82,
+      "to_frame": 87,
+      "hidden_frames": 4,
+      "from_xy": [
+        119.56768798828125,
+        116.3939208984375
+      ],
+      "to_xy": [
+        203.2866973876953,
+        172.666748046875
+      ],
+      "distance": 100.87370128084477,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.23564910888672,
+        231.77281188964844
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 136,
+      "to_frame": 144,
+      "hidden_frames": 7,
+      "from_xy": [
+        68.44941711425781,
+        259.9818420410156
+      ],
+      "to_xy": [
+        209.44837951660156,
+        68.10639190673828
+      ],
+      "distance": 238.11109962109936,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        43.33172607421875,
+        193.3925018310547
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 167,
+      "to_frame": 175,
+      "hidden_frames": 7,
+      "from_xy": [
+        201.42738342285156,
+        174.42303466796875
+      ],
+      "to_xy": [
+        116.9285888671875,
+        211.49172973632812
+      ],
+      "distance": 92.2720674713173,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        140.0616455078125,
+        210.1584930419922
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 187,
+      "to_frame": 194,
+      "hidden_frames": 6,
+      "from_xy": [
+        104.07518005371094,
+        207.16748046875
+      ],
+      "to_xy": [
+        155.11920166015625,
+        211.95391845703125
+      ],
+      "distance": 51.26794447191069,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        167.36387634277344,
+        233.8979949951172
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 236,
+      "to_frame": 241,
+      "hidden_frames": 4,
+      "from_xy": [
+        174.1259765625,
+        211.20242309570312
+      ],
+      "to_xy": [
+        110.02061462402344,
+        232.75100708007812
+      ],
+      "distance": 67.63016265687035,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        144.43177795410156,
+        164.71571350097656
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 247,
+      "to_frame": 250,
+      "hidden_frames": 2,
+      "from_xy": [
+        105.9900894165039,
+        230.2615966796875
+      ],
+      "to_xy": [
+        153.69944763183594,
+        248.0897979736328
+      ],
+      "distance": 50.931597488163504,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        144.60601806640625,
+        166.86367797851562
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 256,
+      "to_frame": 268,
+      "hidden_frames": 11,
+      "from_xy": [
+        153.17039489746094,
+        247.6058807373047
+      ],
+      "to_xy": [
+        43.134918212890625,
+        245.8157501220703
+      ],
+      "distance": 110.05003724133952,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.9666290283203,
+        165.84397888183594
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 301,
+      "to_frame": 304,
+      "hidden_frames": 2,
+      "from_xy": [
+        59.268863677978516,
+        260.0655212402344
+      ],
+      "to_xy": [
+        146.36209106445312,
+        211.10313415527344
+      ],
+      "distance": 99.91268991299214,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.55227661132812,
+        164.6044158935547
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 381,
+      "to_frame": 384,
+      "hidden_frames": 2,
+      "from_xy": [
+        177.33937072753906,
+        202.96714782714844
+      ],
+      "to_xy": [
+        101.61480712890625,
+        213.13307189941406
+      ],
+      "distance": 76.40389744277745,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.97523498535156,
+        167.92593383789062
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 6,
+      "to_frame": 15,
+      "hidden_frames": 8,
+      "from_xy": [
+        220.57730102539062,
+        34.63923645019531
+      ],
+      "to_xy": [
+        203.8602294921875,
+        135.38327026367188
+      ],
+      "distance": 102.12159825255938,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        68.45335388183594,
+        68.51858520507812
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 49,
+      "to_frame": 52,
+      "hidden_frames": 2,
+      "from_xy": [
+        101.0969009399414,
+        176.37600708007812
+      ],
+      "to_xy": [
+        242.00296020507812,
+        85.4698715209961
+      ],
+      "distance": 167.68554803535224,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 5,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 59,
+      "to_frame": 70,
+      "hidden_frames": 10,
+      "from_xy": [
+        226.7305450439453,
+        91.43187713623047
+      ],
+      "to_xy": [
+        205.70236206054688,
+        204.52175903320312
+      ],
+      "distance": 115.02828290057411,
+      "to_player": true,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        202.66233825683594,
+        204.10304260253906
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 82,
+      "to_frame": 88,
+      "hidden_frames": 5,
+      "from_xy": [
+        204.97079467773438,
+        202.57675170898438
+      ],
+      "to_xy": [
+        203.62808227539062,
+        105.46314239501953
+      ],
+      "distance": 97.12289117700732,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        84.96049499511719,
+        229.84658813476562
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 236,
+      "to_frame": 239,
+      "hidden_frames": 2,
+      "from_xy": [
+        69.30088806152344,
+        258.8537292480469
+      ],
+      "to_xy": [
+        120.71524047851562,
+        211.3196258544922
+      ],
+      "distance": 70.02090130730836,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 5,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 301,
+      "to_frame": 304,
+      "hidden_frames": 2,
+      "from_xy": [
+        40.27864456176758,
+        240.55691528320312
+      ],
+      "to_xy": [
+        203.51382446289062,
+        214.4706573486328
+      ],
+      "distance": 165.30643305806626,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.55227661132812,
+        164.6044158935547
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 340,
+      "to_frame": 343,
+      "hidden_frames": 2,
+      "from_xy": [
+        211.3900146484375,
+        235.7969970703125
+      ],
+      "to_xy": [
+        108.23735809326172,
+        227.62144470214844
+      ],
+      "distance": 103.47613353288111,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        142.89454650878906,
+        167.11131286621094
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 82,
+      "to_frame": 87,
+      "hidden_frames": 4,
+      "from_xy": [
+        99.29517364501953,
+        141.24473571777344
+      ],
+      "to_xy": [
+        207.1240234375,
+        167.6754150390625
+      ],
+      "distance": 111.0209063958412,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.23564910888672,
+        231.77281188964844
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 152,
+      "to_frame": 158,
+      "hidden_frames": 5,
+      "from_xy": [
+        206.2986297607422,
+        70.93109893798828
+      ],
+      "to_xy": [
+        208.34344482421875,
+        138.56959533691406
+      ],
+      "distance": 67.66939828128604,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        116.28498840332031,
+        211.62002563476562
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 167,
+      "to_frame": 173,
+      "hidden_frames": 5,
+      "from_xy": [
+        203.81797790527344,
+        151.40098571777344
+      ],
+      "to_xy": [
+        169.79722595214844,
+        209.44915771484375
+      ],
+      "distance": 67.28299811733658,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        140.0616455078125,
+        210.1584930419922
+      ]
+    },
+    {
+      "tape": 5,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 251,
+      "to_frame": 257,
+      "hidden_frames": 5,
+      "from_xy": [
+        106.91569519042969,
+        226.55709838867188
+      ],
+      "to_xy": [
+        141.9809112548828,
+        166.84133911132812
+      ],
+      "distance": 69.24984681366773,
+      "to_player": true,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        143.23716735839844,
+        165.61209106445312
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 96,
+      "to_frame": 99,
+      "hidden_frames": 2,
+      "from_xy": [
+        93.07237243652344,
+        211.54368591308594
+      ],
+      "to_xy": [
+        154.57110595703125,
+        211.74220275878906
+      ],
+      "distance": 61.499053924141464,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        154.57110595703125,
+        211.74220275878906
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 172,
+      "to_frame": 179,
+      "hidden_frames": 6,
+      "from_xy": [
+        171.99179077148438,
+        210.6575164794922
+      ],
+      "to_xy": [
+        172.40707397460938,
+        165.161865234375
+      ],
+      "distance": 45.497546553150876,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        172.40707397460938,
+        165.161865234375
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 224,
+      "to_frame": 227,
+      "hidden_frames": 2,
+      "from_xy": [
+        182.0594482421875,
+        164.189697265625
+      ],
+      "to_xy": [
+        130.95941162109375,
+        209.60586547851562
+      ],
+      "distance": 68.36550356589717,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        130.95941162109375,
+        209.60586547851562
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 366,
+      "to_frame": 375,
+      "hidden_frames": 8,
+      "from_xy": [
+        133.78024291992188,
+        183.9398956298828
+      ],
+      "to_xy": [
+        210.0978240966797,
+        35.38567352294922
+      ],
+      "distance": 167.01116759805967,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        210.0978240966797,
+        35.38567352294922
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 35,
+      "to_frame": 47,
+      "hidden_frames": 11,
+      "from_xy": [
+        35.13258743286133,
+        147.167236328125
+      ],
+      "to_xy": [
+        44.3564567565918,
+        188.076171875
+      ],
+      "distance": 41.93591268685623,
+      "to_player": true,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        44.987548828125,
+        187.86093139648438
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 96,
+      "to_frame": 101,
+      "hidden_frames": 4,
+      "from_xy": [
+        92.6479721069336,
+        208.0797119140625
+      ],
+      "to_xy": [
+        167.79685974121094,
+        143.61163330078125
+      ],
+      "distance": 99.01256724657458,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        167.4663848876953,
+        211.67562866210938
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 178,
+      "to_frame": 227,
+      "hidden_frames": 48,
+      "from_xy": [
+        80.7628173828125,
+        91.53718566894531
+      ],
+      "to_xy": [
+        143.12753295898438,
+        115.46427917480469
+      ],
+      "distance": 66.79718222002298,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        130.95941162109375,
+        209.60586547851562
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 75,
+      "to_frame": 78,
+      "hidden_frames": 2,
+      "from_xy": [
+        83.50157165527344,
+        80.89111328125
+      ],
+      "to_xy": [
+        131.05636596679688,
+        112.76876068115234
+      ],
+      "distance": 57.25070188009753,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.20636749267578,
+        203.9222412109375
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 166,
+      "to_frame": 171,
+      "hidden_frames": 4,
+      "from_xy": [
+        58.57351303100586,
+        94.66535949707031
+      ],
+      "to_xy": [
+        164.298095703125,
+        164.89390563964844
+      ],
+      "distance": 126.92413511422475,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        171.99179077148438,
+        210.6575164794922
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 180,
+      "to_frame": 185,
+      "hidden_frames": 4,
+      "from_xy": [
+        153.5991973876953,
+        168.24432373046875
+      ],
+      "to_xy": [
+        165.3341064453125,
+        212.6260223388672
+      ],
+      "distance": 45.90689776011075,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        177.23101806640625,
+        171.88375854492188
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 148,
+      "to_frame": 152,
+      "hidden_frames": 3,
+      "from_xy": [
+        77.95783233642578,
+        106.3613052368164
+      ],
+      "to_xy": [
+        143.57357788085938,
+        114.99964904785156
+      ],
+      "distance": 66.18192387011355,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        113.99199676513672,
+        211.49453735351562
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 179,
+      "to_frame": 182,
+      "hidden_frames": 2,
+      "from_xy": [
+        167.49819946289062,
+        166.060546875
+      ],
+      "to_xy": [
+        163.84764099121094,
+        212.07786560058594
+      ],
+      "distance": 46.161891207437705,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        173.64462280273438,
+        166.18113708496094
+      ]
+    },
+    {
+      "tape": 6,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 170,
+      "to_frame": 227,
+      "hidden_frames": 56,
+      "from_xy": [
+        73.67295837402344,
+        94.46073913574219
+      ],
+      "to_xy": [
+        158.9891815185547,
+        139.6650848388672
+      ],
+      "distance": 96.55201086510361,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        130.95941162109375,
+        209.60586547851562
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 62,
+      "to_frame": 67,
+      "hidden_frames": 4,
+      "from_xy": [
+        86.56483459472656,
+        264.0121154785156
+      ],
+      "to_xy": [
+        179.39422607421875,
+        260.44061279296875
+      ],
+      "distance": 92.8980707759084,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        179.39422607421875,
+        260.44061279296875
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 157,
+      "to_frame": 162,
+      "hidden_frames": 4,
+      "from_xy": [
+        203.43453979492188,
+        173.17491149902344
+      ],
+      "to_xy": [
+        68.34516906738281,
+        231.7159423828125
+      ],
+      "distance": 147.22836133197717,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        68.34516906738281,
+        231.7159423828125
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 176,
+      "to_frame": 179,
+      "hidden_frames": 2,
+      "from_xy": [
+        120.22367858886719,
+        259.8927307128906
+      ],
+      "to_xy": [
+        218.55223083496094,
+        259.88818359375
+      ],
+      "distance": 98.32855235123255,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        218.55223083496094,
+        259.88818359375
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 186,
+      "to_frame": 189,
+      "hidden_frames": 2,
+      "from_xy": [
+        242.33509826660156,
+        259.97979736328125
+      ],
+      "to_xy": [
+        240.58966064453125,
+        210.43893432617188
+      ],
+      "distance": 49.57160137572891,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        240.58966064453125,
+        210.43893432617188
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 238,
+      "to_frame": 242,
+      "hidden_frames": 3,
+      "from_xy": [
+        229.13734436035156,
+        228.06109619140625
+      ],
+      "to_xy": [
+        129.72630310058594,
+        235.9128875732422
+      ],
+      "distance": 99.72063854716684,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        129.72630310058594,
+        235.9128875732422
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 282,
+      "to_frame": 287,
+      "hidden_frames": 4,
+      "from_xy": [
+        129.31492614746094,
+        234.7796173095703
+      ],
+      "to_xy": [
+        58.5750732421875,
+        211.39610290527344
+      ],
+      "distance": 74.50446654366222,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        58.5750732421875,
+        211.39610290527344
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 335,
+      "to_frame": 338,
+      "hidden_frames": 2,
+      "from_xy": [
+        58.93876266479492,
+        214.56292724609375
+      ],
+      "to_xy": [
+        169.0169677734375,
+        260.6363220214844
+      ],
+      "distance": 119.3313410050745,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        169.0169677734375,
+        260.6363220214844
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 414,
+      "to_frame": 417,
+      "hidden_frames": 2,
+      "from_xy": [
+        230.1102294921875,
+        227.04034423828125
+      ],
+      "to_xy": [
+        72.95869445800781,
+        235.0675048828125
+      ],
+      "distance": 157.3564115999476,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        72.95869445800781,
+        235.0675048828125
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 157,
+      "to_frame": 160,
+      "hidden_frames": 2,
+      "from_xy": [
+        203.9739968852354,
+        161.98219542683702
+      ],
+      "to_xy": [
+        164.16119384765625,
+        258.1086730957031
+      ],
+      "distance": 104.04498543770423,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 7,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 219,
+      "to_frame": 228,
+      "hidden_frames": 8,
+      "from_xy": [
+        140.01983642578125,
+        162.71881103515625
+      ],
+      "to_xy": [
+        118.31258392333984,
+        233.96170043945312
+      ],
+      "distance": 74.47653390080411,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        233.412109375,
+        213.8694305419922
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 282,
+      "to_frame": 287,
+      "hidden_frames": 4,
+      "from_xy": [
+        124.69903564453125,
+        234.76516723632812
+      ],
+      "to_xy": [
+        51.61412811279297,
+        211.67050170898438
+      ],
+      "distance": 76.64703050179187,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        58.5750732421875,
+        211.39610290527344
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 335,
+      "to_frame": 340,
+      "hidden_frames": 4,
+      "from_xy": [
+        57.46754455566406,
+        215.23060607910156
+      ],
+      "to_xy": [
+        183.71820068359375,
+        67.43762969970703
+      ],
+      "distance": 194.37590395883183,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        179.91062927246094,
+        260.5940856933594
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 157,
+      "to_frame": 162,
+      "hidden_frames": 4,
+      "from_xy": [
+        56.495635986328125,
+        232.22535705566406
+      ],
+      "to_xy": [
+        232.59304809570312,
+        88.86495971679688
+      ],
+      "distance": 227.07378113022412,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        68.34516906738281,
+        231.7159423828125
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 194,
+      "to_frame": 198,
+      "hidden_frames": 3,
+      "from_xy": [
+        198.60052490234375,
+        187.90928649902344
+      ],
+      "to_xy": [
+        172.6496124267578,
+        212.1540985107422
+      ],
+      "distance": 35.51423331284379,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        241.66615295410156,
+        209.42103576660156
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 236,
+      "to_frame": 240,
+      "hidden_frames": 3,
+      "from_xy": [
+        167.0520782470703,
+        211.85989379882812
+      ],
+      "to_xy": [
+        134.88731384277344,
+        209.75161743164062
+      ],
+      "distance": 32.23378504650617,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 7,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 282,
+      "to_frame": 285,
+      "hidden_frames": 2,
+      "from_xy": [
+        147.2229766845703,
+        213.5948486328125
+      ],
+      "to_xy": [
+        87.49562072753906,
+        211.50254821777344
+      ],
+      "distance": 59.763992258254376,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 7,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 311,
+      "to_frame": 316,
+      "hidden_frames": 4,
+      "from_xy": [
+        82.97211456298828,
+        210.27401733398438
+      ],
+      "to_xy": [
+        199.52716064453125,
+        231.26406860351562
+      ],
+      "distance": 118.42998361634673,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        59.12646484375,
+        233.9275665283203
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 335,
+      "to_frame": 349,
+      "hidden_frames": 13,
+      "from_xy": [
+        208.778564453125,
+        235.9217529296875
+      ],
+      "to_xy": [
+        202.7657012939453,
+        183.51138305664062
+      ],
+      "distance": 52.75415996488429,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        235.91714477539062,
+        259.8391418457031
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 354,
+      "to_frame": 371,
+      "hidden_frames": 16,
+      "from_xy": [
+        201.80001831054688,
+        175.6858367919922
+      ],
+      "to_xy": [
+        45.29657745361328,
+        236.87989807128906
+      ],
+      "distance": 168.04178092341812,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        242.26840385710273,
+        225.2936927361304
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 157,
+      "to_frame": 160,
+      "hidden_frames": 2,
+      "from_xy": [
+        178.91696166992188,
+        119.2718276977539
+      ],
+      "to_xy": [
+        202.96395874023438,
+        180.63485717773438
+      ],
+      "distance": 65.90659644573196,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 7,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 234,
+      "to_frame": 239,
+      "hidden_frames": 4,
+      "from_xy": [
+        169.60589599609375,
+        210.39950561523438
+      ],
+      "to_xy": [
+        129.74853515625,
+        209.03839111328125
+      ],
+      "distance": 39.88059485269668,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 7,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 282,
+      "to_frame": 285,
+      "hidden_frames": 2,
+      "from_xy": [
+        129.74853515625,
+        209.03839111328125
+      ],
+      "to_xy": [
+        187.03675842285156,
+        138.88189697265625
+      ],
+      "distance": 90.57524051940209,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 7,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 311,
+      "to_frame": 314,
+      "hidden_frames": 2,
+      "from_xy": [
+        202.98309326171875,
+        116.50904846191406
+      ],
+      "to_xy": [
+        140.8695526123047,
+        211.52377319335938
+      ],
+      "distance": 113.51603343932847,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        64.86534118652344,
+        232.7273406982422
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 335,
+      "to_frame": 338,
+      "hidden_frames": 2,
+      "from_xy": [
+        97.18041229248047,
+        210.9122314453125
+      ],
+      "to_xy": [
+        202.34840393066406,
+        197.3888702392578
+      ],
+      "distance": 106.03389912437663,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        169.0169677734375,
+        260.6363220214844
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 119,
+      "to_frame": 122,
+      "hidden_frames": 2,
+      "from_xy": [
+        48.03522491455078,
+        269.6960754394531
+      ],
+      "to_xy": [
+        202.54916381835938,
+        100.08680725097656
+      ],
+      "distance": 229.43814236303533,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        184.90231323242188,
+        212.1999969482422
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 157,
+      "to_frame": 162,
+      "hidden_frames": 4,
+      "from_xy": [
+        202.60507202148438,
+        137.99485778808594
+      ],
+      "to_xy": [
+        111.68579864501953,
+        237.7828369140625
+      ],
+      "distance": 134.99612975693296,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        68.34516906738281,
+        231.7159423828125
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 189,
+      "to_frame": 198,
+      "hidden_frames": 8,
+      "from_xy": [
+        100.9582748413086,
+        212.0994873046875
+      ],
+      "to_xy": [
+        179.14776611328125,
+        212.1492462158203
+      ],
+      "distance": 78.18950710497622,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        241.66615295410156,
+        209.42103576660156
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 225,
+      "to_frame": 241,
+      "hidden_frames": 15,
+      "from_xy": [
+        200.571533203125,
+        195.67318725585938
+      ],
+      "to_xy": [
+        83.90217590332031,
+        212.70928955078125
+      ],
+      "distance": 117.90660589700872,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 7,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 339,
+      "to_frame": 347,
+      "hidden_frames": 7,
+      "from_xy": [
+        72.1771240234375,
+        190.4564208984375
+      ],
+      "to_xy": [
+        125.69154357910156,
+        259.79449462890625
+      ],
+      "distance": 87.58745097918742,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        227.96719360351562,
+        260.86517333984375
+      ]
+    },
+    {
+      "tape": 7,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 354,
+      "to_frame": 371,
+      "hidden_frames": 16,
+      "from_xy": [
+        134.6112060546875,
+        250.0417938232422
+      ],
+      "to_xy": [
+        181.05845642089844,
+        139.16143798828125
+      ],
+      "distance": 120.21564114818436,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        242.26840385710273,
+        225.2936927361304
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 138,
+      "to_frame": 158,
+      "hidden_frames": 19,
+      "from_xy": [
+        180.91038513183594,
+        40.95098114013672
+      ],
+      "to_xy": [
+        202.280517578125,
+        108.17302703857422
+      ],
+      "distance": 70.53712508703182,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        202.280517578125,
+        108.17302703857422
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 311,
+      "to_frame": 314,
+      "hidden_frames": 2,
+      "from_xy": [
+        203.1702117919922,
+        139.8961181640625
+      ],
+      "to_xy": [
+        107.47935485839844,
+        178.47003173828125
+      ],
+      "distance": 103.17309198195431,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        107.47935485839844,
+        178.47003173828125
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 363,
+      "to_frame": 366,
+      "hidden_frames": 2,
+      "from_xy": [
+        114.50566864013672,
+        164.3633270263672
+      ],
+      "to_xy": [
+        233.40380859375,
+        211.5930633544922
+      ],
+      "distance": 127.93520109044744,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        233.40380859375,
+        211.5930633544922
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 77,
+      "to_frame": 80,
+      "hidden_frames": 2,
+      "from_xy": [
+        188.21609497070312,
+        137.85055541992188
+      ],
+      "to_xy": [
+        142.488525390625,
+        126.59888458251953
+      ],
+      "distance": 47.09151427098237,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        140.62232971191406,
+        67.79718780517578
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 135,
+      "to_frame": 148,
+      "hidden_frames": 12,
+      "from_xy": [
+        151.1727294921875,
+        43.719512939453125
+      ],
+      "to_xy": [
+        204.20465087890625,
+        106.01668548583984
+      ],
+      "distance": 81.81272757487918,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 8,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 332,
+      "to_frame": 343,
+      "hidden_frames": 10,
+      "from_xy": [
+        204.58950805664062,
+        124.76049041748047
+      ],
+      "to_xy": [
+        170.5098114013672,
+        175.0869903564453
+      ],
+      "distance": 60.77978545719032,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        119.18749237060547,
+        163.80722045898438
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 379,
+      "to_frame": 387,
+      "hidden_frames": 7,
+      "from_xy": [
+        110.41675567626953,
+        208.90892028808594
+      ],
+      "to_xy": [
+        143.19088745117188,
+        119.94338989257812
+      ],
+      "distance": 94.81038609853188,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        239.72926330566406,
+        236.88027954101562
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 126,
+      "to_frame": 163,
+      "hidden_frames": 36,
+      "from_xy": [
+        154.67218017578125,
+        40.0598258972168
+      ],
+      "to_xy": [
+        142.9113006591797,
+        139.45498657226562
+      ],
+      "distance": 100.08854206462792,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 8,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 271,
+      "to_frame": 275,
+      "hidden_frames": 3,
+      "from_xy": [
+        137.88168334960938,
+        168.28756713867188
+      ],
+      "to_xy": [
+        106.6347427368164,
+        121.87434387207031
+      ],
+      "distance": 55.95139490356621,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        120.45027923583984,
+        211.96441650390625
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 402,
+      "to_frame": 415,
+      "hidden_frames": 12,
+      "from_xy": [
+        70.38180541992188,
+        232.3662567138672
+      ],
+      "to_xy": [
+        201.86607360839844,
+        179.4875946044922
+      ],
+      "distance": 141.71896728221202,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        243.0534210205078,
+        238.23855590820312
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 129,
+      "to_frame": 134,
+      "hidden_frames": 4,
+      "from_xy": [
+        163.6119842529297,
+        34.718414306640625
+      ],
+      "to_xy": [
+        202.08102416992188,
+        100.88047790527344
+      ],
+      "distance": 76.53290594093936,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        180.91038513183594,
+        40.95098114013672
+      ]
+    },
+    {
+      "tape": 8,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 406,
+      "to_frame": 411,
+      "hidden_frames": 4,
+      "from_xy": [
+        157.80043029785156,
+        139.71734619140625
+      ],
+      "to_xy": [
+        55.97808837890625,
+        260.70306396484375
+      ],
+      "distance": 158.13074722840108,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        241.17266845703125,
+        235.71966552734375
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 302,
+      "to_frame": 305,
+      "hidden_frames": 2,
+      "from_xy": [
+        106.62793731689453,
+        168.22503662109375
+      ],
+      "to_xy": [
+        155.30538940429688,
+        253.0772247314453
+      ],
+      "distance": 97.82324963338642,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        155.30538940429688,
+        253.0772247314453
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "pacman",
+      "kind": "return",
+      "from_frame": 397,
+      "to_frame": 400,
+      "hidden_frames": 2,
+      "from_xy": [
+        179.62356567382812,
+        183.37948608398438
+      ],
+      "to_xy": [
+        75.94144439697266,
+        260.13153076171875
+      ],
+      "distance": 128.99945207124526,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        75.94144439697266,
+        260.13153076171875
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 134,
+      "to_frame": 140,
+      "hidden_frames": 5,
+      "from_xy": [
+        104.27764892578125,
+        187.40087890625
+      ],
+      "to_xy": [
+        132.67657470703125,
+        113.62905883789062
+      ],
+      "distance": 79.04922783764138,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        85.93697357177734,
+        231.8599395751953
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 249,
+      "to_frame": 253,
+      "hidden_frames": 3,
+      "from_xy": [
+        54.88388442993164,
+        275.84259033203125
+      ],
+      "to_xy": [
+        187.16200256347656,
+        138.93450927734375
+      ],
+      "distance": 190.3715398767078,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        45.187599182128906,
+        208.78955078125
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "red",
+      "kind": "return",
+      "from_frame": 394,
+      "to_frame": 404,
+      "hidden_frames": 9,
+      "from_xy": [
+        152.7797393798828,
+        182.15960693359375
+      ],
+      "to_xy": [
+        67.95999908447266,
+        262.55108642578125
+      ],
+      "distance": 116.86393078586579,
+      "to_player": true,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        71.6816635131836,
+        264.00799560546875
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 138,
+      "to_frame": 156,
+      "hidden_frames": 17,
+      "from_xy": [
+        85.23057556152344,
+        179.8293914794922
+      ],
+      "to_xy": [
+        241.2655029296875,
+        90.63737487792969
+      ],
+      "distance": 179.72788983416467,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        83.70840454101562,
+        235.0499725341797
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 302,
+      "to_frame": 307,
+      "hidden_frames": 4,
+      "from_xy": [
+        102.0356674194336,
+        169.723876953125
+      ],
+      "to_xy": [
+        40.09095764160156,
+        252.14337158203125
+      ],
+      "distance": 103.10247409419497,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        154.6063995361328,
+        246.09698486328125
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "pink",
+      "kind": "return",
+      "from_frame": 383,
+      "to_frame": 388,
+      "hidden_frames": 4,
+      "from_xy": [
+        60.05449295043945,
+        260.8675537109375
+      ],
+      "to_xy": [
+        154.17706298828125,
+        178.9495391845703
+      ],
+      "distance": 124.77828053980605,
+      "to_player": false,
+      "destination_votes": 0,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        158.6560821533203,
+        187.94227600097656
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 112,
+      "to_frame": 124,
+      "hidden_frames": 11,
+      "from_xy": [
+        155.65692138671875,
+        49.99171447753906
+      ],
+      "to_xy": [
+        79.83912658691406,
+        141.52691650390625
+      ],
+      "distance": 118.85718833252429,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        48.4808349609375,
+        237.45565795898438
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 258,
+      "to_frame": 263,
+      "hidden_frames": 4,
+      "from_xy": [
+        121.81802368164062,
+        165.67462158203125
+      ],
+      "to_xy": [
+        56.4666862487793,
+        210.09242248535156
+      ],
+      "distance": 79.01732937369312,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": null
+    },
+    {
+      "tape": 9,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 273,
+      "to_frame": 278,
+      "hidden_frames": 4,
+      "from_xy": [
+        57.455352783203125,
+        210.75872802734375
+      ],
+      "to_xy": [
+        109.09663391113281,
+        171.87115478515625
+      ],
+      "distance": 64.64569026006578,
+      "to_player": true,
+      "destination_votes": 0,
+      "nearby_alternative": true,
+      "active_player_xy": [
+        105.99407196044922,
+        163.9173126220703
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 302,
+      "to_frame": 308,
+      "hidden_frames": 5,
+      "from_xy": [
+        107.21112823486328,
+        167.7808837890625
+      ],
+      "to_xy": [
+        65.75057220458984,
+        187.94985961914062
+      ],
+      "distance": 46.10602230049474,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        154.6092529296875,
+        239.6641845703125
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "cyan",
+      "kind": "return",
+      "from_frame": 363,
+      "to_frame": 366,
+      "hidden_frames": 2,
+      "from_xy": [
+        198.55429077148438,
+        186.23182678222656
+      ],
+      "to_xy": [
+        179.1073455810547,
+        141.2117462158203
+      ],
+      "distance": 49.040710959826896,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        174.86277770996094,
+        186.20103454589844
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 201,
+      "to_frame": 206,
+      "hidden_frames": 4,
+      "from_xy": [
+        185.56698608398438,
+        148.91650390625
+      ],
+      "to_xy": [
+        68.23670959472656,
+        261.8451232910156
+      ],
+      "distance": 162.84737289006213,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": true,
+      "active_player_xy": [
+        44.17592239379883,
+        208.13331604003906
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 219,
+      "to_frame": 222,
+      "hidden_frames": 2,
+      "from_xy": [
+        73.60035705566406,
+        264.3741149902344
+      ],
+      "to_xy": [
+        43.39708709716797,
+        258.7012634277344
+      ],
+      "distance": 30.731396991284846,
+      "to_player": false,
+      "destination_votes": 2,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        44.23432922363281,
+        209.23326110839844
+      ]
+    },
+    {
+      "tape": 9,
+      "actor": "orange",
+      "kind": "return",
+      "from_frame": 302,
+      "to_frame": 305,
+      "hidden_frames": 2,
+      "from_xy": [
+        170.61624145507812,
+        112.168212890625
+      ],
+      "to_xy": [
+        67.11874389648438,
+        264.3575439453125
+      ],
+      "distance": 184.04707139143613,
+      "to_player": false,
+      "destination_votes": 1,
+      "nearby_alternative": false,
+      "active_player_xy": [
+        155.30538940429688,
+        253.0772247314453
+      ]
+    }
+  ]
+}

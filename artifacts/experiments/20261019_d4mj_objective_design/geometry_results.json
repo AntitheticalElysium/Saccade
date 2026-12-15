@@ -1,0 +1,78 @@
+{
+  "roots": 32,
+  "independent_episode_seeds": 32,
+  "bandwidth_train_only": 16.413320541381836,
+  "rff_bandwidths": [
+    2.0516650676727295,
+    8.206660270690918,
+    32.82664108276367
+  ],
+  "random_features_per_scale": 64,
+  "metrics": {
+    "raw": {
+      "copy_change": {
+        "persist": 0.5831105806692346,
+        "entering": 0.29882260676165795,
+        "mob_change": 0.03201102028028614,
+        "tile_change": 0.00610918390550412,
+        "player": 0.0324751535243129,
+        "hud_frame_any_changed": 0.0136926622791715,
+        "hud_frame_unchanged": 0.03377879257983274
+      },
+      "action_center_energy": {
+        "persist": 0.8767650454695697,
+        "entering": 0.05792648592125814,
+        "mob_change": 0.007749303998113385,
+        "tile_change": 0.004116863838927822,
+        "player": 0.01577014675652026,
+        "hud_frame_any_changed": 0.009317946947274024,
+        "hud_frame_unchanged": 0.028354207068336648
+      }
+    },
+    "kernel": {
+      "copy_change": {
+        "persist": 0.6599443509763547,
+        "entering": 0.17566402958977,
+        "mob_change": 0.04558428854016912,
+        "tile_change": 0.00347647237041424,
+        "player": 0.027706147805091154,
+        "hud_frame_any_changed": 0.014572500848666287,
+        "hud_frame_unchanged": 0.07305220986953448
+      },
+      "action_center_energy": {
+        "persist": 0.8089126862271453,
+        "entering": 0.051970638777661934,
+        "mob_change": 0.009927450272305464,
+        "tile_change": 0.003417746223343164,
+        "player": 0.02440108860356718,
+        "hud_frame_any_changed": 0.013211518460694025,
+        "hud_frame_unchanged": 0.088158871435283
+      }
+    }
+  },
+  "cell_share": {
+    "persist": 0.7426754266521424,
+    "entering": 0.01670297748729121,
+    "mob_change": 0.005713280682643428,
+    "tile_change": 0.00034041394335511985,
+    "player": 0.012345679012345678,
+    "hud_frame_any_changed": 0.013480392156862746,
+    "hud_frame_unchanged": 0.20874183006535948
+  },
+  "cross_key_action_contrast": {
+    "raw": {
+      "mean": 12.143411953002214,
+      "negative_root_estimates": 0
+    },
+    "kernel": {
+      "mean": 0.08365950651932551,
+      "negative_root_estimates": 0
+    }
+  },
+  "interpretation": "Target geometry only, not gradients or a learned performance result; action-centered features at fixed screen coordinates include camera effects; HUD label is coarse whole-frame-any-value-change.",
+  "source_sha256": "42ab827c63fb67254e690fb13fc2eea40a44ff32ecb0b218d8a6f8e8281036c9",
+  "plan_sha256": "491a87e838c74e0fbb0af5242207e5f57f92ceb61c7484f5540fb5ee4fbac2d7",
+  "data_sha256": "eaee1ae40e59fb5cf33a858d7122e7fc12657f83bbe8af49f96ebe85e4d1a353",
+  "train_calibration_sha256": "1bd24cbe6cb306ba9c88230546620f6a7aad2719be243e9c6e733b059dd73196",
+  "elapsed_seconds": 29.50919222831726
+}

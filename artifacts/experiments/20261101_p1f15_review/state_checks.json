@@ -1,0 +1,74 @@
+{
+  "root": "/tmp/claude-1000/-home-antithetical-EPITA-PERSO-DynamicHorizons-Mamba-JEPA/e9c84dff-54c3-49e7-8b48-5c9b055ea788/scratchpad/p1f15_checks",
+  "scope": "completed state comparison, not a new training run",
+  "straight_b": {
+    "tensor_leaves": 888,
+    "other_leaves": 8813,
+    "differences": [
+      {
+        "path": "opt.state.195.exp_avg",
+        "max_abs": 2.2737367544323206e-13
+      },
+      {
+        "path": "opt.state.195.exp_avg_sq",
+        "max_abs": 2.710505431213761e-20
+      },
+      {
+        "path": "opt.state.200.exp_avg",
+        "max_abs": 2.842170943040401e-14
+      },
+      {
+        "path": "opt.state.200.exp_avg_sq",
+        "max_abs": 4.235164736271502e-22
+      }
+    ],
+    "all_equal": false
+  },
+  "resumed": {
+    "tensor_leaves": 888,
+    "other_leaves": 8813,
+    "differences": [
+      {
+        "path": "opt.state.195.exp_avg",
+        "max_abs": 2.2737367544323206e-13
+      },
+      {
+        "path": "opt.state.195.exp_avg_sq",
+        "max_abs": 2.710505431213761e-20
+      },
+      {
+        "path": "opt.state.200.exp_avg",
+        "max_abs": 2.842170943040401e-14
+      },
+      {
+        "path": "opt.state.200.exp_avg_sq",
+        "max_abs": 4.235164736271502e-22
+      }
+    ],
+    "all_equal": false
+  },
+  "straight_b_vs_resumed": {
+    "tensor_leaves": 888,
+    "other_leaves": 8813,
+    "differences": [
+      {
+        "path": "opt.state.195.exp_avg",
+        "max_abs": 2.2737367544323206e-13
+      },
+      {
+        "path": "opt.state.195.exp_avg_sq",
+        "max_abs": 2.710505431213761e-20
+      },
+      {
+        "path": "opt.state.200.exp_avg",
+        "max_abs": 2.842170943040401e-14
+      },
+      {
+        "path": "opt.state.200.exp_avg_sq",
+        "max_abs": 2.117582368135751e-22
+      }
+    ],
+    "all_equal": false
+  },
+  "interpretation": "Report all differences; resume is compared with the repeated-run numerical baseline."
+}

@@ -1,0 +1,228 @@
+{
+  "craftax": {
+    "coal_1": {
+      "native": {
+        "pair_assignment": 0.7291666666666666,
+        "effect_projection": 0.5055259655131218,
+        "effect_error": 0.6479960022481596,
+        "branch_error": 0.32540092331964116,
+        "quiet_error": 0.08683723856413321
+      },
+      "uniform": {
+        "pair_assignment": 0.8125,
+        "effect_projection": 0.5506410787224094,
+        "effect_error": 0.5894150800030881,
+        "branch_error": 0.241719220534817,
+        "quiet_error": 0.08326547302723082
+      },
+      "absolute_weight": {
+        "pair_assignment": 1.0,
+        "effect_projection": 0.7764889605724071,
+        "effect_error": 0.30288150085374727,
+        "branch_error": 0.12866987340466754,
+        "quiet_error": 0.09730952652212371
+      },
+      "paired": {
+        "pair_assignment": 0.8333333333333334,
+        "effect_projection": 0.5939308974903542,
+        "effect_error": 0.533644858793296,
+        "branch_error": 0.22340280456216688,
+        "quiet_error": 0.08324022514514495
+      },
+      "paired_weight": {
+        "pair_assignment": 1.0,
+        "effect_projection": 0.8727698278895258,
+        "effect_error": 0.2216102785823241,
+        "branch_error": 0.13085208994615927,
+        "quiet_error": 0.10170898278165123
+      }
+    },
+    "stone_1": {
+      "native": {
+        "pair_assignment": 1.0,
+        "effect_projection": 0.947759997184994,
+        "effect_error": 0.13159362191326077,
+        "branch_error": 0.059986126765632385,
+        "quiet_error": 0.06710616107632608
+      },
+      "uniform": {
+        "pair_assignment": 1.0,
+        "effect_projection": 0.9539382104241768,
+        "effect_error": 0.14225569783654765,
+        "branch_error": 0.0709312381850427,
+        "quiet_error": 0.0658668378464653
+      },
+      "absolute_weight": {
+        "pair_assignment": 1.0,
+        "effect_projection": 0.9831888125312006,
+        "effect_error": 0.1348090518303586,
+        "branch_error": 0.06923101621981582,
+        "quiet_error": 0.08115367044311171
+      },
+      "paired": {
+        "pair_assignment": 1.0,
+        "effect_projection": 0.9813341127921058,
+        "effect_error": 0.13848549040178557,
+        "branch_error": 0.07292571364341657,
+        "quiet_error": 0.06708275455529834
+      },
+      "paired_weight": {
+        "pair_assignment": 1.0,
+        "effect_projection": 0.9865496499910756,
+        "effect_error": 0.1466480780972426,
+        "branch_error": 0.10026532660605252,
+        "quiet_error": 0.08696088019609692
+      }
+    },
+    "stone_2": {
+      "native": {
+        "pair_assignment": 0.7291666666666666,
+        "effect_projection": 0.5561418532799306,
+        "effect_error": 0.5704775991525547,
+        "branch_error": 0.2199161976823534,
+        "quiet_error": 0.06336629984957344
+      },
+      "uniform": {
+        "pair_assignment": 0.9166666666666666,
+        "effect_projection": 0.6792136950427601,
+        "effect_error": 0.4248667747221151,
+        "branch_error": 0.1330148119261807,
+        "quiet_error": 0.06267437227195154
+      },
+      "absolute_weight": {
+        "pair_assignment": 0.9791666666666666,
+        "effect_projection": 0.8694528133276348,
+        "effect_error": 0.22022665361093594,
+        "branch_error": 0.07799062004047491,
+        "quiet_error": 0.07759830345201583
+      },
+      "paired": {
+        "pair_assignment": 0.9166666666666666,
+        "effect_projection": 0.7570625967884023,
+        "effect_error": 0.35087046272169947,
+        "branch_error": 0.11740468627638262,
+        "quiet_error": 0.06348171191822474
+      },
+      "paired_weight": {
+        "pair_assignment": 1.0,
+        "effect_projection": 0.9337780029978248,
+        "effect_error": 0.18379902902798487,
+        "branch_error": 0.0844539834433446,
+        "quiet_error": 0.08275994955406825
+      }
+    }
+  },
+  "pacman": {
+    "ready": {
+      "native": {
+        "pair_assignment": 0.15384615384615385,
+        "effect_projection": 0.1815087191836622,
+        "effect_error": 0.8250004973045889,
+        "branch_error": 0.5659703599661299,
+        "quiet_error": 0.025735419309137954
+      },
+      "uniform": {
+        "pair_assignment": 0.15384615384615385,
+        "effect_projection": 0.21419848860126495,
+        "effect_error": 0.7936113467164889,
+        "branch_error": 0.5236759922045394,
+        "quiet_error": 0.02766747508960297
+      },
+      "absolute_weight": {
+        "pair_assignment": 0.38461538461538464,
+        "effect_projection": 0.22466738989280285,
+        "effect_error": 0.7905364646575611,
+        "branch_error": 0.516824126007964,
+        "quiet_error": 0.05910504687398343
+      },
+      "paired": {
+        "pair_assignment": 0.38461538461538464,
+        "effect_projection": 0.27047237628771514,
+        "effect_error": 0.7423290137206369,
+        "branch_error": 0.5312216745312066,
+        "quiet_error": 0.03099024788215413
+      },
+      "paired_weight": {
+        "pair_assignment": 0.38461538461538464,
+        "effect_projection": 0.4534606532037743,
+        "effect_error": 0.6227489604165399,
+        "branch_error": 0.6186676407894525,
+        "quiet_error": 0.0787365324283942
+      }
+    },
+    "terminal": {
+      "native": {
+        "pair_assignment": 0.0,
+        "effect_projection": 0.034605731184707875,
+        "effect_error": 0.966677836951304,
+        "branch_error": 0.4489743409496229,
+        "quiet_error": 0.027589662220956164
+      },
+      "uniform": {
+        "pair_assignment": 0.0625,
+        "effect_projection": 0.06119999252470815,
+        "effect_error": 0.940951857788183,
+        "branch_error": 0.38908330272650316,
+        "quiet_error": 0.03397011872785963
+      },
+      "absolute_weight": {
+        "pair_assignment": 0.125,
+        "effect_projection": 0.068601394221801,
+        "effect_error": 0.9346560776353013,
+        "branch_error": 0.37655196959230774,
+        "quiet_error": 0.07513100945076479
+      },
+      "paired": {
+        "pair_assignment": 0.125,
+        "effect_projection": 0.0787865094795038,
+        "effect_error": 0.9246135473350401,
+        "branch_error": 0.40115481989299745,
+        "quiet_error": 0.03573851271065519
+      },
+      "paired_weight": {
+        "pair_assignment": 0.125,
+        "effect_projection": 0.20153705673689526,
+        "effect_error": 0.8204116845030561,
+        "branch_error": 0.5103806790818943,
+        "quiet_error": 0.08650415362674468
+      }
+    },
+    "turn": {
+      "native": {
+        "pair_assignment": 0.6666666666666666,
+        "effect_projection": 0.350254809354239,
+        "effect_error": 0.7016937485095056,
+        "branch_error": 0.3097600650933905,
+        "quiet_error": 0.05690614053357409
+      },
+      "uniform": {
+        "pair_assignment": 0.5833333333333334,
+        "effect_projection": 0.34654401402325113,
+        "effect_error": 0.709012181786194,
+        "branch_error": 0.3258913741790241,
+        "quiet_error": 0.06481912153344171
+      },
+      "absolute_weight": {
+        "pair_assignment": 0.5833333333333334,
+        "effect_projection": 0.392892438039201,
+        "effect_error": 0.7217949917656671,
+        "branch_error": 0.4312815877992025,
+        "quiet_error": 0.11773480155450976
+      },
+      "paired": {
+        "pair_assignment": 0.5833333333333334,
+        "effect_projection": 0.3724383206284494,
+        "effect_error": 0.6945947013484458,
+        "branch_error": 0.34177027710828023,
+        "quiet_error": 0.06989679890666531
+      },
+      "paired_weight": {
+        "pair_assignment": 0.5416666666666666,
+        "effect_projection": 0.5042279987501632,
+        "effect_error": 0.7459564977748986,
+        "branch_error": 0.5932654012508208,
+        "quiet_error": 0.16608126108872634
+      }
+    }
+  }
+}

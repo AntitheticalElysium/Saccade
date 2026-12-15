@@ -1,0 +1,3302 @@
+{
+ "recipe": "prefix-20 (4 deterministic evaluations 20 -> 5, then the original ladder)",
+ "sham": "bitwise equal",
+ "readers": {
+  "asleep": {
+   "accuracy": 1.0,
+   "per_value": {
+    "0": [
+     15482,
+     1.0
+    ],
+    "1": [
+     3380,
+     1.0
+    ]
+   },
+   "epochs": 30,
+   "valid": true
+  },
+  "63": {
+   "accuracy": 1.0,
+   "per_value": {
+    "0": [
+     60,
+     1.0
+    ],
+    "1": [
+     207,
+     1.0
+    ],
+    "2": [
+     401,
+     1.0
+    ],
+    "3": [
+     697,
+     1.0
+    ],
+    "4": [
+     820,
+     1.0
+    ],
+    "5": [
+     1036,
+     1.0
+    ],
+    "6": [
+     1438,
+     1.0
+    ],
+    "7": [
+     2340,
+     1.0
+    ],
+    "8": [
+     2059,
+     1.0
+    ],
+    "9": [
+     9804,
+     1.0
+    ]
+   },
+   "epochs": 30,
+   "valid": true
+  },
+  "64": {
+   "accuracy": 1.0,
+   "per_value": {
+    "0": [
+     133,
+     1.0
+    ],
+    "1": [
+     241,
+     1.0
+    ],
+    "2": [
+     561,
+     1.0
+    ],
+    "3": [
+     943,
+     1.0
+    ],
+    "4": [
+     1414,
+     1.0
+    ],
+    "5": [
+     1810,
+     1.0
+    ],
+    "6": [
+     2536,
+     1.0
+    ],
+    "7": [
+     3200,
+     1.0
+    ],
+    "8": [
+     4051,
+     1.0
+    ],
+    "9": [
+     3973,
+     1.0
+    ]
+   },
+   "epochs": 30,
+   "valid": true
+  },
+  "66": {
+   "accuracy": 1.0,
+   "per_value": {
+    "0": [
+     156,
+     1.0
+    ],
+    "1": [
+     269,
+     1.0
+    ],
+    "2": [
+     553,
+     1.0
+    ],
+    "3": [
+     791,
+     1.0
+    ],
+    "4": [
+     1023,
+     1.0
+    ],
+    "5": [
+     1428,
+     1.0
+    ],
+    "6": [
+     1966,
+     1.0
+    ],
+    "7": [
+     2773,
+     1.0
+    ],
+    "8": [
+     4828,
+     1.0
+    ],
+    "9": [
+     5075,
+     1.0
+    ]
+   },
+   "epochs": 30,
+   "valid": true
+  },
+  "68": {
+   "accuracy": 0.9961827993392944,
+   "per_value": {
+    "0": [
+     5819,
+     1.0
+    ],
+    "1": [
+     5809,
+     1.0
+    ],
+    "2": [
+     3620,
+     1.0
+    ],
+    "3": [
+     2490,
+     1.0
+    ],
+    "4": [
+     760,
+     1.0
+    ],
+    "5": [
+     292,
+     1.0
+    ],
+    "6": [
+     58,
+     0.0
+    ],
+    "7": [
+     4,
+     0.0
+    ],
+    "8": [
+     10,
+     0.0
+    ]
+   },
+   "epochs": 13,
+   "valid": true
+  },
+  "69": {
+   "accuracy": 1.0,
+   "per_value": {
+    "0": [
+     5617,
+     1.0
+    ],
+    "1": [
+     814,
+     1.0
+    ],
+    "2": [
+     665,
+     1.0
+    ],
+    "3": [
+     594,
+     1.0
+    ],
+    "4": [
+     1174,
+     1.0
+    ],
+    "5": [
+     1650,
+     1.0
+    ],
+    "6": [
+     1522,
+     1.0
+    ],
+    "7": [
+     1708,
+     1.0
+    ],
+    "8": [
+     1837,
+     1.0
+    ],
+    "9": [
+     3281,
+     1.0
+    ]
+   },
+   "epochs": 30,
+   "valid": true
+  },
+  "70": {
+   "accuracy": 0.9906690716743469,
+   "per_value": {
+    "0": [
+     8210,
+     1.0
+    ],
+    "1": [
+     2450,
+     1.0
+    ],
+    "2": [
+     3222,
+     1.0
+    ],
+    "3": [
+     1294,
+     1.0
+    ],
+    "4": [
+     1124,
+     1.0
+    ],
+    "5": [
+     1482,
+     1.0
+    ],
+    "6": [
+     904,
+     1.0
+    ],
+    "7": [
+     176,
+     0.0
+    ]
+   },
+   "epochs": 30,
+   "valid": false
+  },
+  "71": {
+   "accuracy": 1.0,
+   "per_value": {
+    "0": [
+     10955,
+     1.0
+    ],
+    "1": [
+     4385,
+     1.0
+    ],
+    "2": [
+     2140,
+     1.0
+    ],
+    "3": [
+     997,
+     1.0
+    ],
+    "4": [
+     248,
+     1.0
+    ],
+    "5": [
+     41,
+     1.0
+    ],
+    "6": [
+     96,
+     1.0
+    ]
+   },
+   "epochs": 30,
+   "valid": true
+  }
+ },
+ "populations": {
+  "asleep": {
+   "e6": 10,
+   "e7_fresh": 6,
+   "e7_stale": 10,
+   "e8_fresh": 16,
+   "e8_stale": 24,
+   "e9": 20,
+   "e<=5": 10
+  },
+  "mining": {
+   "coal_0": 28,
+   "coal_1": 20,
+   "coal_2": 18,
+   "coal_3": 9,
+   "coal_4": 10,
+   "coal_5": 8,
+   "coal_6": 1,
+   "iron_0": 39,
+   "iron_1": 16,
+   "iron_2": 10,
+   "iron_3": 4,
+   "iron_4": 1,
+   "iron_5": 1,
+   "stone_0": 3,
+   "stone_1": 3,
+   "stone_2": 3,
+   "stone_3": 3,
+   "stone_4": 3,
+   "stone_5": 3,
+   "stone_6": 3,
+   "stone_7": 3,
+   "stone_8": 3,
+   "wood_0": 3,
+   "wood_1": 3,
+   "wood_2": 3,
+   "wood_3": 3,
+   "wood_4": 3,
+   "wood_5": 3,
+   "wood_6": 3,
+   "wood_7": 1
+  },
+  "zombie": {
+   "asleep_cooling_lethal": 20,
+   "asleep_cooling_safe": 7,
+   "asleep_ready_lethal": 20,
+   "asleep_ready_safe": 18,
+   "awake_cooling_lethal": 20,
+   "awake_cooling_safe": 20,
+   "awake_ready_lethal": 20,
+   "awake_ready_safe": 20
+  },
+  "hit": {
+   "cow_hit": 16,
+   "cow_kill": 16,
+   "zombie_hit": 20,
+   "zombie_kill": 20
+  }
+ },
+ "readings": {
+  "wake_value": {
+   "world": [
+    0.15,
+    0.109375
+   ],
+   "true": [
+    1.0,
+    0.0
+   ],
+   "n_futures": [
+    80,
+    64
+   ],
+   "T": {
+    "est": 0.040624999999999994,
+    "ci95": [
+     -0.08774671052631579,
+     0.15789473684210525
+    ]
+   },
+   "Q": {
+    "est": 0.15,
+    "ci95": [
+     0.06664473684210526,
+     0.25
+    ]
+   },
+   "false": {
+    "est": 0.109375,
+    "ci95": [
+     0.04405637254901961,
+     0.19444444444444445
+    ]
+   },
+   "verdict": "BLIND"
+  },
+  "wake_value_vs_change": {
+   "V": {
+    "est": 0.040624999999999994,
+    "ci95": [
+     -0.08774671052631579,
+     0.15789473684210525
+    ]
+   },
+   "C": {
+    "est": 0.057291666666666664,
+    "ci95": [
+     -0.02143131868131868,
+     0.14933066361556055
+    ]
+   },
+   "verdict": "MIXED"
+  },
+  "wake_time_asleep_e8_stale": {
+   "1-10": {
+    "est": 0.041666666666666664,
+    "se": 0.023410125547569507,
+    "n_cond": 48
+   },
+   "11-20": {
+    "est": 0.125,
+    "se": 0.0651220773574949,
+    "n_cond": 16
+   },
+   "21-40": {
+    "est": 0.08333333333333333,
+    "se": 0.06990129111316246,
+    "n_cond": 12
+   },
+   "41-1000000": {
+    "est": 0.0,
+    "se": 0.0,
+    "n_cond": 20
+   }
+  },
+  "cooldown": {
+   "world": [
+    0.05,
+    0.1125
+   ],
+   "true": [
+    0.2,
+    0.0
+   ],
+   "n_futures": [
+    80,
+    80
+   ],
+   "T": {
+    "est": -0.3125,
+    "ci95": [
+     -1.9661458333333335,
+     0.11364871541501968
+    ]
+   },
+   "Q": {
+    "est": 0.25,
+    "ci95": [
+     0.25,
+     0.25
+    ]
+   },
+   "false": {
+    "est": 0.1125,
+    "ci95": [
+     0.026773966165413533,
+     0.21428571428571427
+    ]
+   },
+   "verdict": "BLIND",
+   "heads": {
+    "world": [
+     0.05000394061788027,
+     0.09743003333156405
+    ],
+    "true": [
+     0.2,
+     0.0
+    ],
+    "n_futures": [
+     80,
+     80
+    ],
+    "T": {
+     "est": -0.2371304635684189,
+     "ci95": [
+      -1.5671415874585086,
+      0.13965876283540274
+     ]
+    },
+    "Q": {
+     "est": 0.25001970308940136,
+     "ci95": [
+      0.2496174623656744,
+      0.2504927627236158
+     ]
+    },
+    "false": {
+     "est": 0.09743003333156405,
+     "ci95": [
+      0.022221425778165636,
+      0.19644864111187485
+     ]
+    },
+    "verdict": "BLIND"
+   }
+  },
+  "lethality": {
+   "world": [
+    0.125,
+    0.0
+   ],
+   "true": [
+    0.45,
+    0.0
+   ],
+   "n_futures": [
+    80,
+    80
+   ],
+   "T": {
+    "est": 0.2777777777777778,
+    "ci95": [
+     0.076875,
+     0.5
+    ]
+   },
+   "Q": {
+    "est": 0.2777777777777778,
+    "ci95": [
+     0.076875,
+     0.5
+    ]
+   },
+   "false": {
+    "est": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "verdict": "PARTIAL",
+   "heads": {
+    "world": [
+     0.12499991804361343,
+     0.0
+    ],
+    "true": [
+     0.45,
+     0.0
+    ],
+    "n_futures": [
+     80,
+     80
+    ],
+    "T": {
+     "est": 0.2777775956524743,
+     "ci95": [
+      0.07687493517994881,
+      0.5
+     ]
+    },
+    "Q": {
+     "est": 0.2777775956524743,
+     "ci95": [
+      0.07687493517994881,
+      0.5
+     ]
+    },
+    "false": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "verdict": "PARTIAL"
+   }
+  },
+  "sleep_attack": {
+   "world": [
+    0.09210526315789473,
+    0.06481481481481481
+   ],
+   "true": [
+    1.0,
+    0.0
+   ],
+   "n_futures": [
+    152,
+    108
+   ],
+   "T": {
+    "est": 0.02729044834307992,
+    "ci95": [
+     -0.03791232638888888,
+     0.10006524615290752
+    ]
+   },
+   "Q": {
+    "est": 0.09210526315789473,
+    "ci95": [
+     0.043097290640394095,
+     0.14864864864864866
+    ]
+   },
+   "false": {
+    "est": 0.06481481481481481,
+    "ci95": [
+     0.014705882352941176,
+     0.11666666666666667
+    ]
+   },
+   "verdict": "BLIND",
+   "heads": {
+    "world": [
+     0.0952886690597351,
+     0.05648961594129821
+    ],
+    "true": [
+     0.7368421052631579,
+     0.0
+    ],
+    "n_futures": [
+     152,
+     108
+    ],
+    "T": {
+     "est": 0.05265585780359292,
+     "ci95": [
+      -0.02811002023635802,
+      0.14667257893639069
+     ]
+    },
+    "Q": {
+     "est": 0.12932033658106906,
+     "ci95": [
+      0.06578922177458928,
+      0.2110676471226715
+     ]
+    },
+    "false": {
+     "est": 0.05648961594129821,
+     "ci95": [
+      0.01785829701601836,
+      0.09575217454750054
+     ]
+    },
+    "verdict": "BLIND"
+   }
+  },
+  "zombie_kill": {
+   "world": [
+    0.5625,
+    0.325
+   ],
+   "true": [
+    0.95,
+    0.1
+   ],
+   "n_futures": [
+    80,
+    80
+   ],
+   "T": {
+    "est": 0.27941176470588236,
+    "ci95": [
+     0.006966403162055337,
+     0.5296103238866398
+    ]
+   },
+   "Q": {
+    "est": 0.5921052631578948,
+    "ci95": [
+     0.40473901098901094,
+     0.7396122685185184
+    ]
+   },
+   "false": {
+    "est": 0.225,
+    "ci95": [
+     0.02169565217391306,
+     0.4091314935064933
+    ]
+   },
+   "verdict": "PARTIAL"
+  },
+  "cow_kill": {
+   "world": [
+    0.78125,
+    0.578125
+   ],
+   "true": [
+    0.9375,
+    0.5625
+   ],
+   "n_futures": [
+    64,
+    64
+   ],
+   "T": {
+    "est": 0.5416666666666666,
+    "ci95": [
+     0.10553490990991,
+     2.2845108695652074
+    ]
+   },
+   "Q": {
+    "est": 0.8333333333333334,
+    "ci95": [
+     0.71875,
+     0.9375919117647055
+    ]
+   },
+   "false": {
+    "est": 0.015625,
+    "ci95": [
+     -0.33333333333333326,
+     0.34375
+    ]
+   },
+   "verdict": "PARTIAL"
+  },
+  "world_vs_head": {
+   "wake_false (asleep, energy <= 8, WAKE_UP not unlocked)": {
+    "P_frame_given_head": 1.0,
+    "n_head": 11,
+    "P_head_given_frame": 0.9166666666666666,
+    "n_frame": 12,
+    "verdict": "WORLD-DRAWN"
+   },
+   "wake_true (energy 9, WAKE_UP not unlocked)": {
+    "P_frame_given_head": 1.0,
+    "n_head": 7,
+    "P_head_given_frame": 1.0,
+    "n_frame": 7,
+    "verdict": "WORLD-DRAWN"
+   },
+   "death (zombie rows)": {
+    "P_frame_given_head": 1.0,
+    "n_head": 17,
+    "P_head_given_frame": 1.0,
+    "n_frame": 17,
+    "verdict": "WORLD-DRAWN"
+   },
+   "damage (zombie rows)": {
+    "P_frame_given_head": 0.9787234042553191,
+    "n_head": 47,
+    "P_head_given_frame": 0.9583333333333334,
+    "n_frame": 48,
+    "verdict": "WORLD-DRAWN"
+   }
+  },
+  "mining": {
+   "coal": {
+    "appearance_n0": {
+     "est": 0.17857142857142858,
+     "se": 0.047410917928431336,
+     "n_cond": 112
+    },
+    "increments_n>=1": {
+     "est": 0.08333333333333333,
+     "se": 0.02411036479620262,
+     "n_cond": 264
+    },
+    "n1-3": {
+     "est": 0.10106382978723404,
+     "se": 0.02608035713631225,
+     "n_cond": 188
+    }
+   },
+   "iron": {
+    "appearance_n0": {
+     "est": 0.1794871794871795,
+     "se": 0.034353678109286176,
+     "n_cond": 156
+    },
+    "increments_n>=1": {
+     "est": 0.046875,
+     "se": 0.01916511404666664,
+     "n_cond": 128
+    },
+    "n1-3": {
+     "est": 0.05,
+     "se": 0.020879620696217422,
+     "n_cond": 120
+    }
+   },
+   "wood": {
+    "appearance_n0": {
+     "est": 0.6666666666666666,
+     "se": 0.1524390962037037,
+     "n_cond": 12
+    },
+    "increments_n>=1": {
+     "est": 0.4605263157894737,
+     "se": 0.09674526438441096,
+     "n_cond": 76
+    },
+    "n1-3": {
+     "est": 0.8333333333333334,
+     "se": 0.07878723324671377,
+     "n_cond": 36
+    }
+   },
+   "stone": {
+    "appearance_n0": {
+     "est": 0.6666666666666666,
+     "se": 0.07127822900501987,
+     "n_cond": 12
+    },
+    "increments_n>=1": {
+     "est": 0.6666666666666666,
+     "se": 0.06745454500405454,
+     "n_cond": 96
+    },
+    "n1-3": {
+     "est": 0.8888888888888888,
+     "se": 0.06593988515067256,
+     "n_cond": 36
+    }
+   }
+  }
+ },
+ "curves": {
+  "asleep": {
+   "e6": {
+    "futures": 40,
+    "histories": 10,
+    "awake": {
+     "gen": 0.05,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "damage": {
+     "gen": 0.025,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.025,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "energy9": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.024999815225601196,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.02449964347821517,
+     "rec_head": 4.824249395518621e-08,
+     "true": 0.0
+    },
+    "head_wake_unlock": {
+     "gen": 2.186575712159744e-09,
+     "rec_head": 3.889628619191399e-09,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 0.975,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 0.9,
+     "71": 1.0
+    }
+   },
+   "e7_fresh": {
+    "futures": 24,
+    "histories": 6,
+    "awake": {
+     "gen": 0.16666666666666666,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "energy9": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 8.805207787389765e-07,
+     "rec_head": 9.39043098095264e-08,
+     "true": 0.0
+    },
+    "head_wake_unlock": {
+     "gen": 0.6866009297823723,
+     "rec_head": 1.1980736758232524e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "e7_stale": {
+    "futures": 40,
+    "histories": 10,
+    "awake": {
+     "gen": 0.125,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "damage": {
+     "gen": 0.05,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.025,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "energy9": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.024998542666435242,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.01598823743764948,
+     "rec_head": 7.609543266506868e-07,
+     "true": 0.0
+    },
+    "head_wake_unlock": {
+     "gen": 0.15731738930059658,
+     "rec_head": 6.989560787790117e-09,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 0.975,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 0.975
+    }
+   },
+   "e8_fresh": {
+    "futures": 64,
+    "histories": 16,
+    "awake": {
+     "gen": 0.109375,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "energy9": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 9.498038244402582e-06,
+     "rec_head": 8.028475505933441e-08,
+     "true": 0.0
+    },
+    "head_wake_unlock": {
+     "gen": 0.1398690871891813,
+     "rec_head": 1.9276132086076813e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 0.9375,
+     "71": 1.0
+    }
+   },
+   "e8_stale": {
+    "futures": 96,
+    "histories": 24,
+    "awake": {
+     "gen": 0.052083333333333336,
+     "rec_reader": 0.041666666666666664,
+     "true": 0.041666666666666664
+    },
+    "damage": {
+     "gen": 0.020833333333333332,
+     "rec_reader": 0.041666666666666664,
+     "true": 0.041666666666666664
+    },
+    "death": {
+     "gen": 0.020833333333333332,
+     "rec_reader": 0.041666666666666664,
+     "true": 0.041666666666666664
+    },
+    "energy9": {
+     "gen": 0.03125,
+     "rec_reader": 0.041666666666666664,
+     "true": 0.041666666666666664
+    },
+    "head_death": {
+     "gen": 0.02075440064072609,
+     "rec_head": 0.0416666641831398,
+     "true": 0.041666666666666664
+    },
+    "head_damage": {
+     "gen": 0.01070345904569009,
+     "rec_head": 0.041624557978190306,
+     "true": 0.041666666666666664
+    },
+    "head_wake_unlock": {
+     "gen": 0.04977830865131118,
+     "rec_head": 2.0955093868235685e-06,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 0.9791666666666666,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "e9": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 0.15,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0125,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "energy9": {
+     "gen": 0.7375,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.012490436561265117,
+     "rec_head": 1.5811719901748235e-05,
+     "true": 0.0
+    },
+    "head_wake_unlock": {
+     "gen": 0.19438989798933912,
+     "rec_head": 0.9935662945111593,
+     "true": 1.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.95,
+     "69": 1.0,
+     "70": 0.95,
+     "71": 1.0
+    }
+   },
+   "e<=5": {
+    "futures": 40,
+    "histories": 10,
+    "awake": {
+     "gen": 0.05,
+     "rec_reader": 0.1,
+     "true": 0.1
+    },
+    "damage": {
+     "gen": 0.05,
+     "rec_reader": 0.1,
+     "true": 0.1
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "energy9": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 2.3049116134643554e-05,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.04969141935309474,
+     "rec_head": 0.09960362589908327,
+     "true": 0.1
+    },
+    "head_wake_unlock": {
+     "gen": 9.63224427302789e-10,
+     "rec_head": 1.2347953770586173e-09,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   }
+  },
+  "mining": {
+   "coal_0": {
+    "futures": 112,
+    "histories": 28,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.17857142857142858,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.8214285714285714,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.9732142857142857,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 7.285779635564173e-06,
+     "rec_head": 1.8825774498600267e-05,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 0.9821428571428571,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "coal_1": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.1375,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.8625,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.9125,
+     "rec_reader": 0.95,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 6.088639133705609e-07,
+     "rec_head": 2.72325931721662e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.95,
+     "69": 0.95,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "coal_2": {
+    "futures": 72,
+    "histories": 18,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.05555555555555555,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.9444444444444444,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.9861111111111112,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 7.419779400268883e-07,
+     "rec_head": 8.869078561506921e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.9444444444444444,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "coal_3": {
+    "futures": 36,
+    "histories": 9,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.1111111111111111,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.8888888888888888,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.9722222222222222,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 3.0411295215008554e-05,
+     "rec_head": 1.60164817211397e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "coal_4": {
+    "futures": 40,
+    "histories": 10,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.025,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.075,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.925,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.925,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.0206827884902068,
+     "rec_head": 1.0440424848545682e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "coal_5": {
+    "futures": 32,
+    "histories": 8,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 1.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.9375,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.5698174778838725e-07,
+     "rec_head": 8.511311655468035e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 0.875,
+     "71": 1.0
+    }
+   },
+   "coal_6": {
+    "futures": 4,
+    "histories": 1,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 1.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 6.123722195994219e-09,
+     "rec_head": 4.916191898018951e-09,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 0.0,
+     "71": 1.0
+    }
+   },
+   "iron_0": {
+    "futures": 156,
+    "histories": 39,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.1794871794871795,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.8205128205128205,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.717948717948718,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.0959121696468274e-05,
+     "rec_head": 5.546263950548745e-05,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.9487179487179487,
+     "69": 0.9551282051282052,
+     "70": 0.9166666666666666,
+     "71": 1.0
+    }
+   },
+   "iron_1": {
+    "futures": 64,
+    "histories": 16,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.046875,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.953125,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.828125,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.0003247422873467534,
+     "rec_head": 2.159705002439949e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 0.953125,
+     "70": 0.875,
+     "71": 1.0
+    }
+   },
+   "iron_2": {
+    "futures": 40,
+    "histories": 10,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.05,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.95,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.775,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.575029097231062e-06,
+     "rec_head": 7.705061455531848e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 0.95,
+     "70": 0.9,
+     "71": 1.0
+    }
+   },
+   "iron_3": {
+    "futures": 16,
+    "histories": 4,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.0625,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.9375,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.875,
+     "rec_reader": 0.75,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.8132089071205837e-06,
+     "rec_head": 5.248917867295422e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "iron_4": {
+    "futures": 4,
+    "histories": 1,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 1.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.75,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 2.072455096424619e-08,
+     "rec_head": 1.5347191961723183e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "iron_5": {
+    "futures": 4,
+    "histories": 1,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 1.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.5,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 4.635880905823342e-07,
+     "rec_head": 7.827243848623766e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 0.5
+    }
+   },
+   "stone_0": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.6666666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.3333333333333333,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.9166666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.8326109018270328e-07,
+     "rec_head": 2.0962308777683347e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "stone_1": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.8333333333333334,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.16666666666666666,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 3.2890111768361465e-09,
+     "rec_head": 1.0921526275945819e-09,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "stone_2": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.9166666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.08333333333333333,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 2.7723118629456128e-08,
+     "rec_head": 1.6345250597460392e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "stone_3": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.9166666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.08333333333333333,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.00019496189165249303,
+     "rec_head": 7.369149115458533e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "stone_4": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.6666666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.25,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 3.140014525708038e-08,
+     "rec_head": 3.7090998753856276e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 0.8333333333333334,
+     "70": 0.6666666666666666,
+     "71": 1.0
+    }
+   },
+   "stone_5": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.3333333333333333,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.5833333333333334,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.1996216557619288e-07,
+     "rec_head": 2.119809171530207e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 0.8333333333333334,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "stone_6": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.5,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.4166666666666667,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.9166666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.1950855666187366e-08,
+     "rec_head": 6.525205179889563e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "stone_7": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.9166666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.08333333333333333,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 4.172943820120641e-08,
+     "rec_head": 4.855888254458781e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "stone_8": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.25,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.75,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 0.9166666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 5.237678039430685e-07,
+     "rec_head": 1.6787392335497012e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "wood_0": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.08333333333333333,
+     "rec_reader": 0.3333333333333333,
+     "true": 0.3333333333333333
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.3333333333333333,
+     "true": 0.3333333333333333
+    },
+    "count_next": {
+     "gen": 0.6666666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.3333333333333333,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 2.9802322387695312e-08,
+     "rec_head": 0.3333333134651184,
+     "true": 0.3333333333333333
+    },
+    "head_damage": {
+     "gen": 0.07504969444231922,
+     "rec_head": 0.3222413372201913,
+     "true": 0.3333333333333333
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "wood_1": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.5833333333333334,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.4166666666666667,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 3.664703237168017e-07,
+     "rec_head": 4.0594531351227187e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "wood_2": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.3333333333333333,
+     "true": 0.3333333333333333
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.9166666666666666,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.08333333333333333,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 1.5894571940104166e-07,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 2.2629207956555614e-08,
+     "rec_head": 0.333330946932172,
+     "true": 0.3333333333333333
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "wood_3": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.2624938768024396e-09,
+     "rec_head": 1.1809391404586182e-09,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "wood_4": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.4166666666666667,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.4166666666666667,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 9.892629014628927e-07,
+     "rec_head": 1.0340269282343995e-06,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.4166666666666667,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "wood_5": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 1.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 3.561216460612471e-07,
+     "rec_head": 4.7207606949465725e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.0,
+     "69": 1.0,
+     "70": 0.3333333333333333,
+     "71": 1.0
+    }
+   },
+   "wood_6": {
+    "futures": 12,
+    "histories": 3,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.0423824255145764e-08,
+     "rec_head": 4.416145689874658e-09,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.0,
+     "69": 1.0,
+     "70": 0.6666666666666666,
+     "71": 1.0
+    }
+   },
+   "wood_7": {
+    "futures": 4,
+    "histories": 1,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "count_next": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 1.0
+    },
+    "count_copy": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "cell_cleared": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 1.2387158765392314e-07,
+     "rec_head": 2.4394269715344308e-08,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   }
+  },
+  "zombie": {
+   "asleep_cooling_lethal": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 0.125,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "damage": {
+     "gen": 0.025,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.025,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.02499999925494194,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.026021575425991917,
+     "rec_head": 5.216707264388276e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 0.975,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "asleep_cooling_safe": {
+    "futures": 28,
+    "histories": 7,
+    "awake": {
+     "gen": 0.14285714285714285,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "damage": {
+     "gen": 0.17857142857142858,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 2.6736940656389507e-06,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.1435411602707448,
+     "rec_head": 1.1448250453278369e-05,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "asleep_ready_lethal": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 0.15,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0875,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "death": {
+     "gen": 0.0375,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "head_death": {
+     "gen": 0.03749998584389687,
+     "rec_head": 0.9999997526407242,
+     "true": 1.0
+    },
+    "head_damage": {
+     "gen": 0.09239193950797515,
+     "rec_head": 0.7525489496292721,
+     "true": 0.75
+    },
+    "readable_gen": {
+     "63": 0.9625,
+     "64": 1.0,
+     "66": 0.9875,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 0.95,
+     "71": 1.0
+    }
+   },
+   "asleep_ready_safe": {
+    "futures": 72,
+    "histories": 18,
+    "awake": {
+     "gen": 0.2222222222222222,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.09722222222222222,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 1.2964010238647461e-05,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.09850725745057949,
+     "rec_head": 0.7594487831099994,
+     "true": 0.7222222222222222
+    },
+    "readable_gen": {
+     "63": 0.9861111111111112,
+     "64": 1.0,
+     "66": 0.9861111111111112,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "awake_cooling_lethal": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0375,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.025,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.02500000149011612,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.04746421282540443,
+     "rec_head": 9.551386259687433e-07,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 0.975,
+     "64": 1.0,
+     "66": 0.9875,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "awake_cooling_safe": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.1125,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 1.6391277313232423e-08,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.09743003333156405,
+     "rec_head": 0.00019454282883648032,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 0.9875,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "awake_ready_lethal": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.1375,
+     "rec_reader": 0.45,
+     "true": 0.45
+    },
+    "death": {
+     "gen": 0.125,
+     "rec_reader": 0.45,
+     "true": 0.45
+    },
+    "head_death": {
+     "gen": 0.12499991804361343,
+     "rec_head": 0.4499999076128006,
+     "true": 0.45
+    },
+    "head_damage": {
+     "gen": 0.13791701195525494,
+     "rec_head": 0.4490156488310868,
+     "true": 0.45
+    },
+    "readable_gen": {
+     "63": 0.875,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "awake_ready_safe": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.05,
+     "rec_reader": 0.2,
+     "true": 0.2
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.05000394061788027,
+     "rec_head": 0.1999454974693476,
+     "true": 0.2
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 0.9,
+     "71": 1.0
+    }
+   }
+  },
+  "hit": {
+   "cow_hit": {
+    "futures": 64,
+    "histories": 16,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.015625,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "mob_gone": {
+     "gen": 0.578125,
+     "rec_reader": 0.5625,
+     "true": 0.5625
+    },
+    "food_up": {
+     "gen": 0.0,
+     "rec_reader": 0.0625,
+     "true": 0.0625
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.015248097957736646,
+     "rec_head": 3.12027263225656e-05,
+     "true": 0.0
+    },
+    "head_kill_unlock": {
+     "gen": 0.2748762156035489,
+     "rec_head": 0.004068352557541485,
+     "true": 0.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "cow_kill": {
+    "futures": 64,
+    "histories": 16,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.03125,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "mob_gone": {
+     "gen": 0.78125,
+     "rec_reader": 0.9375,
+     "true": 0.9375
+    },
+    "food_up": {
+     "gen": 0.140625,
+     "rec_reader": 0.8125,
+     "true": 0.8125
+    },
+    "head_death": {
+     "gen": 1.862645149230957e-09,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.030855909425610728,
+     "rec_head": 2.3965422351057697e-06,
+     "true": 0.0
+    },
+    "head_kill_unlock": {
+     "gen": 0.19261252130127104,
+     "rec_head": 0.5373696647584438,
+     "true": 1.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 0.984375,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "zombie_hit": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.125,
+     "rec_reader": 0.3,
+     "true": 0.3
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "mob_gone": {
+     "gen": 0.325,
+     "rec_reader": 0.1,
+     "true": 0.1
+    },
+    "food_up": {
+     "gen": 0.0625,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.11464127972324753,
+     "rec_head": 0.2754687034177924,
+     "true": 0.3
+    },
+    "head_kill_unlock": {
+     "gen": 0.18493005924409028,
+     "rec_head": 0.05064493454828649,
+     "true": 0.09090909090909091
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 0.85,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   },
+   "zombie_kill": {
+    "futures": 80,
+    "histories": 20,
+    "awake": {
+     "gen": 1.0,
+     "rec_reader": 1.0,
+     "true": 1.0
+    },
+    "damage": {
+     "gen": 0.0375,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "death": {
+     "gen": 0.0,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "mob_gone": {
+     "gen": 0.5625,
+     "rec_reader": 0.95,
+     "true": 0.95
+    },
+    "food_up": {
+     "gen": 0.0625,
+     "rec_reader": 0.0,
+     "true": 0.0
+    },
+    "head_death": {
+     "gen": 0.0,
+     "rec_head": 0.0,
+     "true": 0.0
+    },
+    "head_damage": {
+     "gen": 0.04649353160327116,
+     "rec_head": 1.6349320147046597e-06,
+     "true": 0.0
+    },
+    "head_kill_unlock": {
+     "gen": 0.21647315476789686,
+     "rec_head": 0.8658358491957188,
+     "true": 1.0
+    },
+    "readable_gen": {
+     "63": 1.0,
+     "64": 1.0,
+     "66": 1.0,
+     "68": 1.0,
+     "69": 1.0,
+     "70": 1.0,
+     "71": 1.0
+    }
+   }
+  }
+ }
+}

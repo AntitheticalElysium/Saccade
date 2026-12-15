@@ -1,0 +1,72 @@
+{
+  "training_examples": 3868,
+  "train_phase_counts": [
+    1024,
+    1024,
+    1024,
+    288,
+    128,
+    380
+  ],
+  "rows": [
+    {
+      "game": "pc4-dev-000004-0",
+      "factual_right": 138,
+      "frames": 150,
+      "factual_active_right": 105,
+      "factual_active": 117,
+      "dream_active": 78,
+      "dream_active_when_factual_active": 45,
+      "phase_counts": [
+        78,
+        40,
+        24,
+        8,
+        0,
+        0
+      ]
+    },
+    {
+      "game": "pc4-dev-000016-0",
+      "factual_right": 13,
+      "frames": 16,
+      "factual_active_right": 13,
+      "factual_active": 16
+    },
+    {
+      "game": "pc4-dev-000065-0",
+      "factual_right": 14,
+      "frames": 16,
+      "factual_active_right": 14,
+      "factual_active": 16
+    },
+    {
+      "game": "pc4-dev-000034-0",
+      "factual_right": 16,
+      "frames": 16,
+      "factual_active_right": 16,
+      "factual_active": 16
+    },
+    {
+      "game": "pc4-dev-000029-0",
+      "factual_right": 11,
+      "frames": 16,
+      "factual_active_right": 11,
+      "factual_active": 16
+    },
+    {
+      "game": "pc4-dev-000057-0",
+      "factual_right": 12,
+      "frames": 16,
+      "factual_active_right": 12,
+      "factual_active": 16
+    },
+    {
+      "game": "pc4-dev-000028-0",
+      "factual_right": 14,
+      "frames": 16,
+      "factual_active_right": 14,
+      "factual_active": 16
+    }
+  ]
+}

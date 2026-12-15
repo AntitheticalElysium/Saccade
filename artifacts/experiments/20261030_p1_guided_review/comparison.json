@@ -1,0 +1,128 @@
+{
+  "launcher_unguided_matches_historical_update25": true,
+  "canonical_vs_unguided_max_metric_difference_25_updates": {
+    "grad_norm": 2.6702880859375e-05,
+    "g1": 2.384185791015625e-07,
+    "change": 1.6093254089355469e-06,
+    "tsp": 9.5367431640625e-07,
+    "rec": 4.76837158203125e-07,
+    "reward": 2.1457672119140625e-05,
+    "cont": 2.3245811462402344e-06
+  },
+  "resumed-short_r2": {
+    "model": {
+      "max_abs": 8.833780884742737e-05,
+      "squared_difference": 1.564597736408156e-06,
+      "squared_reference": 33442.830140571,
+      "floating_tensors": 222,
+      "exact": false,
+      "relative_l2": 6.839901337819317e-06
+    },
+    "opt": {
+      "max_abs": 4.1476450860500336e-06,
+      "squared_difference": 1.8839800715904554e-09,
+      "squared_reference": 5425.167064141108,
+      "floating_tensors": 651,
+      "exact": false,
+      "relative_l2": 5.892934229999354e-07
+    },
+    "streams": {
+      "max_abs": 0.0,
+      "squared_difference": 0.0,
+      "squared_reference": 0.0,
+      "floating_tensors": 0,
+      "exact": true,
+      "relative_l2": 0.0
+    },
+    "carry": {
+      "max_abs": 0.021484375,
+      "squared_difference": 1.8182034143750534,
+      "squared_reference": 47913.299242334964,
+      "floating_tensors": 12,
+      "exact": false,
+      "relative_l2": 0.006160177073668513
+    },
+    "cache": {
+      "max_abs": 0.05366969108581543,
+      "squared_difference": 2.2577639035365857,
+      "squared_reference": 36608.51231373127,
+      "floating_tensors": 1,
+      "exact": false,
+      "relative_l2": 0.007853228290897083
+    },
+    "state": {
+      "max_abs": 0.0,
+      "squared_difference": 0.0,
+      "squared_reference": 0.0,
+      "floating_tensors": 0,
+      "exact": true,
+      "relative_l2": 0.0
+    },
+    "rng": {
+      "max_abs": 0.0,
+      "squared_difference": 0.0,
+      "squared_reference": 0.0,
+      "floating_tensors": 0,
+      "exact": true,
+      "relative_l2": 0.0
+    }
+  },
+  "resume-existing_r2": {
+    "model": {
+      "max_abs": 1.5390105545520782e-06,
+      "squared_difference": 1.5154042512973783e-09,
+      "squared_reference": 33442.830140571,
+      "floating_tensors": 222,
+      "exact": false,
+      "relative_l2": 2.1286915643584894e-07
+    },
+    "opt": {
+      "max_abs": 1.9618310034275055e-06,
+      "squared_difference": 9.443502145607946e-11,
+      "squared_reference": 5425.167064141108,
+      "floating_tensors": 651,
+      "exact": false,
+      "relative_l2": 1.3193498845715833e-07
+    },
+    "streams": {
+      "max_abs": 0.0,
+      "squared_difference": 0.0,
+      "squared_reference": 0.0,
+      "floating_tensors": 0,
+      "exact": true,
+      "relative_l2": 0.0
+    },
+    "carry": {
+      "max_abs": 0.0078125,
+      "squared_difference": 0.08009273686309364,
+      "squared_reference": 47913.299242334964,
+      "floating_tensors": 12,
+      "exact": false,
+      "relative_l2": 0.001292910697293055
+    },
+    "cache": {
+      "max_abs": 0.035515546798706055,
+      "squared_difference": 0.30350449755785325,
+      "squared_reference": 36608.51231373127,
+      "floating_tensors": 1,
+      "exact": false,
+      "relative_l2": 0.0028793305510018356
+    },
+    "state": {
+      "max_abs": 0.0,
+      "squared_difference": 0.0,
+      "squared_reference": 0.0,
+      "floating_tensors": 0,
+      "exact": true,
+      "relative_l2": 0.0
+    },
+    "rng": {
+      "max_abs": 0.0,
+      "squared_difference": 0.0,
+      "squared_reference": 0.0,
+      "floating_tensors": 0,
+      "exact": true,
+      "relative_l2": 0.0
+    }
+  }
+}

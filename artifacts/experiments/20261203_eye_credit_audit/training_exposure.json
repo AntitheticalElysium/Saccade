@@ -1,0 +1,36 @@
+{
+  "all": {
+    "frames": 3072000,
+    "unique_frames": 2125361,
+    "night_frames": 1022440,
+    "expected_night_creature_draws": {
+      "map_only": {
+        "eligible": 776052,
+        "uniform": 145800.6530612245,
+        "fixed": 29160.130612244913
+      },
+      "all_overlaps": {
+        "eligible": 776052,
+        "uniform": 173697.20408163255,
+        "fixed": 86618.64081632653
+      }
+    }
+  },
+  "after_collapse": {
+    "frames": 2918400,
+    "unique_frames": 2090276,
+    "night_frames": 971474,
+    "expected_night_creature_draws": {
+      "map_only": {
+        "eligible": 737390,
+        "uniform": 138446.693877551,
+        "fixed": 27689.33877551021
+      },
+      "all_overlaps": {
+        "eligible": 737390,
+        "uniform": 164870.73469387754,
+        "fixed": 82045.34693877555
+      }
+    }
+  }
+}

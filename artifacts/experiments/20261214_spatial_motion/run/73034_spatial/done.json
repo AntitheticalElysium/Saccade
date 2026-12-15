@@ -1,0 +1,19 @@
+{
+  "seed": 73034,
+  "arm": "spatial",
+  "updates": 280,
+  "short": 256,
+  "long": 24,
+  "frames": 360448,
+  "peak_GiB": 3.620542049407959,
+  "seconds_since_resume": 821.9304316349999,
+  "resumed": 0,
+  "initial_sha": "5e7a6858fc63f756c31aa5ab9782eead63266bb00864ec4b854af8bb9d0e4228",
+  "delta_norms": {
+    "perception.p_out.weight": 0.001790544018149376,
+    "denoiser.blocks.3.attn.qkv.weight": 0.4361748695373535,
+    "denoiser.blocks.7.attn.qkv.weight": 0.5306401252746582,
+    "denoiser.out.0.weight": 0.011553380638360977,
+    "denoiser.place.stores.0.W1.weight": 0.12495819479227066
+  }
+}

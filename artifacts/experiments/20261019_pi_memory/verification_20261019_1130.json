@@ -1,0 +1,124 @@
+{
+  "time": "2026-10-19T11:29:25.552210+11:00",
+  "complete_comparative_study": false,
+  "native_completed": 4,
+  "native_expected": 6,
+  "native_missing": [
+    "long63_s2_u3000.pt",
+    "short15_s2_u3000.pt"
+  ],
+  "native": {
+    "long63_s1_u3000.pt": {
+      "sha256": "0ae4b0b181cb244c88c4bcb4fd6f25cbd4ee025cb8d855a98c74bd553f0a3e47",
+      "unchanged_weights": true,
+      "BN_modules": 0,
+      "causal_future_effect": 0.0,
+      "M": 8
+    },
+    "parent_s1_u0000.pt": {
+      "sha256": "51e50510e851c6480f8a8687fd75e0bb5ef2f2e11cdecf9114e06eaf248028d7",
+      "unchanged_weights": true,
+      "BN_modules": 0,
+      "causal_future_effect": 0.0,
+      "M": 8
+    },
+    "parent_s2_u0000.pt": {
+      "sha256": "a0d0316fe6b526e55a2f117d143fea78d928623373211f65d8ddc0856f826253",
+      "unchanged_weights": true,
+      "BN_modules": 0,
+      "causal_future_effect": 0.0,
+      "M": 8
+    },
+    "short15_s1_u3000.pt": {
+      "sha256": "41a02a1249d5b11f60241f94ef060803c8898fc906e6eca98941816e853f9a01",
+      "unchanged_weights": true,
+      "BN_modules": 0,
+      "causal_future_effect": 0.0,
+      "M": 8
+    }
+  },
+  "unique_DEV_episodes": 145,
+  "data_partition_episodes": {
+    "FIT": 6241,
+    "CAL": 744,
+    "AUDIT": 770
+  },
+  "length15_reader_episodes": {
+    "FIT": 2720,
+    "CAL": 353,
+    "AUDIT": 329
+  },
+  "all_partitions_pairwise_disjoint": true,
+  "DEV_disjoint_from_all_continuation_and_reader_episodes": true,
+  "TRAIN_AUDIT_previously_seen_by_original_world": true,
+  "completed_native_source_files_verified": {
+    "artifacts/experiments/20261019_pi_memory/PROTOCOL.md": "5c69a9cb30faa4fe50301f0bd20bc7f90b963c03404ef030bdeed19787ff7acd",
+    "artifacts/experiments/20261019_pi_memory/TARGET_SAMPLING_AMENDMENT.md": "37bd4e6c6ca799e035e52ec1c54e0ca4e28dcb26cdec96044ee0d107e199ea4a",
+    "artifacts/experiments/20261019_pi_memory/common.py": "7df75f29a899af048532c80de694af668a2ad1a42d82594b71ebf98371b0e565",
+    "artifacts/experiments/20261019_pi_memory/context_world.py": "c6e4c6cb7316738970d176244ffba4456826cd3748fd467ed1969aba73fb8ad0",
+    "artifacts/experiments/20261015_whiteboard/pi_model.py": "93ba5f85e68d1f41c74b823fdd338045e45a1153a54f5aed3b3af941453d2ed7",
+    "artifacts/experiments/20261015_whiteboard/pi_train.py": "0689cdab49eddf251731af580903c1a9a9ba2c2d47ed8e5f10cb0573412145e1",
+    "artifacts/experiments/20261012_oracle/direct_train.py": "3154451904d99ad104f4982bae9d76b5cc77a8f2f8f0cdb3c75e833903eaf42c",
+    "artifacts/experiments/20260927_levers/tworld.py": "2c31cce7eff9ceb58a59d3244180656f5d9b3ea36d7be96a9801ae7e860df935",
+    "artifacts/experiments/20261012_oracle/transport_model.py": "ed6b7cb872e6f14e01fe1614071fbfcd165f727f22860cd2ceaaae316f6258de",
+    "artifacts/experiments/20261012_oracle/transport_ic_train.py": "1857ef351d98f7f44aa1e62e221742d2eb021da8d49886b6428171b3bc19fefc",
+    "artifacts/experiments/20261012_oracle/loss_intervention.py": "4c6d0905ee69af4c24b0a71082f9830391da8fc949cbcf2d84811ca1635e13f8",
+    "artifacts/experiments/20261012_oracle/direct_model.py": "0848d726568af3eac44c449fa0afa3dffa963828fa3d42a841d70ea417dfd75e",
+    "artifacts/experiments/20261012_oracle/paired_model.py": "414a7c959db8b4d6a3db0ccb8badfcc6c4405358f3b8ded4c0eea35acac81c86",
+    "artifacts/experiments/20260921_readout_ladder/spatial.py": "89e055243d5378166fafd083f5055c05d5e4762e7a72ac2a954c48dbfefd8f81",
+    "d4mj/train.py": "95af8574bb7621813c122cb775e214fac3d629690e286561338fef485b2f5234",
+    "d4mj/mamba_recurrence.py": "8de9df2578d7bf45c9d98acaf51c99d03ca9185c641f8b09ae107370133bf4c0",
+    "artifacts/experiments/20261019_pi_memory/evaluate_gpu.py": "6621e337b4da431d2ab14f152e83d77f0854fdc706c77c7ebddc7dfdcd3bab46",
+    "artifacts/eda/pi_memory_v1/training/s1_long63/pi_u3000.pt": "fce54e09864603fa0be6faccb6d5403b4b0935bf9c88cde0114bf5e5818833e4",
+    "artifacts/eda/pi_memory_v1/evaluation/tokens.pt": "ddde53bcc196b8a646ffa32af7df0cdfb3d3ab78a0355946206b71064272dbc3",
+    "artifacts/eda/pi_memory_v1/evaluation/frames_truth.pt": "2c1cec899a47d490464322ae65b99203df4bc4c7de67573df208c33eb0a0efcd",
+    "artifacts/eda/oracle_v1/snap_bank_readers.pt": "383987552d405404d1a4a9441d100f4cc02fc092423d4294b587f454ac49c1ce",
+    "artifacts/eda/oracle_v1/learned_innovation/eval_u3000_h01/mob_heads.pt": "890f2332af3cf35aacb0c65390971b2e7c10fe22439a9a610ca0ccfd6777fff1",
+    "artifacts/experiments/20261012_oracle/direct_coherence.py": "fb3edcd578697a6618843465286434d9a172b57ee9236dd00cf80387c377d5ea",
+    "artifacts/experiments/20260927_levers/scroll.py": "32f21939825d3e3bc84b3442234baead507934cd0d4c36ac76a6c821fbdc99dc",
+    "artifacts/eda/oracle_v1/transport/pi_seed1/pi_u3000.pt": "2edf99ab7b495cf5249770c62d38970e65d7c5f3f51b2425eac2a9c33edb23d7",
+    "artifacts/eda/oracle_v1/transport/pi_seed2/pi_u3000.pt": "2ab0f6957c5d139a96902e16c62e5ce60d70767de7dbbbc04a448d037a6312ef",
+    "artifacts/eda/pi_memory_v1/training/s1_short15/pi_u3000.pt": "26b98ff878ac91d0fd0d55bb296ef14304a98aab307b420e7d068ef0b0959751"
+  },
+  "queue_source_pins_verified": {
+    "artifacts/experiments/20261019_pi_stochastic/mechanics_gpu.py": "9c57561db621ee163e0e6a2e0d63df4743470c4a80e896ec3b958b16cfb1ad9f",
+    "artifacts/experiments/20261019_pi_stochastic/model.py": "99c95bf0f339453233f07c389b388530a1d571ee205aabcde9b30bb6166e808d",
+    "artifacts/experiments/20261019_pi_stochastic/evaluate_gpu.py": "014aeb0d014258d469f5e8780a9f2c3dfdddb5664aa9ec6dd53901cda6746532",
+    "artifacts/experiments/20261019_pi_stochastic/audit_gpu.py": "b316dbedfb8ddb93a54d82b1c5bc2cbf051d26c494414ae43fb1fb48901f3280",
+    "artifacts/experiments/20261019_pi_stochastic/train_gpu.py": "a029103d3d7a7a014cd19dede768659fa14cae3d9cc273e59129b4c77d9e6b3d",
+    "artifacts/experiments/20261019_pi_stochastic/after_memory.py": "5c3213dca9a878ff2ba3cbb38f852d2ffc4fac4766ae96aa9004d0fa36f36d5a",
+    "artifacts/experiments/20261019_pi_stochastic/schedule_gpu.py": "cba39da4cfac994ecf70e5ae1cf6dd90b1252aa2eae20ccb7a4c4d658d877e08",
+    "artifacts/experiments/20261019_pi_stochastic/common.py": "d1ba724be8994887b823f204924d371b7e913bbb94922ba8b70eb26a485568a4",
+    "artifacts/experiments/20261019_pi_stochastic/math_cpu.py": "9c771294864b80bfb0852a8b1dfd0b9cda4282912b4e2a4a5972c12b45647a58",
+    "artifacts/experiments/20261019_pi_stochastic/features_gpu.py": "a0d53315c2d4b4f00ada242c9917f7ec0da560f5fe5fcb40a60445e13193c8a8",
+    "artifacts/experiments/20261019_pi_stochastic/metrics_cpu.py": "adaddb25a92280bd27ac55eaff87dc8d7507d5e35bfa261f7211d4c68e9269a6",
+    "artifacts/experiments/20261019_pi_stochastic/score_cpu.py": "981815a08830e0c86224ad75128d9fd9f76e2601672165a611902c61e8714c43",
+    "artifacts/experiments/20261019_pi_stochastic/PROTOCOL.md": "e787f8bc1abb922fa85facb3b0421ede3656b4c469e47d59278147a8592b5b9b",
+    "artifacts/experiments/20261019_pi_stochastic/SOLVER_AMENDMENT.md": "0d35bd1629bdeb74727083f2f6bf92b529f43eaf5208f16845ba3807380ae9a2",
+    "artifacts/experiments/20261019_pi_stochastic/math.json": "2f929c2630e32a0eef23e18a671160ec71c495136ccdba2824038bf1a5a9634d",
+    "artifacts/experiments/20261019_pi_stochastic/metrics.json": "98d834bd147a8421ed86126e366b08c0dd9f6c2265c45c9c8d0a5aa7554398ca",
+    "artifacts/experiments/20261019_pi_memory/common.py": "7df75f29a899af048532c80de694af668a2ad1a42d82594b71ebf98371b0e565",
+    "artifacts/experiments/20261019_pi_memory/context_world.py": "c6e4c6cb7316738970d176244ffba4456826cd3748fd467ed1969aba73fb8ad0",
+    "artifacts/experiments/20261019_pi_memory/train_gpu.py": "d6a04240467dd01ac52562c2635aa781daf3a2133542b2135059ac32a0b63c7f",
+    "artifacts/experiments/20261019_pi_memory/evaluate_gpu.py": "6621e337b4da431d2ab14f152e83d77f0854fdc706c77c7ebddc7dfdcd3bab46",
+    "artifacts/experiments/20261019_pi_memory/schedule_gpu.py": "decff548e2077f00580970483ef864008f45603145ad334f86105c161be323c5",
+    "artifacts/experiments/20261019_pi_memory/audit_gpu.py": "772e814fed8cb5e849560f4e7fc68ea974adf5068b672b3382bfc42a11ec8b9c",
+    "artifacts/experiments/20261019_pi_memory/score_cpu.py": "50ae522bac47f40dff8d5b2d5503ffabfde8696d7fc18a57e385ebecee76ab45",
+    "artifacts/experiments/20261019_pi_memory/belief_features_gpu.py": "f9f493541bfaa726b9e6caabb318886c8136219b71b580eb9b828661d28f7586",
+    "artifacts/experiments/20261019_pi_memory/belief_fit_cpu.py": "18c875897168f811e88d3df39816d9974cdab8120f95b2295034613f5b3021cd",
+    "artifacts/experiments/20261019_pi_memory/finish_gpu.py": "239d37485e3675200650e3f5a91ecd0b2fdde42098a4157e163856350c4b5965",
+    "artifacts/experiments/20261019_pi_memory/PROTOCOL.md": "5c69a9cb30faa4fe50301f0bd20bc7f90b963c03404ef030bdeed19787ff7acd",
+    "artifacts/experiments/20261019_pi_memory/TARGET_SAMPLING_AMENDMENT.md": "37bd4e6c6ca799e035e52ec1c54e0ca4e28dcb26cdec96044ee0d107e199ea4a",
+    "artifacts/experiments/20261019_pi_memory/mechanics.json": "7f2f78df853a32be47a308153c035c7d615689561357a41d684a386bcbeb243e"
+  },
+  "positive_control_drink": {
+    "n": 2320,
+    "positive": 88,
+    "episodes": 88,
+    "prevalence": 0.03793103448275862,
+    "AUROC": 0.9998930840664711,
+    "AP": 0.9970011964141922,
+    "MSE": 0.0040750992335451515
+  },
+  "CUDA_initialized": false
+}

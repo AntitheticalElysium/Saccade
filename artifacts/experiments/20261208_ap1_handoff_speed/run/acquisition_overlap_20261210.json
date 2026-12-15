@@ -1,0 +1,93 @@
+{
+  "source": "artifacts/experiments/20261208_craftax_eye_only/run/train/predictive_gaze.bin",
+  "phase": "final 500 chunks, served 4500 snapshot, 80% mixture",
+  "total_frames": 512000,
+  "noninitial_frames": 510276,
+  "episode_resets": 1724,
+  "tiny_negative_rounded_pure": 538,
+  "summary": {
+    "mix": {
+      "marginal_max": 0.10101396107204728,
+      "modal": 17,
+      "marginal_entropy": 3.7715401044803527,
+      "same_history_repeat": 0.09791870810959119,
+      "same_history_step_cells": 2.686949790302983
+    },
+    "pure": {
+      "marginal_max": 0.12120228823746662,
+      "modal": 17,
+      "marginal_entropy": 3.715777107899364,
+      "same_history_repeat": 0.1173748539051261,
+      "same_history_step_cells": 2.5626226449205434
+    },
+    "behavior_entropy": 3.084519608283766,
+    "pure_entropy_same_histories": 2.668245689281896,
+    "single_step_total_variation_estimate": 0.10605329074016882,
+    "pure_to_mix_same_history_KL": 0.06714835486523857
+  },
+  "blocks": {
+    "1": {
+      "blocks": 512000,
+      "game_instances": 1740,
+      "mean": 0.9996583859423991,
+      "relative_ess": 0.917085604042425,
+      "p99": 1.243428995266824,
+      "maximum": 1.2436548198738313,
+      "zero": 0.00105078125
+    },
+    "4": {
+      "blocks": 127329,
+      "game_instances": 1740,
+      "mean": 0.9966550486634129,
+      "relative_ess": 0.6913416197144452,
+      "p99": 2.376467433838936,
+      "maximum": 2.3922043015677574,
+      "zero": 0.003848298502305052
+    },
+    "8": {
+      "blocks": 63235,
+      "game_instances": 1740,
+      "mean": 0.9927778679432199,
+      "relative_ess": 0.4549810177589383,
+      "p99": 5.073049618232954,
+      "maximum": 5.72142568909276,
+      "zero": 0.006958171898473946
+    },
+    "16": {
+      "blocks": 31190,
+      "game_instances": 1738,
+      "mean": 0.9805708266455211,
+      "relative_ess": 0.17893565900793226,
+      "p99": 10.669351074539636,
+      "maximum": 32.56050629334944,
+      "zero": 0.012055145880089772
+    },
+    "24": {
+      "blocks": 20488,
+      "game_instances": 1737,
+      "mean": 1.009550558931491,
+      "relative_ess": 0.06086365190187194,
+      "p99": 12.712057611344116,
+      "maximum": 144.94886977884667,
+      "zero": 0.016839125341663413
+    },
+    "32": {
+      "blocks": 15166,
+      "game_instances": 1737,
+      "mean": 1.0170001217135738,
+      "relative_ess": 0.015619781245656245,
+      "p99": 12.175753201905913,
+      "maximum": 464.31502924918755,
+      "zero": 0.021165765528155085
+    },
+    "64": {
+      "blocks": 7124,
+      "game_instances": 1588,
+      "mean": 0.9704413093818632,
+      "relative_ess": 0.0033447295567335324,
+      "p99": 9.831211049256874,
+      "maximum": 1051.159671447099,
+      "zero": 0.03958450308815272
+    }
+  }
+}

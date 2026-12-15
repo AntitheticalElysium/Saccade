@@ -1,0 +1,58 @@
+{
+  "checkpoint": "artifacts/experiments/20261207_ap1p4_finetune/run/regraded/ckpt_33.pt",
+  "sha256": "0a957e4c8b6c691c9e80ed3415aa30dd64806bd59c3f4f5397938f19754a72d9",
+  "training_frames": 1944,
+  "calibration_frames": 476,
+  "heldout_frames": 476,
+  "old_bundle": {
+    "frames": 476,
+    "player": {
+      "visible": 345,
+      "misses": 32,
+      "false": 12,
+      "within8": 309
+    },
+    "ghosts": {
+      "visible": 1056,
+      "misses": 31,
+      "false": 10,
+      "within8": 995
+    },
+    "phase": 0.28991596638655465,
+    "lives": 0.9978991596638656
+  },
+  "calibrated_input": {
+    "frames": 476,
+    "player": {
+      "visible": 345,
+      "misses": 6,
+      "false": 16,
+      "within8": 330
+    },
+    "ghosts": {
+      "visible": 1056,
+      "misses": 2,
+      "false": 25,
+      "within8": 1044
+    },
+    "phase": 0.865546218487395,
+    "lives": 0.9957983193277311
+  },
+  "refitted": {
+    "frames": 476,
+    "player": {
+      "visible": 345,
+      "misses": 7,
+      "false": 23,
+      "within8": 333
+    },
+    "ghosts": {
+      "visible": 1056,
+      "misses": 4,
+      "false": 7,
+      "within8": 1039
+    },
+    "phase": 0.8949579831932774,
+    "lives": 0.9978991596638656
+  }
+}

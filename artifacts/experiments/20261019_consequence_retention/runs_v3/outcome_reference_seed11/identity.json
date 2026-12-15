@@ -1,0 +1,33 @@
+{
+  "arm": "outcome_reference",
+  "seed": 11,
+  "initial_sha256": "b3e0ea387aadd61bb747f6e3e0ee18245b2cc7ed045233c38a325e49534c28e2",
+  "source_data_sha256": {
+    "study.py": "d30651c52a07569269992718f0a260d847e9ec77c6f749bf0eaf45d7297866ef",
+    "study_v3.py": "d3dcb9bc5f2057b4c151f299dfb0252d28531393ca0d2b9f5edc8d54df143988",
+    "IMPLEMENTATION_AMENDMENT.md": "fa292d443d164a9757bb94fcead61b37ef587796e67985b2a9612c6bea8f8a36",
+    "REPRESENTATION_ONLY_AMENDMENT.md": "0c79736b0b1c329910b4427071c469723088aa5a08e7df276bd895eb9d32282e",
+    "PROTOCOL.md": "fcf7dab0924400aeedb77ac7a6a6875685ddba45387faf5f6f351fa852dc5607",
+    "PROOF.md": "7ae1fa5a0a6db0e4aac8faf5e22ff0cfc12f2ceb0cd9d11a990b259037942303",
+    "data_manifest.json": "f4a6f2467452f473bbf348a57ce1361f8e942484d872585097ad8bb724bf24ca",
+    "data/train_audit.npz": "395b8b106b048a6a572106b2725d57caca4864b527857fafb241fa8a7ff4f79f",
+    "data/test32_audit.npz": "6868af35f7237b34613fa80580167817441b8693bf0f08d49f62e784bd115dd9",
+    "data/cal_audit.npz": "47446ae812a1c0486ca01aa164acb92ab1d9212978aeb60c71e4ffc6eb4b6125",
+    "data/test16_observations.npz": "b5a99ee31339df04558af17931ea37c42c4510ca0218025c06c0584d84ccaaeb",
+    "data/cal_observations.npz": "8ac8cfbf86a66929fe30777b20029c347c5979ca0ea42a1d69ee4de70a01018c",
+    "data/dev_observations.npz": "22a82063832dfa7b190fb681542be7fc2e89b4ec964218f947c813f80f9ef432",
+    "data/train_observations.npz": "5da282f7c9e8ffcb9014b8d5697a8794d16d8d34733737797fe781f73b186a07",
+    "data/test32_observations.npz": "324bdd358b1c021a2e5f6c0f115bd3ec2992c006761c724e9470253d21b345ee",
+    "data/test16_audit.npz": "7c8e65b62d38c7911f02adf1095f8d13c1fae07970036ebc5a87f453917699e9",
+    "data/dev_audit.npz": "bda69b1c5a8a08c5569e8c0b30efea8c92d6b4f1f586e760321c00d472487c97"
+  },
+  "parameters": 543,
+  "device": "cpu",
+  "torch": "2.13.0+cu130",
+  "deployed_memory": "learned history attention internally; sampled one-bit terminal representation; no probability vector passed to heads/policy",
+  "registered_steps": 4000,
+  "thresholds": [
+    0.0,
+    0.0
+  ]
+}

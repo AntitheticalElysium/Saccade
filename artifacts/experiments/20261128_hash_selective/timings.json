@@ -1,0 +1,120 @@
+{
+  "support": {
+    "max": 23,
+    "mean": 8.611088752746582,
+    "median": 8.0,
+    "p99": 16.0,
+    "phase_count": 176400
+  },
+  "support_padded": 32,
+  "forward": [
+    {
+      "method": "dense",
+      "accepted_slots": 0,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.01603118361496551,
+      "hours": 0.11399952792864362,
+      "peak_gib": 1.3084206581115723
+    },
+    {
+      "method": "dense",
+      "accepted_slots": 1,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.6115655501541065,
+      "hours": 4.348910578873647,
+      "peak_gib": 3.344135284423828
+    },
+    {
+      "method": "deferred",
+      "accepted_slots": 1,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.05158844855183512,
+      "hours": 0.36685118970193864,
+      "peak_gib": 2.8556089401245117
+    },
+    {
+      "method": "dense",
+      "accepted_slots": 2,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.7018049342377708,
+      "hours": 4.990612865690815,
+      "peak_gib": 3.356658935546875
+    },
+    {
+      "method": "deferred",
+      "accepted_slots": 2,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.07283187627156924,
+      "hours": 0.5179155645978257,
+      "peak_gib": 3.3639822006225586
+    },
+    {
+      "method": "dense",
+      "accepted_slots": 4,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.705325520812039,
+      "hours": 5.015648147996722,
+      "peak_gib": 3.3817076683044434
+    },
+    {
+      "method": "deferred",
+      "accepted_slots": 4,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.09550141794534284,
+      "hours": 0.6791211942779936,
+      "peak_gib": 3.3963537216186523
+    },
+    {
+      "method": "dense",
+      "accepted_slots": 8,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.706837572238328,
+      "hours": 5.026400513694777,
+      "peak_gib": 3.4318084716796875
+    },
+    {
+      "method": "deferred",
+      "accepted_slots": 8,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.15292959308984186,
+      "hours": 1.0874993286388754,
+      "peak_gib": 3.445472240447998
+    },
+    {
+      "method": "dense",
+      "accepted_slots": 16,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.7242284843490173,
+      "hours": 5.150069222037456,
+      "peak_gib": 3.5320215225219727
+    },
+    {
+      "method": "deferred",
+      "accepted_slots": 16,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.2732945598988105,
+      "hours": 1.9434279815026525,
+      "peak_gib": 3.5437092781066895
+    },
+    {
+      "method": "dense",
+      "accepted_slots": 63,
+      "lanes": 32,
+      "steps": 48,
+      "ms_per_stream_frame": 0.9045206894597868,
+      "hours": 6.432147125047373,
+      "peak_gib": 4.121081829071045
+    }
+  ]
+}

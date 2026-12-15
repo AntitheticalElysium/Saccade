@@ -1,0 +1,1006 @@
+{
+  "step2500": {
+    "active": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 10,
+        "active": 12,
+        "false_non_play": 2,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 8,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 1,
+        "pac_false": 0,
+        "pac_within8": 11,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 11,
+        "ghost_targets": 32,
+        "ghost_miss": 1,
+        "ghost_false": 2,
+        "ghost_within8": 30,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 30
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 10,
+        "active": 12,
+        "false_non_play": 2,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 8,
+        "fear_count_wrong": 1,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 11,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 11,
+        "ghost_targets": 32,
+        "ghost_miss": 7,
+        "ghost_false": 4,
+        "ghost_within8": 21,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 21
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          82
+        ],
+        [
+          "pc4-dev-000052-0",
+          542
+        ],
+        [
+          "pc4-dev-000063-0",
+          118
+        ],
+        [
+          "pc4-dev-000031-0",
+          713
+        ],
+        [
+          "pc4-dev-000068-0",
+          127
+        ],
+        [
+          "pc4-dev-000099-0",
+          551
+        ],
+        [
+          "pc4-dev-000032-0",
+          114
+        ],
+        [
+          "pc4-dev-000033-0",
+          578
+        ],
+        [
+          "pc4-dev-000035-0",
+          81
+        ],
+        [
+          "pc4-dev-000054-0",
+          643
+        ],
+        [
+          "pc4-dev-000021-0",
+          1416
+        ],
+        [
+          "pc4-dev-000082-0",
+          736
+        ]
+      ]
+    },
+    "death": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 1,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 7,
+        "pac_miss": 4,
+        "pac_false": 2,
+        "pac_within8": 1,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 45,
+        "ghost_miss": 0,
+        "ghost_false": 1,
+        "ghost_within8": 44,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 3,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 7,
+        "pac_miss": 4,
+        "pac_false": 4,
+        "pac_within8": 2,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 45,
+        "ghost_miss": 7,
+        "ghost_false": 1,
+        "ghost_within8": 37,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          473
+        ],
+        [
+          "pc4-dev-000052-0",
+          225
+        ],
+        [
+          "pc4-dev-000063-0",
+          396
+        ],
+        [
+          "pc4-dev-000031-0",
+          106
+        ],
+        [
+          "pc4-dev-000068-0",
+          733
+        ],
+        [
+          "pc4-dev-000099-0",
+          194
+        ],
+        [
+          "pc4-dev-000032-0",
+          302
+        ],
+        [
+          "pc4-dev-000033-0",
+          431
+        ],
+        [
+          "pc4-dev-000035-0",
+          356
+        ],
+        [
+          "pc4-dev-000054-0",
+          173
+        ],
+        [
+          "pc4-dev-000021-0",
+          724
+        ],
+        [
+          "pc4-dev-000082-0",
+          196
+        ]
+      ]
+    },
+    "ready": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 12,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 12,
+        "correct_standby": 12,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 5,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 12,
+        "correct_standby": 5,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 7,
+        "pac_false": 0,
+        "pac_within8": 5,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 48,
+        "ghost_miss": 28,
+        "ghost_false": 0,
+        "ghost_within8": 20,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          513
+        ],
+        [
+          "pc4-dev-000052-0",
+          652
+        ],
+        [
+          "pc4-dev-000063-0",
+          231
+        ],
+        [
+          "pc4-dev-000031-0",
+          408
+        ],
+        [
+          "pc4-dev-000068-0",
+          773
+        ],
+        [
+          "pc4-dev-000099-0",
+          234
+        ],
+        [
+          "pc4-dev-000032-0",
+          192
+        ],
+        [
+          "pc4-dev-000033-0",
+          471
+        ],
+        [
+          "pc4-dev-000035-0",
+          396
+        ],
+        [
+          "pc4-dev-000054-0",
+          984
+        ],
+        [
+          "pc4-dev-000021-0",
+          1251
+        ],
+        [
+          "pc4-dev-000082-0",
+          628
+        ]
+      ]
+    },
+    "resume": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 11,
+        "active": 12,
+        "false_non_play": 1,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 12,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 48
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 4,
+        "active": 12,
+        "false_non_play": 8,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 12,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 48
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          305
+        ],
+        [
+          "pc4-dev-000052-0",
+          692
+        ],
+        [
+          "pc4-dev-000063-0",
+          271
+        ],
+        [
+          "pc4-dev-000031-0",
+          187
+        ],
+        [
+          "pc4-dev-000068-0",
+          498
+        ],
+        [
+          "pc4-dev-000099-0",
+          274
+        ],
+        [
+          "pc4-dev-000032-0",
+          382
+        ],
+        [
+          "pc4-dev-000033-0",
+          511
+        ],
+        [
+          "pc4-dev-000035-0",
+          436
+        ],
+        [
+          "pc4-dev-000054-0",
+          818
+        ],
+        [
+          "pc4-dev-000021-0",
+          977
+        ],
+        [
+          "pc4-dev-000082-0",
+          669
+        ]
+      ]
+    },
+    "standby": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 12,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 12,
+        "correct_standby": 12,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 12,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 12,
+        "correct_standby": 12,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          294
+        ],
+        [
+          "pc4-dev-000052-0",
+          303
+        ],
+        [
+          "pc4-dev-000063-0",
+          264
+        ],
+        [
+          "pc4-dev-000031-0",
+          183
+        ],
+        [
+          "pc4-dev-000068-0",
+          194
+        ],
+        [
+          "pc4-dev-000099-0",
+          468
+        ],
+        [
+          "pc4-dev-000032-0",
+          194
+        ],
+        [
+          "pc4-dev-000033-0",
+          500
+        ],
+        [
+          "pc4-dev-000035-0",
+          218
+        ],
+        [
+          "pc4-dev-000054-0",
+          242
+        ],
+        [
+          "pc4-dev-000021-0",
+          973
+        ],
+        [
+          "pc4-dev-000082-0",
+          241
+        ]
+      ]
+    }
+  },
+  "step3000": {
+    "active": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 10,
+        "active": 12,
+        "false_non_play": 2,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 8,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 1,
+        "pac_false": 0,
+        "pac_within8": 11,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 11,
+        "ghost_targets": 32,
+        "ghost_miss": 1,
+        "ghost_false": 2,
+        "ghost_within8": 30,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 30
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 10,
+        "active": 12,
+        "false_non_play": 2,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 8,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 2,
+        "pac_false": 0,
+        "pac_within8": 8,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 8,
+        "ghost_targets": 32,
+        "ghost_miss": 3,
+        "ghost_false": 4,
+        "ghost_within8": 26,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 26
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          82
+        ],
+        [
+          "pc4-dev-000052-0",
+          542
+        ],
+        [
+          "pc4-dev-000063-0",
+          118
+        ],
+        [
+          "pc4-dev-000031-0",
+          713
+        ],
+        [
+          "pc4-dev-000068-0",
+          127
+        ],
+        [
+          "pc4-dev-000099-0",
+          551
+        ],
+        [
+          "pc4-dev-000032-0",
+          114
+        ],
+        [
+          "pc4-dev-000033-0",
+          578
+        ],
+        [
+          "pc4-dev-000035-0",
+          81
+        ],
+        [
+          "pc4-dev-000054-0",
+          643
+        ],
+        [
+          "pc4-dev-000021-0",
+          1416
+        ],
+        [
+          "pc4-dev-000082-0",
+          736
+        ]
+      ]
+    },
+    "death": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 1,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 7,
+        "pac_miss": 3,
+        "pac_false": 2,
+        "pac_within8": 2,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 45,
+        "ghost_miss": 0,
+        "ghost_false": 1,
+        "ghost_within8": 44,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 3,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 7,
+        "pac_miss": 4,
+        "pac_false": 4,
+        "pac_within8": 2,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 45,
+        "ghost_miss": 8,
+        "ghost_false": 1,
+        "ghost_within8": 33,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          473
+        ],
+        [
+          "pc4-dev-000052-0",
+          225
+        ],
+        [
+          "pc4-dev-000063-0",
+          396
+        ],
+        [
+          "pc4-dev-000031-0",
+          106
+        ],
+        [
+          "pc4-dev-000068-0",
+          733
+        ],
+        [
+          "pc4-dev-000099-0",
+          194
+        ],
+        [
+          "pc4-dev-000032-0",
+          302
+        ],
+        [
+          "pc4-dev-000033-0",
+          431
+        ],
+        [
+          "pc4-dev-000035-0",
+          356
+        ],
+        [
+          "pc4-dev-000054-0",
+          173
+        ],
+        [
+          "pc4-dev-000021-0",
+          724
+        ],
+        [
+          "pc4-dev-000082-0",
+          196
+        ]
+      ]
+    },
+    "ready": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 12,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 12,
+        "correct_standby": 12,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 3,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 12,
+        "correct_standby": 3,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 9,
+        "pac_false": 0,
+        "pac_within8": 3,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 48,
+        "ghost_miss": 36,
+        "ghost_false": 0,
+        "ghost_within8": 12,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          513
+        ],
+        [
+          "pc4-dev-000052-0",
+          652
+        ],
+        [
+          "pc4-dev-000063-0",
+          231
+        ],
+        [
+          "pc4-dev-000031-0",
+          408
+        ],
+        [
+          "pc4-dev-000068-0",
+          773
+        ],
+        [
+          "pc4-dev-000099-0",
+          234
+        ],
+        [
+          "pc4-dev-000032-0",
+          192
+        ],
+        [
+          "pc4-dev-000033-0",
+          471
+        ],
+        [
+          "pc4-dev-000035-0",
+          396
+        ],
+        [
+          "pc4-dev-000054-0",
+          984
+        ],
+        [
+          "pc4-dev-000021-0",
+          1251
+        ],
+        [
+          "pc4-dev-000082-0",
+          628
+        ]
+      ]
+    },
+    "resume": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 11,
+        "active": 12,
+        "false_non_play": 1,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 12,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 48
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 6,
+        "active": 12,
+        "false_non_play": 6,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 0,
+        "correct_standby": 0,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 12,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 48
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          305
+        ],
+        [
+          "pc4-dev-000052-0",
+          692
+        ],
+        [
+          "pc4-dev-000063-0",
+          271
+        ],
+        [
+          "pc4-dev-000031-0",
+          187
+        ],
+        [
+          "pc4-dev-000068-0",
+          498
+        ],
+        [
+          "pc4-dev-000099-0",
+          274
+        ],
+        [
+          "pc4-dev-000032-0",
+          382
+        ],
+        [
+          "pc4-dev-000033-0",
+          511
+        ],
+        [
+          "pc4-dev-000035-0",
+          436
+        ],
+        [
+          "pc4-dev-000054-0",
+          818
+        ],
+        [
+          "pc4-dev-000021-0",
+          977
+        ],
+        [
+          "pc4-dev-000082-0",
+          669
+        ]
+      ]
+    },
+    "standby": {
+      "real": {
+        "frames": 12,
+        "phase_correct": 12,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 12,
+        "correct_standby": 12,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "dream": {
+        "frames": 12,
+        "phase_correct": 12,
+        "active": 0,
+        "false_non_play": 0,
+        "phase_changes": 0,
+        "correct_new_phase": 0,
+        "standby": 12,
+        "correct_standby": 12,
+        "fear_targets": 0,
+        "fear_count_wrong": 0,
+        "pac_targets": 12,
+        "pac_miss": 0,
+        "pac_false": 0,
+        "pac_within8": 12,
+        "pac_active_toggles": 0,
+        "pac_aligned_active": 0,
+        "ghost_targets": 48,
+        "ghost_miss": 0,
+        "ghost_false": 0,
+        "ghost_within8": 48,
+        "ghost_active_toggles": 0,
+        "ghost_aligned_active": 0
+      },
+      "roots": [
+        [
+          "pc4-dev-000006-0",
+          294
+        ],
+        [
+          "pc4-dev-000052-0",
+          303
+        ],
+        [
+          "pc4-dev-000063-0",
+          264
+        ],
+        [
+          "pc4-dev-000031-0",
+          183
+        ],
+        [
+          "pc4-dev-000068-0",
+          194
+        ],
+        [
+          "pc4-dev-000099-0",
+          468
+        ],
+        [
+          "pc4-dev-000032-0",
+          194
+        ],
+        [
+          "pc4-dev-000033-0",
+          500
+        ],
+        [
+          "pc4-dev-000035-0",
+          218
+        ],
+        [
+          "pc4-dev-000054-0",
+          242
+        ],
+        [
+          "pc4-dev-000021-0",
+          973
+        ],
+        [
+          "pc4-dev-000082-0",
+          241
+        ]
+      ]
+    }
+  }
+}

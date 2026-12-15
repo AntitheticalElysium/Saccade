@@ -1,0 +1,925 @@
+{
+ "reader_error_competent_simulator_frames": {
+  "hud_exact": {
+   "health": 0.9517,
+   "food": 0.9909,
+   "drink": 0.9927,
+   "energy": 0.9723,
+   "wood": 0.969,
+   "stone": 0.9623,
+   "coal": 0.9314,
+   "iron": 0.9408,
+   "diamond": 0.9827,
+   "sapling": 0.9914,
+   "wood_pickaxe": 0.9591,
+   "stone_pickaxe": 0.9217,
+   "iron_pickaxe": 0.976,
+   "wood_sword": 0.9609,
+   "stone_sword": 0.9671,
+   "iron_sword": 0.9481
+  },
+  "entity_cells": {
+   "zombies": {
+    "recall": 0.9421004698904281
+   },
+   "cows": {
+    "recall": 0.9403705417932774
+   },
+   "skeletons": {
+    "recall": 0.9185944927117513
+   },
+   "arrows": {
+    "recall": 0.9241382128215954
+   }
+  }
+ },
+ "competent_random_plans": {
+  "null_A_vs_B": {
+   "persistence": {
+    "diff": [
+     0.00048,
+     0.00132,
+     0.00158,
+     0.00239
+    ],
+    "se": [
+     0.00087,
+     0.0014,
+     0.00185,
+     0.00231
+    ],
+    "rejects": false
+   },
+   "count": {
+    "diff": -0.00862,
+    "se": 0.00615,
+    "rejects": false
+   },
+   "level": {
+    "persistence": [
+     0.9592,
+     0.9254,
+     0.9005,
+     0.8822
+    ],
+    "count": 1.289428612009257,
+    "reference_persistence": [
+     0.9587,
+     0.9241,
+     0.899,
+     0.8798
+    ],
+    "reference_count": 1.2980526956898997
+   },
+   "S3_bookkeeping_blocker": {
+    "zombies": {
+     "count": [
+      0.5405,
+      0.5438
+     ],
+     "persistence4": [
+      0.9752,
+      0.9708
+     ],
+     "fires": false
+    },
+    "cows": {
+     "count": [
+      0.4741,
+      0.475
+     ],
+     "persistence4": [
+      0.9396,
+      0.9341
+     ],
+     "fires": false
+    },
+    "skeletons": {
+     "count": [
+      0.1811,
+      0.1832
+     ],
+     "persistence4": [
+      0.8601,
+      0.8656
+     ],
+     "fires": false
+    },
+    "arrows": {
+     "count": [
+      0.0938,
+      0.0961
+     ],
+     "persistence4": [
+      0.2866,
+      0.3055
+     ],
+     "fires": false
+    }
+   }
+  },
+  "model_vs_B": {
+   "persistence": {
+    "diff": [
+     -0.0915,
+     -0.11599,
+     -0.13716,
+     -0.15758
+    ],
+    "se": [
+     0.00369,
+     0.00488,
+     0.00582,
+     0.00657
+    ],
+    "rejects": true
+   },
+   "count": {
+    "diff": -0.44824,
+    "se": 0.02136,
+    "rejects": true
+   },
+   "level": {
+    "persistence": [
+     0.8672,
+     0.8081,
+     0.7618,
+     0.7222
+    ],
+    "count": 0.8498115916023685,
+    "reference_persistence": [
+     0.9587,
+     0.9241,
+     0.899,
+     0.8798
+    ],
+    "reference_count": 1.2980526956898997
+   },
+   "S3_bookkeeping_blocker": {
+    "zombies": {
+     "count": [
+      0.3747,
+      0.5438
+     ],
+     "persistence4": [
+      0.8428,
+      0.9708
+     ],
+     "fires": true
+    },
+    "cows": {
+     "count": [
+      0.3343,
+      0.475
+     ],
+     "persistence4": [
+      0.7252,
+      0.9341
+     ],
+     "fires": true
+    },
+    "skeletons": {
+     "count": [
+      0.099,
+      0.1832
+     ],
+     "persistence4": [
+      0.5034,
+      0.8656
+     ],
+     "fires": true
+    },
+    "arrows": {
+     "count": [
+      0.0418,
+      0.0961
+     ],
+     "persistence4": [
+      0.0656,
+      0.3055
+     ],
+     "fires": true
+    }
+   }
+  }
+ },
+ "competent_consistency": {
+  "health0_alive": {
+   "model": 1e-05,
+   "reference": 0.0,
+   "rejects": false
+  },
+  "terminated_with_health": {
+   "model": 0.52568,
+   "reference": 0.53745,
+   "rejects": false
+  },
+  "reward_inconsistent": {
+   "model": 0.00622,
+   "reference": 0.00834,
+   "rejects": true
+  },
+  "wood_inc": {
+   "model": 0.00422,
+   "reference": 0.00247,
+   "rejects": true
+  },
+  "wood_dec": {
+   "model": 0.01264,
+   "reference": 0.01421,
+   "rejects": false
+  },
+  "wood_jump": {
+   "model": 0.00164,
+   "reference": 0.00123,
+   "rejects": false
+  },
+  "stone_inc": {
+   "model": 0.01031,
+   "reference": 0.00849,
+   "rejects": true
+  },
+  "stone_dec": {
+   "model": 0.03015,
+   "reference": 0.02891,
+   "rejects": false
+  },
+  "stone_jump": {
+   "model": 0.00143,
+   "reference": 0.00095,
+   "rejects": false
+  },
+  "coal_inc": {
+   "model": 0.00169,
+   "reference": 0.0012,
+   "rejects": false
+  },
+  "coal_dec": {
+   "model": 0.0026,
+   "reference": 0.00214,
+   "rejects": false
+  },
+  "coal_jump": {
+   "model": 0.00089,
+   "reference": 0.0007,
+   "rejects": false
+  },
+  "iron_inc": {
+   "model": 0.00135,
+   "reference": 0.00159,
+   "rejects": false
+  },
+  "iron_dec": {
+   "model": 0.00331,
+   "reference": 0.00426,
+   "rejects": false
+  },
+  "iron_jump": {
+   "model": 0.00154,
+   "reference": 0.00246,
+   "rejects": false
+  },
+  "diamond_inc": {
+   "model": 0.00023,
+   "reference": 0.00026,
+   "rejects": false
+  },
+  "diamond_dec": {
+   "model": 0.00029,
+   "reference": 0.00028,
+   "rejects": false
+  },
+  "sapling_inc": {
+   "model": 0.0007,
+   "reference": 0.00174,
+   "rejects": true
+  },
+  "sapling_dec": {
+   "model": 0.00069,
+   "reference": 0.00101,
+   "rejects": false
+  },
+  "wood_pickaxe_inc": {
+   "model": 0.00271,
+   "reference": 0.00285,
+   "rejects": false
+  },
+  "wood_pickaxe_dec": {
+   "model": 0.00138,
+   "reference": 0.00136,
+   "rejects": false
+  },
+  "wood_pickaxe_jump": {
+   "model": 0.00048,
+   "reference": 0.00038,
+   "rejects": false
+  },
+  "stone_pickaxe_inc": {
+   "model": 0.00205,
+   "reference": 0.00179,
+   "rejects": false
+  },
+  "stone_pickaxe_dec": {
+   "model": 0.00104,
+   "reference": 0.00117,
+   "rejects": false
+  },
+  "stone_pickaxe_jump": {
+   "model": 0.00015,
+   "reference": 0.00033,
+   "rejects": false
+  },
+  "iron_pickaxe_inc": {
+   "model": 0.00117,
+   "reference": 0.00114,
+   "rejects": false
+  },
+  "iron_pickaxe_dec": {
+   "model": 0.00098,
+   "reference": 0.00092,
+   "rejects": false
+  },
+  "iron_pickaxe_jump": {
+   "model": 0.00014,
+   "reference": 0.00025,
+   "rejects": false
+  },
+  "wood_sword_inc": {
+   "model": 0.00215,
+   "reference": 0.0031,
+   "rejects": false
+  },
+  "wood_sword_dec": {
+   "model": 0.00133,
+   "reference": 0.00156,
+   "rejects": false
+  },
+  "wood_sword_jump": {
+   "model": 0.00034,
+   "reference": 0.00041,
+   "rejects": false
+  },
+  "stone_sword_inc": {
+   "model": 0.00217,
+   "reference": 0.00106,
+   "rejects": true
+  },
+  "stone_sword_dec": {
+   "model": 0.00042,
+   "reference": 0.0003,
+   "rejects": false
+  },
+  "stone_sword_jump": {
+   "model": 0.00017,
+   "reference": 0.00016,
+   "rejects": false
+  },
+  "iron_sword_inc": {
+   "model": 0.00144,
+   "reference": 0.00154,
+   "rejects": false
+  },
+  "iron_sword_dec": {
+   "model": 0.00112,
+   "reference": 0.0014,
+   "rejects": false
+  },
+  "iron_sword_jump": {
+   "model": 1e-05,
+   "reference": 0.0,
+   "rejects": false
+  }
+ },
+ "competent_time_to_event": {
+  "damage": {
+   "model_by_k": [
+    0.0318,
+    0.1179,
+    0.194,
+    0.2622
+   ],
+   "reference_by_k": [
+    0.0341,
+    0.1479,
+    0.2394,
+    0.3408
+   ],
+   "rejects_at_k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "death": {
+   "model_by_k": [
+    0.0076,
+    0.0208,
+    0.0411,
+    0.0925
+   ],
+   "reference_by_k": [
+    0.008,
+    0.026,
+    0.063,
+    0.1519
+   ],
+   "rejects_at_k": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "food_drop": {
+   "model_by_k": [
+    0.0189,
+    0.0899,
+    0.1861,
+    0.3775
+   ],
+   "reference_by_k": [
+    0.02,
+    0.1282,
+    0.2394,
+    0.4748
+   ],
+   "rejects_at_k": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "drink_drop": {
+   "model_by_k": [
+    0.0345,
+    0.1164,
+    0.225,
+    0.428
+   ],
+   "reference_by_k": [
+    0.0436,
+    0.1542,
+    0.2769,
+    0.544
+   ],
+   "rejects_at_k": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "energy_drop": {
+   "model_by_k": [
+    0.0226,
+    0.1006,
+    0.1714,
+    0.3115
+   ],
+   "reference_by_k": [
+    0.027,
+    0.0984,
+    0.1691,
+    0.3079
+   ],
+   "rejects_at_k": []
+  },
+  "unlock": {
+   "model_by_k": [
+    0.0116,
+    0.0466,
+    0.0919,
+    0.1684
+   ],
+   "reference_by_k": [
+    0.0126,
+    0.0488,
+    0.0912,
+    0.1605
+   ],
+   "rejects_at_k": []
+  }
+ },
+ "holds_effect_of_DO": {
+  "tree": {
+   "pairs": 150,
+   "step_1": {
+    "world": 0.7692,
+    "simulator": 0.8733,
+    "simulator_labels": 1.0,
+    "diff_se": 0.0399,
+    "rejects": false
+   },
+   "step_4": {
+    "world": 0.6633,
+    "simulator": 0.6992,
+    "simulator_labels": 0.76,
+    "diff_se": 0.045,
+    "rejects": false
+   },
+   "step_16": {
+    "world": 0.48,
+    "simulator": 0.4608,
+    "simulator_labels": 0.5267,
+    "diff_se": 0.0619,
+    "rejects": false
+   }
+  },
+  "stone": {
+   "pairs": 150,
+   "step_1": {
+    "world": 0.7667,
+    "simulator": 0.92,
+    "simulator_labels": 1.0,
+    "diff_se": 0.0358,
+    "rejects": true
+   },
+   "step_4": {
+    "world": 0.5467,
+    "simulator": 0.5883,
+    "simulator_labels": 0.6667,
+    "diff_se": 0.0521,
+    "rejects": false
+   },
+   "step_16": {
+    "world": 0.4808,
+    "simulator": 0.5308,
+    "simulator_labels": 0.5692,
+    "diff_se": 0.0632,
+    "rejects": false
+   }
+  },
+  "coal": {
+   "pairs": 150,
+   "step_1": {
+    "world": 0.33,
+    "simulator": 0.8767,
+    "simulator_labels": 1.0,
+    "diff_se": 0.0696,
+    "rejects": true
+   },
+   "step_4": {
+    "world": 0.29,
+    "simulator": 0.7542,
+    "simulator_labels": 0.86,
+    "diff_se": 0.0735,
+    "rejects": true
+   },
+   "step_16": {
+    "world": 0.2342,
+    "simulator": 0.6583,
+    "simulator_labels": 0.785,
+    "diff_se": 0.0629,
+    "rejects": true
+   }
+  },
+  "iron": {
+   "pairs": 150,
+   "step_1": {
+    "world": 0.165,
+    "simulator": 0.9242,
+    "simulator_labels": 1.0,
+    "diff_se": 0.0554,
+    "rejects": true
+   },
+   "step_4": {
+    "world": 0.155,
+    "simulator": 0.745,
+    "simulator_labels": 0.84,
+    "diff_se": 0.0563,
+    "rejects": true
+   },
+   "step_16": {
+    "world": 0.155,
+    "simulator": 0.6292,
+    "simulator_labels": 0.7267,
+    "diff_se": 0.0579,
+    "rejects": true
+   }
+  },
+  "diamond": {
+   "pairs": 14,
+   "step_1": {
+    "world": 0.0,
+    "simulator": 0.3571,
+    "simulator_labels": 1.0,
+    "diff_se": 0.1456,
+    "rejects": false
+   },
+   "step_4": {
+    "world": -0.0089,
+    "simulator": 0.2857,
+    "simulator_labels": 0.8571,
+    "diff_se": 0.1364,
+    "rejects": false
+   },
+   "step_16": {
+    "world": 0.0089,
+    "simulator": 0.2143,
+    "simulator_labels": 0.8571,
+    "diff_se": 0.1225,
+    "rejects": false
+   }
+  },
+  "water": {
+   "pairs": 150,
+   "step_1": {
+    "world": 0.6408,
+    "simulator": 0.9267,
+    "simulator_labels": 1.02,
+    "diff_se": 0.0492,
+    "rejects": true
+   },
+   "step_4": {
+    "world": 0.6608,
+    "simulator": 0.9425,
+    "simulator_labels": 1.0267,
+    "diff_se": 0.0573,
+    "rejects": true
+   },
+   "step_16": {
+    "world": 0.6492,
+    "simulator": 1.1058,
+    "simulator_labels": 1.245,
+    "diff_se": 0.09,
+    "rejects": true
+   }
+  }
+ },
+ "spread_competent": {
+  "model_vs_B": {
+   "health_drops": [
+    0.2128,
+    0.2229,
+    0.2601,
+    0.3042
+   ],
+   "displacement": [
+    0.2472,
+    0.2412,
+    0.2556,
+    0.2559
+   ],
+   "mobs_at_end": [
+    0.1125,
+    0.1615,
+    0.2421,
+    0.4839
+   ],
+   "food_drops": [
+    0.2036,
+    0.2304,
+    0.2562,
+    0.3098
+   ],
+   "drink_drops": [
+    0.1945,
+    0.2384,
+    0.2584,
+    0.3088
+   ],
+   "energy_drops": [
+    0.2545,
+    0.2524,
+    0.2519,
+    0.2412
+   ],
+   "return": [
+    0.3271,
+    0.2474,
+    0.2156,
+    0.2099
+   ],
+   "death_step": [
+    0.3001,
+    0.2422,
+    0.2275,
+    0.2301
+   ]
+  },
+  "null_A_vs_B": {
+   "health_drops": [
+    0.2416,
+    0.2507,
+    0.249,
+    0.2586
+   ],
+   "displacement": [
+    0.2561,
+    0.2506,
+    0.2416,
+    0.2516
+   ],
+   "mobs_at_end": [
+    0.2492,
+    0.2555,
+    0.2517,
+    0.2435
+   ],
+   "food_drops": [
+    0.2571,
+    0.2517,
+    0.245,
+    0.2461
+   ],
+   "drink_drops": [
+    0.2509,
+    0.2561,
+    0.2482,
+    0.2448
+   ],
+   "energy_drops": [
+    0.2498,
+    0.246,
+    0.2534,
+    0.2509
+   ],
+   "return": [
+    0.2469,
+    0.2461,
+    0.2474,
+    0.2596
+   ],
+   "death_step": [
+    0.2465,
+    0.2509,
+    0.2484,
+    0.2542
+   ]
+  }
+ },
+ "revisits_competent": {
+  "model": {
+   "gap_1_16": {
+    "agree": 0.6809876025109723,
+    "events": 57189
+   },
+   "gap_17_64": {
+    "agree": 0.6047228321584036,
+    "events": 25959
+   },
+   "gap_65_more": {
+    "agree": 0.6624649859943977,
+    "events": 714
+   }
+  },
+  "simulator_B": {
+   "gap_1_16": {
+    "agree": 0.9364440868865648,
+    "events": 55935
+   },
+   "gap_17_64": {
+    "agree": 0.878017585931255,
+    "events": 25020
+   },
+   "gap_65_more": {
+    "agree": 0.8169811320754717,
+    "events": 1060
+   }
+  }
+ },
+ "spread_stage1_bank": {
+  "model_vs_B": {
+   "health_drops": [
+    0.2258,
+    0.2374,
+    0.2512,
+    0.2856
+   ],
+   "displacement": [
+    0.2462,
+    0.2472,
+    0.244,
+    0.2627
+   ],
+   "mobs_at_end": [
+    0.1321,
+    0.1817,
+    0.2572,
+    0.4289
+   ],
+   "food_drops": [
+    0.1993,
+    0.2432,
+    0.275,
+    0.2825
+   ],
+   "drink_drops": [
+    0.2073,
+    0.2445,
+    0.2698,
+    0.2783
+   ],
+   "energy_drops": [
+    0.2474,
+    0.2545,
+    0.2527,
+    0.2454
+   ],
+   "return": [
+    0.2768,
+    0.2469,
+    0.2404,
+    0.2359
+   ],
+   "death_step": [
+    0.2612,
+    0.2511,
+    0.2471,
+    0.2405
+   ]
+  },
+  "null_A_vs_B": {
+   "health_drops": [
+    0.2486,
+    0.2529,
+    0.2462,
+    0.2523
+   ],
+   "displacement": [
+    0.2531,
+    0.2515,
+    0.2476,
+    0.2478
+   ],
+   "mobs_at_end": [
+    0.2518,
+    0.2493,
+    0.2517,
+    0.2472
+   ],
+   "food_drops": [
+    0.25,
+    0.2431,
+    0.2539,
+    0.253
+   ],
+   "drink_drops": [
+    0.2482,
+    0.2433,
+    0.2564,
+    0.252
+   ],
+   "energy_drops": [
+    0.2509,
+    0.246,
+    0.2504,
+    0.2527
+   ],
+   "return": [
+    0.2524,
+    0.2511,
+    0.2489,
+    0.2476
+   ],
+   "death_step": [
+    0.2508,
+    0.2497,
+    0.247,
+    0.2524
+   ]
+  }
+ }
+}

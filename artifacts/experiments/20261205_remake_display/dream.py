@@ -10,10 +10,10 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.readers import V2_WORLD, StateReader
-from saccade.demo_display.remake import Remake
-from saccade.demo_display.state import PAD, Scene
-from saccade.demo_display.world import WorldSession, load_world
+from artifacts.pacman_display.readers import V2_WORLD, StateReader
+from artifacts.pacman_display.remake import Remake
+from artifacts.pacman_display.state import PAD, Scene
+from artifacts.pacman_display.world import WorldSession, load_world
 
 HERE = Path(__file__).resolve().parent
 READER = HERE / "run" / "display_ghosts.pt"                             # the ghost refit (ghosts.py)

@@ -7,7 +7,7 @@ import numpy as np
 import torch
 
 from saccade import data as D
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 from .pairing import A,V2,V3
 from .short_prefix import warm_short

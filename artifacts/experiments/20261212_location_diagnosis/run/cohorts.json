@@ -1,0 +1,1026 @@
+{
+  "corpus": {
+    "train": {
+      "episodes": 8069,
+      "frames": 2566509,
+      "transitions": 2558440,
+      "invalid": 0,
+      "max_step": 1,
+      "moving": 905179,
+      "movement_commands": 1156651,
+      "command_without_motion": 251472,
+      "position_mismatches": 0
+    },
+    "dev": {
+      "episodes": 1009,
+      "frames": 305907,
+      "transitions": 304898,
+      "invalid": 0,
+      "max_step": 1,
+      "moving": 107654,
+      "movement_commands": 137166,
+      "command_without_motion": 29512,
+      "position_mismatches": 0
+    }
+  },
+  "motion": {
+    "windows_mode_1": {
+      "hits": 49065,
+      "denominator": 49338,
+      "fraction": 0.9944667396327375,
+      "ci": [
+        0.9934713525070161,
+        0.995415302435774
+      ]
+    },
+    "windows_sample_1": {
+      "hits": 195051,
+      "denominator": 197352,
+      "fraction": 0.988340629940411,
+      "ci": [
+        0.9870792866320509,
+        0.9896122168400134
+      ]
+    },
+    "windows_mode_4": {
+      "hits": 48011,
+      "denominator": 48978,
+      "fraction": 0.9802564416676876,
+      "ci": [
+        0.9771305797377129,
+        0.983300937539289
+      ]
+    },
+    "windows_sample_4": {
+      "hits": 187641,
+      "denominator": 195912,
+      "fraction": 0.9577820654171261,
+      "ci": [
+        0.9537294151265272,
+        0.9618539223086944
+      ]
+    },
+    "windows_mode_8": {
+      "hits": 46730,
+      "denominator": 48498,
+      "fraction": 0.9635448884490082,
+      "ci": [
+        0.9581604498717382,
+        0.9688283031240859
+      ]
+    },
+    "windows_sample_8": {
+      "hits": 179098,
+      "denominator": 193992,
+      "fraction": 0.9232236380881685,
+      "ci": [
+        0.9167329248575542,
+        0.929733348665416
+      ]
+    },
+    "windows_mode_16": {
+      "hits": 44451,
+      "denominator": 47538,
+      "fraction": 0.9350624763347217,
+      "ci": [
+        0.9261142897631968,
+        0.9439914157395413
+      ]
+    },
+    "windows_sample_16": {
+      "hits": 164735,
+      "denominator": 190152,
+      "fraction": 0.8663332491901216,
+      "ci": [
+        0.8563184769543285,
+        0.8763665633219677
+      ]
+    },
+    "windows_mode_32": {
+      "hits": 40493,
+      "denominator": 45618,
+      "fraction": 0.8876539962295585,
+      "ci": [
+        0.8734964365954857,
+        0.9027016191934664
+      ]
+    },
+    "windows_sample_32": {
+      "hits": 140996,
+      "denominator": 182472,
+      "fraction": 0.772699373054496,
+      "ci": [
+        0.7576056510131168,
+        0.7878654295644412
+      ]
+    },
+    "windows_mode_64": {
+      "hits": 33629,
+      "denominator": 41859,
+      "fraction": 0.8033875630091498,
+      "ci": [
+        0.7784354345320817,
+        0.8292647505386412
+      ]
+    },
+    "windows_sample_64": {
+      "hits": 104006,
+      "denominator": 167436,
+      "fraction": 0.6211686853484316,
+      "ci": [
+        0.5990655525672008,
+        0.6430288610059087
+      ]
+    },
+    "branches_mode_1": {
+      "hits": 1279,
+      "denominator": 1281,
+      "fraction": 0.9984387197501952,
+      "ci": [
+        0.9951176834440127,
+        1.0
+      ]
+    },
+    "branches_sample_1": {
+      "hits": 5027,
+      "denominator": 5081,
+      "fraction": 0.9893721708325133,
+      "ci": [
+        0.9793049862316805,
+        0.9972806422433288
+      ]
+    },
+    "branches_mode_8": {
+      "hits": 1237,
+      "denominator": 1281,
+      "fraction": 0.9656518345042935,
+      "ci": [
+        0.9395550071339882,
+        0.9863016456003353
+      ]
+    },
+    "branches_sample_8": {
+      "hits": 4539,
+      "denominator": 5071,
+      "fraction": 0.8950897258923289,
+      "ci": [
+        0.8643105134053872,
+        0.9236161615216696
+      ]
+    },
+    "branches_mode_16": {
+      "hits": 1194,
+      "denominator": 1279,
+      "fraction": 0.9335418295543393,
+      "ci": [
+        0.8965231722010824,
+        0.9657710378045273
+      ]
+    },
+    "branches_sample_16": {
+      "hits": 4213,
+      "denominator": 5049,
+      "fraction": 0.8344226579520697,
+      "ci": [
+        0.7922164188279638,
+        0.8737334174989422
+      ]
+    },
+    "branches_mode_32": {
+      "hits": 1119,
+      "denominator": 1271,
+      "fraction": 0.8804091266719118,
+      "ci": [
+        0.8313791619605735,
+        0.9246864465637864
+      ]
+    },
+    "branches_sample_32": {
+      "hits": 3811,
+      "denominator": 5008,
+      "fraction": 0.7609824281150159,
+      "ci": [
+        0.7094336394475171,
+        0.8116718362611983
+      ]
+    }
+  },
+  "geometry": {
+    "ordinary_clean": {
+      "physical": {
+        "hits": 1036,
+        "denominator": 1036,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "coverage": {
+        "hits": 1036,
+        "denominator": 1036,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "same_terrain": {
+        "hits": 1025,
+        "denominator": 1036,
+        "fraction": 0.9893822393822393,
+        "ci": [
+          0.9822184589331076,
+          0.9956094610955548
+        ]
+      },
+      "disagree_events": 0
+    },
+    "ordinary_translated": {
+      "physical": {
+        "hits": 1036,
+        "denominator": 1036,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "coverage": {
+        "hits": 1036,
+        "denominator": 1036,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "same_terrain": {
+        "hits": 1025,
+        "denominator": 1036,
+        "fraction": 0.9893822393822393,
+        "ci": [
+          0.9822184589331076,
+          0.9956094610955548
+        ]
+      },
+      "disagree_events": 0
+    },
+    "ordinary_one_missed": {
+      "physical": {
+        "hits": 692,
+        "denominator": 1026,
+        "fraction": 0.6744639376218323,
+        "ci": [
+          0.597956273046358,
+          0.7492346889509941
+        ]
+      },
+      "coverage": {
+        "hits": 1026,
+        "denominator": 1036,
+        "fraction": 0.9903474903474904,
+        "ci": [
+          0.9838709677419355,
+          0.99591440640817
+        ]
+      },
+      "same_terrain": {
+        "hits": 924,
+        "denominator": 1026,
+        "fraction": 0.9005847953216374,
+        "ci": [
+          0.8741386536788268,
+          0.9255767603331218
+        ]
+      },
+      "disagree_events": 0
+    },
+    "ordinary_query_only_plus_one": {
+      "physical": {
+        "hits": 0,
+        "denominator": 829,
+        "fraction": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "hits": 829,
+        "denominator": 1036,
+        "fraction": 0.8001930501930502,
+        "ci": [
+          0.7412877311943485,
+          0.8553154655039753
+        ]
+      },
+      "same_terrain": {
+        "hits": 599,
+        "denominator": 829,
+        "fraction": 0.7225572979493365,
+        "ci": [
+          0.6829761369259143,
+          0.7604180652524167
+        ]
+      },
+      "disagree_events": 0
+    },
+    "ordinary_drop0.002": {
+      "physical": {
+        "hits": 2908,
+        "denominator": 3089,
+        "fraction": 0.9414049854321787,
+        "ci": [
+          0.9135445656281114,
+          0.9649269186091269
+        ]
+      },
+      "coverage": {
+        "hits": 3089,
+        "denominator": 3108,
+        "fraction": 0.9938867438867439,
+        "ci": [
+          0.9867489492986401,
+          0.9989712198495172
+        ]
+      },
+      "same_terrain": {
+        "hits": 3013,
+        "denominator": 3089,
+        "fraction": 0.9753965684687601,
+        "ci": [
+          0.9631602183508577,
+          0.9863624101135249
+        ]
+      },
+      "disagree_events": 0
+    },
+    "ordinary_drop0.010": {
+      "physical": {
+        "hits": 2296,
+        "denominator": 3041,
+        "fraction": 0.7550147977638935,
+        "ci": [
+          0.7115124808788764,
+          0.7989676452139218
+        ]
+      },
+      "coverage": {
+        "hits": 3041,
+        "denominator": 3108,
+        "fraction": 0.9784427284427284,
+        "ci": [
+          0.9670854109806769,
+          0.9884064588710211
+        ]
+      },
+      "same_terrain": {
+        "hits": 2812,
+        "denominator": 3041,
+        "fraction": 0.9246958237421901,
+        "ci": [
+          0.9080458108135059,
+          0.941380644015571
+        ]
+      },
+      "disagree_events": 0
+    },
+    "ordinary_drop0.020": {
+      "physical": {
+        "hits": 1880,
+        "denominator": 3012,
+        "fraction": 0.6241699867197875,
+        "ci": [
+          0.5741341875634463,
+          0.6746253909938232
+        ]
+      },
+      "coverage": {
+        "hits": 3012,
+        "denominator": 3108,
+        "fraction": 0.9691119691119691,
+        "ci": [
+          0.9564023087458073,
+          0.9802415341822542
+        ]
+      },
+      "same_terrain": {
+        "hits": 2663,
+        "denominator": 3012,
+        "fraction": 0.8841301460823373,
+        "ci": [
+          0.86435124508519,
+          0.9038186208065063
+        ]
+      },
+      "disagree_events": 0
+    },
+    "ordinary_drop0.100": {
+      "physical": {
+        "hits": 703,
+        "denominator": 2765,
+        "fraction": 0.25424954792043397,
+        "ci": [
+          0.20635375026889446,
+          0.3063043860360726
+        ]
+      },
+      "coverage": {
+        "hits": 2765,
+        "denominator": 3108,
+        "fraction": 0.8896396396396397,
+        "ci": [
+          0.8612648529868016,
+          0.9161178965767148
+        ]
+      },
+      "same_terrain": {
+        "hits": 2051,
+        "denominator": 2765,
+        "fraction": 0.7417721518987341,
+        "ci": [
+          0.7083889681652871,
+          0.7742061293263686
+        ]
+      },
+      "disagree_events": 0
+    },
+    "replicate_clean": {
+      "physical": {
+        "hits": 341,
+        "denominator": 341,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "coverage": {
+        "hits": 341,
+        "denominator": 341,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "same_terrain": {
+        "hits": 323,
+        "denominator": 341,
+        "fraction": 0.9472140762463344,
+        "ci": [
+          0.8821836910094801,
+          0.9859948874654757
+        ]
+      },
+      "disagree_events": 0
+    },
+    "replicate_translated": {
+      "physical": {
+        "hits": 341,
+        "denominator": 341,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "coverage": {
+        "hits": 341,
+        "denominator": 341,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "same_terrain": {
+        "hits": 323,
+        "denominator": 341,
+        "fraction": 0.9472140762463344,
+        "ci": [
+          0.8821836910094801,
+          0.9859948874654757
+        ]
+      },
+      "disagree_events": 0
+    },
+    "replicate_one_missed": {
+      "physical": {
+        "hits": 188,
+        "denominator": 338,
+        "fraction": 0.5562130177514792,
+        "ci": [
+          0.3511838013569544,
+          0.7665510247115646
+        ]
+      },
+      "coverage": {
+        "hits": 338,
+        "denominator": 341,
+        "fraction": 0.9912023460410557,
+        "ci": [
+          0.9770114942528736,
+          1.0
+        ]
+      },
+      "same_terrain": {
+        "hits": 281,
+        "denominator": 338,
+        "fraction": 0.8313609467455622,
+        "ci": [
+          0.7559460795718939,
+          0.8997036474164134
+        ]
+      },
+      "disagree_events": 0
+    },
+    "replicate_query_only_plus_one": {
+      "physical": {
+        "hits": 0,
+        "denominator": 279,
+        "fraction": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "hits": 279,
+        "denominator": 341,
+        "fraction": 0.8181818181818182,
+        "ci": [
+          0.6689352975040092,
+          0.9305237816027986
+        ]
+      },
+      "same_terrain": {
+        "hits": 177,
+        "denominator": 279,
+        "fraction": 0.6344086021505376,
+        "ci": [
+          0.5542597905969999,
+          0.7017595459236325
+        ]
+      },
+      "disagree_events": 0
+    },
+    "replicate_drop0.002": {
+      "physical": {
+        "hits": 764,
+        "denominator": 1017,
+        "fraction": 0.7512291052114061,
+        "ci": [
+          0.5939309843496109,
+          0.8888888888888888
+        ]
+      },
+      "coverage": {
+        "hits": 1017,
+        "denominator": 1023,
+        "fraction": 0.9941348973607038,
+        "ci": [
+          0.9883444315769156,
+          0.9989550679205852
+        ]
+      },
+      "same_terrain": {
+        "hits": 911,
+        "denominator": 1017,
+        "fraction": 0.895771878072763,
+        "ci": [
+          0.8282184624233129,
+          0.9463542392807486
+        ]
+      },
+      "disagree_events": 0
+    },
+    "replicate_drop0.010": {
+      "physical": {
+        "hits": 460,
+        "denominator": 997,
+        "fraction": 0.46138415245737213,
+        "ci": [
+          0.3235617414947941,
+          0.6063476482617587
+        ]
+      },
+      "coverage": {
+        "hits": 997,
+        "denominator": 1023,
+        "fraction": 0.9745845552297165,
+        "ci": [
+          0.9519143847850314,
+          0.995252334487462
+        ]
+      },
+      "same_terrain": {
+        "hits": 769,
+        "denominator": 997,
+        "fraction": 0.7713139418254764,
+        "ci": [
+          0.7000857519788918,
+          0.8364959230510879
+        ]
+      },
+      "disagree_events": 0
+    },
+    "replicate_drop0.020": {
+      "physical": {
+        "hits": 381,
+        "denominator": 966,
+        "fraction": 0.3944099378881988,
+        "ci": [
+          0.24967402598627778,
+          0.5361209355022143
+        ]
+      },
+      "coverage": {
+        "hits": 966,
+        "denominator": 1023,
+        "fraction": 0.9442815249266863,
+        "ci": [
+          0.9138930259784525,
+          0.9754535379052431
+        ]
+      },
+      "same_terrain": {
+        "hits": 709,
+        "denominator": 966,
+        "fraction": 0.7339544513457557,
+        "ci": [
+          0.6418944882804948,
+          0.813627780495374
+        ]
+      },
+      "disagree_events": 0
+    },
+    "replicate_drop0.100": {
+      "physical": {
+        "hits": 179,
+        "denominator": 910,
+        "fraction": 0.1967032967032967,
+        "ci": [
+          0.09708683074360604,
+          0.31614432207860726
+        ]
+      },
+      "coverage": {
+        "hits": 910,
+        "denominator": 1023,
+        "fraction": 0.8895405669599218,
+        "ci": [
+          0.825338654381033,
+          0.948205643418892
+        ]
+      },
+      "same_terrain": {
+        "hits": 551,
+        "denominator": 910,
+        "fraction": 0.6054945054945055,
+        "ci": [
+          0.5171205622302752,
+          0.6893516198704105
+        ]
+      },
+      "disagree_events": 0
+    },
+    "untouched_clean": {
+      "physical": {
+        "hits": 439,
+        "denominator": 439,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "coverage": {
+        "hits": 439,
+        "denominator": 439,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "same_terrain": {
+        "hits": 425,
+        "denominator": 439,
+        "fraction": 0.9681093394077449,
+        "ci": [
+          0.9459459459459459,
+          0.9871136785982921
+        ]
+      },
+      "disagree_events": 0
+    },
+    "untouched_translated": {
+      "physical": {
+        "hits": 439,
+        "denominator": 439,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "coverage": {
+        "hits": 439,
+        "denominator": 439,
+        "fraction": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "same_terrain": {
+        "hits": 425,
+        "denominator": 439,
+        "fraction": 0.9681093394077449,
+        "ci": [
+          0.9459459459459459,
+          0.9871136785982921
+        ]
+      },
+      "disagree_events": 0
+    },
+    "untouched_one_missed": {
+      "physical": {
+        "hits": 203,
+        "denominator": 436,
+        "fraction": 0.46559633027522934,
+        "ci": [
+          0.2908356115287803,
+          0.6516867907652748
+        ]
+      },
+      "coverage": {
+        "hits": 436,
+        "denominator": 439,
+        "fraction": 0.9931662870159453,
+        "ci": [
+          0.983673284195711,
+          1.0
+        ]
+      },
+      "same_terrain": {
+        "hits": 367,
+        "denominator": 436,
+        "fraction": 0.841743119266055,
+        "ci": [
+          0.8089164897381458,
+          0.878290693815399
+        ]
+      },
+      "disagree_events": 0
+    },
+    "untouched_query_only_plus_one": {
+      "physical": {
+        "hits": 0,
+        "denominator": 294,
+        "fraction": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage": {
+        "hits": 294,
+        "denominator": 439,
+        "fraction": 0.6697038724373576,
+        "ci": [
+          0.5726453726453726,
+          0.774378435969887
+        ]
+      },
+      "same_terrain": {
+        "hits": 217,
+        "denominator": 294,
+        "fraction": 0.7380952380952381,
+        "ci": [
+          0.6815563896648045,
+          0.7992957746478874
+        ]
+      },
+      "disagree_events": 0
+    },
+    "untouched_drop0.002": {
+      "physical": {
+        "hits": 1061,
+        "denominator": 1303,
+        "fraction": 0.8142747505755947,
+        "ci": [
+          0.7210812611360465,
+          0.9010442410249739
+        ]
+      },
+      "coverage": {
+        "hits": 1303,
+        "denominator": 1317,
+        "fraction": 0.9893697798025817,
+        "ci": [
+          0.9759683928714137,
+          0.9985315712187959
+        ]
+      },
+      "same_terrain": {
+        "hits": 1214,
+        "denominator": 1303,
+        "fraction": 0.9316960859554874,
+        "ci": [
+          0.9042030308883698,
+          0.9596345034009167
+        ]
+      },
+      "disagree_events": 0
+    },
+    "untouched_drop0.010": {
+      "physical": {
+        "hits": 653,
+        "denominator": 1290,
+        "fraction": 0.506201550387597,
+        "ci": [
+          0.3965857537019343,
+          0.6233505043449371
+        ]
+      },
+      "coverage": {
+        "hits": 1290,
+        "denominator": 1317,
+        "fraction": 0.979498861047836,
+        "ci": [
+          0.959572742356301,
+          0.9946863862723772
+        ]
+      },
+      "same_terrain": {
+        "hits": 1080,
+        "denominator": 1290,
+        "fraction": 0.8372093023255814,
+        "ci": [
+          0.7809664077111207,
+          0.8932284301529062
+        ]
+      },
+      "disagree_events": 0
+    },
+    "untouched_drop0.020": {
+      "physical": {
+        "hits": 484,
+        "denominator": 1267,
+        "fraction": 0.3820047355958958,
+        "ci": [
+          0.2530011799776425,
+          0.5211556610138995
+        ]
+      },
+      "coverage": {
+        "hits": 1267,
+        "denominator": 1317,
+        "fraction": 0.9620349278663629,
+        "ci": [
+          0.9347480153494304,
+          0.9849927667429931
+        ]
+      },
+      "same_terrain": {
+        "hits": 1001,
+        "denominator": 1267,
+        "fraction": 0.7900552486187845,
+        "ci": [
+          0.7319194920148815,
+          0.8535035756356396
+        ]
+      },
+      "disagree_events": 0
+    },
+    "untouched_drop0.100": {
+      "physical": {
+        "hits": 164,
+        "denominator": 1169,
+        "fraction": 0.14029084687767324,
+        "ci": [
+          0.0930021005500579,
+          0.20068248367134553
+        ]
+      },
+      "coverage": {
+        "hits": 1169,
+        "denominator": 1317,
+        "fraction": 0.8876233864844343,
+        "ci": [
+          0.85742168934173,
+          0.9168399900958041
+        ]
+      },
+      "same_terrain": {
+        "hits": 769,
+        "denominator": 1169,
+        "fraction": 0.6578272027373824,
+        "ci": [
+          0.61330799152375,
+          0.7071261883093513
+        ]
+      },
+      "disagree_events": 0
+    }
+  },
+  "mitigation": {
+    "observed_correction": {
+      "zero": {
+        "masked": 4871,
+        "right": 3025,
+        "moved": 1846,
+        "moved_right": 0,
+        "end_l1": 522,
+        "accepted": 4818,
+        "eligible": 3696,
+        "routed": 3258,
+        "physical": 640
+      },
+      "prior": {
+        "masked": 4871,
+        "right": 4851,
+        "moved": 1846,
+        "moved_right": 1831,
+        "end_l1": 18,
+        "accepted": 4818,
+        "eligible": 3696,
+        "routed": 3680,
+        "physical": 3389
+      },
+      "verified": {
+        "masked": 4871,
+        "right": 4865,
+        "moved": 1846,
+        "moved_right": 1840,
+        "end_l1": 6,
+        "accepted": 4818,
+        "eligible": 3696,
+        "routed": 3686,
+        "physical": 3605
+      }
+    },
+    "silent_check": {
+      "clean": {
+        "n": 49338,
+        "accepted": 48740,
+        "raw_misses": 0,
+        "new_misses": 24,
+        "corrected": 0,
+        "spoiled": 24,
+        "forecast_pose_correct": 43540,
+        "frames": 49458,
+        "eligible": 3696,
+        "routed": 3676,
+        "right": 3431
+      },
+      "perfect_sensor": {
+        "n": 49338,
+        "accepted": 48740,
+        "raw_misses": 0,
+        "new_misses": 0,
+        "corrected": 0,
+        "spoiled": 0,
+        "forecast_pose_correct": 49458,
+        "frames": 49458,
+        "eligible": 3696,
+        "routed": 3696,
+        "right": 3696
+      },
+      "silent_zero": {
+        "n": 49338,
+        "accepted": 48740,
+        "raw_misses": 1846,
+        "new_misses": 58,
+        "corrected": 1811,
+        "spoiled": 23,
+        "forecast_pose_correct": 37985,
+        "frames": 49458,
+        "eligible": 3696,
+        "routed": 3520,
+        "right": 3003
+      }
+    },
+    "repair_poses": {
+      "observed": {
+        "masked": 2568,
+        "step_errors": 4,
+        "pass_count": 2544,
+        "at_true": 21133,
+        "n": 26112,
+        "end_l1": 4
+      },
+      "prior": {
+        "masked": 2568,
+        "step_errors": 9,
+        "pass_count": 2544,
+        "at_true": 18953,
+        "n": 26112,
+        "end_l1": 9
+      }
+    }
+  }
+}

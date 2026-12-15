@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from saccade import data as D, train as T
-from saccade.demo_display.world import load_world
+from artifacts.pacman_display.world import load_world
 
 
 E = importlib.import_module("artifacts.experiments.20261206_pacman_eye_cpu.measure")

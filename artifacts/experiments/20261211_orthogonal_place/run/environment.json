@@ -1,0 +1,19 @@
+{
+  "torch": "2.13.0+cu130",
+  "cuda_build": "13.0",
+  "numpy": "2.1.0",
+  "python": "3.12.12",
+  "production_commit": "96287f663cc009010e1f9a1c7008792547310295",
+  "training_shape": {
+    "lanes": 16,
+    "short_steps": 64,
+    "long_steps": 256,
+    "short_updates": 96,
+    "long_updates": 16
+  },
+  "seeds": [
+    73034,
+    94673
+  ],
+  "paper": "https://arxiv.org/pdf/2612.03155v1"
+}

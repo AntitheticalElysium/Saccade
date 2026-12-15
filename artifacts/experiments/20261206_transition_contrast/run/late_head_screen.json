@@ -1,0 +1,113 @@
+{
+  "coal_1": {
+    "native_checkpoint": {
+      "pair_assignment": 0.7708333333333334,
+      "effect_projection": 0.5443298347702267,
+      "effect_error": 0.6457550784373505,
+      "branch_error": 0.3259281592634625,
+      "quiet_error": 0.15108497006038688
+    },
+    "oracle_uniform": {
+      "pair_assignment": 0.7708333333333334,
+      "effect_projection": 0.5427355837222593,
+      "effect_error": 0.6466424972848548,
+      "branch_error": 0.3232229386476893,
+      "quiet_error": 0.14751970079976937
+    },
+    "oracle_paired": {
+      "pair_assignment": 0.7708333333333334,
+      "effect_projection": 0.5438551754642558,
+      "effect_error": 0.6463320829138709,
+      "branch_error": 0.3233835176276448,
+      "quiet_error": 0.14751559384940724
+    },
+    "native_uniform": {
+      "pair_assignment": 0.7708333333333334,
+      "effect_projection": 0.4867506837378275,
+      "effect_error": 0.6664923195728204,
+      "branch_error": 0.29677322014555424,
+      "quiet_error": 0.130864373237815
+    },
+    "native_paired": {
+      "pair_assignment": 0.7708333333333334,
+      "effect_projection": 0.4892107230262877,
+      "effect_error": 0.6617629468555682,
+      "branch_error": 0.309537481613051,
+      "quiet_error": 0.13100141140885121
+    }
+  },
+  "stone_2": {
+    "native_checkpoint": {
+      "pair_assignment": 0.6041666666666666,
+      "effect_projection": 0.521123900791016,
+      "effect_error": 0.6620020548615738,
+      "branch_error": 0.24721868189139928,
+      "quiet_error": 0.12267336382158557
+    },
+    "oracle_uniform": {
+      "pair_assignment": 0.6041666666666666,
+      "effect_projection": 0.5290882893736787,
+      "effect_error": 0.6594935073174512,
+      "branch_error": 0.2480848378219868,
+      "quiet_error": 0.11914108252336462
+    },
+    "oracle_paired": {
+      "pair_assignment": 0.6041666666666666,
+      "effect_projection": 0.5319549790449557,
+      "effect_error": 0.6583966794148907,
+      "branch_error": 0.2484195404022396,
+      "quiet_error": 0.11914501554032615
+    },
+    "native_uniform": {
+      "pair_assignment": 0.6458333333333334,
+      "effect_projection": 0.48332766713856296,
+      "effect_error": 0.661674871997641,
+      "branch_error": 0.21561433666823757,
+      "quiet_error": 0.09977306356349656
+    },
+    "native_paired": {
+      "pair_assignment": 0.6666666666666666,
+      "effect_projection": 0.49978902250159596,
+      "effect_error": 0.649671694032198,
+      "branch_error": 0.21773090423777686,
+      "quiet_error": 0.10083849288836096
+    }
+  },
+  "stone_1": {
+    "native_checkpoint": {
+      "pair_assignment": 0.9791666666666666,
+      "effect_projection": 0.9521716252083382,
+      "effect_error": 0.16493503001733065,
+      "branch_error": 0.08212027000375009,
+      "quiet_error": 0.1177448462574247
+    },
+    "oracle_uniform": {
+      "pair_assignment": 0.9791666666666666,
+      "effect_projection": 0.9464518017119831,
+      "effect_error": 0.16316008930355688,
+      "branch_error": 0.0748139713987471,
+      "quiet_error": 0.11428346228408481
+    },
+    "oracle_paired": {
+      "pair_assignment": 0.9791666666666666,
+      "effect_projection": 0.9471854363286297,
+      "effect_error": 0.16262833180028288,
+      "branch_error": 0.07466483015368008,
+      "quiet_error": 0.1142830633427747
+    },
+    "native_uniform": {
+      "pair_assignment": 0.9791666666666666,
+      "effect_projection": 0.8065175238657524,
+      "effect_error": 0.2768158090121695,
+      "branch_error": 0.12656465431401448,
+      "quiet_error": 0.09857971651142199
+    },
+    "native_paired": {
+      "pair_assignment": 0.9791666666666666,
+      "effect_projection": 0.8268633088729347,
+      "effect_error": 0.2464743394340881,
+      "branch_error": 0.12741137999178312,
+      "quiet_error": 0.09979377778871495
+    }
+  }
+}

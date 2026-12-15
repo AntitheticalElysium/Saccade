@@ -1,0 +1,38 @@
+{
+  "label_sha256": "80ed73c7ffb7882c5952bdab90a7b27a764c7d41239275f8f70c701450eb1d54",
+  "script_sha256": "7c41df4aae04f2f52d5f8e1d010859b75a9753e7d6c62d0c6152818f8086740c",
+  "episodes": 400,
+  "matched_original_catalogue_counts": true,
+  "limitation": "Source opportunities only; no coarse/fine readability or predictive competence tested.",
+  "by_kind": {
+    "cows": {
+      "source_entity_frames_before": 5782,
+      "recent_absence_before": 572,
+      "original_catalogue_frames": 2044,
+      "recent_absence_kept": 47,
+      "recent_absence_episodes_before": 187,
+      "recent_absence_episodes_kept": 42,
+      "excluded_fraction": 0.9178321678321678
+    },
+    "zombies": {
+      "source_entity_frames_before": 6200,
+      "recent_absence_before": 582,
+      "original_catalogue_frames": 1993,
+      "recent_absence_kept": 39,
+      "recent_absence_episodes_before": 191,
+      "recent_absence_episodes_kept": 34,
+      "excluded_fraction": 0.9329896907216495
+    },
+    "skeletons": {
+      "source_entity_frames_before": 2700,
+      "recent_absence_before": 246,
+      "original_catalogue_frames": 988,
+      "recent_absence_kept": 10,
+      "recent_absence_episodes_before": 116,
+      "recent_absence_episodes_kept": 10,
+      "excluded_fraction": 0.959349593495935
+    }
+  },
+  "total_recent_absence_before": 1400,
+  "total_recent_absence_kept": 96
+}

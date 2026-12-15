@@ -1,0 +1,116 @@
+{
+ "tag": "u0",
+ "counts": {
+  "updates": 0,
+  "life_steps": 0,
+  "distinct_plus2": 0,
+  "replayed_plus2": 0,
+  "life_episodes_done": 0
+ },
+ "episodes": 3,
+ "groups": {
+  "A": {
+   "events": 46,
+   "reader_floor": 1.0,
+   "reader_correct_events": 46,
+   "all": {
+    "share_plus2": 0.0,
+    "share_plus1": 0.7635869565217391,
+    "share_zero": 0.23097826086956522
+   },
+   "reader_correct": {
+    "share_plus2": 0.0,
+    "share_plus1": 0.7635869565217391,
+    "share_zero": 0.23097826086956522
+   }
+  },
+  "B_first": {
+   "events": 3,
+   "reader_floor": 1.0,
+   "reader_correct_events": 3,
+   "all": {
+    "share_plus2": 0.0,
+    "share_plus1": 0.5833333333333334,
+    "share_zero": 0.4166666666666667
+   },
+   "reader_correct": {
+    "share_plus2": 0.0,
+    "share_plus1": 0.5833333333333334,
+    "share_zero": 0.4166666666666667
+   }
+  },
+  "B_recent_evidence": {
+   "events": 17,
+   "reader_floor": 0.8823529411764706,
+   "reader_correct_events": 15,
+   "all": {
+    "share_plus2": 0.014705882352941176,
+    "share_plus1": 0.7058823529411765,
+    "share_zero": 0.25735294117647056
+   },
+   "reader_correct": {
+    "share_plus2": 0.016666666666666666,
+    "share_plus1": 0.75,
+    "share_zero": 0.21666666666666667
+   }
+  },
+  "B_older_evidence": {
+   "events": 12,
+   "reader_floor": 1.0,
+   "reader_correct_events": 12,
+   "all": {
+    "share_plus2": 0.0,
+    "share_plus1": 0.5520833333333334,
+    "share_zero": 0.40625
+   },
+   "reader_correct": {
+    "share_plus2": 0.0,
+    "share_plus1": 0.5520833333333334,
+    "share_zero": 0.40625
+   }
+  }
+ },
+ "monitor": {
+  "g1": 0.0011403547832742333,
+  "g1_by_level": [
+   0.0007571048918180168,
+   0.0015484308823943138,
+   0.001870769658125937,
+   0.0015296845231205225,
+   0.0014457757351920009,
+   0.0007415362633764744,
+   0.0006781027768738568,
+   0.0005514341173693538
+  ],
+  "levels": [
+   0.0,
+   0.125,
+   0.25,
+   0.375,
+   0.5,
+   0.625,
+   0.75,
+   0.875
+  ],
+  "periphery_effective_rank": 5.183388710021973,
+  "windows": 20,
+  "raw_token_statistics": {
+   "lighting": {
+    "tokens": 16658,
+    "mean_channel_std": 0.013301438548055624,
+    "rms": 0.1031321131831012
+   },
+   "periphery": {
+    "tokens": 1349298,
+    "mean_channel_std": 0.014093057227178218,
+    "rms": 0.016878969676600568
+   },
+   "fovea": {
+    "tokens": 149922,
+    "mean_channel_std": 0.016029253621503866,
+    "rms": 0.026195572853757818
+   }
+  }
+ },
+ "seconds": 24.861077785491943
+}

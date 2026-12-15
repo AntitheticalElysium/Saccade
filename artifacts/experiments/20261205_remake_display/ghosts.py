@@ -18,7 +18,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from saccade import data as D
-from saccade.demo_display.readers import ARCHIVE, GhostReader, ghost_read
+from artifacts.pacman_display.readers import ARCHIVE, GhostReader, ghost_read
 
 HERE = Path(__file__).resolve().parent
 RUN = HERE / "run"

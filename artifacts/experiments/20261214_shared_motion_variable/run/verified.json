@@ -1,0 +1,302 @@
+{
+ "checkpoints": {
+  "73034_native": {
+   "world": "9e992a3b2eb4f3894ed1e98428dc9d6c5c7ab1c8e7b1894611720fdc78f8c5f0",
+   "adapter": "671c87a5844a71ce6b13f1b80cf6434c020d983ffa188a49aabbc2f01f719d6c"
+  },
+  "73034_spatial": {
+   "world": "35fe98a236473018289449006aa2de8a4109f7ee5abeac54e0164a1a2ee9b7db",
+   "adapter": "cdaec9398fb298eb71755440be21dae8ead1af34c29810a3fda29929b1d5ba10"
+  },
+  "94673_native": {
+   "world": "0056dfdfd1906bd5de58ad6ecb39c051e9e18f6e4ecdb2131cd8bc74abac7ebf",
+   "adapter": "c5122fd70f1626deb1a994cd6d0735a754e058ea02d6ecbbf83893402522d342"
+  },
+  "94673_spatial": {
+   "world": "9c4d2ca810829ef04365185c3ef98ec7f35f3080fb2f860cd4d689defacd0c1b",
+   "adapter": "b9e1e0227f8012e7d2c4326c573a259e0374452ad014ccfdf8b6787d26eb6c38"
+  }
+ },
+ "arms": [
+  "native",
+  "spatial",
+  "correction",
+  "learned",
+  "rope"
+ ],
+ "panels": {
+  "pinned/dream_73034_load.npz": "107846fb399bf851089e3c53137a2c595fce057bcf27aea21a6d963b8b014b59",
+  "pinned/dream_73034_ordinary.npz": "b1bd5a005d2148560f1f699e800bbd647624c88037738ec2bbb4fbe3d0fc4b08",
+  "pinned/dream_73034_replicate.npz": "0f10603ebd1bb27356d297d9c6ad02a5601f24f853849d4367e57a4b54c6c934",
+  "dream_94673_load.npz": "06f6acf1003e52ad68f72e4e2a986ca28f4d553ef3794f06f132f836447cfb3a",
+  "dream_94673_ordinary.npz": "c562aeabef29522576fd3a4a40a72fea72e7a3fd320e1c5d1d1344022740a020",
+  "dream_94673_replicate.npz": "97efe3e2222f389d900ddd8ac6d8389fb646633bc7bd6bd08c715ed9d2cf136a"
+ },
+ "order_for_counts": [
+  "paths",
+  "native",
+  "spatial",
+  "correction",
+  "learned",
+  "rope"
+ ],
+ "first_miss": {
+  "15": {
+   "native": [
+    34,
+    31,
+    33,
+    20,
+    20
+   ],
+   "spatial": [
+    30,
+    26,
+    29,
+    18,
+    18
+   ],
+   "correction": [
+    34,
+    31,
+    34,
+    20,
+    20
+   ],
+   "learned": [
+    55,
+    50,
+    55,
+    40,
+    40
+   ],
+   "rope": [
+    50,
+    47,
+    50,
+    35,
+    35
+   ]
+  },
+  "32": {
+   "native": [
+    77,
+    64,
+    74,
+    59,
+    59
+   ],
+   "spatial": [
+    80,
+    64,
+    73,
+    60,
+    60
+   ],
+   "correction": [
+    77,
+    64,
+    77,
+    59,
+    59
+   ],
+   "learned": [
+    88,
+    76,
+    88,
+    67,
+    67
+   ],
+   "rope": [
+    89,
+    78,
+    88,
+    64,
+    64
+   ]
+  }
+ },
+ "miss_order": [
+  "total",
+  "both_agreed_every_prior_step",
+  "both_follow_sample_on_miss",
+  "stay",
+  "stay_when_moved"
+ ],
+ "counts": {
+  "15_sample": [
+   640,
+   453,
+   463,
+   523,
+   533,
+   553
+  ],
+  "15_original": [
+   384,
+   305,
+   307,
+   320,
+   319,
+   329
+  ],
+  "15_own": [
+   128,
+   103,
+   106,
+   107,
+   106,
+   112
+  ],
+  "15_record": [
+   128,
+   84,
+   90,
+   105,
+   106,
+   110
+  ],
+  "15_engine": [
+   54,
+   32,
+   35,
+   44,
+   44,
+   49
+  ],
+  "32_sample": [
+   640,
+   330,
+   317,
+   471,
+   473,
+   496
+  ],
+  "32_original": [
+   384,
+   236,
+   225,
+   288,
+   287,
+   297
+  ],
+  "32_own": [
+   128,
+   85,
+   85,
+   96,
+   92,
+   101
+  ],
+  "32_record": [
+   128,
+   49,
+   50,
+   95,
+   88,
+   96
+  ],
+  "32_engine": [
+   38,
+   19,
+   19,
+   33,
+   32,
+   33
+  ]
+ },
+ "first_motion_error": {
+  "15": {
+   "native": [
+    20,
+    2,
+    9,
+    3,
+    0,
+    94
+   ],
+   "spatial": [
+    18,
+    2,
+    8,
+    2,
+    0,
+    98
+   ],
+   "correction": [
+    20,
+    2,
+    9,
+    3,
+    0,
+    94
+   ],
+   "learned": [
+    40,
+    3,
+    8,
+    4,
+    0,
+    73
+   ],
+   "rope": [
+    35,
+    3,
+    8,
+    4,
+    0,
+    78
+   ]
+  },
+  "32": {
+   "native": [
+    59,
+    4,
+    11,
+    3,
+    0,
+    51
+   ],
+   "spatial": [
+    60,
+    6,
+    10,
+    4,
+    0,
+    48
+   ],
+   "correction": [
+    59,
+    4,
+    11,
+    3,
+    0,
+    51
+   ],
+   "learned": [
+    67,
+    6,
+    11,
+    4,
+    0,
+    40
+   ],
+   "rope": [
+    64,
+    9,
+    10,
+    6,
+    0,
+    39
+   ]
+  }
+ },
+ "error_order": [
+  "move",
+  "terrain",
+  "creature",
+  "asleep",
+  "other",
+  "never"
+ ]
+}

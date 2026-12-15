@@ -1,0 +1,120 @@
+{
+  "step2500": {
+    "real": {
+      "active_pairs": 199,
+      "dot_added": 785,
+      "dot_return_frames": 165,
+      "pac": {
+        "observed": 177,
+        "median": 5.645590210619816,
+        "p99": 49.61543393692711,
+        "limit": 49.61543393692711,
+        "outliers": 2
+      },
+      "ghost": {
+        "observed": 290,
+        "median": 5.224219810770428,
+        "p99": 11.631696199626589,
+        "limit": 11.631696199626589,
+        "outliers": 3
+      }
+    },
+    "uniform": {
+      "active_pairs": 186,
+      "dot_added": 678,
+      "dot_return_frames": 157,
+      "pac": {
+        "observed": 149,
+        "median": 5.100448194840834,
+        "p99": 184.33055943265197,
+        "limit": 49.61543393692711,
+        "outliers": 22
+      },
+      "ghost": {
+        "observed": 244,
+        "median": 5.701242615736055,
+        "p99": 130.66160381011557,
+        "limit": 11.631696199626589,
+        "outliers": 52
+      }
+    },
+    "eye20": {
+      "active_pairs": 133,
+      "dot_added": 402,
+      "dot_return_frames": 104,
+      "pac": {
+        "observed": 106,
+        "median": 5.031900325210756,
+        "p99": 157.71684897934054,
+        "limit": 49.61543393692711,
+        "outliers": 7
+      },
+      "ghost": {
+        "observed": 110,
+        "median": 3.9224249755929232,
+        "p99": 107.30625870251171,
+        "limit": 11.631696199626589,
+        "outliers": 7
+      }
+    }
+  },
+  "step3000": {
+    "real": {
+      "active_pairs": 199,
+      "dot_added": 784,
+      "dot_return_frames": 168,
+      "pac": {
+        "observed": 175,
+        "median": 5.646331289239392,
+        "p99": 49.63187275839202,
+        "limit": 49.63187275839202,
+        "outliers": 2
+      },
+      "ghost": {
+        "observed": 290,
+        "median": 5.226658709561111,
+        "p99": 13.930572701398871,
+        "limit": 13.930572701398871,
+        "outliers": 3
+      }
+    },
+    "uniform": {
+      "active_pairs": 118,
+      "dot_added": 266,
+      "dot_return_frames": 83,
+      "pac": {
+        "observed": 100,
+        "median": 4.968819543944284,
+        "p99": 33.889899734589186,
+        "limit": 49.63187275839202,
+        "outliers": 1
+      },
+      "ghost": {
+        "observed": 65,
+        "median": 2.7849503378502862,
+        "p99": 124.87167810605115,
+        "limit": 13.930572701398871,
+        "outliers": 6
+      }
+    },
+    "eye20": {
+      "active_pairs": 136,
+      "dot_added": 300,
+      "dot_return_frames": 95,
+      "pac": {
+        "observed": 127,
+        "median": 4.240742604721282,
+        "p99": 31.803159455694082,
+        "limit": 49.63187275839202,
+        "outliers": 1
+      },
+      "ghost": {
+        "observed": 89,
+        "median": 2.644843629002322,
+        "p99": 115.42486729772877,
+        "limit": 13.930572701398871,
+        "outliers": 7
+      }
+    }
+  }
+}

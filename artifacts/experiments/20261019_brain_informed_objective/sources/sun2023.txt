@@ -1,0 +1,1188 @@
+nature neuroscience
+
+Article                                                                                            https://doi.org/10.1038/s41593-023-01382-9
+
+
+Organizing memories for generalization in
+complementary learning systems
+
+Received: 24 October 2022                         Weinan Sun1, Madhu Advani2, Nelson Spruston                1
+                                                                                                              , Andrew Saxe       2,3,4,5,6
+                                                                                                                                              &
+                                                  James E. Fitzgerald 1,6
+Accepted: 13 June 2023
+
+Published online: 20 July 2023
+                                                  Memorization and generalization are complementary cognitive processes
+    Check for updates                             that jointly promote adaptive behavior. For example, animals should
+                                                  memorize safe routes to specific water sources and generalize from these
+                                                  memories to discover environmental features that predict new ones.
+                                                  These functions depend on systems consolidation mechanisms that
+                                                  construct neocortical memory traces from hippocampal precursors,
+                                                  but why systems consolidation only applies to a subset of hippocampal
+                                                  memories is unclear. Here we introduce a new neural network formalization
+                                                  of systems consolidation that reveals an overlooked tension—unregulated
+                                                  neocortical memory transfer can cause overfitting and harm generalization
+                                                  in an unpredictable world. We resolve this tension by postulating that
+                                                  memories only consolidate when it aids generalization. This framework
+                                                  accounts for partial hippocampal–cortical memory transfer and provides
+                                                  a normative principle f­or r­ec­onceptualizing numerous observations in the
+                                                  field. Generalization-optimized systems consolidation thus provides new
+                                                  insight into how adaptive behavior benefits from complementary learning
+                                                  systems specialized for memorization and generalization.
+
+The brain’s ability to learn, store and transform memories lies at the     neurobiological and computational memory taxonomies5–8. However,
+heart of our ability to make adaptive decisions. Memory is threaded        none has yet resolved long-standing debates on where different kinds
+through cognition, from perception through spatial navigation to           of memories are stored in the brain, and, fundamentally, why different
+decision-making and explicit conscious recall. Befitting the central       kinds of memories exist.
+importance of memory, brain regions—including the hippocampus—                  Classical views of systems consolidation, such as the standard
+appear specifically dedicated to this challenge.                           theory of systems consolidation5,9, have held that memories reside in
+     The concept of memory has refracted through psychology and            the hippocampus before transferring completely to the neocortex.
+neurobiology into diverse subtypes and forms that have been difficult      Related neural network models, such as the complementary learning
+to reconcile. Taxonomies of memory have been drawn on the basis of         systems theory, have further offered a computational rationale for
+psychological content, for instance, differences between memories          systems consolidation based on the benefits of coupling complemen-
+for detailed episodes and semantic facts1; on the basis of anatomy, for    tary fast and slow learning systems for integrating new information
+instance, differences between memories that are strikingly dependent       into existing knowledge6,10. However, these theories lack explanations
+on hippocampus versus those that are not2; and on the basis of com-        for why some memories remain forever hippocampal-dependent, as
+putational properties, for instance, differences between memories          shown in a growing number of experiments2,11. On the other hand, more
+reliant on pattern-separated3 or distributed neural representations4.      recent theories, such as multiple trace theory7,12 and trace transforma-
+Many previous theories have tried to align and unify psychological,        tion theory13, hold that the amount of consolidation can depend on
+
+
+1
+ Janelia Research Campus, Howard Hughes Medical Institute, Ashburn, VA, USA. 2Center for Brain Science, Harvard University, Cambridge, MA, USA.
+3
+ Department of Experimental Psychology, University of Oxford, Oxford, UK. 4Gatsby Computational Neuroscience Unit & Sainsbury Wellcome Centre,
+UCL, London, UK. 5CIFAR Azrieli Global Scholars Program, CIFAR, Toronto, Ontario, Canada. 6These authors contributed equally: Andrew Saxe,
+James E. Fitzgerald.  e-mail: a.saxe@ucl.ac.uk; fitzgeraldj@janelia.hhmi.org
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                         1438
+Article                                                                                               https://doi.org/10.1038/s41593-023-01382-9
+
+memory content, but they do not provide quantitative criteria for what       possible, averaged across the set of past experiences. Alternatively, we
+content will consolidate, nor why this might be beneficial for behavior.     hypothesize that a major goal of the neocortex is to optimize generali-
+     One possible way forward is to see that memories serve not only         zation. This means that the squared difference between the teacher’s
+as veridical records of experience but also to support generalization in     output and the student’s prediction should be as small as possible,
+new circumstances14. For instance, individual memorized experiences          averaged across possible future experiences that could be generated by
+almost never repeat exactly, but they allow us to identify systematic        the teacher.
+relationships between features of the world, such as ‘ravines predict             Learning starts when the teacher activates student neurons
+the presence of water,’ which are common and important for behavior.         (Fig. 1f, gray arrows). The notebook encodes this student activity by
+     Here we introduce a mathematical neural network theory of sys-          associating it with a random pattern of sparse notebook activity using
+tems consolidation founded on the principle that memory systems              Hebbian plasticity (Methods; Fig. 1f, pink arrows). This effectively
+and their interactions collectively optimize generalization. Our theory      models hippocampal activity as a pattern-separated code for indexing
+mathematically defines the generalization performance of an algo-            memories24. The recurrent dynamics of the notebook network imple-
+rithm as its expected error for any possible future input, whether these     ment pattern completion22,25, whereby full notebook indices can be
+inputs have been seen in the past or not. This definition is widespread      reactivated randomly from spontaneous activity or purposefully from
+in statistics and machine learning, and it resonates with the intuitive      partial cues26 (Methods; Fig. 1g). Student-to-notebook connections
+notion that generalizations apply regularities inferred from specific        allow the student to provide the partial cues that drive pattern comple-
+instances to new circumstances. The resulting theory offers new              tion (Fig. 1g, orange arrows). Notebook-to-student connections then
+perspectives on diverse experimental phenomena and explains why              allow the completed notebook index to reactivate whatever student
+interaction between multiple brain areas is beneficial. Accurate gen-        representations were active during encoding (Fig. 1g, blue arrows).
+eralizations require consistent relationships within the environment,        Taken together, these three processes permit the student to use the
+and our theory optimizes generalization by using the predictability of       notebook to recall memories from related experiences in the environ-
+memorized experiences to determine when and where memory traces              ment. Thus, our theory concretely models how the neocortex could
+reside. Our results overall propose a quantitative and unified theory of     use the hippocampus for memory recall.
+the organization of memories based on their utility for future behavior.          We model systems consolidation as the plasticity of the student’s
+                                                                             internal synapses (Fig. 1h,i). The student’s plasticity mechanism is
+Results                                                                      guided by notebook reactivations (Fig. 1h), similar to how hippocampal
+Formalizing systems consolidation                                            replay is hypothesized to contribute to systems consolidation27. Slow,
+We conceptualize an animal’s experiences in the environment as               error-corrective learning aids generalization28, and here we adjust
+structured neuronal activity patterns that the hippocampus rapidly           internal student weights with gradient descent learning (Fig. 1i). Spe-
+encodes and the neocortex gradually learns to produce internally6,10,15,16   cifically, we assume that offline notebook reactivations provide tar-
+(Fig. 1a). We hypothesize that systems consolidation allows neocorti-        gets for student learning (Methods), where the notebook-reactivated
+cal circuits to learn many structured relationships between different        student output is compared with the student’s internal prediction to
+subsets of these active neurons. Focusing on one of these relationships      calculate an error signal for learning. We consider models that set the
+at a time, neocortical circuitry might learn through many experiences        number of notebook reactivations to optimize either memory transfer
+(Fig. 1b) to produce the responses of a particular output neuron from        or generalization. The integrated system can use the notebook (Fig. 1j)
+the responses of other input neurons (Fig. 1c). For example, in a human,     or only the learned internal student weights (Fig. 1k) to make output
+an output neuron contributing to a representation of the word ‘bird’         predictions from any input generated by the teacher. We will show that
+might receive strong inputs from neurons associated with wings and           each pathway has distinct advantages for memory and generalization.
+flight. In a mouse, an output neuron associated with behavioral freezing
+might receive strong inputs from neurons associated with the sound of        Generalization-optimized complementary learning systems
+an owl, the smell of a snake or the features of a laboratory cage where      (Go-CLS)
+it had been shocked.                                                         We next simulated the dynamics of memorization and generalization
+      We first sought to develop a theoretically rigorous mathemati-         in the teacher–student–notebook framework to investigate the impact
+cal framework to formalize this view of how systems consolidation            of systems consolidation. We first modeled the standard theory of sys-
+contributes to learning. Our framework builds on the complementary           tems consolidation as limitless notebook reactivations that optimized
+learning systems hypothesis6,10, which posits that fast learning in the      student memory recall (Fig. 2a,c,e; Methods). Learning begins when the
+hippocampus guides slow learning in the neocortex to provide an              notebook stores a small batch of examples, which are then repetitively
+integrated learning system that outperforms either subsystem on              reactivated by the notebook in each epoch to drive student learning
+its own. Here we formalize this notion as a neocortical student that         (Methods). In separate simulations, examples were generated by one
+learns to predict an environmental teacher, aided by past experiences        of three teachers that differed in their degree of predictability, here
+recorded in a hippocampal notebook (Fig. 1d). Note that although the         controlled by the signal-to-noise ratio (SNR) of the teacher network’s
+theory is centered around hippocampal–neocortical interactions, the          output (Fig. 1e; Methods). The notebook was able to accurately recall
+core theoretical principles can be potentially applied to other brain        the examples provided by each teacher from the beginning (Fig. 2a,c,e,
+circuits that balance fast and slow learning17–19.                           dashed blue lines), and we showed mathematically that recall accuracy
+      We modeled each of these theoretical elements with a simple            scaled with the size of the notebook (Supplementary Information Sec-
+neural network amenable to mathematical analyses (Fig. 1e; Meth-             tion 5.2). Notebook-mediated generalization (student in → notebook
+ods). Specifically, we modeled the teacher as a linear feedforward           → student out) was poor for all three teachers (Fig. 2a,c,e, dashed red
+network that generates input–output pairs through fixed weights with         lines), as rote memorization poorly predicts high-dimensional stimuli
+additive output noise, the student as a size-matched linear feedfor-         that were not previously presented or memorized (Supplementary
+ward network with learnable weights20,21 and the notebook as a sparse        Information Section 5.3). The student gradually reproduced past exam-
+Hopfield network22,23. The student learns its weights from a finite set      ples accurately (Fig. 2a,c,e, solid blue lines), but the signal in each exam-
+of examples (experiences) that contain both signal and noise. We             ple was contaminated by whatever noise was present during encoding
+modeled the standard theory of systems consolidation by optimizing           and repetitively replayed throughout learning. Therefore, although the
+weights for memory. This means that the squared difference between           generalization error decreased monotonically for the noiseless teacher
+the teacher’s output and the student’s prediction should be as small as      (Fig. 2a, solid red line), noisy teachers resulted in the student eventually
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                           1439
+Article                                                                                                                              https://doi.org/10.1038/s41593-023-01382-9
+
+
+                      a                                                      b                                          c
+                                                                                     Experiences or
+                                      Environment
+                                                                                      reactivations
+                                                                                                                            Inputs
+                                                                                                     ...
+
+                                                                                 Neurons
+                                                                                                                                      Learned
+                                                                                                                                      weights
+                                                                                                     Input
+                       Neocortex
+                                                                                                     Output
+                                                                                                                                            Output
+                                                                                                     Input
+                                    Hippocampus
+
+
+                      d                                                      f                                              g
+                               Ti          To          Teacher                   Memory encoding                            Memory reactivation
+                                                    ‘Environment’
+                                                                                                               Generative                          Partial cues
+                                                                                                               process
+                                                       Student                                                                                     Notebook-driven
+                               Si          So                                                                  Experience
+                                                                                                                                                   reactivation
+                                                     ‘Neocortex’
+                                                                                                               Hebbian                             Pattern
+                                                                                                               plasticity                          completion
+                                                       Notebook
+                                      N                                                                    Systems consolidation
+                                                    ‘Hippocampus’
+                                                                             h Error computation                             i Student plasticity
+
+                      e                             Dataset of P examples:
+                                                                                                              Pathway                                 Error-corrective
+                                                                                                              activation                              learning
+                          Teacher           w                                                    ?
+                                                ε      X = (x1,x2,…,xP)                                     ? Error calculation
+                           N                            µ        µ   µ
+                      x ∈R                             y = wx + ε
+                                                y
+
+                                                                             j             Prediction                           k    Prediction
+                           Student          w
+                                                                                            by recall                               by synthesis
+                                                       y^ = wx
+                                                                                                               Generative                             Generative
+                                                                                                               process                                process
+                                                                                                 ?                                          ?
+                                                                                                               Experience                             Experience
+                                                                                                              Generalization                         Generalization
+                                                                                                            ?                                      ? error
+                                                                                                              error
+                                     Notebook
+
+Fig. 1 | Neural network model of systems consolidation. a, Our theoretical                       a linear, shallow network with fixed weights that transforms an N-dimensional
+framework assumes that the neocortex extracts and encodes environmental                          input into a scalar y, with a noise term ε added to vary the signal-to-noise ratio of
+relationships within the weights between distributed neocortical neurons in a                    the teacher. The student is typically a size-matched network to the teacher, with
+process mediated by hippocampal reactivation. b, Individual experiences or                       trainable weights w. The notebook is a Hopfield network that is bidirectionally
+memory reactivations are represented as columns of neuronal activations. We                      connected to the student that serves as a one-shot learning module for
+color the output neuron in red, and its activity is determined by the purple input               memory encoding and replay (see Methods for details). f–k, Stages of learning
+neurons that are connected to it. Neurons that are not connected to the output                   and inferences in the model. The student is activated by each of the teacher-
+neuron are colored gray. This example is for illustrative purposes, and an input                 generated examples while the notebook encodes this example through one-shot
+neuron in one relationship could be an output neuron in another relationship.                    Hebbian plasticity (f). The notebook can reactivate the encoded examples offline
+c, Learning modifies weights between the input and output neurons to reproduce                   and reactivate the student (g). The notebook can reactivate previously encoded
+each past experience. d, Cartoon of the teacher–student–notebook formalism;                      memories offline to induce memory recall in the student (h) and drive student
+subscripts ‘i’ and ‘o’ refer to input and output layers. e, Neural network model                 learning (i). The student can use either the notebook or internal weights for
+architecture used in most simulations, unless otherwise noted. The teacher is                    inference (j and k). T, teacher; S, student; N, notebook.
+
+
+
+
+generalizing poorly (Fig. 2c,e, solid red lines). From a mathematical                            unpredictable elements of the environment (Fig. 2c, solid red line).
+point of view, this is expected, as the phenomenon of overfitting to                             In highly unpredictable environments, any systems consolidation at
+noisy data is well appreciated in statistics and machine learning29,30.                          all can be detrimental to generalization (Fig. 2e, solid red line). If the
+     The implications of these findings for psychology and neurosci-                             goal of systems consolidation is full memory transfer, then our theory
+ence are far-reaching, as the standard theory of systems consolidation                           illustrates that the system pays a price in the reduced ability to general-
+assumes that generalization follows naturally from hippocampal mem-                              ize in uncertain environments.
+orization and replay; it does not consider when systems consolidation                                  What systems consolidation strategy would optimize generaliza-
+is detrimental to generalization. For example, previous neural network                           tion? Here we propose a new theory—Go-CLS—which considers the
+models of complementary learning systems focused on learning sce-                                normative hypothesis that the amount of systems consolidation is
+narios where the mapping from input to output was fully reliable5,6.                             adaptively regulated to optimize the student’s generalization accu-
+Within our teacher–student–notebook framework, this means that                                   racy based on the predictability of the input–output mapping (Fig.
+the teacher is noiseless and perfectly predictable by the student archi-                         2b,d,f). For the teacher with a high degree of predictability, the student’s
+tecture. In such scenarios, standard systems consolidation continually                           generalization error always decreased with more systems consolida-
+improved both memorization and generalization in our model (Fig. 2a,                             tion (Fig. 2b, solid red line), and the student could eventually recall all
+solid red line). However, for less predictable environments, our theory                          stored memories (Fig. 2b, solid blue line). Memory transfer, therefore,
+suggests that too much systems consolidation can severely degrade                                arises as a property of a student that learns to generalize well from
+generalization performance by leading the neocortex to overfit to                                this teacher’s examples. In contrast, a finite amount of consolidation
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                                                       1440
+ Article                                                                                                                                                                      https://doi.org/10.1038/s41593-023-01382-9
+
+
+                                       Standard                                                                                                                               Validation set approach
+                                 systems consolidation                                            Go-CLS                                                        Memory
+ a                      2                                            b        2                                                   i                             Generalization                    j
+                                                                                                                                                                Validation
+                                                                                                                                                                                                                                                 Optimal ES
+
+Highly predictable
+                       1.5                                                   1.5                                                                  1.2                                                                                            Estimated ES
+
+
+
+
+                                                                                                                                                                                           Generalization error
+                                   Generalization-notebook                                                                                        1.0                                                                  1.2                                       SNR
+   relationship
+                                   Generalization-student
+                         1
+                                                                     Error     1
+                                                                                                                                                 0.8                                                                                                             0.05
+                                   Memory-notebook
+                                                                                                                                        Error
+       Error
+                                   Memory-student
+                                                                                                                                                 0.6
+                       0.5                                                   0.5                                                                                                                                  0.6
+                                                                                                                                                 0.4
+                                                                                                                                                                       Generalization                                                                            4
+                                                                                                                                                                        (optimal ES)
+                        0                                                     0                                                                  0.2                   Generalization
+                             0    500      1,000     1,500   2,000                 0      500       1,000      1,500   2,000                                           (estimated ES)
+                                                                                                                                                   0                                                                    0                                        ∞
+                                          Epoch                                                    Epoch
+                                                                                                                                                            0         200     400                                             0   0.2    0.4     0.6      0.8   1.0
+ c                      2                                            d        2                                                                                   Epoch                                                           Validation set fraction
+                                                                                                                                                                                      MLE approach
+
+Somewhat predictable
+                       1.5                                                   1.5
+                                                                                                                                  k                                                              l                       6
+
+
+    relationship
+                                                                                                                                                –200
+                                                                     Error
+                         1                                                     1         Stop consolidating
+                                                                                                                                                                                                                         4
+
+
+
+
+                                                                                                                                                                                                 Estimated log2(SNR)
+        Error
+                       0.5                                                   0.5                                                                –300
+                                                                                                                                                                                                                         2
+
+
+
+
+                                                                                                                               Log-likelihood
+                        0                                                     0                                                                                                                                          0
+                             0    500      1,000     1,500   2,000                 0      500       1,000      1,500   2,000                    –400                  True SNR
+
+                                          Epoch                                                    Epoch                                                              Estimated SNR                                     –2
+ e                      4                                            f        4                                                                 –500
+                                                                                                                                                                                                                        –4
+
+                        3                                                     3
+                                                                                       Stop consolidating
+Unpredictable
+                                                                                                                                                –600                                                                    –6
+                                                                                                                                                        0        20     40       60                                       –6      –4     –2       0       2     4       6
+
+ relationship           2
+                                                                     Error    2                                                                                    SNR                                                                        log2(SNR)
+
+                                                                                                                                                                              Learning speed approach
+     Error
+                         1                                                     1                                                  m              1.0                         SNR
+                                                                                                                                                                                                 n
+
+                                                                                                                                 Memory error
+                        0                                                     0                                                                                              2–6 26                                     6
+                             0    500      1,000     1,500   2,000                 0      500       1,000      1,500   2,000
+
+
+                                                                                                                                  (student)
+                                          Epoch                                                    Epoch
+                                                                                                                                                                                                                        4
+
+ g                                                                   h 2.5
+
+
+                                                                                                                                                                                            Estimated log2(SNR)
+                       2.5                                                                                                                       0.5
+                                        Decreasing                                      SNR                                                                                                                             2
+                                                                                                                                                        0              10             20
+                        2                  SNR                                2
+                                                                                              Memory-student
+                                                                                                                                                                    Epoch
+                                                                                              Generalization-student                                                                                                    0
+                       1.5                                                   1.5       2–4 24                                                     5
+                                                                                                Decreasing
+             Error                                                   Error                         SNR
+                                                                                                                                                                                                                       –2
+
+                                                                                                                                         SNR
+                         1                                                     1                                                                  0
+                                                                                                                                                                                                                       –4
+                       0.5                                                   0.5
+                                                                                                                                                 –5
+                                                                                                                                                                                                                       –6
+                        0
+                             0    500      1,000     1,500   2,000                 0      500       1,000      1,500   2,000                           0.10           0.15        0.20                                       –6   –4    –2       0        2     4       6
+
+                                          Epoch                                                    Epoch                                               Initial learning speed                                                                 log2(SNR)
+
+Fig. 2 | The predictability of experience controls the dynamics of systems                                              stopping time (SNR = 4, P = N = 100, 10% of P are used as validation set and not
+consolidation. a–h, Dynamics of student generalization error, student                                                   used for training). Filled red dot marks the generalization error at the optimal
+memorization error, notebook generalization error and notebook memorization                                             early stopping time (optimal ES), and dashed red dot marks the generalization
+error when optimizing for student memorization (a, c, e and g) or generalization                                        error at the early stopping time estimated by the validation set (estimated
+(b, d, f and h) performance. The student’s input dimension is N = 100, and the                                          ES). The vertical gray dashed line marks the estimated early stopping time. j,
+number of patterns stored in the notebook is P = 100 (all encoded at epoch = 1;                                         Generalization errors at optimal (solid red lines) vs estimated early stopping
+epochs in the x axis correspond to time passage during systems consolidation).                                          time (dashed red lines), as a function of the validation set fraction, SNR and
+The notebook contains M = 2,000 units, with a sparsity a = 0.05. During each                                            α (P/N). The blue shading indicates the validation set fraction from 10% to
+epoch, 100 patterns are randomly sampled from the P stored patterns for                                                 20%. k, Illustration of maximum likelihood estimation (MLE; Supplementary
+reactivating and training the student. The student’s learning rate is 0.015.                                            Information Section 9.2). l, MLE predicts SNR well from teacher-generated data.
+Teachers differed in their levels of predictability (a and b, SNR = ∞; c and d,                                         m, Initial learning speed monotonically increases as a function of SNR. n, Initial
+SNR = 4; e and f, SNR = 0.05; g and h, SNR ranges from 2−4 to 24). i–n, Methods                                         learning speed serves as a good feature for estimating true SNR in numerical
+for regulating consolidation. i, Using a validation set to estimate optimal early                                       simulations (P = N = 1,000).
+
+
+
+
+ (here modeled by a fixed number of notebook reactivations) was neces-                                                 (Fig. 2d,f, solid red lines and Supplementary Information Section 7.2),
+ sary to minimize the generalization error when the teacher had limited                                                but its memory performance was hurt by incomplete memorization of
+ predictability (Fig. 2d,f), and our normative hypothesis is that systems                                              the training data (Fig. 2d,f, solid blue lines). Nevertheless, the notebook
+ consolidation halts at the point where further consolidation harms gen-                                               could still recall the memorized examples (Fig. 2b,d,f, dashed blue lines).
+ eralization (Fig. 2d,f, vertical black dashed line). The resulting student                                            Go-CLS thus results in an integrated system that can both generalize
+ could generalize nearly optimally from each of the teachers’ examples                                                 and memorize by using two systems with complementary properties.
+
+
+ Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                                                                                                                                            1441
+Article                                                                                                   https://doi.org/10.1038/s41593-023-01382-9
+
+      These examples show that the dynamics of systems consolida-                systems consolidation models exhibited time-dependent generaliza-
+tion models depend on the degree of predictability of the teacher.               tion (Fig. 3c,d, purple). In contrast, the notebook permitted accurate
+Therefore, we derived analytical results to comprehensively compare              memory retrieval from the start (Fig. 3a,b, black).
+the standard theory of systems consolidation to the Go-CLS theory for                  Standard systems consolidation and Go-CLS theory make strik-
+all degrees of predictability (Supplementary Information Sections 6              ingly different predictions for how retrograde amnesia depends on
+and 7). Standard systems consolidation eventually consolidated all               the teacher’s degree of predictability (Fig. 3a,b). Researchers usually
+memories for any teacher (Fig. 2g, blue). As anticipated by Fig. 2a–f,           classify hippocampal amnesia dynamics according to whether memory
+the generalization performance varied dramatically with the teacher’s            deficits are similar for recent and remote memories (flat retrograde
+degree of predictability (Fig. 2g, red). Generalization errors were higher       amnesia), more pronounced for recent memories (graded retrograde
+for less predictable teachers, and optimal consolidation amounts were            amnesia), or absent for both recent and remote memories (no retro-
+lower. Therefore, Go-CLS removed the detrimental effects of overfit-             grade amnesia; Fig. 3e). As expected9, notebook lesions always pro-
+ting (Fig. 2h, red) but ended before the student could achieve perfect           duced temporally graded retrograde amnesia curves in the standard
+memorization (Fig. 2h, blue, nonzero error). Both the generalization             theory (Fig. 3a). When systems consolidation was instead optimized
+performance and the memory performance improved as the teacher’s                 for generalization, the effects of notebook lesions depended strongly
+degree of predictability increased (Fig. 2h).                                    on the predictability of the teacher (Fig. 3b). Therefore, Go-CLS the-
+      Fully implementing this strategy for Go-CLS requires a supervisory         ory can recapitulate a wide diversity of retrograde amnesia curves
+process capable of estimating the optimal amount of consolidation                (Fig. 3e). High- and low-predictability experiences lead to graded and
+(Supplementary Information Section 9). One conceptually simple way to            flat retrograde amnesia, respectively (Fig. 3b,e, solid lines). A period
+do this is to directly estimate the generalization error dynamics (Fig. 2i,j),   of prior consolidation of highly predictable experiences decreases the
+which would not require explicit inference of the teacher’s predictability.      slope of graded retrograde amnesia (Fig. 3e, dashed light-blue lines),
+For instance, the supervisor could divide the notebook’s memorized               and it’s possible to see no retrograde amnesia at all when the prior
+examples into a training set that drives student learning and a valida-          consolidation was extensive (Fig. 3e, dashed orange line; Methods).
+tion set that does not. Because the student’s error on the validation set        This conceptually resembles schema-consistent learning32.
+is an estimate of the generalization error, the supervisor could regulate              Experiments on time-dependent generalization can also differenti-
+consolidation by stopping student learning when the validation error             ate between the Go-CLS theory and the standard theory. Diverse gener-
+starts increasing (Fig. 2i). This strategy works best for relatively small       alization curves resulted from either model of systems consolidation
+validation sets, as this permits learning from many examples (Fig. 2j).          (Fig. 3c,d), with maximal generalization performance increasing with
+      Another strategy to regulate consolidation is to estimate the pre-         the predictability of the teacher. However, student overfitting meant
+dictability of the teacher (Fig. 2k–n). For instance, the supervisor could       that only Go-CLS maintained this performance over time. Standard
+statistically estimate the teacher’s degree of predictability as the one         systems consolidation could even result in a student generalizing
+that maximizes the likelihood of the teacher-generated examples                  maladaptively, resulting in worse-than-chance performance where
+(Fig. 2k). This amounts to comparing the input–output covariance of              the trained student interpolates noise in past examples to produce
+the teacher-generated data to theoretical expectations, which vary               wildly inaccurate outputs (Fig. 3c). Most fundamentally, Go-CLS theory
+in predictable ways with SNR (Supplementary Information Section                  predicts that memory transfer and generalization improvement should
+9.2). Alternatively, the supervisor could use the simpler heuristic that         be correlated with each other (Fig. 3f), as systems consolidation leads
+the initial learning speed (for a given sized dataset) correlates with           to both. Unpredictable experiences should not consolidate because
+predictability (Fig. 2m and Supplementary Information Section 9.3).              this would cause maladaptive generalization. Such memories are thus
+Each of these methods provides a reasonably accurate estimate of                 left in their original form and susceptible to strong retrograde amnesia
+the teacher’s degree of predictability (Fig. 2l,n), which could be used          following hippocampal lesion. In contrast, predictable experiences
+to estimate the optimal early stopping time (Supplementary Fig. 4).              should consolidate and be associated with weak retrograde amnesia
+Such estimates rely on prior knowledge relating data statistics to the           and useful learned generalizations.
+teacher’s degree of predictability, which for more complex environ-                    Go-CLS potentially resolves apparent conflicts in the literature
+ments could be established by meta-learning over developmental,                  as arising from differing degrees of predictability in the underlying
+lifelong and evolutionary timescales31.                                          experimental paradigms (Supplementary Information Section 11).
+                                                                                 This hypothesized correspondence between past experiments and
+Relating Go-CLS to diverse experimental results                                  their predictability is intriguing but inconclusive, as it is not yet clear
+Experimental literature on the time course of systems consolidation              how to quantify the degree of predictability for arbitrary experiments
+and time-dependent generalization provides important constraints on              and real-world scenarios. In other words, the theory is consistent with
+our theory. We thus sought to model these effects by translating mean            existing findings in principle, but its postdiction of them requires plau-
+square errors (Fig. 2g,h) into memory or generalization scores, where            sible assumptions that may be wrong. Future experiments are critical
+0 indicates random performance and 1 indicates perfect performance               (see Supplementary Information Section 12 for detailed discussions of
+(Fig. 3a–d; Methods). Our framework can use either the student or the            experimental tests). Our core theoretical prediction is that the brain
+notebook to recall memories or generalize (Fig. 1j,k). Here we model             optimizes for generalization by regulating the amount of systems
+the combined system by making predictions with whichever subsys-                 consolidation based on the predictability of experience. Direct tests
+tem is more accurate (Methods). This assumption is not critical, as the          of this prediction require experimental task designs that intention-
+combined memory (Fig. 3a,b) and generalization scores (Fig. 3c,d)                ally vary the degree of predictability and assess the effect on systems
+often map onto the notebook and student performances, respectively,              consolidation33. In addition, experiments that identify the biological
+but this assumption allows the combined system to switch between                 mechanisms of predictability estimation and consolidation regulation
+subsystems over time (Supplementary Information Section 6.1). Other              would be required to establish a comprehensive picture of the neural
+models might implement more complex memory system selection                      correspondence of the Go-CLS theory.
+policies or combine both pathways to obtain statistically better pre-
+dictions throughout learning. We simulated hippocampal lesions by                Normative benefits of complementary learning systems for
+preventing the combined system from using notebook outputs and                   generalization
+ending systems consolidation at the time of the lesion (Fig. 3a,b, cyan).        Our framework also provides theoretical insights into the comple-
+As it takes time for the student to learn accurate generalizations, our          mentary learning systems hypothesis, which posits that hippocampal
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                             1442
+Article                                                                                                                                                                                         https://doi.org/10.1038/s41593-023-01382-9
+
+
+                      a                                          Standard                          b                                                                          e
+                                                           systems consolidation                                                              Go-CLS                                                                   Control
+                                                                                                                                                                                                                       Notebook lesioned
+                                                                                      Remote                                                                   Remote
+                                                1                                                                          1                                                                        100
+                                                                                                                                                                                                                   Increasing
+
+
+
+
+                                                                                                                                                                             Memory score (%)
+                                             0.8                                                                         0.8                                                                        80            prior learning
+
+
+
+
+                                                                                                                                                                                                                                               Increasing SNR
+                                                                     Increasing
+
+
+
+
+                      Memory score                                                                Memory score
+                                                                        SNR
+                                                                                                                         0.6                                                                        60
+                                             0.6
+
+                                                                              Memory                                                                                                                40
+                                             0.4                                                                         0.4
+                                                                              notebook intact
+                                                                                                                                                                                                    20
+                                              0.2                             Memory                                     0.2
+                                                                              notebook lesioned                                               Increasing
+                                                    Recent                                                                                       SNR                                                 0
+                                                                                                                                   Recent
+                                               0                                                                          0
+                                                    0        500      1,000       1,500   2,000                                0       500      1,000       1,500    2,000                                Recent                         Remote
+                                                                      Epoch                                                                    Epoch
+
+                       c                                                                          d                                                                           f                           1
+                                                1             Generalization                                                   1
+                                                              notebook intact
+
+
+
+
+                      Generalization score                                                        Generalization score                                                       Generalization score
+                                              0.5                                                                         0.5
+
+
+                                                                                                                                                                                                     0.5
+                                               0                                                                           0
+                                                                                                                                               Increasing       Chance
+                                                                                                                                                  SNR
+                                             –0.5                                                                        –0.5
+                                                        Increasing
+                                                           SNR
+                                               –1                                                                          –1                                                                         0
+                                                    0        500      1,000       1,500   2,000                                    0    500      1,000       1,500   2,000                                    0     0.2   0.4      0.6   0.8      1
+                                                                      Epoch                                                                     Epoch                                                                Memory score
+                                                                                                                                                                                                                  (notebook lesioned)
+
+Fig. 3 | Go-CLS mirrors memory research findings. a–d, Memorization (a and b)                                                                  at epoch = t, respectively. The effect of notebook lesion on memory performance
+and generalization (c and d) scores for the integrated student–notebook system                                                                 (cyan lines and open circles, open circles simply demarcate the cyan lines at
+as a function of time and SNR, when optimized for student memorization (a and                                                                  hypothetical ‘recent’ and ‘remote’ timepoints) depended on optimization
+c) or generalization (b and d). Memory and generalization scores are translated                                                                objective and time (a and b). e, Go-CLS can reproduce a diversity of retrograde
+from respective error values by score = (E0 − Et)/E0, where E0 and Et are the                                                                  amnesia curves (see Methods for model details). f, Memory and generalization
+generalization or memory errors of a zero-weight student and a trained student                                                                 scores are positively correlated after notebook lesioning.
+
+
+
+and neocortical systems exploit fundamental advantages provided by                                                                             unnecessary when the student had direct access to a large amount of
+coupled fast and slow learning modules6,10. We first investigated its                                                                          teacher-generated data (Supplementary Information Section 4 and 7).
+basic premise by comparing generalization in the optimally regulated                                                                           Hence, an integrated dual memory system was normatively superior
+student–notebook network (Fig. 4a) to what is achievable with isolated                                                                         when experience was available, but limited, and the environment was
+student (Fig. 4b) and notebook networks (Fig. 4c). Because the student                                                                         at least somewhat predictable.
+models the neocortex and the notebook models the hippocampus,                                                                                        The notebook’s ability to replay examples was most advanta-
+these isolated student and notebook networks model learning with                                                                               geous when the number of memorized examples equaled the num-
+only neocortex or only hippocampus, respectively.                                                                                              ber of learnable weights in the student (Fig. 4e, dashed vertical line).
+      Both the degree of predictability and the amount of available                                                                            Remarkably, this amount of data was also the worst-case scenario for
+data impact the time course of systems consolidation in the student–                                                                           overfitting to noise in standard systems consolidation (Fig. 4f,g, dashed
+notebook network (Supplementary Information Sections 6 and 7),                                                                                 vertical line, and Supplementary Fig. 2c). This is similar to the ‘double
+so we used our analytical solutions to systematically examine how                                                                              descent’ phenomenon in machine learning20,34,35, where overfitting is
+late-time memory and generalization jointly depend on the amount                                                                               worst at an intermediate amount of data related to the network size.
+of training data and degree of predictability (Supplementary Fig. 2).                                                                          Intuitively, neural networks must tune their weights most finely when
+With just a student (Fig. 4b), the system must learn online from each                                                                          the number of memorized patterns is close to the maximal achievable
+example with no ability to revisit it. This limitation prevented the                                                                           number (capacity). This often requires drastic changes in weights to
+optimal student-only network from generalizing as efficiently from                                                                             reduce small training errors, producing noise-corrupted weights that
+predictable teacher-generated data as the optimal student–notebook                                                                             generalize poorly. The optimal student–notebook network avoided
+network (Fig. 4d, orange versus black curves), despite modulating                                                                              this issue by regulating the amount of systems consolidation according
+its learning rate online to achieve best-case generalization perfor-                                                                           to the predictability of the teacher. We propose that the brain might
+mance (Supplementary Information Section 4.2). We also confirmed                                                                               similarly regulate the amount of systems consolidation according to
+that both student-containing networks generalized better than the                                                                              the predictability of experiences (Discussion).
+notebook-only network (Fig. 4d). This is expected because in high
+dimensions any new random pattern is almost always far from the                                                                                Many facets of unpredictability
+nearest memorized pattern (Supplementary Information Section 5.3);                                                                             Our simulations and analytical results show that the degree of pre-
+this is the so-called ‘curse of dimensionality.’                                                                                               dictability controls the consolidation dynamics that optimize gen-
+      The generalization gain provided by the student–notebook net-                                                                            eralization. We emphasized the example of a linear student (Fig. 5a)
+work over the student-only network was most substantial when the                                                                               that learns from a noisy linear teacher (Fig. 5b). However, inherent
+teacher provided a moderate amount of predictable data (Fig. 4d,e,                                                                             noise is only one of several forms of unpredictability that can cause
+dashed vertical line). This result follows because the student–notebook                                                                        poor generalization without regulated systems consolidation. For
+network was unable to learn much when the data were too few or too                                                                             example, when the teacher implements a deterministic transforma-
+noisy, and notebook-driven encoding and reactivation of data was                                                                               tion that is impossible for the student architecture to implement, the
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                                                                                                                                       1443
+Article                                                                                                                                                                   https://doi.org/10.1038/s41593-023-01382-9
+
+
+    a                    Full model                     b Student only                       c     Notebook only                                 pair. For all these types of generalization-limiting unpredictability,
+                          (batch)                             (online)                           (nearest neighbor)                              generalization is optimized when systems consolidation is limited
+                                                                                                                                                 for unpredictable experiences. Notably, not all unpredictability limits
+                                                                                                                                                 generalization (Supplementary Information Section 8). For example,
+                                                                                                                                                 independent noise during inference can actually promote generaliza-
+                                                                                                                                                 tion, such as in dropout regularization37.
+                                                                                                                                                      Previously we have focused on the scenario of learning a single
+                                                                                                                                                 mapping. All real-life experiences are composed of many components,
+                                                                                                                                                 with relationships that can differ in predictability. Therefore, many
+    d                                                           e                    Replay advantage over                                       relationships must be learned simultaneously, and these representa-
+                                      SNR = 1,000
+                                                                                        online learning          0.3                             tions are widely distributed across the brain. For instance, the same
+                                                                           3
+                         2                                            10
+                                                                                                                                                 input features may have different utilities in predicting several outputs
+
+
+                                                                                                                        ∆ Generalization error
+
+
+Generalization error
+                                         Notebook only                10
+                                                                           2
+                                                                                                                                                 (Fig. 5g). Furthermore, neocortical circuits may cross-predict between
+                        1.5              Student only
+                                                                            1                                                                    different sets of inputs and outputs (Figs. 1a and 5h), for example, pre-
+                                         Full model                   10
+                          1                                    SNR                                                                               dicting auditory representations from visual representations and vice
+
+
+                                                                                                                           (online-batch)
+                                                                      10
+                                                                           0
+                                                                                                                                                 versa. In this setting, each cross-prediction has its own predictability
+                        0.5                                                –1                                                                    determined by the noise, the complexity of the mapping, and the fea-
+                                                                      10
+                                                                                                                                                 tures it is based upon. Predictability may also depend on overt and/or
+                         0                                            10
+                                                                           –2
+                                                                                                                                                 covert attention processes in the student. For example, a student may
+                              0   1     2    3      4     5                     0      1    2      3    4      5 –0.3
+                              Normalized data quantity                              Normalized data quantity                                     selectively attend to a subset of the inputs it receives (Fig. 5i), mak-
+                                                                                                                                                 ing the predictability of the same external experience dependent on
+   f                                                            g               Severity of overfitting with                                     internal states that can differ across individuals. This might partially
+                                       SNR = 2.5                                   unregulated replay             1
+                        2.5                                           10
+                                                                           3                                                                     underlie the individual variability in memory consolidation seen in ani-
+                                            Standard                                                                                             mal behavior38. For all the above-mentioned scenarios, Go-CLS theory
+
+
+                                                                                                                        ∆ Generalization error
+                                      systems consolidation
+
+
+
+
+ Generalization error
+                          2                                           10
+                                                                           2
+                                                                                                                                                 requires the student to optimize generalization by regulating systems
+                                            Go-CLS                                                                                               consolidation according to the specific degree of predictability of each
+                        1.5                                           10
+                                                                            1
+
+
+                                                                SNR                                                                              modeled relationship contained in an experience. The theory thereby
+
+
+                                                                                                                         (Go-CLS-standard)
+                          1                                                0
+                                                                      10                                                                         provides a new predictive framework for quantitatively understanding
+                        0.5                                                –1                                                                    how diverse relationships within memorized experiences should dif-
+                                                                      10
+                                                                                                                                                 ferentially consolidate to produce optimal general-purpose neocortical
+                         0                                            10
+                                                                         –2
+                                                                                                                                                 representations.
+                              0   1     2    3      4     5                     0      1    2      3    4      5 –1
+                              Normalized data quantity                              Normalized data quantity
+
+Fig. 4 | Normative benefits of complementary learning systems for
+                                                                                                                                                 Discussion
+                                                                                                                                                 The theory presented here—Go-CLS—provides a normative and quan-
+generalization. a–c, Schematics illustrating learning systems that can use
+both the student and the notebook (a), only the student’s weights (b) and only
+                                                                                                                                                 titative framework for assessing the conditions under which systems
+the notebook weights (c) for inference. In machine-learning terminology,                                                                         consolidation is advantageous or deleterious. As such, it differs from
+these systems implement batch learning, online learning and nearest-                                                                             previous theories that sought to explain experimental results without
+neighbor regression. d, Generalization error as a function of normalized data                                                                    explicitly considering when systems consolidation could be counter-
+quantity (or α, defined as α = P/N) for each learning system (SNR = 1,000);                                                                      productive5,6,9,11–13. The central premise of this work is that systems
+dashed vertical line indicates α = 1. e, Advantage of Go-CLS over optimal                                                                        consolidation from the hippocampus to the neocortex is most adaptive
+online learning as a function of SNR and normalized data quantity, measured                                                                      if it is regulated to improve generalization, an essential ability enabling
+by the difference in generalization error. f, Generalization error as a function                                                                 animals to make predictions that guide behaviors promoting survival
+of normalized data quantity for the combined system, learning either                                                                             in an uncertain world. Crucially, we show that unregulated systems
+through Go-CLS or standard systems consolidation (SNR = 2.5). g, Severity                                                                        consolidation results in inaccurate predictions by neural networks
+of overfitting, measured by the difference in generalization error between
+                                                                                                                                                 when limited data contain a mixture of predictable and unpredictable
+standard systems consolidation and Go-CLS.
+                                                                                                                                                 components. These errors result directly from the well-known overfit-
+                                                                                                                                                 ting problem that occurs in artificial neural networks when weights are
+                                                                                                                                                 fine-tuned to account for data containing noise and/or unmodellable
+unmodellable parts of the teacher mapping are unpredictable and act                                                                              structure20,21,29,30,34,35.
+like noise (Supplementary Information Section 10). For instance, a lin-                                                                                  For example, consider the experience of a girl spending a day at the
+ear student cannot perfectly model a nonlinear teacher (Fig. 5c). Simi-                                                                          lake with her father (Fig. 5j,k). It may contain predictable relationships
+larly, when the teacher’s mapping involves relevant input features that                                                                          about birds flying, swimming and perhaps even catching fish, as well
+the student cannot observe, the contribution of the unobserved inputs                                                                            as predictable relationships about fresh-picked strawberries tasting
+to the output is generally impossible to model (Fig. 5d). This results                                                                           sweet. Our theory posits that these relationships should be extracted
+in unpredictability from the student’s perspective and favors large                                                                              from the experience and integrated with memories of related experi-
+student networks with enough features to represent the teacher. These                                                                            ences, through regulated systems consolidation, to produce, reinforce
+sources of unpredictability all consist of a modellable signal and an                                                                            and revise predictions (generalizations). On the other hand, unpredict-
+unmodellable residual (noise; Supplementary Information Section 10),                                                                             able co-occurrences, such as the color of her father’s shirt matching the
+and they yield similar training and generalization dynamics in our                                                                               color of the strawberries, should not be consolidated in the neocortex.
+model (Fig. 5e,f). The real world is noisy and complicated, and the                                                                              They could nevertheless remain part of an episodic memory of the day,
+brain’s perceptual access to relevant information is limited. Realistic                                                                          which would permanently depend on the hippocampus for retrieval.
+experiences thus frequently combine these sources of unpredictability.                                                                                   An important but subtle point is that relationships in the environ-
+      All the above-mentioned cases can be generally understood within                                                                           ment can be both arbitrary and predictable. For example, consider the
+the framework of approximation theory36. The unmodellable part rep-                                                                              case of semantic facts, such as Paris is the capital of France. Although
+resents a nonzero optimal approximation error for the teacher–student                                                                            each component of this knowledge is arbitrary, perfect generalization
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                                                                                              1444
+Article                                                                                                                                                 https://doi.org/10.1038/s41593-023-01382-9
+
+
+
+
+                   a        Student                  b           Noisy teacher                         c            Complex teacher                           d Partially observable teacher
+
+
+
+                                                                           Output                                              Output
+                       Si                So
+
+
+                                                                                      Input                                                 Input                                  Observable
+                                       Notebook
+                                                                                                                                                                                   Unobservable
+
+                                  e      1                 Low predictability                                  f      1                 High predictability
+
+
+
+
+                               Error   0.5                      Memory          Generalization              Error   0.5
+                                                                                                                                            Memory           Generalization
+                                                                      Noisy            Noisy                                                    Noisy             Noisy
+                                                                      Complex          Complex                                                  Complex           Complex
+                                                                      Partial          Partial                                                  Partial           Partial
+
+                                        0                                                                            0
+                                             0       100        200       300        400       500                             100          200        300       400     500
+                                                                  Epoch                                                                        Epoch
+
+                                         g           Feature relevance                        h Cross prediction                         i Input relevance
+                                                                                                                                             Inputs
+                                                     Input       Outputs
+
+                                                                           High SNR                                                                                    High SNR
+                                                                                                                                                             Output
+
+                                                                                                                                                                       Low SNR
+                                                                           Low SNR
+
+
+
+                                                                 j
+
+
+
+
+                       k                                                  Standard systems consolidation                                                      Go-CLS
+
+                                                                                        Retrieval of                              Retrieval of                              Retrieval of
+                                       Memory encoding                              consolidated memory                   consolidated generalization                    episodic memory
+                                                                 ry                                        ry                                          ry                                   ry
+                                                              be                                       be                                           be r                                be r
+                                                                 r    t                                   r   t                                              t                                 t
+                                        gl   e      t        w    ee                  e
+                                                                                     gl       t      w     ee                  e
+                                                                                                                              gl        un        aw    ee               gl e    t
+                                                                                                                                                                                un    aw     ee
+                                                  un       ra    Sw                        un        ra   Sw                Ea             t   St      Sw              Ea            St     Sw
+                                       Ea        H       St                         Ea     H      St                                    H         r                            H        r
+
+                       Neocortex
+
+
+
+
+                                                 Hippocampus
+
+Fig. 5 | Many forms of unpredictability demand regulated systems                                                   sine function at the output unit, see Methods for simulation details). g–i, The
+consolidation. a, The student–notebook learning system. b–d, Example                                               degree of predictability can vary in many ways. For example, the same inputs can
+teachers with unpredictable elements. b, A teacher that linearly transforms                                        differentially predict various outputs (g), features can cross-predict each other
+inputs into noisy outputs. c, A teacher that applies a nonlinear activation                                        with varying levels of predictability (h) and different learning systems could
+function at the output unit and cannot be fully predicted by a linear student.                                     attend to different teacher features to predict the same output (i). j, Cartoon
+d, A teacher that only partially reveals the relevant inputs to the learning                                       illustrating a child’s experience at a lake with her father. k, Cartoon illustrating
+system. e,f, Varying predictability within the three different teachers all lead                                   conceptual differences between what is consolidated in standard systems
+to quantitatively similar learning dynamics (complex teacher implements a                                          consolidation and Go-CLS.
+
+
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                                                                          1445
+Article                                                                                               https://doi.org/10.1038/s41593-023-01382-9
+
+performance is possible. Past experiences indicating that Paris is the        heuristics for decision-making and other cognitive tasks47, and regulat-
+capital of France would allow the brain to predict this exact and reliable    ing systems consolidation based on inaccurate heuristics could lead
+relationship in future experiences. The learning of reliable semantic         to mis-generalization and departures from the predictions of Go-CLS
+facts should be modeled as infinite SNR in our teacher–student–note-          theory. For example, an interesting prediction of Go-CLS theory is
+book framework.                                                               that frequent misinformation should be consolidated less than rare
+      Go-CLS highlights the normative benefits of complementary               gems from a wise source, but this prediction would fail if brains used
+learning systems, reveals key concepts that may reconcile previous            frequency as a simple heuristic for predictability. Extreme misregula-
+experimental results (Supplementary Information Section 11) and               tion of consolidation could relate to disorders, such as post-traumatic
+makes testable predictions that could support or refute the theory            stress disorder (PTSD)48. Modeling regulated systems consolidation
+(Supplementary Information Section 12). A critical insight from Go-CLS        in real-world scenarios thus requires a precise understanding of the
+theory is that gradual consolidation of past experiences benefits gen-        brain’s predictability estimation algorithm. Targeted experimental
+eralization performance most when experience is limited and rela-             tests of Go-CLS theory could avoid this issue by focusing on tasks where
+tionships are partially predictable (Fig. 4), mirroring ethologically         animals generalize accurately.
+realistic regimes experienced by animals living in an uncertain world.              Go-CLS theory does not specify the biological mechanisms by
+This benefit occurs in a regime where the danger of overfitting is the        which memory consolidation should be regulated. Given the promi-
+highest20,21,34,35, highlighting the need for a regulated systems consoli-    nent role of replay in existing mechanistic hypotheses about systems
+dation process.                                                               consolidation27,49, this would be a natural target for regulation50–53.
+      Previous theories have also sought to reconcile these and other         One possibility would be that memory elements reflecting predictable
+experimental observations. For example, multiple trace theory12 and           relationships could be replayed together, while unrelated elements
+trace transformation theory13 posit that episodic memories are con-           are left out or replayed separately. Another would be that entire expe-
+solidated as multiple memory traces, with the most detailed compo-            riences are replayed, while other processes (for example, attention
+nents permanently residing in the hippocampus. Contextual binding             mechanisms enabled by the prefrontal cortex[54) regulate how replayed
+theory11 posits that items and their context remain permanently bound         events are incorporated into neocortical circuits that store gener-
+together in the hippocampus. These theories emphasize the role of the         alizations. Neuromodulators are also likely to have important roles.
+hippocampus in the permanent storage of episodic details2,11–13, with         Norepinephrine is hypothesized to represent unexpected changes in
+the neocortex storing less detailed semantic components of memo-              the environment55, so it could cue the brain to re-estimate the predict-
+ries. In contrast, Go-CLS posits that predictability, rather than detail,     ability of relationships in the environment. Acetylcholine is proposed
+determines consolidation. Similarly, Go-CLS favors predictability over        to promote memory encoding56, suppress replay57 and represent sto-
+frequency, feature overlap or salience as the central determinant of          chasticity in the environment55. Acetylcholine could, therefore, enable
+systems consolidation39–41.                                                   the hippocampus to preferentially encode memories of unpredictable
+      Our theory has many interesting connections to recent research          experiences, which would require long-term hippocampal memory
+in artificial intelligence. Go-CLS defines predictability through the         traces in Go-CLS theory. Intriguingly, dopamine is known to tag hip-
+optimal approximation error36 of a teacher–student pair (Fig. 5a–f).          pocampal memories of rewarding experiences for enhanced replay and
+This is distinct from whether optimal student weights can be learned          consolidation58,59. It will be important to determine if acetylcholine or
+in practice. For example, gradient descent learning dynamics can get          another neuromodulator can similarly tag memories of unpredictable
+stuck in local minima or transiently degrade generalization perfor-           experiences for reduced replay and systems consolidation.
+mance34,42,43, but this does not imply that the teacher is unmodellable             The proposed principle that the degree of predictability regu-
+by the student architecture. Our analytically tractable student cleanly       lates systems consolidation reveals complexities about the traditional
+dissociates the optimal approximation error from learning dynamics,           distinctions between empirically defined episodic and semantic
+but this theoretical distinction becomes impractical when analyzing           memories1. Most episodic memories contain both predictable and
+complex student architectures. Because overfitting is also observed           unpredictable elements. Unpredictable coincidences in place, time
+in more complex student architectures (Supplementary Informa-                 and content are fundamentally caused by the complexity of the world,
+tion Section 10.2), as well as in modern deep learning models34, we           which animals cannot fully discern or model. Memorizing such unpre-
+expect that the essential concepts presented here will also apply to          dictable events in the hippocampus is reminiscent of previous pro-
+broader model classes. However, future research will be needed to             posals suggesting that the hippocampus is essential for incidental
+determine how the student’s architecture, student’s learning rule             conjunctive learning60, associating discontiguous items61, storing
+and teacher jointly determine the memorization and generalization             flexible associations of disparate and distinct elements62, relational or
+dynamics achievable by regulated systems consolidation. Similarly,            configural information63 and high-resolution binding64. However, our
+some machine-learning methods can interpolate training data and               theory holds that predictable components of these episodic memories
+generalize well44, so it would also be interesting to search for student      would consolidate separately to form semantic memories that inform
+architectures and learning rules that could reduce tension between            generalization. We anticipate that psychologists and neurobiologists
+memorization and generalization. Finally, we’ve focused on simple             will be motivated by the Go-CLS theory to test and challenge it, with the
+supervised learning problems; future work should address optimal              long-range goal of providing new conceptual insight into the organiza-
+consolidation in settings that exhibit richer generalization dynamics,        tional principles and biological implementation of memory.
+such as reinforcement learning45 and emergent few-shot learning in
+large language models46.                                                      Online content
+      The fact that an experience’s predictability is a priori unknown has    Any methods, additional references, Nature Portfolio reporting sum-
+important conceptual implications for regulated systems consolida-            maries, source data, extended data, supplementary information,
+tion. Here we have shown that it’s sometimes possible to accurately           acknowledgements, peer review information; details of author contri-
+infer predictability from data (Fig. 2). This capability allows accurate      butions and competing interests; and statements of data and code avail-
+generalization that is likely critical for building high-fidelity models of   ability are available at https://doi.org/10.1038/s41593-023-01382-9.
+the world. However, we do not expect that the brain explicitly imple-
+ments the schemes as shown in Fig. 2. For instance, it would be surpris-      References
+ing if the brain sets aside validation data that never drives learning.       1.   Tulving, E. Organization of Memory (eds. Tulving, E. & Donaldson, W.)
+Moreover, many studies suggest that the brain relies on suboptimal                 423 (Academic Press, 1972).
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                         1446
+Article                                                                                             https://doi.org/10.1038/s41593-023-01382-9
+
+2.  Gilboa, A. & Moscovitch, M. No consolidation without                    23. Buhmann, J., Divko, R. & Schulten, K. Associative memory
+    representation: correspondence between neural and                           with high information content. Phys. Rev. A Gen. Phys. 39,
+    psychological representations in recent and remote memory.                  2689–2692 (1989).
+    Neuron 109, 2239–2255 (2021).                                           24. Teyler, T. J. & DiScenna, P. The hippocampal memory indexing
+3. Yassa, M. A. & Stark, C. E. L. Pattern separation in the                     theory. Behav. Neurosci. 100, 147–154 (1986).
+    hippocampus. Trends Neurosci. 34, 515–525 (2011).                       25. Rolls, E. The mechanisms for pattern completion and pattern
+4. Rumelhart, D. E., Mcclelland, J. L. & PDP Research Group. Parallel           separation in the hippocampus. Front. Syst. Neurosci. 7, 74 (2013).
+    Distributed Processing, Vol. 1: Foundations (Bradford Books, 1987).     26. Rothschild, G., Eban, E. & Frank, L. M. A
+5. Alvarez, P. & Squire, L. R. Memory consolidation and the medial              cortical-hippocampal-cortical loop of information processing
+    temporal lobe: a simple network model. Proc. Natl Acad. Sci. USA            during memory consolidation. Nat. Neurosci. 20, 251–259 (2017).
+    91, 7041–7045 (1994).                                                   27. Ólafsdóttir, H. F., Bush, D. & Barry, C. The role of hippocampal
+6. McClelland, J. L., McNaughton, B. L. & O’Reilly, R. C. Why there             replay in memory and planning. Curr. Biol. 28, R37–R50 (2018).
+    are complementary learning systems in the hippocampus                   28. Rumelhart, D. E., Hinton, G. E. & Williams, R. J. Learning
+    and neocortex: insights from the successes and failures of                  representations by back-propagating errors. Nature 323,
+    connectionist models of learning and memory. Psychol. Rev.                  533–536 (1986).
+    102, 419–457 (1995).                                                    29. MacKay, D. J. C. Information Theory, Inference and Learning
+7. Nadel, L., Samsonovich, A., Ryan, L. & Moscovitch, M.                        Algorithms (Cambridge University Press, 2003).
+    Multiple trace theory of human memory: computational,                   30. Hastie, T., Tibshirani, R. & Friedman, J. H. The Elements of
+    neuroimaging, and neuropsychological results. Hippocampus 10,               Statistical Learning: Data Mining, Inference, and Prediction
+    352–368 (2000).                                                             (Springer, 2009).
+8. Káli, S. & Dayan, P. Off-line replay maintains declarative memories      31. Wang, J. X. Meta-learning in natural and artificial intelligence.
+    in a model of hippocampal–neocortical interactions. Nat.                    Curr. Opin. Behav. Sci. 38, 90–95 (2021).
+    Neurosci. 7, 286–294 (2004).                                            32. Tse, D. et al. Schemas and memory consolidation. Science 316,
+9. Squire, L. R. & Alvarez, P. Retrograde amnesia and memory                    76–82 (2007).
+    consolidation: a neurobiological perspective. Curr. Opin.               33. Sweegers, C. C. G., Takashima, A., Fernández, G. & Talamini, L.
+    Neurobiol. 5, 169–177 (1995).                                               M. Neural mechanisms supporting the extraction of general
+10. Kumaran, D., Hassabis, D. & McClelland, J. L. What learning                 knowledge across episodic memories. Neuroimage 87,
+    systems do intelligent agents need? Complementary learning                  138–146 (2014).
+    systems theory updated. Trends Cogn. Sci. 20, 512–534 (2016).           34. Nakkiran, P. et al. Deep double descent: where bigger models and
+11. Yonelinas, A. P., Ranganath, C., Ekstrom, A. D. & Wiltgen, B. J. A          more data hurt. J. Stat. Mech.-Theory E. 2021, 124003 (2021).
+    contextual binding theory of episodic memory: systems                   35. Belkin, M., Hsu, D., Ma, S. & Mandal, S. Reconciling modern
+    consolidation reconsidered. Nat. Rev. Neurosci. 20, 364–375 (2019).         machine-learning practice and the classical bias–variance
+12. Nadel, L. & Moscovitch, M. Memory consolidation, retrograde                 trade-off. Proc. Natl Acad. Sci. USA 116, 15849–15854 (2019).
+    amnesia and the hippocampal complex. Curr. Opin. Neurobiol. 7,          36. Engel, A. & Van den Broeck, C. Statistical Mechanics of Learning
+    217–227 (1997).                                                             (Cambridge University Press, 2001).
+13. Winocur, G., Moscovitch, M. & Bontempi, B. Memory formation             37. Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I. &
+    and long-term retention in humans and animals: convergence                  Salakhutdinov, R. Dropout: a simple way to prevent
+    towards a transformation account of hippocampal–neocortical                 neural networks from overfitting. J. Mach. Learn. Res. 15,
+    interactions. Neuropsychologia 48, 2339–2356 (2010).                        1929–1958 (2014).
+14. Schacter, D. L., Addis, D. R. & Buckner, R. L. Remembering the past     38. Wiltgen, B. J. et al. The hippocampus plays a selective role
+    to imagine the future: the prospective brain. Nat. Rev. Neurosci. 8,        in the retrieval of detailed context memories. Curr. Biol. 20,
+    657–661 (2007).                                                             1336–1344 (2010).
+15. Takehara-Nishiuchi, K. & McNaughton, B. L. Spontaneous changes          39. Singer, A. C. & Frank, L. M. Rewarded outcomes enhance
+    of neocortical code for associative memory during consolidation.            reactivation of experience in the hippocampus. Neuron 64,
+    Science 322, 960–963 (2008).                                                910–921 (2009).
+16. Kitamura, T. et al. Engrams and circuits crucial for systems            40. Tompary, A. & Davachi, L. Consolidation promotes the emergence
+    consolidation of a memory. Science 356, 73–78 (2017).                       of representational overlap in the hippocampus and medial
+17. Schapiro, A. C., Turk-Browne, N. B., Botvinick, M. M. & Norman,             prefrontal cortex. Neuron 96, 228–241 (2017).
+    K. A. Complementary learning systems within the hippocampus:            41. McGaugh, J. L. The amygdala modulates the consolidation
+    a neural network modelling approach to reconciling episodic                 of memories of emotionally arousing experiences. Annu. Rev.
+    memory with statistical learning. Philos. Trans. R. Soc. Lond.              Neurosci. 27, 1–28 (2004).
+    B Biol. Sci. 372, 20160049 (2017).                                      42. Pezeshki, M., Mitra, A., Bengio, Y. & Lajoie, G. Multi-scale feature
+18. Kumaran, D. & McClelland, J. L. Generalization through the                  learning dynamics: insights for double descent. In Proceedings
+    recurrent interaction of episodic memories: a model of the                  of the 39th International Conference on Machine Learning (Eds.
+    hippocampal system. Psychol. Rev. 119, 573–616 (2012).                      Chaudhuri, K. et al.) 17669–17690 (PMLR, 2022).
+19. McNaughton, B. L. Cortical hierarchies, sleep, and the extraction       43. Power, A., Burda, Y., Edwards, H., Babuschkin, I. & Misra,
+    of knowledge from memory. Artif. Intell. 174, 205–214 (2010).               V. Grokking: generalization beyond overfitting on small
+20. Advani, M. S., Saxe, A. M. & Sompolinsky, H. High-dimensional               algorithmic datasets. Preprint at arXiv https://doi.org/10.48550/
+    dynamics of generalization error in neural networks. Neural Netw.           arXiv.2201.02177 (2022).
+    132, 428–446 (2020).                                                    44. Mitra, P. P. Fitting elephants in modern machine learning
+21. Krogh, A. & Hertz, J. A. Generalization in a linear perceptron in the       by statistically consistent interpolation. Nat. Mach. Intell. 3,
+    presence of noise. J. Phys. A Math. Gen. 25, 1135–1147 (1992).              378–386 (2021).
+22. Hopfield, J. J. Neural networks and physical systems with               45. Kirk, R., Zhang, A., Grefenstette, E. & Rocktäschel, T. A survey of
+    emergent collective computational abilities. Proc. Natl Acad. Sci.          zero-shot generalisation in deep reinforcement learning. J. Artif.
+    USA 79, 2554–2558 (1982).                                                   Intell. Res. 76, 201–264 (2023).
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                      1447
+Article                                                                                            https://doi.org/10.1038/s41593-023-01382-9
+
+46. Wei, J. et al. Emergent abilities of large language models.           59. Atherton, L. A., Dupret, D. & Mellor, J. R. Memory trace replay:
+    Transactions on Machine Learning Research https://jmlr.org/tmlr/          the shaping of memory consolidation by neuromodulation.
+    papers/ (2022).                                                           Trends Neurosci. 38, 560–570 (2015).
+47. Tversky, A. & Kahneman, D. Judgment under uncertainty:                60. O’Reilly, R. C., Bhattacharyya, R., Howard, M. D. & Ketz, N.
+    heuristics and biases. Science 185, 1124–1131 (1974).                     Complementary learning systems. Cogn. Sci. 38, 1229–1248
+48. Asok, A., Kandel, E. R. & Rayman, J. B. The neurobiology of fear          (2014).
+    generalization. Front. Behav. Neurosci. 12, 329 (2019).               61. O’Reilly, R. C. & Rudy, J. W. Conjunctive representations in
+49. Lewis, P. A. & Durrant, S. J. Overlapping memory replay                   learning and memory: principles of cortical and hippocampal
+    during sleep builds cognitive schemata. Trends Cogn. Sci. 15,             function. Psychol. Rev. 108, 311–345 (2001).
+    343–351 (2011).                                                       62. Moscovitch, M., Cabeza, R., Winocur, G. & Nadel, L. Episodic
+50. Schapiro, A. C., McDevitt, E. A., Rogers, T. T., Mednick, S. C. &         memory and beyond: the hippocampus and neocortex in
+    Norman, K. A. Human hippocampal replay during rest prioritizes            transformation. Annu. Rev. Psychol. 67, 105–134 (2016).
+    weakly learned information and predicts memory performance.           63. Whittington, J. C. R. et al. The Tolman-Eichenbaum
+    Nat. Commun. 9, 3920 (2018).                                              machine: unifying space and relational memory through
+51. Gupta, A. S., van der Meer, M. A. A., Touretzky, D. S. & Redish, A.       generalization in the hippocampal formation. Cell 183,
+    D. Hippocampal replay is not a simple function of experience.             1249–1263 (2020).
+    Neuron 65, 695–705 (2010).                                            64. Yonelinas, A. P. The hippocampus supports high-resolution
+52. Denis, D. et al. The roles of item exposure and visualization             binding in the service of perception, working memory and
+    success in the consolidation of memories across wake and sleep.           long-term memory. Behav. Brain Res. 254, 34–44 (2013).
+    Learn. Mem. 27, 451–456 (2020).
+53. Durrant, S. J., Cairney, S. A., McDermott, C. & Lewis, P. A.          Publisher’s note Springer Nature remains neutral with regard to
+    Schema-conformant memories are preferentially consolidated            jurisdictional claims in published maps and institutional affiliations.
+    during REM sleep. Neurobiol. Learn. Mem. 122, 41–50 (2015).
+54. Aly, M. & Turk-Browne, N. B. The Hippocampus From Cells to            Open Access This article is licensed under a Creative Commons
+    Systems (eds. Hannula, D. E. & Duff, M. C.) 369–403 (Springer         Attribution 4.0 International License, which permits use, sharing,
+    International Publishing, 2017).                                      adaptation, distribution and reproduction in any medium or format,
+55. Yu, A. J. & Dayan, P. Uncertainty, neuromodulation, and attention.    as long as you give appropriate credit to the original author(s) and the
+    Neuron 46, 681–692 (2005).                                            source, provide a link to the Creative Commons license, and indicate
+56. Hasselmo, M. E. Neuromodulation: acetylcholine and memory             if changes were made. The images or other third party material in this
+    consolidation. Trends Cogn. Sci. 3, 351–359 (1999).                   article are included in the article’s Creative Commons license, unless
+57. Vandecasteele, M. et al. Optogenetic activation of septal             indicated otherwise in a credit line to the material. If material is not
+    cholinergic neurons suppresses sharp wave ripples and enhances        included in the article’s Creative Commons license and your intended
+    theta oscillations in the hippocampus. Proc. Natl Acad. Sci. USA      use is not permitted by statutory regulation or exceeds the permitted
+    111, 13535–13540 (2014).                                              use, you will need to obtain permission directly from the copyright
+58. McNamara, C. G., Tejero-Cantero, Á., Trouche, S., Campo-Urriza,       holder. To view a copy of this license, visit http://creativecommons.
+    N. & Dupret, D. Dopaminergic neurons promote hippocampal              org/licenses/by/4.0/.
+    reactivation and spatial memory persistence. Nat. Neurosci. 17,
+    1658–1660 (2014).                                                     © The Author(s) 2023
+
+
+
+
+Nature Neuroscience | Volume 26 | August 2023 | 1438–1448                                                                                      1448
+Article                                                                                                       https://doi.org/10.1038/s41593-023-01382-9
+
+Methods                                                                            where X̃ and Ỹ are the column-wise stacked matrix form of the 100
+Teacher–student–notebook framework                                                 reactivated input and output data points, respectively. Training con-
+Please refer to the Supplementary Information for a detailed descrip-              tinues for 500–5,000 epochs, and learnrate ranges from 0.005 to 0.1.
+tion of the teacher–student–notebook framework. The following                      In our simulations, as long as learnrate is sufficiently small (0.1 or
+sections provide a brief description of the framework and simula-                  smaller), the results stay qualitatively constant, and the main results
+tion details.                                                                      do not depend on the specific choices of learnrate. The Ptest number of
+                                                                                   additional teacher-generated examples, typically 1,000, is used to
+Architecture                                                                       numerically estimate the generalization error at each time step by
+                                                                                     1    Ptest                      2
+The teacher network is usually a linear shallow neural network generat-                  ∑μ=1   𝒩ytest μ − wxtest μ ) . For some simulations, we have applied optimal
+                                                                                   Ptest
+ing input–output pairs (xμ, yμ), μ = 1,···, P, through yμ = wx     ̄ μ + εμ , as   early stopping regularization, where we stop the training when the
+training examples. Components of the teacher’s weight vector, w̄ , are             estimated generalization error reaches a minimum.
+drawn i.i.d. from 𝒩𝒩𝒩0, σ2w ); components of the teacher’s input patterns,
+xμ, are drawn i.i.d. from 𝒩𝒩𝒩0, 1/N), where 𝒩𝒩 is the input dimension and          Retrograde amnesia curves
+εμ is a Gaussian additive noise drawn i.i.d. from 𝒩𝒩𝒩0, σ2ε ). The SNR of the      We draw the following connections from network performance in
+teacher’s mapping is SNR = σ2w /σ2ε and we set σ2w + σ2ε = 1 to generate           terms of mean squared error to memory and generalization scores,
+output examples of unit variance. For the simulations in Figs. 2–4, the            which are typically measured by behavior responses in a task designed
+student is a linear shallow neural network whose architecture matches              to test memorization or generalization performances. When the stu-
+the teacher (both with input dimension = 100 and output dimen-                     dent weights are zero, the network error corresponds to chance perfor-
+sion = 1). We relaxed this requirement in Fig. 5 to allow mismatch                 mance in a task, which is typically set as the zero of a memory retrieval
+between the teacher and student architectures (Generative models for               metric. As the error decreases with training, the error is related to the
+diverse teachers). Components of the student’s weight vector, w, are               memory retrieval score as follows: score = (E0 − Et)/E0, where E stands
+initialized as zeros (that is, tabula rasa), unless otherwise noted. The           for memorization error or generalization error and the subscripts
+notebook is a sparse Hopfield network containing M binary units (states            0 and t indicate a zero weight student and a student at time t during
+can be 0 or 1, M = 2,000–5,000 unless otherwise noted). The input and              training, respectively. This is stating that the memory retrieval score
+output layers of the student network are bidirectionally connected to              at each time point is negatively correlated to the error at that time
+the notebook with all-to-all connections.                                          and normalized into the range of 0 and 1, where 0 indicates chance
+                                                                                   performance and 1 indicates perfect performance. During memory
+Training procedure                                                                 retrieval (or generalization), the system chooses whichever available
+All simulations were performed either using MATLAB (2019b) or Python               module has a lower memorization error (or generalization error). To
+3. Training starts with the teacher network generating P input–output              simulate notebook lesioning at time t, the system starts to use only the
+pairs, with certain predictability (SNR), as described above. For each of          student for memory recall; in addition, the student’s memory score
+these P examples, the teacher activates the student’s input and output             will remain unchanged with time due to the lack of notebook-mediated
+layers via the identity mapping; at the same time, the notebook ran-               systems consolidation. In Fig. 3e, both the SNR and amount of prior
+domly generates a binary activity pattern, ξμ, μ = 1,···, P, with sparsity a,      learning were varied to produce the diverse shapes of retrograde
+such that exactly aM units are in the ‘1’ state for each memory. At each           amnesia curves. For the control simulation, SNR was set to ∞. For the
+of the example presentations, all of the notebook-to-notebook recur-               solid retrograde amnesia curves, SNR values were 0.01, 0.1, 0.3, 1 and
+rent weights and the student-to-notebook and notebook-to-student                   8. SNR was set to 50 for the dotted lines simulating the effect of prior
+interconnection weights undergo Hebbian learning (Supplementary                    consolidation. Each line is a different simulation with the amount of
+Information Section 1). This Hebbian learning essentially encodes ξμ               prior consolidation ranging from 8 epochs to 2,000 epochs (learn-
+as an attractor state and associates it with the student’s activation              rate = 0.005). The student size was N = 100 and notebook size was
+(xμ, yμ), for μ = 1,···, P.                                                        M = 5,000. For the varying SNR simulations, P = 100, and for varying
+       After all P examples are encoded through this one-shot Hebbian              prior consolidation simulations, P = 300.
+learning, at each of the following training epochs, 100 notebook-
+encoded attractors are randomly retrieved by initializing the notebook             Generative models for diverse teachers
+with random patterns and letting the network settle into an attractor              To explore different ways unpredictability can exist in the environment,
+state through its recurrent dynamics. Notebook activations are                     we generalize the teacher–student–notebook model by relaxing the
+updated synchronously for nine recurrent activation cycles, and we                 linear and size-matched settings to allow for more complex teachers
+found that each memory was activated with near uniform probability.                as generative models for producing training data. For the nonlinear
+Once an attractor is retrieved, it activates the student’s input and out-          teacher setting, a nonlinear activation function is applied to the lin-
+put layers through notebook-to-student weights. Because the number                 ear transformation to generate the teacher’s output. A sine function
+of patterns is far smaller than the number of notebook units (P < < M)             was chosen for the simulation in Fig. 5e. The corresponding noisy
+in our simulations, the Hopfield network is well below capacity, and               teacher’s SNR is numerically determined from the complex teacher’s
+most of the retrieved attractors were perfect recalls of the original              nonlinearity, as detailed in Supplementary Information Section 10.
+encoded indices. The reactivation of the student’s output through the              For the partially observable teacher, the input layer is larger than the
+notebook, ỹμ, is then compared to the original output activated by the            student’s, and the student can only perceive a fixed subregion of the
+teacher, yμ, to calculate how well the reactivation resembles the original         teacher input layer. The exact size of the partially observable teacher
+experience, quantified as the mean squared error. For error-corrective             is set to match the calculated equivalent SNR of the complex teacher.
+learning, the student uses the notebook reactivated x̃μ and ỹμ. By com-
+paring the student output that is generated from the reactivated input,            Statistics and reproducibility
+    μ     μ
+ ŷ̃ = wx̃ , and the reactivated student output for all P examples, the            We provide code to reproduce all simulation results. We did not col-
+                                               P         1   μ 2                   lect any experimental data for this theoretical study. Therefore, no
+student updates w using gradient descent with ∑μ=1 𝒩ỹμ − ŷ̃ ) as the
+                                             P                                     statistical method was used to predetermine sample size, no data were
+loss function. The weight update follows:                                          excluded from the analyses, the experiments were not randomized and
+                                                                                   the investigators were not blinded to allocation during experiments
+                       ∆w = learnrate × (Ỹ X̃T − wX̃X̃T ) ,                       and outcome assessment.
+
+
+Nature Neuroscience
+Article                                                                                           https://doi.org/10.1038/s41593-023-01382-9
+
+Reporting summary                                                         (to N.S. and J.E.F.), the Janelia Visiting Scientist Program (to A.S.),
+Further information on research design is available in the Nature Port-   the Swartz Foundation (to M.A. and A.S.), a Sir Henry Dale Fellowship
+folio Reporting Summary linked to this article.                           jointly funded by the Wellcome Trust and the Royal Society
+                                                                          (216386/Z/19/Z to A.S.), the Gatsby Charitable Foundation (to A.S.)
+Data availability                                                         and the CIFAR Azrieli Global Scholars program (to A.S.). The funders
+The MNIST65, CIFAR-10 (ref. 66) and Tiny ImageNet67 datasets (used in     had no role in study design, data collection and analysis, decision to
+Supplementary Fig. 5) are publicly available from http://yann.lecun.      publish or preparation of the manuscript.
+com/exdb/mnist/, https://www.cs.toronto.edu/~kriz/cifar.html and
+https://www.kaggle.com/c/tiny-imagenet, respectively.                     Author contributions
+                                                                          W.S., A.S. and J.E.F. conceived the project. All authors contributed
+Code availability                                                         conceptually to the theory. W.S. performed the simulations with
+Code reproducing the results is available at GitHub (https://github.      contributions from A.S. and J.E.F. M.A., A.S. and J.E.F. performed the
+com/neuroai/Go-CLS_v2) and archived at Zenodo (https://doi.               mathematical analysis of the network models. W.S., N.S., A.S. and J.E.F.
+org/10.5281/zenodo.7941122).                                              interpreted the results and wrote the paper.
+
+References                                                                Competing interests
+65. LeCun, Y., Bottou, L., Bengio, Y. & Ha, P. Gradient-based             The authors declare no competing interests.
+    learning applied to document recognition. Proc. IEEE 86,
+    2278–2324 (1998).                                                     Additional information
+66. Krizhevsky, A. Learning Multiple Layers of Features from Tiny         Supplementary information The online version
+    Images (University of Toronto, 2009).                                 contains supplementary material available at
+67. Deng, J. et al. ImageNet: a large-scale hierarchical                  https://doi.org/10.1038/s41593-023-01382-9.
+    image database. In Proceedings of 2009 IEEE Conference
+    on Computer Vision and Pattern Recognition, pp. 248–255               Correspondence and requests for materials should be addressed to
+    (IEEE, 2009).                                                         Andrew Saxe or James E. Fitzgerald.
+
+Acknowledgements                                                          Peer review information Nature Neuroscience thanks Kenneth Norman
+The authors would like to thank T. Behrens, B. Hulse, D. Kastner,         and the other, anonymous, reviewer(s) for their contribution to the
+J. McClelland, B. Mensh, A.D. Redish, S. Romani and three referees        peer review of this work.
+for helpful comments on the manuscript. The authors also thank
+J. Kuhl for the illustrations and helpful discussions of the figures.     Reprints and permissions information is available at
+This work was supported by the Howard Hughes Medical Institute            www.nature.com/reprints.
+
+
+
+
+Nature Neuroscience
+                                                                                                                                                                                         nature portfolio | reporting summary
+                                                                                                     Corresponding author(s): James E. Fitzgerald, Andrew Saxe
+                                                                                                     Last updated by author(s): May 7, 2023
+
+
+
+
+Reporting Summary
+Nature Portfolio wishes to improve the reproducibility of the work that we publish. This form provides structure for consistency and transparency
+in reporting. For further information on Nature Portfolio policies, see our Editorial Policies and the Editorial Policy Checklist.
+
+
+
+
+Statistics
+For all statistical analyses, confirm that the following items are present in the figure legend, table legend, main text, or Methods section.
+n/a Confirmed
+           The exact sample size (n) for each experimental group/condition, given as a discrete number and unit of measurement
+           A statement on whether measurements were taken from distinct samples or whether the same sample was measured repeatedly
+           The statistical test(s) used AND whether they are one- or two-sided
+           Only common tests should be described solely by name; describe more complex techniques in the Methods section.
+
+           A description of all covariates tested
+           A description of any assumptions or corrections, such as tests of normality and adjustment for multiple comparisons
+           A full description of the statistical parameters including central tendency (e.g. means) or other basic estimates (e.g. regression coefficient)
+           AND variation (e.g. standard deviation) or associated estimates of uncertainty (e.g. confidence intervals)
+
+           For null hypothesis testing, the test statistic (e.g. F, t, r) with confidence intervals, effect sizes, degrees of freedom and P value noted
+           Give P values as exact values whenever suitable.
+
+           For Bayesian analysis, information on the choice of priors and Markov chain Monte Carlo settings
+           For hierarchical and complex designs, identification of the appropriate level for tests and full reporting of outcomes
+           Estimates of effect sizes (e.g. Cohen's d, Pearson's r), indicating how they were calculated
+                                                Our web collection on statistics for biologists contains articles on many of the points above.
+
+
+
+Software and code
+Policy information about availability of computer code
+  Data collection        All simulations are written in Matlab (R2019b) and Python 3. Code reproducing the results is available at https://github.com/neuroai/Go-
+                         CLS_v2
+
+  Data analysis          Analysis were performed using Matlab (R2019b) and Python 3.
+For manuscripts utilizing custom algorithms or software that are central to the research but not yet described in published literature, software must be made available to editors and
+reviewers. We strongly encourage code deposition in a community repository (e.g. GitHub). See the Nature Portfolio guidelines for submitting code & software for further information.
+
+
+
+Data
+Policy information about availability of data
+
+
+
+                                                                                                                                                                                                    March 2021
+ All manuscripts must include a data availability statement. This statement should provide the following information, where applicable:
+    - Accession codes, unique identifiers, or web links for publicly available datasets
+    - A description of any restrictions on data availability
+    - For clinical datasets or third party data, please ensure that the statement adheres to our policy
+
+
+The MNIST, CIFAR-10 and Tiny ImageNet datasets are publicly available from
+http://yann.lecun.com/exdb/mnist/, https://www.cs.toronto.edu/~kriz/cifar.html
+and https://www.kaggle.com/c/tiny-imagenet, respectively.
+
+
+                                                                                                                                                                                                   1
+                                                                                                                                                                            nature portfolio | reporting summary
+Human research participants
+Policy information about studies involving human research participants and Sex and Gender in Research.
+
+  Reporting on sex and gender               N/A
+
+  Population characteristics                N/A
+
+  Recruitment                               N/A
+
+  Ethics oversight                          N/A
+
+Note that full information on the approval of the study protocol must also be provided in the manuscript.
+
+
+
+
+Field-specific reporting
+Please select the one below that is the best fit for your research. If you are not sure, read the appropriate sections before making your selection.
+
+    Life sciences                        Behavioural & social sciences                  Ecological, evolutionary & environmental sciences
+For a reference copy of the document with all sections, see nature.com/documents/nr-reporting-summary-flat.pdf
+
+
+
+
+Life sciences study design
+All studies must disclose on these points even when the disclosure is negative.
+  Sample size              This is a theoretical study with most simulations performed using analytical solutions; therefore sample size does not apply to these results.
+                           For numerical simulations, the simulation curves were averages of 10-50 independent runs.
+
+  Data exclusions          No data were excluded.
+
+  Replication              All the numerical simulation results were consistent across independent simulations.
+
+  Randomization            Given all results are either analytical or numerical computer simulations, no randomization is needed, other than using different random
+                           seeds.
+
+  Blinding                 No blinding was needed for this purely theoretical/computational study.
+
+
+
+
+Reporting for specific materials, systems and methods
+We require information from authors about some types of materials, experimental systems and methods used in many studies. Here, indicate whether each material,
+system or method listed is relevant to your study. If you are not sure if a list item applies to your research, read the appropriate section before selecting a response.
+
+
+Materials & experimental systems                                  Methods
+n/a Involved in the study                                         n/a Involved in the study
+           Antibodies                                                        ChIP-seq
+           Eukaryotic cell lines                                             Flow cytometry
+           Palaeontology and archaeology                                     MRI-based neuroimaging
+           Animals and other organisms
+           Clinical data
+           Dual use research of concern
+
+
+
+
+                                                                                                                                                                                       March 2021
+
+
+
+
+                                                                                                                                                                                      2
+

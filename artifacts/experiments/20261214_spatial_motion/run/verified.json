@@ -1,0 +1,102 @@
+{
+ "rows": 18432,
+ "trajectories": 576,
+ "episodes": 64,
+ "hits_in_order": [
+  "native",
+  "spatial",
+  "correction"
+ ],
+ "endpoints": {
+  "15_sample": {
+   "hits": [
+    305,
+    307,
+    320
+   ],
+   "paths": 384
+  },
+  "15_record": {
+   "hits": [
+    84,
+    90,
+    105
+   ],
+   "paths": 128
+  },
+  "15_own": {
+   "hits": [
+    103,
+    106,
+    107
+   ],
+   "paths": 128
+  },
+  "15_engine": {
+   "hits": [
+    32,
+    35,
+    44
+   ],
+   "paths": 54
+  },
+  "32_sample": {
+   "hits": [
+    236,
+    225,
+    288
+   ],
+   "paths": 384
+  },
+  "32_record": {
+   "hits": [
+    49,
+    50,
+    95
+   ],
+   "paths": 128
+  },
+  "32_own": {
+   "hits": [
+    85,
+    85,
+    96
+   ],
+   "paths": 128
+  },
+  "32_engine": {
+   "hits": [
+    19,
+    19,
+    33
+   ],
+   "paths": 38
+  }
+ },
+ "sha256": {
+  "73034_native": {
+   "world_128.pt": "d9fc4509b22cea11c8b09bd108c9af79326131feb6469f391aa5fd7f4e000d96",
+   "world_280.pt": "9e992a3b2eb4f3894ed1e98428dc9d6c5c7ab1c8e7b1894611720fdc78f8c5f0",
+   "prior_280.pt": "16852d43292a75cdf6e9d3cde36de386d88add4574ef41eaaab548c0da0c60a8",
+   "predictive_gaze.bin": "4f5bb3733cc1346c018388e43b39be92d13207c291535128c6fbb5d47cbd8bc0"
+  },
+  "73034_spatial": {
+   "world_128.pt": "36a5324f08cb11068407a789fd5be100ace5c4cf3d83eaa0e09e5543c2d05121",
+   "world_280.pt": "35fe98a236473018289449006aa2de8a4109f7ee5abeac54e0164a1a2ee9b7db",
+   "prior_280.pt": "b21306bb8e6c63a604cb426e03185135d2b8bd7bb2ec466cac5f4e1a949ef475",
+   "predictive_gaze.bin": "d3b5c5f6869bee47d408b21d3961feef6145fc3ef5ce429211f09004908883ed"
+  },
+  "94673_native": {
+   "world_128.pt": "6648d724ee361491572f6d2a9221ae6f4d8215ec0218727da32b616c852eecf9",
+   "world_280.pt": "0056dfdfd1906bd5de58ad6ecb39c051e9e18f6e4ecdb2131cd8bc74abac7ebf",
+   "prior_280.pt": "f8e732925ad7b83fdbba5a70e48b8b55c6884a3a74ff1f767bc089b2ea9f6ad3",
+   "predictive_gaze.bin": "1981fc11d478f155860cb9859cca343d689eaeeed55cd3cfad24bfe9b6b14f9c"
+  },
+  "94673_spatial": {
+   "world_128.pt": "bd34478d5dcc4e98be0970d883cacdde9f1632cdc7fe59d10ce4362ef0e6f7db",
+   "world_280.pt": "9c4d2ca810829ef04365185c3ef98ec7f35f3080fb2f860cd4d689defacd0c1b",
+   "prior_280.pt": "18bd849e19926b8e5e2f4c3f0054bf1d890dd37d9078c79ff66aa051f0b22504",
+   "predictive_gaze.bin": "1186d8f11f5d8ae0281260e09b40bf4563ed908eca486bb802abd43c720c4def"
+  }
+ }
+}

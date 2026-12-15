@@ -1,0 +1,106 @@
+{
+  "test16": {
+    "predictive": {
+      "fork_logloss": 0.472258729280241,
+      "expected_logloss": 0.47209726950544756,
+      "action_accuracy": 0.899383544921875,
+      "rare_state_accuracy": 0.0,
+      "regret": 0.08049316406250001,
+      "forecast_probability_rmse": 0.24060934605162373,
+      "information_S_nats": 0.0,
+      "nuisance_swap_probability_rmse": 0.02204992373784383
+    },
+    "sum": {
+      "fork_logloss": 0.326620962368269,
+      "expected_logloss": 0.3268232266932826,
+      "action_accuracy": 1.0,
+      "rare_state_accuracy": 1.0,
+      "regret": 0.0,
+      "forecast_probability_rmse": 0.017875666099604372,
+      "information_S_nats": 0.32643535627931164,
+      "nuisance_swap_probability_rmse": 0.0236071174343427
+    },
+    "constrained": {
+      "fork_logloss": 0.326535398511614,
+      "expected_logloss": 0.3267440016338639,
+      "action_accuracy": 1.0,
+      "rare_state_accuracy": 1.0,
+      "regret": 0.0,
+      "forecast_probability_rmse": 0.016999435329198932,
+      "information_S_nats": 0.32643535627931164,
+      "nuisance_swap_probability_rmse": 0.022497570142149925
+    },
+    "native_profile": {
+      "fork_logloss": 0.32612482673295495,
+      "expected_logloss": 0.3263322888298823,
+      "action_accuracy": 1.0,
+      "rare_state_accuracy": 1.0,
+      "regret": 0.0,
+      "forecast_probability_rmse": 0.015264278059601318,
+      "information_S_nats": 0.32643535627931164,
+      "nuisance_swap_probability_rmse": 0.019197780018051464
+    },
+    "no_history": {
+      "fork_logloss": 0.4731080638064516,
+      "expected_logloss": 0.47294354557874224,
+      "action_accuracy": 0.899383544921875,
+      "rare_state_accuracy": 0.0,
+      "regret": 0.08049316406250001,
+      "forecast_probability_rmse": 0.2411497968184008,
+      "information_S_nats": 0.0,
+      "nuisance_swap_probability_rmse": 0.02176220032076041
+    }
+  },
+  "test32": {
+    "predictive": {
+      "fork_logloss": 0.47155218768964247,
+      "expected_logloss": 0.47138215970063957,
+      "action_accuracy": 0.9002685546875,
+      "rare_state_accuracy": 0.0,
+      "regret": 0.07978515625,
+      "forecast_probability_rmse": 0.23989428481549768,
+      "information_S_nats": 0.0,
+      "nuisance_swap_probability_rmse": 0.01881859265267849
+    },
+    "sum": {
+      "fork_logloss": 0.3277761313777355,
+      "expected_logloss": 0.32759007065183726,
+      "action_accuracy": 1.0,
+      "rare_state_accuracy": 1.0,
+      "regret": 0.0,
+      "forecast_probability_rmse": 0.024118333031844293,
+      "information_S_nats": 0.3244924974367873,
+      "nuisance_swap_probability_rmse": 0.027556458488106728
+    },
+    "constrained": {
+      "fork_logloss": 0.3272224457171322,
+      "expected_logloss": 0.32703927649041203,
+      "action_accuracy": 1.0,
+      "rare_state_accuracy": 1.0,
+      "regret": 0.0,
+      "forecast_probability_rmse": 0.018689968268945423,
+      "information_S_nats": 0.3244924974367873,
+      "nuisance_swap_probability_rmse": 0.02067529410123825
+    },
+    "native_profile": {
+      "fork_logloss": 0.3265207571812407,
+      "expected_logloss": 0.32634517748127834,
+      "action_accuracy": 1.0,
+      "rare_state_accuracy": 1.0,
+      "regret": 0.0,
+      "forecast_probability_rmse": 0.015447137715615693,
+      "information_S_nats": 0.3244924974367873,
+      "nuisance_swap_probability_rmse": 0.016818448901176453
+    },
+    "no_history": {
+      "fork_logloss": 0.47218657844229633,
+      "expected_logloss": 0.4720313103885858,
+      "action_accuracy": 0.9002685546875,
+      "rare_state_accuracy": 0.0,
+      "regret": 0.07978515625,
+      "forecast_probability_rmse": 0.24031301968034113,
+      "information_S_nats": 0.0,
+      "nuisance_swap_probability_rmse": 0.02171863925953706
+    }
+  }
+}

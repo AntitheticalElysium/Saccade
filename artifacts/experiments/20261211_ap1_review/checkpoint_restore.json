@@ -1,0 +1,32 @@
+{
+  "model": true,
+  "optimizer": true,
+  "eye": true,
+  "restored_fields": [
+    "settings",
+    "candidate",
+    "published",
+    "optimizer",
+    "mean",
+    "std",
+    "scale",
+    "credit_targets",
+    "buffer",
+    "anchor",
+    "updates",
+    "labelled",
+    "version",
+    "served_version",
+    "initialized",
+    "trace_rows",
+    "log_bytes"
+  ],
+  "trace": true,
+  "gaze_log": true,
+  "restored_training_share": 0.800000011920929,
+  "state": {
+    "frames": 24576,
+    "update": 24,
+    "next_ckpt": 2
+  }
+}

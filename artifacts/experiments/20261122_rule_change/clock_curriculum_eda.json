@@ -1,0 +1,4182 @@
+{
+  "stock_corpus": {
+    "clocks": {
+      "thirst": {
+        "no_do": {
+          "episodes": 1009,
+          "clean_intervals": 266,
+          "clean_triples": 29,
+          "second_drop_median": 155.5,
+          "third_drop_median": 462.0,
+          "by_step": {
+            "64": {
+              "interval": 49,
+              "triple": 0
+            },
+            "128": {
+              "interval": 114,
+              "triple": 6
+            },
+            "212": {
+              "interval": 178,
+              "triple": 10
+            },
+            "256": {
+              "interval": 191,
+              "triple": 13
+            }
+          },
+          "same_chunk_given_triple": {
+            "64": 0.328125,
+            "256": 0.83203125
+          }
+        },
+        "rule_specific": {
+          "episodes": 1009,
+          "clean_intervals": 930,
+          "clean_triples": 689,
+          "second_drop_median": 42.0,
+          "third_drop_median": 111.0,
+          "by_step": {
+            "64": {
+              "interval": 546,
+              "triple": 181
+            },
+            "128": {
+              "interval": 898,
+              "triple": 477
+            },
+            "212": {
+              "interval": 930,
+              "triple": 672
+            },
+            "256": {
+              "interval": 930,
+              "triple": 683
+            }
+          },
+          "same_chunk_given_triple": {
+            "64": 0.328125,
+            "256": 0.83203125
+          }
+        }
+      },
+      "hunger": {
+        "no_do": {
+          "episodes": 1009,
+          "clean_intervals": 157,
+          "clean_triples": 8,
+          "second_drop_median": 209.0,
+          "third_drop_median": 397.0,
+          "by_step": {
+            "64": {
+              "interval": 9,
+              "triple": 0
+            },
+            "128": {
+              "interval": 43,
+              "triple": 0
+            },
+            "212": {
+              "interval": 81,
+              "triple": 1
+            },
+            "256": {
+              "interval": 89,
+              "triple": 1
+            }
+          },
+          "same_chunk_given_triple": {
+            "64": 0.171875,
+            "256": 0.79296875
+          }
+        },
+        "rule_specific": {
+          "episodes": 1009,
+          "clean_intervals": 860,
+          "clean_triples": 459,
+          "second_drop_median": 84.0,
+          "third_drop_median": 163.0,
+          "by_step": {
+            "64": {
+              "interval": 274,
+              "triple": 0
+            },
+            "128": {
+              "interval": 687,
+              "triple": 147
+            },
+            "212": {
+              "interval": 841,
+              "triple": 355
+            },
+            "256": {
+              "interval": 857,
+              "triple": 416
+            }
+          },
+          "same_chunk_given_triple": {
+            "64": 0.171875,
+            "256": 0.79296875
+          }
+        }
+      },
+      "fatigue": {
+        "no_do": {
+          "episodes": 1009,
+          "clean_intervals": 67,
+          "clean_triples": 2,
+          "second_drop_median": 314.0,
+          "third_drop_median": 199.0,
+          "by_step": {
+            "64": {
+              "interval": 5,
+              "triple": 0
+            },
+            "128": {
+              "interval": 14,
+              "triple": 0
+            },
+            "212": {
+              "interval": 21,
+              "triple": 1
+            },
+            "256": {
+              "interval": 24,
+              "triple": 2
+            }
+          },
+          "same_chunk_given_triple": {
+            "64": 0.015625,
+            "256": 0.75390625
+          }
+        },
+        "rule_specific": {
+          "episodes": 1009,
+          "clean_intervals": 682,
+          "clean_triples": 426,
+          "second_drop_median": 111.0,
+          "third_drop_median": 151.0,
+          "by_step": {
+            "64": {
+              "interval": 229,
+              "triple": 0
+            },
+            "128": {
+              "interval": 513,
+              "triple": 80
+            },
+            "212": {
+              "interval": 654,
+              "triple": 349
+            },
+            "256": {
+              "interval": 674,
+              "triple": 396
+            }
+          },
+          "same_chunk_given_triple": {
+            "64": 0.015625,
+            "256": 0.75390625
+          }
+        }
+      }
+    },
+    "damage_proxy_events_and_adjacent_cooldown_reset": {
+      "awake_adjacent_drop": [
+        3613,
+        3476
+      ],
+      "asleep_adjacent_drop": [
+        816,
+        812
+      ]
+    }
+  },
+  "paired_replay": {
+    "stock": {
+      "no_do": {
+        "episodes": 96,
+        "clean_intervals": 19,
+        "clean_triples": 0,
+        "second_drop_median": 69.0,
+        "third_drop_median": null,
+        "by_step": {
+          "64": {
+            "interval": 8,
+            "triple": 0
+          },
+          "128": {
+            "interval": 15,
+            "triple": 0
+          },
+          "212": {
+            "interval": 18,
+            "triple": 0
+          },
+          "256": {
+            "interval": 19,
+            "triple": 0
+          }
+        },
+        "same_chunk_given_triple": {
+          "64": null,
+          "256": null
+        }
+      },
+      "rule_specific": {
+        "episodes": 96,
+        "clean_intervals": 88,
+        "clean_triples": 64,
+        "second_drop_median": 42.0,
+        "third_drop_median": 110.0,
+        "by_step": {
+          "64": {
+            "interval": 50,
+            "triple": 16
+          },
+          "128": {
+            "interval": 84,
+            "triple": 46
+          },
+          "212": {
+            "interval": 88,
+            "triple": 63
+          },
+          "256": {
+            "interval": 88,
+            "triple": 64
+          }
+        },
+        "same_chunk_given_triple": {
+          "64": 0.328125,
+          "256": 0.83203125
+        }
+      }
+    },
+    "shorter": {
+      "no_do": {
+        "episodes": 96,
+        "clean_intervals": 40,
+        "clean_triples": 3,
+        "second_drop_median": 70.5,
+        "third_drop_median": 95.0,
+        "by_step": {
+          "64": {
+            "interval": 18,
+            "triple": 0
+          },
+          "128": {
+            "interval": 36,
+            "triple": 3
+          },
+          "212": {
+            "interval": 40,
+            "triple": 3
+          },
+          "256": {
+            "interval": 40,
+            "triple": 3
+          }
+        },
+        "same_chunk_given_triple": {
+          "64": 0.515625,
+          "256": 0.87890625
+        }
+      },
+      "rule_specific": {
+        "episodes": 96,
+        "clean_intervals": 96,
+        "clean_triples": 85,
+        "second_drop_median": 30.0,
+        "third_drop_median": 45.0,
+        "by_step": {
+          "64": {
+            "interval": 95,
+            "triple": 43
+          },
+          "128": {
+            "interval": 96,
+            "triple": 80
+          },
+          "212": {
+            "interval": 96,
+            "triple": 85
+          },
+          "256": {
+            "interval": 96,
+            "triple": 85
+          }
+        },
+        "same_chunk_given_triple": {
+          "64": 0.515625,
+          "256": 0.87890625
+        }
+      }
+    },
+    "shorter_effective_period": 15,
+    "fixed_trace_horizon_cap": 256,
+    "episodes_truncated_earlier_under_shorter": 31,
+    "total_stock_frames": 18204,
+    "total_shorter_frames": 17693,
+    "episodes_with_other_changes": 62,
+    "median_step_to_other_changes": 171.5,
+    "snapshot_probe": {
+      "digit_only": {
+        "before_step_15": {
+          "examples": 2688,
+          "accuracy": 0.5
+        },
+        "steps_21_to_64": {
+          "examples": 8210,
+          "accuracy": 0.664190012180268
+        }
+      },
+      "elapsed_and_digit": {
+        "before_step_15": {
+          "examples": 2688,
+          "accuracy": 0.5
+        },
+        "steps_21_to_64": {
+          "examples": 8210,
+          "accuracy": 0.817904993909866
+        }
+      }
+    }
+  },
+  "episode_rows": [
+    {
+      "episode": 5,
+      "stock_frames": 84,
+      "shorter_frames": 84,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": null,
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            65,
+            80
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 141,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 145,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 867,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 13,
+      "stock_frames": 78,
+      "shorter_frames": 78,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            45,
+            60
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 73,
+      "stock_frames": 256,
+      "shorter_frames": 238,
+      "first_non_drink_divergence": 168,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": [
+            68,
+            89,
+            110
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 996,
+      "stock_frames": 237,
+      "shorter_frames": 183,
+      "first_non_drink_divergence": 175,
+      "stock": {
+        "no_do": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            60,
+            75
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 881,
+      "stock_frames": 171,
+      "shorter_frames": 171,
+      "first_non_drink_divergence": 170,
+      "stock": {
+        "no_do": {
+          "2": [
+            48,
+            69
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": [
+            48,
+            69,
+            90
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            51,
+            66
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 722,
+      "stock_frames": 244,
+      "shorter_frames": 233,
+      "first_non_drink_divergence": 159,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 750,
+      "stock_frames": 197,
+      "shorter_frames": 185,
+      "first_non_drink_divergence": 173,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 72,
+      "stock_frames": 162,
+      "shorter_frames": 162,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            94,
+            115,
+            136
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 603,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 171,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            92,
+            113,
+            134
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            146,
+            161
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 390,
+      "stock_frames": 75,
+      "shorter_frames": 75,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 790,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 160,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 452,
+      "stock_frames": 168,
+      "shorter_frames": 168,
+      "first_non_drink_divergence": 159,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 532,
+      "stock_frames": 243,
+      "shorter_frames": 243,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": [
+            68,
+            89,
+            110
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 833,
+      "stock_frames": 153,
+      "shorter_frames": 148,
+      "first_non_drink_divergence": 144,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            30,
+            45
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 675,
+      "stock_frames": 85,
+      "shorter_frames": 85,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": null,
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 454,
+      "stock_frames": 134,
+      "shorter_frames": 134,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            95,
+            110
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 599,
+      "stock_frames": 86,
+      "shorter_frames": 86,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": null,
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 951,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 208,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": [
+            169,
+            190,
+            211
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            102,
+            117
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 541,
+      "stock_frames": 155,
+      "shorter_frames": 155,
+      "first_non_drink_divergence": 154,
+      "stock": {
+        "no_do": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            30,
+            45
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 33,
+      "stock_frames": 256,
+      "shorter_frames": 226,
+      "first_non_drink_divergence": 182,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 555,
+      "stock_frames": 46,
+      "shorter_frames": 46,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 95,
+      "stock_frames": 256,
+      "shorter_frames": 208,
+      "first_non_drink_divergence": 146,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            47,
+            68
+          ],
+          "3": [
+            47,
+            68,
+            89
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            50,
+            65,
+            80
+          ]
+        }
+      }
+    },
+    {
+      "episode": 657,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 179,
+      "stock": {
+        "no_do": {
+          "2": [
+            42,
+            63
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            45,
+            60
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 271,
+      "stock_frames": 127,
+      "shorter_frames": 127,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            95,
+            110
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 606,
+      "stock_frames": 192,
+      "shorter_frames": 186,
+      "first_non_drink_divergence": 180,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 903,
+      "stock_frames": 43,
+      "shorter_frames": 43,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": null,
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 777,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 157,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            45,
+            60
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 986,
+      "stock_frames": 232,
+      "shorter_frames": 225,
+      "first_non_drink_divergence": 192,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            121,
+            142,
+            163
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 999,
+      "stock_frames": 256,
+      "shorter_frames": 247,
+      "first_non_drink_divergence": 171,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            62,
+            83
+          ],
+          "3": [
+            62,
+            83,
+            104
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            56,
+            71,
+            86
+          ]
+        }
+      }
+    },
+    {
+      "episode": 978,
+      "stock_frames": 73,
+      "shorter_frames": 73,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 520,
+      "stock_frames": 256,
+      "shorter_frames": 238,
+      "first_non_drink_divergence": 170,
+      "stock": {
+        "no_do": {
+          "2": [
+            202,
+            223
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            76,
+            97
+          ],
+          "3": [
+            76,
+            97,
+            118
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            70,
+            85,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "episode": 554,
+      "stock_frames": 161,
+      "shorter_frames": 153,
+      "first_non_drink_divergence": 144,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            89,
+            110,
+            131
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 957,
+      "stock_frames": 234,
+      "shorter_frames": 234,
+      "first_non_drink_divergence": 155,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 463,
+      "stock_frames": 145,
+      "shorter_frames": 145,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 664,
+      "stock_frames": 256,
+      "shorter_frames": 209,
+      "first_non_drink_divergence": 145,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            96,
+            111
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 374,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 170,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            75,
+            96,
+            117
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 918,
+      "stock_frames": 90,
+      "shorter_frames": 90,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 967,
+      "stock_frames": 255,
+      "shorter_frames": 243,
+      "first_non_drink_divergence": 193,
+      "stock": {
+        "no_do": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            152,
+            173,
+            194
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 787,
+      "stock_frames": 142,
+      "shorter_frames": 142,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": [
+            69,
+            90
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            66,
+            81
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 587,
+      "stock_frames": 169,
+      "shorter_frames": 169,
+      "first_non_drink_divergence": 144,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": [
+            48,
+            69,
+            90
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 539,
+      "stock_frames": 194,
+      "shorter_frames": 194,
+      "first_non_drink_divergence": 184,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            80,
+            95
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 551,
+      "stock_frames": 193,
+      "shorter_frames": 186,
+      "first_non_drink_divergence": 172,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            117,
+            138,
+            159
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            65,
+            80
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            115,
+            130,
+            145
+          ]
+        }
+      }
+    },
+    {
+      "episode": 400,
+      "stock_frames": 178,
+      "shorter_frames": 171,
+      "first_non_drink_divergence": 145,
+      "stock": {
+        "no_do": {
+          "2": [
+            90,
+            111
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            96,
+            111
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 631,
+      "stock_frames": 115,
+      "shorter_frames": 115,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            75,
+            96
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            69,
+            84,
+            99
+          ]
+        }
+      }
+    },
+    {
+      "episode": 41,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 213,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": [
+            174,
+            195,
+            216
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            66,
+            81
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 801,
+      "stock_frames": 256,
+      "shorter_frames": 208,
+      "first_non_drink_divergence": 154,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            89,
+            110,
+            131
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 179,
+      "stock_frames": 48,
+      "shorter_frames": 48,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 58,
+      "stock_frames": 130,
+      "shorter_frames": 130,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            65,
+            80,
+            95
+          ]
+        }
+      }
+    },
+    {
+      "episode": 317,
+      "stock_frames": 226,
+      "shorter_frames": 202,
+      "first_non_drink_divergence": 146,
+      "stock": {
+        "no_do": {
+          "2": [
+            68,
+            89
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            68,
+            89,
+            110
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            65,
+            80
+          ],
+          "3": [
+            65,
+            80,
+            95
+          ]
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 468,
+      "stock_frames": 58,
+      "shorter_frames": 58,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": null,
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 42,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 204,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            113,
+            134,
+            155
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            152,
+            167
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 530,
+      "stock_frames": 34,
+      "shorter_frames": 34,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": null,
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 304,
+      "stock_frames": 194,
+      "shorter_frames": 187,
+      "first_non_drink_divergence": 172,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 616,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 208,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 932,
+      "stock_frames": 158,
+      "shorter_frames": 158,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": [
+            48,
+            69,
+            90
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 439,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 184,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            115,
+            136
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            66,
+            81
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 629,
+      "stock_frames": 165,
+      "shorter_frames": 165,
+      "first_non_drink_divergence": 154,
+      "stock": {
+        "no_do": {
+          "2": [
+            42,
+            63
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            45,
+            60
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 70,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 198,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            47,
+            68
+          ],
+          "3": [
+            47,
+            68,
+            89
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            50,
+            65,
+            80
+          ]
+        }
+      }
+    },
+    {
+      "episode": 897,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 247,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            151,
+            172
+          ],
+          "3": [
+            151,
+            172,
+            193
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            145,
+            160,
+            175
+          ]
+        }
+      }
+    },
+    {
+      "episode": 476,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 184,
+      "stock": {
+        "no_do": {
+          "2": [
+            164,
+            185
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            65,
+            80
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            100,
+            115,
+            130
+          ]
+        }
+      }
+    },
+    {
+      "episode": 644,
+      "stock_frames": 256,
+      "shorter_frames": 245,
+      "first_non_drink_divergence": 160,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": [
+            133,
+            154,
+            175
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 10,
+      "stock_frames": 256,
+      "shorter_frames": 203,
+      "first_non_drink_divergence": 161,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            115,
+            136,
+            157
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 523,
+      "stock_frames": 210,
+      "shorter_frames": 199,
+      "first_non_drink_divergence": 185,
+      "stock": {
+        "no_do": {
+          "2": [
+            169,
+            190
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 142,
+      "stock_frames": 206,
+      "shorter_frames": 206,
+      "first_non_drink_divergence": 183,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            73,
+            94
+          ],
+          "3": [
+            73,
+            94,
+            115
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            67,
+            82,
+            97
+          ]
+        }
+      }
+    },
+    {
+      "episode": 470,
+      "stock_frames": 106,
+      "shorter_frames": 106,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 959,
+      "stock_frames": 135,
+      "shorter_frames": 135,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": [
+            48,
+            69,
+            90
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            111,
+            126
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 568,
+      "stock_frames": 219,
+      "shorter_frames": 219,
+      "first_non_drink_divergence": 171,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            47,
+            68
+          ],
+          "3": [
+            115,
+            136,
+            157
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            50,
+            65,
+            80
+          ]
+        }
+      }
+    },
+    {
+      "episode": 409,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 171,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": [
+            48,
+            69,
+            90
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 772,
+      "stock_frames": 245,
+      "shorter_frames": 231,
+      "first_non_drink_divergence": 186,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 626,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 186,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 161,
+      "stock_frames": 149,
+      "shorter_frames": 149,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 100,
+      "stock_frames": 205,
+      "shorter_frames": 199,
+      "first_non_drink_divergence": 196,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            59,
+            80
+          ],
+          "3": [
+            59,
+            80,
+            101
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            53,
+            68,
+            83
+          ]
+        }
+      }
+    },
+    {
+      "episode": 301,
+      "stock_frames": 143,
+      "shorter_frames": 143,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            69,
+            90
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            117,
+            132
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 776,
+      "stock_frames": 248,
+      "shorter_frames": 242,
+      "first_non_drink_divergence": 197,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            61,
+            82
+          ],
+          "3": [
+            133,
+            154,
+            175
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            124,
+            139,
+            154
+          ]
+        }
+      }
+    },
+    {
+      "episode": 26,
+      "stock_frames": 230,
+      "shorter_frames": 222,
+      "first_non_drink_divergence": 186,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            115,
+            136
+          ],
+          "3": [
+            115,
+            136,
+            157
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 749,
+      "stock_frames": 126,
+      "shorter_frames": 126,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            45,
+            60
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 286,
+      "stock_frames": 190,
+      "shorter_frames": 188,
+      "first_non_drink_divergence": 170,
+      "stock": {
+        "no_do": {
+          "2": [
+            48,
+            69
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            51,
+            66
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 865,
+      "stock_frames": 36,
+      "shorter_frames": 36,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": null,
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 518,
+      "stock_frames": 207,
+      "shorter_frames": 207,
+      "first_non_drink_divergence": 188,
+      "stock": {
+        "no_do": {
+          "2": [
+            89,
+            110
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": [
+            68,
+            89,
+            110
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            80,
+            95,
+            110
+          ]
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            65,
+            80,
+            95
+          ]
+        }
+      }
+    },
+    {
+      "episode": 16,
+      "stock_frames": 89,
+      "shorter_frames": 89,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            45,
+            60
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 859,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 210,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            132,
+            153
+          ],
+          "3": [
+            132,
+            153,
+            174
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            130,
+            145,
+            160
+          ]
+        }
+      }
+    },
+    {
+      "episode": 464,
+      "stock_frames": 147,
+      "shorter_frames": 147,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 53,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 144,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": [
+            48,
+            69,
+            90
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 680,
+      "stock_frames": 256,
+      "shorter_frames": 255,
+      "first_non_drink_divergence": 193,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": [
+            48,
+            69,
+            90
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 630,
+      "stock_frames": 247,
+      "shorter_frames": 247,
+      "first_non_drink_divergence": 194,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            52,
+            73
+          ],
+          "3": [
+            52,
+            73,
+            94
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            60,
+            75
+          ],
+          "3": [
+            60,
+            75,
+            90
+          ]
+        }
+      }
+    },
+    {
+      "episode": 159,
+      "stock_frames": 172,
+      "shorter_frames": 172,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            48,
+            69
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            136,
+            151
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 17,
+      "stock_frames": 256,
+      "shorter_frames": 249,
+      "first_non_drink_divergence": 193,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            68,
+            89
+          ],
+          "3": [
+            68,
+            89,
+            110
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            51,
+            66,
+            81
+          ]
+        }
+      }
+    },
+    {
+      "episode": 184,
+      "stock_frames": 127,
+      "shorter_frames": 127,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": [
+            42,
+            63
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 171,
+      "stock_frames": 221,
+      "shorter_frames": 215,
+      "first_non_drink_divergence": 171,
+      "stock": {
+        "no_do": {
+          "2": [
+            189,
+            210
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            47,
+            68
+          ],
+          "3": [
+            47,
+            68,
+            89
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            80,
+            95
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            50,
+            65,
+            80
+          ]
+        }
+      }
+    },
+    {
+      "episode": 709,
+      "stock_frames": 226,
+      "shorter_frames": 218,
+      "first_non_drink_divergence": 169,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            21,
+            42,
+            63
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 757,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 176,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            117,
+            138,
+            159
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": [
+            30,
+            45
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 206,
+      "stock_frames": 125,
+      "shorter_frames": 125,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": [
+            69,
+            90
+          ],
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            15,
+            30,
+            45
+          ]
+        }
+      }
+    },
+    {
+      "episode": 217,
+      "stock_frames": 129,
+      "shorter_frames": 129,
+      "first_non_drink_divergence": null,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": null,
+          "3": null
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": null
+        }
+      }
+    },
+    {
+      "episode": 62,
+      "stock_frames": 256,
+      "shorter_frames": 256,
+      "first_non_drink_divergence": 171,
+      "stock": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            21,
+            42
+          ],
+          "3": [
+            69,
+            90,
+            111
+          ]
+        }
+      },
+      "shorter": {
+        "no_do": {
+          "2": null,
+          "3": null
+        },
+        "rule_specific": {
+          "2": [
+            15,
+            30
+          ],
+          "3": [
+            65,
+            80,
+            95
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+ "checkpoint": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261114_p1f61/run/ckpt_01.pt",
+ "sha256": "002d9afaea6145208697577c7efb1a733f78c05421e2bbc9ca234e259f209af8",
+ "distances": 8,
+ "asleep_origins": 55700,
+ "with_both_donors": 53527,
+ "distance_1": {
+  "asleep": {
+   "all": {
+    "rows": 53527,
+    "own_nats": 0.18388281762599945,
+    "same_phase_donor_nats": 0.3092554211616516,
+    "other_phase_donor_nats": 0.3069168031215668,
+    "phase_effect": -0.002338625956326723,
+    "phase_effect_ci95": [
+     -0.007006859577946125,
+     0.002272605468650071
+    ],
+    "foreign_belief_effect": 0.12537258863449097,
+    "foreign_belief_ci95": [
+     0.1176634267487782,
+     0.1336068752036095
+    ]
+   },
+   "wake_up_not_yet_paid": {
+    "rows": 13352,
+    "own_nats": 0.12970519065856934,
+    "same_phase_donor_nats": 0.19274839758872986,
+    "other_phase_donor_nats": 0.19066482782363892,
+    "phase_effect": -0.0020835690665990114,
+    "phase_effect_ci95": [
+     -0.007495354408349071,
+     0.00323070070031108
+    ],
+    "foreign_belief_effect": 0.06304322183132172,
+    "foreign_belief_ci95": [
+     0.05296672182177259,
+     0.0739135028746856
+    ]
+   },
+   "wake_up_already_paid": {
+    "rows": 40175,
+    "own_nats": 0.2018885612487793,
+    "same_phase_donor_nats": 0.34797602891921997,
+    "other_phase_donor_nats": 0.3455526530742645,
+    "phase_effect": -0.0024233930744230747,
+    "phase_effect_ci95": [
+     -0.008060961823526306,
+     0.0037230467944428655
+    ],
+    "foreign_belief_effect": 0.14608749747276306,
+    "foreign_belief_ci95": [
+     0.13520561384855875,
+     0.15754651408569906
+    ]
+   }
+  },
+  "every_frame_own_nats": 0.17909549176692963
+ },
+ "distance_2": {
+  "asleep": {
+   "all": {
+    "rows": 53028,
+    "own_nats": 0.26385655999183655,
+    "same_phase_donor_nats": 0.3035148084163666,
+    "other_phase_donor_nats": 0.32948532700538635,
+    "phase_effect": 0.025970499962568283,
+    "phase_effect_ci95": [
+     0.02143892664884413,
+     0.030721103086952296
+    ],
+    "foreign_belief_effect": 0.039658237248659134,
+    "foreign_belief_ci95": [
+     0.03590820699770366,
+     0.04332680923710183
+    ]
+   },
+   "wake_up_not_yet_paid": {
+    "rows": 13283,
+    "own_nats": 0.32285186648368835,
+    "same_phase_donor_nats": 0.3281497061252594,
+    "other_phase_donor_nats": 0.4326018691062927,
+    "phase_effect": 0.10445215553045273,
+    "phase_effect_ci95": [
+     0.0948463848553393,
+     0.11343446348996974
+    ],
+    "foreign_belief_effect": 0.005297808907926083,
+    "foreign_belief_ci95": [
+     -6.270656225848752e-05,
+     0.010973151487009275
+    ]
+   },
+   "wake_up_already_paid": {
+    "rows": 39745,
+    "own_nats": 0.24414001405239105,
+    "same_phase_donor_nats": 0.29528167843818665,
+    "other_phase_donor_nats": 0.29502320289611816,
+    "phase_effect": -0.0002585045003797859,
+    "phase_effect_ci95": [
+     -0.005363856652697008,
+     0.004734246585458551
+    ],
+    "foreign_belief_effect": 0.051141683012247086,
+    "foreign_belief_ci95": [
+     0.04674557364215964,
+     0.055753171011717964
+    ]
+   }
+  },
+  "every_frame_own_nats": 0.2785286605358124
+ },
+ "distance_3": {
+  "asleep": {
+   "all": {
+    "rows": 52582,
+    "own_nats": 0.2602860927581787,
+    "same_phase_donor_nats": 0.29213666915893555,
+    "other_phase_donor_nats": 0.31615954637527466,
+    "phase_effect": 0.024022839963436127,
+    "phase_effect_ci95": [
+     0.020386721698701843,
+     0.028460698939566532
+    ],
+    "foreign_belief_effect": 0.03185056522488594,
+    "foreign_belief_ci95": [
+     0.028580068406586157,
+     0.03503519873439667
+    ]
+   },
+   "wake_up_not_yet_paid": {
+    "rows": 13222,
+    "own_nats": 0.32706499099731445,
+    "same_phase_donor_nats": 0.3357097804546356,
+    "other_phase_donor_nats": 0.4228009581565857,
+    "phase_effect": 0.08709113299846649,
+    "phase_effect_ci95": [
+     0.07926146007615788,
+     0.09530099006428623
+    ],
+    "foreign_belief_effect": 0.008644822984933853,
+    "foreign_belief_ci95": [
+     0.003890782755098602,
+     0.01396595304678811
+    ]
+   },
+   "wake_up_already_paid": {
+    "rows": 39360,
+    "own_nats": 0.23785343766212463,
+    "same_phase_donor_nats": 0.27749940752983093,
+    "other_phase_donor_nats": 0.28033602237701416,
+    "phase_effect": 0.002836635336279869,
+    "phase_effect_ci95": [
+     -0.0012288335845175467,
+     0.006742623146493802
+    ],
+    "foreign_belief_effect": 0.039645954966545105,
+    "foreign_belief_ci95": [
+     0.03591945916088152,
+     0.04359854664087886
+    ]
+   }
+  },
+  "every_frame_own_nats": 0.28763124346733093
+ },
+ "distance_4": {
+  "asleep": {
+   "all": {
+    "rows": 52200,
+    "own_nats": 0.2567589581012726,
+    "same_phase_donor_nats": 0.2882879376411438,
+    "other_phase_donor_nats": 0.30511724948883057,
+    "phase_effect": 0.016829291358590126,
+    "phase_effect_ci95": [
+     0.013233902533800928,
+     0.020585190646436463
+    ],
+    "foreign_belief_effect": 0.03152899444103241,
+    "foreign_belief_ci95": [
+     0.028271548570398194,
+     0.03489069067984679
+    ]
+   },
+   "wake_up_not_yet_paid": {
+    "rows": 13173,
+    "own_nats": 0.3350296914577484,
+    "same_phase_donor_nats": 0.33877065777778625,
+    "other_phase_donor_nats": 0.40330591797828674,
+    "phase_effect": 0.06453527510166168,
+    "phase_effect_ci95": [
+     0.057723429090884015,
+     0.0717063463528756
+    ],
+    "foreign_belief_effect": 0.0037409598007798195,
+    "foreign_belief_ci95": [
+     -0.0004039041710261103,
+     0.007995115281114922
+    ]
+   },
+   "wake_up_already_paid": {
+    "rows": 39027,
+    "own_nats": 0.23033981025218964,
+    "same_phase_donor_nats": 0.2712482511997223,
+    "other_phase_donor_nats": 0.2719751000404358,
+    "phase_effect": 0.0007268266635946929,
+    "phase_effect_ci95": [
+     -0.003563322945134932,
+     0.004849606211880669
+    ],
+    "foreign_belief_effect": 0.04090844467282295,
+    "foreign_belief_ci95": [
+     0.03677679451162746,
+     0.04477757091789006
+    ]
+   }
+  },
+  "every_frame_own_nats": 0.29263773560523987
+ },
+ "distance_5": {
+  "asleep": {
+   "all": {
+    "rows": 51880,
+    "own_nats": 0.2593739330768585,
+    "same_phase_donor_nats": 0.28804945945739746,
+    "other_phase_donor_nats": 0.3018598258495331,
+    "phase_effect": 0.013810383155941963,
+    "phase_effect_ci95": [
+     0.010609106011388073,
+     0.017245647613724668
+    ],
+    "foreign_belief_effect": 0.02867553010582924,
+    "foreign_belief_ci95": [
+     0.025816071850308816,
+     0.031595384734298466
+    ]
+   },
+   "wake_up_not_yet_paid": {
+    "rows": 13133,
+    "own_nats": 0.3491566777229309,
+    "same_phase_donor_nats": 0.35413289070129395,
+    "other_phase_donor_nats": 0.4055447280406952,
+    "phase_effect": 0.05141187831759453,
+    "phase_effect_ci95": [
+     0.045654219065207224,
+     0.05795832150595186
+    ],
+    "foreign_belief_effect": 0.004976195283234119,
+    "foreign_belief_ci95": [
+     0.0009338958058585175,
+     0.009284824640293734
+    ]
+   },
+   "wake_up_already_paid": {
+    "rows": 38747,
+    "own_nats": 0.22894275188446045,
+    "same_phase_donor_nats": 0.26565098762512207,
+    "other_phase_donor_nats": 0.2667166292667389,
+    "phase_effect": 0.0010656435042619705,
+    "phase_effect_ci95": [
+     -0.0026898317500364827,
+     0.004628799733804351
+    ],
+    "foreign_belief_effect": 0.03670823946595192,
+    "foreign_belief_ci95": [
+     0.033148113227916075,
+     0.0403944971518718
+    ]
+   }
+  },
+  "every_frame_own_nats": 0.2962895631790161
+ },
+ "distance_6": {
+  "asleep": {
+   "all": {
+    "rows": 51605,
+    "own_nats": 0.25892025232315063,
+    "same_phase_donor_nats": 0.28501784801483154,
+    "other_phase_donor_nats": 0.29497820138931274,
+    "phase_effect": 0.009960359893739223,
+    "phase_effect_ci95": [
+     0.006716733741432155,
+     0.013062643369905529
+    ],
+    "foreign_belief_effect": 0.02609759196639061,
+    "foreign_belief_ci95": [
+     0.02323550680950518,
+     0.02888823768746692
+    ]
+   },
+   "wake_up_not_yet_paid": {
+    "rows": 13098,
+    "own_nats": 0.3590095043182373,
+    "same_phase_donor_nats": 0.36433467268943787,
+    "other_phase_donor_nats": 0.39910978078842163,
+    "phase_effect": 0.03477516025304794,
+    "phase_effect_ci95": [
+     0.028416854067698716,
+     0.04182741936713658
+    ],
+    "foreign_belief_effect": 0.005325120408087969,
+    "foreign_belief_ci95": [
+     0.0015414678280424616,
+     0.009387701730820309
+    ]
+   },
+   "wake_up_already_paid": {
+    "rows": 38507,
+    "own_nats": 0.2248753011226654,
+    "same_phase_donor_nats": 0.25803855061531067,
+    "other_phase_donor_nats": 0.2595582902431488,
+    "phase_effect": 0.001519707147963345,
+    "phase_effect_ci95": [
+     -0.0022145527825303754,
+     0.005052078433748907
+    ],
+    "foreign_belief_effect": 0.03316326439380646,
+    "foreign_belief_ci95": [
+     0.0300995021244922,
+     0.03697766842314987
+    ]
+   }
+  },
+  "every_frame_own_nats": 0.2992284595966339
+ },
+ "distance_7": {
+  "asleep": {
+   "all": {
+    "rows": 51386,
+    "own_nats": 0.25993528962135315,
+    "same_phase_donor_nats": 0.28491973876953125,
+    "other_phase_donor_nats": 0.29392051696777344,
+    "phase_effect": 0.009000803343951702,
+    "phase_effect_ci95": [
+     0.006156503563050036,
+     0.011916753758468311
+    ],
+    "foreign_belief_effect": 0.02498445473611355,
+    "foreign_belief_ci95": [
+     0.022365172914887287,
+     0.02760728820980197
+    ]
+   },
+   "wake_up_not_yet_paid": {
+    "rows": 13076,
+    "own_nats": 0.3779815435409546,
+    "same_phase_donor_nats": 0.3864850699901581,
+    "other_phase_donor_nats": 0.4125039279460907,
+    "phase_effect": 0.026018895208835602,
+    "phase_effect_ci95": [
+     0.020010419168516237,
+     0.03159893640980916
+    ],
+    "foreign_belief_effect": 0.008503505028784275,
+    "foreign_belief_ci95": [
+     0.004635122505672133,
+     0.012805480544398085
+    ]
+   },
+   "wake_up_already_paid": {
+    "rows": 38310,
+    "own_nats": 0.21964360773563385,
+    "same_phase_donor_nats": 0.2502533495426178,
+    "other_phase_donor_nats": 0.2534455358982086,
+    "phase_effect": 0.003192174481227994,
+    "phase_effect_ci95": [
+     0.0001759991066647409,
+     0.006331550099877701
+    ],
+    "foreign_belief_effect": 0.030609747394919395,
+    "foreign_belief_ci95": [
+     0.027227444916148938,
+     0.033752729341267634
+    ]
+   }
+  },
+  "every_frame_own_nats": 0.2998855710029602
+ },
+ "distance_8": {
+  "asleep": {
+   "all": {
+    "rows": 51190,
+    "own_nats": 0.2662971019744873,
+    "same_phase_donor_nats": 0.2890978455543518,
+    "other_phase_donor_nats": 0.2922995388507843,
+    "phase_effect": 0.0032016527839004993,
+    "phase_effect_ci95": [
+     0.0005528095057609454,
+     0.005879307222860542
+    ],
+    "foreign_belief_effect": 0.022800790145993233,
+    "foreign_belief_ci95": [
+     0.020532882980761925,
+     0.025201016680412237
+    ]
+   },
+   "wake_up_not_yet_paid": {
+    "rows": 13045,
+    "own_nats": 0.39303186535835266,
+    "same_phase_donor_nats": 0.4032208323478699,
+    "other_phase_donor_nats": 0.4114496111869812,
+    "phase_effect": 0.00822876114398241,
+    "phase_effect_ci95": [
+     0.0026135958567465823,
+     0.014070046920369221
+    ],
+    "foreign_belief_effect": 0.010188978165388107,
+    "foreign_belief_ci95": [
+     0.006092569874802487,
+     0.014236666435931146
+    ]
+   },
+   "wake_up_already_paid": {
+    "rows": 38145,
+    "own_nats": 0.22295577824115753,
+    "same_phase_donor_nats": 0.25006961822509766,
+    "other_phase_donor_nats": 0.2515520453453064,
+    "phase_effect": 0.00148245960008353,
+    "phase_effect_ci95": [
+     -0.001447007526525444,
+     0.0041972561595571955
+    ],
+    "foreign_belief_effect": 0.02711383067071438,
+    "foreign_belief_ci95": [
+     0.024310384093779534,
+     0.030099708026050682
+    ]
+   }
+  },
+  "every_frame_own_nats": 0.306375116109848
+ }
+}

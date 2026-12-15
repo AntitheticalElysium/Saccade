@@ -1,0 +1,119 @@
+{
+  "phase": "evaluation",
+  "started_at": "2026-11-04T13:00:35.403718+00:00",
+  "source_pins_sha256": "961fad6ef91b6ea2dbcad5eddf62ad71c69a5a5493aca56575e1cf8345a605c4",
+  "training_completed_at": "2026-11-05T00:37:52.709950+00:00",
+  "selection": {
+    "checkpoint": 10,
+    "monitor_loss": 0.029835756868124008,
+    "three_increases_triggered": false,
+    "rule": "final unless any three successive strict increases; then global minimum, earliest tie",
+    "monitor_history": [
+      {
+        "checkpoint": 1,
+        "frames": 2560000,
+        "loss": 0.1078549176454544
+      },
+      {
+        "checkpoint": 2,
+        "frames": 5120000,
+        "loss": 0.06298672407865524
+      },
+      {
+        "checkpoint": 3,
+        "frames": 7680000,
+        "loss": 0.04816731438040733
+      },
+      {
+        "checkpoint": 4,
+        "frames": 10240000,
+        "loss": 0.040101516991853714
+      },
+      {
+        "checkpoint": 5,
+        "frames": 12800000,
+        "loss": 0.03572877496480942
+      },
+      {
+        "checkpoint": 6,
+        "frames": 15360000,
+        "loss": 0.033037614077329636
+      },
+      {
+        "checkpoint": 7,
+        "frames": 17920000,
+        "loss": 0.031296297907829285
+      },
+      {
+        "checkpoint": 8,
+        "frames": 20480000,
+        "loss": 0.030259499326348305
+      },
+      {
+        "checkpoint": 9,
+        "frames": 23040000,
+        "loss": 0.029803672805428505
+      },
+      {
+        "checkpoint": 10,
+        "frames": 25600000,
+        "loss": 0.029835756868124008
+      }
+    ],
+    "checkpoint_path": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/run/ckpt_10.pt",
+    "checkpoint_sha256": "de007bf1950e5446eb090f62c148877e24454bf60af147ba27d810d51b951061",
+    "selected_at": "2026-11-05T00:37:54.560311+00:00"
+  },
+  "evaluation_started_at": "2026-11-05T00:37:54.562094+00:00",
+  "evaluation_recovery": {
+    "resumed_at": "2026-11-05T01:02:49.576520+00:00",
+    "cause": "global host OOM, kernel 11:44 AEDT",
+    "original_source_pins_sha256": "961fad6ef91b6ea2dbcad5eddf62ad71c69a5a5493aca56575e1cf8345a605c4",
+    "evaluation_source_pins_sha256": "aa06b67902e386beeb198c70eb321bd416761167604c1718775d898058066d65",
+    "memory_fix": "Release unused S1.1 CPU tables before S1.2; no computational AST change",
+    "checkpoint_unchanged": true,
+    "training_restarted": false
+  },
+  "evaluation_recovery_history": [
+    {
+      "resumed_at": "2026-11-05T02:56:03.584500+00:00",
+      "cause": "second global host OOM, 13:31 AEDT",
+      "previous_status": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/evaluation_resume_srv3kn_2",
+      "evaluation_source_pins_sha256": "5668e6c2ab72795f38fcd4922ceb7cf942248a420a06547c8ed16b7bbd4dc2aa",
+      "execution": "serial; lightweight supervisor; keep completed stages",
+      "checkpoint_unchanged": true,
+      "training_restarted": false
+    },
+    {
+      "resumed_at": "2026-11-05T03:00:04.750848+00:00",
+      "cause": "second global host OOM, 13:31 AEDT",
+      "previous_status": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/evaluation_resume_le3zj_k4",
+      "evaluation_source_pins_sha256": "e95e0378b3cbd82f69e7f8ca0c28a89d8817336e4876face57dc6becd5c84ba5",
+      "execution": "serial; lightweight supervisor; keep completed stages",
+      "checkpoint_unchanged": true,
+      "training_restarted": false
+    },
+    {
+      "resumed_at": "2026-11-05T03:56:57.322220+00:00",
+      "cause": "second global host OOM, 13:31 AEDT",
+      "previous_status": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/evaluation_resume_m2f9kkuo",
+      "evaluation_source_pins_sha256": "7c245a84dae327a900503d27143581204d36118a034ac318a16969315bb9d5fb",
+      "execution": "serial; lightweight supervisor; keep completed stages",
+      "checkpoint_unchanged": true,
+      "training_restarted": false
+    },
+    {
+      "resumed_at": "2026-11-05T04:21:46.589649+00:00",
+      "cause": "second global host OOM, 13:31 AEDT",
+      "previous_status": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261104_p1f21/evaluation_resume_j_9fzi0g",
+      "evaluation_source_pins_sha256": "7c245a84dae327a900503d27143581204d36118a034ac318a16969315bb9d5fb",
+      "execution": "serial; lightweight supervisor; keep completed stages",
+      "checkpoint_unchanged": true,
+      "training_restarted": false
+    }
+  ],
+  "evaluation_deferred_for_trace": {
+    "at": "2026-11-05T03:08:18.788912+00:00",
+    "reason": "User priority: smoke -> F2 -> F2.1 -> remaining evaluations"
+  }
+}

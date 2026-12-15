@@ -1,0 +1,130 @@
+{
+  "baseline": [
+    {
+      "frames": 16,
+      "real_active": 16,
+      "active_when_expected": 16,
+      "pac_visible": 16,
+      "pac_expected": 16,
+      "tracked_ghosts": 64,
+      "ghost_expected": 64,
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_missing": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "within8": [
+        16,
+        16,
+        10,
+        0,
+        16
+      ],
+      "false": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_gap": 0,
+      "pac_gap": 0,
+      "moving": 14,
+      "path": 82.71586756704835,
+      "jump": 0,
+      "predicted_phase": [
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "case": "live",
+      "episode": "pc4-dev-000001-0",
+      "index": 1,
+      "prefix": 42,
+      "seed": 1205,
+      "end": false,
+      "reward": 100.0,
+      "p50_ms": 161.9643325029756,
+      "p95_ms": 177.76295160292648,
+      "selected": [
+        16
+      ]
+    }
+  ],
+  "native_split": [
+    {
+      "frames": 16,
+      "real_active": 16,
+      "active_when_expected": 16,
+      "pac_visible": 16,
+      "pac_expected": 16,
+      "tracked_ghosts": 64,
+      "ghost_expected": 64,
+      "missing": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_missing": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "within8": [
+        16,
+        16,
+        10,
+        0,
+        16
+      ],
+      "false": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ghost_gap": 0,
+      "pac_gap": 0,
+      "moving": 14,
+      "path": 82.71586756704835,
+      "jump": 0,
+      "predicted_phase": [
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "case": "live",
+      "episode": "pc4-dev-000001-0",
+      "index": 1,
+      "prefix": 42,
+      "seed": 1205,
+      "end": false,
+      "reward": 100.0,
+      "p50_ms": 165.7603629937512,
+      "p95_ms": 172.32487525470788,
+      "selected": [
+        16
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "clean": {
+    "routed": 341,
+    "eligible": 341,
+    "first_correct": 1.0,
+    "fraction_consistent": 1.0,
+    "median_drift": 0.0,
+    "median_score_right": 0.9998159408569336,
+    "median_score_wrong": null,
+    "auc": null
+  },
+  "origin": {
+    "routed": 341,
+    "eligible": 341,
+    "first_correct": 1.0,
+    "fraction_consistent": 1.0,
+    "median_drift": 0.0,
+    "median_score_right": 0.9998159408569336,
+    "median_score_wrong": null,
+    "auc": null
+  },
+  "two": {
+    "routed": 328,
+    "eligible": 341,
+    "first_correct": 0.2896341463414634,
+    "fraction_consistent": 0.2999819860238736,
+    "median_drift": 4.0,
+    "median_score_right": 1.0,
+    "median_score_wrong": 0.9995011687278748,
+    "auc": 0.6638129658911227
+  },
+  "ten": {
+    "routed": 317,
+    "eligible": 341,
+    "first_correct": 0.10094637223974763,
+    "fraction_consistent": 0.13305918581943818,
+    "median_drift": 7.0,
+    "median_score_right": 1.0,
+    "median_score_wrong": 0.9996867775917053,
+    "auc": 0.6947368421052632
+  }
+}

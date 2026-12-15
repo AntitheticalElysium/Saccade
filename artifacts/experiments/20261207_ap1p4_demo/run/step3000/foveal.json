@@ -1,0 +1,119 @@
+{
+  "checkpoint": "artifacts/experiments/20261207_ap1p4_finetune/run/regraded/ckpt_31.pt",
+  "train_frames": 1536,
+  "dev_frames": 100,
+  "tests": {
+    "real": {
+      "coarse": {
+        "pacman": {
+          "positives": 16,
+          "average_precision": 0.4612801969051361,
+          "top_n_hits": 6
+        },
+        "blinky": {
+          "positives": 18,
+          "average_precision": 0.8331655263900757,
+          "top_n_hits": 12
+        },
+        "pinky": {
+          "positives": 20,
+          "average_precision": 0.9906927347183228,
+          "top_n_hits": 18
+        },
+        "inky": {
+          "positives": 9,
+          "average_precision": 0.9888888597488403,
+          "top_n_hits": 8
+        },
+        "clyde": {
+          "positives": 17,
+          "average_precision": 0.9630751609802246,
+          "top_n_hits": 15
+        }
+      },
+      "coarse_and_fovea": {
+        "pacman": {
+          "positives": 16,
+          "average_precision": 0.8825322389602661,
+          "top_n_hits": 13
+        },
+        "blinky": {
+          "positives": 18,
+          "average_precision": 0.9172413945198059,
+          "top_n_hits": 15
+        },
+        "pinky": {
+          "positives": 20,
+          "average_precision": 0.9924875497817993,
+          "top_n_hits": 19
+        },
+        "inky": {
+          "positives": 9,
+          "average_precision": 0.8321349024772644,
+          "top_n_hits": 8
+        },
+        "clyde": {
+          "positives": 17,
+          "average_precision": 0.9887955784797668,
+          "top_n_hits": 16
+        }
+      }
+    },
+    "dream": {
+      "coarse": {
+        "pacman": {
+          "positives": 16,
+          "average_precision": 0.33189553022384644,
+          "top_n_hits": 7
+        },
+        "blinky": {
+          "positives": 18,
+          "average_precision": 0.6822844743728638,
+          "top_n_hits": 10
+        },
+        "pinky": {
+          "positives": 20,
+          "average_precision": 0.8052199482917786,
+          "top_n_hits": 16
+        },
+        "inky": {
+          "positives": 9,
+          "average_precision": 0.9388888478279114,
+          "top_n_hits": 8
+        },
+        "clyde": {
+          "positives": 17,
+          "average_precision": 0.7831745743751526,
+          "top_n_hits": 13
+        }
+      },
+      "coarse_and_fovea": {
+        "pacman": {
+          "positives": 16,
+          "average_precision": 0.5490233898162842,
+          "top_n_hits": 11
+        },
+        "blinky": {
+          "positives": 18,
+          "average_precision": 0.758791983127594,
+          "top_n_hits": 12
+        },
+        "pinky": {
+          "positives": 20,
+          "average_precision": 0.8026310205459595,
+          "top_n_hits": 16
+        },
+        "inky": {
+          "positives": 9,
+          "average_precision": 0.9765431880950928,
+          "top_n_hits": 8
+        },
+        "clyde": {
+          "positives": 17,
+          "average_precision": 0.8212267756462097,
+          "top_n_hits": 14
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "qualification": {
+    "p": {
+      "health": {
+        "accuracy": 1.0,
+        "rows": 305907,
+        "unknown_values": 0
+      },
+      "drink": {
+        "accuracy": 1.0,
+        "rows": 305907,
+        "unknown_values": 0
+      },
+      "sapling": {
+        "accuracy": 1.0,
+        "rows": 305902,
+        "unknown_values": 5
+      },
+      "wood": {
+        "accuracy": 1.0,
+        "rows": 305907,
+        "unknown_values": 0
+      }
+    },
+    "g": {
+      "health@55": {
+        "accuracy": 0.9993162393162394,
+        "rows": 5850,
+        "qualified": true
+      },
+      "health@64": {
+        "accuracy": 0.9997779258272262,
+        "rows": 18012,
+        "qualified": true
+      },
+      "drink@55": {
+        "accuracy": 0.9998290598290598,
+        "rows": 5850,
+        "qualified": true
+      },
+      "drink@56": {
+        "accuracy": 0.9988899167437558,
+        "rows": 5405,
+        "qualified": true
+      },
+      "drink@57": {
+        "accuracy": 0.9996248358656913,
+        "rows": 5331,
+        "qualified": true
+      },
+      "drink@64": {
+        "accuracy": 0.9993337774816788,
+        "rows": 18012,
+        "qualified": true
+      },
+      "drink@65": {
+        "accuracy": 0.9988201750073739,
+        "rows": 10171,
+        "qualified": true
+      },
+      "drink@66": {
+        "accuracy": 0.9990749306197965,
+        "rows": 5405,
+        "qualified": true
+      },
+      "sapling@57": {
+        "accuracy": 1.0,
+        "rows": 5309,
+        "qualified": true
+      },
+      "sapling@58": {
+        "accuracy": 1.0,
+        "rows": 5370,
+        "qualified": true
+      },
+      "sapling@59": {
+        "accuracy": 1.0,
+        "rows": 5452,
+        "qualified": true
+      },
+      "sapling@66": {
+        "accuracy": 0.9961147086031452,
+        "rows": 5405,
+        "qualified": true
+      },
+      "sapling@67": {
+        "accuracy": 0.9949596122778676,
+        "rows": 15475,
+        "qualified": true
+      },
+      "sapling@68": {
+        "accuracy": 1.0,
+        "rows": 13602,
+        "qualified": true
+      },
+      "wood@58": {
+        "accuracy": 0.9950027762354248,
+        "rows": 5403,
+        "qualified": true
+      },
+      "wood@59": {
+        "accuracy": 0.9878115335637621,
+        "rows": 5497,
+        "qualified": false
+      },
+      "wood@60": {
+        "accuracy": 0.9917417417417418,
+        "rows": 5328,
+        "qualified": true
+      },
+      "wood@67": {
+        "accuracy": 0.9928922202119411,
+        "rows": 15476,
+        "qualified": true
+      },
+      "wood@68": {
+        "accuracy": 0.9890938369199239,
+        "rows": 13662,
+        "qualified": false
+      },
+      "wood@69": {
+        "accuracy": 0.9875844440387074,
+        "rows": 5477,
+        "qualified": false
+      }
+    }
+  },
+  "real_glimpse_projection": {
+    "wood": {
+      "rows": 1000,
+      "projection": 0.9261815563040727,
+      "recorded_rate": 1.0,
+      "absolute_error": 0.07381844369592727,
+      "passes_plan_0_05": false,
+      "window_counts": {
+        "68": 989,
+        "67": 11
+      }
+    },
+    "drink": {
+      "rows": 1000,
+      "projection": 0.9436855908650905,
+      "recorded_rate": 1.0,
+      "absolute_error": 0.05631440913490948,
+      "passes_plan_0_05": false,
+      "window_counts": {
+        "65": 998,
+        "64": 2
+      }
+    },
+    "sapling": {
+      "rows": 960,
+      "projection": 0.12177128989016334,
+      "recorded_rate": 0.09166666666666666,
+      "absolute_error": 0.030104623223496677,
+      "passes_plan_0_05": true,
+      "window_counts": {
+        "67": 960
+      }
+    }
+  }
+}

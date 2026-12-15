@@ -1,0 +1,263 @@
+{
+  "cpu_only": true,
+  "production_checkpoint_sha256_unchanged": {
+    "artifacts/eda/spatial_encoder_v1/stage2_mop_sig_s1/step-001000.pt": true,
+    "artifacts/eda/spatial_encoder_v1/stage2_mop_sig_s1/step-002000.pt": true,
+    "artifacts/eda/spatial_encoder_v1/stage2_mop_sig_s1/step-004000.pt": true,
+    "artifacts/eda/spatial_encoder_v1/stage2_mop_sig_s1/step-010000.pt": true,
+    "artifacts/lewm_m4_canonical/raw/joint/step-010000.pt": true
+  },
+  "new_files": {
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/PROBE_FINDINGS.md": {
+      "sha256": "8fe1ff93e0a249d38e6b4de46df0acc1188ed9fc704fafeb7032f0e2b60bc420",
+      "bytes": 6754
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/PROTOCOL.md": {
+      "sha256": "b0efc87ab6881f68f03ae427da46850ce9ba42363b088ac030228b5d2e8ef60f",
+      "bytes": 5484
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/REPORT.md": {
+      "sha256": "1fa8ba4d0878781bbb301c5b1f1541dcff652076e647f11c4299229573a8d957",
+      "bytes": 13348
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/exposure_cpu.py": {
+      "sha256": "e2dcd684ea605335133790b6127e8586e5ba5b23d040762ca4f50fbe757b4745",
+      "bytes": 19025
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/native_local_probe_cpu.py": {
+      "sha256": "61594e0b1bbaeff0fe49861d5f0f6faca0ce3b0cae2741e784e1d6f2ea5335f4",
+      "bytes": 9259
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/native_local_protocol.md": {
+      "sha256": "1d5fdc9dfeb38c10e42c40941ced0eb93723b827ea73021053be3475a2c76d69",
+      "bytes": 3112
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/native_probe_cpu.py": {
+      "sha256": "dbc8a7a0725b4df4274a5ebaddb35c7d3e7db330cbcddc45e474829cfb380235",
+      "bytes": 18431
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/native_probe_cpu_pre_static_shape_fix.py": {
+      "sha256": "13723f94fe88eff0905b257bcb1cd7b4f910afed867709b0d1b1c2082224078d",
+      "bytes": 17533
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/native_protocol_snapshot.md": {
+      "sha256": "b0efc87ab6881f68f03ae427da46850ce9ba42363b088ac030228b5d2e8ef60f",
+      "bytes": 5484
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/objective_cpu.py": {
+      "sha256": "ee218c0064a0ad8e4cc75c0ad7d259d58cfa93c5cf2875be5505116ace9c4efc",
+      "bytes": 24168
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/objective_followup_cpu.py": {
+      "sha256": "7ecb437c5a287ca9dff2f551ea887a48865cab42784d8430eef26376db6a42ef",
+      "bytes": 10648
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/paired_probe_cpu.py": {
+      "sha256": "7d90a9d4fa161ad27b6b383a035d71dda1a87e9694b53b8a9521d5861b9188ae",
+      "bytes": 9841
+    },
+    "artifacts/experiments/20261017_mechanistic_spatial_audit/prepare_panel_cpu.py": {
+      "sha256": "cc4cf879a505bd2509b29d5d967e39546314dd64ade6d3234efabb9d1ebee2e5",
+      "bytes": 4343
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_coverage.json": {
+      "sha256": "0d2f8374f0efbf4a55d9c095440784e09976981eecb43c2fc244bfe3f1dc4e84",
+      "bytes": 913
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_first128_joint_seed1.json": {
+      "sha256": "ce8c84537cee7615ff280486910595951c9ba6278be39542b9bfdb506c696d42",
+      "bytes": 107512
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_first128_joint_seed2.json": {
+      "sha256": "854de642a115802921a34322667824ace75989363d5ead439da0a619c69eb7b4",
+      "bytes": 107470
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_historical_D.json": {
+      "sha256": "d9f5fb5914bb415ad524057369830ad659ed77044b306dcbc55814e439481419",
+      "bytes": 30154
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_joint.json": {
+      "sha256": "624bc2a82af6fd1bc4671c46bcd7cff5db9f3a597fe55d487ef90f4b051ef486",
+      "bytes": 61480
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_joint_seed1_10k_counts.npz": {
+      "sha256": "2a3772522662fa4b977f6077cdda275b6c42fe6a714914163178cd81269d40e7",
+      "bytes": 1227158
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_joint_seed2_10k_counts.npz": {
+      "sha256": "477dd2b320802421cddfe5e38190469933ed54f5cd06db4744e617334f93cdcc",
+      "bytes": 1226757
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_manifest.json": {
+      "sha256": "38152c9b64106910e0fa67efb74faf05e57834ca410aebe5928256cb97c3fbb8",
+      "bytes": 1964
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_run.log": {
+      "sha256": "8bf2c14b18ef8eea4e545b70dd235d90d97fabc084faa29970660106922f7eca",
+      "bytes": 1640
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/exposure_sampler_populations.json": {
+      "sha256": "2bad22133f80551928ee4617696846b5a44d424970924993e6f23329487ab33a",
+      "bytes": 27883
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_features.pt": {
+      "sha256": "1bd24cbe6cb306ba9c88230546620f6a7aad2719be243e9c6e733b059dd73196",
+      "bytes": 120943613
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_ids.json": {
+      "sha256": "b58a810b353ed5a980d3a9a35d5f433b5243352e02a7833581961a78939910ee",
+      "bytes": 66838
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_ids_pre_static_shape_fix.json": {
+      "sha256": "73bcdb7b0591b93ff164b378786143c6acaa804ab36d75dc00188ae6d91e079a",
+      "bytes": 66838
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_local_ids.json": {
+      "sha256": "864766d38b4205564949a6121a73178b36abaf09a44ff6afa8d37cdd25aa8ac8",
+      "bytes": 70215
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_local_predictions.pt": {
+      "sha256": "cc6618fb9d63ba51f1f9bee9579c68caace5deed086d3709487cc2d9820562a2",
+      "bytes": 2340301
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_local_projection.pt": {
+      "sha256": "dbcc3016dadd4a9bb5e0e3241e854e5366dd7065c81c3a4c0dda7a0693ee891f",
+      "bytes": 26329
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_local_result.json": {
+      "sha256": "8352a105b01fbf43255bbd0958bb6692891ddd9981cbc586f255d60a459c7a59",
+      "bytes": 64323
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_local_run.log": {
+      "sha256": "5d333d6684c19802cd092751d6c0d34825ddf82d2a6e8e3414e2e8ae026522d0",
+      "bytes": 3320
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_local_supplementary_ci.json": {
+      "sha256": "b2d94c7b731628f9c48838d6b39784d52b185efa3db448d581487561d37d3f93",
+      "bytes": 2302
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_local_verification.json": {
+      "sha256": "b41ec53af9a4df80587f7a0d5a3ce202cb83b6f0b91e2c17ecfea28c77ead10b",
+      "bytes": 1310
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_predictions.pt": {
+      "sha256": "9f2bb8916911a7e32bd00b3678cc0842f3c422946200351f56e8042f1570887e",
+      "bytes": 1929221
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_result.json": {
+      "sha256": "5260c50f474ce7d2cf91184867d2ba5e8fff4ff25cb1b3bf92214b25bcb0d2e5",
+      "bytes": 31546
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_run.log": {
+      "sha256": "a97ca77e5b25cdd280d879c718b59be91a89f2a80481687300705bbf30398291",
+      "bytes": 1365
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_run_static_shape_failure.log": {
+      "sha256": "b875790e36b547e4364f39a3341295c54416fa15dbbc14769b37e34de8f827be",
+      "bytes": 2733
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/native_verification.json": {
+      "sha256": "e95df92c42b0f19da64fe522430ddc0d2d36f40eae97df4a8b2ced49f7bafbfc",
+      "bytes": 282
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_1000.json": {
+      "sha256": "e5f718a201f62cc758917f6ca575a5d3e6a0c25202b1a8512779388364ddacfc",
+      "bytes": 32582
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_10000.json": {
+      "sha256": "d5c16385028466a50e349ee74b290adc0f45d1a05d548e7ddc8c6969732aca63",
+      "bytes": 32496
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_10000_gradients.pt": {
+      "sha256": "d54c9379b894314b5dd4020a9d26df8e4a8575e7b3b5aed265d425aa7f5a39c3",
+      "bytes": 47448733
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_1000_gradients.pt": {
+      "sha256": "3b7bb632cc520eac66f4377626c289bd9fdac75f60ecbcdc1ab7afee4f7be725",
+      "bytes": 47448709
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_2000.json": {
+      "sha256": "a2aa7d1ce821c54a8c64393ba79a0a0c90045547136451427a46de44e28c6533",
+      "bytes": 32470
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_2000_gradients.pt": {
+      "sha256": "cf6f705bf1516fe2ffe253f9ea864e9deed2ebecf7ea97a8e3a57da807687ae7",
+      "bytes": 47448709
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_4000.json": {
+      "sha256": "faaf99b74c7e7fb54c86893f63e015b78cd01b0d077f8eaf6a6abf8b58a7dae9",
+      "bytes": 32548
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_4000_gradients.pt": {
+      "sha256": "b14b999ad65ac373e8cff5eb1da0ca5b9e248876c70bb938b9d8480890f378e0",
+      "bytes": 47448709
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_SIGReg_sensitivity_1000.pt": {
+      "sha256": "22fdb83341510cb71dfd4e56c1b48a1e49005a9b5f313b485711863c70a8b507",
+      "bytes": 3964043
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_SIGReg_sensitivity_4000.pt": {
+      "sha256": "3759fa7c34cc5501f50b8869d114f5619410c0e9c1cad3e0a4c21ffdae354ab8",
+      "bytes": 3964043
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_followup.json": {
+      "sha256": "9b0e764a6d3f323d2c8adeef99a79669ad53336ff142bbb316905be724c63845",
+      "bytes": 150243
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_followup.log": {
+      "sha256": "bfea43622733f19f645b40477bd73954543468e019855d5df6b9e37a1c60d8b5",
+      "bytes": 196
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_panel.pt": {
+      "sha256": "1e5d0f5b2cccd586348e153604a7f2c62a70ba8c59d8b32c1ff2fb80240f9cf8",
+      "bytes": 127546629
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_panel_manifest.json": {
+      "sha256": "277f6fad873b4e9c4f5ffcba084d383a05fac37467e8d26a7a859f515f6a4c2f",
+      "bytes": 799
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_prepare.log": {
+      "sha256": "377a2f8849dd628db108e2f893dd9bbf0b0298bfec982cbdf325462232245362",
+      "bytes": 758
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_prepare_venv.log": {
+      "sha256": "40e295b1692d9331ef7984ed3d45c41fe0a12be99c6181b7b7906ddb5e878ba5",
+      "bytes": 1441
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/objective_run.log": {
+      "sha256": "904fcccc6d145922cf667fa26e9201d23b2b65d4823ed8e2468d85b856d52358",
+      "bytes": 2923
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/paired_features.pt": {
+      "sha256": "92f9bbbc498bf6bb5f544fe4578ac281d016fad1a14d2fec0e682df3bcecc86a",
+      "bytes": 88657845
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/paired_ids.json": {
+      "sha256": "fc5e302994371b442e69fd3ae181e7c379535ce2ca5673146787165ec6312220",
+      "bytes": 101186
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/paired_probe.log": {
+      "sha256": "f0ee4e50cb0eda211a7408094eafb8feb2d74b0f6ed94651583182ac5597cbc5",
+      "bytes": 5670
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/paired_results.json": {
+      "sha256": "7c21e5783a4e80b0959e7e873d2efc64d6817d3d177fc0fc04a6a647291e7a25",
+      "bytes": 3900
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/paired_scores.pt": {
+      "sha256": "85ec982f48c039bb71446d00db79bf87b24083e6491b816d26f4339189217e4d",
+      "bytes": 60891
+    },
+    "artifacts/eda/mechanistic_spatial_audit_v1/paired_verification.json": {
+      "sha256": "4df248755138ce7886842c07c3562b2621b330afd9f2ffb8029da2708e9d3126",
+      "bytes": 138
+    }
+  },
+  "limitations": [
+    "No shared ViT parameter or optimizer-update attribution.",
+    "No causal mechanism intervention or StageB evaluation.",
+    "Global probe failed control; local amendment is exploratory.",
+    "Counterfactual TRAIN and DEV collectors differ."
+  ],
+  "report": "artifacts/experiments/20261017_mechanistic_spatial_audit/REPORT.md"
+}

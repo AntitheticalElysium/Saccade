@@ -1,0 +1,40 @@
+{
+  "restart_rows_with_clock": 3141,
+  "windows": 3074,
+  "parents": 1536,
+  "window_length": 96,
+  "minimum_frames_before_death": 8,
+  "minimum_frames_after_ready": 16,
+  "windows_active_fraction": 0.1631628171763175,
+  "pellet_fraction": 0.045075634352635,
+  "legal_open_turn_fraction": 0.011450200607243548,
+  "deaths_per_window": 1.0,
+  "restarts_per_window": 1.0,
+  "hypothetical_fraction_to_match_v2": 0.06791386390732863,
+  "including_play_resumption": {
+    "96": {
+      "windows": 1891,
+      "parents": 1309,
+      "active": 0.16666666666666666,
+      "turns": 0.011215406310594042,
+      "pellets": 0.04760488277807157,
+      "replacement_fraction": 0.06791386390732863
+    },
+    "112": {
+      "windows": 3058,
+      "parents": 1525,
+      "active": 0.2820733672802018,
+      "turns": 0.019979795384471644,
+      "pellets": 0.09461424366999907,
+      "replacement_fraction": 0.0816512884764443
+    },
+    "128": {
+      "windows": 2990,
+      "parents": 1459,
+      "active": 0.3703177257525084,
+      "turns": 0.023244147157190635,
+      "pellets": 0.13653584866220736,
+      "replacement_fraction": 0.09625373937641596
+    }
+  }
+}

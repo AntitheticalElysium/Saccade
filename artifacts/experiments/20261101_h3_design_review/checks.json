@@ -1,0 +1,71 @@
+{
+  "scope": "Exact native pixel-likelihood calculations and logical diagnostics; no H3 run, no claim about its eventual trained performance.",
+  "selection_source_sha256": "0c85709f9dc2615e34e9825ad5757e59079ad2428d341a9a2ecc9df12a151d9c",
+  "native_pixel_model_sha256": "7ea04a4957d2915c5dfbfb9a69ed5e44ae275d555bbea8e629edaa00330db148",
+  "deterministic_wrong_mean_scale_fits": [
+    {
+      "target": 0.20000004768371582,
+      "predictive_mean": 0.0,
+      "true_conditional_noise_variance": 0.0,
+      "mse": 0.0400000190734886,
+      "nll_optimal_scale": 0.12957844947606134,
+      "h3_subtracted_parent_variance": 0.0552387762197576,
+      "h3_excess": -0.015238757146268996,
+      "variance_to_error_ratio": 1.3809687469966485,
+      "native_nll": 4.735340118408203
+    },
+    {
+      "target": 0.20000004768371582,
+      "predictive_mean": 0.1,
+      "true_conditional_noise_variance": 0.0,
+      "mse": 0.010000009536745437,
+      "nll_optimal_scale": 0.06476120514575655,
+      "h3_subtracted_parent_variance": 0.013797751997369634,
+      "h3_excess": -0.0037977424606241966,
+      "variance_to_error_ratio": 1.3797738838817342,
+      "native_nll": 4.0421342849731445
+    }
+  ],
+  "parent_vs_observed_variance": {
+    "mu0.0_s0.1": {
+      "parent_variance": 0.03289868133696453,
+      "observed_pixel_mean": 4.065385855213377e-09,
+      "observed_pixel_variance": 0.032883833629806306,
+      "mass": 0.9999997964741851
+    },
+    "mu0.0_s1.0": {
+      "parent_variance": 3.289868133696453,
+      "observed_pixel_mean": 5.831877758488702e-10,
+      "observed_pixel_variance": 0.6822337364228988,
+      "mass": 0.9999998962739483
+    },
+    "mu0.9_s0.3": {
+      "parent_variance": 0.29608813203268075,
+      "observed_pixel_mean": 0.7384427613805254,
+      "observed_pixel_variance": 0.12405177439637989,
+      "mass": 1.0000000444852049
+    },
+    "mu2.0_s0.1": {
+      "parent_variance": 0.03289868133696453,
+      "observed_pixel_mean": 0.9999954827975385,
+      "observed_pixel_variance": 9.08200340638176e-07,
+      "mass": 1.00000002152479
+    }
+  },
+  "flat_ranking": {
+    "code_reported_correlation": 0.9999999999999999,
+    "correct_average_rank_standard_deviation": 0.0,
+    "correct_correlation": "undefined: both rows are constant, no ranking information"
+  },
+  "full_evaluation_blocker": {
+    "scope": "Exact main-function AST with a fake CPU priority head and 300 evaluation rows.",
+    "evaluation_batches": 2,
+    "exception": "KeyError: 'priority'",
+    "source_fragment": "with torch.no_grad():\n    pred = torch.cat([stats.pop('priority')(E_all, b).cpu() for b in eval_idx.split(256)]).numpy()",
+    "pop_once_fix_cpu_shape": [
+      300,
+      49
+    ]
+  },
+  "gaussian_scale_identity": "With a fixed imperfect mean, Gaussian residual NLL has optimum variance = conditional variance + squared mean bias."
+}

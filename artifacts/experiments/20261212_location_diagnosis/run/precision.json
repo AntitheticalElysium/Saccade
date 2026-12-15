@@ -1,0 +1,14 @@
+{
+  "integer": {
+    "support": 23,
+    "rows": 1426
+  },
+  "integer_as_float": {
+    "error": "RuntimeError",
+    "message": "scatter(): Expected self.dtype to be equal to src.dtype"
+  },
+  "jitter": {
+    "error": "RuntimeError",
+    "message": "scatter(): Expected self.dtype to be equal to src.dtype"
+  }
+}

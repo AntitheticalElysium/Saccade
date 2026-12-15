@@ -1,0 +1,106 @@
+{
+  "monitor_episodes": 397,
+  "settings": {
+    "warm": 32,
+    "looks": 32,
+    "draws": 6,
+    "outcome_margin": 0.01005,
+    "visual_margin": 0.0002,
+    "bootstrap": 4000,
+    "seed": 1210
+  },
+  "trained": {
+    "seconds": 207.31883573100095,
+    "readings": {
+      "visual": {
+        "mean": 0.005644642747938633,
+        "lower": 0.004289341324161648,
+        "episodes": 362,
+        "events": 2172
+      },
+      "ending_visual": {
+        "mean": -0.0016241907142102718,
+        "lower": -0.00467215057191902,
+        "episodes": 358,
+        "events": 2148
+      },
+      "reward": {
+        "mean": -0.00027540241717360914,
+        "lower": -0.001630676638234446,
+        "episodes": 362,
+        "events": 124914
+      },
+      "changed_reward": {
+        "mean": 0.011909248307347298,
+        "lower": 0.0032101439212111273,
+        "episodes": 359,
+        "events": 11178
+      },
+      "continued": {
+        "mean": -0.00016359805886168033,
+        "lower": -0.0003337945187879301,
+        "episodes": 362,
+        "events": 136092
+      },
+      "termination": {
+        "mean": 0.030122995376586914,
+        "lower": 0.014556492296794359,
+        "episodes": 358,
+        "events": 2148
+      },
+      "census": {
+        "episodes": 397,
+        "too_short": 28,
+        "roots": 735,
+        "kept": 720
+      }
+    }
+  },
+  "null": {
+    "seconds": 199.23639001599986,
+    "readings": {
+      "visual": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "episodes": 362,
+        "events": 2172
+      },
+      "ending_visual": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "episodes": 358,
+        "events": 2148
+      },
+      "reward": {
+        "mean": -2.0040948067734377e-11,
+        "lower": 0.0,
+        "episodes": 362,
+        "events": 124914
+      },
+      "changed_reward": {
+        "mean": 7.99847618693228e-11,
+        "lower": 0.0,
+        "episodes": 359,
+        "events": 11178
+      },
+      "continued": {
+        "mean": 1.751892684739853e-12,
+        "lower": 0.0,
+        "episodes": 362,
+        "events": 136092
+      },
+      "termination": {
+        "mean": 1.6649341627594794e-10,
+        "lower": 0.0,
+        "episodes": 358,
+        "events": 2148
+      },
+      "census": {
+        "episodes": 397,
+        "too_short": 28,
+        "roots": 735,
+        "kept": 720
+      }
+    }
+  }
+}

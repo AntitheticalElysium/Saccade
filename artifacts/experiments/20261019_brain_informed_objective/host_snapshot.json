@@ -1,0 +1,24 @@
+{
+  "time": "2026-10-19T11:02:06.247589+11:00",
+  "services": "Id=codex-pi-memory-20261019.service\nActiveState=active\nSubState=running\nMainPID=2234991\nExecMainStatus=0\n\nId=codex-pi-memory-finish-20261019.service\nActiveState=active\nSubState=running\nMainPID=2272781\nExecMainStatus=0\n\nId=codex-pi-generation-20261019.service\nActiveState=inactive\nSubState=dead\nMainPID=0\nExecMainStatus=0\n",
+  "gpu": "100 %, 3145 MiB, 6144 MiB\n",
+  "processes": [
+    {
+      "pid": 2234991,
+      "command": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261019_pi_memory/schedule_gpu.py "
+    },
+    {
+      "pid": 2272781,
+      "command": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261019_pi_memory/finish_only.py "
+    },
+    {
+      "pid": 2312851,
+      "command": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261019_pi_memory/evaluate_gpu.py --seed 2 --arm parent --update 0 "
+    }
+  ],
+  "native_outputs": [
+    "long63_s1_u3000.pt",
+    "parent_s1_u0000.pt",
+    "short15_s1_u3000.pt"
+  ]
+}

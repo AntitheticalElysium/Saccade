@@ -1,0 +1,30 @@
+{
+  "flat_need_opportunities": {
+    "frames": 62113,
+    "early": 1400,
+    "noop": 1878,
+    "union": 3246
+  },
+  "reproduction": {
+    "sr_uniform": {
+      "same_steps": true,
+      "array_equal": true,
+      "max_abs_difference": 0.0
+    },
+    "sr_learnability": {
+      "same_steps": true,
+      "array_equal": true,
+      "max_abs_difference": 0.0
+    },
+    "fwd_uniform": {
+      "same_steps": true,
+      "array_equal": true,
+      "max_abs_difference": 0.0
+    },
+    "fwd_learnability": {
+      "same_steps": true,
+      "array_equal": true,
+      "max_abs_difference": 0.0
+    }
+  }
+}

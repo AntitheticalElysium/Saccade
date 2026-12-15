@@ -1,0 +1,9 @@
+# Evaluate the existing checkpoint at its trained context capacity
+
+Declared after the data/source audit and before any outcome-reader fitting or outcome-forecast evaluation. The original8-frame declaration is preserved in PROTOCOL.md. Inspection of the parent broad-fork roots confirms32 real context frames are available; D/PI have a16-row learned table and train15 adjacent targets. Evaluating only8 observed frames unnecessarily truncates available history.
+
+Use **15 real input frames for the main H16 native-outcome evaluation**, preserving the exact same200 roots, first actions, continuations, horizons, heads, TRAIN-only fits and sample counts. Encode the older7 observations and concatenate the existing cached8, preserving those8 tokens exactly. Use all14 preceding actions plus the candidate outgoing action. Roll at15 throughout. This is evaluation within the current trained window, not LongMamba, a context extension beyond training, or a world-model modification.
+
+Keep a **cold8-frame H1 control** with the same fitted readers and matched root chance draws. Its current noise aligns with the warm15 current row; it does not repeat the complete historical8-frame H16 experiment. Historical DV16 remains labeled8-frame. Also compute HD/HL choices from the new **same15-frame futures** already decoded for health, so reader comparisons do not conflate a changed readout with a changed context. HD/HL remain health-risk rankings, not calibrated death probabilities.
+
+For clarity, the main result assesses the existing candidate at15 frames. No claim that context alone repairs the historical H16 deficit follows without a matched full8-frame rollout. All changes are declared before seeing any new fitted-head or native-outcome results. All original protocols, model weights and registered artifacts remain intact.

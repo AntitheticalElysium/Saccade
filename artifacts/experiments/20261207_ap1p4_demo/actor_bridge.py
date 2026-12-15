@@ -1,7 +1,7 @@
 """Bridge brief display dropouts during continuous active play."""
 from math import hypot
 
-from saccade.demo_display.state import wrapped
+from artifacts.pacman_display.state import wrapped
 
 
 class ActorBridge:

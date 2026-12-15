@@ -1,0 +1,28 @@
+{
+  "status": "stopped_at_registered_reference_gate",
+  "matched_objective_comparison": "not_run",
+  "reference_updates": 2400,
+  "encoder_or_recurrent_updates": 0,
+  "queued_jobs": false,
+  "automation_created": false,
+  "reference_gate_pass": false,
+  "exact_frozen_cache_reproduction_pass": false,
+  "data_and_parent_pins_unchanged": true,
+  "report": "artifacts/experiments/20261019_scalar_retention/REPORT.md",
+  "evidence_sha256": {
+    "artifacts/eda/scalar_retention_v1/reference/result.json": "d46440c8b654b01fc55875d467b9d006b23074903d8d0c841f5e0afb72d663dc",
+    "artifacts/eda/scalar_retention_v1/audit.json": "dbe71da93f2efba71134bce102e9de2638eefc9451f85ffcf5da9aa3b672bd49",
+    "artifacts/eda/scalar_retention_v1/frozen_semantics.json": "1150e5aafbf86d114719da425d3ea6fd720f30cf43c21d24ef78abe8a3b5eb76",
+    "artifacts/eda/scalar_retention_v1/precision_isolation.json": "78784b2e764af7aaebe70a5ab52c951ff9ee031b556012b07cc9aac6a0e2cfe9",
+    "artifacts/eda/scalar_retention_v1/encoding.json": "92de63225f1194dbaa78fa82d74f65b0de5bf1dbce51fdccc3f0ee4ad64547ab",
+    "artifacts/eda/scalar_retention_v1/data_manifest.json": "e4fec931d6bf5a6967c2de33ed9455eae6a8ce62005b09717d7ff3db5d68dea1"
+  },
+  "gate_diagnosis_02": {
+    "numerical_discrepancy_explains_failure": false,
+    "sparse_history_skill_demonstrated": false,
+    "causal_failure_mechanism_diagnosed": false,
+    "new_fitting_updates": 0,
+    "new_continuation_updates": 0,
+    "gpu_inference_seconds": 62.80994151800405
+  }
+}

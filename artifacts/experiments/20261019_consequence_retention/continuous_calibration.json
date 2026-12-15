@@ -1,0 +1,29 @@
+{
+  "reference_risks": [
+    [
+      0.32507321516408677,
+      0.327296066869089
+    ],
+    [
+      0.32520690060688645,
+      0.3265129429177245
+    ],
+    [
+      0.3246644929162118,
+      0.32660385082508836
+    ]
+  ],
+  "threshold_by_action": [
+    0.3349815362290617,
+    0.33680428687063396
+  ],
+  "margin_nats": 0.01,
+  "gate_pass": true,
+  "training_only": true,
+  "sources": {
+    "query_runs/history_seed11/complete.json": "67ce5dbfc823dc30e4b73de6e96313984843db65ef396f56aac670cd2769ccdd",
+    "query_runs/history_seed29/complete.json": "d44aa55ce24d07306e30ff09f5c2dbb9526ce77a0c436ae1ff59871904318fdf",
+    "query_runs/history_seed47/complete.json": "7b3b870e690da98f9f00a1640d5d4598c2432f93773d0f50b9e796885d8bf396"
+  },
+  "cal_sha256": "8ac8cfbf86a66929fe30777b20029c347c5979ca0ea42a1d69ee4de70a01018c"
+}

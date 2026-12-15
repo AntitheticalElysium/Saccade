@@ -1,4 +1,4 @@
-"""Play AP1-P4 (or its fine-tune) in the demo display: saccade.demo_display's own entry point, unchanged, with the v4
+"""Play AP1-P4 (or its fine-tune) in the demo display: artifacts.pacman_display's own entry point, unchanged, with the v4
 arm's dream law and loader (20261206_ap1_pacman_v4/session.py: the denoiser's capped record; saccade's load_world
 refuses v4) and this arm's reader bundle for that checkpoint (bundle.py). The reader stays bound to the checkpoint's
 SHA-256. Looks are uniform: the learned eye's dream driver is not built yet.
@@ -8,7 +8,7 @@ import importlib
 
 from saccade import train as T
 
-DM = importlib.import_module("saccade.demo_display.__main__")
+DM = importlib.import_module("artifacts.pacman_display.__main__")
 S = importlib.import_module("artifacts.experiments.20261206_ap1_pacman_v4.session")
 
 

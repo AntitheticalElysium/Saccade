@@ -10,7 +10,7 @@ import torch
 from torch.nn import functional as F
 
 from saccade import data as D, model as M, train as T
-from saccade.demo_display.readers import PHASES, StateReader
+from artifacts.pacman_display.readers import PHASES, StateReader
 
 P = importlib.import_module('artifacts.experiments.20261207_ap1p4_playability.presence')
 GHOST = importlib.import_module('artifacts.experiments.20261205_remake_display.ghosts')

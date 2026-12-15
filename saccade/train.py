@@ -1,10 +1,11 @@
 """M0 training phases (saccade/design/M0_CODE.md; CURRICULUM.md; LOSSES.md). P1 = one-step world training on
 episode streams with carried Mamba state (TBTT), diffusion forcing over chunks with an 8-frame context prefix, and
-harmonised groups G1 (next percept, shortcut forcing), G2 (change map, TSP, fovea reconstruction), G3 (reward,
-continuation), with the learned fixation controller (saccade/chooser.py) choosing each target frame's glimpse. Canonical
-since P1-F4 (11-07); earlier recipes run from commit fa6edd1a. P2 / P3 are written against these interfaces.
-Usage (project venv, GPU; long runs via systemd-run): python -m saccade.train p1 WORLD_SEED [--updates N] [--steps S]
-  [--episodes N] [--out DIR] [--no-checkpoints]
+harmonised groups G1 (next percept, shortcut forcing), G2 (TSP, fovea reconstruction), G3 (reward, continuation), G4
+(forecasts). AP1 (12-10, AGENT.md decision 3 item 7): the predictive eye (saccade/predictive_eye.py) chooses each target
+frame's glimpse, taught throughout and released at checkpoints. Earlier recipes run from commits edc2e22d (P1-F4 with the
+chooser) and fa6edd1a. P2 / P3 are written against these interfaces.
+Usage (project venv, GPU, MAMBA_DETERMINISTIC=1, PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True; long runs via
+systemd-run): python -m saccade.train p1 WORLD_SEED [--updates N] [--steps S] [--episodes N] [--out DIR] [--no-checkpoints]
 """
 import argparse, hashlib, json, math, os, subprocess, time
 from pathlib import Path
@@ -30,11 +31,15 @@ def file_sha256(path) -> str:
 
 def run_provenance(cfg) -> dict:
     """Small, content-based identity; unrelated repository commits may change without changing a run."""
-    sources = ("saccade/model.py", "saccade/train.py", "saccade/data.py", "saccade/chooser.py", "saccade/m0.yaml")
+    sources = ("saccade/model.py", "saccade/fused.py", "saccade/train.py", "saccade/data.py", "saccade/chooser.py",
+               "saccade/m0.yaml")
     if cfg["fixation"].get("predictive_eye"):
         sources += ("saccade/predictive_eye.py", "saccade/gaze_rollout.py", "saccade/gaze_credit.py")
+    mem = cfg.get("memory")                                              # the place memory's frozen inputs (Codex's review)
+    inputs = (mem["location"], *(f"{mem['sensor']}/{n}" for n in ("s0_train_labels.npz", "s0_dev_labels.npz"))) if mem else ()
     return {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "source_sha256": {p: file_sha256(ROOT / p) for p in sources},
+            "inputs_sha256": {p: file_sha256(ROOT / p) for p in inputs},
             "manifest_sha256": file_sha256(ROOT / cfg["data"]["corpus"] / "manifest.json"),
             "targets_sha256": file_sha256(D.targets_dir(cfg) / "change_targets.npy") if cfg["heads"].get("change_map") else None,
             "torch": str(torch.__version__)}
@@ -45,7 +50,7 @@ def validate_resume(checkpoint, cfg, world_seed, provenance):
     if checkpoint.get("cfg") != cfg or checkpoint.get("world_seed") != world_seed:
         raise ValueError("Resume configuration or world seed differs from the checkpoint")
     saved = checkpoint.get("provenance", {})
-    for key in ("source_sha256", "manifest_sha256", "targets_sha256", "torch"):
+    for key in ("source_sha256", "inputs_sha256", "manifest_sha256", "targets_sha256", "torch"):
         if saved.get(key) != provenance[key]:
             raise ValueError(f"Resume identity differs: {key}")
 
@@ -181,7 +186,8 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
         memory = model.belief.memory(b_pred) if rin is None else (model.belief.memory(b_pred), rin)
         run = None if place is None else model.denoiser.place.run(place, t["position"], t["ts"], fix, t["episode"], t["valid"], P)
         g1 = M.shortcut_loss(model.denoiser, x0, t["prev_action"], memory, fix, t["episode"], t["valid"], sc,
-                             torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run)[:, P:].mean()
+                             torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run,
+                             pos=t.get("position"))[:, P:].mean()
         if gaze_credit is not None:
             gaze_credit(x0, t["prev_action"], memory, fix, run)
         bp, cells = b_pred[:, P:], M.window(fix[:, P:])
@@ -362,7 +368,7 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                     run = place.run(st, get(c["position"]), get(c["ts"]), get(c["fixation"]), get(c["episode"]), ok, P)
                     M.place_context(model.denoiser, tuple(get(z) for z in Pe.parts()), get(c["prev_action"]),
                                     mc if rin is None else (mc, torch.stack([rin[u] for u in j.tolist()], 1).to(dev)),
-                                    get(c["fixation"]), get(c["episode"]), ok, run, cfg, gc)
+                                    get(c["fixation"]), get(c["episode"]), ok, run, cfg, gc, pos=get(c["position"]))
                     for s_, r in run.reads.items():
                         reads.setdefault(s_, []).append(r[:, P:])
                     st = run.next_state()
@@ -382,7 +388,8 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                 l = M.shortcut_loss(model.denoiser, x0, rep(c["prev_action"]), mem if rin is None else (mem, rw),
                                     rep(c["fixation"]), rep(c["episode"]), rep(c["valid"]), e["shortcut"],
                                     torch.zeros(len(levels), dtype=torch.bool, device=dev), False, lv, noise,
-                                    place=M.PlaceReads(place, {s_: rep(r) for s_, r in reads.items()}) if place else None)
+                                    place=M.PlaceReads(place, {s_: rep(r) for s_, r in reads.items()}) if place else None,
+                                    pos=rep(c["position"]) if "position" in c else None)
                 losses.append(l[:, -1].float().cpu())
     L = torch.stack(losses)                                              # [windows, levels]
     tok = torch.cat(toks)
@@ -405,8 +412,7 @@ def initial_record(model, streams, prefix, device):
     return model.record.zero(streams, device) if model.record is not None else None
 
 
-def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None, checkpoints=True, log_every=25,
-       evaluate_eye=None):
+def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None, checkpoints=True, log_every=25):
     out_dir.mkdir(parents=True, exist_ok=True)
     dev = torch.device("cuda")
     torch.manual_seed(world_seed)
@@ -470,7 +476,16 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
                               "monitor": mon, "encoder_grad_norms": None, "backfilled": True}) + "\n"), log.flush()
         print("monitor (backfilled)", k, json.dumps(mon), flush=True)
         del ck_k, keep
-    t0, u0 = time.time(), st["update"]
+    def snapshot():
+        ck = {"model": model.state_dict(), "opt": opt.state_dict(), "streams": streams.state(), "carry": carry,
+              "cache": cache, "record": record, "place": place, "state": dict(st), "cfg": cfg, "world_seed": world_seed,
+              "provenance": provenance, "rng": {"cpu": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state()}}
+        ck["fixation_controller"] = controller.state() if controller else None
+        return ck
+
+    if checkpoints and not latest.exists():                              # a fresh run's recovery point, before any trace
+        atomic_checkpoint(snapshot(), latest)                            # row: a restart before the first checkpoint
+    t0, u0 = time.time(), st["update"]                                   # resumes (Codex's review, 20261211_ap1_review)
     def record_rows(rows):
         if isinstance(record, dict):
             return {k: v[rows] for k, v in record.items()}
@@ -544,21 +559,19 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
             print(json.dumps(rec), flush=True)
             t0, u0 = time.time(), st["update"]
         if checkpoints and st["frames"] >= st["next_ckpt"] * every:
-            if predictive and evaluate_eye is not None and controller.initialized:
-                with torch.no_grad(), torch.random.fork_rng(devices=[torch.cuda.current_device()]):
-                    bounds=evaluate_eye(model, controller, split["monitor"])
-                if bounds is not None:
-                    controller.publish(version=controller.version, frames=st["frames"], **bounds)
+            if predictive:                                               # AP1's release, before the checkpoint holds it
+                tr = time.time()
+                with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+                    controller.release(model, split["monitor"], st["frames"])
+                log.write(json.dumps({"update": st["update"], "eye_release_seconds": time.time() - tr}) + "\n")
+                log.flush(); t0, u0 = time.time(), st["update"]
             if st["next_ckpt"] in (cfg["fixation"].get("world_eye") or {}).get("refresh_after", ()):   # P1.6's world-eye
                 tf = time.time()
                 controller.refresh(eps, offsets, st["next_ckpt"])
                 log.write(json.dumps({"update": st["update"], "world_eye_refresh": st["next_ckpt"], "seconds": time.time() - tf}) + "\n")
                 log.flush(); t0, u0 = time.time(), st["update"]
-            ck = {"model": model.state_dict(), "opt": opt.state_dict(), "streams": streams.state(), "carry": carry,
-                  "cache": cache, "record": record, "place": place, "state": dict(st, next_ckpt=st["next_ckpt"] + 1), "cfg": cfg, "world_seed": world_seed,
-                  "provenance": provenance,
-                  "rng": {"cpu": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state()}}
-            ck["fixation_controller"] = controller.state() if controller else None
+            ck = snapshot()
+            ck["state"]["next_ckpt"] += 1
             atomic_checkpoint(ck, out_dir / f"ckpt_{st['next_ckpt']:02d}.pt")
             atomic_checkpoint(ck, latest)
             mon = monitor(model, cfg, split["monitor"])

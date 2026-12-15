@@ -1,0 +1,2423 @@
+{
+  "worlds": {
+    "base": {
+      "checkpoint_sha256": "74eccc433bf5a785edd6d565edc1a970f8b468510abf2c0b07e24d28b547ebe5",
+      "scenes": [
+        {
+          "scene": 0,
+          "episode": 58,
+          "t": 23,
+          "light": 1,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8686621189117432
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8460675477981567
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.888775646686554
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 1211.1814996110202,
+              "rms_draw_norm": 1211.1814996110204,
+              "mean_gradient_norm": 1211.1814996110204,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 149.10465860847538,
+              "rms_draw_norm": 149.1046586084754,
+              "mean_gradient_norm": 149.1046586084754,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 1211.1814996110202,
+              "rms_draw_norm": 1211.1814996110204,
+              "mean_gradient_norm": 1211.1814996110204,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 152.16382644414867,
+              "rms_draw_norm": 152.16382644414867,
+              "mean_gradient_norm": 152.16382644414867,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.09570757699848742,
+              "rms_draw_norm": 0.09570757699848742,
+              "mean_gradient_norm": 0.09570757699848742,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.013705059526877193,
+              "rms_draw_norm": 0.013705059526877188,
+              "mean_gradient_norm": 0.013705059526877188,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 186.70456274553123,
+              "rms_draw_norm": 186.7045627455312,
+              "mean_gradient_norm": 186.7045627455312,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 23.686947295250373,
+              "rms_draw_norm": 23.68694729525037,
+              "mean_gradient_norm": 23.68694729525037,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 186.70456274553123,
+              "rms_draw_norm": 186.7045627455312,
+              "mean_gradient_norm": 186.7045627455312,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 10.778771156945888,
+              "rms_draw_norm": 10.778771156945888,
+              "mean_gradient_norm": 10.778771156945888,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.010953086657863433,
+              "rms_draw_norm": 0.010953086657863433,
+              "mean_gradient_norm": 0.010953086657863433,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0008793529139303406,
+              "rms_draw_norm": 0.0008793529139303402,
+              "mean_gradient_norm": 0.0008793529139303402,
+              "noise_variance_fraction": 0.0
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.007094417233020067,
+              "mean_scale": 0.004781984258443117,
+              "mean_abs_output_gradient": {
+                "nll_full": 172.4244954586029,
+                "nll_mean": 172.4244954586029,
+                "mse": 0.014188834226843028
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.002444133162498474,
+              "mean_scale": 0.004781984258443117,
+              "mean_abs_output_gradient": {
+                "nll_full": 69.1971910558641,
+                "nll_mean": 69.1971910558641,
+                "mse": 0.004888266048965306
+              }
+            }
+          }
+        },
+        {
+          "scene": 0,
+          "episode": 58,
+          "t": 23,
+          "light": 0.08,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.006187148857861757,
+              "mean_second_moment": 0.8005278706550598
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0008524833247065544,
+              "mean_second_moment": 0.8707940578460693
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 4.1468360905128065e-06,
+              "mean_second_moment": 0.858864426612854
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 52.74740747761279,
+              "rms_draw_norm": 53.328213771832246,
+              "mean_gradient_norm": 50.28711510230528,
+              "noise_variance_fraction": 0.11080017504988904
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 14.336641749576575,
+              "rms_draw_norm": 14.928338964572731,
+              "mean_gradient_norm": 14.266468369956755,
+              "noise_variance_fraction": 0.08670731242408192
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 52.74740747761279,
+              "rms_draw_norm": 53.328213771832246,
+              "mean_gradient_norm": 50.28711510230528,
+              "noise_variance_fraction": 0.11080017504988904
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 4.096712331813178,
+              "rms_draw_norm": 4.169776163525826,
+              "mean_gradient_norm": 3.9451951415481363,
+              "noise_variance_fraction": 0.1048176835230642
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.23446573754871816,
+              "rms_draw_norm": 0.23890685596601283,
+              "mean_gradient_norm": 0.21547873034748552,
+              "noise_variance_fraction": 0.18651117778277082
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.014971007033481842,
+              "rms_draw_norm": 0.015420789053147211,
+              "mean_gradient_norm": 0.013576924509761666,
+              "noise_variance_fraction": 0.22484310602751767
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 17.134837237407186,
+              "rms_draw_norm": 18.319493797244764,
+              "mean_gradient_norm": 14.666087283626043,
+              "noise_variance_fraction": 0.3590832933044904
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 3.3333927423137637,
+              "rms_draw_norm": 4.1676425028555535,
+              "mean_gradient_norm": 2.124227944536923,
+              "noise_variance_fraction": 0.7402106647738892
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 17.134837237407186,
+              "rms_draw_norm": 18.319493797244764,
+              "mean_gradient_norm": 14.666087283626043,
+              "noise_variance_fraction": 0.3590832933044904
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 0.7605032597248739,
+              "rms_draw_norm": 0.8261564089294651,
+              "mean_gradient_norm": 0.6863491222315675,
+              "noise_variance_fraction": 0.3098148469948031
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.0627947635600681,
+              "rms_draw_norm": 0.06804087956478339,
+              "mean_gradient_norm": 0.052933121935774395,
+              "noise_variance_fraction": 0.3947773404058844
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.002561501718639828,
+              "rms_draw_norm": 0.002699834186984308,
+              "mean_gradient_norm": 0.002031124691518138,
+              "noise_variance_fraction": 0.43402273422786675
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.04230791958980262,
+              "mean_scale": 0.025632229982875288,
+              "mean_abs_output_gradient": {
+                "nll_full": 23.25301082187798,
+                "nll_mean": 23.25301082187798,
+                "mse": 0.08461584267001854
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.03791602817364037,
+              "mean_scale": 0.025632229982875288,
+              "mean_abs_output_gradient": {
+                "nll_full": 21.67476130113937,
+                "nll_mean": 21.67476130113937,
+                "mse": 0.07583205635091872
+              }
+            }
+          }
+        },
+        {
+          "scene": 1,
+          "episode": 159,
+          "t": 20,
+          "light": 1,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8671570420265198
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8535959720611572
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8911392688751221
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 1270.993558205548,
+              "rms_draw_norm": 1270.9935582055482,
+              "mean_gradient_norm": 1270.9935582055482,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 193.943008703588,
+              "rms_draw_norm": 193.94300870358796,
+              "mean_gradient_norm": 193.94300870358796,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 1270.993558205548,
+              "rms_draw_norm": 1270.9935582055482,
+              "mean_gradient_norm": 1270.9935582055482,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 200.46004706362316,
+              "rms_draw_norm": 200.46004706362314,
+              "mean_gradient_norm": 200.46004706362314,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.12945424267615002,
+              "rms_draw_norm": 0.12945424267615002,
+              "mean_gradient_norm": 0.12945424267615002,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.022400906667620017,
+              "rms_draw_norm": 0.022400906667620017,
+              "mean_gradient_norm": 0.022400906667620017,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 95.06369164276128,
+              "rms_draw_norm": 95.06369164276127,
+              "mean_gradient_norm": 95.06369164276127,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 24.153214001081327,
+              "rms_draw_norm": 24.15321400108133,
+              "mean_gradient_norm": 24.15321400108133,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 95.06369164276128,
+              "rms_draw_norm": 95.06369164276127,
+              "mean_gradient_norm": 95.06369164276127,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 7.500442491829545,
+              "rms_draw_norm": 7.500442491829545,
+              "mean_gradient_norm": 7.500442491829545,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.008101779388225564,
+              "rms_draw_norm": 0.008101779388225564,
+              "mean_gradient_norm": 0.008101779388225564,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.00026957828063769405,
+              "rms_draw_norm": 0.0002695782806376941,
+              "mean_gradient_norm": 0.0002695782806376941,
+              "noise_variance_fraction": 0.0
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.009767592884600163,
+              "mean_scale": 0.004786294419318438,
+              "mean_abs_output_gradient": {
+                "nll_full": 185.56365935504436,
+                "nll_mean": 185.56365935504436,
+                "mse": 0.019535187339897675
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.0019848861265927553,
+              "mean_scale": 0.004786294419318438,
+              "mean_abs_output_gradient": {
+                "nll_full": 47.89476113766432,
+                "nll_mean": 47.89476113766432,
+                "mse": 0.003969772634263791
+              }
+            }
+          }
+        },
+        {
+          "scene": 1,
+          "episode": 159,
+          "t": 20,
+          "light": 0.08,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.006043490953743458,
+              "mean_second_moment": 0.8013533353805542
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0009173282305710018,
+              "mean_second_moment": 0.8764246106147766
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 8.39446329337079e-06,
+              "mean_second_moment": 0.8584342002868652
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 52.594156339570894,
+              "rms_draw_norm": 53.08860864382129,
+              "mean_gradient_norm": 50.967174063619126,
+              "noise_variance_fraction": 0.07832369674391837
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 7.177960645525739,
+              "rms_draw_norm": 7.448591624978618,
+              "mean_gradient_norm": 6.319989888146918,
+              "noise_variance_fraction": 0.280079669678287
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 52.594156339570894,
+              "rms_draw_norm": 53.08860864382129,
+              "mean_gradient_norm": 50.967174063619126,
+              "noise_variance_fraction": 0.07832369674391837
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 5.041686754948175,
+              "rms_draw_norm": 5.120503692037456,
+              "mean_gradient_norm": 4.927717924752071,
+              "noise_variance_fraction": 0.07388202767571228
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.22827606440675197,
+              "rms_draw_norm": 0.2323021833485444,
+              "mean_gradient_norm": 0.21342209437835408,
+              "noise_variance_fraction": 0.15594223098057558
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.019696724437680148,
+              "rms_draw_norm": 0.020125095736947665,
+              "mean_gradient_norm": 0.01852790411526597,
+              "noise_variance_fraction": 0.15242784805672982
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 15.802953973423516,
+              "rms_draw_norm": 17.01948904925725,
+              "mean_gradient_norm": 13.709271399839349,
+              "noise_variance_fraction": 0.35116284285666444
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 4.907401964466753,
+              "rms_draw_norm": 5.698453531865066,
+              "mean_gradient_norm": 4.7228686818951235,
+              "noise_variance_fraction": 0.31309335404811733
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 15.802953973423516,
+              "rms_draw_norm": 17.01948904925725,
+              "mean_gradient_norm": 13.709271399839349,
+              "noise_variance_fraction": 0.35116284285666444
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 0.6994606201124507,
+              "rms_draw_norm": 0.7671043991344544,
+              "mean_gradient_norm": 0.635799001097637,
+              "noise_variance_fraction": 0.3130411293883997
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.06251976669689223,
+              "rms_draw_norm": 0.06776351145533817,
+              "mean_gradient_norm": 0.05365135616203154,
+              "noise_variance_fraction": 0.37314137891484256
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0027057677464327103,
+              "rms_draw_norm": 0.002962715643477609,
+              "mean_gradient_norm": 0.0023263336324781912,
+              "noise_variance_fraction": 0.3834560255987862
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.04092254885472357,
+              "mean_scale": 0.02757222333457321,
+              "mean_abs_output_gradient": {
+                "nll_full": 20.56486574053997,
+                "nll_mean": 20.56486574053997,
+                "mse": 0.08184509815146157
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.03764867223799229,
+              "mean_scale": 0.02757222333457321,
+              "mean_abs_output_gradient": {
+                "nll_full": 19.327761221153196,
+                "nll_mean": 19.327761221153196,
+                "mse": 0.07529734439185631
+              }
+            }
+          }
+        },
+        {
+          "scene": 2,
+          "episode": 141,
+          "t": 207,
+          "light": 1,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8694523572921753
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8238034844398499
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.858467161655426
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 1000.7450037347174,
+              "rms_draw_norm": 1000.7450037347177,
+              "mean_gradient_norm": 1000.7450037347177,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 369.1381431794879,
+              "rms_draw_norm": 369.13814317948777,
+              "mean_gradient_norm": 369.13814317948777,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 1000.7450037347174,
+              "rms_draw_norm": 1000.7450037347177,
+              "mean_gradient_norm": 1000.7450037347177,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 64.46868183467072,
+              "rms_draw_norm": 64.4686818346707,
+              "mean_gradient_norm": 64.4686818346707,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 1.4120492671768117,
+              "rms_draw_norm": 1.4120492671768115,
+              "mean_gradient_norm": 1.4120492671768115,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.09411236152742604,
+              "rms_draw_norm": 0.09411236152742605,
+              "mean_gradient_norm": 0.09411236152742605,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 95.75158084530514,
+              "rms_draw_norm": 95.75158084530511,
+              "mean_gradient_norm": 95.75158084530511,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 34.26188063787145,
+              "rms_draw_norm": 34.26188063787144,
+              "mean_gradient_norm": 34.26188063787144,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 95.75158084530514,
+              "rms_draw_norm": 95.75158084530511,
+              "mean_gradient_norm": 95.75158084530511,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 6.489851438353156,
+              "rms_draw_norm": 6.489851438353156,
+              "mean_gradient_norm": 6.489851438353156,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.012883266218868096,
+              "rms_draw_norm": 0.0128832662188681,
+              "mean_gradient_norm": 0.0128832662188681,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0009794624073886306,
+              "rms_draw_norm": 0.0009794624073886308,
+              "mean_gradient_norm": 0.0009794624073886308,
+              "noise_variance_fraction": 0.0
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.07277306169271469,
+              "mean_scale": 0.009588299319148064,
+              "mean_abs_output_gradient": {
+                "nll_full": 131.95502255111933,
+                "nll_mean": 131.95502255111933,
+                "mse": 0.14554611521452898
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.0030911683570593596,
+              "mean_scale": 0.009588299319148064,
+              "mean_abs_output_gradient": {
+                "nll_full": 29.289729131385684,
+                "nll_mean": 29.289729131385684,
+                "mse": 0.006182337082464073
+              }
+            }
+          }
+        },
+        {
+          "scene": 2,
+          "episode": 141,
+          "t": 207,
+          "light": 0.08,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.00605992553755641,
+              "mean_second_moment": 0.8083305954933167
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0007562260143458843,
+              "mean_second_moment": 0.8472995162010193
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 1.1708423699019477e-05,
+              "mean_second_moment": 0.8743147850036621
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 127.72661200447828,
+              "rms_draw_norm": 129.31843192653358,
+              "mean_gradient_norm": 125.8901702315852,
+              "noise_variance_fraction": 0.05231767254329511
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 44.62418032969234,
+              "rms_draw_norm": 44.84852409868765,
+              "mean_gradient_norm": 44.58023758357297,
+              "noise_variance_fraction": 0.011928332876739445
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 127.72661200447828,
+              "rms_draw_norm": 129.31843192653358,
+              "mean_gradient_norm": 125.8901702315852,
+              "noise_variance_fraction": 0.05231767254329511
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 7.098265353704734,
+              "rms_draw_norm": 7.396167406855924,
+              "mean_gradient_norm": 6.930450982286152,
+              "noise_variance_fraction": 0.12196965137906479
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.5045754911607967,
+              "rms_draw_norm": 0.5098649363042466,
+              "mean_gradient_norm": 0.4987714396197234,
+              "noise_variance_fraction": 0.043042034569809706
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.033884758142103656,
+              "rms_draw_norm": 0.03466077740682339,
+              "mean_gradient_norm": 0.03338743169321698,
+              "noise_variance_fraction": 0.07212510061663668
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 16.399917518368184,
+              "rms_draw_norm": 17.231323483891195,
+              "mean_gradient_norm": 11.651006015023311,
+              "noise_variance_fraction": 0.5428175171149819
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 42.472493675492984,
+              "rms_draw_norm": 42.73257885493528,
+              "mean_gradient_norm": 42.46798685158696,
+              "noise_variance_fraction": 0.012345281222337356
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 16.399917518368184,
+              "rms_draw_norm": 17.231323483891195,
+              "mean_gradient_norm": 11.651006015023311,
+              "noise_variance_fraction": 0.5428175171149819
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 0.8500107738682154,
+              "rms_draw_norm": 0.8943639207283021,
+              "mean_gradient_norm": 0.7158438768450426,
+              "noise_variance_fraction": 0.3593687988426717
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.08387570484503835,
+              "rms_draw_norm": 0.08926915234914337,
+              "mean_gradient_norm": 0.0806485306608916,
+              "noise_variance_fraction": 0.18381220387279307
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0025835644819408674,
+              "rms_draw_norm": 0.0027559171089513914,
+              "mean_gradient_norm": 0.0021588711630442675,
+              "noise_variance_fraction": 0.386349420426478
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.04446095903404057,
+              "mean_scale": 0.020710738725028932,
+              "mean_abs_output_gradient": {
+                "nll_full": 33.184030384523794,
+                "nll_mean": 33.184030384523794,
+                "mse": 0.0889219199721083
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.0428694779984653,
+              "mean_scale": 0.020710738725028932,
+              "mean_abs_output_gradient": {
+                "nll_full": 33.287138458457775,
+                "nll_mean": 33.287138458457775,
+                "mse": 0.08573895701829315
+              }
+            }
+          }
+        },
+        {
+          "scene": 3,
+          "episode": 280,
+          "t": 319,
+          "light": 1,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.863018810749054
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8416162729263306
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8812823295593262
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 407.8875840841446,
+              "rms_draw_norm": 407.88758408414446,
+              "mean_gradient_norm": 407.88758408414446,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 42.37312893407876,
+              "rms_draw_norm": 42.37312893407876,
+              "mean_gradient_norm": 42.37312893407876,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 407.8875840841446,
+              "rms_draw_norm": 407.88758408414446,
+              "mean_gradient_norm": 407.88758408414446,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 27.32534425174845,
+              "rms_draw_norm": 27.325344251748458,
+              "mean_gradient_norm": 27.325344251748458,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.09384045608003773,
+              "rms_draw_norm": 0.09384045608003776,
+              "mean_gradient_norm": 0.09384045608003776,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.006170932256963922,
+              "rms_draw_norm": 0.006170932256963921,
+              "mean_gradient_norm": 0.006170932256963921,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 56.51538092634607,
+              "rms_draw_norm": 56.51538092634606,
+              "mean_gradient_norm": 56.51538092634606,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 34.62275066024144,
+              "rms_draw_norm": 34.62275066024145,
+              "mean_gradient_norm": 34.62275066024145,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 56.51538092634607,
+              "rms_draw_norm": 56.51538092634606,
+              "mean_gradient_norm": 56.51538092634606,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 3.6619002544458734,
+              "rms_draw_norm": 3.661900254445872,
+              "mean_gradient_norm": 3.661900254445872,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.013415771270422623,
+              "rms_draw_norm": 0.013415771270422623,
+              "mean_gradient_norm": 0.013415771270422623,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0005796908126160054,
+              "rms_draw_norm": 0.0005796908126160054,
+              "mean_gradient_norm": 0.0005796908126160054,
+              "noise_variance_fraction": 0.0
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.006489160005003214,
+              "mean_scale": 0.007855982519686222,
+              "mean_abs_output_gradient": {
+                "nll_full": 60.27071302011609,
+                "nll_mean": 60.27071302011609,
+                "mse": 0.012978320679394528
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.003723525907844305,
+              "mean_scale": 0.007855982519686222,
+              "mean_abs_output_gradient": {
+                "nll_full": 35.42895669490099,
+                "nll_mean": 35.42895669490099,
+                "mse": 0.0074470521453804395
+              }
+            }
+          }
+        },
+        {
+          "scene": 3,
+          "episode": 280,
+          "t": 319,
+          "light": 0.08,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0063776192255318165,
+              "mean_second_moment": 0.8035284280776978
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0009268465219065547,
+              "mean_second_moment": 0.8647175431251526
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 3.140610260743415e-06,
+              "mean_second_moment": 0.8658479452133179
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 228.78344055013136,
+              "rms_draw_norm": 230.17703094829395,
+              "mean_gradient_norm": 228.06046176123996,
+              "noise_variance_fraction": 0.01830623873602466
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 53.39835669030739,
+              "rms_draw_norm": 53.6683201663471,
+              "mean_gradient_norm": 53.36058975557242,
+              "noise_variance_fraction": 0.011434982777546399
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 228.78344055013136,
+              "rms_draw_norm": 230.17703094829395,
+              "mean_gradient_norm": 228.06046176123996,
+              "noise_variance_fraction": 0.01830623873602466
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 22.74114855777281,
+              "rms_draw_norm": 22.89468583160736,
+              "mean_gradient_norm": 22.680225729920686,
+              "noise_variance_fraction": 0.01864674215126938
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.8326583040961213,
+              "rms_draw_norm": 0.8393531774874621,
+              "mean_gradient_norm": 0.8253478501768232,
+              "noise_variance_fraction": 0.03309329668833205
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.08080792101460192,
+              "rms_draw_norm": 0.08148874136527773,
+              "mean_gradient_norm": 0.08007869196900415,
+              "noise_variance_fraction": 0.034307804991679625
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 12.73812483042628,
+              "rms_draw_norm": 13.707751485927297,
+              "mean_gradient_norm": 7.128781569971356,
+              "noise_variance_fraction": 0.7295430343988948
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 4.908542001851282,
+              "rms_draw_norm": 5.6036422853292125,
+              "mean_gradient_norm": 4.79750459496863,
+              "noise_variance_fraction": 0.26702360101931566
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 12.73812483042628,
+              "rms_draw_norm": 13.707751485927297,
+              "mean_gradient_norm": 7.128781569971356,
+              "noise_variance_fraction": 0.7295430343988948
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 0.4668910107351264,
+              "rms_draw_norm": 0.4979778267643174,
+              "mean_gradient_norm": 0.2695780036292314,
+              "noise_variance_fraction": 0.7069451626638237
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.0494232483183788,
+              "rms_draw_norm": 0.05472757280115629,
+              "mean_gradient_norm": 0.032609892217759354,
+              "noise_variance_fraction": 0.6449525874459086
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0018917517602884003,
+              "rms_draw_norm": 0.0020652508084500194,
+              "mean_gradient_norm": 0.0013072202177688706,
+              "noise_variance_fraction": 0.5993622108740968
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.04939084476791322,
+              "mean_scale": 0.026190229109488428,
+              "mean_abs_output_gradient": {
+                "nll_full": 25.684220185037702,
+                "nll_mean": 25.684220185037702,
+                "mse": 0.09878169249668645
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.039023431250825524,
+              "mean_scale": 0.026190229109488428,
+              "mean_abs_output_gradient": {
+                "nll_full": 22.011739975889213,
+                "nll_mean": 22.011739975889213,
+                "mse": 0.07804686397935257
+              }
+            }
+          }
+        }
+      ]
+    },
+    "p1f": {
+      "checkpoint_sha256": "82b0ecc037a5d538597ed0639fe3823ca73046448cc9c6837704f8aada6e6271",
+      "scenes": [
+        {
+          "scene": 0,
+          "episode": 58,
+          "t": 23,
+          "light": 1,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.801547646522522
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.27287551760673523
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8900510668754578
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 1575.6470892937928,
+              "rms_draw_norm": 1575.6470892937923,
+              "mean_gradient_norm": 1575.6470892937923,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 61.744802650076366,
+              "rms_draw_norm": 61.744802650076345,
+              "mean_gradient_norm": 61.744802650076345,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 1575.6470892937928,
+              "rms_draw_norm": 1575.6470892937923,
+              "mean_gradient_norm": 1575.6470892937923,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 68.28851148459196,
+              "rms_draw_norm": 68.28851148459198,
+              "mean_gradient_norm": 68.28851148459198,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.3616078299393089,
+              "rms_draw_norm": 0.3616078299393089,
+              "mean_gradient_norm": 0.3616078299393089,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.014425877290436227,
+              "rms_draw_norm": 0.014425877290436224,
+              "mean_gradient_norm": 0.014425877290436224,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 289.5693192052639,
+              "rms_draw_norm": 289.56931920526387,
+              "mean_gradient_norm": 289.56931920526387,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 12.358423092688268,
+              "rms_draw_norm": 12.358423092688266,
+              "mean_gradient_norm": 12.358423092688266,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 289.5693192052639,
+              "rms_draw_norm": 289.56931920526387,
+              "mean_gradient_norm": 289.56931920526387,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 12.663862486853587,
+              "rms_draw_norm": 12.663862486853587,
+              "mean_gradient_norm": 12.663862486853587,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.059035008610328954,
+              "rms_draw_norm": 0.059035008610328954,
+              "mean_gradient_norm": 0.059035008610328954,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0028258642926932277,
+              "rms_draw_norm": 0.0028258642926932273,
+              "mean_gradient_norm": 0.0028258642926932273,
+              "noise_variance_fraction": 0.0
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.008179444819688797,
+              "mean_scale": 0.00554433511570096,
+              "mean_abs_output_gradient": {
+                "nll_full": 89.57069601863623,
+                "nll_mean": 89.57069601863623,
+                "mse": 0.01635888985310885
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.006751214154064655,
+              "mean_scale": 0.00554433511570096,
+              "mean_abs_output_gradient": {
+                "nll_full": 80.40721836313605,
+                "nll_mean": 80.40721836313605,
+                "mse": 0.013502428896572383
+              }
+            }
+          }
+        },
+        {
+          "scene": 0,
+          "episode": 58,
+          "t": 23,
+          "light": 0.08,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.04330901801586151,
+              "mean_second_moment": 0.7548182606697083
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0009112013503909111,
+              "mean_second_moment": 0.2419222742319107
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 1.015536327031441e-06,
+              "mean_second_moment": 0.8696374893188477
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 144.59771377011597,
+              "rms_draw_norm": 148.80140159521085,
+              "mean_gradient_norm": 108.30086853299008,
+              "noise_variance_fraction": 0.47027577392530373
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 16.841819389413505,
+              "rms_draw_norm": 17.200000933159203,
+              "mean_gradient_norm": 16.736917881319,
+              "noise_variance_fraction": 0.053121992392543005
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 144.59771377011597,
+              "rms_draw_norm": 148.80140159521085,
+              "mean_gradient_norm": 108.30086853299008,
+              "noise_variance_fraction": 0.47027577392530373
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 2.3617979040108814,
+              "rms_draw_norm": 2.566570118530868,
+              "mean_gradient_norm": 1.130001922369478,
+              "noise_variance_fraction": 0.8061561185692856
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.5329189684272525,
+              "rms_draw_norm": 0.5677951858772203,
+              "mean_gradient_norm": 0.39077975068840004,
+              "noise_variance_fraction": 0.5263247521881185
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.009644230677372485,
+              "rms_draw_norm": 0.011302295664924062,
+              "mean_gradient_norm": 0.005189719507326591,
+              "noise_variance_fraction": 0.7891593029150235
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 44.898382396535006,
+              "rms_draw_norm": 48.213632763271086,
+              "mean_gradient_norm": 43.12093787480886,
+              "noise_variance_fraction": 0.2000981797559468
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 12.957948823704838,
+              "rms_draw_norm": 13.24264444558682,
+              "mean_gradient_norm": 12.94595016723075,
+              "noise_variance_fraction": 0.04430695730497358
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 44.898382396535006,
+              "rms_draw_norm": 48.213632763271086,
+              "mean_gradient_norm": 43.12093787480886,
+              "noise_variance_fraction": 0.2000981797559468
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 1.3168310421581793,
+              "rms_draw_norm": 1.4070917431579852,
+              "mean_gradient_norm": 1.2048607727597531,
+              "noise_variance_fraction": 0.26678911968928265
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.08901586310680776,
+              "rms_draw_norm": 0.09811046180109954,
+              "mean_gradient_norm": 0.07890855235810476,
+              "noise_variance_fraction": 0.3531292525280474
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0027328282056257145,
+              "rms_draw_norm": 0.002977667383445321,
+              "mean_gradient_norm": 0.002236570418094958,
+              "noise_variance_fraction": 0.4358263670693441
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.03983712918125093,
+              "mean_scale": 0.021002640947699547,
+              "mean_abs_output_gradient": {
+                "nll_full": 29.20032691815868,
+                "nll_mean": 29.20032691815868,
+                "mse": 0.07967425920196547
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.03777811746113002,
+              "mean_scale": 0.021002640947699547,
+              "mean_abs_output_gradient": {
+                "nll_full": 28.98085664282553,
+                "nll_mean": 28.98085664282553,
+                "mse": 0.07555623663006372
+              }
+            }
+          }
+        },
+        {
+          "scene": 1,
+          "episode": 159,
+          "t": 20,
+          "light": 1,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.801331639289856
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.24201273918151855
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8927139043807983
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 1095.830335864088,
+              "rms_draw_norm": 1095.830335864088,
+              "mean_gradient_norm": 1095.830335864088,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 37.6433539250498,
+              "rms_draw_norm": 37.6433539250498,
+              "mean_gradient_norm": 37.6433539250498,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 1095.830335864088,
+              "rms_draw_norm": 1095.830335864088,
+              "mean_gradient_norm": 1095.830335864088,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 29.983424375889555,
+              "rms_draw_norm": 29.98342437588955,
+              "mean_gradient_norm": 29.98342437588955,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.264442180480324,
+              "rms_draw_norm": 0.26444218048032403,
+              "mean_gradient_norm": 0.26444218048032403,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.006892287089018147,
+              "rms_draw_norm": 0.0068922870890181466,
+              "mean_gradient_norm": 0.0068922870890181466,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 158.90289143451733,
+              "rms_draw_norm": 158.90289143451733,
+              "mean_gradient_norm": 158.90289143451733,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 20.792036380678745,
+              "rms_draw_norm": 20.792036380678752,
+              "mean_gradient_norm": 20.792036380678752,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 158.90289143451733,
+              "rms_draw_norm": 158.90289143451733,
+              "mean_gradient_norm": 158.90289143451733,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 7.185499360657669,
+              "rms_draw_norm": 7.185499360657666,
+              "mean_gradient_norm": 7.185499360657666,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.0397999707629076,
+              "rms_draw_norm": 0.0397999707629076,
+              "mean_gradient_norm": 0.0397999707629076,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0020905942982976803,
+              "rms_draw_norm": 0.0020905942982976807,
+              "mean_gradient_norm": 0.0020905942982976807,
+              "noise_variance_fraction": 0.0
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.007196515798568726,
+              "mean_scale": 0.006961000617593527,
+              "mean_abs_output_gradient": {
+                "nll_full": 59.618723798543215,
+                "nll_mean": 59.618723798543215,
+                "mse": 0.014393033718079096
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.004341874271631241,
+              "mean_scale": 0.006961000617593527,
+              "mean_abs_output_gradient": {
+                "nll_full": 41.149882664904,
+                "nll_mean": 41.149882664904,
+                "mse": 0.008683748662861035
+              }
+            }
+          }
+        },
+        {
+          "scene": 1,
+          "episode": 159,
+          "t": 20,
+          "light": 0.08,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.04049423709511757,
+              "mean_second_moment": 0.7583416700363159
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0009234400931745768,
+              "mean_second_moment": 0.2373782843351364
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 4.719848220702261e-06,
+              "mean_second_moment": 0.8698102831840515
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 133.58399014380083,
+              "rms_draw_norm": 139.9189102753331,
+              "mean_gradient_norm": 113.06033631843441,
+              "noise_variance_fraction": 0.3470683546778658
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 10.882708800601693,
+              "rms_draw_norm": 11.107736265463126,
+              "mean_gradient_norm": 10.76629255686106,
+              "noise_variance_fraction": 0.06053363805634171
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 133.58399014380083,
+              "rms_draw_norm": 139.9189102753331,
+              "mean_gradient_norm": 113.06033631843441,
+              "noise_variance_fraction": 0.3470683546778658
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 2.443039728029672,
+              "rms_draw_norm": 2.701963408007873,
+              "mean_gradient_norm": 2.091695090274271,
+              "noise_variance_fraction": 0.4007089006128497
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.41392357576955063,
+              "rms_draw_norm": 0.4410010272271777,
+              "mean_gradient_norm": 0.36399033776758305,
+              "noise_variance_fraction": 0.3187594223924851
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.007679436137984467,
+              "rms_draw_norm": 0.00883281743271304,
+              "mean_gradient_norm": 0.006797529358989831,
+              "noise_variance_fraction": 0.4077519001736317
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 43.25169706138225,
+              "rms_draw_norm": 47.06313334693642,
+              "mean_gradient_norm": 41.653259398931645,
+              "noise_variance_fraction": 0.21668524767149178
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 10.407016339279814,
+              "rms_draw_norm": 10.71819977974635,
+              "mean_gradient_norm": 10.391542047172983,
+              "noise_variance_fraction": 0.06002500012286216
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 43.25169706138225,
+              "rms_draw_norm": 47.06313334693642,
+              "mean_gradient_norm": 41.653259398931645,
+              "noise_variance_fraction": 0.21668524767149178
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 1.2439518116877983,
+              "rms_draw_norm": 1.3494950258473215,
+              "mean_gradient_norm": 1.13996899696489,
+              "noise_variance_fraction": 0.2864186279944282
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.09749698007881132,
+              "rms_draw_norm": 0.10989462991335068,
+              "mean_gradient_norm": 0.08852069503526186,
+              "noise_variance_fraction": 0.35116138467680746
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.00299281438886045,
+              "rms_draw_norm": 0.0032925984537468703,
+              "mean_gradient_norm": 0.002523620555146382,
+              "noise_variance_fraction": 0.4125504540790018
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.0384559181984514,
+              "mean_scale": 0.02172441268339753,
+              "mean_abs_output_gradient": {
+                "nll_full": 27.758688121684827,
+                "nll_mean": 27.758688121684827,
+                "mse": 0.07691183643987642
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.03765738196671009,
+              "mean_scale": 0.02172441268339753,
+              "mean_abs_output_gradient": {
+                "nll_full": 27.580202511395328,
+                "nll_mean": 27.580202511395328,
+                "mse": 0.07531476461008424
+              }
+            }
+          }
+        },
+        {
+          "scene": 2,
+          "episode": 141,
+          "t": 207,
+          "light": 1,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8128690719604492
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.34493038058280945
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.9013081192970276
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 1440.3407149004709,
+              "rms_draw_norm": 1440.340714900471,
+              "mean_gradient_norm": 1440.340714900471,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 31.3821590204555,
+              "rms_draw_norm": 31.382159020455497,
+              "mean_gradient_norm": 31.382159020455497,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 1440.3407149004709,
+              "rms_draw_norm": 1440.340714900471,
+              "mean_gradient_norm": 1440.340714900471,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 42.72169887407919,
+              "rms_draw_norm": 42.7216988740792,
+              "mean_gradient_norm": 42.7216988740792,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.6350301807470214,
+              "rms_draw_norm": 0.6350301807470214,
+              "mean_gradient_norm": 0.6350301807470214,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.018204937597001897,
+              "rms_draw_norm": 0.018204937597001897,
+              "mean_gradient_norm": 0.018204937597001897,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 219.3088041153387,
+              "rms_draw_norm": 219.3088041153387,
+              "mean_gradient_norm": 219.3088041153387,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 4.9855022052717555,
+              "rms_draw_norm": 4.985502205271755,
+              "mean_gradient_norm": 4.985502205271755,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 219.3088041153387,
+              "rms_draw_norm": 219.3088041153387,
+              "mean_gradient_norm": 219.3088041153387,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 3.39890764864839,
+              "rms_draw_norm": 3.39890764864839,
+              "mean_gradient_norm": 3.39890764864839,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.07935467595937382,
+              "rms_draw_norm": 0.07935467595937383,
+              "mean_gradient_norm": 0.07935467595937383,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0013381144994790693,
+              "rms_draw_norm": 0.0013381144994790688,
+              "mean_gradient_norm": 0.0013381144994790688,
+              "noise_variance_fraction": 0.0
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.014892151579260826,
+              "mean_scale": 0.007750898599624634,
+              "mean_abs_output_gradient": {
+                "nll_full": 80.9032531902194,
+                "nll_mean": 80.9032531902194,
+                "mse": 0.02978430279472377
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.009701477363705635,
+              "mean_scale": 0.007750898599624634,
+              "mean_abs_output_gradient": {
+                "nll_full": 62.22432976216078,
+                "nll_mean": 62.22432976216078,
+                "mse": 0.019402954918405158
+              }
+            }
+          }
+        },
+        {
+          "scene": 2,
+          "episode": 141,
+          "t": 207,
+          "light": 0.08,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.046304695308208466,
+              "mean_second_moment": 0.7202010154724121
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0008849553414620459,
+              "mean_second_moment": 0.26087450981140137
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 2.1303540052031167e-06,
+              "mean_second_moment": 0.8806171417236328
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 445.01993861070974,
+              "rms_draw_norm": 460.68575964601405,
+              "mean_gradient_norm": 345.70921216392253,
+              "noise_variance_fraction": 0.4368652482479667
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 56.119553927839455,
+              "rms_draw_norm": 56.59079489109735,
+              "mean_gradient_norm": 55.665625526301014,
+              "noise_variance_fraction": 0.03242954419564559
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 445.01993861070974,
+              "rms_draw_norm": 460.68575964601405,
+              "mean_gradient_norm": 345.70921216392253,
+              "noise_variance_fraction": 0.4368652482479667
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 13.452504220781208,
+              "rms_draw_norm": 14.246677195319458,
+              "mean_gradient_norm": 11.175958743347607,
+              "noise_variance_fraction": 0.3846213685244345
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 1.1943773058336644,
+              "rms_draw_norm": 1.257465924916158,
+              "mean_gradient_norm": 0.8986341510009083,
+              "noise_variance_fraction": 0.48929114527533923
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.035927208173714864,
+              "rms_draw_norm": 0.0395047706766137,
+              "mean_gradient_norm": 0.03001391590677284,
+              "noise_variance_fraction": 0.4227735376897611
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 65.91437263060594,
+              "rms_draw_norm": 67.26159772170277,
+              "mean_gradient_norm": 64.94817645631015,
+              "noise_variance_fraction": 0.06760579563839397
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 31.987537548624616,
+              "rms_draw_norm": 32.110490958690654,
+              "mean_gradient_norm": 31.984173675783094,
+              "noise_variance_fraction": 0.007852189340427085
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 65.91437263060594,
+              "rms_draw_norm": 67.26159772170277,
+              "mean_gradient_norm": 64.94817645631015,
+              "noise_variance_fraction": 0.06760579563839397
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 2.0470327934414474,
+              "rms_draw_norm": 2.116265949754157,
+              "mean_gradient_norm": 2.0208279193399274,
+              "noise_variance_fraction": 0.08816096889741121
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.08301861502133111,
+              "rms_draw_norm": 0.08552971530971126,
+              "mean_gradient_norm": 0.07125447034928829,
+              "noise_variance_fraction": 0.3059509253604177
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0029422754177090183,
+              "rms_draw_norm": 0.0031403475411752855,
+              "mean_gradient_norm": 0.002643712668215282,
+              "noise_variance_fraction": 0.2912826312117097
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.049396772868931293,
+              "mean_scale": 0.018752162577584386,
+              "mean_abs_output_gradient": {
+                "nll_full": 39.09080168965738,
+                "nll_mean": 39.09080168965738,
+                "mse": 0.09879354883378255
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.0419742101803422,
+              "mean_scale": 0.018752162577584386,
+              "mean_abs_output_gradient": {
+                "nll_full": 36.60097974585369,
+                "nll_mean": 36.60097974585369,
+                "mse": 0.08394842089546728
+              }
+            }
+          }
+        },
+        {
+          "scene": 3,
+          "episode": 280,
+          "t": 319,
+          "light": 1,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.7991577982902527
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.3846808671951294
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 0.0,
+              "mean_second_moment": 0.8976038098335266
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 1135.712881849986,
+              "rms_draw_norm": 1135.712881849986,
+              "mean_gradient_norm": 1135.712881849986,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 40.31194585374942,
+              "rms_draw_norm": 40.31194585374942,
+              "mean_gradient_norm": 40.31194585374942,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 1135.712881849986,
+              "rms_draw_norm": 1135.712881849986,
+              "mean_gradient_norm": 1135.712881849986,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 40.93382020675263,
+              "rms_draw_norm": 40.93382020675263,
+              "mean_gradient_norm": 40.93382020675263,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.7395190000537037,
+              "rms_draw_norm": 0.7395190000537036,
+              "mean_gradient_norm": 0.7395190000537036,
+              "noise_variance_fraction": 0.0
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.026518074305929226,
+              "rms_draw_norm": 0.02651807430592922,
+              "mean_gradient_norm": 0.02651807430592922,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 101.13862508643768,
+              "rms_draw_norm": 101.13862508643767,
+              "mean_gradient_norm": 101.13862508643767,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 16.168040004222064,
+              "rms_draw_norm": 16.168040004222064,
+              "mean_gradient_norm": 16.168040004222064,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 101.13862508643768,
+              "rms_draw_norm": 101.13862508643767,
+              "mean_gradient_norm": 101.13862508643767,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 1.3485209911043643,
+              "rms_draw_norm": 1.3485209911043643,
+              "mean_gradient_norm": 1.3485209911043643,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.058322383402461535,
+              "rms_draw_norm": 0.058322383402461514,
+              "mean_gradient_norm": 0.058322383402461514,
+              "noise_variance_fraction": 0.0
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0010927226264984063,
+              "rms_draw_norm": 0.0010927226264984065,
+              "mean_gradient_norm": 0.0010927226264984065,
+              "noise_variance_fraction": 0.0
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.014915731735527515,
+              "mean_scale": 0.01043492928147316,
+              "mean_abs_output_gradient": {
+                "nll_full": 51.11472184583545,
+                "nll_mean": 51.11472184583545,
+                "mse": 0.029831461019057315
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.009310241788625717,
+              "mean_scale": 0.01043492928147316,
+              "mean_abs_output_gradient": {
+                "nll_full": 35.86431110277772,
+                "nll_mean": 35.86431110277772,
+                "mse": 0.018620483597260318
+              }
+            }
+          }
+        },
+        {
+          "scene": 3,
+          "episode": 280,
+          "t": 319,
+          "light": 0.08,
+          "token_stats": {
+            "p": {
+              "mean_noise_variance_per_scalar": 0.044321682304143906,
+              "mean_second_moment": 0.7456356287002563
+            },
+            "g": {
+              "mean_noise_variance_per_scalar": 0.0010088783456012607,
+              "mean_second_moment": 0.2698792815208435
+            },
+            "v": {
+              "mean_noise_variance_per_scalar": 1.985221615541377e-06,
+              "mean_second_moment": 0.8759905695915222
+            }
+          },
+          "gradient": {
+            "tsp/nll_full/periphery": {
+              "mean_draw_norm": 279.3378790380781,
+              "rms_draw_norm": 283.4086530076479,
+              "mean_gradient_norm": 251.57697163343468,
+              "noise_variance_fraction": 0.21201934062819394
+            },
+            "tsp/nll_full/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_full/lighting": {
+              "mean_draw_norm": 21.374906394848438,
+              "rms_draw_norm": 21.506232799821365,
+              "mean_gradient_norm": 21.184057985762326,
+              "noise_variance_fraction": 0.029736648155824774
+            },
+            "tsp/nll_mean/periphery": {
+              "mean_draw_norm": 279.3378790380781,
+              "rms_draw_norm": 283.4086530076479,
+              "mean_gradient_norm": 251.57697163343468,
+              "noise_variance_fraction": 0.21201934062819394
+            },
+            "tsp/nll_mean/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/nll_mean/lighting": {
+              "mean_draw_norm": 5.325879279995509,
+              "rms_draw_norm": 5.672601613878462,
+              "mean_gradient_norm": 4.284597383010109,
+              "noise_variance_fraction": 0.42950023742039034
+            },
+            "tsp/mse/periphery": {
+              "mean_draw_norm": 0.8134680328862331,
+              "rms_draw_norm": 0.8414632452519347,
+              "mean_gradient_norm": 0.7245726871713776,
+              "noise_variance_fraction": 0.2585299444743122
+            },
+            "tsp/mse/fovea": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "tsp/mse/lighting": {
+              "mean_draw_norm": 0.013467341312243314,
+              "rms_draw_norm": 0.014526070346918591,
+              "mean_gradient_norm": 0.00832748282026699,
+              "noise_variance_fraction": 0.6713518402983982
+            },
+            "rec/nll_full/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_full/fovea": {
+              "mean_draw_norm": 27.30820966613001,
+              "rms_draw_norm": 28.61575542910551,
+              "mean_gradient_norm": 23.58014146032764,
+              "noise_variance_fraction": 0.32098028875535844
+            },
+            "rec/nll_full/lighting": {
+              "mean_draw_norm": 18.607787161452105,
+              "rms_draw_norm": 18.760786946349384,
+              "mean_gradient_norm": 18.603148885000625,
+              "noise_variance_fraction": 0.016734456031700207
+            },
+            "rec/nll_mean/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/nll_mean/fovea": {
+              "mean_draw_norm": 27.30820966613001,
+              "rms_draw_norm": 28.61575542910551,
+              "mean_gradient_norm": 23.58014146032764,
+              "noise_variance_fraction": 0.32098028875535844
+            },
+            "rec/nll_mean/lighting": {
+              "mean_draw_norm": 0.8281430041264655,
+              "rms_draw_norm": 0.8639682705029622,
+              "mean_gradient_norm": 0.6499309805759419,
+              "noise_variance_fraction": 0.4341010449169844
+            },
+            "rec/mse/periphery": {
+              "mean_draw_norm": 0.0,
+              "rms_draw_norm": 0.0,
+              "mean_gradient_norm": 0.0,
+              "noise_variance_fraction": 1.0
+            },
+            "rec/mse/fovea": {
+              "mean_draw_norm": 0.056512056410875276,
+              "rms_draw_norm": 0.059804082051660414,
+              "mean_gradient_norm": 0.030893107655647543,
+              "noise_variance_fraction": 0.7331534831441011
+            },
+            "rec/mse/lighting": {
+              "mean_draw_norm": 0.0019710870396914214,
+              "rms_draw_norm": 0.002205532801077919,
+              "mean_gradient_norm": 0.0012696162966034572,
+              "noise_variance_fraction": 0.6686263781883548
+            }
+          },
+          "pixel": {
+            "tsp": {
+              "mae_normalized": 0.04285391140729189,
+              "mean_scale": 0.02090306463651359,
+              "mean_abs_output_gradient": {
+                "nll_full": 31.630211114999838,
+                "nll_mean": 31.630211114999838,
+                "mse": 0.08570782352967399
+              }
+            },
+            "rec": {
+              "mae_normalized": 0.040066873421892524,
+              "mean_scale": 0.02090306463651359,
+              "mean_abs_output_gradient": {
+                "nll_full": 31.040861106826924,
+                "nll_mean": 31.040861106826924,
+                "mse": 0.0801337489681373
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scope": "direct current-frame encoder gradients; fixed real-prefix belief; raw, unweighted gradients",
+  "sources_sha256": {
+    "artifacts/experiments/20261031_grounding_loss_review/measure.py": "7d796cf5209501add27b5e4f829bbd0025b2bcac054f8af23c19105674c962c5",
+    "artifacts/experiments/20261031_grounding_loss_review/PLAN.md": "ab5cd8562cc3bb48807183d4d67b16719b19b9fc01f0d968c79554e18adb9c1e",
+    "artifacts/experiments/20261031_grounding_loss_review/render_noise.py": "c1abc8a470826dab8496699e3376e8535a4377789a3adf97cb0534e8def6eaaf",
+    "saccade/model.py": "7ea04a4957d2915c5dfbfb9a69ed5e44ae275d555bbea8e629edaa00330db148",
+    "saccade/train.py": "a1f6d55ecaa349e0815e868c184df831e79375ef91b1b1a3e76b68b29c60fa7f",
+    "saccade/eval/s1.py": "d08184057326d1ed1a0c885a9e5073c3ca5400e12110e5bc4ff38c0036f9039f"
+  }
+}

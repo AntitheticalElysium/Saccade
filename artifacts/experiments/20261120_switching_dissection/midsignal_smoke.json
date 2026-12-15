@@ -1,0 +1,138 @@
+{
+ "units": 15,
+ "draws": 8,
+ "2|deployed": {
+  "drop": 0.05,
+  "dispersion": 0.6315789473684211,
+  "share_of_drops_in_units_dropped_4plus": 0.0,
+  "units_dropped_all_8": 0,
+  "units_never_dropped": 9,
+  "drops_mass_ge_0.5": 0.0,
+  "drops_mass_lt_0.2": 0.8333333333333334,
+  "drops_mean_mass": 0.07733873277902603,
+  "drops_mean_maxp": 0.07427086681127548,
+  "kept_mean_mass": 1.222651481628418
+ },
+ "2|finest": {
+  "drop": 0.041666666666666664,
+  "dispersion": 1.1130434782608694,
+  "share_of_drops_in_units_dropped_4plus": 0.0,
+  "units_dropped_all_8": 0,
+  "units_never_dropped": 11,
+  "drops_mass_ge_0.5": 0.0,
+  "drops_mass_lt_0.2": 1.0,
+  "drops_mean_mass": 0.050551533699035645,
+  "drops_mean_maxp": 0.049096472561359406,
+  "kept_mean_mass": 1.2914867401123047
+ },
+ "noise_evidence|2": {
+  "units": 7,
+  "draws": 56,
+  "own_keep": 0.8392857142857143,
+  "logistic_slope": 2.176595228816425,
+  "indifference_lambda": -0.7761262019881446,
+  "bins_lo_hi_keep_n": [
+   [
+    -1.8345998525619507,
+    -1.1473498940467834,
+    0.16666666666666666,
+    6
+   ],
+   [
+    -1.1473498940467834,
+    -0.10668903030455112,
+    0.75,
+    8
+   ],
+   [
+    -0.10668903030455112,
+    0.9002324640750885,
+    0.8571428571428571,
+    14
+   ],
+   [
+    0.9002324640750885,
+    1.8694035410881042,
+    1.0,
+    14
+   ],
+   [
+    1.8694035410881042,
+    2.761820077896118,
+    1.0,
+    8
+   ],
+   [
+    2.761820077896118,
+    4.31369686126709,
+    1.0,
+    6
+   ]
+  ],
+  "lambda_mean": 0.9051709771156311,
+  "lambda_share_negative": 0.26785714285714285,
+  "token_separation_mean": 4.096417597361973
+ },
+ "4|deployed": {
+  "drop": 0.0,
+  "dispersion": 0.0,
+  "share_of_drops_in_units_dropped_4plus": 0.0,
+  "units_dropped_all_8": 0,
+  "units_never_dropped": 15
+ },
+ "4|finest": {
+  "drop": 0.0,
+  "dispersion": 0.0,
+  "share_of_drops_in_units_dropped_4plus": 0.0,
+  "units_dropped_all_8": 0,
+  "units_never_dropped": 15
+ },
+ "noise_evidence|4": {
+  "units": 7,
+  "draws": 56,
+  "own_keep": 1.0,
+  "logistic_slope": 1.0434577296623455,
+  "indifference_lambda": -17.990321541438384,
+  "bins_lo_hi_keep_n": [
+   [
+    -0.733271598815918,
+    2.3756933212280273,
+    1.0,
+    6
+   ],
+   [
+    2.3756933212280273,
+    5.423115611076355,
+    1.0,
+    8
+   ],
+   [
+    5.423115611076355,
+    8.46265697479248,
+    1.0,
+    14
+   ],
+   [
+    8.46265697479248,
+    10.99607229232788,
+    1.0,
+    14
+   ],
+   [
+    10.99607229232788,
+    13.775426864624023,
+    1.0,
+    8
+   ],
+   [
+    13.775426864624023,
+    18.74357795715332,
+    1.0,
+    6
+   ]
+  ],
+  "lambda_mean": 8.319649696350098,
+  "lambda_share_negative": 0.017857142857142856,
+  "token_separation_mean": 4.096417597361973
+ }
+}

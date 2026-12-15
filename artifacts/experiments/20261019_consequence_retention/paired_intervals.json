@@ -1,0 +1,214 @@
+{
+  "test16": {
+    "sum_minus_predictive": {
+      "fork_logloss": {
+        "mean": -0.14563776691197208,
+        "ci95": [
+          -0.14956381221346726,
+          -0.1418153220287074
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "regret": {
+        "mean": -0.08049316406250001,
+        "ci95": [
+          -0.08305725097656251,
+          -0.07792907714843751
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "action_accuracy": {
+        "mean": 0.100616455078125,
+        "ci95": [
+          0.09741134643554687,
+          0.10382156372070311
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      }
+    },
+    "constrained_minus_predictive": {
+      "fork_logloss": {
+        "mean": -0.14572333076862704,
+        "ci95": [
+          -0.14963482175972395,
+          -0.14191963949546504
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "regret": {
+        "mean": -0.08049316406250001,
+        "ci95": [
+          -0.08305725097656251,
+          -0.07792907714843751
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "action_accuracy": {
+        "mean": 0.100616455078125,
+        "ci95": [
+          0.09741134643554687,
+          0.10382156372070311
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      }
+    },
+    "constrained_minus_sum": {
+      "fork_logloss": {
+        "mean": -8.556385665497651e-05,
+        "ci95": [
+          -0.00011938945195339714,
+          -5.338978949600999e-05
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "regret": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "action_accuracy": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      }
+    },
+    "native_profile_minus_no_history": {
+      "fork_logloss": {
+        "mean": -0.1469832370734967,
+        "ci95": [
+          -0.15085706759160825,
+          -0.1431433503743813
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "regret": {
+        "mean": -0.08049316406250001,
+        "ci95": [
+          -0.08305725097656251,
+          -0.07792907714843751
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "action_accuracy": {
+        "mean": 0.100616455078125,
+        "ci95": [
+          0.09741134643554687,
+          0.10382156372070311
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      }
+    }
+  },
+  "test32": {
+    "sum_minus_predictive": {
+      "fork_logloss": {
+        "mean": -0.14377605631190699,
+        "ci95": [
+          -0.1477660249501799,
+          -0.13996376046590636
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "regret": {
+        "mean": -0.07978515625000002,
+        "ci95": [
+          -0.08234863281250002,
+          -0.07727050781250001
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "action_accuracy": {
+        "mean": 0.0997314453125,
+        "ci95": [
+          0.096588134765625,
+          0.102935791015625
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      }
+    },
+    "constrained_minus_predictive": {
+      "fork_logloss": {
+        "mean": -0.14432974197251028,
+        "ci95": [
+          -0.14835869666969653,
+          -0.1405050510188144
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "regret": {
+        "mean": -0.07978515625000002,
+        "ci95": [
+          -0.08234863281250002,
+          -0.07727050781250001
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "action_accuracy": {
+        "mean": 0.0997314453125,
+        "ci95": [
+          0.096588134765625,
+          0.102935791015625
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      }
+    },
+    "constrained_minus_sum": {
+      "fork_logloss": {
+        "mean": -0.0005536856606032645,
+        "ci95": [
+          -0.0006184178794990324,
+          -0.0004951050211329667
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "regret": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "action_accuracy": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      }
+    },
+    "native_profile_minus_no_history": {
+      "fork_logloss": {
+        "mean": -0.14566582126105565,
+        "ci95": [
+          -0.14967484462117445,
+          -0.1418239766829523
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "regret": {
+        "mean": -0.07978515625000002,
+        "ci95": [
+          -0.08234863281250002,
+          -0.07727050781250001
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      },
+      "action_accuracy": {
+        "mean": 0.0997314453125,
+        "ci95": [
+          0.096588134765625,
+          0.102935791015625
+        ],
+        "unit": "independent TEST episode; conditional on the three fitted seeds"
+      }
+    }
+  }
+}

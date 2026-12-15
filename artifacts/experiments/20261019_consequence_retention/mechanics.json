@@ -1,0 +1,39 @@
+{
+  "privileged_control_not_learned": true,
+  "planted_one_bit_network_dev_action_accuracy": 1.0,
+  "planted_network_dev_native_logloss": [
+    0.3256160623705373,
+    0.32446356988732883
+  ],
+  "fresh_encoder_gradient_norm": 0.009164899587631226,
+  "rarity_sensitivity": [
+    {
+      "rare_state_probability": 0.1,
+      "excess_logloss_if_completely_forgotten": 0.14631051341864598,
+      "permitted_by_point01_tolerance": false,
+      "wrong_rare_state_fraction": 1.0,
+      "mean_regret": 0.08000000000000002
+    },
+    {
+      "rare_state_probability": 0.01,
+      "excess_logloss_if_completely_forgotten": 0.017230342799904763,
+      "permitted_by_point01_tolerance": false,
+      "wrong_rare_state_fraction": 1.0,
+      "mean_regret": 0.008
+    },
+    {
+      "rare_state_probability": 0.001,
+      "excess_logloss_if_completely_forgotten": 0.0017542325002797843,
+      "permitted_by_point01_tolerance": true,
+      "wrong_rare_state_fraction": 1.0,
+      "mean_regret": 0.0008
+    },
+    {
+      "rare_state_probability": 0.0001,
+      "excess_logloss_if_completely_forgotten": 0.00017574241905599086,
+      "permitted_by_point01_tolerance": true,
+      "wrong_rare_state_fraction": 1.0,
+      "mean_regret": 8e-05
+    }
+  ]
+}

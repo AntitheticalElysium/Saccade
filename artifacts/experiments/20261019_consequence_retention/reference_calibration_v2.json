@@ -1,0 +1,34 @@
+{
+  "gate_pass": false,
+  "references": [
+    {
+      "seed": 11,
+      "risk_by_action": [
+        0.4684843279829567,
+        0.46906272208801314
+      ]
+    },
+    {
+      "seed": 29,
+      "risk_by_action": [
+        0.46848951849780246,
+        0.46924965400398894
+      ]
+    },
+    {
+      "seed": 47,
+      "risk_by_action": [
+        0.4684852635047332,
+        0.4691629116876127
+      ]
+    }
+  ],
+  "threshold_by_action": [
+    0.4784863699951641,
+    0.47915842925987157
+  ],
+  "margin_nats": 0.01,
+  "training_only": true,
+  "source_sha256": "052843a3bd08d9cf607c5ff43b6603290309f01e91946317ec6ad9f4b0c92092",
+  "data_sha256": "8ac8cfbf86a66929fe30777b20029c347c5979ca0ea42a1d69ee4de70a01018c"
+}

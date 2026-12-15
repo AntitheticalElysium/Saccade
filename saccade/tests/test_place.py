@@ -155,8 +155,8 @@ def test_zero_gates_are_the_world_without_memory_and_train(mem):
     with torch.no_grad():
         for gate in den.place.gate:
             gate.zero_()
-        plain = den(x, (code, code), act, belief, fix, uid, valid)
-        with_memory = den(x, (code, code), act, belief, fix, uid, valid, run())
+        plain = den(x, (code, code), act, belief, fix, uid, valid, pos=pos)
+        with_memory = den(x, (code, code), act, belief, fix, uid, valid, run(), pos=pos)
     assert all(torch.equal(a, b) for a, b in zip(plain, with_memory))
     with torch.no_grad():
         for gate in den.place.gate:
@@ -165,7 +165,7 @@ def test_zero_gates_are_the_world_without_memory_and_train(mem):
     den.checkpoint = True
     sc = cfg["edm"]["shortcut"]
     boot = torch.tensor([False, True])
-    loss = M.shortcut_loss(den, x, act, belief, fix, uid, valid, sc, boot, True, place=run())
+    loss = M.shortcut_loss(den, x, act, belief, fix, uid, valid, sc, boot, True, place=run(), pos=pos)
     loss.sum().backward()
     grads = {n: p.grad for n, p in den.place.named_parameters()}
     assert all(v is not None and v.isfinite().all() and v.abs().sum() > 0 for v in grads.values()), \
@@ -193,3 +193,26 @@ def test_dreams_never_write_the_real_store(mem):
     flat = lambda z: [t for t in torch.utils._pytree.tree_leaves(z)]
     assert all(torch.equal(a, b) for a, b in zip(flat(before), flat(after)))
     assert not torch.equal(dream.Wd, real.Wd)
+
+
+@torch.no_grad()
+def test_stream_rebases_a_changed_prior_without_touching_its_parent(mem):
+    """The chunk convention keeps data-only evidence when slow prior weights change."""
+    memory = copy.deepcopy(mem)
+    uid, ts, pos, _, fix, hidden = episodes(1)
+    real = M.PlaceStream(memory, B, "cpu")
+    for frame in range(P, P + 10):
+        one = lambda array: array[:, frame:frame + 1]
+        real.read(one(pos), one(ts), one(uid), one(fix))
+        real.capture = [one(value) for value in hidden]
+        real.commit()
+    dream = real.fork()
+    saved = real.W.clone()
+    split = real.Wd.clone()
+    for store in memory.stores:
+        store.W2_0.add_(0.0125)
+    dream._sync_prior()
+    current = torch.stack([store.W2_0 for store in memory.stores])
+    expected = split + current @ (memory.lam * real.P).float()
+    torch.testing.assert_close(dream.W, expected, atol=2e-6, rtol=2e-5)
+    assert torch.equal(real.W, saved)

@@ -9,9 +9,9 @@ import imageio
 import numpy as np
 
 from saccade import data as D
-from saccade.demo_display.readers import ARCHIVE, StateReader
-from saccade.demo_display.remake import Remake
-from saccade.demo_display.state import Scene
+from artifacts.pacman_display.readers import ARCHIVE, StateReader
+from artifacts.pacman_display.remake import Remake
+from artifacts.pacman_display.state import Scene
 
 J = importlib.import_module("artifacts.experiments.20261204_ap1p_world_test.judge")
 HERE = Path(__file__).resolve().parent

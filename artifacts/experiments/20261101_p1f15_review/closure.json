@@ -1,0 +1,32 @@
+{
+  "head": "7d14957f272719c0737894683fe4668e70b50ffb",
+  "source_changes_since_independent_checks": [],
+  "cpu_suite": {
+    "passed": 52,
+    "skipped_gpu": 5,
+    "seconds": 16.58
+  },
+  "gpu_preflight_sha256": "56fb133f090c80f4a9b4c5065f5337e68c47b9f8e02807ec2e266a5678e9715d",
+  "gpu_preflight_core_sources_current": true,
+  "gpu_preflight_launcher_current": true,
+  "gpu_preflight_finite": true,
+  "gpu_preflight_resume": {
+    "straight_a_vs_b_max_abs": 0.0,
+    "straight_a_vs_resumed_max_abs": 0.0,
+    "state_equal": true,
+    "refuses_p1f15_without_factorised": "refused: Resume configuration or world seed differs from the checkpoint",
+    "refuses_p1f_under_p1f15": "refused: Resume configuration or world seed differs from the checkpoint",
+    "launcher_refuses_other_identity": true
+  },
+  "gpu_peak_gib": {
+    "max_reserved": 4.640625,
+    "max_allocated": 4.233067989349365
+  },
+  "phase256_checkpoints": 3,
+  "full_optimizer_state_bitwise_equal": false,
+  "canonical_changes_by_review": false,
+  "gpu_jobs_started_or_stopped_by_review": false,
+  "overnight_run_launched_by_review": false,
+  "other_research_on_hold": true,
+  "remaining_protocol_item": "Freeze required reading battery/panels before launch; route/test cascade evaluator before readings."
+}

@@ -1,0 +1,77 @@
+{
+ "sha256": {
+  "73034_native": {
+   "world_280.pt": "9e992a3b2eb4f3894ed1e98428dc9d6c5c7ab1c8e7b1894611720fdc78f8c5f0",
+   "prior_280.pt": "16852d43292a75cdf6e9d3cde36de386d88add4574ef41eaaab548c0da0c60a8"
+  },
+  "94673_native": {
+   "world_280.pt": "0056dfdfd1906bd5de58ad6ecb39c051e9e18f6e4ecdb2131cd8bc74abac7ebf",
+   "prior_280.pt": "f8e732925ad7b83fdbba5a70e48b8b55c6884a3a74ff1f767bc089b2ea9f6ad3"
+  }
+ },
+ "games": {
+  "real": 192,
+  "independent": 192,
+  "training": 544,
+  "screen": 48,
+  "disjoint_real_and_extra": true
+ },
+ "exact": {
+  "73034_ordinary": {
+   "steps": 1024,
+   "max_mean_pixel_score_drift": 4.470348358154297e-08
+  },
+  "73034_load": {
+   "steps": 512,
+   "max_mean_pixel_score_drift": 2.9802322387695312e-08
+  },
+  "73034_replicate": {
+   "steps": 512,
+   "max_mean_pixel_score_drift": 1.1920928955078125e-07
+  },
+  "94673_ordinary": {
+   "steps": 1024,
+   "max_mean_pixel_score_drift": 8.940696716308594e-08
+  },
+  "94673_load": {
+   "steps": 512,
+   "max_mean_pixel_score_drift": 2.9802322387695312e-08
+  },
+  "94673_replicate": {
+   "steps": 512,
+   "max_mean_pixel_score_drift": 8.940696716308594e-08
+  }
+ },
+ "replication": {
+  "paths": 128,
+  "steps": 4096,
+  "common_first_reward": true
+ },
+ "confirmation": {
+  "paths": 384,
+  "steps": 5760,
+  "common_first_reward": true
+ },
+ "files": {
+  "actions_73034.npz": "ea3e1cd76732ff853d8ed812a5a6317ab2d08a9860d43b23833c091250adec40",
+  "actions_94673.npz": "cc359fe96781509082f0146d1b224c634bf33fa1f6f676857bd910b8d8fd542b",
+  "extra_73034_extra.npz": "859b3ee5cda81134260a0c30e755e8c9226444cfb41419d3477aea88b75f14f2",
+  "extra_94673_extra.npz": "0af39d39fb3fe91e369619211bb33d7dd1325c727f1e887fd11612e240ced499",
+  "facts.npz": "b3a5a38e1fd854363a52fed2e73916ce5d0bf2a14ccdeceae0ae56a7a4ca39fd",
+  "occupancy_73034.npz": "e0c889e3d1225f9da455e67132e8c4a63a349d0f2a38bf4bf256e2b73a60aff0",
+  "occupancy_94673.npz": "19306054adcb66d3ed9baeff6445076e052ec0cf3abebb6fd4c00a96bd5b80fe",
+  "probe_validation_73034.npz": "4300620a394aadfcf377df1f5e7f029a03acd7ac9412fc0c9cae9eaf651a5043",
+  "probe_validation_94673.npz": "95200a9e56887c8055cc0cb17dcf5607609ad951b4395042b7c884963b27a16e",
+  "ranking_73034.npz": "45fbb4e81a25479d86c1e7c777314c428356f47e08aebe9f824976349fb925a0",
+  "ranking_94673.npz": "372c83c8c47486eddfcca277f486c936bfa65ef792ae9f772db6a8902435b3ab",
+  "roll_73034_load.npz": "6127ce3d4170f4ab295d5cb3a893bfa4e13c03a59d3259816f0e63d71c7042d5",
+  "roll_73034_ordinary.npz": "10c7988a2e582fc25b6a3bee3260e46a3cdbd0c46f0e4abad4166b7f45560228",
+  "roll_73034_replicate.npz": "7d546d3d2cb5cd8e8127ab4b743f095cb11e1f87bd804ab4dd7fd83673793130",
+  "roll_94673_load.npz": "371386e3b8ca5d4304f887b410b62903a7a706126c82e4e93ae6d53eb0d8241a",
+  "roll_94673_ordinary.npz": "926bc5819c45e92992152cfcb185c186fb8f8ce50506085af9c0f9d9e280454d",
+  "roll_94673_replicate.npz": "195a42b67211495776a2cf506ef571fcda5ac1820d10e04ee832c448be007588",
+  "stochastic.npz": "307051cda194710c7134bff01b1a9c5ce70a50de50d3bfbd1530714744c6a98b",
+  "switch_73034.npz": "3dff650f7c74f6173766a9b98414412cdd8abe4d09f74b891cc5a4ab6478fb62",
+  "switch_94673.npz": "d3464a10c0470a589040e178a09de5f8fa253e1f90973f2e934a5958c7398f79"
+ }
+}

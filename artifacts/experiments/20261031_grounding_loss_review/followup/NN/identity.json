@@ -1,0 +1,27 @@
+{
+  "arm": "NN",
+  "base_sha256": "b8f39b10d20a32b669e4a0ef9cb36037f43298c0c8fe6155a6d67ebe10da60ea",
+  "updates": 256,
+  "steps": 64,
+  "streams": 16,
+  "start_frames": 12800000,
+  "parity": {
+    "terms_equal": true,
+    "full_gradient_max_abs": 0.0,
+    "parameters_with_gradient": 217
+  },
+  "source_sha256": {
+    "artifacts/experiments/20261031_grounding_loss_review/followup/forks.py": "1a452bc98ebe656449b97a4f647626154bc1036c78e77e9273fb24f3bbab46c8",
+    "artifacts/experiments/20261031_grounding_loss_review/followup/PLAN.md": "76c65dbbf18eb227b8242c51898ea04d771d4c923557786a21815b60a0f0f807",
+    "saccade/train.py": "a1f6d55ecaa349e0815e868c184df831e79375ef91b1b1a3e76b68b29c60fa7f",
+    "saccade/model.py": "7ea04a4957d2915c5dfbfb9a69ed5e44ae275d555bbea8e629edaa00330db148",
+    "saccade/data.py": "d4c865124e0cdf8819fb5cc258d519c5dcfb7ec05985eedcf821e2b632907698",
+    "artifacts/experiments/20261030_fovea_placement/finetune.py": "154f7881ffca034d97499e2d45aae032548cf8fe1b4473ceabb486a993e1a4e0",
+    "artifacts/experiments/20261030_m05_guided_fovea/place_q1_train.npy": "0bd48526c8116afba58af702964bfc78655e3e770f806eb0e1875f035277e99b"
+  },
+  "frames": 262144,
+  "seconds": 352.8450329480038,
+  "batches_sha256": "4c48c47d09be28c9feff6f84ab386f2eb08cee5f1fb6580ac7cf4e4384136525",
+  "rng_sequence_sha256": "0a7a9b30dcac474a4d61536da707d8c467e8bd436722fe3d77a26b4c6ce7a87c",
+  "peak_gib": 3.998103618621826
+}

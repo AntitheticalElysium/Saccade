@@ -1,0 +1,128 @@
+{
+  "complete": true,
+  "completed_fixed_fits": 24,
+  "all_registered_optimizer_steps_4000": true,
+  "checkpoint_optimizer_RNG_and_source_data_pins_verified": true,
+  "independent_rng_and_no_identical_histories": true,
+  "matched_continuous_initialization": true,
+  "no_BN_or_LN": true,
+  "detached_reader_does_not_train_encoder": true,
+  "fits": [
+    "runs/outcome_reference_seed29",
+    "runs/outcome_reference_seed11",
+    "runs/outcome_reference_seed47",
+    "runs_v3/outcome_reference_seed29",
+    "runs_v3/outcome_reference_seed11",
+    "runs_v3/outcome_reference_seed47",
+    "runs_v2/outcome_reference_seed29",
+    "runs_v2/outcome_reference_seed11",
+    "runs_v2/outcome_reference_seed47",
+    "query_runs/history_seed47",
+    "query_runs/last_seed47",
+    "query_runs/last_seed11",
+    "query_runs/history_seed29",
+    "query_runs/last_seed29",
+    "query_runs/history_seed11",
+    "continuous_runs/predictive_seed11",
+    "continuous_runs/constrained_seed47",
+    "continuous_runs/sum_seed29",
+    "continuous_runs/constrained_seed11",
+    "continuous_runs/constrained_seed29",
+    "continuous_runs/predictive_seed29",
+    "continuous_runs/sum_seed11",
+    "continuous_runs/predictive_seed47",
+    "continuous_runs/sum_seed47"
+  ],
+  "split_counts": {
+    "train": {
+      "episodes": 65536,
+      "rare_states": 6531,
+      "action0": 32687,
+      "unique_full_histories": 65536
+    },
+    "cal": {
+      "episodes": 16384,
+      "rare_states": 1609,
+      "action0": 8113,
+      "unique_full_histories": 16384
+    },
+    "dev": {
+      "episodes": 8192,
+      "rare_states": 824,
+      "action0": 4135,
+      "unique_full_histories": 8192
+    },
+    "test16": {
+      "episodes": 32768,
+      "rare_states": 3297,
+      "action0": 16279,
+      "unique_full_histories": 32768
+    },
+    "test32": {
+      "episodes": 32768,
+      "rare_states": 3268,
+      "action0": 16565,
+      "unique_full_histories": 32768
+    }
+  },
+  "history_intersections": {
+    "train/cal": 0,
+    "train/dev": 0,
+    "cal/dev": 0,
+    "train/test16": 0,
+    "cal/test16": 0,
+    "dev/test16": 0,
+    "train/test32": 0,
+    "cal/test32": 0,
+    "dev/test32": 0,
+    "test16/test32": 0
+  },
+  "sum_individual_fit_wall_seconds": 220.95812273025513,
+  "sources": {
+    "continuous_controls.py": "c555cf4e6ae923925a306a3d431ae429f5f586211a32c7c5470533be1cbf3aae",
+    "eda_pairs.py": "75d5b0e9bd782ce37ca06ed2a4590de181f9402af25173c6bf44bce22eb83dda",
+    "study_v3.py": "d3dcb9bc5f2057b4c151f299dfb0252d28531393ca0d2b9f5edc8d54df143988",
+    "mechanics.py": "7cfefadc748e16786ee6004954dd858934df4392add8b1526be1c643379749d6",
+    "verify.py": "01bf54f8fb8ae17187662e4596d10c47d1f496e69d0eaf6efeafdfe9546fadbc",
+    "study.py": "d30651c52a07569269992718f0a260d847e9ec77c6f749bf0eaf45d7297866ef",
+    "study_v2.py": "052843a3bd08d9cf607c5ff43b6603290309f01e91946317ec6ad9f4b0c92092",
+    "evaluate.py": "90020f2f00e66b0a55dab7d4ea627c53da6c58967004469d64db3855017b5927",
+    "target_learnability.py": "d0048ef2083b2db83b1a91fb99f39242e2c48ce529588d3c4f065ab75339bed6",
+    "exact_and_eda.py": "f765229be98ed8946645b532394e9ebcc8773f22d8a8bce85e37aaf4f27155f3",
+    "PROOF.md": "7ae1fa5a0a6db0e4aac8faf5e22ff0cfc12f2ceb0cd9d11a990b259037942303",
+    "IMPLEMENTATION_AMENDMENT.md": "fa292d443d164a9757bb94fcead61b37ef587796e67985b2a9612c6bea8f8a36",
+    "CONTINUOUS_CONTROLS.md": "f1ba8a9dae4755efdbb8bcb8ff737481b06da0342510f7858d94fbbfe89239f4",
+    "TARGET_LEARNABILITY.md": "5a21bae4a984a398b9cf50c5a54701cb56a35ff16de61e0f7867c77a1e3765aa",
+    "REPRESENTATION_ONLY_AMENDMENT.md": "0c79736b0b1c329910b4427071c469723088aa5a08e7df276bd895eb9d32282e",
+    "PROTOCOL.md": "fcf7dab0924400aeedb77ac7a6a6875685ddba45387faf5f6f351fa852dc5607",
+    "REPORT.md": "515b6a1b8d83fcef24dcd876d92bc1c62b4ad7c4b06716a063c9dad319d4ac44",
+    "OBJECTIVE.md": "f2d6ecb52fe071fa0a5be794beac0e9326569adffbe7ac7ac63a576d1722be75",
+    "SOURCES.md": "f484c361a551261e08728c358dbfa2131e3a85d7019c9a52e5b483f5fbb27610",
+    "results.png": "0560d0aacb4557e84baf3dad3a8eaf8d0ddd66781beaddefde5bf558a20854a3",
+    "results.pdf": "c18e2cc58408329e0bc970e0db305daac02ad1484530fece7a0a3be25bac97fd"
+  },
+  "external_documents": {
+    "d4mj/lewm.py": "682117426d0fd84e6babe2185002e0bf50d7fbcdeeb4d458eb06efe893b91256",
+    "d4mj/train.py": "95af8574bb7621813c122cb775e214fac3d629690e286561338fef485b2f5234",
+    "d4mj/lewm_config.py": "92ae1920be5ea7222b6d2e80e21a93250152927440ae56c128ab5fd504c8da38",
+    "artifacts/experiments/WHITEBOARD.md": "1dee0de2e323d625ded081b31930ab4f0afc10f7afb68b745d6df97b0c65d8ae",
+    "artifacts/experiments/NOTEBOOK.md": "707057ab4a8fcd89c7bf90ce210182b71f354fa0fb1b68d5442d066956fa4a31"
+  },
+  "artifacts": {
+    "test_results.json": "fdaedc041f6879fc5c1a3467811a7fc33b380e10b346e5fdffc38ada94c05364",
+    "data_manifest.json": "f4a6f2467452f473bbf348a57ce1361f8e942484d872585097ad8bb724bf24ca",
+    "mechanics.json": "b899f5e62b707f878ae36bc20a7dc1b638fb81f54158bf9107a3fb2f38d7164f",
+    "aggregate.json": "ef5fb5c8dc41e138b21903ae7768c47339f42673696954d6ebcd0e9175fb3214",
+    "target_resolution_eda.json": "c6aad2608c4e567cd7691c6500273fcedcfc332a23b09ed491736f2978caa037",
+    "continuous_calibration.json": "4a2e76c78d1df729121638db155fb9d4092058a272306b2b3ea9381f554ae91b",
+    "constraint_satisfaction.json": "abe095b4d713cba3d0fbf5a78e206223d39252a47a324733dc758799930d55aa",
+    "paired_intervals.json": "472c1ea3982924c6255951720ea3f9a445beddf0b7e41ef3f270c93679a0fa67",
+    "bound_verification.json": "87d6d36937e368c82bec83c386f779ff4bef73cf782bcbd90744c7d7e2d91b85",
+    "existing_data_eda.json": "b3805794b83f3b416c2842357010f8fbe25f2182ea0fbbff708e67963f362776",
+    "reference_calibration_v3.json": "88460b7800dc1481f3f0c2977161aa75a29e31ae64627a3d1a00852ab780bd85",
+    "reference_calibration.json": "b52adc5074f128da9f303f45d9f447afd572dda344a3f82ddf5dd8ceb412b441",
+    "source_archive.json": "68a870549be1dd1d04b01f422e2e4ee6372bb8f040a168c73e847fb797b38281",
+    "reference_calibration_v2.json": "a67d4aac10afd1dc74c0720ab746e0db979c3e43c9bcbd2afb03b2be9a0392bf",
+    "exact_results.json": "bf25ae1b8dc26dba18d5f2b7bfc1bef3109d2b514585deb188c437d9f25b918b"
+  }
+}

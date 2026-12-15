@@ -1,0 +1,74 @@
+{
+  "v2": {
+    "physical_clocks": 2312,
+    "physical_ready": 2312,
+    "clock_length_histogram": {
+      "40": 1935,
+      "41": 377
+    },
+    "physical_ready_by_stratum": {
+      "complete": 2312
+    },
+    "emitted_clocks": {
+      "ready": 27813,
+      "terminal": 13573,
+      "dying": 1662244,
+      "ready_with_visible_clock_start": 27813
+    },
+    "emitted_observations": 12802048,
+    "raw_ghost_visibility": {
+      "windows": 192,
+      "owner_episodes": 169,
+      "named_ghosts_per_frame": 2.8055555555555554,
+      "appearance_transitions_per_frame": 0.061848958333333336,
+      "existing_ghost_stays_visible_next": 0.9881835032437442,
+      "appearance_transitions_interval": [
+        0.041666666666666664,
+        0.08463541666666667
+      ]
+    }
+  },
+  "v4": {
+    "physical_clocks": 3141,
+    "physical_ready": 4380,
+    "clock_length_histogram": {
+      "40": 2713,
+      "41": 428
+    },
+    "physical_ready_by_stratum": {
+      "complete": 2968,
+      "dense": 0,
+      "fork": 0,
+      "support_maze_clear": 62,
+      "support_game_over": 309,
+      "support_ready_onset": 930,
+      "support_ready_restart": 63,
+      "support_fruit_timeout": 1,
+      "support_extra_life": 0,
+      "support_fruit_eaten_key": 1,
+      "support_fruit_eaten_bell": 3,
+      "support_ghost_eaten": 33,
+      "support_energizer_eaten": 10,
+      "support_player_tunnel_wrap": 0,
+      "support_fruit_eaten": 0
+    },
+    "emitted_clocks": {
+      "ready": 28050,
+      "terminal": 13683,
+      "dying": 1758567,
+      "ready_with_visible_clock_start": 20123
+    },
+    "emitted_observations": 12802048,
+    "raw_ghost_visibility": {
+      "windows": 192,
+      "owner_episodes": 191,
+      "named_ghosts_per_frame": 2.795138888888889,
+      "appearance_transitions_per_frame": 0.06966145833333333,
+      "existing_ghost_stays_visible_next": 0.9860627177700348,
+      "appearance_transitions_interval": [
+        0.047526041666666664,
+        0.09311523437500005
+      ]
+    }
+  }
+}

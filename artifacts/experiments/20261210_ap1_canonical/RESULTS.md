@@ -64,12 +64,38 @@ Two runs: one process (`full`), and the same split by a stop at update 30 and a 
   The 12-10 benchmark: 2.02 / 7.97 s.
 
 **Resume restores the state exactly; the trainer isn't bitwise reproducible across executions.**
-- After the resume, updates 25-29 match the uninterrupted run bit for bit (losses, and gradient norms to 7 decimals).
-- At update 30 the gradient norm differs by about 3e-6 relative. The split run's first segment never resumed, and
-  it already differs from the full run at update 30.
+- After the resume, updates 25-27 match the uninterrupted run bit for bit (losses and gradient norms).
+- From update 28 the gradient norm differs by about 4e-6 relative. The split run's first segment never resumed, and
+  it already differs from the full run at update 28. (Corrected 12-15 after Codex's review: this file first said
+  25-29 matched and the split began at 30; I had checked updates 25-27 and 30 only.)
 - A deterministic-algorithms scan of the training update names two sources only: the backward passes of PyTorch's
   FlashAttention and memory-efficient SDPA. Nothing from `saccade/fused.py` or the place memory.
 - The native trainer uses the same SDPA backward. Codex's native-vs-native repeats differed by 0.049% in gradients.
 - Bitwise runs would need deterministic SDPA backward (`torch.use_deterministic_algorithms`); its cost is unmeasured.
 
 [Comparison](run/smoke_compare.json) · [full run](run/smoke_full/) · [split run](run/smoke_split/)
+
+## After Codex's review (12-15)
+
+Codex's review (`20261211_ap1_review/RESULTS.md`) found four faults, now fixed in `saccade/`:
+- **Restarting before the first checkpoint failed.** A fresh run now writes its recovery point before the first
+  gaze-trace row. Test: `test_restart_before_the_first_checkpoint_resumes`.
+- **Unpinned inputs.** The place memory's location checkpoint and sensor tables now enter the run's provenance.
+- **The visual guard pooled terminal frames.** It now reads interior windows only; ending windows are logged as
+  ending_visual, with the panel census.
+- **The estimator.** It now uses reciprocal pairs: three pairs of tapes, each scored in both assignments.
+
+The same trained world, reciprocal pairs (`run/qualify_check.json`):
+
+| Cohort | v1213 | null |
+|---|---|---|
+| Visual, interior windows | +0.00564 (+0.00429) | 0 (0) |
+| Ending visual, logged | −0.00162 (−0.00467) | 0 (0) |
+| Ordinary reward | −0.00028 (−0.00163) | 0 (0) |
+| Changed reward | +0.01191 (+0.00321) | 0 (0) |
+| Continued play | −0.00016 (−0.00033) | 0 (0) |
+| Termination | +0.03012 (+0.01456) | 0 (0) |
+| Seconds | 207 | 199 |
+
+These are Codex's numbers to the fifth decimal. The null cancels exactly. Census: 397 episodes, 28 too short, 735
+roots, 720 kept. The six independent draws above are kept in `run/qualify_check_independent6.json`.

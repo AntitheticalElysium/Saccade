@@ -228,9 +228,10 @@ track; they don't shape this design (the user, 11-22).
      and 20% uniform (item 4's 0.2 floor). In use, 100% learned and sampled: the pure eye still spread 32 looks over
      about 19 windows.
    - **Releases** at each 10% checkpoint, the first at 2.56 M frames. The current candidate runs at the inference
-     share on held-out monitor windows, with its own looks, against an independent uniform tape. One-sided 95%
-     episode-clustered lower bounds per cohort: ordinary visual credit, ordinary and changed reward, continued play and
-     termination. The outcome guards allow at most a 1% geometric likelihood loss, the visual guard 0.0002 nats per RGB
+     share on held-out monitor windows, with its own looks, against uniform looks. Each pair of independent tapes is
+     scored in both assignments (reciprocal pairs, Codex's review 12-11: a neutral eye cancels exactly). One-sided 95%
+     episode-clustered lower bounds per cohort: ordinary visual credit (interior windows), ordinary and changed reward,
+     continued play and termination. The outcome guards allow at most a 1% geometric likelihood loss, the visual guard 0.0002 nats per RGB
      value. A pass serves the candidate; a failure keeps the served head and share.
      - Why 80, not 40: the earlier tail counts paired the arms' uniform draws. Against an independent uniform tape,
        large losses stay flat from 40% to 100% (48, 50, 48 of 4,384) while large gains rise (57, 65, 78).

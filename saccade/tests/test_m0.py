@@ -226,8 +226,8 @@ def _den_inputs(cfg, B, T, seed=0):
 
 
 def test_resume_rejects_another_recipe_seed_or_identity(cfg):
-    identity = {"git_commit": "a", "source_sha256": {"model": "a"}, "manifest_sha256": "b",
-                "targets_sha256": "c", "torch": "same"}
+    identity = {"git_commit": "a", "source_sha256": {"model": "a"}, "inputs_sha256": {"sensor": "d"},
+                "manifest_sha256": "b", "targets_sha256": "c", "torch": "same"}
     ck = {"cfg": copy.deepcopy(cfg), "world_seed": 1, "provenance": copy.deepcopy(identity)}
     TR.validate_resume(ck, cfg, 1, {**identity, "git_commit": "documentation-only-commit"})
     with pytest.raises(ValueError, match="world seed"):
@@ -236,7 +236,7 @@ def test_resume_rejects_another_recipe_seed_or_identity(cfg):
     changed["optimizer"]["lr"] *= 2
     with pytest.raises(ValueError, match="configuration"):
         TR.validate_resume(ck, changed, 1, identity)
-    for key in ("source_sha256", "manifest_sha256", "targets_sha256", "torch"):
+    for key in ("source_sha256", "inputs_sha256", "manifest_sha256", "targets_sha256", "torch"):
         with pytest.raises(ValueError, match=key):
             TR.validate_resume(ck, cfg, 1, {**identity, key: "changed"})
 
@@ -427,9 +427,7 @@ def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkey
         TR.monitor(model, cfg, eps, n_windows=2)
     assert not model.training and [len(m._forward_hooks) for m in modules] == hooks_before
 
-@gpu
-def test_resumed_run_equals_uninterrupted(forecast_cfg, tmp_path, monkeypatch):
-    cfg = forecast_cfg
+def _tiny(cfg, tmp_path, monkeypatch):
     c = copy.deepcopy(cfg)
     split = D.load_split(c)
     split = {**split, "train": split["train"][:20], "monitor": split["monitor"][:2]}
@@ -445,12 +443,34 @@ def test_resumed_run_equals_uninterrupted(forecast_cfg, tmp_path, monkeypatch):
     c["p1"]["monitor"]["windows"] = 4
     c["optimizer"]["warmup_frames"] = 256
     c["data"]["streams"], c["data"]["accumulate_at_256"] = 4, 2          # every microbatch keeps streams
+    return c
+
+
+def _same(a, b):
+    return max(float((u - v).abs().max()) for u, v in zip(a.state_dict().values(), b.state_dict().values())
+               if u.is_floating_point())
+
+
+@gpu
+def test_resumed_run_equals_uninterrupted(forecast_cfg, tmp_path, monkeypatch):
+    c = _tiny(forecast_cfg, tmp_path, monkeypatch)
     a = TR.p1(c, 3, tmp_path / "a", updates=4, n_episodes=20)
     TR.p1(c, 3, tmp_path / "b", updates=2, n_episodes=20)
     b = TR.p1(c, 3, tmp_path / "b", updates=4, n_episodes=20)
-    diff = max(float((u - v).abs().max()) for u, v in zip(a.state_dict().values(), b.state_dict().values())
-               if u.is_floating_point())
-    assert diff == 0, diff
+    assert _same(a, b) == 0
+
+
+@gpu
+def test_restart_before_the_first_checkpoint_resumes(forecast_cfg, tmp_path, monkeypatch):
+    """A run stopped before its first checkpoint, its gaze trace already written, restarts from the startup recovery
+    point (Codex's review, 20261211_ap1_review: the trace guard refused it)."""
+    c = _tiny(forecast_cfg, tmp_path, monkeypatch)
+    c["p1"]["frames"], c["p1"]["checkpoint_every_fraction"] = 64 * 256, 0.5   # no checkpoint within two updates
+    a = TR.p1(c, 3, tmp_path / "a", updates=2, n_episodes=20)
+    TR.p1(c, 3, tmp_path / "b", updates=1, n_episodes=20)
+    assert (tmp_path / "b/predictive_gaze.bin").stat().st_size and not (tmp_path / "b/ckpt_01.pt").exists()
+    b = TR.p1(c, 3, tmp_path / "b", updates=2, n_episodes=20)
+    assert _same(a, b) == 0
 
 
 # ---- the denoiser (canonical since P1-F4): dense temporal attention, shortcut forcing, decision 1 ----

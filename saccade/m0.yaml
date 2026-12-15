@@ -232,10 +232,10 @@ fixation:                                     # AP1's predictive eye (AGENT.md d
     release:                                  # at each checkpoint (qualify): the monitor split's windows
       warm: 32                                # uniform looks before the arms part (20261208_ap1_handoff_speed/evaluate.py)
       looks: 32                               # each arm's own looks, every one scored (evaluate.py)
-      draws: 6                                # independent tapes per window; at evaluate.py's two, a uniform-vs-uniform
-                                              # null failed the changed-reward and termination guards and the trained
-                                              # 5,000-update eye cleared changed reward by 0.0007 (20261210_ap1_canonical
-                                              # qualify_check); six narrow both by sqrt 3, about 30 s per draw
+      draws: 6                                # comparisons per window, three reciprocal pairs of tapes (Codex's review,
+                                              # 20261211_ap1_review: a neutral eye cancels exactly; the trained eye passes
+                                              # every guard); at two independent draws a uniform-vs-uniform null failed two
+                                              # guards (20261210_ap1_canonical qualify_check); about 30 s per comparison
       outcome_margin: 0.01005                 # -log 0.99: at most a 1% geometric likelihood loss per event
                                               # (20261207_ap1p4_finetune/eye_qualification.py)
       visual_margin: 0.0002                   # nats per RGB value (eye_qualification.py)

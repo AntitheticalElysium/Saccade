@@ -18,6 +18,7 @@ from saccade.gaze_credit import CREDIT_TARGETS, Credit
 from saccade.gaze_rollout import LookHead, Rollout
 
 TRACE=np.dtype([("episode","<i8"),("time","<i4"),("window","u1"),("probability","<f4")])
+GUARDS=("visual","reward","changed_reward","continued","termination")       # qualify's gating cohorts
 
 
 def select_sites(chunk, model, prefix, n, rng):
@@ -61,6 +62,8 @@ class Controller:
             raise ValueError("Bootstrap needs between four alternatives and all fixation windows")
         if not 0<recipe["learned_share"]<=recipe["inference_share"]<=1 or recipe["release"]["looks"]<9:
             raise ValueError("Shares in (0, 1]; a release window needs eight looks before its last")
+        if recipe["release"]["draws"]<2 or recipe["release"]["draws"]%2:
+            raise ValueError("Release comparisons come in reciprocal pairs")
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(self.seed+73091)
             width=2*model.denoiser.W
@@ -92,8 +95,8 @@ class Controller:
             return None
         r=self.settings["release"]
         readings=qualify(model,self,episodes)
-        passed=all(v is not None and v["lower"]>=-(r["visual_margin"] if k=="visual" else r["outcome_margin"])
-                   for k,v in readings.items())
+        passed=all(readings[k] is not None and readings[k]["lower"]>=-(r["visual_margin"] if k=="visual" else r["outcome_margin"])
+                   for k in GUARDS)
         if passed:
             self.published.load_state_dict(self.candidate.state_dict())
             self.served_version=self.version
@@ -267,34 +270,39 @@ def qualify(model,eye,episodes):
     """The release test (AGENT.md decision 3 item 7; Codex's 20261208_ap1_handoff_speed/evaluate.py and
     20261207_ap1p4_finetune/eye_qualification.py). Held-out windows: each monitor episode's interior window and, when it
     terminates, its ending window. From a common warm-up at uniform looks, each arm acquires its own looks and belief:
-    the candidate at the inference share, and uniform from an independent tape. Scored per look: the forecasts of the
-    next reward and of continuation; at the last look, the teacher's future visual credit for a probe window the arms
-    share (gaze_credit.scores; neither arm reads the place memory). Returns per cohort the mean candidate-minus-uniform
-    difference and its one-sided 95% lower bound, resampling episodes."""
+    the candidate at the inference share, and uniform. Reciprocal pairs (Codex's review, 20261211_ap1_review): each
+    pair's two independent tapes are scored in both assignments, the warm-up, diffusion noise and visual probe held, so
+    a neutral eye cancels exactly. Scored per look: the forecasts of the next reward and of continuation; at the last
+    look, the teacher's future visual credit for a probe window the arms share (gaze_credit.scores). Neither arm reads
+    the place memory: the visual credit is the store-free diagnostic, labelled as such. The ordinary visual guard reads
+    interior windows (an ending window's last look forecasts a terminal frame, logged as ending_visual). Returns per
+    cohort the mean candidate-minus-uniform difference and its one-sided 95% lower bound, resampling episodes, and the
+    panel's census."""
     r,cfg,dev,den=eye.settings["release"],eye.cfg,eye.device,model.denoiser
     warm,n=r["warm"],cfg["data"]["streams"]
     L=warm+r["looks"]+1
     tc=cfg["edm"]["shortcut"]["context_signal"]
     tau,code=tc/den.k_max,M.shortcut_code(tc,den.k_max.bit_length()-1,den.k_max)
     rng=np.random.default_rng(r["seed"])
-    roots=[]
+    roots=[]                                                            # (episode, last frame, ending window)
     for i,ep in enumerate(episodes):
         if ep.T>=L:
-            roots.append((i,int(rng.integers(L-1,ep.T))))
+            roots.append((i,int(rng.integers(L-1,ep.T)),0))
             if bool(D.episode_fields(ep)["terminated"][-1]):
-                roots.append((i,ep.T))
-    roots=np.array(roots[:len(roots)//n*n])
+                roots.append((i,ep.T,1))
+    census=dict(episodes=len(episodes),too_short=sum(ep.T<L for ep in episodes),roots=len(roots),kept=len(roots)//n*n)
+    roots=np.array(roots[:census["kept"]])
     autocast=torch.autocast(dev.type,torch.bfloat16,enabled=cfg["p1"]["precision"]=="bf16_autocast")
     fields=("reward","terminated","action")
     served,share=deepcopy(eye.published.state_dict()),eye.mixture.clone()
     rows=[]
     try:
         eye.published.load_state_dict(eye.candidate.state_dict())
-        for draw in range(r["draws"]):
+        for pair in range(r["draws"]//2):
             for b in range(0,len(roots),n):
-                batch,seed=roots[b:b+n],r["seed"]*1_000_003+draw*10_007+b
+                batch,seed=roots[b:b+n],r["seed"]*1_000_003+pair*10_007+b
                 look=D.fixation_prior(np.random.default_rng(seed),(n,L))
-                recs=[[(int(e),j+1,t,*xy) for t,xy in zip(range(end-L+1,end+1),look[j])] for j,(e,end) in enumerate(batch)]
+                recs=[[(int(e),j+1,t,*xy) for t,xy in zip(range(end-L+1,end+1),look[j])] for j,(e,end,_) in enumerate(batch)]
                 d={k:torch.as_tensor(v,device=dev) for k,v in D.gather(episodes,recs).items() if k!="target"}
                 d["first"][:,0]=True
                 gen=torch.Generator(device=dev).manual_seed(seed)
@@ -314,8 +322,8 @@ def qualify(model,eye,episodes):
                 pc,vc,ng=noise
                 t,past=L-2,slice(L-10,L-2)
                 rw,end=d["reward"][:,warm+1:],d["terminated"][:,warm+1:]
-                arm=[]
-                for share_,tape in zip((0.,eye.settings["inference_share"]),tapes):
+                arm=[]                                                  # uniform A, candidate B, uniform B, candidate A
+                for share_,tape in zip((0.,eye.settings["inference_share"])*2,tapes[[0,1,1,0]]):
                     eye.mixture.fill_(share_)
                     audit=Trace(t)
                     choice,_=eye.rollout(d,warm,carry,belief,model.record.zero(n,dev),tape,tc,seed,audit)
@@ -334,8 +342,9 @@ def qualify(model,eye,episodes):
                                          choice[:,-1:],probe,seed,(pc[:,t:t+1],ng[:,t:t+1],vc[:,t:t+1]),
                                          (model.belief.memory(b_[:,-2:-1]),reads[:,t:t+1]),cache,audit.carry)[:,0,1]
                     arm.append((lp,cl,visual.float()))
-                rows.append(dict(episode=batch[:,0],reward=rw.cpu().numpy(),end=end.cpu().numpy(),
-                                 **{k:(c-u).cpu().numpy() for k,c,u in zip(("lp","cl","visual"),arm[1],arm[0])}))
+                for u_,c_ in ((arm[0],arm[1]),(arm[2],arm[3])):
+                    rows.append(dict(episode=batch[:,0],ending=batch[:,2]==1,reward=rw.cpu().numpy(),end=end.cpu().numpy(),
+                                     **{k:(c-u).cpu().numpy() for k,c,u in zip(("lp","cl","visual"),c_,u_)}))
     finally:
         eye.published.load_state_dict(served)
         eye.mixture.copy_(share)
@@ -352,7 +361,7 @@ def qualify(model,eye,episodes):
         pick=np.random.default_rng(r["seed"]).integers(len(u),size=(r["bootstrap"],len(u)))
         return dict(mean=float(values.mean()),lower=float(np.quantile(sums[pick].sum(1)/counts[pick].sum(1),.05)),
                     episodes=len(u),events=len(values))
-    alive=~end
-    return dict(visual=lower(cat("visual"),games,np.ones(len(games),bool)),
+    alive,ending=~end,cat("ending")
+    return dict(visual=lower(cat("visual"),games,~ending),ending_visual=lower(cat("visual"),games,ending),
                 reward=lower(lp,each,alive&(rw==0)),changed_reward=lower(lp,each,alive&(rw!=0)),
-                continued=lower(cl,each,alive),termination=lower(cl,each,end))
+                continued=lower(cl,each,alive),termination=lower(cl,each,end),census=census)

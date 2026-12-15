@@ -35,8 +35,11 @@ def run_provenance(cfg) -> dict:
                "saccade/m0.yaml")
     if cfg["fixation"].get("predictive_eye"):
         sources += ("saccade/predictive_eye.py", "saccade/gaze_rollout.py", "saccade/gaze_credit.py")
+    mem = cfg.get("memory")                                              # the place memory's frozen inputs (Codex's review)
+    inputs = (mem["location"], *(f"{mem['sensor']}/{n}" for n in ("s0_train_labels.npz", "s0_dev_labels.npz"))) if mem else ()
     return {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "source_sha256": {p: file_sha256(ROOT / p) for p in sources},
+            "inputs_sha256": {p: file_sha256(ROOT / p) for p in inputs},
             "manifest_sha256": file_sha256(ROOT / cfg["data"]["corpus"] / "manifest.json"),
             "targets_sha256": file_sha256(D.targets_dir(cfg) / "change_targets.npy") if cfg["heads"].get("change_map") else None,
             "torch": str(torch.__version__)}
@@ -47,7 +50,7 @@ def validate_resume(checkpoint, cfg, world_seed, provenance):
     if checkpoint.get("cfg") != cfg or checkpoint.get("world_seed") != world_seed:
         raise ValueError("Resume configuration or world seed differs from the checkpoint")
     saved = checkpoint.get("provenance", {})
-    for key in ("source_sha256", "manifest_sha256", "targets_sha256", "torch"):
+    for key in ("source_sha256", "inputs_sha256", "manifest_sha256", "targets_sha256", "torch"):
         if saved.get(key) != provenance[key]:
             raise ValueError(f"Resume identity differs: {key}")
 
@@ -471,7 +474,16 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
                               "monitor": mon, "encoder_grad_norms": None, "backfilled": True}) + "\n"), log.flush()
         print("monitor (backfilled)", k, json.dumps(mon), flush=True)
         del ck_k, keep
-    t0, u0 = time.time(), st["update"]
+    def snapshot():
+        ck = {"model": model.state_dict(), "opt": opt.state_dict(), "streams": streams.state(), "carry": carry,
+              "cache": cache, "record": record, "place": place, "state": dict(st), "cfg": cfg, "world_seed": world_seed,
+              "provenance": provenance, "rng": {"cpu": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state()}}
+        ck["fixation_controller"] = controller.state() if controller else None
+        return ck
+
+    if checkpoints and not latest.exists():                              # a fresh run's recovery point, before any trace
+        atomic_checkpoint(snapshot(), latest)                            # row: a restart before the first checkpoint
+    t0, u0 = time.time(), st["update"]                                   # resumes (Codex's review, 20261211_ap1_review)
     def record_rows(rows):
         if isinstance(record, dict):
             return {k: v[rows] for k, v in record.items()}
@@ -556,11 +568,8 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
                 controller.refresh(eps, offsets, st["next_ckpt"])
                 log.write(json.dumps({"update": st["update"], "world_eye_refresh": st["next_ckpt"], "seconds": time.time() - tf}) + "\n")
                 log.flush(); t0, u0 = time.time(), st["update"]
-            ck = {"model": model.state_dict(), "opt": opt.state_dict(), "streams": streams.state(), "carry": carry,
-                  "cache": cache, "record": record, "place": place, "state": dict(st, next_ckpt=st["next_ckpt"] + 1), "cfg": cfg, "world_seed": world_seed,
-                  "provenance": provenance,
-                  "rng": {"cpu": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state()}}
-            ck["fixation_controller"] = controller.state() if controller else None
+            ck = snapshot()
+            ck["state"]["next_ckpt"] += 1
             atomic_checkpoint(ck, out_dir / f"ckpt_{st['next_ckpt']:02d}.pt")
             atomic_checkpoint(ck, latest)
             mon = monitor(model, cfg, split["monitor"])

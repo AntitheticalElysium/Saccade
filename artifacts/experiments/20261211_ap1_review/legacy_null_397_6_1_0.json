@@ -1,0 +1,286 @@
+{
+  "args": {
+    "world": "legacy",
+    "head": "null",
+    "episodes": 397,
+    "draws": 6,
+    "reciprocal": true,
+    "memory": false
+  },
+  "seconds": 178.117565968,
+  "canonical": {
+    "visual": {
+      "mean": -2.75947424632772e-11,
+      "lower": 0.0,
+      "episodes": 362,
+      "events": 4320
+    },
+    "reward": {
+      "mean": 9.161576358662771e-11,
+      "lower": 0.0,
+      "episodes": 362,
+      "events": 124914
+    },
+    "changed_reward": {
+      "mean": 0.0,
+      "lower": 0.0,
+      "episodes": 359,
+      "events": 11178
+    },
+    "continued": {
+      "mean": 4.817704828824487e-12,
+      "lower": 0.0,
+      "episodes": 362,
+      "events": 136092
+    },
+    "termination": {
+      "mean": -2.2199123095312245e-10,
+      "lower": 0.0,
+      "episodes": 358,
+      "events": 2148
+    }
+  },
+  "by_cohort": {
+    "interior": {
+      "visual": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2172
+      },
+      "with_place": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2172
+      },
+      "place_minus_bypass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2172
+      },
+      "changed": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 5034
+      },
+      "loss_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 1410
+      },
+      "gain_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 3624
+      },
+      "zero_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 64470
+      },
+      "continued": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 69504
+      },
+      "termination": null
+    },
+    "ending": {
+      "visual": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2148
+      },
+      "with_place": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2148
+      },
+      "place_minus_bypass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2148
+      },
+      "changed": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 6144
+      },
+      "loss_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 3558
+      },
+      "gain_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2586
+      },
+      "zero_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 60444
+      },
+      "continued": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 66588
+      },
+      "termination": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2148
+      }
+    },
+    "pooled": {
+      "visual": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 4320
+      },
+      "with_place": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 4320
+      },
+      "place_minus_bypass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 4320
+      },
+      "changed": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 11178
+      },
+      "loss_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 4968
+      },
+      "gain_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 6210
+      },
+      "zero_reward": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 124914
+      },
+      "continued": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 136092
+      },
+      "termination": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "rows": 2148
+      }
+    }
+  }
+}

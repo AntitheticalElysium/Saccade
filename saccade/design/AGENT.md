@@ -95,8 +95,12 @@ keep improving over its life, carrying what it learns into new tasks.
   - The world's outputs are unchanged when the agent tokens change.
 - **Open, once it works.** Two readings:
   - agent tokens reading the denoiser's inputs only, against its activations, with the same weights (Codex: what the
-    computation adds);
+    computation adds). A first, weaker form (`20261216_aw1_readouts`, frozen world 1, imitation only): a readout of the
+    last block added nothing over the inputs, with fits differing more than arms. It read one layer and couldn't adapt,
+    so the full reading waits for the motor tokens themselves (decision 3 item 8);
   - the decision gain against the awake cost.
+- **AW1's motor tokens** (decision 3 item 8): one per frame, with their own weights layer for layer (π0's action
+  expert), reading the world's keys and values without gradient while the goal-shaping default holds.
 
 ## Decision 2: dreaming (agreed 11-22 and 11-23)
 
@@ -196,6 +200,7 @@ track; they don't shape this design (the user, 11-22).
         It becomes the drive's definition once memory demonstrably carries glimpse content forward. Decision 6 now
         stores fine tokens and where the eye looked.
    - **While watching:** the information drive, plus the information the glimpse adds to the demonstrated action.
+     (AW1, 12-17: AP1's predictive teacher continues; the action credit is measured at weight zero, item 8.)
    - **The rest:**
      - a 0.2 / 49 uniform floor;
      - one dimensionless weight between the drives, judged by what it does to gaze and real decisions at the same
@@ -283,6 +288,95 @@ track; they don't shape this design (the user, 11-22).
      coordinates, the memory's benefit kept (−55.6% / −55.1% against empty).
    - **Outside AP1:** motor tokens and imitation (watching), dreams, the relevance drive. A direct place-memory read for
      the eye has a measured case only where two similar views need different actions (`MEMORY_DIALOGUE_20261210.md`).
+8. **AW1, the watching run (the user, 12-17; written for Codex's review before any code).** Stage 2 above, from AP1
+   world 1's last checkpoint (`artifacts/saccade_ap1/p1_world1/ckpt_10.pt`). Decision 4 put watching in P1's last 10%;
+   AP1 ran without motor tokens, so AW1 follows it instead, for the same length.
+   - **What continues unchanged:**
+     - the world's P1 losses on the corpus streams, from checkpoint 10's saved state (streams, Mamba carry, record,
+       stores), 16 streams of 256 steps as in AP1's second half;
+     - its optimizer: groups, moments and the rates its schedule ended at (the world 1e-5, the encoder 3e-6; the
+       fine-tune rule, 11-19);
+     - the eye: its teacher, the 80/20 acquisition and the corrected release rule (item 7). v3521 stays served until a
+       candidate passes (Codex's 24 draws: the slow and refreshed variants were credibly worse, `20261216_eye_finetune`).
+   - **Added 1: motor tokens inside the world's pass** (decision 1).
+     - **Count:** one per frame. Dreamer 4 does not state its count; both public reimplementations default to one
+       (nicklashansen/dreamer4 `n_agent`, edwhu/dreamer4-jax).
+     - **Their own weights, layer for layer with the world's eight blocks:** the world's block design at width 256 and
+       four heads, so they attend to the world's keys and values. MLP hidden 172, a quarter of the world's. About 6.3 M
+       parameters (the world: 17.0 M). This is π0's action expert (arXiv 2410.24164): "a separate set of weights for
+       the robotics-specific (action and state) tokens led to an improvement in performance"; the two sets interact
+       only through attention.
+     - **What they attend to:** at every layer, every token of their frame, the glimpse included (spatial layers), and
+       every token of the window's earlier frames (temporal layers). Nothing attends to them, so the world's outputs
+       don't depend on them (Dreamer 4 3.3: "crucial for avoiding causal confusion").
+     - **No gradient into the world.** The world's keys and values reach the motor stream detached, and so does the
+       belief it reads, so the motor's losses train only its own weights. This is the goal-shaping default on hold
+       since 11-22 (Parked). Dreamer 4 instead finetunes the world with the cloning loss, and the JAX reimplementation
+       does too, "to prevent collapse". Whether imitation may shape the world is the user's call when goal shaping
+       resumes; lifting it removes the detach.
+     - **Input:** a learned embedding plus a linear read of the corrected belief, Mamba's state after the frame's
+       percept and before its action (Codex's motor readouts read the same; it never contains the action being
+       predicted). **Conditioning:** the glimpse group's, signal level and previous action, as the glimpse tokens get.
+     - **Imitation:** Dreamer 4's Eq. 9 policy term, multi-token prediction of length 8: a small MLP with one output
+       layer per distance, the sum over n = 0..7 of −log p(a_{t+n} | h_t). Each target is masked separately by the
+       collector's exogenous flag (regenerated from the seed tree, `saccade/eval/labels.py`; 29% of TRAIN transitions
+       are exogenous), by the episode's end and by the chunk's end. The flag is the corpus's annotation of which
+       actions are the expert's; no simulator state is read.
+     - **Where they train:** where Dreamer 4 trains them, in the training pass on the frames' noisy representations,
+       while the video loss continues ("the representations are noisy and we continue to apply the video prediction
+       loss"). **Acting:** the context pass on each finished frame; Mamba takes the frame's percept first, so the motor
+       stream reads the corrected belief, then the chosen action enters Mamba.
+     - **Why inside rather than a readout** (12-17, the user; Claude had proposed a readout):
+       - Codex's frozen readouts of the world's last block added nothing to imitation over its inputs
+         (`20261216_aw1_readouts`). That test read one layer, the one nearest the output, on frozen weights, judged by
+         imitation alone. Diffusion networks keep their most readable features in middle layers (Xiang et al. 2023).
+         Split by action type its readouts show no consistent pattern, and fits differ more than arms.
+       - Dreamer 4: cloning from the world model's representations beat cloning from scratch and from Gemma 3, the gap
+         growing with the milestone's difficulty.
+       - AP1's look head reads the world's computation too: the frame through all eight blocks (`gaze_rollout.py`).
+       - The motor stream's first layer sees the same inputs the readout used, so the readout is a special case.
+   - **Added 2: the movement head** (decision 6 item 8). Codex's form (`20261216_aw1_readouts`):
+     - a query made from the command attends over the frame's 95 tokens at the last block and gives a categorical over
+       the sensed displacements of the training data (Classic: five); 0.42 M parameters; no gradient into the world;
+     - warm-started from Codex's fit on world 1 (mixed early and late exposure: 1,023 of 1,024 simulator forks; dreams'
+       position after 15 steps 60.2% → 68.5%);
+     - trained on every transition's sensed displacement, blocked moves and exogenous actions included;
+     - observed awake. AW1 doesn't dream, so here it is only trained and measured; AL1 samples it.
+     - It trains in the training pass like the motor stream. Build check: on Codex's 1,024 forks at the context signal
+       it must match its warm start; otherwise it trains on the context pass's tokens, as Codex's did.
+   - **Added 3, if its S1 and dream panels pass: the learned place read** (`20261217_learned_place_read`). Each aligned
+     cell reads the blend of every earlier view that passes the null, weighted by a · match + b · log age. The two
+     numbers start at world 1's fit (+0.84, −1.68: a view's weight falls as about age^−1.7) and keep learning from G1.
+   - **The new modules' rate:** decision 6 item 7's fine-tune rule, extended from the memory to every new module: their
+     own group at 15× the backbone's final rate (1.5e-4), warm-up, then cosine to 0.1 over the run (World-T3 App. C.3).
+   - **Off:** the eye's action credit (item 4's watching drive) stays at weight zero and is measured: the demonstrated
+     action's log-probability with the real glimpse against the same window at periphery acuity. No dreams, value or
+     reference policy yet (stage 3).
+   - **Budget:** 2.56 M frames, 625 updates. Imitation monitored at each quarter; the eye's release at the end. AP1's
+     last updates took 8.3 s, so about 1.5 h before the added costs. The values go in a `watching` block of
+     `saccade/m0.yaml`, each with its source.
+   - **Build checks before launch:**
+     - the world's outputs bit-identical with and without the motor stream;
+     - the motor logits identical when the predicted action, every later action and every later frame change;
+     - no world parameter receives a gradient from the motor or movement losses;
+     - swapping the current crop leaves the look's logits identical (decision 1);
+     - the training pass and the streamed context pass give the same motor logits at matched inputs and level;
+     - the exogenous flags line up with the corpus: the label file's actions equal the corpus's on every TRAIN
+       transition;
+     - the update's cost against AP1's 8.3 s, profiled.
+   - **The judge** (readings after the run; decisions with the user):
+     - held-out imitation on DEV, next action and all eight distances, by action type, on Codex's 96-game panel (its
+       frozen readouts: 1.429 nats from inputs, 1.439 from the world);
+     - live play from 320 fresh resets for 256 steps, discount 0.997, with the published eye (Codex's harness,
+       `20261217_memory_in_action`), against the demonstrations at 10% and 25% random actions (13.26 and 10.64 over
+       the same horizon on DEV) and Codex's best frozen policy (10.72);
+     - per-achievement success, the retained-skill panel the reference inherits at handover;
+     - memory in use on visited states: return with the place memory emptied, or another game's;
+     - the world after AW1 against world 1 on S1, for drift;
+     - the movement head on the forks and the dream panel;
+     - the eye's action-credit reading.
+   - **Open, for Codex's review:** the motor stream's size (one token, MLP 172: working values); whether the movement
+     head trains on noisy or context tokens (the build check decides).
 
 ## Decision 4: the life cycle (agreed 11-23; the numbers provisional until measured)
 
@@ -413,6 +507,13 @@ supersedes the frame read below (11-26), kept as history.
      **Ties route** (the user, 12-03, `20261203_tie_rule`): on the four-store weights, routing exact ties lowered the
      error at those cells by 2.0% [1.4, 2.7] and on the whole frame by 0.86%. The gain is about 4x larger when the
      recent sighting is 5–8 frames back, reachable only through both temporal layers.
+     - **Which earlier pose (12-17).** Many poses see the same cell. Their scores differ only by the learned camera
+       offsets' residuals (median gap between the best and the second 0.0013 in the normalised score), so time plays
+       no part in which view is read: 135 of 568 changed cells were read from a view that never saw the change (Codex,
+       `20261217_memory_in_action`). Under test (`20261217_learned_place_read`, the user: learned, not a recency
+       rule): the blend of every earlier view passing the null, weighted by a · match + b · log age, both trained by
+       G1. On frozen world 1 it learned +0.84, −1.68 (graded recency) and lowered G1 by 1.6% [1.3, 2.0]; an even blend
+       alone, 1.1%. S1 and a dream panel decide.
    - **Native:** at the frame's own pose, only where that pose was first seen at least window + 1 frames earlier.
    - **Otherwise empty:** the store's prior W2^(0) at the frame's pose, which is what an empty store reads.
    - **Cells that aren't world cells** (the status rows, lighting) always take the native read.
@@ -431,7 +532,8 @@ supersedes the frame read below (11-26), kept as history.
      from the displacement its spatial RoPE is given (Codex's 12-16 localisation: 59/64 moves with the displacement in
      RoPE alone, 2/64 in the memory alone). So a dream needs the displacement drawn before the view. **If it is
      added, it is part of the world, one component awake and dreaming (the user, 12-16):** the world predicts its next
-     motion sense as it predicts its next frame, observed awake and sampled in a dream;
+     motion sense as it predicts its next frame, observed awake and sampled in a dream. AW1 adds it in Codex's form
+     (decision 3 item 8); the next AP1 trains it from the start;
    - an FP32 value solve (kept FP64);
    - the cost of the aligned read as poses accumulate (it scores every earlier pose of the episode).
 
@@ -750,9 +852,9 @@ missions. It is the lifetime judge's protocol with natural changes instead of ed
 
 | Decision | Status | Built |
 |---|---|---|
-| 1. The choice faculty | Agreed 11-22; physical tokens read earlier frames' glimpses 12-03 | The past-glimpse route; the look token as a readout (AP1, 12-10). No motor tokens |
+| 1. The choice faculty | Agreed 11-22; physical tokens read earlier frames' glimpses 12-03; motor tokens' form for AW1 12-17 | The past-glimpse route; the look token as a readout (AP1, 12-10). Motor tokens designed (decision 3 item 8), not built |
 | 2. Dreaming | Agreed 11-22 / 11-23 | No |
-| 3. How each part learns | Agreed 11-23; AP1's recipe locked 12-10 (item 7); releases revised 12-16 | AP1 pretraining (world and eye) canonical 12-10; AP1 world 1 ran 12-15..16 (S1 done) |
+| 3. How each part learns | Agreed 11-23; AP1's recipe locked 12-10 (item 7); releases revised 12-16; AW1 written 12-17 (item 8, Codex's review pending) | AP1 pretraining (world and eye) canonical 12-10; AP1 world 1 ran 12-15..16 (S1 done) |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
 | 6. Place memory | Locked 11-24; simplified 11-25; current form 12-03: World-T3 stores with the learned correspondence and the support rule, four shared stores | Fine-tuned into P1.5 (`20261202_t3_shared_stores`); canonical in `saccade/model.py` 12-03 |

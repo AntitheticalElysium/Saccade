@@ -13,7 +13,7 @@ All arms start from checkpoint 6 (60%, v3521 just released) and run one interval
 
 | Arm | Change |
 |---|---|
-| control | none: a rerun of the original interval |
+| control | the original run's checkpoint-7 candidate v4146 (no rerun, the user 12-16) |
 | slow | eye learning rate after its first release a quarter: 2e-4 to 5e-5 |
 | refresh | the 608-site rehearsal anchor re-scored by the checkpoint-6 world (features and labels, all 49 windows); normalization kept |
 
@@ -22,8 +22,11 @@ only the candidate's training differs.
 
 **Resume is not bitwise deterministic** (`run/determinism.log`).
 - After 25 updates the data are identical but G1 differs by 0.13% and the eye's packet losses differ more.
-- So the original run is a second, independent control. Original against the control rerun measures rerun noise. An
-  arm's effect must exceed it.
+
+**The control is the original run's checkpoint 7 (v4146), the user's call (12-16): "don't bother with control".**
+- The control rerun was stopped after about 50 updates.
+- Rerun noise is therefore not measured. An arm's difference from v4146 includes it.
+- The within-interval drift of the control is unavailable; only its endpoint is.
 
 ## Readings (evaluate.py)
 

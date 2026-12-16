@@ -1,0 +1,46 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+opportunities {'zombies': 300, 'cows': 300, 'skeletons': 300, 'arrows': 300, 'none': 300}
+encoded 0/1009
+encoded 200/1009
+encoded 400/1009
+encoded 600/1009
+encoded 800/1009
+encoded 1000/1009
+S1 replay 1 groups 102 of 1496 elapsed 24.8
+S1 replay 2 groups 203 of 1496 elapsed 48.9
+S1 replay 3 groups 299 of 1496 elapsed 73.4
+S1 replay 4 groups 404 of 1496 elapsed 97.1
+S1 replay 5 groups 502 of 1496 elapsed 118.7
+S1 replay 6 groups 588 of 1496 elapsed 137.4
+S1 replay 7 groups 679 of 1496 elapsed 156.4
+S1 replay 8 groups 756 of 1496 elapsed 173.2
+S1 replay 9 groups 828 of 1496 elapsed 189.2
+S1 replay 10 groups 906 of 1496 elapsed 204.6
+S1 replay 11 groups 978 of 1496 elapsed 218.1
+S1 replay 12 groups 1047 of 1496 elapsed 231.8
+S1 replay 13 groups 1111 of 1496 elapsed 243.9
+S1 replay 14 groups 1169 of 1496 elapsed 255.4
+S1 replay 15 groups 1224 of 1496 elapsed 265.6
+S1 replay 16 groups 1280 of 1496 elapsed 274.7
+S1 replay 17 groups 1328 of 1496 elapsed 282.8
+S1 replay 18 groups 1376 of 1496 elapsed 291.1
+S1 replay 19 groups 1422 of 1496 elapsed 297.2
+S1 replay 20 groups 1460 of 1496 elapsed 302.7
+S1 replay 21 groups 1495 of 1496 elapsed 307.0
+S1 replay 22 groups 1496 of 1496 elapsed 307.9
+zombies: all       real:0.977 pass 1:0.830 pass 2:0.850 pass 3:0.887 pass 4:0.897 final:0.897 tau0.25:0.823 tau0.5:0.900 tau0.75:0.940
+zombies: day       real:0.988 pass 1:0.907 pass 2:0.914 pass 3:0.963 pass 4:0.969 final:0.969 tau0.25:0.907 tau0.5:0.969 tau0.75:0.988
+zombies: night     real:0.964 pass 1:0.739 pass 2:0.775 pass 3:0.797 pass 4:0.812 final:0.812 tau0.25:0.725 tau0.5:0.819 tau0.75:0.884
+cows: all          real:0.953 pass 1:0.263 pass 2:0.533 pass 3:0.820 pass 4:0.853 final:0.853 tau0.25:0.577 tau0.5:0.873 tau0.75:0.937
+cows: day          real:0.969 pass 1:0.259 pass 2:0.560 pass 3:0.886 pass 4:0.917 final:0.917 tau0.25:0.622 tau0.5:0.938 tau0.75:0.964
+cows: night        real:0.925 pass 1:0.271 pass 2:0.486 pass 3:0.701 pass 4:0.738 final:0.738 tau0.25:0.495 tau0.5:0.757 tau0.75:0.888
+skeletons: all     real:0.920 pass 1:0.170 pass 2:0.337 pass 3:0.657 pass 4:0.723 final:0.723 tau0.25:0.367 tau0.5:0.707 tau0.75:0.837
+skeletons: day     real:0.994 pass 1:0.194 pass 2:0.424 pass 3:0.818 pass 4:0.873 final:0.873 tau0.25:0.491 tau0.5:0.903 tau0.75:0.994
+skeletons: night   real:0.830 pass 1:0.141 pass 2:0.230 pass 3:0.459 pass 4:0.541 final:0.541 tau0.25:0.215 tau0.5:0.467 tau0.75:0.644
+arrows: all        real:0.720 pass 1:0.277 pass 2:0.287 pass 3:0.260 pass 4:0.287 final:0.287 tau0.25:0.277 tau0.5:0.283 tau0.75:0.450
+arrows: day        real:0.774 pass 1:0.375 pass 2:0.363 pass 3:0.345 pass 4:0.369 final:0.369 tau0.25:0.369 tau0.5:0.387 tau0.75:0.577
+arrows: night      real:0.652 pass 1:0.152 pass 2:0.189 pass 3:0.152 pass 4:0.182 final:0.182 tau0.25:0.159 tau0.5:0.152 tau0.75:0.288
+none: all          real:0.000 pass 1:0.000 pass 2:0.000 pass 3:0.003 pass 4:0.003 final:0.003 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000
+none: day          real:0.000 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.000 final:0.000 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000
+none: night        real:0.000 pass 1:0.000 pass 2:0.000 pass 3:0.013 pass 4:0.013 final:0.013 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000

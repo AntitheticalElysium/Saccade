@@ -141,6 +141,11 @@ track; they don't shape this design (the user, 11-22).
    - A dream runs on copies of the belief, the record, the context and the place memory (an overlay). It writes back
      only learning.
    - A start is a coherent snapshot, computed by the weights that roll the branch forward.
+   - **Everything is carried from the episode's start, never rebuilt from a recent window** (12-16, required of every
+     dream evaluation as well). Codex's AP1 dreams warmed up on the last 96 real frames and forgot achievements already
+     paid for: carrying Mamba's state from the start cut 15-step return error by 35% (0.295 to 0.193) and optimism
+     from +0.20 to +0.07 (`20261216_ap1_stability`). Mamba holds which actions already paid, hundreds of steps on
+     (`MEMORY.md` there).
 7. **Replay and dreaming are different jobs.** A dream can't teach the world what it doesn't already predict. An
    offline period replays real experience for the world and dreams for the choice.
 8. **The eye in dreams is targeted.** It practises as in REM sleep, and trains on dream returns once look schedules
@@ -170,6 +175,10 @@ track; they don't shape this design (the user, 11-22).
    - **Real experience:** PMPO on signed real advantages from recent segments, both signs. Positive-only
      self-imitation credits lucky actions (14.45% at 15 steps; Codex).
    - **Demonstrations and corrections** that arrive later go to plain imitation.
+   - **Who can be watched (the user, 12-16).** In Classic, the corpus's expert. Beyond it, any competent demonstrator:
+     a scripted or human-driven one, or an earlier generation of Saccade itself. An agent trained in one mission or body
+     becomes the watched expert for the next, so competence passes between generations as well as within a life. Its
+     mistakes are inherited with its skill, so the reference's life cycle above applies to it as to any expert.
 3. **The value:** dreamed and real-replay λ-returns, through its own weights, with DreamerV3's slow regulariser and a
    held-out check against real continuations.
 4. **The look: two drives from the system's own signals.** Gaze has no demonstrations, and nothing imitates a formula.
@@ -246,7 +255,26 @@ track; they don't shape this design (the user, 11-22).
      scored in both assignments (reciprocal pairs, Codex's review 12-11: a neutral eye cancels exactly). One-sided 95%
      episode-clustered lower bounds per cohort: ordinary visual credit (interior windows), ordinary and changed reward,
      continued play and termination. The outcome guards allow at most a 1% geometric likelihood loss, the visual guard 0.0002 nats per RGB
-     value. A pass serves the candidate; a failure keeps the served head and share.
+     value.
+     - **The served head is tested too (12-16, Codex's audit `20261216_ap1_integration` / `_stability`).** It runs on
+       the candidate's tapes, so the two heads differ only by their weights. The candidate is served when it passes
+       every guard against uniform and is not credibly worse than the served head: no cohort's one-sided 95% upper
+       bound below minus its margin. AP1 world 1's final candidate passed every outcome guard against uniform yet was
+       worse than the served head on terminations: −0.038, upper bound −0.019 (this procedure; Codex's separate DEV
+       panel: −0.081 [−0.151, −0.028]). Replayed at checkpoints 2–10 (`20261216_eye_finetune`), it reproduces every
+       logged candidate reading exactly and changes one decision: checkpoint 4's v2271 would have been refused,
+       visual −0.0021 (upper −0.00029) against v1021. The served head was never credibly worse than uniform.
+     - **Otherwise the served head and share stay,** unless the served head is itself credibly worse than uniform the
+       same way, which returns acquisition to uniform. Before 12-16 the served head was never retested as the world
+       moved on.
+     - **An inconclusive candidate** (a lower bound short of its margin, no harm shown) keeps the served head.
+       - The visual SE (about 0.00065 against the 0.0002 margin) comes mostly from sampling within games: an
+         estimated 72–93% across four heads, from only three reciprocal pairs (Codex, `20261216_ap1_stability/
+         precision.json`). More draws would narrow it: v6021's lower bound rose from −0.00145 to −0.00042 to −0.00029
+         at two, four and six draws.
+       - A predeclared extension of the draws for inconclusive cases is worth studying (Codex, 12-16). Until then,
+         no further draws are taken. (12-16 correction: this item first said most of the variance lay between
+         games, which inverted Codex's decomposition.)
      - Why 80, not 40: the earlier tail counts paired the arms' uniform draws. Against an independent uniform tape,
        large losses stay flat from 40% to 100% (48, 50, 48 of 4,384) while large gains rise (57, 65, 78).
    - **Speed:** fused CUDA kernels for the training pass and the look pass (Liger-style operator fusion, FlashAttention's
@@ -399,7 +427,11 @@ supersedes the frame read below (11-26), kept as history.
      App. C.3), and the rest continues its optimizer. That 15x is World-T3's memory stage: new modules added to a
      trained backbone running at its fine-tuning rate.
 8. **Open:**
-   - motion in dreams (every result so far uses recorded motion);
+   - motion in dreams (every result so far uses recorded motion). AP1 world 1's denoiser takes all visible self-motion
+     from the displacement its spatial RoPE is given (Codex's 12-16 localisation: 59/64 moves with the displacement in
+     RoPE alone, 2/64 in the memory alone). So a dream needs the displacement drawn before the view. **If it is
+     added, it is part of the world, one component awake and dreaming (the user, 12-16):** the world predicts its next
+     motion sense as it predicts its next frame, observed awake and sampled in a dream;
    - an FP32 value solve (kept FP64);
    - the cost of the aligned read as poses accumulate (it scores every earlier pose of the episode).
 
@@ -683,13 +715,44 @@ event teach the world to read it?
 - **New situations:** new rules inside Classic first. Full Craftax later, which is also the eye's real test, since
   Classic at 3x3 acuity gives the eye little information work.
 
+## The rover (the user, 12-16)
+
+After Craftax, Saccade lives as a simulated rover: AP1, AW1 and AL1 on Earth, then missions to other worlds. Each world
+changes what a learner must adapt to: light for charging, gravity, terrain, weather. The body changes a little between
+missions. It is the lifetime judge's protocol with natural changes instead of edited rules.
+
+- **Agreed:**
+  - **Worlds:** Earth, then the Moon, Mars and Titan. The order of the Moon and Mars is open:
+    - from Earth, Mars is the gentler step: air that fills shadows, a 24 h 40 min day, 0.38 g;
+    - the Moon brings a black sky, hard shadows, 1/6 g and two-week nights.
+  - **Fixed across worlds:** the task family (stay powered, reach places, gather samples, avoid traps) and the
+    sensors, so competence stays comparable.
+  - **The body:** a simple rover we design. No arms or legs until a real platform supports them. Each mission adds a
+    few changes its environment justifies, for example:
+    - headlights on the Moon (VIPER);
+    - a radioisotope source instead of solar on Titan, and possibly flight (Dragonfly);
+    - a radiation vault and an arm on Europa (the Europa Lander study).
+
+    Each change tests continual learning.
+  - **Visuals:** no photorealism. The priorities are scale (worlds large enough that memory matters) and real features
+    and events: day and night, dust storms and dust devils, soft sand, sharp rocks and wheel wear, methane rain.
+  - **The eye's computational advantage** is measured if compute allows: a periphery plus a steerable fovea against
+    full resolution. Real rovers pair wide navigation cameras with a zoom mast camera.
+  - **Data:** AP1 on general driving (the rover moving around, not task-specific); AW1 watches an expert, possibly an
+    earlier Saccade generation (decision 3, motor choice).
+- **Open:**
+  - the fast channel (decision 7). Its premise failed in Classic, which gives it little to adapt to; a persistent world
+    with a wearing body and changing conditions gives it a job;
+  - where AL1's first proof and its lifetime judge run (Classic or the rover);
+  - the continuous-pose form of the place memory and spatial RoPE that a rover needs.
+
 ## Status
 
 | Decision | Status | Built |
 |---|---|---|
 | 1. The choice faculty | Agreed 11-22; physical tokens read earlier frames' glimpses 12-03 | The past-glimpse route; the look token as a readout (AP1, 12-10). No motor tokens |
 | 2. Dreaming | Agreed 11-22 / 11-23 | No |
-| 3. How each part learns | Agreed 11-23; AP1's recipe locked 12-10 (item 7) | AP1 pretraining (world and eye) canonical 12-10; not yet run from scratch |
+| 3. How each part learns | Agreed 11-23; AP1's recipe locked 12-10 (item 7); releases revised 12-16 | AP1 pretraining (world and eye) canonical 12-10; AP1 world 1 ran 12-15..16 (S1 done) |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
 | 6. Place memory | Locked 11-24; simplified 11-25; current form 12-03: World-T3 stores with the learned correspondence and the support rule, four shared stores | Fine-tuned into P1.5 (`20261202_t3_shared_stores`); canonical in `saccade/model.py` 12-03 |

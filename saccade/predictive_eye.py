@@ -1,9 +1,10 @@
 """AP1's predictive eye at the P1 controller boundary (AGENT.md decision 3 item 7).
 
 The candidate look head learns throughout from the teacher's sparse counterfactual credit (gaze_credit.py), in shadow
-until a release serves it. At each checkpoint the current candidate is tested at the inference share against an
-independent uniform tape on held-out windows (qualify); a pass serves it. From the first release, training acquisition
-mixes the served head's distribution at learned_share with uniform.
+until a release serves it. At each checkpoint the current candidate and the served head are tested at the inference
+share on held-out windows (qualify), against an independent uniform tape and against each other; a candidate that
+passes against uniform and is not worse than the served head is served (release). From the first release, training
+acquisition mixes the served head's distribution at learned_share with uniform.
 """
 from copy import deepcopy
 from pathlib import Path
@@ -89,22 +90,37 @@ class Controller:
 
     @torch.no_grad()
     def release(self,model,episodes,frames):
-        """At a checkpoint: test the current candidate (qualify); a pass serves it, and the first switches training
-        acquisition to learned_share. A failure keeps the served head and share. Logged in predictive_gaze.jsonl."""
+        """At a checkpoint: the candidate and the served head, each against uniform on the current world and against
+        each other on the same tapes (qualify; Codex, 20261216_ap1_integration and _stability). The candidate is served
+        when it passes every guard against uniform and is not credibly worse than the served head: no cohort's upper
+        bound below minus its margin. Otherwise the served head stays, unless it is now credibly worse than uniform the
+        same way, which returns training acquisition to uniform. An inconclusive candidate (a lower bound short of its
+        margin, no harm shown) keeps the served head, with no further draws until a predeclared extension is studied:
+        most of the visual variance is sampling within games, so more draws would narrow it (Codex's precision.json).
+        The first serving switches acquisition to learned_share.
+        Logged in predictive_gaze.jsonl."""
         if not self.initialized:
             return None
         r=self.settings["release"]
+        margin=lambda k:r["visual_margin"] if k=="visual" else r["outcome_margin"]
         readings=qualify(model,self,episodes)
-        passed=all(readings[k] is not None and readings[k]["lower"]>=-(r["visual_margin"] if k=="visual" else r["outcome_margin"])
-                   for k in GUARDS)
+        worse=lambda q:q is not None and any(q[k] is not None and q[k]["upper"]<-margin(k) for k in GUARDS)
+        passed=all(readings["candidate"][k] is not None and readings["candidate"][k]["lower"]>=-margin(k) for k in GUARDS) \
+            and not worse(readings["versus"])
+        status=("served" if passed else "worse than the served head" if worse(readings["versus"]) else
+                "worse than uniform" if worse(readings["candidate"]) else "inconclusive")
         if passed:
             self.published.load_state_dict(self.candidate.state_dict())
             self.served_version=self.version
             self.mixture.fill_(self.settings["learned_share"])
+        elif worse(readings["served"]):
+            self.served_version=0
+            self.mixture.zero_()
+            status+="; served head withdrawn"
         with self.log.open("a") as f:
-            f.write(json.dumps(dict(release_frames=frames,version=self.version,passed=passed,
+            f.write(json.dumps(dict(release_frames=frames,version=self.version,passed=passed,status=status,
                                     served_version=self.served_version,readings=readings))+"\n")
-        print("eye release",json.dumps(dict(frames=frames,version=self.version,passed=passed,readings=readings)),flush=True)
+        print("eye release",json.dumps(dict(frames=frames,version=self.version,status=status,readings=readings)),flush=True)
         return passed
 
     def state(self):
@@ -275,10 +291,12 @@ def qualify(model,eye,episodes):
     a neutral eye cancels exactly. Scored per look: the forecasts of the next reward and of continuation; at the last
     look, the teacher's future visual credit for a probe window the arms share (gaze_credit.scores). Neither arm reads
     the place memory: the visual credit is the store-free diagnostic, labelled as such. The ordinary visual guard reads
-    interior windows (an ending window's last look forecasts a terminal frame, logged as ending_visual). Returns per
-    cohort the mean candidate-minus-uniform difference and its one-sided 95% lower bound, resampling episodes, and the
-    panel's census."""
+    interior windows (an ending window's last look forecasts a terminal frame, logged as ending_visual). Once a head is
+    served it runs too, on the candidate's tapes, so the two heads differ only by their weights. Returns per cohort the
+    mean difference and its one-sided 95% bounds, resampling episodes: candidate minus uniform, served minus uniform
+    and candidate minus served (None before the first release), and the panel's census."""
     r,cfg,dev,den=eye.settings["release"],eye.cfg,eye.device,model.denoiser
+    share=eye.settings["inference_share"]
     warm,n=r["warm"],cfg["data"]["streams"]
     L=warm+r["looks"]+1
     tc=cfg["edm"]["shortcut"]["context_signal"]
@@ -294,10 +312,12 @@ def qualify(model,eye,episodes):
     roots=np.array(roots[:census["kept"]])
     autocast=torch.autocast(dev.type,torch.bfloat16,enabled=cfg["p1"]["precision"]=="bf16_autocast")
     fields=("reward","terminated","action")
-    served,share=deepcopy(eye.published.state_dict()),eye.mixture.clone()
+    served,mixture=deepcopy(eye.published.state_dict()),eye.mixture.clone()
+    heads=[(0.,None,0),(share,deepcopy(eye.candidate.state_dict()),1),(0.,None,1),(share,None,0)]
+    if eye.served_version:                                              # the served head on the same tapes
+        heads+=[(share,served,1),(share,None,0)]
     rows=[]
     try:
-        eye.published.load_state_dict(eye.candidate.state_dict())
         for pair in range(r["draws"]//2):
             for b in range(0,len(roots),n):
                 batch,seed=roots[b:b+n],r["seed"]*1_000_003+pair*10_007+b
@@ -323,8 +343,10 @@ def qualify(model,eye,episodes):
                 pc,vc,ng=noise
                 t,past=L-2,slice(L-10,L-2)
                 rw,end=d["reward"][:,warm+1:],d["terminated"][:,warm+1:]
-                arm=[]                                                  # uniform A, candidate B, uniform B, candidate A
-                for share_,tape in zip((0.,eye.settings["inference_share"])*2,tapes[[0,1,1,0]]):
+                arm=[]                          # uniform A, candidate B, uniform B, candidate A (+ served B, served A)
+                for share_,head,tape in ((s,h,tapes[i]) for s,h,i in heads):
+                    if head is not None:
+                        eye.published.load_state_dict(head)
                     eye.mixture.fill_(share_)
                     audit=Trace(t)
                     choice,_=eye.rollout(d,warm,carry,belief,model.record.zero(n,dev),tape,tc,seed,audit)
@@ -343,15 +365,18 @@ def qualify(model,eye,episodes):
                                          choice[:,-1:],probe,seed,(pc[:,t:t+1],ng[:,t:t+1],vc[:,t:t+1]),
                                          (model.belief.memory(b_[:,-2:-1]),reads[:,t:t+1]),cache,audit.carry)[:,0,1]
                     arm.append((lp,cl,visual.float()))
-                for u_,c_ in ((arm[0],arm[1]),(arm[2],arm[3])):
-                    rows.append(dict(episode=batch[:,0],ending=batch[:,2]==1,reward=rw.cpu().numpy(),end=end.cpu().numpy(),
-                                     **{k:(c-u).cpu().numpy() for k,c,u in zip(("lp","cl","visual"),c_,u_)}))
+                for j,(u_,c_) in enumerate(((arm[0],arm[1]),(arm[2],arm[3]))):
+                    row=dict(episode=batch[:,0],ending=batch[:,2]==1,reward=rw.cpu().numpy(),end=end.cpu().numpy(),
+                             **{k:(c-u).cpu().numpy() for k,c,u in zip(("lp","cl","visual"),c_,u_)})
+                    if len(arm)>4:
+                        row.update({"served_"+k:(s-u).cpu().numpy() for k,s,u in zip(("lp","cl","visual"),arm[4+j],u_)})
+                    rows.append(row)
     finally:
         eye.published.load_state_dict(served)
-        eye.mixture.copy_(share)
+        eye.mixture.copy_(mixture)
     cat=lambda k:np.concatenate([q[k] for q in rows])
-    games,lp,cl,rw,end=cat("episode"),cat("lp"),cat("cl"),cat("reward"),cat("end")
-    each=np.repeat(games,lp.shape[1])
+    games,rw,end,ending=cat("episode"),cat("reward"),cat("end"),cat("ending")
+    each,alive=np.repeat(games,rw.shape[1]),~end
 
     def lower(values,ids,keep):
         values,ids=values.reshape(-1)[keep.reshape(-1)],ids[keep.reshape(-1)]
@@ -360,9 +385,15 @@ def qualify(model,eye,episodes):
             return None
         sums,counts=np.bincount(inv,values,len(u)),np.bincount(inv,minlength=len(u))
         pick=np.random.default_rng(r["seed"]).integers(len(u),size=(r["bootstrap"],len(u)))
-        return dict(mean=float(values.mean()),lower=float(np.quantile(sums[pick].sum(1)/counts[pick].sum(1),.05)),
-                    episodes=len(u),events=len(values))
-    alive,ending=~end,cat("ending")
-    return dict(visual=lower(cat("visual"),games,~ending),ending_visual=lower(cat("visual"),games,ending),
-                reward=lower(lp,each,alive&(rw==0)),changed_reward=lower(lp,each,alive&(rw!=0)),
-                continued=lower(cl,each,alive),termination=lower(cl,each,end),census=census)
+        low,high=np.quantile(sums[pick].sum(1)/counts[pick].sum(1),[.05,.95])
+        return dict(mean=float(values.mean()),lower=float(low),upper=float(high),episodes=len(u),events=len(values))
+
+    def cohorts(lp,cl,visual):
+        return dict(visual=lower(visual,games,~ending),ending_visual=lower(visual,games,ending),
+                    reward=lower(lp,each,alive&(rw==0)),changed_reward=lower(lp,each,alive&(rw!=0)),
+                    continued=lower(cl,each,alive),termination=lower(cl,each,end))
+    c=[cat(k) for k in ("lp","cl","visual")]
+    if "served_lp" not in rows[0]:
+        return dict(candidate=cohorts(*c),served=None,versus=None,census=census)
+    s=[cat("served_"+k) for k in ("lp","cl","visual")]
+    return dict(candidate=cohorts(*c),served=cohorts(*s),versus=cohorts(*(a-b for a,b in zip(c,s))),census=census)

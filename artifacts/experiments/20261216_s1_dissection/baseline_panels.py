@@ -58,9 +58,9 @@ def world(name, run):
     target, masks = AM.panels(Ldv, ids, ts[:n])
     real_ok = AM.terrain(reader, p[:n], v[:n], S1.DEV) == target
     gen_ok = AM.terrain(reader, gen["p"][:n], gen["v"][:n], S1.DEV) == target
-    mse = (gen["p"][:n, :63].float() - p[:n, :63].float()).square().mean(-1).numpy()
+    mse = (gen["p"][:n, :63].float() - p[:n, :63].float()).square().mean(-1).numpy()   # per cell [n, 63], as AP1's panel
     res["place"] = {k: dict(ground_from_real=AM.measure(real_ok, m, ids), ground_from_generated=AM.measure(gen_ok, m, ids),
-                            periphery_mse=AM.measure(np.broadcast_to(mse[:, None], m.shape).copy(), m, ids))
+                            periphery_mse=AM.measure(mse, m, ids))
                     for k, m in masks.items()}
     res["seconds"] = time.monotonic() - t0
     return res

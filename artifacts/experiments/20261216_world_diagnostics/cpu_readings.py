@@ -2,7 +2,7 @@
 
 1. Danger at one step from real history. ap1_replay.draw samples the next reward and termination from the outcome
    head on the belief BEFORE the frame (forecast), so S1's generated outcomes test that head's calibration on real
-   histories directly. Health drops and deaths, real against generated, by the situation at t-1.
+   histories directly. Negative rewards and deaths, real against generated, by the situation at t-1.
 2. Creatures at one step: is a creature visible at t-1 still drawn near its place at t? Split by whether the real one
    moved, by kind and by light. Reader = S1's frozen checkpoint-bound reader on generated tokens; truth from labels.
 3. Changed places (Codex's 310 rows, S1-independent-checks/stale_rows.npz): does what was drawn follow the evidence
@@ -41,8 +41,10 @@ def danger(run):
     z = np.load(run / "results.samples.npz")
     ep, ts, r, term = z["episode"], z["time"], z["generated_r"], z["generated_term"]
     s, tr = STATE0[ep] + ts, TRANS0[ep] + ts - 1
-    body0, body1 = L["s_body"][s - 1], L["s_body"][s]
-    real_drop, gen_drop = (body1[:, 0] < body0[:, 0]), r < -0.05
+    body0 = L["s_body"][s - 1]
+    # The same event on both sides: a negative reward (Codex 12-16: a health drop with an achievement nets positive;
+    # 21 of 594 real drops in these moments were masked, so drops against negative draws mismatched).
+    real_drop, gen_drop = L["t_reward"][tr] < 0, r < 0
     real_term, gen_term = L["t_terminated"][tr], term.astype(bool)
     ctx = {
         "all": np.ones(len(ep), bool),
@@ -60,7 +62,7 @@ def danger(run):
     for name, m in ctx.items():
         out[name] = dict(
             moments=int(m.sum()),
-            health_drop=AM.measure(gen_drop.astype(float), m, ep, real_drop.astype(float)),
+            negative_reward=AM.measure(gen_drop.astype(float), m, ep, real_drop.astype(float)),
             death=AM.measure(gen_term.astype(float), m, ep, real_term.astype(float)),
         )
     return out
@@ -143,7 +145,7 @@ def main():
     (HERE / "cpu_readings.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     for k in ("all", "zombie adjacent", "arrow within 2", "food, drink or energy at 0", "none of these"):
         d = res["danger"]["eye"][k]
-        print(f"{k:28} n {d['moments']:6d} drop gen {d['health_drop']['mean']:.4f} real {d['health_drop']['reference']:.4f}"
+        print(f"{k:28} n {d['moments']:6d} negative gen {d['negative_reward']['mean']:.4f} real {d['negative_reward']['reference']:.4f}"
               f"  death gen {d['death']['mean']:.4f} real {d['death']['reference']:.4f}")
     for k, v in res["creatures"]["eye"].items():
         g = v["generated_hit"]

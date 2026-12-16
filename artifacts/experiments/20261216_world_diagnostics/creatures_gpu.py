@@ -84,7 +84,7 @@ def install(model):
         def capture(*a, **kw):
             out = step(*a, **kw)
             if len(passes) < 2 * len(TAUS) + 2 and not isinstance(a[1], tuple):   # the physical stage only
-                passes.append((out[0], out[2]))
+                passes.append((out[0][0], out[0][2]))
             return out
 
         den.step = capture

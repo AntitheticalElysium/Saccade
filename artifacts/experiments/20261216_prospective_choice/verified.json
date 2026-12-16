@@ -1,0 +1,51 @@
+{
+ "counts": {
+  "train": 16704,
+  "valid": 2866,
+  "dev": 6029
+ },
+ "dev_tapes": 771712,
+ "extra_ci": [
+  0.0071709498834645,
+  0.018518214682742794
+ ],
+ "paired": {
+  "fields": 158,
+  "bytes": 3465659,
+  "sha256": "337b19c2200af8f54b380a442f87608efcca119fc2aa719a268486d669b264e9"
+ },
+ "equal_last": 571,
+ "night_rgb": [
+  {
+   "group": "night_pixels_192",
+   "differences": 2,
+   "max": 1,
+   "fields": 24
+  },
+  {
+   "group": "night_pixels_208",
+   "differences": 1,
+   "max": 1,
+   "fields": 24
+  }
+ ],
+ "diagnostics": {
+  "fields": 54,
+  "bytes": 2963807,
+  "sha256": "9f24c6efc083d234eb71e1dbd9c1c70fa30510f5a6424923d64ebd901dc999e9"
+ },
+ "sha256": {
+  "artifacts/saccade_ap1/p1_world1/ckpt_10.pt": "aa9474087a1e281d2e79e2cf33ba74dfb35b45cfa63e877913620628d79bee58",
+  "artifacts/saccade_ap1/p1_world1/ckpt_07.pt": "49b6a52cc13aea76d4113eb9f43bdbc3abfb008996e89f2f85338b158d1d8e3d",
+  "artifacts/saccade_ap1/p1_world1/ckpt_06.pt": "9f3429db614c505a9a916c2b5d00614b6fe94bd409596536de0a8b7ebed9a3cf",
+  "artifacts/saccade_ap1/p1_world1/s1/results.samples.npz": "b6c6edd60460f675714ac0d5c7ffa911810bd31727ae3d44e479fcb9ec514705",
+  "artifacts/saccade_ap1/p1_world1/s1/results.reader.pt": "86f3bcebbb61b4132f6ce32959f56588460abb274d7b7c518150ad22f5d13cf2",
+  "artifacts/eda/s0/s0_dev_labels.npz": "80ed73c7ffb7882c5952bdab90a7b27a764c7d41239275f8f70c701450eb1d54",
+  "artifacts/eda/s0/s0_train_labels.npz": "e244ec87e5e6784dda4ae1747dad9ed9acd1d5b6bf3109002841d2ed418a288c",
+  "artifacts/experiments/20261216_world_diagnostics/creatures_gpu.json": "628be4282c3a2790f43e4cf6801a138e97effad9da04123fda17fa117d5cd369",
+  "artifacts/experiments/20261216_world_diagnostics/belief_gpu.json": "5fc2a95209d0a92def32e395d91e2bfa272d8688c677bb91f847f7864ad1994a",
+  "artifacts/experiments/20261216_eye_finetune/evaluate.json": "9bd3fe2292011a37d23ccf0b46707189a8c6071846f25d5aad8232fae4973405",
+  "artifacts/experiments/20261216_aw1_readouts/run/effect16201.pt": "938983fc057fea44fe59c5141c188c0c95820ffbde0d4477ec7fd08ea08f4d30",
+  "artifacts/experiments/20261216_ap1_stability/run/cross.npz": "8da009ee7a59a12fc6229cecdfcf49f2a9395378125ce1723aaedb32182611fd"
+ }
+}

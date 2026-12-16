@@ -1,0 +1,26 @@
+{
+ "route_canonical_s": 0.12006640434265137,
+ "route_candidates_s": 0.02858877182006836,
+ "supported_equal": true,
+ "aligned_cells_equal": true,
+ "aligned_cells": 18314,
+ "candidate_rows": 187393,
+ "candidates_per_cell": {
+  "mean": 10.232226371765137,
+  "median": 9.0,
+  "max": 35,
+  "share_with_more_than_one": 0.9526045322418213
+ },
+ "donor_groups": {
+  "canonical": 1346,
+  "candidates": 9176
+ },
+ "steep_vs_canonical_read_maxabs": 1.1606088876724243,
+ "steep_vs_canonical_cells_differing": 3,
+ "read_scale": 0.5802643299102783,
+ "grad_at_zero": [
+  -1.03441379906144e-08,
+  6.679586022073636e-06
+ ],
+ "g1": 0.0008500205585733056
+}

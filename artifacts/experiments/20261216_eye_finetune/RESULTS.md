@@ -52,7 +52,13 @@ All heads scored on the original checkpoint-7 world with the canonical release p
 
 - Every candidate passes the four outcome guards against uniform (termination +0.59 to +0.60, changed reward +0.18).
 - Neither arm passes the visual guard against uniform (lower bounds −0.0003 and −0.0006 against −0.0002); neither is
-  credibly worse than v3521. Neither would have been served at checkpoint 7.
+  credibly worse than v3521 at these six draws. Neither would have been served at checkpoint 7.
+- **Resolved at 24 draws (Codex, 12-16, `20261216_prospective_choice/eye_results.json`): both arms are credibly worse
+  than v3521.** Codex reproduced these six draws to 5e-7 and added 18 predeclared fresh ones (same seeding formula):
+  visual against v3521, slow −0.0016 [−0.0022, −0.0010], refresh −0.0013 [−0.0020, −0.0006]; against uniform −0.0006
+  and −0.0002, both short. Checked 12-17: the first three reciprocal pairs differ from the other nine by z = 1.97 for
+  slow and under 1 for the other contrasts, and slow is worse than v3521 in 11 of 12 pairs; the draws behave as
+  exchangeable, so the six-draw readings were the favourable end of the spread. Keep v3521, adopt neither change.
 - Both arms are credibly better than v4146 on visual, by similar amounts. Rerun noise is not measured (no control
   rerun, the user's call), so this difference includes it.
 - The other paired differences whose bounds exclude zero are small: slow against v3521, continued +0.0002

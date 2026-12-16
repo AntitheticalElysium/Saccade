@@ -23,6 +23,11 @@ Generated against real rates over the same 30,000 S1 moments, by the situation a
 - With the eye's history, overall negative rewards and deaths are within their intervals; near threats negative rewards
   are short (zombie adjacent −8%, skeletons −32%, arrows −36% of the real rate), and night deaths are short (−29%).
 - With uniform looks the same world under-forecasts throughout: negative rewards −24%, deaths −58% overall.
+  (12-17, Codex: these are one sampled draw. Integrating the forecast probabilities over the same moments gives
+  expected deaths 45.9 uniform, 74.3 with the eye, 84 real, so the uniform shortfall is about 45%. Crossing the last
+  look with the earlier look history shows both contribute: the earlier history alone adds 19.6 expected deaths
+  [14.6, 25.1], the last look alone 18.1 [12.0, 25.3]. With the eye, night deaths are −0.00059 [−0.00133, +0.00010]
+  on that scale, so the night shortfall above is less conclusive.)
 - The outcome forecast depends on threat evidence the eye acquires. A dream whose frames lose creatures (section 2)
   removes that evidence.
 
@@ -63,8 +68,14 @@ frames with no creature in view at t−1 or t.
 
 (Skeletons night: [0.450, 0.632] at pass 4, [0.561, 0.731] at real 0.75; other intervals in the JSON, ±0.03–0.09.)
 
-- **The sampler does not drop creatures.** Detection rises from pass to pass for every kind; no later pass loses what
-  an earlier one had.
+- **Correction (Codex, 12-16, `20261216_prospective_choice/DIAGNOSTICS.md`): this table scores the player's own cell.**
+  The 3x3 test includes cell 31 when the creature was adjacent; S1's reader was never fitted there (it assigned a
+  creature to it on 284 of 300 generated empty frames), and `cpu_readings.py` already excludes it. With it masked the
+  rates move by up to 7.97 points (`center_excluded.json` there).
+- **The sampler loses few of the slower creatures, but arrows (corrected 12-17; this line first said it drops
+  none).** Rising totals hid individual losses. Tracking the same simulator slot, among creatures detected at one of
+  the first three passes, the final pass misses zombies 9/265, cows 4/249, skeletons 6/193 and arrows 19/86 (22%).
+  For arrows the larger loss is earlier: 142 of 228 never register in the first three passes.
 - **From context alone (pass 1, pure noise)** the prediction shows zombies (0.83) but few cows (0.26), skeletons
   (0.17) or arrows (0.28). A posterior mean over uncertain motion blurs a sprite, so this level alone cannot separate
   weak evidence from motion averaging; the CPU split above shows motion does not change the final rate.
@@ -73,7 +84,9 @@ frames with no creature in view at t−1 or t.
   the half-signal real level.
 - **Even from a mostly real frame (0.75) one evaluation loses arrows (0.45 against 0.72) and night skeletons (0.64
   against 0.83).** For those the denoiser's own reading of a near-real input is lossy, before any sampling.
-- False creatures in empty views: 1 of 300 (night).
+- False creatures in empty views: 1 of 300 (night) in one fixed interior 3x3 patch. Over all 62 eligible cells
+  (Codex): 15 of 300 generated frames against 3 of 300 real ones, 14 of the 15 at the screen's edge, where an arrival
+  is a plausible future.
 
 ## 3. Late-game belief (`belief_gpu.py`)
 
@@ -87,8 +100,10 @@ S1.2's MLP probe (two seeds, train-400 to DEV), uniform look histories, four lev
 | Belief after percept | 0.783 / 0.827 | 0.074 / 0.084 | 0.472 / 0.501 | 0.346 / 0.321 | 0.991 / 0.987 | 0.870 / 0.875 |
 
 - AP1 is not behind at the percept or at Mamba's input.
-- The gap appears in Mamba's update from the current frame: iron pickaxe +0.008 for AP1 against +0.037 for P1.5
-  (before the frame the gap is 0.016, after it 0.044). One seed per world.
+- The gap appears between the probes before and after the current frame: iron pickaxe +0.008 for AP1 against +0.037
+  for P1.5 (before the frame the gap is 0.016, after it 0.044). One seed per world. (Corrected 12-17, Codex: four
+  independent finite-capacity probes can't pin this on Mamba's update rule alone. Diamond has 5 positive fitting
+  games, 1 calibration and 12 DEV; read only the iron pickaxe.)
 - Shared by both worlds: Mamba's state drops most inventory facts its input carries (iron pickaxe 0.999 to about
   0.80; wood count 0.87 to about 0.48), while health stays at 0.99. The 256-wide embedding already loses diamond
   (0.58 to 0.16) and food (0.91 to 0.52).

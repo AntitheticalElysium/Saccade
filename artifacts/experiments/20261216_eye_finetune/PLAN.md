@@ -33,7 +33,7 @@ only the candidate's training differs.
 All heads are scored on one common world, the original checkpoint 7. The heads are:
 - v3521 (the incumbent);
 - the original candidate v4146;
-- the three arms' final candidates.
+- the two arms' final candidates.
 
 1. **Release readings against uniform:** the five guards and the logged ending visual, with the canonical release
    procedure (incumbent and challenger on the same world).

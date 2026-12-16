@@ -1,0 +1,122 @@
+{
+ "acquisition": [
+  {
+   "frames": 2560000,
+   "exposures": 1151185,
+   "hits": 158973,
+   "coverage": 0.13809509331688652
+  },
+  {
+   "frames": 5120000,
+   "exposures": 1153562,
+   "hits": 158432,
+   "coverage": 0.13734155598051948
+  },
+  {
+   "frames": 7680000,
+   "exposures": 1152175,
+   "hits": 412544,
+   "coverage": 0.3580567188144162
+  },
+  {
+   "frames": 10240000,
+   "exposures": 1146032,
+   "hits": 412452,
+   "coverage": 0.3598957097184023
+  },
+  {
+   "frames": 12800000,
+   "exposures": 1157592,
+   "hits": 702730,
+   "coverage": 0.6070619009115474
+  },
+  {
+   "frames": 15360000,
+   "exposures": 1148447,
+   "hits": 756263,
+   "coverage": 0.6585092738280478
+  },
+  {
+   "frames": 17920000,
+   "exposures": 1152407,
+   "hits": 706465,
+   "coverage": 0.6130342838944921
+  },
+  {
+   "frames": 20480000,
+   "exposures": 1161613,
+   "hits": 707996,
+   "coverage": 0.6094938675789613
+  },
+  {
+   "frames": 23040000,
+   "exposures": 1138046,
+   "hits": 694934,
+   "coverage": 0.610637882827232
+  },
+  {
+   "frames": 25600000,
+   "exposures": 1155574,
+   "hits": 702164,
+   "coverage": 0.607632224331804
+  }
+ ],
+ "sites": {
+  "all": {
+   "n": 96928,
+   "unique": 80918,
+   "terminal": 14877,
+   "changed": 31742,
+   "negative": 14304,
+   "zombie": 49841
+  },
+  "initial": {
+   "n": 608,
+   "unique": 608,
+   "terminal": 65,
+   "changed": 201,
+   "negative": 106,
+   "zombie": 310
+  },
+  "death": {
+   "n": 14877,
+   "unique": 6541,
+   "terminal": 14877,
+   "changed": 0,
+   "negative": 0,
+   "zombie": 14207
+  },
+  "change": {
+   "n": 31742,
+   "unique": 24593,
+   "terminal": 0,
+   "changed": 31742,
+   "negative": 14304,
+   "zombie": 18661
+  },
+  "quiet": {
+   "n": 50309,
+   "unique": 49784,
+   "terminal": 0,
+   "changed": 0,
+   "negative": 0,
+   "zombie": 16973
+  },
+  "uniform": {
+   "n": 48464,
+   "unique": 48002,
+   "terminal": 173,
+   "changed": 3180,
+   "negative": 842,
+   "zombie": 16734
+  },
+  "stratified": {
+   "n": 48464,
+   "unique": 33560,
+   "terminal": 14704,
+   "changed": 28562,
+   "negative": 13462,
+   "zombie": 33107
+  }
+ }
+}

@@ -17072,3 +17072,9 @@ On the same 96 DEV games with two seeds each, transporting the frozen record int
 S1 now exercises the published predictive eye, S4D, complete real history, four ridge stores and the sampler. Separate the sensed-motion conditional score from address-held action forks. Compare current stored evidence with prior-only reads. Score the representative 30,000 draws separately from the census of 65 clear archived returns whose terrain differs from the last sighting. The repeat and full-width checks are for the evaluator. No AP1 world launched.
 
 [Protocol](../../saccade/design/AP1_S1.md) · [Validation](20261215_ap1_s1/RESULTS.md) · [Panel support](20261215_ap1_s1/census.json).
+
+### 2026-12-16 · AP1 world 1, eye qualification and imagined decisions
+
+Replayed 25.6M training looks and reconstructed the 96,928 teaching sites. The eye trained throughout. The last qualified head, v3521 at 60%, tracked moving zombies and beat the final challenger on nonzero reward and termination likelihood in a paired frozen test. The published eye improved the number of best immediate forecast choices from 107 to 115 of 138 without a clear change in realized reward. Removing returning destination reads alone cost nine open-direction choices in 102 tests. In 192 self-fed branches the scene followed the applied step on all 86 first departures, but live movement diverged from the recording 44.3% versus 22.7% for the real engine. Fifteen-step reward error did not improve with retrieval. Keep v3521, re-evaluate the incumbent when the world changes, and distinguish action information from learned motor performance.
+
+[Report](20261216_ap1_integration/RESULTS.md) · [Paired arrays](20261216_ap1_integration/paired.npz) · [Reproduction](20261216_ap1_integration/REPRODUCE.md).

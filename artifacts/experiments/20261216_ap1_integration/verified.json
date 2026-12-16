@@ -1,0 +1,23 @@
+{
+ "inputs_sha256": {
+  "p1_world1/ckpt_10.pt": "aa9474087a1e281d2e79e2cf33ba74dfb35b45cfa63e877913620628d79bee58",
+  "p1_world1/predictive_gaze.bin": "e7f64fb86216142c28815afacc2bef8892a97c70de857dca9aa7d901e085ef55",
+  "p1_world1/predictive_gaze.jsonl": "3886a00a8eed83a0cec8f3aa7d7efa4251e1f478c138e10775f9def078983d96",
+  "s1/results.samples.npz": "b6c6edd60460f675714ac0d5c7ffa911810bd31727ae3d44e479fcb9ec514705",
+  "run/stochastic.npz": "307051cda194710c7134bff01b1a9c5ce70a50de50d3bfbd1530714744c6a98b"
+ },
+ "grade_roots": 192,
+ "training_sites": 96928,
+ "live_misses": 85,
+ "open_full_target_control": [
+  87,
+  78,
+  87
+ ],
+ "optimal_uu_eu_ue_ee": [
+  107,
+  110,
+  112,
+  115
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+ "torch_version": "2.13.0+cu130",
+ "threads": 1,
+ "1": {
+  "historical": {
+   "parameters": 408079,
+   "median_cpu_us": 274.255875,
+   "median_wall_us": 626.502125,
+   "p10_p90_us": [
+    212.052075,
+    362.928975
+   ]
+  },
+  "motion_perception": {
+   "parameters": 367749,
+   "median_cpu_us": 272.28325,
+   "median_wall_us": 622.914,
+   "p10_p90_us": [
+    187.053575,
+    337.02250000000004
+   ]
+  },
+  "motion_belief": {
+   "parameters": 133573,
+   "median_cpu_us": 168.222125,
+   "median_wall_us": 504.210125,
+   "p10_p90_us": [
+    129.832025,
+    213.450875
+   ]
+  },
+  "motion_post": {
+   "parameters": 116101,
+   "median_cpu_us": 138.18975,
+   "median_wall_us": 143.157125,
+   "p10_p90_us": [
+    111.841425,
+    171.365775
+   ]
+  },
+  "motion_postcmd": {
+   "parameters": 133573,
+   "median_cpu_us": 152.336875,
+   "median_wall_us": 165.576125,
+   "p10_p90_us": [
+    130.234625,
+    202.16815
+   ]
+  },
+  "motion_world": {
+   "parameters": 421697,
+   "median_cpu_us": 664.8635,
+   "median_wall_us": 1358.089125,
+   "p10_p90_us": [
+    545.8328,
+    775.6785500000001
+   ]
+  },
+  "motion_joint": {
+   "parameters": 520001,
+   "median_cpu_us": 727.866625,
+   "median_wall_us": 1428.096125,
+   "p10_p90_us": [
+    558.4574,
+    991.258725
+   ]
+  },
+  "motion_fusion": {
+   "parameters": 819713,
+   "median_cpu_us": 893.749625,
+   "median_wall_us": 1634.319875,
+   "p10_p90_us": [
+    625.4087000000001,
+    1025.00395
+   ]
+  },
+  "motor_belief": {
+   "parameters": 141384,
+   "median_cpu_us": 161.67375,
+   "median_wall_us": 482.72525,
+   "p10_p90_us": [
+    129.451875,
+    193.35537499999998
+   ]
+  },
+  "motor_raw": {
+   "parameters": 864960,
+   "median_cpu_us": 1134.709375,
+   "median_wall_us": 2218.72525,
+   "p10_p90_us": [
+    838.9416249999999,
+    1413.735825
+   ]
+  },
+  "motor_empty": {
+   "parameters": 864960,
+   "median_cpu_us": 1112.577875,
+   "median_wall_us": 2173.703875,
+   "p10_p90_us": [
+    749.2726250000001,
+    1302.3319000000001
+   ]
+  },
+  "motor_world": {
+   "parameters": 864960,
+   "median_cpu_us": 1171.731125,
+   "median_wall_us": 2257.399875,
+   "p10_p90_us": [
+    1040.378725,
+    1296.5496
+   ]
+  },
+  "motor_direct": {
+   "parameters": 660360,
+   "median_cpu_us": 1001.065,
+   "median_wall_us": 2045.981625,
+   "p10_p90_us": [
+    838.88115,
+    1208.53445
+   ]
+  },
+  "motion_retina": {
+   "parameters": 175977,
+   "median_cpu_us": 469.143125,
+   "median_wall_us": 818.8885,
+   "p10_p90_us": [
+    392.335675,
+    536.4161
+   ]
+  }
+ },
+ "16": {
+  "historical": {
+   "parameters": 408079,
+   "median_cpu_us": 610.8695,
+   "median_wall_us": 1409.570875,
+   "p10_p90_us": [
+    477.60055,
+    780.863
+   ]
+  },
+  "motion_perception": {
+   "parameters": 367749,
+   "median_cpu_us": 591.798125,
+   "median_wall_us": 1411.657375,
+   "p10_p90_us": [
+    454.1744,
+    742.484375
+   ]
+  },
+  "motion_belief": {
+   "parameters": 133573,
+   "median_cpu_us": 277.875625,
+   "median_wall_us": 561.986375,
+   "p10_p90_us": [
+    197.140875,
+    350.5371
+   ]
+  },
+  "motion_post": {
+   "parameters": 116101,
+   "median_cpu_us": 238.291375,
+   "median_wall_us": 577.526,
+   "p10_p90_us": [
+    175.49472500000002,
+    300.888275
+   ]
+  },
+  "motion_postcmd": {
+   "parameters": 133573,
+   "median_cpu_us": 273.680375,
+   "median_wall_us": 617.248125,
+   "p10_p90_us": [
+    204.016225,
+    354.32
+   ]
+  },
+  "motion_world": {
+   "parameters": 421697,
+   "median_cpu_us": 2181.998375,
+   "median_wall_us": 4918.779125,
+   "p10_p90_us": [
+    1809.766175,
+    2419.221125
+   ]
+  },
+  "motion_joint": {
+   "parameters": 520001,
+   "median_cpu_us": 2323.6715,
+   "median_wall_us": 5047.854375,
+   "p10_p90_us": [
+    1877.0001750000001,
+    2642.3606750000004
+   ]
+  },
+  "motion_fusion": {
+   "parameters": 819713,
+   "median_cpu_us": 2674.6,
+   "median_wall_us": 5778.3415,
+   "p10_p90_us": [
+    2425.08085,
+    3009.161975
+   ]
+  },
+  "motor_belief": {
+   "parameters": 141384,
+   "median_cpu_us": 291.021,
+   "median_wall_us": 643.17675,
+   "p10_p90_us": [
+    206.468325,
+    356.37805000000003
+   ]
+  },
+  "motor_raw": {
+   "parameters": 864960,
+   "median_cpu_us": 3891.092125,
+   "median_wall_us": 8644.687125,
+   "p10_p90_us": [
+    3384.78095,
+    4499.22145
+   ]
+  },
+  "motor_empty": {
+   "parameters": 864960,
+   "median_cpu_us": 4149.764125,
+   "median_wall_us": 9029.652125,
+   "p10_p90_us": [
+    3677.2536,
+    4527.948125
+   ]
+  },
+  "motor_world": {
+   "parameters": 864960,
+   "median_cpu_us": 3887.620875,
+   "median_wall_us": 8517.37525,
+   "p10_p90_us": [
+    3417.142025,
+    4825.5097000000005
+   ]
+  },
+  "motor_direct": {
+   "parameters": 660360,
+   "median_cpu_us": 2993.516,
+   "median_wall_us": 6350.376125,
+   "p10_p90_us": [
+    2420.28305,
+    3425.16045
+   ]
+  },
+  "motion_retina": {
+   "parameters": 175977,
+   "median_cpu_us": 778.26875,
+   "median_wall_us": 1487.17325,
+   "p10_p90_us": [
+    583.296325,
+    945.6096500000001
+   ]
+  }
+ }
+}

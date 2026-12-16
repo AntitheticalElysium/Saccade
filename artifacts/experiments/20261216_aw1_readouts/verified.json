@@ -1,0 +1,37 @@
+{
+ "inputs": {
+  "artifacts/saccade_ap1/p1_world1/ckpt_10.pt": "aa9474087a1e281d2e79e2cf33ba74dfb35b45cfa63e877913620628d79bee58",
+  "artifacts/saccade_ap1/p1_world1/predictive_gaze.bin": "e7f64fb86216142c28815afacc2bef8892a97c70de857dca9aa7d901e085ef55",
+  "artifacts/saccade_ap1/p1_world1/s1/results.samples.npz": "b6c6edd60460f675714ac0d5c7ffa911810bd31727ae3d44e479fcb9ec514705",
+  "artifacts/saccade_ap1/p1_world1/s1/results.reader.pt": "86f3bcebbb61b4132f6ce32959f56588460abb274d7b7c518150ad22f5d13cf2",
+  "artifacts/experiments/20261215_motion_diagnosis/run/stochastic.npz": "307051cda194710c7134bff01b1a9c5ce70a50de50d3bfbd1530714744c6a98b",
+  "artifacts/experiments/20261216_ap1_integration/run/engine.npz": "12f70bd5d7fff9f0eb64cc703591374f51aca1fc0d89c2cd342f1e7727ae2508",
+  "artifacts/experiments/20261216_ap1_integration/run/adapt.pt": "64f32fee25f2bb3cae7b33f7a90d75ae2e80e6b96ae0b53caad3cd1d7cc3b011",
+  "artifacts/eda/s0/s0_dev_labels.npz": "80ed73c7ffb7882c5952bdab90a7b27a764c7d41239275f8f70c701450eb1d54",
+  "artifacts/eda/s0/s0_train_labels.npz": "e244ec87e5e6784dda4ae1747dad9ed9acd1d5b6bf3109002841d2ed418a288c"
+ },
+ "paired_sha256": "b7f52cff96456157c0b92a3859a842a980f056d5c72a8bb442580954446cb1d5",
+ "columns": 270,
+ "separate_engine_episodes": 256,
+ "matched_dreams": 192,
+ "matched_baseline": true,
+ "repeated_dream_fits": 2,
+ "train_games": 240,
+ "validation_games": 48,
+ "later_games": 24,
+ "ordinary_dev": 96,
+ "expert_actions": 5747,
+ "ordinary_directions": 4642,
+ "alignment": {
+  "store": 0.00027595050050877035,
+  "prec": 1.422806547498988e-06,
+  "world": 2.3226237999551813e-07,
+  "kv": 4.353146039193234e-07,
+  "next_0": 1.9322767457197187e-06,
+  "next_1": 1.9322767457197187e-06,
+  "next_2": 1.9322767457197187e-06,
+  "next_3": 1.9322767457197187e-06,
+  "next_4": 1.9322767457197187e-06,
+  "next_5": 1.9322767457197187e-06
+ }
+}

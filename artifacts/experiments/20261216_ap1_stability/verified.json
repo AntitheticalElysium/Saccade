@@ -1,0 +1,26 @@
+{
+ "regrets": {
+  "branch": [
+   0.049716501537962664,
+   0.04115848409370907
+  ],
+  "multi": [
+   0.030644329925659502,
+   0.03202231152984799
+  ],
+  "older": [
+   0.04037136077749892,
+   0.042840372302331765
+  ]
+ },
+ "inputs": {
+  "artifacts/saccade_ap1/p1_world1/ckpt_06.pt": "9f3429db614c505a9a916c2b5d00614b6fe94bd409596536de0a8b7ebed9a3cf",
+  "artifacts/saccade_ap1/p1_world1/ckpt_10.pt": "aa9474087a1e281d2e79e2cf33ba74dfb35b45cfa63e877913620628d79bee58",
+  "artifacts/saccade_ap1/p1_world1/s1/results.samples.npz": "b6c6edd60460f675714ac0d5c7ffa911810bd31727ae3d44e479fcb9ec514705",
+  "artifacts/experiments/20261215_motion_diagnosis/run/stochastic.npz": "307051cda194710c7134bff01b1a9c5ce70a50de50d3bfbd1530714744c6a98b",
+  "artifacts/experiments/20261216_ap1_stability/paired.npz": "6d8910b47b78021c1e60b5afad426e9265fae2e6a60d83592b6cb55de110cafd"
+ },
+ "unchanged_sites": 608,
+ "additional_sites": 2560,
+ "fields": 189
+}

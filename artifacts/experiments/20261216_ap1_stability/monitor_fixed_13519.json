@@ -1,0 +1,45 @@
+{
+ "visual": {
+  "mean": -0.0006368552567437291,
+  "lower": -0.0016124413707199238,
+  "episodes": 362,
+  "events": 2172
+ },
+ "ending_visual": {
+  "mean": -0.03198247775435448,
+  "lower": -0.07490323097401713,
+  "episodes": 358,
+  "events": 2148
+ },
+ "reward": {
+  "mean": 0.0009815423982217908,
+  "lower": -0.0017920121901127668,
+  "episodes": 362,
+  "events": 124914
+ },
+ "changed_reward": {
+  "mean": 0.1704556792974472,
+  "lower": 0.1414570075975654,
+  "episodes": 359,
+  "events": 11178
+ },
+ "continued": {
+  "mean": -0.0027123752515763044,
+  "lower": -0.0032564684292877896,
+  "episodes": 362,
+  "events": 136092
+ },
+ "termination": {
+  "mean": 0.549297034740448,
+  "lower": 0.47667387912128856,
+  "episodes": 358,
+  "events": 2148
+ },
+ "census": {
+  "episodes": 397,
+  "too_short": 28,
+  "roots": 735,
+  "kept": 720
+ },
+ "passed": false
+}

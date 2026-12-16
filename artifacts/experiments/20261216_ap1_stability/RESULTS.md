@@ -1,0 +1,29 @@
+# AP1 world 1 · What the agent actually remembers
+
+**Branch from a coherent real state.** The largest value error I could remove came from throwing away earlier recurrent state in the experiment. An agent that has already been paid for a particular placement can use that experience to suppress expecting another large reward hundreds of steps later. Earlier S4D history alone did not recover that information.
+
+[Memory intervention](MEMORY.md) · [Decision and return study](VALUE.md) · [Eye and guard audit](EYE.md) · [Dynamic entities](DYNAMICS.md)
+
+![Crossed intervention on old feedback](memory.png)
+
+## Strongest evidence
+
+1. **A selective long-term association in Mamba.** In 172 DEV games outside the discovery panel I removed either of two earlier rewards from the history supplied to Mamba. Predictions of another large reward rose to 59.30% when I removed the matching award and stayed at .00394% when I removed the other one. The mean within-game direction was consistent in all 172 games. Commands, rewards after the isolated edit, observed frames and the actual S1 gaze tape were identical. In a paired subset with successful and failed repeats of both actions, the effect was 50.0 points larger on successful repeats. This is evidence for combining a remembered action and outcome with present feasibility. It does not establish a general concept of reward, conscious deliberation or transfer to new rules.
+2. **The 96-frame start is a substantial confound.** On the same two GPU dream tapes and 192 initial states, carrying in earlier Mamba state alone lowered 15-step return error from .295 to .193 and optimism from +.199 to +.072. The other inputs still began at the cutoff. In a real-observation control, the forecast sum went from .386 to .258 against .270 achieved. Preserving S4D alone gave .396. That is a correction to how we interpret the earlier study. The previous measurement of a store's marginal effect under a common cut is still valid for those conditions.
+3. **Imagination has decision value, with limitations.** Using eight GPU draws, two plans and 64 independent simulator continuations per plan, mean reward forgone at 15 fell from .0633 under random choice and .0522 under the immediate forecast to .0306 using the simulated sequence. Simply sticking with the demonstration cost .0230. This is a conditional open-loop comparison. No trained policy or value tail exists. The incremental benefit of place retrieval for these particular choices remains unresolved. Removing the store did not fix optimistic forecasts. Keep the four stores for the separate, demonstrated terrain and navigation benefits.
+4. **Threats still fade.** In first-step predictions from real histories with an already-visible isolated entity, local redetection of an arrow was 20.9% versus 77.7% through the same reader on recorded frames. For a zombie it was 88.8% versus 97.0%. The current record is important, but injected place evidence is nearly neutral. Eight passes gained 1.56 points on a balanced set while the overall deficit was 23.4 points. Cleaner temporal context did not repair it. Only one of 39 live movement departures unsupported by matching simulator continuations coincided with a missing or extra decoded occupant at the destination. These issues must be distinguished.
+5. **The eye's original supervision has aged.** Re-evaluating the same scenes, windows and future probes at checkpoint 6 changed the scale of outcome credit by 9.16× and visual credit by 4.09×. The original bank occupies half of rehearsal, yet had a median gradient norm only .068 times the incoming packet at checkpoint 6. Refreshing examples recovered death forecasting against a matched continuing pilot. A smaller update was sufficient for much of the improvement in stability. The exact monitor reproduced all five logged candidate scores with training's parameter flags. Both deployed and final candidate failed the visual guard on the final world.
+
+![Frozen diagnostics](findings.png)
+
+## Recommendation for review
+
+- **AW1 preparation can continue.** Keep the existing joint teacher and learned spatial stores during the first actor test. Use the actual state live. Re-evaluate both eye heads on the current world at release time. Always qualify with the same forward numerical settings. A failure to establish non-inferiority is not a demonstrated defect. Make any policy for inconclusive outcomes explicit before a run.
+- **Before treating imagined rewards as trustworthy practice,** branch with the real carried belief, record, context and place memory, or measure burn-in against full replay. In the controlled history correction, death remained at 2.7% vs 6.8% and negative events at .331 vs .554 per path. Test these on-policy and guard against systematically optimistic counterfactual interaction. Better return calibration alone did not establish a better action ranking.
+- **Do not extend pretraining solely on this evidence.** The tests found no general cure in changing movement sampling, doubling shortcut evaluations, cleaning history or replacing the release head. Candidate remedies are isolated in the detailed reports.
+
+## Scope and files
+
+This folder is self-contained at the level of code and measurements, with explicit dependencies on the local datasets, original weights and [earlier inputs](../20261216_ap1_integration/RESULTS.md). One physical world seed. Frozen interventions and isolated head fits, no AP1 retraining and no FINAL access. Repeated panels and subgroups have unadjusted intervals. Claude's [S1 uniform and older-world comparisons](../20261216_s1_dissection/RESULTS.md) ran separately. Only the CPU was used here until that queue had exited. Low-priority CPU jobs shared the host, so concurrent wall times are not benchmarks.
+
+[Protocol](PLAN.md) · [Primary literature](SOURCES.md) · [Commands and caveats](REPRODUCE.md) · [Paired arrays](paired.npz) · [Verification and hashes](verified.json)

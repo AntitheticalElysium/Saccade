@@ -1,0 +1,200 @@
+{
+ "all": {
+  "n": 568,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 197,
+  "last_correct": 433,
+  "new_correct": 568,
+  "last_clear": 556,
+  "memory_age": 62.0,
+  "compared_age": 34.0,
+  "accuracy": {
+   "n": 568,
+   "episodes": 323,
+   "mean": 0.8697183098591549,
+   "reference": 0.6945422535211268,
+   "difference": 0.17517605633802816,
+   "ci95": [
+    0.1367614191239603,
+    0.21682327067403
+   ]
+  }
+ },
+ "same": {
+  "n": 197,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 197,
+  "last_correct": 197,
+  "new_correct": 197,
+  "last_clear": 194,
+  "memory_age": 24.0,
+  "compared_age": 24.0,
+  "accuracy": {
+   "n": 197,
+   "episodes": 133,
+   "mean": 0.8857868020304569,
+   "reference": 0.8883248730964467,
+   "difference": -0.0025380710659898475,
+   "ci95": [
+    -0.008381065218755885,
+    0.0
+   ]
+  }
+ },
+ "different": {
+  "n": 371,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 0,
+  "last_correct": 236,
+  "new_correct": 371,
+  "last_clear": 362,
+  "memory_age": 85.0,
+  "compared_age": 35.0,
+  "accuracy": {
+   "n": 371,
+   "episodes": 220,
+   "mean": 0.8611859838274932,
+   "reference": 0.5916442048517521,
+   "difference": 0.2695417789757412,
+   "ci95": [
+    0.21295731707317073,
+    0.3268711378649052
+   ]
+  }
+ },
+ "never_updated": {
+  "n": 135,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 0,
+  "last_correct": 0,
+  "new_correct": 135,
+  "last_clear": 134,
+  "memory_age": 90.0,
+  "compared_age": 30.0,
+  "accuracy": {
+   "n": 135,
+   "episodes": 106,
+   "mean": 0.8629629629629629,
+   "reference": 0.21851851851851853,
+   "difference": 0.6444444444444445,
+   "ci95": [
+    0.5616396249719291,
+    0.7240066176470588
+   ]
+  }
+ },
+ "last_outdated": {
+  "n": 135,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 0,
+  "last_correct": 0,
+  "new_correct": 135,
+  "last_clear": 134,
+  "memory_age": 90.0,
+  "compared_age": 30.0,
+  "accuracy": {
+   "n": 135,
+   "episodes": 106,
+   "mean": 0.8629629629629629,
+   "reference": 0.21851851851851853,
+   "difference": 0.6444444444444445,
+   "ci95": [
+    0.5616396249719291,
+    0.7240066176470588
+   ]
+  }
+ },
+ "last_correct": {
+  "n": 433,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 197,
+  "last_correct": 433,
+  "new_correct": 433,
+  "last_clear": 422,
+  "memory_age": 49.0,
+  "compared_age": 35.0,
+  "accuracy": {
+   "n": 433,
+   "episodes": 251,
+   "mean": 0.871824480369515,
+   "reference": 0.8429561200923787,
+   "difference": 0.028868360277136258,
+   "ci95": [
+    0.003835106176858095,
+    0.055037192539447
+   ]
+  }
+ },
+ "minority": {
+  "n": 36,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 11,
+  "last_correct": 36,
+  "new_correct": 36,
+  "last_clear": 35,
+  "memory_age": 78.5,
+  "compared_age": 37.5,
+  "accuracy": {
+   "n": 36,
+   "episodes": 27,
+   "mean": 0.7083333333333334,
+   "reference": 0.4166666666666667,
+   "difference": 0.2916666666666667,
+   "ci95": [
+    0.13636363636363635,
+    0.4394090909090908
+   ]
+  }
+ },
+ "clear_stable": {
+  "n": 2243,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 893,
+  "last_correct": 2243,
+  "new_correct": 2243,
+  "last_clear": 2210,
+  "memory_age": 54.0,
+  "compared_age": 35.0,
+  "accuracy": {
+   "n": 2243,
+   "episodes": 312,
+   "mean": 0.9572001783325903,
+   "reference": 0.9585376727596968,
+   "difference": -0.0013374944271065537,
+   "ci95": [
+    -0.005503868608609923,
+    0.0027138536530030687
+   ]
+  }
+ },
+ "total": {
+  "n": 2874,
+  "mismatch": 0,
+  "null": 0,
+  "slot_match": 1113,
+  "last_correct": 2732,
+  "new_correct": 2874,
+  "last_clear": 2825,
+  "memory_age": 57.0,
+  "compared_age": 35.0,
+  "accuracy": {
+   "n": 2874,
+   "episodes": 326,
+   "mean": 0.9384133611691023,
+   "reference": 0.9030967292971468,
+   "difference": 0.03531663187195546,
+   "ci95": [
+    0.026580579639835,
+    0.04421462722999857
+   ]
+  }
+ }
+}

@@ -512,8 +512,8 @@ supersedes the frame read below (11-26), kept as history.
        no part in which view is read: 135 of 568 changed cells were read from a view that never saw the change (Codex,
        `20261217_memory_in_action`). Under test (`20261217_learned_place_read`, the user: learned, not a recency
        rule): the blend of every earlier view passing the null, weighted by a · match + b · log age, both trained by
-       G1. On frozen world 1 it learned +0.84, −1.68 (graded recency) and lowered G1 by 1.6% [1.3, 2.0]; an even blend
-       alone, 1.1%. Both panels passed (`RESULTS.md` there): S1's changed returns 67.1% -> 82.6%, archived places
+       G1. On frozen world 1 it learned +0.84, −1.68 (graded recency); on all 1,009 DEV games replayed from reset it
+       lowers G1 by 1.2% [1.05, 1.34] (Codex, `20261217_active_recollection`; my 1.6% was in-sample), an even blend 0.8%. Both panels passed (`RESULTS.md` there): S1's changed returns 67.1% -> 82.6%, archived places
        94.5% -> 96.4%, nothing else moved; in dreams changed returns 71.6% -> 89.3%. Replay about 20% slower.
    - **Native:** at the frame's own pose, only where that pose was first seen at least window + 1 frames earlier.
    - **Otherwise empty:** the store's prior W2^(0) at the frame's pose, which is what an empty store reads.

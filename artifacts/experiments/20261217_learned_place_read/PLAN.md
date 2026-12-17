@@ -33,7 +33,8 @@ everything else; here the world is frozen and only they learn.
 
 1. `fit.py fit N`: continue checkpoint 10's training stream (streams, carry, record, stores) with every world weight
    frozen; Adam on (a, b) at 0.05; G1 only. Log (a, b) per update; stop when stable.
-2. Held-out G1 on monitor chunks: canonical read, even blend (0, 0), learned (a, b).
+2. Held-out G1 on monitor chunks: canonical read, even blend (0, 0), learned (a, b). (As run, these chunks came from
+   the fitting stream, so not held out; see RESULTS.md section 2.)
 3. Full S1 with the learned (a, b) (`s1_learned.py`), against world 1's S1: archived places, returns after a
    witnessed change, unchanged places, creatures, everything else.
 4. Dream panel (Codex's full-history harness, sensed displacement so only the read differs), paired seeds: terrain

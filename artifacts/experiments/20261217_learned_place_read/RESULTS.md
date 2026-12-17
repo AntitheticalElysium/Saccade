@@ -82,3 +82,16 @@ against the recorded one; paired by game, 95% bootstrap:
 - Not tested: whether the preference transfers when recent views are less reliable (occlusion, darkness at scale);
   with only two inputs it cannot learn to discount a dark view. A rover may need the view's lighting or confidence as
   a third input.
+
+## Where the remaining errors on witnessed changes come from (12-17, exploratory)
+
+- `stale_mass.py` (Claude): for S1's 310 witnessed-change returns, the weight the learned read puts on pre-change
+  evidence, approximated with the fitted age term, equal write strengths within a pose and every earlier pose with the
+  cell in view. Poses that only saw the old terrain carry 0.17 on average; old frames averaged into poses that also
+  saw the new terrain 0.11 (the stores are least squares keyed by pose with no forgetting). The read is wrong on 12%
+  of cells below 0.2 total stale weight, 14% at 0.2-0.5, 38% at 0.5 or more. A proxy, not a causal share.
+- `run/witnessed_returns.csv` (Codex, reproduced by Claude): against the same S1 draw with the current read replaced
+  by the empty store's prior, 122 cells are right either way, the read rescues 134, harms 4, and 50 are wrong either
+  way. Of the 54 errors, 29 redraw the previous terrain (19 of them also without the read), 3 an older terrain, 22 a
+  terrain never seen clear there. Most remaining errors are failures to rescue, not the read misleading the world.
+

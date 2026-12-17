@@ -1,0 +1,1462 @@
+{
+ "results": {
+  "0.1_0_mask": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 1645,
+   "lives_per_world": 12.8515625,
+   "first_frames_after": 96148,
+   "first_mean_capped": 752.15625,
+   "later_mean_censored": 358.42056690837177,
+   "prior_reactivations": 1002,
+   "zombie_reactivations": 637,
+   "lives_with_reactivation": 765,
+   "reactivation_share": 0.5042847725774555,
+   "spawn_offset": 20,
+   "death_achievements": 9.829373650107991,
+   "reached_tree": 9105,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 229
+  },
+  "0.1_0_fresh": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 1441,
+   "lives_per_world": 11.2578125,
+   "first_frames_after": 96148,
+   "first_mean_capped": 752.15625,
+   "later_mean_censored": 414.1081492764661,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 14,
+   "death_achievements": 10.682700421940929,
+   "reached_tree": 8903,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0
+  },
+  "0.1_0_spawn": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 1440,
+   "lives_per_world": 11.25,
+   "first_frames_after": 96148,
+   "first_mean_capped": 752.15625,
+   "later_mean_censored": 414.4237804878049,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 13,
+   "death_achievements": 10.679054054054054,
+   "reached_tree": 8900,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "coverage": {
+    "first": {
+     "enter": 296202,
+     "never": 119178,
+     "prior_life": 0,
+     "long": 24061,
+     "long_prior_life": 0
+    },
+    "later": {
+     "enter": 2173883,
+     "never": 258233,
+     "prior_life": 818511,
+     "long": 660804,
+     "long_prior_life": 564570
+    },
+    "later_no_jump": {
+     "enter": 2091227,
+     "never": 258233,
+     "prior_life": 735855,
+     "long": 629173,
+     "long_prior_life": 532939
+    }
+   }
+  },
+  "0.1_1_mask": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 4775,
+   "lives_per_world": 37.3046875,
+   "first_frames_after": 58165,
+   "first_mean_capped": 455.40625,
+   "later_mean_censored": 125.17925543361308,
+   "prior_reactivations": 3287,
+   "zombie_reactivations": 2187,
+   "lives_with_reactivation": 2791,
+   "reactivation_share": 0.6006025392726491,
+   "spawn_offset": 35,
+   "death_achievements": 3.97787610619469,
+   "reached_tree": 9306,
+   "p_earlier_deaths": 127,
+   "restored_in_1st10": 995,
+   "drink": {
+    "episodes": 128,
+    "events": 5557,
+    "worlds_with_event": 128,
+    "visible": 4384,
+    "worlds_identified": 125,
+    "worlds_helped": 123,
+    "strict": 1284,
+    "strict_worlds": 120,
+    "helped": 1317,
+    "bits": 2283.654124920673,
+    "strict_per_million": 2006.25,
+    "delay": [
+     239.0,
+     667.4000000000001
+    ],
+    "over256": 575,
+    "over1024": 69,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.31866562824506744
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 3244,
+    "worlds_with_event": 128,
+    "visible": 1667,
+    "worlds_identified": 119,
+    "worlds_helped": 123,
+    "strict": 990,
+    "strict_worlds": 114,
+    "helped": 1092,
+    "bits": 1846.8655951134895,
+    "strict_per_million": 1546.875,
+    "delay": [
+     354.0,
+     1408.1
+    ],
+    "over256": 640,
+    "over1024": 161,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.36234006734006735
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 2185,
+    "worlds_with_event": 128,
+    "visible": 292,
+    "worlds_identified": 67,
+    "worlds_helped": 75,
+    "strict": 89,
+    "strict_worlds": 29,
+    "helped": 230,
+    "bits": 357.09584311052043,
+    "strict_per_million": 139.0625,
+    "delay": [
+     942.0,
+     2191.8
+    ],
+    "over256": 67,
+    "over1024": 40,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.32865168539325845
+   }
+  },
+  "0.1_1_fresh": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 3877,
+   "lives_per_world": 30.2890625,
+   "first_frames_after": 58165,
+   "first_mean_capped": 455.40625,
+   "later_mean_censored": 155.16351026940518,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 78,
+   "death_achievements": 4.861954721148536,
+   "reached_tree": 9269,
+   "p_earlier_deaths": 127,
+   "restored_in_1st10": 0,
+   "drink": {
+    "episodes": 128,
+    "events": 5970,
+    "worlds_with_event": 128,
+    "visible": 4801,
+    "worlds_identified": 125,
+    "worlds_helped": 122,
+    "strict": 1312,
+    "strict_worlds": 120,
+    "helped": 1334,
+    "bits": 2320.7293124170674,
+    "strict_per_million": 2050.0,
+    "delay": [
+     228.0,
+     724.0
+    ],
+    "over256": 594,
+    "over1024": 66,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3204395325203252
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 3323,
+    "worlds_with_event": 128,
+    "visible": 1836,
+    "worlds_identified": 121,
+    "worlds_helped": 122,
+    "strict": 1039,
+    "strict_worlds": 115,
+    "helped": 1135,
+    "bits": 1997.6472632154348,
+    "strict_per_million": 1623.4375,
+    "delay": [
+     339.0,
+     1265.0
+    ],
+    "over256": 636,
+    "over1024": 138,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.34521976259223613
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 2138,
+    "worlds_with_event": 128,
+    "visible": 298,
+    "worlds_identified": 80,
+    "worlds_helped": 77,
+    "strict": 124,
+    "strict_worlds": 40,
+    "helped": 271,
+    "bits": 422.4957795163693,
+    "strict_per_million": 193.75,
+    "delay": [
+     507.5,
+     1940.3
+    ],
+    "over256": 89,
+    "over1024": 32,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3169354838709678
+   }
+  },
+  "0.1_1_spawn": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 3866,
+   "lives_per_world": 30.203125,
+   "first_frames_after": 58165,
+   "first_mean_capped": 455.40625,
+   "later_mean_censored": 155.62011771000536,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 67,
+   "death_achievements": 4.89171974522293,
+   "reached_tree": 9289,
+   "p_earlier_deaths": 127,
+   "restored_in_1st10": 0,
+   "coverage": {
+    "first": {
+     "enter": 198794,
+     "never": 83985,
+     "prior_life": 0,
+     "long": 13614,
+     "long_prior_life": 0
+    },
+    "later": {
+     "enter": 2873598,
+     "never": 249117,
+     "prior_life": 1523540,
+     "long": 684714,
+     "long_prior_life": 642890
+    },
+    "later_no_jump": {
+     "enter": 2638104,
+     "never": 249117,
+     "prior_life": 1288046,
+     "long": 663211,
+     "long_prior_life": 621387
+    }
+   },
+   "drink": {
+    "episodes": 128,
+    "events": 5990,
+    "worlds_with_event": 128,
+    "visible": 4817,
+    "worlds_identified": 125,
+    "worlds_helped": 124,
+    "strict": 1311,
+    "strict_worlds": 121,
+    "helped": 1339,
+    "bits": 2326.144349916346,
+    "strict_per_million": 2048.4375,
+    "delay": [
+     228.0,
+     716.0
+    ],
+    "over256": 591,
+    "over1024": 63,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3192855326722604
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 3347,
+    "worlds_with_event": 128,
+    "visible": 1858,
+    "worlds_identified": 121,
+    "worlds_helped": 122,
+    "strict": 1058,
+    "strict_worlds": 116,
+    "helped": 1155,
+    "bits": 2043.4985163233027,
+    "strict_per_million": 1653.125,
+    "delay": [
+     338.5,
+     1247.6000000000001
+    ],
+    "over256": 647,
+    "over1024": 137,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.34317895400126025
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 2104,
+    "worlds_with_event": 128,
+    "visible": 285,
+    "worlds_identified": 78,
+    "worlds_helped": 76,
+    "strict": 114,
+    "strict_worlds": 38,
+    "helped": 262,
+    "bits": 427.93827666526767,
+    "strict_per_million": 178.125,
+    "delay": [
+     518.5,
+     1940.3
+    ],
+    "over256": 88,
+    "over1024": 31,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3096491228070176
+   }
+  },
+  "0.25_0_mask": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 4406,
+   "lives_per_world": 34.421875,
+   "first_frames_after": 35322,
+   "first_mean_capped": 276.953125,
+   "later_mean_censored": 141.31603553062178,
+   "prior_reactivations": 3296,
+   "zombie_reactivations": 2305,
+   "lives_with_reactivation": 2617,
+   "reactivation_share": 0.6117344553529687,
+   "spawn_offset": 20,
+   "death_achievements": 4.917108433734939,
+   "reached_tree": 9130,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 851
+  },
+  "0.25_0_fresh": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 3560,
+   "lives_per_world": 27.8125,
+   "first_frames_after": 35322,
+   "first_mean_capped": 276.953125,
+   "later_mean_censored": 176.1509324009324,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 6,
+   "death_achievements": 6.148305084745763,
+   "reached_tree": 9352,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0
+  },
+  "0.25_0_spawn": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 3546,
+   "lives_per_world": 27.703125,
+   "first_frames_after": 35322,
+   "first_mean_capped": 276.953125,
+   "later_mean_censored": 176.8724400234055,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 0,
+   "death_achievements": 6.162006079027355,
+   "reached_tree": 9369,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "coverage": {
+    "first": {
+     "enter": 121508,
+     "never": 62357,
+     "prior_life": 0,
+     "long": 1167,
+     "long_prior_life": 0
+    },
+    "later": {
+     "enter": 2741132,
+     "never": 235030,
+     "prior_life": 1430110,
+     "long": 654221,
+     "long_prior_life": 644101
+    },
+    "later_no_jump": {
+     "enter": 2525798,
+     "never": 235025,
+     "prior_life": 1214781,
+     "long": 629385,
+     "long_prior_life": 619265
+    }
+   }
+  },
+  "0.25_1_mask": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 6897,
+   "lives_per_world": 53.8828125,
+   "first_frames_after": 33341,
+   "first_mean_capped": 261.4765625,
+   "later_mean_censored": 89.604225144039,
+   "prior_reactivations": 5522,
+   "zombie_reactivations": 3771,
+   "lives_with_reactivation": 4622,
+   "reactivation_share": 0.6828187324567883,
+   "spawn_offset": 35,
+   "death_achievements": 2.866736937208252,
+   "reached_tree": 8262,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 1996,
+   "drink": {
+    "episodes": 128,
+    "events": 3112,
+    "worlds_with_event": 128,
+    "visible": 2531,
+    "worlds_identified": 123,
+    "worlds_helped": 119,
+    "strict": 1055,
+    "strict_worlds": 116,
+    "helped": 1080,
+    "bits": 1920.768412434375,
+    "strict_per_million": 1648.4375,
+    "delay": [
+     309.0,
+     888.8000000000001
+    ],
+    "over256": 615,
+    "over1024": 86,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3083728278041074
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 2124,
+    "worlds_with_event": 127,
+    "visible": 974,
+    "worlds_identified": 103,
+    "worlds_helped": 106,
+    "strict": 713,
+    "strict_worlds": 95,
+    "helped": 792,
+    "bits": 1406.6096251766787,
+    "strict_per_million": 1114.0625,
+    "delay": [
+     380.0,
+     1465.8000000000004
+    ],
+    "over256": 489,
+    "over1024": 116,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.33835904628331
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 3014,
+    "worlds_with_event": 128,
+    "visible": 177,
+    "worlds_identified": 57,
+    "worlds_helped": 70,
+    "strict": 163,
+    "strict_worlds": 42,
+    "helped": 278,
+    "bits": 344.77232605363986,
+    "strict_per_million": 254.6875,
+    "delay": [
+     844.0,
+     2149.600000000001
+    ],
+    "over256": 138,
+    "over1024": 66,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.4125766871165646
+   }
+  },
+  "0.25_1_fresh": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 5164,
+   "lives_per_world": 40.34375,
+   "first_frames_after": 33341,
+   "first_mean_capped": 261.4765625,
+   "later_mean_censored": 120.4390389197776,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 17,
+   "death_achievements": 3.854930725346373,
+   "reached_tree": 8461,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "drink": {
+    "episodes": 128,
+    "events": 3654,
+    "worlds_with_event": 127,
+    "visible": 3046,
+    "worlds_identified": 125,
+    "worlds_helped": 124,
+    "strict": 1223,
+    "strict_worlds": 118,
+    "helped": 1254,
+    "bits": 2252.5232999365385,
+    "strict_per_million": 1910.9375,
+    "delay": [
+     276.0,
+     892.1999999999998
+    ],
+    "over256": 650,
+    "over1024": 87,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.30124011992368493
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 2304,
+    "worlds_with_event": 126,
+    "visible": 1080,
+    "worlds_identified": 106,
+    "worlds_helped": 107,
+    "strict": 762,
+    "strict_worlds": 97,
+    "helped": 870,
+    "bits": 1459.4517759296705,
+    "strict_per_million": 1190.625,
+    "delay": [
+     393.0,
+     1359.9999999999995
+    ],
+    "over256": 528,
+    "over1024": 122,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3595581802274716
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 3296,
+    "worlds_with_event": 128,
+    "visible": 216,
+    "worlds_identified": 64,
+    "worlds_helped": 89,
+    "strict": 192,
+    "strict_worlds": 46,
+    "helped": 403,
+    "bits": 431.4146324200848,
+    "strict_per_million": 300.0,
+    "delay": [
+     800.5,
+     2192.5
+    ],
+    "over256": 165,
+    "over1024": 70,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.4777777777777778
+   }
+  },
+  "0.25_1_spawn": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 5182,
+   "lives_per_world": 40.484375,
+   "first_frames_after": 33341,
+   "first_mean_capped": 261.4765625,
+   "later_mean_censored": 120.01009101701622,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 0,
+   "death_achievements": 3.847137637028015,
+   "reached_tree": 8501,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "coverage": {
+    "first": {
+     "enter": 114601,
+     "never": 56402,
+     "prior_life": 0,
+     "long": 1287,
+     "long_prior_life": 0
+    },
+    "later": {
+     "enter": 2889931,
+     "never": 213319,
+     "prior_life": 1672926,
+     "long": 609599,
+     "long_prior_life": 597559
+    },
+    "later_no_jump": {
+     "enter": 2571529,
+     "never": 213315,
+     "prior_life": 1354528,
+     "long": 590955,
+     "long_prior_life": 578915
+    }
+   },
+   "drink": {
+    "episodes": 128,
+    "events": 3620,
+    "worlds_with_event": 127,
+    "visible": 3015,
+    "worlds_identified": 124,
+    "worlds_helped": 124,
+    "strict": 1221,
+    "strict_worlds": 118,
+    "helped": 1252,
+    "bits": 2251.3533749350963,
+    "strict_per_million": 1907.8125,
+    "delay": [
+     275.0,
+     867.0
+    ],
+    "over256": 651,
+    "over1024": 87,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3006415506415507
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 2275,
+    "worlds_with_event": 127,
+    "visible": 1063,
+    "worlds_identified": 105,
+    "worlds_helped": 107,
+    "strict": 761,
+    "strict_worlds": 96,
+    "helped": 869,
+    "bits": 1457.1477697427804,
+    "strict_per_million": 1189.0625,
+    "delay": [
+     407.0,
+     1418.0
+    ],
+    "over256": 534,
+    "over1024": 129,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.35884800700832237
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 3263,
+    "worlds_with_event": 128,
+    "visible": 217,
+    "worlds_identified": 65,
+    "worlds_helped": 88,
+    "strict": 196,
+    "strict_worlds": 47,
+    "helped": 394,
+    "bits": 426.74609825659445,
+    "strict_per_million": 306.25,
+    "delay": [
+     770.5,
+     2137.0
+    ],
+    "over256": 167,
+    "over1024": 72,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.4754251700680273
+   }
+  },
+  "0.5_0_mask": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 8823,
+   "lives_per_world": 68.9296875,
+   "first_frames_after": 23603,
+   "first_mean_capped": 185.3984375,
+   "later_mean_censored": 70.87625071880392,
+   "prior_reactivations": 8816,
+   "zombie_reactivations": 6711,
+   "lives_with_reactivation": 7368,
+   "reactivation_share": 0.8473835537665325,
+   "spawn_offset": 123,
+   "death_achievements": 2.123964048091514,
+   "reached_tree": 5506,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 3449
+  },
+  "0.5_0_fresh": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 5428,
+   "lives_per_world": 42.40625,
+   "first_frames_after": 23603,
+   "first_mean_capped": 185.3984375,
+   "later_mean_censored": 116.27716981132076,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 93,
+   "death_achievements": 3.4197602474864657,
+   "reached_tree": 6566,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0
+  },
+  "0.5_0_spawn": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 5438,
+   "lives_per_world": 42.484375,
+   "first_frames_after": 23603,
+   "first_mean_capped": 185.3984375,
+   "later_mean_censored": 116.05819209039548,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 71,
+   "death_achievements": 3.413160941721343,
+   "reached_tree": 6574,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "coverage": {
+    "first": {
+     "enter": 67732,
+     "never": 34278,
+     "prior_life": 0,
+     "long": 162,
+     "long_prior_life": 0
+    },
+    "later": {
+     "enter": 2353214,
+     "never": 152244,
+     "prior_life": 1365891,
+     "long": 404355,
+     "long_prior_life": 403777
+    },
+    "later_no_jump": {
+     "enter": 2018684,
+     "never": 152217,
+     "prior_life": 1031388,
+     "long": 397260,
+     "long_prior_life": 396682
+    }
+   }
+  },
+  "0.5_1_mask": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 11633,
+   "lives_per_world": 90.8828125,
+   "first_frames_after": 21209,
+   "first_mean_capped": 166.6953125,
+   "later_mean_censored": 53.77340286831812,
+   "prior_reactivations": 11137,
+   "zombie_reactivations": 8507,
+   "lives_with_reactivation": 9821,
+   "reactivation_share": 0.8536288570186875,
+   "spawn_offset": 391,
+   "death_achievements": 1.6009492836424366,
+   "reached_tree": 4961,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 5753,
+   "drink": {
+    "episodes": 128,
+    "events": 1085,
+    "worlds_with_event": 118,
+    "visible": 819,
+    "worlds_identified": 101,
+    "worlds_helped": 78,
+    "strict": 442,
+    "strict_worlds": 72,
+    "helped": 457,
+    "bits": 836.1864624718748,
+    "strict_per_million": 690.625,
+    "delay": [
+     398.5,
+     1369.8000000000002
+    ],
+    "over256": 297,
+    "over1024": 79,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.2911010558069381
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 1005,
+    "worlds_with_event": 111,
+    "visible": 319,
+    "worlds_identified": 72,
+    "worlds_helped": 74,
+    "strict": 287,
+    "strict_worlds": 61,
+    "helped": 334,
+    "bits": 539.7591805990735,
+    "strict_per_million": 448.4375,
+    "delay": [
+     668.0,
+     2383.4000000000005
+    ],
+    "over256": 236,
+    "over1024": 99,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3740998838559814
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 4630,
+    "worlds_with_event": 128,
+    "visible": 241,
+    "worlds_identified": 52,
+    "worlds_helped": 70,
+    "strict": 262,
+    "strict_worlds": 45,
+    "helped": 438,
+    "bits": 502.9062809919859,
+    "strict_per_million": 409.375,
+    "delay": [
+     558.5,
+     2243.7000000000003
+    ],
+    "over256": 198,
+    "over1024": 86,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.4469465648854962
+   }
+  },
+  "0.5_1_fresh": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 6824,
+   "lives_per_world": 53.3125,
+   "first_frames_after": 21209,
+   "first_mean_capped": 166.6953125,
+   "later_mean_censored": 92.3929211469534,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 92,
+   "death_achievements": 2.661388550548112,
+   "reached_tree": 5754,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "drink": {
+    "episodes": 128,
+    "events": 1407,
+    "worlds_with_event": 118,
+    "visible": 1121,
+    "worlds_identified": 109,
+    "worlds_helped": 101,
+    "strict": 664,
+    "strict_worlds": 98,
+    "helped": 684,
+    "bits": 1245.3368374646632,
+    "strict_per_million": 1037.5,
+    "delay": [
+     363.0,
+     1253.4000000000005
+    ],
+    "over256": 430,
+    "over1024": 93,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.2931726907630522
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 1138,
+    "worlds_with_event": 117,
+    "visible": 465,
+    "worlds_identified": 81,
+    "worlds_helped": 88,
+    "strict": 414,
+    "strict_worlds": 69,
+    "helped": 492,
+    "bits": 852.4884154751535,
+    "strict_per_million": 646.875,
+    "delay": [
+     465.5,
+     1622.8999999999999
+    ],
+    "over256": 302,
+    "over1024": 89,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.32979066022544284
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 4744,
+    "worlds_with_event": 128,
+    "visible": 315,
+    "worlds_identified": 67,
+    "worlds_helped": 95,
+    "strict": 375,
+    "strict_worlds": 58,
+    "helped": 581,
+    "bits": 649.9306018562825,
+    "strict_per_million": 585.9375,
+    "delay": [
+     594.0,
+     2827.8
+    ],
+    "over256": 279,
+    "over1024": 135,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.46831111111111107
+   }
+  },
+  "0.5_1_spawn": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 6830,
+   "lives_per_world": 53.359375,
+   "first_frames_after": 21209,
+   "first_mean_capped": 166.6953125,
+   "later_mean_censored": 92.31020590868397,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 63,
+   "death_achievements": 2.6662610282932766,
+   "reached_tree": 5786,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "coverage": {
+    "first": {
+     "enter": 62365,
+     "never": 32686,
+     "prior_life": 0,
+     "long": 325,
+     "long_prior_life": 0
+    },
+    "later": {
+     "enter": 2437568,
+     "never": 133908,
+     "prior_life": 1515734,
+     "long": 368885,
+     "long_prior_life": 366939
+    },
+    "later_no_jump": {
+     "enter": 2015342,
+     "never": 133870,
+     "prior_life": 1093546,
+     "long": 360684,
+     "long_prior_life": 358738
+    }
+   },
+   "drink": {
+    "episodes": 128,
+    "events": 1409,
+    "worlds_with_event": 117,
+    "visible": 1120,
+    "worlds_identified": 107,
+    "worlds_helped": 100,
+    "strict": 656,
+    "strict_worlds": 97,
+    "helped": 676,
+    "bits": 1231.3368374646634,
+    "strict_per_million": 1025.0,
+    "delay": [
+     366.5,
+     1210.0
+    ],
+    "over256": 427,
+    "over1024": 90,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.2936991869918699
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 1141,
+    "worlds_with_event": 115,
+    "visible": 467,
+    "worlds_identified": 84,
+    "worlds_helped": 91,
+    "strict": 420,
+    "strict_worlds": 73,
+    "helped": 494,
+    "bits": 848.3706280970464,
+    "strict_per_million": 656.25,
+    "delay": [
+     477.5,
+     1636.8000000000004
+    ],
+    "over256": 309,
+    "over1024": 93,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.336111111111111
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 4801,
+    "worlds_with_event": 128,
+    "visible": 319,
+    "worlds_identified": 67,
+    "worlds_helped": 93,
+    "strict": 384,
+    "strict_worlds": 59,
+    "helped": 583,
+    "bits": 663.6854893584459,
+    "strict_per_million": 600.0,
+    "delay": [
+     572.5,
+     2816.1
+    ],
+    "over256": 282,
+    "over1024": 133,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.46475694444444454
+   }
+  },
+  "1.0_0_mask": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 17524,
+   "lives_per_world": 136.90625,
+   "first_frames_after": 17698,
+   "first_mean_capped": 139.265625,
+   "later_mean_censored": 35.76534835594389,
+   "prior_reactivations": 16998,
+   "zombie_reactivations": 16017,
+   "lives_with_reactivation": 16540,
+   "reactivation_share": 0.9507932858128305,
+   "spawn_offset": 3059,
+   "death_achievements": 0.547370859393097,
+   "reached_tree": 574,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 8038
+  },
+  "1.0_0_fresh": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 5735,
+   "lives_per_world": 44.8046875,
+   "first_frames_after": 17698,
+   "first_mean_capped": 139.265625,
+   "later_mean_censored": 110.9637952559301,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 1040,
+   "death_achievements": 1.8149297317028654,
+   "reached_tree": 731,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0
+  },
+  "1.0_0_spawn": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 5710,
+   "lives_per_world": 44.609375,
+   "first_frames_after": 17698,
+   "first_mean_capped": 139.265625,
+   "later_mean_censored": 111.46076675026872,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 685,
+   "death_achievements": 1.816098276494316,
+   "reached_tree": 719,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "coverage": {
+    "first": {
+     "enter": 30643,
+     "never": 16730,
+     "prior_life": 0,
+     "long": 12,
+     "long_prior_life": 0
+    },
+    "later": {
+     "enter": 1100549,
+     "never": 27262,
+     "prior_life": 629210,
+     "long": 88066,
+     "long_prior_life": 87647
+    },
+    "later_no_jump": {
+     "enter": 748883,
+     "never": 27177,
+     "prior_life": 277629,
+     "long": 86330,
+     "long_prior_life": 85911
+    }
+   }
+  },
+  "1.0_1_mask": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 17866,
+   "lives_per_world": 139.578125,
+   "first_frames_after": 18338,
+   "first_mean_capped": 144.265625,
+   "later_mean_censored": 35.039688803698276,
+   "prior_reactivations": 16886,
+   "zombie_reactivations": 15384,
+   "lives_with_reactivation": 16482,
+   "reactivation_share": 0.9291915661292142,
+   "spawn_offset": 3225,
+   "death_achievements": 0.6356047700170357,
+   "reached_tree": 578,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 9072,
+   "drink": {
+    "episodes": 128,
+    "events": 681,
+    "worlds_with_event": 87,
+    "visible": 184,
+    "worlds_identified": 47,
+    "worlds_helped": 47,
+    "strict": 102,
+    "strict_worlds": 30,
+    "helped": 149,
+    "bits": 180.24209995961525,
+    "strict_per_million": 159.375,
+    "delay": [
+     677.5,
+     2469.0000000000005
+    ],
+    "over256": 79,
+    "over1024": 41,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.4109477124183007
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 38,
+    "worlds_with_event": 18,
+    "visible": 8,
+    "worlds_identified": 5,
+    "worlds_helped": 3,
+    "strict": 3,
+    "strict_worlds": 3,
+    "helped": 3,
+    "bits": 7.754887502163468,
+    "strict_per_million": 4.6875,
+    "delay": [
+     2403.0,
+     4343.8
+    ],
+    "over256": 3,
+    "over1024": 3,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.16666666666666666
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 1854,
+    "worlds_with_event": 126,
+    "visible": 117,
+    "worlds_identified": 35,
+    "worlds_helped": 44,
+    "strict": 99,
+    "strict_worlds": 20,
+    "helped": 164,
+    "bits": 199.46939516467023,
+    "strict_per_million": 154.6875,
+    "delay": [
+     385.0,
+     1839.0000000000002
+    ],
+    "over256": 63,
+    "over1024": 17,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.371885521885522
+   }
+  },
+  "1.0_1_fresh": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 6119,
+   "lives_per_world": 47.8046875,
+   "first_frames_after": 18338,
+   "first_mean_capped": 144.265625,
+   "later_mean_censored": 103.74461692538809,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 1071,
+   "death_achievements": 1.719085792256524,
+   "reached_tree": 716,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "drink": {
+    "episodes": 128,
+    "events": 966,
+    "worlds_with_event": 92,
+    "visible": 404,
+    "worlds_identified": 78,
+    "worlds_helped": 73,
+    "strict": 228,
+    "strict_worlds": 60,
+    "helped": 289,
+    "bits": 429.072174958173,
+    "strict_per_million": 356.25,
+    "delay": [
+     714.0,
+     2049.8
+    ],
+    "over256": 191,
+    "over1024": 90,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3530701754385965
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 28,
+    "worlds_with_event": 21,
+    "visible": 15,
+    "worlds_identified": 13,
+    "worlds_helped": 4,
+    "strict": 4,
+    "strict_worlds": 4,
+    "helped": 4,
+    "bits": 6.017921907997263,
+    "strict_per_million": 6.25,
+    "delay": [
+     368.0,
+     2329.3000000000006
+    ],
+    "over256": 3,
+    "over1024": 1,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.4583333333333333
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 2115,
+    "worlds_with_event": 128,
+    "visible": 402,
+    "worlds_identified": 78,
+    "worlds_helped": 103,
+    "strict": 347,
+    "strict_worlds": 68,
+    "helped": 489,
+    "bits": 700.1351388211452,
+    "strict_per_million": 542.1875,
+    "delay": [
+     437.0,
+     1536.2000000000003
+    ],
+    "over256": 245,
+    "over1024": 79,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.36215177713736796
+   }
+  },
+  "1.0_1_spawn": {
+   "episodes": 128,
+   "steps": 640000,
+   "lives": 6100,
+   "lives_per_world": 47.65625,
+   "first_frames_after": 18338,
+   "first_mean_capped": 144.265625,
+   "later_mean_censored": 104.07468184862692,
+   "prior_reactivations": 0,
+   "zombie_reactivations": 0,
+   "lives_with_reactivation": 0,
+   "reactivation_share": 0.0,
+   "spawn_offset": 595,
+   "death_achievements": 1.709958932238193,
+   "reached_tree": 709,
+   "p_earlier_deaths": 128,
+   "restored_in_1st10": 0,
+   "coverage": {
+    "first": {
+     "enter": 30510,
+     "never": 16761,
+     "prior_life": 0,
+     "long": 10,
+     "long_prior_life": 0
+    },
+    "later": {
+     "enter": 1097805,
+     "never": 26803,
+     "prior_life": 653240,
+     "long": 84959,
+     "long_prior_life": 84556
+    },
+    "later_no_jump": {
+     "enter": 721569,
+     "never": 26732,
+     "prior_life": 277075,
+     "long": 83116,
+     "long_prior_life": 82713
+    }
+   },
+   "drink": {
+    "episodes": 128,
+    "events": 1011,
+    "worlds_with_event": 92,
+    "visible": 426,
+    "worlds_identified": 79,
+    "worlds_helped": 74,
+    "strict": 222,
+    "strict_worlds": 60,
+    "helped": 288,
+    "bits": 423.90224995673066,
+    "strict_per_million": 346.875,
+    "delay": [
+     708.5,
+     2153.8
+    ],
+    "over256": 187,
+    "over1024": 76,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3524774774774775
+   },
+   "cow": {
+    "episodes": 128,
+    "events": 28,
+    "worlds_with_event": 20,
+    "visible": 17,
+    "worlds_identified": 13,
+    "worlds_helped": 5,
+    "strict": 5,
+    "strict_worlds": 4,
+    "helped": 6,
+    "bits": 11.187846909439575,
+    "strict_per_million": 7.8125,
+    "delay": [
+     468.0,
+     2080.2000000000003
+    ],
+    "over256": 4,
+    "over1024": 2,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.3
+   },
+   "plant": {
+    "episodes": 128,
+    "events": 2152,
+    "worlds_with_event": 127,
+    "visible": 406,
+    "worlds_identified": 77,
+    "worlds_helped": 95,
+    "strict": 335,
+    "strict_worlds": 67,
+    "helped": 469,
+    "bits": 677.9074737058966,
+    "strict_per_million": 523.4375,
+    "delay": [
+     503.0,
+     1736.2000000000005
+    ],
+    "over256": 245,
+    "over1024": 82,
+    "world_at_risk_mean_p": 1.0,
+    "life_at_risk_mean_p": 0.359452736318408
+   }
+  }
+ },
+ "comparisons": {
+  "0.1_0_fresh_vs_mask": {
+   "diff": -1.59375,
+   "ci95": [
+    -2.359375,
+    -0.859375
+   ]
+  },
+  "0.1_1_fresh_vs_mask": {
+   "diff": -7.015625,
+   "ci95": [
+    -8.8751953125,
+    -5.2421875
+   ]
+  },
+  "0.1_1_spawn_vs_standard": {
+   "diff": 18.953125,
+   "ci95": [
+    15.0623046875,
+    22.90625
+   ]
+  },
+  "0.25_0_fresh_vs_mask": {
+   "diff": -6.609375,
+   "ci95": [
+    -7.59375,
+    -5.616992187499999
+   ]
+  },
+  "0.25_1_fresh_vs_mask": {
+   "diff": -13.5390625,
+   "ci95": [
+    -16.2111328125,
+    -10.84375
+   ]
+  },
+  "0.25_1_spawn_vs_standard": {
+   "diff": 12.78125,
+   "ci95": [
+    9.0154296875,
+    16.5078125
+   ]
+  },
+  "0.5_0_fresh_vs_mask": {
+   "diff": -26.5234375,
+   "ci95": [
+    -28.1876953125,
+    -24.8046875
+   ]
+  },
+  "0.5_1_fresh_vs_mask": {
+   "diff": -37.5703125,
+   "ci95": [
+    -42.7892578125,
+    -32.7810546875
+   ]
+  },
+  "0.5_1_spawn_vs_standard": {
+   "diff": 10.875,
+   "ci95": [
+    6.9609375,
+    14.7970703125
+   ]
+  },
+  "1.0_0_fresh_vs_mask": {
+   "diff": -92.1015625,
+   "ci95": [
+    -94.875,
+    -89.25
+   ]
+  },
+  "1.0_1_fresh_vs_mask": {
+   "diff": -91.7734375,
+   "ci95": [
+    -99.2578125,
+    -84.81894531249999
+   ]
+  },
+  "1.0_1_spawn_vs_standard": {
+   "diff": 3.046875,
+   "ci95": [
+    0.25,
+    5.914257812500001
+   ]
+  }
+ }
+}

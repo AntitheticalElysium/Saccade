@@ -1,0 +1,78 @@
+{
+ "64": {
+  "single": {
+   "blocks": 64,
+   "max_abs_read_error": 1.6558915376663208e-06,
+   "relative_l2_by_key_value_query_weight": [
+    1.033531248140207e-06,
+    6.494050808214524e-07,
+    6.199871904755128e-07,
+    6.792163844693277e-07
+   ],
+   "gradient_norm_first_write": 0.2745189964771271,
+   "reference_first": 0.2745189964771271
+  },
+  "five": {
+   "blocks": 13,
+   "max_abs_read_error": 1.9073486328125e-06,
+   "relative_l2_by_key_value_query_weight": [
+    9.263161473427317e-07,
+    4.843419105782232e-07,
+    5.187541205486923e-07,
+    5.040490123064956e-07
+   ],
+   "gradient_norm_first_write": 0.2745189964771271,
+   "reference_first": 0.2745189964771271
+  },
+  "five_detach": {
+   "blocks": 13,
+   "max_abs_read_error": 1.9073486328125e-06,
+   "relative_l2_by_key_value_query_weight": [
+    0.9653208255767822,
+    0.9875076413154602,
+    5.187541205486923e-07,
+    0.9815019369125366
+   ],
+   "gradient_norm_first_write": 0.0,
+   "reference_first": 0.2745189964771271
+  }
+ },
+ "256": {
+  "single": {
+   "blocks": 256,
+   "max_abs_read_error": 1.2069940567016602e-06,
+   "relative_l2_by_key_value_query_weight": [
+    3.8110276818770217e-06,
+    1.281858203583397e-06,
+    1.2863256415585056e-06,
+    1.2027762750221882e-06
+   ],
+   "gradient_norm_first_write": 0.01888643577694893,
+   "reference_first": 0.018886493518948555
+  },
+  "five": {
+   "blocks": 52,
+   "max_abs_read_error": 1.0728836059570312e-06,
+   "relative_l2_by_key_value_query_weight": [
+    3.7808549677720293e-06,
+    1.2802591982108424e-06,
+    1.2912419151689392e-06,
+    1.310786728936364e-06
+   ],
+   "gradient_norm_first_write": 0.018886443227529526,
+   "reference_first": 0.018886493518948555
+  },
+  "five_detach": {
+   "blocks": 52,
+   "max_abs_read_error": 1.0728836059570312e-06,
+   "relative_l2_by_key_value_query_weight": [
+    0.9998325705528259,
+    0.9997602105140686,
+    1.2912419151689392e-06,
+    0.9985104203224182
+   ],
+   "gradient_norm_first_write": 0.0,
+   "reference_first": 0.018886493518948555
+  }
+ }
+}

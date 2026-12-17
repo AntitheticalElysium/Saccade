@@ -17116,3 +17116,11 @@ A common sensory comparison linked actual earlier encounters to candidate destin
 The published eye improved prediction of changed rewards and terminal events. Six gaze conditions in 320 matched free-play resets did not establish incremental gains from current place access or motor priority. The encouraging published-vs-uniform difference did not replicate in the other 689. Across all 1,009 the descriptive undiscounted reward difference was +.066 [−.126, +.262]. No canonical changes.
 
 [Report](20261217_active_recollection/RESULTS.md) · [Mechanisms](20261217_active_recollection/MECHANISMS.md) · [Research](20261217_active_recollection/SOURCES.md) · [Reproduction](20261217_active_recollection/REPRODUCE.md) · [Per-episode evidence](20261217_active_recollection/paired.npz)
+
+### 2026-12-17 · Experience and architecture review before the next AP1
+
+Isolated review on 5a093f05. In Classic the mask-only respawn reactivates old positive-health creatures on DO, even without spawning. Reinitializing transient arrays reduces lives started per 5,000 steps from 136.91 to 44.80 for the random player, 12.85 to 11.26 at 10% action noise. Exclude the former body from spawn occupancy too. At the third matched standard-rule respawn, restoring original terrain and plants added 63.9 [31.8, 96.8] actions in a 512-action evaluation. The whole effect cannot be attributed solely to loss of trees.
+
+512 paired worlds per corrected condition. At AP1's original transition mix, varying the three yields versus all 21 laws gave 3,277 vs 3,215 cross-life, distinct-site opportunities per million steps for those three consequences. The difference was unresolved. Lives started per world were 23.97 vs 37.65. These are opportunities for inference of world state. A compact summary can explain them, leaving the need for specific episodic recall open. Five-frame grouping preserves the store graph only with a differentiable internal carry. On the real denoiser, fixed evidence, long microbatch forward/backward cost rose from .524s to 3.233s. No Saccade training or recipe change.
+
+[Results](20261217_memory_design_review/RESULTS.md) · [Four proposals](20261217_memory_design_review/DECISIONS.md) · [Protocol](20261217_memory_design_review/PLAN.md) · [Reproduction](20261217_memory_design_review/REPRODUCE.md)

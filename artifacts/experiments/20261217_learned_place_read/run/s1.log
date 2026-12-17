@@ -1,0 +1,71 @@
+Running as unit: run-p382413-i390432.scope; invocation ID: aa57f16c23734302bd51f651e431d058
+retrieval coefficients (match, log age): [0.8410910964012146, -1.676139235496521]
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+acquired 0 batches 21.8
+acquired 25 batches 96.0
+acquired 0 batches 119.8
+acquired 25 batches 212.8
+acquired 50 batches 263.9
+acquired 75 batches 303.9
+acquired 100 batches 323.6
+encoded 0/1009
+encoded 200/1009
+encoded 400/1009
+encoded 600/1009
+encoded 800/1009
+encoded 1000/1009
+encoded 0/400
+encoded 200/400
+encoded 0/1009
+encoded 200/1009
+encoded 400/1009
+encoded 600/1009
+encoded 800/1009
+encoded 1000/1009
+s1.1 trained {"night_r1_2": {"presence_recall": {"est": 0.9601609318290522, "se": 0.001919768779475782, "n_cond": 71086}, "presence_precision": {"est": 0.9979676282660506, "se": 0.00018268760808222849, "n_cond": 68393}, "recall_zombies": {"est": 0.9810150786713286, "se": 0.0018680346718756124, "n_cond": 36608}, "recall_cows": {"est": 0.9809721861190538, "se": 0.0019422705947017707, "n_cond": 19235}, "recall_skeletons": {"est": 0.942443919716647, "se": 0.005778196054684948, "n_cond": 6776}, "recall_arrows": {"est": 0.8327624896657612, "se": 0.008842666431090357, "n_cond": 8467}, "precision_zombies": {"est": 0.9993043575045912, "se": 0.00014092008054590805, "n_cond": 35938}, "precision_cows": {"est": 0.9952529141832375, "se": 0.0006028424183848447, "n_cond": 18959}, "precision_skeletons": {"est": 0.9990613266583229, "se": 0.0003693416670258871, "n_cond": 6392}, "precision_arrows": {"est": 0.9925394144144144, "se": 0.0010864193212227068, "n_cond": 7104}}}
+s1.1 untrained {"night_r1_2": {"presence_recall": {"est": 0.8830290071181386, "se": 0.004184185548906688, "n_cond": 71086}, "presence_precision": {"est": 0.9969822588586585, "se": 0.00023685088741325972, "n_cond": 62961}, "recall_zombies": {"est": 0.9195257867132867, "se": 0.0049952241632417824, "n_cond": 36608}, "recall_cows": {"est": 0.9297114634780348, "se": 0.005235252479153971, "n_cond": 19235}, "recall_skeletons": {"est": 0.8507969303423849, "se": 0.01053835549716336, "n_cond": 6776}, "recall_arrows": {"est": 0.6126136766269045, "se": 0.010932795111049429, "n_cond": 8467}, "precision_zombies": {"est": 0.9986945944342254, "se": 0.00023740814134921886, "n_cond": 33706}, "precision_cows": {"est": 0.9818271659163281, "se": 0.0014682069345447561, "n_cond": 18214}, "precision_skeletons": {"est": 0.9932804962095106, "se": 0.0011454749450990015, "n_cond": 5804}, "precision_arrows": {"est": 0.9904525491693718, "se": 0.0014369608972259456, "n_cond": 5237}}}
+s1.2 belief {"zombies": {"ap_by_stratum": {"1-4": 0.23370622383971582, "5-8": 0.1289859558688948, "9-16": 0.1708414983134965, "17-64": 0.3855494544877428}, "last_seen_side_accuracy": {"est": 0.47205279472052797, "se": 0.008856114621947058, "n_cond": 80008}}, "cows": {"ap_by_stratum": {"1-4": 0.1279621346838202, "5-8": 0.08442839908041576, "9-16": 0.12151837107982076, "17-64": 0.30276801600110953}, "last_seen_side_accuracy": {"est": 0.41920694747514825, "se": 0.007483370306267327, "n_cond": 136107}}, "skeletons": {"ap_by_stratum": {"1-4": 0.08049118388017217, "5-8": 0.05363596692496519, "9-16": 0.08508299705739576, "17-64": 0.2963285141579095}, "last_seen_side_accuracy": {"est": 0.42285513761641913, "se": 0.009266093368584133, "n_cond": 105438}}, "arrows": {"ap_by_stratum": {"1-4": 0.12248649074567701, "5-8": 0.060466467132866276, "9-16": 0.08358811314046895, "17-64": 0.29867022402211985}, "last_seen_side_accuracy": {"est": 0.3802676195690806, "se": 0.007518223233867225, "n_cond": 104103}}}
+s1.2 control_current_percept {"zombies": {"ap_by_stratum": {"1-4": 0.1326381758042897, "5-8": 0.08284906711921476, "9-16": 0.1160281296697105, "17-64": 0.32371150195333265}, "last_seen_side_accuracy": {"est": 0.45382961703829616, "se": 0.008551943421115685, "n_cond": 80008}}, "cows": {"ap_by_stratum": {"1-4": 0.14695220414172744, "5-8": 0.09282973448173003, "9-16": 0.13394617583440174, "17-64": 0.33716743436644014}, "last_seen_side_accuracy": {"est": 0.41030218871916946, "se": 0.00643403528941628, "n_cond": 136107}}, "skeletons": {"ap_by_stratum": {"1-4": 0.08241531967258373, "5-8": 0.055144674321554434, "9-16": 0.08230338199276521, "17-64": 0.31788499409627546}, "last_seen_side_accuracy": {"est": 0.41768622318329257, "se": 0.00856663732592449, "n_cond": 105438}}, "arrows": {"ap_by_stratum": {"1-4": 0.1165754531960228, "5-8": 0.060473911222354286, "9-16": 0.07844009358378623, "17-64": 0.2901499272713075}, "last_seen_side_accuracy": {"est": 0.3550810255227995, "se": 0.0068681162017346815, "n_cond": 104103}}}
+s1.2 control_last_8_steps {"zombies": {"ap_by_stratum": {"1-4": 0.15994832202138043, "5-8": 0.1028371999770257, "9-16": 0.13938985433542808, "17-64": 0.36762833356648}, "last_seen_side_accuracy": {"est": 0.4761773822617738, "se": 0.008618692350664656, "n_cond": 80008}}, "cows": {"ap_by_stratum": {"1-4": 0.13332422412974457, "5-8": 0.10599754071957258, "9-16": 0.13503620435645639, "17-64": 0.3571942193357859}, "last_seen_side_accuracy": {"est": 0.47058564217858007, "se": 0.006994747577140642, "n_cond": 136107}}, "skeletons": {"ap_by_stratum": {"1-4": 0.08979661546803934, "5-8": 0.06374487189916443, "9-16": 0.0929247156178811, "17-64": 0.3156797834731431}, "last_seen_side_accuracy": {"est": 0.4292095828828316, "se": 0.008904020857327019, "n_cond": 105438}}, "arrows": {"ap_by_stratum": {"1-4": 0.12577852272774476, "5-8": 0.0669350572858259, "9-16": 0.08629333298647177, "17-64": 0.29869360229781833}, "last_seen_side_accuracy": {"est": 0.3750132080727741, "se": 0.007858826735432641, "n_cond": 104103}}}
+S1 replay 1 at 512 of 2499 samples 1580 elapsed 180.5
+S1 replay 1 at 1024 of 2499 samples 3237 elapsed 323.0
+S1 replay 1 at 1536 of 2499 samples 4678 elapsed 468.4
+S1 replay 1 at 2048 of 2499 samples 5482 elapsed 577.4
+S1 replay 1 groups 5786 of 30065 elapsed 643.7
+S1 replay 2 at 512 of 1231 samples 7403 elapsed 785.5
+S1 replay 2 at 1024 of 1231 samples 8814 elapsed 921.3
+S1 replay 2 groups 9036 of 30065 elapsed 955.0
+S1 replay 3 at 512 of 817 samples 10668 elapsed 1101.6
+S1 replay 3 groups 11293 of 30065 elapsed 1170.4
+S1 replay 4 at 512 of 582 samples 12857 elapsed 1321.2
+S1 replay 4 groups 12956 of 30065 elapsed 1334.5
+S1 replay 5 groups 14329 of 30065 elapsed 1463.3
+S1 replay 6 groups 15451 of 30065 elapsed 1572.9
+S1 replay 7 groups 16499 of 30065 elapsed 1677.6
+S1 replay 8 groups 17468 of 30065 elapsed 1765.5
+S1 replay 9 groups 18347 of 30065 elapsed 1849.7
+S1 replay 10 groups 19206 of 30065 elapsed 1935.5
+S1 replay 11 groups 20028 of 30065 elapsed 2014.5
+S1 replay 12 groups 20833 of 30065 elapsed 2095.0
+S1 replay 13 groups 21583 of 30065 elapsed 2170.9
+S1 replay 14 groups 22296 of 30065 elapsed 2245.7
+S1 replay 15 groups 23009 of 30065 elapsed 2312.4
+S1 replay 16 groups 23730 of 30065 elapsed 2385.5
+S1 replay 17 groups 24426 of 30065 elapsed 2452.2
+S1 replay 18 groups 25057 of 30065 elapsed 2510.7
+S1 replay 19 groups 25650 of 30065 elapsed 2562.0
+S1 replay 20 groups 26255 of 30065 elapsed 2624.1
+S1 replay 21 groups 26774 of 30065 elapsed 2676.6
+S1 replay 22 groups 27278 of 30065 elapsed 2728.6
+S1 replay 23 groups 27717 of 30065 elapsed 2776.5
+S1 replay 24 groups 28175 of 30065 elapsed 2817.5
+S1 replay 25 groups 28559 of 30065 elapsed 2850.3
+S1 replay 26 groups 28864 of 30065 elapsed 2887.8
+S1 replay 27 groups 29168 of 30065 elapsed 2920.6
+S1 replay 28 groups 29431 of 30065 elapsed 2946.8
+S1 replay 29 groups 29667 of 30065 elapsed 2972.6
+S1 replay 30 groups 29861 of 30065 elapsed 2990.4
+S1 replay 31 groups 30011 of 30065 elapsed 3003.4
+S1 replay 32 groups 30065 of 30065 elapsed 3008.6
+saved /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261217_learned_place_read/run/s1/results.json

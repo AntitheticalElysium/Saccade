@@ -344,7 +344,7 @@ track; they don't shape this design (the user, 11-22).
      - observed awake. AW1 doesn't dream, so here it is only trained and measured; AL1 samples it.
      - It trains in the training pass like the motor stream. Build check: on Codex's 1,024 forks at the context signal
        it must match its warm start; otherwise it trains on the context pass's tokens, as Codex's did.
-   - **Added 3, if its S1 and dream panels pass: the learned place read** (`20261217_learned_place_read`). Each aligned
+   - **Added 3: the learned place read** (`20261217_learned_place_read`; S1 and dream panels passed 12-17). Each aligned
      cell reads the blend of every earlier view that passes the null, weighted by a · match + b · log age. The two
      numbers start at world 1's fit (+0.84, −1.68: a view's weight falls as about age^−1.7) and keep learning from G1.
    - **The new modules' rate:** decision 6 item 7's fine-tune rule, extended from the memory to every new module: their
@@ -513,7 +513,8 @@ supersedes the frame read below (11-26), kept as history.
        `20261217_memory_in_action`). Under test (`20261217_learned_place_read`, the user: learned, not a recency
        rule): the blend of every earlier view passing the null, weighted by a · match + b · log age, both trained by
        G1. On frozen world 1 it learned +0.84, −1.68 (graded recency) and lowered G1 by 1.6% [1.3, 2.0]; an even blend
-       alone, 1.1%. S1 and a dream panel decide.
+       alone, 1.1%. Both panels passed (`RESULTS.md` there): S1's changed returns 67.1% -> 82.6%, archived places
+       94.5% -> 96.4%, nothing else moved; in dreams changed returns 71.6% -> 89.3%. Replay about 20% slower.
    - **Native:** at the frame's own pose, only where that pose was first seen at least window + 1 frames earlier.
    - **Otherwise empty:** the store's prior W2^(0) at the frame's pose, which is what an empty store reads.
    - **Cells that aren't world cells** (the status rows, lighting) always take the native read.

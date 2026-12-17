@@ -158,11 +158,11 @@ the migration would be a detour. Measured instead with support-v2's players, no 
   to a half of lives, the second a median ~80 steps after the first; the food cap hides the amount in 74% of cow meals.
   Ripe plants: 2% of lives, eaten a median 915 steps after planting.
 - **A world that outlives a life** (on death: the body resets at the world's spawn; terrain, plants, time and light
-  persist; creatures are cleared, as Classic treats them as transient — keeping them trapped random players at the
-  spawn). In the expert's later lives 40% of cells entering view were last seen in an earlier life, and returns after
-  more than 256 steps rise from 8% to 30% of entering cells (random player: 83%, under 1% to 4%); 64-96% of later
-  frames show a cell an earlier life changed. Deaths are 87-99.6% to zombies, which roam: a death site rarely carries a
-  cause tied to the place.
+  persist; all transient creature state is reset — clearing only the masks let Classic revive old creatures on the
+  next DO, Codex's correction in `20261217_memory_design_review`). For the ε = 0.1 player, 37.7% of later lives'
+  entering cells were last seen in another life, and returns after more than 256 steps are 30.4% of entering cells
+  against 8% in a first life. Deaths are mostly to zombies, which roam: a death site rarely carries a cause tied to
+  the place.
 - **Laws that differ by world.** 21 numeric laws (food and drink yields, the four body clocks, creature damage,
   cooldowns and health, ripening time, day length, spawn chances) become per-world parameters; the patched game
   matches the package exactly under standard laws. Every value tested keeps the expert above the corpus's ε = 0.1
@@ -170,8 +170,8 @@ the migration would be a detour. Measured instead with support-v2's players, no 
   −2.4 achievements) and leave the noisier players' lives unchanged.
 
 Why together: the laws belong to the world, so a law learned in one life (what cows give here) is needed in later
-ones, after the body has died. Open: later lives are shorter (800 -> 523 -> 342 steps for the expert; not night starts
-or creatures at the spawn; untested: depletion near the spawn); the expert ignores the laws (fine for AP1, which learns
+ones, after the body has died. Open: later lives are shorter, partly because of the terrain earlier lives changed
+(restoring it adds 64 steps and 4.3 achievements at the third respawn, Codex); the expert ignores the laws (fine for AP1, which learns
 by prediction; AW1 would imitate a law-blind player); comparison with world 1 holds only on first lives under standard
 laws, so evaluation keeps such worlds; cost: respawn and per-world laws in the collector, a regenerated corpus
 (support-v2 took 1.7 h), multi-life evaluation panels.

@@ -25,6 +25,16 @@ see the rare consequences 2-3x more often (cows 95% / 79%, 4.3 per life).
 
 ## A. Persistent world (`persistent.py`, `run/persistent.json`; 128 worlds per ε, 5,000 steps)
 
+**Correction (12-17, Codex, [`20261217_memory_design_review`](../20261217_memory_design_review/RESULTS.md)):** the
+respawn in `laws.py` cleared the creatures' masks and occupancy but not their positions, health and cooldowns, and
+Classic rebuilds every creature mask from health > 0 on each DO (`game_logic.do_action`), so old creatures came back
+(after 95% of the random player's respawns, half of the ε = 0.1 player's). The dead body's cell also counted as
+occupied in the spawn search. With all transient state reset and the body excluded, lives per 5,000-step world are
+11.3 / 27.7 / 42.5 / 44.6 (not 12.7 / 34.4 / 69.3 / 136.9 below); for the ε = 0.1 player, 37.7% of later lives'
+entering cells were last seen in another life and 30.4% more than 256 steps ago. The ε 0.25-1.0 columns below are
+distorted, the ε = 0.1 column mildly. The shorter later lives are partly the terrain earlier lives changed: restoring
+the initial terrain at the third respawn adds 64 steps [32, 97] and 4.3 achievements (Codex). The code is left as run.
+
 | | ε 0.1 | 0.25 | 0.5 | 1.0 |
 |---|---|---|---|---|
 | Lives per world | 12.7 | 34.4 | 69.3 | 136.9 |
@@ -42,9 +52,8 @@ see the rare consequences 2-3x more often (cows 95% / 79%, 4.3 per life).
   less to 4-23%.
 - Death sites are seen again mostly because lives start at the spawn and deaths cluster near it, and 87-99.6% of
   deaths are to zombies, which roam: in Classic a death site rarely carries a cause tied to the place.
-- **Open:** later lives are shorter. Not explained by creatures at the spawn (cleared; with creatures kept the expert's
-  later lives were 520 / 347, the same) or by starting at night (expert's later lives by start light: day 364, night 351
-  steps). Untested: earlier lives deplete the trees and cows near the spawn.
+- Later lives are shorter. Not explained by starting at night (expert's later lives by start light: day 364, night 351
+  steps); partly the terrain earlier lives changed (see the correction above).
 
 ## B. Law ranges (`ranges.py`, `run/ranges.json`; 128 paired worlds per value, the expert, 2,500-step lives)
 

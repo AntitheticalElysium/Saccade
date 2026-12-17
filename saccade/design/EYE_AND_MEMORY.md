@@ -138,23 +138,91 @@ Source records in the project include `saccade/eval/ap1_metrics.py`, `saccade/ev
 
 **Stop point.** Review this design and the first separating test before any implementation. Any frozen reader, extra component or constructed fixture must name the question it resolves. Any new diagnostic has to lead back to the same integrated candidate or be explicitly parked.
 
-## 9. Open decisions, in order (Claude, 17 December)
+## 9. Open decisions, in order (Claude, 17 December; for Codex's review)
 
 Each is settled in discussion before the next; any test must name the question it answers (section 8's stop point).
+One constraint throughout (the generality rule): what Classic validates is built in the form the rover needs; nothing
+may rely on Classic's grid or 7×9 screen.
 
-1. **What experience AP1 learns from.** Ordinary Classic never changes its rules and starts a new world every life, so
-   the world's weights learn every rule, and the only hidden state tied to an earlier encounter is spatial or recent
-   (what is at a place, a sapling's age since planting, creatures out of view, the time of day). Associative
-   prediction would then receive almost no gradient, as the eye receives little information work in Classic (decision
-   3). Options: Classic as is; Classic with rules varied from life to life (the lifetime judge's changed rule moved into
-   AP1's experience); full Craftax; a combination. Needs facts, not tests: which rules can vary, what in full Craftax
-   depends on remembered encounters, and the cost of new demonstrations.
-2. **The unit of revision and the encounter trace** (section 4). Needs the literature and the first separating test of
-   section 8 (where stale evidence enters, on world 1).
-3. **The path from retrieval into the belief, and its schedule** (sections 3.4 and 6). The stores hold only frames that
-   have left the temporal window, so a read at frame t does not depend on frames after t − 5. If the belief takes its
-   recalled evidence from the store read rather than from the denoiser's output for frame t, an exact block schedule
-   exists: blocks of window + 1 frames, Mamba stepping frame by frame inside a block, one denoiser pass per block. To
-   confirm in the code (the exact write lag) and profile.
-4. **The eye's delayed credit** (section 5). First measure how long a glimpse's benefit survives through Mamba and
-   through the stores on world 1.
+### 1. What experience AP1 learns from — proposed: persistent worlds with per-world laws
+
+Ordinary Classic gives associative recall almost nothing to predict: it never changes its rules and starts a new world
+every life, so the weights learn every rule, and the only hidden state tied to an earlier encounter is spatial or
+recent (a place's contents, a sapling's age, creatures out of view, the time of day). Full Craftax supplies the missing
+signal (per-life potion effects, persistent floors) but the user ruled it out on 12-17: the rover follows Classic, and
+the migration would be a detour. Measured instead with support-v2's players, no model
+([`20261217_persistent_world_laws`](../../artifacts/experiments/20261217_persistent_world_laws/RESULTS.md), d5b76411):
+
+- **AP1's own corpus.** Lives average 317 steps (the expert's ε = 0.1 lives 668). Body clocks, drinking and zombie hits
+  recur every few dozen steps (the belief's job). Rare consequences (a cow eaten, a kill, an arrow hit) occur in a third
+  to a half of lives, the second a median ~80 steps after the first; the food cap hides the amount in 74% of cow meals.
+  Ripe plants: 2% of lives, eaten a median 915 steps after planting.
+- **A world that outlives a life** (on death: the body resets at the world's spawn; terrain, plants, time and light
+  persist; creatures are cleared, as Classic treats them as transient — keeping them trapped random players at the
+  spawn). In the expert's later lives 40% of cells entering view were last seen in an earlier life, and returns after
+  more than 256 steps rise from 8% to 30% of entering cells (random player: 83%, under 1% to 4%); 64-96% of later
+  frames show a cell an earlier life changed. Deaths are 87-99.6% to zombies, which roam: a death site rarely carries a
+  cause tied to the place.
+- **Laws that differ by world.** 21 numeric laws (food and drink yields, the four body clocks, creature damage,
+  cooldowns and health, ripening time, day length, spawn chances) become per-world parameters; the patched game
+  matches the package exactly under standard laws. Every value tested keeps the expert above the corpus's ε = 0.1
+  player (a loose criterion: 2,146 vs 633 steps). Drawn together they halve the expert's lives (2,219 -> 1,185 steps,
+  −2.4 achievements) and leave the noisier players' lives unchanged.
+
+Why together: the laws belong to the world, so a law learned in one life (what cows give here) is needed in later
+ones, after the body has died. Open: later lives are shorter (800 -> 523 -> 342 steps for the expert; not night starts
+or creatures at the spawn; untested: depletion near the spawn); the expert ignores the laws (fine for AP1, which learns
+by prediction; AW1 would imitate a law-blind player); comparison with world 1 holds only on first lives under standard
+laws, so evaluation keeps such worlds; cost: respawn and per-world laws in the collector, a regenerated corpus
+(support-v2 took 1.7 h), multi-life evaluation panels.
+
+### 2. The unit of revision and the encounter trace (section 4)
+
+- **First question, raised by decision 1: what resets at respawn.** The stores persist with the world. Whether the
+  belief, the record and the temporal cache reset with the body decides what can cross a death: resetting the belief
+  makes memory the only bridge (the cleanest teaching signal); the memory note's principle is to reset only what
+  actually changed.
+- **Evidence so far.** The stores are World-T3's least squares keyed by pose, with no forgetting: order-invariant by
+  construction (a reason they were chosen on 11-28), so a pose seen before and after a change returns a blend. On S1's
+  310 witnessed-change returns the learned read's weight on pre-change evidence is about 0.17 on poses that never saw
+  the change and 0.11 on old frames inside poses that did (a proxy: `20261217_learned_place_read/stale_mass.py`).
+  Against the empty-read control the read rescues 134 cells, harms 4, and 50 are wrong either way; of 54 errors, 29
+  redraw the previous terrain, 19 of them also without the read (Codex, `run/witnessed_returns.csv`). On individual
+  sightings, a learned gain on "new minus old" weights obstructed views .15 and real changes .83 without labels (Codex,
+  `20261217_active_recollection`).
+- **Candidates (to evaluate, not decided).** A revisable estimate keyed by the learned place code (the route already
+  matches cells across poses through it), not by a grid; the pose stores, with a time code in the key, as the
+  separable encounter trace, so repeated visits stay apart (Howard and Kahana's temporal context model is the
+  precedent); one write producing both, as one event identity (section 3, step 6).
+- **Before proposing a form:** read Gated DeltaNet (arXiv 2412.06464), variable-direction forgetting in least squares
+  (Goel, Bruce and Bernstein), Vector-HaSH's two-way binding and the temporal context model; then section 8's first
+  test on world 1 (where stale evidence enters).
+
+### 3. The path from retrieval into the belief, and its schedule (sections 3.4 and 6)
+
+- **Today** Mamba reads only the percept and the record: `saccade/train.py` (`p1_losses`) scans the belief over the
+  chunk before the memory-informed denoiser runs.
+- **Verified write lag.** In `PlaceMemory.chunk` / `solve` (`saccade/model.py`), pending frame a holds chunk time
+  a − window and is written at step a + 1, and frame j reads only writes with a + 1 <= j: a read at frame t depends on
+  frames up to t − 5 (window + 1, the lag the route uses).
+- **So an exact schedule exists** if the belief takes a learned summary of the store read itself, not the denoiser's
+  output for frame t: blocks of five frames, Mamba stepping frame by frame inside a block (a query conditioned on the
+  prior belief is allowed), one denoiser pass per block, about 13 passes per 64-frame chunk and 52 per 256. It is not
+  an approximation, so it can be both the causal reference and the implementation. Reading the denoiser's own output
+  for frame t instead makes every frame sequential (64 passes per chunk). To profile on world 1 before deciding.
+- **Open:** the null read and source information (a repeated recollection must not count as new evidence); section 3's
+  post-glimpse access needs the same dependency analysis; persistence across respawn (decision 2).
+
+### 4. The eye's delayed credit (section 5)
+
+- **Known.** Through the belief, earlier learned looks matter as much as the current one: expected deaths 45.9 with
+  uniform looks throughout, 63.9 / 65.5 with one of the two learned, 74.3 with both, against 84 real
+  (`20261216_prospective_choice`). Through the stores, a forced earlier sharp look at a site seen again later lifts
+  correct drawing on return from 90.2% to 91.4%, all through the store read (the transplant reproduces it); a blurred
+  look at the same place gives 91.2%, so where the write lands is most of it. The published eye covers that last
+  opportunity 10.6% of the time against 9.5% for uniform looks (inconclusive). Under the current teacher, giving the
+  look head earlier frames or the place read changes nothing (`20261217_active_recollection`).
+- **To measure before choosing horizons** (section 5's fork and replay): at sampled sites fork two sharp crops, replay
+  the real suffix with later looks yoked, and score later evidence and outcomes at increasing delays, separating the
+  belief path from the store path by transplanting each. In persistent worlds the store path spans lives, so the
+  delays that matter can exceed any replay suffix; the measurement says how much credit a bounded teacher can see.

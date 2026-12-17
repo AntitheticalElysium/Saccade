@@ -1,0 +1,47 @@
+{
+ "train": {
+  "games": 1800,
+  "sites": 8185,
+  "eligible": [
+   1800,
+   1780,
+   1730,
+   1172,
+   1787
+  ],
+  "expert": 4046,
+  "length": 255,
+  "early": 2503,
+  "dark": 2624
+ },
+ "valid": {
+  "games": 300,
+  "sites": 1367,
+  "eligible": [
+   300,
+   296,
+   285,
+   207,
+   298
+  ],
+  "expert": 664,
+  "length": 255,
+  "early": 429,
+  "dark": 428
+ },
+ "dev": {
+  "games": 1009,
+  "sites": 4579,
+  "eligible": [
+   1009,
+   1000,
+   956,
+   672,
+   1001
+  ],
+  "expert": 2216,
+  "length": 255,
+  "early": 1390,
+  "dark": 1577
+ }
+}

@@ -17132,3 +17132,11 @@ Frozen AP1 world 1 checkpoint 10, learned place blend. Plan c3b09a9b. Identical 
 These were evaluator-assisted interventions on the current read. No trained writer, new corpus, change to Saccade, or demonstration of episode recall or behavioral transfer. Phase 2 awaits design review.
 
 [Results](20261217_phase1_evidence/RESULTS.md) · [Protocol](20261217_phase1_evidence/PLAN.md) · [Sources](20261217_phase1_evidence/SOURCES.md) · [Paired verification](20261217_phase1_evidence/REPRODUCE.md)
+
+### 2026-12-17 · Spatial revision before Phase 2
+
+Research and descriptive checks only, base 2712ed67. Replayed the previously recorded corrected Classic actions, 512 paired 5,000-action worlds under standard and three-yield settings (5.12M transitions), checking seven saved fields. Measured original AP1 DEV with the same clear-return definition. Three-yield, weighted by the old player time mix, gives 10.30% of archived returns after a witnessed change. 83.97% of archived queries exceed 256 earlier written poses. Only 7.66% of changed returns would share a 256-row chunk with the original witness under a random chunk phase, versus 39.63% on first returns. These are exposure and dependency counts.
+
+In the raw three-yield sample there were 2,789 distinct clear consecutive changes without immediate manipulation with later returns, 1,956 revisited at a viewpoint whose old evidence conflicted. Their previous ground classes never occur as the source class of a matched passive temporary obstruction. Even after aimed commands, matching world, command, prior terrain and exact location gives 20 possible change/obstruction pairs and zero under the one-sighting restriction. Recommendation for discussion is to preserve ordered observations, derive a local current estimate, and score different nuisance controls separately. No agent fit, recipe change, new corpus or Phase 2 launch.
+
+[Design](20261217_revision_design/DESIGN.md) · [Census](20261217_revision_design/RESULTS.md) · [Research](20261217_revision_design/RESEARCH.md) · [Checks](20261217_revision_design/REPRODUCE.md)

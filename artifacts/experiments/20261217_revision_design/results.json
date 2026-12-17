@@ -1,0 +1,4078 @@
+{
+ "dev": {
+  "contrasts": {
+   "active": {
+    "by_prior": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1712,
+      87,
+      0,
+      5
+     ],
+     [
+      96,
+      12,
+      0,
+      0
+     ],
+     [
+      5296,
+      0,
+      415,
+      0
+     ],
+     [
+      3359,
+      0,
+      98,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      611,
+      54,
+      0,
+      2
+     ],
+     [
+      617,
+      0,
+      24,
+      0
+     ],
+     [
+      289,
+      0,
+      11,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      105,
+      17,
+      0,
+      2
+     ],
+     [
+      2,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      0,
+      0,
+      0
+     ]
+    ],
+    "total": [
+     12103,
+     170,
+     548,
+     9
+    ],
+    "command_prior_pairs": 55,
+    "single_pairs": 0
+   },
+   "passive": {
+    "by_prior": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      29866,
+      2370091,
+      76830
+     ],
+     [
+      0,
+      990,
+      555090,
+      1846
+     ],
+     [
+      0,
+      0,
+      762616,
+      0
+     ],
+     [
+      0,
+      0,
+      128133,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      11677,
+      486852,
+      23610
+     ],
+     [
+      0,
+      0,
+      17478,
+      0
+     ],
+     [
+      0,
+      0,
+      16655,
+      0
+     ],
+     [
+      0,
+      0,
+      2920,
+      0
+     ],
+     [
+      54,
+      0,
+      25245,
+      0
+     ],
+     [
+      76,
+      0,
+      22808,
+      0
+     ],
+     [
+      0,
+      7209,
+      478645,
+      14740
+     ],
+     [
+      0,
+      178,
+      35332,
+      376
+     ],
+     [
+      0,
+      0,
+      11378,
+      0
+     ],
+     [
+      0,
+      0,
+      12,
+      0
+     ]
+    ],
+    "total": [
+     130,
+     49920,
+     4913255,
+     117402
+    ],
+    "command_prior_pairs": 0
+   }
+  },
+  "raw": {
+   "steps": 305907,
+   "poses": 75389,
+   "cells": 427969,
+   "over": 24868,
+   "over_flush": 24868,
+   "clear": 18514125,
+   "archive": 353023,
+   "archive_over": 39308,
+   "archive_over_flush": 39308,
+   "changed_return": 65,
+   "stable": 329341,
+   "witnessed": 23617,
+   "witness_over": 3992,
+   "events": 12474,
+   "prior_life": 0,
+   "last_prior_life": 0,
+   "recent_update": 6411,
+   "late_update": 7185,
+   "after_last_256": 2504,
+   "latest_post_same": 537,
+   "cross_view": 23080,
+   "obstacles": 162394,
+   "obstacles_aimed": 433,
+   "changes": 33770,
+   "consecutive": 33230,
+   "commanded_immediate": 32872,
+   "other_immediate": 0,
+   "direct_change": 32872,
+   "direct_unique": 12103,
+   "direct_return": 22938,
+   "direct_immediate_return": 22938,
+   "plant_change": 31,
+   "plant_unique": 3,
+   "plant_return": 3,
+   "plant_immediate_return": 0,
+   "destroy_change": 389,
+   "destroy_unique": 183,
+   "destroy_return": 354,
+   "destroy_immediate_return": 317,
+   "external_change": 420,
+   "external_unique": 186,
+   "external_return": 357,
+   "external_immediate_return": 317,
+   "immediate_change": 33230,
+   "immediate_unique": 12268,
+   "immediate_return": 23255,
+   "immediate_immediate_return": 23255,
+   "other_return": 322,
+   "passive_change": 276,
+   "passive_unique": 130,
+   "passive_return": 241,
+   "passive_plant_unique": 0,
+   "passive_cross": 233,
+   "passive_cross_unique": 126,
+   "passive_cross_life": 0,
+   "passive_cross_life_unique": 0,
+   "passive_cross_one": 4,
+   "one_sighting": 560,
+   "three_sightings": 932,
+   "cross_one": 423,
+   "change_of_life_one": 0,
+   "stale_pose": 2252,
+   "stale_pose_events": 2052,
+   "stale_pose_passive": 41,
+   "stale_pose_life": 0,
+   "new_pose": 11591,
+   "new_pose_events": 8579,
+   "new_pose_passive": 64,
+   "new_pose_life": 0,
+   "no_post": 13918,
+   "no_post_events": 9829,
+   "no_post_passive": 98,
+   "no_post_life": 0,
+   "first_late": 1367,
+   "first_prior_life": 0,
+   "first_life_unrefreshed": 0,
+   "first_same_life_repeat": 12474,
+   "unchanged_at_obstruction": 162389,
+   "first_phase_64": 163583,
+   "first_phase_last_64": 314089,
+   "first_phase_256": 2014415,
+   "first_phase_last_256": 2310906,
+   "phase_64": 170771,
+   "last_phase_64": 579222,
+   "phase_256": 2651905,
+   "last_phase_256": 4257348,
+   "immediate_success_return": 548,
+   "immediate_no_edit_return": 222,
+   "paired_attempts": 0,
+   "paired_later": 14,
+   "later_success": 12103,
+   "later_no_change": 9855,
+   "blocked_long": 9036,
+   "blocked_long_passive": 6370,
+   "blocked_long_passive_cross": 4895,
+   "blocked_long_aimed": 9,
+   "obstructed_world_matched": 0,
+   "obstructed_site_matched": 0,
+   "same_world_matched": 102,
+   "same_site_matched": 43,
+   "passive_return_blocks": 49920,
+   "passive_return_compatible": 4913255,
+   "active_later_world": 20,
+   "active_later_site": 0,
+   "active_single_world": 0,
+   "active_single_site": 0,
+   "active_all_world": 63,
+   "active_all_site": 6,
+   "active_changed": 12103,
+   "active_blocked": 170,
+   "active_single_changed": 548,
+   "active_single_blocked": 9,
+   "first_stale_pose": 1375,
+   "first_over": 1295,
+   "over_512": 1413,
+   "over_1024": 0
+  },
+  "positive_worlds": {
+   "steps": 1009,
+   "poses": 1009,
+   "cells": 1009,
+   "over": 48,
+   "over_flush": 48,
+   "clear": 1009,
+   "archive": 1005,
+   "archive_over": 48,
+   "archive_over_flush": 48,
+   "changed_return": 58,
+   "stable": 1005,
+   "witnessed": 746,
+   "witness_over": 44,
+   "events": 746,
+   "prior_life": 0,
+   "last_prior_life": 0,
+   "recent_update": 712,
+   "late_update": 152,
+   "after_last_256": 111,
+   "latest_post_same": 247,
+   "cross_view": 733,
+   "obstacles": 1009,
+   "obstacles_aimed": 291,
+   "changes": 912,
+   "consecutive": 910,
+   "commanded_immediate": 910,
+   "other_immediate": 0,
+   "direct_change": 910,
+   "direct_unique": 746,
+   "direct_return": 746,
+   "direct_immediate_return": 746,
+   "plant_change": 27,
+   "plant_unique": 3,
+   "plant_return": 3,
+   "plant_immediate_return": 0,
+   "destroy_change": 206,
+   "destroy_unique": 101,
+   "destroy_return": 101,
+   "destroy_immediate_return": 96,
+   "external_change": 211,
+   "external_unique": 104,
+   "external_return": 104,
+   "external_immediate_return": 96,
+   "immediate_change": 910,
+   "immediate_unique": 746,
+   "immediate_return": 746,
+   "immediate_immediate_return": 746,
+   "other_return": 139,
+   "passive_change": 168,
+   "passive_unique": 84,
+   "passive_return": 84,
+   "passive_plant_unique": 0,
+   "passive_cross": 81,
+   "passive_cross_unique": 81,
+   "passive_cross_life": 0,
+   "passive_cross_life_unique": 0,
+   "passive_cross_one": 4,
+   "one_sighting": 302,
+   "three_sightings": 386,
+   "cross_one": 258,
+   "change_of_life_one": 0,
+   "stale_pose": 325,
+   "stale_pose_events": 325,
+   "stale_pose_passive": 33,
+   "stale_pose_life": 0,
+   "new_pose": 692,
+   "new_pose_events": 692,
+   "new_pose_passive": 56,
+   "new_pose_life": 0,
+   "no_post": 699,
+   "no_post_events": 699,
+   "no_post_passive": 70,
+   "no_post_life": 0,
+   "first_late": 119,
+   "first_prior_life": 0,
+   "first_life_unrefreshed": 0,
+   "first_same_life_repeat": 746,
+   "unchanged_at_obstruction": 1009,
+   "first_phase_64": 712,
+   "first_phase_last_64": 737,
+   "first_phase_256": 746,
+   "first_phase_last_256": 746,
+   "phase_64": 712,
+   "last_phase_64": 738,
+   "phase_256": 746,
+   "last_phase_256": 746,
+   "immediate_success_return": 296,
+   "immediate_no_edit_return": 198,
+   "paired_attempts": 0,
+   "paired_later": 14,
+   "later_success": 746,
+   "later_no_change": 871,
+   "blocked_long": 873,
+   "blocked_long_passive": 815,
+   "blocked_long_passive_cross": 758,
+   "blocked_long_aimed": 9,
+   "obstructed_world_matched": 0,
+   "obstructed_site_matched": 0,
+   "same_world_matched": 62,
+   "same_site_matched": 31,
+   "passive_return_blocks": 906,
+   "passive_return_compatible": 1000,
+   "active_later_world": 18,
+   "active_later_site": 0,
+   "active_single_world": 0,
+   "active_single_site": 0,
+   "active_all_world": 58,
+   "active_all_site": 6,
+   "active_changed": 746,
+   "active_blocked": 128,
+   "active_single_changed": 296,
+   "active_single_blocked": 9,
+   "first_stale_pose": 307,
+   "first_over": 43,
+   "over_512": 3,
+   "over_1024": 0
+  },
+  "rates": {
+   "load": {
+    "estimate": 8.129268045517101,
+    "ci": [
+     5.409874715265234,
+     10.976260092627324
+    ]
+   },
+   "archive_load": {
+    "estimate": 11.134685275463639,
+    "ci": [
+     7.335853934063042,
+     14.94266413916738
+    ]
+   },
+   "flushed_load": {
+    "estimate": 11.134685275463639,
+    "ci": [
+     7.335853934063042,
+     14.94266413916738
+    ]
+   },
+   "changed_load": {
+    "estimate": 16.903078291061522,
+    "ci": [
+     10.693608363335386,
+     23.071295542054152
+    ]
+   },
+   "prevalence": {
+    "estimate": 6.689932384008974,
+    "ci": [
+     6.297190958579151,
+     7.08464252527156
+    ]
+   },
+   "first_stale_pose": {
+    "estimate": 11.022927689594356,
+    "ci": [
+     9.95502627492742,
+     12.105674948494626
+    ]
+   },
+   "first_over": {
+    "estimate": 10.381593714927048,
+    "ci": [
+     6.879484746118127,
+     13.960974843687731
+    ]
+   },
+   "over_512": {
+    "estimate": 0.4002572070375018,
+    "ci": [
+     0.0,
+     0.9936353444430123
+    ]
+   },
+   "over_1024": {
+    "estimate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "first_late": {
+    "estimate": 10.958794292127626,
+    "ci": [
+     9.152964102738544,
+     12.78693090510684
+    ]
+   },
+   "first_prior_life": {
+    "estimate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "first_unrefreshed": {
+    "estimate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "stale_episode": {
+    "estimate": 16.450216450216452,
+    "ci": [
+     14.84681092442352,
+     18.047394623234528
+    ]
+   },
+   "natural_share": {
+    "estimate": 1.491101491101491,
+    "ci": [
+     1.2308709122348718,
+     1.7462725746121015
+    ]
+   },
+   "passive_share": {
+    "estimate": 1.0421677088343755,
+    "ci": [
+     0.8478414770818979,
+     1.248684008042247
+    ]
+   },
+   "passive_return": {
+    "estimate": 1.0204513697760087,
+    "ci": [
+     0.815021954599422,
+     1.2371042392069358
+    ]
+   },
+   "direct_return": {
+    "estimate": 97.12495236482195,
+    "ci": [
+     96.60929083621713,
+     97.60089016570596
+    ]
+   },
+   "external_return": {
+    "estimate": 1.5116229834441293,
+    "ci": [
+     1.1791477551852587,
+     1.8559613393681031
+    ]
+   },
+   "other_return": {
+    "estimate": 1.3634246517339206,
+    "ci": [
+     1.1075866502262852,
+     1.6481637329395777
+    ]
+   },
+   "one_sighting": {
+    "estimate": 2.37117330736334,
+    "ci": [
+     2.1421586618857233,
+     2.6306934247164326
+    ]
+   },
+   "three_sightings": {
+    "estimate": 3.9463098615404157,
+    "ci": [
+     3.6470923641168977,
+     4.279575587010325
+    ]
+   },
+   "prior_life": {
+    "estimate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "last_prior_life": {
+    "estimate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "stale_pose": {
+    "estimate": 9.535504086039717,
+    "ci": [
+     8.798460446214095,
+     10.306106691640183
+    ]
+   },
+   "new_pose": {
+    "estimate": 49.079053224372274,
+    "ci": [
+     47.005183233869886,
+     51.25103496841891
+    ]
+   },
+   "no_post": {
+    "estimate": 58.93212516407672,
+    "ci": [
+     57.12258839407989,
+     60.89124551809013
+    ]
+   },
+   "cross_view": {
+    "estimate": 97.72621416776052,
+    "ci": [
+     97.48480164698948,
+     97.96507214682704
+    ]
+   },
+   "change_of_life_one": {
+    "estimate": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "cross_one": {
+    "estimate": 1.7910826946690943,
+    "ci": [
+     1.5928037197278178,
+     2.0210868261994284
+    ]
+   },
+   "recent_update": {
+    "estimate": 27.14570013126138,
+    "ci": [
+     25.040517463088086,
+     29.44564492788334
+    ]
+   },
+   "late_update": {
+    "estimate": 30.423000381081426,
+    "ci": [
+     25.832870608419622,
+     34.41540096410417
+    ]
+   },
+   "after_last_256": {
+    "estimate": 10.60253207435322,
+    "ci": [
+     8.933538328549195,
+     12.207364418083642
+    ]
+   },
+   "phase_64": {
+    "estimate": 11.298204153787525,
+    "ci": [
+     10.425010759457809,
+     12.256036312843554
+    ]
+   },
+   "first_phase_64": {
+    "estimate": 20.49049523007856,
+    "ci": [
+     19.700346664062412,
+     21.349189943086248
+    ]
+   },
+   "last_phase_64": {
+    "estimate": 38.32130986154041,
+    "ci": [
+     36.943685992681615,
+     39.78260126535179
+    ]
+   },
+   "first_phase_last_64": {
+    "estimate": 39.34295835337502,
+    "ci": [
+     37.99341688961584,
+     40.80300035349084
+    ]
+   },
+   "phase_256": {
+    "estimate": 43.862488488165305,
+    "ci": [
+     41.05962164056703,
+     47.044158541823435
+    ]
+   },
+   "first_phase_256": {
+    "estimate": 63.08167864157448,
+    "ci": [
+     61.45323576647524,
+     64.73801686544802
+    ]
+   },
+   "last_phase_256": {
+    "estimate": 70.4165034720752,
+    "ci": [
+     68.73107223934517,
+     72.28684288151233
+    ]
+   },
+   "first_phase_last_256": {
+    "estimate": 72.36633447570948,
+    "ci": [
+     70.66315545410725,
+     74.08621527075591
+    ]
+   }
+  },
+  "group": {
+   "dev": {
+    "counts": {
+     "steps": 305907,
+     "poses": 75389,
+     "cells": 427969,
+     "over": 24868,
+     "over_flush": 24868,
+     "clear": 18514125,
+     "archive": 353023,
+     "archive_over": 39308,
+     "archive_over_flush": 39308,
+     "changed_return": 65,
+     "stable": 329341,
+     "witnessed": 23617,
+     "witness_over": 3992,
+     "events": 12474,
+     "prior_life": 0,
+     "last_prior_life": 0,
+     "recent_update": 6411,
+     "late_update": 7185,
+     "after_last_256": 2504,
+     "latest_post_same": 537,
+     "cross_view": 23080,
+     "obstacles": 162394,
+     "obstacles_aimed": 433,
+     "changes": 33770,
+     "consecutive": 33230,
+     "commanded_immediate": 32872,
+     "other_immediate": 0,
+     "direct_change": 32872,
+     "direct_unique": 12103,
+     "direct_return": 22938,
+     "direct_immediate_return": 22938,
+     "plant_change": 31,
+     "plant_unique": 3,
+     "plant_return": 3,
+     "plant_immediate_return": 0,
+     "destroy_change": 389,
+     "destroy_unique": 183,
+     "destroy_return": 354,
+     "destroy_immediate_return": 317,
+     "external_change": 420,
+     "external_unique": 186,
+     "external_return": 357,
+     "external_immediate_return": 317,
+     "immediate_change": 33230,
+     "immediate_unique": 12268,
+     "immediate_return": 23255,
+     "immediate_immediate_return": 23255,
+     "other_return": 322,
+     "passive_change": 276,
+     "passive_unique": 130,
+     "passive_return": 241,
+     "passive_plant_unique": 0,
+     "passive_cross": 233,
+     "passive_cross_unique": 126,
+     "passive_cross_life": 0,
+     "passive_cross_life_unique": 0,
+     "passive_cross_one": 4,
+     "one_sighting": 560,
+     "three_sightings": 932,
+     "cross_one": 423,
+     "change_of_life_one": 0,
+     "stale_pose": 2252,
+     "stale_pose_events": 2052,
+     "stale_pose_passive": 41,
+     "stale_pose_life": 0,
+     "new_pose": 11591,
+     "new_pose_events": 8579,
+     "new_pose_passive": 64,
+     "new_pose_life": 0,
+     "no_post": 13918,
+     "no_post_events": 9829,
+     "no_post_passive": 98,
+     "no_post_life": 0,
+     "first_late": 1367,
+     "first_prior_life": 0,
+     "first_life_unrefreshed": 0,
+     "first_same_life_repeat": 12474,
+     "unchanged_at_obstruction": 162389,
+     "first_phase_64": 163583,
+     "first_phase_last_64": 314089,
+     "first_phase_256": 2014415,
+     "first_phase_last_256": 2310906,
+     "phase_64": 170771,
+     "last_phase_64": 579222,
+     "phase_256": 2651905,
+     "last_phase_256": 4257348,
+     "immediate_success_return": 548,
+     "immediate_no_edit_return": 222,
+     "paired_attempts": 0,
+     "paired_later": 14,
+     "later_success": 12103,
+     "later_no_change": 9855,
+     "blocked_long": 9036,
+     "blocked_long_passive": 6370,
+     "blocked_long_passive_cross": 4895,
+     "blocked_long_aimed": 9,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 102,
+     "same_site_matched": 43,
+     "passive_return_blocks": 49920,
+     "passive_return_compatible": 4913255,
+     "active_later_world": 20,
+     "active_later_site": 0,
+     "active_single_world": 0,
+     "active_single_site": 0,
+     "active_all_world": 63,
+     "active_all_site": 6,
+     "active_changed": 12103,
+     "active_blocked": 170,
+     "active_single_changed": 548,
+     "active_single_blocked": 9,
+     "first_stale_pose": 1375,
+     "first_over": 1295,
+     "over_512": 1413,
+     "over_1024": 0
+    },
+    "rates": {
+     "load": 8.129268045517101,
+     "archive_load": 11.134685275463639,
+     "flushed_load": 11.134685275463639,
+     "changed_load": 16.903078291061522,
+     "prevalence": 6.689932384008974,
+     "first_stale_pose": 11.022927689594356,
+     "first_over": 10.381593714927048,
+     "over_512": 0.4002572070375018,
+     "over_1024": 0.0,
+     "first_late": 10.958794292127626,
+     "first_prior_life": 0.0,
+     "first_unrefreshed": 0.0,
+     "stale_episode": 16.450216450216452,
+     "natural_share": 1.491101491101491,
+     "passive_share": 1.0421677088343755,
+     "passive_return": 1.0204513697760087,
+     "direct_return": 97.12495236482195,
+     "external_return": 1.5116229834441293,
+     "other_return": 1.3634246517339206,
+     "one_sighting": 2.37117330736334,
+     "three_sightings": 3.9463098615404157,
+     "prior_life": 0.0,
+     "last_prior_life": 0.0,
+     "stale_pose": 9.535504086039717,
+     "new_pose": 49.079053224372274,
+     "no_post": 58.93212516407672,
+     "cross_view": 97.72621416776052,
+     "change_of_life_one": 0.0,
+     "cross_one": 1.7910826946690943,
+     "recent_update": 27.14570013126138,
+     "late_update": 30.423000381081426,
+     "after_last_256": 10.60253207435322,
+     "phase_64": 11.298204153787525,
+     "first_phase_64": 20.49049523007856,
+     "last_phase_64": 38.32130986154041,
+     "first_phase_last_64": 39.34295835337502,
+     "phase_256": 43.862488488165305,
+     "first_phase_256": 63.08167864157448,
+     "last_phase_256": 70.4165034720752,
+     "first_phase_last_256": 72.36633447570948
+    },
+    "examples": {
+     "do_stone": [
+      13005,
+      692,
+      5
+     ],
+     "table_grass": [
+      1898,
+      1924,
+      32
+     ],
+     "all": [
+      32878,
+      33212,
+      433
+     ]
+    }
+   }
+  }
+ },
+ "origin": {
+  "contrasts": {
+   "active": {
+    "by_prior": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      10561,
+      3390,
+      16,
+      131
+     ],
+     [
+      380,
+      85,
+      3,
+      0
+     ],
+     [
+      26104,
+      1,
+      1372,
+      0
+     ],
+     [
+      22206,
+      0,
+      386,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3676,
+      441,
+      2,
+      13
+     ],
+     [
+      2215,
+      0,
+      62,
+      0
+     ],
+     [
+      1218,
+      0,
+      23,
+      0
+     ],
+     [
+      31,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      702,
+      264,
+      2,
+      7
+     ],
+     [
+      10,
+      2,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      5925,
+      0,
+      4,
+      0
+     ]
+    ],
+    "total": [
+     73028,
+     4183,
+     1871,
+     151
+    ],
+    "command_prior_pairs": 2518,
+    "single_pairs": 18
+   },
+   "passive": {
+    "by_prior": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      716214,
+      60659604,
+      801612
+     ],
+     [
+      0,
+      6927,
+      5542087,
+      9245
+     ],
+     [
+      0,
+      0,
+      8509919,
+      0
+     ],
+     [
+      0,
+      0,
+      1462270,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      95427,
+      5150724,
+      117301
+     ],
+     [
+      0,
+      0,
+      251679,
+      0
+     ],
+     [
+      0,
+      0,
+      207887,
+      0
+     ],
+     [
+      0,
+      0,
+      31721,
+      0
+     ],
+     [
+      1031,
+      0,
+      628607,
+      0
+     ],
+     [
+      737,
+      0,
+      332523,
+      0
+     ],
+     [
+      0,
+      81495,
+      7666378,
+      97556
+     ],
+     [
+      0,
+      1251,
+      345466,
+      1619
+     ],
+     [
+      982,
+      0,
+      856864,
+      0
+     ],
+     [
+      0,
+      0,
+      551624,
+      0
+     ]
+    ],
+    "total": [
+     2750,
+     901314,
+     92197353,
+     1027333
+    ],
+    "command_prior_pairs": 0
+   }
+  },
+  "raw": {
+   "steps": 2560000,
+   "poses": 334261,
+   "cells": 905024,
+   "over": 1470290,
+   "over_flush": 1470311,
+   "clear": 154987406,
+   "archive": 6515607,
+   "archive_over": 4853663,
+   "archive_over_flush": 4854163,
+   "changed_return": 6614,
+   "stable": 5880205,
+   "witnessed": 628788,
+   "witness_over": 515995,
+   "events": 80319,
+   "prior_life": 560564,
+   "last_prior_life": 362801,
+   "recent_update": 23729,
+   "late_update": 544720,
+   "after_last_256": 150740,
+   "latest_post_same": 16493,
+   "cross_view": 612295,
+   "obstacles": 1378255,
+   "obstacles_aimed": 4661,
+   "changes": 128301,
+   "consecutive": 120048,
+   "commanded_immediate": 115001,
+   "other_immediate": 0,
+   "direct_change": 115001,
+   "direct_unique": 73028,
+   "direct_return": 570420,
+   "direct_immediate_return": 570420,
+   "plant_change": 7698,
+   "plant_unique": 2759,
+   "plant_return": 12726,
+   "plant_immediate_return": 6422,
+   "destroy_change": 3944,
+   "destroy_unique": 3355,
+   "destroy_return": 35798,
+   "destroy_immediate_return": 24235,
+   "external_change": 11642,
+   "external_unique": 6114,
+   "external_return": 48524,
+   "external_immediate_return": 30657,
+   "immediate_change": 120048,
+   "immediate_unique": 76613,
+   "immediate_return": 601077,
+   "immediate_immediate_return": 601077,
+   "other_return": 9844,
+   "passive_change": 3833,
+   "passive_unique": 2750,
+   "passive_return": 23537,
+   "passive_plant_unique": 982,
+   "passive_cross": 22997,
+   "passive_cross_unique": 2717,
+   "passive_cross_life": 22160,
+   "passive_cross_life_unique": 2475,
+   "passive_cross_one": 90,
+   "one_sighting": 2130,
+   "three_sightings": 4263,
+   "cross_one": 1681,
+   "change_of_life_one": 349,
+   "stale_pose": 68551,
+   "stale_pose_events": 43005,
+   "stale_pose_passive": 1877,
+   "stale_pose_life": 36024,
+   "new_pose": 119161,
+   "new_pose_events": 54771,
+   "new_pose_passive": 1056,
+   "new_pose_life": 43507,
+   "no_post": 193243,
+   "no_post_events": 72393,
+   "no_post_passive": 2255,
+   "no_post_life": 59593,
+   "first_late": 29751,
+   "first_prior_life": 41880,
+   "first_life_unrefreshed": 40051,
+   "first_same_life_repeat": 40268,
+   "unchanged_at_obstruction": 1378236,
+   "first_phase_64": 591995,
+   "first_phase_last_64": 1194751,
+   "first_phase_256": 8252091,
+   "first_phase_last_256": 9887530,
+   "phase_64": 618105,
+   "last_phase_64": 9248654,
+   "phase_256": 11443326,
+   "last_phase_256": 85600302,
+   "immediate_success_return": 1871,
+   "immediate_no_edit_return": 3904,
+   "paired_attempts": 0,
+   "paired_later": 1173,
+   "later_success": 73028,
+   "later_no_change": 255403,
+   "blocked_long": 62061,
+   "blocked_long_passive": 46529,
+   "blocked_long_passive_cross": 36653,
+   "blocked_long_aimed": 151,
+   "obstructed_world_matched": 0,
+   "obstructed_site_matched": 0,
+   "same_world_matched": 2741,
+   "same_site_matched": 2164,
+   "passive_return_blocks": 901314,
+   "passive_return_compatible": 92197353,
+   "active_later_world": 1425,
+   "active_later_site": 22,
+   "active_single_world": 0,
+   "active_single_site": 0,
+   "active_all_world": 1731,
+   "active_all_site": 52,
+   "active_changed": 73028,
+   "active_blocked": 4183,
+   "active_single_changed": 1871,
+   "active_single_blocked": 151,
+   "first_stale_pose": 23902,
+   "first_over": 56540,
+   "over_512": 2928831,
+   "over_1024": 352511
+  },
+  "positive_worlds": {
+   "steps": 512,
+   "poses": 512,
+   "cells": 512,
+   "over": 380,
+   "over_flush": 380,
+   "clear": 512,
+   "archive": 512,
+   "archive_over": 380,
+   "archive_over_flush": 380,
+   "changed_return": 511,
+   "stable": 512,
+   "witnessed": 512,
+   "witness_over": 380,
+   "events": 512,
+   "prior_life": 512,
+   "last_prior_life": 512,
+   "recent_update": 512,
+   "late_update": 512,
+   "after_last_256": 502,
+   "latest_post_same": 512,
+   "cross_view": 512,
+   "obstacles": 512,
+   "obstacles_aimed": 512,
+   "changes": 512,
+   "consecutive": 512,
+   "commanded_immediate": 512,
+   "other_immediate": 0,
+   "direct_change": 512,
+   "direct_unique": 512,
+   "direct_return": 512,
+   "direct_immediate_return": 512,
+   "plant_change": 511,
+   "plant_unique": 406,
+   "plant_return": 406,
+   "plant_immediate_return": 273,
+   "destroy_change": 410,
+   "destroy_unique": 405,
+   "destroy_return": 405,
+   "destroy_immediate_return": 400,
+   "external_change": 512,
+   "external_unique": 512,
+   "external_return": 512,
+   "external_immediate_return": 509,
+   "immediate_change": 512,
+   "immediate_unique": 512,
+   "immediate_return": 512,
+   "immediate_immediate_return": 512,
+   "other_return": 369,
+   "passive_change": 512,
+   "passive_unique": 505,
+   "passive_return": 505,
+   "passive_plant_unique": 257,
+   "passive_cross": 505,
+   "passive_cross_unique": 505,
+   "passive_cross_life": 496,
+   "passive_cross_life_unique": 496,
+   "passive_cross_one": 82,
+   "one_sighting": 415,
+   "three_sightings": 463,
+   "cross_one": 395,
+   "change_of_life_one": 229,
+   "stale_pose": 512,
+   "stale_pose_events": 512,
+   "stale_pose_passive": 489,
+   "stale_pose_life": 512,
+   "new_pose": 509,
+   "new_pose_events": 509,
+   "new_pose_passive": 376,
+   "new_pose_life": 508,
+   "no_post": 512,
+   "no_post_events": 512,
+   "no_post_passive": 497,
+   "no_post_life": 512,
+   "first_late": 511,
+   "first_prior_life": 512,
+   "first_life_unrefreshed": 512,
+   "first_same_life_repeat": 512,
+   "unchanged_at_obstruction": 512,
+   "first_phase_64": 512,
+   "first_phase_last_64": 512,
+   "first_phase_256": 512,
+   "first_phase_last_256": 512,
+   "phase_64": 512,
+   "last_phase_64": 512,
+   "phase_256": 512,
+   "last_phase_256": 512,
+   "immediate_success_return": 374,
+   "immediate_no_edit_return": 476,
+   "paired_attempts": 0,
+   "paired_later": 427,
+   "later_success": 512,
+   "later_no_change": 512,
+   "blocked_long": 512,
+   "blocked_long_passive": 512,
+   "blocked_long_passive_cross": 512,
+   "blocked_long_aimed": 131,
+   "obstructed_world_matched": 0,
+   "obstructed_site_matched": 0,
+   "same_world_matched": 505,
+   "same_site_matched": 492,
+   "passive_return_blocks": 512,
+   "passive_return_compatible": 512,
+   "active_later_world": 447,
+   "active_later_site": 22,
+   "active_single_world": 0,
+   "active_single_site": 0,
+   "active_all_world": 461,
+   "active_all_site": 51,
+   "active_changed": 512,
+   "active_blocked": 512,
+   "active_single_changed": 374,
+   "active_single_blocked": 131,
+   "first_stale_pose": 512,
+   "first_over": 380,
+   "over_512": 322,
+   "over_1024": 119
+  },
+  "rates": {
+   "load": {
+    "estimate": 70.49014057846284,
+    "ci": [
+     69.65504158087272,
+     71.22885731816496
+    ]
+   },
+   "archive_load": {
+    "estimate": 82.24572066846338,
+    "ci": [
+     81.08292037516638,
+     83.18019342100297
+    ]
+   },
+   "flushed_load": {
+    "estimate": 82.25141893664257,
+    "ci": [
+     81.08740208639445,
+     83.18503812236861
+    ]
+   },
+   "changed_load": {
+    "estimate": 87.29203751960188,
+    "ci": [
+     85.97410809435017,
+     88.29538047140889
+    ]
+   },
+   "prevalence": {
+    "estimate": 10.302881250189147,
+    "ci": [
+     10.075697742992936,
+     10.533764008384216
+    ]
+   },
+   "first_stale_pose": {
+    "estimate": 28.027445604062518,
+    "ci": [
+     27.41840322525483,
+     28.64134511529696
+    ]
+   },
+   "first_over": {
+    "estimate": 76.96189698271752,
+    "ci": [
+     75.96250411246493,
+     77.91412486584672
+    ]
+   },
+   "over_512": {
+    "estimate": 57.24960907235274,
+    "ci": [
+     55.53962867750566,
+     58.83311892363166
+    ]
+   },
+   "over_1024": {
+    "estimate": 9.485074212715917,
+    "ci": [
+     8.037406888836884,
+     10.958968570824295
+    ]
+   },
+   "first_late": {
+    "estimate": 39.118099204855504,
+    "ci": [
+     38.10137280350961,
+     40.14418533032765
+    ]
+   },
+   "first_prior_life": {
+    "estimate": 44.93974539530323,
+    "ci": [
+     43.42116981379715,
+     46.42467805876385
+    ]
+   },
+   "first_unrefreshed": {
+    "estimate": 44.09960576370454,
+    "ci": [
+     42.58714542758438,
+     45.568669609917514
+    ]
+   },
+   "stale_episode": {
+    "estimate": 51.53498588943243,
+    "ci": [
+     50.63253633554968,
+     52.48111497701249
+    ]
+   },
+   "natural_share": {
+    "estimate": 5.184404168241752,
+    "ci": [
+     4.982460348095949,
+     5.40632364108949
+    ]
+   },
+   "passive_share": {
+    "estimate": 2.4509163092978943,
+    "ci": [
+     2.3293393036297525,
+     2.5784453162342698
+    ]
+   },
+   "return_per_million": {
+    "estimate": 282970.3085907575,
+    "ci": [
+     275638.09215153754,
+     290366.7654959083
+    ]
+   },
+   "passive_per_million": {
+    "estimate": 1051.1583089939572,
+    "ci": [
+     1001.2929658337943,
+     1101.7280142208242
+    ]
+   },
+   "attempt_pairs_per_million": {
+    "estimate": 380.0055184995544,
+    "ci": [
+     350.28443315311284,
+     411.55466366650677
+    ]
+   },
+   "passive_return": {
+    "estimate": 2.877235835349072,
+    "ci": [
+     2.6909684199786685,
+     3.0737055449323964
+    ]
+   },
+   "direct_return": {
+    "estimate": 92.62516198953196,
+    "ci": [
+     92.29735810714585,
+     92.94095662803086
+    ]
+   },
+   "external_return": {
+    "estimate": 5.811499274952469,
+    "ci": [
+     5.5261856908069085,
+     6.10913762568722
+    ]
+   },
+   "other_return": {
+    "estimate": 1.5633387355155552,
+    "ci": [
+     1.4282547437758146,
+     1.7028457372014423
+    ]
+   },
+   "one_sighting": {
+    "estimate": 0.4412216212399078,
+    "ci": [
+     0.4091556560463878,
+     0.47433521353264063
+    ]
+   },
+   "three_sightings": {
+    "estimate": 0.8584242440976929,
+    "ci": [
+     0.80808327603944,
+     0.9118971016843703
+    ]
+   },
+   "prior_life": {
+    "estimate": 84.12126938065155,
+    "ci": [
+     82.86324702966411,
+     85.34029288838602
+    ]
+   },
+   "last_prior_life": {
+    "estimate": 51.740413889762976,
+    "ci": [
+     50.54328914024879,
+     52.9013953087634
+    ]
+   },
+   "stale_pose": {
+    "estimate": 12.08942080544003,
+    "ci": [
+     11.750185522782655,
+     12.414556131522506
+    ]
+   },
+   "new_pose": {
+    "estimate": 23.343615168515836,
+    "ci": [
+     22.530401871509632,
+     24.15009064868246
+    ]
+   },
+   "no_post": {
+    "estimate": 36.22041603102808,
+    "ci": [
+     35.14926959606202,
+     37.270384031685175
+    ]
+   },
+   "cross_view": {
+    "estimate": 98.00800686734777,
+    "ci": [
+     97.91689930985031,
+     98.09933984578228
+    ]
+   },
+   "change_of_life_one": {
+    "estimate": 0.05111045582046351,
+    "ci": [
+     0.044478169939646074,
+     0.057795760868156805
+    ]
+   },
+   "cross_one": {
+    "estimate": 0.3456717052901942,
+    "ci": [
+     0.3195944677446813,
+     0.37135619510240836
+    ]
+   },
+   "recent_update": {
+    "estimate": 4.523512743402464,
+    "ci": [
+     4.329438233679829,
+     4.722302772922211
+    ]
+   },
+   "late_update": {
+    "estimate": 85.24485687850846,
+    "ci": [
+     84.65733890689556,
+     85.80274545992886
+    ]
+   },
+   "after_last_256": {
+    "estimate": 28.63956939015867,
+    "ci": [
+     27.672452799380636,
+     29.560455082139487
+    ]
+   },
+   "phase_64": {
+    "estimate": 1.881578476626127,
+    "ci": [
+     1.7981103153344296,
+     1.965821461720588
+    ]
+   },
+   "first_phase_64": {
+    "estimate": 11.867417774141733,
+    "ci": [
+     11.619146339137247,
+     12.125358347387081
+    ]
+   },
+   "last_phase_64": {
+    "estimate": 21.471932954563226,
+    "ci": [
+     20.992363504102627,
+     21.972790218659938
+    ]
+   },
+   "first_phase_last_64": {
+    "estimate": 22.20801750396037,
+    "ci": [
+     21.69137360092242,
+     22.763386979845894
+    ]
+   },
+   "phase_256": {
+    "estimate": 8.121076748460114,
+    "ci": [
+     7.798096984089498,
+     8.461364706059904
+    ]
+   },
+   "first_phase_256": {
+    "estimate": 39.364267598002286,
+    "ci": [
+     38.73398730538556,
+     40.00860143729381
+    ]
+   },
+   "last_phase_256": {
+    "estimate": 49.584578192022214,
+    "ci": [
+     48.80861689464855,
+     50.402688998680226
+    ]
+   },
+   "first_phase_last_256": {
+    "estimate": 45.837687972882115,
+    "ci": [
+     45.03756106899441,
+     46.64053446861423
+    ]
+   }
+  },
+  "group": {
+   "origin0": {
+    "counts": {
+     "steps": 640000,
+     "poses": 140179,
+     "cells": 377310,
+     "over": 524598,
+     "over_flush": 524600,
+     "clear": 38314310,
+     "archive": 1779363,
+     "archive_over": 1576046,
+     "archive_over_flush": 1576108,
+     "changed_return": 1340,
+     "stable": 1581436,
+     "witnessed": 196587,
+     "witness_over": 179435,
+     "events": 37050,
+     "prior_life": 150358,
+     "last_prior_life": 83317,
+     "recent_update": 11109,
+     "late_update": 162712,
+     "after_last_256": 67897,
+     "latest_post_same": 2640,
+     "cross_view": 193947,
+     "obstacles": 386054,
+     "obstacles_aimed": 855,
+     "changes": 65450,
+     "consecutive": 63218,
+     "commanded_immediate": 62147,
+     "other_immediate": 0,
+     "direct_change": 62147,
+     "direct_unique": 35200,
+     "direct_return": 186265,
+     "direct_immediate_return": 186265,
+     "plant_change": 932,
+     "plant_unique": 80,
+     "plant_return": 118,
+     "plant_immediate_return": 18,
+     "destroy_change": 1458,
+     "destroy_unique": 1172,
+     "destroy_return": 7117,
+     "destroy_immediate_return": 4835,
+     "external_change": 2390,
+     "external_unique": 1252,
+     "external_return": 7235,
+     "external_immediate_return": 4853,
+     "immediate_change": 63218,
+     "immediate_unique": 36016,
+     "immediate_return": 191118,
+     "immediate_immediate_return": 191118,
+     "other_return": 3087,
+     "passive_change": 846,
+     "passive_unique": 649,
+     "passive_return": 3723,
+     "passive_plant_unique": 12,
+     "passive_cross": 3674,
+     "passive_cross_unique": 648,
+     "passive_cross_life": 3083,
+     "passive_cross_life_unique": 517,
+     "passive_cross_one": 24,
+     "one_sighting": 1169,
+     "three_sightings": 2224,
+     "cross_one": 908,
+     "change_of_life_one": 87,
+     "stale_pose": 27019,
+     "stale_pose_events": 18185,
+     "stale_pose_passive": 437,
+     "stale_pose_life": 13059,
+     "new_pose": 57502,
+     "new_pose_events": 27589,
+     "new_pose_passive": 396,
+     "new_pose_life": 19668,
+     "no_post": 85865,
+     "no_post_events": 34122,
+     "no_post_passive": 603,
+     "no_post_life": 24927,
+     "first_late": 15075,
+     "first_prior_life": 14101,
+     "first_life_unrefreshed": 14071,
+     "first_same_life_repeat": 22979,
+     "unchanged_at_obstruction": 386041,
+     "first_phase_64": 287769,
+     "first_phase_last_64": 516974,
+     "first_phase_256": 3671996,
+     "first_phase_last_256": 4223266,
+     "phase_64": 301628,
+     "last_phase_64": 2568958,
+     "phase_256": 4919478,
+     "last_phase_256": 22988253,
+     "immediate_success_return": 1114,
+     "immediate_no_edit_return": 190,
+     "paired_attempts": 0,
+     "paired_later": 193,
+     "later_success": 35200,
+     "later_no_change": 26706,
+     "blocked_long": 24404,
+     "blocked_long_passive": 18409,
+     "blocked_long_passive_cross": 14951,
+     "blocked_long_aimed": 6,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 649,
+     "same_site_matched": 396,
+     "passive_return_blocks": 236864,
+     "passive_return_compatible": 20356572,
+     "active_later_world": 190,
+     "active_later_site": 0,
+     "active_single_world": 0,
+     "active_single_site": 0,
+     "active_all_world": 253,
+     "active_all_site": 17,
+     "active_changed": 35200,
+     "active_blocked": 681,
+     "active_single_changed": 1114,
+     "active_single_blocked": 6,
+     "first_stale_pose": 9703,
+     "first_over": 30266,
+     "over_512": 1251616,
+     "over_1024": 287303
+    },
+    "rates": {
+     "load": 81.9684375,
+     "archive_load": 88.5736075213433,
+     "flushed_load": 88.57709191435362,
+     "changed_load": 91.27510974784701,
+     "prevalence": 11.048167237376521,
+     "first_stale_pose": 26.1889338731444,
+     "first_over": 81.68960863697706,
+     "over_512": 70.34067809659973,
+     "over_1024": 16.1463962103292,
+     "first_late": 40.688259109311744,
+     "first_prior_life": 38.05937921727396,
+     "first_unrefreshed": 37.97840755735493,
+     "stale_episode": 49.08232118758435,
+     "natural_share": 3.379217273954116,
+     "passive_share": 1.7516869095816465,
+     "return_per_million": 307167.1875,
+     "passive_per_million": 1014.0625,
+     "attempt_pairs_per_million": 301.5625,
+     "passive_return": 1.8938180042423964,
+     "direct_return": 94.74939848514907,
+     "external_return": 3.680304394492006,
+     "other_return": 1.570297120358925,
+     "one_sighting": 0.5946476623581417,
+     "three_sightings": 1.1313057323220763,
+     "prior_life": 76.48420292287894,
+     "last_prior_life": 42.38174446936979,
+     "stale_pose": 13.74404207806213,
+     "new_pose": 29.2501538758921,
+     "no_post": 43.67786272744383,
+     "cross_view": 98.65708312350257,
+     "change_of_life_one": 0.044255215248210716,
+     "cross_one": 0.4618820166135095,
+     "recent_update": 5.650933174624975,
+     "late_update": 82.76844348812484,
+     "after_last_256": 34.53788907710072,
+     "phase_64": 2.3973800403892422,
+     "first_phase_64": 12.136007085020243,
+     "last_phase_64": 20.418424794111512,
+     "first_phase_last_64": 21.802209851551957,
+     "phase_256": 9.775168723008134,
+     "first_phase_256": 38.71453272604588,
+     "last_phase_256": 45.67843411886341,
+     "first_phase_last_256": 44.52667425775979
+    },
+    "examples": {
+     "do_stone": [
+      28250,
+      2933,
+      13
+     ],
+     "table_grass": [
+      2243,
+      1079,
+      28
+     ],
+     "all": [
+      62155,
+      43449,
+      855
+     ]
+    },
+    "medians": [
+     88.0,
+     227.0,
+     425.0,
+     650.0,
+     936.0
+    ],
+    "final": [
+     882.7,
+     1127.5,
+     1300.2
+    ]
+   },
+   "origin1": {
+    "counts": {
+     "steps": 640000,
+     "poses": 114426,
+     "cells": 297297,
+     "over": 521734,
+     "over_flush": 521736,
+     "clear": 38776222,
+     "archive": 2203604,
+     "archive_over": 1955504,
+     "archive_over_flush": 1955574,
+     "changed_return": 2087,
+     "stable": 1977547,
+     "witnessed": 223970,
+     "witness_over": 204653,
+     "events": 24112,
+     "prior_life": 208942,
+     "last_prior_life": 140820,
+     "recent_update": 7153,
+     "late_update": 199543,
+     "after_last_256": 55420,
+     "latest_post_same": 4631,
+     "cross_view": 219339,
+     "obstacles": 364286,
+     "obstacles_aimed": 1121,
+     "changes": 36404,
+     "consecutive": 33861,
+     "commanded_immediate": 32711,
+     "other_immediate": 0,
+     "direct_change": 32711,
+     "direct_unique": 22158,
+     "direct_return": 204828,
+     "direct_immediate_return": 204828,
+     "plant_change": 1666,
+     "plant_unique": 248,
+     "plant_return": 438,
+     "plant_immediate_return": 57,
+     "destroy_change": 1551,
+     "destroy_unique": 1345,
+     "destroy_return": 15286,
+     "destroy_immediate_return": 9685,
+     "external_change": 3217,
+     "external_unique": 1593,
+     "external_return": 15724,
+     "external_immediate_return": 9742,
+     "immediate_change": 33861,
+     "immediate_unique": 23064,
+     "immediate_return": 214570,
+     "immediate_immediate_return": 214570,
+     "other_return": 3418,
+     "passive_change": 924,
+     "passive_unique": 723,
+     "passive_return": 7671,
+     "passive_plant_unique": 38,
+     "passive_cross": 7613,
+     "passive_cross_unique": 722,
+     "passive_cross_life": 7352,
+     "passive_cross_life_unique": 666,
+     "passive_cross_one": 31,
+     "one_sighting": 587,
+     "three_sightings": 1192,
+     "cross_one": 475,
+     "change_of_life_one": 133,
+     "stale_pose": 23514,
+     "stale_pose_events": 13925,
+     "stale_pose_passive": 579,
+     "stale_pose_life": 12676,
+     "new_pose": 40913,
+     "new_pose_events": 17685,
+     "new_pose_passive": 373,
+     "new_pose_life": 15244,
+     "no_post": 66122,
+     "no_post_events": 22643,
+     "no_post_passive": 693,
+     "no_post_life": 20125,
+     "first_late": 9291,
+     "first_prior_life": 13945,
+     "first_life_unrefreshed": 13868,
+     "first_same_life_repeat": 10244,
+     "unchanged_at_obstruction": 364281,
+     "first_phase_64": 177023,
+     "first_phase_last_64": 320268,
+     "first_phase_256": 2451739,
+     "first_phase_last_256": 2769694,
+     "phase_64": 184232,
+     "last_phase_64": 2830726,
+     "phase_256": 3363612,
+     "last_phase_256": 28840454,
+     "immediate_success_return": 499,
+     "immediate_no_edit_return": 526,
+     "paired_attempts": 0,
+     "paired_later": 237,
+     "later_success": 22158,
+     "later_no_change": 38699,
+     "blocked_long": 14380,
+     "blocked_long_passive": 11350,
+     "blocked_long_passive_cross": 9998,
+     "blocked_long_aimed": 19,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 723,
+     "same_site_matched": 514,
+     "passive_return_blocks": 244549,
+     "passive_return_compatible": 23397668,
+     "active_later_world": 422,
+     "active_later_site": 0,
+     "active_single_world": 0,
+     "active_single_site": 0,
+     "active_all_world": 519,
+     "active_all_site": 9,
+     "active_changed": 22158,
+     "active_blocked": 997,
+     "active_single_changed": 499,
+     "active_single_blocked": 19,
+     "first_stale_pose": 7653,
+     "first_over": 17920,
+     "over_512": 1408688,
+     "over_1024": 65208
+    },
+    "rates": {
+     "load": 81.5209375,
+     "archive_load": 88.74117128122839,
+     "flushed_load": 88.7443478955384,
+     "changed_load": 91.37518417645221,
+     "prevalence": 10.163804385905998,
+     "first_stale_pose": 31.739382879893828,
+     "first_over": 74.31984074319841,
+     "over_512": 63.92654941631981,
+     "over_1024": 2.959152370389598,
+     "first_late": 38.532680822826805,
+     "first_prior_life": 57.83427339084273,
+     "first_unrefreshed": 57.5149303251493,
+     "stale_episode": 57.751327140013274,
+     "natural_share": 6.606668878566689,
+     "passive_share": 2.9985069674850697,
+     "return_per_million": 349953.125,
+     "passive_per_million": 1129.6875,
+     "attempt_pairs_per_million": 370.3125,
+     "passive_return": 3.425012278430147,
+     "direct_return": 91.45331964102336,
+     "external_return": 7.020583113809885,
+     "other_return": 1.5260972451667634,
+     "one_sighting": 0.262088672590079,
+     "three_sightings": 0.5322141358217618,
+     "prior_life": 93.2901727909988,
+     "last_prior_life": 62.87449211948029,
+     "stale_pose": 10.498727508148413,
+     "new_pose": 18.267178639996427,
+     "no_post": 29.522703933562532,
+     "cross_view": 97.93231236326294,
+     "change_of_life_one": 0.05938295307407242,
+     "cross_one": 0.21208197526454436,
+     "recent_update": 3.193731303299549,
+     "late_update": 89.09362861097469,
+     "after_last_256": 24.744385408760103,
+     "phase_64": 1.2852725811492611,
+     "first_phase_64": 11.471401687956204,
+     "last_phase_64": 19.748222418181005,
+     "first_phase_last_64": 20.753929578633045,
+     "phase_256": 5.8664595146671425,
+     "first_phase_256": 39.71924962155773,
+     "last_phase_256": 50.300497136893334,
+     "first_phase_last_256": 44.8702603993862
+    },
+    "examples": {
+     "do_stone": [
+      10895,
+      4018,
+      5
+     ],
+     "table_grass": [
+      2217,
+      4293,
+      84
+     ],
+     "all": [
+      32715,
+      48376,
+      1121
+     ]
+    },
+    "medians": [
+     72.0,
+     215.0,
+     390.0,
+     586.0,
+     788.0
+    ],
+    "final": [
+     663.2,
+     912.5,
+     1090.4
+    ]
+   },
+   "origin2": {
+    "counts": {
+     "steps": 640000,
+     "poses": 68273,
+     "cells": 186450,
+     "over": 423958,
+     "over_flush": 423975,
+     "clear": 38940635,
+     "archive": 1836853,
+     "archive_over": 1322113,
+     "archive_over_flush": 1322481,
+     "changed_return": 2537,
+     "stable": 1661823,
+     "witnessed": 172493,
+     "witness_over": 131907,
+     "events": 14331,
+     "prior_life": 166652,
+     "last_prior_life": 121212,
+     "recent_update": 4611,
+     "late_update": 153009,
+     "after_last_256": 26479,
+     "latest_post_same": 5935,
+     "cross_view": 166558,
+     "obstacles": 346615,
+     "obstacles_aimed": 1501,
+     "changes": 20207,
+     "consecutive": 17453,
+     "commanded_immediate": 16346,
+     "other_immediate": 0,
+     "direct_change": 16346,
+     "direct_unique": 12487,
+     "direct_return": 155045,
+     "direct_immediate_return": 155045,
+     "plant_change": 2725,
+     "plant_unique": 850,
+     "plant_return": 1866,
+     "plant_immediate_return": 430,
+     "destroy_change": 904,
+     "destroy_unique": 810,
+     "destroy_return": 12841,
+     "destroy_immediate_return": 9194,
+     "external_change": 3629,
+     "external_unique": 1660,
+     "external_return": 14707,
+     "external_immediate_return": 9624,
+     "immediate_change": 17453,
+     "immediate_unique": 13272,
+     "immediate_return": 164669,
+     "immediate_immediate_return": 164669,
+     "other_return": 2741,
+     "passive_change": 870,
+     "passive_unique": 612,
+     "passive_return": 7513,
+     "passive_plant_unique": 188,
+     "passive_cross": 7465,
+     "passive_cross_unique": 606,
+     "passive_cross_life": 7323,
+     "passive_cross_life_unique": 566,
+     "passive_cross_one": 28,
+     "one_sighting": 323,
+     "three_sightings": 718,
+     "cross_one": 265,
+     "change_of_life_one": 110,
+     "stale_pose": 15419,
+     "stale_pose_events": 8928,
+     "stale_pose_passive": 510,
+     "stale_pose_life": 8468,
+     "new_pose": 19830,
+     "new_pose_events": 8814,
+     "new_pose_passive": 234,
+     "new_pose_life": 7994,
+     "no_post": 37536,
+     "no_post_events": 13177,
+     "no_post_passive": 573,
+     "no_post_life": 12286,
+     "first_late": 4164,
+     "first_prior_life": 9853,
+     "first_life_unrefreshed": 9660,
+     "first_same_life_repeat": 4671,
+     "unchanged_at_obstruction": 346614,
+     "first_phase_64": 107948,
+     "first_phase_last_64": 217797,
+     "first_phase_256": 1642035,
+     "first_phase_last_256": 1905608,
+     "phase_64": 112209,
+     "last_phase_64": 2814076,
+     "phase_256": 2460870,
+     "last_phase_256": 26451955,
+     "immediate_success_return": 240,
+     "immediate_no_edit_return": 1388,
+     "paired_attempts": 0,
+     "paired_later": 222,
+     "later_success": 12487,
+     "later_no_change": 67294,
+     "blocked_long": 10446,
+     "blocked_long_passive": 7895,
+     "blocked_long_passive_cross": 6567,
+     "blocked_long_aimed": 58,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 608,
+     "same_site_matched": 503,
+     "passive_return_blocks": 234612,
+     "passive_return_compatible": 24316906,
+     "active_later_world": 609,
+     "active_later_site": 7,
+     "active_single_world": 0,
+     "active_single_site": 0,
+     "active_all_world": 740,
+     "active_all_site": 8,
+     "active_changed": 12487,
+     "active_blocked": 1388,
+     "active_single_changed": 240,
+     "active_single_blocked": 58,
+     "first_stale_pose": 5284,
+     "first_over": 8354,
+     "over_512": 268527,
+     "over_1024": 0
+    },
+    "rates": {
+     "load": 66.2434375,
+     "archive_load": 71.97707165461797,
+     "flushed_load": 71.99710591974426,
+     "changed_load": 76.4709292551002,
+     "prevalence": 9.390680691378135,
+     "first_stale_pose": 36.87111855418324,
+     "first_over": 58.29321052264322,
+     "over_512": 14.618861716207013,
+     "over_1024": 0.0,
+     "first_late": 29.055892819761358,
+     "first_prior_life": 68.7530528225525,
+     "first_unrefreshed": 67.40632195938873,
+     "stale_episode": 62.29851371153443,
+     "natural_share": 11.583280999232434,
+     "passive_share": 4.270462633451957,
+     "return_per_million": 269520.3125,
+     "passive_per_million": 956.25,
+     "attempt_pairs_per_million": 346.875,
+     "passive_return": 4.355539065353376,
+     "direct_return": 89.88480691970109,
+     "external_return": 8.526143089864517,
+     "other_return": 1.5890499904343944,
+     "one_sighting": 0.18725397552364445,
+     "three_sightings": 0.4162487753126214,
+     "prior_life": 96.6137756314749,
+     "last_prior_life": 70.27067765068728,
+     "stale_pose": 8.938913463155027,
+     "new_pose": 11.496118683076995,
+     "no_post": 21.76088305032668,
+     "cross_view": 96.55928066646183,
+     "change_of_life_one": 0.06377070373870244,
+     "cross_one": 0.1536294226432377,
+     "recent_update": 2.673151953992336,
+     "late_update": 88.70446916686474,
+     "after_last_256": 15.350767857246382,
+     "phase_64": 1.0164271158829634,
+     "first_phase_64": 11.769503174935455,
+     "last_phase_64": 25.490853252016024,
+     "first_phase_last_64": 23.746271195310864,
+     "phase_256": 5.572848427182552,
+     "first_phase_256": 44.75751321436048,
+     "last_phase_256": 59.902691250514515,
+     "first_phase_last_256": 51.941813202149184
+    },
+    "examples": {
+     "do_stone": [
+      2269,
+      2343,
+      1
+     ],
+     "table_grass": [
+      1615,
+      10066,
+      195
+     ],
+     "all": [
+      16357,
+      77696,
+      1501
+     ]
+    },
+    "medians": [
+     52.0,
+     145.0,
+     253.0,
+     364.0,
+     467.0
+    ],
+    "final": [
+     369.0,
+     522.0,
+     697.3
+    ]
+   },
+   "origin3": {
+    "counts": {
+     "steps": 640000,
+     "poses": 11383,
+     "cells": 43967,
+     "over": 0,
+     "over_flush": 0,
+     "clear": 38956239,
+     "archive": 695787,
+     "archive_over": 0,
+     "archive_over_flush": 0,
+     "changed_return": 650,
+     "stable": 659399,
+     "witnessed": 35738,
+     "witness_over": 0,
+     "events": 4826,
+     "prior_life": 34612,
+     "last_prior_life": 17452,
+     "recent_update": 856,
+     "late_update": 29456,
+     "after_last_256": 944,
+     "latest_post_same": 3287,
+     "cross_view": 32451,
+     "obstacles": 281300,
+     "obstacles_aimed": 1184,
+     "changes": 6240,
+     "consecutive": 5516,
+     "commanded_immediate": 3797,
+     "other_immediate": 0,
+     "direct_change": 3797,
+     "direct_unique": 3183,
+     "direct_return": 24282,
+     "direct_immediate_return": 24282,
+     "plant_change": 2375,
+     "plant_unique": 1581,
+     "plant_return": 10304,
+     "plant_immediate_return": 5917,
+     "destroy_change": 31,
+     "destroy_unique": 28,
+     "destroy_return": 554,
+     "destroy_immediate_return": 521,
+     "external_change": 2406,
+     "external_unique": 1609,
+     "external_return": 10858,
+     "external_immediate_return": 6438,
+     "immediate_change": 5516,
+     "immediate_unique": 4261,
+     "immediate_return": 30720,
+     "immediate_immediate_return": 30720,
+     "other_return": 598,
+     "passive_change": 1193,
+     "passive_unique": 766,
+     "passive_return": 4630,
+     "passive_plant_unique": 744,
+     "passive_cross": 4245,
+     "passive_cross_unique": 741,
+     "passive_cross_life": 4402,
+     "passive_cross_life_unique": 726,
+     "passive_cross_one": 7,
+     "one_sighting": 51,
+     "three_sightings": 129,
+     "cross_one": 33,
+     "change_of_life_one": 19,
+     "stale_pose": 2599,
+     "stale_pose_events": 1967,
+     "stale_pose_passive": 351,
+     "stale_pose_life": 1821,
+     "new_pose": 916,
+     "new_pose_events": 683,
+     "new_pose_passive": 53,
+     "new_pose_life": 601,
+     "no_post": 3720,
+     "no_post_events": 2451,
+     "no_post_passive": 386,
+     "no_post_life": 2255,
+     "first_late": 1221,
+     "first_prior_life": 3981,
+     "first_life_unrefreshed": 2452,
+     "first_same_life_repeat": 2374,
+     "unchanged_at_obstruction": 281300,
+     "first_phase_64": 19255,
+     "first_phase_last_64": 139712,
+     "first_phase_256": 486321,
+     "first_phase_last_256": 988962,
+     "phase_64": 20036,
+     "last_phase_64": 1034894,
+     "phase_256": 699366,
+     "last_phase_256": 7319640,
+     "immediate_success_return": 18,
+     "immediate_no_edit_return": 1800,
+     "paired_attempts": 0,
+     "paired_later": 521,
+     "later_success": 3183,
+     "later_no_change": 122704,
+     "blocked_long": 12831,
+     "blocked_long_passive": 8875,
+     "blocked_long_passive_cross": 5137,
+     "blocked_long_aimed": 68,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 761,
+     "same_site_matched": 751,
+     "passive_return_blocks": 185289,
+     "passive_return_compatible": 24126207,
+     "active_later_world": 204,
+     "active_later_site": 15,
+     "active_single_world": 0,
+     "active_single_site": 0,
+     "active_all_world": 219,
+     "active_all_site": 18,
+     "active_changed": 3183,
+     "active_blocked": 1117,
+     "active_single_changed": 18,
+     "active_single_blocked": 68,
+     "first_stale_pose": 1262,
+     "first_over": 0,
+     "over_512": 0,
+     "over_1024": 0
+    },
+    "rates": {
+     "load": 0.0,
+     "archive_load": 0.0,
+     "flushed_load": 0.0,
+     "changed_load": 0.0,
+     "prevalence": 5.136342012713661,
+     "first_stale_pose": 26.150020721094073,
+     "first_over": 0.0,
+     "over_512": 0.0,
+     "over_1024": 0.0,
+     "first_late": 25.300455864069622,
+     "first_prior_life": 82.49067550766681,
+     "first_unrefreshed": 50.80812266887692,
+     "stale_episode": 40.758392043099875,
+     "natural_share": 33.340240364691255,
+     "passive_share": 15.872358060505595,
+     "return_per_million": 55840.625,
+     "passive_per_million": 1196.875,
+     "attempt_pairs_per_million": 814.0625,
+     "passive_return": 12.955397615982987,
+     "direct_return": 67.9444848620516,
+     "external_return": 30.382226201802002,
+     "other_return": 1.6732889361463987,
+     "one_sighting": 0.14270524371817114,
+     "three_sightings": 0.36096032234596226,
+     "prior_life": 96.84929207006547,
+     "last_prior_life": 48.83317477195143,
+     "stale_pose": 7.272371145559348,
+     "new_pose": 2.5630981028597013,
+     "no_post": 10.409088365325424,
+     "cross_view": 90.80250713526219,
+     "change_of_life_one": 0.053164698640102974,
+     "cross_one": 0.09233868711175779,
+     "recent_update": 2.395209580838323,
+     "late_update": 82.42207174436174,
+     "after_last_256": 2.6414460798030106,
+     "phase_64": 0.8759933404219599,
+     "first_phase_64": 6.234135412349772,
+     "last_phase_64": 45.24656877833119,
+     "first_phase_last_64": 45.23414836303357,
+     "phase_256": 7.6442398497397726,
+     "first_phase_256": 39.36368434003315,
+     "last_phase_256": 80.00543888857798,
+     "first_phase_last_256": 80.04833842726896
+    },
+    "examples": {
+     "do_stone": [
+      3,
+      1907,
+      0
+     ],
+     "table_grass": [
+      54,
+      17610,
+      214
+     ],
+     "all": [
+      3825,
+      145981,
+      1184
+     ]
+    },
+    "medians": [
+     20.0,
+     42.0,
+     59.0,
+     71.0,
+     81.0
+    ],
+    "final": [
+     65.7,
+     87.0,
+     116.3
+    ]
+   }
+  }
+ },
+ "yield": {
+  "contrasts": {
+   "active": {
+    "by_prior": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      10928,
+      3521,
+      18,
+      140
+     ],
+     [
+      274,
+      32,
+      0,
+      0
+     ],
+     [
+      24268,
+      2,
+      1019,
+      0
+     ],
+     [
+      23201,
+      0,
+      381,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3476,
+      412,
+      1,
+      18
+     ],
+     [
+      2240,
+      0,
+      61,
+      0
+     ],
+     [
+      1224,
+      0,
+      24,
+      0
+     ],
+     [
+      30,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      659,
+      268,
+      0,
+      8
+     ],
+     [
+      12,
+      3,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      6291,
+      0,
+      8,
+      0
+     ]
+    ],
+    "total": [
+     72603,
+     4238,
+     1514,
+     166
+    ],
+    "command_prior_pairs": 2567,
+    "single_pairs": 19
+   },
+   "passive": {
+    "by_prior": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      745919,
+      62586719,
+      832318
+     ],
+     [
+      0,
+      4368,
+      4687971,
+      5692
+     ],
+     [
+      0,
+      0,
+      8491348,
+      0
+     ],
+     [
+      0,
+      0,
+      1511520,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      88705,
+      4953407,
+      109346
+     ],
+     [
+      0,
+      0,
+      250930,
+      0
+     ],
+     [
+      0,
+      0,
+      202768,
+      0
+     ],
+     [
+      0,
+      0,
+      32304,
+      0
+     ],
+     [
+      1051,
+      0,
+      662138,
+      0
+     ],
+     [
+      723,
+      0,
+      332282,
+      0
+     ],
+     [
+      0,
+      73795,
+      7493272,
+      87817
+     ],
+     [
+      0,
+      1239,
+      353752,
+      1607
+     ],
+     [
+      1015,
+      0,
+      882004,
+      0
+     ],
+     [
+      0,
+      0,
+      550719,
+      0
+     ]
+    ],
+    "total": [
+     2789,
+     914026,
+     92991134,
+     1036780
+    ],
+    "command_prior_pairs": 0
+   }
+  },
+  "raw": {
+   "steps": 2560000,
+   "poses": 343702,
+   "cells": 915151,
+   "over": 1488669,
+   "over_flush": 1488700,
+   "clear": 155079339,
+   "archive": 6737161,
+   "archive_over": 5096217,
+   "archive_over_flush": 5096946,
+   "changed_return": 7036,
+   "stable": 6079982,
+   "witnessed": 650143,
+   "witness_over": 540058,
+   "events": 80107,
+   "prior_life": 587832,
+   "last_prior_life": 378845,
+   "recent_update": 23861,
+   "late_update": 565724,
+   "after_last_256": 158102,
+   "latest_post_same": 16216,
+   "cross_view": 633927,
+   "obstacles": 1382727,
+   "obstacles_aimed": 4791,
+   "changes": 123194,
+   "consecutive": 114641,
+   "commanded_immediate": 109548,
+   "other_immediate": 0,
+   "direct_change": 109548,
+   "direct_unique": 72603,
+   "direct_return": 591295,
+   "direct_immediate_return": 591295,
+   "plant_change": 8091,
+   "plant_unique": 2944,
+   "plant_return": 12879,
+   "plant_immediate_return": 6423,
+   "destroy_change": 3999,
+   "destroy_unique": 3442,
+   "destroy_return": 36521,
+   "destroy_immediate_return": 25272,
+   "external_change": 12090,
+   "external_unique": 6386,
+   "external_return": 49400,
+   "external_immediate_return": 31695,
+   "immediate_change": 114641,
+   "immediate_unique": 76271,
+   "immediate_return": 622990,
+   "immediate_immediate_return": 622990,
+   "other_return": 9448,
+   "passive_change": 3827,
+   "passive_unique": 2789,
+   "passive_return": 24129,
+   "passive_plant_unique": 1015,
+   "passive_cross": 23536,
+   "passive_cross_unique": 2753,
+   "passive_cross_life": 22717,
+   "passive_cross_life_unique": 2524,
+   "passive_cross_one": 113,
+   "one_sighting": 1802,
+   "three_sightings": 3858,
+   "cross_one": 1465,
+   "change_of_life_one": 374,
+   "stale_pose": 70992,
+   "stale_pose_events": 43868,
+   "stale_pose_passive": 1956,
+   "stale_pose_life": 37915,
+   "new_pose": 122565,
+   "new_pose_events": 54911,
+   "new_pose_passive": 1072,
+   "new_pose_life": 44853,
+   "no_post": 199288,
+   "no_post_events": 72695,
+   "no_post_passive": 2313,
+   "no_post_life": 61578,
+   "first_late": 29508,
+   "first_prior_life": 43107,
+   "first_life_unrefreshed": 41281,
+   "first_same_life_repeat": 38826,
+   "unchanged_at_obstruction": 1382716,
+   "first_phase_64": 587550,
+   "first_phase_last_64": 1171536,
+   "first_phase_256": 8276680,
+   "first_phase_last_256": 9845460,
+   "phase_64": 612719,
+   "last_phase_64": 9388897,
+   "phase_256": 11507174,
+   "last_phase_256": 87856989,
+   "immediate_success_return": 1514,
+   "immediate_no_edit_return": 3872,
+   "paired_attempts": 2,
+   "paired_later": 1178,
+   "later_success": 72603,
+   "later_no_change": 251643,
+   "blocked_long": 60737,
+   "blocked_long_passive": 46123,
+   "blocked_long_passive_cross": 36981,
+   "blocked_long_aimed": 166,
+   "obstructed_world_matched": 0,
+   "obstructed_site_matched": 0,
+   "same_world_matched": 2778,
+   "same_site_matched": 2241,
+   "passive_return_blocks": 914026,
+   "passive_return_compatible": 92991134,
+   "active_later_world": 1420,
+   "active_later_site": 20,
+   "active_single_world": 1,
+   "active_single_site": 0,
+   "active_all_world": 1782,
+   "active_all_site": 40,
+   "active_changed": 72603,
+   "active_blocked": 4238,
+   "active_single_changed": 1514,
+   "active_single_blocked": 166,
+   "first_stale_pose": 24395,
+   "first_over": 56513,
+   "over_512": 3164511,
+   "over_1024": 536989
+  },
+  "positive_worlds": {
+   "steps": 512,
+   "poses": 512,
+   "cells": 512,
+   "over": 381,
+   "over_flush": 381,
+   "clear": 512,
+   "archive": 512,
+   "archive_over": 381,
+   "archive_over_flush": 381,
+   "changed_return": 511,
+   "stable": 512,
+   "witnessed": 512,
+   "witness_over": 381,
+   "events": 512,
+   "prior_life": 512,
+   "last_prior_life": 512,
+   "recent_update": 512,
+   "late_update": 512,
+   "after_last_256": 503,
+   "latest_post_same": 512,
+   "cross_view": 512,
+   "obstacles": 512,
+   "obstacles_aimed": 511,
+   "changes": 512,
+   "consecutive": 512,
+   "commanded_immediate": 512,
+   "other_immediate": 0,
+   "direct_change": 512,
+   "direct_unique": 512,
+   "direct_return": 512,
+   "direct_immediate_return": 512,
+   "plant_change": 512,
+   "plant_unique": 420,
+   "plant_return": 420,
+   "plant_immediate_return": 298,
+   "destroy_change": 410,
+   "destroy_unique": 407,
+   "destroy_return": 407,
+   "destroy_immediate_return": 402,
+   "external_change": 512,
+   "external_unique": 512,
+   "external_return": 512,
+   "external_immediate_return": 511,
+   "immediate_change": 512,
+   "immediate_unique": 512,
+   "immediate_return": 512,
+   "immediate_immediate_return": 512,
+   "other_return": 364,
+   "passive_change": 511,
+   "passive_unique": 508,
+   "passive_return": 508,
+   "passive_plant_unique": 280,
+   "passive_cross": 508,
+   "passive_cross_unique": 508,
+   "passive_cross_life": 501,
+   "passive_cross_life_unique": 501,
+   "passive_cross_one": 98,
+   "one_sighting": 406,
+   "three_sightings": 465,
+   "cross_one": 385,
+   "change_of_life_one": 231,
+   "stale_pose": 512,
+   "stale_pose_events": 512,
+   "stale_pose_passive": 491,
+   "stale_pose_life": 512,
+   "new_pose": 509,
+   "new_pose_events": 509,
+   "new_pose_passive": 379,
+   "new_pose_life": 508,
+   "no_post": 512,
+   "no_post_events": 512,
+   "no_post_passive": 500,
+   "no_post_life": 512,
+   "first_late": 511,
+   "first_prior_life": 512,
+   "first_life_unrefreshed": 512,
+   "first_same_life_repeat": 512,
+   "unchanged_at_obstruction": 512,
+   "first_phase_64": 512,
+   "first_phase_last_64": 512,
+   "first_phase_256": 512,
+   "first_phase_last_256": 512,
+   "phase_64": 512,
+   "last_phase_64": 512,
+   "phase_256": 512,
+   "last_phase_256": 512,
+   "immediate_success_return": 359,
+   "immediate_no_edit_return": 470,
+   "paired_attempts": 2,
+   "paired_later": 428,
+   "later_success": 512,
+   "later_no_change": 512,
+   "blocked_long": 512,
+   "blocked_long_passive": 512,
+   "blocked_long_passive_cross": 512,
+   "blocked_long_aimed": 142,
+   "obstructed_world_matched": 0,
+   "obstructed_site_matched": 0,
+   "same_world_matched": 508,
+   "same_site_matched": 499,
+   "passive_return_blocks": 512,
+   "passive_return_compatible": 512,
+   "active_later_world": 454,
+   "active_later_site": 19,
+   "active_single_world": 1,
+   "active_single_site": 0,
+   "active_all_world": 470,
+   "active_all_site": 37,
+   "active_changed": 512,
+   "active_blocked": 511,
+   "active_single_changed": 359,
+   "active_single_blocked": 142,
+   "first_stale_pose": 512,
+   "first_over": 381,
+   "over_512": 330,
+   "over_1024": 146
+  },
+  "rates": {
+   "load": {
+    "estimate": 71.88051418595168,
+    "ci": [
+     71.38698643892097,
+     72.3203376271023
+    ]
+   },
+   "archive_load": {
+    "estimate": 83.96959776847612,
+    "ci": [
+     83.37310346639616,
+     84.49540226859749
+    ]
+   },
+   "flushed_load": {
+    "estimate": 83.97882869101062,
+    "ci": [
+     83.38181610001078,
+     84.50570681024283
+    ]
+   },
+   "changed_load": {
+    "estimate": 88.77060518591088,
+    "ci": [
+     88.22189164160736,
+     89.28834475457022
+    ]
+   },
+   "prevalence": {
+    "estimate": 10.296109337565193,
+    "ci": [
+     10.07628013197024,
+     10.519372141680295
+    ]
+   },
+   "first_stale_pose": {
+    "estimate": 28.849852996492437,
+    "ci": [
+     28.18752830971998,
+     29.483520091629938
+    ]
+   },
+   "first_over": {
+    "estimate": 77.21823374381495,
+    "ci": [
+     76.38968696806239,
+     78.03003726114726
+    ]
+   },
+   "over_512": {
+    "estimate": 60.01323078849743,
+    "ci": [
+     58.48816424950663,
+     61.39506695347446
+    ]
+   },
+   "over_1024": {
+    "estimate": 13.781329747141495,
+    "ci": [
+     12.064106909361081,
+     15.480871761241698
+    ]
+   },
+   "first_late": {
+    "estimate": 39.110526805775955,
+    "ci": [
+     38.12327097391141,
+     40.09150844215565
+    ]
+   },
+   "first_prior_life": {
+    "estimate": 47.486696401644906,
+    "ci": [
+     45.97156870394029,
+     48.99452308539711
+    ]
+   },
+   "first_unrefreshed": {
+    "estimate": 46.641461335208234,
+    "ci": [
+     45.10911229690623,
+     48.150564231611185
+    ]
+   },
+   "stale_episode": {
+    "estimate": 53.17231206013658,
+    "ci": [
+     52.089992431250195,
+     54.2002442880141
+    ]
+   },
+   "natural_share": {
+    "estimate": 5.540446319492558,
+    "ci": [
+     5.315781176928452,
+     5.764493279683432
+    ]
+   },
+   "passive_share": {
+    "estimate": 2.535347170170123,
+    "ci": [
+     2.406200072556689,
+     2.6656480433383822
+    ]
+   },
+   "return_per_million": {
+    "estimate": 301640.75116513873,
+    "ci": [
+     294463.0352877846,
+     309060.7611553421
+    ]
+   },
+   "passive_per_million": {
+    "estimate": 1082.4530897001687,
+    "ci": [
+     1028.7709932615187,
+     1137.8241988251386
+    ]
+   },
+   "attempt_pairs_per_million": {
+    "estimate": 390.986363394295,
+    "ci": [
+     357.43889336617235,
+     424.0902712413374
+    ]
+   },
+   "passive_return": {
+    "estimate": 2.9344335942523845,
+    "ci": [
+     2.7275690922536717,
+     3.1506920964972416
+    ]
+   },
+   "direct_return": {
+    "estimate": 92.7497606420609,
+    "ci": [
+     92.41982188289825,
+     93.06409048985739
+    ]
+   },
+   "external_return": {
+    "estimate": 5.827761770879638,
+    "ci": [
+     5.535520299971005,
+     6.135895622300997
+    ]
+   },
+   "other_return": {
+    "estimate": 1.4224775870594493,
+    "ci": [
+     1.3050547927778504,
+     1.5425669837249476
+    ]
+   },
+   "one_sighting": {
+    "estimate": 0.3287172194966488,
+    "ci": [
+     0.30561216372168454,
+     0.35318416615573217
+    ]
+   },
+   "three_sightings": {
+    "estimate": 0.6933308382264433,
+    "ci": [
+     0.6565707141953832,
+     0.7350380655192015
+    ]
+   },
+   "prior_life": {
+    "estimate": 86.71933947426203,
+    "ci": [
+     85.5233365879638,
+     87.81459337360948
+    ]
+   },
+   "last_prior_life": {
+    "estimate": 53.557418561631906,
+    "ci": [
+     52.55106748160519,
+     54.5307709366021
+    ]
+   },
+   "stale_pose": {
+    "estimate": 11.988361010614259,
+    "ci": [
+     11.703530899332618,
+     12.279342328149735
+    ]
+   },
+   "new_pose": {
+    "estimate": 22.941999881372038,
+    "ci": [
+     22.217248678882118,
+     23.701138941259053
+    ]
+   },
+   "no_post": {
+    "estimate": 35.681490144270406,
+    "ci": [
+     34.75889746812533,
+     36.618744791786
+    ]
+   },
+   "cross_view": {
+    "estimate": 98.18485313871898,
+    "ci": [
+     98.09856702030494,
+     98.2634527491422
+    ]
+   },
+   "change_of_life_one": {
+    "estimate": 0.05482277642662496,
+    "ci": [
+     0.048069878550926606,
+     0.06169872766866704
+    ]
+   },
+   "cross_one": {
+    "estimate": 0.2661775859995796,
+    "ci": [
+     0.24647799056302613,
+     0.2870468885813289
+    ]
+   },
+   "recent_update": {
+    "estimate": 4.292150256778025,
+    "ci": [
+     4.122427562258858,
+     4.480894788444177
+    ]
+   },
+   "late_update": {
+    "estimate": 86.11765563283359,
+    "ci": [
+     85.5565732575591,
+     86.6323666026366
+    ]
+   },
+   "after_last_256": {
+    "estimate": 29.005200745363666,
+    "ci": [
+     28.209690204820586,
+     29.815064405003305
+    ]
+   },
+   "phase_64": {
+    "estimate": 1.7421862726845374,
+    "ci": [
+     1.6693376946672986,
+     1.8214567591416095
+    ]
+   },
+   "first_phase_64": {
+    "estimate": 11.803835042676198,
+    "ci": [
+     11.534887336867751,
+     12.070145218987967
+    ]
+   },
+   "last_phase_64": {
+    "estimate": 20.863229316523363,
+    "ci": [
+     20.41635309482964,
+     21.329442909140187
+    ]
+   },
+   "first_phase_last_64": {
+    "estimate": 21.689779566669987,
+    "ci": [
+     21.20582191206614,
+     22.17801037009836
+    ]
+   },
+   "phase_256": {
+    "estimate": 7.66041573442019,
+    "ci": [
+     7.372830520487714,
+     7.975489984385143
+    ]
+   },
+   "first_phase_256": {
+    "estimate": 39.62595675510473,
+    "ci": [
+     38.94764611431917,
+     40.300233036160805
+    ]
+   },
+   "last_phase_256": {
+    "estimate": 48.987677139215435,
+    "ci": [
+     48.28710601708697,
+     49.71288204655895
+    ]
+   },
+   "first_phase_last_256": {
+    "estimate": 45.600642447017336,
+    "ci": [
+     44.79107010176333,
+     46.397351913977346
+    ]
+   }
+  },
+  "group": {
+   "yield0": {
+    "counts": {
+     "steps": 640000,
+     "poses": 148190,
+     "cells": 382298,
+     "over": 540335,
+     "over_flush": 540339,
+     "clear": 38408817,
+     "archive": 1998489,
+     "archive_over": 1817165,
+     "archive_over_flush": 1817289,
+     "changed_return": 1532,
+     "stable": 1777112,
+     "witnessed": 219845,
+     "witness_over": 205093,
+     "events": 36855,
+     "prior_life": 179419,
+     "last_prior_life": 102849,
+     "recent_update": 11301,
+     "late_update": 185934,
+     "after_last_256": 75982,
+     "latest_post_same": 2490,
+     "cross_view": 217355,
+     "obstacles": 381021,
+     "obstacles_aimed": 900,
+     "changes": 60684,
+     "consecutive": 58347,
+     "commanded_immediate": 57272,
+     "other_immediate": 0,
+     "direct_change": 57272,
+     "direct_unique": 34897,
+     "direct_return": 207853,
+     "direct_immediate_return": 207853,
+     "plant_change": 1041,
+     "plant_unique": 118,
+     "plant_return": 174,
+     "plant_immediate_return": 25,
+     "destroy_change": 1547,
+     "destroy_unique": 1263,
+     "destroy_return": 8753,
+     "destroy_immediate_return": 5996,
+     "external_change": 2588,
+     "external_unique": 1381,
+     "external_return": 8927,
+     "external_immediate_return": 6021,
+     "immediate_change": 58347,
+     "immediate_unique": 35765,
+     "immediate_return": 213874,
+     "immediate_immediate_return": 213874,
+     "other_return": 3065,
+     "passive_change": 847,
+     "passive_unique": 691,
+     "passive_return": 4733,
+     "passive_plant_unique": 20,
+     "passive_cross": 4684,
+     "passive_cross_unique": 690,
+     "passive_cross_life": 4113,
+     "passive_cross_life_unique": 572,
+     "passive_cross_one": 31,
+     "one_sighting": 873,
+     "three_sightings": 1828,
+     "cross_one": 703,
+     "change_of_life_one": 112,
+     "stale_pose": 29395,
+     "stale_pose_events": 18896,
+     "stale_pose_passive": 515,
+     "stale_pose_life": 14853,
+     "new_pose": 61560,
+     "new_pose_events": 28085,
+     "new_pose_passive": 399,
+     "new_pose_life": 21273,
+     "no_post": 92272,
+     "no_post_events": 34431,
+     "no_post_passive": 655,
+     "no_post_life": 26860,
+     "first_late": 15093,
+     "first_prior_life": 15333,
+     "first_life_unrefreshed": 15299,
+     "first_same_life_repeat": 21556,
+     "unchanged_at_obstruction": 381015,
+     "first_phase_64": 283824,
+     "first_phase_last_64": 498342,
+     "first_phase_256": 3677368,
+     "first_phase_last_256": 4160042,
+     "phase_64": 295970,
+     "last_phase_64": 2749213,
+     "phase_256": 4943849,
+     "last_phase_256": 25307256,
+     "immediate_success_return": 809,
+     "immediate_no_edit_return": 166,
+     "paired_attempts": 0,
+     "paired_later": 210,
+     "later_success": 34897,
+     "later_no_change": 23242,
+     "blocked_long": 23128,
+     "blocked_long_passive": 18003,
+     "blocked_long_passive_cross": 15093,
+     "blocked_long_aimed": 11,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 691,
+     "same_site_matched": 479,
+     "passive_return_blocks": 243239,
+     "passive_return_compatible": 21152610,
+     "active_later_world": 202,
+     "active_later_site": 1,
+     "active_single_world": 0,
+     "active_single_site": 0,
+     "active_all_world": 265,
+     "active_all_site": 11,
+     "active_changed": 34897,
+     "active_blocked": 709,
+     "active_single_changed": 809,
+     "active_single_blocked": 11,
+     "first_stale_pose": 10042,
+     "first_over": 30244,
+     "over_512": 1474989,
+     "over_1024": 451626
+    },
+    "rates": {
+     "load": 84.42734375,
+     "archive_load": 90.92694530717958,
+     "flushed_load": 90.9331499948211,
+     "changed_load": 93.28981782619573,
+     "prevalence": 11.000560923777915,
+     "first_stale_pose": 27.247320580653913,
+     "first_over": 82.06213539546873,
+     "over_512": 73.80520983603112,
+     "over_1024": 22.598373070855033,
+     "first_late": 40.95238095238095,
+     "first_prior_life": 41.6035816035816,
+     "first_unrefreshed": 41.51132817799485,
+     "stale_episode": 51.271197937864606,
+     "natural_share": 3.7471170804504137,
+     "passive_share": 1.8749152082485416,
+     "return_per_million": 343507.8125,
+     "passive_per_million": 1079.6875,
+     "attempt_pairs_per_million": 328.125,
+     "passive_return": 2.152880438490755,
+     "direct_return": 94.54524778821443,
+     "external_return": 4.06058814164525,
+     "other_return": 1.3941640701403262,
+     "one_sighting": 0.3970979553776524,
+     "three_sightings": 0.8314949168732516,
+     "prior_life": 81.61158998385226,
+     "last_prior_life": 46.78250585639883,
+     "stale_pose": 13.37078396142737,
+     "new_pose": 28.00154654415611,
+     "no_post": 41.97138893311197,
+     "cross_view": 98.86738383861356,
+     "change_of_life_one": 0.05094498396597603,
+     "cross_one": 0.3197707475721531,
+     "recent_update": 5.140439855352635,
+     "late_update": 84.57504150651596,
+     "after_last_256": 34.56162296163206,
+     "phase_64": 2.1035416998339738,
+     "first_phase_64": 12.032967032967033,
+     "last_phase_64": 19.539426925788625,
+     "first_phase_last_64": 21.127645502645503,
+     "phase_256": 8.784329939843982,
+     "first_phase_256": 38.97630918464252,
+     "last_phase_256": 44.96643942323,
+     "first_phase_last_256": 44.09215591507258
+    },
+    "examples": {
+     "do_stone": [
+      25322,
+      4030,
+      6
+     ],
+     "table_grass": [
+      2488,
+      1258,
+      25
+     ],
+     "all": [
+      57279,
+      35436,
+      900
+     ]
+    },
+    "medians": [
+     87.0,
+     249.0,
+     450.0,
+     695.0,
+     994.0
+    ],
+    "final": [
+     962.7,
+     1160.5,
+     1357.5
+    ]
+   },
+   "yield1": {
+    "counts": {
+     "steps": 640000,
+     "poses": 115627,
+     "cells": 302149,
+     "over": 523913,
+     "over_flush": 523927,
+     "clear": 38785307,
+     "archive": 2209220,
+     "archive_over": 1960515,
+     "archive_over_flush": 1960807,
+     "changed_return": 2160,
+     "stable": 1984974,
+     "witnessed": 222086,
+     "witness_over": 202938,
+     "events": 23871,
+     "prior_life": 207296,
+     "last_prior_life": 138137,
+     "recent_update": 7162,
+     "late_update": 197465,
+     "after_last_256": 54514,
+     "latest_post_same": 4556,
+     "cross_view": 217530,
+     "obstacles": 365881,
+     "obstacles_aimed": 1175,
+     "changes": 35820,
+     "consecutive": 33234,
+     "commanded_immediate": 32087,
+     "other_immediate": 0,
+     "direct_change": 32087,
+     "direct_unique": 21929,
+     "direct_return": 203992,
+     "direct_immediate_return": 203992,
+     "plant_change": 1783,
+     "plant_unique": 313,
+     "plant_return": 493,
+     "plant_immediate_return": 77,
+     "destroy_change": 1490,
+     "destroy_unique": 1308,
+     "destroy_return": 14490,
+     "destroy_immediate_return": 9345,
+     "external_change": 3273,
+     "external_unique": 1621,
+     "external_return": 14983,
+     "external_immediate_return": 9422,
+     "immediate_change": 33234,
+     "immediate_unique": 22832,
+     "immediate_return": 213414,
+     "immediate_immediate_return": 213414,
+     "other_return": 3111,
+     "passive_change": 896,
+     "passive_unique": 700,
+     "passive_return": 7378,
+     "passive_plant_unique": 55,
+     "passive_cross": 7331,
+     "passive_cross_unique": 698,
+     "passive_cross_life": 7027,
+     "passive_cross_life_unique": 645,
+     "passive_cross_one": 34,
+     "one_sighting": 551,
+     "three_sightings": 1135,
+     "cross_one": 453,
+     "change_of_life_one": 132,
+     "stale_pose": 23222,
+     "stale_pose_events": 13719,
+     "stale_pose_passive": 569,
+     "stale_pose_life": 12474,
+     "new_pose": 40231,
+     "new_pose_events": 17447,
+     "new_pose_passive": 379,
+     "new_pose_life": 15063,
+     "no_post": 65234,
+     "no_post_events": 22400,
+     "no_post_passive": 677,
+     "no_post_life": 19960,
+     "first_late": 8982,
+     "first_prior_life": 13753,
+     "first_life_unrefreshed": 13683,
+     "first_same_life_repeat": 10188,
+     "unchanged_at_obstruction": 365877,
+     "first_phase_64": 178677,
+     "first_phase_last_64": 316687,
+     "first_phase_256": 2454855,
+     "first_phase_last_256": 2763843,
+     "phase_64": 186206,
+     "last_phase_64": 2817686,
+     "phase_256": 3394031,
+     "last_phase_256": 28829695,
+     "immediate_success_return": 455,
+     "immediate_no_edit_return": 539,
+     "paired_attempts": 1,
+     "paired_later": 232,
+     "later_success": 21929,
+     "later_no_change": 37666,
+     "blocked_long": 14335,
+     "blocked_long_passive": 11423,
+     "blocked_long_passive_cross": 10186,
+     "blocked_long_aimed": 23,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 700,
+     "same_site_matched": 495,
+     "passive_return_blocks": 245071,
+     "passive_return_compatible": 23392449,
+     "active_later_world": 422,
+     "active_later_site": 1,
+     "active_single_world": 0,
+     "active_single_site": 0,
+     "active_all_world": 547,
+     "active_all_site": 6,
+     "active_changed": 21929,
+     "active_blocked": 1021,
+     "active_single_changed": 455,
+     "active_single_blocked": 23,
+     "first_stale_pose": 7494,
+     "first_over": 17742,
+     "over_512": 1387653,
+     "over_1024": 85363
+    },
+    "rates": {
+     "load": 81.86140625,
+     "archive_load": 88.74240682231738,
+     "flushed_load": 88.75562415694228,
+     "changed_load": 91.37811478436281,
+     "prevalence": 10.052688279121138,
+     "first_stale_pose": 31.393741359808974,
+     "first_over": 74.32449415608897,
+     "over_512": 62.811897411756185,
+     "over_1024": 3.863942930083921,
+     "first_late": 37.62724644966696,
+     "first_prior_life": 57.61384106237694,
+     "first_unrefreshed": 57.32059821540782,
+     "stale_episode": 57.47140882242051,
+     "natural_share": 6.790666499099325,
+     "passive_share": 2.9324284696912573,
+     "return_per_million": 347009.375,
+     "passive_per_million": 1093.75,
+     "attempt_pairs_per_million": 362.5,
+     "passive_return": 3.322136469655899,
+     "direct_return": 91.85270570859937,
+     "external_return": 6.746485595670146,
+     "other_return": 1.4008086957304828,
+     "one_sighting": 0.24810208657907298,
+     "three_sightings": 0.5110632817917383,
+     "prior_life": 93.34041767603541,
+     "last_prior_life": 62.19977846419855,
+     "stale_pose": 10.456309717857046,
+     "new_pose": 18.115054528425926,
+     "no_post": 29.373305836477762,
+     "cross_view": 97.94854245652586,
+     "change_of_life_one": 0.059436434534369566,
+     "cross_one": 0.20397503669749556,
+     "recent_update": 3.2248768495087488,
+     "late_update": 88.91375413128247,
+     "after_last_256": 24.546346910656233,
+     "phase_64": 1.3100640067361293,
+     "first_phase_64": 11.695480394621088,
+     "last_phase_64": 19.82400680367065,
+     "first_phase_last_64": 20.729061937078463,
+     "phase_256": 5.969729561408643,
+     "first_phase_256": 40.171242695111225,
+     "last_phase_256": 50.708282419310535,
+     "first_phase_last_256": 45.22752175757195
+    },
+    "examples": {
+     "do_stone": [
+      10378,
+      3910,
+      4
+     ],
+     "table_grass": [
+      2245,
+      4327,
+      80
+     ],
+     "all": [
+      32090,
+      47201,
+      1175
+     ]
+    },
+    "medians": [
+     73.0,
+     220.0,
+     392.0,
+     590.0,
+     793.0
+    ],
+    "final": [
+     636.3,
+     915.5,
+     1118.8
+    ]
+   },
+   "yield2": {
+    "counts": {
+     "steps": 640000,
+     "poses": 68535,
+     "cells": 186876,
+     "over": 424421,
+     "over_flush": 424434,
+     "clear": 38930017,
+     "archive": 1833378,
+     "archive_over": 1318537,
+     "archive_over_flush": 1318850,
+     "changed_return": 2691,
+     "stable": 1658355,
+     "witnessed": 172332,
+     "witness_over": 132027,
+     "events": 14543,
+     "prior_life": 166394,
+     "last_prior_life": 120423,
+     "recent_update": 4531,
+     "late_update": 152722,
+     "after_last_256": 26659,
+     "latest_post_same": 5878,
+     "cross_view": 166454,
+     "obstacles": 353517,
+     "obstacles_aimed": 1530,
+     "changes": 20442,
+     "consecutive": 17537,
+     "commanded_immediate": 16387,
+     "other_immediate": 0,
+     "direct_change": 16387,
+     "direct_unique": 12582,
+     "direct_return": 155070,
+     "direct_immediate_return": 155070,
+     "plant_change": 2890,
+     "plant_unique": 933,
+     "plant_return": 1863,
+     "plant_immediate_return": 399,
+     "destroy_change": 929,
+     "destroy_unique": 841,
+     "destroy_return": 12655,
+     "destroy_immediate_return": 9341,
+     "external_change": 3819,
+     "external_unique": 1774,
+     "external_return": 14518,
+     "external_immediate_return": 9740,
+     "immediate_change": 17537,
+     "immediate_unique": 13398,
+     "immediate_return": 164810,
+     "immediate_immediate_return": 164810,
+     "other_return": 2744,
+     "passive_change": 886,
+     "passive_unique": 626,
+     "passive_return": 7327,
+     "passive_plant_unique": 191,
+     "passive_cross": 7221,
+     "passive_cross_unique": 618,
+     "passive_cross_life": 7133,
+     "passive_cross_life_unique": 580,
+     "passive_cross_one": 42,
+     "one_sighting": 328,
+     "three_sightings": 759,
+     "cross_one": 275,
+     "change_of_life_one": 113,
+     "stale_pose": 15739,
+     "stale_pose_events": 9257,
+     "stale_pose_passive": 515,
+     "stale_pose_life": 8752,
+     "new_pose": 19858,
+     "new_pose_events": 8689,
+     "new_pose_passive": 237,
+     "new_pose_life": 7907,
+     "no_post": 38024,
+     "no_post_events": 13381,
+     "no_post_passive": 585,
+     "no_post_life": 12489,
+     "first_late": 4195,
+     "first_prior_life": 10046,
+     "first_life_unrefreshed": 9862,
+     "first_same_life_repeat": 4681,
+     "unchanged_at_obstruction": 353516,
+     "first_phase_64": 105517,
+     "first_phase_last_64": 216409,
+     "first_phase_256": 1657872,
+     "first_phase_last_256": 1928963,
+     "phase_64": 110198,
+     "last_phase_64": 2781195,
+     "phase_256": 2469197,
+     "last_phase_256": 26363167,
+     "immediate_success_return": 232,
+     "immediate_no_edit_return": 1357,
+     "paired_attempts": 1,
+     "paired_later": 217,
+     "later_success": 12582,
+     "later_no_change": 67832,
+     "blocked_long": 10461,
+     "blocked_long_passive": 7820,
+     "blocked_long_passive_cross": 6536,
+     "blocked_long_aimed": 61,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 622,
+     "same_site_matched": 512,
+     "passive_return_blocks": 239619,
+     "passive_return_compatible": 24317032,
+     "active_later_world": 589,
+     "active_later_site": 4,
+     "active_single_world": 1,
+     "active_single_site": 0,
+     "active_all_world": 744,
+     "active_all_site": 6,
+     "active_changed": 12582,
+     "active_blocked": 1386,
+     "active_single_changed": 232,
+     "active_single_blocked": 61,
+     "first_stale_pose": 5584,
+     "first_over": 8527,
+     "over_512": 301869,
+     "over_1024": 0
+    },
+    "rates": {
+     "load": 66.31578125,
+     "archive_load": 71.91844780508984,
+     "flushed_load": 71.93552011641899,
+     "changed_load": 76.61200473504631,
+     "prevalence": 9.399698261896893,
+     "first_stale_pose": 38.39647940589975,
+     "first_over": 58.63301932201059,
+     "over_512": 16.465180666507397,
+     "over_1024": 0.0,
+     "first_late": 28.845492676889226,
+     "first_prior_life": 69.07790689678883,
+     "first_unrefreshed": 67.8126933920099,
+     "stale_episode": 63.652616379013956,
+     "natural_share": 12.198308464553394,
+     "passive_share": 4.304476380389191,
+     "return_per_million": 269268.75,
+     "passive_per_million": 978.125,
+     "attempt_pairs_per_million": 339.0625,
+     "passive_return": 4.251676995566696,
+     "direct_return": 89.9832880718613,
+     "external_return": 8.424436552700602,
+     "other_return": 1.5922753754381078,
+     "one_sighting": 0.19033029269085255,
+     "three_sightings": 0.44042893948889356,
+     "prior_life": 96.55432537195645,
+     "last_prior_life": 69.87849035582481,
+     "stale_pose": 9.132952672747951,
+     "new_pose": 11.523106561752895,
+     "no_post": 22.064387345356636,
+     "cross_view": 96.5891418889121,
+     "change_of_life_one": 0.06557110693312908,
+     "cross_one": 0.1595757027133672,
+     "recent_update": 2.6292273054336976,
+     "late_update": 88.62080170833043,
+     "after_last_256": 15.469558758675115,
+     "phase_64": 0.9991433686140705,
+     "first_phase_64": 11.33674706044145,
+     "last_phase_64": 25.21654241522178,
+     "first_phase_last_64": 23.25098415045039,
+     "phase_256": 5.596929636544576,
+     "first_phase_256": 44.530444199958744,
+     "last_phase_256": 59.75739914452917,
+     "first_phase_last_256": 51.81194883277178
+    },
+    "examples": {
+     "do_stone": [
+      2238,
+      2643,
+      1
+     ],
+     "table_grass": [
+      1599,
+      10015,
+      183
+     ],
+     "all": [
+      16396,
+      78068,
+      1530
+     ]
+    },
+    "medians": [
+     52.0,
+     145.0,
+     250.0,
+     363.0,
+     476.0
+    ],
+    "final": [
+     373.8,
+     535.5,
+     701.4
+    ]
+   },
+   "yield3": {
+    "counts": {
+     "steps": 640000,
+     "poses": 11350,
+     "cells": 43828,
+     "over": 0,
+     "over_flush": 0,
+     "clear": 38955198,
+     "archive": 696074,
+     "archive_over": 0,
+     "archive_over_flush": 0,
+     "changed_return": 653,
+     "stable": 659541,
+     "witnessed": 35880,
+     "witness_over": 0,
+     "events": 4838,
+     "prior_life": 34723,
+     "last_prior_life": 17436,
+     "recent_update": 867,
+     "late_update": 29603,
+     "after_last_256": 947,
+     "latest_post_same": 3292,
+     "cross_view": 32588,
+     "obstacles": 282308,
+     "obstacles_aimed": 1186,
+     "changes": 6248,
+     "consecutive": 5523,
+     "commanded_immediate": 3802,
+     "other_immediate": 0,
+     "direct_change": 3802,
+     "direct_unique": 3195,
+     "direct_return": 24380,
+     "direct_immediate_return": 24380,
+     "plant_change": 2377,
+     "plant_unique": 1580,
+     "plant_return": 10349,
+     "plant_immediate_return": 5922,
+     "destroy_change": 33,
+     "destroy_unique": 30,
+     "destroy_return": 623,
+     "destroy_immediate_return": 590,
+     "external_change": 2410,
+     "external_unique": 1610,
+     "external_return": 10972,
+     "external_immediate_return": 6512,
+     "immediate_change": 5523,
+     "immediate_unique": 4276,
+     "immediate_return": 30892,
+     "immediate_immediate_return": 30892,
+     "other_return": 528,
+     "passive_change": 1198,
+     "passive_unique": 772,
+     "passive_return": 4691,
+     "passive_plant_unique": 749,
+     "passive_cross": 4300,
+     "passive_cross_unique": 747,
+     "passive_cross_life": 4444,
+     "passive_cross_life_unique": 727,
+     "passive_cross_one": 6,
+     "one_sighting": 50,
+     "three_sightings": 136,
+     "cross_one": 34,
+     "change_of_life_one": 17,
+     "stale_pose": 2636,
+     "stale_pose_events": 1996,
+     "stale_pose_passive": 357,
+     "stale_pose_life": 1836,
+     "new_pose": 916,
+     "new_pose_events": 690,
+     "new_pose_passive": 57,
+     "new_pose_life": 610,
+     "no_post": 3758,
+     "no_post_events": 2483,
+     "no_post_passive": 396,
+     "no_post_life": 2269,
+     "first_late": 1238,
+     "first_prior_life": 3975,
+     "first_life_unrefreshed": 2437,
+     "first_same_life_repeat": 2401,
+     "unchanged_at_obstruction": 282308,
+     "first_phase_64": 19532,
+     "first_phase_last_64": 140098,
+     "first_phase_256": 486585,
+     "first_phase_last_256": 992612,
+     "phase_64": 20345,
+     "last_phase_64": 1040803,
+     "phase_256": 700097,
+     "last_phase_256": 7356871,
+     "immediate_success_return": 18,
+     "immediate_no_edit_return": 1810,
+     "paired_attempts": 0,
+     "paired_later": 519,
+     "later_success": 3195,
+     "later_no_change": 122903,
+     "blocked_long": 12813,
+     "blocked_long_passive": 8877,
+     "blocked_long_passive_cross": 5166,
+     "blocked_long_aimed": 71,
+     "obstructed_world_matched": 0,
+     "obstructed_site_matched": 0,
+     "same_world_matched": 765,
+     "same_site_matched": 755,
+     "passive_return_blocks": 186097,
+     "passive_return_compatible": 24129043,
+     "active_later_world": 207,
+     "active_later_site": 14,
+     "active_single_world": 0,
+     "active_single_site": 0,
+     "active_all_world": 226,
+     "active_all_site": 17,
+     "active_changed": 3195,
+     "active_blocked": 1122,
+     "active_single_changed": 18,
+     "active_single_blocked": 71,
+     "first_stale_pose": 1275,
+     "first_over": 0,
+     "over_512": 0,
+     "over_1024": 0
+    },
+    "rates": {
+     "load": 0.0,
+     "archive_load": 0.0,
+     "flushed_load": 0.0,
+     "changed_load": 0.0,
+     "prevalence": 5.154624364650885,
+     "first_stale_pose": 26.35386523356759,
+     "first_over": 0.0,
+     "over_512": 0.0,
+     "over_1024": 0.0,
+     "first_late": 25.58908639933857,
+     "first_prior_life": 82.16205043406366,
+     "first_unrefreshed": 50.37205456800331,
+     "stale_episode": 41.25671765192228,
+     "natural_share": 33.27821413807359,
+     "passive_share": 15.957007027697395,
+     "return_per_million": 56062.5,
+     "passive_per_million": 1206.25,
+     "attempt_pairs_per_million": 810.9375,
+     "passive_return": 13.074136008918618,
+     "direct_return": 67.94871794871794,
+     "external_return": 30.579710144927535,
+     "other_return": 1.471571906354515,
+     "one_sighting": 0.13935340022296544,
+     "three_sightings": 0.379041248606466,
+     "prior_life": 96.77536231884058,
+     "last_prior_life": 48.59531772575251,
+     "stale_pose": 7.346711259754738,
+     "new_pose": 2.552954292084727,
+     "no_post": 10.473801560758082,
+     "cross_view": 90.82497212931996,
+     "change_of_life_one": 0.04738015607580825,
+     "cross_one": 0.0947603121516165,
+     "recent_update": 2.4163879598662206,
+     "late_update": 82.50557413600892,
+     "after_last_256": 2.6393534002229653,
+     "phase_64": 0.8859827898550725,
+     "first_phase_64": 6.308133526250517,
+     "last_phase_64": 45.32482406633222,
+     "first_phase_last_64": 45.24661533691608,
+     "phase_256": 7.621945112179487,
+     "first_phase_256": 39.28736370917735,
+     "last_phase_256": 80.09413975404125,
+     "first_phase_last_256": 80.144494109136
+    },
+    "examples": {
+     "do_stone": [
+      0,
+      1873,
+      0
+     ],
+     "table_grass": [
+      55,
+      17628,
+      217
+     ],
+     "all": [
+      3831,
+      145926,
+      1186
+     ]
+    },
+    "medians": [
+     20.0,
+     42.0,
+     58.0,
+     71.0,
+     81.0
+    ],
+    "final": [
+     66.4,
+     86.5,
+     116.3
+    ]
+   }
+  }
+ },
+ "weights": [
+  0.5314875470990135,
+  0.21512484170041118,
+  0.14171604571535779,
+  0.11167156548521756
+ ],
+ "transport": {
+  "primary": {
+   "consecutive": 300,
+   "latest": {
+    "changed": 0.07943548387096774,
+    "stable": -0.019304607508532422,
+    "threshold": 0.1955093137835634,
+    "s1": -1.2531027778037132
+   },
+   "latest_pose": {
+    "changed": 0.021370967741935483,
+    "stable": -0.013971843003412969,
+    "threshold": 0.39532348188384636,
+    "s1": -1.154732279952418
+   },
+   "AB": {
+    "changed": 0.09879032258064516,
+    "stable": 0.0007465870307167236,
+    "threshold": null,
+    "s1": 0.7472396684574445
+   }
+  },
+  "separate": {
+   "consecutive": 254,
+   "latest": {
+    "changed": 0.076171875,
+    "stable": -0.009684917355371902,
+    "threshold": 0.11280315848843768,
+    "s1": -0.37951331724859844
+   },
+   "latest_pose": {
+    "changed": 0.0281982421875,
+    "stable": -0.0021952479338842976,
+    "threshold": 0.07222756995386198,
+    "s1": -0.011025159907272581
+   },
+   "AB": {
+    "changed": 0.0921630859375,
+    "stable": -0.0007747933884297521,
+    "threshold": 0.008336680307849289,
+    "s1": 0.5600754039188213
+   }
+  }
+ }
+}

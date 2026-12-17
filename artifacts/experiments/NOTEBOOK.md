@@ -17148,3 +17148,9 @@ CPU design audit on 69cb8fb0. Emptying only the first current place injection ch
 In the 960 cached DEV games, the S1 reader missed 4/2,116 deep-dark first change observations versus 250/3,226 deep-dark first returns after changes. Most edits are nearby where the renderer adds less static. The existing three-yield replay supports 122 potential deep-dark vs daylight change/confirmation sets after controlling previous terrain, action, aim, screen slot and daylight return, only two with one clear updated sighting. Keep obstruction and noise tests separate. Proposed reference retains ordered observations and estimates at read time. No Phase 2 model or canonical edit.
 
 [Walkthrough](20261218_memory_contract/FLOW.md) · [Evidence and checks](20261218_memory_contract/EVIDENCE.md)
+
+### 2026-12-18 · A shared evidence store and learned use
+
+Design discussion and CPU reanalysis only, base e7ab2fb2. The earlier scalar update scores observations individually and combines them by a newest-first stick-breaking weight, with a forced oldest observation. The independent log-space attention expansion matched all 185,871 predicted labels, peak weight discrepancy 1.40e-7. Keeping the latest fixed and reversing older observations cost 14.03 points on witnessed changes. Using only the last two cost 4.86 points on occluded returns. The latest alone beat the ordered reader on repeated-pose changes by 4.01 points and lost on occlusions by 13.76. This does not establish a need for a deep reader or an autonomous revision module. Proposed comparison is time-aware attention within the world versus ordered weighting on the same evidence. No Phase 2 implementation or canonical edit.
+
+[Review and sources](20261218_shared_store_review/DISCUSSION.md) · [Methods and results](20261218_shared_store_review/RESULTS.md) · [Verification](20261218_shared_store_review/verify.py)

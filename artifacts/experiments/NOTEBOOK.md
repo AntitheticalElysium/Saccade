@@ -17140,3 +17140,11 @@ Research and descriptive checks only, base 2712ed67. Replayed the previously rec
 In the raw three-yield sample there were 2,789 distinct clear consecutive changes without immediate manipulation with later returns, 1,956 revisited at a viewpoint whose old evidence conflicted. Their previous ground classes never occur as the source class of a matched passive temporary obstruction. Even after aimed commands, matching world, command, prior terrain and exact location gives 20 possible change/obstruction pairs and zero under the one-sighting restriction. Recommendation for discussion is to preserve ordered observations, derive a local current estimate, and score different nuisance controls separately. No agent fit, recipe change, new corpus or Phase 2 launch.
 
 [Design](20261217_revision_design/DESIGN.md) · [Census](20261217_revision_design/RESULTS.md) · [Research](20261217_revision_design/RESEARCH.md) · [Checks](20261217_revision_design/REPRODUCE.md)
+
+### 2026-12-18 · What evidence reaches a Saccade memory write?
+
+CPU design audit on 69cb8fb0. Emptying only the first current place injection changed all three later pending values in 436/436 Phase 1 requests. The effect on future accuracy is unknown. Storing the delivered reduced image, single selected crop and lighting statistics takes 3,534 bytes per Classic observation plus metadata. CPU FP32 encoder outputs and tested parameter gradients agreed exactly on 436 observations and an all-window control.
+
+In the 960 cached DEV games, the S1 reader missed 4/2,116 deep-dark first change observations versus 250/3,226 deep-dark first returns after changes. Most edits are nearby where the renderer adds less static. The existing three-yield replay supports 122 potential deep-dark vs daylight change/confirmation sets after controlling previous terrain, action, aim, screen slot and daylight return, only two with one clear updated sighting. Keep obstruction and noise tests separate. Proposed reference retains ordered observations and estimates at read time. No Phase 2 model or canonical edit.
+
+[Walkthrough](20261218_memory_contract/FLOW.md) · [Evidence and checks](20261218_memory_contract/EVIDENCE.md)

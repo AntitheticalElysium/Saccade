@@ -17,10 +17,18 @@ EXTRA = ["mass_soft", "mass_stick", "null_soft", "null_stick"]
 
 def merged():
     old = dict(np.load(PHASE2 / "paired.npz"))
-    files = [np.load(HERE / "run" / f"test_{w}.npz") for w in range(120, 216)]
+    saved = HERE / "predictions.npz"
+    if (HERE / "run" / "test_215.npz").exists():
+        files = [dict(np.load(HERE / "run" / f"test_{w}.npz")) for w in range(120, 216)]
+        if not saved.exists():
+            flat = {f"{w}/{k}": v for w, f in zip(range(120, 216), files) for k, v in f.items()}
+            np.savez_compressed(saved, **flat)
+    else:
+        z = np.load(saved)
+        files = [{k.split("/", 1)[1]: z[k] for k in z.files if k.startswith(f"{w}/")} for w in range(120, 216)]
     out = dict(old)
     for g in ("p", "b"):
-        keys = sorted({k for f in files for k in f.files if k.startswith(g + "_") and k != g + "_arms"})
+        keys = sorted({k for f in files for k in f if k.startswith(g + "_") and k != g + "_arms"})
         new = {k[2:]: np.concatenate([f[k] for f in files if k in f]) for k in keys}
         new["arms"] = next(f[g + "_arms"] for f in files if g + "_arms" in f)
         assert all(np.array_equal(f[g + "_arms"], new["arms"]) for f in files if g + "_arms" in f)

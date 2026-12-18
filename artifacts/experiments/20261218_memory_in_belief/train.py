@@ -261,7 +261,7 @@ def main(updates=None, tag="final"):
         for st in streams:
             st.t += S
         if k % 10 == 0 or k == total - 1:
-            rec = {"k": k, "update": update, "frames": frames, "gate": float(torch.tanh(m.belief.read.gate)),
+            rec = {"k": k, "update": update, "frames": frames, "out_norm": float(m.belief.read.out.weight.norm()),
                    "grad_norm": gn, "world_loss": wl, "world_grad": wn,
                    **{kk: float(np.mean([l[kk] for l in logs])) for kk in logs[0]},
                    **{kk: float(np.mean([s[kk] for s in stats])) for kk in stats[0]},

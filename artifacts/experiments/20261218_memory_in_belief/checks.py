@@ -1,4 +1,4 @@
-"""Preflight on validation worlds 96-97 (never trained on): exactness at the zero gate, the chunked world read against
+"""Preflight on validation worlds 96-97 (never trained on): exactness at the start (zero output projection), the chunked world read against
 Phase 2's single-frame code, causality of Mamba's read, and where gradients go."""
 
 import json
@@ -40,13 +40,13 @@ def run(m, head, cfg, streams, c, Pf, ts, with_store=True, grad=False):
 def main():
     m, head, cfg, streams, c, Pf, ts = setup()
     rep = {}
-    # 1. Zero gate: identical losses and beliefs with and without the store.
+    # 1. At the start (zero projection): identical losses and beliefs with and without the store.
     a, ba = run(m, head, cfg, streams, c, Pf, ts, True)
     b, bb = run(m, head, cfg, streams, c, Pf, ts, False)
-    rep["zero_gate_terms_equal"] = all(torch.equal(a[k], b[k]) for k in a)
-    rep["zero_gate_beliefs_equal"] = bool(torch.equal(ba, bb))
+    rep["start_terms_equal"] = all(torch.equal(a[k], b[k]) for k in a)
+    rep["start_beliefs_equal"] = bool(torch.equal(ba, bb))
     rep["terms"] = {k: float(v) for k, v in a.items()}
-    assert rep["zero_gate_terms_equal"] and rep["zero_gate_beliefs_equal"]
+    assert rep["start_terms_equal"] and rep["start_beliefs_equal"]
     # 2. Chunked world read = Phase 2's single-frame code, frame by frame (same hidden states).
     gen = torch.Generator(device=DEV).manual_seed(3)
     x = torch.randn(2, P + S, M.NT + 1, cfg["denoiser"]["width"], device=DEV, generator=gen)
@@ -67,18 +67,18 @@ def main():
                     scale = max(scale, float(ref.abs().max()))
     rep["world_read_max_abs_diff"], rep["world_read_max_abs"] = worst, scale
     assert worst <= 1e-6 * scale, (worst, scale)                         # fp32 rounding: summation order differs by shape
-    # 3. Causality of Mamba's read with the gate open: entries too new for a query do not move its output.
+    # 3. Causality with the read open (projection set to small random weights): too-new entries cannot move a query.
+    gen = torch.Generator(device=DEV).manual_seed(11)
     with torch.no_grad():
-        m.belief.read.gate.fill_(0.3)
+        m.belief.read.out.weight.copy_(torch.randn(m.belief.read.out.weight.shape, device=DEV, generator=gen) * 0.02)
     a, ba = run(m, head, cfg, streams, c, Pf, ts, True)
-    rep["open_gate_belief_change"] = float((ba - bb).abs().max())
-    assert rep["open_gate_belief_change"] > 0
+    rep["open_belief_change"] = float((ba - bb).abs().max())
+    assert rep["open_belief_change"] > 0
     focus = 20
     tq = int(ts[0, P + focus])
     exp = streams[0].exp
     keep = exp.val.clone()
-    life = exp.life
-    too_new = (exp.stamp > tq - 5) & (life == exp.lives[tq])
+    too_new = (exp.stamp > tq - 5) & (exp.life == exp.lives[tq])
     exp.val[too_new] = torch.randn_like(exp.val[too_new].float()).to(exp.val.dtype) * 3
     a2, ba2 = run(m, head, cfg, streams, c, Pf, ts, True)
     exp.val.copy_(keep)
@@ -86,20 +86,23 @@ def main():
     rep["too_new_effect_up_to_focus"] = float((ba2[0, :split] - ba[0, :split]).abs().max())
     rep["too_new_effect_later"] = float((ba2[0, split + 5:] - ba[0, split + 5:]).abs().max())
     assert rep["too_new_effect_up_to_focus"] == 0 and rep["too_new_effect_later"] > 0
-    # 4. Gradients: at the zero gate only the gate learns; once open, the read and the lower mixers learn from it.
-    for gate in (0.0, 0.3):
+    # 4. Gradients: from zero only the projection learns (upstream x answer); once non-zero, the whole read and the
+    # lower mixers learn from it. Frozen parts never get one.
+    for label, init in (("zero", 0.0), ("open", 0.02)):
         with torch.no_grad():
-            m.belief.read.gate.fill_(gate)
+            w = m.belief.read.out.weight
+            w.copy_(torch.randn(w.shape, device=DEV, generator=gen) * init)
+            m.belief.read.out.bias.zero_()
         m.zero_grad(set_to_none=True)
         terms, _ = run(m, head, cfg, streams, c, Pf, ts, True, grad=True)
         (m.harmoniser(T.groups(terms)) + terms["noise"]).backward()
         g = {n: (0.0 if p.grad is None else float(p.grad.norm())) for n, p in m.belief.read.named_parameters()}
-        rep[f"read_grads_gate_{gate}"] = g
-        rep[f"mixer0_grad_gate_{gate}"] = float(sum(p.grad.norm() for p in m.belief.mixers[0].parameters() if p.grad is not None))
-        rep[f"frozen_with_grad_gate_{gate}"] = [n for n, p in m.named_parameters() if p.grad is not None and not n.startswith("belief.")]
-    assert rep["read_grads_gate_0.0"]["gate"] > 0 and rep["read_grads_gate_0.0"]["q.weight"] == 0
-    assert all(v > 0 for v in rep["read_grads_gate_0.3"].values())
-    assert not rep["frozen_with_grad_gate_0.3"]
+        rep[f"read_grads_{label}"] = g
+        rep[f"mixer0_grad_{label}"] = float(sum(p.grad.norm() for p in m.belief.mixers[0].parameters() if p.grad is not None))
+        rep[f"frozen_with_grad_{label}"] = [n for n, p in m.named_parameters() if p.grad is not None and not n.startswith("belief.")]
+    assert rep["read_grads_zero"]["out.weight"] > 0 and rep["read_grads_zero"]["q.weight"] == 0
+    assert all(v > 0 for v in rep["read_grads_open"].values())
+    assert not rep["frozen_with_grad_open"]
     rep["peak_gib"] = torch.cuda.max_memory_allocated() / 2**30
     print(json.dumps(rep, indent=1))
     (HERE / "preflight.json").write_text(json.dumps(rep, indent=1) + "\n")

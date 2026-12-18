@@ -48,8 +48,10 @@ mamba_read:
                          # the transition's raw evidence: periphery 81 x 16, glimpse 9 x 64, glimpse window (49), lighting
   lag: 5                 # EYE_AND_MEMORY.md: the long-memory read at t sees observations through t-5; earlier lives
                          # readable at once (terminal evidence committed at death)
-  gate_init: 0.0         # Flamingo (arXiv 2204.14198, sec. 2.2): tanh(alpha) with alpha = 0 leaves the model unchanged;
-                         # the output projection keeps its default init (Codex: zero gate AND zero projection never open)
+  output_init: zero      # the read's output projection starts at zero, no scalar gate (12-18, after the gated run
+                         # never opened: tanh(alpha) ~ 1e-4 for 1,300 updates). LoRA (arXiv 2106.09685, sec. 4.1:
+                         # B = 0 so the update is zero at start) and ControlNet (arXiv 2302.05543, sec. 3.1: zero
+                         # convolutions): unchanged model at start, gradient on the projection = upstream x answer
 
 optimizer:
   belief_lr: 1.0e-5      # AP1's final rate (lr 1e-4 x min_lr_ratio 0.1), constant; the checkpoint's AdamW moments continue

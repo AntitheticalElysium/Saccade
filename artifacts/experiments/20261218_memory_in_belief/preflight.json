@@ -1,6 +1,6 @@
 {
- "zero_gate_terms_equal": true,
- "zero_gate_beliefs_equal": true,
+ "start_terms_equal": true,
+ "start_beliefs_equal": true,
  "terms": {
   "reward_forecast_1": 1.9350636005401611,
   "reward_forecast_2": 0.612733006477356,
@@ -21,11 +21,10 @@
  },
  "world_read_max_abs_diff": 6.103515625e-05,
  "world_read_max_abs": 274.2919006347656,
- "open_gate_belief_change": 0.1245652437210083,
+ "open_belief_change": 0.17182135581970215,
  "too_new_effect_up_to_focus": 0.0,
- "too_new_effect_later": 0.04935532808303833,
- "read_grads_gate_0.0": {
-  "gate": 1.07989501953125,
+ "too_new_effect_later": 0.15037016570568085,
+ "read_grads_zero": {
   "q.weight": 0.0,
   "q.bias": 0.0,
   "k.weight": 0.0,
@@ -34,25 +33,24 @@
   "v.bias": 0.0,
   "null.weight": 0.0,
   "null.bias": 0.0,
-  "out.weight": 0.0,
-  "out.bias": 0.0
+  "out.weight": 13.149209022521973,
+  "out.bias": 1.9631701707839966
  },
- "mixer0_grad_gate_0.0": 589.1193237304688,
- "frozen_with_grad_gate_0.0": [],
- "read_grads_gate_0.3": {
-  "gate": 0.7346538305282593,
-  "q.weight": 0.5560883283615112,
-  "q.bias": 0.008510513231158257,
-  "k.weight": 0.6970522999763489,
-  "k.bias": 0.009252844378352165,
-  "v.weight": 12.376517295837402,
-  "v.bias": 0.25930798053741455,
-  "null.weight": 0.004796849563717842,
-  "null.bias": 0.000295566744171083,
-  "out.weight": 3.054903745651245,
-  "out.bias": 0.43731486797332764
+ "mixer0_grad_zero": 589.1194458007812,
+ "frozen_with_grad_zero": [],
+ "read_grads_open": {
+  "q.weight": 1.258337378501892,
+  "q.bias": 0.01700022630393505,
+  "k.weight": 1.1828488111495972,
+  "k.bias": 0.008399768732488155,
+  "v.weight": 21.647262573242188,
+  "v.bias": 0.4493284225463867,
+  "null.weight": 0.003183137159794569,
+  "null.bias": 0.0001913656305987388,
+  "out.weight": 9.588881492614746,
+  "out.bias": 1.4313874244689941
  },
- "mixer0_grad_gate_0.3": 444.9717102050781,
- "frozen_with_grad_gate_0.3": [],
- "peak_gib": 0.9646077156066895
+ "mixer0_grad_open": 416.27703857421875,
+ "frozen_with_grad_open": [],
+ "peak_gib": 0.964484691619873
 }

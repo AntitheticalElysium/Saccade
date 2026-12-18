@@ -1,4 +1,4 @@
-"""Phase 3 on AP1 world 1: Mamba's read of the experience store (one gated block before mixer 4) and the world's
+"""Phase 3 on AP1 world 1: Mamba's read of the experience store (one block before mixer 4, output projection from zero) and the world's
 learned place read inside AP1's own chunked denoiser pass. Candidates are arms: saccade/ is patched here, not edited."""
 
 import math
@@ -37,7 +37,8 @@ def sensory(belief, P):
 class Read(nn.Module):
     """Queries at percept tokens from [state before the mixer, percept token]; keys from the two observations' sensory
     embeddings and the action; values from the transition's raw evidence. Softmax heads have a learned empty answer,
-    stick-breaking heads keep their leftover mass as the empty answer. Gated: tanh(alpha), alpha = 0 at start."""
+    stick-breaking heads keep their leftover mass as the empty answer. The output projection starts at zero (LoRA's
+    B = 0; ControlNet's zero convolutions): AP1 exactly at the start, and a full-size gradient on the projection."""
 
     def __init__(self, width=256):
         super().__init__()
@@ -47,7 +48,8 @@ class Read(nn.Module):
         self.v = nn.Linear(EVIDENCE, self.H * self.dv)
         self.null = nn.Linear(self.H * self.dk, self.soft)
         self.out = nn.Linear(self.H * self.dv, width)
-        self.gate = nn.Parameter(torch.full((), float(C["gate_init"])))
+        nn.init.zeros_(self.out.weight)
+        nn.init.zeros_(self.out.bias)
 
     def forward(self, h, x0, s):
         q = self.q(torch.cat([h[:, ::2], x0[:, ::2]], -1)).float().unflatten(-1, (self.H, self.dk))
@@ -68,7 +70,8 @@ class Read(nn.Module):
         s.stats = {"empty_soft": soft[..., -1].detach(), "empty_stick": (1 - stick.sum(-1)).float().detach(),
                    "earlier_life": (w * s.earlier[:, None]).sum(-1).detach()}
         ans = torch.einsum("bhse,behd->bshd", w, v).flatten(-2)
-        res = (torch.tanh(self.gate) * self.out(ans.to(h.dtype))).to(h.dtype)
+        res = self.out(ans.to(h.dtype)).to(h.dtype)
+        s.stats["residual"] = (res.float().norm(dim=-1) / h[:, ::2].float().norm(dim=-1).clamp(min=1e-6))[:, None].detach()
         return torch.stack([res, torch.zeros_like(res)], 2).flatten(1, 2)
 
 

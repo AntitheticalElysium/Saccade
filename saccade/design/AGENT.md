@@ -289,11 +289,10 @@ track; they don't shape this design (the user, 11-22).
    - **Outside AP1:** motor tokens and imitation (watching), dreams, the relevance drive. A direct place-memory read for
      the eye has a measured case only where two similar views need different actions (`MEMORY_DIALOGUE_20261210.md`).
 8. **AW1, the watching run (the user, 12-17; written for Codex's review before any code).** *Deferred 12-17: AW1
-   runs after the next AP1, which follows the eye and memory design converged in [EYE_AND_MEMORY.md](EYE_AND_MEMORY.md)
-   section 9, not on world 1; the motor-token form below stands, and AW1 adds the eye's acuity and allocation
-   measurements (EYE_AND_MEMORY.md section 9.4).* Stage 2 above, from AP1
-   world 1's last checkpoint (`artifacts/saccade_ap1/p1_world1/ckpt_10.pt`). Decision 4 put watching in P1's last 10%;
-   AP1 ran without motor tokens, so AW1 follows it instead, for the same length.
+   runs from the next AP1 checkpoint after the [eye and memory phases](EYE_AND_MEMORY.md#how-we-decide).
+   The motor-token form below stands. AW1 measures acuity and allocation as described there.*
+   Decision 4 put watching in P1's last 10%. AP1 ran without motor tokens, so AW1 follows the next AP1
+   for the same length. The settings below are the world 1 reference for that continuation.
    - **What continues unchanged:**
      - the world's P1 losses on the corpus streams, from checkpoint 10's saved state (streams, Mamba carry, record,
        stores), 16 streams of 256 steps as in AP1's second half;
@@ -858,10 +857,10 @@ missions. It is the lifetime judge's protocol with natural changes instead of ed
 |---|---|---|
 | 1. The choice faculty | Agreed 11-22; physical tokens read earlier frames' glimpses 12-03; motor tokens' form for AW1 12-17 | The past-glimpse route; the look token as a readout (AP1, 12-10). Motor tokens designed (decision 3 item 8), not built |
 | 2. Dreaming | Agreed 11-22 / 11-23 | No |
-| 3. How each part learns | Agreed 11-23; AP1's recipe locked 12-10 (item 7); releases revised 12-16; AW1 written 12-17 (item 8), deferred 12-17 until after the next AP1; the eye's delayed credit converged 12-17 (EYE_AND_MEMORY.md 9.4) | AP1 pretraining (world and eye) canonical 12-10; AP1 world 1 ran 12-15..16 (S1 done) |
+| 3. How each part learns | Agreed 11-23; AP1's recipe locked 12-10 (item 7); releases revised 12-16; AW1 written 12-17 (item 8), deferred 12-17 until after the next AP1; the eye's delayed credit converged 12-17 ([eye and learning](EYE_AND_MEMORY.md#eye-and-learning)) | AP1 pretraining (world and eye) canonical 12-10; AP1 world 1 ran 12-15..16 (S1 done) |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; current form 12-03: World-T3 stores with the learned correspondence and the support rule, four shared stores; learned place read passed 12-17; next AP1's memory converged 12-17 (EYE_AND_MEMORY.md 9.1-9.3: persistent worlds, a revisable spatial estimate plus encounter traces, retrieval into the belief), phases 1-4 first | Fine-tuned into P1.5 (`20261202_t3_shared_stores`); canonical in `saccade/model.py` 12-03 |
+| 6. Place memory | Locked 11-24; simplified 11-25; current form 12-03: World-T3 stores with the learned correspondence and the support rule, four shared stores; learned place read passed 12-17; [next AP1 design](EYE_AND_MEMORY.md) revised 12-18 (persistent worlds, distinguishable encounters and repeated learned access), phases 1–4 first | Fine-tuned into P1.5 (`20261202_t3_shared_stores`); canonical in `saccade/model.py` 12-03 |
 | 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers only isolated (dense writes erase it: capacity) |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

@@ -162,6 +162,41 @@ def main():
                              [("request_context_recall", "empty_reinstated"), ("no_belief_recall", "empty_reinstated"),
                               ("request_context_recall", "request_context_recall_exchange"),
                               ("request_context_recall", "refine"), ("request_context", "empty_reinstated")]}
+    # Added after the locked tests ran (descriptive only, not in PLAN.md): intervals for readings above that were
+    # reported as levels, and the heavy tail of ordinary-frame MSE.
+    post = {"belief_withheld": {g: s(p, m, "request_context_off", "request_context") for g, m in
+                                {"change": ch, "stable": st, "obstructed": oc}.items()}}
+    post["belief_withheld"]["ordinary_mse"] = s(p, od, "request_context_off", "request_context", "allmse")
+    post["belief_withheld"]["withheld-no_belief change"] = s(p, ch, "request_context_off", "no_belief")
+    post["capable_2x2"] = {f"{a}-{c}": s(p, ch, a, c) for a, c in
+                           [("prev_capable_noquery", "prev_capable"), ("prev_capable_nokey", "prev_capable"),
+                            ("prev_capable_off", "prev_capable"), ("prev_capable_off", "prev_capable_noquery")]}
+    post["capable_2x2"] |= {f"ordinary mse {a}-prev_capable": s(p, od, a, "prev_capable", "allmse")
+                            for a in ("prev_capable_noquery", "prev_capable_nokey")}
+    post["rehearsal"] = {f"{g} {a}-{c}": s(p, m, a, c) for g, m in {"stable": st, "obstructed": oc}.items()
+                         for a, c in [("request_context_recall", "request_context"), ("no_belief_recall", "no_belief")]}
+    post["rehearsal"]["change no_belief-prev_no_belief"] = s(p, ch, "no_belief", "prev_no_belief")
+    post["ordinary_mse"] = {f"{a}-{c}": s(p, od, a, c, "allmse") for a, c in
+                            [("no_belief", "refine"), ("no_belief", "mean"), ("mean", "ridge"), ("refine", "mean"),
+                             ("no_belief", "softmax_no_belief"), ("request_context_recall", "request_context"),
+                             ("no_belief_recall", "no_belief")]}
+    post["changed_cell_mse"] = {f"{a}-{c}": s(p, ch, a, c, "mse") for a, c in
+                                [("no_belief", "latest"), ("no_belief", "softmax_no_belief"), ("request_context", "no_belief")]}
+    w, frame = p["world"], A.scores(p, "allmse", "request_context") - A.scores(p, "allmse", "refine")
+    ws = np.unique(w[od])
+    per = np.array([frame[od & (w == k)].mean() for k in ws])
+    worst = int(np.argmax(frame * od))
+    post["ordinary_tail"] = {
+        "per_world_median request_context-refine": float(np.median(per)), "share_worlds_better": float((per < 0).mean()),
+        "worst_frame": {"world": int(w[worst]), "t": int(p["t"][worst]), "light": float(p["light"][worst]),
+                        **{a: float(A.scores(p, "allmse", a)[worst]) for a in arms}}}
+    rest = od & (w != w[worst])
+    post["ordinary_without_worst_world"] = {f"{a}-{c}": s(p, rest, a, c, "allmse") for a, c in
+                                            [("request_context", c) for c in ("refine", "mean", "latest", "ridge")]}
+    post["ordinary_by_light"] = {f"{n} request_context-{c}": s(p, m, "request_context", c, "allmse")
+                                 for n, m in {"bright": od & light, "dim": od & ~light}.items()
+                                 for c in ("refine", "mean", "latest")}
+    R["posthoc"] = post
     (HERE / "results.json").write_text(json.dumps(R, indent=1) + "\n")
     return R
 

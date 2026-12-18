@@ -62,9 +62,12 @@ Comparisons of the no-belief reader, descriptive 95%:
 Full-periphery MSE on ordinary frames: no belief .01638, capability .01686, softmax only .01685, Phase 2
 reader .01728, blend .01736, empty .02284.
 
-The no-belief reader is the first in this line that is never worse than both the blend and Phase 2's reader
-on any of these measures. The MSE comparison is the first resolved improvement over the blend on ordinary
-frames: 5.6% lower, against 0.5% for Phase 2's reader.
+The no-belief reader is the first learned reader in this line that is never worse than both the blend and
+Phase 2's reader on any of these measures. It is 5.6% below the blend on ordinary-frame MSE, against 0.5% for
+Phase 2's reader. That gain is not unique to it: the plain mean (.01656) is also resolved below the blend
+(Codex's check), and the reader's lead over the mean is unresolved. On the 96 fresh worlds of the
+[next run](../20261218_request_context/RESULTS.md), ordinary-frame MSE differences between learned readers,
+the mean and newest are all unresolved; one frame dominates them.
 
 **Panels, changes only.**
 

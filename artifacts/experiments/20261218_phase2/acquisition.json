@@ -1,0 +1,1737 @@
+{
+ "batches": [
+  {
+   "g": 0,
+   "hashes": [
+    "10ab8560835358518bf12da98ec056b04fee9a262ee4c035ff9c289dbf4f414e",
+    "0c7226e27931d63c6dd283719af59799c71fc717280bd1d1bc06c3ee152007ac",
+    "151ecee92659a77c309e0b3280265aa5968a1b2c35153f80c0b2e14cd390bba0",
+    "5bb59d6a08d5c94ebcb26621b9aa0191054e4fef96fde03d624e3deb6184eb68",
+    "922e805842190922a69370881609df5ee42029b624899e39faf5c4ce9b9b9a72",
+    "7dc423629d9efe671a825d3a06f86c899c3c0e02aea1d52ecc8ed8b9f901589a",
+    "1e4f5547f07c3e5e1d86dd447089dcda5510cecf30b1a228fff5d724b54ef863",
+    "99b951e93e82057bee57e5df3a173bacac754e68e95cb2259510e0d6d9c2b3fe",
+    "5ffe0667f2051d0e2db59522c08ec688e7d4eec3a063a9133faf157a346e6648",
+    "2aa0b5bb405e9a330fb0e2405623ce6be35553f6cc6ebd407a756de112830494",
+    "4f092d78cd883e4178593702154118824f982cb4ac1abda9a5d4d95bc0101b82",
+    "3e82edb90d32fefbc5f72854e67abd77e74fa20ae65ec93a5823cf2a129e2bc6",
+    "10018aa639dc928e6c02c158ccc8455bcf592b883713f23922b40f61378a1bd4",
+    "620c65410c602a2e849ca1f8ea1433ea5bb90a119d9beed9c6ca8ea8abee6013",
+    "c06a891fc5eb8912941d0bfc3502d311bc5771a25033cd903776ea18e7dbc8b9",
+    "04f5145f3cf3ba7cbed5ea5806596c3dd8cc91cfab0db60d91392673321e22fd",
+    "413186cd2f26cf99eb0c983eefcbf762fea500e1126b0391ec755a8218a4dcb5",
+    "55c987eda11d25b304b77acd0d128524530bd85d232dded024367b96249f159b",
+    "bd05c6ed7c38d16a1229ceb7689f3095b84ebf03b95d4ee167ea66bf2af49a6e",
+    "30f46eb91616c0767868332194d4bcc22429724c4af0b8b15dc98c46089acbc5",
+    "7a2b64c1d7558c2bbabbdfb9ad8ce222d78b23bebf08f194535b2c560c74713a",
+    "83e3041f4cd148be0b97790536ab62fdef86a17b72e8384ea2cdf2443a4c47a5",
+    "1fdad73a3b17d00c1b88f67caa25ae03858b5ee1b690e435f6db5addd1a6c1f2",
+    "f532c318299a914551b92430f26810b8a79cdaf811fa6ba69a0f165def58d043"
+   ],
+   "steps": 120000,
+   "ends": 549,
+   "offsets": 39,
+   "lengths": [
+    5018,
+    5012,
+    5010,
+    5008,
+    5011,
+    5014,
+    5017,
+    5006,
+    5014,
+    5016,
+    5009,
+    5013,
+    5013,
+    5034,
+    5030,
+    5028,
+    5029,
+    5025,
+    5048,
+    5042,
+    5043,
+    5048,
+    5034,
+    5051
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "rules": [
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 6,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 3,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 4,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 8,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 3,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 6,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 2,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 2,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 8,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 4,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 1,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 3,
+     "plant_food": 1
+    }
+   ],
+   "encode": {
+    "width": 5051,
+    "t": 102.33844295499875
+   },
+   "split": "train",
+   "events": 120573,
+   "displaced_events": 4518,
+   "verified_lives": 534
+  },
+  {
+   "g": 1,
+   "hashes": [
+    "13a1b9288ea59abf8efe0a35ad4add5f1b5fc29c5224f804c450eae32bc7cf13",
+    "eb828e0a8a822c72b7fdde679a37b3e0450163b37ec9665d36c3f32f8779e6de",
+    "016530df81ffbce462e3611ca85838105f3a2ff65bb6d7f54364422b475627ec",
+    "6557e2f526a8bb3ec3893e05d7170b9f0ea579990f4a5086dbc7fe5f762a0896",
+    "8b5b22d5d6a754694e2c2eea56002a2383e8b27770d7a226b7e0f7588d6705ec",
+    "3b269d796d6bde5a94ee3ef192ad09af19ae7103c53a2e359fd4265c048b3252",
+    "ee11b27ff7781ff72ad3bf761b77359dfdd743ad73e868e283c1a0171936c114",
+    "772f9ff04887d2f4627e8a4534a0be9029c9eaa0a41deecde8a2705c38b0512a",
+    "c827d9de83c51031eedb6a81c00c0da3814c2f8d68ca3a2125d9fe1460422721",
+    "dc564e6de48230e66c6e352364ef46d369328a27a5981412c2da63c69404e3c9",
+    "c9ad4431a743bcc56b4b9185725ef01c80e22c3ce5563c89e29e2d1364d8f665",
+    "e7f3a39021f94da6edf3b1fc6e9668f51f1bd5f2265191cf640584ba61ae15a9",
+    "f9cd178d5e9b9e9cb9ba71aa93fb3fb417e9a352bffb836979fbe42b2d47ed67",
+    "a7c7b4541a824a96ac8a106e8dc87813a34d6f3ef4d96b51e50bc0ed090d4d95",
+    "6e8c580a41951c2555715dd1f2a7d08873418e69aaa5c8419b15889f5310a8ae",
+    "df47d04422f076c01579acc6af4bed495073ebba1341079bced48874a73cfcf6",
+    "6818f030a27152c123adf063c753e06bcfaeb8b0ab7fe5b153295e2d0ca4ffbb",
+    "132b39515c0756a039cd50b33263c118d8ccd7a434cf95e153b6ca8ac44e1069",
+    "23b2ce7a48e2a163d27a566111d31d8116079b72c159f32f45d66c340ee3313a",
+    "dd1b03dba58d152063fac717e983770fcc9c1876530563e01b836c1ca5aa78d5",
+    "37494789ebd88bd61c926cd2ae2991c4335125eabd3ebee252a096b5d5e2af26",
+    "9eb9757b0240ee686a19add9796b63f8c3f34a264e251d43cf448e366abf49d1",
+    "2f2cadfd33d3f2fec7d45e9b0557ec976c124ea57af04ef433ffc9f98d1ff603",
+    "da324ef1a8368d4b372df43d2dd9b40231a163f52ef2bb6b2f70bde81a824ada"
+   ],
+   "steps": 120000,
+   "ends": 477,
+   "offsets": 22,
+   "lengths": [
+    5006,
+    5005,
+    5013,
+    5018,
+    5009,
+    5006,
+    5014,
+    5005,
+    5008,
+    5007,
+    5004,
+    5008,
+    5011,
+    5028,
+    5033,
+    5029,
+    5028,
+    5024,
+    5038,
+    5038,
+    5049,
+    5049,
+    5040,
+    5031
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "rules": [
+    {
+     "water_drink": 4,
+     "cow_food": 4,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 4,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 8,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 3,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 2,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 4,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 1,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 8,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 8,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 3,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 2,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 6,
+     "plant_food": 1
+    },
+    {}
+   ],
+   "encode": {
+    "width": 5049,
+    "t": 95.20420972600186
+   },
+   "split": "train",
+   "events": 120501,
+   "displaced_events": 3389,
+   "verified_lives": 479
+  },
+  {
+   "g": 2,
+   "hashes": [
+    "c8858f674dd7eb3313bf63bc10b29176e69c461db69b7bff65497cf0dfd7069b",
+    "8ddc496e04b446a2f9bb88f01e9bf769d2eaebd3ec5951bbb1bc2d9ce55b8138",
+    "4f8614331e7d59bcabed34582a55615b783a60bf253be31c6c7a45cd38d70c9c",
+    "fc0c2735b8e0f0c4c0d9289f91ce2272c9dbe0e330ee5784c3bd136888f1a072",
+    "3f29d53faca7fc74f7af7f9d73ef6b6a5052e4e7eb44f3a29f75a8abc52c0486",
+    "cbb2ab515ee583ab8082a0e008443f757bfa0026bd89dd706190d136624b9009",
+    "7b6666436c9427cfc82cd65bba04e95527f56e0cf1b7cbdf958053942df8fefe",
+    "bb83b5291a2d020699b313e06da1bdc3ed2151a9924105c4094eccd8333a7cb6",
+    "114d257552aebea2797967e98ea027fc026d7742d60ca2632eabc4afc5d6efd2",
+    "e5e5bf0803c7803c85f74128bdd2bfeb7c8b0dadf71f14de903bdbba87b96535",
+    "6c5197df702f36cd55f5b1063c9b57263e5573a70e5561b77319fbd1eb36bbab",
+    "7725fb955b19c9adb9de1f307331dad8b632f75d9ee6831d2c49d4cd549b12f7",
+    "e2e9464dd8e7fed5523be5e5f0ec87f4c0e2c8ee65f437a97e63de96c26e17d0",
+    "cba67fcc04ce730f4be9c4d21d97d81a2360ec69a1f00d6575c574ebc5e57301",
+    "a3c1a8ec3a2030a97b308e7d0e2c84b151cb0de1c9146c78e9bb437c0f8767b7",
+    "e33ce3781dcfa6112ab2918566edf244fd4a89fca26d017c2a8fad1d51494ed9",
+    "cdaaa8e38c84497e4765a3c58f5cc19c2cea911dc77e06e023233f9936d2d479",
+    "345938af520e9c28ce6f26022afccf348c2e21d33c88e95e0c7997e1558d7853",
+    "ffaab29061614daa42f37693b90fdfdb979379d8857b3b0b000850ce30957ef3",
+    "8cf48875e98b1db411f952a0761efa9a838d6c702abb856a31f65bfc8d4f4bda",
+    "ceb1b9a233df837b39ba3c2d775e6638765f75dafbd613639b86c5e321ae0f6f",
+    "c50b014a12177f32b78758cad07de80d63a9d461e44aca274e343333d7b7ea02",
+    "8a4f9a141dfbe3cd040a6b655e7ef60d33713a74683e9ab7817192f49f6a1250",
+    "a37694954921844fec3a9802f3b5cef65e0574f225cbd56582ae9bf254eb4666"
+   ],
+   "steps": 120000,
+   "ends": 549,
+   "offsets": 59,
+   "lengths": [
+    5019,
+    5013,
+    5005,
+    5005,
+    5015,
+    5016,
+    5011,
+    5010,
+    5012,
+    5005,
+    5018,
+    5013,
+    5017,
+    5023,
+    5033,
+    5028,
+    5030,
+    5027,
+    5046,
+    5047,
+    5038,
+    5041,
+    5054,
+    5047
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "rules": [
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 6,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 6,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 6,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 8,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 8,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 4,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 3,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 1,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 3,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 6,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 1,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 1,
+     "plant_food": 8
+    }
+   ],
+   "encode": {
+    "width": 5054,
+    "t": 94.34767473399916
+   },
+   "split": "train",
+   "events": 120573,
+   "displaced_events": 8966,
+   "verified_lives": 514
+  },
+  {
+   "g": 3,
+   "hashes": [
+    "037742023b993a74efb3525ca34359565646571205553ee5bd4f4edc96be807f",
+    "67b7f59c7924e4517762fd9a7273d08f575357a7cc68c52741e8d4403744ddfb",
+    "105ec1f2570eb77c54c766907704578c2e1de500641a4f1ae025c2ad972c4916",
+    "91b794f1370f8b0ba7d50c1d05bd1853340ad81af8ebc3dbfd9137c27791f155",
+    "426aaa9269793bd69f57dc7ed50f96980437d27fa13d9d2417f3187d1b4aa52e",
+    "c561430c28e87bc69e7d928843fd5b9e0c2b143c3410204d4bd68acd1f4b2e23",
+    "13fbc7c49205b735929c159f31057a282408fdfd53b3fa7e6a45095a7985f7af",
+    "a8e75f591123a5e3797a1080546d6a54c324e2df508a2999bc2a118d6997ee1b",
+    "2723c97f30ec2d989724cc7f9112cbb38f07777049cb898766e54ffcae6a738a",
+    "e10176e94b86cf1738577871040e93f8e340aa291bda2d5570f35842d6a92449",
+    "3c594712d520e4d4017a9eb5fbac8bb3a766167edae4850e750bf1d6c840d030",
+    "7f8ab99ee80958f95a9b856a10c9df9ececcea5a45f98cce8321185e39b64a2e",
+    "64d1153e16fb6cd3b6310db1fdf070e457ccc9d9986281b03d22924b6b1fc04d",
+    "f0dd69fe7a78fa10b04a1cde39743e41160c39f30b876d3d4689240fa21d9cb3",
+    "b7dd41743a95724640a9a57552df78bc3517265c1d6e6d4e146c9bf3dafc9b5d",
+    "c9bef809b275f005f89b4ffdc20fe7d6ebdbba3913dd7711eeab69a085a3abea",
+    "90e12a63199b6ae3d1fe2addb7e804ea5a1aca0e8256b84e6582f58adbdcdd88",
+    "d6e6fb42efd2757f4ef90d9b83e6513e77b595be31862ecc47c114a9b790fc0c",
+    "7e803afff07cba2044cfd452aad5151c8cbe19c7298d6d8509de1fc07d075501",
+    "183c5d823c5351363b46b8288b1340e3886c7eaf236a634e0139c9526cf3f949",
+    "e8b486558f6916ce00676ed08e40406fa803ad1829fc2e17b3fa70418366670b",
+    "e1410e86cc69c45a072139c4440986b5d3beb0746cdd08ae7a0b9628a7aace32",
+    "3c64eb636b394d4030f541a8693198783cf0c50d5b41a8bbfb4d9f639fef5180",
+    "6e14666d56918a41eb79c78a9d414ef7bb9b797b422384f56cbc0daa0d0fe507"
+   ],
+   "steps": 120000,
+   "ends": 518,
+   "offsets": 40,
+   "lengths": [
+    5019,
+    5010,
+    5015,
+    5013,
+    5008,
+    5016,
+    5019,
+    5010,
+    5008,
+    5014,
+    5011,
+    5013,
+    5007,
+    5027,
+    5023,
+    5020,
+    5028,
+    5027,
+    5036,
+    5042,
+    5042,
+    5042,
+    5052,
+    5040
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "rules": [
+    {
+     "water_drink": 3,
+     "cow_food": 6,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 2,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 2,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 1,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 2,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 4,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 3,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 3,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 6,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 4,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 8,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 1,
+     "plant_food": 8
+    },
+    {}
+   ],
+   "encode": {
+    "width": 5052,
+    "t": 94.31785026000216
+   },
+   "split": "train",
+   "events": 120542,
+   "displaced_events": 6364,
+   "verified_lives": 502
+  },
+  {
+   "g": 4,
+   "hashes": [
+    "f28330773390f621daee645ff5a0805b4e7d2522e03dac0035f3987f3ede5c34",
+    "c5b55c13756db8a49becc1b868cef55ee489a670b5adff844ef6701716472676",
+    "20a1abe14b60137d16f200812fc705e85c174d135dcccaecfa498138b9db83d8",
+    "9d1e35ab6a81e84a64f7e42ac6d8a1e51d70b258de9460b9f1b5c04f23bea332",
+    "16451dbfdb57281187208cbcf405d1a8694eeeffa64c523ac87a554b33e77440",
+    "80d4a2e9ae8f25cffc9ff167966c261823f0c05bea65cbf9c51a691ac827aa3d",
+    "7e876cf0c00e49de06ae755a5ed78450dd58a56f9e4bdcca6a66bb26c9c97866",
+    "84d9150e9979c83a42950f6dcba011d948a038f58a4c5958b014753b5b5b7b20",
+    "8da5e7b19dc224406b45be33c5f85be05e0aadf374b7637bf6f7733a52f65866",
+    "13e5f1c1efb164e78dba49efa6b97016f0bb6354ef0de240565fe2ec5561dac9",
+    "3b83b5f99e0145c57cc65dd21bcb0e4eb9ad75711568bc6247b5f55262c7ec01",
+    "e5480dd13a10ce81fb1700bdacccd4e671920a15a68ed9ff29f1ba41aad15366",
+    "38865bb225f3288914e28777152adc78703a2f51db5c163018279469c96ef434",
+    "3a7f3e89b1b5b44229c84c229cebd495eb1f03be81494ea9a352312eed025d2c",
+    "3f5cee0b44f15a91d6990f62f27637f9e0bc99ddf8a06cb99ea381ff11333a31",
+    "f77eea0a1f8fa67ef90d4d44151eb20c9e0bad9eb96911699a4fc436aef5b188",
+    "e954ed71c75b9d03f88da537b34bd3bc8af36e2a87c7c32f66ce9cc1037c3ec8",
+    "f7e8fff1789b37a37f9e08354807764585df700abf9e6fa4792596ba26027697",
+    "80d0f38b21f076dfee9c38a290372341a3fec78516a8bd336f85cf2be6861b91",
+    "f2a2db599ed86bb95127e8888f87a6c5e3750bc4ce37f4ca4f0c9628062cd51a",
+    "a8356ebb986cf13a02f9a0d6f47dc794f0ec0f2fc9479f2b98f360a54f878632",
+    "7733a718f1ee44cb74a9e94928b33184061bb192ab0eea440770dbc66e63b154",
+    "12385bf39185a29c4d36a1dfe9df4b74214f51608769f19976572bcd5702cb1d",
+    "53662a97f1668c26a0da41ca75c48e54bfa62db7b521babb064e7da1cc4945e8"
+   ],
+   "steps": 120000,
+   "ends": 537,
+   "offsets": 74,
+   "lengths": [
+    5008,
+    5012,
+    5013,
+    5020,
+    5017,
+    5013,
+    5008,
+    5012,
+    5008,
+    5016,
+    5006,
+    5013,
+    5007,
+    5027,
+    5020,
+    5031,
+    5030,
+    5026,
+    5041,
+    5048,
+    5044,
+    5046,
+    5051,
+    5043
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "rules": [
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 8,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 8,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 2,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 6,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 1,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 8,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 2,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 3,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 8,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 4,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 4,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 4,
+     "plant_food": 4
+    }
+   ],
+   "encode": {
+    "width": 5051,
+    "t": 94.9932195399997
+   },
+   "split": "valid",
+   "events": 120560,
+   "displaced_events": 8210,
+   "verified_lives": 486
+  },
+  {
+   "g": 5,
+   "hashes": [
+    "b27876dd80165d7f1860d29f93d35ae831af4255a75045aa2e0206becc2fc9f2",
+    "779c9bfcb03075684faf5f428628912fe2dd523b23ef5ed8974d69315cdf0cfc",
+    "bf2269cc124a2cdc2f019130b7c4591b24fbffc9053e2b4f5586969cc10ba35d",
+    "e6fde04577425f0870aae4cc670ace75b5ccde63e83a5957eeac5da727e7664c",
+    "b209de720058bf25882b7dab510c126fe9b3b747956e04a56a797712e6e6b08b",
+    "6f23c3838b7741ebc8282e8d6ff997dc08628331cd0845992e548cdd76ed3224",
+    "4291de7272b77877bf7480aac17ea57e46e4037852ec21124ad1c8169f3ff08f",
+    "6eb1e8bec381db2dcc39c57f7c7d53cc23952c6efa3939667edf2384c975125d",
+    "49c64eb7a698b851afa387e14d004c8dd9a81b6124b223a6376323a65f012811",
+    "8b84ed506b459095fb65247ae707e8edc8c130e84ebed2088f1b6f1417175249",
+    "983d009209f8b334e8296cc0ec26523aff408a60f2a68e603aa5d91933e90d89",
+    "943097dd8ac64f36482c693660dc612d9cd9035b1e9ef4daead02277e2e19ff5",
+    "2d47976acfbdfb90f35d53c066f6b62f8e3376f6d923f2e23ebb3137275241e2",
+    "af7fd4e2881018acf88c1a91ba27caba80c00cc69134dd9472ec6786b47a399e",
+    "cfb425db3f3d33acc3b0e77961e42db93ded8dc797804b6c54605b4c4167331f",
+    "ada7a4153bcb0fc4f75c7d5559aecb55a9b3ab4e9afc0d7328e3d22df87684f8",
+    "ff8b1b676da9b83473b92996abb91ce0148463b550c14f7836ac3257a2658bf8",
+    "e02effcfe38fd81ef1fe788a7063008e90344dcc92e530dbf3877e56557e71fc",
+    "b0d1d7eaaff33e26550a2219b9793515a7c6932f70205058d62463ecd1377be5",
+    "7328e29b81780a0a431cb3142b0560feff29d0e961b531d57e43d5c540b8fb42",
+    "c733481b62990147eb797a921571d31d6850bad3a409dda93f36af9454240b8d",
+    "8fd0d2bf8300c4f37f0c43e6fabb570a5f252146f5d3e45417af29227d39875b",
+    "2224bc139a5907402da1483be195512046c782a3ae601327a51d1c6e16a83102",
+    "ef05d3a41ce6040bc7aa629910e49fb1cf14c276b665a232da2fddd0721841c6"
+   ],
+   "steps": 120000,
+   "ends": 560,
+   "offsets": 0,
+   "lengths": [
+    5014,
+    5011,
+    5014,
+    5017,
+    5011,
+    5009,
+    5007,
+    5011,
+    5015,
+    5014,
+    5014,
+    5016,
+    5015,
+    5036,
+    5028,
+    5025,
+    5029,
+    5028,
+    5048,
+    5040,
+    5045,
+    5043,
+    5047,
+    5047
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "rules": [
+    {
+     "water_drink": 3,
+     "cow_food": 4,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 4,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 3,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 3,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 8,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 1,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 6,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 2,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 4,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 1,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 4,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 4,
+     "plant_food": 2
+    },
+    {}
+   ],
+   "encode": {
+    "width": 5048,
+    "t": 94.06784635000076
+   },
+   "split": "test",
+   "events": 120584,
+   "displaced_events": 0,
+   "verified_lives": 584
+  },
+  {
+   "g": 6,
+   "hashes": [
+    "f67b3f341e6ff55e961335057f96668a6beafcf5161de3a4d4f0473fc0aaf737",
+    "eb4b4de37e21f124c42ee4eed19485cac9ce5fe64571b8e001074b5d7ee5e858",
+    "bd495beddec06c3c9655908b164b7bafc2a234cef2e96827c8a40493a2452471",
+    "f3e04488032f55646db687adbd00174454a7f7dcf948d159e0ced1e1281b32e4",
+    "5a0e6ed94d6be66cc0eb3e78e4b35bba5249380819a140d2be6e4487c4ff2618",
+    "e8eced9b646159432e79dc1180358a33850060a5d0bf3f50747ae90ae298d01b",
+    "796840af782262d7717aa4d63bdcc3ffacb20c860fe32a1960c2bd134728fa6c",
+    "d9df8b5a87a5db7a8f2c5c2e3fb39e87751395b2cd0052ec9746b97bfd751f9a",
+    "a574a921d8cbccfbdfeabeb831924d33bb00b951f23123504c09281bb5b1f0dc",
+    "b441af4a84c92d5a008aea3f605b9796650a1c2a985d6c8a4c1408b7474c4525",
+    "f3b9aea573c0f965e82ccd9e9bbfb151980eb7c65840980ca9d07817856641a8",
+    "831eaf8df5f2c8244a6b3b6256981422a5a17b4886d20c63f9b86dde37a16461",
+    "c7ab7ab2963cfe7e65dfc6a3cc099dbfc61909a37e36ffcc96e40dfad240e28f",
+    "ef8fcf4123fafbdf2adaaa667dff03996ce2cfbe2a852c2e5c1df2782fcac080",
+    "831176244d74e53ba62a4521f5749fd211eb1a626c3df9ab3f64ad0a545e928b",
+    "aa400f3c79285b5717b0e9af7a342826accf4b2f9ce211a1621f0236cd9c2b1d",
+    "c3a519977714f5c6ad1abe511305e47ecd80592b7572dc39449c4d465c601ec7",
+    "0851d7e0fddb57368296d7e42d0dffc3a5ffdb3095a1c5529fe5fefbc51610b6",
+    "81dab6074b334f9556c3eab0c34dbaec9431fed8ff6cc3197f4c51b6af534796",
+    "18aa85f9acee035ba8f71788af6af278c783317a9f5bc89c1eab1dba70b05ac1",
+    "40aa0d8d52beeb74b4e8663d1cc694fa2dfaae89321bcbdb6fee3e0c4c637f3e",
+    "eae10ae930ab29655afaa8bcaa24ceaf2178cfa6faff9809045cf2a43e7318d8",
+    "0a7df0602e2e0df6e02ddca5f637211b84ec6709bb6ca48fff5f0ae30c6af257",
+    "0bb9d4918f0619985e5844ae4e9e57737ba48659b1552d18a5b3dd4ce75212cc"
+   ],
+   "steps": 120000,
+   "ends": 491,
+   "offsets": 23,
+   "lengths": [
+    5008,
+    5007,
+    5011,
+    5017,
+    5019,
+    5007,
+    5011,
+    5012,
+    5010,
+    5017,
+    5010,
+    5014,
+    5007,
+    5020,
+    5028,
+    5024,
+    5026,
+    5028,
+    5039,
+    5047,
+    5042,
+    5050,
+    5035,
+    5026
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "rules": [
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 8,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 1,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 8,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 2,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 1,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 4,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 4,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 1,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 6,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 6,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 2,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 8,
+     "plant_food": 4
+    }
+   ],
+   "encode": {
+    "width": 5050,
+    "t": 94.18154320699978
+   },
+   "split": "test",
+   "events": 120515,
+   "displaced_events": 2074,
+   "verified_lives": 492
+  },
+  {
+   "g": 7,
+   "hashes": [
+    "76f9cd52d8cc9a9169e8342f1766c97e58f5d7eb929b48cec5907cd6b4b37c29",
+    "48e604778e01c9b5c2fbdce64c4f7c949b7b29c2a163728a7b60bf32edd3b815",
+    "e9dac9d78d0089cb8375357c3ff854bb72a83755a5d9f5f29b157a2d14b845d8",
+    "8f0d376328c8ed93a47b4b5dcca7e1e0fa2301d23fed0ed5ec28bd9b2266770d",
+    "9c87f8a33f1e363a7303acad9b30f370014f1864a7c4a0f878d356f0416fa2ff",
+    "b11905432488252d95f3b69ba210b6f3388563a8716dbf4206e9c42e12e3f1ac",
+    "6ccdc5b8a243edb3ab6582ec6dd74c4e835b5596115e04ad42b128e23031679e",
+    "9bbf4686c93d940c2a5ebbdbf9f6e8ef43c476a4181803870be20ed33b8b7b22",
+    "99f5cac809d4ed0a4e0078777e0540189fe734f70b1d3dc2550b7aad9cd61f44",
+    "86099bedfdcfae523829e1ebd3fd3b811615e74f35303a70fb0a9477183a1552",
+    "4e634f2c7fa7a5eb0bd30457709b1007784cbc626c8251226f19860083897215",
+    "864b5b70967c3e504f500359372612f25f8d03a626fc8f2b8979490d19419066",
+    "143790eee1fa88d8b47bb5078b9248241cf1c7bd1579fb55febff7a34761c6bd",
+    "2e65e5d2752c6fab02748300f523b62edbe2122f82a133411e21a5b180fcf232",
+    "e1c723cd597bce096ad15854e6521bd9580044e21e26a9bb1f6e54a284f50b72",
+    "a793661f572cbe2d28aac2a8b27d06e1cb4ea1910ccca1ef7b987b5c2446e528",
+    "63872f77546ee9104ed5777f6a9968b47d71321c9207da303e68ea18abc28137",
+    "e0f82c5e75e41e12a2fd9880d239fd7e8bb05b0f967a5facfe2db94346143b2d",
+    "e7779aff97a0c7ea070874e4e940a6e419179ff58cd1ce8218d327808ce4e038",
+    "59877a15d093319efe378bff0a73117068fd9cd25c9c4efa86b5233a852c69de",
+    "b22c8f19ee766da26b5a7307ee16d2a60e4756a8c04d23eed125ddb64a1a9780",
+    "53364db1b2d2ec8543a97eeb96e96ccf3c3daff37b0c05a54cf0f90de5125866",
+    "32504b6d20586a1e6c5bf0a206cd36958310e79e05f4a99f17ac8ad7b855a84c",
+    "3a927c4dd99eec093e58c92255b8d2d301b71f5acda5fa0789f659cae00299b3"
+   ],
+   "steps": 120000,
+   "ends": 502,
+   "offsets": 83,
+   "lengths": [
+    5014,
+    5011,
+    5009,
+    5007,
+    5012,
+    5008,
+    5014,
+    5014,
+    5013,
+    5012,
+    5016,
+    5003,
+    5025,
+    5029,
+    5023,
+    5028,
+    5030,
+    5029,
+    5026,
+    5037,
+    5043,
+    5045,
+    5034,
+    5044
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "rules": [
+    {
+     "water_drink": 4,
+     "cow_food": 3,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 6,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 4,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 4,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 2,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 6,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 8,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 8,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 2,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 3,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 1,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 3,
+     "plant_food": 2
+    },
+    {}
+   ],
+   "encode": {
+    "width": 5045,
+    "t": 93.66185819900056
+   },
+   "split": "test",
+   "events": 120526,
+   "displaced_events": 11617,
+   "verified_lives": 443
+  },
+  {
+   "g": 8,
+   "hashes": [
+    "33f467ead3711b6d67fc4f3e16a299245076fc3ddfbe04ef5063c5eab649a912",
+    "16bac379dadca44009992aafc1521bff2cc7736dfa5bf5424a53e070e8ce32d4",
+    "30777f77bffa07eca3fdaf78aa6d4b29828392e465a4ab7bf98be9fd0607b243",
+    "f2467562e753904c57d317eb03dfdd589cf15c1bf73d58e7dd50b5d25a8a1367",
+    "820c5dbe66c3936f524e18d3e572843f0ac4d28d914211e670030b49778c82e1",
+    "3824d9e93bd9b34ae29a3b288d20241144fec21aad67668332534b741da447ce",
+    "f358ad1ccce76395da835479f679b7330dfc32e78d0c49bc467dfcc2374b81fe",
+    "58a50b1719ec2f21bcc083783a995c1bb3da81f03d0baa4c4332338b1a664395",
+    "ed69065768c36f8ceae821dceb8dcbf81c975d98410e9079d5b6ddd51a176290",
+    "75ea17b533c4ee906b48de1a08af635b37325daedd2ce37194fb9f45bfc49193",
+    "6cd8be92a656cfdeff54d97943a64211f586e20547a8148f953b694cc021eb14",
+    "0b96aa323f1f63b824600e366df1ced68f2d39d7e313c6a17820c23bf53bf477",
+    "5a578892c397b9ebb5db3332d8438656709db4d67c768ae012373a9c67e3a799",
+    "8a0465912232455a2eca0ceb404e480d0a539c5fdec29f0a81de876c591bb3b8",
+    "11f65b52a25399eb26bfe5853797d9aea1d392fff4046686a0c0c8eb30a13120",
+    "131a3712f04783815e00d2d846f25ee794a5bd3a3d81d32def74919c1211033a",
+    "cf57e30494a48c1ac4e14f0a694a67438af2d35f9a0b1b29e8741cb6dc4f7e66",
+    "6dafa9cca37cf5bbd5dea8e2da36428da5f7fdb57a8403edeeb42f37f03e161e",
+    "1fe74630d15c6fb89d4af56ffb7249628fe2a784fcc3e4c02a3308c950f5e4cf",
+    "b4046f6ba51cc1971edd703389d5decffb5d416b0846389121e73367c2730f32",
+    "9384dc04bb36217d580aa31d66f5bca952460b37c1911cc673d79f8e23bc2452",
+    "f9428e275019251ca7445be15ad64175a24ec11b19dd8399119fb8254197070c",
+    "8c0e3f86dcbf076f031819958427d9cbe0b1f950e731af58a8e94060135997fb",
+    "a6839665934787e98e3156a0969ab3b348f4623a6ef50e9bbadf092daa7c790f"
+   ],
+   "steps": 120000,
+   "ends": 553,
+   "offsets": 8,
+   "lengths": [
+    5016,
+    5008,
+    5010,
+    5011,
+    5014,
+    5012,
+    5011,
+    5017,
+    5015,
+    5017,
+    5006,
+    5012,
+    5020,
+    5031,
+    5025,
+    5021,
+    5030,
+    5029,
+    5039,
+    5038,
+    5042,
+    5053,
+    5053,
+    5047
+   ],
+   "eps": [
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.10000000149011612,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "varied": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "rules": [
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 3,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 3,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 6,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 2,
+     "cow_food": 8,
+     "plant_food": 2
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 1,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 4,
+     "cow_food": 1,
+     "plant_food": 6
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 4,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 4,
+     "plant_food": 4
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 1,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 1,
+     "plant_food": 1
+    },
+    {},
+    {
+     "water_drink": 1,
+     "cow_food": 3,
+     "plant_food": 8
+    },
+    {},
+    {
+     "water_drink": 3,
+     "cow_food": 1,
+     "plant_food": 6
+    }
+   ],
+   "encode": {
+    "width": 5053,
+    "t": 94.66078603999995
+   },
+   "split": "test",
+   "events": 120577,
+   "displaced_events": 2154,
+   "verified_lives": 569
+  }
+ ],
+ "sha256": {
+  "ckpt_10.pt": "aa9474087a1e281d2e79e2cf33ba74dfb35b45cfa63e877913620628d79bee58",
+  "coef.pt": "1c568d86751cffe6d732cf99ae08d7cb73b1fa0595a92e6396701a5f846bd417",
+  "results.reader.pt": "86f3bcebbb61b4132f6ce32959f56588460abb274d7b7c518150ad22f5d13cf2"
+ }
+}

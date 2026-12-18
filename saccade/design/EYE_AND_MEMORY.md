@@ -21,8 +21,11 @@ knowledge across worlds.
    agent expects without erasing what happened earlier.
 2. **Preserve the source.** Distinguish sensing, recalling and imagining. Reading one observation twice
    gives no additional independent evidence.
-3. **Learn access.** A request comes from the consumer's available state. The response may be empty.
-   A later layer can ask again using what an earlier layer retrieved.
+3. **Learn access, both ways.** A request comes from the consumer's available state. The response may be
+   empty. The answer changes that state, and a later layer or step can ask again using what was retrieved.
+   The belief at encoding is stored with each encounter as part of its address, so what the agent knew,
+   including what it had recalled, shapes how the encounter is found later. Later consequences are attached
+   to the encounter that preceded them. Recall and imagination never rewrite stored evidence.
 4. **Let use develop.** Learn from the consequences of predictions, looks and actions. The experiment
    measures revision, association and rejection of misleading evidence. No game facts or rules for what
    deserves attention go into the agent.
@@ -36,9 +39,10 @@ lighting measurements, sensed motion, time and continuity. Link an executed acti
 when that outcome arrives. Each field becomes readable only after it exists. World and episode identifiers
 control isolation and scoring. They cannot identify the answer for the learner.
 
-Addresses, contextual features and estimates are interpretations. Rebuild them when their source or encoder
-changes, or track their version. A past belief may help locate an event. Test that benefit before making
-it mandatory. Keep the original evidence recoverable. The [sensor replay check](../../artifacts/experiments/20261218_memory_contract/EVIDENCE.md)
+Store the belief at encoding with each encounter as its context. The learned key decides how much to use
+it, so giving it does not make it mandatory. Addresses, contexts and estimates are interpretations.
+Rebuild them when their source or encoder changes, or track their version. Keep the original evidence
+recoverable. The [sensor replay check](../../artifacts/experiments/20261218_memory_contract/EVIDENCE.md)
 gives the exact reference for Classic.
 
 On death, commit the terminal evidence and pending writes. Reset body, recent attention, S4D record,
@@ -60,14 +64,25 @@ Imagined observations never become factual evidence or world-training targets.
 
 ## Starting architecture
 
-Retain the learned spatial code, spatial RoPE, recent attention and record. Begin with independently
-encoded encounters, shared keys and values, ordinary time-aware attention with a null, and requests
-from the world's own hidden state. Let a subsequent request depend on the first answer. Earlier stages
-can make information available to later consumers. Introduce a separate search only when it adds value.
+Retain the learned spatial code, spatial RoPE, recent attention and record. We give the agent
+capabilities and let need decide their use:
 
-Keep the four-store learned blend as a reference. A maintained map, explicit links, recall-conditioned
-keys, ordered attention, selective writes and compression are hypotheses. Require measured benefits before
-adopting them. Keep field availability, reset and gradient behavior identical when comparing implementations.
+- independently encoded encounters with shared keys and values. Keys are learned from the encounter's
+  content, time, where the cell was seen and the belief at encoding;
+- requests from each consumer's own state, so each request sets its own sharpness;
+- several heads, both softmax and stick-breaking (the most recent entry that the request accepts takes
+  the mass first), each with an empty answer;
+- a later request that can depend on an earlier answer. Earlier stages can make information available
+  to later consumers.
+
+A capability enters `saccade/` once an arm shows that it costs nothing on unchanged places and can be used
+when the need exists. It does not have to show that current data needs it. The candidates for a read are
+the sightings matched to the same place. That is a shortcut for cost: the target is the location code
+inside the learned key, so retrieval can cross places and survive drift in position.
+
+Keep the four-store learned blend as a reference. A maintained map, explicit links, selective writes,
+compression and a separate search are hypotheses about behaviour or speed. Require measured benefits
+before adopting them. Keep field availability, reset and gradient behavior identical when comparing implementations.
 Check a one-step causal reference before accelerating it. Carrying a value across a detached boundary does
 not imply credit to its original write.
 
@@ -100,8 +115,8 @@ including later lives for sensory prediction. Motor returns end at death.
 | Phase | Required evidence |
 |---|---|
 | 1 · Locate the error | [Completed](../../artifacts/experiments/20261217_phase1_evidence/RESULTS.md). Old-only viewpoints and mixed values both contributed stale evidence. |
-| 2 · Memory in the world | [Partial pass](../../artifacts/experiments/20261218_phase2/RESULTS.md). The world revised current predictions across views. The reader usually failed to recall two different visits to the same place. Keep the experiment separate until both work. |
-| 3 · Memory in belief | Allow one recall, deny subsequent access and isolate lasting effects through Mamba. Test calibration and repeated recall. |
+| 2 · Memory in the world | [Partial pass](../../artifacts/experiments/20261218_phase2/RESULTS.md). The world revised current predictions across views, 14 points above the four-store blend. Its softmax-only reader still trailed the newest sighting by 13.5 points: its weight on new evidence followed their share of sightings. The world's present task never needs a particular earlier visit, because the newest clear sighting is right by construction, so encounter recall is reported, not required. Next: the reader with the capabilities above, on the same locked test. |
+| 3 · Memory in belief | Allow one recall, deny subsequent access and isolate lasting effects through Mamba. Test calibration and repeated recall. Judge recall of particular encounters here, where the belief can need it. |
 | 4 · Memory and gaze | Change the earlier memory and measure the next look. Change that look and measure its later benefit through the actual write and read. |
 
 Predeclare tests and controls. Keep learning and scoring separate. A supplied answer, a fitted probe or

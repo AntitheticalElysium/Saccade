@@ -56,6 +56,9 @@ def main():
     groups["sleep_other"] = np.isin(tag, ["sleep_failed", "sleep_hold", "sleep_wake", "sleep_awake"])
     arms = p["arms"].tolist()
     R = {"n": {g: int(m.sum()) for g, m in groups.items()}, "use": use}
+    hard = p["hard"]                                                         # [rows, arms, draws], paired noise
+    for cc in ("world_off", "world_shuffled", "world_ap1"):                  # PLAN item 4: predictions that change
+        R["use"][f"focus_class_changed_on_vs_{cc[6:]}"] = float((hard[:, arms.index("world_on")] != hard[:, arms.index(cc)]).mean())
 
     def s(m, a, cc=None, key="correct", den=None):
         return A.stat(p, m, key, a, cc, den)
@@ -93,6 +96,8 @@ def main():
         truth_dec[sel] = digit[tree.query(c["truth"][sel, sl - 64].astype(float))[1]]
     right = (pred == c["after"][None, :, None]).mean(0)                    # [cases, arms]
     carms = c["arms"].tolist()
+    for cc in ("world_off", "world_shuffled", "world_ap1"):
+        R["use"][f"counter_changed_on_vs_{cc[6:]}"] = float((pred[:, :, carms.index("world_on")] != pred[:, :, carms.index(cc)]).mean())
     R["cross"] = {"cases": n, "skipped_early": skipped, "decoder_on_truth": float((truth_dec == c["after"]).mean()),
                   "levels": {a: A.reduce(c["world"], right[:, i]) for i, a in enumerate(carms)}}
     for a, cc in [("world_on", "world_off"), ("world_on", "world_shuffled"), ("world_force", "world_on"), ("world_deny8", "world_on"),

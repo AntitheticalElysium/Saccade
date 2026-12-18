@@ -15,7 +15,9 @@ AP1 world 1 (checkpoint 10) is frozen except:
   [state before mixer 4, percept token]. Keys come from each transition's two sensory embeddings (no record) and its
   action. Values come from the transition's raw evidence: both observations' periphery, glimpse, glimpse window and
   lighting, plus the action, reward and termination. Two softmax heads with an empty answer, two stick-breaking heads.
-  Readable: transitions completed by t − 5, and all of earlier lives. Gated by tanh(alpha), alpha = 0 at the start.
+  Readable: transitions completed by t − 5, and all of earlier lives. *Amended at the relaunch (e6f7b77b):* the first
+  run gated the read by tanh(alpha), alpha = 0, and the gate never opened (about 1e-4 for 1,300 updates, run stopped,
+  files in run/gated/). The relaunch has no gate; the read's output projection starts at zero (LoRA, ControlNet).
 - **The world's learned place reader** (Phase 2's no-belief mixed reader, its moments continued). It serves every frame
   of AP1's chunked pass, forward only. It trains on its own task, Phase 2's first step from pure noise, on frames drawn
   from all usable frames (8 with live context, 4 cold), every periphery cell scored. The context beliefs come from the
@@ -36,7 +38,8 @@ updates, about one pass.
 - Gate at zero: AP1's losses and beliefs bit-identical with and without the store (deterministic algorithms).
 - The chunked world read equals Phase 2's single-frame code (relative 2.2e-7, fp32 summation order).
 - Transitions too new for a query change nothing up to it, and do change later frames.
-- At gate zero only the gate gets a gradient. Once open, every read parameter does. No frozen part gets one.
+- With the output projection at zero only the projection gets a gradient. Once it moves, every read parameter does.
+  No frozen part gets one. (Re-run for the relaunch; the first run's check was the same at gate zero.)
 - Rewards are aligned as in AP1: the rewarded frames score about 0 nats at shift 0 and 15–25 at ±1.
 
 ## Evaluation, fresh worlds 216–311 (never trained on)
@@ -44,7 +47,8 @@ updates, about one pass.
 Within-model switches on the trained weights; no separate arms (the user's decision).
 
 1. **Does Mamba use its read?** Beliefs recomputed with the read on and off. For each, the world's predictions on
-   Phase 2's panels (changes, stable, obstructed, ordinary frames) and on Codex's sleep-onset panel.
+   Phase 2's panels (changes, stable, obstructed, ordinary frames) and on Codex's sleep-onset panel. *Added at the relaunch (Codex):* memory shuffled, every stored
+   entry's content moved to another entry, addresses and timing kept.
 2. **Does memory carry a fact across lives?** Codex's 752 strict cross-life cases: a resource yield that an earlier
    life revealed and the current life has not. Score the predicted food or drink counter after the interaction,
    decoded by Codex's nearest-example readout.
@@ -53,7 +57,7 @@ Within-model switches on the trained weights; no separate arms (the user's decis
    - AP1 world 1's beliefs are the reference.
 3. **Does the world's reader leave frames alone?** Sleep onsets and ordinary frames: Phase 2's reader as it was against
    the fine-tuned reader, and the empty read.
-4. **Use:** the gate, attention mass on earlier lives, the empty answer, and how often a prediction changes when the
+4. **Use:** the projection's size and the residual it adds (the gate, before the relaunch), attention mass on earlier lives, the empty answer, and how often a prediction changes when the
    read is switched off.
 
 ## What the outcomes mean
@@ -61,7 +65,7 @@ Within-model switches on the trained weights; no separate arms (the user's decis
 - **Read off worsens predictions and the cross-life counter improves with the read:** Mamba learned to use its
   experience under AP1's own losses.
 - **Forced informative transition helps but the learned read does not:** the evidence is usable; finding it is not learned.
-- **Neither helps:** this recipe, at this length, gives no signal. The gate's trajectory tells whether the path opened.
+- **Neither helps:** this recipe, at this length, gives no signal. The projection's growth and residual tell whether the path opened.
 - **Sleep-onset error falls to near the empty read while revision holds:** training on every frame fixed the world reader.
 
 ## Limits

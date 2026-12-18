@@ -63,6 +63,9 @@ def pack(model, read, nets, x, rows, bind, seedn, table):
     ctx = cold if bind else context(model, x, f.t, True, 1120000 + x.world * 50 + seedn)
     draws = S.N
     width = min(2 if len(f.evt) > 405000 else draws, draws)
+    if "refine" not in table:
+        # Memory only: the new readers hold ~4x more per entry. Each draw keeps its own noise and context.
+        width = max(1, min(width, 300000 // max(len(f.evt), 1)))
     noise = S.randoms(meta["pair"] if bind else t, x.world, draws)
     output, extra = {}, {}
     for offset in range(0, draws, width):

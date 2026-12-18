@@ -52,7 +52,9 @@ Each reading below follows PLAN.md's outcome map, with the competing explanation
    readings support that:
    - On the previous reader, removing the incoming belief recovers +6.99 [+5.64, +8.38]. Removing the stored
      belief recovers +2.71 [+1.48, +3.97].
-   - Removing rehearsal from the no-belief reader gains +2.97 [+1.84, +4.14].
+   - The no-belief reader without rehearsal beats the previous run's no-belief reader by +2.97 [+1.84, +4.14].
+     That reader trained on rehearsal with no cue at all, so this compares no rehearsal with that form of it.
+     Within this run, rehearsal with the belief reinstated cost the no-belief reader 2.13.
 
    The pass has no margin, though. And the trained reader does not refuse the belief term where it isn't needed.
    Withholding the term at test improves changes by **+1.54 [+0.74, +2.37]**. The term's average size is about a
@@ -84,8 +86,9 @@ Each reading below follows PLAN.md's outcome map, with the competing explanation
    - obstructed places −0.39 [−1.63, +0.39];
    - ordinary-frame MSE −0.00013 [−0.00065, +0.00020].
 
-   These are descriptive readings, all within 1 point. The heads also cut changed-cell MSE by 0.0102
-   [0.0059, 0.0149].
+   The point estimates are within 1 point. The one-sided lower bound on obstructed places is −1.43, though
+   ([Codex's audit](../20261218_request_audit/RESULTS.md)). Under the tolerance rule, then, the heads' cost behind obstructions is
+   unresolved, so they do not yet qualify. The heads also cut changed-cell MSE by 0.0102 [0.0059, 0.0149].
 
 ## Terrain correct, all readers (fresh worlds)
 
@@ -154,18 +157,15 @@ light 0.27:
 - Output magnitudes are normal: mean norm 3.44 against the truth's 3.55 and the empty read's 3.54.
 - The places there hold 47–495 sightings each (median 216; median age 266 steps, 38% older than 1,000).
 
-The frame needs no memory, and these readers overwrite it. The mechanism is not localized.
+The frame needs no memory, and these readers overwrite it. **Cause, found by [Codex's audit](../20261218_request_audit/RESULTS.md):** the
+agent falls asleep at this step (the preceding command is sleep, and no cell returns), and Classic redraws the
+whole map dim and grey. On 380 other sleep onsets across 95 worlds, the learned output projections write the
+awake appearance back. Restoring them to their initial form removes the excess error. Reader training never
+included a stationary or sleeping frame, because Phase 2's selection requires returning cells.
 
-Leaving that world out (post hoc, descriptive):
-
-| Comparison, ordinary-frame MSE without world 273 | Difference |
-|---|---|
-| request context − Phase 2's reader | −0.00051 [−0.00091, −0.00012] |
-| request context − blend | −0.00148 [−0.00258, −0.00030] |
-| request context − mean | +0.00009 [−0.00061, +0.00101] |
-| request context − newest | +0.00011 [−0.00058, +0.00101] |
-
-The per-world median favours request context over Phase 2's reader (−0.00057; better in 66% of worlds).
+I first reported these MSE contrasts with world 273 left out. That was wrong: the frame is one case of a
+systematic failure on sleep onsets, not an outlier. The values remain in results.json (`posthoc`), but they do
+not describe the operating distribution.
 
 ## Separating the previous run's belief cost (Codex's 2 × 2, previous capable reader, fresh worlds)
 
@@ -265,7 +265,7 @@ None in the locked procedure. Added after the test, descriptive only:
 - The usability test had no need that either reader learned. It cannot separate "unusable belief" from "need not
   learnable from this cue".
 - The place filter is a shortcut for cost. The belief is frozen AP1's.
-- One ordinary frame is overwritten by every reader of this head design. The mechanism is not localized.
+- Readers of this head design overwrite sleep onsets through their learned output projections, which never trained on stationary frames ([Codex's audit](../20261218_request_audit/RESULTS.md)).
 - No policy, eye or dream use is tested.
 
 ## Reproduction

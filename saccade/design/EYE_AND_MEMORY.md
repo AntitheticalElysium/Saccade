@@ -100,7 +100,7 @@ including later lives for sensory prediction. Motor returns end at death.
 | Phase | Required evidence |
 |---|---|
 | 1 · Locate the error | [Completed](../../artifacts/experiments/20261217_phase1_evidence/RESULTS.md). Old-only viewpoints and mixed values both contributed stale evidence. |
-| 2 · Memory in the world | Change a prior encounter while matching recent evidence. Test new and old answers, other viewpoints, obstruction, absence, stable places and unrelated events. Verify the physical prediction uses the evidence. |
+| 2 · Memory in the world | [Partial pass](../../artifacts/experiments/20261218_phase2/RESULTS.md). The world revised current predictions across views. The reader usually failed to recall two different visits to the same place. Keep the experiment separate until both work. |
 | 3 · Memory in belief | Allow one recall, deny subsequent access and isolate lasting effects through Mamba. Test calibration and repeated recall. |
 | 4 · Memory and gaze | Change the earlier memory and measure the next look. Change that look and measure its later benefit through the actual write and read. |
 

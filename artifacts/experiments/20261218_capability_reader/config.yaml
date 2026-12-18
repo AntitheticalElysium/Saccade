@@ -1,0 +1,47 @@
+# The reader with the given capabilities (EYE_AND_MEMORY.md "Starting architecture", a6dcb5ff).
+# Every other setting is inherited unchanged from Phase 2 (../20261218_phase2: LOCK.md, fit.py, score.py).
+
+reader:
+  heads: 4                # several heads: Vaswani et al. 2017 (multi-head attention); Ramsauer et al. 2021
+                          # (arXiv 2008.02217): heads settle in different regimes (global average,
+                          # metastable subset, single pattern)
+  head_dim: 16            # 4 x 16 = 64 score dimensions; Phase 2 reader used one 24-dimensional score
+  softmax_heads: 2        # both forms given, need decides (design doc, a6dcb5ff)
+  # The remaining heads are stick-breaking: Tan et al. 2024 (arXiv 2410.17980) eq. 1 and 4,
+  # A_i = sigmoid(z_i) * prod over more recent entries (1 - sigmoid(z_k)); no bias, no position code;
+  # leftover mass = attend to nothing (their section 2), the same empty answer as the softmax null.
+  context_dim: 32         # belief at encoding, projected; Howard & Kahana 2002 (temporal context model):
+                          # items are bound to the context in which they occur, and that context cues them
+  where_dim: 8            # where in the view the cell was seen (the cell's location code in the source frame)
+  key_hidden: 64          # key network width; Phase 2 used 40 for a 47-input, 24-output key
+  clock_hidden: 32        # age / camera-score network width; Phase 2 used 24
+  stick_precision: float64  # log-space cumulative sums (Tan et al. section 4) over up to ~6e5 entries
+
+arms:                     # trained in one loop on identical batches, per seed
+  capable: {softmax_heads: 2, belief: true}
+  softmax_only: {softmax_heads: 4, belief: true}   # separates the stick-breaking heads
+  no_belief: {softmax_heads: 2, belief: false}     # separates the belief context (and is the no-cue recall arm)
+
+query_context:            # which belief the request carries, by Phase 2 condition
+  present: prior belief at the forecast step (the belief the denoiser already receives)
+  cold_present: zero (fast state removed, as for the denoiser)
+  rehearsal: prior belief at the requested step (the antecedent, replacing Phase 2's preceding-periphery cue)
+  drift_stress: prior belief 4 steps before the requested step (evaluation only)
+
+training:                 # identical to Phase 2 (fit.py, LOCK.md "Training demands")
+  seeds: [1812, 1813]
+  epochs: 2
+  frames_per_world: 96    # 8 present, 4 cold present, 4 rehearsal per update of 16
+  updates: 1152
+  optimizer: AdamW
+  lr_peak: 0.002
+  weight_decay: 0.002
+  warmup_updates: 60
+  cosine_floor: 0.1       # lr = peak * min((1+n)/60, 1) * (0.55 + 0.45 cos(pi * max(n-60,0) / 1092))
+  grad_clip: 1.0
+  init_seed: per training seed, torch.manual_seed(seed) before each arm
+
+evaluation:               # identical to Phase 2 (score.py, analyze.py)
+  draws: 4
+  sampler_steps: 4
+  bootstrap: 10000 whole-world resamples, rng 63128521

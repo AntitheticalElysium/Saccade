@@ -1,0 +1,64 @@
+# Memory in the belief (EYE_AND_MEMORY.md Phase 3), packed with the Phase 2 fix for the world's reader.
+# One fine-tune, one seed, no control arms (user, 12-18): within-model switches at evaluation.
+
+checkpoint: artifacts/saccade_ap1/p1_world1/ckpt_10.pt     # AP1 world 1, final (update 15,625, 25.6M frames)
+world_reader:
+  init: artifacts/experiments/20261218_request_context/run/chunk_1812_at1152.pt   # Phase 2's no-belief mixed reader,
+  arm: no_belief                         # seed 1812, with its AdamW moments (fine-tunes continue the optimizer)
+  arm_index: 1                           # position in that run's arm list
+  lr: 2.0e-4                             # its final rate there (0.002 x cosine floor 0.1)
+  weight_decay: 0.002                    # Phase 2 / request-context runs
+  grad_clip: 1.0                         # same
+  present: 8                             # Phase 2's mixture without rehearsal (agreed 12-18): 8 present + 4 cold
+  cold: 4
+  loss_cells: all                        # every periphery cell of frames drawn from all frames (the natural mix);
+                                         # Phase 2 scored only cells returning after > 8 steps (Codex's audit: zero
+                                         # stationary or sleeping frames ever trained the reader)
+
+data:
+  train_batches: [0, 1, 2, 3, 5, 6, 7, 8]   # worlds 0-95 and 120-215 (Phase 2's training and old test worlds)
+  test_batches: [9, 10, 11, 12]             # fresh worlds 216-311: Codex's cross-life cases and sleep-onset panel
+  streams: 8                                # AP1: 16 (cfg data.streams); halved for the stores on a 6 GB card
+  chunk_steps: 64                           # AP1's first-half chunk (cfg data.chunk_steps[0])
+  microbatches: 2                           # 4 streams each (AP1: 8 streams per microbatch at 64 steps)
+  prefix: 8                                 # AP1 cfg data.context_prefix
+  order_seed: 18120
+
+training:
+  updates: 1800          # ~1 pass over the 192 training worlds (~0.92M frames, 3.6% of AP1's 25.6M). Memorizing
+                         # Transformers (arXiv 2203.08913, sec. 4.6): a pretrained 1B model learned to use a new memory
+                         # within 20K steps, 4% of its pretraining
+  first_update: 15625    # AP1's update count continues (shortcut bootstrap active: cfg edm.shortcut.bootstrap_start)
+  world_seed: 1          # AP1 world 1
+  save_every: 600
+
+mamba_read:
+  before_mixer: 3        # between mixers 3 and 4 of 6. Memorizing Transformers: one memory layer near the top (9 of 12);
+                         # Zamba (arXiv 2405.16712): one shared attention block per 6 Mamba blocks; Codex's insertion
+                         # check on AP1 (20261218_midread_review: exact at gate 0, causal, carries a read 35 steps)
+  heads: 4
+  softmax_heads: 2       # design doc: softmax and stick-breaking heads, each with an empty answer
+                         # (stick-breaking: Tan et al. 2024, arXiv 2410.17980, eq. 1 and 4; leftover mass = empty)
+  key_dim: 32            # per head (Codex's insertion check used 32)
+  value_dim: 64          # per head; 4 x 64 = Mamba's width
+  query: [state_before_mixer, percept_token]          # Zamba eq. 5: the block reads [x_l, x_0]
+  key: [sensory_i, sensory_i+1, action_i]             # sensory embedding without the S4D record (Codex, midread review:
+                                                      # 88.2% vs 73.6% recoverable increments; 5 ms vs 765 ms to rebuild)
+  value: [observation_i, observation_i+1, action_i, reward_i+1, termination_i+1]
+                         # the transition's raw evidence: periphery 81 x 16, glimpse 9 x 64, glimpse window (49), lighting
+  lag: 5                 # EYE_AND_MEMORY.md: the long-memory read at t sees observations through t-5; earlier lives
+                         # readable at once (terminal evidence committed at death)
+  gate_init: 0.0         # Flamingo (arXiv 2204.14198, sec. 2.2): tanh(alpha) with alpha = 0 leaves the model unchanged;
+                         # the output projection keeps its default init (Codex: zero gate AND zero projection never open)
+
+optimizer:
+  belief_lr: 1.0e-5      # AP1's final rate (lr 1e-4 x min_lr_ratio 0.1), constant; the checkpoint's AdamW moments continue
+  read_lr: 1.5e-4        # AGENT.md: a new module at 15x the backbone's final rate (World-T3 App. C.3; AW1's design)
+  read_warmup: 60        # updates (Phase 2's warm-up)
+  read_floor: 0.1        # cosine to 0.1 of peak (World-T3 App. C.3)
+  weight_decay: 0.01     # AP1 cfg optimizer, linear weights only
+  grad_clip: 1.0         # AP1
+
+evaluation:
+  worlds: [216, 311]     # inclusive; fresh worlds, never trained on
+  sampler_steps: 4       # Phase 2's evaluation (AP1 cfg edm.sampler.steps)

@@ -62,6 +62,9 @@ def main():
                "ordinary_cells": int(p["den_all"][od].sum()), "matched_pairs": int(match.sum())}}
 
     def s(d, idx, a, c=None, key="correct", den=None):
+        if not idx.any():  # a group with no cases (only possible on small dry runs)
+            return {"value": float("nan"), "n": 0, "worlds": 0, "ci": [float("nan")] * 2, "lower95": float("nan"),
+                    "adjusted": [float("nan")] * 2, "seeds": [float("nan")] * 2}
         o = A.stat(d, idx, key, a, c, den)
         o["seeds"] = [A.stat(d, idx, key, a, c, den, seed=i)["value"] for i in (0, 1)]
         return o

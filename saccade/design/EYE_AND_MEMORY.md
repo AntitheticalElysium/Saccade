@@ -28,7 +28,9 @@ knowledge across worlds.
    to the encounter that preceded them. Recall and imagination never rewrite stored evidence.
 4. **Let use develop.** Learn from the consequences of predictions, looks and actions. The experiment
    measures revision, association and rejection of misleading evidence. No game facts or rules for what
-   deserves attention go into the agent.
+   deserves attention go into the agent. Each part trains only on its own task. No question is manufactured
+   for it: the world is not trained to recall an earlier state on cue. Recalling a particular encounter is
+   taught by the consumers that need it and serves as a diagnostic elsewhere.
 5. **Test the need.** Before attributing a failure to architecture, establish that the experience demands
    the skill, the evidence is accessible, the loss rewards its use and credit reaches the relevant weights.
 
@@ -69,14 +71,18 @@ capabilities and let need decide their use:
 
 - independently encoded encounters with shared keys and values. Keys are learned from the encounter's
   content, time, where the cell was seen and the belief at encoding;
-- requests from each consumer's own state, so each request sets its own sharpness;
+- requests from each consumer's own state, so each request sets its own sharpness. The whole request,
+  including how much it relies on the stored belief, comes from that state. The current belief reaches it
+  through the consumer's normal inputs, not as a separate input, so a request can turn the belief down to
+  nothing;
 - several heads, both softmax and stick-breaking (the most recent entry that the request accepts takes
   the mass first), each with an empty answer;
 - a later request that can depend on an earlier answer. Earlier stages can make information available
   to later consumers.
 
-A capability enters `saccade/` once an arm shows that it costs nothing on unchanged places and can be used
-when the need exists. It does not have to show that current data needs it. The candidates for a read are
+A capability enters `saccade/` once an arm shows that it costs nothing, within a declared tolerance, where
+it isn't needed, and that it can be used when the need exists. It does not have to show that current data
+needs it. The candidates for a read are
 the sightings matched to the same place. That is a shortcut for cost: the target is the location code
 inside the learned key, so retrieval can cross places and survive drift in position.
 

@@ -1,10 +1,12 @@
 """Inventory the actual target selection, rather than just the available experience."""
 
 from pathlib import Path
-import json, hashlib
+import json
+import hashlib
 import numpy as np
 import data_dir as D
-import layout, cohorts
+import layout
+import cohorts
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
@@ -13,8 +15,8 @@ layout.RUN = D.DATA
 
 
 def lane(w):
-    b, l = divmod(w, 24)
-    z = layout.lane(b, l)
+    b, lane_index = divmod(w, 24)
+    z = layout.lane(b, lane_index)
     d, k = layout.inventory(z)
     now = z["sleeping"]
     prior = np.roll(now, 1)
@@ -43,7 +45,7 @@ def lane(w):
     stats("eligible", np.where(allowed.any(1))[0])
     tags = {}
     if w < 96:
-        p = np.load(D.DATA / f"{b}_p.npy", mmap_mode="r")[l]
+        p = np.load(D.DATA / f"{b}_p.npy", mmap_mode="r")[lane_index]
         for seed in (1812, 1813):
             for epoch in [0, 1]:
                 rows, order, _ = cohorts.train_rows(

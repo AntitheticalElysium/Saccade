@@ -6,7 +6,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import evaluate as E
 import reader as R
-from evaluate import S, torch, np, T, DEV, SLOT
+from evaluate import S, torch, np, T, DEV
 
 ROOT = Path(__file__).resolve().parent
 RUN = ROOT / "run"

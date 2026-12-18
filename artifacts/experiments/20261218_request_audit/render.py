@@ -5,7 +5,6 @@ from importlib import import_module
 import json
 import numpy as np
 import jax
-import jax.numpy as jnp
 
 C = import_module("artifacts.experiments.20261218_phase2.collect")
 D = import_module("artifacts.experiments.20261218_request_context.data_dir")

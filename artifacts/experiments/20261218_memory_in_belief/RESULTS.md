@@ -24,7 +24,12 @@ world reader for every switch.
 | Contrast | Changes | Obstructed | Ordinary terrain | Sleep-onset MSE |
 |---|---:|---:|---:|---:|
 | On − off | 0.00 [−0.13, +0.13] | 0.00 [0, 0] | −0.004 [−0.03, +0.02] | −0.00006 [−0.0002, +0.0001] |
-| On − shuffled | +0.04 [−0.13, +0.22] | +0.13 [0, +0.39] | −0.02 [−0.06, +0.02] | +0.00003 [−0.0001, +0.0002] |
+| On − shuffled (leaky, see note) | +0.04 [−0.13, +0.22] | +0.13 [0, +0.39] | −0.02 [−0.06, +0.02] | +0.00003 [−0.0001, +0.0002] |
+
+*Correction (Codex's [audit](../20261219_belief_audit/RESULTS.md)):* this evaluation's shuffle permutes the whole
+world's stored values before the time mask, so a past address could carry future or reset-crossing content. Codex's
+causal shuffle (each query's legal entries rotated among themselves) on the 752 cross-life cases: 490 of 3,008 draws
+correct against 492 intact; prior lives denied 490; the delay-line head alone 493. The negative result holds.
 
 Points of accuracy except the MSE column. Paired draws (same noise) whose predicted class at the focus cell differs:
 0.27% between on and off, 0.40% between on and shuffled, against 4.7% between the fine-tuned and AP1's beliefs.
@@ -36,7 +41,7 @@ correctly in 100% of cases):
 |---|---:|
 | Read on | 16.36% |
 | Read off | 16.32% |
-| Shuffled | 16.26% |
+| Shuffled (leaky; causal shuffle 16.29%, Codex) | 16.26% |
 | Source transition forced into the read at the interaction | 16.36% |
 | Reads denied from 8 steps before the interaction | 16.36% |
 | AP1 world 1 (no read) | 18.38% |
@@ -48,14 +53,16 @@ beliefs.
 
 ## 2. What the read learned (post hoc, [diagnose.py](diagnose.py))
 
-Weight per head by the entry's age, normal read, 41,265 queries on worlds 216, 240, 264 and 288:
+Weight per head by the entry's age, normal read, 20,050 queries on worlds 216, 240, 264 and 288 (corrected: the first
+version recounted world 216 during the forced replays, 41,265 queries; Codex's audit; 96 worlds, 482,193 steps: delay
+line 97.3% at age 5, 2.6% on earlier lives):
 
 | Head | Age 5 | 6–8 | 9–32 | 33–256 | Older, same life | Earlier lives | Empty |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Softmax 1 | 0 | 0 | 0 | 0 | 0 | 0.3% | 99.6% |
 | Softmax 2 | 0 | 0 | 0 | 0 | 0 | 0 | 99.99% |
-| Stick-breaking 1 | 3.9% | 0.6% | 0.9% | 1.2% | 0.4% | 0.9% | 92.2% |
-| Stick-breaking 2 | **98.7%** | 0 | 0 | 0 | 0 | 1.2% | 0.1% |
+| Stick-breaking 1 | 4.6% | 0.6% | 0.8% | 1.1% | 0.4% | 1.0% | 91.5% |
+| Stick-breaking 2 | **98.5%** | 0 | 0 | 0 | 0 | 1.4% | 0.1% |
 
 Age 5 is the newest transition the read may use (lag 5). The one active head is a fixed delay line: it returns the
 transition from five steps ago, which Mamba took in through its own input five steps earlier. Its earlier-lives

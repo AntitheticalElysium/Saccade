@@ -37,13 +37,13 @@ def weights(self, h, x0, s):
 def main(path):
     m, _, _, _, tuned, _ = E.models(path)
     m.belief.load_state_dict(tuned)
-    ages, forced, now = np.zeros((4, len(COLUMNS))), [], {}
+    ages, forced, now = np.zeros((4, len(COLUMNS))), [], {"count": True}
     forward, store = MM.Read.forward, MM.store_context
 
     def read(self, h, x0, s):
         out = forward(self, h, x0, s)
         w, raw, empty = weights(self, h, x0, s)
-        if s.force is None:
+        if s.force is None and now["count"]:              # the four-world pass only (Codex: no recount later)
             t = now["t"]
             age = t[:, None] - torch.arange(1, w.shape[-1] + 1, device=DEV)[None]
             prior = s.earlier[0]
@@ -51,7 +51,7 @@ def main(path):
             ages[:, :-1] += np.stack([(w[0] * c).sum((-1, -2)).cpu().numpy() for c in cols], 1)
             ages[:, -1] += (1 - w[0].sum(-1)).sum(-1).cpu().numpy()
             now["n"] = now.get("n", 0) + w.shape[2]
-        elif s.force.any():
+        elif s.force is not None and s.force.any():
             b, t = torch.nonzero(s.force.any(-1), as_tuple=True)
             e = s.force[b, t].float().argmax(-1)
             forced.extend({"weight_on_source": w[b[i], :, t[i], e[i]].tolist(), "raw_logit": raw[b[i], :, t[i], e[i]].tolist(),
@@ -68,6 +68,7 @@ def main(path):
         x = R.data(w)
         R.device(x)
         E.beliefs(m, x, MM.Experience(x, x.z))
+    now["count"] = False
     x = R.data(216)
     R.device(x)
     exp = MM.Experience(x, x.z)

@@ -31,6 +31,7 @@ assert M.shortcut_code(7, 2, 8) == 34 and M.shortcut_code(0, 2, 8) == 18 and M.s
 if __name__ == "__main__":
     for item in sys.argv[1:]:
         start = time.monotonic()
+        sys.path.insert(0, str(fresh.ROOT.parent))
         print("starting", item, flush=True)
         if item == "acquire":
             fresh.encode()
@@ -48,12 +49,16 @@ if __name__ == "__main__":
             import opportunities
 
             opportunities.run()
+        elif item == "visits":
+            import visit
+
+            visit.run()
         elif item == "replay":
             import replay
 
             replay.main()
         elif item == "summary":
-            import grade, leverage
+            import grade, leverage  # noqa: F401 - leverage computes the deletion check on import
 
             grade.paired()
         elif item == "cue":

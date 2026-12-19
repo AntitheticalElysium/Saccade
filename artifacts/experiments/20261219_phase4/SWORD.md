@@ -12,7 +12,7 @@ The related approach most relevant to our **one-step** training is [JEDI, Algori
 
 ## What actually happens in Saccade
 
-[AP1's loss](../../../saccade/model.py#L1274) predicts a clean latent from a real target mixed with noise. On flow rows the periphery/lighting signal and the glimpse signal are independently uniform on the eight levels from zero to 7/8. Only 1/64 of such rows have zero target signal in both. On the 25% shortcut rows the probability of zero signal in one group is the mean of 1, 1/2 and 1/4. Combining both row types yields 12.11% zero in both, after bootstrap is active. Even those outputs have a one-step estimate and an assigned look. The deployed sampler takes four steps for the scene, chooses a look on its own coarse sample and draws the glimpse. Ordinary denoising outputs include information from the real target. Saving them creates a reconstruction intervention, useful to test on its own terms.
+[AP1's loss](../../../saccade/model.py#L1274) predicts a clean latent from a real target mixed with noise. On flow rows the periphery/lighting signal and the glimpse signal are independently uniform on the eight levels from zero to 7/8. Only 1/64 of such rows have zero target signal in both. On the 25% shortcut rows the probability of zero signal in one group is the mean of 1, 1/2 and 1/4. The two level draws are independent given the row type. Combining both row types gives (3/4)(1/8)² + (1/4)(7/12)² = 223/2304, or 9.68% zero in both, after bootstrap is active. I checked this with [1,048,576 paired draws](noise.json) using the actual level sampler. Even those outputs have a one-step estimate and an assigned look. The deployed sampler takes four steps for the scene, chooses a look on its own coarse sample and draws the glimpse. Ordinary denoising outputs include information from the real target. Saving them creates a reconstruction intervention, useful to test on its own terms.
 
 [sword.py](sword.py) replayed the actual 16-stream order, verifying episode ID and time on all 25,600,000 logged rows, including prefixes crossing chunk boundaries. For each transition, ask whether its preceding frame already has a prediction **from a previous visit through the corpus**. Assume for this arithmetic that every frame can be written. Count matching window coordinates from the factual fixation trace. The 7,672 training episodes exclude monitor episodes.
 
@@ -24,6 +24,22 @@ The related approach most relevant to our **one-step** training is [JEDI, Algori
 The median delay exceeds 2.38 million frame presentations on both stages. A new corpus seen only once offers no previous-visit hits. A cache indexed only by location would confound different encounters. Storing one BF16 periphery, one fine patch and illumination costs 3,760 bytes per observation, 8.54 GiB over 2,439,791 frames before metadata. RGB8 would be 11,907 bytes per frame here, only 3.17 times the latent size. The GPU has 6 GiB. A host cache fits by itself, with less headroom for the rest of the job. None of those byte counts include a complete recurrent or spatial state. [Trace counts](sword.json)
 
 [drift.py](drift.py) encodes the same 480 observations and their exact same fixations at every checkpoint in FP32. The periphery MSE between adjacent encoders falls from 0.14494 at 1→2 to 0.00218 at 5→6 and 0.000132 at 9→10. Fine-token MSE falls from 0.01897 to 0.000031. The checkpoints are 2.56 million frame presentations apart. This measures representation drift alone. Changes in predictions or the policy would add further differences. [All nine intervals](drift.json)
+
+## Which prediction is a plausible cache entry?
+
+[proxy.py](proxy.py) compares writes on 480 observations from 96 new worlds, with two independent noises each, paired across methods. The prehistory is factual. Use AP1 beliefs and encoder, the trained Phase 3 spatial reader and the corrected AP1 conditioning. Compare the physical periphery, before the generated glimpse. This measures the prediction that could enter a cache. It does not train the model or simulate an entire cached trajectory.
+
+| Periphery output | MSE to observation | MSE to paired four-step draw | Between-draw squared difference | Fraction of sampler spread |
+|---|---:|---:|---:|---:|
+| Four-step reference | .017276 | 0 | .014234 | 100% |
+| One-step shortcut from pure noise | .015357 | .001535 | .009793 | 68.8% |
+| First estimate inside four-step sampling | .010267 | .005749 | .000485 | 3.4% |
+| Flow prediction, equal mean across the eight training levels | .005917 | .008963 | .001255 | 8.8% |
+| Flow prediction at 7/8 signal | .001281 | .013973 | .000856 | 6.0% |
+
+Spread uses two noises at **the same** signal level. The flow mean is over these within-level spreads. Randomizing the signal between the two draws would also add variation due to changing how much of the answer is supplied. Smaller error against a single observation can coexist with suppressed variation. This is why a cheap, partly observed estimate cannot be treated as an ordinary dream. The same rankings held with [historical Phase 3 conditioning](proxy.json). [Corrected conditioning](canonical/proxy.json) · [Paired rows](canonical/proxy.npz)
+
+The one-step shortcut is an interesting cheap generator for a separate branch. It still needs a real causal input snapshot, generated gaze and fine evidence, and consistent downstream state. It does not confer the right to treat the recorded next event after a different history as the consequence of that sampled branch. The fast first estimate of a four-step sampler is a particularly poor substitute here.
 
 ## Proposed experiment, with no training yet
 

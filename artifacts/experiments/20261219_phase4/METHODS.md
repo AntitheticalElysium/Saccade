@@ -63,3 +63,31 @@ mkdir -p "$d/run"
 ```
 
 The six matched head fits used CPU in a single run. If regenerating, avoid reusing any earlier GPU head snapshots as CPU results. The first CPU attempt exited before saving a fit. The CPU-only sampler wiring check initially tripped the GPU-specific sharp-feature tolerance because FP32 and mixed-precision foveal encoding differed by .0029 RMS. Only that CPU diagnostic allows .01. All GPU results retain the .002 tolerance. The first GPU check compared with the original Phase 3 scorer at .00721 RMS on normalized 256-wide beliefs, with .000035 RMS on the re-encoded sharp crop. Equality checks for paired replicates are much tighter.
+
+## Supplementary checks
+
+The [conditioning correction](CONDITIONING.md) was executed after the initial analysis. A name collision with the Phase 2 module named replay stopped the first driver after acquisition and sampling. The scoped driver now prioritizes its own directory. The underlying histories were reused, with the encoded features and all measurements recomputed. Run the following additional commands in the same environment. The repetition takes the same 96 test worlds. It is a sensitivity check, not a fresh confirmatory sample.
+
+```bash
+.venv/bin/python "$d/leverage.py"
+.venv/bin/python "$d/visit.py"
+.venv/bin/python "$d/noise.py"
+.venv/bin/python "$d/canonical.py" acquire sites coverage visits
+.venv/bin/python "$d/canonical.py" replay summary cue loop detail cache
+.venv/bin/python "$d/rank_audit.py"
+.venv/bin/python "$d/figure.py"
+```
+
+[visit.py](visit.py) counts a cell as covered if it was inside any chosen crop in the previous uninterrupted same-life visit. The uniform probability is one minus the product of miss probabilities on all those frames. The cell need not have retained the same appearance during that period. This is an upper measure of spatial coverage, not proof of retaining the latest content. The target and observation filters match the last-view census.
+
+[before.py](before.py) computes each current-frame pre-look feature from the published prior and fixed previous actions, using the same corruption variates as encoding. The stored inputs are quantized, so report exact fixation agreement. The fitted diagnostic normalizes inputs with published scales and uses a feature difference without intercept. Each held-out world is predicted from the other three batches on the other physical noise draw. [rank_audit.py](rank_audit.py) also compares to simply keeping the original look. Uncertainty on these post-hoc diagnostics is over scored worlds. It does not include refitting or adjust for selecting strata.
+
+For the independent natural-tape test described in [TRANSFER.md](TRANSFER.md), run `.venv/bin/python "$d/transfer.py"` after generating corrected histories. It uses the original learned tape and compares three inference switches. Keep all four physical steps and two independent paired noises. Also test a future glimpse prediction given the real coarse scene at 7/8, the same one-step setup as the visual teacher. The per-slot spatial read is left intact on the coarse tokens in the selective switch. At every block only its direct contribution to the nine fine tokens is zeroed. Assert exact equality of both sampled physical outputs (periphery and light) across this switch on every draw. No new model is fitted in this analysis. The ordinary probe samples one uniform window per target. A cell that returns gets a probe including it. Interpret the latter as a selected test of the mechanism.
+
+The [cache write comparison](proxy.py) uses two noises at a fixed signal for each grade, a real AP1 prefix belief and the Phase 3 spatial reader in the same scorer. The two timing protocols share the same frame and noise seeds but their factual acquisition histories can differ. The iteration over eight flows is analytic enumeration of the outer signal choice with Monte Carlo estimation of the within-level spread.
+
+Run `.venv/bin/python "$d/draw.py"` to replace the partly observed scene with a sample from pure noise, then run all four glimpse steps under that sampled scene. Both conditions have identical generated scene, lighting, and chosen probe coordinates. The probe is fixed externally to compare the same nine predicted tokens. Re-evaluating the physical tokens in each call supports the Phase 3 hook. Verify they match between arms. This is one generated frame after factual history, never a rollout trained on itself. In addition to paired draw MSE, record the two-sample energy score (RMS distance to the target minus half the RMS distance between independent draws) to expose reductions in error bought at the expense of spread.
+
+Run `.venv/bin/python "$d/verify.py"` last for comparisons against the saved arrays. Analysis assumes a single frozen world with one trained Phase 3 reader. The two encodings use identical maps, intervention times, target cells and physical noise. The comparison is paired and does not double the world count.
+
+The additional control in [specific.py](specific.py) recomputes the requested branch for each of the three query fits, requires the resulting probabilities to match those saved and replaces the response by the corresponding mean validation response. Calibration is the least-squares slope of centered within-scene credit on predicted credit in each channel, evaluated across the diagnostic DEV mixture. The confidence intervals use the same game-block calculation as the primary comparisons.

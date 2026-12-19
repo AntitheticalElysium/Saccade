@@ -19,6 +19,11 @@ counter decoded with Codex's readout (100% correct on the true frames), four pai
 | None yet | 41 | 0.0% | 93.9% | 0.6% | 91.5% |
 | *Reference: standard-compatible events* | 566 | *93.2%* | | *88.9%* | |
 
+*Conditioning check (after Codex's [CONDITIONING.md](../20261219_phase4/CONDITIONING.md)):* the harness coded the
+context frames' 7/8 signal with step index 2; AP1 trains with step index 3 (saccade/train.py). Re-scored with AP1's
+code ([canonical.json](canonical.json), `evidence.py --canonical`): every class moves by 0.6 points or less (drink,
+same life ≤ 8 steps: 2.9% correct, Classic's rule 89.5%; reference 92.8%).
+
 **Cow** (the world mostly predicts no change): 0–1.7% correct in every evidence class (502 same-life, 187 earlier-life,
 29 none), against 42.1% on standard-compatible events (29.6% with Phase 3's beliefs). **Plant**: 0–3.7% in every
 class (72 cases), reference 36.5%.

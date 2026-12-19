@@ -1,0 +1,250 @@
+{
+ "decoder_on_truth": 1.0,
+ "worlds": 96,
+ "by_type": {
+  "drink": {
+   "same_le8": {
+    "cases": 313,
+    "worlds": 28,
+    "world_ap1": {
+     "correct": 0.02875399361022364,
+     "standard_rule": 0.895367412140575,
+     "unchanged": 0.04233226837060703
+    },
+    "world_on": {
+     "correct": 0.03514376996805112,
+     "standard_rule": 0.8402555910543131,
+     "unchanged": 0.07907348242811502
+    }
+   },
+   "same_9_64": {
+    "cases": 99,
+    "worlds": 26,
+    "world_ap1": {
+     "correct": 0.0,
+     "standard_rule": 0.9090909090909091,
+     "unchanged": 0.07828282828282829
+    },
+    "world_on": {
+     "correct": 0.0,
+     "standard_rule": 0.8611111111111112,
+     "unchanged": 0.12878787878787878
+    }
+   },
+   "same_gt64": {
+    "cases": 315,
+    "worlds": 31,
+    "world_ap1": {
+     "correct": 0.0007936507936507937,
+     "standard_rule": 0.9285714285714286,
+     "unchanged": 0.06666666666666667
+    },
+    "world_on": {
+     "correct": 0.0,
+     "standard_rule": 0.8968253968253969,
+     "unchanged": 0.09841269841269841
+    }
+   },
+   "earlier_life_only": {
+    "cases": 276,
+    "worlds": 34,
+    "world_ap1": {
+     "correct": 0.0018115942028985507,
+     "standard_rule": 0.9139492753623188,
+     "unchanged": 0.07427536231884058
+    },
+    "world_on": {
+     "correct": 0.007246376811594203,
+     "standard_rule": 0.927536231884058,
+     "unchanged": 0.0552536231884058
+    }
+   },
+   "none": {
+    "cases": 41,
+    "worlds": 34,
+    "world_ap1": {
+     "correct": 0.0,
+     "standard_rule": 0.9329268292682927,
+     "unchanged": 0.06097560975609756
+    },
+    "world_on": {
+     "correct": 0.006097560975609756,
+     "standard_rule": 0.9085365853658537,
+     "unchanged": 0.06707317073170732
+    }
+   },
+   "reference_standard_compatible": {
+    "cases": 566,
+    "worlds": 88,
+    "world_ap1": {
+     "correct": 0.9280035335689046,
+     "standard_rule": 0.9280035335689046,
+     "unchanged": 0.15371024734982333
+    },
+    "world_on": {
+     "correct": 0.8820671378091873,
+     "standard_rule": 0.8820671378091873,
+     "unchanged": 0.19037102473498232
+    }
+   }
+  },
+  "cow": {
+   "same_le8": {
+    "cases": 45,
+    "worlds": 15,
+    "world_ap1": {
+     "correct": 0.011111111111111112,
+     "standard_rule": 0.2,
+     "unchanged": 0.7333333333333333
+    },
+    "world_on": {
+     "correct": 0.005555555555555556,
+     "standard_rule": 0.17777777777777778,
+     "unchanged": 0.7444444444444445
+    }
+   },
+   "same_9_64": {
+    "cases": 180,
+    "worlds": 21,
+    "world_ap1": {
+     "correct": 0.002777777777777778,
+     "standard_rule": 0.21944444444444444,
+     "unchanged": 0.7083333333333334
+    },
+    "world_on": {
+     "correct": 0.004166666666666667,
+     "standard_rule": 0.15833333333333333,
+     "unchanged": 0.7583333333333333
+    }
+   },
+   "same_gt64": {
+    "cases": 277,
+    "worlds": 27,
+    "world_ap1": {
+     "correct": 0.0036101083032490976,
+     "standard_rule": 0.26624548736462095,
+     "unchanged": 0.6877256317689531
+    },
+    "world_on": {
+     "correct": 0.0036101083032490976,
+     "standard_rule": 0.19494584837545126,
+     "unchanged": 0.7536101083032491
+    }
+   },
+   "earlier_life_only": {
+    "cases": 187,
+    "worlds": 32,
+    "world_ap1": {
+     "correct": 0.0,
+     "standard_rule": 0.2927807486631016,
+     "unchanged": 0.6737967914438503
+    },
+    "world_on": {
+     "correct": 0.004010695187165776,
+     "standard_rule": 0.1751336898395722,
+     "unchanged": 0.7780748663101604
+    }
+   },
+   "none": {
+    "cases": 29,
+    "worlds": 23,
+    "world_ap1": {
+     "correct": 0.017241379310344827,
+     "standard_rule": 0.35344827586206895,
+     "unchanged": 0.6120689655172413
+    },
+    "world_on": {
+     "correct": 0.017241379310344827,
+     "standard_rule": 0.27586206896551724,
+     "unchanged": 0.6810344827586207
+    }
+   },
+   "reference_standard_compatible": {
+    "cases": 206,
+    "worlds": 77,
+    "world_ap1": {
+     "correct": 0.4186893203883495,
+     "standard_rule": 0.4186893203883495,
+     "unchanged": 0.6856796116504854
+    },
+    "world_on": {
+     "correct": 0.2949029126213592,
+     "standard_rule": 0.2949029126213592,
+     "unchanged": 0.808252427184466
+    }
+   }
+  },
+  "plant": {
+   "same_9_64": {
+    "cases": 4,
+    "worlds": 4,
+    "world_ap1": {
+     "correct": 0.0,
+     "standard_rule": 0.0,
+     "unchanged": 1.0
+    },
+    "world_on": {
+     "correct": 0.0,
+     "standard_rule": 0.0,
+     "unchanged": 1.0
+    }
+   },
+   "same_gt64": {
+    "cases": 10,
+    "worlds": 6,
+    "world_ap1": {
+     "correct": 0.0,
+     "standard_rule": 0.025,
+     "unchanged": 0.925
+    },
+    "world_on": {
+     "correct": 0.0,
+     "standard_rule": 0.05,
+     "unchanged": 0.875
+    }
+   },
+   "earlier_life_only": {
+    "cases": 31,
+    "worlds": 13,
+    "world_ap1": {
+     "correct": 0.0,
+     "standard_rule": 0.0,
+     "unchanged": 0.9838709677419355
+    },
+    "world_on": {
+     "correct": 0.008064516129032258,
+     "standard_rule": 0.008064516129032258,
+     "unchanged": 0.9596774193548387
+    }
+   },
+   "none": {
+    "cases": 27,
+    "worlds": 22,
+    "world_ap1": {
+     "correct": 0.027777777777777776,
+     "standard_rule": 0.0,
+     "unchanged": 0.9351851851851852
+    },
+    "world_on": {
+     "correct": 0.037037037037037035,
+     "standard_rule": 0.0,
+     "unchanged": 0.9259259259259259
+    }
+   },
+   "reference_standard_compatible": {
+    "cases": 72,
+    "worlds": 57,
+    "world_ap1": {
+     "correct": 0.3645833333333333,
+     "standard_rule": 0.3645833333333333,
+     "unchanged": 0.9479166666666666
+    },
+    "world_on": {
+     "correct": 0.3645833333333333,
+     "standard_rule": 0.3645833333333333,
+     "unchanged": 0.9340277777777778
+    }
+   }
+  }
+ }
+}

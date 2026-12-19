@@ -144,6 +144,11 @@ separate them (as planned).
 
 ## Limits
 
+*Conditioning (Codex, [CONDITIONING.md](../20261219_phase4/CONDITIONING.md)):* this evaluation and the world
+reader's own training task used Phase 2's context code (7/8 signal at step index 2; AP1 uses step 3). The resource
+counters re-scored with AP1's code move by 0.6 points or less ([memory demand](../20261219_memory_demand/RESULTS.md));
+the panels were not re-run.
+
 One run, one seed, no control. The eye, perception, denoiser and heads were frozen and gaze followed the archived tape.
 The world's reader trained only through its own task (forward-only in the chunked pass). 8 streams instead of AP1's
 16. The read's age profile and the forced-switch internals are post-hoc readings on 4 and 1 worlds.

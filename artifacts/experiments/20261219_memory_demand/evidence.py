@@ -3,8 +3,11 @@ the yield is: earlier in the same life (by age), only in an earlier life, or now
 interaction is scored with Phase 3's harness (evaluate.frames, trained world reader, 4 paired draws), from AP1's
 beliefs and from Phase 3's fine-tuned beliefs (read on).
 
-    PYTHONPATH=. python artifacts/experiments/20261219_memory_demand/evidence.py [worlds...]
-    python artifacts/experiments/20261219_memory_demand/evidence.py summary
+    PYTHONPATH=. python artifacts/experiments/20261219_memory_demand/evidence.py [--canonical] [worlds...]
+    python artifacts/experiments/20261219_memory_demand/evidence.py summary [--canonical]
+
+--canonical: the context frames get AP1's code for the 7/8 signal (step index 3, saccade/train.py) instead of the
+Phase 2 harness's step index 2 (Codex, 20261219_phase4/CONDITIONING.md; same patch as its canonical.py).
 """
 
 import functools
@@ -21,6 +24,7 @@ DATA = Path.home() / ".cache/saccade_runs/20261218_request_context/data"
 LABELS = ROOT / "artifacts/experiments/20261218_request_audit/run"
 LAW = {"drink": "water_drink", "cow": "cow_food", "plant": "plant_food"}
 OUT = HERE / "run"
+TAG = "canonical" if "--canonical" in sys.argv else "evidence"
 
 
 @functools.lru_cache(maxsize=None)
@@ -66,6 +70,10 @@ def run(worlds):
     sys.path.insert(0, str(ROOT / "artifacts/experiments/20261218_memory_in_belief"))
     import evaluate as E
     from evaluate import MM, R, S, torch
+    if TAG == "canonical":
+        code = E.M.shortcut_code
+        E.M.shortcut_code = lambda s, e, k: code(s, 3 if (s, e, k) == (7, 2, 8) else e, k)
+        assert E.M.shortcut_code(7, 2, 8) == 34 and E.M.shortcut_code(6, 2, 8) == 24
     m, head, old, original, tuned, _ = E.models(str(ROOT / CFG["checkpoint"]))
     read = S.load_reader(S.READER, S.CK, E.DEV)
     dec = E.decoders()
@@ -73,7 +81,7 @@ def run(worlds):
     weights = {"ap1": original, "on": tuned}
     OUT.mkdir(exist_ok=True)
     for w in worlds:
-        dst = OUT / f"evidence_{w}.npz"
+        dst = OUT / f"{TAG}_{w}.npz"
         cs = chosen(w)
         if dst.exists() or not cs:
             continue
@@ -104,7 +112,7 @@ def run(worlds):
 
 
 def summary():
-    z = [dict(np.load(f)) for f in sorted(OUT.glob("evidence_*.npz"))]
+    z = [dict(np.load(f)) for f in sorted(OUT.glob(f"{TAG}_[0-9]*.npz"))]
     c = {k: np.concatenate([f[k] for f in z], axis=2 if k == "pred" else 0) for k in z[0] if k != "arms"}
     arms = list(z[0]["arms"])
     gap = c["gap"]
@@ -124,12 +132,13 @@ def summary():
                 row[a] = {"correct": float((p == c["after"][m]).mean()), "standard_rule": float((p == c["std"][m]).mean()),
                           "unchanged": float((p == c["before"][m]).mean())}
             res["by_type"][typ][name] = row
-    (HERE / "evidence.json").write_text(json.dumps(res, indent=1) + "\n")
+    (HERE / f"{TAG}.json").write_text(json.dumps(res, indent=1) + "\n")
     return res
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["summary"]:
+    args = [a for a in sys.argv[1:] if a != "--canonical"]
+    if args == ["summary"]:
         print(json.dumps(summary(), indent=1))
     else:
-        run([int(a) for a in sys.argv[1:]] or list(range(CFG["worlds"][0], CFG["worlds"][1] + 1)))
+        run([int(a) for a in args] or list(range(CFG["worlds"][0], CFG["worlds"][1] + 1)))

@@ -201,7 +201,7 @@ def chosen(rows, times, x):
 
 
 @torch.no_grad()
-def teach(b, live, rows, seed, alternatives=4, flip=False):
+def teach(b, live, rows, seed, alternatives=4, flip=False, test_windows=None):
     """Counterfactual crops. The branch redoes belief, then the spatial request for its *own* updated prior."""
     a = b.agent
     m = a.m
@@ -237,6 +237,9 @@ def teach(b, live, rows, seed, alternatives=4, flip=False):
             pos[:, :8],
         )
         windows = torch.rand((len(rows), 49), generator=rng, device=DEV).argsort(-1)[:, :alternatives]
+        if test_windows is not None:
+            assert windows.shape == test_windows.shape
+            windows = test_windows
         if flip:
             windows = windows.flip(1)
         probe = e.centres[torch.randint(49, (len(rows),), generator=rng, device=DEV)]

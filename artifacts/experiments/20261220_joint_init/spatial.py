@@ -77,7 +77,19 @@ class Spatial:
         k = h.key(inputs) + h.clock(time)
         q = h.query(hid.float()).flatten(0, 1)
         z = (q.reshape(-1, H, h.d)[c].float() * k.float().reshape(-1, H, h.d)).sum(-1) / h.d**0.5
-        z = z + extra[c // len(self.slots), e]
+        src = e
+        if "rotate" in self.agent.disable:
+            # Evaluation only. Rotate just the added score among legal old rows for that address.
+            counts = w.count
+            count_old = torch.segment_reduce((w.age > 8).float(), "sum", lengths=counts).long()
+            start = (counts.cumsum(0) - counts)[c]
+            n = count_old[c].clamp_min(1)
+            idx = torch.arange(len(e), device=e.device)
+            perm = torch.where(w.age > 8, start + (idx - start + n // 2) % n, idx)
+            if self.agent.check:
+                assert torch.equal(c, c[perm]) and torch.equal(w.age > 8, w.age[perm] > 8)
+            src = e[perm]
+        z = z + extra[c // len(self.slots), src]
         null = h.miss(q).float()[:, : h.soft]
 
         def reduce(x, how="sum"):

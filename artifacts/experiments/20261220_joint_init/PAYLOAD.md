@@ -1,0 +1,5 @@
+# Follow-up after the direct increment results
+
+The active trial stores raw endpoints, while each belief or eye reader projects its values. Observed changes are easier to decode from a difference than from a pair. Does this still hold with the actual trained value weights, when the address is given perfectly? Evaluate both readers under identical real endpoint inputs, source labels, train/test split and two decoder initializations as in extra.py.
+
+Keep the learned widths. Test the trained projection at the true source before weighting, and the downstream projection with all heads on that same source. As a diagnostic only, apply the same second-endpoint weights to both peripheries and subtract. Try this both with all other inputs kept and with the periphery in isolation, and test the learned sensory prediction residual at that width. This is an information audit at ideal supplied access. It cannot show use by the eye, Mamba or predicted scene. It does not change any pilot or add a learning objective to Saccade.

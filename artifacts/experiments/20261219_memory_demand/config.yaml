@@ -1,0 +1,22 @@
+# Memory demand in the data (PLAN.md). Measurements only; nothing is trained.
+evidence:
+  checkpoint: artifacts/experiments/20261218_memory_in_belief/run/final_1800.pt   # Phase 3's trained weights; AP1's
+                                          # original belief weights come from the same load (evaluate.models)
+  worlds: [216, 311]                      # the fresh worlds of Phase 3's evaluation, never trained on
+  standard: {drink: 1, cow: 6, plant: 4}  # Classic's yields (craftax_classic game_logic; 20261217 laws.py check)
+  cap: 9                                  # counters are capped at 9 (Classic)
+  min_context: 8                          # the live context needs 8 frames of this life (Phase 3 evaluate.py)
+  reference_every: 8                      # standard-compatible events kept as the harness's positive reference: 1 in 8
+  rows_per_call: 16                       # rows per frames() call (memory)
+  gap_bins: [8, 64]                       # same-life evidence age: <= 8 (inside the world's 8-frame context), 9-64, > 64
+
+expert:
+  params: d4_mamba_jepa/artifacts/expert/ppo_expert_v2.msgpack   # support-v2's player (artifacts/collect_support.py)
+  layer: 512
+  env: Craftax-Classic-Symbolic-v1        # the expert's own observation
+  epsilon: 0.1                            # the corpus's most competent player (support-v2; 20261217 RESULTS)
+  envs: 32
+  steps: 1000                             # ε 0.1 lives average 668 steps (20261217 RESULTS, section C)
+  windows: [0, 1, 4, 16, 64, 256]         # history the truncated policy sees: its state restarts k steps back
+  chunk: 1024                             # windows per batched call (CPU memory)
+  seed: 19121

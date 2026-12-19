@@ -17202,3 +17202,9 @@ Protocol f2672375 and lock 55c90558. Three matched direct-query pairs on the 49-
 Scope 6024f388, lock 108525d4. 96 previously unseen persistent worlds, 845 paired moments. The frozen delayed chooser failed to beat v3521. Supplying the relevant entry let all three query fits recover a 37-step-old gaze location while free search failed. Removing the fine residual helps the experimental Phase 3 spatial interface and has no established benefit for native AP1. Across identical opening histories, Phase 3 with physical-only delivery lowered both physical and fine flow errors about 8% against intact AP1. One seed, frozen reader substitution. Two AP1 continuations of 256 updates with matched extra replay compared detached reconstruction history to factual history. No 32-step energy gain on 256 random-command DEV games and reduced creature counts. The 128 lower-noise games are secondary. Keep both interventions experimental. No canonical changes.
 
 [Results and limitations](20261219_phase4_sword/RESULTS.md) · [Joint proposal review](20261219_phase4_sword/REVIEW.md) · [Reproduction](20261219_phase4_sword/METHODS.md)
+
+### 2026-12-20 · Retrieval in belief, gaze and physical prediction
+
+Plans 2f150a0a and 09019f58. Matched readers on legal histories, paired content questions, spatial interventions on 478 returns, gradients on 752 opportunities and fresh predictive head fits. Relative time, normalized comparison and the response's interaction with each window separate temporal access from use. Cue-aligned initialization supported content recall at fixed width. These are instructed capabilities. No extra gaze query passed the natural objective. Direct physical access still dominates terrain prediction. No canonical changes or permanent diagnostic losses.
+
+[Results](20261220_retrieval/RESULTS.md) · [Content tests](20261220_retrieval/CONTENT.md) · [Methods and reproduction](20261220_retrieval/METHODS.md)

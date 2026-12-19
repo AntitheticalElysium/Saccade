@@ -9,14 +9,13 @@ P = ROOT.parent
 OLD = P / "20261219_phase4"
 sys.path.insert(0, str(OLD))
 from fresh import gpu_check
-from saccade import data as D, train as T, model as M
+from saccade import data as D, model as M
 
 
 @torch.no_grad()
 def run():
     gpu_check()
     torch.cuda.set_per_process_memory_fraction(0.51)
-    from importlib import import_module
 
     sys.path.insert(0, str(P / "20261218_memory_in_belief"))
     import memory_model as mm

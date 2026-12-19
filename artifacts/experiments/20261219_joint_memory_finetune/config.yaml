@@ -1,0 +1,63 @@
+# Joint memory fine-tune (PLAN.md). Two arms, identical except how the world's place read reaches the fine tokens.
+# Everything not listed here is Phase 3's (../20261218_memory_in_belief/config.yaml), so the frozen-world run is the
+# reference with the same data order.
+
+checkpoint: artifacts/saccade_ap1/p1_world1/ckpt_10.pt      # AP1 world 1, final (update 15,625); AdamW moments continue
+start_from: ap1                    # AP1's own weights, a fresh zero-initialised read. Not Phase 3's trained read: its
+                                   # softmax heads closed (empty 99.6-99.99%) and one head is a delay line
+world_reader:
+  init: artifacts/experiments/20261218_request_context/run/chunk_1812_at1152.pt   # Phase 3's starting reader (same as
+  arm_index: 1                                                                       # Phase 3: comparable start)
+  lr: 2.0e-4                       # Phase 3
+  weight_decay: 0.002              # Phase 3
+  training: own_task               # Phase 2's first-step prediction on the natural mix (8 present + 4 cold, all 81
+                                   # cells), as Phase 3. Forward only in AP1's pass (memory_model.WorldReads under no_grad):
+                                   # back-propagating AP1's losses into it means keeping every frame's candidate set
+                                   # (82 slots x 512 frames) for the backward pass, unmeasured on 6 GB. The denoiser's side of
+                                   # the interface (place.read_in, place.gate) trains with the denoiser
+  context_code: canonical          # 7/8 signal at step index 3, as AP1 trains (saccade/train.py); Phase 2/3 used step 2
+                                   # (Codex, 20261219_phase4/CONDITIONING.md)
+
+trainable:                         # requires_grad; AP1's param groups and moments continue (fine-tunes continue the optimizer)
+  - belief                         # Mamba, its projections and the read (4.9M)
+  - denoiser                       # 11.7M; the four World-T3 stores in it are unused (the world reader replaces place.run)
+  - outcome                        # reward, continuation and forecast heads (0.79M)
+  - tsp                            # glimpse prediction head, G2 (0.24M)
+  - pixels                         # pixel decoder, G2's reconstruction (0.15M)
+frozen:
+  - perception                     # inputs are the archived tokens (the frozen encoders reproduce them); raw frames unstored
+  - eye                            # not part of this model; gaze follows the archived tape, crops re-rendered (Phase 3 prep)
+
+arms:
+  canonical:                       # the place read enters coarse and fine tokens (saccade/model.py Place.inject)
+    fine_read: keep
+  coarse_only:                     # Codex (20261219_phase4/RESULTS.md, transfer.py): the read at the 9 fine positions
+    fine_read: zero                # (81-89) is set to zero before inject; coarse (0-80) and lighting (90-) kept. The fine
+                                   # tokens get place evidence only through attention to the coarse tokens
+
+optimizer:
+  ap1_groups_lr: 1.0e-5            # AP1's final rate (1e-4 x min ratio 0.1), constant, x each group's lr_scale (Phase 3)
+  read_lr: 1.5e-4                  # Phase 3 (AGENT.md: 15x the backbone's final rate; World-T3 App. C.3)
+  read_warmup: 60
+  read_floor: 0.1
+  weight_decay: 0.01
+  grad_clip: 1.0
+
+data:                              # Phase 3's: 192 persistent training worlds (half with varied water/cow/plant yields),
+  order_seed: 18120                # 8 streams x 64 steps + prefix 8, the same stream order
+training:
+  updates: 1800                    # Phase 3's length, one pass (~0.92M frames)
+  save_every: 600
+
+evaluation:
+  worlds: [216, 311]               # fresh, never trained on
+  heldout_chunks: all              # AP1's own losses on every 64-frame chunk of every fresh world (the stores and carries
+                                   # advance through the same pass, so scoring a subset would save nothing)
+  noise: paired                    # the same loss noise for every switch and arm (seed per world and chunk)
+  switches: [on, off, causal_shuffle]   # causal shuffle: each query's legal entries rotated among themselves by a
+                                   # random nonzero offset (Codex, 20261219_belief_audit/METHODS.md); addresses kept
+  references: [ap1_world1, phase3] # same held-out losses, same noise
+  tolerance: 0.01                  # "costs nothing" = upper 95% bound of (on - off) held-out total AP1 loss <= +1% of
+                                   # AP1 world 1's; the same bound guards the coarse part of G1 between arms. A choice
+                                   # for review, not from a source
+  bootstrap: 10000                 # whole-world resamples (Phase 2 analyze.py)

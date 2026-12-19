@@ -28,3 +28,22 @@ Same data, pairs, seeds (9123-25), optimizer (AdamW 0.002, batch 128, clip 1), b
 | Test 2 flat through 60 epochs | That the failure is a short-budget artifact. |
 
 Accuracy is individual answers on the 6,688 DEV questions. Both-right and peak target mass are reported beside it. No follow-up is queued from these results.
+
+## Amendment, 10:58, before the amended fits
+
+**The harness check referenced the wrong width.** Codex's 97.4 / 98.8 / 98.1% is the 32-per-head arm (`pairedwide`). The 8-per-head paired arm, which I ran, gave 83.1 / 50 / 50% in Codex's fits. My CPU fp32 rerun of 8-per-head paired, seed 9123, gave 50.0% after 12 epochs, with 0.41 of the best head's weight on the target: the address was largely right, and the readout never learned. 8-per-head independent with legible evidence, seed 9123, also stayed at 50.0% (peak target weight 0.13). Both narrow fits are kept in `narrow.json`. I stopped the narrow runs: aligned initialisation is only robust at 32 per head, so the decisive comparison is there.
+
+**A third factor the probe sets to zero twice.** The probe decoder's last layer and the read's output projection are both initialised at zero. On paired questions with opposite answers and an identical current state, every parameter's expected gradient at initialisation is then exactly zero, and leaving that point depends on batch noise. Phase 3 had one zero, the output projection, feeding a trained network.
+
+Amended tests, all at 32 per head, 12 epochs, 3 seeds unless stated:
+
+0. Harness: `pairedwide`, seed 9123. Expect about 97%.
+1. Legible evidence: `separatewidefocus`.
+2. Time: `separatewide`, 60 epochs, every 6.
+3. One zero: `separatewidelive` (probe decoder's last layer at its default draw, own seed) and `separatewidefocuslive` (both changes).
+
+| Result | Rules out |
+|---|---|
+| 3 succeeds with full evidence | That Codex's independent failure needs anything beyond the probe's double-zero readout |
+| Only the combined arm succeeds | That alignment is necessary once evidence is legible and the readout is live. Both of those are needed instead |
+| Nothing succeeds, and 2 stays flat | My competing explanation. The address cannot be learned from scratch here, as Codex says |

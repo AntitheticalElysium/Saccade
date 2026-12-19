@@ -82,11 +82,16 @@ def build(arm, seed):
     torch.manual_seed(seed)
     m = R.Belief(arm)
     m.cue = nn.Embedding(17, 128)
-    m.Q, m.K = nn.Embedding(17, 32), nn.Embedding(17, 32)
+    width = 128 if "wide" in arm else 32                                 # 4 heads x 32 or x 8
+    m.Q, m.K = nn.Embedding(17, width), nn.Embedding(17, width)
     if arm.startswith("paired"):
         m.K.weight.data.copy_(m.Q.weight.data)
     m.time = nn.Linear(32, 4 * 32, bias=False)
     nn.init.zeros_(m.time.weight)
+    if "live" in arm:                                                    # amendment: probe decoder's last layer at its
+        with torch.random.fork_rng(devices=[]):                          # default draw (its own seed), the read's output
+            torch.manual_seed(seed + 1)                                  # projection still zero: one zero, as Phase 3
+            m.decoder[-1].reset_parameters()
     return m
 
 
@@ -135,7 +140,7 @@ def fit(tr, te, ct, cv, arm, seed, epochs, every):
 
 
 def main():
-    group = sys.argv[1]                                                  # "legible" (tests 0, 1) or "time" (test 2)
+    group = sys.argv[1]                                                  # "legible" (tests 0, 1, 3) or "time" (test 2)
     torch.set_num_threads(5)
     smoke = "--smoke" in sys.argv
     OUT = HERE / f"{group}.json"
@@ -144,8 +149,9 @@ def main():
     print("pairs", ct.shape[1], cv.shape[1], flush=True)
     if smoke:
         ct = ct[:, :1280]
-    runs = {"legible": [("paired", 9123, 12, 12)] + [("separatefocus", s, 12, 3) for s in R.SEEDS],
-            "time": [("separate", s, 60, 6) for s in R.SEEDS]}[group]
+    runs = {"legible": [("pairedwide", 9123, 12, 12)]
+            + [(a, s, 12, 3) for a in ("separatewidefocus", "separatewidelive", "separatewidefocuslive") for s in R.SEEDS],
+            "time": [("separatewide", s, 60, 6) for s in R.SEEDS]}[group]
     out = json.loads(OUT.read_text()) if OUT.exists() and not smoke else {}
     for arm, seed, epochs, every in runs[:1] if smoke else runs:
         name = f"{arm}_{seed}_{epochs}"

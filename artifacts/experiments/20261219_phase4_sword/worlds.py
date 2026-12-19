@@ -1,7 +1,7 @@
 """Reuse the tested pilot at new indices with a new output directory. All monkeypatches are process local."""
 
 from pathlib import Path
-import sys, json, numpy as np, time, gc
+import sys, json, time, gc
 
 HERE = Path(__file__).resolve().parent
 RUN = HERE / "run"
@@ -56,7 +56,11 @@ def indices(*args):
 
 
 def main():
+    from saccade import data as sensor
+
     for task in sys.argv[1:]:
+        if task in ("replay", "features", "grade") and sys.modules.get("replay") is sensor.RP:
+            del sys.modules["replay"]
         sys.path.insert(0, str(STUDY))
         tic = time.monotonic()
         if task == "collect":

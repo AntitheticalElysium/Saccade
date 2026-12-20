@@ -61,4 +61,31 @@ Readings on held-out worlds, with paired noise and 10,000 whole-world resamples:
 
 ## Stage C: the test
 
-Specified and committed after Stage B: the episodic read in the same recipe, judged against the control and the oracle. "Costs nothing where unneeded" is judged on standard worlds. "Used where the need exists" is judged by the share of the oracle's gain it recovers, by evidence class, with the read's source switches.
+Written before Stage B's readings; launched only if Stage B passes.
+
+**Arm `read`:** Stage B's recipe unchanged (corpus, data order, 1,800 updates, trainable set, AP1's optimizer state, physical-only place injection, frozen world reader), plus Phase 3's read in Mamba: between mixers 3 and 4 of 6, its store holding the world's transitions with keys rebuilt from current weights, readable from t − 5 within the life and in full from earlier lives (EYE_AND_MEMORY.md). New parameters take the oracle's group: new LR, warmup and cosine floor. The read differs from Phase 3's in five ways, each from a source:
+
+1. **No output bias; output map at zero.** It cannot inject a constant. In 20261220_joint_init the eye's FiLM path learned a common offset.
+2. **Half of each head's value channels start as the difference of the two observations** (W_after = −W_before; Codex's PAYLOAD, 20261220_joint_init). A clock tick is a one-cell change, and a difference makes it legible. In 20261220_retrieval_learnability, legible evidence learned where raw transitions did not.
+3. **Unit-norm queries and keys** (Henry et al. 2020), plus a learned function of each entry's age added to the logits (relative-position terms, Shaw et al. 2018; Codex's timing basis). The age map starts at zero.
+4. **The entry's age in its answer** (an episode's "when"). Its map starts at zero. A clock period is an interval.
+5. **The belief at encoding in its answer.** EYE_AND_MEMORY.md stores it with each encounter. Retrieval reinstates the state at encoding (Howard & Kahana 2002), and MERLIN stores its posterior. Its columns start at zero.
+
+**Readings,** on Stage B's held-out worlds, with the same paired noise and bootstrap:
+
+1. **Costs nothing where unneeded:** read/control on each G1 component on standard worlds, against Stage B's ≤1% guard.
+2. **Used where the need exists:**
+   - read/control error at law-stake cells, overall and by evidence class;
+   - the share of the oracle's gain the read recovers, by class.
+3. **Source dependence:** the trained read evaluated with its store denied, and separately with earlier lives denied, on varied worlds. Denied, the read's output is exactly zero, so the network is otherwise identical. This separates "the read retrieves the evidence" from "the network co-adapted around a read".
+   - Retrieval: denied/on > 1 at law-stake cells.
+   - Cross-life retrieval: earlier-lives-denied/on > 1 at earlier-life cells, and ≈ 1 at within-life cells.
+4. **The read's statistics in the training log:** residual size relative to the stream, weight on the empty slot, weight on earlier lives.
+
+**What each outcome rules out:**
+
+- **A gain that disappears when the store is denied, with the earlier-life part gone without earlier lives:** rules out "the read cannot be learned in AP1's recipe".
+- **No gain while the oracle passed:** rules out absent demand as the cause of Phase 3's and the pilot's nulls, and puts the failure in the read's learning.
+- **A gain that survives the denied store:** co-adaptation, not retrieval.
+
+I report readings. Architecture decisions are made together.

@@ -269,6 +269,7 @@ def main(arm, updates=None):
             rec = {"k": k, "update": update, "frames": frames, "grad_norm": gn,
                    **{kk: float(np.mean([lg[kk] for lg in logs])) for kk in logs[0]},
                    "oracle_norm": float(m.belief.oracle.weight.norm()) if m.belief.oracle is not None else 0.0,
+                   **({f"read_{kk}": float(v.float().mean()) for kk, v in m.belief.store.stats.items()} if m.belief.read is not None else {}),
                    "worlds": [int(st.world) for st in streams], "sec": (time.time() - tic) / (k + 1),
                    "peak_gib": torch.cuda.max_memory_allocated() / 2**30}
             log.write(json.dumps(rec) + "\n")

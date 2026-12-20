@@ -1,0 +1,459 @@
+{
+ "all21": {
+  "positions": 240000,
+  "laws": {
+   "cow_food": {
+    "window": {
+     "events_per_1k": 0.020833333333333332,
+     "stake_per_position": 1.0269352157289783e-07
+    },
+    "life": {
+     "events_per_1k": 1.1916666666666667,
+     "stake_per_position": 9.760635001778913e-06
+    },
+    "earlier_life": {
+     "events_per_1k": 0.7041666666666667,
+     "stake_per_position": 5.247435501466195e-06
+    },
+    "none": {
+     "events_per_1k": 0.15,
+     "stake_per_position": 8.776572513549278e-07
+    },
+    "memory_stake": 1.5008070503245107e-05
+   },
+   "water_drink": {
+    "window": {
+     "events_per_1k": 1.4833333333333334,
+     "stake_per_position": 1.7662818783234496e-05
+    },
+    "life": {
+     "events_per_1k": 2.1958333333333333,
+     "stake_per_position": 2.182337953612053e-05
+    },
+    "earlier_life": {
+     "events_per_1k": 1.1625,
+     "stake_per_position": 1.0940697882324457e-05
+    },
+    "none": {
+     "events_per_1k": 0.14166666666666666,
+     "stake_per_position": 1.4154648592617983e-06
+    },
+    "memory_stake": 3.2764077418444987e-05
+   },
+   "plant_food": {
+    "window": {
+     "events_per_1k": 0.0125,
+     "stake_per_position": 9.01112740393728e-08
+    },
+    "life": {
+     "events_per_1k": 0.09166666666666666,
+     "stake_per_position": 5.902108687829847e-07
+    },
+    "earlier_life": {
+     "events_per_1k": 0.26666666666666666,
+     "stake_per_position": 1.9329513190314174e-06
+    },
+    "none": {
+     "events_per_1k": 0.12083333333333333,
+     "stake_per_position": 8.859366576264923e-07
+    },
+    "memory_stake": 2.523162187814402e-06
+   },
+   "hunger_period": {
+    "window": {
+     "events_per_1k": 93.68333333333334,
+     "stake_per_position": 0.0008329481491382467
+    },
+    "life": {
+     "events_per_1k": 26.416666666666668,
+     "stake_per_position": 0.00027668403624750985
+    },
+    "earlier_life": {
+     "events_per_1k": 4.841666666666667,
+     "stake_per_position": 1.7274066368311953e-05
+    },
+    "none": {
+     "events_per_1k": 0.1625,
+     "stake_per_position": 5.731548803548019e-07
+    },
+    "memory_stake": 0.0002939581026158218
+   },
+   "thirst_period": {
+    "window": {
+     "events_per_1k": 103.89583333333333,
+     "stake_per_position": 0.0010678174116968875
+    },
+    "life": {
+     "events_per_1k": 29.225,
+     "stake_per_position": 0.00034507293116378907
+    },
+    "earlier_life": {
+     "events_per_1k": 4.325,
+     "stake_per_position": 1.9075519632315265e-05
+    },
+    "none": {
+     "events_per_1k": 0.15,
+     "stake_per_position": 6.576123996637761e-07
+    },
+    "memory_stake": 0.00036414845079610434
+   },
+   "fatigue_period": {
+    "window": {
+     "events_per_1k": 86.175,
+     "stake_per_position": 0.0007067317202842484
+    },
+    "life": {
+     "events_per_1k": 20.720833333333335,
+     "stake_per_position": 0.00022937255919775148
+    },
+    "earlier_life": {
+     "events_per_1k": 5.104166666666667,
+     "stake_per_position": 2.0955672355679174e-05
+    },
+    "none": {
+     "events_per_1k": 0.16666666666666666,
+     "stake_per_position": 6.855697215845187e-07
+    },
+    "memory_stake": 0.00025032823155343064
+   },
+   "recover_period": {
+    "window": {
+     "events_per_1k": 80.85416666666667,
+     "stake_per_position": 0.0007258634010659686
+    },
+    "life": {
+     "events_per_1k": 10.383333333333333,
+     "stake_per_position": 8.960269941987159e-05
+    },
+    "earlier_life": {
+     "events_per_1k": 3.9833333333333334,
+     "stake_per_position": 3.7927443925097275e-05
+    },
+    "none": {
+     "events_per_1k": 0.17916666666666667,
+     "stake_per_position": 1.762622707368185e-06
+    },
+    "memory_stake": 0.00012753014334496886
+   },
+   "zombie_damage": {
+    "window": {
+     "events_per_1k": 1.8,
+     "stake_per_position": 2.881715608527884e-05
+    },
+    "life": {
+     "events_per_1k": 4.195833333333334,
+     "stake_per_position": 5.1376067401724864e-05
+    },
+    "earlier_life": {
+     "events_per_1k": 4.166666666666667,
+     "stake_per_position": 6.043037450969375e-05
+    },
+    "none": {
+     "events_per_1k": 0.15833333333333333,
+     "stake_per_position": 1.829766079511804e-06
+    },
+    "memory_stake": 0.00011180644191141861
+   },
+   "zombie_sleep_damage": {
+    "window": {
+     "events_per_1k": 0.0125,
+     "stake_per_position": 2.476503374055028e-07
+    },
+    "life": {
+     "events_per_1k": 0.14166666666666666,
+     "stake_per_position": 2.3016710988789177e-06
+    },
+    "earlier_life": {
+     "events_per_1k": 1.0041666666666667,
+     "stake_per_position": 1.6277826782121942e-05
+    },
+    "none": {
+     "events_per_1k": 0.1375,
+     "stake_per_position": 2.4226266007948047e-06
+    },
+    "memory_stake": 1.857949788100086e-05
+   },
+   "arrow_damage": {
+    "window": {
+     "events_per_1k": 0.05416666666666667,
+     "stake_per_position": 8.030774867317329e-07
+    },
+    "life": {
+     "events_per_1k": 0.625,
+     "stake_per_position": 6.541203834543315e-06
+    },
+    "earlier_life": {
+     "events_per_1k": 0.7833333333333333,
+     "stake_per_position": 6.7154198128264394e-06
+    },
+    "none": {
+     "events_per_1k": 0.15833333333333333,
+     "stake_per_position": 1.3920204141565288e-06
+    },
+    "memory_stake": 1.3256623647369755e-05
+   },
+   "plant_ripe": {
+    "window": {
+     "events_per_1k": 53.145833333333336,
+     "stake_per_position": 0.00016152969116128296
+    },
+    "life": {
+     "events_per_1k": 0.5708333333333333,
+     "stake_per_position": 1.374249725064231e-06
+    },
+    "earlier_life": {
+     "events_per_1k": 1.15,
+     "stake_per_position": 2.968191706387794e-06
+    },
+    "none": {
+     "events_per_1k": 0.14166666666666666,
+     "stake_per_position": 2.7045947717473004e-07
+    },
+    "memory_stake": 4.342441431452025e-06
+   },
+   "day_length": {
+    "window": {
+     "events_per_1k": 781.9333333333333,
+     "stake_per_position": 0.00022906520167735925
+    },
+    "life": {
+     "events_per_1k": 4.329166666666667,
+     "stake_per_position": 2.815945368312976e-07
+    },
+    "earlier_life": {
+     "events_per_1k": 0.3333333333333333,
+     "stake_per_position": 1.1897812150266437e-08
+    },
+    "none": {
+     "events_per_1k": 0.17083333333333334,
+     "stake_per_position": 2.9352276942518074e-08
+    },
+    "memory_stake": 2.93492348981564e-07
+   },
+   "spawn_cow_chance": {
+    "window": {
+     "events_per_1k": 0.2708333333333333,
+     "stake_per_position": 1.9833076549790955e-07
+    },
+    "life": {
+     "events_per_1k": 2.3958333333333335,
+     "stake_per_position": 1.920121792084501e-06
+    },
+    "earlier_life": {
+     "events_per_1k": 2.3375,
+     "stake_per_position": 1.7688625468880069e-06
+    },
+    "none": {
+     "events_per_1k": 0.14166666666666666,
+     "stake_per_position": 1.3341907805685577e-07
+    },
+    "memory_stake": 3.688984338972508e-06
+   },
+   "spawn_zombie_base_chance": {
+    "window": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "life": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "earlier_life": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "none": {
+     "events_per_1k": 0.004166666666666667,
+     "stake_per_position": 5.569621563950022e-14
+    },
+    "memory_stake": 0.0
+   },
+   "spawn_zombie_night_chance": {
+    "window": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "life": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "earlier_life": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "none": {
+     "events_per_1k": 0.0125,
+     "stake_per_position": 3.9350528088685025e-13
+    },
+    "memory_stake": 0.0
+   },
+   "spawn_skeleton_chance": {
+    "window": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "life": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "earlier_life": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "none": {
+     "events_per_1k": 0.004166666666666667,
+     "stake_per_position": 4.196493523049109e-14
+    },
+    "memory_stake": 0.0
+   }
+  },
+  "later_lives": 1513,
+  "later_lives_with_earlier_life_event": 1506,
+  "memory_stake": 0.0012382277199790256,
+  "earlier_life_stake": 0.00020152636015429394,
+  "memory_share_of_reference": 0.18289922008552814
+ },
+ "yields": {
+  "positions": 240000,
+  "laws": {
+   "cow_food": {
+    "window": {
+     "events_per_1k": 0.05416666666666667,
+     "stake_per_position": 3.9407337123217685e-07
+    },
+    "life": {
+     "events_per_1k": 1.8,
+     "stake_per_position": 1.5078757844942932e-05
+    },
+    "earlier_life": {
+     "events_per_1k": 0.9,
+     "stake_per_position": 5.892328996560536e-06
+    },
+    "none": {
+     "events_per_1k": 0.15833333333333333,
+     "stake_per_position": 8.843554795021191e-07
+    },
+    "memory_stake": 2.0971086841503467e-05
+   },
+   "water_drink": {
+    "window": {
+     "events_per_1k": 0.9625,
+     "stake_per_position": 1.0797969527387371e-05
+    },
+    "life": {
+     "events_per_1k": 1.3875,
+     "stake_per_position": 1.4961431317108993e-05
+    },
+    "earlier_life": {
+     "events_per_1k": 0.9791666666666666,
+     "stake_per_position": 9.391478393808939e-06
+    },
+    "none": {
+     "events_per_1k": 0.12916666666666668,
+     "stake_per_position": 9.624667184349771e-07
+    },
+    "memory_stake": 2.435290971091793e-05
+   },
+   "plant_food": {
+    "window": {
+     "events_per_1k": 0.0,
+     "stake_per_position": 0.0
+    },
+    "life": {
+     "events_per_1k": 0.03333333333333333,
+     "stake_per_position": 3.7786775501444937e-07
+    },
+    "earlier_life": {
+     "events_per_1k": 0.1375,
+     "stake_per_position": 9.40744275188384e-07
+    },
+    "none": {
+     "events_per_1k": 0.10833333333333334,
+     "stake_per_position": 6.548071144303928e-07
+    },
+    "memory_stake": 1.3186120302028332e-06
+   }
+  },
+  "later_lives": 1008,
+  "later_lives_with_earlier_life_event": 361,
+  "memory_stake": 4.664260858262423e-05,
+  "earlier_life_stake": 1.622455166555786e-05,
+  "memory_share_of_reference": 0.006889602449427508
+ },
+ "selection": {
+  "laws": [
+   "thirst_period",
+   "hunger_period",
+   "fatigue_period",
+   "recover_period",
+   "zombie_damage"
+  ],
+  "covered": 0.926946919134702,
+  "ranked": [
+   [
+    "thirst_period",
+    0.00036414845079610434
+   ],
+   [
+    "hunger_period",
+    0.0002939581026158218
+   ],
+   [
+    "fatigue_period",
+    0.00025032823155343064
+   ],
+   [
+    "recover_period",
+    0.00012753014334496886
+   ],
+   [
+    "zombie_damage",
+    0.00011180644191141861
+   ],
+   [
+    "water_drink",
+    3.2764077418444987e-05
+   ],
+   [
+    "zombie_sleep_damage",
+    1.857949788100086e-05
+   ],
+   [
+    "cow_food",
+    1.5008070503245107e-05
+   ],
+   [
+    "arrow_damage",
+    1.3256623647369755e-05
+   ],
+   [
+    "plant_ripe",
+    4.342441431452025e-06
+   ],
+   [
+    "spawn_cow_chance",
+    3.688984338972508e-06
+   ],
+   [
+    "plant_food",
+    2.523162187814402e-06
+   ],
+   [
+    "day_length",
+    2.93492348981564e-07
+   ],
+   [
+    "spawn_zombie_base_chance",
+    0.0
+   ],
+   [
+    "spawn_zombie_night_chance",
+    0.0
+   ],
+   [
+    "spawn_skeleton_chance",
+    0.0
+   ]
+  ]
+ }
+}

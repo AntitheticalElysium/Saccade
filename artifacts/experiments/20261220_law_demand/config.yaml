@@ -1,0 +1,43 @@
+# Stage B/C fine-tunes (PLAN.md). Every value is Phase 3's (20261218_memory_in_belief/config.yaml) unless noted.
+
+checkpoint: artifacts/saccade_ap1/p1_world1/ckpt_10.pt     # AP1 world 1, final (update 15,625)
+world_reader:                            # frozen here (Codex's review of 20261219_joint_memory_finetune: its own-task step
+  phase3: artifacts/experiments/20261218_memory_in_belief/run/final_1800.pt   # would be a hidden second objective on a
+                                         # trainable denoiser); Phase 3's trained reader, forward only
+  injection: physical_only               # Codex 20261219_phase4/transfer.py: with this reader, the fine tokens' direct
+                                         # injection cost 30.7% fine error; zeroed in every arm alike
+
+data:
+  train_batches: [28, 29, 30, 31, 32, 33, 34, 35, 36]   # corpus.py, never-used keys; half the worlds varied
+  test_batches: [37, 38, 39, 40]
+  streams: 8                             # Phase 3 (6 GB card)
+  chunk_steps: 64
+  microbatches: 2
+  prefix: 8
+  order_seed: 18120                      # Phase 3's order seed, same for every arm
+
+training:
+  updates: 1800                          # Phase 3's budget (~0.85 pass over the 216 training worlds)
+  first_update: 15625                    # AP1's update count continues
+  world_seed: 1
+  save_every: 600
+  trainable: [belief, denoiser, outcome, tsp, pixels]   # perception and the eye stay frozen (the corpus carries the
+                                         # published eye's fixations); harmoniser as in Phase 3
+
+optimizer:                               # fine-tunes continue the optimizer: AP1's groups, final rate, moments
+  backbone_lr: 1.0e-5                    # AP1's final rate x each group's lr_scale (Phase 3's belief_lr)
+  new_lr: 1.5e-4                         # new modules (oracle projection, read): Phase 3's read_lr (World-T3 App. C.3)
+  new_warmup: 60
+  new_floor: 0.1
+  weight_decay: 0.01
+  grad_clip: 1.0
+
+oracle:                                  # diagnostic arm only (a supplied answer; nothing trained here is kept)
+  encoding: (value - standard) / (grid max - grid min), per selected law; zero in standard worlds
+  entry: percept_token                   # zero-initialised linear map added to every percept embedding (the point where
+                                         # an episodic read's answer enters Mamba in Phase 3)
+
+evaluation:
+  draws: 2                               # paired corruption: levels and noise seeded per world and chunk, same in every arm
+  bootstrap: 10000                       # whole-world resamples
+  stake_cell: 1.0e-4                     # a cell carries a law stake when its token difference exceeds this (demand.py)

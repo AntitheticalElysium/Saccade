@@ -33,7 +33,7 @@ def fit(mode, seed):
     head = Eye(mode)
     opt = torch.optim.AdamW(head.parameters(), lr=CFG["lr"], weight_decay=0.05)
     scene, cache = data("train")
-    propensity, dev_plan = proposals(mode, seed)
+    propensity, dev_plan = proposals(mode.removeprefix("end_"), seed)
     j = raw("train", "multi")[:, :, 0]
     np.testing.assert_allclose(j, raw("train", "outcome") + raw("train", "continuation"), atol=2e-6)
     y = torch.tensor(np.stack([j, raw("train", "visual")], -1)).float()
@@ -55,7 +55,11 @@ def fit(mode, seed):
         labels = y[b] if loc is None else y[b[:, None], loc]
         target = (labels - labels.mean(1, keepdim=True)) / scale
         inp = (x.float() - mu) / sd
-        pred = head(inp, None if mode == "plain" else cache[b], None if propensity is None else propensity[b])
+        pred = head(
+            inp,
+            None if mode == "plain" or mode.startswith("end_") else cache[b],
+            None if propensity is None else propensity[b],
+        )
         return (pred - pred.mean(1, keepdim=True) - target).square().mean()
 
     trace = []
@@ -84,7 +88,7 @@ def fit(mode, seed):
     assert k == 2592
     ck = dict(model=head.state_dict(), mean=mu, std=sd, scale=scale, seed=seed, mode=mode)
     torch.save(ck, RUN / f"{mode}{seed}_head.pt")
-    del cache, scene
+    cache = scene = None  # Drop memory maps after the final fit step.
     gc.collect()
     save(
         f"fit_{mode}{seed}",
@@ -102,7 +106,7 @@ def score(head, mode, plan, mu, sd, seed, file):
         tests += ["off"]
     if mode == "layer":
         tests += ["reverse", "late"]
-    if mode == "intent":
+    if mode in ("intent", "end_intent"):
         tests += ["wrong", "mean"]
     pout = {k: [] for k in tests}
     for tag in tests:

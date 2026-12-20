@@ -1,6 +1,6 @@
 """Only the deployed current-view physical pass. The corrected belief, crop and action target stay outside."""
 
-import time, sys, shutil, json, os
+import time, sys, shutil, json
 from pathlib import Path
 import numpy as np
 import torch

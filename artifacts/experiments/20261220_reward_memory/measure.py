@@ -3,7 +3,8 @@
 Codex's achievement ledger.
 
     PYTHONPATH=. MAMBA_DETERMINISTIC=1 python measure.py run [--smoke]
-    python measure.py summary
+    python measure.py summary | threats | span 64
+    PYTHONPATH=. MAMBA_DETERMINISTIC=1 python measure.py run --reset 64
 """
 
 import json
@@ -27,7 +28,7 @@ TIMES = [(0, 199), (200, 499), (500, 10**6)]
 
 
 @torch.no_grad()
-def run(smoke=False):
+def run(smoke=False, reset=0):
     OLD = import_module("artifacts.experiments.20261216_prospective_choice.lab")
     D, S, T = OLD.D, OLD.S, OLD.T
     dev = "cuda"
@@ -48,6 +49,8 @@ def run(smoke=False):
         carry = belief.initial(n, dev)
         record = m.record.zero(n, dev)
         for left in range(0, n_t[es].max(), 32):
+            if reset and left and left % reset == 0:                     # span-limited Mamba: back to its initial state
+                carry = belief.initial(n, dev)
             ticks = np.arange(left, left + 32)
             recs = [[(int(e), a + 1, int(t), *tape[offsets[e] + t]) if t < n_t[e] else None for t in ticks]
                     for a, e in enumerate(es)]
@@ -77,7 +80,8 @@ def run(smoke=False):
     RUN.mkdir(exist_ok=True)
     if not smoke:
         assert np.isfinite(logp).all() and np.isfinite(cont).all()
-    np.savez(RUN / ("smoke.npz" if smoke else "forecast.npz"), logp=logp, large=large, mean=mean, cont=cont)
+    name = "smoke" if smoke else f"forecast_reset{reset}" if reset else "forecast"
+    np.savez(RUN / f"{name}.npz", logp=logp, large=large, mean=mean, cont=cont)
 
 
 def boot(x, g, n=10000, seed=0):
@@ -158,8 +162,95 @@ def summary():
     return res
 
 
+def labels():
+    from saccade.eval import s1 as S
+    L = dict(np.load(S.LABELS / "s0_dev_labels.npz"))
+    n_t = L["ep_T"].astype(int)
+    st = np.r_[0, (n_t + 1).cumsum()[:-1]]
+    return L, n_t, st, np.concatenate([np.arange(s, s + n) for s, n in zip(st, n_t)]), np.concatenate([np.arange(n) for n in n_t])
+
+
+def threats():
+    """Damage and deaths by cause, sleep and night; the attacking zombie's visibility in the 8 steps before (view = 7 x 9
+    around the player, craftax_classic OBS_DIM; slot followed while its mask holds)."""
+    L, n_t, st, tr, t = labels()
+    z = np.load(RUN / "forecast.npz")
+    nll, cont = -z["logp"], z["cont"]
+    hp = L["s_body"][:, 0].astype(int)
+    dmg = hp[tr + 1] < hp[tr]
+    term = L["t_terminated"].astype(bool)
+    sleep, night = L["s_sleep"][tr].astype(bool), L["s_light"][tr] < 0.5
+    hit = (L["s_zombies_cd"][tr + 1] == 5) & L["s_zombies_m"][tr + 1].astype(bool)      # cooldown resets to 5 on attack
+    cause = np.where(hit.any(1), "zombie", np.where(hp[tr + 1] - hp[tr] <= -2, "arrow_or_other", "starvation"))
+    res = {"damage": int(dmg.sum()), "deaths": int(term.sum()), "causes": {},
+           "deaths_asleep": float(sleep[term].mean()), "deaths_night": float(night[term].mean()),
+           "cont_share_deaths": {"asleep": float(cont[term & sleep].sum() / cont.sum()),
+                                 "awake_night": float(cont[term & ~sleep & night].sum() / cont.sum()),
+                                 "awake_day": float(cont[term & ~sleep & ~night].sum() / cont.sum())}}
+    for c in ("zombie", "arrow_or_other", "starvation"):
+        s = dmg & (cause == c)
+        res["causes"][c] = {"events": int(s.sum()), "reward_nll_share": float(nll[s].sum() / nll.sum()),
+                            "asleep": float(sleep[s].mean()), "night": float(night[s].mean()), "deaths": int((s & term).sum())}
+    pos, zp, zm = L["s_pos"], L["s_zombies_p"], L["s_zombies_m"].astype(bool)
+    seen, out = [], []
+    for i in np.flatnonzero(dmg & (cause == "zombie")):
+        k, s0, e0 = np.flatnonzero(hit[i])[0], tr[i], tr[i] - t[i]
+        h = []
+        for j in range(9):
+            if s0 - j < e0 or not zm[s0 - j, k]:
+                break
+            d = np.abs(zp[s0 - j, k] - pos[s0 - j])
+            h.append(bool(d[0] <= 3 and d[1] <= 4))
+        seen.append(h[0] if h else False)
+        out.append(sum(not v for v in h[1:]))
+    out = np.array(out)
+    res["zombie_attacker"] = {"in_view_at_attack": float(np.mean(seen)), "out_of_view_some_prior_8": float((out >= 1).mean()),
+                              "out_of_view_all_prior_8": float((out >= 8).mean())}
+    (HERE / "threats.json").write_text(json.dumps(res, indent=1) + "\n")
+    return res
+
+
+def span(reset):
+    """PLAN follow-up: the span-limited replay against the intact one."""
+    L, n_t, st, tr, t = labels()
+    a, b = np.load(RUN / "forecast.npz"), np.load(RUN / f"forecast_reset{reset}.npz")
+    fired = np.load(LEDGER)["fired"].astype(bool)
+    game = np.repeat(np.arange(len(n_t)), n_t)
+    had = L["s_ach"][tr].astype(bool)
+    paid_at = np.full((len(t), 22), -1)
+    for e, (s, n) in enumerate(zip(st, n_t)):
+        ever = L["s_ach"][s + n].astype(bool)
+        paid_at[game == e] = np.where(ever, np.argmax(L["s_ach"][s + 1:s + n + 1].astype(bool), 0), -1)[None]
+    first_pay, repeat = fired & ~had, fired & had
+    cls = np.where(first_pay.any(1), 0, np.where(repeat.any(1), 1, 2))
+    since = t % reset                                                    # steps since the last reset (reset at multiples)
+    last = t - since
+    latest = np.where(repeat, paid_at, -1).max(1)                        # the most recent repeated payment
+    before = (cls == 1) & (latest < last) & (t >= reset)                 # its payment preceded the last reset
+    after = (cls == 1) & (latest >= last) & (t >= reset)
+    res = {"reset": reset, "reward_nll": {"intact": float(-a["logp"].sum()), "reset": float(-b["logp"].sum())},
+           "cont_bce": {"intact": float(a["cont"].sum()), "reset": float(b["cont"].sum())}, "by_time_since_reset": {}}
+    for lo in range(0, reset, 16):
+        w = (since >= lo) & (since < lo + 16)
+        row = {}
+        for name, s in (("paid_before_reset", before & w), ("paid_after_reset", after & w),
+                        ("first_payment", (cls == 0) & (t >= reset) & w)):
+            if s.sum() >= 30:
+                row[name] = {"intact": boot(a["large"][s], game[s]), "reset": boot(b["large"][s], game[s])}
+        res["by_time_since_reset"][f"{lo}-{lo + 15}"] = row
+    s = before
+    res["paid_before_reset_all"] = {"intact": boot(a["large"][s], game[s]), "reset": boot(b["large"][s], game[s]),
+                                    "nll_added_share": float((-b["logp"][s] + a["logp"][s]).sum() / -a["logp"].sum())}
+    (HERE / f"span{reset}.json").write_text(json.dumps(res, indent=1) + "\n")
+    return res
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "run":
-        run("--smoke" in sys.argv)
+        run("--smoke" in sys.argv, int(sys.argv[sys.argv.index("--reset") + 1]) if "--reset" in sys.argv else 0)
+    elif sys.argv[1] == "threats":
+        print(json.dumps(threats(), indent=1))
+    elif sys.argv[1] == "span":
+        print(json.dumps(span(int(sys.argv[2])), indent=1))
     else:
         print(json.dumps(summary(), indent=1))

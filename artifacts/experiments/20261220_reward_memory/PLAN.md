@@ -38,3 +38,34 @@ Each transition gets one class:
 - **A rise explained by type or game time:** rules out forgetting as the cause.
 
 No verdict on architecture; readings are reported for a joint decision.
+
+## Follow-up (user, same day): any situation where Mamba could use memory, and what if Mamba were cut off?
+
+**Game audit** (craftax_classic source). The hidden state that outlives the current frame:
+
+- achievements: reset at death; measured above;
+- the four accumulators: clocks, set aside by the user;
+- mob health and attack cooldowns: zombie 5 steps, skeleton 4;
+- mobs out of view: zombies chase within 10 cells and despawn beyond 14;
+- plant ripening: 600 steps after planting;
+- out-of-view terrain: the spatial store;
+- the random key.
+
+**Threats, sized on the held-out games** (`threats()`): damage events and deaths by cause, sleep and night, and whether the attacker had been out of view in the 8 steps before it attacked.
+
+**Mamba with a limited span** (`run --reset 64`, `span()`). Same frozen AP1 and games, with Mamba's recurrent state reset to its initial state every 64 steps, the length of its training chunk. The S4D record, percepts and reward inputs are untouched. This is the user's "cut Mamba off", measured on the frozen model before anything is trained.
+
+- **Claim:** what the reward forecast knows about payments older than the last reset lives only in Mamba's state.
+- **Competing explanation:** a mid-game cold start degrades everything, whatever the age of the evidence.
+- **Separating control:** at equal time since the reset, compare repeats whose earlier payment came before the reset with repeats whose payment came after it. Both carry the same cold start.
+
+**Readings:**
+
+- P(large) at those two kinds of repeat, by time since the reset;
+- first payments under the reset;
+- the total change in reward and continuation loss.
+
+**What each outcome rules out:**
+
+- **Payments before the reset forgotten, payments after it kept:** rules out "the record or percepts carry it". A span-limited Mamba would hand a read a natural job in an unchanged game: thousands of held-out repeats per evaluation.
+- **No difference between the two kinds:** rules out Mamba's long state as the carrier. A span limit would then create no demand for a read here.

@@ -53,8 +53,6 @@ def main(arm, path=None, smoke=False, switch="on"):
     m.eval().requires_grad_(False)
     M.shortcut_loss = cellwise
     worlds = [b * 24 + j for b in CFG["data"]["test_batches"] for j in range(24)][: 8 if smoke else None]
-    if switch != "on":                                                   # source switches: the varied worlds only
-        worlds = [w for w in worlds if TL.law_vector(w).any()]
     Bs, micro, draws = CFG["data"]["streams"], CFG["data"]["microbatches"], CFG["evaluation"]["draws"]
     out = {}
     dummy = {"none": torch.zeros(1)}

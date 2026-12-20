@@ -77,7 +77,7 @@ Written before Stage B's readings; launched only if Stage B passes.
 2. **Used where the need exists:**
    - read/control error at law-stake cells, overall and by evidence class;
    - the share of the oracle's gain the read recovers, by class.
-3. **Source dependence:** the trained read evaluated with its store denied, and separately with earlier lives denied, on varied worlds. Denied, the read's output is exactly zero, so the network is otherwise identical. This separates "the read retrieves the evidence" from "the network co-adapted around a read".
+3. **Source dependence:** the trained read evaluated with its store denied, and separately with earlier lives denied. Both run on every test world, so the noise pairs with the read's own evaluation (the seed follows the stream group); they are scored on the varied worlds' law-stake cells. Denied, the read's output is exactly zero, so the network is otherwise identical. This separates "the read retrieves the evidence" from "the network co-adapted around a read".
    - Retrieval: denied/on > 1 at law-stake cells.
    - Cross-life retrieval: earlier-lives-denied/on > 1 at earlier-life cells, and ≈ 1 at within-life cells.
 4. **The read's statistics in the training log:** residual size relative to the stream, weight on the empty slot, weight on earlier lives.

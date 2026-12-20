@@ -241,6 +241,18 @@ def span(reset):
     s = before
     res["paid_before_reset_all"] = {"intact": boot(a["large"][s], game[s]), "reset": boot(b["large"][s], game[s]),
                                     "nll_added_share": float((-b["logp"][s] + a["logp"][s]).sum() / -a["logp"].sum())}
+    kind = np.argmax(repeat & (paid_at == latest[:, None]), 1)
+    fk = np.argmax(first_pay, 1)
+    res["paid_before_reset_by_type"] = {NAMES[k]: {"cases": int((before & (kind == k)).sum()),
+                                                   "intact": float(a["large"][before & (kind == k)].mean()),
+                                                   "reset": float(b["large"][before & (kind == k)].mean()),
+                                                   "first_payment_intact": float(a["large"][(cls == 0) & (fk == k)].mean())}
+                                        for k in range(22) if (before & (kind == k)).sum() >= 50}
+    na, nb = -a["logp"], -b["logp"]
+    res["added_reward_nll_share_by_class"] = {nm: float((nb - na)[cls == c].sum() / na.sum())
+                                              for c, nm in enumerate(["first_payment", "repeat", "other"])}
+    res["added_reward_nll_share_by_time_since_reset"] = [float((nb - na)[(t >= reset) & (since >= lo) & (since < lo + 8)].sum() / na.sum())
+                                                         for lo in range(0, reset, 8)]
     (HERE / f"span{reset}.json").write_text(json.dumps(res, indent=1) + "\n")
     return res
 

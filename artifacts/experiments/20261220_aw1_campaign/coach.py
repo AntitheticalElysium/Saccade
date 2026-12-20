@@ -31,7 +31,41 @@ def decode(z):
     return z.prob.float()
 
 
+def layout(actor, args):
+    return 18 + 4 * len(actor.m.belief.mixers)
+
+
 def start(actor, args):
+    size = layout(actor, args)
+    if len(args) > size:
+        p, v, rst, c, feat, intent, *kv = args[size:]
+        prior = args[9] * (~args[4][:, None])
+        past = actor.s.prefix(args[10], args[11], args[5])
+        pairs = list(zip(kv[::2], kv[1::2]))
+        tt = 0
+        reads = []
+        for block, pair in zip(actor.s.d.blocks, pairs):
+            if block.temporal:
+                reads.append(actor.s.current(past[tt], *pair))
+                tt += 1
+            else:
+                reads.append((*pair, None))
+        pre = NS(c=c, reads=reads, raw=pairs)
+        score = actor.eye(feat, reads, c, intent)
+        return NS(
+            p=p,
+            v=v,
+            rst=rst,
+            prior=prior,
+            past=past,
+            pre=pre,
+            features=feat,
+            intent=intent,
+            code=torch.full_like(args[7], actor.context),
+            z=score,
+            prob=actor.eye.dist(score, args[4], actor.share),
+        )
+
     (
         frame,
         reward,
@@ -57,6 +91,7 @@ def start(actor, args):
 
 
 def current(actor, args, z, windows, degraded=False, read=True):
+    args = args[: layout(actor, args)]
     m = actor.m
     (
         frame,

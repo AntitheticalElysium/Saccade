@@ -1,6 +1,6 @@
 """Independent online check. Time ordering, alternative crop exchangeability, caesura, gradients and forced fit."""
 
-from net import torch, C, M, ckpt, Motor, save, np
+from net import RUN, torch, C, M, ckpt, Motor, save, np
 from agent import Actor, Execution, Selector, randomness, retire
 from coach import current, start, teach, random_teacher, credit_loss
 import sys
@@ -20,8 +20,11 @@ def trial(device):
     m.load_state_dict(ck["model"])
     m.eval().to(device)
     actor = Motor("revise").to(device)
-    if cpu:
-        # Make all learned paths visible in a synthetic diagnostic as well.
+    if not cpu:
+        fitted = torch.load(RUN / "motors/latest.pt", map_location="cpu", weights_only=False, mmap=True)
+        actor.load_state_dict(fitted["motor"]["revise"])
+    else:
+        # Only the CPU pilot, before any fitted head existed, needed synthetic nonzero paths.
         for p in actor.stream.layers:
             torch.nn.init.normal_(p.mod.weight, std=0.02)
         torch.nn.init.normal_(actor.correction.weight, std=0.01)
@@ -114,6 +117,7 @@ def trial(device):
         loss.backward()
         opt.step()
         a.append(info["motor_mse"])
+    print("fit", a[0], a[-1], "signal", float(target[mask, :, 2].std(1).mean()), flush=True)
     assert min(a[-5:]) < a[0]
     res = dict(
         device=str(device),

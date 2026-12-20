@@ -81,7 +81,7 @@ def worlds(m):
 
 
 @torch.no_grad()
-def condition(a, snap, next_obs, truth, mask, seed):
+def condition(a, snap, next_obs, truth, mask, seed, actual):
     frame, r, d, action, first, ep, pos, prev, rec, bp, hist, old, pv, eta, light, noise, u, gumbel, *rest = snap
     n = len(ep)
     w, probe, eps = random_teacher(n, 4, seed, a.device)
@@ -90,13 +90,19 @@ def condition(a, snap, next_obs, truth, mask, seed):
     def sample(prob):
         return (prob.double().cumsum(1) < u[:, None]).sum(1).clamp_max(48)
 
-    owned = sample(z.prob)
+    owned = actual
+    replay = sample(z.prob)
     simple = (49 * u).long().clamp_max(48)
-    other = a.eye.dist(a.eye(z.features, z.pre.reads, z.pre.c, z.intent, perm="wrong"), first, 1)
+    order = truth[:, 0].argsort()
+    perm = torch.empty_like(order)
+    perm[order] = order.roll(len(order) // 2)
+    if a.eye.b3:
+        assert not (truth[perm, 0] == truth[:, 0]).any()
+    other = a.eye.dist(a.eye(z.features, z.pre.reads, z.pre.c, z.intent[perm]), first, 1)
     center = a.eye.dist(a.eye(z.features, z.pre.reads, z.pre.c, z.intent, perm="mean"), first, 1)
     choices = torch.stack((owned, simple, sample(other), sample(center)), 1)
-    target, _, _ = teach(a, snap, next_obs, choices, probe, eps, mode=True)
-    other_v = current(a, snap, z, choices, degraded=False)
+    target, _, branch = teach(a, snap, next_obs, choices, probe, eps, mode=True)
+    other_v = branch if a.eye.factor else current(a, snap, z, choices, degraded=False)
     degraded = current(a, snap, z, choices[:, :1], degraded=True)
     out = dict(
         choices=choices,
@@ -107,6 +113,16 @@ def condition(a, snap, next_obs, truth, mask, seed):
         sensitivity=0.5 * (other - z.prob).abs().sum(1),
         twin=truth,
     )
+    out["replay_flip"] = replay != owned
+    if a.eye.factor:
+        uniform = current(a, snap, z, w)
+        crit = (
+            uniform.policy["revise"][:, :, 0]
+            .log_softmax(2)
+            .gather(2, action[:, None, None].expand(-1, 4, 1))[:, :, 0]
+        )
+        priority = z.z[:, :, 2].gather(1, w)
+        out.update(motor_proposal=priority, motor_value=crit)
     for k, y in other_v.policy.items():
         logits = torch.cat([y[:, :, 0], degraded.policy[k][:, :, 0]], 1)
         lp = logits.log_softmax(-1)
@@ -125,6 +141,7 @@ def histories(name, m, bodies, eye, eps, info, stamp, batch=16, limit=320, horiz
     ids = order(eps)[:limit]
     a = Actor(m, bodies, eye, dev, "logged", 1.0)
     a.track = True
+    a.capture = True
     eng = Execution(a, batch, graph)
     names = list(bodies) + (["unrevised"] if "revise" in bodies else [])
     begin = time.monotonic()
@@ -178,6 +195,7 @@ def histories(name, m, bodies, eye, eps, info, stamp, batch=16, limit=320, horiz
             for t, tag0 in sorted(picks.items()):
                 trials.append((j, t, tag0))
         trials = np.array(trials, int).reshape(-1, 3)
+        actual = []
         arows = []
         brows = []
         edge = []
@@ -210,6 +228,7 @@ def histories(name, m, bodies, eye, eps, info, stamp, batch=16, limit=320, horiz
                 cmd, ix, prob, z, bc, snapshot, pv = result
                 if snapshot is not None:
                     arows.append(snapshot)
+                    actual.append(ix[rows].clone())
                     edge.extend(asks)
                 if len(take):
                     ii = torch.tensor(take, device=dev)
@@ -252,7 +271,9 @@ def histories(name, m, bodies, eye, eps, info, stamp, batch=16, limit=320, horiz
                 # Rotate only within the held-out batch and only as a diagnostic of the motor message.
                 args, follow = merge(arows), merge(brows)
                 indices = torch.tensor(edge, device=dev)
-                site = condition(a, args, follow, indices, mask[indices[:, 0], indices[:, 1], 0], 8722 + lo)
+                site = condition(
+                    a, args, follow, indices, mask[indices[:, 0], indices[:, 1], 0], 8722 + lo, torch.cat(actual)
+                )
                 data.update({"site_" + k: v for k, v in site.items()})
         cv = lambda x: x.cpu().numpy() if isinstance(x, torch.Tensor) else x
         for k, v in data.items():
@@ -366,7 +387,7 @@ def main(args):
         batch = 4 if smoke else 16
         cap = batch if smoke else 320
         horizon = 19 if smoke else 256
-        key = ("check_" + device.type + str(stamp) + "_" if smoke else "") + name
+        key = ("streamcheck_" + device.type + str(stamp) + "_" if smoke else "") + name
         if "--games-only" not in args:
             histories(key, m, body, eye, eps, info, stamp, batch, cap, horizon, not cpu)
         if "--replay-only" not in args and body:

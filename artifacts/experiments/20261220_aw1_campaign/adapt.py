@@ -25,6 +25,7 @@ class Active:
         self.tag = tag
         self.head = Selector(tag, dict(fixation_controller=a.base_eye), DEV)
         self.actor = Actor(a.m, a.bodies, self.head, DEV)
+        self.actor.capture = True
         self.exec = Execution(self.actor, a.bs, graph)
         if self.head.factor:
             base = list(self.head.raw.parameters())
@@ -161,7 +162,7 @@ def build(tag, pilot=False, graph=True):
     if body and not pilot:
         ck = torch.load(base, map_location="cpu", weights_only=False, mmap=True)
         assert ck["step"] == 625 and ck["state"]["frames"] == 28160000
-    a = Continuation(("pilot_" if pilot else "live_") + tag, ["revise"] if body else [], base=base)
+    a = Continuation(("pilot2_" if pilot else "live_") + tag, ["revise"] if body else [], base=base)
     a.eye = Active(a, tag, graph)
     return a
 

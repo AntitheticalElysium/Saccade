@@ -98,6 +98,7 @@ class Actor:
         self.device = device
         self.role, self.share = role, share
         self.track = False
+        self.capture = False
         self.rotary = (self.s.spatial.cos()[None, None, None], self.s.spatial.sin()[None, None, None])
         self.context = M.shortcut_code(7, 3, 8)
         self.nkeys = 2 * len([q for q in m.denoiser.blocks if q.temporal])
@@ -197,6 +198,9 @@ class Actor:
                 log.append(self.bodies["revise"].logits(z.intent))
             if log:
                 log = [torch.stack(log, 1)]
+        extra = ()
+        if self.capture:
+            extra = (z.p, z.v, z.rst, z.pre.c, z.features, z.intent, *[u for pair in z.pre.raw for u in pair])
         return (
             command,
             ix,
@@ -210,6 +214,7 @@ class Actor:
             torch.stack(post.writes, 1),
             *unpack(state),
             *log,
+            *extra,
         )
 
 
@@ -224,7 +229,7 @@ class Execution:
         self.state = (
             actor.m.record.zero(n, device),
             torch.zeros(n, 256, device=device),
-            actor.s.blank(n, torch.bfloat16 if device.type == "cuda" else torch.float32),
+            actor.s.blank(n, torch.float32),
             torch.full((n, 4), -1, device=device, dtype=torch.long),
             *unpack(actor.m.belief.initial(n, device)),
         )
@@ -264,6 +269,11 @@ class Execution:
         snapshot = None if save_rows is None else tuple(a[save_rows].clone() for a in args)
         result = self.calculate(args)
         command, ix, prob, z, bc, rst, nxt, latest, ids, writes, *cs = result
+        if self.actor.capture:
+            size = 6 + 2 * len(self.actor.s.d.blocks)
+            if save_rows is not None:
+                snapshot = (*snapshot, *(q[save_rows].clone() for q in cs[-size:]))
+            cs = cs[:-size]
         if self.actor.track and self.actor.bodies:
             self.observed_scores = cs.pop()
         self.state = (rst, nxt, latest, ids, *cs)
@@ -277,7 +287,8 @@ class Execution:
         return dict(live=self.state, W=s.W, P=s.P, uid=s.uid, seen=s.seen, pending=s.pending, prior=s._prior)
 
     def restore(self, z):
-        self.state = z["live"]
+        # Graph buffers must have the same dtypes on a fresh start and a restart.
+        self.state = tuple(v.to(reference.dtype) for v, reference in zip(z["live"], self.state))
         s = self.bank
         s.W, s.P, s.uid, s.seen, s.pending = z["W"], z["P"], z["uid"], z["seen"], z["pending"]
         s._prior = z["prior"]

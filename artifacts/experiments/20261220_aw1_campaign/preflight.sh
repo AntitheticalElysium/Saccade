@@ -15,11 +15,12 @@ run_step() {
 }
 test -s "$D/run/motors/latest.pt"
 grep -q '^finished motors 625' "$D/run/motors.log"
-run_step gpu_branch branch_test cuda
-run_step gpu_dose dose cuda
-run_step gpu_eval evaluate motors --smoke
+run_step check_precision recover
+run_step replay_branch branch_test cuda
+run_step replay_dose dose cuda
+run_step replay_eval evaluate motors --smoke
 for tag in 11 direct; do
-    run_step "pre_$tag" adapt pilot "$tag" 64 4 256
-    run_step "restart_$tag" adapt resume "$tag" 64 4 256
+    run_step "probe_$tag" adapt pilot "$tag" 64 4 256
+    run_step "verify_$tag" adapt resume "$tag" 64 4 256
 done
 echo "$(date) preflight passed"

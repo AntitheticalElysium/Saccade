@@ -132,6 +132,36 @@ def arms(names):
     return res
 
 
+def switches(arm="read"):
+    """Stage C: the read's source dependence on the varied test worlds' law-stake cells (on vs denied, on vs earlier
+    lives denied), and the share of the oracle's gain the read recovers, by evidence class."""
+    ev = labels()
+    tri = triples(ev, CFG["evaluation"]["stake_cell"])
+    nb = CFG["evaluation"]["bootstrap"]
+    E = {k: load_eval(k) for k in ("control", "oracle", arm, f"{arm}_deny", f"{arm}_no_earlier")}
+
+    def at(X):
+        return np.array([X[w]["p"][f, c] if w in X and X[w]["seen"][f] else np.nan for w, f, c in tri[:, :3]])
+
+    v = {k: at(X) for k, X in E.items()}
+    ok = np.all([~np.isnan(x) for x in v.values()], 0)
+    res = {}
+    for j, cname in [(None, "all")] + list(enumerate(CLASSES)):
+        s_ = ok if j is None else ok & (tri[:, 4] == j)
+        if s_.sum() < 50:
+            continue
+        w = tri[s_, 0]
+        res[cname] = {"cells": int(s_.sum()),
+                      "deny_over_on": boot_ratio(w, v[f"{arm}_deny"][s_], v[arm][s_], nb),
+                      "no_earlier_over_on": boot_ratio(w, v[f"{arm}_no_earlier"][s_], v[arm][s_], nb),
+                      "read_over_control": boot_ratio(w, v[arm][s_], v["control"][s_], nb),
+                      "oracle_over_control": boot_ratio(w, v["oracle"][s_], v["control"][s_], nb),
+                      "recovered": float((v["control"][s_].sum() - v[arm][s_].sum()) /
+                                         max(v["control"][s_].sum() - v["oracle"][s_].sum(), 1e-12))}
+    (HERE / f"switches_{arm}.json").write_text(json.dumps(res, indent=1) + "\n")
+    return res
+
+
 if __name__ == "__main__":
-    out = demand() if sys.argv[1] == "demand" else arms(sys.argv[2:])
+    out = demand() if sys.argv[1] == "demand" else switches() if sys.argv[1] == "switches" else arms(sys.argv[2:])
     print(json.dumps(out, indent=1))

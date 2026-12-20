@@ -1,0 +1,46 @@
+{
+ "varied_positions": 240000,
+ "memory_stake": 0.0011925710132345557,
+ "earlier_life_stake": 0.0001957490894710645,
+ "memory_ratio_to_yields": 25.568274362742745,
+ "earlier_ratio_to_yields": 12.064992210947109,
+ "later_lives": 1586,
+ "later_lives_with_earlier_life_event": 1580,
+ "by_law": {
+  "hunger_period": {
+   "window": 0.0004854548897128552,
+   "life": 0.0002628125948831439,
+   "earlier_life": 1.635996341065038e-05,
+   "none": 4.995823132958321e-07
+  },
+  "thirst_period": {
+   "window": 0.0010430167894810438,
+   "life": 0.0003795289376284927,
+   "earlier_life": 2.5744680897332728e-05,
+   "none": 7.295130899365176e-07
+  },
+  "fatigue_period": {
+   "window": 0.0007237990503199399,
+   "life": 0.0001798193552531302,
+   "earlier_life": 1.855417576734908e-05,
+   "none": 5.829988936056907e-07
+  },
+  "recover_period": {
+   "window": 0.0007804866181686521,
+   "life": 8.423360122833401e-05,
+   "earlier_life": 4.944575630361214e-05,
+   "none": 1.7821962501329836e-06
+  },
+  "zombie_damage": {
+   "window": 6.953167030587792e-06,
+   "life": 9.042750752996653e-05,
+   "earlier_life": 8.564451854908839e-05,
+   "none": 2.48983360506827e-06
+  }
+ },
+ "criterion": {
+  "memory_10x": true,
+  "earlier_10x": true,
+  "most_later_lives": true
+ }
+}

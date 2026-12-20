@@ -102,7 +102,14 @@ def main():
     if "--partial" in sys.argv:
         return
     assert len(ready) == len(modes)
+    for k, val in [("raw", 1.4293768219788436), ("world", 1.4394144090509164)]:
+        ref = json.loads((ROOT / "readouts96.json").read_text())["values"][k]
+        assert abs(ref["log_all"]["estimate"][0] + val) < 1.0e-9
+    for tag in ("ramp_01", "ramp_11", "warm_00"):
+        x, y = [json.loads((ROOT / (name + ".json")).read_text())["steps"][0] for name in (tag, "live_00")]
+        assert all(x[key] == y[key] for key in ("g1", "reward", "cont", "tsp", "peakprob", "drawprob"))
     verified = {}
+    extra = ["crossed", "transport_warm_00", "transport_live_00"] if "--end" in sys.argv else []
     for mode in (
         "motor_samples",
         "motor_games",
@@ -114,10 +121,28 @@ def main():
         "cross_samples",
         "cross_games",
         "gaze_detail",
+        "pooled_games",
+        "temp_samples",
+        "temp_games",
+        "readouts96",
+        "temperature_games",
+        "full_motors",
+        "motors_acuity",
+        "ramp_01_acuity",
+        "ramp_11_acuity",
+        "live_00_acuity",
+        "live_10_acuity",
+        "perturb_samples",
+        "perturb_games",
+        "archive_games",
+        "archive_demo",
+        *extra,
     ):
         d = json.loads((ROOT / f"{mode}.json").read_text())
         x = np.load(ROOT / f"{mode}.npz")
-        assert len(set(x["ep"])) == 320
+        assert len(set(x["ep"].flatten())) == (
+            96 if mode == "readouts96" else 640 if mode == "pooled_games" else 320
+        )
         pool = {}
         for a, vals in d["values"].items():
             pool[a] = {}

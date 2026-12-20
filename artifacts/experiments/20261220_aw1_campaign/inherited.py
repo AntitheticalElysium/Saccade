@@ -66,6 +66,10 @@ def historic():
     ]:
         np.testing.assert_array_equal(x, y)
 
+    grade(q, root)
+
+
+def grade(q, root):
     def compute(lp, acc):
         out = {}
         use = q["mask"]
@@ -88,7 +92,8 @@ def historic():
         for number in (16201, 16202, 16203):
             with np.load(root / f"motor_{k}_{number}.npz") as f:
                 vals.append(f["pred"].astype(float).reshape(96, 128, 8, 17))
-        each = np.stack(vals)
+        each = torch.from_numpy(np.stack(vals)).double().softmax(-1).numpy()
+        np.testing.assert_allclose(each.sum(-1), 1.0, rtol=0.0, atol=1.0e-12)
         lp = np.log(np.take_along_axis(each, q["label"][None, ..., None], -1)[..., 0].clip(min=1e-25))
         tab[k] = compute(lp.mean(0), (each[:, :, :, 0].argmax(3) == q["label"][None, :, :, 0]).mean(0))
     judge(
@@ -102,6 +107,8 @@ def historic():
 if __name__ == "__main__":
     if sys.argv[1] == "labels":
         alignment()
+    elif sys.argv[1] == "grade":
+        grade(gather("samples_frozen96", 96), ROOT.parent / "20261216_aw1_readouts/run")
     else:
         setup()
         historic()

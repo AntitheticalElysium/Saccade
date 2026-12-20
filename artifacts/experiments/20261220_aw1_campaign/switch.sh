@@ -15,4 +15,5 @@ stage() {
 }
 test -s "$D/run/judge_eyes.ok"
 stage attribution crossing
+stage transfer_eye transport
 echo "$(date) campaign finished"

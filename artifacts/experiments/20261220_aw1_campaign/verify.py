@@ -64,10 +64,9 @@ def audit(tag):
                 q = np.array([h[field] for h in hist])
                 summary[field] = [q[:32].mean().item(), q[-32:].mean().item()]
     s = c["streams"]
-    tape = repr(
-        (s["queue"], s["cur"], s["uid"], s["t"], [q["n"] for q in hist], [q.get("nexpert") for q in hist])
-    )
+    tape = repr((s["queue"], s["cur"], s["uid"], s["t"], [q["n"] for q in hist]))
     summary["stream_digest"] = hashlib.sha256(tape.encode()).hexdigest()
+    summary["teacher_digest"] = hashlib.sha256(repr([q.get("nexpert") for q in hist]).encode()).hexdigest()
     print(
         tag, summary["world_steps"], summary["stream_digest"][:7], summary.get("logit_replay", ""), flush=True
     )
@@ -97,6 +96,9 @@ def main():
         ready[k] = audit(k)
         gc.collect()
     assert len({v["stream_digest"] for k, v in ready.items() if k != "motors"}) <= 1
+    # The teacher random tape depends on the starting update, AP1 versus AP1 plus the common motor training.
+    for num in {q["world_steps"] for q in ready.values()}:
+        assert len({q["teacher_digest"] for q in ready.values() if q["world_steps"] == num}) == 1
     if "--partial" in sys.argv:
         return
     assert len(ready) == len(modes)

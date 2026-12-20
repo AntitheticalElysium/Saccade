@@ -4,6 +4,7 @@ whole-world bootstrap.
 
     python readings.py demand
     python readings.py arms oracle [read ...]
+    python readings.py hud
 """
 
 import json
@@ -162,6 +163,41 @@ def switches(arm="read"):
     return res
 
 
+def hud_events(arm="oracle"):
+    """Every HUD counter change (cells 63-66, periphery token change > 0.1; the distribution is bimodal, 98th
+    percentile 0.70 against a median of 0), on standard and varied test worlds: control error at the change and one
+    frame either side, and arm/control. On standard worlds the arm's law input is zero, so arm/control there is
+    training-trajectory difference only."""
+    TL = import_module("artifacts.experiments.20261220_law_demand.train")
+    E = {k: load_eval(k) for k in ("control", arm)}
+    hud = np.array([63, 64, 65, 66])
+    acc = {}
+    for w in sorted(E["control"]):
+        p = np.asarray(TL.R.data(w).raw["p"]).astype(np.float32)
+        d = np.zeros((len(p), 4), np.float32)
+        d[1:] = ((p[1:, hud] - p[:-1, hud]) ** 2).mean(-1)
+        seen = E["control"][w]["seen"] > 0
+        group = "varied" if TL.law_vector(w).any() else "standard"
+        t, c = np.nonzero(d[: len(seen)] > 0.1)
+        for sh in (-1, 0, 1):
+            tt = t + sh
+            ok = (tt >= 0) & (tt < len(seen))
+            ok[ok] &= seen[tt[ok]]
+            a = acc.setdefault((group, sh), [0.0, 0.0, 0])
+            a[0] += float(E["control"][w]["p"][tt[ok], hud[c[ok]]].sum())
+            a[1] += float(E[arm][w]["p"][tt[ok], hud[c[ok]]].sum())
+            a[2] += int(ok.sum())
+        quiet = seen[:, None] & (d[: len(seen)] <= 0.1)
+        a = acc.setdefault((group, "quiet"), [0.0, 0.0, 0])
+        a[0] += float(E["control"][w]["p"][:, hud][quiet].sum())
+        a[1] += float(E[arm][w]["p"][:, hud][quiet].sum())
+        a[2] += int(quiet.sum())
+    res = {f"{g}/{sh}": {"cells": n, "control": c_ / n, f"{arm}_over_control": o / c_} for (g, sh), (c_, o, n) in acc.items()}
+    (HERE / f"hud_events_{arm}.json").write_text(json.dumps(res, indent=1) + "\n")
+    return res
+
+
 if __name__ == "__main__":
-    out = demand() if sys.argv[1] == "demand" else switches() if sys.argv[1] == "switches" else arms(sys.argv[2:])
+    out = (demand() if sys.argv[1] == "demand" else switches() if sys.argv[1] == "switches"
+           else hud_events() if sys.argv[1] == "hud" else arms(sys.argv[2:]))
     print(json.dumps(out, indent=1))

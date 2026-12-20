@@ -80,9 +80,7 @@ def count(module):
 
 def grad(net):
     return float(
-        torch.stack([p.grad.float().square().sum() for p in net.parameters() if p.grad is not None])
-        .sum()
-        .sqrt()
+        torch.stack([p.grad.float().square().sum() for p in net.parameters() if p.grad is not None]).sum().sqrt()
     )
 
 
@@ -101,13 +99,17 @@ class Stream(nn.Module):
 
     def step(self, i, state, cond, kv):
         blk = self.layers[i]
-        k, v, mask = kv
+        k, v, mask = kv[:3]
         shift, scale, gate, s2, c2, g2 = blk.mod(cond).chunk(6, -1)
         h = blk.n1(state) * (1 + scale) + shift
         a = blk.attn
         q, own, val = [p.unsqueeze(-2) for p in a.qkv(h).view(len(state), 3, 4, 64).unbind(1)]
         q = a.qn(q)
+        if len(kv) > 3:
+            q = M.rope(q, kv[3])
         own = a.kn(own)
+        if len(kv) > 3:
+            own = M.rope(own, kv[3])
         # The world K are already in the query's temporal reference. The policy has no cell phase.
         ks = torch.cat([k.detach(), own], -2)
         vs = torch.cat([v.detach(), val], -2)

@@ -263,6 +263,7 @@ def main(arm, updates=None):
             print(json.dumps({kk: (round(v, 5) if isinstance(v, float) else v) for kk, v in rec.items() if kk != "worlds"}), flush=True)
         if (k + 1) % CFG["training"]["save_every"] == 0 or k == total - 1:
             torch.save({"model": trainable_state(m), "oracle": m.belief.oracle.state_dict() if m.belief.oracle is not None else None,
+                        "read": m.belief.read.state_dict() if m.belief.read is not None else None,
                         "harmoniser": m.harmoniser.state_dict(), "opt": opt.state_dict(), "k": k, "arm": arm},
                        OUT / f"{arm}_{k + 1}.pt")
     log.close()

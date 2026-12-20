@@ -37,7 +37,7 @@ def cellwise(den, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, s
     return sum(e.flatten(2).sum(-1) for e in err) / sum(t[0, 0].numel() for t in x0)
 
 
-def main(arm, path=None, smoke=False):
+def main(arm, path=None, smoke=False, switch="on"):
     m, opt, head, cfg = TL.load(arm)
     del opt
     torch.cuda.empty_cache()
@@ -46,10 +46,15 @@ def main(arm, path=None, smoke=False):
     assert not unexpected and not [k for k in missing if k.startswith(tuple(f"{p}." for p in CFG["training"]["trainable"]))]
     if ck["oracle"] is not None:
         m.belief.oracle.load_state_dict(ck["oracle"])
+    if m.belief.read is not None:
+        assert ck.get("read") is not None
+        m.belief.read.load_state_dict(ck["read"])
     m.harmoniser.load_state_dict(ck["harmoniser"])
     m.eval().requires_grad_(False)
     M.shortcut_loss = cellwise
     worlds = [b * 24 + j for b in CFG["data"]["test_batches"] for j in range(24)][: 8 if smoke else None]
+    if switch != "on":                                                   # source switches: the varied worlds only
+        worlds = [w for w in worlds if TL.law_vector(w).any()]
     Bs, micro, draws = CFG["data"]["streams"], CFG["data"]["microbatches"], CFG["evaluation"]["draws"]
     out = {}
     dummy = {"none": torch.zeros(1)}
@@ -76,6 +81,14 @@ def main(arm, path=None, smoke=False):
                 r = list(rows)
                 m.perception.stored = M.Percept(Pf.p[r], Pf.g[r], Pf.v[r], Pf.fix[r])
                 m.belief.law = laws[r] if m.belief.oracle is not None else None
+                if m.belief.read is not None:
+                    qt = torch.as_tensor(ts[r, TR.P:], device=DEV)
+                    m.belief.store = TL.store(m.belief, [streams[b].exp for b in r], qt,
+                                              torch.as_tensor(c["valid"][r, TR.P:], device=DEV))
+                    if switch == "deny":
+                        m.belief.store.mask[:] = False
+                    elif switch == "no_earlier":
+                        m.belief.store.mask &= m.belief.store.earlier == 0
                 m.denoiser.place.current = TR.MM.WorldReads(head, m.denoiser, [(streams[b].xw, ts[b]) for b in r],
                                                             Pf.fix[r], state=dummy)
                 for d in range(draws):
@@ -109,10 +122,11 @@ def main(arm, path=None, smoke=False):
         for w in group:
             out[w] = acc[w]
         print(arm, gi + len(group), flush=True)
-    np.savez_compressed(HERE / "run" / f"{'smoke_' if smoke else ''}eval_{arm}.npz", worlds=np.array(worlds),
+    np.savez_compressed(HERE / "run" / f"{'smoke_' if smoke else ''}eval_{arm}{'' if switch == 'on' else '_' + switch}.npz", worlds=np.array(worlds),
                         **{f"{k}_{w}": (v.astype(np.float16) if k == "p" else v) for w, a in out.items() for k, v in a.items()})
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--smoke"]
-    main(args[0], args[1] if len(args) > 1 else None, "--smoke" in sys.argv)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    sw = next((a[9:] for a in sys.argv if a.startswith("--switch=")), "on")
+    main(args[0], args[1] if len(args) > 1 else None, "--smoke" in sys.argv, sw)

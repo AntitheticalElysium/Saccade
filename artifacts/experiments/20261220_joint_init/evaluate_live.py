@@ -1,6 +1,6 @@
 """Final on-policy evaluation with secondary fixed-tape perturbations. Evaluation-only diagnostics."""
 
-from access import Agent, Bank, S, L, DEV, ROOT, RUN, torch, np, json, gen, gpu_check, M, F, T
+from access import Agent, Bank, S, DEV, RUN, torch, np, gen, gpu_check, M, F, T
 from pilot import clock, prepare
 from live import acquire, branch, teach
 import sys, gc
@@ -76,7 +76,7 @@ def replay_read(b, l):
         )
 
 
-def eye_test(b, l, seed, probe):
+def eye_test(b, l, seed, probe, original=None):
     a = b.agent
     net = a.eye
     m = a.m
@@ -84,7 +84,7 @@ def eye_test(b, l, seed, probe):
     t = l.start + l.n - 2
     now = b.t[:, t : t + 1]
     with T.autocast(DEV, m.cfg):
-        ctx = b.context(net.read, b.rows, now, False, True)
+        ctx = original if original is not None else b.context(net.read, b.rows, now, False, True)
         output = []
         att = []
         for z in (ctx.cue, ctx.cue * 0, rotate(ctx)):

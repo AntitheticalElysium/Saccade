@@ -2,13 +2,14 @@
 
 from pathlib import Path
 from types import SimpleNamespace as NS
-import sys, math, time, json, copy
+import sys, math, copy
+import json as json
 import numpy as np
 import torch
 from torch import nn
 from torch.nn import functional as F
-from torch.utils.checkpoint import checkpoint
-from saccade import model as M, train as T, gaze_rollout as GR, gaze_credit as GC, chooser as C
+from torch.utils.checkpoint import checkpoint as checkpoint
+from saccade import model as M, train as T, gaze_rollout as GR  # noqa: F401 - rollout shared with live.py
 from saccade.eval import ap1 as AP
 
 ROOT = Path(__file__).resolve().parent
@@ -17,8 +18,9 @@ RUN = ROOT / "run"
 CK = P.parent / "saccade_ap1/p1_world1/ckpt_10.pt"
 sys.path[:0] = [str(P / "20261218_memory_in_belief"), str(P / "20261219_phase4")]
 import memory_model as MM
-from memory_model import R, RH
-import layout, encode
+from memory_model import R as R, RH
+import layout
+import encode as encode
 from importlib import import_module
 
 gpu_check = import_module("artifacts.experiments.20261219_phase4.fresh").gpu_check

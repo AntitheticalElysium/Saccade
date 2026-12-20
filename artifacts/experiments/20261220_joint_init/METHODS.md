@@ -67,7 +67,7 @@ Separate [cue ranking](address.py) uses the fixed long archive from earlier expe
 
 ## Reproduction
 
-Use the repository environment with PYTHONPATH set to the repository root, MAMBA_DETERMINISTIC=1 and JAX_PLATFORMS=cpu. The original checkpoint, earlier experiment caches, 13 archived groups, map hashes of groups 13–20 and Phase 3 reader snapshot are needed. Work from a clean experiment run directory. Generated RGB, lane caches, intermediate predictions and snapshots stay in ignored run/. Run these commands from that experiment directory with the root still on PYTHONPATH.
+Use the repository environment with PYTHONPATH set to the absolute repository root, MAMBA_DETERMINISTIC=1 and JAX_PLATFORMS=cpu. The original checkpoint, earlier experiment caches, 13 archived groups, map hashes of groups 13–20 and Phase 3 reader snapshot are needed. Work from a clean experiment run directory. Generated RGB, lane caches, intermediate predictions and snapshots stay in ignored run/. Run these commands from that experiment directory with the root still on PYTHONPATH. The supplied-score address output of the disabled control is only an initialization check.
 
 ```sh
 python collect.py
@@ -83,9 +83,17 @@ python check.py
 python fit.py copy independent absent
 python evaluate_live.py smoke
 python evaluate_live.py copy independent absent
+python gaze_control.py absent copy independent
 python report.py
-python address.py init copy independent
+python behavior.py
+python offset.py
+python split.py
+python lineage.py
+python address.py init copy independent absent
 python payload_audit.py copy independent absent
+python chart.py
 ```
+
+The initial evaluation batched the later eye intervention with a longer set of already masked rows, recomputing projected keys in a different shape than live acquisition. The disabled control failed its exact-choice check at 5 of 375 sites. The three policy comparisons and all their streamed probabilities were already computed live. [gaze_control.py](gaze_control.py) replays all of those histories, captures the original online inputs at the decision, and evaluates both switches from exactly those inputs. It checks exact probability and choice equality and retains both sets of outputs. The revised score files use these exact-context interventions only for the secondary eye switches. No primary was recomputed or moved. The two alternative switches changed a total of 11, 9 and 10 sampled choices respectively in copy, independent, absent (two choices per site). Maximum replay differences and maximum changes in live and uniform control scores were zero in all three. The same script also runs the [separate response control](EYE.md). An initial attempt at the latter caught a singleton time dimension in the output hook before scoring. The current version indexes the one time point explicitly. A preliminary unseeded standalone initial family in the address audit has been replaced by an RNG replay checked against all the disabled-arm matrix rows. The absent-family address file measures the underlying code if enabled, not an applied score.
 
 The committed JSON and compressed arrays allow inspection of the evidence without rerunning training.

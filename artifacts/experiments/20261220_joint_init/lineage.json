@@ -1,0 +1,225 @@
+{
+ "base": "aa9474087a1e281d2e79e2cf33ba74dfb35b45cfa63e877913620628d79bee58",
+ "reader": "cc69dfba3f6bcd8127e7093411944f0bdd8d331d78338823daad3f5949e2a97f",
+ "models": {
+  "copy": {
+   "tensors_changed_total": {
+    "belief": [
+     70,
+     70
+    ],
+    "denoiser": [
+     99,
+     102
+    ],
+    "place": [
+     16,
+     19
+    ],
+    "original_value_maps": [
+     0,
+     40
+    ],
+    "harmoniser": [
+     2,
+     2
+    ],
+    "outcome": [
+     25,
+     27
+    ],
+    "perception": [
+     0,
+     22
+    ],
+    "pixels": [
+     9,
+     9
+    ],
+    "tsp": [
+     11,
+     11
+    ],
+    "spatial_reader": [
+     16,
+     16
+    ]
+   },
+   "optimizer_steps": [
+    [
+     15625
+    ],
+    [
+     15625
+    ],
+    [
+     15769
+    ],
+    [
+     15769
+    ],
+    [
+     15625,
+     15769
+    ],
+    [
+     144
+    ],
+    [
+     144
+    ]
+   ],
+   "gaze_steps": [
+    288
+   ],
+   "fraction_training_looks_different_from_copy": 0.0,
+   "sha256": "da3347610e139c614fd0b3e0d82a9a1681d13f2335891dae804f190bd853455b"
+  },
+  "independent": {
+   "tensors_changed_total": {
+    "belief": [
+     70,
+     70
+    ],
+    "denoiser": [
+     99,
+     102
+    ],
+    "place": [
+     16,
+     19
+    ],
+    "original_value_maps": [
+     0,
+     40
+    ],
+    "harmoniser": [
+     2,
+     2
+    ],
+    "outcome": [
+     25,
+     27
+    ],
+    "perception": [
+     0,
+     22
+    ],
+    "pixels": [
+     9,
+     9
+    ],
+    "tsp": [
+     11,
+     11
+    ],
+    "spatial_reader": [
+     16,
+     16
+    ]
+   },
+   "optimizer_steps": [
+    [
+     15625
+    ],
+    [
+     15625
+    ],
+    [
+     15769
+    ],
+    [
+     15769
+    ],
+    [
+     15625,
+     15769
+    ],
+    [
+     144
+    ],
+    [
+     144
+    ]
+   ],
+   "gaze_steps": [
+    288
+   ],
+   "fraction_training_looks_different_from_copy": 0.7517903645833334,
+   "sha256": "ab6ee463a8c87048d88137cfbc205aa649e26e3a698ebf608425d78c5491f86d"
+  },
+  "absent": {
+   "tensors_changed_total": {
+    "belief": [
+     70,
+     70
+    ],
+    "denoiser": [
+     99,
+     102
+    ],
+    "place": [
+     16,
+     19
+    ],
+    "original_value_maps": [
+     0,
+     40
+    ],
+    "harmoniser": [
+     2,
+     2
+    ],
+    "outcome": [
+     25,
+     27
+    ],
+    "perception": [
+     0,
+     22
+    ],
+    "pixels": [
+     9,
+     9
+    ],
+    "tsp": [
+     11,
+     11
+    ],
+    "spatial_reader": [
+     16,
+     16
+    ]
+   },
+   "optimizer_steps": [
+    [
+     15625
+    ],
+    [
+     15625
+    ],
+    [
+     15769
+    ],
+    [
+     15769
+    ],
+    [
+     15625,
+     15769
+    ],
+    [
+     144
+    ],
+    [
+     144
+    ]
+   ],
+   "gaze_steps": [
+    288
+   ],
+   "fraction_training_looks_different_from_copy": 0.7485894097222222,
+   "sha256": "cad5983817ad6072d71ba26994e819411299c3cb8c3615b1e9684850fb97587b"
+  }
+ }
+}

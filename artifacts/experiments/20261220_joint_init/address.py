@@ -6,7 +6,6 @@ import sys
 
 sys.path.insert(0, str(P / "20261219_phase4"))
 from grade import estimates
-import sys
 
 DATA = Path.home() / ".cache/saccade_runs/20261218_request_context/data"
 CHOICES = {"cow": [1, 2, 3, 4, 6, 8], "drink": [1, 2, 3, 4], "plant": [1, 2, 4, 6, 8]}
@@ -53,7 +52,23 @@ def run(arm):
     torch.set_num_threads(2)
     f = Family(arm)
     if arm == "init":
+        # Recreate the exact RNG stream up through the initial Family, before any update.
+        import access
+
+        torch.manual_seed(access.SEED)
+        base = torch.load(access.CK, map_location="cpu", mmap=True, weights_only=False)
+        m = access.M.M0(base["cfg"])
+        m.load_state_dict(base["model"])
+        access.DEV = torch.device("cpu")
+        access.Gaze(m, base)
+        access.GlobalRead("belief")
         f = Family("copy")
+        # The disabled arm only saw decoupled weight decay. Check each row direction.
+        mirror = torch.load(RUN / "fit_absent.pt", map_location="cpu", mmap=True, weights_only=False)
+        for k, v in f.state_dict().items():
+            z = mirror["family"][k]
+            assert F.cosine_similarity(v, z).min() > 0.99999, k
+        del mirror, base, m
     else:
         ck = torch.load(RUN / f"fit_{arm}.pt", map_location="cpu", mmap=True, weights_only=False)
         assert ck["next"] == 9

@@ -1,9 +1,8 @@
 """Tests on TRAIN lanes. Serialized restart, future/episode isolation, held-action timing and load."""
 
-from pilot import prepare, update, clock
-from access import Agent, Bank, S, SEED, RUN, ROOT, torch, M, np, DEV, json, copy
+from pilot import prepare, update
+from access import Agent, Bank, S, SEED, RUN, ROOT, torch, DEV, json
 from live import acquire, branch
-import sys, gc
 
 
 def train_step(agent, lanes):

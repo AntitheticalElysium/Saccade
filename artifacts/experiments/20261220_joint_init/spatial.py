@@ -1,6 +1,6 @@
 """Spatial path used by both the sensory prediction and the paired teacher."""
 
-from access import torch, M, DEV, nn, NS, np, F, H, D, R, checkpoint, MM, tensor, cut_fine
+from access import torch, NS, np, F, H, R, checkpoint, tensor
 from saccade.model import PlaceReads
 
 

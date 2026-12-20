@@ -1,9 +1,8 @@
 """One real prefix, streamed eye and Mamba, then a causal chunk for truncated training."""
 
-from access import M, T, GR, C, torch, nn, F, np, DEV, S, L, H, D, NS, SEED, gen, tensor, MM, encode
+from access import M, T, GR, torch, F, np, DEV, S, NS, gen, MM, encode
 from spatial import Spatial
 from saccade import gaze_credit as GC
-import time
 
 
 @torch.no_grad()

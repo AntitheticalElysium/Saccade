@@ -1,6 +1,6 @@
 """Locate the accessible change signal before the memory mixers. CPU, frozen AP1, archive observations only."""
 
-from extra import ROOT, RUN, get, np, torch, estimates, learn, standard, project, json, Path
+from extra import ROOT, get, np, torch, estimates, learn, standard, project, json, Path
 from saccade import model as M
 
 DATA = Path.home() / ".cache/saccade_runs/20261218_request_context/data"

@@ -2,7 +2,7 @@
 
 from pilot import prepare, update, clock
 from access import SEED, RUN, ROOT, Agent, Bank, torch, T, np, json, S, gpu_check
-import time, sys, gc
+import sys, gc
 
 B = 8
 STEPS = 16

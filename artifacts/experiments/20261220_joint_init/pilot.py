@@ -1,6 +1,6 @@
-from access import Agent, Bank, S, L, SEED, DEV, torch, np, T, M, F, RUN, ROOT, gpu_check
+from access import Agent, Bank, S, SEED, DEV, torch, np, T, gpu_check
 from live import acquire, branch, teach
-import sys, time, json
+import time
 
 
 def clock():

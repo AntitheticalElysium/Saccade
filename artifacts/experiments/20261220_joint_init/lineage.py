@@ -1,6 +1,6 @@
 """Inspect actual fitted tensors and schedules, including read-specific training and negative controls."""
 
-import hashlib, json, sys
+import hashlib, json
 from pathlib import Path
 import numpy as np
 import torch

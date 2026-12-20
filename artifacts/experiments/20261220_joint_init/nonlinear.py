@@ -8,14 +8,12 @@ def one(x, y, tr, valid, test, seed):
     x = torch.tensor(x, dtype=torch.float)
     x = (x - x[tr].mean(0)) / x[tr].std(0).clamp_min(1e-5)
     out = []
-    cuts = (-1, 1)
     for part in (y[:, :-1], y[:, -1:]):
         mu = part[tr].mean(0)
         scale = (part[tr] - mu).square().mean().sqrt()
         target = (part - mu) / scale
         net = nn.Sequential(nn.Linear(x.shape[1], 192), nn.GELU(), nn.Linear(192, target.shape[1]))
         opt = torch.optim.AdamW(net.parameters(), lr=0.0015)
-        hold = []
         best = float("inf")
         for ep in range(20):
             for ix in torch.randperm(len(tr)).split(384):

@@ -1,7 +1,7 @@
 """New map disjoint experience; the frozen replay generator keeps the two policies' physical actions identical."""
 
 from pathlib import Path
-import sys, json
+import json
 from importlib import import_module
 
 ROOT = Path(__file__).resolve().parent

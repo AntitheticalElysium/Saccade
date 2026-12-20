@@ -33,7 +33,10 @@ def totals(x, mask=None):
 
 def roll(r):
     n, y = r[:, 1], r[:, 0]
-    return np.r_[y.sum(), BOOT @ y] / np.r_[n.sum(), BOOT @ n]
+    den = np.r_[n.sum(), BOOT @ n]
+    assert den[0] > 0
+    # Rare descriptive subgroups may be absent in a whole-world resample.
+    return np.divide(np.r_[y.sum(), BOOT @ y], den, out=np.full(len(den), np.nan), where=den > 0)
 
 
 def ci(y, alpha=0.05):
@@ -120,11 +123,29 @@ def score():
             for k in ["first", "worlds", "onset", "changes", "returns", "done", "life", "reward"]:
                 assert np.array_equal(prev[k], x[k]), k
             assert np.array_equal(np.isfinite(prev["credit"]), np.isfinite(x["credit"]))
+        # All primaries and every sampled live target stay exactly as first observed.
         main = main_metrics(x)
+        exact = [dict(np.load(RUN / f"{arm}_paired{j}.npz")) for j in range(12)]
+        paired = {k: np.concatenate([v[k] for v in exact]) for k in exact[0]}
+        np.testing.assert_array_equal(x["options"][:, :, [0, 3]], paired["options"][:, :, [0, 3]])
+        np.testing.assert_allclose(
+            x["credit"][:, :, [0, 3]], paired["credit"][:, :, [0, 3]], atol=1e-5, rtol=1e-5
+        )
+        replay_audit = dict(
+            original_error_max=float(x["eye_error"].max()),
+            replayed_error_max=float(paired["eye_error"].max()),
+            revised_options=int(((paired["options"] != x["options"]) & np.isfinite(x["credit"][..., 0])).sum()),
+            max_score_delta=float(np.nanmax(abs(x["credit"][:, :, [0, 3]] - paired["credit"][:, :, [0, 3]]))),
+        )
+        x.update(paired)
+        assert x["eye_error"].max() == 0
+        for k, v in main_metrics(x).items():
+            np.testing.assert_allclose(v, main[k], atol=1e-5, rtol=1e-5)
         d = local(x)
         d["changed_look_vs_copy"] = totals(prev["choice"] != x["choice"], ~x["first"])
         d["tv_vs_copy"] = totals(0.5 * np.abs(prev["prob"] - x["prob"]).sum(2), ~x["first"])
         out[arm] = dict(
+            replay_audit=replay_audit,
             outcomes=summary(main),
             interventions=summary(d),
             replay_max=float(x["drift"].max()),

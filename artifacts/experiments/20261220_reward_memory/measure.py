@@ -137,6 +137,23 @@ def summary():
     res["continuation"] = {"bce_total": float(cont.sum()), "death_share": float(cont[term].sum() / cont.sum()),
                            "deaths": int(term.sum()), "p_survive_at_death": float(np.exp(-cont[term]).mean()),
                            "p_survive_elsewhere": float(np.exp(-cont[~term]).mean())}
+    # Bounds on what any memory could remove. Repeats: the large-reward mass, -log(1 - p). First payments late in a game
+    # (t >= 100): their -log p in excess of the same type's early mean (a time proxy for "already paid" would fail there;
+    # situations also differ late, so this is an upper bound).
+    rep = cls == 1
+    res["repeat_memory_share"] = float(-np.log1p(-np.clip(large[rep], 0, 1 - 1e-6)).sum() / nll.sum())
+    x = -np.log(np.clip(large, 1e-6, 1))
+    early_all = x[(cls == 0) & (t < 100)].mean()
+    exc, res["first_by_type_and_time"] = 0.0, {}
+    for k, name in enumerate(NAMES):
+        e, late = (cls == 0) & (kind == k) & (t < 100), (cls == 0) & (kind == k) & (t >= 100)
+        exc += float((x[late] - (x[e].mean() if e.sum() >= 15 else early_all)).sum())
+        res["first_by_type_and_time"][name] = {f"t {a}-{b}": boot(large[u], game[u]) for a, b in [(0, 99), (100, 199), (200, 399)]
+                                               if (u := (cls == 0) & (kind == k) & (t >= a) & (t <= b)).sum() >= 15}
+    res["late_first_excess_share"] = exc / float(nll.sum())
+    oth = cls == 2
+    res["other_reward_split"] = {"damage_share": float(nll[oth & (r < 0)].sum() / nll.sum()),
+                                 "gain_share": float(nll[oth & (r > 0)].sum() / nll.sum())}
     (HERE / "reward_memory.json").write_text(json.dumps(res, indent=1) + "\n")
     return res
 

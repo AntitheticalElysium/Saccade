@@ -62,6 +62,7 @@ trial events
 trial figures
 bash "$D/switch.sh"
 bash "$D/confirm.sh"
+trial preference
 trial verify --end
 ```
 

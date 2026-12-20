@@ -403,6 +403,64 @@
   "perturb_samples": 62,
   "perturb_games": 64,
   "archive_games": 83,
-  "archive_demo": 108
+  "archive_demo": 108,
+  "crossed": 70,
+  "transport_warm_00": 155,
+  "transport_live_00": 155,
+  "events": 49,
+  "events_second": 49,
+  "preference": 36,
+  "preference_second": 36
+ },
+ "offline_replay_flips": {
+  "motors": [
+   0,
+   852
+  ],
+  "live_direct": [
+   4,
+   852
+  ],
+  "live_endpoint": [
+   0,
+   852
+  ],
+  "live_late": [
+   7,
+   852
+  ],
+  "live_00": [
+   0,
+   852
+  ],
+  "live_10": [
+   0,
+   852
+  ],
+  "ramp_11": [
+   0,
+   852
+  ],
+  "ramp_01": [
+   0,
+   852
+  ],
+  "warm_00": [
+   0,
+   852
+  ]
+ },
+ "raw_returns": {
+  "motors_prior": 4.281141687669208,
+  "motors_post": 4.651410440763103,
+  "motors_revise": 4.907072999896675,
+  "second_prior": 4.382580845070885,
+  "second_post": 4.6676042809865255,
+  "second_revise": 5.0244221798144855,
+  "live_00_revise": 5.1468425976073116,
+  "live_10_revise": 5.214553501767158,
+  "ramp_11_revise": 5.091594777104368,
+  "ramp_01_revise": 5.246385807240287,
+  "warm_00_revise": 5.186581530733113
  }
 }

@@ -109,7 +109,19 @@ def main():
         x, y = [json.loads((ROOT / (name + ".json")).read_text())["steps"][0] for name in (tag, "live_00")]
         assert all(x[key] == y[key] for key in ("g1", "reward", "cont", "tsp", "peakprob", "drawprob"))
     verified = {}
-    extra = ["crossed", "transport_warm_00", "transport_live_00"] if "--end" in sys.argv else []
+    extra = (
+        [
+            "crossed",
+            "transport_warm_00",
+            "transport_live_00",
+            "events",
+            "events_second",
+            "preference",
+            "preference_second",
+        ]
+        if "--end" in sys.argv
+        else []
+    )
     for mode in (
         "motor_samples",
         "motor_games",
@@ -159,7 +171,57 @@ def main():
                 count += 1
         verified[mode] = count
     assert not set(np.load(ROOT / "second_games.npz")["ep"]) & set(np.load(ROOT / "motor_games.npz")["ep"])
-    save("verified", dict(base=digest(CK), checkpoints=ready, contrasts=verified))
+    flips = {}
+    for tag in [
+        "motors",
+        "live_direct",
+        "live_endpoint",
+        "live_late",
+        "live_00",
+        "live_10",
+        "ramp_11",
+        "ramp_01",
+        "warm_00",
+    ]:
+        z = gather("samples_" + tag)
+        flips[tag] = [int(z["site_replay_flip"].sum()), len(z["site_replay_flip"])]
+        if tag not in ("live_direct", "live_late"):
+            assert flips[tag][0] == 0
+    # Independent scalar recomputation from raw action rewards, with termination inside the sum.
+    scores = {}
+    for group, scorefile in [
+        ("motors", "motor_games"),
+        ("second", "second_games"),
+        ("live_00", "ramp_games"),
+        ("live_10", "ramp_games"),
+        ("ramp_11", "ramp_games"),
+        ("ramp_01", "ramp_games"),
+        ("warm_00", "temp_games"),
+    ]:
+        tab = json.loads((ROOT / (scorefile + ".json")).read_text())["values"]
+        for policy in ("prior", "post", "revise") if group in ("motors", "second") else ("revise",):
+            z = gather("games_" + group + "_" + policy)
+            r = []
+            for rewards, dead in zip(z["reward"], z["done"]):
+                value = 0.0
+                for j, (reward, terminal) in enumerate(zip(rewards, dead)):
+                    value += float(reward) * 0.997**j
+                    if terminal:
+                        break
+                r.append(value)
+            key = policy if group in ("motors", "second") else (group if group == "warm_00" else group[-2:])
+            assert abs(tab[key]["discounted"]["estimate"][0] - np.mean(r)) < 1e-8
+            scores[group + "_" + policy] = float(np.mean(r))
+    save(
+        "verified",
+        dict(
+            base=digest(CK),
+            checkpoints=ready,
+            contrasts=verified,
+            offline_replay_flips=flips,
+            raw_returns=scores,
+        ),
+    )
 
 
 if __name__ == "__main__":

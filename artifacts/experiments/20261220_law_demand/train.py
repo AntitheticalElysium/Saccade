@@ -57,6 +57,71 @@ def percept_embed(self, P, record=None):                                 # oracl
 M.Belief.percept_embed = percept_embed
 
 
+def timing(age):
+    """Codex's 20261220_retrieval/readers.timing: 16 log-spaced frequencies from pi to pi / 2048 per step, sin and cos."""
+    rate = torch.exp(torch.arange(16, device=age.device) * (-np.log(2048) / 15)) * np.pi
+    a = age.float()[..., None] * rate
+    return torch.cat([a.sin(), a.cos()], -1)
+
+
+class Read(TR.MM.Read):
+    """Stage C's read (spec in PLAN.md, written after Stage B): Phase 3's read with (1) an output map without bias, at
+    zero (no constant offset: the eye's failure in 20261220_joint_init); (2) half of every head's value channels starting
+    as the difference of the two observations (W_after = -W_before; Codex 20261220_joint_init PAYLOAD); (3) unit-norm
+    queries and keys (Henry et al. 2020) plus a learned function of each entry's age (Shaw et al. 2018; Codex's timing
+    basis, projection at zero); (4) the entry's age in its answer (an episode's "when"), map at zero."""
+
+    def __init__(self):
+        super().__init__()
+        self.out = torch.nn.Linear(self.H * self.dv, 256, bias=False)
+        torch.nn.init.zeros_(self.out.weight)
+        obs = TR.MM.OBS
+        with torch.no_grad():
+            w = self.v.weight.view(self.H, self.dv, -1)
+            w[:, self.dv // 2:, obs:2 * obs] = -w[:, self.dv // 2:, :obs]
+        self.when_q = torch.nn.Linear(self.H * self.dk, self.H * 32, bias=False)
+        self.when_v = torch.nn.Linear(32, self.H * self.dv, bias=False)
+        for lin in (self.when_q, self.when_v):
+            torch.nn.init.zeros_(lin.weight)
+
+    def forward(self, h, x0, s):
+        F = torch.nn.functional
+        q = self.q(torch.cat([h[:, ::2], x0[:, ::2]], -1)).float().unflatten(-1, (self.H, self.dk))
+        k = self.k(s.key_in).float().unflatten(-1, (self.H, self.dk))
+        v = self.v(s.val_in).float().unflatten(-1, (self.H, self.dv))
+        d = self.dk ** 0.5
+        z = torch.einsum("bshd,behd->bhse", F.normalize(q, dim=-1) * d, F.normalize(k, dim=-1) * d) / d
+        phi = timing(s.age).to(torch.bfloat16)                           # [B, S, E, 32]
+        ut = self.when_q(q.flatten(-2)).unflatten(-1, (self.H, 32))
+        z = z + torch.einsum("bshf,bsef->bhse", ut.to(torch.bfloat16), phi).float()
+        ok = s.mask[:, None]
+        zs = z[:, : self.soft].masked_fill(~ok, -torch.inf)
+        empty = self.null(q.flatten(-2)).float().permute(0, 2, 1)[..., None]
+        soft = torch.cat([zs, empty], -1).softmax(-1)
+        zb = z[:, self.soft:].double()
+        sp = F.softplus(zb).masked_fill(~ok, 0.0)
+        later = sp.flip(-1).cumsum(-1).flip(-1) - sp
+        stick = (F.logsigmoid(zb) - later).exp().masked_fill(~ok, 0.0)
+        w = torch.cat([soft[..., :-1], stick.float()], 1)
+        s.stats = {"empty_soft": soft[..., -1].detach(), "empty_stick": (1 - stick.sum(-1)).float().detach(),
+                   "earlier_life": (w * s.earlier[:, None]).sum(-1).detach()}
+        ans = torch.einsum("bhse,behd->bshd", w, v)
+        when = torch.einsum("bhse,bsef->bshf", w.to(torch.bfloat16), phi).float()          # mean age code per head
+        ans = ans + torch.einsum("bshf,hdf->bshd", when, self.when_v.weight.view(self.H, self.dv, 32))
+        res = self.out(ans.flatten(-2).to(h.dtype)).to(h.dtype)
+        s.stats["residual"] = (res.float().norm(dim=-1) / h[:, ::2].float().norm(dim=-1).clamp(min=1e-6))[:, None].detach()
+        return torch.stack([res, torch.zeros_like(res)], 2).flatten(1, 2)
+
+
+def store(belief, exps, qt, qv):
+    """Phase 3's store_context plus each entry's age at each query (frames since its second observation)."""
+    s = TR.MM.store_context(belief, exps, qt, qv)
+    E = s.mask.shape[-1]
+    stamp = torch.arange(1, E + 1, device=qt.device, dtype=torch.float32)
+    s.age = (qt.clamp(min=0).float()[..., None] - stamp).clamp(min=0) * s.mask
+    return s
+
+
 def load(arm):
     ck = torch.load(ROOT / CFG["checkpoint"], map_location="cpu", weights_only=False, mmap=True)
     cfg = ck["cfg"]
@@ -72,6 +137,9 @@ def load(arm):
         p.requires_grad_(name.startswith(keep))
     m.belief.read, m.belief.store, m.belief.law, m.belief.oracle = None, None, None, None
     new = []
+    if arm == "read":
+        m.belief.read = Read().to(DEV)
+        new = list(m.belief.read.parameters())
     if arm == "oracle":
         m.belief.oracle = torch.nn.Linear(len(CO.LAWSET), cfg["belief"]["width"], bias=False).to(DEV)
         torch.nn.init.zeros_(m.belief.oracle.weight)
@@ -160,6 +228,9 @@ def main(arm, updates=None):
             r = list(rows)
             m.perception.stored = M.Percept(Pf.p[r], Pf.g[r], Pf.v[r], Pf.fix[r])
             m.belief.law = laws[r] if m.belief.oracle is not None else None
+            if m.belief.read is not None:
+                m.belief.store = store(m.belief, [streams[b].exp for b in r], torch.as_tensor(ts[r, TR.P:], device=DEV),
+                                       torch.as_tensor(c["valid"][r, TR.P:], device=DEV))
             m.denoiser.place.current = TR.MM.WorldReads(head, m.denoiser, [(streams[b].xw, ts[b]) for b in r],
                                                         Pf.fix[r], state=dummy)
             out = T.p1_losses(m, {kk: v[r] for kk, v in c.items()}, M.carry_rows(carry, r), cache[r], None, cfg,

@@ -157,6 +157,78 @@ def main(cond, batch, smoke):
 
 
 
+def label(g):
+    """Replay corpus batch g (corpus.py) with its keys and recorded actions, checking every position against the archive;
+    per step and selected law, the counterfactual stake per cell, keyed by the corpus frame it targets."""
+    CO = import_module("artifacts.experiments.20261220_law_demand.corpus")
+    meta = dict(np.load(CO.DATA / f"meta{g}.npz"))
+    rules = json.loads((CO.DATA / f"batch{g}.json").read_text())["rules"]
+    params = L.stack(rules)
+    std = L.standard()
+    cf = list(CO.LAWSET)
+    cparams = jax.tree.map(lambda *xs: jnp.stack(xs), *[params.replace(**{k: jnp.broadcast_to(getattr(std, k), (N,))})
+                                                         for k in cf])
+    key = jax.random.PRNGKey(21826010 + g)                               # collect.py's scheme
+    _, orig = jax.vmap(env.reset)(jax.random.split(jax.random.fold_in(key, 0), N), params)
+    keys = jax.random.split(jax.random.fold_in(key, 1), T)
+    dense = meta["valid"] & ~meta["done"] & ~meta["final"]
+    pos = [np.flatnonzero(dense[j]) for j in range(N)]
+    assert all(len(q) == T for q in pos)
+    act = np.stack([meta["act"][j, pos[j]] for j in range(N)], 1)        # [T, N]
+
+    @jax.jit
+    def run(s, ks, aa):
+        def step(s, x):
+            k, a = x
+            sks = jax.random.split(jax.random.split(k, 4)[3], N)
+            obs, z, _, _, _ = jax.vmap(env.step)(sks, s, a, params)
+            alt = jax.vmap(lambda p: jax.vmap(env.step)(sks, s, a, p)[0])(cparams)
+            flags = (jnp.abs(alt - obs[None]) > 1e-6).any(-1)
+            dead = jax.vmap(L.dead)(z)
+            nxt = old.choose(dead, jax.vmap(old.restart)(z, orig, orig.player_position), z)
+            return nxt, (s, z, sks, dead, flags)
+        return jax.lax.scan(step, s, (ks, aa))
+
+    @jax.jit
+    def again(s, a, k, p):
+        return jax.vmap(env.step)(k, s, a, p)[1]
+
+    frames = jax.jit(jax.vmap(observe))
+    enc = encoder()
+    ev = {k: [] for k in ("lane", "t", "law", "stake_p", "stake_v", "cells", "life", "frame")}
+    s, life = orig, np.zeros(N, int)
+    lives = np.zeros((N, T), np.int32)
+    for lo in range(0, T, B):
+        s, (ss, zz, kk, dd, ff) = run(s, keys[lo:lo + B], jnp.asarray(act[lo:lo + B]))
+        dd, ff = np.asarray(dd), np.asarray(ff)
+        p0 = np.asarray(ss.player_position)
+        for j in range(N):
+            assert np.array_equal(p0[:, j], meta["pos"][j, pos[j][lo:lo + B]]), (g, j, lo)
+        lives[:, lo:lo + B] = (life[:, None] + np.vstack([np.zeros((1, N), int), dd.cumsum(0)[:-1]]).T)
+        tb, kb, nb = np.nonzero(ff)
+        if len(tb):
+            pad = (len(tb) + 127) // 128 * 128
+            ix = np.resize(np.arange(len(tb)), pad)
+            sel = lambda q: q[tb[ix], nb[ix]]
+            alt = again(jax.tree.map(sel, ss), jnp.asarray(act[lo:lo + B])[tb[ix], nb[ix]], kk[tb[ix], nb[ix]],
+                        jax.tree.map(lambda q: q[kb[ix], nb[ix]], cparams))
+            af = np.asarray(frames(alt))[:len(tb)]
+            tf = np.asarray(frames(jax.tree.map(sel, zz)))[:len(tb)]
+            ap, av = enc(af)
+            tp, tv = enc(tf)
+            d = (ap - tp) ** 2
+            for k_, v in zip(ev, (nb, lo + tb, np.array([NAMES.index(cf[k]) for k in kb]), d.mean((1, 2)),
+                                  ((av - tv) ** 2).mean(1), d.mean(2).astype(np.float16), lives[nb, lo + tb],
+                                  np.array([pos[n][lo + t] + 1 for t, n in zip(tb, nb)]))):
+                ev[k_].append(np.asarray(v))
+        life += dd.sum(0)
+        if lo == 0 or (lo + B) % 1000 == 0:
+            print("label", g, lo + B, int(life.sum()), sum(len(x) for x in ev["t"]), flush=True)
+    out = {k: np.concatenate(v) for k, v in ev.items()}
+    np.savez_compressed(OUT / f"label{g}.npz", lives=lives, steps=T, rules=json.dumps(rules),
+                        varied=np.array([bool(r) for r in rules]), **out)
+
+
 def classify(lane, t, law, life):
     """Evidence class per event: the latest earlier visible event of the same law in that world (window <= 4 steps,
     same life, earlier life only, none)."""
@@ -235,5 +307,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "run":
         for b in ([0] if "--smoke" in sys.argv else [0, 1]):
             main(sys.argv[2], b, "--smoke" in sys.argv)
+    elif sys.argv[1] == "label":
+        for g in map(int, sys.argv[2:]):
+            label(g)
     else:
         print(json.dumps(summary(), indent=1))

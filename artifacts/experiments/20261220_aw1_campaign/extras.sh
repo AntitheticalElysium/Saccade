@@ -14,7 +14,11 @@ stage() {
   echo "$(date) passed $key" | tee "$D/run/$key.ok"
 }
 test -s "$D/run/judge_eyes.ok"
+for tag in 11 01; do stage "ramp_$tag" ramp "$tag";done
+for tag in 11 01; do stage "test_ramp_$tag" evaluate "ramp_$tag";done
+stage judge_ramp ramp report
 stage motor_replication replicate
-stage precision_check equal_eval motors live_11 live_00 live_10 live_01
+stage precision_check equal_eval motors ramp_11 live_00 live_10 ramp_01
 stage all_windows full_choice
+stage inherited inherited gpu
 echo "$(date) campaign finished"

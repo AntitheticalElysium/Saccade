@@ -1,0 +1,5 @@
+# First-packet correction
+
+Discovered at 23:24 Sydney time while training 00, after the 11 completion. None of the factorial cells had been evaluated. The original eye has a buffer 'share' constructed as 1, and changes to 1/32 after the first packet. The motor logit and new key matrices start exactly zero. For the first 1,024 positions this divides the two predictive logits by 1.25 in both C2 arms. At the second packet the intended ramp is already correct, but the first look history can affect later weight updates.
+
+Preserve the original factorial and evaluate it. Before interpreting B3 or C2 train 11 and 01 again with the coefficient explicitly initialized to zero at step zero only, on the same seed and schedule. Keep the original 10 and 00 cells, where the coefficient is unused. Require all four starting losses and sampled gaze statistics to agree at step one. These corrected cells now define the primary comparison and the exhaustive window attribution. Report how the original interaction and comparison to 00 vary for this small perturbation, with no selection on results. The correction is entirely private to the replacement runs.

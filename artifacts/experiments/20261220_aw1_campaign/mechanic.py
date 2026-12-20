@@ -43,11 +43,11 @@ def main(extended):
     results = {}
     keys = {}
     for name in ["older", "post", "prior", "revise"] + (
-        ["live_00", "live_01", "live_10", "live_11"] if extended else []
+        ["live_00", "ramp_01", "live_10", "ramp_11"] if extended else []
     ):
         if name == "older":
             q = old
-        elif name.startswith("live"):
+        elif name.startswith(("live", "ramp")):
             q = gather("games_" + name + "_revise")
         else:
             q = gather("games_motors_" + name)

@@ -87,7 +87,7 @@ def report():
     keys = ("00", "10", "01", "11")
     table = {}
     for k in keys:
-        z = gather("samples_matched_live_" + k)
+        z = gather("samples_matched_" + ("ramp_" if k.endswith("1") else "live_") + k)
         table[k] = metrics(z, "revise")
     pairs = [("11", "00"), ("11", "10"), ("11", "01"), ("10", "00"), ("01", "00"), ("11", "10", "01", "00")]
     judge(table, pairs, "full_choices", z["rows"])

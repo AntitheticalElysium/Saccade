@@ -123,7 +123,7 @@ Tools stay in the inventory, so the screen keeps the evidence. Wood and stone ar
 ### Reading
 
 - **Mamba already uses long memory, through its own state:** which achievements have paid in this life, over the whole life.
-- **A read becomes necessary only where that state cannot carry the information.** Under a span limit, the held-out games hold 32,714 repeats whose answer is older than 64 steps, about 15,000 of them with no evidence on screen. The intact model gives the ceiling, the span-limited one the floor, and the game is unchanged. Across deaths, nothing that reward needs survives in Classic.
+- **A read becomes necessary only where that state cannot carry the information.** Under a span limit, the held-out games hold 32,714 repeats whose answer is older than 64 steps, 10,948 of them for achievements that leave no evidence on screen (cow, skeleton, wake-up, plant, furnace, drink, zombie, table, sapling). The intact model gives the ceiling, the span-limited one the floor, and the game is unchanged. Across deaths, nothing that reward needs survives in Classic.
 
 **Literature checked:**
 

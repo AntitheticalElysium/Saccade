@@ -81,6 +81,7 @@ def main():
         "live_10",
         "live_11",
         "live_01",
+        "warm_00",
         "live_direct",
         "live_endpoint",
         "live_late",

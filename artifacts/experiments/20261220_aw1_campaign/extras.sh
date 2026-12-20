@@ -17,6 +17,9 @@ test -s "$D/run/judge_eyes.ok"
 for tag in 11 01; do stage "ramp_$tag" ramp "$tag";done
 for tag in 11 01; do stage "test_ramp_$tag" evaluate "ramp_$tag";done
 stage judge_ramp ramp report
+stage learn_warm temperature_only train
+stage test_warm temperature_only test
+stage judge_warm temperature_only report
 stage motor_replication replicate
 stage precision_check equal_eval motors ramp_11 live_00 live_10 ramp_01
 stage all_windows full_choice

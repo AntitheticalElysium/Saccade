@@ -17,9 +17,15 @@ def condition(a, snap, next_obs, truth, mask, seed, actual):
     cmd = snap[3]
     actions = cmd[:, None, None].expand(-1, 4, 1)
     parts = {k: [] for k in a.bodies}
+    targets = []
+    _, probe, eps = E.random_teacher(len(mask), 4, seed, a.device)
     # Four views per participant, as in the original. End with three repeats to check precision.
     for windows in torch.cat([ix, ix[:, :3]], 1).split(4, 1):
-        result = current(a, snap, z, windows.contiguous())
+        if a.eye.factor:
+            target, _, result = E.teach(a, snap, next_obs, windows.contiguous(), probe, eps, mode=True)
+            targets.append(target[:, :, :2])
+        else:
+            result = current(a, snap, z, windows.contiguous())
         for k, y in result.policy.items():
             parts[k].append(y[:, :, 0].float().log_softmax(2).gather(2, actions)[:, :, 0])
     for k, v in parts.items():
@@ -31,6 +37,11 @@ def condition(a, snap, next_obs, truth, mask, seed, actual):
     first = snap[4]
     out["mass"] = z.prob
     if a.eye.factor:
+        scored = torch.cat(targets, 1)
+        for i, key in enumerate(("joint", "visual")):
+            out["return_" + key] = scored[:, :49, i]
+            values = scored[:, :, i].gather(1, out["choices"])
+            torch.testing.assert_close(values, out[key], atol=2.0e-6, rtol=0.0)
         order = truth[:, 0].argsort()
         perm = torch.empty_like(order)
         perm[order] = order.roll(len(order) // 2)
@@ -80,6 +91,20 @@ def metrics(z, k):
         bins = lambda a: np.bincount(slot[take], weights=np.asarray(a)[take], minlength=len(pos))
         for name, x in stats.items():
             out[name + suffix] = np.stack([bins(x), bins(np.ones(len(u)))], 1)
+    if "site_c2_logit" in z:
+        for label in ("visual", "joint"):
+            quality = z["site_return_" + label].astype(float)
+            for variant in ("uniform", "off", "held", "swap"):
+                alt = (
+                    np.ones_like(p) / 49
+                    if variant == "uniform"
+                    else z["site_" + variant + "_mass"].astype(float)
+                )
+                diff = ((p - alt) * (quality - quality.mean(1, keepdims=True))).sum(1)
+                for role, bit in [("regular", 1), ("change", 2), ("terminal", 4)]:
+                    ix = mask & bit != 0
+                    bins = lambda a: np.bincount(slot[ix], weights=np.asarray(a)[ix], minlength=len(pos))
+                    out[f"{role}_{label}_{variant}"] = np.stack([bins(diff), bins(np.ones(len(diff)))], 1)
     return out
 
 

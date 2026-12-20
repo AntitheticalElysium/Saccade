@@ -6,13 +6,13 @@ noise are seeded per stream group, chunk, microbatch and draw, so every arm sees
 """
 
 import sys
+from importlib import import_module
 from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import train as TL                                                       # noqa: E402  (patches as in training)
-from train import TR, R, M, T, torch, CFG, DEV  # noqa: E402
+TL = import_module("artifacts.experiments.20261220_law_demand.train")    # patches as in training
+TR, R, M, T, torch, CFG, DEV = TL.TR, TL.R, TL.M, TL.T, TL.torch, TL.CFG, TL.DEV
 
 STASH = []
 
@@ -37,7 +37,7 @@ def cellwise(den, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, s
     return sum(e.flatten(2).sum(-1) for e in err) / sum(t[0, 0].numel() for t in x0)
 
 
-def main(arm, path=None):
+def main(arm, path=None, smoke=False):
     m, opt, head, cfg = TL.load(arm)
     del opt
     torch.cuda.empty_cache()
@@ -49,7 +49,7 @@ def main(arm, path=None):
     m.harmoniser.load_state_dict(ck["harmoniser"])
     m.eval().requires_grad_(False)
     M.shortcut_loss = cellwise
-    worlds = [b * 24 + j for b in CFG["data"]["test_batches"] for j in range(24)]
+    worlds = [b * 24 + j for b in CFG["data"]["test_batches"] for j in range(24)][: 8 if smoke else None]
     Bs, micro, draws = CFG["data"]["streams"], CFG["data"]["microbatches"], CFG["evaluation"]["draws"]
     out = {}
     dummy = {"none": torch.zeros(1)}
@@ -63,7 +63,7 @@ def main(arm, path=None):
         cache = torch.zeros(len(group), TR.P + 1, cfg["belief"]["width"], device=DEV)
         record = m.record.zero(len(group), DEV)
         chunk_i = 0
-        while not all(st.done() for st in streams):
+        while not all(st.done() for st in streams) and not (smoke and chunk_i == 3):
             live = [st if not st.done() else None for st in streams]
             hold = next(st for st in streams if not st.done())           # a finished world's slot replays a live one, masked
             c, Pf, ts = TR.chunk([st or hold for st in live])
@@ -109,9 +109,10 @@ def main(arm, path=None):
         for w in group:
             out[w] = acc[w]
         print(arm, gi + len(group), flush=True)
-    np.savez_compressed(HERE / "run" / f"eval_{arm}.npz", worlds=np.array(worlds),
+    np.savez_compressed(HERE / "run" / f"{'smoke_' if smoke else ''}eval_{arm}.npz", worlds=np.array(worlds),
                         **{f"{k}_{w}": (v.astype(np.float16) if k == "p" else v) for w, a in out.items() for k, v in a.items()})
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+    args = [a for a in sys.argv[1:] if a != "--smoke"]
+    main(args[0], args[1] if len(args) > 1 else None, "--smoke" in sys.argv)

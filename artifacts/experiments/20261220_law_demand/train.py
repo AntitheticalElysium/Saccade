@@ -32,7 +32,8 @@ R.RUN = CO.DATA
 RH.layout.RUN = CO.DATA
 TR.CACHE = CO.CROPS
 CODE = M.shortcut_code
-M.shortcut_code = lambda s, e, k: CODE(s, 3 if (s, e, k) == (7, 2, 8) else e, k)   # AP1's 7/8 context code
+M.shortcut_code = lambda s, e, k: CODE(s, 3 if isinstance(e, int) and (s, e, k) == (7, 2, 8) else e, k)   # AP1's 7/8
+                                                                         # context code; AP1's own tensor levels untouched
 assert M.shortcut_code(7, 2, 8) == 34 and M.shortcut_code(6, 2, 8) == 24
 assert (TR.P, TR.S) == (DC["prefix"], DC["chunk_steps"])
 

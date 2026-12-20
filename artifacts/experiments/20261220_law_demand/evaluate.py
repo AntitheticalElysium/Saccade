@@ -84,7 +84,7 @@ def main(arm, path=None, smoke=False, switch="on"):
                 if m.belief.read is not None:
                     qt = torch.as_tensor(ts[r, TR.P:], device=DEV)
                     m.belief.store = TL.store(m.belief, [streams[b].exp for b in r], qt,
-                                              torch.as_tensor(c["valid"][r, TR.P:], device=DEV))
+                                              torch.as_tensor(c["valid"][r, TR.P:], device=DEV), [streams[b].bp for b in r])
                     if switch == "deny":
                         m.belief.store.mask[:] = False
                     elif switch == "no_earlier":
@@ -101,6 +101,11 @@ def main(arm, path=None, smoke=False, switch="on"):
                     ep, eg, ev_ = (x[:, TR.P:].float().cpu().numpy() for x in STASH[0])
                     if d == 0:
                         _, c_new, cache_new, rec_new = o[:4]
+                        seen = m.belief.seen                             # beliefs at encoding, as in training
+                        for i, b in enumerate(r):
+                            okb = ts[b] >= 0
+                            streams[b].bp[torch.as_tensor(ts[b][okb], device=DEV)] = \
+                                seen[i, torch.as_tensor(np.flatnonzero(okb), device=DEV)].float()
                     for i, b in enumerate(r):
                         if live[b] is None:
                             continue

@@ -70,10 +70,15 @@ class Read(TR.MM.Read):
     zero (no constant offset: the eye's failure in 20261220_joint_init); (2) half of every head's value channels starting
     as the difference of the two observations (W_after = -W_before; Codex 20261220_joint_init PAYLOAD); (3) unit-norm
     queries and keys (Henry et al. 2020) plus a learned function of each entry's age (Shaw et al. 2018; Codex's timing
-    basis, projection at zero); (4) the entry's age in its answer (an episode's "when"), map at zero."""
+    basis, projection at zero); (4) the entry's age in its answer (an episode's "when"), map at zero; (5) the belief at
+    encoding in its answer (EYE_AND_MEMORY.md stores it with each encounter; retrieval as reinstatement of the state at
+    encoding: Howard & Kahana 2002; MERLIN stores its posterior), map at zero."""
 
     def __init__(self):
         super().__init__()
+        self.v = torch.nn.Linear(TR.MM.EVIDENCE + 256, self.H * self.dv)
+        with torch.no_grad():
+            self.v.weight[:, TR.MM.EVIDENCE:] = 0
         self.out = torch.nn.Linear(self.H * self.dv, 256, bias=False)
         torch.nn.init.zeros_(self.out.weight)
         obs = TR.MM.OBS
@@ -114,10 +119,18 @@ class Read(TR.MM.Read):
         return torch.stack([res, torch.zeros_like(res)], 2).flatten(1, 2)
 
 
-def store(belief, exps, qt, qv):
-    """Phase 3's store_context plus each entry's age at each query (frames since its second observation)."""
+def store(belief, exps, qt, qv, beliefs):
+    """Phase 3's store_context plus each entry's age at each query (frames since its second observation) and its belief
+    at encoding: the live predicted belief after that second observation (frame i + 2's prior, detached; zero until its
+    chunk has been computed, identically in training and evaluation)."""
     s = TR.MM.store_context(belief, exps, qt, qv)
     E = s.mask.shape[-1]
+    held = torch.zeros(*s.val_in.shape[:2], 256, device=qt.device, dtype=s.val_in.dtype)
+    for b, bp in enumerate(beliefs):
+        if bp is not None:
+            k = min(E, len(bp) - 2)
+            held[b, :k] = bp[2:k + 2].to(held.dtype)
+    s.val_in = torch.cat([s.val_in, held], -1)
     stamp = torch.arange(1, E + 1, device=qt.device, dtype=torch.float32)
     s.age = (qt.clamp(min=0).float()[..., None] - stamp).clamp(min=0) * s.mask
     return s
@@ -231,7 +244,7 @@ def main(arm, updates=None):
             m.belief.law = laws[r] if m.belief.oracle is not None else None
             if m.belief.read is not None:
                 m.belief.store = store(m.belief, [streams[b].exp for b in r], torch.as_tensor(ts[r, TR.P:], device=DEV),
-                                       torch.as_tensor(c["valid"][r, TR.P:], device=DEV))
+                                       torch.as_tensor(c["valid"][r, TR.P:], device=DEV), [streams[b].bp for b in r])
             m.denoiser.place.current = TR.MM.WorldReads(head, m.denoiser, [(streams[b].xw, ts[b]) for b in r],
                                                         Pf.fix[r], state=dummy)
             out = T.p1_losses(m, {kk: v[r] for kk, v in c.items()}, M.carry_rows(carry, r), cache[r], None, cfg,

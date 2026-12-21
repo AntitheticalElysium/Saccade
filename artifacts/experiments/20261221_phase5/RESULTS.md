@@ -1,5 +1,7 @@
 # One shared history, two learned uses
 
+**Correction, 22 December.** The inherited spatial index used the collector’s true-position equality flag to admit or isolate a life. The old law-control name means the agent was given no law vector. It does not imply fully sensor-only registration. Of 6,467 later lives on the balanced training and first evaluation streams, 376 started off the initial spawn. In the actual 768-observation training prefixes 36 such starts affected 4,617 observations. None of the 1,532 sampled visual queries was in or preceded by an excluded life. Their selection required registration. Those scores therefore do not validate relocalization. This does not remove the training confound or cover the separate long-window guard. [Audit](../20261221_memory_runtime/origin_counts.json) · [Source](../20261221_memory_runtime/reset.py)
+
 21 December 2026 · Phase 5 · [Original questions](PLAN.md) · [Budget](BUDGET.md) · [Architecture and sources](METHOD.md) · [Sampling](sampling.md) · [Reproduce](REPRODUCE.md)
 
 **The readers learn together and retain their individual gains.** The joint fit is as accurate on revised terrain as the spatial-only fit. It matches the belief-only fit on outcome prediction. The extra categorical outcome field is unnecessary for this continuation. The original one-step shift did not pass. The separate 48-map experiment narrows what the reader knows.

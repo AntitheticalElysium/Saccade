@@ -1,5 +1,6 @@
 """The one history. Stream columns share one append cursor. A link means a real predecessor command.
-No privileged geography, terrain, law, reward classes or hindsight annotations are used for indexing.
+The historical spatial scope uses a simulator-derived reset agreement flag. See the METHOD.md correction.
+No terrain type, law, reward class or hindsight target enters the indexing score.
 """
 
 from pathlib import Path

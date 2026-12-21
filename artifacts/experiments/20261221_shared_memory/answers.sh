@@ -16,4 +16,5 @@ stage() {
 stage credit credit percept+latent+fresh:53782 percept+latent+credit:53782
 stage confirmation confirm
 stage pulse pulses
+stage receiver receiver viewkey+percept+linear:53782 viewkey+percept+nostate:53782 percept+linear:53782 percept+pooled+linear:53782
 echo "$(date) campaign finished"

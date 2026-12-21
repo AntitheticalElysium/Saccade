@@ -1,0 +1,32 @@
+[
+ {
+  "step": 0,
+  "reference": 31.77469538198784,
+  "update": 24.66885414799617,
+  "peak": 3.7900524139404297,
+  "checks": {
+   "earlier_equal": true,
+   "stored_equal": true,
+   "targets_equal": true,
+   "score_effect": 0.00028709910111501813
+  },
+  "mix1": {
+   "seconds": 0.19789222499821335,
+   "examples": 30,
+   "loss": 0.0011648661457002163,
+   "gradient": 0.026888178661465645
+  },
+  "clean1": {
+   "seconds": 0.13695898100559134,
+   "examples": 30,
+   "loss": 0.0007990453741513193,
+   "gradient": 0.021662678569555283
+  },
+  "mix2": {
+   "seconds": 0.21833619200333487,
+   "examples": 62,
+   "loss": 0.0011234572157263756,
+   "gradient": 0.04572564736008644
+  }
+ }
+]

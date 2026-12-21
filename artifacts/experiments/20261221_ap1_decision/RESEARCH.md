@@ -1,0 +1,29 @@
+# Why make retrieval available early?
+
+**Provide a memory of what happened under comparable conditions from the first update. Let real prediction decide how much to use it.** There are three different ideas in the developmental argument. Evidence differs for each.
+
+## Early access
+
+Young rats can retain a latent trace of a contextual event and express it after reminders. The mechanisms of developmental plasticity depend on experience. These findings motivate allowing an interaction to develop early. They do not identify the correct learning schedule in a machine. [Travaglia and colleagues, 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5003643/). In human infants, hippocampal activity during viewing predicted subsequent recognition in older infants. Encoding, persistence and later access can come apart. [Yates and colleagues, 2025](https://pubmed.ncbi.nlm.nih.gov/40112047/).
+
+In trained classifiers, lasting effects depended on the type and timing of early sensory deprivation. Some manipulations left no permanent deficit. [Achille and colleagues](https://arxiv.org/pdf/1711.08856). AP1 was never randomized to the same memory at different ages. A closed route after a particular late intervention can reflect weak training signal, mismatch at the receiving layer or a competing solution. A critical period remains a hypothesis.
+
+## Memory and imagination
+
+Hassabis and colleagues found impaired construction of coherent novel scenes in a small group with hippocampal amnesia. [Original report](https://pubmed.ncbi.nlm.nih.gov/17229836/). Squire and colleagues found intact future imagining under a different protocol. [Original report](https://pubmed.ncbi.nlm.nih.gov/20956323/). Neither establishes that disappearance of a moving sprite requires a long-range hippocampal analogue. The time since a usable sighting, the ability to infer its subsequent state, and the routes by which that evidence can affect prediction are separate measurements.
+
+Reinstated context can guide later reward choices ([Bornstein and Norman](https://www.nature.com/articles/nn.4573)). A memory-augmented predictive model learns when retrieval is useful in environments where situations recur and retrieval can mislead ([Lu, Hasson and Norman](https://elifesciences.org/articles/74445)). These results motivate trying ordinary prediction in worlds that revisit consequential situations, with misleading and missing evidence as evaluation controls. They do not call for a rule about which game events matter.
+
+## What kind of representation?
+
+The body changes at respawn while some regularities remain. In [variBAD](https://jmlr.org/papers/volume22/21-0657/21-0657.pdf) evidence from the interaction history supports inference about a hidden task. [Ritter et al.](https://proceedings.mlr.press/v80/ritter18a) showed how episodic retrieval can reinstate an earlier useful state when a task returns. [MERLIN](https://arxiv.org/pdf/1803.10760) shows how prediction targets, especially return, shape the usefulness of a state. A weak loss for one receiver can coexist with a useful signal for another.
+
+A compact statistics table, a learned conditional association and a memory of a particular episode are distinct capabilities. Compare all three when the question requires them. Here we can factor the normalized kernel read over outcome values exactly by associativity, as in [linear attention](https://proceedings.mlr.press/v119/katharopoulos20a). This read cannot recover an individual episode. The underlying encounter log remains available for other types of access. A robotics analogue is the inference of slow physical conditions from previous sensorimotor history, as in [Rapid Motor Adaptation](https://arxiv.org/abs/2107.04034). The latter uses privileged simulator training signals. Our reward prediction test does not require privileged environment parameters.
+
+## Generated context
+
+[Sword, sections 3.2, 3.3 and 5](https://arxiv.org/pdf/2605.07288) caches predictions in the space of a pretrained video encoder. It predicts eight frames from four plus the episode's first frame. Its Table 2 shows FVD improving from 48.46 to 32.17 on original LIBERO and from 110.71 to 86.84 on the mixed setting. In Table 4 the best linear schedule, all-chunk direct writes, scored 86.84, close to 86.97 for another linear version. There is support for gradual exposure. No precise AP1 endpoint, cache freshness guarantee, or evidence about a causal event memory follows from these results.
+
+[Dreamer 4](https://arxiv.org/pdf/2509.24527) separates random training levels from the sampling context. Its text describes a slight corruption at use. AP1 specifically uses 7/8 signal at use, and independent shortcut levels for its two sensory groups during training. The temporal tokens, record, Mamba and place writer have different input histories. Substituting an inferred world for an observed one on only one path can create shortcuts. In a stochastic environment prediction-based context can also contradict the real target. [Huszár's scheduled sampling critique](https://arxiv.org/abs/1511.05101) is a concrete warning about target inconsistency under particular objectives. It is not a theorem about Sword. [Self Forcing](https://arxiv.org/abs/2506.08009) instead matches distributions over self-generated rollouts. That work illustrates why checking movement, object persistence, false additions and downstream outcomes under matched actions matters in addition to a next-frame loss.
+
+A future AP1 trial can afford a small private replay stream. Its generated observations remain counterfactual context only. The real trajectory owns all world writes and all targets. The earlier pilot used estimates partially anchored by their real frames. It did not qualify a long-rollout objective, and a cheaper implementation alone cannot do so.

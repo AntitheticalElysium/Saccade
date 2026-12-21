@@ -1,0 +1,194 @@
+{
+ "phase2_judge": {
+  "0.5": {
+   "n": 2097,
+   "changed": 38,
+   "accepted": 688,
+   "bad": 2,
+   "recovered": 11,
+   "false_moves": 2,
+   "false_other": 94,
+   "fallback_errors": 29
+  },
+  "0.9": {
+   "n": 2097,
+   "changed": 38,
+   "accepted": 182,
+   "bad": 0,
+   "recovered": 2,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 36
+  },
+  "0.99": {
+   "n": 2097,
+   "changed": 38,
+   "accepted": 21,
+   "bad": 0,
+   "recovered": 0,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 38
+  }
+ },
+ "reacquire": {
+  "0.5": {
+   "n": 17280,
+   "changed": 12590,
+   "accepted": 13320,
+   "bad": 61,
+   "recovered": 9214,
+   "false_moves": 2,
+   "false_other": 304,
+   "fallback_errors": 3378
+  },
+  "0.9": {
+   "n": 17280,
+   "changed": 12590,
+   "accepted": 10118,
+   "bad": 1,
+   "recovered": 6690,
+   "false_moves": 0,
+   "false_other": 21,
+   "fallback_errors": 5900
+  },
+  "0.99": {
+   "n": 17280,
+   "changed": 12590,
+   "accepted": 5942,
+   "bad": 0,
+   "recovered": 3601,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 8989
+  }
+ },
+ "train": {
+  "0.5": {
+   "n": 5549,
+   "changed": 360,
+   "accepted": 1473,
+   "bad": 7,
+   "recovered": 40,
+   "false_moves": 7,
+   "false_other": 52,
+   "fallback_errors": 327
+  },
+  "0.9": {
+   "n": 5549,
+   "changed": 360,
+   "accepted": 375,
+   "bad": 0,
+   "recovered": 14,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 346
+  },
+  "0.99": {
+   "n": 5549,
+   "changed": 360,
+   "accepted": 64,
+   "bad": 0,
+   "recovered": 4,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 356
+  }
+ },
+ "forecast": {
+  "0.5": {
+   "n": 918,
+   "changed": 16,
+   "accepted": 362,
+   "bad": 0,
+   "recovered": 5,
+   "false_moves": 0,
+   "false_other": 37,
+   "fallback_errors": 11
+  },
+  "0.9": {
+   "n": 918,
+   "changed": 16,
+   "accepted": 118,
+   "bad": 0,
+   "recovered": 0,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 16
+  },
+  "0.99": {
+   "n": 918,
+   "changed": 16,
+   "accepted": 19,
+   "bad": 0,
+   "recovered": 0,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 16
+  }
+ },
+ "ind0": {
+  "0.5": {
+   "n": 969,
+   "changed": 11,
+   "accepted": 364,
+   "bad": 0,
+   "recovered": 3,
+   "false_moves": 0,
+   "false_other": 13,
+   "fallback_errors": 8
+  },
+  "0.9": {
+   "n": 969,
+   "changed": 11,
+   "accepted": 127,
+   "bad": 0,
+   "recovered": 0,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 11
+  },
+  "0.99": {
+   "n": 969,
+   "changed": 11,
+   "accepted": 30,
+   "bad": 0,
+   "recovered": 0,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 11
+  }
+ },
+ "ind1": {
+  "0.5": {
+   "n": 929,
+   "changed": 31,
+   "accepted": 410,
+   "bad": 0,
+   "recovered": 16,
+   "false_moves": 0,
+   "false_other": 17,
+   "fallback_errors": 15
+  },
+  "0.9": {
+   "n": 929,
+   "changed": 31,
+   "accepted": 167,
+   "bad": 0,
+   "recovered": 7,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 24
+  },
+  "0.99": {
+   "n": 929,
+   "changed": 31,
+   "accepted": 49,
+   "bad": 0,
+   "recovered": 0,
+   "false_moves": 0,
+   "false_other": 0,
+   "fallback_errors": 31
+  }
+ }
+}

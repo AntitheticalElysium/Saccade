@@ -85,6 +85,19 @@ def train(d):
     return mdl.eval()
 
 
+def other_map(world):
+    # In crossed panels, the same lane in four variant batches is the same terrain.
+    # Exclude that lane even when a panel does not re-use terrain.
+    n = len(world)
+    ix = (torch.arange(n) + n // 2) % n
+    for _ in range(n):
+        bad = world[ix] % 24 == world % 24
+        if not bad.any():
+            return ix
+        ix[bad] = (ix[bad] + 1) % n
+    raise RuntimeError("no distinct negative")
+
+
 @torch.no_grad()
 def evaluate(m, d, truth):
     a, b, lab, world = d
@@ -95,7 +108,7 @@ def evaluate(m, d, truth):
         return conf.numpy(), k.numpy()
 
     conf, k = grade(a, b)
-    other = (torch.arange(len(b)) + len(b) // 2) % len(b)
+    other = other_map(world)
     assert not (world[other] == world).any()
     wrong, _ = grade(a, b[other])
     if truth is not None:

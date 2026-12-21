@@ -24,6 +24,9 @@ def expose(q, k, y, l, arm, channels, mode="intact"):
     prefix = F.pad(val.double().cumsum(1), (0, 0, 0, 0, 1, 0))
     lane = torch.arange(b, device=l.device)[:, None]
     state = prefix[lane, end]
+    if arm == "truncated":
+        stop = prefix[lane, torch.minimum(end, (i // 64) * 64)]
+        state = state + (stop.detach() - stop)
     if arm == "life" or mode == "cut":
         state = state - prefix[lane, start]
     mix = (q[:, :, :, None] * state.float()).sum(2)
@@ -55,7 +58,7 @@ def slow(q, k, y, l, arm):
 
 def check(dev):
     torch.manual_seed(114)
-    n = 41
+    n = 81
     l = (torch.rand(4, n, device=dev) < 0.15).long().cumsum(1)
     y = torch.randint(20, (4, n), device=dev)
     q, k = [torch.randn(4, n, 8, device=dev, requires_grad=True).softmax(2) for _ in range(2)]
@@ -63,6 +66,11 @@ def check(dev):
     result = {}
     for name in ("life", "all"):
         actual = expose(q, k, y, l, name, ch)
+        if name == "all":
+            clipped = expose(q, k, y, l, "truncated", ch)
+            assert torch.equal(clipped, actual)
+            test = torch.autograd.grad(clipped[:, 64, 0].sum(), k)[0]
+            assert not torch.count_nonzero(test)
         ref = slow(q, k, y, l, name)
         torch.testing.assert_close(actual, ref, atol=1.0e-6, rtol=1.0e-6)
         scale = torch.randn_like(actual)
@@ -103,7 +111,7 @@ def train():
     ch = Y[:216].unique()
     assert torch.isin(Y, ch).all()
     for seed in (3231, 3232, 3233):
-        for arm in ("all", "life", "pooled"):
+        for arm in ("all", "life", "pooled", "truncated"):
             name = f"scan_{arm}_{seed}"
             dest = R / "run" / (name + ".npz")
             if dest.exists():
@@ -160,6 +168,10 @@ def judge():
     x["life-none"] = x["life"] - x["none"]
     for k in ("cut", "mean", "empty"):
         x["all-" + k] = x["all"] - get("scan_all", k)
+    x["truncated"] = get("scan_truncated", "intact")
+    for tag in ("all", "life", "none", "pooled"):
+        x["truncated-" + tag] = x["truncated"] - x[tag]
+    x["truncated-cut"] = x["truncated"] - get("scan_truncated", "cut")
     score(x, "scan")
 
 

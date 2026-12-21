@@ -4,11 +4,13 @@
 
 ## Bind aspects of experience without requiring each system to read the same features
 
+The closest theoretical treatment is [Gershman, Fiete and Irie, *Key-value memory in the brain* (2025)](https://doi.org/10.1016/j.neuron.2025.02.029). Their proposal distinguishes optimizing a cue for discriminating relevant occasions from preserving the content needed to reconstruct them. They hypothesize a division between medial temporal and cortical contributions. This is an organizing hypothesis for our comparisons, not evidence that cortex stores tensors or that hippocampus uses one specific learning rule.
+
 In a human fMRI experiment, people learned events containing different types of elements. During encoding, the types had distinct cortical representations. At retrieval, information incidental to the particular queried association could also be reinstated. [Horner et al., 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4506995/) is evidence for a binding process. [Hippocampal indexing theory](https://pubmed.ncbi.nlm.nih.gov/17696170/) proposes that an index can reinstate activity in distributed cortical systems. Neither requires one concatenated vector to contain every detail independently of the rest of the brain.
 
 Attention can shape which of many inputs are represented. [Aly and Turk-Browne](https://pmc.ncbi.nlm.nih.gov/articles/PMC5712489/) review evidence for flexible weighting according to ongoing goals. In rats doing a context-dependent object task, [Place et al.](https://www.nature.com/articles/nn.4327) found functional coupling consistent with different directions of hippocampal–prefrontal information flow during context entry and object sampling. This is suggestive about timing. It does not imply that every network needs its own query or that every connection must send information both ways at every instant.
 
-For Saccade, let a shared reference bind the different measurements that were present together. Preserve the identity of a window and its position alongside its content. Let the requester express which aspect matters through its own state. The current state can reflect earlier retrieval, making the system bidirectional through time. Record that interpretation separately from the measured outcome.
+For Saccade, let a shared reference bind the different measurements that were present together. Preserve the identity of a window and its position alongside its content. Let the requester express which aspect matters through its own state. The current state can reflect earlier retrieval, making the system bidirectional through time. Record that interpretation separately from the measured outcome. [Koster et al.](https://www.sciencedirect.com/science/article/pii/S0896627318306822) discuss how a retrieved representation can become a new cue, which would support a second read if one is needed later.
 
 ## Episodes and repeated regularities coexist
 

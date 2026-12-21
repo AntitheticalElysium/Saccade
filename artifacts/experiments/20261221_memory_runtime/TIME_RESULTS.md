@@ -26,3 +26,5 @@ Keep dates. Start the belief reader without an explicit age term. Preserve its p
 Keep the denoiser's order and nonlinear clock. Holding log age at a constant while retaining order and camera match increased frozen changed-cell error by 8.46% [5.04%, 12.85%]. Its overall periphery effect was +0.54%. Those are training-corruption errors, not accuracy points. It is a different job from inferring body dynamics.
 
 [What this has to do with the brain](RESEARCH.md) · [Current design and limitations](RESULTS.md)
+
+At normal deployment corruption on the adapted writer, holding the visual age input constant cost 2.69 points of changed-place accuracy [1.61, 3.86]. The benefit in that consumer is strong enough to retain its nonlinear clock. The memory study's [independent affinity census](../20261221_memory_readings/recency_kernel.json) found that without Mamba’s explicit age, 81.10% of its mass was on older lives compared with 80.96% under uniform access. This is compatible with a weak overall recency preference. Aggregate age histograms are not a test of whether specific queries condition on particular evidence.

@@ -1,0 +1,49 @@
+{
+ "origin": 58,
+ "total_eligible_resets": 2800,
+ "effect_including_unaffected": {
+  "legacy": 6.484177104929196e-05,
+  "sensors": 2.2185517383539784e-05,
+  "oracle": -1.720368555782313e-05
+ },
+ "time_checks": 98,
+ "fits": {
+  "reference": {
+   "sha256": "255df600484fde8e47a5cb74c105c1162b7cb621e59847fdb10c63dbba948d26",
+   "n": 411,
+   "active": 395.43538648920367,
+   "mean_g1": 0.0011791268812368888
+  },
+  "ramp": {
+   "sha256": "2a5d733da3a427c5bf3f2fb3c696d1d7f3c118aab1c260a7780f0c7f210403b9",
+   "n": 411,
+   "active": 330.73011085772305,
+   "mean_g1": 0.0011879133153455275
+  }
+ },
+ "additional": 3072,
+ "uniform_views": 192,
+ "live_tests": 4,
+ "resume": {
+  "observations": 8192,
+  "history_deaths": 8,
+  "later_deaths": 35
+ },
+ "clock": {
+  "mixed-41849": 13.404704725034607,
+  "mixed-781206": 13.826468533758652,
+  "repeat": 13.09952146897428,
+  "persistent-41849": 13.351045990808169,
+  "persistent-781206": 14.398329898997718
+ },
+ "kernel": {
+  "peak_cases": 5112476,
+  "max_float": 2.0083848539798055e-07,
+  "max_bfloat": 0.0013614643830806017
+ },
+ "kernel_poly": {
+  "peak_cases": 5112476,
+  "max_float": 7.706767974013928e-06,
+  "max_bfloat": 0.0013613319024443626
+ }
+}

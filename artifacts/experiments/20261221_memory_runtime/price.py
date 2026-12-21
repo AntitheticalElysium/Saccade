@@ -43,7 +43,7 @@ def measure(q, idx):
     )
 
 
-def run():
+def run(prefix=""):
     monitoring = read("input_clock")["typical_extra"]
     release = read("actual")["release_hours"]
     fullio = sum(v["extra"] for v in read("input_clock")["loader"].values())
@@ -55,9 +55,12 @@ def run():
     for group in ("mixed", "persistent"):
         arms = []
         for seed in (41849, 781206):
-            if not (root / f"run/{group}-long-{seed}.ok").exists():
+            if not (root / f"run/{prefix}{group}-long-{seed}.ok").exists():
                 continue
-            costs = [measure(f"{group}-{tag}-{seed}", i) for i, tag in enumerate(("shadow", "short", "long"))]
+            costs = [
+                measure(f"{prefix}{group}-{tag}-{seed}", i)
+                for i, tag in enumerate(("shadow", "short", "long"))
+            ]
             hours = sum(c["elapsed_h"] for c in costs)
             # All overhead is disclosed. S0 input clock is added in full for both mixtures as a conservative sensitivity.
             direct = hours + release
@@ -81,8 +84,9 @@ def run():
                 *[round(v, 4) for v in (hours, direct, allowance, faster)],
             )
         res[group] = arms
-    (root / "price.json").write_text(json.dumps(res, indent=1) + "\n")
+    (root / (prefix + "price.json")).write_text(json.dumps(res, indent=1) + "\n")
 
 
 if __name__ == "__main__":
     run()
+    run("fast-")

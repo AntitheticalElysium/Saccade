@@ -9,7 +9,7 @@ The earlier statement that the spatial index used no privileged geography was wr
 | Two subsequent crossed-law panels | 1,898 | 42 | 6 |
 | Phase 2 visual evaluation | 2,097 | 38 | 4 |
 
-Claude's 376/6,467 (5.81%) is the first two rows. In the exact 768-observation Phase 5 training prefixes, 36 shifted starts affected 4,617/165,888 observations (2.78%). No one of the 1,532 sampled visual cases had such a start or an excluded earlier shifted life. That selection required registration. The separate long-window guard and the training distribution are outside this narrow finding. Forecasts do not directly read spatial eligibility, though the world weights were learned together. [Audit](origin_counts.json).
+Claude's 376/6,467 (5.81%) is the first two rows. In the exact 768-observation Phase 5 training prefixes, 36 shifted starts affected 4,617/165,888 observations (2.78%). None of the 1,532 sampled visual cases had such a start or an excluded earlier shifted life. That selection required registration. The separate long-window guard and the training distribution are outside this narrow finding. Forecasts do not directly read spatial eligibility, though the world weights were learned together. [Audit](origin_counts.json).
 
 Every one of those 376 respawns has an occupied home tile. The observed blocks were 185 young plants, 56 ripe plants, 102 crafting tables, 24 furnaces and 9 stone blocks. The [current respawn function](../20261217_persistent_world_laws/laws.py) picks the nearest legal point. Placing the avatar on the original tile without doing anything about the obstacle would be an invalid reset. [Occupancy audit](occupancy.json).
 
@@ -36,3 +36,16 @@ Training with the no-match class eliminated the 381 false cross-map matches at t
 Use an explicit, physically valid home contract in AP1. Preserve a passable reset site by environment construction if that rule is acceptable. Otherwise signal the measured return relative to a home reference when that instrument exists, or start a local submap with uncertain alignment. A fixed reset contract is an environmental assumption and changes what can be placed on that tile. Neither the simulator's secret equality flag nor an assumed origin at a physically different spawn is a valid general solution.
 
 Keep a separate localization challenge. At loss of pose, continue remembering relative relationships locally. Recover a distribution over transforms from independent repeated observations, require corroboration, and permit reversible merging. For continuous drift, test injection of small incremental translational and angular error in a separate odometry experiment. A discontinuous reset on an exact top-down lattice cannot answer whether that works. [Relevant biological and robotics evidence](RESEARCH.md).
+
+## Does correcting location help the actual prediction?
+
+I went back to the same three panels and scored a real prediction eight observations after each eligible reset. No special coordinates were supplied to the periphery encoder, Mamba or denoiser. Only the retrieval index changed. The four-view estimate is available before that forecast. I enrolled every trajectory with a true displacement or any predicted correction and twelve neutral control trajectories. Other trajectories have identical assignments in the home, exact and learned conditions. The intervention tests memory registration at fixed recorded inputs, not the behavior of a newly trained agent.
+
+| Spatial assignment on the 58 displaced starts | Full periphery MSE | Relative to assumed home |
+|---|---:|---:|
+| Assume same origin throughout | .011029 | — |
+| Original flag / private map for those lives | .014093 | +27.8% [3.2%, 70.3%] |
+| Exact transform, oracle only | .010271 | −6.9% [−12.0%, −2.4%] |
+| Four-view learned proposal | .010777 | −2.3% [−5.7%, +3.2%] |
+
+There were only eight affected independent map roots. A correct transform can be valuable. Rejecting the old map entirely can cost access to otherwise useful evidence. On the twelve false corrections the cost was +27.8% [7.1%, 62.1%]. Including all 2,800 eligible resets, where effects are identically zero for omitted trajectories, the learned proposal increased mean squared error by .0000222. The oracle reduced it by .0000172. Do not ship this matcher. It is a useful positive control for a controlled tracking-loss study. [Protocol](ORIGIN_READ.md) · [Paired effects](origin_read.json) · [Raw samples](origin_read.npz).

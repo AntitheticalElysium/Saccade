@@ -9,7 +9,9 @@ native = M.shortcut_loss
 
 
 @torch.no_grad()
-def run(flags):
+def run(flags, roots=128):
+    assert roots in (64, 128)
+    samples = 2000 * 16 // roots
     start()
     import optimize
 
@@ -26,7 +28,7 @@ def run(flags):
         length = 2560
         episodes = [np.flatnonzero(~x.z["first"])[:2500] for x in ctx.xs]
         assert min(map(len, episodes)) == 2500
-        choices = np.random.default_rng(0).choice(16 * 2500, 250, replace=False)
+        choices = np.random.default_rng(0).choice(16 * 2500, samples, replace=False)
         cases = {x: [] for x in ids}
         for index in choices:
             i, t = divmod(index, 2500)
@@ -123,9 +125,9 @@ def run(flags):
             times.append(timer() - t)
             if i % 3 == 0:
                 print(i, len(results), times[-1], flush=True)
-        assert len(results) == 250 and np.isfinite(results).all()
+        assert len(results) == samples and np.isfinite(results).all()
         save(
-            "monitor_proxy",
+            "monitor_proxy" if roots == 128 else "monitor64",
             dict(
                 ids=ids,
                 windows=len(results),
@@ -138,4 +140,4 @@ def run(flags):
 
 
 if __name__ == "__main__":
-    run(sys.argv[1])
+    run(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 128)

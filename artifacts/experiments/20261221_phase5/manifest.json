@@ -1,0 +1,2816 @@
+{
+ "28": {
+  "g": 28,
+  "hashes": [
+   "b90b8f7b4825f0bd7041943ef9fe1163bcfaff536f5880ab63b0ca0dda18d3d6",
+   "4f981cd0e96ac343cedf26611079c7ba50f9349f07cc32eadec76c24c7dab179",
+   "c19739b2632f63393378c2047a7d17728a98542dfc9aa5cbafccb5d86fdf5795",
+   "44ca49dea88c9c6d2d0f7a4915bb95b0a8a1e1eb30217d5d9399b3e872d4980e",
+   "98beee5837a72c1ad0af98ca802d8f3404b463985ed27ea4d8e15233d97ea270",
+   "7d05b9dd02244cacadb8dca71912e67fd7c32f5a06b810c183f52bb505995a63",
+   "bc4b1f0a3c449ae49fbab7ce54da1c0f794fc97c33fe9d8776ce3897f4fc5f60",
+   "b695bae6c7fd573c72ae57cfe5e7dbc7a296425c340b19dec7dadca4dfc2c76a",
+   "4a0dd767491ff37c70af9f4923f74e07b10fa13ac14c642ee4df305dbd3eff5b",
+   "a6561e7e36696f49b282a989ec14cc893431aa87564c3e5b7a534ebfce956781",
+   "2c07492ca6d0b38aefc2e067b043a7a9178904a37f8ee351b41853c8dfa88101",
+   "517318e10daca89ddc54ade22a457157d449fd6e277b21faccbc11d6fbc4ac2f",
+   "c5f91639ebcae1d1ff1c19df1a08b4d9c50232f9ef14d2fbc35a2d1c9a6edfed",
+   "1e85781866bc5b99e5bae28e5d64f4fffdd0139dd19d7ca0e413b842f3a8e7b6",
+   "e5e275152c73b19437a40a0ad9336dec22f27ba4413a28cf8276954d1fb1be18",
+   "eff781d2beb483b4b10b6dae95aa88c6ab0add6bea7a53b6c3a12b897b955ef3",
+   "a811def93eaa2dbddab947249a106c9d0af944e0a4c08794eb5ece394f6cd6c4",
+   "9b44555064f7ecbe2a92aaa47ed16c539829354df9dd5f2047fb85ce5e865553",
+   "9ef811e31dae4b4b0f239196fd79a33a2cea343790e6b527a03549667afc7e3e",
+   "895635f66b65165cf5ab36f8ad8c3498adbc7f79894d9cb82fed8e05e3a39062",
+   "a7687afeaf70e9899440bb6019961bf9591fafb5058bca90ad84fc82311bb76f",
+   "19745986eed3222e0be213078004c50f81482c27a41fae3144b34196347614db",
+   "bf1698802611d290fad3b9c3eb81905db780c6845c405f87fdfbd80449e30a53",
+   "671966c0c873ec5bab81c56347dcbaf0edfe3e7111fba9b826f0328d54065c39"
+  ],
+  "steps": 120000,
+  "ends": 640,
+  "offsets": 60,
+  "lengths": [
+   5012,
+   5019,
+   5017,
+   5014,
+   5024,
+   5005,
+   5020,
+   5009,
+   5011,
+   5019,
+   5013,
+   5005,
+   5016,
+   5030,
+   5027,
+   5036,
+   5048,
+   5028,
+   5067,
+   5049,
+   5043,
+   5058,
+   5038,
+   5056
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "rules": [
+   {},
+   {
+    "thirst_period": 12,
+    "hunger_period": 25,
+    "fatigue_period": 30,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 25,
+    "fatigue_period": 60,
+    "recover_period": 60,
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 10,
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 25,
+    "fatigue_period": 30,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 50,
+    "fatigue_period": 30,
+    "recover_period": 10,
+    "zombie_damage": 5
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 50,
+    "fatigue_period": 45,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 12,
+    "hunger_period": 20,
+    "fatigue_period": 60,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 15,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 35,
+    "fatigue_period": 45,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 10,
+    "fatigue_period": 30,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 15,
+    "fatigue_period": 10,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 25,
+    "fatigue_period": 10,
+    "recover_period": 15,
+    "zombie_damage": 5
+   }
+  ]
+ },
+ "29": {
+  "g": 29,
+  "hashes": [
+   "6cfbac254c05bdf7af1461003fee098198d94e76d88cfb8a3217a262c1aae4ec",
+   "cf79731637d95a0afa37d9efb99bc7117377f545a6422f2af1662c873ab02916",
+   "ec95ab19482d3fd9cfeb748b102de00f15b815da4c74e08937f37a048e3c922e",
+   "1a50771000e216258b28c03d463b3914d7eb27b450da5ab31a3cb10d799ec221",
+   "7de37a6afda944c7dc97c13b737f2cd69beb1d963c65073638b83f5604cc11af",
+   "6530d56f3968a12c7f4db1f0759d9afa2261d8cf63316a7c7ab4ce0c5a2488f7",
+   "413f9149987b6a7a43751cf0388c44911e0157e8e0b1d7b579c43d450203fb00",
+   "343bb57515c06bdf53574b1df01d707b7bf8194ca5a07ba77bf4eee5b62f5159",
+   "fede37c36aa82203741c3e6a8624be936158a025b782d8f427db46e92ef7dcad",
+   "2da12e985d570a083ad4b55ee35ff9386c36bbfe0087a1873238d516a38ff11d",
+   "43ff127fe82421772ece233e99e78b2bcc2762bb5ddf381e3a0b2a4b53202d54",
+   "0a2f903a9b802d7ad80e66a3eee73244c538848a16d0ab16e59e942264cd4804",
+   "76b7698c917aaeb758456d7f0ba12394ced8e597799625a2b3988d0cd1f10230",
+   "b3083d373c70cb587eb97b98d8b5b7631bc7ed1e491c4f0d5f30a1ed1c7010b3",
+   "3a12babee1219398ff34f333f94b0b87267e3cd1fa63d2610c9661a625dc214e",
+   "d5f3f686855b6b1aa7b5a982f05c71dcdf30ad711718b933964dcfc6f6dd1f83",
+   "be46d41272a15be9b8c3e9facd96e4509a78fd860825d52e2348e5dd07f3dc9b",
+   "0c5683cecbb1a9308015d998a11a956d22cc1ba7398ccc76b99b8ee2e3a3354c",
+   "c1253a746f06a7cf4a8651429bb1364a8a2474c079eb7f5f81fee3ca421987bf",
+   "8bdcc943c08c32fda2f71db17532169c642f207285eae9c1c29b9b2668c2502b",
+   "b2003354d31aa9579067bce29d88edb4957359eceed9e342dadcb4905e133ed6",
+   "866a6aa6f7e2f57201ebe4fc48261739da70c92fd1c37314fe698dd043a85a01",
+   "1804c7dadc05f694d30b5a7e546c2d2293b9dbbc1914cb9d21925785b83478f5",
+   "63a27c2d5553c827329f491c88b9581077bc100210c6653057bc18772f1e6c67"
+  ],
+  "steps": 120000,
+  "ends": 623,
+  "offsets": 0,
+  "lengths": [
+   5008,
+   5010,
+   5019,
+   5014,
+   5011,
+   5002,
+   5014,
+   5018,
+   5030,
+   5018,
+   5007,
+   5020,
+   5015,
+   5032,
+   5040,
+   5040,
+   5023,
+   5030,
+   5039,
+   5083,
+   5047,
+   5052,
+   5036,
+   5039
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "rules": [
+   {
+    "thirst_period": 20,
+    "hunger_period": 10,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 20,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 50,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 15,
+    "fatigue_period": 20,
+    "recover_period": 60,
+    "zombie_damage": 1
+   },
+   {},
+   {
+    "thirst_period": 12,
+    "hunger_period": 10,
+    "fatigue_period": 45,
+    "recover_period": 10,
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 20,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 20,
+    "hunger_period": 50,
+    "fatigue_period": 30,
+    "recover_period": 15,
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 50,
+    "fatigue_period": 20,
+    "recover_period": 25,
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 15,
+    "fatigue_period": 30,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 50,
+    "fatigue_period": 20,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 20,
+    "hunger_period": 10,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 35,
+    "fatigue_period": 45,
+    "recover_period": 10,
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 1
+   }
+  ]
+ },
+ "30": {
+  "g": 30,
+  "hashes": [
+   "7bb54b907bb4614753ef2af12190639211927973e2e5d37c6a6938dcbfbe233b",
+   "7b0614bc61c5136f5913ab96e48ac3aa4f74d8e519662c9339c364587c79b3aa",
+   "351481f80817983e787102e7dc929012475d610693b6909bbe2ae255f6f59013",
+   "3226d562e4f52ed49eb16209bba8e728a57806449ba3be2e92e9f1b952c708c4",
+   "c0b7f09ee1e24953610d5afaafc3c4a9d3c59dafcddd03b879239577c2879367",
+   "0ef667f030f51b9d1be74a8128f1c5b8d22d91ec513ac2942c8324579b207074",
+   "8ec9b68d706f952347677542374a84b871931a3fb4649ad17b99f2dfc6b57fd9",
+   "9d34d9bdaa57b37bc1f4f1a939bb7252b27db3a9008c91065651fdd29e69d5d2",
+   "54e0b8501e195fc46d96015d837a835c712c6d1a45a85afd84f787ddf4e3b8ae",
+   "6a041f0b375d9362ce478bd60e99d3a31164e714666ecc343aa2369d721775ba",
+   "e38bef98bf2e6dbd8641731e1c67e355cf07e8c8c0fb9791c102fd9c7cac9c1b",
+   "51aad64b85ec77bc8ab4a6c315b3ceeb17000e7d3793ca7e541dc2cf878f4ce8",
+   "1231ce8a42a82534febaeccc6a12aa77a4d5c87e60ea26eb2acb9d9dd8d03cf7",
+   "c6f80a18c24f372c48b7609e5e5529b8b95b85def1785f13097b114fc2274aa5",
+   "6c1e6a35069db61cf5c13af07414742c8cd39833f471c64dca51757c72379be9",
+   "092411b378334e7583ee86677e679aa88f38b3dd3b5565582a023ee15e223ce1",
+   "e0bb848e3b5a4d23cee37d64d42818ef9f96373ca037f354766d32ecc55b42ce",
+   "d8ef5d3ca322d0dd15338a3e2085cbae9218e803e8ec588e1c133735f33e61b4",
+   "60a0e57e1336fefca9d97d96c33841b96f31463e1af3f5762011acb025c1c2e9",
+   "109e70073d3121802b0b8d91460633c74d252120a54caea02d0a9a939e14ae93",
+   "61cbcb7aaafa78d2a4d3db4e5d3eef75d7541364ba08996475e33324467464b6",
+   "0f8a0c12bb2f418ce80c77c8a48401e8674e417f4c0a8deb0499ef4edd166724",
+   "6b5b962ecb30a5eac951467ace91046aca3613d91cf38625a4b4d691fd05a195",
+   "d197b7acab6b29b3a8d4d27084443ee57f5d2c889788bcef77ac46b4fcc63c12"
+  ],
+  "steps": 120000,
+  "ends": 627,
+  "offsets": 179,
+  "lengths": [
+   5034,
+   5032,
+   5006,
+   5010,
+   5040,
+   5021,
+   5012,
+   5008,
+   5008,
+   5024,
+   5010,
+   5012,
+   5004,
+   5027,
+   5031,
+   5030,
+   5026,
+   5032,
+   5048,
+   5040,
+   5052,
+   5038,
+   5056,
+   5050
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "rules": [
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 20,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 4
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 20,
+    "fatigue_period": 30,
+    "recover_period": 10,
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 20,
+    "hunger_period": 10,
+    "fatigue_period": 45,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 50,
+    "fatigue_period": 10,
+    "recover_period": 60,
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 10,
+    "fatigue_period": 10,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 25,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 4
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 25,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 15,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 1
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 10,
+    "fatigue_period": 45,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 35,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 25,
+    "fatigue_period": 60,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 50,
+    "fatigue_period": 30,
+    "recover_period": 10,
+    "zombie_damage": 3
+   }
+  ]
+ },
+ "31": {
+  "g": 31,
+  "hashes": [
+   "619ac2599ac4683dcba12b7792565e29c841754ee9a6afbb3b33a7175260d5f6",
+   "b45d56889ee7b978e78729698151330694e0b9ba766b4c401e9efff7028a765b",
+   "370434097c4b2657fb7fc794d7f1ccd8eb3bc12e0bd2a3edd737cce95a542b80",
+   "9892dcb43a5a0d23049e3fb4af4971cbb82ebff1b1d78e445a41dad96df08e6b",
+   "fcda992cf4d138cfdb68fb2fe997e76a3e43f19202997ecf5543b5bfc98ac081",
+   "6cd27e59fc3422991b33950cd2db54c2aca6db8ce9e207d710936d0fe652b169",
+   "585214e87fa5785e33e93a29f04c66c092290bab304ddf3f36d76a8e95a9565b",
+   "dd756fd036645a7169823e12ad66ecafdbf06dfb2caf0e88da4357dcef49a36c",
+   "c724bbad8d53ab15e430f62bf704038e673f1c48c5bcd9601de159fab5b8644b",
+   "fbea1d934e5d06ec77564899f4d613b0662858580f28862e69048e61dc8dc9e9",
+   "3af1e23395f89ba55ca20602cb654db8e290433877868e1fee1d05d3cfa569df",
+   "5c031a8f131a0dde5495f1893334ab4ec3636c2ce693434c551b36b3d6649b1a",
+   "7c0cbe3209b1380645363ce42b8c9cfad9dec0bd332d7537c9f3bb13edf1d5fd",
+   "1124d33ca7a2d04314353e3022aa56137a64d0439abd32f4fb0971da5442c3e4",
+   "de37b61ed6b0dadd0fc798914e5973cb5560eed0f6d0b832957a5e5a83251440",
+   "459fbeb1c689e78b9d40f8307acb02e40d8071094bde4ae97c100d04904874c2",
+   "d5a76425b77756d2af6f8d9aa5dbaeb9962f8d76b6d087636980efc64ceec919",
+   "e5c109d6a52f42c2d76d4e2b547fe2bb595e2badfc2bafe3d78167cafe2f3038",
+   "f0d3abd0a5d8d4bbf65cfca76a151464efe53ff7ee220b9bd67bced9f3174cdc",
+   "f64ec4715c93edd973c540d92acd2679bb0367d0d9e35ad34729efbaad8d531f",
+   "9c9bc906cd0fd133cad8f290d9846ef43344b9c7609a3bbcddaf4cb784487cf2",
+   "af970b5757261e786aa9e6b4cfa02d73bae5ec6b5007540308ceb12282bc2eee",
+   "06b5f8d9a6a9de1fa9f6e00a019adc387073eba895229d1bd68716110e9ea06b",
+   "9e5b0f3272d34941f240c9e1f159cbe52d98d830a09ce6e36214cce233007354"
+  ],
+  "steps": 120000,
+  "ends": 605,
+  "offsets": 21,
+  "lengths": [
+   5010,
+   5008,
+   5020,
+   5007,
+   5010,
+   5021,
+   5008,
+   5018,
+   5028,
+   5008,
+   5023,
+   5013,
+   5010,
+   5039,
+   5024,
+   5024,
+   5029,
+   5044,
+   5039,
+   5034,
+   5041,
+   5052,
+   5067,
+   5052
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "rules": [
+   {
+    "thirst_period": 40,
+    "hunger_period": 25,
+    "fatigue_period": 60,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 25,
+    "fatigue_period": 30,
+    "recover_period": 40,
+    "zombie_damage": 3
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 35,
+    "fatigue_period": 10,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 35,
+    "fatigue_period": 20,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 35,
+    "fatigue_period": 45,
+    "recover_period": 25,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 8,
+    "hunger_period": 10,
+    "fatigue_period": 20,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 35,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 20,
+    "hunger_period": 25,
+    "fatigue_period": 60,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 50,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 20,
+    "fatigue_period": 30,
+    "recover_period": 10,
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 4
+   }
+  ]
+ },
+ "32": {
+  "g": 32,
+  "hashes": [
+   "84d4a9e89b08bf7a55ff1d5008efba0f27072c48974d70d9ff51149ffc88477f",
+   "00dbecfaa4f91d1e8a92bcbdd54fae3b1573059ca0acb84e352038967c39166a",
+   "2cd1d39f1a97704ec3c98d5902cfe7fd3f39ad003db71ded054bf6b7b5f10cd8",
+   "75e12a906e34f80d801007bc925f20aa9f9aabb0ced70a66a4d182c963ecbc81",
+   "9edc1620c7dcfdff043224fa4fe77b684d8fe5f449e5ba1c249f37902624220a",
+   "bff9750c508cb1c53235707a88e15dedb1d2926d20df98f484ddb1794429a075",
+   "05efaf03a2e8c195285a9271b82df5e4b76f6dc67cc8595bad2fde2940d57239",
+   "a454586b35be59de10f50dab50953cba6cefa505629a28ceae763b7d0ff2e849",
+   "8a23874b2c1de33e972d730125249ccae5c3bc55a00ea56a5fd81e164b28c2ee",
+   "33e555b5d62ffb53a028e7adaa1ff36bd92dc2ef7e7823ac4576f5ed0fa6ad64",
+   "be99b55b108f97658780b85bbc260eee39dd87a18789bedd0886b08a21f5f7dd",
+   "163317e6471ffc746a176c2d8e329cda94f4023721c45f5fb9ce759e9b2e2c4a",
+   "07bd10a80f078d0076599a1e2eec1385c7bf2e9449495ac04f1d3b034de749f1",
+   "f1d7e333664fbb2b81673ac76560dc2c6d7e83ea14dc91ff13bcc6fc48f9c4d9",
+   "928ac0e915e8f8ffa375a69c75133e0061bca0a457588b872c9aa504ebce0bb9",
+   "ae54fc02995b48cce7923594ba56529b967135d1355eb39382d9c1a8121897a4",
+   "f9aeb67a12dbee36c98458a540441fb27c70aebb6afda0c8cece5d4d4a6b516f",
+   "8ebdee1482e8cefe13deb5da9385d11b191c35d1e27ac7cea664dc383fb2ee3c",
+   "055a65740c5303f84aaf874853c95ba474abbb2be916fd5eeea46d8b5152dbc7",
+   "6a718896b558db963ad781c3d23b479d70196ff35dd3b79610493c31a8a089ff",
+   "572ad13ddf64b3847651ce1fae169b0b9a8e4e296a9ddfabd1841d2f16c5957d",
+   "3c0f0f3f165ec9e9fcd196424018967203bf5849eca22165f8124ff7fbd3cdac",
+   "ccdb72221f77df1a2d24361e748cfb69ce8894b6492b282fe1b97fd6854f2613",
+   "4beebe6c4e20a9ac97442ee6ddd454254ab308561e22d358802b21ee53c84bad"
+  ],
+  "steps": 120000,
+  "ends": 598,
+  "offsets": 61,
+  "lengths": [
+   5032,
+   5013,
+   5014,
+   5010,
+   5014,
+   5026,
+   5007,
+   5013,
+   5015,
+   5030,
+   5005,
+   5016,
+   5019,
+   5033,
+   5021,
+   5035,
+   5030,
+   5028,
+   5008,
+   5059,
+   5047,
+   5050,
+   5038,
+   5059
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "rules": [
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 50,
+    "fatigue_period": 60,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 25,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 35,
+    "fatigue_period": 20,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 10,
+    "fatigue_period": 20,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 50,
+    "fatigue_period": 45,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 35,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 50,
+    "fatigue_period": 10,
+    "recover_period": 40,
+    "zombie_damage": 4
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 15,
+    "fatigue_period": 20,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 25,
+    "fatigue_period": 30,
+    "recover_period": 40,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 12,
+    "hunger_period": 25,
+    "fatigue_period": 20,
+    "recover_period": 40,
+    "zombie_damage": 3
+   },
+   {},
+   {
+    "thirst_period": 12,
+    "hunger_period": 25,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 4
+   }
+  ]
+ },
+ "33": {
+  "g": 33,
+  "hashes": [
+   "6eb431c7253ca78a7a3ba1fdf2401ee21c1f46497deb9752238f05c9b687b83e",
+   "0e9e5dc8562d63365a4ba75fb9d3703925cd0dfab32aaefdefa63a49c0a0bdc0",
+   "ac597021a607bb38de7e17464fbfba63fe0c48a10b276c88310ee0d3ed4d4495",
+   "e76ae8acce57de6333eabcea8fca953167d000112919b058b47b77f81ffdb26d",
+   "9658d03c6b032cd37c5c9e10cbc23718e5f6f249bf9cba9215568bb235761f7a",
+   "ae48e98e938ca6f3da017e3db551826916ee001ea24b9790ebeac7a4c83cb664",
+   "4931617a90def00ed9d01b2de962d8b86e77dfa8d853b333f0c39becaf3c92b9",
+   "d21fc44a9637073d2a959afe15a0c62caa531bedab9ac73bfc98149363c57e66",
+   "f8ed5dabc3222fd54d0fc4e9491371f61510a5242042a9a4eb4f6a0a1cab208b",
+   "412f9c57c917f662afa3a5d626958d3b18ab06f990935db777335bcece2911bb",
+   "b863e8cd08615b2c9079f84647d4bef06dd56eb736e1a2b44da0ffa216a748c3",
+   "adca38b4d2f1c1cbc6743266789b9dd8903e471a9c852270e5edee3895c17d83",
+   "fac1bd4395adc5ae542e6766d8712e84f3e964737d2de79c50f2192ab6a11a1a",
+   "ce9b8d849398162bce9022e204757b50c7c6706dcc4e678138d112b4af803084",
+   "fa946574f6ee8e62c9cdefd1785d052f7c8b6956da03f45dc3025dbeb3863e88",
+   "6bfb20e005394352f0a1259fc3de5faa456d80e69a0863a35b41cc410ceda87f",
+   "a68dcf26db1acc0138287f29f41ae1c26cf0bb642c7caf07855c5ece9a89329c",
+   "b881b73c629a27975bc3951a5fb4cb6770c39492d05a36a3b3713d7c5e409289",
+   "3c74d123b7471d3d87dd39703989593e8198b1d0316054cccb2dbde29eff4374",
+   "f1d50e012af9a8e0a8255c4a7db6c69872d7437f8dcda20838b924a8f4d91f70",
+   "d944be9e4c801ec1d8152965d6948e4914a10f28c779d42c9106c7b72e7b1348",
+   "56c900729baa57cc77cdadabf15e85b2de3fb8b851d71490b364defbb8a20088",
+   "59ec00c6b937e96eba69b2408f5ffc896aa9f7bb5cda5dac92cfa204e979f0ea",
+   "f209d0053872ccbcdfe6e9e55fe92e100861667f152992f86495b0dc47520e50"
+  ],
+  "steps": 120000,
+  "ends": 558,
+  "offsets": 9,
+  "lengths": [
+   5011,
+   5010,
+   5018,
+   5013,
+   5009,
+   5011,
+   5007,
+   5014,
+   5018,
+   5027,
+   5013,
+   5011,
+   5014,
+   5019,
+   5029,
+   5027,
+   5029,
+   5029,
+   5053,
+   5044,
+   5033,
+   5038,
+   5047,
+   5057
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "rules": [
+   {
+    "thirst_period": 20,
+    "hunger_period": 20,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 12,
+    "hunger_period": 25,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 20,
+    "fatigue_period": 10,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 20,
+    "fatigue_period": 45,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 35,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 20,
+    "fatigue_period": 45,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 35,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 35,
+    "fatigue_period": 60,
+    "recover_period": 40,
+    "zombie_damage": 4
+   },
+   {},
+   {
+    "thirst_period": 8,
+    "hunger_period": 20,
+    "fatigue_period": 60,
+    "recover_period": 25,
+    "zombie_damage": 1
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 25,
+    "fatigue_period": 20,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 50,
+    "fatigue_period": 60,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 20,
+    "fatigue_period": 30,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {}
+  ]
+ },
+ "34": {
+  "g": 34,
+  "hashes": [
+   "f4b96e13471aebd247c3a7a899ba5697bcd2e82b77553efe1c18f995d2cc2c05",
+   "41ec16cdb3f01b781cb9aca4018cc901c9b558d2926a346298210da67f0c1cd1",
+   "bd1e32fbbb116386ca62086c8ef7f9487ee514864f449b9d50df284d26e95951",
+   "7f1160971bf9fe665aaeb3f570ceb93cb4fe95882376f8e0d5cbb5670ca6ffb9",
+   "dd4738caec554815a0cb13bbee04c148f7531d30d37e28fe29f8628a2f810388",
+   "aad89044ae498734df04d42276e6821bf779088510784a2aafc2fda043f0580d",
+   "de053227141ef6748e07be6008bf82f879a5a05eeafce4a39f712a8c76bc744c",
+   "d7b29196a0099b3908a7bbdcf245aa5c8f778c5c998be5d175a682b5087406af",
+   "a9c6e4a64eb745e4e8986855512bb0babf88d06aad81f416fec414c3f530e8e0",
+   "d57d274377818e7d91ab94afee9388d671fdaae1a1314caa61d3aed810ed9eba",
+   "91c96ee2c7e9bb4e59567bee00cb1af7fed5fef4609160af989ad2885ccff56a",
+   "55d651205c4236ce16053c8f38cd8291e1c7252c3deaf2c59cfba355c567cbb0",
+   "6c71857b83dec2f40bb271127a23c0ab4325192a348b5be1a222d104b33497bc",
+   "e8aff34d21eef5034f3725eb99833a42411421b27a741697eec1f28afce61018",
+   "b4cddba6162204c112993ec3c0065c13068b07d9d963a0300b9df931f444f00b",
+   "eae93c664f3e350aae5cfccadf631c254996ee334cf01825191720fa2443faed",
+   "7d6a710c38a52b18cb1eab1a643053e686d7634447f41476e05e3d1300dde492",
+   "3f4d1b9113c2a1f605e82e9a80bae1517beb06abb2b15bc06634f2dc4fde4ced",
+   "5f8a9813097387ddcac43cb3a6eb82a945956cd0e65ee6621c6da9a9e97f935a",
+   "bf42a9df6d885ab0899d6d128d0de3057c1230f9d2aee2dfcbc8ed046afb0cea",
+   "a44d6505f7166f106366752510d9ee0b1a7101cd9156a1199346913b85d9daba",
+   "a92945c954a072420bf2f802b478a3629f983c409638ed9f155f44dbc8678811",
+   "d760bdb24a5d15f78703f6f3341a671aa626af9ae7da94a2936355db7fcb8aeb",
+   "7ad983e1e70f640a98ca8880691b8c124b076ffb69368abca24fc328e47952cf"
+  ],
+  "steps": 120000,
+  "ends": 580,
+  "offsets": 3,
+  "lengths": [
+   5021,
+   5012,
+   5012,
+   5015,
+   5008,
+   5034,
+   5004,
+   5012,
+   5031,
+   5013,
+   5015,
+   5013,
+   5014,
+   5044,
+   5018,
+   5029,
+   5020,
+   5027,
+   5058,
+   5052,
+   5041,
+   5017,
+   5052,
+   5042
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "rules": [
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 25,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 3
+   },
+   {},
+   {
+    "thirst_period": 12,
+    "hunger_period": 25,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 8,
+    "hunger_period": 25,
+    "fatigue_period": 10,
+    "recover_period": 10,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 15,
+    "fatigue_period": 20,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 25,
+    "fatigue_period": 60,
+    "recover_period": 40,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 25,
+    "fatigue_period": 20,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 20,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 15,
+    "fatigue_period": 10,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 20,
+    "fatigue_period": 10,
+    "recover_period": 15,
+    "zombie_damage": 3
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 50,
+    "fatigue_period": 60,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 50,
+    "fatigue_period": 30,
+    "recover_period": 15,
+    "zombie_damage": 2
+   }
+  ]
+ },
+ "35": {
+  "g": 35,
+  "hashes": [
+   "b1f7ffd517130c1296d77b86654371cda9e4e85f409710f5fc669d2970cc2a88",
+   "d12f3cf07e8cdbfa24f36181583fd6109ee22a1b9ff7559e870eb73c6ecad71e",
+   "de1ae93afe98472df9f6b3f7455f5b9ab021b0f52bdc3a494f3e5dee53a445c0",
+   "4f8a7d2bc3e3521bdc24c9792ed6189e0593850919c5a5c1d8315d0987fb6945",
+   "542ca71090d7e52b5c671f731692ed49569c3804d08ff938fc769cd5273fb18a",
+   "807619cd896a37a309d26aa43e324353b671c45b8240bdca549df1beeade7c51",
+   "bda6d8f2d5ede61a956404d10830edd29c13c8ea075675a279e66a259b578310",
+   "e010db17fde7ebc3d0b2bc16a8e6d4dc9ee793f1d619ae2f04877356bbdd4fdb",
+   "e19ba2de7190ee744e0cc5ae1cb391ed57ca85e63de77f7f5a4cf504bf72aff4",
+   "6862c714790e579c52578230c05667f74d76edc42e79c6aafe915ac2857e997e",
+   "ec3a91530f907962f8d5b8c3073016bb239515dd9bcf18f62dada0c823940727",
+   "123beae8f24f84a252d70945e85e440313b3c75c338c0955892c8935e41c9495",
+   "5349a85802cc511ff0c13b4bbc26a67813de28302a4f31217fb4bf3dc101b792",
+   "83e045f9a41cf1bbfc3b2911719555727f7f8c5a2a5b7caf992e980b20321642",
+   "9c429885280526c1dc65ea164dce891f7bf73c8abdfa2c04bad4da7efaf7e981",
+   "656e607839124906f0b782f6d9d8e89c5c1c041ef0f9cc229e784ccbb3e711bd",
+   "823476a69b141b9cc95d79dc3f23145ee3166a06b85ccba32514e873a8179b05",
+   "c48652104461c05e16dfacedf8fed4a936022b6f9196bfcefc89a81ee5d54007",
+   "f459f7248452a9095ab26bb6e201aecdfbff3455a77cef3d7bf9a9f0294517a6",
+   "8f9afcec96ea52ac90e55842f984847f9fcdf70a09902fb1c3bc266a18bdf9e5",
+   "100c599c0418534e2fdd7fd79dc2dce0efed6fdc37c517d6f15457211ba2a4ad",
+   "fcd0290b694cdd6c69048884621d52f625dc5dbb527d30ce2e6de66f1878fcfa",
+   "8874d8cd46ee5dcc5fd2257abde1c9fa388f67d3bb694507052efaa69f97a462",
+   "5256936856ae07d8b98218ed488204db3fa6571b6a7e9446c962c3ebf60a6a19"
+  ],
+  "steps": 120000,
+  "ends": 659,
+  "offsets": 0,
+  "lengths": [
+   5011,
+   5009,
+   5028,
+   5030,
+   5015,
+   5009,
+   5046,
+   5009,
+   5008,
+   5008,
+   5021,
+   5020,
+   5033,
+   5029,
+   5027,
+   5026,
+   5035,
+   5033,
+   5038,
+   5038,
+   5047,
+   5052,
+   5049,
+   5062
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1
+  ],
+  "rules": [
+   {
+    "thirst_period": 16,
+    "hunger_period": 15,
+    "fatigue_period": 20,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 25,
+    "fatigue_period": 45,
+    "recover_period": 40,
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 25,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 40,
+    "hunger_period": 25,
+    "fatigue_period": 60,
+    "recover_period": 40,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 50,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 25,
+    "fatigue_period": 10,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 25,
+    "fatigue_period": 30,
+    "recover_period": 40,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 20,
+    "fatigue_period": 45,
+    "recover_period": 40,
+    "zombie_damage": 3
+   },
+   {},
+   {
+    "thirst_period": 8,
+    "hunger_period": 25,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 10,
+    "fatigue_period": 45,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 8,
+    "hunger_period": 35,
+    "fatigue_period": 10,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 20,
+    "fatigue_period": 60,
+    "recover_period": 25,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 5
+   }
+  ]
+ },
+ "36": {
+  "g": 36,
+  "hashes": [
+   "8135682cc07f5010ce4738b9aa90382221d01a1acd93e016d9464b7f843902ca",
+   "f34ff564ba656c09115c16795502f6b28da32c1b19bec4fc268ee73889caee73",
+   "96b19decc41f3cf99efb5d491268c4ce6b3c94cda5f7be6f20a6c0de37080f04",
+   "20498b03603483ce5ba22477c59e590fef8de29e4789da97fb01f9b78872c75f",
+   "97fe9a192aa9233ab43a98bc2153f63dbfc91a644d417b55f8cb94f74c96f261",
+   "341921a543b494f660c6211ef217104fb6710a8db87d83a9b44c0a5289fc705b",
+   "a7f61d0dac26fe61977787c353106aace0602e6a6b87221b8957d77aff53b3a0",
+   "083f16f41b1fa01c169feec0eea76f654ec5dc54751ce5e884af46fae5a34d25",
+   "8c2b7843d930f52d4d336da55c82bd6fd4f49d9ae63228921d824ecc8ba1bba2",
+   "f5fc985f5f308a531823542f199b7e753ec793c91074b5b9637468f2df54538b",
+   "13744803de0c5aee371fdbc66249c95f8afd1a68681d7ab4a9e3079d1ab0ee2e",
+   "53ddc24978bf945d50f357d9371058b04edbbd3149c9dbb9897515c45587d461",
+   "4195669d2c884837e0d68e5820254cb73a433499ecc93bebd05b9e96aa35aaa9",
+   "42abdb2ad2dae1280fa55cf0085c703402c62b7ccd5cfb76ff040ee26dd0a31a",
+   "183dfde1ad8ca6ba1d6ca64f664a3e957fa040677fab194d5e83f1f21b7ec8c1",
+   "eb3de2bc02bfa9e3ad7e6cb25df1fef5a937837f81c25bcda62bba4b151db38f",
+   "6dbc91f3e7d7a298c9871fd5c63554aba58de893bd37e64f33d3fb81aec5e7cd",
+   "fdc5ab4d20506b7b7af09f1f301285fd4d19733486f41972aaea6419d41b6896",
+   "57e5ed941fa71ba19380100992e4748c0ab1175eb50817a31121d7a2f5211190",
+   "6dc4d33294ef576cf7474129261219adbc22a2a94ee5d7489b3840643915ed9d",
+   "4e11045546ce5542e3e518eae765e82bef6f439d960eb3d6ada166bcd9f6718c",
+   "d07bb4a220cee174f70f155ad1af2a9d2bffee94c9c85b0ca90538829e01afa2",
+   "013dd203f9841a73e2eebc68bf4b8d2ba078ec7fe4e9820cb09fc6d8606c2d91",
+   "80089d9c629f85f8eb86afe3102b89bfd35b4f27b4f95c9df66ff82f0e2982f2"
+  ],
+  "steps": 120000,
+  "ends": 660,
+  "offsets": 27,
+  "lengths": [
+   5017,
+   5011,
+   5009,
+   5034,
+   5012,
+   5020,
+   5020,
+   5021,
+   5023,
+   5015,
+   5031,
+   5017,
+   5011,
+   5044,
+   5028,
+   5021,
+   5031,
+   5050,
+   5046,
+   5058,
+   5046,
+   5020,
+   5047,
+   5052
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "rules": [
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 20,
+    "hunger_period": 20,
+    "fatigue_period": 10,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 50,
+    "fatigue_period": 30,
+    "recover_period": 25,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 15,
+    "fatigue_period": 10,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 20,
+    "hunger_period": 20,
+    "fatigue_period": 20,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 60,
+    "zombie_damage": 2
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 20,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 4
+   },
+   {},
+   {
+    "thirst_period": 30,
+    "hunger_period": 25,
+    "fatigue_period": 10,
+    "recover_period": 10,
+    "zombie_damage": 2
+   },
+   {},
+   {
+    "thirst_period": 16,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 25,
+    "zombie_damage": 5
+   },
+   {},
+   {
+    "thirst_period": 8,
+    "hunger_period": 50,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 25,
+    "fatigue_period": 45,
+    "recover_period": 10,
+    "zombie_damage": 1
+   },
+   {},
+   {
+    "thirst_period": 20,
+    "hunger_period": 50,
+    "fatigue_period": 10,
+    "recover_period": 25,
+    "zombie_damage": 5
+   }
+  ]
+ },
+ "0": {
+  "g": 0,
+  "hashes": [
+   "85343704920664f3180ee246b63071c713463e8785f57e20e36a8766818abbfc",
+   "11b24da2022d8ba97514febe7cbe0aeb994002ca56d4689eb337b1bcb4d72310",
+   "05a9070f2de79ed15070ce54280955881c2db6248d138c1ac1252c7103825c4f",
+   "b6b12d84391170985bf11de12fc61ca79e400aea5907633adabc2f43f94a0d85",
+   "2186a4a5f543a93b9336295afb2f4dbcf52a3797e50273cb37098d40597ad551",
+   "3bc1b6e52b90c9afbba0b6bf55da6dde19c330e28389f1a0df45efab7fd06fcf",
+   "f5f35cbecd77d5219c9b3f591e13f56bc7492e031dd5ff6ac55bc6233d0a0086",
+   "0acdd5c6b5a69813d4c43a0a084af166bc780fd9eb1f384836506d102b716428",
+   "e28954b8f4e2b0f027f02a4fd3ce0863a3cb667a65085efd09df407654cad79d",
+   "8d9e3d6cca6a0977f5afd47f37e3370732557c7a02102beb9e9ec697d4bd042d",
+   "ecf854f7e24b1d7ea1463dae4985f983a73c4e72e96ce4ec3bd5870fd30109c5",
+   "77e7c0b79aac52766245a4b4df26a7bd85c4ec10db37660d9f620edcc1c2b600",
+   "82c1ed3d2f124722b7b2dae93f85f4f8af370f66af64c300578d8ea872d289b5",
+   "7d898e2714b0d55c7f8cb051786e2adad947908840ffda1652fc12bb820aa57e",
+   "83b9ef24b832b38d1c103560a40a9a4cc1f766e4eb47c6aca4cb814757fcacfc",
+   "14a246a78f382e81436cb7ca18fb76c9047b387548d2848e642fc965ffaeff23",
+   "67362a39f46e9bef46a4b07d0d9312ea5f1144858201a69a700b285cbd8257ce",
+   "227294b9fb997e828cc74750bb7d676859ceb96acf3973729d98550ca3ae3fde",
+   "c9462487151a4dbd1640cddd3ea73790fb7de03ac1a2be6c4d8567dae1d86f8e",
+   "47372af92c9ad79f887a6a79b7c82226e5047844274afb96ba587a050bc52df3",
+   "8a64f387a7703e4bedc2136cb6c41370c4b4e3845f645cda017fee035fd9f65f",
+   "7ce06f57bb7ccece29df29aa2447c4dd1838e74d60c627037bda1ede7f3783e6",
+   "e515a04eaa41e3f3d859837c941a6ae2c8e306f6e267ca0eea0941143b0fad67",
+   "a6cdb493055cc4032861fc2a5bcebc8a0e6ca51fe3fabb49cf138e07571ef9a3"
+  ],
+  "steps": 48000,
+  "ends": 179,
+  "offsets": 0,
+  "lengths": [
+   2002,
+   2005,
+   2003,
+   2002,
+   2006,
+   2001,
+   2006,
+   2004,
+   2005,
+   2004,
+   2003,
+   2006,
+   2004,
+   2013,
+   2008,
+   2010,
+   2010,
+   2008,
+   2016,
+   2018,
+   2015,
+   2015,
+   2020,
+   2019
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "rules": [
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {},
+   {}
+  ]
+ },
+ "1": {
+  "g": 1,
+  "hashes": [
+   "85343704920664f3180ee246b63071c713463e8785f57e20e36a8766818abbfc",
+   "11b24da2022d8ba97514febe7cbe0aeb994002ca56d4689eb337b1bcb4d72310",
+   "05a9070f2de79ed15070ce54280955881c2db6248d138c1ac1252c7103825c4f",
+   "b6b12d84391170985bf11de12fc61ca79e400aea5907633adabc2f43f94a0d85",
+   "2186a4a5f543a93b9336295afb2f4dbcf52a3797e50273cb37098d40597ad551",
+   "3bc1b6e52b90c9afbba0b6bf55da6dde19c330e28389f1a0df45efab7fd06fcf",
+   "f5f35cbecd77d5219c9b3f591e13f56bc7492e031dd5ff6ac55bc6233d0a0086",
+   "0acdd5c6b5a69813d4c43a0a084af166bc780fd9eb1f384836506d102b716428",
+   "e28954b8f4e2b0f027f02a4fd3ce0863a3cb667a65085efd09df407654cad79d",
+   "8d9e3d6cca6a0977f5afd47f37e3370732557c7a02102beb9e9ec697d4bd042d",
+   "ecf854f7e24b1d7ea1463dae4985f983a73c4e72e96ce4ec3bd5870fd30109c5",
+   "77e7c0b79aac52766245a4b4df26a7bd85c4ec10db37660d9f620edcc1c2b600",
+   "82c1ed3d2f124722b7b2dae93f85f4f8af370f66af64c300578d8ea872d289b5",
+   "7d898e2714b0d55c7f8cb051786e2adad947908840ffda1652fc12bb820aa57e",
+   "83b9ef24b832b38d1c103560a40a9a4cc1f766e4eb47c6aca4cb814757fcacfc",
+   "14a246a78f382e81436cb7ca18fb76c9047b387548d2848e642fc965ffaeff23",
+   "67362a39f46e9bef46a4b07d0d9312ea5f1144858201a69a700b285cbd8257ce",
+   "227294b9fb997e828cc74750bb7d676859ceb96acf3973729d98550ca3ae3fde",
+   "c9462487151a4dbd1640cddd3ea73790fb7de03ac1a2be6c4d8567dae1d86f8e",
+   "47372af92c9ad79f887a6a79b7c82226e5047844274afb96ba587a050bc52df3",
+   "8a64f387a7703e4bedc2136cb6c41370c4b4e3845f645cda017fee035fd9f65f",
+   "7ce06f57bb7ccece29df29aa2447c4dd1838e74d60c627037bda1ede7f3783e6",
+   "e515a04eaa41e3f3d859837c941a6ae2c8e306f6e267ca0eea0941143b0fad67",
+   "a6cdb493055cc4032861fc2a5bcebc8a0e6ca51fe3fabb49cf138e07571ef9a3"
+  ],
+  "steps": 48000,
+  "ends": 223,
+  "offsets": 16,
+  "lengths": [
+   2004,
+   2003,
+   2002,
+   2011,
+   2003,
+   2007,
+   2008,
+   2006,
+   2009,
+   2005,
+   2001,
+   2010,
+   2009,
+   2010,
+   2014,
+   2014,
+   2010,
+   2012,
+   2016,
+   2016,
+   2016,
+   2019,
+   2019,
+   2023
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "rules": [
+   {
+    "thirst_period": 40,
+    "hunger_period": 15,
+    "fatigue_period": 60,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 20,
+    "fatigue_period": 45,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 35,
+    "fatigue_period": 20,
+    "recover_period": 10
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 40
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 10,
+    "fatigue_period": 10,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 10,
+    "fatigue_period": 45,
+    "recover_period": 10
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 15,
+    "fatigue_period": 20,
+    "recover_period": 10
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 20,
+    "fatigue_period": 60,
+    "recover_period": 40
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 15,
+    "fatigue_period": 20,
+    "recover_period": 60
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 20,
+    "fatigue_period": 20,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 10,
+    "fatigue_period": 20,
+    "recover_period": 60
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 35,
+    "fatigue_period": 20,
+    "recover_period": 40
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 15,
+    "fatigue_period": 60,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 20,
+    "fatigue_period": 20,
+    "recover_period": 40
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 35,
+    "fatigue_period": 10,
+    "recover_period": 60
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 60
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 20,
+    "fatigue_period": 45,
+    "recover_period": 60
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 10,
+    "fatigue_period": 45,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 10
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 15
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 35,
+    "fatigue_period": 10,
+    "recover_period": 10
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 35,
+    "fatigue_period": 60,
+    "recover_period": 60
+   }
+  ]
+ },
+ "2": {
+  "g": 2,
+  "hashes": [
+   "85343704920664f3180ee246b63071c713463e8785f57e20e36a8766818abbfc",
+   "11b24da2022d8ba97514febe7cbe0aeb994002ca56d4689eb337b1bcb4d72310",
+   "05a9070f2de79ed15070ce54280955881c2db6248d138c1ac1252c7103825c4f",
+   "b6b12d84391170985bf11de12fc61ca79e400aea5907633adabc2f43f94a0d85",
+   "2186a4a5f543a93b9336295afb2f4dbcf52a3797e50273cb37098d40597ad551",
+   "3bc1b6e52b90c9afbba0b6bf55da6dde19c330e28389f1a0df45efab7fd06fcf",
+   "f5f35cbecd77d5219c9b3f591e13f56bc7492e031dd5ff6ac55bc6233d0a0086",
+   "0acdd5c6b5a69813d4c43a0a084af166bc780fd9eb1f384836506d102b716428",
+   "e28954b8f4e2b0f027f02a4fd3ce0863a3cb667a65085efd09df407654cad79d",
+   "8d9e3d6cca6a0977f5afd47f37e3370732557c7a02102beb9e9ec697d4bd042d",
+   "ecf854f7e24b1d7ea1463dae4985f983a73c4e72e96ce4ec3bd5870fd30109c5",
+   "77e7c0b79aac52766245a4b4df26a7bd85c4ec10db37660d9f620edcc1c2b600",
+   "82c1ed3d2f124722b7b2dae93f85f4f8af370f66af64c300578d8ea872d289b5",
+   "7d898e2714b0d55c7f8cb051786e2adad947908840ffda1652fc12bb820aa57e",
+   "83b9ef24b832b38d1c103560a40a9a4cc1f766e4eb47c6aca4cb814757fcacfc",
+   "14a246a78f382e81436cb7ca18fb76c9047b387548d2848e642fc965ffaeff23",
+   "67362a39f46e9bef46a4b07d0d9312ea5f1144858201a69a700b285cbd8257ce",
+   "227294b9fb997e828cc74750bb7d676859ceb96acf3973729d98550ca3ae3fde",
+   "c9462487151a4dbd1640cddd3ea73790fb7de03ac1a2be6c4d8567dae1d86f8e",
+   "47372af92c9ad79f887a6a79b7c82226e5047844274afb96ba587a050bc52df3",
+   "8a64f387a7703e4bedc2136cb6c41370c4b4e3845f645cda017fee035fd9f65f",
+   "7ce06f57bb7ccece29df29aa2447c4dd1838e74d60c627037bda1ede7f3783e6",
+   "e515a04eaa41e3f3d859837c941a6ae2c8e306f6e267ca0eea0941143b0fad67",
+   "a6cdb493055cc4032861fc2a5bcebc8a0e6ca51fe3fabb49cf138e07571ef9a3"
+  ],
+  "steps": 48000,
+  "ends": 239,
+  "offsets": 0,
+  "lengths": [
+   2004,
+   2005,
+   2010,
+   2009,
+   2002,
+   2002,
+   2009,
+   2009,
+   2005,
+   2002,
+   2006,
+   2005,
+   2004,
+   2014,
+   2008,
+   2015,
+   2025,
+   2007,
+   2020,
+   2022,
+   2022,
+   2011,
+   2023,
+   2024
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "rules": [
+   {
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "zombie_damage": 1
+   },
+   {
+    "zombie_damage": 3
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "zombie_damage": 5
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 4
+   },
+   {
+    "zombie_damage": 3
+   }
+  ]
+ },
+ "3": {
+  "g": 3,
+  "hashes": [
+   "85343704920664f3180ee246b63071c713463e8785f57e20e36a8766818abbfc",
+   "11b24da2022d8ba97514febe7cbe0aeb994002ca56d4689eb337b1bcb4d72310",
+   "05a9070f2de79ed15070ce54280955881c2db6248d138c1ac1252c7103825c4f",
+   "b6b12d84391170985bf11de12fc61ca79e400aea5907633adabc2f43f94a0d85",
+   "2186a4a5f543a93b9336295afb2f4dbcf52a3797e50273cb37098d40597ad551",
+   "3bc1b6e52b90c9afbba0b6bf55da6dde19c330e28389f1a0df45efab7fd06fcf",
+   "f5f35cbecd77d5219c9b3f591e13f56bc7492e031dd5ff6ac55bc6233d0a0086",
+   "0acdd5c6b5a69813d4c43a0a084af166bc780fd9eb1f384836506d102b716428",
+   "e28954b8f4e2b0f027f02a4fd3ce0863a3cb667a65085efd09df407654cad79d",
+   "8d9e3d6cca6a0977f5afd47f37e3370732557c7a02102beb9e9ec697d4bd042d",
+   "ecf854f7e24b1d7ea1463dae4985f983a73c4e72e96ce4ec3bd5870fd30109c5",
+   "77e7c0b79aac52766245a4b4df26a7bd85c4ec10db37660d9f620edcc1c2b600",
+   "82c1ed3d2f124722b7b2dae93f85f4f8af370f66af64c300578d8ea872d289b5",
+   "7d898e2714b0d55c7f8cb051786e2adad947908840ffda1652fc12bb820aa57e",
+   "83b9ef24b832b38d1c103560a40a9a4cc1f766e4eb47c6aca4cb814757fcacfc",
+   "14a246a78f382e81436cb7ca18fb76c9047b387548d2848e642fc965ffaeff23",
+   "67362a39f46e9bef46a4b07d0d9312ea5f1144858201a69a700b285cbd8257ce",
+   "227294b9fb997e828cc74750bb7d676859ceb96acf3973729d98550ca3ae3fde",
+   "c9462487151a4dbd1640cddd3ea73790fb7de03ac1a2be6c4d8567dae1d86f8e",
+   "47372af92c9ad79f887a6a79b7c82226e5047844274afb96ba587a050bc52df3",
+   "8a64f387a7703e4bedc2136cb6c41370c4b4e3845f645cda017fee035fd9f65f",
+   "7ce06f57bb7ccece29df29aa2447c4dd1838e74d60c627037bda1ede7f3783e6",
+   "e515a04eaa41e3f3d859837c941a6ae2c8e306f6e267ca0eea0941143b0fad67",
+   "a6cdb493055cc4032861fc2a5bcebc8a0e6ca51fe3fabb49cf138e07571ef9a3"
+  ],
+  "steps": 48000,
+  "ends": 277,
+  "offsets": 0,
+  "lengths": [
+   2001,
+   2004,
+   2009,
+   2017,
+   2006,
+   2008,
+   2009,
+   2003,
+   2007,
+   2005,
+   2007,
+   2010,
+   2003,
+   2017,
+   2013,
+   2018,
+   2021,
+   2011,
+   2018,
+   2024,
+   2030,
+   2016,
+   2021,
+   2023
+  ],
+  "eps": [
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.10000000149011612,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "varied": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "rules": [
+   {
+    "thirst_period": 40,
+    "hunger_period": 15,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 20,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 35,
+    "fatigue_period": 20,
+    "recover_period": 10,
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 40,
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 10,
+    "fatigue_period": 10,
+    "recover_period": 15,
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 10,
+    "fatigue_period": 45,
+    "recover_period": 10,
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 15,
+    "fatigue_period": 20,
+    "recover_period": 10,
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 20,
+    "fatigue_period": 60,
+    "recover_period": 40,
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 15,
+    "fatigue_period": 20,
+    "recover_period": 60,
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 20,
+    "fatigue_period": 20,
+    "recover_period": 15,
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 16,
+    "hunger_period": 10,
+    "fatigue_period": 20,
+    "recover_period": 60,
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 35,
+    "fatigue_period": 20,
+    "recover_period": 40,
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 15,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 20,
+    "fatigue_period": 20,
+    "recover_period": 40,
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 35,
+    "fatigue_period": 10,
+    "recover_period": 60,
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 60,
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 12,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 1
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 20,
+    "fatigue_period": 45,
+    "recover_period": 60,
+    "zombie_damage": 3
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 10,
+    "fatigue_period": 45,
+    "recover_period": 15,
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 30,
+    "hunger_period": 15,
+    "fatigue_period": 45,
+    "recover_period": 10,
+    "zombie_damage": 5
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 10,
+    "fatigue_period": 60,
+    "recover_period": 15,
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 8,
+    "hunger_period": 35,
+    "fatigue_period": 10,
+    "recover_period": 10,
+    "zombie_damage": 4
+   },
+   {
+    "thirst_period": 40,
+    "hunger_period": 35,
+    "fatigue_period": 60,
+    "recover_period": 60,
+    "zombie_damage": 3
+   }
+  ]
+ }
+}

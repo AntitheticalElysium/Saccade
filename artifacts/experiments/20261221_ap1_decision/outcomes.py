@@ -1,7 +1,6 @@
 """Forecast-only audit of the stored oracle. No state labels go to a Saccade training run."""
 
 from pathlib import Path
-from types import SimpleNamespace
 import sys, json, numpy as np, torch
 from scipy.special import softmax
 from scipy.optimize import minimize
@@ -81,7 +80,6 @@ def fit():
 def details(g, decoder):
     m, val, seq = data(g)
     length = m["length"]
-    n = len(length)
     z = dict(np.load(L / "run" / f"label{g}.npz"))
     a, b = z["lane"], z["frame"]
     dmg = z["law"] == 7

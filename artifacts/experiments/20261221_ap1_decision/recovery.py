@@ -148,7 +148,6 @@ def grade():
             count = (ok * v).sum((1, 2), dtype=float)
             rows[metric + "__" + name] = np.c_[count, total]
             e = count.sum() / total.sum()
-            base = rows.get(metric + "__corrupt")
             table[metric][name] = float(e)
         for name in modes:
             dif = rows[metric + "__" + name][:, 0] - rows[metric + "__corrupt"][:, 0]

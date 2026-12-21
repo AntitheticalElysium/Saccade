@@ -1,8 +1,7 @@
 """Image safety under interventions in the same trained belief. Reads of the recorded history only."""
 
 import inside as I
-from inside import torch, DEV, np, R, cache, sys, json, setup, guard
-import time
+from inside import torch, DEV, np, R, cache, json, setup, guard
 from importlib import import_module
 
 modes = ("native", "all", "none")
@@ -59,7 +58,7 @@ def run():
     beliefs()
     torch.cuda.empty_cache()
     E = import_module("artifacts.experiments.20261220_law_demand.evaluate")
-    TL, TR, M, T = E.TL, E.TR, E.M, E.T
+    TL, TR, T = E.TL, E.TR, E.T
     m, opt, head, cfg = TL.load("control")
     del opt
     snapshot = torch.load(

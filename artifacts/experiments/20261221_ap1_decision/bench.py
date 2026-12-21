@@ -1,7 +1,7 @@
 """Marginal private-history cost at identical AP1 weights. Only the ordinary real gradients are applied."""
 
 from pathlib import Path
-import sys, time, json, hashlib, os
+import sys, time, json
 
 R = Path(__file__).resolve().parent
 sys.path.insert(0, str(R.parent / "20261220_aw1_campaign"))

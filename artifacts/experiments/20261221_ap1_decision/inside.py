@@ -1,6 +1,5 @@
 """Causal single-read intervention just before Mamba mixer four. No policy or synthetic target."""
 
-from pathlib import Path
 from outcomes import R, D, P, model, sys, np, torch, json, T, M
 from scan import Correction, F, slow
 from judge_memory import score

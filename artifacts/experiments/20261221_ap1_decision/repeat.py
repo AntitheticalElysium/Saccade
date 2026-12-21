@@ -14,7 +14,6 @@ A.RUN = E.RUN = C.RUN = adapt.RUN = base / "run"
 
 
 def new_stream(a):
-    d = a.cfg["data"]
     eps = a.split["train"]
     a.streams = C.D.Streams(
         eps, a.bs, a.P, seed=841904, targets_offsets=C.D.frame_offsets(eps), sensor=a.cfg["memory"]["sensor"]

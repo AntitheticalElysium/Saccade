@@ -1,6 +1,6 @@
 """Whole-world paired statistics. A life is not an independent replicate."""
 
-from outcomes import np, json, R, D, tags, sys
+from outcomes import np, json, R, tags, sys
 
 P = R / "run"
 

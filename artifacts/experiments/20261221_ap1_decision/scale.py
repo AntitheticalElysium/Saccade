@@ -1,6 +1,5 @@
 """Resource planning. Count actual transitions and profile lossless frame compression on existing TRAIN."""
 
-from pathlib import Path
 import numpy as np, json, time, zlib
 from saccade import data as D, train as T
 from outcomes import R, read
@@ -18,9 +17,8 @@ def census():
             assert life[0] == 1
             eps = m["eps"][j]
             gpos = m["pos"][j, step]
-            # Aggregate entering terrain coverage from all positions already occupied by the body in the previous lives.
+            # Measure body positions occupied in a previous life.
             sensed = np.zeros((64, 64), bool)
-            block = np.arange(7)[:, None] * 64 + np.arange(9)[None, :] - 3 * 64 - 4
             unseen = []
             for c in np.unique(life):
                 p = gpos[life == c]

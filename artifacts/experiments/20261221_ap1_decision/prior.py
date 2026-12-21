@@ -3,7 +3,6 @@
 from outcomes import torch, np, R, D, P, sys, json, model
 from torch import nn
 from torch.nn import functional as F
-from pathlib import Path
 import math, time
 
 
@@ -107,7 +106,6 @@ def train():
     base = m.reward
     tic = time.monotonic()
     # Common pressure. No curriculum, selecting milestones or testing before the end.
-    allmetrics = {}
     p = R / "run"
     for seed in (3231, 3232, 3233):
         for arm in ("none", "pooled", "address"):

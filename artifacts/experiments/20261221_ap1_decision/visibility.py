@@ -32,7 +32,6 @@ def main():
             return np.where((a >= d) & (earlier[t] >= last_gap), earlier[t], -1)
 
         age = np.where(prev(1) >= 0, a - prev(1), -1)
-        meaningful = now & (age > 0)
         counts = dict(
             total=int(now.sum()),
             new=int((now & (age == -1)).sum()),

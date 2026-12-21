@@ -1,8 +1,11 @@
 """Same observations and commands, both encoders, frozen older policy. No policy gets updated."""
 
-from frozen import here, torch, np, G, p, A, old, import_module
+from importlib import import_module
+
+study = import_module("artifacts.experiments.20261221_ap1_decision.frozen")
+here, torch, np, p, A, old = study.here, study.torch, study.np, study.p, study.A, study.old
 from saccade import data as D, model as M
-import json, time
+import time
 
 
 @torch.no_grad()
@@ -49,7 +52,7 @@ def run():
         )
         assert np.array_equal(q["action"][mask[g]], valid_labels[g][mask[g]])
         c = {k: torch.from_numpy(v) for k, v in q.items()}
-        acts = F_pad = torch.nn.functional.pad(c["action"], (8, 0), value=-1).unfold(1, 8, 1)[:, :256]
+        acts = torch.nn.functional.pad(c["action"], (8, 0), value=-1).unfold(1, 8, 1)[:, :256]
         assert torch.equal(acts[:, :, -1][mask[g]], c["prev_action"][mask[g]])
         for k, m in enumerate(models):
             ob = m.perception(c["frames"], c["fixation"])

@@ -1,7 +1,7 @@
 """Forecast transfer to the earlier, separate yield-only worlds. Never fit here."""
 
 import inside as I, outcomes as O
-from outcomes import R, D, np, sys, torch, json
+from outcomes import R, D, np, torch, json
 from scan import predict, Correction
 from pathlib import Path
 from net import setup, DEV, guard

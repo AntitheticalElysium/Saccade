@@ -1,7 +1,7 @@
 """Frozen forecast interventions. No imitation or updates. Use archived DEV command IDs."""
 
 from pathlib import Path
-import numpy as np, sys, torch, json
+import numpy as np, sys, torch
 from importlib import import_module
 
 here = Path(__file__).resolve().parent
@@ -59,7 +59,6 @@ def run():
     z, n, t, pick, e, y, idx, new, data = ref()
     table, wood, sleep, have = state(data, idx)
     probs = {"revise": new}
-    actors = {}
     for kind in ("sight", "sight:aux", "sight:goal"):
         q = np.load(G / ("motor_test_" + kind + ".npz"))["p_full"][:, pick].astype(float)
         np.testing.assert_allclose(q.sum(-1), 1.0, atol=5.0e-6)
@@ -88,7 +87,6 @@ def run():
     # Permute history between games in coarse time bands. Match the previous command and pad outside life.
     h = fields["past"]
     c = np.minimum(t // 16, 8)
-    gen = np.random.default_rng(981113)
 
     def shuffle(keys):
         other = np.arange(len(n))

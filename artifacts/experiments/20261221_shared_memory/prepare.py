@@ -18,7 +18,7 @@ def root(g):
     return main_data if g >= 28 else other_data
 
 
-@torch.no_grad()
+@torch.inference_mode()
 def sensor(b, ob):
     cell = M.window(ob.fix)
     fine = b.spatial_fusion(ob, cell)
@@ -31,7 +31,7 @@ def sensor(b, ob):
     )
 
 
-@torch.no_grad()
+@torch.inference_mode()
 def capture(m, g):
     f = cache / f"features{g}.npy"
     if f.exists():

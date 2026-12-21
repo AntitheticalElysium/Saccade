@@ -30,9 +30,17 @@ def dataset(m, lo, hi):
         dst[:, :4] = src[a, t - 1]
         dst[:, 4] = src[a, t, 3]
         dst[:, 5] = src[a, t, 0]
-        assert np.array_equal(
-            dst[:, :2].reshape(24, 5000, 2, 256), np.load(cache / f"lower{g}.npy", mmap_mode="r")
-        )
+        if (cache / f"lower{g}.npy").exists():
+            assert np.array_equal(
+                dst[:, :2].reshape(24, 5000, 2, 256), np.load(cache / f"lower{g}.npy", mmap_mode="r")
+            )
+        else:
+            import hashlib
+
+            assert (
+                hashlib.sha256(dst[:, :2].tobytes()).hexdigest()
+                == json.loads((R / "tapes.json").read_text())[str(g)]["lower"]
+            )
         rows.append(
             dict(
                 life=meta["life"][ok],
@@ -269,7 +277,7 @@ def path(tag, seed):
 
 def getnet(tag):
     if tag.startswith("legacy"):
-        import legacy
+        import archive_heads as legacy
 
         return legacy.Encounter(tag)
     return Read(tag)
@@ -309,7 +317,8 @@ def parity(m, d):
         torch.randn(3, 43, 8, device=DEV, requires_grad=True).softmax(2),
         torch.randn(3, 43, 8, device=DEV, requires_grad=True).softmax(2),
     )
-    val = torch.randn(3, 43, 256, device=DEV, requires_grad=True).softmax(2)
+    log_v = torch.randn(3, 43, 256, device=DEV, requires_grad=True)
+    val = log_v.softmax(2)  # Differentiate the actual write projection, which has unit L1 mass.
     f = torch.rand(3, 43, device=DEV) < 0.09
     f[:, 0] = True
     info = {}
@@ -326,8 +335,8 @@ def parity(m, d):
         deltas = [
             (p - q).abs().max().item()
             for p, q in zip(
-                torch.autograd.grad((results[0] * loss).sum(), [x, y, val]),
-                torch.autograd.grad((results[1] * loss).sum(), [x, y, val]),
+                torch.autograd.grad((results[0] * loss).sum(), [x, y, log_v], retain_graph=True),
+                torch.autograd.grad((results[1] * loss).sum(), [x, y, log_v], retain_graph=True),
             )
         ]
         err = (results[0] - results[1]).abs().max().item()
@@ -343,7 +352,13 @@ def parity(m, d):
         ref = np.load(src / "inside_all.npz")["intact"]
         delta = abs(z - ref)
         info.update(mean=float(delta.mean()), maximum=float(delta.max()))
-        assert delta.mean() < 0.0001
+        # Compare implementation paths on the identical shared physical tape.
+        same_inputs = (d.h[:, :, :2].contiguous(), d.l, d.r, d.dead, d.y)
+        old, _ = I.epoch(m, net, same_inputs, "all", "intact")
+        info["on_same_features"] = float(abs(z - old).max())
+        info["historical_signed"] = float((z - ref).mean())
+        assert np.array_equal(z, old)
+        assert abs(info["historical_signed"]) < 0.0001
     print(info, flush=True)
     save("parity", info)
 

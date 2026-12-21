@@ -1,0 +1,7 @@
+# Is it a representation problem or just scale?
+
+The first screen found little improvement from carrying two ordinary moments or training a separate value network from them. The two scalar fields are reward and termination. Mamba's existing outcome_in is linear on those fields. In contrast, preserving the native categorical observation helps. A scalar mean loses all higher moments. It also changes numerical scale.
+
+Compare at the preferred pre-action access, holding keys at the pre-outcome action as in the successful case. Match calibration in the following ways. Standardize the scalar moments by empirical training statistics only. Try the same native bins compressed to sixteen evenly spaced bins, smooth population codes on the continuous native support with a bandwidth of four native bins, and a smooth signed distributed code over the same interval with unit norm for a single input. Test a learned, unconstrained table initialized from the categorical representation. All fit the same two prediction losses. No tuning to the evaluation. Probe predictive signal on non-events and rare events separately. This does not assume a uniform categorical discretization is biological or universally correct.
+
+Require the selected intermediate reader to work with a before-action query and with a matching no-history control, and to show dependence on actual earlier-life outcomes. Replicate on two more seeds and by transfer. Check whether it helps without the current representation feeding a second ungrounded correction branch.

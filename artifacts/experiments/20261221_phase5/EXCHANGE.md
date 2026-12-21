@@ -1,0 +1,7 @@
+# What happened to the parent's revision advantage?
+
+All five comparisons stay as reported. The joint fit and its spatial-only control tie on changes, 82.3%, while the unprivileged parent reached 84.6%. The parent already had its own all-frame spatial reader. The new mixed arms were initialized with the request-context no-belief weights instead to compare with the pure-softmax counterpart under matched pretraining.
+
+Freeze the joint world and interventions. At the original 96 histories, replay the joint reader and require the registered predictions to reproduce. On separate private histories exchange only the reader, including matched re-projection of its own keys from the same stored facts. Keep sensed evidence, visual value production, injection, denoiser, beliefs, sampler and assessment fixed. Score the actual starting reader and the parent's all-frame reader. Compare the joint training change at fixed world, the initial-reader choice at fixed world, and the joint-vs-parent world at fixed parent reader. This order decomposes the total contrast but is not an independent test set or a claim that adapted weights would behave like a frozen transplant.
+
+Keep the result locked to the original slots, outcomes and sleep-onset cases. No oracle lookup or simulator label may control a read. The separate sleep replication uses the joint reader only. A targeted follow-up is justified if a better initialization accounts for most of the gap and a fully trainable solution can be tested against the same shots and new maps. No changes to the initial arms.

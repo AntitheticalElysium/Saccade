@@ -6,17 +6,17 @@ decision 6 describes the place memory in the code today, which changes only when
 
 ## Memory in one paragraph
 
-One store per world holds the agent's own experience, one entry per step, written in the codes the agent used at
-that moment. Every part that needs the past reads it with the same operation, asking its own question. Each part
-learns what to ask and how to use the answer from the objective it already has. How strongly an entry is written
-and how fast it fades for each reader are learned too. No game fact or rule decides what is kept or found.
+One store per world holds the agent's own experience, one entry per step, written once in the codes the agent used
+at that moment. The memory keeps, binds, orders and serves. Every part that needs the past reads it with its own
+learned question and its own reading of the answer, trained only by the objective it already has. What matters, and
+how much an entry's age matters, is decided by each reader. No game fact or rule decides what is kept or found.
 
 ```text
   step t: sensed tokens · look · motion · action · observed outcome · Mamba's state after the step
-                                   │ write, with a learned strength
+                                   │ written once, unweighted
                                    ▼
-                         one store per world  (fades for each reader at its own learned rate)
-                                   │ one read operation, causal
+                  one store per world: ordered, timestamped, causal, never decays
+                                   │ one read interface; each reader its own kernel
         ┌──────────────────┬───────┴──────────┬────────────────────────┐
      denoiser        Mamba, mid-stack       eye, later        motor and value (AW1, AL1)
         each with its own query, key and value projections, trained only by its own loss
@@ -30,11 +30,11 @@ and how fast it fades for each reader are learned too. No game fact or rule deci
    codes it used then. It is lossy and improves as the encoders improve. Entries are not rebuilt when weights
    change: a world's store lives for about 40–80 training updates, and reads that kept their original keys worked.
    Exact raw data stays in the corpus and the simulator logs, for training and evaluation, outside the agent.
-3. **One operation, many questions.** Every consumer uses the same attention read over the same entries and
-   learns its own query, key and value projections. Keys are per consumer: one shared address made predictions
-   at changed places 13.4% worse (12-20 pilot).
-4. **Learned, never ruled.** What is written strongly, what fades, what is found and what it means are learned
-   through existing objectives. No new training signal, recall task, game fact or recency rule enters the agent.
+3. **One interface, many questions.** Every consumer reads the same entries and learns its own query, key and value
+   projections. Keys are per consumer: one shared address made predictions at changed places 13.4% worse (12-20
+   pilot). The similarity a reader uses can differ by job (below).
+4. **Learned, never ruled.** What is found, how recent it should be and what it means are learned through existing
+   objectives. No new training signal, recall task, game fact or recency rule enters the agent.
 5. **Legible from the first read.** A read learns its output side first, so its first, diffuse reads must already
    carry signal. Each field is stored in the code its users already have. Raw evidence and freshly learned codes
    failed for this reason (the 12-21 row below).
@@ -44,6 +44,27 @@ and how fast it fades for each reader are learned too. No game fact or rule deci
    is not added to a trained world.
 8. **Test the need.** Before attributing a failure to architecture, establish that the experience demands the
    skill, the evidence is accessible, the loss rewards its use and credit reaches the relevant weights.
+
+## What memory does, and what the readers do
+
+**The memory** (agreed with the user, 21 December):
+1. **Keeps** every step, written once in the agent's own codes. Nothing decays and nothing is weighted.
+2. **Binds** everything about one moment into one entry.
+3. **Orders and links:** each entry's time, life and world boundaries, and the link from a moment to what followed.
+4. **Serves:** causal access (a read at `t` sees entries through `t−5`, and earlier lives after a signalled death),
+   one store per world, private overlays for dreams, never rewritten by recall or dreams.
+5. **Later, when storage is limited (the rover):** compresses or drops entries, chosen by how much the readers have
+   used them, as MERLIN overwrites its least-used row, with replay re-encoding old entries into current codes.
+
+**Each reader:** whether and when to ask, what to ask, what counts as a match (its own key over any field, the
+entry's age included), how sharply to select, how much recency matters, and how to use the answer.
+
+**Recency and salience are not memory mechanisms.** A shared write strength and a forget gate per reader were
+dropped on 21 December. Codex's fits gave them a small, inconsistent gain (+0.001 nats, one of three fits negative)
+and learned strengths that disagreed across fits; a common decay cannot single out one stale place; and the outcome
+stream gains nothing from forgetting (no time constant beats none by more than 0.0005 nats,
+[recency](../../artifacts/experiments/20261221_memory_readings/recency.json)). Salience at encoding, if needed when
+storage is limited, is recorded as a fact about the entry for readers to use, never applied as a weight.
 
 ## What an entry holds
 
@@ -55,7 +76,7 @@ One entry per world and step, written once the step's evidence exists:
 - the observed reward and termination, in the categorical code the reward head predicts. This field is a
   scaffold for testing; it is removed once Mamba learns the outcome from its own stored state (user, 21 December);
 - Mamba's state after the step, which already carries the outcome because reward and termination enter its input;
-- time, life and the write strength.
+- time and life.
 
 There is no belief-at-encoding field and no event type. On death, commit pending entries and reset the body,
 recent attention, S4D record, Mamba, action and intention. Keep the store and the weights, and signal the
@@ -63,43 +84,30 @@ discontinuity. A new world starts a new store. A dream reads a private overlay.
 
 ## Memory operations
 
-**Write.** Every step appends one entry. Its strength `s = sigmoid(a + w·h)` comes from the writer's state `h`
-(Mamba after the step) and is shared by every reader, like salience at encoding. `a` starts high (`s ≈ 1`), so
-the store begins as plain attention. Later reads inside the training chunk send gradients to `w`; older entries
-are detached, and the shared weights carry what was learned.
+**Write.** Every step appends one entry, unweighted.
 
-**Read.** Consumer `c` asking at step `t` scores every eligible entry `i` (observed through `t−5`, or from an
-earlier life):
+**Read.** Consumer `c` asking at step `t` weighs every eligible entry `i` by its own similarity and normalizes:
 
 ```text
-score(c, t, i) = q_c(t) · k_c(i)  +  log s(i)  +  Σ over u from i+1 to t of log f_c(u)
-answer         = Σ_i softmax(score)_i · v_c(i)
+weight(c, t, i) ∝ similarity_c(q_c(t), k_c(i))        answer = Σ_i weight(c, t, i) · v_c(i)
 ```
 
-- Strength and forgetting reweight entries. They cannot switch a read off. An explicit empty answer is a
-  separate option, kept only where it helps: the denoiser's reader works with one; Phase 3's reader closed with one.
-- **Denoiser:** one query per cell. Its key draws on the place code, and its value is that cell's tokens.
+- **Denoiser:** one query per cell; its key draws on the place code and the entry's age, and its value is that
+  cell's tokens. Mixed heads, as in Phase 2 and the request-context run: softmax heads, and stick-breaking heads,
+  where the newest entry the query accepts takes the weight first
+  ([Tan et al. 2025](https://arxiv.org/abs/2410.17980)). Stick-breaking is recency gated by content, inside the
+  reader; it added 5.7 and 4.8 points on revision; its cost behind obstructions is unresolved (lower bound −1.43).
   Restricting candidates to the same place stays as a shortcut for cost.
-- **Mamba:** one query per step from its residual stream before mixer 4. Its value can draw on any field,
-  including its own stored state and the observed outcome. Whether the percept or the action token asks is open;
-  the two were equal within noise.
-- **Later:** the eye, the motor (value from the action field) and the value function (returns, in AL1).
-- Where a consumer's key is fixed at writing, the normalized kernel form of the same read can be kept as an
+- **Mamba:** one query per step from its residual stream before mixer 4, with the normalized positive kernel
+  (eight channels): with Mamba's own stored state as the value it beat softmax clearly (4.5% against 0.7% over no
+  history, Codex). Its value can draw on any field, including its own stored state and the observed outcome. Whether
+  the percept or the action token asks is open; the two were equal within noise. The kernel read can be kept as an
   associative table (8 × 256 for the outcome read, equal to the row read within 9 × 10⁻⁸).
+- **Later:** the eye, the motor (value from the action field) and the value function (returns, in AL1).
+- An explicit empty answer is an option per reader, kept only where it helps: the denoiser's reader works with
+  one; Phase 3's reader closed with one.
 
-**Forget.** Each consumer has a forget gate `f_c(u) = sigmoid(b + u_c·x_c(u))` computed from its own stream at
-every step, as in the Forgetting Transformer. An entry fades by the product of the gates since it was written. `b`
-starts high (`f ≈ 1`, no forgetting). Recency is learned this way instead of ruled: a reader that needs the newest
-sighting at a changed place can learn steep decay, and one that counts outcomes across lives can learn none.
-A forget gate shifts every older entry equally against newer ones, so it cannot single out one stale place among
-equally old entries; only keys or per-entry strength can. Whether strength and forgetting together resolve the
-change-versus-obstruction conflict of Phase 2 is untested: a fixed decay alone trades one for the other (Codex,
-[age](../../artifacts/experiments/20261221_shared_memory/age.json)).
-
-**Consolidate.** Deferred while worlds hold at most 5,000 entries. For the rover, replay re-encodes old entries into
-current codes, compact summaries replace old rows, and deletion follows strength and forgetting.
-
-**Cost.** One scalar per entry, two small linear layers per consumer and two additions per score.
+**Cost.** No mechanism beyond the reads: each reader's projections and heads.
 
 ## One step
 
@@ -125,21 +133,32 @@ current codes, compact summaries replace old rows, and deletion follows strength
   ([Ziv et al. 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3784308),
   [Moscovitch et al. 2016](https://pubmed.ncbi.nlm.nih.gov/26726963/)). Infant memory is lossy and matures through
   use ([Travaglia et al. 2016](https://pubmed.ncbi.nlm.nih.gov/27428652/)).
-- Strength is set at encoding by novelty, arousal and nearby strong events
-  ([Lisman & Grace 2005](https://itb.biologie.hu-berlin.de/~kempter/Hippocampus_Journal_Club/Articles/lisman05.pdf),
-  [McGaugh 2004](https://pubmed.ncbi.nlm.nih.gov/15217324/), [Frey & Morris 1997](https://www.nature.com/articles/385533a0.pdf)).
-  Forgetting is active ([Davis & Zhong 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5657245)).
+- Recency comes mostly from the retrieval cue: the context used to recall drifts over time, so recent memories
+  match it better, without traces fading ([Howard & Kahana 2002](https://people.bu.edu/marc777/docs/HowardKahana02-JMP.pdf)).
+  Everyday forgetting is attributed to interference ([Wixted 2004](https://cenl.ucsd.edu/Jclub/Wixted_2004.pdf)),
+  and "lost" memories are often stored but inaccessible ([Ryan et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC5583719)).
+  Active forgetting ([Davis & Zhong 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5657245)) and salience at encoding
+  ([McGaugh 2004](https://pubmed.ncbi.nlm.nih.gov/15217324/)) exist as maintenance and as neuromodulatory signals from
+  predicting systems. Forgetting helps decisions where environments change
+  ([Richards & Frankland 2017](https://public.3.basecamp.com/p/8vUmWMnbvEhA5bz7X7qSaEkS/attachments/33022474-9435-11ee-9030-82252566b7e4/download/persistence-transience-memory.pdf)),
+  so its use depends on the job and the world.
+- Within the hippocampus one pathway separates patterns to keep distinct episodes and another overlaps them to
+  extract regularities ([Schapiro et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5124075/)): the sharp
+  spatial read and the pooling outcome read.
 
 **Prior work.** No published system combines all of this in a world-model agent. Each part has a precedent:
-- [MERLIN](https://arxiv.org/abs/1803.10760): one memory of the agent's own latent state, written every step and
-  read by the world model (three keys) and the policy (one key), each trained only by its own loss. Later
-  consequences are added to earlier rows. It has no learned strength or forgetting.
-- [Forgetting Transformer](https://arxiv.org/abs/2503.02130): a learned forget gate inside softmax attention.
-  [Expire-Span](https://arxiv.org/abs/2105.06548v2): a learned lifespan per memory.
-- [Gated DeltaNet](https://arxiv.org/abs/2412.06464), [Titans](https://arxiv.org/abs/2501.00663) and
-  [MemoWM](https://arxiv.org/abs/2610.10778): write strength from surprise, or from what the model cannot predict.
-- [Generative Agents](https://arxiv.org/abs/2304.03442): one memory stream for all behaviour, retrieved by relevance,
-  importance at writing and recency, with hand-set weights.
+- [MERLIN](https://arxiv.org/abs/1803.10760): one memory of the agent's own latent state, written every step,
+  unweighted, read by the world model (three keys) and the policy (one key), each trained only by its own loss and
+  setting its own sharpness. Later consequences are added to earlier rows. Nothing decays; when the memory is full,
+  the row its readers used least is overwritten.
+- [DNC](https://deepmind.google/blog/article/differentiable-neural-computers): the controller decides what is
+  written and freed; the memory tracks usage and the order of writes.
+- [Stick-breaking attention](https://arxiv.org/abs/2410.17980): the most recent high-scoring entry takes the
+  weight first, with no position encoding. [Linear attention](https://proceedings.mlr.press/v119/katharopoulos20a)
+  is the positive kernel and its associative table.
+- Considered and not adopted on 21 December: learned forget gates
+  ([Forgetting Transformer](https://arxiv.org/abs/2503.02130), [Expire-Span](https://arxiv.org/abs/2105.06548v2)) and
+  write strength from surprise ([Titans](https://arxiv.org/abs/2501.00663), [MemoWM](https://arxiv.org/abs/2610.10778)).
 
 A capability enters `saccade/` once an arm shows that it costs nothing, within a declared tolerance, where it
 isn't needed, and that it can be used when the need exists. It does not have to show that current data needs it.
@@ -179,7 +198,7 @@ including later lives for sensory prediction. Motor returns end at death.
 | 3 · Memory in belief | Allow one recall, deny subsequent access and isolate lasting effects through Mamba. Test calibration and repeated recall. Judge recall of particular encounters here, where the belief can need it. [First run](../../artifacts/experiments/20261218_memory_in_belief/RESULTS.md), packed with the Phase 2 fix (Mamba fine-tuned under AP1's own losses, one read before mixer 4, zero-initialised projection, 1,800 updates, 96 fresh worlds): no use learned. Read on, off, shuffled, and the informative earlier-life transition forced into every head agree within 0.1 point, on the panels and on Codex's 752 cross-life counters. Early on every head read, half the weight on earlier lives; by update 600 the two softmax heads and one stick-breaking head had closed and the other copies the newest readable transition (97.3% over all 96 worlds, Codex's audit). Continued Mamba training alone cost 2.0 points on the cross-life counter and raised sleep-onset error. The world's reader trained on every frame cut the sleep-onset overwrite by 27% (still 2.6× the empty read) with revision intact. |
 | 4 · Memory and gaze | Change the earlier memory and measure the next look. Change that look and measure its later benefit through the actual write and read. |
 | Memory content, 12-19 to 12-21 | Codex's outcome read on Mamba's forecast features beat a matched fit by 12.6% ([results](../../artifacts/experiments/20261221_ap1_decision/RESULTS.md)). Two thirds of the gain is on damage: mostly a per-world estimate of how dangerous life is, from the player and the damage law; learned addressing adds about 10% ([readings](../../artifacts/experiments/20261221_memory_readings/readings.json)). Phase 3's value projection never trained: its reward column grew late, after the heads had closed. Codex's matched factorial inside Mamba, preliminary and one seed, each against its own no-memory fit: outcome categories 0.1291 against 0.1413; Mamba's own post-step state with a learned reading 0.1316, about 80% of that gain; a plain softmax over rows 0.1303; keys from sensory content and action 0.1303; Phase 3's reader with raw evidence 0.1564 and with outcome categories only 0.1437, both worse than none; learned codes of reward and termination and sensory content alone, no gain ([study](../../artifacts/experiments/20261221_shared_memory/PLAN.md)). The trained read grouped steps by what follows: moving, danger, achievements, going to sleep ([organization](../../artifacts/experiments/20261221_memory_readings/organization.json)). |
-| 5 · This design | For Codex to predeclare and run. (1) One store read by the denoiser and Mamba, trained together, against each alone: neither loses beyond a declared tolerance, and each keeps its gain on Phase 2's revision test and the cross-life outcome forecast. (2) Mamba's value from its own state alone, and with the observed outcome. (3) Write strength and forgetting from their neutral start: no cost where unneeded; on Phase 2's change and obstruction cases, against the stick-breaking heads. (4) From scratch in AP1: intact, denied and earlier-lives-cut reads at every 2.56M frames. |
+| 5 · This design | For Codex to predeclare and run, budget scoped first. (1) One live store read by the denoiser (softmax and stick-breaking heads) and Mamba (positive kernel, learned value from its own post-step state), trained together with the world and Mamba under ordinary losses, against each reader alone: neither loses beyond a declared tolerance, and each keeps its gain on Phase 2's revision test and the cross-life outcome forecast in all four law conditions. (2) Mamba's value from its own state alone, and with the observed-outcome scaffold. (3) Equal writes, entry age available to both readers' keys. (4) Spatial revision, obstruction, sleep onsets, ordinary frames, denied and misleading memory, the visual guard, cost and exact resume. (5) From scratch in AP1: intact, denied and earlier-lives-cut reads at every 2.56M frames. |
 
 Predeclare tests and controls. Keep learning and scoring separate. A supplied answer, a fitted probe or
 an artificial comparison can locate a failure. State exactly what remains untested. Stop to discuss

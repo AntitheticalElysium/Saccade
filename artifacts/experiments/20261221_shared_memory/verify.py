@@ -19,7 +19,7 @@ def digest(f):
 
 def main():
     counts = {}
-    for name in ("screen", "repeat", "transfer", "confirmation_alt", "confirmation_dev", "old"):
+    for name in ("screen", "repeat", "transfer", "confirmation_alt", "confirmation_dev", "old", "revised"):
         summary = read(name)["metrics"]
         n = 0
         with np.load(R / (name + ".npz")) as p:
@@ -117,6 +117,25 @@ def main():
                 assert np.isfinite(q).all() and q.shape == (96, 5, 7)
                 assert abs(s[k] - q[:, :, i].mean()) < 1.0e-8
         counts["visual"] = 21
+    raw = np.load(R / "revised_test.npz")
+    q = read("revised_test")
+    for k in raw.files:
+        a, b, name = k.split("__")
+        assert raw[k].shape == (3, 24)
+        np.testing.assert_allclose(q[a + "-vs-" + b][name]["seeds"], raw[k].mean(1), rtol=0, atol=1.0e-8)
+    counts["revised_held_out"] = len(raw.files)
+    with np.load(C / "fresh.npz") as trial:
+        for tag in ("percept", "percept+latent", "percept+pooled"):
+            dif = (
+                (trial[tag].astype(float) - trial["percept+none"].astype(float))
+                .sum(-1)
+                .mean(2)
+                .reshape(3, 4, 24)
+            )
+            stored = read("fresh_scores")[tag + "-vs-percept+none"]["total"]
+            for i, k in enumerate(["standard", "clocks", "damage", "both"]):
+                np.testing.assert_allclose(dif[:, i].mean(1), stored[k]["seeds"], atol=1.0e-7, rtol=1.0e-6)
+    counts["initial_held_out"] = 12
     q = read("parity")
     assert q["on_same_features"] == 0.0 and max(q["intact"] + q["cut"]) < 2e-5
     for batch, hashes in read("tapes").items():

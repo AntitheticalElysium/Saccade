@@ -1,6 +1,8 @@
 """Paired evaluation at final weights. The intervention label never enters a model input."""
 
 from panels import *
+
+sys.path.insert(0, str(ROOT))
 from fit import plan, schedule
 from preflight import same
 

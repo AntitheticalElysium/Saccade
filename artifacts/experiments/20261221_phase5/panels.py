@@ -260,7 +260,7 @@ def safety(m, x, o, mode):
                 memory = m.belief.memory(o.bp[:, begin : u + 64]), rin
                 parts = per.parts()
                 k = 8
-                lv = [M.shortcut_levels((1, 72), k, bs) for _ in range(2)]
+                lv = [M.shortcut_levels((1, 72), k, bs, dev) for _ in range(2)]
                 noise = tuple(torch.randn_like(y) for y in parts)
                 tau = [s.float() / k for s in M._parts(tuple(a[0] for a in lv))]
                 inputs = tuple(

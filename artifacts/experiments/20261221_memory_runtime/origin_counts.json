@@ -1,0 +1,416 @@
+{
+ "older_train": {
+  "respawns": 4735,
+  "shifted": 348,
+  "episodes_with_shift": 15,
+  "frames_later": 988237,
+  "misplaced": 47292,
+  "prefix_later": 88689,
+  "prefix_offset": 1781,
+  "prefix_restarts": 558,
+  "prefix_shifts": 11,
+  "offsets": {
+   "(-1, 0)": 267,
+   "(0, -1)": 81
+  },
+  "wrong_visual": 908,
+  "shift_misses": 35,
+  "false_alarm": 873,
+  "frames_at_risk": 195393,
+  "0": {
+   "attempts": 4735,
+   "wrong": 908,
+   "correct_shift": 313,
+   "false_shifts": 873
+  },
+  "0.05": {
+   "attempts": 3310,
+   "wrong": 47,
+   "correct_shift": 282,
+   "false_shifts": 45
+  },
+  "0.1": {
+   "attempts": 2633,
+   "wrong": 3,
+   "correct_shift": 237,
+   "false_shifts": 3
+  },
+  "0.15": {
+   "attempts": 1948,
+   "wrong": 0,
+   "correct_shift": 175,
+   "false_shifts": 0
+  },
+  "0.2": {
+   "attempts": 1082,
+   "wrong": 0,
+   "correct_shift": 104,
+   "false_shifts": 0
+  },
+  "0.25": {
+   "attempts": 464,
+   "wrong": 0,
+   "correct_shift": 39,
+   "false_shifts": 0
+  }
+ },
+ "phase2_judge": {
+  "respawns": 2097,
+  "shifted": 38,
+  "episodes_with_shift": 4,
+  "frames_later": 445068,
+  "misplaced": 8496,
+  "prefix_later": 42355,
+  "prefix_offset": 0,
+  "prefix_restarts": 263,
+  "prefix_shifts": 0,
+  "offsets": {
+   "(0, -1)": 5,
+   "(-1, 0)": 25,
+   "(0, 1)": 8
+  },
+  "wrong_visual": 262,
+  "shift_misses": 1,
+  "false_alarm": 261,
+  "frames_at_risk": 66674,
+  "0": {
+   "attempts": 2097,
+   "wrong": 262,
+   "correct_shift": 37,
+   "false_shifts": 261
+  },
+  "0.05": {
+   "attempts": 1578,
+   "wrong": 8,
+   "correct_shift": 34,
+   "false_shifts": 8
+  },
+  "0.1": {
+   "attempts": 1281,
+   "wrong": 0,
+   "correct_shift": 30,
+   "false_shifts": 0
+  },
+  "0.15": {
+   "attempts": 847,
+   "wrong": 0,
+   "correct_shift": 29,
+   "false_shifts": 0
+  },
+  "0.2": {
+   "attempts": 391,
+   "wrong": 0,
+   "correct_shift": 25,
+   "false_shifts": 0
+  },
+  "0.25": {
+   "attempts": 235,
+   "wrong": 0,
+   "correct_shift": 19,
+   "false_shifts": 0
+  }
+ },
+ "correlated": {
+  "respawns": 8187,
+  "shifted": 444,
+  "episodes_with_shift": 19,
+  "frames_later": 1438570,
+  "misplaced": 55583,
+  "prefix_later": 138507,
+  "prefix_offset": 3730,
+  "prefix_restarts": 981,
+  "prefix_shifts": 30,
+  "offsets": {
+   "(0, -1)": 79,
+   "(0, 1)": 21,
+   "(-1, 0)": 344
+  },
+  "wrong_visual": 1637,
+  "shift_misses": 119,
+  "false_alarm": 1518,
+  "frames_at_risk": 264230,
+  "0": {
+   "attempts": 8187,
+   "wrong": 1637,
+   "correct_shift": 325,
+   "false_shifts": 1518
+  },
+  "0.05": {
+   "attempts": 5787,
+   "wrong": 229,
+   "correct_shift": 271,
+   "false_shifts": 213
+  },
+  "0.1": {
+   "attempts": 4544,
+   "wrong": 54,
+   "correct_shift": 222,
+   "false_shifts": 51
+  },
+  "0.15": {
+   "attempts": 3019,
+   "wrong": 0,
+   "correct_shift": 159,
+   "false_shifts": 0
+  },
+  "0.2": {
+   "attempts": 1729,
+   "wrong": 0,
+   "correct_shift": 91,
+   "false_shifts": 0
+  },
+  "0.25": {
+   "attempts": 822,
+   "wrong": 0,
+   "correct_shift": 52,
+   "false_shifts": 0
+  }
+ },
+ "train": {
+  "respawns": 5549,
+  "shifted": 360,
+  "episodes_with_shift": 15,
+  "frames_later": 997564,
+  "misplaced": 48750,
+  "prefix_later": 95429,
+  "prefix_offset": 4617,
+  "prefix_restarts": 666,
+  "prefix_shifts": 36,
+  "offsets": {
+   "(0, -1)": 74,
+   "(0, 1)": 42,
+   "(-1, 0)": 244
+  },
+  "wrong_visual": 1067,
+  "shift_misses": 89,
+  "false_alarm": 978,
+  "frames_at_risk": 176903,
+  "0": {
+   "attempts": 5549,
+   "wrong": 1067,
+   "correct_shift": 271,
+   "false_shifts": 978
+  },
+  "0.05": {
+   "attempts": 3962,
+   "wrong": 140,
+   "correct_shift": 236,
+   "false_shifts": 135
+  },
+  "0.1": {
+   "attempts": 3106,
+   "wrong": 30,
+   "correct_shift": 172,
+   "false_shifts": 29
+  },
+  "0.15": {
+   "attempts": 2175,
+   "wrong": 0,
+   "correct_shift": 88,
+   "false_shifts": 0
+  },
+  "0.2": {
+   "attempts": 1229,
+   "wrong": 0,
+   "correct_shift": 51,
+   "false_shifts": 0
+  },
+  "0.25": {
+   "attempts": 576,
+   "wrong": 0,
+   "correct_shift": 25,
+   "false_shifts": 0
+  }
+ },
+ "forecast": {
+  "respawns": 918,
+  "shifted": 16,
+  "episodes_with_shift": 2,
+  "frames_later": 151764,
+  "misplaced": 1507,
+  "prefix_later": 40728,
+  "prefix_offset": 0,
+  "prefix_restarts": 294,
+  "prefix_shifts": 0,
+  "offsets": {
+   "(-1, 0)": 16
+  },
+  "wrong_visual": 118,
+  "shift_misses": 1,
+  "false_alarm": 117,
+  "frames_at_risk": 17581,
+  "0": {
+   "attempts": 918,
+   "wrong": 118,
+   "correct_shift": 15,
+   "false_shifts": 117
+  },
+  "0.05": {
+   "attempts": 712,
+   "wrong": 13,
+   "correct_shift": 13,
+   "false_shifts": 13
+  },
+  "0.1": {
+   "attempts": 571,
+   "wrong": 2,
+   "correct_shift": 12,
+   "false_shifts": 2
+  },
+  "0.15": {
+   "attempts": 418,
+   "wrong": 0,
+   "correct_shift": 6,
+   "false_shifts": 0
+  },
+  "0.2": {
+   "attempts": 217,
+   "wrong": 0,
+   "correct_shift": 2,
+   "false_shifts": 0
+  },
+  "0.25": {
+   "attempts": 96,
+   "wrong": 0,
+   "correct_shift": 0,
+   "false_shifts": 0
+  }
+ },
+ "ind0": {
+  "respawns": 969,
+  "shifted": 11,
+  "episodes_with_shift": 2,
+  "frames_later": 159249,
+  "misplaced": 1891,
+  "prefix_later": 46383,
+  "prefix_offset": 0,
+  "prefix_restarts": 332,
+  "prefix_shifts": 0,
+  "offsets": {
+   "(-1, 0)": 5,
+   "(0, -1)": 6
+  },
+  "wrong_visual": 113,
+  "shift_misses": 0,
+  "false_alarm": 113,
+  "frames_at_risk": 15802,
+  "0": {
+   "attempts": 969,
+   "wrong": 113,
+   "correct_shift": 11,
+   "false_shifts": 113
+  },
+  "0.05": {
+   "attempts": 766,
+   "wrong": 15,
+   "correct_shift": 10,
+   "false_shifts": 15
+  },
+  "0.1": {
+   "attempts": 665,
+   "wrong": 0,
+   "correct_shift": 10,
+   "false_shifts": 0
+  },
+  "0.15": {
+   "attempts": 536,
+   "wrong": 0,
+   "correct_shift": 6,
+   "false_shifts": 0
+  },
+  "0.2": {
+   "attempts": 338,
+   "wrong": 0,
+   "correct_shift": 4,
+   "false_shifts": 0
+  },
+  "0.25": {
+   "attempts": 135,
+   "wrong": 0,
+   "correct_shift": 0,
+   "false_shifts": 0
+  }
+ },
+ "ind1": {
+  "respawns": 929,
+  "shifted": 31,
+  "episodes_with_shift": 4,
+  "frames_later": 160063,
+  "misplaced": 4162,
+  "prefix_later": 44168,
+  "prefix_offset": 593,
+  "prefix_restarts": 321,
+  "prefix_shifts": 3,
+  "offsets": {
+   "(0, -1)": 21,
+   "(-1, 0)": 10
+  },
+  "wrong_visual": 127,
+  "shift_misses": 4,
+  "false_alarm": 123,
+  "frames_at_risk": 25262,
+  "0": {
+   "attempts": 929,
+   "wrong": 127,
+   "correct_shift": 27,
+   "false_shifts": 123
+  },
+  "0.05": {
+   "attempts": 722,
+   "wrong": 10,
+   "correct_shift": 24,
+   "false_shifts": 10
+  },
+  "0.1": {
+   "attempts": 582,
+   "wrong": 0,
+   "correct_shift": 19,
+   "false_shifts": 0
+  },
+  "0.15": {
+   "attempts": 414,
+   "wrong": 0,
+   "correct_shift": 9,
+   "false_shifts": 0
+  },
+  "0.2": {
+   "attempts": 229,
+   "wrong": 0,
+   "correct_shift": 1,
+   "false_shifts": 0
+  },
+  "0.25": {
+   "attempts": 111,
+   "wrong": 0,
+   "correct_shift": 0,
+   "false_shifts": 0
+  }
+ },
+ "selection": {
+  "change": {
+   "total": 576,
+   "unanchored": 0,
+   "has_excluded": 0
+  },
+  "occluded": {
+   "total": 192,
+   "unanchored": 0,
+   "has_excluded": 0
+  },
+  "ordinary": {
+   "total": 192,
+   "unanchored": 0,
+   "has_excluded": 0
+  },
+  "sleep": {
+   "total": 380,
+   "unanchored": 0,
+   "has_excluded": 0
+  },
+  "stable": {
+   "total": 192,
+   "unanchored": 0,
+   "has_excluded": 0
+  }
+ }
+}

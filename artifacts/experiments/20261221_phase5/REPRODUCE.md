@@ -37,3 +37,16 @@ The reader sees fixed acquisitions made by the published eye. All five original 
 ## Retained boundaries
 
 The time and space indexing are experimental. A full AP1 needs a bounded performance implementation and continued-learning checks. The archive is unlimited only within the fixed world. The implementation stores the historical lower state and raw observations in the agent’s latent codes, along with derived reader-specific projections. The private overlay extends rows by concatenation. It never updates a committed factual tensor in place. Branch isolation and chronology have test coverage. No rollouts are scored here.
+
+## Separate schedule test
+
+The isolated launcher enables the pinned kernel profile from the first update. It writes a marker next to the model. All unmodified results are kept in the original arm directories. Start from a fresh follow-up directory and preserve the original enrollment and evaluation weights. The last commands replay the actual switch checkpoint and verify the reports.
+
+```bash
+bash "$D/retention.sh"
+.venv/bin/python "$D/retain_grade.py"
+bash "$D/job.sh" longresume long_resume.py
+.venv/bin/python "$D/verify_scores.py"
+```
+
+The old and revised timing snapshots are intentionally kept separate. The full data products under `run/` are local, including training traces, final weights, resumable states, and rendered sensor tapes. The compact score arrays and source manifests are tracked. The historical continuation's branch names and stored snapshots are unchanged.

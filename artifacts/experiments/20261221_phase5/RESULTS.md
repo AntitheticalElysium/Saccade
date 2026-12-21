@@ -74,3 +74,69 @@ The joint loss was 0.143464 on this panel. Compared with the separately trained 
 A full permutation costs 0.000468 [0.000250, 0.000678] more than a one-step shift. Swapping other-world evidence changes the observations and behavior as well as the rules. The within-life permutation preserves the marginal values, and effect size matters. Most of the benefit is compatible with remembering the kind of world the agent is in. A smaller component depends on linking the right evidence to the right context. That contribution is clearest under standard damage. Neither the relative magnitudes nor the intervention differences are additive causal shares. The results concern prediction on recorded histories, not successful action selection.
 
 [Independent lock](REPLICATION.md) · [Map ledger](independent_manifest.json) · [Effects](replication.json) · [Paired replication data](replication.npz)
+
+## 3. What got worse and why
+
+### Terrain relative to the parent
+
+The older law-control system already had a spatial reader. Relative to that system the new joint fit lost **2.30 percentage points** on revision [−3.56, −1.09]. Spatial-only lost exactly as much. This is a real continuation regression on the sampled terrain test despite a positive guard on the wider visual loss.
+
+To separate the effect, I replayed the same joint world with different visual reader weights. Every replay first reproduced the registered joint predictions exactly. The past keys were projected again on a private copy using the corresponding reader and the identical observations, ages, time ordering and value tensors.
+
+| World | Which spatial read | Revision |
+|---|---|---:|
+| Old | Old all-frame reader | 84.64% |
+| Joint | Old all-frame reader | 83.33% |
+| Joint | Joint reader at initialization | 83.46% |
+| Joint | Joint reader after learning | 82.34% |
+
+With the old reader fixed, changing the world costs 1.30 points [0.61, 2.04]. Exchanging the two initializations at the new world contributes +0.13 [−0.91, 1.22]. The joint reader's own adaptation costs 1.13 [0.48, 1.82]. This decomposition is conditional on the order of the swaps. It shows that keeping the old reader alone would not reliably recover the loss. The extra Mamba pathway is a poor explanation, since the matched spatial-only reader has the same numbers. The precise reason the objective moved the world and reader in these directions is open.
+
+[Exchange plan](EXCHANGE.md) · [Numerical contrasts](exchange.json) · [Same-world predictions](exchange.npz)
+
+### Sleep
+
+The first panel averaged .008975 with space and .007950 without at 380 onsets in 95 worlds. Relative change +12.9% [−3.1%, +32.3%]. The intact result improves on the older parent by 14.8% [5.4%, 24.0%]. Five four-draw site means exceeded .1 for the joint fit, versus one with the spatial read denied. This threshold is exploratory.
+
+On **12 fresh target draws per site**, none of the 380 site means exceeded .1. The five high-error cases had new means .0120, .0035, .0077, .0102 and .0449. Holding the recorded recent frames fixed, the original context convention gave .007978 vs .007872, a difference of +.000106 [−.000151, +.000434]. Some individual failures persist. Seven of the 4,560 intact draws exceeded .1 versus three under denial.
+
+With the actual context label and eight past frames also reading memory, the averages were .007962 (intact), .007904 (deny only the current read) and .007872 (also deny context reads). The complete contrast is +.000090 [−.000201, +.000458]. Six individual intact draws exceeded .1 versus three with both denied. The average projection of the prediction error toward the previous awake frame did not resolve a systematic increase. I would keep a tail check in S1. This is evidence of occasional high-error draws. It does not establish that the label or memory consistently causes the world to miss sleep.
+
+[Plan](SLEEP.md) · [Re-sampling results](sleep.json) · [All 27,360 paired frame errors](sleep.npz)
+
+## 4. Single schedule follow-up
+
+I repeated the joint fit with all learning rates divided by four, leaving data order, losses, readers and optimizer moments unchanged. A fixed Triton configuration now makes launches reproducible. This last change adds a small arithmetic confound. The panels had already been inspected, so this is evidence for a continuation strategy, separate from the five-arm decision.
+
+| Metric | Main joint fit | Quarter-rate joint fit |
+|---|---:|---:|
+| Changed | 82.34% | 82.90% |
+| Occluded | 98.70% | 98.83% |
+| Stable | 98.57% | 98.83% |
+| Sampled ordinary frame MSE | .015995 | .015910 |
+| Sleep-onset MSE, original draws | .008975 | .008869 |
+| Forecast loss, 24 roots | .145191 | .143873 |
+| Forecast loss, 48 further roots | .143464 | .142595 |
+
+The forecast improved by 0.001318 nats [0.000397, 0.002260] and 0.000868 [0.000388, 0.001352] respectively. In the wider guard the periphery and glimpse errors were 0.17% and 0.58% lower than the original joint fit. The 0.56-point revision improvement [−0.04, +1.22] is unresolved. The new score is 1.74 points below the parent [−2.95, −0.48]. The point gap is within two points, but its lower bound fails the two-point tolerance. A recovery has not been established. The slower run also fails to establish the exact one-step shift. This is the preferable checkpoint of the two for further continuation studies. It gives no justification for dividing a from-scratch AP1 learning rate by four.
+
+[Rate intervention](RETENTION.md) · [Full readings](retention.json) · [Spatial comparisons](steady_cases.npz) · [Law contrasts](steady_law.npz) · [Additional panel](steady_later.npz)
+
+## 5. Cost and implementation
+
+The 6 GiB laptop GPU ran one experiment process at a time. The main joint fit took 13.35 min, including startup and the cold compilation costs as the first arm. The other four took 12.42 (spatial), 5.60 (belief), 11.39 (softmax) and 12.43 (extra outcome code) minutes. The additional joint run took 12.48 minutes. Warm joint median update times were 1.03 s for four streams × 64 steps, and 4.04 s for four × 256 with microbatches of one. The measured training process reached about 1.62 GiB of allocated tensors. These are single-GPU continuation timings on archived acquisitions. The belief-only control retains measurement bookkeeping. Time differences are not isolated kernel costs.
+
+At these observed mean throughputs, simply scaling to 25.6M frames gives 31.6–32.1 GPU hours. This is not a full AP1 timing. It omits eye training, real online acquisition and the standard release tests. Longer worlds also expose the explicit spatial attention to more historical candidates. Optimize the spatial history scan before treating this as a production training recipe. Relative age in Mamba means that replacing all rows by an order-free table is exact only if the relative term can also be represented by that statistic.
+
+**Restart.** Initial state serialization was exact, but original cross-process continuation had small numerical differences. A controlled comparison changed only the launch geometry of Mamba kernels and obtained different next-step losses despite identical serialized inputs. The fixed profile gave identical state and updates across separate processes on a switch rehearsal. The original main arm's runtime choices were not logged, so there is no retroactive exactness claim for it.
+
+[Costs](cost.json) · [State and activation verification](verified.json) · [Score audit](scores_checked.json) · [Reproduction and restart investigation](REPRODUCE.md)
+
+**Production-length restore check for the separate schedule test.** With the configuration pinned from the first update, I loaded update 332 in a fresh process, changed from 64 to 256, then repeated updates 333–384 on the exact original tape. The checkpoint included five deaths. Over 53,248 additional frames and 201 further deaths every logged loss and gradient reading reproduced exactly. At 384, all model weights, optimizer state, memory rows, streams, carries, caches, records and PyTorch RNG states matched bit for bit. [Replay](long_resume.json) · [Code](long_resume.py)
+
+## Decision
+
+1. Keep the shared, ordered experience. Keep separate access with mixed spatial heads and a state-based pre-action read in Mamba. No evidence from this experiment warrants a separate historical outcome field, global salience or decay.
+2. The joint compatibility criterion passed. The original misleading-belief criterion did not. The new replication supports conditional access at the scale of several observations, and strong use of world-specific experience. Treat a question requiring identification of a particular single occasion as open.
+3. Spatial access is essential for revision here. The joint training schedule retained the spatial-only result but lost ground to the parent on that one measure. The quarter-rate follow-up reduced the gap numerically without establishing recovery. Continue measuring that regression and the sleep tail.
+4. Before full AP1, reduce the cost of the explicit spatial scan, check parity against these ordered reads and make the kernel profile part of the resume contract. Keep the signed interventions and the new-map comparisons in the full evaluation. This experiment does not authorize a canonical change. No from-scratch AP1, AW1, AL1, dream or rover results are claimed.

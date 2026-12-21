@@ -1,0 +1,10 @@
+# Adapt the writer before deciding
+
+The frozen ramp treatment raised periphery error 1.39% on the original 24-world panel and 13.13% on witnessed changes. The old T3 confidence head plus ramp hurt overall. Downweighting inputs in order-sensitive attention is not equivalent to downweighting them in least squares.
+
+Compare exactly two continuations of the Phase 5 joint learner on its 216 training worlds. Fixed published tape, ordinary losses and AP1 parent settings as in Phase 5, including the absence of the December 21 movement head in both continuation checkpoints. Repeat one additional sweep at a quarter rate to limit adaptation drift, identical optimizer state, draw seeds, stream order and chunks. Same corrected fast operator. Use the same origin for all resets while fitting both with no privileged hint. Repeat the held-out established visual panel using its historical eligibility for comparisons, plus the same origin where that choice cannot change the eligible set. Preserve the separate verdict on real origin shifts.
+
+* Reference. Deposit independent 7/8 isolated measurements.
+* Single pass. Use detached attention residuals before current-layer injection, ordinary random input levels, physical ramp as log-reliability in the read score, never a value or global salience weight. No writes on backward recomputation or bootstrap. At deployment write from the context path at 7/8. Preserve an isolated sensor-only reference test even if the deployment path survives.
+
+Score the original 96 held-out worlds, 4 paired draws, changed places, obstruction and sleep. Measure ordinary scored error and the extent to which an old reply affects new content. Hold evaluation noise fixed and include a control with the same one-pass weights receiving reference deposits. A clean drop-in replacement must meet the simultaneous change, obstruction and ordinary guard and must not represent recalled evidence as a fresh observation. This test can establish compatibility on a continuation, not full training quality or closed-loop rollout behavior. No tuning the criteria on the results.

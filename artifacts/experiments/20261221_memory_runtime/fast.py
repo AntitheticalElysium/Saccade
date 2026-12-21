@@ -138,8 +138,8 @@ def _scan(
                 # Only current-chunk writes have attached gradients. At most one
                 # correspondence at a place per acquired frame and no duplicates.
                 lane = idx // TLEN
-                u = frame - (lane + 1) * WORLD + NEW
                 col = idx % TLEN - (TLEN - NEW)
+                u = frame - t + col
                 use = valid & (u >= 0) & (u < NEW) & (col >= 0)
                 edge = ((lane * NEW + u) * NS + off % NS) * NEW + col
                 if head == 0:
@@ -189,8 +189,11 @@ def _sources(Q, GO, Edge, Dest, DK, DV, NEW: tl.constexpr, NS: tl.constexpr, BL:
 class Attention(torch.autograd.Function):
     @staticmethod
     def forward(
-        ctx, q, c, bias, empty, key, val, src, where, offsets, sim, conf, w, cb, soft, length, new, n
+        ctx, q, c, bias, empty, key, val, src, where, offsets, sim, conf, w, cb, soft, length, new, n, *fresh
     ):
+        ctx.fresh = bool(fresh)
+        if ctx.fresh:
+            assert len(fresh) == 2 and not key.requires_grad and not val.requires_grad
         a = (q, c, bias, empty, key, val, src, where, offsets, sim, conf, w, cb)
         assert all(x.is_contiguous() for x in a)
         out = torch.empty_like(q, dtype=torch.float32)
@@ -233,12 +236,20 @@ class Attention(torch.autograd.Function):
         _scan[(len(q), 4)](*ctx.saved_tensors, go, dq, dc, db, de, dw, edges, dest, n, BWD=True, **flags)
         dg = dw.sum(0) if dw is not None else (None, None, None)
         dk = dv = None
+        extra = ()
         if new:
             da = torch.empty((b * new * N, 4, 16), device=q.device)
             dn = torch.empty_like(da)
             _sources[(len(da), 4)](q, go, edges, dest, da, dn, NEW=new, NS=N, BL=32, num_warps=2)
-            dk = F.pad(da.view(b, new, N, 64), (0, 0, 0, 0, n - new, 0)).reshape(-1, 64).to(key.dtype)
-            dv = F.pad(dn.sum(1).view(b, new, N, 16), (0, 0, 0, 0, n - new, 0)).reshape(-1, 16).to(val.dtype)
+            if ctx.fresh:
+                extra = (da.view(b, new, N, 64).to(key.dtype), dn.sum(1).view(b, new, N, 16).to(val.dtype))
+            else:
+                dk = F.pad(da.view(b, new, N, 64), (0, 0, 0, 0, n - new, 0)).reshape(-1, 64).to(key.dtype)
+                dv = (
+                    F.pad(dn.sum(1).view(b, new, N, 16), (0, 0, 0, 0, n - new, 0))
+                    .reshape(-1, 16)
+                    .to(val.dtype)
+                )
         return (
             dq.to(q.dtype),
             dc,
@@ -257,7 +268,7 @@ class Attention(torch.autograd.Function):
             None,
             None,
             None,
-        )
+        ) + extra
 
 
 def similarity():
@@ -309,7 +320,7 @@ def fast_clock(h, q, n):
     return z, table
 
 
-def apply(h, q, null, key, val, index, sim, conf, steps, new, n):
+def apply(h, q, null, key, val, index, sim, conf, steps, new, n, *fresh):
     with torch.autocast("cuda", enabled=False):
         q = q.reshape(-1, 4, 16).contiguous()
         if getattr(h, "interpolate", False):
@@ -330,6 +341,7 @@ def apply(h, q, null, key, val, index, sim, conf, steps, new, n):
                 steps,
                 new,
                 n,
+                *fresh,
             )
         proj = h.clock[2]
         z = torch.einsum("nhd,hdk->nhk", q.float(), proj.weight.view(4, 16, 32)).contiguous()
@@ -351,6 +363,7 @@ def apply(h, q, null, key, val, index, sim, conf, steps, new, n):
             steps,
             new,
             n,
+            *fresh,
         )
 
 

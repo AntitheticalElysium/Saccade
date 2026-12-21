@@ -86,5 +86,93 @@
   ],
   "identical": false,
   "same_steps": true
+ },
+ "mirror-vs-poly": {
+  "gradient": {
+   "all": 0.0,
+   "movement.": 0.0,
+   "assoc.": 0.0,
+   "denoiser.": 0.0,
+   "perception.": 0.0,
+   "visual.": 0.0,
+   "belief.": 0.0
+  },
+  "fixation": 0.0,
+  "first": 0.0,
+  "matched": true,
+  "quality": [
+   0.0012088306345200788,
+   0.1338393290837606,
+   0.005817205727604839,
+   1.5925763448079426
+  ],
+  "identical": true,
+  "same_steps": true
+ },
+ "reduced-vs-packcheck": {
+  "gradient": {
+   "all": 0.0,
+   "movement.": 0.0,
+   "assoc.": 0.0,
+   "denoiser.": 0.0,
+   "perception.": 0.0,
+   "visual.": 0.0,
+   "belief.": 0.0
+  },
+  "fixation": 0.0,
+  "first": 0.0,
+  "matched": true,
+  "quality": [
+   0.0012088306345200788,
+   0.1338393290837606,
+   0.005817205727604839,
+   1.5925763448079426
+  ],
+  "identical": true,
+  "same_steps": true
+ },
+ "packcheck-vs-poly": {
+  "gradient": {
+   "all": 0.0,
+   "movement.": 0.0,
+   "assoc.": 0.0,
+   "denoiser.": 0.0,
+   "perception.": 0.0,
+   "visual.": 0.0,
+   "belief.": 0.0
+  },
+  "fixation": 0.0,
+  "first": 0.0,
+  "matched": true,
+  "quality": [
+   0.0012088306345200788,
+   0.1338393290837606,
+   0.005817205727604839,
+   1.5925763448079426
+  ],
+  "identical": true,
+  "same_steps": true
+ },
+ "poly-vs-nativecheck": {
+  "gradient": {
+   "all": 0.024043545748181613,
+   "movement.": 0.002898759693816928,
+   "assoc.": 0.027695891917997265,
+   "denoiser.": 0.014206570676019893,
+   "perception.": 0.046537515756400784,
+   "visual.": 0.04877629997765215,
+   "belief.": 0.03229960068173597
+  },
+  "fixation": 0.01790364645421505,
+  "first": 0.01953125,
+  "matched": false,
+  "quality": [
+   0.0012088306345200788,
+   0.1338393290837606,
+   0.005817205727604839,
+   1.5925763448079426
+  ],
+  "identical": false,
+  "same_steps": true
  }
 }

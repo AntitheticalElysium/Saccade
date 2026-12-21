@@ -50,6 +50,8 @@ if __name__ == "__main__":
         ("poly", "fused"),
         ("poly", "clean"),
         ("mirror", "poly"),
+        ("reduced", "packcheck"),
+        ("packcheck", "poly"),
         ("poly", "nativecheck"),
     ]:
         if not all((C / f"{k}_grads.pt").exists() for k in (a, b)):

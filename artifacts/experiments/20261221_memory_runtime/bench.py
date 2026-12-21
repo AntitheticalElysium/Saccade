@@ -106,6 +106,7 @@ def prepare(ctx, ids, micro, limit):
         st = newstate(ctx.model, who)
         st.totals = memory.blank(len(who), dev)
         st.rows = pick
+        st.db.cap = limit
         ctx.parts.append(st)
     return ctx
 

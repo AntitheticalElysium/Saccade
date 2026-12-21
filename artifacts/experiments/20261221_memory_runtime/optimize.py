@@ -145,17 +145,31 @@ def selective(period):
 
 def install(flags):
     options = set(flags.split("+"))
+    if "compact" in options:
+        import compact
+
+        compact.install()
+    if "trim" in options:
+        import short_writer
+
+        short_writer.install()
     if "poly" in options:
         Vision.interpolate = True
     if "nofill" in options:
         torch.utils.deterministic.fill_uninitialized_memory = False
     if "norm" in options:
         import layers
+
         layers.norm()
     if "inject" in options:
         import layers
+
         layers.change()
-    if "spill" in options:
+    if "pack" in options:
+        import memory_pages
+
+        memory_pages.install()
+    elif "spill" in options:
         spill()
     if "scan" in options:
         M.Record.scan = scan

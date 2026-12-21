@@ -1,0 +1,17 @@
+# Memory before AP1 — scoped comparisons
+
+21 December, before new tests. Work in this folder, no canonical edits or AP1 launch. Preserve the Phase 5 endpoints and grades. Joint weights are the default, with the quarter-rate model as a secondary reference. No model receives an evaluation label. Do not optimize on a single aggregate.
+
+## Registration
+
+Count unusual respawns in each source population, including the actual training prefixes, visual cases, and outcome tests. Recompute position from sensed increments. Compare always assuming the same origin, private maps, and visual relocalization on frozen AP1 sensory codes. A lookup for the first *prediction* can only use a prior. A correction based on a new observation can affect the next prediction or the just-completed observation's position, never its own prediction. Report registration and false matches by source, and the effect of losing cross-life access. This is a global relocalization test. A general solution to gradual odometry drift is outside its scope.
+
+## Time
+
+Measure actual use of the age term with frozen joint weights. Test no age, a learned scalar log age, broad overlapping fields equally spaced in log age, and phase features from rotating pairs. Give both banks of relative features the same width and an equally trainable readout. Use only reward and continuation likelihood, new fits from a zero relative term on stored states of the same TRAIN worlds, and pair the same held-out maps. Include a controlled positive case where elapsed time carries information to check whether the designs can express a time preference. No permanent recall task or extra credit. Probe the visual reader separately. Do not treat this as a developmental comparison. Keep time and order in storage independent of what the present reader uses. An order-free associative table must match a zero-age reference.
+
+## Writer, ordered retrieval and cost
+
+Separate noisy evidence, reliability weighting, and reuse of earlier retrieval. Check the scored forward before injection per depth. Compare with the independent 7/8 sensory writer using identical actions, position, observations, masks and target draws. Test the historical physical ramp and whether early reads can alter new cached content. Weighting a draw by reliability in the reader differs from changing the committed experience. Teacher and checkpoint recomputation must never append. Include denoiser, revision, occlusion, sleep, ordinary prediction and matched later read controls. Prefer proven parity. When computations change, distinguish fixed-weight interventions from refits, and retain adverse outcomes. Use 1% relative ordinary error and one percentage point of changed/stable/occluded accuracy as warning levels. Keep paired intervals and pre-existing issues.
+
+Time the real 64 and 256 paths on this machine, separate first-use costs, cover long histories, include acquisition, credit and optimization for a full projection. Validate numeric optimizations against the reference, including gradients and reset. 14 hours for 25.6M observations means 1.969 ms/frame gross. Charge release and other measured overhead separately. Report a miss explicitly. No claim based on a microbenchmark. No switch to an easier loss, lower resolution, fewer assessed frames, changed storage horizon or shorter schedule to hit the target. Lock substantive follow-ups before scoring. The single GPU is exclusive to these isolated tests only while free.

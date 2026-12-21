@@ -107,9 +107,11 @@ def run(mode):
     elif mode == "restart":
         m, opt, states, k = restore(target, 4)
         assert k == k2
-    elif mode == "warps":
+    elif mode in ("warps", "cross"):
         tests = []
-        for fw, ang in [(4, 4), (2, 4), (8, 4), (4, 2), (4, 8)]:
+        for fw, ang in (
+            [(4, 4), (2, 4), (8, 4), (4, 2), (4, 8)] if mode == "warps" else [(2, 2), (2, 8), (8, 2), (8, 8)]
+        ):
             fix(fw, ang)
             m, opt, states, k = restore(path, 4)
             start = take(m, opt, states)
@@ -131,7 +133,9 @@ def run(mode):
             del m, opt, states
             gc.collect()
         assert all(x["begin"] == tests[0]["begin"] for x in tests)
-        (ROOT / "kernels.json").write_text(json.dumps(tests, indent=1) + "\n")
+        (ROOT / ("kernels.json" if mode == "warps" else "crossed_kernels.json")).write_text(
+            json.dumps(tests, indent=1) + "\n"
+        )
         return
     else:
         raise ValueError(mode)

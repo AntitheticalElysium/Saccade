@@ -113,6 +113,10 @@ def resume_test(arm="joint"):
 
 def main():
     setup()
+    if any(t.startswith("visual:") for t in sys.argv[1:]):
+        from importlib import import_module
+
+        import_module("artifacts.experiments.20261221_phase5.replay").fix()
     tasks = sys.argv[1:]
     for task in tasks:
         if task == "resume":

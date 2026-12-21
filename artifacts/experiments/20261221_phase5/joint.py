@@ -20,7 +20,7 @@ def setup(seed=53782):
 
 
 def load(arm, streams=4, resume=None, training=True):
-    assert arm in ARMS
+    assert arm in ARMS or arm == "steady"
     ck = torch.load(encode.CK, map_location="cpu", weights_only=False, mmap=True)
     cfg = ck["cfg"]
     cfg["data"]["streams"] = streams

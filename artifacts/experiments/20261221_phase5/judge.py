@@ -45,7 +45,7 @@ def view(m, arm, quick=False):
         stamp = time.monotonic()
         present = (
             ["on", "deny", "wrong"]
-            if arm in ("joint", "space")
+            if arm in ("joint", "space", "steady")
             else ["on", "deny"]
             if arm != "belief"
             else ["deny"]

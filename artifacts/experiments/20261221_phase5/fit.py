@@ -77,6 +77,9 @@ def run(arm):
             groups = [all_lanes] if L == 64 else [[z] for z in all_lanes]
             assert all(st.db.t == t for st in states)
             schedule(opt, k, len(spec))
+            if arm == "steady":
+                for param_group in opt.param_groups:
+                    param_group["lr"] *= 0.25
             tic = time.monotonic()
             trial = update(m, opt, states, groups, L, k, k % 10 == 0 or k in (0, 1, 332, len(spec) - 1))
             s = time.monotonic()
@@ -127,7 +130,28 @@ def run(arm):
 
 if __name__ == "__main__":
     setup()
-    for arm in sys.argv[1:] or ARMS:
+    # Keep the original five runs reproducible. For a new run fix the kernel profile from
+    # its first update. Never claim bitwise replay for an earlier unrecorded autotune profile.
+    args = sys.argv[1:]
+    if "--fixed-kernels" in args:
+        from importlib import import_module
+
+        args.remove("--fixed-kernels")
+        profile = import_module("artifacts.experiments.20261221_phase5.replay").fix()
+        for arm in args or ARMS:
+            marker = RUN / arm / "tuning.json"
+            if marker.exists():
+                assert json.loads(marker.read_text()) == profile
+            else:
+                if (marker.parent / "progress.pt").exists() or (marker.parent / "final.pt").exists():
+                    raise RuntimeError("use a fresh arm directory for the fixed kernel profile")
+                marker.parent.mkdir(exist_ok=True)
+                marker.write_text(json.dumps(profile, indent=1) + "\n")
+    else:
+        for arm in args or ARMS:
+            if (RUN / arm / "tuning.json").exists():
+                raise RuntimeError("resume this arm with --fixed-kernels")
+    for arm in args or ARMS:
         run(arm)
         gc.collect()
         torch.cuda.empty_cache()

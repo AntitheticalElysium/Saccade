@@ -71,7 +71,7 @@ def test():
     env = vars(B).copy()
     exec(code + "\n" + body, env)
     times = B.time.monotonic()
-    for arm in ["joint", "belief", "space", "scaffold"]:
+    for arm in ["steady"] if "retention" in sys.argv else ["joint", "belief", "space", "scaffold"]:
         mdl = B.getarm(arm)
         for ix in range(2):
             for i in range(24):
@@ -91,7 +91,12 @@ def test():
                 if i % 5 == 0:
                     print(arm, ix, i, round(B.time.monotonic() - times, 2), flush=True)
         del mdl
-    grade()
+    if "retention" not in sys.argv:
+        grade()
+
+
+def retention():
+    test()
 
 
 def grade():

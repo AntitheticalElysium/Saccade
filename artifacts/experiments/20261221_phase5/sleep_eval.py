@@ -37,17 +37,23 @@ def main():
     m = getarm("joint")
     case = dict(np.load(ROOT / "cases.npz"))
     begin = time.monotonic()
+    import exchange
+
+    swap = exchange.Swap(m)
     folder = RUN / "sleep_diagnostics"
     folder.mkdir(exist_ok=True)
     for world in range(216, 312):
         rows = (case["kind"] == "sleep") & (case["world"] == world)
         t = case["t"][rows]
         dest = folder / f"{world}.npz"
-        if not len(t) or dest.exists():
+        if dest.exists() and (swap.folder / f"{world}.npz").exists():
             continue
         g, j = divmod(world, 24)
-        x = lane(g, j, HIST, n=int(max(t)) + 1)
+        x = lane(g, j, HIST)
         o = history(m, [x], visual=True, L=256)
+        swap.run(world, m, x, o, case)
+        if not len(t) or dest.exists():
+            continue
         r = o.db.rows
         h = NS(
             n=x.n,
@@ -94,6 +100,7 @@ def main():
         del o, h, r, x, rd
         if world % 4 == 0:
             print("sleep", world, round(time.monotonic() - begin, 1), flush=True)
+    exchange.grade()
     grade()
 
 

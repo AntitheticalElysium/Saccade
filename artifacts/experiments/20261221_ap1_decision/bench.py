@@ -19,8 +19,9 @@ def clock():
     return time.monotonic()
 
 
-def branches(a, chunk, idx, tap, k):
-    c = T.tensors(D.select(chunk, idx), DEV)
+def branches(a, chunk, orig, tap, k):
+    idx = list(range(len(orig)))
+    c = T.tensors(D.select(chunk, orig), DEV)
     place = {key: val[idx] for key, val in a.place.items()}
     v = NS(
         st=M.carry_rows(a.carry, idx),
@@ -28,8 +29,8 @@ def branches(a, chunk, idx, tap, k):
         cache=a.cache[idx],
         place=place,
         c=c,
-        pred=tuple(torch.stack([tap[i][1][j] for i in idx]) for j in range(3)),
-        real=tuple(torch.stack([tap[i][0][j] for i in idx]) for j in range(3)),
+        pred=tuple(torch.stack([tap[i][1][j] for i in orig]) for j in range(3)),
+        real=tuple(torch.stack([tap[i][0][j] for i in orig]) for j in range(3)),
     )
     return v
 
@@ -141,7 +142,12 @@ def one(a, s, k, smoke):
     a.opt.zero_grad(set_to_none=True)
     at = clock()
     taps = {}
-    states = []
+    incoming = NS(
+        carry=M.carry_rows(a.carry, idx),
+        record=a.record[idx],
+        cache=a.cache[idx],
+        place={k: v[idx] for k, v in a.place.items()},
+    )
     for rows in np.array_split(np.arange(size), micro):
         chosen = [(j, int(i)) for j, i in enumerate(rows) if i in idx]
 
@@ -179,7 +185,10 @@ def one(a, s, k, smoke):
                 hook.remove()
         terms = out[0]
         ((m.harmoniser(T.groups(terms)) + terms["noise"]) / micro).backward()
-        states.append((rows, *out[1:5]))
+        M.carry_put(a.carry, rows, out[1])
+        a.cache[rows] = out[2]
+        a.record[rows] = out[3]
+        M.place_put(a.place, rows, out[4])
         del terms, out
     mid = clock()
     scale = m.harmoniser.log_sigma[0].exp().detach().clone()
@@ -191,7 +200,7 @@ def one(a, s, k, smoke):
     for mode in np.random.default_rng(38431 + k).permutation(["clean1", "mix1", "mix2"]):
         n = int(mode[-1])
         start = clock()
-        v = branches(a, chunk, idx[:n], taps, k)
+        v = branches(incoming, chunk, idx[:n], taps, k)
         loss, count = replay(m, v, k, mode[:-1], checks if k == 0 else None)
         weight = count / (size * s + count)
         (weight * loss / scale).backward()
@@ -205,11 +214,6 @@ def one(a, s, k, smoke):
     for p, val in grads.items():
         p.grad = val
     end = clock()
-    for rows, carry, cache, rec, place in states:
-        M.carry_put(a.carry, rows, carry)
-        a.cache[rows] = cache
-        a.record[rows] = rec
-        M.place_put(a.place, rows, place)
     torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0, error_if_nonfinite=True)
     a.ctrl.learn(s * size)
     for g in a.opt.param_groups:

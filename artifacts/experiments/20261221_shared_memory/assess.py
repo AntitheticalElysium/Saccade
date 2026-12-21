@@ -132,7 +132,9 @@ def auto():
     tags = sorted(
         f.stem.rsplit("_", 1)[0]
         for f in cache.glob("*_53782.npz")
-        if "_" not in f.stem.rsplit("_", 1)[0] and not f.stem.endswith(("original_53782", "continued_53782"))
+        if "_" not in f.stem.rsplit("_", 1)[0]
+        and not f.stem.endswith(("original_53782", "continued_53782", "balanced_53782"))
+        and not f.stem.startswith(("gated", "state"))
     )
     pairs = []
     for tag in tags:

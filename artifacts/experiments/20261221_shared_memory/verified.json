@@ -6,9 +6,19 @@
   "confirmation_alt": 140,
   "confirmation_dev": 240,
   "old": 294,
+  "revised": 350,
+  "factor": 290,
   "balance": 336,
   "timing": 90,
-  "gates": 40
+  "gates": 40,
+  "motor": 60,
+  "visual": 21,
+  "target_split": 5,
+  "revised_held_out": 35,
+  "factor_held_out": 25,
+  "factor_consistency": 15,
+  "initial_held_out": 12,
+  "shared_strength": 56
  },
  "weights": {
   "control_1800.pt": "4573c89ec494709e7a555bfd5fe7a3ec23bab0ece8d3270955c0c220eed6a2c3",
@@ -30,5 +40,5 @@
   }
  ],
  "new_maps": 48,
- "fit_files": 61
+ "fit_files": 70
 }

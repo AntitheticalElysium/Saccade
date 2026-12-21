@@ -20,7 +20,7 @@ The older architecture also failed when the useful predictive job was present. I
 |---|---:|---:|
 | Matched no history | 0.14137 | 0 |
 | Original mixed head, raw values | 0.15657 | −0.00410 |
-| Same plus categorical outcome | 0.150 approximately | ≈ 0 |
+| Same plus categorical outcome | 0.15016 | ≈ 0 |
 | Same, categorical outcome only | 0.14387 | −0.00033 |
 | Old-style sensory pair and action key, new read, categorical value | 0.13047 | +0.01095 |
 | New read, context key, explicit row softmax | 0.13039 | +0.00991 |
@@ -58,6 +58,8 @@ The historical reader asked after the glimpse, before the action. That timing wo
 
 On the law population, categorical association versus pooling improved score by +0.00030 [−0.00402, +0.00349] overall and +0.324 [0.257, 0.402] on 1,255 first changed hits with earlier-life evidence. The transfer population showed +0.00274 [0.00238, 0.00309] overall. Almost all the average improvement on the first panel is attainable with a mean. This is different from saying the fitted address is unused. [Repeat](repeat.json) · [Transfer](transfer.json)
 
+The original [forecast-side reference](../20261221_ap1_decision/RESULTS.md) achieved a loss of 0.12755 with explicit outcomes against 0.14600 for its fitted no-history comparator on these 96 law worlds. Its numerical lead over the three pre-command categorical fits above is 0.00180. The forecast reader also has access to the selected action, uses later features and cannot correct the current pre-action belief. The two experiments used separate feature exports. I would use the intermediate read for the shared agent and retain the forecast arm as an accuracy reference. The evidence gives no basis for claiming the intermediate location is more accurate.
+
 In the first categorical fit, continuous access to older lives gained 0.01096 nats. A single read after respawn retained 0.00024, about 2.2% of that effect. One in eight retained 0.00212. Shifting the association by one command in either direction within completed lives cost 0.00326–0.00416. A random reassignment within those lives cost 0.00686. These are interventions on a learner trained with normal availability. Repeated access is useful. An arbitrary one-time cue at respawn was inadequate. They do not show that a read at a strategically chosen moment could never persist. [Pulse study](timing.json)
 
 ## 5. An apparent architectural failure that depended on the data
@@ -82,6 +84,8 @@ Against matched controls, the balanced successor also gained +0.00799 [0.00663, 
 
 Removing older-life evidence under the balanced successor costs 0.0072 [0.00549, 0.00913] across the fresh combinations. Flattening its query costs 0.0028 [0.00181, 0.00381]. All such read interventions were evaluation only. [Counterbalance](balance.json) · [Availability](access.json) · [Law worlds](confirmation_dev.json) · [Transfer](confirmation_alt.json) · [Rules and hashes](balanced_manifest.json)
 
+Across these four combinations the improvement of 0.00691 nats [0.00514, 0.00898] divides into 0.00647 [0.00471, 0.00840] for reward and 0.00044 [0.00025, 0.00067] for continuation given reward. Approximately 94% of the improvement is in the former. For changed clocks alone the continuation component is unresolved. The average across all four per map improves for all 24 maps and for all three fits overall. [Target breakdown](target_split.json)
+
 ## 6. Strength, forgetting and side effects
 
 In the first explicit softmax test I used a write strength from the observed post-step state and a retention scalar from each pre-action percept state. With initial strength 0.99 and initial retention exp(−0.01/5000), the oldest row is initially worth 99% over a whole world. Simply setting per-step retention to 0.99 would leave about 1.5 × 10⁻²² of a row after 5,000 steps. Normalized attention does not resolve that relative-age bias.
@@ -90,8 +94,34 @@ The learned median write strength was 0.00108. Its **mean** was 0.156, including
 
 There is no evidence yet that the denoiser would want the same writing priority. Transferring the measured belief-side strengths onto the same real spatial histories with equal content logits increased weight on correct clear sightings after updates from 64.7% to 66.6%. It lowered that weight from 89.2% to 86.2% at returns after obstruction. These are attention masses with labels used only for the audit. The fixed-geometry age experiment shows the trade-off even more directly. Moving from no decay to 0.90 retention raises current evidence mass on 576 updated locations from 34.7% to 81.6%, while real clear evidence behind an obstruction falls from 92.9% to 67.1%. This does not exclude a benefit after joint learning. [Salience](salience.json) · [Age](age.json)
 
+### The revised proposal after removing the explicit outcome field
+
+I tested the memory design updated during this study. The reader asks before the current action. The value and the write strength come from the Mamba percept after the historical outcome. I compared the proposed attention with a normalized positive-kernel implementation. Both used the same eligibility and learned a 256-channel value. The kernels also differ in address width and projection. All four use identical histories within each comparison and three seeds. The new gate combinations are follow-ups on inspected maps.
+
+| Learned successor | 96 original test worlds, joint loss ↓ | Second set of 24 maps × 4, joint loss ↓ | Gain over no history on those maps ↑ |
+|---|---:|---:|---:|
+| No-history comparator | 0.14137 | 0.15485 | — |
+| Dot-product softmax | 0.13830 | 0.15371 | +0.00114 |
+| Dot-product softmax with strength and retention | 0.13586 | 0.15258 | +0.00227 |
+| Positive kernel | 0.13339 | 0.14794 | +0.00691 |
+| Positive kernel with strength and retention | **0.13223** | **0.14687** | **+0.00798** |
+
+The best state-based reader improved by 5.15% over no history, a gain of 0.00798 nats [0.00581, 0.01075]. Standard, clocks only, damage only and both gained 0.00430, 0.00356, 0.01005 and 0.01399. Every interval excluded zero and all three fits were positive in each condition. Taking away older lives cost 0.00664 [0.00462, 0.00900]. The categorical comparator without learned gates still had the lowest aggregate loss across all candidates at 0.14361.
+
+The gates added 0.00106 [0.00027, 0.00213] to the positive kernel and 0.00113 [0.00025, 0.00200] to dot-product softmax. Their difference was unresolved. With gates, the positive kernel gained 0.00571 [0.00350, 0.00885] over the proposed softmax. The extra gain from the gates themselves was modest. The three positive-kernel fits changed by −0.00054, +0.00225 and +0.00148. Each of the four map conditions improved on average, but only the standard-condition interval excluded zero for this contrast. These map-level intervals condition on the three fits. They cannot quantify uncertainty over a new training initialization.
+
+A fixed-weight positive-kernel replay with gates disabled agreed with the fast version to a mean absolute difference of 7.61 × 10⁻⁷ in the injected message across a complete tape of 12 worlds. The reduced-precision stack amplifies some differences. The corresponding mean signed difference of individual log terms on all 96 worlds was −0.00000338, mean absolute 0.000399 and maximum absolute 0.154. The small implementation difference and different initialization details mean the ablation is between implementable variants, without an exact guarantee on each prediction. [Revised softmax](revised_test.json) · [Gate comparison](factor_test.json) · [Original worlds](factor.json) · [Implementation check](off_reference.json)
+
+**A global definition of importance remains unjustified.** I replayed the learned strength terms for all six gated state readers on 480,000 actual observations. The three positive-kernel fits retained 7.6%, 16.7% and 79.9% of the initial influence over the median 5,000-step world. Their median write strengths were 0.999, 0.947 and 0.103. With equal content scores and the same archive, transferring only the write strengths to the spatial reader gave 64.69%, 64.86% and 65.28% correct mass on changes, versus 64.65% at equal weights. Correct mass on occluded returns was 89.18%, 89.04% and 87.84%, versus 89.18%. That is a much smaller trade-off than with the explicit categorical writer, and still no guarantee about joint use. All numerical strengths refer to influence, never the probability of safely deleting an entry. [Measurements](priorities.json) · [Retention](retention.json)
+
 ### Seven-way visual check
 
 The balanced pre-command general reader increased the denoiser's periphery error by 0.056% [−0.020%, +0.135%] and its fine-view error by 0.199% [+0.106%, +0.294%] relative to the frozen control. Against the matched no-history fit the fine difference was +0.081%. All were inside the provisional 1% safety tolerance. This is one fit with the existing ordered spatial reader, five recorded windows per world over 96 worlds, two paired draws. It is not a from-scratch or jointly optimized writer. [Visual checks](safety.json)
 
 The revised belief can affect an action before the command is chosen. On 24,000 logged decisions the balanced general reader changed a frozen policy's top decision in 3.24% versus the equally adapted no-history control. Its log score gain was +0.00136 [−0.00457, +0.00805]. We verified that manipulating a present command and every subsequent input cannot change that current pre-action state. The policy was not trained on these states. An improvement in playing the game has not been established. [Action check](motor_transfer.json)
+
+## Decision
+
+The successful mechanism is accessible to an intermediate Mamba layer with the normal observed inputs and prediction losses. I would carry the **learned successor with positive affinity** into a joint test, comparing equal writes with the gate pair. The gated follow-up is the strongest outcome candidate without the extra reward field. The visual and action checks above apply to the ungated candidate only. Preserve separate ordered measurements, including pre-action context, executed command and the next actual observation. Let the model learn which associations to compress.
+
+The outstanding question is whether one live writer can serve the two losses simultaneously. The spatial and belief consumers have not learned together here. A common strength, separate forgetting rates, causal delayed access, frozen versus changing representations and the compatibility of losses all need a joint test. No agent has earned extra reward because of these changes yet. [Proposed integration](DESIGN.md)

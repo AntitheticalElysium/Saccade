@@ -1,6 +1,6 @@
 # Reproduction and limits
 
-21 December 2026, Sydney. Isolated in this directory. The user and Claude revised the design during the study. [Study plan](PLAN.md) and [initial lock](LOCK.md) preceded the first read comparisons. Later decisions are documented in [BRIDGE](BRIDGE.md), [VALUE](VALUE.md), [CREDIT](CREDIT.md), [CONFIRM](CONFIRM.md), [PULSE](PULSE.md), [RECEIVER](RECEIVER.md), [FRESH](FRESH.md), [BALANCE](BALANCE.md) and [GATES](GATES.md). See the [design review](DESIGN.md), [evidence](RESULTS.md) and [research](BIOLOGY.md). The primary result is predictive access within a frozen model. There is no policy training, from-scratch AP1 comparison, release or estimate of autonomous return.
+21 December 2026, Sydney. Isolated in this directory. The user and Claude revised the design during the study. [Study plan](PLAN.md) and [initial lock](LOCK.md) preceded the first read comparisons. Later decisions are documented in [BRIDGE](BRIDGE.md), [VALUE](VALUE.md), [CREDIT](CREDIT.md), [CONFIRM](CONFIRM.md), [PULSE](PULSE.md), [RECEIVER](RECEIVER.md), [FRESH](FRESH.md), [BALANCE](BALANCE.md), [GATES](GATES.md), [REVISED](REVISED.md) and [FACTOR](FACTOR.md). See the [design review](DESIGN.md), [evidence](RESULTS.md) and [research](BIOLOGY.md). The primary result is predictive access within a frozen model. There is no policy training, from-scratch AP1 comparison, release or estimate of autonomous return.
 
 ## State, access and availability
 
@@ -30,6 +30,12 @@ In the counterbalanced training control, the assigned clocks and player noise pe
 
 [access.py](access.py) repeats the selected policies' forecasts while removing earlier-life evidence, withholding the read or using a flat query. [motor.py](motor.py) uses an older frozen sight and goal policy. It sees each candidate's post-observation pre-action belief, the same clean percept, record and previous commands. Substituting current and future commands must not alter current pre-action outputs. Logged actions include injected commands. This is a compatibility probe, not AW1 behavioral evidence. [perception.py](perception.py) uses the earlier full visual harness in seven conditions. It reuses the frozen spatial reader, five 64-step windows per world, two paired draws and actual historical records. One seed. Record the original +1% periphery or fine-error warning level. A good visual score is a necessary safety check, not an approval for joint training.
 
+## The revised gate comparison
+
+[revised.py](revised.py) and [factor.py](factor.py) complete the two attention families crossed with the learned strength and forgetting terms switched on or absent. The two attention families have different address widths (32 and 8) and transforms. We compare actual candidates. Only the paired gate intervention within a family has a straightforward interpretation. The original positive-kernel read uses the fast accumulator and the gated implementation uses explicit rows. The [fixed-weight check](off_reference.json) tests the discrepancy when gating is neutralized. The relative position of all earlier-life evidence is preserved across stream resets within a world. These follow-up comparisons use the second maps again, following inspection of the principal balance result. Any gate learned here receives just the two one-step outcome losses.
+
+[priorities.py](priorities.py) recalculates each of the six final strength and retention functions on the archived lower states using CPU float32. It reproduces the earlier categorical reader's gate log values to a maximum absolute difference below 0.00001 and the earlier spatial measurements to within 0.000001. This is a post-hoc diagnostic. It does not re-fit any parameter. [verify.py](verify.py) checks paired samples, scores, seed means, source files, group sizes and the factorial identities and also reports the reward/continuation decomposition.
+
 ## Reproduction
 
 These steps depend on the large pre-existing local sensor archives and checkpoints used in [the previous study](../20261221_ap1_decision/METHODS.md). Launch only from the repository root in a fresh, private run directory with one free GPU. Set the thread and accelerator environment as in [base.sh](base.sh). Each script owns its own markers. Do not mix stages from different source revisions. The two initial precision issues and cross-process export variation are described in [PARITY.md](PARITY.md). Use the same generated lower tape for all comparisons. [tapes.json](tapes.json) contains the actual frozen activation hashes. Independently regenerated activations may differ slightly.
@@ -46,10 +52,15 @@ bash "$D/worlds.sh"
 CUDA_VISIBLE_DEVICES='' .venv/bin/python "$D/balance.py"
 bash "$D/robust.sh"
 bash "$D/validate.sh"
+bash "$D/follow.sh"
+bash "$D/factor.sh"
 .venv/bin/python "$D/gates_grade.py"
 .venv/bin/python "$D/salience.py"
+.venv/bin/python "$D/priorities.py"
 .venv/bin/python "$D/report.py"
 .venv/bin/python "$D/chart.py"
 ```
 
 The long-lived sensor archives, action references and world checkpoints were read only. Repeated arrays and temporary simulator pixels are scratch. Source manifests, compact paired scores, flags and analysis live in this experiment. Scratch generation requires additional disk and temporary space.
+
+The first fresh-panel scorer needed two harness repairs for resolving the source module and iterating shorter histories. The rerun used the same simulated panel. The finished analysis uses only completed scores. The temporary pixel and simulator caches were released after validation. Regenerate them in a fresh run directory for new sensor replays. The paired measurements and manifests are retained.

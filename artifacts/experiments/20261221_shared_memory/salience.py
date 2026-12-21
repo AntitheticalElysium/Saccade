@@ -6,8 +6,10 @@ from pathlib import Path
 layout.RUN = Path.home() / ".cache/saccade_runs/20261220_law_demand/data"
 
 
-def run():
-    A = [np.load(R / "run" / f"{name}_terms.npz")["gate"] for name in ("gated", "gated+short")]
+def run(A=None, tags=("uniform", "learned", "short"), prefix="salience"):
+    if A is None:
+        A = [np.load(R / "run" / f"{name}_terms.npz")["gate"] for name in ("gated", "gated+short")]
+    assert len(A) + 1 == len(tags) and tags[0] == "uniform"
     case = {}
     arrays = {}
     for i in range(96):
@@ -22,7 +24,7 @@ def run():
         # The write strength is computed after the consequence. Associate it with the observation just received.
         ok = z["valid"] & ~z["first"]
         assert ok.sum() == 5000
-        weight = np.zeros((3, z["n"]))
+        weight = np.zeros((len(tags), z["n"]))
         weight[0, ok] = 1.0
         for h, v in enumerate(A):
             weight[h + 1, ok] = np.exp(v[i, :, 0].astype(float))
@@ -37,7 +39,7 @@ def run():
         values = z["packed"][t, k]
 
         def window(q):
-            cs = np.c_[np.zeros(3), q.cumsum(1)]
+            cs = np.c_[np.zeros(len(tags)), q.cumsum(1)]
             return cs[:, a + n] - cs[:, a]
 
         w = weight[:, t]
@@ -59,7 +61,7 @@ def run():
         n = e[:, -1]
         w = boot @ n
         row = {"n": int(n.sum())}
-        for k, tag in enumerate(["uniform", "learned", "short"]):
+        for k, tag in enumerate(tags):
             y = e[:, k]
             delta = (boot @ (y - e[:, 0])) / w.clip(1)
             row[tag] = dict(
@@ -69,11 +71,9 @@ def run():
             )
         arrays[label] = e
         case[label] = row
-        print(
-            label, row["n"], *[round(row[q]["mean"], 5) for q in ("uniform", "learned", "short")], flush=True
-        )
-    np.savez_compressed(R / "salience.npz", **arrays)
-    (R / "salience.json").write_text(json.dumps(case, indent=1) + "\n")
+        print(label, row["n"], *[round(row[q]["mean"], 5) for q in tags], flush=True)
+    np.savez_compressed(R / f"{prefix}.npz", **arrays)
+    (R / f"{prefix}.json").write_text(json.dumps(case, indent=1) + "\n")
 
 
 if __name__ == "__main__":

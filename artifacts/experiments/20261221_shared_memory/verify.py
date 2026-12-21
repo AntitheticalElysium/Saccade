@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from collections import Counter
-import numpy as np, hashlib, json, sys, re
+import numpy as np, hashlib, json, sys
 
 R = Path(__file__).resolve().parent
 C = R / "run"
@@ -19,7 +19,16 @@ def digest(f):
 
 def main():
     counts = {}
-    for name in ("screen", "repeat", "transfer", "confirmation_alt", "confirmation_dev", "old", "revised"):
+    for name in (
+        "screen",
+        "repeat",
+        "transfer",
+        "confirmation_alt",
+        "confirmation_dev",
+        "old",
+        "revised",
+        "factor",
+    ):
         summary = read(name)["metrics"]
         n = 0
         with np.load(R / (name + ".npz")) as p:
@@ -117,13 +126,55 @@ def main():
                 assert np.isfinite(q).all() and q.shape == (96, 5, 7)
                 assert abs(s[k] - q[:, :, i].mean()) < 1.0e-8
         counts["visual"] = 21
-    raw = np.load(R / "revised_test.npz")
-    q = read("revised_test")
-    for k in raw.files:
-        a, b, name = k.split("__")
-        assert raw[k].shape == (3, 24)
-        np.testing.assert_allclose(q[a + "-vs-" + b][name]["seeds"], raw[k].mean(1), rtol=0, atol=1.0e-8)
-    counts["revised_held_out"] = len(raw.files)
+    rng = np.random.default_rng(18505)
+    weights = rng.multinomial(24, np.full(24, 1 / 24), 10000)
+    gain = base["percept+latent+balanced"].astype(float) - base["percept+none+balanced"].astype(float)
+    fields = gain.mean(2).reshape(3, 4, 24, 2)
+    split = {}
+    for i, group in enumerate(("standard", "clocks", "damage", "both", "all")):
+        units = fields[:, i] if i < 4 else fields.mean(1)
+        paired_gain = d["prospective"]["percept+latent_newgain"][group]
+        np.testing.assert_allclose(units.sum(2).mean(1), paired_gain["seeds"], rtol=0, atol=1e-8)
+        split[group] = {}
+        for k, target in enumerate(("reward", "continuation")):
+            val = units[:, :, k]
+            split[group][target] = dict(
+                mean=float(val.mean()),
+                seeds=val.mean(1).tolist(),
+                ci=np.quantile(weights @ val.mean(0) / 24, [0.0125, 0.9875]).tolist(),
+            )
+    (R / "target_split.json").write_text(json.dumps(split, indent=1) + "\n")
+    counts["target_split"] = 5
+    for path in ("revised", "factor"):
+        raw = np.load(R / (path + "_test.npz"))
+        q = read(path + "_test")
+        assert len(raw.files) == 5 * len(q)
+        for k in raw.files:
+            *names, group = k.split("__")
+            val = raw[k]
+            r = q["-vs-".join(names)][group]
+            assert val.shape == (3, 24) and np.isfinite(val).all()
+            np.testing.assert_allclose(r["seeds"], val.mean(1), rtol=0, atol=1.0e-8)
+            assert abs(val.mean() - r["mean"]) < 1e-8
+            ci = np.quantile(weights @ val.mean(0) / 24, [0.0125, 0.9875])
+            np.testing.assert_allclose(r["ci"], ci, rtol=0, atol=1.0e-8)
+        counts[path + "_held_out"] = len(raw.files)
+    with np.load(R / "factor_test.npz") as g, np.load(R / "revised_test.npz") as w:
+        for condition in ("standard", "clocks", "damage", "both", "all"):
+
+            def get(x):
+                return g[x + "__" + condition]
+
+            def paired(alt):
+                return w["state__" + alt + "__" + condition]
+
+            for a1, a2 in [
+                (get("interaction"), get("gates") - paired("state+nogates")),
+                (get("increment"), get("positive_vs_softmax") + paired("percept+none+balanced")),
+                (get("gates"), get("positive_vs_softmax") + paired("percept+latent+balanced")),
+            ]:
+                np.testing.assert_allclose(a1, a2, atol=2e-8, rtol=0)
+    counts["factor_consistency"] = 15
     with np.load(C / "fresh.npz") as trial:
         for tag in ("percept", "percept+latent", "percept+pooled"):
             dif = (
@@ -136,6 +187,20 @@ def main():
             for i, k in enumerate(["standard", "clocks", "damage", "both"]):
                 np.testing.assert_allclose(dif[:, i].mean(1), stored[k]["seeds"], atol=1.0e-7, rtol=1.0e-6)
     counts["initial_held_out"] = 12
+    with np.load(R / "priorities.npz") as priorities:
+        count = 0
+        rec = read("priorities")
+        names = ["uniform", *read("retention")]
+        assert len(names) == 8
+        for group in priorities.files:
+            vals = priorities[group]
+            assert vals.shape == (96, len(names) + 1)
+            assert abs(vals[:, -1].sum() - rec[group]["n"]) < 1.0e-8
+            for i, name in enumerate(names):
+                observed = vals[:, i].sum() / vals[:, -1].sum()
+                assert abs(observed - rec[group][name]["mean"]) < 1e-8
+                count += 1
+        counts["shared_strength"] = count
     q = read("parity")
     assert q["on_same_features"] == 0.0 and max(q["intact"] + q["cut"]) < 2e-5
     for batch, hashes in read("tapes").items():

@@ -185,9 +185,10 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
         sc = cfg["edm"]["shortcut"]                                      # Dreamer 4's shortcut forcing (P1-F4)
         memory = model.belief.memory(b_pred) if rin is None else (model.belief.memory(b_pred), rin)
         run = None if place is None else model.denoiser.place.run(place, t["position"], t["ts"], fix, t["episode"], t["valid"], P)
+        hid = None if model.movement is None else []
         g1 = M.shortcut_loss(model.denoiser, x0, t["prev_action"], memory, fix, t["episode"], t["valid"], sc,
                              torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run,
-                             pos=t.get("position"))[:, P:].mean()
+                             pos=t.get("position"), hidden=hid)[:, P:].mean()
         if gaze_credit is not None:
             gaze_credit(x0, t["prev_action"], memory, fix, run)
         bp, cells = b_pred[:, P:], M.window(fix[:, P:])
@@ -209,6 +210,14 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
             tgt = torch.as_tensor(tgt, device=dev)
             ok = torch.isfinite(tgt)
             terms["change"] = F.binary_cross_entropy_with_logits(logit.float()[ok], tgt[ok]) if ok.any() else logit.sum() * 0
+        if hid:                                                          # the movement head (AGENT.md decision 6 item 8): frame
+            tok, ramp = hid                                              # t's scored-pass tokens, detached, and the command at t ->
+            d = t["position"][:, P + 1:] - t["position"][:, P:-1]        # the sensed displacement into t + 1, each frame weighted
+            hit = (d[:, :, None] == model.movement.codes).all(-1)        # by its physical loss ramp, as the store's one-pass
+            ok = t["valid"][:, P:-1] & t["valid"][:, P + 1:] & ~first[:, P + 1:] & hit.any(-1)   # writer (20261130_t3_one_pass)
+            ce = F.cross_entropy(model.movement(tok[:, P:-1].detach()[ok], t["action"][:, P:-1][ok]).float(),
+                                 hit[ok].float().argmax(-1), reduction="none")
+            terms["movement"] = (ce * ramp[:, P:-1][ok]).sum() / ramp[:, P:-1][ok].sum().clamp(min=1e-6)
         nf = ~first[:, P:] & t["valid"][:, P:]
         h = model.outcome.features(bpd, emb_d)[nf]
         r = t["reward"][:, P:][nf]
@@ -525,7 +534,8 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
                             None if place is None else {k: v[rows] for k, v in place.items()},
                             gaze_credit=controller.capture(rows) if predictive else None)
             terms, c_new, cache_new = out[:3]
-            ((model.harmoniser(groups(terms)) + terms["noise"]) / micro).backward()
+            ((model.harmoniser(groups(terms)) + terms["noise"] + terms.get("movement", 0)) / micro).backward()   # the
+            # scale network's and the movement head's terms reach only their own weights: outside the groups
             M.carry_put(carry, rows, c_new)
             cache[rows] = cache_new
             if isinstance(record,dict):

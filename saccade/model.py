@@ -679,11 +679,11 @@ class Denoiser(nn.Module):
             space = torch.cat([space, *fine, space.new_zeros(B, T, 1 + self.K, s)], -2)
         return torch.cat([time[:, :, None, :-s].expand(-1, -1, n, -1), space], -1)
 
-    def forward(self, x, code, prev_action, memory, fix, episode, valid, place=None, pos=None):
+    def forward(self, x, code, prev_action, memory, fix, episode, valid, place=None, pos=None, hidden=None):
         """Chunked (training) form over T frames; returns the outputs x1_hat = (p, g, v). Temporal attention: a frame
         sees itself and the previous `window` frames of its own episode (valid ones). place: the place memory's reads,
         (layer, x) -> x (PlaceRun, or a teacher pass's PlaceRun.teacher). pos [B, T, 2]: the frames' positions (spatial
-        RoPE)."""
+        RoPE). hidden: a list that receives the last block's tokens [B, T, NT + K, W] (the movement head's input)."""
         tok, ang = self.embed(x, memory, fix)
         c = self.conds(code, prev_action)
         win = self._window(tok.shape[1], episode, valid, tok.device)
@@ -695,6 +695,8 @@ class Denoiser(nn.Module):
                 tok = checkpoint(lambda z, b=blk, a=a, h=hook: b(z, c, *a, place=h)[0], tok, use_reentrant=False)
             else:
                 tok = blk(tok, c, *a, place=hook)[0]
+        if hidden is not None:
+            hidden.append(tok)
         return self.head(tok, c)
 
     def _window(self, T, episode, valid, device):
@@ -1272,14 +1274,16 @@ def shortcut_levels(shape, k_max, bootstrap, device, gen=None):
 
 
 def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, sc, bootstrap, start, levels=None, noise=None,
-                  place=None, pos=None):
+                  place=None, pos=None, hidden=None):
     """LOSSES G1, shortcut forcing, per frame [B, T] (mean over each frame's percept scalars, every scalar equal; ramp
     weight w(tau) = 0.9 tau + 0.1 per element at its group's level). Rows `bootstrap` [B] bool train the self-consistency
     (bootstrap) term at a coarser step, the others the flow term at the finest step; before the bootstrap start (start
     False) the bootstrap rows contribute 0, as in both reimplementations. Physical (p, v) and glimpse levels are drawn
     independently (decision 1). levels / noise (tests): ((signal, step) per group, z0 per part). place: the chunk's
     PlaceRun, written from this pass with each frame's write weight scaled by its physical ramp weight (the one-pass
-    writer); the bootstrap teacher passes read the same reads, detached. pos: the frames' positions (spatial RoPE)."""
+    writer); the bootstrap teacher passes read the same reads, detached. pos: the frames' positions (spatial RoPE).
+    hidden: a list that receives the scored pass's last-block tokens and each frame's physical ramp weight [B, T] (the
+    movement head reads them as the store writes them; the teacher passes add nothing)."""
     k = sc["k_max"]
     B, T = x0[0].shape[:2]
     levels = levels or [shortcut_levels((B, T), k, bootstrap, x0[0].device) for _ in range(2)]
@@ -1290,7 +1294,10 @@ def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, s
     w = [sc["ramp"][0] * t + sc["ramp"][1] for t in tau]
     if place is not None:
         place.scale = w[0]
-    out = den(zt, code(*zip(*levels)), prev_action, memory, fix, episode, valid, *([] if place is None else [place]), pos=pos)
+    out = den(zt, code(*zip(*levels)), prev_action, memory, fix, episode, valid, *([] if place is None else [place]), pos=pos,
+              hidden=hidden)
+    if hidden is not None:
+        hidden.append(w[0])
     per_frame = lambda terms: sum(e.flatten(2).sum(-1) for e in terms) / sum(t[0, 0].numel() for t in x0)
     flow = per_frame([_bcast(wt, x) * (o.float() - x) ** 2 for o, x, wt in zip(out, x0, w)])
     loss = torch.where(bootstrap[:, None], torch.zeros_like(flow), flow)
@@ -1678,6 +1685,31 @@ class GazeForecast(nn.Module):
         return self.score(t.blocks(x))[..., 0][:, self.win].sum(-1) + self.bias
 
 
+class Movement(nn.Module):
+    """The movement head (AGENT.md decision 6 item 8; Codex's form, 20261216_aw1_readouts models.py, Readout "world"):
+    the command's query attends over a frame's last-block tokens (physical, glimpse, lighting, memory) and gives a
+    categorical over the sensed displacements. Its caller detaches the tokens: no gradient into the world."""
+
+    def __init__(self, cfg, n):
+        super().__init__()
+        h, W = cfg["heads"]["movement"], cfg["denoiser"]["width"]
+        self.register_buffer("codes", torch.tensor(h["displacements"], dtype=torch.long))
+        self.command = nn.Embedding(cfg["data"]["actions"], h["command_dim"])
+        self.key = nn.Sequential(nn.Linear(h["command_dim"], h["query_dim"]), nn.GELU())
+        self.query, self.position = nn.Linear(h["query_dim"], h["heads"] * W), nn.Linear(h["query_dim"], h["heads"] * n)
+        self.read = nn.Sequential(nn.Linear(h["heads"] * W, h["query_dim"]), nn.LayerNorm(h["query_dim"]), nn.GELU())
+        self.out = mlp([h["query_dim"], *h["hidden"], len(h["displacements"])])
+        self.H, self.W = h["heads"], W
+
+    def forward(self, tok: Tensor, action: Tensor) -> Tensor:
+        """tok [..., n, W], action [...] -> logits over the displacements [..., len(codes)]."""
+        k = F.layer_norm(tok.reshape(-1, *tok.shape[-2:]).float(), (self.W,))
+        q = self.key(self.command(action.reshape(-1)))
+        att = (torch.einsum("bhw,bnw->bhn", self.query(q).view(-1, self.H, self.W), k) * self.W ** -0.5
+               + self.position(q).view(-1, self.H, k.shape[1])).softmax(-1)
+        return self.out(self.read(torch.einsum("bhn,bnw->bhw", att, k).flatten(1))).view(*action.shape, -1)
+
+
 class M0(nn.Module):
     def __init__(self, cfg):
         super().__init__()
@@ -1699,6 +1731,11 @@ class M0(nn.Module):
             with torch.random.fork_rng(devices=[]):
                 torch.random.default_generator.manual_seed(gz["init_seed"])
                 self.gaze_forecast = GazeForecast(cfg)
+        self.movement = None
+        if mv := cfg["heads"].get("movement"):                           # its own draws, as token_forecast's
+            with torch.random.fork_rng(devices=[]):
+                torch.random.default_generator.manual_seed(mv["init_seed"])
+                self.movement = Movement(cfg, len(self.denoiser.phys) + G)
 
     def param_groups(self):
         """AdamW groups: encoder (perception) at encoder_lr_scale; weight decay only on Linear / Conv weights, as

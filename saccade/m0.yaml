@@ -180,6 +180,14 @@ heads:
                                               # mixture's tail gradients ~1/scale took the clipped update; categorical
                                               # reward as DIAMOND / JEDI / IRIS); sampled value: Lloyd 1982
   continuation: {likelihood: bernoulli, conditioned_on: [predicted_belief, percept, reward]}
+  movement:                                   # AGENT.md decision 6 item 8 (the user 12-17, integrated 12-21): Codex's head
+    displacements: [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]]   # the motion sensor's vocabulary in Classic: the unique
+                                              # TRAIN displacements (Codex, 20261216_aw1_readouts fit.py: five classes)
+    command_dim: 64                           # Codex, models.py Readout: nn.Embedding(17, 64)
+    query_dim: 128                            # its key MLP 64 -> 128 (GELU) and the Query's output width
+    heads: 4                                  # its Query(256, 128) default
+    hidden: [256, 192]                        # its policy MLP 128 -> 256 -> 192 -> classes (GELU)
+    init_seed: 615007                         # its own draws (as the forecasts' seeds): the other initialisations keep AP1's
 
 losses:
   harmoniser: harmonydream                    # L / sigma + log(1 + sigma) per group (LOSSES v1.1)

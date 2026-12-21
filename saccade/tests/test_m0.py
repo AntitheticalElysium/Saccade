@@ -302,7 +302,7 @@ def test_gradient_routes_per_loss(forecast_cfg, split, monkeypatch):
         if detach_memory:
             monkeypatch.undo()
         norm = lambda mod: sum(float(p.grad.norm()) for p in mod.parameters() if p.grad is not None)
-        return {k: norm(getattr(model, k)) for k in ("perception", "belief", "denoiser", "tsp", "pixels", "outcome")}
+        return {k: norm(getattr(model, k)) for k in ("perception", "belief", "denoiser", "tsp", "pixels", "outcome", "movement")}
 
     g = grads("g1")
     assert g["perception"] > 0 and g["belief"] > 0 and g["denoiser"] > 0
@@ -328,6 +328,9 @@ def test_gradient_routes_per_loss(forecast_cfg, split, monkeypatch):
         assert (g["perception"] == 0) == routed and g["belief"] > 0 and g["outcome"] > 0 and g["denoiser"] == 0
         assert g["tsp"] == 0
     assert float(model.outcome.mask.grad.norm()) > 0
+    g = grads("movement")                                               # decision 6 item 8: its own weights only
+    assert g["movement"] > 0 and g["perception"] == g["belief"] == g["denoiser"] == g["outcome"] == 0
+    assert grads("g1")["movement"] == 0
 
 
 @gpu

@@ -141,6 +141,13 @@ track; they don't shape this design (the user, 11-22).
      under their own contract.
    - The hypothesis (ours and the field's): a world good enough at P1, on its own outputs included, avoids P2. The
      sampling world models (Dreamer 1-4, DIAMOND, IRIS) don't train on their rollouts.
+   - **Reopened with AL1, not before (the user, 12-21).** Sword-style training (arXiv 2605.07288: the model's own
+     predictions gradually replace real history as context, real targets kept) stays out of the next AP1: its pilot
+     didn't slow compounding and lost creatures (`20261219_phase4_sword`), and bundling it would hide what the memory
+     and the persistent worlds change. Dreams will matter in AL1, where they first carry learning. Then design learning
+     from imagined and replayed experience from neuroscience, not only from Sword: reverse replay, which grows with
+     reward (Ambrose, Pfeiffer & Foster 2016); replay reordered by learned structure (Liu et al. 2019); consolidation
+     during offline periods. Measure the next AP1's drift on the 32-step panel as the starting point.
 6. **Isolation and fresh starts.**
    - A dream runs on copies of the belief, the record, the context and the place memory (an overlay). It writes back
      only learning.
@@ -337,7 +344,10 @@ track; they don't shape this design (the user, 11-22).
          growing with the milestone's difficulty.
        - AP1's look head reads the world's computation too: the frame through all eight blocks (`gaze_rollout.py`).
        - The motor stream's first layer sees the same inputs the readout used, so the readout is a special case.
-   - **Added 2: the movement head** (decision 6 item 8). Codex's form (`20261216_aw1_readouts`):
+   - **Added 2: the movement head** (decision 6 item 8). Canonical for the next AP1 (12-21, `heads.movement`): from
+     scratch it reads the scored pass's last-block tokens, detached, each frame weighted by its physical loss ramp, as
+     the place store's one-pass writer does (the user: reuse the pass); +1.5% per update in an 80-update smoke, the
+     world's losses unchanged. Codex's form (`20261216_aw1_readouts`):
      - a query made from the command attends over the frame's 95 tokens at the last block and gives a categorical over
        the sensed displacements of the training data (Classic: five); 0.42 M parameters; no gradient into the world;
      - warm-started from Codex's fit on world 1 (mixed early and late exposure: 1,023 of 1,024 simulator forks; dreams'

@@ -91,7 +91,10 @@ answer         = Σ_i softmax(score)_i · v_c(i)
 every step, as in the Forgetting Transformer. An entry fades by the product of the gates since it was written. `b`
 starts high (`f ≈ 1`, no forgetting). Recency is learned this way instead of ruled: a reader that needs the newest
 sighting at a changed place can learn steep decay, and one that counts outcomes across lives can learn none.
-Together with write strength this covers the change-versus-obstruction conflict of Phase 2.
+A forget gate shifts every older entry equally against newer ones, so it cannot single out one stale place among
+equally old entries; only keys or per-entry strength can. Whether strength and forgetting together resolve the
+change-versus-obstruction conflict of Phase 2 is untested: a fixed decay alone trades one for the other (Codex,
+[age](../../artifacts/experiments/20261221_shared_memory/age.json)).
 
 **Consolidate.** Deferred while worlds hold at most 5,000 entries. For the rover, replay re-encodes old entries into
 current codes, compact summaries replace old rows, and deletion follows strength and forgetting.

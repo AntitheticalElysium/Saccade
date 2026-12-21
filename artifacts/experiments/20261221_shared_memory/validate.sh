@@ -13,6 +13,7 @@ stage() {
   tail -2 "$D/run/$key.log"
   echo "$(date) passed $key" | tee "$D/run/$key.ok"
 }
+stage gate_controls gates_read
 stage motor motor
 stage visual perception
 echo "$(date) campaign finished"

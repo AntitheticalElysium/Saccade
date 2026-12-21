@@ -140,22 +140,23 @@ def test_mamba_chunks_steps_and_resets(cfg, mixer):
     W = cfg["belief"]["width"]
     x = _tokens(2, 24, W).cuda()
     c0 = tuple(type(c)(*(torch.randn_like(getattr(c, f.name)) for f in fields(c))) for c in bel.initial(2, "cuda"))
+    c0 = (*c0[:-1], type(c0[-1])(*(getattr(c0[-1], f.name).abs() for f in fields(c0[-1]))))   # a table of matches: positive
     with torch.no_grad():
         full, cf = bel(x, c0)
         a, ca = bel(x[:, :10], c0)
         b, cb = bel(x[:, 10:], ca)
         assert near(torch.cat([a, b], 1), full, mixer)                                # chunked = contiguous
         steps, c = [], c0
-        for t in range(24):
-            y, c = bel(x[:, t:t + 1], c)
+        for t in range(0, 24, 2):                                                     # whole frames: the memory reads pairs
+            y, c = bel(x[:, t:t + 2], c)
             steps.append(y)
         assert near(torch.cat(steps, 1), full, mixer)                                 # step-by-step = scan
-        # an episode start at token 9 (local seq_idx 0 before, 1 after) = carried scan before, fresh scan after
-        seq = (torch.arange(24, device="cuda") >= 9).long().expand(2, -1).contiguous()
+        # an episode start at token 8 (local seq_idx 0 before, 1 after) = carried scan before, fresh scan after
+        seq = (torch.arange(24, device="cuda") >= 8).long().expand(2, -1).contiguous()
         y, cr = bel(x, c0, seq)
-        before, _ = bel(x[:, :9], c0)
-        after, cafter = bel(x[:, 9:], bel.initial(2, "cuda"))
-        assert near(y[:, :9], before, mixer) and near(y[:, 9:], after, mixer)
+        before, _ = bel(x[:, :8], c0)
+        after, cafter = bel(x[:, 8:], bel.initial(2, "cuda"))
+        assert near(y[:, :8], before, mixer) and near(y[:, 8:], after, mixer)
         for u, v in zip(cr, cafter):                                                  # carry = the new episode's
             assert all(near(getattr(u, f.name), getattr(v, f.name), mixer) for f in fields(u))
         # a chunk starting with an episode start (first index 1) drops the carried state
@@ -381,6 +382,7 @@ def test_forecasts_never_read_the_frame_they_forecast(forecast_cfg, split, monke
 def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkeypatch):
     torch.manual_seed(9)
     model = M.M0(cfg).cuda()
+    TR.set_location(model, cfg)
     model.denoiser.checkpoint = True
     eps = sorted(split["train"], key=lambda e: e.T)[:4]
     streams = D.Streams(eps, 2, 8, seed=0, sensor=cfg["memory"]["sensor"])

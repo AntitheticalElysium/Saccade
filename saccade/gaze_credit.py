@@ -13,13 +13,9 @@ def subset_cache(cache, row, repeat):
     return dict(t=cache["t"],kv=[tuple(repeat(z[row]) for z in pair) for pair in cache["kv"]])
 
 
-def take_reads(memory, reads, row, times, repeat, fix):
-    """Re-place identical per-cell values at each hypothetical crop."""
-    if reads is None:
-        return None
-    values = {s:repeat(torch.cat((r[row,times,None,:M.N],r[row,times,None,M.N+M.G:]),2).flatten(-2))
-              for s,r in reads.items()}
-    return M.PlaceReads(memory,{s:memory.tokens(v,fix) for s,v in values.items()})
+def take_reads(memory, reads, row, times, repeat):
+    """The frame's own reads for every hypothetical crop: the world cells read, not the glimpse."""
+    return None if reads is None else M.PlaceReads(memory,{s:repeat(r[row,times,None]) for s,r in reads.items()})
 
 
 @torch.no_grad()
@@ -48,11 +44,10 @@ def scores(model,cfg,obs,data,ri,rs,rows,t,windows,probe,seed,inputs,memory,cach
     continue_logit = model.outcome.cont_logit(forecast, reward).float()
     outcome = reward_logp + F.logsigmoid(torch.where(alive, continue_logit, -continue_logit))
     ctx=subset_cache(cache,rows,spread)
-    now=place_now(focus[:,None]) if place_now is not None else None
     where=lambda u:data["position"][r,u,None] if "position" in data else None   # spatial RoPE: the frame's position
     _,kv=den.step((spread(inputs[0]),spread(inputs[1])+(tc/k)*g[:,None],spread(inputs[2])),
                   pct,data["prev_action"][r,tt,None],tuple(spread(z) for z in memory),
-                  focus[:,None],ctx,place=now,pos=where(tt))
+                  focus[:,None],ctx,place=place_now,pos=where(tt))
     ctx=den.commit(ctx,kv)
     gen=torch.Generator(device=device).manual_seed(seed)
     def noise(x,signal):
@@ -62,11 +57,10 @@ def scores(model,cfg,obs,data,ri,rs,rows,t,windows,probe,seed,inputs,memory,cach
         else tuple(spread(z) for z in future)
     target=cp[probe]
     targetfix=spread(target)[:,None]
-    following=place_next(targetfix) if place_next is not None else None
     _,step,_=M.shortcut_ladder(cfg)
     qcode=torch.full_like(pct,M.shortcut_code(0,step,k))
     pred=den.step(x,(pct,qcode),data["prev_action"][r,tt+1,None],
-                  (model.belief.memory(y[:,1:2]),ri[r,tt+1,None]),targetfix,ctx,place=following,pos=where(tt+1))[0][1]
+                  (model.belief.memory(y[:,1:2]),ri[r,tt+1,None]),targetfix,ctx,place=place_next,pos=where(tt+1))[0][1]
     v=obs.v[r,tt+1]
     cells=M.window(targetfix[:,0])
     truth=spread(M.cell_pixels(M.crop(data["frames"][rows,t+1],target)))
@@ -182,12 +176,7 @@ class Credit:
             results=[]
             for windows in loc.split(4,dim=1):
                 repeat=lambda x:x.repeat_interleave(windows.shape[1],0)
-                now=(lambda w:take_reads(memory,reads,idx,t,repeat,w)) if reads is not None else None
-                nxt=(lambda w:take_reads(memory,reads,idx,t+1,repeat,w)) if reads is not None else None
-                if check and now is not None:
-                    replay=now(repeat(fix[:,8:9]))
-                    for s,read in replay.reads.items():
-                        torch.testing.assert_close(read,repeat(reads[s][:,8:9]),rtol=0,atol=0)
+                now,nxt=(take_reads(memory,reads,idx,u,repeat) for u in (t,t+1))
                 extras=probe,self.seed+438,src,src_mem,cache,carry,now,nxt
                 result=scores(*args,windows,*extras)
                 if check:

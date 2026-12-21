@@ -7,9 +7,10 @@
 # & Xie 2023; GameNGen = arXiv 2408.14837; EDA = artifacts/experiments/20261023_system_design (scripts named there);
 # D4 code = nicklashansen/dreamer4 b8abafbf and edwhu/dreamer4-jax 8144b940 (vendored, third_party/sources).
 # Canonical recipe = AP1 (12-10, the user; AGENT.md decision 3 item 7): P1-F4's denoiser (11-07, 20261106_p1f4) with
-# F5 / F6.1's forecasts (20261112_p1f5, 20261114_p1f61), P1.5's record, routing and Mamba-3 (20261116_p15), the four
-# place stores and the past-glimpse route (12-03), and the predictive eye (Codex 12-08..12-10,
-# 20261208_ap1_handoff_speed), on fused CUDA kernels (saccade/fused.py). P1-F4 with the chooser runs from commit
+# F5 / F6.1's forecasts (20261112_p1f5, 20261114_p1f61), P1.5's record, routing and Mamba-3 (20261116_p15), the
+# past-glimpse route (12-03), the predictive eye (Codex 12-08..12-10, 20261208_ap1_handoff_speed), the movement head
+# (12-21) and the experience store with its two readers (12-22), on fused CUDA kernels (saccade/fused.py). AP1 world 1
+# (12-15) runs from commit b9046ff5. P1-F4 with the chooser runs from commit
 # edc2e22d; the recipes before P1-F4 (EDM, per-token time attention, the joint denoiser, the unfused belief, the NLL
 # pixel decoder, the uniform training gaze) from fa6edd1a.
 
@@ -112,35 +113,42 @@ denoiser:                                     # D4-style factorised space-time t
                                               # through the belief, failed: 20261203_predictive_eye). Absent = off
                                               # (every checkpoint before 12-03).
 
-memory:                                       # AP1: the place memory (AGENT.md decision 6, current form 12-03). Every
-                                              # value as fine-tuned into P1.5 in artifacts/experiments/
-                                              # 20261202_t3_shared_stores (four-store arm); World-T3 = arXiv 2610.17434
+memory:                                       # AGENT.md decision 6 (current form 12-22): one append-only store of the
+                                              # agent's own codes, two readers. Codex's readers and one-pass writer as
+                                              # fitted in artifacts/experiments/20261218_capability_reader (config.yaml),
+                                              # 20261221_phase5 (store.py) and 20261221_memory_runtime. The four T3 stores
+                                              # of AP1 world 1 run from commit b9046ff5
   location: artifacts/experiments/20261125_place_memory/run/place.pt   # stage A's learned location code and camera
-                                              # calibration (frozen; every stored key is made with it)
+                                              # calibration (frozen; every sighting's address comes from it)
   sensor: artifacts/eda/s0                    # the motion sensor's record: the S0 labels' player positions, read only as
                                               # displacements since the episode's first frame (20261125_place_memory)
   phases: 32                                  # the location code's size (stage A, 20261125_place_memory/config.yaml)
   null_score: 0.7047429257582584              # match / no-match score: 2-means over 59,148 unlabelled TRAIN sighting
                                               # scores (20261129_t3_associative_read/null_fit.json)
-  recent: 8                                   # the aligned read must beat the last 8 frames' sightings: the denoiser's own
-                                              # temporal reach (two temporal layers of window 4; 20261128_memory_fit)
-  stores: 4                                   # the user 12-03: four stores, each written by the first of two consecutive
-                                              # layers and read by both (vs eight: archived +3.6%, full +0.55% at 3,000)
-  window: 4                                   # World-T3: a frame is written when it leaves the temporal window (=
-                                              # denoiser.temporal_window)
-  features: 256                               # D, phi = gelu(W1 k) (not given by World-T3; 20261128_memory_fit: views
-                                              # recall 97.3% at 256, 98.0% at 512)
-  lambda: 1.0e-3                              # World-T3 Sec. 3.2.2: ridge lambda, P0 = I / lambda
-  key_dim: 64                                 # phi_K's output (not given by World-T3)
-  pose_hidden: 128                            # phi_K's hidden width (not given by World-T3)
-  value_channels: 16                          # per screen cell (the coarse token's width) and lighting: d_v = 82 x 16
-  write_weight_init: 1.0                      # World-T3's learned per-write w (Eq. 3) starts at 1: unweighted ridge
-  lr_scale: 1                                 # from scratch, the shared rate (the user, 12-03), as every module new to a
-                                              # recipe has trained (P1.5's record). World-T3's 15x (App. C.3 Table 3) is
-                                              # its memory stage: new modules into a trained backbone at its fine-tuning
-                                              # rate (7.5e-4 vs 5e-5); fine-tunes set their own (20261128_t3_finetune)
-  weight_decay: 0.01                          # World-T3 Table 3, on every memory parameter (as fine-tuned)
-  init_seed: 1203                             # its own draws; the gates start at zero (the world without memory)
+  stores: 4                                   # values written per sighting (the user 12-03: each by the first of two
+                                              # consecutive layers, read by both)
+  window: 4                                   # a row is readable once it leaves the denoiser's temporal window (World-T3,
+                                              # arXiv 2610.17434; = denoiser.temporal_window), by both readers
+  value_channels: 16                          # per world cell: the coarse token's width
+  reader:                                     # the denoiser's (20261218_capability_reader/config.yaml, reader)
+    heads: 4
+    softmax_heads: 2                          # with a learned empty answer; the others stick-breaking, newest first (Tan et
+                                              # al. 2024): 2 + 2 kept both readings (20261218_capability_reader)
+    head_dim: 16
+    where_dim: 8                              # the embedding of the screen cell in the key
+    key_hidden: 64
+    clock_hidden: 32                          # the clock: log age and code match -> a term of the key
+    clock_limit: 5250                         # the oldest age told apart (20261221_memory_runtime, its checked range); the
+    clock_nodes: 10                           # clock is interpolated over the ages from Chebyshev nodes, its slope in the
+    clock_slope_nodes: 6                      # match from fewer (same source, fast.py): relative error 7.7e-6 on its
+    clock_match: [0.94, 0.99, 1.0]            # fixtures, read again at every monitor (clock_error)
+  association:                                # Mamba's (20261221_phase5/store.py; no age term: 20261221_memory_runtime
+    layer: 3                                  # TIME_RESULTS, all time codes under its threshold); before the 4th of 6 layers
+    keys: 8
+    values: 256
+    hidden: 96
+    init_seed: 1222                           # its own draws; its read starts at zero (the world without memory)
+  init_seed: 1203                             # the denoiser's reader's own draws; its gates start at zero
 
 edm:                                          # section name kept so the P1-F4 checkpoints' configurations read unchanged
   objective: shortcut_forcing                 # D4 eq. 6-8, as both D4 reimplementations (P1-F4)

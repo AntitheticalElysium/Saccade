@@ -2,6 +2,9 @@
 
 **Question.** What can the deployed percept, belief, record, four place stores and released eye do after one real history and one transition? Keep [S1.1–4 and the existing perception blocker](TEST_SPEC.md). Add paired diagnostics. No new pass thresholds. [Decision 3.7](AGENT.md) places dreamed training and motor choice later.
 
+*Written for world 1. From the next AP1 (12-22) the four place stores are one experience store. The controls are the same;
+an empty store now reads zero, where the old one read a learned prior.*
+
 ```text
 episode start → real history with published eye → belief, S4D, temporal cache, four stores
                     │                                  │

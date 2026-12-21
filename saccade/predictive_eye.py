@@ -173,7 +173,7 @@ class Controller:
         served=self.served_version>0
         if len(sites) or served:
             data={k:torch.as_tensor(chunk[k],device=self.device) for k in
-                  ("frames","prev_action","first","valid","reward","terminated","action","position") if k in chunk}
+                  ("frames","prev_action","first","valid","reward","terminated","action","position","world") if k in chunk}
             gen=torch.Generator(device=self.device).manual_seed(seed+3)
             u=torch.rand(ix.shape,device=self.device,dtype=torch.float64,generator=gen) if served else \
                 (torch.as_tensor(ix,device=self.device,dtype=torch.float64)+.5)/len(C.CENTRES)

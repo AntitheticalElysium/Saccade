@@ -55,6 +55,22 @@ def validate_resume(checkpoint, cfg, world_seed, provenance):
             raise ValueError(f"Resume identity differs: {key}")
 
 
+def pin_kernels() -> dict:
+    """Mamba-3's Triton kernels at one launch configuration each (Codex, 20261221_phase5/replay.py). Their autotuners time
+    the candidates at first use and ignore MAMBA_DETERMINISTIC, so a restarted run could take another configuration,
+    with another speed and rounding."""
+    from importlib import import_module
+    from triton.runtime.autotuner import Autotuner
+
+    chosen = {}
+    for name in ("angle_dt", "mamba3_siso_fwd", "mamba3_siso_bwd"):
+        for k, tuner in vars(import_module("mamba_ssm.ops.triton.mamba3." + name)).items():
+            if isinstance(tuner, Autotuner):
+                tuner.configs = [next(c for c in tuner.configs if c.num_warps == 4 and c.num_stages == 2 and getattr(c, "maxnreg", None) is None)]
+                chosen[k] = str(tuner.configs[0])
+    return chosen
+
+
 def encoder_grad_norms(model, terms):
     """Raw per-loss encoder gradient norms, without changing .grad or consuming training RNG."""
     params = tuple(model.perception.parameters())
@@ -116,10 +132,12 @@ def set_reward_values(model: M.M0, episodes):
 
 
 def set_location(model: M.M0, cfg):
-    """The place memory's location code: stage A's (AGENT.md decision 6 item 1), frozen in the model's buffers."""
+    """The place memory's location code: stage A's (AGENT.md decision 6), frozen in the model's buffers, and the address
+    of every sighting read from it (Location.calibrate)."""
     st = torch.load(ROOT / cfg["memory"]["location"], map_location="cpu", weights_only=False)
     loc = model.denoiser.place.location
     loc.W.copy_(st["code"]["W"]), loc.psi.copy_(st["code"]["psi"]), loc.world.copy_(st["calib"]["world"])
+    loc.calibrate(cfg["memory"]["null_score"])
 
 
 def lr_factor(frames: float, cfg) -> float:
@@ -152,8 +170,8 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
     streams' eligible new frames. With losses.route_by_role the reward, continuation, forecast and gaze heads read a
     second Mamba pass over detached percepts: their gradients reach Mamba and its input maps, never the encoder
     (Dreamer 4's frozen tokenizer; IRIS); G1 and TSP keep the attached pass.
-    AP1: with the place memory (cfg memory), `place` is these streams' carried state (PlaceMemory.empty); the denoiser
-    reads it in the G1 pass, which also writes it (the one-pass writer), and the state after the chunk is returned last."""
+    AP1: with the memory (cfg memory), `place` is these streams' store (PlaceStore, before the chunk): the G1 pass reads it
+    and writes the chunk's rows (the one-pass writer); the caller advances its cursor. Mamba's own memory is in `carry`."""
     P = cfg["data"]["context_prefix"]
     dev = cache.device
     t = tensors(chunk, dev)
@@ -167,24 +185,27 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
         if model.record is not None:
             rin, rst = model.record.scan(torch.cat([model.record.input(Pp.p, Pp.g, Pp.fix),       # P1.6: with the glimpse
                                                     model.record.input(Pc.p, Pc.g, Pc.fix).detach()], 1), first, record)
-            new_record, rst = rst[:, L - P - 1], rst[:, P:]              # carried; Mamba reads the state after each new frame
+            new_record = rst[:, L - P - 1].clone()                       # carried in fp32; Mamba reads the state after each
+            half = lambda z: z.to(torch.bfloat16) if torch.is_autocast_enabled(dev.type) else z   # new frame. Both reads are
+            rin, rst = half(rin), half(rst[:, P:]).contiguous()          # linear: autocast's bf16, kept once (6 GB card)
         emb = model.belief.percept_embed(Pc, rst)
         x = model.belief.tokens(emb, t["reward"][:, P:], t["terminated"][:, P:], t["action"][:, P:])
         seq = first[:, P:].long().cumsum(1).repeat_interleave(2, 1)
-        y, carry_out = model.belief(x, carry, seq)
+        fresh = first[:, P:] & (t["world"][:, P:] != t["world"][:, P - 1:-1])   # a life in a new world: nothing remembered
+        y, carry_out = model.belief(x, carry, seq, fresh=fresh)
         nxt = y[:, 1::2]                                                 # predicted belief of frame t + 1
         b_pred = torch.cat([cache.to(nxt.dtype), nxt[:, :-1]], 1) * (~first)[..., None]   # zero belief at resets
         new_cache = torch.cat([b_pred[:, -P:], nxt[:, -1:]], 1).detach().float()
         emb_d, b_pred_d = emb, b_pred
         if cfg["losses"].get("route_by_role"):
             emb_d = model.belief.percept_embed(Pc.replace(*(z.detach() for z in Pc.parts())), rst)
-            y_d, _ = model.belief(model.belief.tokens(emb_d, t["reward"][:, P:], t["terminated"][:, P:], t["action"][:, P:]), carry, seq)
+            y_d, _ = model.belief(model.belief.tokens(emb_d, t["reward"][:, P:], t["terminated"][:, P:], t["action"][:, P:]), carry, seq, fresh=fresh)
             b_pred_d = torch.cat([cache.to(y_d.dtype), y_d[:, 1::2][:, :-1]], 1) * (~first)[..., None]
         carry = carry_out
         x0 = tuple(torch.cat([a, b.detach()], 1) for a, b in zip(Pp.parts(), Pc.parts()))
         sc = cfg["edm"]["shortcut"]                                      # Dreamer 4's shortcut forcing (P1-F4)
         memory = model.belief.memory(b_pred) if rin is None else (model.belief.memory(b_pred), rin)
-        run = None if place is None else model.denoiser.place.run(place, t["position"], t["ts"], fix, t["episode"], t["valid"], P)
+        run = None if place is None else model.denoiser.place.run(place, Pc, t, P)
         hid = None if model.movement is None else []
         g1 = M.shortcut_loss(model.denoiser, x0, t["prev_action"], memory, fix, t["episode"], t["valid"], sc,
                              torch.as_tensor(bootstrap, device=dev), update >= sc["bootstrap_start"], place=run,
@@ -213,8 +234,8 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
         if hid:                                                          # the movement head (AGENT.md decision 6 item 8): frame
             tok, ramp = hid                                              # t's scored-pass tokens, detached, and the command at t ->
             d = t["position"][:, P + 1:] - t["position"][:, P:-1]        # the sensed displacement into t + 1, each frame weighted
-            hit = (d[:, :, None] == model.movement.codes).all(-1)        # by its physical loss ramp, as the store's one-pass
-            ok = t["valid"][:, P:-1] & t["valid"][:, P + 1:] & ~first[:, P + 1:] & hit.any(-1)   # writer (20261130_t3_one_pass)
+            hit = (d[:, :, None] == model.movement.codes).all(-1)        # by its physical loss ramp
+            ok = t["valid"][:, P:-1] & t["valid"][:, P + 1:] & ~first[:, P + 1:] & hit.any(-1)
             ce = F.cross_entropy(model.movement(tok[:, P:-1].detach()[ok], t["action"][:, P:-1][ok]).float(),
                                  hit[ok].float().argmax(-1), reduction="none")
             terms["movement"] = (ce * ramp[:, P:-1][ok]).sum() / ramp[:, P:-1][ok].sum().clamp(min=1e-6)
@@ -263,8 +284,7 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, targets, cfg, bootstrap=No
     terms.update(g1=g1, tsp=tsp, rec=rec, reward=reward, cont=cont,
                  noise=noise)                                            # noise reaches only the scale network: outside the groups
     out = ({k: v.float() for k, v in terms.items()}, carry, new_cache)
-    out = out if model.record is None else (*out, new_record)
-    return out if run is None else (*out, run.next_state())
+    return out if model.record is None else (*out, new_record)
 
 
 def groups(terms: dict) -> dict:
@@ -319,8 +339,8 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
     """The fixed P1 monitor (CURRICULUM, Budgets): the flow term of G1 (ramp-weighted x-space error) on the target frame
     of fixed held-out windows at every finest-grid signal level (8 context frames at the context signal level), fixed
     noise draws, fixed fixations; beliefs from Mamba over each whole episode. Also token diagnostics (never gates):
-    effective rank of the periphery tokens. AP1: the place memory written over each whole episode in 64-frame chunks
-    in their context role (as in life; fixed noise), every window's frames reading it."""
+    effective rank of the periphery tokens. AP1: the store written over each whole episode in 64-frame chunks in their
+    context role (as in life; fixed noise), every window's frames reading it at each level; the clock's interpolation error."""
     m, e = cfg["p1"]["monitor"], cfg["edm"]
     place = model.denoiser.place
     P, dev = cfg["data"]["context_prefix"], next(model.parameters()).device
@@ -365,23 +385,20 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
             x = model.belief.tokens(emb, c["reward"], c["terminated"], c["action"])
             y, _ = model.belief(x, model.belief.initial(1, dev))
             b_pred = torch.cat([torch.zeros_like(y[:, :1]), y[:, 1::2][:, :-1]], 1)
-            reads = {}
             if place is not None:
-                st = place.empty(1, P, dev)
+                st = place.store(1, P + ep.T + 1, dev, blank=P)
                 gc = torch.Generator(device=dev).manual_seed(m["fixed_noise_seed"] * 1_000_003 + int(i) * 4_099 + 4_098)
                 for a in range(0, ep.T + 1, 64):
                     j = torch.arange(a - P, min(a + 64, ep.T + 1), device=dev)
                     ok, j = j[None] >= 0, j.clamp(min=0)
                     get = lambda z: z[:, j]
                     mc = model.belief.memory(get(b_pred))
-                    run = place.run(st, get(c["position"]), get(c["ts"]), get(c["fixation"]), get(c["episode"]), ok, P)
+                    cc = {**{n: get(c[n]) for n in ("position", "episode", "world", "first", "prev_action", "fixation")}, "valid": ok}
+                    run = place.run(st, M.Percept(*(z[:, j[P:]] for z in (*Pe.parts(), Pe.fix))), cc, P)
                     M.place_context(model.denoiser, tuple(get(z) for z in Pe.parts()), get(c["prev_action"]),
                                     mc if rin is None else (mc, torch.stack([rin[u] for u in j.tolist()], 1).to(dev)),
                                     get(c["fixation"]), get(c["episode"]), ok, run, cfg, gc, pos=get(c["position"]))
-                    for s_, r in run.reads.items():
-                        reads.setdefault(s_, []).append(r[:, P:])
-                    st = run.next_state()
-                reads = {s_: torch.cat(r, 1) for s_, r in reads.items()}
+                    st.t += len(j) - P
             for t in (picks[ep_of == i] - off[i] + 1).tolist():                     # target frame t >= 1
                 sl = slice(max(0, t - P), t + 1)
                 n = sl.stop - sl.start
@@ -394,18 +411,22 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                 lv = [(sg, torch.full_like(sg, k.bit_length() - 1))] * 2
                 mem = model.belief.memory(rep(b_pred))
                 rw = None if rin is None else torch.stack([rin[u] for u in range(sl.start, sl.stop)], 1).to(dev).expand(len(levels), -1, -1, -1)
+                run = None
+                if place is not None:
+                    row = torch.arange(sl.start, sl.stop, device=dev).expand(len(levels), -1)
+                    run = M.PlaceRun(place, st, torch.zeros_like(row), row + P, *(rep(c[k_]) for k_ in ("position", "world", "episode")), st.t)
                 l = M.shortcut_loss(model.denoiser, x0, rep(c["prev_action"]), mem if rin is None else (mem, rw),
                                     rep(c["fixation"]), rep(c["episode"]), rep(c["valid"]), e["shortcut"],
                                     torch.zeros(len(levels), dtype=torch.bool, device=dev), False, lv, noise,
-                                    place=M.PlaceReads(place, {s_: rep(r) for s_, r in reads.items()}) if place else None,
-                                    pos=rep(c["position"]) if "position" in c else None)
+                                    place=run, pos=rep(c["position"]) if "position" in c else None)
                 losses.append(l[:, -1].float().cpu())
     L = torch.stack(losses)                                              # [windows, levels]
     tok = torch.cat(toks)
     ev = torch.linalg.eigvalsh(torch.cov(tok.T)).clamp(min=0)
     return {"g1": float(L.mean()), "g1_by_level": L.mean(0).tolist(),
             "levels": (levels.float() / k).tolist(),
-            "periphery_effective_rank": float(ev.sum() ** 2 / (ev ** 2).sum()), "windows": len(L)}
+            "periphery_effective_rank": float(ev.sum() ** 2 / (ev ** 2).sum()), "windows": len(L),
+            **({} if place is None else {"clock_error": place.clock_error()})}
 
 
 def atomic_checkpoint(state, path):
@@ -432,7 +453,7 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
         targets = np.load(D.targets_dir(cfg) / "change_targets.npy", mmap_mode="r")
         D.validate_change_targets(targets, split["train"], D.targets_dir(cfg))
     offsets = D.frame_offsets(split["train"])
-    provenance = run_provenance(cfg)
+    provenance = {**run_provenance(cfg), "kernels": pin_kernels()}
     d, P = cfg["data"], cfg["data"]["context_prefix"]
     assert max(d["accumulate_at_64"], d["accumulate_at_256"]) <= d["streams"], "a microbatch without streams"
     mem = cfg.get("memory")                                              # AP1: the place memory (AGENT.md decision 6)
@@ -459,13 +480,17 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
     carry = model.belief.initial(d["streams"], dev)
     cache = torch.zeros(d["streams"], P + 1, W, device=dev)
     record = initial_record(model, d["streams"], P, dev)                 # P1.5: spatial history
-    place = model.denoiser.place.empty(d["streams"], P, dev) if mem else None
+    place = None
+    if mem:                                                              # room for the longest world, its context and a chunk
+        place = model.denoiser.place.store(d["streams"], max(e.T + 1 for e in eps) + P + (steps or max(d["chunk_steps"])), dev, blank=P)
     latest = out_dir / "latest.pt"
     if latest.exists():
         ck = torch.load(latest, weights_only=False, map_location=dev)
         validate_resume(ck, cfg, world_seed, provenance)
         model.load_state_dict(ck["model"]), opt.load_state_dict(ck["opt"]), streams.load_state(ck["streams"])
-        carry, cache, st, record, place = ck["carry"], ck["cache"], ck["state"], ck.get("record"), ck.get("place")
+        carry, cache, st, record = ck["carry"], ck["cache"], ck["state"], ck.get("record")
+        if mem:
+            place.load(ck["place"])
         torch.set_rng_state(ck["rng"]["cpu"].cpu()), torch.cuda.set_rng_state(ck["rng"]["cuda"].cpu())
         if controller:
             controller.load_state(ck["fixation_controller"])
@@ -487,7 +512,7 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
         del ck_k, keep
     def snapshot():
         ck = {"model": model.state_dict(), "opt": opt.state_dict(), "streams": streams.state(), "carry": carry,
-              "cache": cache, "record": record, "place": place, "state": dict(st), "cfg": cfg, "world_seed": world_seed,
+              "cache": cache, "record": record, "place": place and place.state(P), "state": dict(st), "cfg": cfg, "world_seed": world_seed,
               "provenance": provenance, "rng": {"cpu": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state()}}
         ck["fixation_controller"] = controller.state() if controller else None
         return ck
@@ -504,6 +529,8 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
         S = steps or (d["chunk_steps"][0] if st["frames"] < total / 2 else d["chunk_steps"][1])
         micro = d["accumulate_at_64"] if S == d["chunk_steps"][0] else d["accumulate_at_256"]
         chunk = streams.next(S)
+        if mem:
+            place.room(S, P)
         if predictive:
             controller.prepare(chunk, streams, carry, cache, record, st["frames"], st["update"])
         elif controller:
@@ -526,12 +553,12 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
             diagnostic_cache = cache[:1].clone()
             diagnostic_record=record_rows([0])
             diagnostic_gaze = gaze_rows(controller, [0], S, 64) if gazing else None
-            diagnostic_place = None if place is None else {k: v[:1].clone() for k, v in place.items()}
+            diagnostic_place = None if place is None else place.lanes(slice(0, 1)).clone()
         for rows in rows_all:
             out = p1_losses(model, D.select(chunk, rows), M.carry_rows(carry, rows), cache[rows], targets, cfg, boot[rows],
                             st["update"], None if fw is None else fw[rows], record_rows(rows),
                             gaze_rows(controller, rows, S) if gazing else None,
-                            None if place is None else {k: v[rows] for k, v in place.items()},
+                            None if place is None else place.lanes(slice(rows[0], rows[-1] + 1)),
                             gaze_credit=controller.capture(rows) if predictive else None)
             terms, c_new, cache_new = out[:3]
             ((model.harmoniser(groups(terms)) + terms["noise"] + terms.get("movement", 0)) / micro).backward()   # the
@@ -543,10 +570,10 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
                     record[name][rows]=value
             elif record is not None:
                 record[rows] = out[3]
-            if place is not None:
-                M.place_put(place, rows, out[-1])
             logs.append({k: float(v.detach()) for k, v in terms.items()})
         del terms, c_new, cache_new, out
+        if mem:
+            place.t += S
         if at_checkpoint:
             route_norms = encoder_diagnostics(model, chunk, diagnostic_carry, diagnostic_cache, targets, cfg, boot, st["update"],
                                               fw, diagnostic_record, diagnostic_gaze, diagnostic_place)

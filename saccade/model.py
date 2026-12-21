@@ -293,6 +293,79 @@ class FunctionalMamba3(nn.Module):
         return c.out_proj(y.to(x.dtype)), Mamba3Carry(angle[last], ssm[last].float(), k[last], v[last])
 
 
+@dataclass(frozen=True)
+class AssociationCarry:
+    base: Tensor                                                         # B, keys, values: the sum over the readable rows
+    pending: Tensor                                                      # B, lag, keys, values: the last frames' rows
+    key: Tensor                                                          # B, keys: the last command's address
+
+    def reset(self, first, fresh):
+        """Before a frame starting a life (first [B]): every row is readable, and its percept completes no transition;
+        before one starting a world (fresh [B]): nothing is left."""
+        a, b = first[:, None, None], fresh[:, None, None]
+        base = torch.where(b, 0., self.base + torch.where(a, self.pending.sum(1), 0.))
+        return AssociationCarry(base, torch.where(a[..., None], 0., self.pending), torch.where(first[:, None], 0., self.key))
+
+
+class Association(nn.Module):
+    """Mamba's read of the experience store (AGENT.md decision 6; Codex, 20261221_phase5/store.py Association, without its
+    age term: 20261221_memory_runtime/table.py): what followed earlier situations like this one. Row t is the transition
+    t - 1 -> t: its key an address over the state after the command of t - 1, its value a distribution over the features
+    of percept t; the read is the values' average under the match of the current percept's address (Katharopoulos et al.
+    2020: a positive kernel, so the sum over any past is a keys x values table of constant size). Rows become readable
+    once they leave the denoiser's window, or with their life."""
+
+    def __init__(self, W, m):
+        super().__init__()
+        r = m["association"]
+        self.layer, self.lag = r["layer"], m["window"] + 1
+        self.norm = nn.LayerNorm(W)
+        self.key, self.query = nn.Linear(W, r["keys"]), nn.Linear(W, r["keys"])
+        self.query.load_state_dict(self.key.state_dict())
+        self.value = nn.Sequential(nn.LayerNorm(W), nn.Linear(W, r["values"]))
+        self.read = nn.Sequential(nn.Linear(W + r["values"], r["hidden"]), nn.SiLU(), nn.Linear(r["hidden"], W))
+        nn.init.zeros_(self.read[-1].weight), nn.init.zeros_(self.read[-1].bias)
+
+    def initial(self, batch, device):
+        K, V = self.key.out_features, self.value[1].out_features
+        return AssociationCarry(torch.zeros(batch, K, V, device=device), torch.zeros(batch, self.lag, K, V, device=device),
+                                torch.zeros(batch, K, device=device))
+
+    def scan(self, c, k, v, first=None, fresh=None):
+        """Every frame's table [B, T, keys, values] from the chunk's addresses k and features v, and the carry after it;
+        first / fresh [B, T]: the frames starting a life / a world (None: neither). Sums in fp64: tables are differences."""
+        B, T = k.shape[:2]
+        at, lag = torch.arange(B, device=k.device)[:, None], self.lag
+        j = torch.arange(T, device=k.device).expand(B, T)
+        rows = torch.cat([c.key[:, None], k[:, :-1]], 1)[..., None] * v[:, :, None]
+        end = j + 1                                                      # the rows [pending, chunk) readable at frame j
+        if first is not None:
+            rows = rows.masked_fill(first[..., None, None], 0.)
+            end = torch.maximum(end, torch.where(first, j + lag, 0).cummax(1).values)
+        rows = torch.cat([c.pending, rows], 1)
+        total = F.pad(rows.cumsum(1, dtype=torch.float64), (0, 0, 0, 0, 1, 0))
+        if first is None:
+            table = total[at, end].float() + c.base[:, None]
+        else:
+            start = torch.where(fresh, j + lag, 0).cummax(1).values      # the rows before the frame's own world
+            table = (total[at, end] - total[at, start]).float() + c.base[:, None] * (start == 0)[..., None, None]
+        left = torch.arange(T, T + lag, device=k.device) >= end[:, -1:]
+        return table, AssociationCarry(table[:, -1].detach().clone(), (rows[:, -lag:] * left[..., None, None]).detach(),
+                                       k[:, -1].detach().clone())
+
+    def forward(self, x, c, first=None, fresh=None):
+        """The residual stream x [B, 2 T, W] of (percept, action) pairs -> x with the read added to the percept tokens."""
+        assert x.shape[1] % 2 == 0, "the association reads whole frames: a percept and its action"
+        with torch.autocast(x.device.type, enabled=False):
+            p, a = x[:, ::2].float(), x[:, 1::2].float()
+            h = self.norm(p)
+            table, c = self.scan(c, self.key(self.norm(a)).softmax(-1), self.value(p).softmax(-1), first, fresh)
+            r = (table * self.query(h).softmax(-1)[..., None]).sum(2)
+            r = r / r.sum(-1, keepdim=True).clamp_min(1e-10)             # square roots: Hellinger's geometry
+            p = p + self.read(torch.cat([h, 16 * ((r + 1e-9).sqrt() - math.sqrt(1e-9))], -1))
+            return torch.stack([p, a], 2).flatten(1, 2).to(x.dtype), c
+
+
 class SpatialFusion(nn.Module):
     """Joint coarse/fine evidence in crop coordinates; replaces the raw fine-to-belief path."""
 
@@ -342,9 +415,15 @@ class Belief(nn.Module):
                 c = pc["periphery"]["token_dim"]
                 self.record_in = nn.Sequential(nn.Linear(Record.size(cfg, coarse=True), c), nn.Flatten(-2), nn.Linear(N * c, W))
             widen(self.record_in[0], Record.size(cfg))                   # P1.6: the fovea group's columns, at zero
+        self.association = None
+        if m := cfg.get("memory"):                                       # AGENT.md decision 6: its own draws; its read starts
+            with torch.random.fork_rng(devices=[]):                      # at zero (the world without memory)
+                torch.random.default_generator.manual_seed(m["association"]["init_seed"])
+                self.association = Association(W, m)
 
     def initial(self, batch: int, device=None):
-        return tuple(m.initial(batch, device) for m in self.mixers)
+        carry = tuple(m.initial(batch, device) for m in self.mixers)
+        return carry if self.association is None else (*carry, self.association.initial(batch, device or self.memory_out.weight.device))
 
     def percept_embed(self, P: Percept, record: Tensor | None = None) -> Tensor:
         """With the spatial history (P1.5), `record` [.., 81, dim] is its state after this percept's frame."""
@@ -360,13 +439,21 @@ class Belief(nn.Module):
         pt = embed + self.outcome_in(torch.stack([SYMLOG(reward), terminated.float()], -1).to(embed.dtype))
         return torch.stack([pt, self.action(action).to(pt.dtype)], 2).flatten(1, 2)
 
-    def forward(self, x: Tensor, carry, seq_idx: Tensor | None = None, backend: str | None = None):
-        out = []
-        for norm, mixer, c in zip(self.norms, self.mixers, carry):
+    def forward(self, x: Tensor, carry, seq_idx: Tensor | None = None, backend: str | None = None, fresh: Tensor | None = None):
+        """seq_idx [B, 2 T]: the tokens' life within the chunk (0: the carried one). With the memory, the carry's last
+        entry is the association's; fresh [B, T]: the frames that start a new world (None: every life is one)."""
+        out, first = [], None
+        if seq_idx is not None and self.association is not None:
+            life = seq_idx[:, ::2]
+            first = life != F.pad(life[:, :-1], (1, 0))
+            fresh = first if fresh is None else fresh
+        for i, (norm, mixer, c) in enumerate(zip(self.norms, self.mixers, carry)):
+            if self.association is not None and i == self.association.layer:
+                x, table = self.association(x, carry[-1], first, fresh)
             y, c = mixer(norm(x), c, seq_idx, backend)
             x = x + y
             out.append(c)
-        return self.final_norm(x), tuple(out)
+        return self.final_norm(x), tuple(out if self.association is None else (*out, table))
 
     def memory(self, b: Tensor) -> Tensor:
         return self.memory_out(b).unflatten(-1, (self.K, -1))
@@ -377,7 +464,7 @@ def carry_rows(carry, rows):
 
 
 def carry_put(carry, rows, part):
-    for c, p in zip(carry, part):                                        # MambaCarry or Mamba3Carry
+    for c, p in zip(carry, part):                                        # MambaCarry, Mamba3Carry or AssociationCarry
         for f in fields(c):
             getattr(c, f.name)[rows] = getattr(p, f.name).detach().to(getattr(c, f.name).dtype)
 
@@ -444,16 +531,16 @@ class Block(nn.Module):
         which the glimpse's own are placed in the full frame's order. Temporal: dense_time (mask = its window, cache =
         streaming, pkv = this frame's full keys / values in a glimpse-only pass, ctx = another stream's keys / values
         for the earlier frames: Denoiser.estimate). place: the place memory's read at this layer, x -> x, after the
-        attention (World-T3 Eq. 6; PlaceMemory).
+        attention (PlaceMemory).
         The chunked factorised training pass on CUDA under bf16 autocast runs fused kernels (fused.py), the same
         computation with the same rounding sites."""
         if (isinstance(c, tuple) and phys is not None and pkv is None and x.shape[1] > 1 and x.shape[2] <= 128
                 and x.shape[-1] % 32 == 0 and x.is_contiguous() and FU.bf16_autocast(x)):
             p, g = (self.mod(F.silu(z)) for z in c)                       # [B, T, 6W]: shift, scale, gate; shift, scale, gate
             W = x.shape[-1]
-            mix = lambda t, i, add=None: FU.Modulate.apply(t, p[..., i * W:(i + 2 - (add is not None)) * W],
-                                                           g[..., i * W:(i + 2 - (add is not None)) * W], add, N, G)
-            h = mix(self.n1(x), 0)
+            mix = lambda t, i, add: FU.Modulate.apply(t, p[..., i * W:(i + 1) * W], g[..., i * W:(i + 1) * W], add, N, G)
+            norm = lambda t, i: FU.NormModulate.apply(t, p[..., i * W:(i + 2) * W], g[..., i * W:(i + 2) * W], N, G)
+            h = norm(x.float(), 0)
             if self.temporal:
                 a, new = self.dense_time(h, ang, mask, cache, phys, None, ctx)
             else:                                                        # physical rows = phys (Denoiser.phys)
@@ -466,7 +553,7 @@ class Block(nn.Module):
                 a = torch.cat((ap[:, :, :N], ag, ap[:, :, N:]), 2)
             x = mix(a, 2, x)
             x = x if place is None else place(x)
-            return mix(self.down(FU.SwiGLU.apply(self.gate_up(mix(self.n2(x), 3)))), 5, x), new
+            return mix(self.down(FU.SwiGLU.apply(self.gate_up(norm(x.float(), 3)))), 5, x), new
         if isinstance(c, tuple):
             (sh1, sc1, g1, sh2, sc2, g2), mg = (self.mod(F.silu(z)).unsqueeze(2).chunk(6, -1) for z in c)
             grp = lambda t, f: torch.cat([f(t[:, :, :N], 0), f(t[:, :, N:N + G], 1), f(t[:, :, N + G:], 0)], 2)
@@ -682,7 +769,7 @@ class Denoiser(nn.Module):
     def forward(self, x, code, prev_action, memory, fix, episode, valid, place=None, pos=None, hidden=None):
         """Chunked (training) form over T frames; returns the outputs x1_hat = (p, g, v). Temporal attention: a frame
         sees itself and the previous `window` frames of its own episode (valid ones). place: the place memory's reads,
-        (layer, x) -> x (PlaceRun, or a teacher pass's PlaceRun.teacher). pos [B, T, 2]: the frames' positions (spatial
+        (layer, x) -> x (PlaceRun, or a teacher pass's PlaceReads). pos [B, T, 2]: the frames' positions (spatial
         RoPE). hidden: a list that receives the last block's tokens [B, T, NT + K, W] (the movement head's input)."""
         tok, ang = self.embed(x, memory, fix)
         c = self.conds(code, prev_action)
@@ -730,7 +817,7 @@ class Denoiser(nn.Module):
         """Streaming form for one frame per stream (T = 1) at frame position cache["t"]; cache["kv"] holds, per temporal
         layer, the keys / values of the previous <= `window` committed frames. Returns (outputs, kv of this frame);
         commit() appends them. With a list `keep`: every layer's keys / values of this frame (spatial: the physical
-        tokens'), in block order, for glimpse_step. place: this frame's place-memory reads (PlaceStream). pos [B, 1, 2]: the
+        tokens'), in block order, for glimpse_step. place: the frame's place memory (PlaceStream). pos [B, 1, 2]: the
         frame's position (spatial RoPE)."""
         tok, ang = self.embed(x, memory, fix)
         c = self.conds(code, prev_action)
@@ -750,7 +837,7 @@ class Denoiser(nn.Module):
                     keep.append(pkv)
         return self.head(tok, c), new
 
-    def glimpse_step(self, g, code, prev_action, fix, cache: dict, kept, place=None, pos=None):
+    def glimpse_step(self, g, code, prev_action, fix, cache: dict, kept, pos=None):
         """The glimpse tokens alone: the physical tokens never read them, so with the physical inputs and level held (the
         cascade's stage 2) their per-layer keys / values are those `kept` by one step(). Returns the glimpse output;
         equal to step()'s at the same inputs."""
@@ -760,12 +847,11 @@ class Denoiser(nn.Module):
         c = self.cond(code, prev_action)
         ang_t = self.time_angles(torch.tensor(float(cache["t"]), device=tok.device), pos, fix, glimpse=True)
         i = j = 0
-        for n, blk in enumerate(self.blocks):
-            hook = None if place is None else (lambda z, n=n: place(n, z))
+        for blk in self.blocks:
             if blk.temporal:
-                tok, i, j = blk(tok, c, ang_t, None, cache["kv"][i], pkv=kept[j], place=hook)[0], i + 1, j + 1
+                tok, i, j = blk(tok, c, ang_t, None, cache["kv"][i], pkv=kept[j])[0], i + 1, j + 1
             else:
-                tok, j = blk(tok, c, ang, pkv=kept[j], place=hook)[0], j + 1
+                tok, j = blk(tok, c, ang, pkv=kept[j])[0], j + 1
         shift, scale = self.final_mod(F.silu(c)).unsqueeze(2).chunk(2, -1)
         return self.out[1](self.final_norm(tok) * (1 + scale) + shift)
 
@@ -780,27 +866,29 @@ class Denoiser(nn.Module):
         return {"t": cache["t"] + 1, "kv": kv}
 
 
-# ---- the place memory (AGENT.md decision 6, current form 12-03): World-T3's test-time-training stores (arXiv
-# 2610.17434 Sec. 3.2.2, Eq. 2-6) keyed by stage A's learned location code, four stores each shared by two consecutive
-# layers, read cell by cell through the learned correspondence and the support rule. Codex's line 11-29..12-02,
-# fine-tuned into P1.5 as artifacts/experiments/20261202_t3_shared_stores (four-store arm): this is that computation,
-# checked against it in artifacts/experiments/20261203_place_canonical. ----
+# ---- the place memory (AGENT.md decision 6, current form 12-22): one append-only store of the streams' own codes, a row
+# per frame, and the denoiser's reader, which finds the sightings of each world cell by the learned location code and
+# decides from their content, order and age what to use. Codex's line 12-18..12-22 (20261218_capability_reader,
+# 20261221_phase5, 20261221_memory_runtime: the scored pass writes); the four T3 stores of AP1 world 1 run from commit
+# b9046ff5. Mamba's reader of the same experience is Association, above. ----
 
-SLOTS, NT = N + 1, N + G + 1      # value slots per frame (the 81 screen cells, each glimpse value added at its cell, and
-                                  # lighting); percept tokens per frame (the belief's memory tokens follow them)
+NT = N + G + 1                    # percept tokens per frame (the belief's memory tokens follow them)
 
 
 class Location(nn.Module):
-    """Stage A's learned location code (20261125_place_memory), frozen: every stored key is made with it. A frame's
-    phases are W x of its integrated sensed motion x; a sighting (a frame's world cell) adds the cell's learned camera
-    offset psi; two sightings match by the mean cosine of their phase differences (Code.sim). `world`: the camera
-    calibration's world cells."""
+    """Stage A's learned location code (20261125_place_memory), frozen. A frame's phases are W x of its integrated sensed
+    motion x; a sighting (a frame's world cell) adds the cell's learned camera offset psi; two sightings match by the
+    mean cosine of their phase differences. `world`: the camera calibration's world cells. calibrate() reads the code's
+    own matches into an integer address per sighting, so a cell of the world finds its sightings by equality."""
 
     def __init__(self, phases):
         super().__init__()
         self.register_buffer("W", torch.zeros(phases, 2))
         self.register_buffer("psi", torch.zeros(N, phases))
         self.register_buffer("world", torch.zeros(N, dtype=torch.bool))
+        self.register_buffer("offset", torch.zeros(N, 2, dtype=torch.long))   # a sighting's address = position + offset
+        self.register_buffer("slot", torch.full((N,), -1, dtype=torch.int32))   # each cell's index among the world cells
+        self.register_buffer("sim", torch.zeros(N, N))                  # the match of a (source, reading) pair of cells
 
     def phase(self, pos: Tensor) -> Tensor:
         with torch.autocast(pos.device.type, enabled=False):
@@ -811,248 +899,243 @@ class Location(nn.Module):
         loc = th[..., None, :] + self.psi[self.world]
         return torch.cat([loc.cos(), loc.sin()], -1)
 
+    @torch.no_grad()
+    def calibrate(self, null):
+        """Two cells show one place at the displacement where their codes match best; every pair must match above the
+        no-match score there, at no other displacement on the screen, and the pairs must agree on one offset per cell."""
+        cells, step = self.world.nonzero()[:, 0], torch.arange(1 - GRID, GRID, device=self.W.device)
+        moves = torch.cartesian_prod(step, step)
+        code = self.sightings(self.phase(moves))
+        score = code[(moves == 0).all(-1)][0] @ code.transpose(1, 2) / self.W.shape[0]       # [moves, reading, source]
+        best, at = score.max(0)
+        offset = moves[at[:, 0]]                                         # relative to the first world cell
+        if (score > null).sum() != len(cells) ** 2 or (moves[at] != offset[:, None] - offset[None]).any():
+            raise ValueError("The location code does not give every pair of world cells one displacement")
+        self.offset[cells], self.slot[cells] = offset, torch.arange(len(cells), dtype=torch.int32, device=cells.device)
+        self.sim[cells[:, None], cells[None]] = best.T
 
-class Store(nn.Module):
-    """One store's writer (World-T3 Eq. 2-3): the pose key phi_K, the feature map W1 (phi = gelu(W1 k)), the value map
-    phi_V, the write weight w (softplus of a linear map of the value, started at write_weight_init) and the prior
-    readout W2^(0) (zero: an empty store reads nothing)."""
 
-    def __init__(self, phases, width, c, m):
-        super().__init__()
-        self.phi_k = nn.Sequential(nn.Linear(2 * phases, m["pose_hidden"]), nn.GELU(), nn.Linear(m["pose_hidden"], m["key_dim"]))
-        self.W1 = nn.Linear(m["key_dim"], m["features"], bias=False)
-        self.phi_v = nn.Linear(width, c)
-        self.w_head = nn.Linear(c, 1)
-        nn.init.zeros_(self.w_head.weight)
-        nn.init.constant_(self.w_head.bias, math.log(math.expm1(m["write_weight_init"])))
-        self.W2_0 = nn.Parameter(torch.zeros(SLOTS * c, m["features"]))
+class PlaceStore:
+    """The experience store of n streams, a row per frame, append-only: each world cell's key and one value per writing
+    layer (fp16), the write's log quality, and the facts of the frame: position, life, world and, by its place in the
+    row order, time. The streams share the cursor t; the first `blank` rows stand for the frames before a stream."""
+    ROWS = {"key": 0, "quality": 0, "pos": 0, "world": -1, "life": -1}
 
+    def __init__(self, mem, n, capacity, device, blank=0):
+        loc = mem.location
+        self.slots = loc.world.nonzero()[:, 0]
+        S, half = len(self.slots), dict(device=device, dtype=torch.float16)
+        assert S and bool((loc.slot >= 0).any()), "the location code is not calibrated (train.set_location)"
+        self.offset, self.sim, self.window = loc.offset[self.slots], loc.sim[self.slots][:, self.slots].contiguous(), mem.window
+        self.key = torch.zeros(n, capacity, S, mem.H * mem.hd, **half)
+        self.value = torch.zeros(len(mem.phi_v), n, capacity, S, mem.c, **half)
+        self.quality = torch.zeros(n, capacity, device=device)
+        self.pos = torch.zeros(n, capacity, 2, dtype=torch.long, device=device)
+        self.world, self.life = (torch.full((n, capacity), -1, dtype=torch.long, device=device) for _ in range(2))
+        self.t = blank
 
-@dataclass
-class Aligned:
-    """The aligned reads of a chunk (PlaceMemory.route): per row the reading frame (lane, time), its world cell dst and
-    the donor's world cell src; per group (one read per lane, time and donor pose, sorted) the row's group, the lane
-    bounds, the read time and the donor's phases."""
-    lane: Tensor
-    time: Tensor
-    dst: Tensor
-    src: Tensor
-    group: Tensor
-    bounds: list
-    g_time: Tensor
-    g_phase: Tensor
+    def lanes(self, rows: slice):
+        """The streams `rows` alone: views, written through."""
+        z = copy.copy(self)
+        for k in self.ROWS:
+            setattr(z, k, getattr(self, k)[rows])
+        z.value = self.value[:, rows]
+        return z
+
+    def clone(self, capacity=None):
+        """A copy of its own, with room for `capacity` rows."""
+        z, t = copy.copy(self), self.t
+        extra = (capacity or self.world.shape[1]) - t
+        grow = lambda x, dim, fill: torch.cat([x.narrow(dim, 0, t), x.new_full((*x.shape[:dim], extra, *x.shape[dim + 1:]), fill)], dim)
+        for k, fill in self.ROWS.items():
+            setattr(z, k, grow(getattr(self, k), 1, fill))
+        z.value = grow(self.value, 2, 0)
+        return z
+
+    def append(self, at: slice, key, pos, world, life):
+        """The facts and keys of the frames at rows `at`; their values and quality follow, layer by layer, in the pass."""
+        self.key[:, at], self.pos[:, at], self.world[:, at], self.life[:, at] = key.detach().to(self.key.dtype), pos, world, life
+
+    @torch.no_grad()
+    def compact(self, prefix):
+        """Drop what nothing can read again: every row before the world of the next chunk's first context frame. Each
+        stream's rows move together, so ages (row differences) hold."""
+        t = self.t
+        start = (self.world[:, :t] == self.world[:, t - prefix, None]).int().argmax(1)
+        self.t = int((t - start).max())
+        for i, a in enumerate(start.tolist()):
+            to = slice(self.t - (t - a), self.t)
+            for k, fill in self.ROWS.items():
+                x = getattr(self, k)[i]
+                x[to] = x[a:t].clone()
+                x[:to.start] = fill
+            self.value[:, i, to] = self.value[:, i, a:t].clone()
+
+    def room(self, steps, prefix):
+        """Before a chunk of `steps` new frames."""
+        if self.t + steps > self.world.shape[1]:
+            self.compact(prefix)
+            if self.t + steps > self.world.shape[1]:
+                raise ValueError(f"A world of {self.t} rows and {steps} new frames exceed the store's {self.world.shape[1]}")
+
+    def state(self, prefix):
+        self.compact(prefix)
+        return {**{k: getattr(self, k)[:, :self.t].cpu() for k in self.ROWS}, "value": self.value[:, :, :self.t].cpu()}
+
+    def load(self, state):
+        self.t = state["world"].shape[1]
+        for k in self.ROWS:
+            getattr(self, k)[:, :self.t] = state[k].to(self.world.device)
+        self.value[:, :, :self.t] = state["value"].to(self.world.device)
+
+    @torch.no_grad()
+    def candidates(self, lane, row, pos, world, life, stop):
+        """Every sighting that the frames [F] (their stream, row and facts; world -1: no frame) may read, of the rows
+        before `stop`: those of the same cell of the same world, of an earlier life or older than the denoiser's window.
+        Returns Sightings' (src, where, spans)."""
+        n, cap, S, R = *self.world.shape, len(self.slots), 1 << 12       # an address within +-2047 cells
+        dev = row.device
+
+        def place(w, x, i):                                              # one id per (world, address, stream)
+            x = x[..., None, :] + self.offset + R // 2
+            return ((w[..., None] * R + x[..., 0]) * R + x[..., 1]) * n + i
+        ids = place(self.world[:, :stop], self.pos[:, :stop], torch.arange(n, device=dev)[:, None, None])
+        ids, src = (ids * cap + torch.arange(stop, device=dev)[:, None]).flatten().sort()
+        src = src + src // (stop * S) * (cap - stop) * S if stop else src
+        seen = ((self.life[lane, :stop] == life[:, None]) & (torch.arange(stop, device=dev) < row[:, None])).sum(1)
+        want = place(world, pos, lane[:, None]) * cap
+        start = torch.searchsorted(ids, want)
+        end = torch.searchsorted(ids, want + (row - seen.clamp(max=self.window))[:, None])
+        spans = torch.stack([start, (end - start) * (world >= 0)[:, None]], -1).view(-1, 2)
+        return src.int(), (lane * cap + row).int(), spans.int().contiguous()
 
 
 class PlaceMemory(nn.Module):
-    """The stores' writers, each layer's read-in W_out and per-channel gate gamma (Eq. 6, gates at zero), the exact
-    chunk solve and the cell-by-cell read (AGENT.md decision 6, items 2-5)."""
+    """What the denoiser writes and how it reads (AGENT.md decision 6). Written: at the first of each pair of layers, a
+    value per world cell, the pass's own coarse token plus the glimpse's at its cell (the one-pass writer). Read: at the
+    same layers, each world cell's token asks its sightings; score = (key + clock) . query + log quality, where the key
+    is made of what was sensed, the clock of the sighting's log age and code match, and the quality is the signal the
+    value was computed at. Two softmax heads with a learned empty answer, two stick-breaking heads from the newest
+    sighting back (Tan et al. 2024). Both layers of the pair add the read through their own read-in and per-channel
+    gate, started at zero."""
 
     def __init__(self, cfg):
         super().__init__()
-        m, d = cfg["memory"], cfg["denoiser"]
-        assert d["layers"] % m["stores"] == 0 and m["window"] == d["temporal_window"]
-        self.c, self.lam, self.window, self.recent = m["value_channels"], m["lambda"], m["window"], m["recent"]
+        m, d, pc, sc = cfg["memory"], cfg["denoiser"], cfg["perception"], cfg["edm"]["shortcut"]
+        r, W = m["reader"], d["width"]
+        assert d["layers"] % m["stores"] == 0 and m["window"] == d["temporal_window"] and r["head_dim"] == m["value_channels"]
+        self.c, self.H, self.hd, self.soft, self.window = m["value_channels"], r["heads"], r["head_dim"], r["softmax_heads"], m["window"]
+        self.share, self.actions = d["layers"] // m["stores"], cfg["data"]["actions"]   # layers per read
         self.null = m["null_score"]
-        self.share = d["layers"] // m["stores"]                          # consecutive layers per store; the first writes
+        self.context = math.log(sc["ramp"][0] * sc["context_signal"] / sc["k_max"] + sc["ramp"][1])   # life's quality
         self.location = Location(m["phases"])
-        self.stores = nn.ModuleList([Store(m["phases"], d["width"], self.c, m) for _ in range(m["stores"])])
-        self.read_in = nn.ModuleList([nn.Linear(self.c, d["width"], bias=False) for _ in range(d["layers"])])
-        self.gate = nn.ParameterList([nn.Parameter(torch.zeros(d["width"])) for _ in range(d["layers"])])
+        self.phi_v = nn.ModuleList([nn.Linear(W, self.c) for _ in range(m["stores"])])
+        self.where = nn.Embedding(N, r["where_dim"])
+        sensed = pc["periphery"]["token_dim"] + pc["lighting"]["dim"] + 2 + self.actions + 1 + 1 + r["where_dim"]
+        self.key = nn.Sequential(nn.Linear(sensed, r["key_hidden"]), nn.SiLU(), nn.Linear(r["key_hidden"], self.H * self.hd))
+        self.clock = nn.Sequential(nn.Linear(2, r["clock_hidden"]), nn.SiLU(), nn.Linear(r["clock_hidden"], self.H * self.hd))
+        self.query = nn.Sequential(nn.LayerNorm(W), nn.Linear(W, self.H * self.hd))
+        self.miss = nn.Linear(self.H * self.hd, self.H)
+        self.output = nn.Parameter(torch.eye(self.c).repeat(m["stores"], self.H, 1, 1) / self.H)   # the heads' mean
+        self.read_in = nn.ModuleList([nn.Linear(self.c, W, bias=False) for _ in range(d["layers"])])
+        self.gate = nn.ParameterList([nn.Parameter(torch.zeros(W)) for _ in range(d["layers"])])
+        # The clock is evaluated at a few points and interpolated over every age in the kernel: Chebyshev nodes in log
+        # age at the centre match, and the match's slope at fewer nodes (Codex, 20261221_memory_runtime/fast.py).
+        ages, slopes, limit = r["clock_nodes"], r["clock_slope_nodes"], r["clock_limit"]
+        top, x = math.log(limit), torch.arange(limit + 1, dtype=torch.float64).clamp(min=1).log()
+        node = lambda n: torch.cos((torch.arange(n, dtype=torch.float64) + 0.5) * math.pi / n)
+        poly = lambda y, n: torch.cos(torch.arange(n) * y.clamp(-1, 1).acos()[:, None])       # T_0 .. T_(n - 1)
+        fit = lambda n: poly(2 * x / top - 1, n) @ torch.linalg.inv(poly(node(n), n))
+        lo, self.centre, hi = r["clock_match"]
+        self.ages, age = ages, lambda n: (node(n) + 1) * top / 2
+        points = torch.stack([torch.cat([age(ages), age(slopes), age(slopes)]),
+                              torch.tensor([self.centre] * ages + [hi] * slopes + [lo] * slopes, dtype=torch.float64)], 1)
+        self.span = hi - lo
+        self.register_buffer("clock_points", points.float(), persistent=False)
+        self.register_buffer("clock_basis", torch.cat([fit(ages), fit(slopes)], 1).float().contiguous(), persistent=False)
 
-    def feature(self, s, th):
-        """Phases [..., PH] -> store s's key features phi [..., D] (fp32, outside autocast)."""
-        st = self.stores[s]
-        return F.gelu(st.W1(st.phi_k(torch.cat([th.cos(), th.sin()], -1))))
+    def match(self, sim):
+        """A code match as the clock reads it (Codex, 20261218_phase2): the calibrated pairs lie in 0.94 .. 1.0."""
+        return 5 * (sim - 0.8)
 
-    def value(self, s, h, fix):
-        """Hidden states [B, T, NT, W] -> values [B, T, SLOTS c]: phi_V per token, each glimpse token's added at its cell."""
-        v = self.stores[s].phi_v(h)
-        cells = v[:, :, :N].scatter_add(2, window(fix)[..., None].expand(-1, -1, -1, v.shape[-1]), v[:, :, N:N + G])
-        return torch.cat([cells, v[:, :, N + G:NT]], 2).float().flatten(2)
-
-    def weight(self, s, val):
-        return F.softplus(self.stores[s].w_head(val.unflatten(-1, (SLOTS, self.c)).mean(2)))[..., 0] + 1e-4
-
-    def tokens(self, m, fix):
-        """Reads [B, T, SLOTS c] -> per percept token [B, T, NT, c] (a glimpse token reads its cell)."""
-        m = m.unflatten(-1, (SLOTS, self.c))
-        return torch.cat([m[:, :, :N], m[:, :, :N].gather(2, window(fix)[..., None].expand(-1, -1, -1, self.c)), m[:, :, N:]], 2)
-
-    def inject(self, i, x, r):
-        """World-T3 Eq. 6 at layer i: x <- x + gamma (.) W_out m on the percept tokens (the 9 of a glimpse-only pass)."""
-        if x.shape[2] == G:
-            return x + (self.gate[i] * self.read_in[i](r[:, :, N:N + G].to(x.dtype))).to(x.dtype)
-        res = (self.gate[i] * self.read_in[i](r.to(x.dtype))).to(x.dtype)
-        return torch.cat([x[:, :, :NT] + res, x[:, :, NT:]], 2)
-
-    def empty(self, n, prefix, device):
-        """The carried state of n streams with nothing written: per store the information-form covariance P (fp64: its
-        eigenvalues span ~0.05..1 / lambda and repeated poses cancel) and Wd (Eq. 4's recursion run from a zero base:
-        the readout is lambda W2^(0) P + Wd with the current W2^(0)); the store's episode; the frames pending a write,
-        the last window + prefix (hidden states per store in bf16, fixation, position, validity, episode, write scale);
-        and the sightings since the store's start (episode, time, position; episode -1 = none)."""
-        S, D, E = len(self.stores), self.stores[0].W1.out_features, self.window + prefix
-        width = self.read_in[0].out_features
-        return {"P": (torch.eye(D, device=device, dtype=torch.float64) / self.lam).expand(n, S, D, D).contiguous(),
-                "Wd": torch.zeros(n, S, SLOTS * self.c, D, device=device),
-                "uid": torch.full((n,), -1, dtype=torch.long, device=device),
-                "pend_h": torch.zeros(n, S, E, NT, width, device=device, dtype=torch.bfloat16),
-                "pend_fix": torch.ones(n, E, 2, dtype=torch.long, device=device),
-                "pend_pos": torch.zeros(n, E, 2, dtype=torch.long, device=device),
-                "pend_ok": torch.zeros(n, E, dtype=torch.bool, device=device),
-                "pend_uid": torch.full((n, E), -1, dtype=torch.long, device=device),
-                "pend_scale": torch.ones(n, E, device=device),
-                "seen": torch.full((n, 0, 4), -1, dtype=torch.long, device=device)}
-
-    def solve(self, s, keys, vals, wts, wrote, euid, uid, valid, st, q, js):
-        """Store s over a chunk, World-T3's Eq. 3-4 exactly in one factorisation (Codex's prefix solve,
-        20261128_t3_eight_banks). Writes a = 0..E-1 (the pending frames, then the chunk's new ones), write a made at step
-        a + 1 where `wrote`; frame j reads every write a + 1 <= j of its own episode. The writes form one
-        observation-space system K = Phi P Phi^T + diag(1 / w), block-diagonal by episode; the leading blocks of its
-        Cholesky factor factor every past-only system. keys [B, E, D], vals [B, E, dv], wts / wrote / euid [B, E]; uid /
-        valid [B, L] of the reading frames; st the carried {P, Wd, uid}; q [B, L, D] the read keys. Returns the reads at
-        q [B, L, dv], the state after step js (the next chunk's frame 0, detached) and the factors of the read at any
-        key (read)."""
-        W0, lam, dev = self.stores[s].W2_0, self.lam, keys.device
-        Dm, E, L = keys.shape[2], keys.shape[1], uid.shape[1]
-        Pc, Wdc = st["P"], st["Wd"]
-        Wc = W0 @ (lam * Pc).float() + Wdc                               # the carried readout with the current prior
-        cw, cr = euid == st["uid"][:, None], uid == st["uid"][:, None]   # writes / reads in the carried episode
-        f = keys * wrote[..., None]
-        f64 = f.double().transpose(1, 2)                                 # P phi in fp64 (fp32 made K indefinite)
-        PH = torch.where(cw[:, None, :], Pc @ f64, f64 / lam)
-        K = (f.double() @ PH) * (euid[:, :, None] == euid[:, None, :])
-        K = 0.5 * (K + K.transpose(1, 2)) + torch.diag_embed(torch.where(wrote, 1 / wts, torch.ones_like(wts)).double())
-        Lo, info = torch.linalg.cholesky_ex(K)
-        if bool(info.any()):
-            raise FloatingPointError(f"store {s}: innovation not positive definite")
-        base = torch.where(cw[..., None], f @ Wc.transpose(1, 2), f @ W0.T)     # W_base(a) phi_a
-        U = torch.linalg.solve_triangular(Lo, PH.transpose(1, 2), upper=False).transpose(1, 2)        # [B, D, E]
-        R = torch.linalg.solve_triangular(Lo, ((vals - base) * wrote[..., None]).double(), upper=False)
-        step, ext = torch.arange(L, device=dev), torch.arange(E, device=dev)
-        vis = (ext[None, :] + 1 <= step[:, None])[None] & wrote[:, None, :] & (euid[:, None, :] == uid[:, :, None])
-        m = torch.where(cr[..., None], q @ Wc.transpose(1, 2), q @ W0.T) + ((q @ U.float()) * vis) @ R.float()
-        factors = {"base": W0, "carried": Wc, "use_carry": cr, "up": U.float(), "residual": R.float(), "visible": vis}
-        with torch.no_grad():
-            s_uid = torch.where(valid[:, js], uid[:, js], st["uid"])
-            sel = wrote & (ext[None] + 1 <= js) & (euid == s_uid[:, None])
-            Us = U * sel[:, None, :]
-            cs = (s_uid == st["uid"])[:, None, None]
-            Pn = torch.where(cs, Pc, torch.eye(Dm, device=dev, dtype=torch.float64) / lam) - Us @ Us.transpose(1, 2)
-            Pn = 0.5 * (Pn + Pn.transpose(1, 2))
-            W2n = torch.where(cs, Wc, W0.expand_as(Wc)) + (R * sel[..., None]).transpose(1, 2).float() @ U.transpose(1, 2).float()
-            Wdn = W2n - W0 @ (lam * Pn).float()                          # Codex's update_values form, then the split
-        return m * valid[..., None], {"P": Pn, "Wd": Wdn.detach(), "uid": s_uid}, factors
-
-    def read(self, s, f, a: Aligned):
-        """Store s read at the donor poses, at the donor cells' slots: one evaluation per (lane, time, donor) from the
-        chunk's factors f (solve)."""
-        q, out = self.feature(s, a.g_phase), []
-        for lane, lo, hi in a.bounds:
-            t, h = a.g_time[lo:hi], q[lo:hi]
-            mix = (h @ f["up"][lane]) * f["visible"][lane, t]
-            base = torch.where(f["use_carry"][lane, t, None], h @ f["carried"][lane].T, h @ f["base"].T)
-            out.append(base + mix @ f["residual"][lane])
-        return torch.cat(out).unflatten(-1, (SLOTS, self.c))[a.group, a.src]
+    def clock_nodes(self):
+        """The clock's coefficients on clock_basis [modes, H, hd]."""
+        y, a = self.clock(self.clock_points), self.ages
+        s = (len(y) - a) // 2
+        return torch.cat([y[:a], (y[a:a + s] - y[a + s:]) / self.span]).view(-1, self.H, self.hd)
 
     @torch.no_grad()
-    @torch.autocast("cuda", enabled=False)                               # scores in fp32: bf16 changes the route
-    def route(self, seen, uid, ts, pos, valid):
-        """Decision 6 item 4 for the frames [B, L] (episode uid, time ts, position pos [B, L, 2], valid) given each
-        stream's sightings since its store's start, seen [B, E, 4] (episode, time, position; episode -1 = none). Returns
-        whether each frame's own pose was first seen at least window + 1 frames earlier (the native read is supported)
-        [B, L], and the aligned reads (Aligned, or None): every world cell whose best match among the poses first seen in
-        time and their world cells passes the null and is at least as good as every sighting of the last `recent`
-        frames (exact ties route: 20261203_tie_rule). The bookkeeping runs for all streams at once, padded per stream:
-        a host sync per stream and frame made the per-stream loop S1's bottleneck (20261216_s1_replay_speed). The scores
-        keep their per-stream expressions and shapes, so the route is bit-identical to that loop."""
-        loc, lag, dev, B = self.location, self.window + 1, seen.device, len(seen)
-        cells, supported = loc.world.nonzero()[:, 0], torch.zeros_like(valid)
-        keep = seen[..., 0] >= 0
-        sb, e = torch.arange(B, device=dev)[:, None].expand_as(keep)[keep], seen[keep]   # sightings, stream-major
-        qb, ql = valid.nonzero(as_tuple=True)                                            # frames, stream-major
-        if not len(e) or not len(qb):
-            return supported, None
-        poses, inv = torch.unique(torch.cat([sb[:, None], e[:, [0, 2, 3]]], 1), dim=0, return_inverse=True)
-        first = torch.full((len(poses),), torch.iinfo(torch.long).max, device=dev).scatter_reduce(0, inv, e[:, 1], "amin")
-        pb = poses[:, 0]
-        nU, nE, nQ = (torch.bincount(x, minlength=B) for x in (pb, sb, qb))
-        mU, mE, mQ = torch.stack([nU.max(), nE.max(), nQ.max()]).tolist()
-        iu, ie, iq = (torch.arange(len(x), device=dev) - (n.cumsum(0) - n)[x] for x, n in ((pb, nU), (sb, nE), (qb, nQ)))
-        pad = lambda x, b, i, m: torch.zeros((B, m, *x.shape[1:]), dtype=x.dtype, device=dev).index_put_((b, i), x)
-        P_ep, P_xy, P_first, P_ok = (pad(x, pb, iu, mU) for x in (poses[:, 1], poses[:, 2:], first, pb >= 0))
-        S_ep, S_t, S_u, S_ok = (pad(x, sb, ie, mE) for x in (e[:, 0], e[:, 1], iu[inv], sb >= 0))
-        Q_u, Q_t, Q_p, Q_l, Q_ok = (pad(x, qb, iq, mQ) for x in (uid[qb, ql], ts[qb, ql], pos[qb, ql], ql, qb >= 0))
-        old = (P_ep[:, None] == Q_u[..., None]) & (P_first[:, None] <= Q_t[..., None] - lag) & P_ok[:, None] & Q_ok[..., None]
-        near = ((S_ep[:, None] == Q_u[..., None]) & (S_t[:, None] < Q_t[..., None])
-                & (S_t[:, None] >= Q_t[..., None] - self.recent) & S_ok[:, None])
-        recent = torch.zeros((B, mQ, mU), device=dev).scatter_add_(2, S_u[:, None].expand(-1, mQ, -1), near.float()) > 0
-        supported[qb, ql] = (old & (P_xy[:, None] == Q_p[:, :, None]).all(-1)).any(-1)[qb, iq]
-        hb, hq = old.any(-1).nonzero(as_tuple=True)                    # frames with poses first seen in time
-        if not len(hb) or not len(cells):
-            return supported, None
-        ends, nU = torch.stack([torch.bincount(hb, minlength=B).cumsum(0), nU]).tolist()
-        found, w = [], len(cells)
-        for b in range(B):
-            q, U = hq[(ends[b - 1] if b else 0):ends[b]], nU[b]
-            if not len(q):
-                continue
-            a, c = loc.sightings(loc.phase(Q_p[b, q])), loc.sightings(loc.phase(P_xy[b, :U]))   # [Q, w, 2 PH], [U, w, 2 PH]
-            n = max(1, 2 ** 24 // (a.shape[0] * a.shape[1] * c.shape[1]))   # poses per block: the score's memory bounded
-            val, src = zip(*[(a.flatten(0, 1) @ c[u:u + n].flatten(0, 1).T / loc.W.shape[0]).unflatten(0, a.shape[:2])
-                             .unflatten(-1, (-1, c.shape[1])).max(-1) for u in range(0, len(c), n)])
-            val, src = torch.cat(val, -1), torch.cat(src, -1)            # [Q, w, U]: the best world cell of each pose
-            best, donor = val.masked_fill(~old[b, q, :U][:, None], -math.inf).max(-1)
-            rival = val.masked_fill(~recent[b, q, :U][:, None], -math.inf).amax(-1)
-            ok = (best.double() > self.null) & (best >= rival)
-            found.append((torch.stack([torch.full_like(donor, b), Q_l[b, q, None].expand(-1, w), cells.expand_as(donor),
-                                       cells[src.gather(-1, donor[..., None])[..., 0]], P_first[b, donor],
-                                       P_xy[b, donor, 0], P_xy[b, donor, 1]], -1).flatten(0, 1), ok.flatten()))
-        rows = torch.cat([r for r, _ in found])[torch.cat([k for _, k in found])]
-        if not len(rows):
-            return supported, None
-        key, group = torch.unique(rows[:, [0, 1, 4]], dim=0, return_inverse=True)       # (lane, time, donor's first time)
-        at = torch.full((len(key),), len(rows), device=dev).scatter_reduce(0, group, torch.arange(len(rows), device=dev), "amin")
-        lanes, counts = torch.unique_consecutive(key[:, 0], return_counts=True)
-        ends = counts.cumsum(0).tolist()
-        bounds = [(l, e - c, e) for l, c, e in zip(lanes.tolist(), counts.tolist(), ends)]
-        return supported, Aligned(rows[:, 0], rows[:, 1], rows[:, 2], rows[:, 3], group, bounds, key[:, 1],
-                                  loc.phase(rows[at, 5:7]))
+    def clock_error(self):
+        """The interpolated clock's largest departure from the clock itself over every age and calibrated match, relative
+        to the clock's root mean square: the interpolation holds only while the learned clock stays smooth."""
+        slots = self.location.world
+        sim = self.match(self.location.sim[slots][:, slots].unique())
+        sim = sim[torch.linspace(0, len(sim) - 1, 16, device=sim.device).long()]
+        age = torch.arange(1, len(self.clock_basis), device=sim.device)
+        with torch.autocast(sim.device.type, enabled=False):
+            exact = self.clock(torch.stack(torch.broadcast_tensors(age.float().log()[:, None], sim), -1))
+            b = self.clock_basis[1:, None].expand(-1, len(sim), -1).clone()
+            b[..., self.ages:] *= (sim - self.centre)[:, None]
+            near = b @ self.clock_nodes().flatten(1)
+        return float((near - exact).abs().max() / exact.square().mean().sqrt())
 
-    def run(self, state, pos, ts, fix, uid, valid, prefix):
-        return PlaceRun(self, state, pos, ts, fix, uid, valid, prefix)
+    def store(self, n, capacity, device, blank=0):
+        return PlaceStore(self, n, capacity, device, blank)
 
-    def chunk(self, s, h, run):
-        """Store s at its writing layer inside a chunk's pass: writes the frames leaving the window (h [B, L, NT, W], this
-        layer's hidden states after its attention, detached; the pending frames' from the carried state) and reads every
-        frame cell by cell (decision 6 item 4). Returns the reads [B, L, SLOTS c]."""
-        st, P, L = run.state, run.prefix, run.uid.shape[1]
-        js, dev, joined = L - P, h.device, lambda a, b: torch.cat([a, b[:, P:]], 1)
-        eh = joined(st["pend_h"][:, s].to(h.dtype), h)
-        efix, epos, eok, euid = (joined(st["pend_" + k], v) for k, v in
-                                 (("fix", run.fix), ("pos", run.pos), ("ok", run.valid), ("uid", run.uid)))
-        with torch.autocast(dev.type, enabled=False):
-            keys, q = self.feature(s, self.location.phase(epos)), self.feature(s, self.location.phase(run.pos))
-        vals = self.value(s, eh, efix)                                   # under the pass's autocast, as the layer
-        with torch.autocast(dev.type, enabled=False):
-            wts = self.weight(s, vals) * (1 if run.scale is None else joined(st["pend_scale"], run.scale))
-            nxt = torch.arange(eh.shape[1], device=dev) + 1              # the step that writes pending frame a
-            j = nxt.clamp(max=L - 1)
-            wrote = eok & (nxt < L)[None] & run.valid[:, j] & (run.uid[:, j] == euid)
-            m, run.snaps[s], f = self.solve(s, keys, vals, wts, wrote, euid, run.uid, run.valid,
-                                            {"P": st["P"][:, s], "Wd": st["Wd"][:, s], "uid": st["uid"]}, q, js)
-            m = m.unflatten(-1, (SLOTS, self.c))
-            if run.aligned is not None:
-                a = run.aligned
-                m = m.clone()
-                m[a.lane, a.time, a.dst] = self.read(s, f, a)
-        empty = (q @ self.stores[s].W2_0.T).unflatten(-1, (SLOTS, self.c))   # under the pass's autocast, as trained
-        run.pend[s] = h[:, js - self.window:].detach().to(torch.bfloat16)
-        return torch.where(run.unsupported[..., None], empty, m).flatten(-2)
+    def sight(self, P: Percept, motion, prev_action, slots):
+        """Each world cell's key [B, T, S, H hd] from what was sensed: its coarse token, whether the glimpse covered it,
+        the lighting, the sensed step into the frame, the command before it (-1: none) and which cell it is. Detached
+        percepts: the encoder learns nothing from the memory (losses.stop_gradient)."""
+        look = P.p.new_zeros(*P.p.shape[:2], N).scatter(-1, window(P.fix), 1.)[:, :, slots]
+        frame = torch.cat([P.v.detach().float(), motion.float(), F.one_hot(prev_action + 1, self.actions + 1).float()], -1)
+        p = P.p.detach()[:, :, slots].float()
+        return self.key(torch.cat([p, frame[:, :, None].expand(-1, -1, len(slots), -1), look[..., None].float(),
+                                   self.where(slots).expand(*p.shape[:3], -1)], -1))
+
+    def value(self, s, h, fix, slots):
+        """Hidden states [B, T, >= N + G, W] -> each world cell's value [B, T, S, c]: phi_V of its token, each glimpse
+        token's added at its cell."""
+        v = self.phi_v[s](h[:, :, :N + G])
+        v = v[:, :, :N].scatter_add(2, window(fix)[..., None].expand(-1, -1, -1, self.c), v[:, :, N:])
+        return v[:, :, slots]
+
+    def read(self, s, x, store: PlaceStore, index, *fresh):
+        """The frames x [B, T, n, W] at read s: every world cell's read [B, T, S, c] of its candidates `index`; fresh: the
+        chunk's own keys and values, attached."""
+        q = self.query(x[:, :, store.slots].float().flatten(0, 2))
+        empty = self.miss(q).contiguous()
+        with torch.autocast(x.device.type, enabled=False):
+            q = q.view(-1, self.H, self.hd).contiguous()
+            z = torch.einsum("nhd,khd->nhk", q.float(), self.clock_nodes()).contiguous()
+            y = FU.Sightings.apply(q, z, empty, store.key.flatten(0, 2), store.value[s].flatten(0, 2), *index,
+                                   self.match(store.sim), store.quality.flatten(), self.clock_basis, self.centre, self.ages,
+                                   self.soft, x.shape[1], *fresh)
+        return torch.einsum("qhj,hkj->qk", y, self.output[s]).view(*x.shape[:2], len(store.slots), self.c)
+
+    def inject(self, i, x, r):
+        """x <- x + gamma (.) W_out r at layer i, on the world cells' coarse tokens."""
+        r, slot = self.read_in[i](r), self.location.slot
+        if FU.bf16_autocast(x) and x.dtype == torch.float32 and x.is_contiguous() and r.dtype == torch.bfloat16:
+            return FU.Inject.apply(x, r.contiguous(), self.gate[i], slot)
+        add = (r * self.gate[i])[:, :, slot.clamp(min=0).long()] * (slot >= 0)[:, None]
+        return torch.cat([x[:, :, :N] + add.to(x.dtype), x[:, :, N:]], 2)
+
+    def run(self, store: PlaceStore, P: Percept, c: dict, prefix):
+        """A chunk c of the store's streams (data.gather's fields [B, L]; the first `prefix` frames context only, already
+        stored) whose new frames' percepts are P: their facts and keys are appended here, their values by the pass that
+        reads (PlaceRun). The caller advances store.t once every stream's rows are written."""
+        t, new = store.t, c["valid"].shape[1] - prefix
+        world, life, pos = c["world"].masked_fill(~c["valid"], -1), c["episode"], c["position"]
+        motion = (pos[:, prefix:] - pos[:, prefix - 1:-1]) * ~c["first"][:, prefix:, None]
+        key = self.sight(P, motion, c["prev_action"][:, prefix:], store.slots).to(store.key.dtype)
+        store.append(slice(t, t + new), key, pos[:, prefix:], world[:, prefix:], life[:, prefix:])
+        row = torch.arange(t - prefix, t + new, device=pos.device).expand_as(world)
+        lane = torch.arange(len(world), device=pos.device)[:, None].expand_as(world)
+        return PlaceRun(self, store, lane, row, pos, world, life, t + new, c["fixation"], key)
 
 
 class PlaceReads:
-    """Per-store read tokens [B, T, NT, c] that each layer adds through its own read-in (Eq. 6)."""
+    """The reads [B, T, S, c] per pair of layers that each layer adds through its own read-in."""
     scale = None
 
     def __init__(self, mem, reads):
@@ -1067,176 +1150,89 @@ class PlaceReads:
 
 
 class PlaceRun(PlaceReads):
-    """A chunk of streams [B, L] (the first `prefix` frames context only) through the place memory, in the training
-    pass or in its context role (place_context): the route and support first, from the carried sightings and the
-    chunk's own; then each store is written and read once, at its writing layer, from that pass's hidden states (the
-    one-pass writer), outside any activation-checkpoint replay. `scale` [B, L]: the write weights' scale (training:
-    each frame's physical ramp weight; None in the context role)."""
+    """One pass over frames [B, T] of the store's streams (their stream `lane`, row and facts): each read is made once,
+    from that pass's hidden states, outside any activation-checkpoint replay. With `key`, the last frames are the chunk's
+    new ones, written by the same pass before they are read; `scale` [B, T] is then the pass's signal ramp, stored as the
+    values' quality (None: a pass in its context role)."""
 
-    def __init__(self, mem, state, pos, ts, fix, uid, valid, prefix):
+    def __init__(self, mem, store, lane, row, pos, world, life, stop, fix=None, key=None):
         super().__init__(mem, {})
-        self.state, self.pos, self.ts, self.fix, self.uid, self.valid, self.prefix = state, pos, ts, fix, uid, valid, prefix
-        self.snaps, self.pend = {}, {}
-        new = torch.cat([uid[..., None], ts[..., None], pos], -1)[:, prefix:].masked_fill(~valid[:, prefix:, None], -1)
-        self.seen = torch.cat([state["seen"], new], 1)
-        supported, self.aligned = mem.route(self.seen, uid, ts, pos, valid)
-        self.unsupported = (valid & ~supported)[..., None] & F.pad(mem.location.world, (0, 1))   # lighting: not world
-        if self.aligned is not None:
-            self.unsupported[self.aligned.lane, self.aligned.time, self.aligned.dst] = False
+        self.store, self.fix, self.key = store, fix, key
+        self.index = store.candidates(*(z.flatten(0, 1) for z in (lane, row, pos, world, life)), stop)
 
     def __call__(self, i, x):
         s = i // self.mem.share
         if s not in self.reads:
             with torch.autograd.graph.saved_tensors_hooks(torch.Tensor.detach, lambda t: t):
-                self.reads[s] = self.mem.tokens(self.mem.chunk(s, x[:, :, :NT].detach(), self), self.fix)
+                fresh = () if self.key is None else self.write(s, x.detach())
+                self.reads[s] = self.mem.read(s, x, self.store, self.index, *fresh)
         return super().__call__(i, x)
 
-    def next_state(self):
-        """The state after the chunk's frame L - P - 1 (the next chunk starts at frame L - P), detached; the sightings
-        kept are those of the episodes still pending."""
-        S, tail = len(self.mem.stores), slice(self.uid.shape[1] - self.prefix - self.mem.window, None)
-        keep = (self.seen[..., :1] == self.uid[:, None, tail]).any(-1) & (self.seen[..., 0] >= 0)
-        order = torch.sort((~keep).int(), dim=1, stable=True).indices
-        seen = self.seen.gather(1, order[..., None].expand(-1, -1, 4))[:, :int(keep.sum(1).max())]
-        seen = seen.masked_fill(~keep.gather(1, order)[:, :seen.shape[1], None], -1)
-        return {"P": torch.stack([self.snaps[s]["P"] for s in range(S)], 1),
-                "Wd": torch.stack([self.snaps[s]["Wd"] for s in range(S)], 1), "uid": self.snaps[0]["uid"],
-                "pend_h": torch.stack([self.pend[s] for s in range(S)], 1), "pend_fix": self.fix[:, tail],
-                "pend_pos": self.pos[:, tail], "pend_ok": self.valid[:, tail], "pend_uid": self.uid[:, tail],
-                "pend_scale": torch.ones_like(self.ts[:, tail], dtype=torch.float32) if self.scale is None else self.scale[:, tail],
-                "seen": seen}
-
-
-def place_put(state, rows, new):
-    """A microbatch's new place-memory state written back into every stream's (the sightings re-padded)."""
-    n = max(state["seen"].shape[1], new["seen"].shape[1])
-    pad = lambda z: F.pad(z, (0, 0, 0, n - z.shape[1]), value=-1)
-    state["seen"] = pad(state["seen"])
-    for k, v in new.items():
-        state[k][rows] = pad(v) if k == "seen" else v
-    state["seen"] = state["seen"][:, :int((state["seen"][..., 0] >= 0).sum(1).max())]
+    def write(self, s, x):
+        new, st = self.key.shape[1], self.store
+        at, v = slice(st.t, st.t + new), self.mem.value(s, x[:, -new:], self.fix[:, -new:], st.slots).to(st.value.dtype)
+        st.value[s][:, at] = v.detach()
+        if s == 0:
+            st.quality[:, at] = self.mem.context if self.scale is None else self.scale[:, -new:].log()
+        return (self.key, v) if torch.is_grad_enabled() else ()
 
 
 class PlaceStream(PlaceReads):
-    """The place memory of live or dreamed streams, one frame at a time (decision 6; the controlled dreams' Stream,
-    20261130_t3_integrated/dream.py): read() writes the frame leaving the window and reads this one cell by cell; the
-    denoiser's passes add the reads; during the context pass (context_pass) the writing layers' hidden states are kept
-    and commit() makes them a pending write. fork(): copy-on-write, for dreams (real entries never change)."""
+    """Live or dreamed streams, one frame at a time: read() places the frame, every denoiser pass then makes its own reads
+    from its hidden states, and the context pass (context_pass) commits the frame's row. fork(): the same past, copied on
+    its first write (a dream never changes the real entries). pick(): the same frame of chosen streams, read only."""
 
-    def __init__(self, mem, n, device):
+    def __init__(self, mem, n, device, capacity=256):
         super().__init__(mem, {})
-        self._prior = torch.stack([store.W2_0.detach() for store in mem.stores])
-        self._prior_stamp = self._prior_versions()
-        width = self._prior.shape[-1]
-        self._initial_precision = torch.eye(width, dtype=torch.float64, device=device) / mem.lam
-        self.P = self._initial_precision.expand(n, len(mem.stores), width, width)
-        self.W = self._prior.expand(n, -1, -1, -1)
-        self.uid = torch.full((n,), -1, dtype=torch.long, device=device)
-        self.seen = torch.empty((n, 0, 4), dtype=torch.long, device=device)
-        self.pending, self.capture, self.values = [], None, None
-
-    def _prior_versions(self):
-        # Inference tensors created inside inference_mode have no version counter.
-        try:
-            return tuple((id(store.W2_0), store.W2_0._version) for store in self.mem.stores)
-        except RuntimeError:
-            return None
-
-    def _sync_prior(self):
-        stamp = self._prior_versions()
-        if stamp is not None and stamp == self._prior_stamp:
-            return
-        current = torch.stack([store.W2_0.detach() for store in self.mem.stores])
-        if stamp is not None or not torch.equal(current, self._prior):
-            self.W = self.W + (current - self._prior) @ (self.mem.lam * self.P).float()
-        self._prior, self._prior_stamp = current, stamp
-
-    @property
-    @torch.no_grad()
-    def Wd(self):
-        """Data-only component in the chunk solver's state convention, for diagnostics."""
-        with torch.autocast(self.P.device.type, enabled=False):
-            return self.W - self._prior @ (self.mem.lam * self.P).float()
+        self.rows, self.owned, self.whole, self.capture = mem.store(n, capacity, device), True, True, None
+        self.lane = torch.arange(n, device=device)
 
     def fork(self):
         z = copy.copy(self)
-        z.pending = list(self.pending)
+        z.rows, z.owned, z.reads = copy.copy(self.rows), False, {}
         return z
 
-    @torch.no_grad()
-    def read(self, pos, ts, uid, fix):
-        """Apply the eligible write by rank-one RLS and read the current view and its aligned donors."""
-        mem = self.mem
-        self.frame = pos, ts, uid
-        leaving = self.pending.pop(0) if len(self.pending) > mem.window else None
-        supported, aligned = mem.route(self.seen, uid, ts, pos, torch.ones_like(uid, dtype=torch.bool))
-        unsupported = (~supported)[..., None] & F.pad(mem.location.world, (0, 1))
-        with torch.autocast(pos.device.type, enabled=False):
-            self._sync_prior()
-            reset = self.uid != uid[:, 0]
-            if bool(reset.any()):
-                self.P = torch.where(reset[:, None, None, None], self._initial_precision, self.P)
-                self.W = torch.where(reset[:, None, None, None], self._prior, self.W)
-            if leaving is not None:
-                keys, values, weights = (torch.stack(column, 1).squeeze(2) for column in zip(*leaving[0]))
-                valid = (leaving[1] == uid)[:, 0]
-                pk = (self.P @ keys.double()[..., None]).squeeze(-1)
-                scale = (weights.double().reciprocal() + (keys.double() * pk).sum(-1)).rsqrt() * valid[:, None]
-                # P' = P - hhᵀ. Factoring the gain symmetrically preserves FP64 covariance symmetry.
-                h = pk * scale[..., None]
-                residual = (values - (self.W @ keys[..., None]).squeeze(-1)) * scale.float()[..., None]
-                self.W = torch.baddbmm(self.W.flatten(0, 1), residual.flatten(0, 1)[:, :, None],
-                                       h.float().flatten(0, 1)[:, None, :]).reshape_as(self.W)
-                self.P = torch.baddbmm(self.P.flatten(0, 1), h.flatten(0, 1)[:, :, None],
-                                       h.flatten(0, 1)[:, None, :], alpha=-1).reshape_as(self.P)
-            self.uid = uid[:, 0]
-            phase = mem.location.phase(pos)[:, 0]
-            query = torch.stack([mem.feature(s, phase) for s in range(len(mem.stores))], 1)
-            reads = (self.W @ query[..., None]).squeeze(-1).transpose(0, 1).unflatten(-1, (SLOTS, mem.c))
-            if aligned is not None:
-                donor = torch.stack([mem.feature(s, aligned.g_phase) for s in range(len(mem.stores))])
-                blocks = [torch.bmm(donor[:, lo:hi], self.W[lane].transpose(1, 2))
-                          for lane, lo, hi in aligned.bounds]
-                cells = torch.cat(blocks, 1).unflatten(-1, (SLOTS, mem.c))
-                reads[:, aligned.lane, aligned.dst] = cells[:, aligned.group, aligned.src]
-                unsupported[aligned.lane, aligned.time, aligned.dst] = False
-        # Unsupported cells use the native prior at the caller's autocast precision.
-        empty = torch.bmm(query.transpose(0, 1), self._prior.transpose(1, 2)).unflatten(-1, (SLOTS, mem.c))
-        reads = torch.where(unsupported[:, 0][None, :, :, None], empty, reads)
-        self.values = [value.flatten(-2)[:, None] for value in reads.unbind(0)]
-        self.look(fix)
+    def read(self, pos, life, world=None):
+        """The frame's position [n, 1, 2], life and world [n, 1] (None: each life its own world)."""
+        world, st = life if world is None else world, self.rows
+        self.frame, self.reads = (pos, life, world), {}
+        self.index = st.candidates(self.lane, torch.full_like(self.lane, st.t), pos[:, 0], world[:, 0], life[:, 0], st.t)
 
-    def look(self, fix):
-        """Where the frame's glimpse tokens read: its fixation [B, 1, 2] (the eye may choose it between the stages)."""
-        self.fix, self.reads = fix, {s: self.mem.tokens(v, fix) for s, v in enumerate(self.values)}
+    def pick(self, ix):
+        z = self.fork()
+        src, where, spans = self.index
+        z.lane, z.frame, z.whole = self.lane[ix], tuple(f[ix] for f in self.frame), False
+        z.index = src, where[ix].contiguous(), spans.view(len(where), -1, 2)[ix].flatten(0, 1).contiguous()
+        return z
 
     def __call__(self, i, x):
-        if self.capture is not None and i % self.mem.share == 0:
-            self.capture[i // self.mem.share] = x[:, :, :NT]
+        if i % self.mem.share == 0:
+            if self.capture is not None:
+                self.capture.append(x[:, :, :N + G])
+            self.reads[i // self.mem.share] = self.mem.read(i // self.mem.share, x, self.rows, self.index)
         return super().__call__(i, x)
 
     @torch.no_grad()
-    def commit(self):
-        """The context pass's hidden states -> this frame's pending write (written when it leaves the window)."""
-        (pos, ts, uid), mem = self.frame, self.mem
-        writes = []
+    def commit(self, P: Percept, prev_action):
+        """This frame's row, its values from the context pass's hidden states."""
+        assert self.whole, "picked streams only read"
+        t, mem, (pos, life, world) = self.rows.t, self.mem, self.frame
+        if not self.owned or t == self.rows.world.shape[1]:
+            self.rows, self.owned = self.rows.clone(t + 256), True
+        st, at = self.rows, slice(t, t + 1)
+        motion = (pos - st.pos[:, t - 1:t]) * (st.life[:, t - 1:t] == life)[..., None] if t else torch.zeros_like(pos)
+        st.append(at, mem.sight(P, motion, prev_action, st.slots), pos, world, life)
         for s, h in enumerate(self.capture):
-            v = mem.value(s, h, self.fix)
-            with torch.autocast(pos.device.type, enabled=False):
-                writes.append((mem.feature(s, mem.location.phase(pos)), v, mem.weight(s, v)))
-        self.pending.append((writes, uid))
-        self.seen = torch.cat([self.seen, torch.cat([uid[..., None], ts[..., None], pos], -1)], 1)
-        self.capture = None
+            st.value[s][:, at] = mem.value(s, h, P.fix, st.slots).to(st.value.dtype)
+        st.quality[:, at], st.t, self.capture = mem.context, t + 1, None
 
 
 @torch.no_grad()
 def place_context(den: "Denoiser", x, prev_action, memory, fix, episode, valid, run: PlaceRun, cfg, gen=None, pos=None):
-    """A chunk in its context role through the place memory (decision 6 item 5, as in life and dreams; the experiments'
-    high-signal writer): one fresh draw to the context signal level, labelled at the finest step, writes the stores
-    with unscaled weights. Returns run, whose reads every scored pass of the chunk's frames then adds."""
+    """A chunk in its context role through the place memory (as in life and dreams): one fresh draw to the context signal
+    level, labelled at the finest step, writes the chunk's values. Returns run."""
     k, tc = den.k_max, cfg["edm"]["shortcut"]["context_signal"]
-    noise = tuple(torch.randn(z.shape, device=z.device, generator=gen) for z in x)
-    zc = tuple(((1 - tc / k) * n + tc / k * z.float()).to(z.dtype) for n, z in zip(noise, x))
+    zc = tuple(z.to(a.dtype) for z, a in zip(context_noise(tuple(a.float() for a in x), tc / k, gen), x))
     code = torch.full(tuple(valid.shape), shortcut_code(tc, k.bit_length() - 1, k), device=valid.device, dtype=torch.long)
     den(zc, (code, code), prev_action, memory, fix, episode, valid, run, pos=pos)
     return run
@@ -1280,10 +1276,10 @@ def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, s
     (bootstrap) term at a coarser step, the others the flow term at the finest step; before the bootstrap start (start
     False) the bootstrap rows contribute 0, as in both reimplementations. Physical (p, v) and glimpse levels are drawn
     independently (decision 1). levels / noise (tests): ((signal, step) per group, z0 per part). place: the chunk's
-    PlaceRun, written from this pass with each frame's write weight scaled by its physical ramp weight (the one-pass
-    writer); the bootstrap teacher passes read the same reads, detached. pos: the frames' positions (spatial RoPE).
+    PlaceRun, written by this pass with each frame's physical ramp weight as the quality of what it stores (the one-pass
+    writer); the bootstrap teacher passes add the same reads, detached. pos: the frames' positions (spatial RoPE).
     hidden: a list that receives the scored pass's last-block tokens and each frame's physical ramp weight [B, T] (the
-    movement head reads them as the store writes them; the teacher passes add nothing)."""
+    movement head's input; the teacher passes add nothing)."""
     k = sc["k_max"]
     B, T = x0[0].shape[:2]
     levels = levels or [shortcut_levels((B, T), k, bootstrap, x0[0].device) for _ in range(2)]
@@ -1339,10 +1335,9 @@ def sample(den: Denoiser, shapes, prev_action, memory, fix, cache, cfg, gen=None
     (context_pass). The cascade of decision 1: periphery and lighting first (the glimpse tokens, which they never read,
     held at a placeholder), then the glimpse given them, slightly corrupted to the context signal level and labelled at
     the finest step; `choose(p, v) -> fix` may set the fixation between the two stages (TEACHING 14), and is then
-    returned beside the frame. place: the frame's place-memory reads (PlaceStream, after its read()). pos [B, 1, 2]: the
+    returned beside the frame. place: the frame's place memory (PlaceStream, after its read()). pos [B, 1, 2]: the
     frame's position (spatial RoPE): awake the sensed one, in a dream the sampled one."""
     ladder, e, d = shortcut_ladder(cfg)
-    kw = {"pos": pos, **({} if place is None else {"place": place})}
     m0 = memory[0] if isinstance(memory, tuple) else memory             # P1.5: (memory tokens, spatial history)
     k, dev, B = den.k_max, m0.device, m0.shape[0]
     clamp = cfg["perception"]["periphery"]["tanh_clamp"]
@@ -1352,21 +1347,19 @@ def sample(den: Denoiser, shapes, prev_action, memory, fix, cache, cfg, gen=None
     p, v = randn((B, 1, *shapes[0])), randn((B, 1, *shapes[2]))
     g0 = torch.zeros((B, 1, *shapes[1]), device=dev)                   # never read by the physical tokens
     for s_, tau in ladder:
-        out, _ = den.step((p, g0, v), code(s_, e), prev_action, memory, fix, cache, **kw)
+        out, _ = den.step((p, g0, v), code(s_, e), prev_action, memory, fix, cache, place=place, pos=pos)
         p, v = move(p, out[0], tau), move(v, out[2], tau)
     chosen = choose(p, v) if choose is not None else None
     fix = fix if chosen is None else chosen
-    if place is not None:
-        place.look(fix)
     tc = cfg["edm"]["shortcut"]["context_signal"]
     pc, vc = ((1 - tc / k) * randn(t.shape) + tc / k * t for t in (p, v))
     g, kept = randn((B, 1, *shapes[1])), []
     for i, (s_, tau) in enumerate(ladder):
         if i == 0:                                                       # one full pass keeps the physical keys / values
             xg = den.step((pc, g, vc), (code(tc, k.bit_length() - 1), code(s_, e)), prev_action, memory, fix, cache, kept,
-                          **kw)[0][1]
+                          place=place, pos=pos)[0][1]
         else:                                                            # then the 9 glimpse tokens alone
-            xg = den.glimpse_step(g, code(s_, e), prev_action, fix, cache, kept, **kw)
+            xg = den.glimpse_step(g, code(s_, e), prev_action, fix, cache, kept, pos=pos)
         g = move(g, xg, tau)
     return (p, g, v) if chosen is None else ((p, g, v), fix)
 
@@ -1379,7 +1372,7 @@ def context_noise(parts, tau, gen=None):
 def context_pass(den: Denoiser, x, prev_action, memory, fix, cache, cfg, gen=None, place=None, prepared=None, pos=None):
     """Enter a finished frame into the context once (STEP_SPEC 7): Dreamer 4's past inputs "slightly corrupted", one
     fresh draw to the context signal level, labelled at the finest step; one pass in its context role writes its keys
-    / values. Returns the new cache. place (PlaceStream): the pass also gives the frame's pending place-memory write.
+    / values. Returns the new cache. place (PlaceStream): the pass also writes the frame's row of the store.
     prepared: that draw, made by a caller that needs it too (an arm's denoiser record reads the same sample). pos: the
     frame's position (spatial RoPE)."""
     k = den.k_max
@@ -1388,11 +1381,10 @@ def context_pass(den: Denoiser, x, prev_action, memory, fix, cache, cfg, gen=Non
     code = torch.full((x[0].shape[0], 1), shortcut_code(cfg["edm"]["shortcut"]["context_signal"], k.bit_length() - 1, k),
                       device=x[0].device)
     if place is not None:
-        place.look(fix)
-        place.capture = [None] * len(place.mem.stores)
-    _, new = den.step(xs, code, prev_action, memory, fix, cache, pos=pos, **({} if place is None else {"place": place}))
+        place.capture = []
+    _, new = den.step(xs, code, prev_action, memory, fix, cache, place=place, pos=pos)
     if place is not None:
-        place.commit()
+        place.commit(Percept(*x, fix), prev_action)
     return den.commit(cache, new)
 
 
@@ -1651,6 +1643,8 @@ class Record(nn.Module):
         after every frame: Mamba's input, the last one carried), both [B, L, 81, dim] fp32."""
         C, hp = self.channels, self.channels * len(self.a)
         assert p.shape[-1] == C + self.fovea, "the record's input is Record.input's"
+        if FU.ENABLED and p.is_cuda and not self.fovea:
+            return FU.record(p, first, state, self.a, self.b)
         part = lambda z, h, c: torch.complex(z[..., :h], z[..., h:2 * h]).unflatten(-1, (c, -1))
         s = [part(state[..., :2 * hp], hp, C)] + ([part(state[..., 2 * hp:], self.fovea * len(self.a_f), self.fovea)] if self.fovea else [])
         ab = [(self.a, self.b, slice(0, C)), (self.a_f, self.b_f, slice(C, None))][:len(s)]
@@ -1732,8 +1726,8 @@ class M0(nn.Module):
                 torch.random.default_generator.manual_seed(gz["init_seed"])
                 self.gaze_forecast = GazeForecast(cfg)
         self.movement = None
-        if mv := cfg["heads"].get("movement"):                           # its own draws, as token_forecast's
-            with torch.random.fork_rng(devices=[]):
+        if (mv := cfg["heads"].get("movement")) and cfg.get("memory"):   # its own draws, as token_forecast's; its target
+            with torch.random.fork_rng(devices=[]):                      # is the memory's motion sensor
                 torch.random.default_generator.manual_seed(mv["init_seed"])
                 self.movement = Movement(cfg, len(self.denoiser.phys) + G)
 
@@ -1744,13 +1738,7 @@ class M0(nn.Module):
         decayed = {id(m.weight) for m in self.modules() if isinstance(m, (nn.Linear, nn.Conv1d, nn.Conv2d))}
         groups = {}
         for name, prm in self.named_parameters():
-            if name.startswith("denoiser.place."):                       # the place memory: World-T3's own group
-                continue
             enc = name.startswith("perception.")
             groups.setdefault((enc, id(prm) in decayed), []).append(prm)
-        out = [{"params": v, "lr_scale": o["encoder_lr_scale"] if enc else 1.0,
-                "weight_decay": o["weight_decay"] if decay else 0.0} for (enc, decay), v in groups.items()]
-        if (place := self.denoiser.place) is not None:                   # (App. C.3, Table 3: its rate, decay on every
-            m = self.cfg["memory"]                                       # memory parameter)
-            out.append({"params": list(place.parameters()), "lr_scale": m["lr_scale"], "weight_decay": m["weight_decay"]})
-        return out
+        return [{"params": v, "lr_scale": o["encoder_lr_scale"] if enc else 1.0,
+                 "weight_decay": o["weight_decay"] if decay else 0.0} for (enc, decay), v in groups.items()]

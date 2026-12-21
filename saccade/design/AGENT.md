@@ -10,8 +10,10 @@ The discussion behind each decision, the precedents read, the withdrawn proposal
 Where this note conflicts with STEP_SPEC.md (a world frozen during imagination, offline only), this note is the newer
 intent.
 
-**Built so far:** decision 6's place memory, the past-glimpse route and AP1's predictive eye with its look head,
-canonical in `saccade/` (decision 3 item 7). Motor tokens, watching, dreams and the life cycle are not built.
+**Built so far:** decision 6's experience store with its two readers (12-22), the movement head, the past-glimpse route
+and AP1's predictive eye with its look head, canonical in `saccade/` (decision 3 item 7). AP1 world 1 (12-15) used the
+four place stores before it and runs from commit b9046ff5. Motor tokens, watching, dreams and the life cycle are not
+built.
 
 ## What Saccade is (the user, 11-22)
 
@@ -233,8 +235,9 @@ track; they don't shape this design (the user, 11-22).
    - **It is a new world run:** P1.5 can't be reused.
 7. **AP1, the pretraining run (agreed 12-10, the user, on Codex's 12-08..12-10 measurements in
    `20261208_ap1_handoff_speed`; locked).** Stage 1 above, from scratch, in `saccade/m0.yaml`.
-   - **The world:** P1.5's recipe (Mamba-3, the coarse record, the forecasts, route by role), the four place stores
-     (decision 6) and the past-glimpse route (decision 1), all from initialisation.
+   - **The world:** P1.5's recipe (Mamba-3, the coarse record, the forecasts, route by role), the past-glimpse route
+     (decision 1) and the memory (decision 6), all from initialisation. World 1 had the four place stores; the next AP1
+     has the experience store with its two readers, and the movement head.
    - **Spatial RoPE (the user, 12-15).** In the two temporal attention layers the 16 slowest of the 32 frame
      rotary bands turn by only 0.0005-0.04 rad across the window's four-frame lag (the fastest by 4 rad), so they
      carry little time. (12-15 Codex's review: this first said all 16 turn by under 1e-3 rad; only the slowest three
@@ -292,7 +295,10 @@ track; they don't shape this design (the user, 11-22).
    - **Speed:** fused CUDA kernels for the training pass and the look pass (Liger-style operator fusion, FlashAttention's
      memory traffic). Native code stays as the CPU reference. The two aren't bitwise equal (bf16 rounding sites).
      Measured on populated stores, two seeds: 34% faster, archived-cell error +1.6% / +2.2% in each model's own latent
-     coordinates, the memory's benefit kept (−55.6% / −55.1% against empty).
+     coordinates, the memory's benefit kept (−55.6% / −55.1% against empty). The 12-22 kernels (the memory's read, the
+     record, norm with modulation, the look pass; most of them Codex's, `20261221_memory_runtime`) bring the canonical
+     trainer with the experience store to 1.93 s per update at 64 steps and 7.5 s at 256 with the eye live, 3.7 GB
+     (`20261222_memory_canonical`). Mamba-3's kernels run at pinned launch settings, recorded in the run's provenance.
    - **Outside AP1:** motor tokens and imitation (watching), dreams, the relevance drive. A direct place-memory read for
      the eye has a measured case only where two similar views need different actions (`MEMORY_DIALOGUE_20261210.md`).
 8. **AW1, the watching run (the user, 12-17; written for Codex's review before any code).** *Deferred 12-17: AW1
@@ -470,7 +476,7 @@ track; they don't shape this design (the user, 11-22).
 - **Never:** raw prediction error (the noisy TV: our pixel surprise fell for night static), Mamba's Δ, or the decoder's
   scale.
 
-## Decision 6: memory beyond the frame and the episode (agreed 11-23; locked 11-24; simplified 11-25; read revised 11-26; current form 12-03)
+## Decision 6: memory beyond the frame and the episode (agreed 11-23; locked 11-24; simplified 11-25; read revised 11-26; current form 12-22)
 
 **Its jobs:**
 - **Places beyond the frame.** The world redraws what it has seen, in life and in dreams. P1.5 recalls nothing: revisits
@@ -483,9 +489,62 @@ track; they don't shape this design (the user, 11-22).
 form (Whittington et al. 2020) in its attention version, TEM-t. Nothing in it is a grid, an integer address or a
 Craftax fact.
 
-**The current form: what AP1 builds** (the user: T3 with the learned correspondence 12-02, four stores 12-03; Codex's
-line 11-29..12-02, `20261202_t3_shared_stores` four-store arm; canonical in `saccade/model.py` since 12-03). It
-supersedes the frame read below (11-26), kept as history.
+**The current form: what the next AP1 builds** (the user 12-21 / 12-22; [design and evidence](EYE_AND_MEMORY.md);
+Codex's readers and writer, `20261218_capability_reader`, `20261221_phase5`, `20261221_memory_runtime`; canonical in
+`saccade/model.py` since 12-22). The memory keeps, binds, orders and serves; each reader decides what is relevant and how
+much age matters. No write strength, no forget gate.
+1. **Location:** stage A's learned code, frozen, as in world 1's form below. At start-up the trainer reads the code's own
+   matches into one address per sighting (`Location.calibrate`, which fails if the code doesn't give one), so a cell
+   finds its earlier sightings by equality. The learned code still decides what is the same place; the address only
+   makes the search cheap.
+2. **The store:** one row per frame, append-only, one store per world.
+   - It holds, for each world cell, the denoiser's key and four values, one per pair of layers. It also holds the
+     frame's position, life and world, the signal level its values were computed at, and its time (the row's order).
+   - A death keeps the store. A new world starts empty.
+   - Mamba's rows (item 5) are kept as their sum, which is all its reader needs.
+   - It holds only what a reader uses. The corpus keeps the raw frames; a new reader adds the field it needs.
+3. **The write: one pass.**
+   - **In training,** the scored pass writes its own hidden states, each frame at its own noise level. That level is
+     stored as a fact about the row, and the reader adds its log to the score. **In life and dreams** the context pass
+     writes, always at the same level.
+   - Codex's matched fine-tunes against a separate clean writer: changed places 82.94% against 82.38% (+0.56 [−0.35,
+     1.56]), behind obstructions 98.96% in both, 16% less time. Ordinary error +2.3% [0.1, 5.5] on the first 192 frames
+     and −0.18% [−0.39, 0.03] on 3,072 more. Sleep onsets +4.2% [−0.4, 10.5], unresolved.
+   - **Known cost:** a value carries what the pass had just recalled. Removing recall while writing gains 1.09 points
+     [0.65, 1.61] on changed places and costs 0.16% on ordinary frames.
+4. **The denoiser's reader** (eight layers, four reads).
+   - Each world cell asks its own sightings: every row of its world at that address that is at least 5 frames old, or
+     from an earlier life.
+   - A sighting's key is made of what was sensed: its coarse token, whether the glimpse covered it, the lighting, the
+     motion, the command and the cell. A learned clock on log age and match quality is added to it.
+   - Two softmax heads with a learned empty answer, and two stick-breaking heads, newest first
+     ([Tan et al. 2024](https://arxiv.org/abs/2410.17980)).
+   - Both layers of a pair add the same read through their own read-in and a gate started at zero.
+   - The kernel interpolates the clock from 22 points; every monitor reports the error (`clock_error`).
+5. **Mamba's reader:** before its fourth layer, the current percept asks what followed earlier situations like it.
+   - The key is Mamba's state after the command, the value its view of the next step, compared through a positive
+     kernel of eight channels.
+   - It has no age term: Codex's refits of four time codes all stayed under 0.03% of the forecast loss, and the learned
+     exponent ended at 0.0037. So the whole past reduces exactly to an 8 × 256 table and a five-step queue.
+   - On death everything becomes readable; a new world clears it.
+6. **Dreams:** the same read. A dream's rows go into a copy, never the real store.
+7. **Learning:**
+   - **From scratch (AP1):** the memory trains at the shared rate, as every module new to a recipe has (the user, 12-03).
+   - **A fine-tune** gives the memory its own group at 15x the backbone rate, with warm-up and cosine to 0.1 (World-T3
+     App. C.3), and the rest continues its optimizer. That 15x is World-T3's memory stage: new modules added to a
+     trained backbone running at its fine-tuning rate.
+8. **Motion in dreams: the movement head** (12-21). It predicts the sensed displacement from the world's own frame and the
+   command, trained on the scored pass. A dream reads memory at the position it gives. Untested in dreams with this
+   memory.
+
+**Checked** (`20261222_memory_canonical`): on Codex's trained weights and 768 steps of two persistent worlds, the
+canonical code gives the same addresses, matches and keys, reads and outputs within 0.3%, and the full gradient within
+0.5% (bf16 rounding). **Untested:** learning from scratch, dreams, and quality over the full run. All the evidence above
+comes from continuations of world 1.
+
+**AP1 world 1's form (12-03; superseded 12-22; runs from commit b9046ff5)** (the user: T3 with the learned correspondence
+12-02, four stores 12-03; Codex's line 11-29..12-02, `20261202_t3_shared_stores` four-store arm). It superseded the frame
+read below (11-26).
 1. **Location:** stage A's learned code (`20261125_place_memory`), frozen.
    - A frame's phases are W x, where x is the integrated sensed motion since the episode's start.
    - The camera is a learned offset psi per screen cell, plus the calibration's world cells.
@@ -535,12 +594,8 @@ supersedes the frame read below (11-26), kept as history.
      scaled by the loss ramp at that level (Codex's one-pass writer, `20261130_t3_one_pass`).
    - **In life and dreams:** from the context pass the sampler already runs on each finished frame, unscaled.
 6. **Dreams:** the same read. Dreamed frames write into a copy of the stream's store, never the real one.
-7. **Learning:**
-   - **From scratch (AP1):** the memory trains at the shared rate, as every module new to a recipe has (the user, 12-03).
-   - **A fine-tune** gives the memory its own group at 15x the backbone rate, with warm-up and cosine to 0.1 (World-T3
-     App. C.3), and the rest continues its optimizer. That 15x is World-T3's memory stage: new modules added to a
-     trained backbone running at its fine-tuning rate.
-8. **Open:**
+7. **Learning:** as in the current form.
+8. **Open** (then):
    - motion in dreams (every result so far uses recorded motion). AP1 world 1's denoiser takes all visible self-motion
      from the displacement its spatial RoPE is given (Codex's 12-16 localisation: 59/64 moves with the displacement in
      RoPE alone, 2/64 in the memory alone). So a dream needs the displacement drawn before the view. **If it is
@@ -870,7 +925,7 @@ missions. It is the lifetime judge's protocol with natural changes instead of ed
 | 3. How each part learns | Agreed 11-23; AP1's recipe locked 12-10 (item 7); releases revised 12-16; AW1 written 12-17 (item 8), deferred 12-17 until after the next AP1; the eye's delayed credit converged 12-17 ([eye and learning](EYE_AND_MEMORY.md#eye-and-learning)) | AP1 pretraining (world and eye) canonical 12-10; AP1 world 1 ran 12-15..16 (S1 done) |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Place memory | Locked 11-24; simplified 11-25; current form 12-03: World-T3 stores with the learned correspondence and the support rule, four shared stores; learned place read passed 12-17; [next AP1 design](EYE_AND_MEMORY.md) revised 12-18 (persistent worlds, distinguishable encounters and repeated learned access), phases 1–4 first | Fine-tuned into P1.5 (`20261202_t3_shared_stores`); canonical in `saccade/model.py` 12-03 |
+| 6. Place memory | Locked 11-24; simplified 11-25; current form 12-03: World-T3 stores with the learned correspondence and the support rule, four shared stores; current form 12-22: one append-only experience store, read by the denoiser and Mamba ([design](EYE_AND_MEMORY.md)) | Canonical in `saccade/model.py` 12-22, not trained from scratch yet; the four stores ran AP1 world 1 |
 | 7. The fast channel | Premise test agreed 11-26 (Mamba-gated plastic layer) | Premise fails 11-27: water has no shared direction; food transfers only isolated (dense writes erase it: capacity) |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

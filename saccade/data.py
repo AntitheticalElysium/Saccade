@@ -183,14 +183,15 @@ class Streams:
 
 def gather(episodes, recs, offsets=None, sensor=None) -> dict:
     """Records (episode index, uid, t, fixation row, fixation col) or None (no frame) -> chunk arrays; ts = each frame's
-    time in its episode; with the motion sensor's labels (sensor), its position (position)."""
+    time in its episode; with the motion sensor's labels (sensor), its position (position). episode = the frame's life,
+    world = the world it is lived in (-1: no frame), whose memory it can read: here every episode is its own world."""
     n, L = len(recs), len(recs[0])
     s = frame_side(episodes[next(r for row in recs for r in row if r is not None)[0]])
     c = {"frames": np.zeros((n, L, s, s, 3), np.uint8), "action": np.zeros((n, L), np.int64),
          "prev_action": np.full((n, L), -1, np.int64), "reward": np.zeros((n, L), np.float32),
          "terminated": np.zeros((n, L), bool), "first": np.zeros((n, L), bool), "episode": np.zeros((n, L), np.int64),
          "valid": np.zeros((n, L), bool), "fixation": np.ones((n, L, 2), np.int64), "target": np.full((n, L), -1, np.int64),
-         "ts": np.zeros((n, L), np.int64)}
+         "ts": np.zeros((n, L), np.int64), "world": np.full((n, L), -1, np.int64)}
     if sensor:
         c["position"] = np.zeros((n, L, 2), np.int64)
     for i, row in enumerate(recs):
@@ -214,7 +215,7 @@ def gather(episodes, recs, offsets=None, sensor=None) -> dict:
             c["reward"][i, j:k + 1] = np.where(has_prev, rew[np.maximum(ts - 1, 0)], 0.0)
             c["terminated"][i, j:k + 1] = has_prev & term[np.maximum(ts - 1, 0)]
             c["first"][i, j:k + 1] = ts == 0
-            c["episode"][i, j:k + 1] = uid
+            c["episode"][i, j:k + 1] = c["world"][i, j:k + 1] = uid
             c["valid"][i, j:k + 1] = True
             c["fixation"][i, j:k + 1] = [r[3:5] for r in row[j:k + 1]]
             c["ts"][i, j:k + 1] = ts

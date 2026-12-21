@@ -59,18 +59,9 @@ def pick_cache(cache, ix):
     }
 
 
-def pick_bank(bank, ix, fix):
-    # Only the query is used. The gathered fork is never advanced or committed.
-    out = bank.fork()
-    out.frame = tuple(x.index_select(0, ix) for x in bank.frame)
-    out.values = [v.index_select(0, ix) for v in bank.values]
-    out.look(fix)
-    return out
-
-
-def initial_bank(model, pos, clock, uid, fix):
-    bank = M.PlaceStream(model.denoiser.place, len(pos), pos.device)
-    bank.read(pos, clock, uid, fix)
+def initial_bank(model, pos, uid):
+    bank = M.PlaceStream(model.denoiser.place, len(pos), pos.device, 1)
+    bank.read(pos, uid)
     return bank
 
 
@@ -81,7 +72,6 @@ def draw(evaluation, model, cache, bank, command, bp, record, seed):
     memory = (model.belief.memory(bp), record)
     # A legal placeholder independent of both real and generated choices.
     placeholder = torch.ones((*command.shape, 2), device=device, dtype=torch.long)
-    bank.look(placeholder)
     eye = evaluation.eye
 
     def choose(p, v):
@@ -138,18 +128,18 @@ def branch(evaluation, model, r, t, cache, lane, held, past, record, facts, root
     # A single RNG reset per action keeps diffusion, outcome and look random numbers identical.
     data = []
     for j, cmd in enumerate(a.split(1)):
-        bank = pick_bank(held, one, torch.ones((1, 1, 2), device=dev, dtype=torch.long))
+        bank = held.pick(one)
         out = draw(evaluation, model, same, bank, cmd, b[j : j + 1], record[one], 4000000 + index * 7)
         # The diagnostic above never sees success. Compare against an awake branch using just
         # the sensed delta, with independent fork state and identical noise. A stop has zero delta.
         delta = facts["pos"][index, j, 0] - facts["initial"][index]
         if delta.any():
-            last, clock, uid = held.frame
+            last, uid, _ = held.frame
             pos = last.clone()
             pos[lane] += torch.as_tensor(delta, device=dev)
             sensed = past.fork()
-            sensed.read(pos, clock, uid, torch.ones((*uid.shape, 2), dtype=torch.long, device=dev))
-            read = pick_bank(sensed, one, torch.ones((1, 1, 2), device=dev, dtype=torch.long))
+            sensed.read(pos, uid)
+            read = sensed.pick(one)
             conditional = draw(
                 evaluation, model, same, read, cmd, b[j : j + 1], record[one], 4000000 + index * 7
             )
@@ -214,7 +204,7 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
         records = [enc[e] for e in ids]
         end = int(horizons[ids].max()) + 1
         uid = torch.arange(1, B + 1, device=dev)[:, None]
-        bank = M.PlaceStream(den.place, B, dev)
+        bank = M.PlaceStream(den.place, B, dev, end)
         cache = den.new_cache()
         state = model.record.zero(B, dev)
         placeholder = torch.ones((B, 1, 2), dtype=torch.long, device=dev)
@@ -245,7 +235,6 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
                 step = t - lo
                 f = {k: v[:, step : step + 1] for k, v in tile.items()}
                 pos = f["pos"]
-                clock = torch.full_like(uid, t)
                 mem0 = before[:, step : step + 1]
                 requests = [(j, lane) for lane, e in enumerate(ids) for j in plan.get((e, t), ())]
                 tests = [(lane, schedule[e, t]) for lane, e in enumerate(ids) if (e, t) in schedule]
@@ -254,7 +243,7 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
                     if controls or tests:
                         # Snapshot before any access to the actual new pose.
                         held = bank.fork()
-                        held.read(previous, clock, uid, placeholder)
+                        held.read(previous, uid)
                         for lane, index in tests:
                             forks.append(
                                 branch(
@@ -272,12 +261,11 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
                                     index,
                                 )
                             )
-                    bank.read(pos, clock, uid, placeholder)
+                    bank.read(pos, uid)
                     if requests:
                         rows = np.array([j for j, _ in requests])
                         ix = torch.tensor([lane for _, lane in requests], device=dev)
                         active = rows < n_control
-                        fix = placeholder[ix]
                         kv = pick_cache(cache, ix)
                         seed = 5000000 + gidx * 50000 + t * 5
                         bp = f["bp"][ix].float()
@@ -287,16 +275,16 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
                         def sample(read, r):
                             return draw(evaluation, model, kv, read, cmd, bp, r, seed)
 
-                        out = sample(pick_bank(bank, ix, fix), record)
+                        out = sample(bank.pick(ix), record)
                         scatter(base, rows, out, n)
                         if controls:
                             ix_cpu = rows[active]
                             select = torch.as_tensor(active, device=dev)
-                            empty = initial_bank(model, pos[ix], clock[ix], uid[ix], fix)
+                            empty = initial_bank(model, pos[ix], uid[ix])
                             for arm, read, rec in [
                                 ("prior", empty, record),
-                                ("zero_record", pick_bank(bank, ix, fix), torch.zeros_like(record)),
-                                ("held", pick_bank(held, ix, fix), record),
+                                ("zero_record", bank.pick(ix), torch.zeros_like(record)),
+                                ("held", held.pick(ix), record),
                             ]:
                                 comp = sample(read, rec)
                                 scatter(

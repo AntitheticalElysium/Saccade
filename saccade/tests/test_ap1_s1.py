@@ -144,16 +144,17 @@ def test_outcome_marginal_conditions_on_every_reward():
     torch.testing.assert_close(r["forecast_reward"], m.outcome.reward_logp(h, c["reward"])[0])
 
 
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="the memory's reader is a CUDA kernel")
 @torch.no_grad()
 def test_stream_matches_native_and_never_commits_a_query(monkeypatch):
     torch.manual_seed(87)
     cfg = T.load_cfg()
-    model = M.M0(cfg).eval()
+    model = M.M0(cfg).cuda().eval()
     T.set_location(model, cfg)
     # Nonzero read and output gates. A fresh model's zero outputs would make causal checks vacuous.
     for p in model.denoiser.parameters():
         p.add_(torch.randn_like(p) * 0.02)
-    ev = ap1.Evaluation(eye_state(cfg, 2), "smoke.json", True, torch.device("cpu"))
+    ev = ap1.Evaluation(eye_state(cfg, 2), "smoke.json", True, torch.device("cuda"))
     ev.eye = ev.rollout(model)
     monkeypatch.setattr(R, "fork_panel", lambda *_: ({}, None, None))
     r = fake(15)
@@ -172,28 +173,29 @@ def test_stream_matches_native_and_never_commits_a_query(monkeypatch):
     for i in range(t + 1):
 
         def get(k):
-            return r[k][None, i : i + 1]
+            return r[k][None, i : i + 1].cuda()
 
-        fix = get("fix") if i < t else torch.ones((1, 1, 2), dtype=torch.long)
-        bank.read(get("pos"), torch.tensor([[i]]), torch.ones((1, 1), dtype=torch.long), fix)
+        bank.read(get("pos"), torch.ones((1, 1), dtype=torch.long, device=ev.dev))
         if i == t:
             break
-        cache = M.context_pass(
-            model.denoiser,
-            tuple(get(k) for k in ("p", "g", "v")),
-            get("prev_action"),
-            (model.belief.memory(get("bp")), rec),
-            fix,
-            cache,
-            cfg,
-            R.generator(ev.dev, 7300000 + i),
-            place=bank,
-            pos=bank.frame[0],
-        )
-        rec = model.record.scan(get("p"), torch.zeros(1, 1, dtype=torch.bool), rec)[1][:, -1]
-    direct = R.draw(ev, model, cache, bank, get("prev_action"), get("bp"), rec[:, None], 5000000 + t * 5)
+        with T.autocast(ev.dev, cfg):                                    # as the replay runs
+            cache = M.context_pass(
+                model.denoiser,
+                tuple(get(k) for k in ("p", "g", "v")),
+                get("prev_action"),
+                (model.belief.memory(get("bp")), rec),
+                get("fix"),
+                cache,
+                cfg,
+                R.generator(ev.dev, 7300000 + i),
+                place=bank,
+                pos=bank.frame[0],
+            )
+        rec = model.record.scan(get("p"), torch.zeros(1, 1, dtype=torch.bool, device=ev.dev), rec)[1][:, -1]
+    with T.autocast(ev.dev, cfg):
+        direct = R.draw(ev, model, cache, bank, get("prev_action"), get("bp"), rec[:, None], 5000000 + t * 5)
     for k in base:
-        torch.testing.assert_close(base[k], direct[k], atol=1e-5, rtol=1e-5)
+        torch.testing.assert_close(base[k], direct[k].cpu(), atol=1e-5, rtol=1e-5)
     # Running earlier queries cannot contaminate this answer.
     out, _ = replay(r, [1, 4, 6, t])
     for k in base:

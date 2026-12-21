@@ -11,6 +11,7 @@ ARMS = ["joint", "space", "belief", "soft", "scaffold"]
 def setup(seed=53782):
     guard()
     torch.cuda.set_per_process_memory_fraction(0.76)
+    torch.use_deterministic_algorithms(True)
     torch.manual_seed(seed)
     np.random.seed(seed)
     random.seed(seed)

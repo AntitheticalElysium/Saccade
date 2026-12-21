@@ -225,18 +225,20 @@ def segment(q, miss, key, val, clock, idx, col, starts, ends, soft):
         peak = null.detach().scatter_reduce(0, col[:, None].expand_as(zs), zs.detach(), "amax")
         v = (null - peak).exp()
         u = (zs - peak[col]).exp()
-        den = v.index_add(0, col, u)
+        lens = torch.diff(ends, prepend=ends.new_zeros(1))
+        den = v + torch.segment_reduce(u.contiguous(), "sum", lengths=lens, unsafe=True)
         w = u / den[col]
         if soft < h:
             zt = z[:, soft:].double()
-            cum = F.pad(F.softplus(zt).cumsum(0), (0, 0, 1, 0))
+            cum = F.pad(F.softplus(zt).T.contiguous().cumsum(-1).T, (0, 0, 1, 0))
             residual = cum[ends][col] - cum[1:]
             w = torch.cat([w, (F.logsigmoid(zt) - residual).exp().float()], 1)
-        return (
-            torch.zeros(n, h * 16, device=q.device)
-            .index_add(0, col, (w[:, :, None] * val[idx, None, :].float()).flatten(1))
-            .view(-1, h, 16)
-        )
+        return torch.segment_reduce(
+            (w[:, :, None] * val[idx, None, :].float()).flatten(1).contiguous(),
+            "sum",
+            lengths=lens,
+            unsafe=True,
+        ).view(n, h, 16)
 
 
 def pairs(xs, ts, n, wrong=False):

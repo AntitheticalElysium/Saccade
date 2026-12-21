@@ -99,8 +99,8 @@ def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     m, opt = load("joint", n)
     ids = [23, 0, 16, 20][:n]
-    groups = [[lane(28, j) for j in ids]]
-    st = [newstate(m, [28 * 24 + j for j in ids])]
+    groups = [[lane(28, j)] for j in ids]
+    st = [newstate(m, [28 * 24 + j]) for j in ids]
     rates = []
     for i in range(4):
         rates.append(bench(m, opt, st, groups, 64, i))

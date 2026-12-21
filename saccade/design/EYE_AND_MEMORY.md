@@ -52,7 +52,8 @@ One entry per world and step, written once the step's evidence exists:
 - the sensed periphery tokens, the glimpse with its fixation, and lighting;
 - sensed motion and the learned place code;
 - the action taken;
-- the observed reward and termination, in the categorical code the reward head predicts;
+- the observed reward and termination, in the categorical code the reward head predicts. This field is a
+  scaffold for testing; it is removed once Mamba learns the outcome from its own stored state (user, 21 December);
 - Mamba's state after the step, which already carries the outcome because reward and termination enter its input;
 - time, life and the write strength.
 

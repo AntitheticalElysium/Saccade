@@ -88,6 +88,10 @@ def main():
         ("learned", "percept", "intact"),
         ("latent", "percept+latent", "intact"),
         ("earlier_cut", "percept", "cut"),
+        ("fixed", "percept+balanced", "intact"),
+        ("general", "percept+latent+balanced", "intact"),
+        ("matched", "percept+none+balanced", "intact"),
+        ("general_cut", "percept+latent+balanced", "cut"),
     ]:
         net = S.Read(tag).eval().to(DEV)
         net.load_state_dict(
@@ -136,6 +140,11 @@ def main():
         ("learned", "earlier_cut"),
         ("latent", "native"),
         ("latent", "nohistory"),
+        ("general", "native"),
+        ("general", "matched"),
+        ("general", "general_cut"),
+        ("fixed", "matched"),
+        ("general", "fixed"),
     ]:
         tag = name + "-" + base
         grade[tag] = {}

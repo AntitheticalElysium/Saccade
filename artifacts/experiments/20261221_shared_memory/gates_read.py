@@ -8,7 +8,7 @@ import bridge
 
 class Gates(S.Read):
     def __init__(self, tag):
-        super().__init__("softmax+percept")
+        super().__init__("softmax+percept+latent" if "state" in tag else "softmax+percept")
         self.tag = tag
         self.forget = nn.Linear(256, 1)
         self.strength = nn.Linear(256, 1)
@@ -29,15 +29,18 @@ class Gates(S.Read):
         f = F.logsigmoid(self.forget(F.layer_norm(x[:, :, 0], (256,))).squeeze(2))
         if self.observe:
             self.stats.append(torch.stack([s.detach(), f.detach()], 2).cpu().numpy())
+        if "nogates" in self.tag:
+            s, f = s * 0, f * 0
         if self.switch in ("no_strength", "off"):
             s = s * 0
         if self.switch in ("no_fade", "off"):
             f = f * 0
+        v0 = self.value(x[:, :, 5]).softmax(2) if "state" in self.tag else F.one_hot(y, 256).float()
         b, t = first.shape
         if state is None:
-            state = (k[:, :0], y[:, :0], first[:, :0], s[:, :0], f[:, :0])
+            state = (k[:, :0], v0[:, :0], first[:, :0], s[:, :0], f[:, :0])
         life = torch.cat([state[2], first], 1)
-        ys = torch.cat([state[1], y], 1)
+        ys = torch.cat([state[1], v0], 1)
         ks = torch.cat([state[0], k], 1)
         strength = torch.cat([state[3], s], 1)
         fade = torch.cat([state[4], f], 1)
@@ -55,7 +58,7 @@ class Gates(S.Read):
         cum = fade.cumsum(1)
         attn = q @ ks.transpose(1, 2) + strength[:, None, :] + (cum[:, -t:, None] - cum[:, None, :])
         w = attn.masked_fill(~valid, -1e20).softmax(-1) * valid
-        v = w @ F.one_hot(ys, 256).float()
+        v = w @ ys
         msg = self.read(torch.cat([h, 16 * ((v + 1.0e-9).sqrt() - math.sqrt(1.0e-9))], 2))
         return 0, msg, nxt
 

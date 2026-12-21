@@ -39,13 +39,14 @@ def _scan(
     SOFT: tl.constexpr,
     REL: tl.constexpr,
     BWD: tl.constexpr,
+    POLY: tl.constexpr,
     BLOCK: tl.constexpr,
 ):
     i = tl.program_id(0)
     head = tl.program_id(1)
     ih = i * HEADS + head
     a = tl.arange(0, 16)
-    f = tl.arange(0, 32)
+    f = tl.arange(0, 16 if POLY else 32)
     r = tl.arange(0, BLOCK)
     idx = i // NS
     camera = i % NS
@@ -53,12 +54,13 @@ def _scan(
     base = tl.load(Offsets + i * 2)
     count = tl.load(Offsets + i * 2 + 1)
     q = tl.load(Q + ih * 16 + a).to(tl.float32)
-    qc = tl.load(C + ih * 32 + f)
+    qc = tl.load(C + ih * (16 if POLY else 32) + f)
     qb = tl.load(Bias + ih)
     blank = tl.load(Empty + ih).to(tl.float32)
-    wa = tl.load(W + f * 2)
-    ws = tl.load(W + f * 2 + 1)
-    wb = tl.load(Cout + f)
+    if not POLY:
+        wa = tl.load(W + f * 2)
+        ws = tl.load(W + f * 2 + 1)
+        wb = tl.load(Cout + f)
     sm = head < SOFT
     peak = blank
     denom = 1.0
@@ -69,11 +71,12 @@ def _scan(
         ans = tl.load(O + ih * 16 + a)
         total = tl.sum(go * ans, 0)
         logz = tl.load(Stats + ih)
-        dc = tl.full((32,), 0.0, tl.float32)
+        dc = tl.full((16 if POLY else 32,), 0.0, tl.float32)
         db = 0.0
-        d0 = tl.full((32,), 0.0, tl.float32)
-        d1 = tl.full((32,), 0.0, tl.float32)
-        d2 = tl.full((32,), 0.0, tl.float32)
+        if not POLY:
+            d0 = tl.full((32,), 0.0, tl.float32)
+            d1 = tl.full((32,), 0.0, tl.float32)
+            d2 = tl.full((32,), 0.0, tl.float32)
         used = 0.0
     for start in range(0, count, BLOCK):
         valid = start + r < count
@@ -82,9 +85,14 @@ def _scan(
         frame = off // NS
         age = tl.log(tl.maximum(1, t - frame).to(tl.float32))
         sim = tl.load(Sim + (off % NS) * NS + camera)
-        x = age[:, None] * wa[None, :] + sim[:, None] * ws[None, :] + wb[None, :]
-        s = tl.sigmoid(x)
-        hid = x * s
+        if POLY:
+            lag = tl.where(valid, tl.maximum(1, t - frame), 1)
+            basis = tl.load(W + lag[:, None] * 16 + f[None, :])
+            hid = tl.where(f[None, :] < 10, basis, basis * (sim[:, None] - 0.99))
+        else:
+            x = age[:, None] * wa[None, :] + sim[:, None] * ws[None, :] + wb[None, :]
+            s = tl.sigmoid(x)
+            hid = x * s
         key = tl.load(K + (off[:, None] * HEADS + head) * 16 + a[None, :], valid[:, None], other=0.0).to(
             tl.float32
         )
@@ -121,10 +129,11 @@ def _scan(
             acc += tl.sum(dz[:, None] * key, 0)
             dc += tl.sum(dz[:, None] * hid, 0)
             db += tl.sum(dz, 0)
-            dx = dz[:, None] * qc[None, :] * s * (1.0 + x * (1.0 - s))
-            d0 += tl.sum(dx * age[:, None], 0)
-            d1 += tl.sum(dx * sim[:, None], 0)
-            d2 += tl.sum(dx, 0)
+            if not POLY:
+                dx = dz[:, None] * qc[None, :] * s * (1.0 + x * (1.0 - s))
+                d0 += tl.sum(dx * age[:, None], 0)
+                d1 += tl.sum(dx * sim[:, None], 0)
+                d2 += tl.sum(dx, 0)
             if ACTIVE:
                 # Only current-chunk writes have attached gradients. At most one
                 # correspondence at a place per acquired frame and no duplicates.
@@ -141,12 +150,13 @@ def _scan(
             acc += tl.sum(w[:, None] * val, 0)
     if BWD:
         tl.store(DQ + ih * 16 + a, acc)
-        tl.store(DC + ih * 32 + f, dc)
+        tl.store(DC + ih * (16 if POLY else 32) + f, dc)
         tl.store(DB + ih, db)
         tl.store(DE + ih, tl.where(sm, -tl.exp(blank - logz) * total, 0.0))
-        tl.store(DW + ih * 96 + f, d0)
-        tl.store(DW + ih * 96 + 32 + f, d1)
-        tl.store(DW + ih * 96 + 64 + f, d2)
+        if not POLY:
+            tl.store(DW + ih * 96 + f, d0)
+            tl.store(DW + ih * 96 + 32 + f, d1)
+            tl.store(DW + ih * 96 + 64 + f, d2)
     else:
         tl.store(O + ih * 16 + a, tl.where(sm, acc / denom, acc))
         tl.store(Stats + ih, tl.where(sm, peak + tl.log(denom), 0.0))
@@ -193,6 +203,7 @@ class Attention(torch.autograd.Function):
             HEADS=4,
             SOFT=soft,
             REL=conf.numel() > 0,
+            POLY=c.shape[-1] == 16,
             BLOCK=32,
             num_warps=2,
         )
@@ -210,7 +221,7 @@ class Attention(torch.autograd.Function):
         dc = torch.empty_like(c)
         db = torch.empty_like(bias)
         de = torch.empty_like(empty, dtype=torch.float32)
-        dw = torch.empty((len(q) * 4, 3, 32), device=q.device)
+        dw = None if flags["POLY"] else torch.empty((len(q) * 4, 3, 32), device=q.device)
         new = flags["NEW"]
         n = ctx.n
         if new:
@@ -220,7 +231,7 @@ class Attention(torch.autograd.Function):
         else:
             dest = edges = None
         _scan[(len(q), 4)](*ctx.saved_tensors, go, dq, dc, db, de, dw, edges, dest, n, BWD=True, **flags)
-        dg = dw.sum(0)
+        dg = dw.sum(0) if dw is not None else (None, None, None)
         dk = dv = None
         if new:
             da = torch.empty((b * new * N, 4, 16), device=q.device)
@@ -240,7 +251,7 @@ class Attention(torch.autograd.Function):
             None,
             None,
             None,
-            dg[:2].T.contiguous(),
+            None if dw is None else dg[:2].T.contiguous(),
             dg[2],
             None,
             None,
@@ -271,9 +282,55 @@ def offsets(xs, ts, n):
     return tuple(gpu(np.concatenate(a).astype("i4")) for a in (src, stamp, cols))
 
 
+def interpolation(limit, device):
+    # Bounded error diagnostic for a calibrated camera, no changes to the declared time range.
+    def nodes(d):
+        x = np.cos((np.arange(d) + 0.5) * np.pi / d)
+        inv = np.linalg.inv(np.polynomial.chebyshev.chebvander(x, d - 1))
+        ages = np.log(np.arange(limit + 1).clip(1))
+        return (x + 1) * np.log(limit) / 2, np.polynomial.chebyshev.chebvander(
+            2 * ages / np.log(limit) - 1, d - 1
+        ) @ inv
+
+    xm, fm = nodes(10)
+    xs, fs = nodes(6)
+    inp = np.stack([np.r_[xm, xs, xs], np.repeat([0.99, 1.0, 0.94], [10, 6, 6])], 1)
+    return tuple(torch.tensor(a, dtype=torch.float32, device=device) for a in (inp, np.c_[fm, fs]))
+
+
+def fast_clock(h, q, n):
+    if not hasattr(h, "basis"):
+        h.basis = interpolation(5250, q.device)
+    points, table = h.basis
+    assert n < len(table)
+    y = h.clock(points)
+    basis = torch.cat([y[:10], (y[10:16] - y[16:]) / 0.06], 0).view(16, 4, 16)
+    z = torch.einsum("nhd,khd->nhk", q.float(), basis).contiguous()
+    return z, table
+
+
 def apply(h, q, null, key, val, index, sim, conf, steps, new, n):
     with torch.autocast("cuda", enabled=False):
         q = q.reshape(-1, 4, 16).contiguous()
+        if getattr(h, "interpolate", False):
+            z, table = fast_clock(h, q, n)
+            return Attention.apply(
+                q,
+                z,
+                q.new_zeros(q.shape[:2], dtype=torch.float32),
+                null.contiguous(),
+                key,
+                val.contiguous(),
+                *index,
+                sim,
+                conf,
+                table,
+                table,
+                h.soft,
+                steps,
+                new,
+                n,
+            )
         proj = h.clock[2]
         z = torch.einsum("nhd,hdk->nhk", q.float(), proj.weight.view(4, 16, 32)).contiguous()
         b = (q.float() * proj.bias.view(1, 4, 16)).sum(-1).contiguous()

@@ -35,6 +35,11 @@ def make(dst, b, config):
     original = torch.load(encode.CK, map_location="cpu", mmap=True, weights_only=False)["fixation_controller"]
     e.load_state(dict(original, trace_rows=0, log_bytes=0))
     ctx = NS(model=m, opt=opt, ctrl=e, live=memory.blank(b, dev), snapshots={}, config=config)
+    if hasattr(e.rollout, "weights"):
+        wrapped = e.rollout.model.belief
+        wrapped.forward = MethodType(memory.belief, wrapped)
+        wrapped.ctl = ctx
+        wrapped.mode = "roll"
     memory.attach_eye(ctx)
     m.belief.forward = MethodType(memory.belief, m.belief)
     m.belief.ctl = ctx
@@ -220,7 +225,10 @@ def train(ctx, L, idx, kind="ramp", early=False, verify=False):
     end = timer()
     if verify:
         print("checks", ctx.ctrl.served_version, ctx.ctrl.mixture.item(), ctx.ctrl.labelled, flush=True)
+    import hashlib
+
     return dict(
+        fix_hash=hashlib.sha256(c["fixation"][:, P:].copy().tobytes()).hexdigest(),
         total=end - stime,
         gaze=eye_end - stime,
         world=train_end - eye_end,
@@ -246,6 +254,9 @@ def main():
     ap.add_argument("--micro", type=int, default=0)
     ap.add_argument("--flags", default="")
     ap.add_argument("--early", action="store_true")
+    ap.add_argument("--shadow", action="store_true")
+    ap.add_argument("--seed", type=int, default=48404)
+    ap.add_argument("--examine", action="store_true")
     a = ap.parse_args()
     start()
     if a.flags:
@@ -255,13 +266,37 @@ def main():
     b = a.b
     with tempfile.TemporaryDirectory(dir=cache) as d:
         ctx = make(Path(d), b, a)
+        if a.shadow:
+            ctx.ctrl.served_version = 0
+            ctx.ctrl.mixture.zero_()
         micro = a.micro or (2 if a.l == 64 else 8)
-        ids = list(np.random.default_rng(48404).permutation(np.arange(28 * 24, 37 * 24))[:b])
+        ids = list(np.random.default_rng(a.seed).permutation(np.arange(28 * 24, 37 * 24))[:b])
         prepare(ctx, ids, micro, a.n * a.l)
         history = []
         for i in range(a.n):
             guard()
             row = train(ctx, a.l, i, a.mode, a.early, i == 0)
+            if a.examine:
+                if not i:
+                    # The optimizer leaves the clipped gradients in place.
+                    grads = {
+                        key: p.grad.detach().cpu()
+                        for key, p in ctx.model.named_parameters()
+                        if p.grad is not None
+                    }
+                    torch.save(grads, cache / f"{a.name}_grads.pt")
+                if not a.shadow:
+                    table = torch.cat([s.totals[0] for s in ctx.parts])
+                    delta = table - ctx.live[0]
+                    row["roll_table_rel"] = float(delta.norm() / table.norm().clamp_min(1.0e-9))
+                torch.save(
+                    dict(
+                        fix=torch.tensor(ctx.fix[:, : a.l * (i + 1)]),
+                        steps=ctx.ctrl.updates,
+                        labels=ctx.ctrl.labelled,
+                    ),
+                    cache / f"{a.name}_trace.pt",
+                )
             history.append(row)
             save(a.name, dict(params=vars(a), ids=ids, history=history))
             print(i, row, flush=True)

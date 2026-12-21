@@ -1,0 +1,7 @@
+# Check for a second use of the same evidence
+
+The first diagnostic in writer.py sampled only time zero when reporting the magnitude of the basis change. It has no earlier memory and cannot measure feedback. The errors on all frames are valid. Use instead the full-history source comparison in assay.py. The measurement includes every sample and compares the projection at the same depth when memory could and could not influence the preceding computation.
+
+For the adapted scored arm, also separate changes of the encoded features from changes of actual decisions. On the 96 existing visual histories, keep the model, sensory and belief inputs, noise and retrieval at the target fixed. Rebuild the historical projections with no incoming spatial replies anywhere in their encoding, then permit normal retrieval for the recorded query. The intervention removes the spatial loop only. Also write a control archive whose spatial replies injected during source encoding have the wrong correspondence within the same available frame. Restore correct correspondence at the target. Judge later recall on unchanged facts. A positive paired effect is a possible contamination path, not a measurement of how often such corruption occurs on a natural trajectory. A null does not establish an absence of feedback. No scoring labels affect a history.
+
+Spatial registration is held fixed. Confirm order sensitivity independently by clamping the reader's age input and comparing on the same deployment histories. Do not choose new weights on these cases.

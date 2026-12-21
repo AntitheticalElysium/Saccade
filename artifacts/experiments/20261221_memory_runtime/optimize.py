@@ -145,6 +145,16 @@ def selective(period):
 
 def install(flags):
     options = set(flags.split("+"))
+    if "poly" in options:
+        Vision.interpolate = True
+    if "nofill" in options:
+        torch.utils.deterministic.fill_uninitialized_memory = False
+    if "norm" in options:
+        import layers
+        layers.norm()
+    if "inject" in options:
+        import layers
+        layers.change()
     if "spill" in options:
         spill()
     if "scan" in options:

@@ -108,6 +108,8 @@ def test(near, Tlen, b=1, soft=2, mixed=False, bonus=False, iterations=2):
 
 def run():
     start()
+    if "poly" in sys.argv:
+        Vision.interpolate = True
     results = []
     for args in [
         (0, 64),
@@ -119,7 +121,7 @@ def run():
     ]:
         r = test(*args)
         results.append(r)
-        save("kernel", results)
+        save("kernel_poly" if "poly" in sys.argv else "kernel", results)
 
 
 if __name__ == "__main__":

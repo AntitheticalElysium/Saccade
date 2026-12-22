@@ -49,8 +49,8 @@ def arm(out):
     assert (spans[:, 1] == spans0[:, 1]).all() and (where.cpu().numpy() == a["where"]).all()
     expand = lambda q: np.repeat(q[:, 0] - np.r_[0, np.cumsum(q[:, 1])[:-1]], q[:, 1]) + np.arange(q[:, 1].sum())
     assert (src[expand(spans)] == src0[expand(spans0)]).all()
-    assert float(pair.abs().max()) == 0                                  # one depth, one distance, every point at its cell's centre
-    print("equal:", int(spans[:, 1].sum()), "candidates of", len(spans), "queries, same rows, same order; pair terms all zero")
+    assert float((pair.amax(0) - pair.amin(0)).max()) < 1e-4             # one depth, one distance, one direction, every point at its cell's centre
+    print("equal:", int(spans[:, 1].sum()), "candidates of", len(spans), "queries, same rows, same order; every view says the same of every other")
 
 
 {"canonical": canonical, "arm": arm}[sys.argv[1]](sys.argv[2])

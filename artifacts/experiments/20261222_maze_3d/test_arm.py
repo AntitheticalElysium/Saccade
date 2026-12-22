@@ -152,7 +152,7 @@ def direct(mem, s, x, store, index, key, val):
     left = F.pad(-F.softplus(z[..., mem.soft:]).cumsum(1), (0, 0, 1, -1)).exp()
     w = torch.cat([soft, torch.sigmoid(z[..., mem.soft:]) * left], -1)
     y, view = torch.einsum("qmh,qmc->qhc", w, val.flatten(0, 2)[off]), torch.einsum("qmh,qmf->qhf", w, pair[at]) / w.sum(1)[..., None].clamp(min=1e-4)
-    y = y + torch.einsum("qhj,qhp,pjk->qhk", y, view, mem.carry[s])
+    y = y + torch.einsum("qhj,jk,qhp,pk->qhk", y, mem.mix[s], view, mem.turn[s])
     return torch.einsum("qhj,hkj->qk", y, mem.output[s]).view(*x.shape[:2], S, mem.c)
 
 
@@ -180,5 +180,5 @@ def test_read_and_gradients_equal_the_direct_computation(model):
         res.append((y.detach(), hh.grad, {n: p.grad for n, p in mem.named_parameters() if p.grad is not None}))
     (y0, g0, p0), (y1, g1, p1) = res
     near = lambda u, v: float((u - v).abs().max() / v.abs().max().clamp(min=1e-9))
-    assert near(y0, y1) < 5e-3 and near(g0, g1) < 5e-3 and p0.keys() == p1.keys() and {"pair", "carry"} <= p0.keys()
+    assert near(y0, y1) < 5e-3 and near(g0, g1) < 5e-3 and p0.keys() == p1.keys() and {"pair", "mix", "turn"} <= p0.keys()
     assert max(near(p0[n], p1[n]) for n in p0) < 5e-3, {n: near(p0[n], p1[n]) for n in p0}

@@ -25,7 +25,7 @@ address finds exactly the sightings that today's integer address finds, in the s
 | **A frame's place** | row and column | the camera's matrix and place, each cell's 3D point and distance, the sensed motion (`space.py`) | Mirage and MosaicMem lift each latent cell or patch to 3D with depth |
 | **Candidates** | same address | points that project into the cell | Mirage keeps only the nearest point and leaves moving things out. We keep all of them |
 | **Choosing among them** | content, age, address match | content, age, and what the two views say of each other: distance now and then, place in the cell, **and the direction it was seen from** (+9.8 points of colour on long returns; `20261223_maze_memory_facts`). All on one scale | WorldMem and Context as Memory choose by how much two views overlap |
-| **Using what was chosen** | as it is | turned by how the chosen views differ from this one, on average, per head, from zero (+1.0 point; the part to drop if it costs) | MosaicMem warps the content |
+| **Using what was chosen** | as it is | each channel scaled by how the chosen views differ from this one, on average, from zero (+1.0 point; kept cheap for that reason) | MosaicMem warps the content |
 | **Recent frames** (temporal attention) | bands that carry the location code | a past token sits where its point appears in the present view | RayRoPE, with known depth; MosaicMem's warped RoPE; frequencies down to one patch help (2612.00223) |
 | **Image** | 3 channels | 4: colour and log depth, through the same encoder, fovea and glimpse prediction | DayDreamer: every sensor into one encoder |
 | **Movement head** | five moves | forward, left and turn, one after the other, each over 64 bins, given the last motion | Navigation World Models' action |

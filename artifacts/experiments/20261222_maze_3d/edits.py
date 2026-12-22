@@ -191,8 +191,9 @@ sub(m, 'sensed = pc["periphery"]["token_dim"] + pc["lighting"]["dim"] + 2 + self
 sub(m, 'self.clock = nn.Sequential(nn.Linear(2, r["clock_hidden"])', 'self.clock = nn.Sequential(nn.Linear(1, r["clock_hidden"])')
 sub(m, '''        self.query = nn.Sequential(nn.LayerNorm(W), nn.Linear(W, self.H * self.hd))
 ''', '''        self.pair = nn.Parameter(torch.zeros(SP.PAIR, self.H, self.hd))   # the two views' terms of the key, from zero
-        self.carry = nn.Parameter(torch.zeros(m["stores"], SP.PAIR, self.c, self.c))   # what is recalled, turned by how its view
-        self.register_buffer("pair_scale", torch.tensor(r["pair_scale"]), persistent=False)   # differs from this one; from zero
+        self.mix = nn.Parameter(torch.eye(self.c).repeat(m["stores"], 1, 1))   # what is recalled, turned by how its view differs from
+        self.turn = nn.Parameter(torch.zeros(m["stores"], SP.PAIR, self.c))    # this one: a mix of its channels, each scaled; from zero
+        self.register_buffer("pair_scale", torch.tensor(r["pair_scale"]), persistent=False)
         self.query = nn.Sequential(nn.LayerNorm(W), nn.Linear(W, self.H * self.hd))
 ''')
 span(m, "        ages, slopes, limit = r[\"clock_nodes\"]", "    @torch.no_grad()\n    def clock_error(self):", '''        ages, limit = r["clock_nodes"], r["clock_limit"]
@@ -230,7 +231,7 @@ sub(m, '''store.value[s].flatten(0, 2), *index,
                                    store.quality.flatten(), self.clock_basis, self.ages, self.soft, x.shape[1], *fresh)
             share = seen[..., :self.ages].sum(-1, keepdim=True)          # (the clock's functions sum to one at every age)
             view = seen[..., self.ages:self.ages + SP.PAIR] / share.clamp(min=1e-4)   # how the views it chose differ from this one, on average
-            y = y + torch.einsum("qhj,qhp,pjk->qhk", y, view, self.carry[s])''')
+            y = y + (y @ self.mix[s]) * (view @ self.turn[s])''')
 sub(m, '''        motion = (pos[:, prefix:] - pos[:, prefix - 1:-1]) * ~c["first"][:, prefix:, None]
         key = self.sight(P, motion, c["prev_action"][:, prefix:], store.slots).to(store.key.dtype)
 ''', '''        key = self.sight(P, SP.motion(pos)[:, prefix:], c["prev_action"][:, prefix:], store.slots,

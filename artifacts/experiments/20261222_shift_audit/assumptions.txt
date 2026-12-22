@@ -1,0 +1,26 @@
+1. MOTION: how far the picture moves in one step, and what is new
+   mazes: the picture moves 1.86 cells per step (90th percentile 2.4); Craftax: exactly 0 or 1
+   mazes: 67% of surface cells show something the last 4 frames showed, 26% only something older, 7% something new; 42% of the new cells are inside the frame, not at its edge (Craftax: 0%)
+2. MOVEMENT: can the command alone foretell the step?
+   share of the motion explained (forward, sideways, turn): by the command 70%, 91%, 96%; with the previous step's sensed motion 97%, 99%, 100%
+   0% of forward commands are blocked or nearly (< 10 cm)
+3. A CELL HOLDS ONE THING
+   mazes: 46% of surface cells span two distances (30% apart or more), stored as one point; Craftax: none
+4. THE COARSE TOKEN: 16 numbers per cell, from 3 x 3 pixels
+   mazes: the best 16 directions hold 99.4% of the patches' variance (effective rank 2.2 of 36)
+   Craftax: the best 16 directions hold 100.0% of the patches' variance (effective rank 2.4 of 27)
+5. LIGHT: the frame's six colour statistics, which scale every cell's features
+   mazes: the light never changes, yet the frame's brightness varies by 21% within one maze, from what is in view alone
+   Craftax by day: 28%
+6. TIME: how much one step changes the coarse picture, and how long things last
+   after 1 steps: mazes 0.24, Craftax 0.15 (of the picture's own spread)
+   after 4 steps: mazes 0.47, Craftax 0.34 (of the picture's own spread)
+   after 8 steps: mazes 0.55, Craftax 0.50 (of the picture's own spread)
+   mazes: 81 steps between rewards (median); forecasts reach 8 steps = 2 s, imitation 8, dreams 15 = under 4 s
+7. THE OBJECTS, and what is out of view
+   an object in view is 10 pixels wide (median); 27% are under one 7-pixel cell, 0% under one coarse pixel
+   the requested object is in view 15% of the time; seen earlier but out of view now 66%
+8. THE SCREEN CELL'S OWN HISTORY (what the record keeps)
+   same screen cell 1 steps apart: correlation 0.85 in mazes, 0.90 on Craftax's map, 0.99 on its status rows
+   same screen cell 4 steps apart: correlation 0.63 in mazes, 0.73 on Craftax's map, 0.98 on its status rows
+   same screen cell 16 steps apart: correlation 0.48 in mazes, 0.48 on Craftax's map, 0.92 on its status rows

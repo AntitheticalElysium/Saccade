@@ -19,7 +19,9 @@ def coarse(f):                                                           # [n, 6
 
 
 def r2(x, y, base):
-    return 100 * (1 - float((x - y).square().sum() / (x - base).square().sum()))
+    """Percent of the targets' own spread around the reference that x explains. (The first version divided by the spread of the
+    PREDICTION, so every row had its own scale: Codex, 20261222_camera_transfer.)"""
+    return 100 * (1 - float((x - y).square().sum() / (y - base).square().sum()))
 
 
 def craftax():

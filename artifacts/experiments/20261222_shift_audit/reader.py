@@ -33,5 +33,5 @@ for name, cols in SETS.items():
     torch.manual_seed(0); net = S(cols); opt = torch.optim.AdamW(net.parameters(), 2e-3, weight_decay=1e-2); I = tr.nonzero()[:, 0]; best = -1e9
     for ep in range(14):
         for b in I[torch.randperm(len(I))].split(256): l = (net(f[b], v[b], ok[b], cell[b], base[b]) - y[b]).square().mean(); opt.zero_grad(); l.backward(); opt.step()
-        with torch.no_grad(): p = torch.cat([net(f[b], v[b], ok[b], cell[b], base[b]) for b in (~tr).nonzero()[:, 0].split(1024)]); best = max(best, r2(p, y[~tr], base[~tr]))
+        with torch.no_grad(): p = torch.cat([net(f[b], v[b], ok[b], cell[b], base[b]) for b in (~tr).nonzero()[:, 0].split(1024)]); best = r2(p, y[~tr], base[~tr])     # the last epoch, never the best
     print(f"  {name:44s} recalls {best:5.1f}% of the colour on unseen mazes", flush=True)

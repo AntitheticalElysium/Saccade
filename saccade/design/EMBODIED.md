@@ -1,7 +1,8 @@
 # From Craftax to a camera: Memory Maze, then the rover
 
 **For:** the user and Codex. Reviewed by Codex on 22 December; corrected since. **No maze run is scheduled.** A second audit, of what
-Craftax gave us for free, found gaps this document doesn't have yet: read `artifacts/experiments/20261222_shift_audit/AUDIT.md` first.
+Craftax gave us for free, found gaps this document doesn't have yet: read `artifacts/experiments/20261222_shift_audit/AUDIT.md` and `PROPOSAL.md`
+first. The judge described below is retired: it asked the memory, not the camera, what had been seen.
 **Status:** the 3D memory is built and tested in an arm (`artifacts/experiments/20261222_maze_3d`). It hasn't been trained. The
 rover has a body that drives. `saccade/` is unchanged by either; each part moves there only once its test passes.
 

@@ -3,6 +3,8 @@
 **For:** the user and Codex, to discuss before anything is built or trained. 22 December 2026.
 **Scope:** every part of Saccade, not only the maze arm. Measurements are on CPU, from the 96 held-out mazes and from Craftax's own frames;
 no model of ours was used. Nothing here has been fixed yet.
+**Corrected the same evening** after Codex's review (`20261222_camera_transfer`): my score divided by the spread of the prediction instead of the target, and my "seen before" was the memory's own
+address, not what the camera saw. Every number below is the corrected one. How to proceed: [PROPOSAL.md](PROPOSAL.md).
 
 ## Why this was missed
 
@@ -26,7 +28,7 @@ This time the question was asked of each part: *what does it rely on that was al
 | 5 | A cell is a patch with a size, a slope and edges, stored as a point | Gap | Partly |
 | 6 | Sensed motion reaches neither the belief nor the movement head | Gap | Yes |
 | 7 | Body senses and goals have no place of their own | Missing | A first form, for the prompt |
-| 8 | The judge counts a place as "seen before" even from its other side | Broken | Yes |
+| 8 | The judge asked the memory what the agent had seen, not the camera | Broken | Yes |
 | 9 | What is outside the view: the agent cannot ask for it | Missing | No, before a motor |
 | 10 | The dream step isn't written for a camera | Missing | No, before dreams |
 | 11 | "Location is a learned code, not coordinates" no longer holds | Your call | Decide now |
@@ -40,25 +42,27 @@ This time the question was asked of each part: *what does it rely on that was al
 
 | Copying a remembered cell explains | of the colour there now |
 |---|---:|
-| Craftax, by day | 84% |
-| Mazes | 35% |
-| Mazes, views 0–10° apart | 59% |
-| Mazes, views 30–60° apart | −2% |
-| Mazes, views more than 60° apart | −50%: worse than the average picture |
+| Craftax, by day | 85% |
+| Mazes | 36% |
+| Mazes, views 0–10° apart | 63% |
+| Mazes, views 30–60° apart | 4% |
+| Mazes, views more than 60° apart | −23%: worse than the average picture |
 
 Half of all recalls join views more than 30° apart. A small learned reader, trained on half the held-out mazes and read on the rest, bounds what the arm could do:
 
 | What the reader is told about each sighting | Colour recalled |
 |---|---:|
-| its age | 2% |
-| **the arm's terms today:** age, distance now and then, offset in the cell | **24.5%** |
-| the same, **and the viewing direction** | **46.7%** |
-| and which side it was seen from | 48.7% |
-| and the true distance, which it can never have | 50.5% |
+| its age | 45% |
+| **the arm's terms today:** age, distance now and then, offset in the cell | **56.6%** |
+| the same, **and the viewing direction** | **63.4%** |
+| and which side it was seen from | 65.1% |
+| and the true distance, which it can never have | 66.4% |
 
-Each row keeps its best epoch on the test half, so all are slightly flattered, equally. The arm's reader also matches content, which this one doesn't, so it might have
+On places truly out of sight for 65 steps or more, in other mazes, Codex measures +4.9 points [1.0, 8.9] for the direction.
+
+The arm's reader also matches content, which this one doesn't, so it might have
 recovered part of the loss. Newest-first is also the wrong preference by itself:
-18% against 48% for the most similar view, neither knowing the distance.
+19% against 49% for the most similar view, neither knowing the distance.
 
 - **Precedents:** WorldMem and Context-as-Memory retrieve by how much two views overlap; VMem stores each surface's normal.
 - **Brain:** people recognise a scene better from the viewpoints they have had.
@@ -71,7 +75,7 @@ recovered part of the loss. Newest-first is also the wrong preference by itself:
 
 The benchmark shows the requested object's colour as a border on the picture. Craftax's status rows were kept out of the place memory; I wrote "there is no display" for the
 mazes, which is wrong. The border touches **40% of cells**. **52% of recalled cells** come from one, and **54% of those carry a colour that is no longer the prompt**. Recall
-from such a cell into the clear part of the picture is worse than the average picture (−14%), and so is recall into the border once the prompt has changed (−19%).
+from such a cell into the clear part of the picture is worse than the average picture (−17%), and so is recall into the border (−8%, or −44% once the prompt has changed).
 
 - **Options:** (a) the picture without the border, and the colour as a sense of its own (the benchmark also offers it separately); (b) keep it, and
   leave border cells out of memory, which loses 40% of the view; (c) draw it in a strip below the picture, like Craftax's status rows.
@@ -91,7 +95,7 @@ policy practising in its dreams would learn to walk through them. This is the co
 ## 4. What is recalled doesn't say how its view differs
 
 In Craftax a recalled cell fits as it is. Here, once the most similar view is chosen, moving and scaling its content by the stored point's own distance raises what it explains
-from **53% to 62%**. The reader uses the geometry to choose, then passes on the content without it. Recent frames have the same gap: their position turns the keys, not the values.
+from **52% to 61%**. On places truly out of sight for 65 steps or more, Codex measures +3.9 points [2.8, 5.1]. The reader uses the geometry to choose, then passes on the content without it. Recent frames have the same gap: their position turns the keys, not the values.
 
 - **Precedents:** fine position detail works mostly through the values (2612.00223: 2.87 dB against 0.09); RayRoPE loses accuracy without it; MosaicMem warps the content.
 - **Brain:** in Bicanski and Burgess's model, recall passes through a change to the present viewpoint, and so does imagery.
@@ -104,7 +108,7 @@ from **53% to 62%**. The reader uses the geometry to choose, then passes on the 
 - **Size.** A cell seen from afar covers several when we come closer. Up to 3 cells wide, footprints raise coverage from 79% to 88% of cells for 11% more candidates.
 - **Edges and slope.** **46%** of surface cells span distances 30% apart or more (floor seen at a slant, and edges). We store the centre's.
 - **Precedents:** WorldRoPE keeps several distances per patch (+0.25 dB) and its size (+0.07 dB); VMem gives surfaces a radius.
-- **I'd take** footprints now. A second point per cell waits: with the true distance known, recall rises only from 48.7 to 50.5%.
+- **I'd now defer** footprints to a comparison of their own: they also raise false matches on places never seen, from 23 to 31% (Codex). A second point per cell waits: with the true distance known, recall rises only from 65.1 to 66.4%.
 
 ## 6. Sensed motion reaches neither the belief nor the movement head
 
@@ -118,6 +122,9 @@ In Craftax a command *is* a step. In the mazes there is momentum:
 The store and the denoiser get the motion through the geometry. Mamba and the movement head never do, so the belief can't keep track of where it is, and on the rover it could
 not tell a wheel that slips from one that grips. Brains keep track of position from their own motion.
 
+**And a shortcut:** the last nine commands alone explain 99.6% of forward motion in this corpus, without seeing anything (Codex; reproduced). A good score here says nothing about
+knowing where walls are.
+
 - **I'd add** the sensed motion to what Mamba receives with each frame, and to the movement head.
 
 ## 7. Body senses and goals have no place of their own
@@ -130,12 +137,18 @@ world must also predict them, or a dream has no battery.**
   reward; (c) draw them as a gauge in the picture.
 - **I'd take (a),** starting with the maze's prompt. DayDreamer puts every sensor into one encoder; π0 gives the robot's state its own tokens.
 
-## 8. The judge counts a place as seen even from its other side
+## 8. The judge asked the memory what the agent had seen
 
-Both my test and Codex's grader call a cell "seen" when a stored point lies within 15% of its distance. For 21% of recalls that point was seen from more than 60° away, often another
-face of a corner, and says nothing about the cell. So part of the 17,866 "long returns" are places the agent has not really seen from there.
+Both my test and Codex's grader called a cell "seen" when a *stored centre* landed in it. A wall can be in full view while the centre of every cell lands beside it. Asking the camera instead,
+from the recorded depth images (`visible.py`), and from the simulator (Codex):
 
-- **Fix:** report returns by how similar the best earlier view was, and decide on those within about 30°. The threshold is to be agreed before training.
+| Surface cells of the panel | Old judge | Depth images | Simulator (Codex) |
+|---|---:|---:|---:|
+| Last seen 65 or more steps ago | 17,866 | 3,406 | 3,526 |
+| of the old judge's 17,866: in view within the last 8 steps | — | 14,670 | 14,185 |
+| of the old judge's 17,866: truly 65 or more | — | 2,530 | 2,442 |
+
+- **Fix:** label by visibility from the depth images. It agrees with the simulator within 4% and needs no simulator, so it will work on a rover.
 
 ## 9. What is outside the view
 
@@ -184,8 +197,8 @@ everything we have, or continuous commands, which change four parts. To decide w
 | Coarse cells show the objects | No object in view is narrower than a coarse pixel; the median is 10 pixels wide |
 | 16 numbers per coarse token are enough | 99.4% of the patches' variance |
 | Our step counts still make sense | One step changes the picture more than in Craftax (0.24 against 0.15 of its spread), not less |
-| The four-frame window | It covers 67% of surface cells |
-| Mazes truly need memory | 26% of cells show something the last 4 frames didn't and older ones did; about 4% in Craftax (last 8 frames) |
+| The four-frame window | 8.0% of surface cells were last in view before it |
+| Mazes truly need memory | 6.1% of cells show something last in view more than 8 steps ago; 3.5% in Craftax. (My first figure, 26%, came from the memory's own address) |
 | The predicted frame's depth never leaks; streaming equals training; exact resume; Craftax addresses | Tested earlier, unchanged |
 | The movement head's range | All 96,000 held-out steps fit |
 | The sky's distance; the order inside one frame | No effect in the mazes |
@@ -208,8 +221,10 @@ everything we have, or continuous commands, which change four parts. To decide w
 
 ## Reproduce
 
-`PYTHONPATH=../20261222_maze_3d:. python -P <script>`: `appearance.py` (1, 2), `choose.py` and `reader.py` (1), `warp.py` (4), `assumptions.py` (5, 6, 9, holds), `census.py` (3);
+`PYTHONPATH=../20261222_maze_3d:. python -P <script>`: `appearance.py` (1, 2), `choose.py` and `reader.py` (1), `warp.py` (4), `assumptions.py` (5, 6, 9, holds), `census.py` (3), `visible.py` (8);
 `../20261222_maze_3d/footprint.py` (5). Outputs beside them.
+
+**Held-out data.** `census.py` read shards 2 to 39, which include the mazes set aside as FINAL (6 to 9), for totals only. The new corpus takes new seeds, and its FINAL mazes stay closed.
 
 **Sources:** [WorldMem](https://arxiv.org/abs/2504.12369) · [Context as Memory](https://arxiv.org/abs/2506.03141) · [VMem](https://arxiv.org/abs/2506.18903) ·
 [MosaicMem](https://arxiv.org/abs/2603.17117) · [Mirage](https://arxiv.org/abs/2606.09828) · [RayRoPE](https://arxiv.org/abs/2601.15275) · [WorldRoPE](https://arxiv.org/abs/2610.16337) ·

@@ -70,7 +70,8 @@ place, or say "never seen".
 | only several sightings together succeed | grouping |
 | none succeeds | seeing: the eye, or too coarse a picture |
 
-**The reference is a small reader on raw patches:** it finds 89% of 11,911 hidden objects, never points at the wrong thing, and declines 96–99% of those never seen ([results](../20261223_maze_object_test/RESULTS.md)). A rule on colours alone finds 67% and claims half of those never seen. Saying "I don't know" is half the test. Mazes can't settle identity: every object is unique and still.
+**The references** ([results](../20261223_maze_object_test/RESULTS.md)): raw patches 89% found, and **an untrained Saccade's stored values already 80%,** because each object has one vivid colour. So a high score proves nothing. The test can show *damage* (below the untrained network), and *learning* only on the hard
+cases: objects never asked for before (untrained 50%, raw 71%) and objects only ever seen small (0%, 18%). Saying "I don't know" is half of it: a rule on colours claims half of the objects it never saw. Mazes can't settle identity: every object is unique and still.
 
 ## To settle before dreams: one event, one outcome
 

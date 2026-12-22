@@ -81,7 +81,7 @@ By a program that never imports Saccade ([20261223_maze_judge](../../artifacts/e
 | **Instruction:** reward | expected if, and only if, the object touched is the one asked for |
 
 Read at the first checkpoint (2.56 M frames, about 1.6 hours) and at the end. **The rule the user agreed:** a gain goes on; unclear is read again at the second checkpoint, then holds; anything else holds. Beside it, at the first checkpoint, the object test (`20261223_maze_object_test`): from the stored codes alone, where is the
-thing I can't see? Raw patches give 88%, and 99% of "never seen" said rightly.
+thing I can't see? Raw patches give 89%, an untrained network's codes 80%: only the hard cases can show learning.
 
 **What to call it:** predictive memory in Memory Maze, *given exact position and depth*. The published benchmark differs in more than
 that: 30 M steps per size, one model per size, frozen probes of the walls and objects. That test comes later.

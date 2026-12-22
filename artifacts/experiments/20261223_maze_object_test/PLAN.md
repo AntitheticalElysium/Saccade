@@ -19,6 +19,8 @@ places on batches 10–19 and is tested on 20–29. That supervision is the prob
 
 **For the pilot,** the same reader then gets the sources Codex lists: the percept codes, the stored keys, each of the four stored values, all four, and Mamba's belief (which holds no patches: a head reads the direction from it instead). One rule for all: same mazes, same moments, same budget.
 
+**An untrained network is read the same way** (added on 23 December): whatever it scores isn't learning.
+
 **Read:** found (of the objects seen before), "never seen" said rightly and wrongly, and both together when the threshold is set on the fitting mazes. Intervals over mazes. Apart: objects never prompted before `t` (incidental learning), and those that never filled a patch.
 
 **What it can't say:** whether Saccade *uses* such a memory. That needs a motor.

@@ -23,13 +23,14 @@ How often a run of 25.6 M frames meets each event, AP1.5 against world 1 (single
 
 | Event | Met, against world 1 | Distinct examples |
 |---|---:|---:|
-| First diamond | 1.08 | 198 → 667 |
-| Iron pickaxe | 0.96 | 1,103 → 3,158 |
-| Iron sword | 0.94 | 1,145 → 3,171 |
-| First iron | 0.91 | 2,368 → 6,335 |
-| Eating a ripe plant | 6.3 | 191 → 4,663 |
-| Falling asleep | 0.80 | 24,474 → 54,680 |
-| Dying in lava | 0.73 | 133 → 260 |
-| Planting a sapling | 0.67 | 4,741 → 8,022 |
+| First diamond | 1.09 | 187 → 656 |
+| Iron pickaxe | 0.96 | 1,045 → 3,100 |
+| Iron sword | 0.93 | 1,096 → 3,122 |
+| First iron | 0.91 | 2,249 → 6,216 |
+| Eating a ripe plant | 6.2 | 184 → 4,656 |
+| Falling asleep | 0.80 | 23,295 → 53,501 |
+| Dying in lava | 0.74 | 122 → 249 |
+| Planting a sapling | 0.67 | 4,507 → 7,788 |
 
+The single lives counted are the 7,672 trained on (Codex's correction: the first table included the 397 held out for the monitor).
 The last three are the ones to watch in S1: seen less often, though from more different examples.

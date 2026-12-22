@@ -77,9 +77,10 @@ image, look, reward and termination do not.
 1. **Mamba's read** (`belief`). Forecasts of reward and continuation with the read intact, cut to the present life, with another
    world's earlier lives in their place, and removed. Intact against another world's says whether it recalls *this* world. By
    life, on changed rewards, and in worlds where each law is changed or standard.
-2. **The denoiser's read** (`world`). One-step error of each cell with the store intact, cut to the present life, and empty. By
-   what memory could know: a place never seen, seen in this life or only in an earlier one, unchanged or changed since; and at
-   sleep onsets.
+2. **The denoiser's read** (`world`). One-step error of each cell with the store intact, cut to the present life, empty, and with its
+   own places holding another world's contents. By when the cell was *last* seen, over every earlier frame: never, in the last eight,
+   earlier in this life, or only in an earlier one; unchanged or changed since. Four panels, never averaged together: ordinary frames;
+   frames showing at least five cells last seen in an earlier life; all 94 frames showing one of those changed; sleep onsets.
 3. **The movement head** (`movement`). How surely it tells a step that works from a blocked one, beside each command's own
    frequency.
 
@@ -87,7 +88,7 @@ image, look, reward and termination do not.
 MAMBA_DETERMINISTIC=1 .venv/bin/python -m saccade.eval.memory CHECKPOINT NEW_RESULTS.json
 ```
 
-About 30 minutes. Its intervals resample whole worlds. The movement head under six commands from one state (the forks) is still unread.
+About 45 minutes. Every cell's error is saved beside the results. Its intervals resample whole worlds. The movement head under six commands from one state (the forks) is still unread.
 
 Matched effects use 2,000 resamples of whole games; with fewer than two exposed games there is no interval. Every world is
 reported alone.

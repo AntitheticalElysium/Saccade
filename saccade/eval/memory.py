@@ -4,15 +4,19 @@ DEV worlds of the persistent corpus, uniform looks, real history from each world
 1. Mamba's read (`belief`): the forecasts of reward (1 and 2-8 frames ahead) and continuation with the read intact, cut to the
    present life, with another world's earlier lives in their place, and removed. By life, on changed rewards, and in worlds
    where each law is changed or standard. Only the read differs: the addresses and values come before it.
-2. The denoiser's read (`world`): one-step error of each world cell's coarse token (mean over the finest grid's signal levels,
-   the same noise in every arm) with the store intact, cut to the present life, and empty. By what memory could know: a place
-   never seen, seen in this life or only in an earlier one, unchanged or changed since; and on frames of a sleep onset.
+2. The denoiser's read (`world`): one-step error of each world cell's coarse token (mean over the finest grid's signal levels, and
+   from pure noise; the same noise in every arm) with the store intact, cut to the present life, empty, and with its own places
+   and ages holding another world's contents. By when the cell was LAST seen, over every earlier frame (Codex,
+   20261222_launch_review: the first version skipped the last eight frames, so most of its "earlier life" cells had just been
+   seen): never, in the last eight frames, earlier in this life, or only in an earlier life; unchanged or changed since. Cells a
+   creature covers are left out. Four panels, never averaged together: ordinary frames; frames showing at least five cells last
+   seen in an earlier life; every frame showing such a cell changed (88 cells in 52 worlds); sleep onsets.
 3. The movement head (`movement`), on the context pass's tokens as in life: how surely it tells a step that works from one that
    doesn't, beside each command's own frequency.
 Intervals: whole worlds resampled (gates.estimate). Labels only sort the frames.
 Usage (project venv, GPU): python -m saccade.eval.memory CHECKPOINT OUT_JSON [WORLDS]
 """
-import json, sys
+import copy, json, sys
 from pathlib import Path
 
 import numpy as np
@@ -24,33 +28,38 @@ from saccade.eval import gates as G
 
 DEV = torch.device("cuda")
 STORE = "artifacts/craftax_persistent_v1"
-ARMS = ("intact", "life", "other", "none")
-KINDS = ("never seen", "this life, unchanged", "this life, changed", "earlier life, unchanged", "earlier life, changed")
-TARGETS = 24                                                             # denoised frames per world, beside its sleep onsets
+ARMS, READS = ("intact", "life", "other", "none"), ("intact", "life", "empty", "contents")
+KINDS = ("never seen", "last 8 frames", "this life, unchanged", "this life, changed", "earlier life, unchanged", "earlier life, changed")
+PANELS = {"ordinary": 16, "earlier life": 12, "changed since an earlier life": None, "sleep onset": 6}   # frames per world at most
 
 
 def labels(eps):
-    """One world's evaluation labels, its lives in order (one shard holds the whole world)."""
+    """One world's evaluation labels, its lives in order (one shard holds the whole world), and which view cells a creature covers."""
     with np.load(TR.ROOT / STORE / f"labels/batch-{eps[0].shard:06d}.npz") as z:
         first = np.r_[0, np.cumsum(z["ep_T"] + 1)]
         rows = np.concatenate([np.arange(first[e.slot], first[e.slot + 1]) for e in eps])
         laws = dict(zip(z["laws"].tolist(), z["ep_laws"][eps[0].slot].tolist()))
-        return {k: z[f"s_{k}"][rows] for k in ("view", "pos", "sleep")}, laws
+        L, covered = {k: z[f"s_{k}"][rows] for k in ("view", "pos", "sleep")}, np.zeros((len(rows), 63), bool)
+        covered[:, 31] = True                                            # the player
+        for m in G.KINDS:
+            at = z[f"s_{m}_p"][rows] - L["pos"][:, None] + (3, 4)
+            t, i = np.nonzero(z[f"s_{m}_m"][rows] & ((at >= 0) & (at < (7, 9))).all(-1))
+            covered[t, at[t, i] @ (9, 1)] = True
+    return {**L, "covered": covered}, laws
 
 
-def known(view, pos, life, lag=8):
-    """Per frame and view cell: KINDS' index, from the last sighting at least `lag` frames back (the denoiser's window and the
-    prefix before it apart)."""
+def known(view, pos, life, covered):
+    """Per frame and view cell: KINDS' index by its last sighting in any earlier frame, covered or not; -1 where a creature covers it
+    now, or covered it then (its ground was not seen, so whether it changed is unknown)."""
     off = np.stack(np.divmod(np.arange(63), 9), 1) - (3, 4)
-    seen, block, out = np.full((80, 80), -1), np.zeros((80, 80), int), np.zeros((len(pos), 63), int)
+    seen, block, out = np.full((90, 90), -1), np.zeros((90, 90), int), np.zeros((len(pos), 63), int)
     for t in range(len(pos)):
-        if t >= lag:
-            r, c = (pos[t - lag] + off + 8).T
-            seen[r, c], block[r, c] = t - lag, view[t - lag].ravel()
-        r, c = (pos[t] + off + 8).T
-        u = seen[r, c]
-        changed = block[r, c] != view[t].ravel()
-        out[t] = np.where(u < 0, 0, 1 + changed + 2 * (life[np.maximum(u, 0)] != life[t]))
+        r, c = (pos[t] + off + 10).T
+        u, before = seen[r, c], block[r, c]
+        old = 2 + (before != view[t].ravel()) + 2 * (life[np.maximum(u, 0)] != life[t])
+        out[t] = np.where(u < 0, 0, np.where((t - u <= 8) & (life[np.maximum(u, 0)] == life[t]), 1, np.where(before < 0, -1, old)))
+        out[t][covered[t]] = -1
+        seen[r, c], block[r, c] = t, np.where(covered[t], -1, view[t].ravel())
     return out
 
 
@@ -114,9 +123,10 @@ def forecast(model, bp, c):
             "continuation": -F.logsigmoid(torch.where(c["terminated"], -cont, cont))[0].cpu()}
 
 
-def world_reads(model, cfg, w, bp, targets):
+def world_reads(model, cfg, w, bp, targets, donor):
     """The store written over the world in its context role; the movement head on those tokens; then each target frame denoised
-    in every arm. Returns the coarse error [targets, arms, 63] and log P(moved) per frame."""
+    in every arm. donor: another world's store values (None for the first world: that arm is then NaN). Returns the coarse error
+    [targets, arms, levels, 63], log P(moved) per frame, and this world's own values."""
     P, sc, den, c, Pe = cfg["data"]["context_prefix"], cfg["shortcut"], model.denoiser, w["c"], w["P"]
     place, L, k = den.place, c["first"].shape[1], den.k_max
     st, gen, moves = place.store(1, P + L, DEV, blank=P), torch.Generator(DEV).manual_seed(1), []
@@ -150,18 +160,30 @@ def world_reads(model, cfg, w, bp, targets):
         row = torch.arange(t - P, t + 1, device=DEV).expand(k, -1) + P
         own, none = rep(c["episode"]), torch.full((k, P + 1), -1, device=DEV)
         memory, out = (model.belief.memory(rep(bp)), w["record"][:, sl].to(DEV).expand(k, -1, -1, -1)), []
-        for world, facts in ((rep(c["world"]), st), (own, life_store(st)), (none, st)):
+        for world, facts in ((rep(c["world"]), st), (own, life_store(st)), (none, st), (rep(c["world"]), lent(st, donor))):
+            if facts is None:
+                out.append(torch.full_like(out[0], float("nan")))
+                continue
             run = M.PlaceRun(place, facts, torch.zeros_like(row), row, rep(c["position"]), world, own, st.t)
             o = den(tuple(q.to(p.dtype) for q, p in zip(z, Pe.parts())), M.shortcut_code(sg, e, k), rep(c["prev_action"]), memory, rep(c["fixation"]), own,
                     rep(c["valid"]), rep(c["position"]), run)[0]
-            out.append((o[:, -1, :63].float() - x0[0][:, -1, :63]).square().mean((0, 2)).cpu())
+            out.append((o[:, -1, :63].float() - x0[0][:, -1, :63]).square().mean(-1).cpu())
         error.append(torch.stack(out))
-    return torch.stack(error), torch.cat(moves)
+    return torch.stack(error), torch.cat(moves), st.value[:, :, P:st.t].cpu()
+
+
+def lent(st, values):
+    """The same places, ages and keys, holding what another world showed at the same moments in the same screen cells."""
+    if values is None:
+        return None
+    z, new = copy.copy(st), torch.arange(st.t - 8, device=DEV) % values.shape[2]
+    z.value = st.value.clone()
+    z.value[:, :, 8:st.t] = values.to(DEV)[:, :, new]
+    return z
 
 
 def life_store(st):
     """The same store, each life its own world."""
-    import copy
     z = copy.copy(st)
     z.world = torch.where(st.world >= 0, st.life, -1)
     return z
@@ -169,7 +191,7 @@ def life_store(st):
 
 @torch.no_grad()
 def evaluate(model, cfg, worlds):
-    rows, cells, steps = [], [], []
+    rows, cells, steps, values = [], [], [], None
     enc = [None] * len(worlds)
     with TR.autocast(DEV, cfg):
         for n, eps in enumerate(worlds):
@@ -194,14 +216,15 @@ def evaluate(model, cfg, worlds):
             f = {k: forecast(model, b, c) for k, b in bp.items()}
             rows.append({"world": np.full(len(first), n), "first": first, "life": number - number[0], "reward": c["reward"][0].cpu().numpy(), "laws": laws,
                          **{(k, q): v.numpy() for k, z in f.items() for q, v in z.items()}})
-            rng = np.random.default_rng([7, n])
-            t = np.arange(len(first))
-            inside = (t >= 8) & ~first & (t - np.maximum.accumulate(np.where(first, t, 0)) >= 8)
-            onset = np.nonzero(inside & L["sleep"] & ~np.r_[False, L["sleep"][:-1]])[0][:6]
-            pick = np.sort(rng.choice(np.nonzero(inside)[0], TARGETS, replace=False))
-            err, moved = world_reads(model, cfg, w, bp["intact"], [*pick, *onset])
-            kind = known(L["view"], L["pos"], number)[[*pick, *onset]]
-            cells.append((np.full(len(err), n), np.r_[np.zeros(len(pick), bool), np.ones(len(onset), bool)], kind, err.numpy()))
+            rng, t = np.random.default_rng([7, n]), np.arange(len(first))
+            kind = known(L["view"], L["pos"], number, L["covered"])
+            inside = (t >= 8) & ~first
+            settled = inside & (t - np.maximum.accumulate(np.where(first, t, 0)) >= 8)
+            pool = {"ordinary": settled, "earlier life": inside & ((kind >= 4).sum(1) >= 5), "changed since an earlier life": inside & (kind == 5).any(1),
+                    "sleep onset": settled & L["sleep"] & ~np.r_[False, L["sleep"][:-1]]}
+            picks = [np.sort(rng.permutation(np.nonzero(pool[k])[0])[:m]) for k, m in PANELS.items()]
+            err, moved, values = world_reads(model, cfg, w, bp["intact"], np.concatenate(picks), values)
+            cells.append((np.full(len(err), n), np.repeat(np.arange(len(picks)), [len(x) for x in picks]), kind[np.concatenate(picks)], err.numpy()))
             a, went = c["action"][0, :-1].cpu().numpy(), (np.diff(L["pos"], axis=0) != 0).any(1)
             ok = ~first[1:] & np.isin(a, (1, 2, 3, 4)) & ~L["sleep"][:-1]
             steps.append((np.full(ok.sum(), n), a[ok], went[ok], moved.numpy()[:-1][ok]))
@@ -223,13 +246,17 @@ def report(rows, cells, steps):
             z = {a: np.where(keep, x[a], 0) for a in ARMS}
             out["belief"][f"{q} | {name}"] = {"intact": G.estimate(z["intact"], keep, world),
                                               **{f"{a} minus intact": G.estimate(z[a] - z["intact"], keep, world) for a in ARMS[1:]}}
-    ids, onset, kind, err = (np.concatenate(z) for z in zip(*cells))
-    shown = np.arange(63) != 31                                          # not the player's own cell
+    ids, panel, kind, err = (np.concatenate(z) for z in zip(*cells))      # err [frames, arms, levels, 63]
     each = np.repeat(ids, 63)
-    for name, mask in [*((k, (kind == i) & ~onset[:, None]) for i, k in enumerate(KINDS)), ("sleep onset", np.repeat(onset[:, None], 63, 1))]:
-        mask = (mask & shown).ravel()
-        e = {a: err[:, i].ravel() for i, a in enumerate(("intact", "life", "empty"))}
-        out["world"][name] = {"intact": G.estimate(e["intact"], mask, each), **{f"{a} minus intact": G.estimate(e[a] - e["intact"], mask, each) for a in ("life", "empty")}}
+    want = [(f"ordinary | {k}", (panel == 0)[:, None] & (kind == i)) for i, k in enumerate(KINDS)] + \
+        [("earlier life | unchanged", (panel == 1)[:, None] & (kind == 4)), ("changed since an earlier life | changed", (panel == 2)[:, None] & (kind == 5)),
+         ("sleep onset | every cell", (panel == 3)[:, None] & (kind >= 0))]
+    for name, mask in want:
+        for tag, e in (("", err.mean(2)), (", from pure noise", err[:, :, 0])):
+            v = {a: e[:, i].ravel() for i, a in enumerate(READS)}
+            keep = {a: mask.ravel() & np.isfinite(v[a]) for a in READS}
+            out["world"][name + tag] = {"intact": G.estimate(v["intact"], keep["intact"], each),
+                                        **{f"{a} minus intact": G.estimate(np.where(keep[a], v[a] - v["intact"], 0), keep[a], each) for a in READS[1:]}}
     ids, a, went, logp = (np.concatenate(z) for z in zip(*steps))
     nll = -np.where(went, logp, np.log(-np.expm1(np.minimum(logp, -1e-7))))
     rate = np.array([went[a == k].mean() if (a == k).any() else 0.5 for k in range(5)]).clip(1e-4, 1 - 1e-4)[a]
@@ -261,7 +288,10 @@ def main():
         worlds = [worlds[i] for i in np.linspace(0, len(worlds) - 1, int(sys.argv[3])).astype(int)]
     if len(worlds) < 2:
         raise ValueError("The other-world arm needs two worlds")
-    res = {"checkpoint_sha256": TR.file_sha256(path), "worlds": len(worlds), **report(*evaluate(model, cfg, worlds))}
+    rows, cells, steps = evaluate(model, cfg, worlds)
+    np.savez_compressed(out.with_suffix(".npz"), **{f"cells_{k}": np.concatenate(z) for k, z in zip(("world", "panel", "kind", "error"), zip(*cells))},
+                        **{f"steps_{k}": np.concatenate(z) for k, z in zip(("world", "command", "moved", "logp"), zip(*steps))})
+    res = {"checkpoint_sha256": TR.file_sha256(path), "worlds": len(worlds), **report(rows, cells, steps)}
     out.write_text(json.dumps(res, indent=1) + "\n")
     print("saved", out)
 

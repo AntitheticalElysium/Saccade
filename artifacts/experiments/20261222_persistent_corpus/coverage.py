@@ -1,6 +1,7 @@
 """Rare events and transitions in the training data (the user, 12-22): how often each occurs in the single-life corpus and in
 the persistent one, how many distinct examples each run holds, and how often a 25.6 M frame run meets it: AP1 world 1 (single
-lives only) against AP1.5 (half and half). Simulator labels, data only.
+lives only) against AP1.5 (half and half). Simulator labels, data only. The single lives are the 7,672 trained on: the 397 held out
+for the monitor are left out (Codex, 20261222_launch_review).
 
     PYTHONPATH=. python artifacts/experiments/20261222_persistent_corpus/coverage.py            # -> coverage.txt
 """
@@ -49,20 +50,24 @@ def events(L):
     return out
 
 
-def total(files):
+def total(files, train=None):
+    """train: keep these episodes (the label file's order) alone."""
     acc, n = {}, 0
     for f in files:
         with np.load(f) as z:
             L = {k: z[k] for k in z.files}
-        e = events(L)
-        n += len(L["t_action"])
+        e, keep = events(L), np.ones(len(L["t_action"]), bool) if train is None else np.repeat(train(L), L["ep_T"])
+        e = {k: v & keep for k, v in e.items()}
+        n += int(keep.sum())
         for k, v in e.items():
             acc[k] = acc.get(k, 0) + int(v.sum())
     return acc, n
 
 
 def main():
-    old, n_old = total([ROOT / "artifacts/eda/s0/s0_train_labels.npz"])
+    from saccade import data as D, train as TR
+    ids = {(e.shard, e.slot) for e in D.load_split(TR.load_cfg())["train"] if not e.world}
+    old, n_old = total([ROOT / "artifacts/eda/s0/s0_train_labels.npz"], lambda L: np.array([(a, b) in ids for a, b in zip(L["ep_shard"], L["ep_slot"])]))
     files = [f for f in sorted(glob.glob(str(ROOT / "artifacts/craftax_persistent_v1/labels/batch-*.npz"))) if int(f[-10:-4]) < 86]
     new, n_new = total(files)
     size = 86 * 24 * 2520

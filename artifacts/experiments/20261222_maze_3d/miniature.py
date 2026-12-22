@@ -23,3 +23,5 @@ gap = max(float((u - v).abs().max()) for u, v in zip(a.state_dict().values(), b.
 rows = [json.loads(l) for l in (parts / "log.jsonl").read_text().splitlines()]
 print("resumed against uninterrupted, largest weight difference:", gap)
 print("monitors:", [(r["checkpoint"], round(r["monitor"]["g1"], 4), round(r["monitor"]["clock_error"], 5)) for r in rows if "monitor" in r])
+assert gap < 1e-4, "a stopped run does not resume exactly"
+assert sum("monitor" in r for r in rows) == 2, "a checkpoint without its monitor"

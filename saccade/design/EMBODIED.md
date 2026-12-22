@@ -1,6 +1,6 @@
 # From Craftax to a camera: Memory Maze, then the rover
 
-**For:** the user and Codex, to review before the maze run starts (about 08:00 on 23 December).
+**For:** the user and Codex. Reviewed by Codex on 22 December; corrected since. The maze run starts about 08:00 on 23 December.
 **Status:** the 3D memory is built and tested in an arm (`artifacts/experiments/20261222_maze_3d`). It hasn't been trained. The
 rover has a body that drives. `saccade/` is unchanged by either; each part moves there only once its test passes.
 
@@ -71,31 +71,49 @@ labels, for about 4% more training time than PRoPE, another camera encoding).
 
 ### How the maze run is judged
 
-`recall.py`, at the first checkpoint (2.56 M frames, about 1.6 hours in) and at the end, on held-out mazes. Each target frame is
-predicted three times with the same noise: with its own memory, with none, and with another maze's memory.
+`recall.py`, on the 96 held-out mazes, at the first checkpoint (2.56 M frames, about 1.6 hours in) and at the end. The same frame is
+predicted four times, with the same noise, record and belief:
 
-| Reading | What it says |
+| Memory | What beating it shows |
 |---|---|
-| Own memory beats none on places last seen 65+ steps ago | The memory carries something |
-| Own memory beats **another maze's** there | It carries *this* place, not just "what mazes look like" |
-| No gain on places never seen | The gain isn't an artefact of having a store |
-| The movement head beats each command's average motion | Dreams can move |
+| **its own** | — |
+| **none** | The memory helps |
+| **its own places and ages, another maze's contents** | It helps by *what* it remembers |
+| **another maze's, whole** | This maze matters. Not decisive alone: in 21% of long returns that memory has no point in the cell at all |
 
-The run pauses there for this reading, then goes on by itself; nobody has to be present. **If the second line fails, we should
-stop it.** Then look at whether the right points are among the
-candidates (they are, by the table above), whether the reader picks them, and whether the values say anything.
+**The cells that count** were last seen 65 or more steps ago, over *every* earlier frame: 17,866 cells, in all 96 mazes. The first
+version of this test skipped the last eight frames instead of counting them. 71% of its "long returns" had been seen within
+those eight frames, most of them one step before (Codex's review, `20261222_launch_review`).
+
+**Decision,** fixed before any training. Both sizes pooled, resampling the 48 pairs of mazes that lend each other their memory:
+- **gain:** its own beats none *and* the swapped contents, both intervals above zero, in both sizes. The run goes on.
+- **harm,** or a broken reading: the run holds until one of us releases it.
+- **unclear:** the run goes on to the second checkpoint and is read again. Anything but a gain then holds it. The first reading comes at a
+  tenth of training, before the denoiser's shortcut training starts, so "not yet" is a real possibility.
+
+Reported beside it, never deciding: prediction from pure noise; cells inside the coloured border, and above the floor; places never
+seen and just seen; the movement head against each command's own distribution, by likelihood and by medians; distance read from
+drawn frames. The looks are uniform: this tests the memory, not the eye. Every cell's error is saved, so Codex's grader
+can check the result independently.
+
+**Before the run starts,** the queue requires all 130 batches whole, in the right splits and sizes, then rehearses the training loop, an exact resume
+and the judge. Any failure holds.
+
+**What to call it:** predictive memory in Memory Maze, *given exact position and depth*. The published benchmark differs in more than
+that: 30 M steps per size, one model per size, frozen probes of the walls and objects. That test comes later.
 
 Later, with dreams: walk away and back in imagination, and compare the wall with the one that was there. That's also the demo.
-Then the benchmark's own offline test: read the maze's layout from the state.
 
 ## The rover
 
-**Body** (`artifacts/experiments/20261222_rover_body`). JPL's Open Source Rover, from JPL's geometry: six driven wheels, four
-steered, rocker-bogie. In simulation it follows commands within 3%, climbs 30° slopes and 20 cm steps (an upper bound: its frame touches nothing yet), and runs 37
-times faster than real time on one core. Weight, motor and battery figures are nominal until a real one is weighed.
+**Body** (`artifacts/experiments/20261222_rover_body`). JPL's Open Source Rover, from JPL's frame geometry and parts list: six driven
+wheels, four steered, rocker-bogie. In simulation it follows commands within 3%, climbs 30° slopes and 20 cm steps, and
+runs about 25 times faster than real time on one core. Codex found five faults in the first version (ground that was never slippery, a camera blind up
+close, the wrong wheels, a battery below zero, too much sensing); all are fixed. Weight and battery size are still nominal.
 
 **Fixed once, so that a richer world never needs a new interface:**
-- **Senses:** colour and depth from a mast camera at 0.9 m, wheel speeds, motor current, tilt and turn, battery.
+- **Senses:** colour and depth from a mast camera at 0.9 m, wheel speeds, motor current, the direction of gravity and turn rates (no
+  absolute heading), battery.
 - **Commands:** speed, turn rate, lights, take a sample.
 - **What grows:** terrain, grip, light, weather, gravity.
 
@@ -106,8 +124,8 @@ times faster than real time on one core. Weight, motor and battery figures are n
 | **Image** | 63 × 63 | 126 × 126, cells of 14 pixels: the cell size becomes a setting. The coarse view stays as coarse, so the eye finally matters |
 | **Own body in view** | no | `covers`: cells that never show the world (already in the arm) |
 | **Light** | constant | sun, shadow, headlights: one lighting code per frame may not be enough |
-| **Position** | exact | exact first, then estimated. At 0.9 m the memory tolerates about 10 cm and 2° (`20261222_rover_memory_geometry`) |
-| **World length** | 1,000 steps | hours. The store grows without limit today; how to bound it is open |
+| **Position** | exact | exact first, then estimated. With this camera, an error of about 10 cm and 2° keeps 56% of points in their exact cell and 99.6% within one cell (Codex). Footprints then stop being optional |
+| **World length** | 1,000 steps | hours: 1.5 million points and about 380 MB per hour at 5 frames a second. Needs a spatial index and a bound; the clock stops telling ages apart after 5,250 frames (17 minutes) |
 | **Mission, rewards, tests** | the benchmark's | to design |
 
 **The mission must need memory.** Before any large corpus, simple controllers with no memory must fail at it.
@@ -120,14 +138,15 @@ times faster than real time on one core. Weight, motor and battery figures are n
 4. The rover's senses and mission, with a small pilot corpus. The simple controllers first.
 5. AP1 on the rover.
 
-## Questions for review
+## The five design questions, after Codex's review
 
-1. **Footprints.** Is 8 points of coverage worth a more complex kernel now, or after the first reading?
-2. **The record** keeps a history per *screen* cell. When the camera turns, one cell mixes different places. It stays for now, as in
-   Craftax, where walking does the same. Should it follow the world's points instead?
-3. **The sky** is stored as points 100 m away, about 30% of the candidates. Harmless, or a waste?
-4. **The distance readout** learns from tokens without shaping them. If distance turns out poorly kept, it should join the grounding losses.
-5. **Order of the stick-breaking heads.** Newest first, as in Craftax. Front to back would be volume rendering's rule.
+| Question | For this run | Evidence | Later |
+|---|---|---|---|
+| **Footprints:** may a stored cell fill several cells seen from closer? | No | Coverage would rise from 80 to 90% of cells. It needs a new gradient in the kernel, which can't be tested while the GPU is busy | Yes, and wider when position is uncertain: the rover needs it |
+| **The screen record:** should it follow the world? | No | It holds motion and recent change; the store holds the world | Measure it by turning speed first |
+| **The sky:** store it? | Yes, as now | It is 30% of the candidates and the newest one in 11% of long returns. Skipping it would put the right surface first in 69% of them instead of 61%. The reader is given each point's distance, so it can learn to skip it | Try hiding it at test time; for the rover, keep it as a direction |
+| **Distance readout:** shape the encoder? | No | Depth already reaches the encoder through its input and the other losses | Judge it on drawn frames (now in `recall.py`) |
+| **Order inside one frame:** nearest first? | No | It changes nothing: 60.5% against 60.8% now, and no order can pass 64.3% (`order.txt`) | Closed |
 
 ## Sources
 

@@ -20,7 +20,8 @@ The collector equals the official environment step for step: same pictures (no p
 | Full turns on the spot, per maze | 0.02 | 0.04 | 0.02 |
 
 - **Walls are now covered,** at no cost to exploration or returns, and 2% fewer rewards overall. At this rate the full 2,880 mazes would hold about 9,300 meetings with a wall.
-- **Open: the player never looks around.** It turns only as far as its path needs, so a full turn on the spot happens in one maze out of 25. Whether that matters is a choice for the discussion.
+- **The player never looked around:** a full turn on the spot in one maze out of 25. **Added on 23 December (the user):** from batch 20 on, another quarter of the players turn once round now and then. In 240 more mazes ([census-v2-turns.txt](census-v2-turns.txt)) those players do it 1.7
+  times each, and places last seen 9–64 steps ago rise from 2.8 to 3.5% of cells. Exploration (66.0%) and long returns (2.0%) don't move; rewards 9.0 per maze against 9.1.
 
 Full tables: [census-v1.txt](census-v1.txt), [census-v2.txt](census-v2.txt).
 

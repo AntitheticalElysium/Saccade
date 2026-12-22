@@ -1,0 +1,37 @@
+
+long returns: 17598 cells in 240 mazes. Recalled, of the variation: arm 35.8%, direction 45.7%, direction shuffled 36.8%, carried 46.6%, carried wrongly 45.0%, carried each 46.8%
+    Direction: against the reader without it              +9.82 points [+8.31, +11.46]
+    Direction: against the same numbers, shuffled         +8.83 points [+7.44, +10.28]
+    Carrying: against copying                             +0.97 points [+0.67, +1.26]
+    Carrying: against another cell's shift and scale      +1.61 points [+1.31, +1.92]
+    Carrying each sighting, against once after pooling    +0.19 points [+0.06, +0.32]
+
+  a similar view exists (within 30 degrees): 12992 cells in 240 mazes. Recalled, of the variation: arm 41.4%, direction 51.8%, direction shuffled 41.6%, carried 53.0%, carried wrongly 51.1%, carried each 53.3%
+    Direction: against the reader without it             +10.41 points [+8.62, +12.33]
+    Direction: against the same numbers, shuffled        +10.24 points [+8.56, +12.07]
+    Carrying: against copying                             +1.22 points [+0.86, +1.59]
+    Carrying: against another cell's shift and scale      +1.92 points [+1.55, +2.31]
+    Carrying each sighting, against once after pooling    +0.22 points [+0.06, +0.37]
+
+  other directions only: 4606 cells in 235 mazes. Recalled, of the variation: arm 20.3%, direction 28.5%, direction shuffled 23.6%, carried 28.8%, carried wrongly 28.1%, carried each 28.9%
+    Direction: against the reader without it              +8.20 points [+5.47, +11.23]
+    Direction: against the same numbers, shuffled         +4.93 points [+3.01, +7.07]
+    Carrying: against copying                             +0.27 points [-0.20, +0.76]
+    Carrying: against another cell's shift and scale      +0.76 points [+0.18, +1.33]
+    Carrying each sighting, against once after pooling    +0.11 points [-0.15, +0.37]
+
+out of view for 9 to 64 steps: 7358 cells in 238 mazes. Recalled, of the variation: arm 42.0%, direction 50.0%, direction shuffled 43.0%, carried 52.4%, carried wrongly 50.5%, carried each 52.6%
+    Direction: against the reader without it              +8.01 points [+5.95, +10.04]
+    Direction: against the same numbers, shuffled         +7.04 points [+5.17, +8.91]
+    Carrying: against copying                             +2.32 points [+1.66, +2.99]
+    Carrying: against another cell's shift and scale      +1.89 points [+1.42, +2.36]
+    Carrying each sighting, against once after pooling    +0.27 points [+0.08, +0.46]
+
+in view within 8 steps: 126380 cells in 240 mazes. Recalled, of the variation: arm 53.0%, direction 60.5%, direction shuffled 54.0%, carried 63.7%, carried wrongly 60.4%, carried each 64.1%
+    Direction: against the reader without it              +7.55 points [+7.08, +8.04]
+    Direction: against the same numbers, shuffled         +6.55 points [+6.14, +6.99]
+    Carrying: against copying                             +3.14 points [+2.94, +3.33]
+    Carrying: against another cell's shift and scale      +3.28 points [+3.10, +3.46]
+    Carrying each sighting, against once after pooling    +0.44 points [+0.39, +0.49]
+
+per seed, long returns, gain of direction and of carrying: [(9.67, 0.99), (9.4, 0.82), (10.41, 1.09)]

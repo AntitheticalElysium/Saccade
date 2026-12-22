@@ -70,7 +70,7 @@ place, or say "never seen".
 | only several sightings together succeed | grouping |
 | none succeeds | seeing: the eye, or too coarse a picture |
 
-The reference to beat uses only colours: 68–73% of 367, but it also "finds" 47 of 83 objects never seen (Codex). Saying "I don't know" is half the test. Mazes can't settle identity: every object is unique and still.
+**The reference is a small reader on raw patches:** it finds 89% of 11,911 hidden objects, never points at the wrong thing, and declines 96–99% of those never seen ([results](../20261223_maze_object_test/RESULTS.md)). A rule on colours alone finds 67% and claims half of those never seen. Saying "I don't know" is half the test. Mazes can't settle identity: every object is unique and still.
 
 ## To settle before dreams: one event, one outcome
 
@@ -85,12 +85,12 @@ I agree with Codex's list. By question:
 | Question | In the pilot | Waits |
 |---|---|---|
 | **Move** | the last sensed motion, into Mamba and the movement head; a quarter of the players with bursts of forward commands, another quarter that turns around | — |
-| **See** | a clean picture; **if step 4 below supports them,** the viewing direction in the reader's choice, and what is recalled carried into the new view after pooling | footprints; turning the values of recent frames; two distances per cell; the sky as a direction |
+| **See** | a clean picture; the viewing direction in the reader's choice (+9.8 points in step 4 below); what is recalled turned towards the new view after pooling (+1.0: kept, and kept cheap) | footprints; turning the values of recent frames; two distances per cell; the sky as a direction |
 | **Feel** | nothing: mazes have no body | its token, designed with the rover |
 | **Count** | the instruction as an input to Mamba and the eye, never painted on the picture. Mamba's stored states may carry it: what I was looking for is part of the experience | drawing the next instruction, with dreams |
 | **The agent** | the eye, the record and Mamba's own memory, as they are | asking about places out of view, before the motor |
 
-Carrying after pooling keeps most of the gain of doing it per sighting (40.2 against 41.0, Codex's corrected numbers) and should cost much less; the slower form stays as the reference. **I withdraw my advice to add footprints now:** they also raise false matches, from 23 to 31% on
+**I withdraw my advice to add footprints now:** they also raise false matches, from 23 to 31% on
 places never seen.
 
 **Location.** I'd adopt Codex's wording, which is the middle way I suggested: *Saccade may use the geometry of its senses. It learns how to situate, associate, retrieve and reinterpret its experiences. Its estimate of
@@ -101,12 +101,12 @@ where it is stays relative, uncertain and correctable.* In the mazes, exact posi
 | Step | What | State |
 |---|---|---|
 | 1 | Agree on the table and the principles | **Done,** 23 December |
-| 2 | The judge, on new mazes | **Done and frozen:** right on 19 planted answers, 1% false gains |
+| 2 | The judge, on new mazes | **Done and frozen:** right on 25 planted answers and on an untrained network; 1% false gains |
 | 3 | A trial corpus and its census | **Done:** 240 mazes with clumsy players; 240 more where some players also turn around |
-| 4 | Which facts about a sighting are worth telling the reader | On the trial mazes, before building (`20261223_maze_memory_facts`) |
-| 5 | The changes, in the arm: exact against slow references, gradients, resume, speed | CPU, then about an hour of GPU |
+| 4 | Which facts about a sighting are worth telling the reader | **Done** ([results](../20261223_maze_memory_facts/RESULTS.md)): the direction, +9.8 points; carrying, +1.0 |
+| 5 | The changes, in the arm | **Done:** the read and its gradients equal a direct computation, streaming equals whole passes, Craftax's addresses unchanged on 7.6 M candidates, a stopped run resumes exactly, no more memory than before |
 | 6 | The full corpus | about 3 hours of CPU, on the user's word |
-| 7 | The pilot, to its first checkpoint, then the judge and the object test | about 1.6 hours of GPU, on the user's word |
+| 7 | The pilot, to its first checkpoint, then the judge and the object test | about 1.5 hours of GPU, then 40 minutes to read it, on the user's word |
 | 8 | We discuss, then decide on the full run | — |
 
 Nothing moves to the next step by itself.

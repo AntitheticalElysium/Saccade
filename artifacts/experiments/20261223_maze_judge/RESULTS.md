@@ -31,8 +31,8 @@ Full tables: [census-v1.txt](census-v1.txt), [census-v2.txt](census-v2.txt).
 
 96 new DEV mazes, 48 frames each: 373,248 cells, of which **11,349 long returns** (8,165 seen from a similar direction, 3,184 only from others, 364 on objects); 23,808 moments with all six commands, of which 700 first meetings with a wall on a command not taken; 2,304 drawn moments; 19,087 touches.
 
-**It gives the right verdict on every planted answer** ([test_judge.txt](test_judge.txt)): 6 for memory, 7 for motion, 4 for reward, 2 for pictures. With no real difference it says "gain" in 1.0% of 300 shuffles. It sees a memory that restores 1–2% of the error, so **the size must always be read beside the verdict.** It sees
-walls known at 20% strength, not at 10%: knowing only one's own motion already earns 10 of the 64 points there are.
+**It gives the right verdict on every planted answer** ([test_judge.txt](test_judge.txt)): 10 for memory, 9 for motion, 4 for reward, 2 for pictures, and an untrained network's answers to every question. With no real difference it says "gain" in 1.0% of 300 shuffles. A gain must save more than 2% of the error: a copy
+at 3% strength is one, at 2% it isn't. It sees walls known at 20% strength, not at 10%: knowing only one's own motion already earns 10 of the 64 points there are.
 
 **What a perfect copier would gain,** in colour: on long returns 41% less error than the average contents. From a similar direction 57%. **From other directions, nothing (−7%):** copying can't help there, only adapting what is recalled can. That group is where the
 planned changes must show.
@@ -44,6 +44,8 @@ planned changes must show.
 | A model cautious everywhere passed as "knows walls", and so did one stuck against a wall that only felt its own motion | planted answers | First meetings only; against the same command at the same speed in the open, and against `blind.py` |
 | **16% of the "long returns" had been in view within 8 steps.** The ray had to reach the same *piece* of the scene, but floors and walls are made of overlapping pieces | comparing with the depth images | The ray must reach the same point. The two methods agree on 99.1% of long returns |
 | Only 76 long returns showed an object | counting | Frames where an object comes back were added: 364 |
+| **An untrained network "followed commands",** in motion and in pictures | reading one (23 December, before any trained model) | An answer must be nearer to its own command's truth than to the others', and nearest for more than half of the commands. A constant answer now scores exactly 0 |
+| The same network came within a hair of a memory "gain" of 0.02% of the error | the same | A gain must save more than 2% |
 
 **For Codex:** `surface_truth.py` line 31 asks for the same piece too (`tag == geom[idx]`), so your counts of long returns are probably a little high as well.
 
@@ -51,6 +53,6 @@ planned changes must show.
 
 ## 4. Not done
 
-- **Reading a model.** The judge takes a file of answers. The program that writes them from Saccade depends on the arm's changes, still under discussion.
+- **Reading a trained model.** `20261222_maze_3d/answers.py` lets a checkpoint answer every question: 38 minutes on the laptop's GPU. It has only read an untrained network: no gain, walls unknown, commands and instruction ignored, as it should be.
 - **FINAL** (batches 6–9) isn't collected. **The full corpus** waits for the discussion.
-- The judge is frozen in `frozen.json` (`python freeze.py check`).
+- The judge is frozen in `frozen.json` (`python freeze.py check`). It was frozen again on 23 December for the two faults above and for the turning players (from batch 20); its mazes and its questions haven't changed.

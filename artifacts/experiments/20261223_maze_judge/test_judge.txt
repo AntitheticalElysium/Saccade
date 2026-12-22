@@ -13,12 +13,16 @@ ok    knows that something was there, not what                                 u
 ok    better with any contents                                                 unclear  though it saves +0.0104 against none
 ok    recalls old places, but spoils what was in view                          harm     
 ok    brings back the wrong maze                                               harm     
-        a copy at   1% strength: gain     saves   1.4% of the error
-        a copy at   2% strength: gain     saves   1.9% of the error
+ok    a copy at 1% strength                                                    unclear  
+        a copy at   1% strength: unclear  saves   1.4% of the error
+        a copy at   2% strength: unclear  saves   1.9% of the error
         a copy at   3% strength: gain     saves   2.8% of the error
         a copy at   5% strength: gain     saves   5.5% of the error
+ok    a copy at 10% strength                                                   gain     
         a copy at  10% strength: gain     saves  10.2% of the error
+ok    a copy at 20% strength                                                   gain     
         a copy at  20% strength: gain     saves  21.3% of the error
+ok    a copy at 40% strength                                                   gain     
         a copy at  40% strength: gain     saves  41.1% of the error
 ok    no difference at all, over 300 shuffles                                  1.0%     called a gain (at most 5%)
 ok    knows walls, to 2 cm                                                     (True, True, False) 700 first meetings; without seeing, 10% held back of 64%
@@ -29,7 +33,9 @@ ok    knows only its own motion                                                F
 ok    sees walls at 10% strength, to 2 cm                                      False    -3.6% of the motion [-5.5, -1.7]
 ok    at 20%                                                                   True     +2.9% of the motion [1.0, 4.7]
 ok    at 40%                                                                   True     +15.7% of the motion [13.7, 17.6]
-ok    the recorded motion, whatever the command                                False    
+ok    the recorded motion, whatever the command                                False    own motion nearest for 17%
+ok    one average motion for every command                                     False    own motion nearest for 17%
+ok    the average over the six commands, from this very state                  False    own motion nearest for 17%
 ok    the prompt moves the body                                                True     
 ok    rewards the prompted object                                              True     19087 touches
 ok    rewards any object touched                                               False    19087 touches
@@ -37,3 +43,5 @@ ok    rewards any object touched, surely                                       F
 ok    never expects a reward                                                   False    19087 touches
 ok    the true pictures                                                        True     own picture nearest for 100%
 ok    the present picture, whatever the command                                False    own picture nearest for 18%
+ok    an untrained model: memory                                               unclear  from pure noise: unclear
+ok    an untrained model: walls, commands, pictures, prompt                    (False, False, False, False) own motion nearest for 17%, own picture for 19%

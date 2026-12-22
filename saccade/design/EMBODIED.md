@@ -66,7 +66,7 @@ labels, for about 4% more training time than PRoPE, another camera encoding).
 - **Corpus** (`20261223_maze_judge/collect.py`). The official environment, 9 × 9 and 15 × 15 in equal parts, 1,000 steps per maze, step for step (no pixel differs). The picture is clean and the instruction stored apart. The player walks shortest paths to random points, or half the time
   to the requested object, with 0, 5, 10 or 25% random commands. A quarter of the players also start bursts of eight forward commands, so that they meet walls; another quarter now and then turn once round. **480 trial mazes exist, with 48 monitor and 96 DEV. The full corpus (2,880, and 96 FINAL)
   waits for the user.**
-- **Cost, measured before the last changes:** 2.16 s per update at 64 steps, 8.3 s at 256. A full AP1 takes about **15.5 hours**, against about 14 for Craftax. Peak GPU memory 3.9 GB.
+- **Cost, measured** with the eye taught and served: 2.2 s per update at 64 steps, 8.95 s at 256. A full AP1 takes about **16 hours**, against about 14 for Craftax; its first checkpoint about an hour and a half. Peak GPU memory 3.9 GB. Reading a checkpoint with the judge takes 38 minutes.
 - **No deaths,** so the eye's release drops its death guard, and the continuation head learns a constant.
 
 ### How a maze run is judged

@@ -1,6 +1,7 @@
 """The judge is judged first (PLAN.md, 3): answers we understand, made from the pictures and the simulator without any model.
 
-    python test_judge.py PANEL.npz [RAW_DIR]          # RAW_DIR: the drawn forks' pictures. Prints every verdict; fails on a wrong one
+    python test_judge.py PANEL.npz [RAW_DIR [UNTRAINED.npz]]     # RAW_DIR: the drawn forks' pictures; UNTRAINED: an untrained model's answers
+Prints every verdict; fails on a wrong one.
 """
 import sys
 from pathlib import Path
@@ -61,6 +62,8 @@ expect("brings back the wrong maze", r["verdict"], "harm")
 for f in (.01, .02, .03, .05, .1, .2, .4):                                   # the smallest real gain it can see: a diluted copy, under a model's own noise
     r = verdict(error(average + f * (full - average) + noise(.1), average + noise(.1), average + noise(.1), average + f * (full[partner] - average) + noise(.1)))
     s = r["long returns"]["saved against average contents"]["all"]
+    if f in (.01, .1, .2, .4):
+        expect(f"a copy at {100 * f:.0f}% strength", r["verdict"], "unclear" if f == .01 else "gain")
     print(f"        a copy at {100 * f:3.0f}% strength: {r['verdict']:8s} saves {100 * s[0] / r['long returns']['error with its own']:5.1f}% of the error")
 base, flagged, trials = error(average + noise(.1), average + noise(.1), average + noise(.1), average + noise(.1)), 0, 300
 for i in range(trials):                                                  # no real difference: the arms' names shuffled within each pair of mazes
@@ -81,7 +84,10 @@ for name, y, want in (("walls ignored, but its exact motion known", free, False)
     r = J.move(p, y)
     more = f"{100 * r['beyond what blindness gives']['all'][0]:+.1f}% of the motion {[round(100 * v, 1) for v in r['beyond what blindness gives']['all'][1:]]}"
     expect(name, r["knows walls"], (True, False) if want is None else want, more)
-expect("the recorded motion, whatever the command", J.move(p, np.broadcast_to(true[k, rec][:, None], true.shape))["follows commands"], False)
+for name, y in (("the recorded motion, whatever the command", np.broadcast_to(true[k, rec][:, None], true.shape)), ("one average motion for every command", np.broadcast_to(true.mean((0, 1)), true.shape)),
+                ("the average over the six commands, from this very state", np.broadcast_to(true.mean(1, keepdims=True), true.shape))):
+    r = J.move(p, y)
+    expect(name, r["follows commands"], False, f"own motion nearest for {r['commands whose own motion is nearest, %']:.0f}%")
 expect("the prompt moves the body", J.move(p, true + jitter(.02), true + jitter(.03))["the prompt moves the body"], True)
 
 touched, objects = p["count_touched"], p["count_objects"]
@@ -102,4 +108,9 @@ if len(sys.argv) > 2:
     for name, want in (("the true pictures", True), ("the present picture, whatever the command", False)):
         r = J.draw(p, np.concatenate(d[name]).astype(np.float64))
         expect(name, r["pictures follow commands"], want, f"own picture nearest for {r['commands whose own picture is nearest, %']:.0f}%")
+if len(sys.argv) > 3:
+    r = J.grade(p, dict(np.load(sys.argv[3])))
+    expect("an untrained model: memory", r["recall"]["verdict"], "unclear", f"from pure noise: {r['recall_drawn']['verdict']}")
+    expect("an untrained model: walls, commands, pictures, prompt", (r["move"]["knows walls"], r["move"]["follows commands"], r["draw"]["pictures follow commands"], r["count"]["follows the prompt"]), (False,) * 4 and ((False,) * 4,),
+           f"own motion nearest for {r['move']['commands whose own motion is nearest, %']:.0f}%, own picture for {r['draw']['commands whose own picture is nearest, %']:.0f}%")
 sys.exit(f"WRONG: {wrong}" if wrong else 0)

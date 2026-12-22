@@ -1,5 +1,6 @@
-"""Reads the object test's answers (probe.py), with intervals over the test mazes. -> results.json and a table"""
-import json
+"""Reads the object test's answers (probe.py), with intervals over the test mazes. -> results.json and a table
+    python read.py [SOURCE ...]"""
+import json, sys
 
 import numpy as np
 
@@ -16,7 +17,8 @@ def share(v, m, maze, draws=4000):
 
 
 out = {}
-for source in ("raw", "wide", "blind"):
+for source in sys.argv[1:] or ("raw", "wide", "blind"):
+    source = source.replace("/", "-")
     z = np.load(OUT / f"{source}-0.npz")
     r = dict(zip(COLS, z["rows"].T))
     seen, said, maze = r["seen"] == 1, r["margin"] > z["threshold"], r["maze"]

@@ -211,6 +211,12 @@ span(m, "        ages, slopes, limit = r[\"clock_nodes\"]", "    @torch.no_grad(
         y = torch.cat([self.clock(self.clock_points).view(-1, self.H, self.hd), self.pair])
         return F.pad(y, (0, 0, 0, 0, 0, self.clock_basis.shape[1] - len(y)))
 
+    def turned(self, y, seen, s):
+        """The heads' reads y [Q, H, c], each channel scaled by how the views they chose differ from this one on average (seen: the
+        weighted sums of the pair terms, then of 1), then summed over the heads [Q, c]."""
+        view = seen[..., :SP.PAIR] / seen[..., SP.PAIR:SP.PAIR + 1].clamp(min=1e-4)
+        return torch.einsum("qhj,hkj->qk", y + (y @ self.mix[s]) * (view @ self.turn[s]), self.output[s])
+
 ''')
 span(m, '''        slots = self.location.world
         sim =''', "    def store(self, n, capacity, device, blank=0):", '''        age = torch.arange(1, len(self.clock_basis), device=self.clock_basis.device)
@@ -224,14 +230,16 @@ sub(m, "The interpolated clock's largest departure from the clock itself over ev
 sub(m, "    def sight(self, P: Percept, motion, prev_action, slots):", "    def sight(self, P: Percept, motion, prev_action, slots, distance):")
 sub(m, "look[..., None].float(),\n", "look[..., None].float(), distance[..., None].clamp(min=1e-3).log(),\n")
 sub(m, "the lighting, the sensed step into the frame,", "the lighting, its distance, the sensed step into the frame,")
-sub(m, "            y = FU.Sightings.apply(", "            y, seen = FU.Sightings.apply(")
+sub(m, '''            z = torch.einsum("nhd,khd->nhk", q.float(), self.clock_nodes()).contiguous()
+            y = FU.Sightings.apply(q, z, empty,''', '''            nodes = self.clock_nodes().transpose(0, 1).contiguous()
+            y, seen = FU.Sightings.apply(q, nodes, empty,''')
 sub(m, '''store.value[s].flatten(0, 2), *index,
                                    self.match(store.sim), store.quality.flatten(), self.clock_basis, self.centre, self.ages,
-                                   self.soft, x.shape[1], *fresh)''', '''store.value[s].flatten(0, 2), *index,
+                                   self.soft, x.shape[1], *fresh)
+        return torch.einsum("qhj,hkj->qk", y, self.output[s]).view(''', '''store.value[s].flatten(0, 2), *index,
                                    store.quality.flatten(), self.clock_basis, self.ages, self.soft, x.shape[1], *fresh)
-            share = seen[..., :self.ages].sum(-1, keepdim=True)          # (the clock's functions sum to one at every age)
-            view = seen[..., self.ages:self.ages + SP.PAIR] / share.clamp(min=1e-4)   # how the views it chose differ from this one, on average
-            y = y + (y @ self.mix[s]) * (view @ self.turn[s])''')
+            y = checkpoint(self.turned, y, seen, s, use_reentrant=False)   # its intermediates are made again, not kept
+        return y.view(''')
 sub(m, '''        motion = (pos[:, prefix:] - pos[:, prefix - 1:-1]) * ~c["first"][:, prefix:, None]
         key = self.sight(P, motion, c["prev_action"][:, prefix:], store.slots).to(store.key.dtype)
 ''', '''        key = self.sight(P, SP.motion(pos)[:, prefix:], c["prev_action"][:, prefix:], store.slots,
@@ -316,20 +324,27 @@ sub(m, "        self.movement = Movement(cfg, NT + self.denoiser.K)\n", "       
 f = "fused.py"
 sub(f, "def _sightings(Q, C, Empty, K, V, Src, Where, Spans, Sim, Quality, Basis,", "def _sightings(Q, C, Empty, K, V, Src, Where, Spans, Pair, Quality, Basis,")
 sub(f, "Basis, O, Stats, GO, DQ, DC, DE, Edge, Dest, LIMIT,", "Basis, O, Seen, Stats, GO, GS, DQ, DC, DE, Edge,\n               Dest, LIMIT,")
-sub(f, "    acc = tl.full((D,), 0., tl.float32)\n    if BACK:\n        go =", "    acc, seen = tl.full((D,), 0., tl.float32), tl.full((MODES,), 0., tl.float32)\n    if BACK:\n        gs = tl.load(GS + ih * MODES + f)\n        go =")
-sub(f, "        total = tl.sum(go * tl.load(O + ih * D + a), 0)\n", "        total = tl.sum(go * tl.load(O + ih * D + a), 0) + tl.sum(gs * tl.load(Seen + ih * MODES + f), 0)\n")
+sub(f, "    c = tl.load(C + ih * MODES + f)\n", "    c = tl.sum(tl.load(C + (head * MODES + f[:, None]) * D + a[None, :]) * q[None, :], 1)\n    p = tl.arange(0, WIDE)\n")
+sub(f, "    acc = tl.full((D,), 0., tl.float32)\n    if BACK:\n        go =", "    acc, seen = tl.full((D,), 0., tl.float32), tl.full((WIDE,), 0., tl.float32)\n    if BACK:\n        gs = tl.load(GS + ih * WIDE + p)\n        go =")
+sub(f, "        total = tl.sum(go * tl.load(O + ih * D + a), 0)\n", "        total = tl.sum(go * tl.load(O + ih * D + a), 0) + tl.sum(gs * tl.load(Seen + ih * WIDE + p), 0)\n")
+sub(f, "        key = tl.load(K +", "        said = tl.load(Pair + at[:, None] * PAIR + p[None, :], ok[:, None] & (p[None, :] < PAIR), other=0.)\n        said = tl.where(p[None, :] == PAIR, 1., said)\n        key = tl.load(K +")
 sub(f, "                acc = acc * adjust\n", "                acc = acc * adjust\n                seen = seen * adjust\n")
-sub(f, "            g = w * tl.sum(go[None, :] * val, 1)\n", "            g = w * (tl.sum(go[None, :] * val, 1) + tl.sum(gs[None, :] * basis, 1))\n")
-sub(f, "            acc += tl.sum(w[:, None] * val, 0)\n", "            acc += tl.sum(w[:, None] * val, 0)\n            seen += tl.sum(w[:, None] * basis, 0)\n")
-sub(f, "        tl.store(O + ih * D + a, tl.where(soft, acc / denom, acc))\n", "        tl.store(O + ih * D + a, tl.where(soft, acc / denom, acc))\n        tl.store(Seen + ih * MODES + f, tl.where(soft, seen / denom, seen))\n")
+sub(f, "            g = w * tl.sum(go[None, :] * val, 1)\n", "            g = w * (tl.sum(go[None, :] * val, 1) + tl.sum(gs[None, :] * said, 1))\n")
+sub(f, "            acc += tl.sum(w[:, None] * val, 0)\n", "            acc += tl.sum(w[:, None] * val, 0)\n            seen += tl.sum(w[:, None] * said, 0)\n")
+sub(f, "        tl.store(O + ih * D + a, tl.where(soft, acc / denom, acc))\n", "        tl.store(O + ih * D + a, tl.where(soft, acc / denom, acc))\n        tl.store(Seen + ih * WIDE + p, tl.where(soft, seen / denom, seen))\n")
 sub(f, "        out, stats = torch.empty_like(q, dtype=torch.float32), torch.empty_like(empty, dtype=torch.float32)\n",
-       "        out, seen, stats = (torch.empty_like(x, dtype=torch.float32) for x in (q, z, empty))\n")
+       "        out, stats = torch.empty_like(q, dtype=torch.float32), torch.empty_like(empty, dtype=torch.float32)\n        wide = 1 << pair.shape[1].bit_length()\n        seen = torch.empty((*q.shape[:2], wide), device=q.device)\n")
 sub(f, "(*tensors, out, stats, *([None] * 6), len(basis) - 1, BACK=False", "(*tensors, out, seen, stats, *([None] * 7), len(basis) - 1, BACK=False")
 sub(f, "        ctx.save_for_backward(*tensors, out, stats)\n        ctx.like = [f.dtype for f in fresh]\n        return out\n", "        ctx.save_for_backward(*tensors, out, seen, stats)\n        ctx.like = [f.dtype for f in fresh]\n        return out, seen\n")
-sub(f, "    def backward(ctx, grad):\n        q, z, empty, *_, basis, out, stats = ctx.saved_tensors\n", "    def backward(ctx, grad, turn):\n        q, z, empty, *_, basis, out, _, stats = ctx.saved_tensors\n")
+sub(f, "    def backward(ctx, grad):\n        q, z, empty, *_, basis, out, stats = ctx.saved_tensors\n", "    def backward(ctx, grad, turn):\n        q, nodes, empty, *_, basis, out, _, stats = ctx.saved_tensors\n")
+sub(f, "        dq, dz, de = torch.empty_like(out), torch.empty_like(z), torch.empty_like(stats)\n", "        dq, dz, de = torch.empty_like(out), torch.empty((n, H, nodes.shape[1]), device=q.device), torch.empty_like(stats)\n")
 sub(f, "_sightings[(n, H)](*ctx.saved_tensors, grad, dq,", "_sightings[(n, H)](*ctx.saved_tensors, grad, turn.contiguous(), dq,")
-sub(f, "others stick-breaking from the newest sighting (Tan et al. 2024): what no sighting takes stays empty. fresh:", "others stick-breaking from the newest sighting (Tan et al. 2024): what no sighting takes stays empty. Also returns, with\n    the same weights, the sum of the sightings' clock functions and pair terms [Q, H, modes]. fresh:")
-sub(f, "               CENTRE: tl.constexpr, TLEN: tl.constexpr,", "               PAIR: tl.constexpr, TLEN: tl.constexpr,")
+sub(f, "        fresh = ()\n        if new:\n            dk, dv =", "        dn = torch.einsum(\"qhf,qhd->hfd\", dz, q.float())               # the terms' shares of the key, and theirs of the query\n        dq += torch.einsum(\"qhf,hfd->qhd\", dz, nodes)\n        fresh = ()\n        if new:\n            dk, dv =")
+sub(f, "        return (dq.to(q.dtype), dz, de", "        return (dq.to(q.dtype), dn, de")
+sub(f, "MODES=z.shape[2], BLOCK=32,", "MODES=z.shape[1], WIDE=wide, BLOCK=32,")
+sub(f, "z [Q, H, modes] the\n    clock's coefficients for that query (PlaceMemory.read);", "z [H, modes, D] the\n    clock's and the pair terms' shares of a key (PlaceMemory.clock_nodes);")
+sub(f, "others stick-breaking from the newest sighting (Tan et al. 2024): what no sighting takes stays empty. fresh:", "others stick-breaking from the newest sighting (Tan et al. 2024): what no sighting takes stays empty. Also returns, with\n    the same weights, the sums of the sightings' pair terms, then of 1 [Q, H, wide]. fresh:")
+sub(f, "               CENTRE: tl.constexpr, TLEN: tl.constexpr,", "               PAIR: tl.constexpr, WIDE: tl.constexpr, TLEN: tl.constexpr,")
 sub(f, "    idx, cell = i // NS, i % NS\n", "    idx = i // NS\n")
 sub(f, "        off = tl.load(Src + base + count - 1 - start - r, ok, other=0)\n", "        at = base + count - 1 - start - r\n        off = tl.load(Src + at, ok, other=0)\n")
 sub(f, "        basis = tl.where(f[None, :] < AGES, basis, basis * (tl.load(Sim + (off % NS) * NS + cell)[:, None] - CENTRE))\n",

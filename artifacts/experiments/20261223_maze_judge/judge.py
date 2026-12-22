@@ -16,7 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
-SIMILAR, WALL, MARGIN = 30, 0.05, 0.02                                   # degrees; metres a wall must change; the share of its error a guard may lose
+SIMILAR, WALL, MARGIN = 30, 0.05, 0.02                                   # degrees; metres a wall must change; the share of its error that counts:
+                                                                         # what a gain must save at least, and a guard may lose at most
 NEW, JUST, MIDDLE, RETURN = 1, 2, 3, 4                                   # panel.py's labels
 ARMS = ("none", "average contents", "another maze's contents")
 
@@ -37,8 +38,9 @@ def tested(v, maze, large):
     return {"all": interval(v, maze, large), "9x9": float(v[~large].mean()), "15x15": float(v[large].mean()), "rows": len(v), "pairs of mazes": len(np.unique(maze // 2))}
 
 
-def above(r):
-    return min(r["all"][1], r["9x9"], r["15x15"]) > 1e-9                 # (rounding is not a gain)
+def above(r, least=1e-9):
+    """Its interval and both sizes above `least` (by default: rounding is not a gain)."""
+    return min(r["all"][1], r["9x9"], r["15x15"]) > least
 
 
 def recall(p, e):
@@ -54,8 +56,17 @@ def recall(p, e):
     refs = [out["long returns"][f"saved against {a}"] for a in ARMS[1:]]
     cost = {k: interval(e[label == q, 0] - (1 + MARGIN) * e[label == q, 1], maze[label == q], large[label == q]) for k, q in (("in view within 8 steps", JUST), ("never in view", NEW))}
     out["cost beyond the margin elsewhere"] = cost
-    out["verdict"] = "harm" if any(r["all"][2] < 0 for r in refs) or any(c[1] > 0 for c in cost.values()) else "gain" if all(map(above, refs)) else "unclear"
+    out["verdict"] = "harm" if any(r["all"][2] < 0 for r in refs) or any(c[1] > 0 for c in cost.values()) else "gain" if all(above(r, MARGIN * e[back, 0].mean()) for r in refs) else "unclear"
     return out
+
+
+def follows(d, apart):
+    """d [n, 6, 6]: how far the answer for command a (row) is from the truth after command b (column); apart: the pairs whose truths differ.
+    -> per moment, how much nearer an answer is to its own command's truth than to the others' (an answer that ignores the command: exactly
+    0), and the share of commands whose own truth is the nearest."""
+    own = np.einsum("naa->na", d)[:, :, None]
+    beats = np.where(apart, d > own, True).all(2)
+    return ((d - own) * apart).sum((1, 2)) / np.maximum(apart.sum((1, 2)), 1), 100 * float(beats[apart.any(2)].mean())
 
 
 def size(x):
@@ -70,8 +81,10 @@ def held_back(p, y):
 
 def move(p, y, other=None):
     maze, large, true, free = p["move_maze"], p["move_large"], p["move_motion"], p["move_motion_no_walls"]
-    effect, error, k, recorded = size((true - free)[..., :2]), size((y - true)[..., :2]), np.arange(len(y)), p["move_recorded"]
+    effect, error, recorded = size((true - free)[..., :2]), size((y - true)[..., :2]), p["move_recorded"]
     rest = np.arange(6) != recorded[:, None]
+    apart = size(true[:, :, None] - true[:, None]) > WALL
+    nearer, nearest = follows(size(y[:, :, None] - true[:, None]), apart)
     # First meetings: the step before touched no wall, so nothing but sight tells. Commands not taken, that would have moved the body 10 cm.
     asked = rest & ~p["move_against"][:, None] & (size(free[..., :2]) > 0.1)
     hit, open_ = asked & (effect > WALL), asked & (effect < 1e-6)
@@ -86,14 +99,12 @@ def move(p, y, other=None):
     ok = np.isfinite(apart(true))
     mine, blind, truth = (apart(q)[ok] for q in (y, p["move_blind"], true))
     row = row[ok]
-    each = lambda v, m: (v * m).sum(1) / m.sum(1)
-    moved = size(true - true[k, recorded][:, None])
     out = {"moments": len(y), "first meetings with a wall": int(ok.sum()), "held back at a wall beyond the open, of the motion": tested(mine, maze[row], large[row]), "truly": float(truth.mean()),
            "without seeing": float(blind.mean()), "beyond what blindness gives": tested(mine - blind, maze[row], large[row]),
            "error there (m)": float(error[hit].mean()), "error in the open (m)": float(error[open_].mean()), "error of the turn (radians)": float(np.abs(y - true)[..., 2].mean()),
-           "saved against the recorded motion, on the five other commands": tested(each(moved - size(y - true), rest), maze, large)}
+           "nearer to its own command's motion than to the others' (m)": tested(nearer, maze, large), "commands whose own motion is nearest, %": nearest}
     out["knows walls"] = above(out["held back at a wall beyond the open, of the motion"]) and above(out["beyond what blindness gives"])
-    out["follows commands"] = above(out["saved against the recorded motion, on the five other commands"])
+    out["follows commands"] = above(out["nearer to its own command's motion than to the others' (m)"]) and nearest > 50
     if other is not None:
         out["cost of another prompt beyond the margin (m)"] = interval((size((other - true)[..., :2]) - (1 + MARGIN) * error).mean(1), maze, large)
         out["the prompt moves the body"] = out["cost of another prompt beyond the margin (m)"][1] > 0
@@ -104,11 +115,9 @@ def draw(p, d):
     maze, large, fork = p["draw_maze"], p["draw_large"], p["draw_fork"]
     m = p["draw_motion"]
     apart = size(m[:, :, None] - m[:, None]) > WALL                      # commands that lead to different views from there
-    own = np.einsum("naa->na", d)[:, :, None]
-    v = ((d - own) * apart).sum((1, 2)) / np.maximum(apart.sum((1, 2)), 1)
-    beats = np.where(apart, d > own, True).all(2)
-    out = {"moments": len(fork), "saved against the other commands' pictures": tested(v, maze, large), "commands whose own picture is nearest, %": 100 * float(beats[apart.any(2)].mean())}
-    out["pictures follow commands"] = above(out["saved against the other commands' pictures"])
+    v, nearest = follows(d, apart)
+    out = {"moments": len(fork), "saved against the other commands' pictures": tested(v, maze, large), "commands whose own picture is nearest, %": nearest}
+    out["pictures follow commands"] = above(out["saved against the other commands' pictures"]) and nearest > 50
     return out
 
 

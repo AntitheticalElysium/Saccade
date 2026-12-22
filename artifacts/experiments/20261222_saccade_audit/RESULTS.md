@@ -65,7 +65,7 @@ learning.
   the store's compaction and capacity, attention masks, site selection, the monitor's causality, S1's replay order.
 
 The event and revisit programs reproduce their saved references exactly (287 and 83 values), and the label program reproduces its
-file on six episodes. The pixel probe and the outcome references weren't rerun.
+file on six episodes. The pixel probe and the outcome references (`calib`, which needs LightGBM, absent from this environment) weren't rerun.
 
 ## Still open
 

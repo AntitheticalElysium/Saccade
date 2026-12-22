@@ -6,4 +6,4 @@ Design, cost and judging: [EMBODIED.md](../../../saccade/design/EMBODIED.md). Re
 - `parity.py`: Craftax addresses. `test_arm.py`, `miniature.py`: correctness, resume. `bench.py`: cost.
 - `collect.py`, `convert.py`: the corpus, whole or nothing. `coverage.py`, `order.py`: what stored points cover, and which comes first.
 - `recall.py`: the judge and its decision; `test_recall.py`: the judge on planted results and against Codex's census.
-- `queue.sh`: from the end of AP1.5 to the end of the maze run, with its holds.
+- `launch.sh`: the maze run, started by hand once the design is settled, with its holds.

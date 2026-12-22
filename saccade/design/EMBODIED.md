@@ -1,6 +1,7 @@
 # From Craftax to a camera: Memory Maze, then the rover
 
-**For:** the user and Codex. Reviewed by Codex on 22 December; corrected since. The maze run starts about 08:00 on 23 December.
+**For:** the user and Codex. Reviewed by Codex on 22 December; corrected since. **No maze run is scheduled**: the user wants the design
+settled and tested on the GPU first.
 **Status:** the 3D memory is built and tested in an arm (`artifacts/experiments/20261222_maze_3d`). It hasn't been trained. The
 rover has a body that drives. `saccade/` is unchanged by either; each part moves there only once its test passes.
 
@@ -133,7 +134,8 @@ close, the wrong wheels, a battery below zero, too much sensing); all are fixed.
 ## Order
 
 1. AP1.5 on Craftax (running).
-2. AP1 on the mazes, with the check above at its first checkpoint.
+2. The arm's open choices settled with the user, tested on the GPU, then a short maze pilot. Then AP1 on the mazes, with the check
+   above at its first checkpoint.
 3. What passed moves into `saccade/`, Craftax becoming the `w = 1` case.
 4. The rover's senses and mission, with a small pilot corpus. The simple controllers first.
 5. AP1 on the rover.
@@ -142,9 +144,9 @@ close, the wrong wheels, a battery below zero, too much sensing); all are fixed.
 
 | Question | For this run | Evidence | Later |
 |---|---|---|---|
-| **Footprints:** may a stored cell fill several cells seen from closer? | No | Coverage would rise from 80 to 90% of cells. It needs a new gradient in the kernel, which can't be tested while the GPU is busy | Yes, and wider when position is uncertain: the rover needs it |
+| **Footprints:** may a stored cell fill several cells seen from closer? | Under discussion | Up to 3 cells wide, coverage rises from 79 to 88% of cells for 11% more candidates (`footprint.txt`). It needs a new gradient in the kernel, tested on the GPU | Wider when position is uncertain: the rover needs it |
 | **The screen record:** should it follow the world? | No | It holds motion and recent change; the store holds the world | Measure it by turning speed first |
-| **The sky:** store it? | Yes, as now | It is 30% of the candidates and the newest one in 11% of long returns. Skipping it would put the right surface first in 69% of them instead of 61%. The reader is given each point's distance, so it can learn to skip it | Try hiding it at test time; for the rover, keep it as a direction |
+| **The sky:** store it? | Yes, as now | It is 30% of the candidates and the newest one in 11% of long returns. Skipping it would put the right surface first in 69% of them instead of 61%. The reader is given each point's distance, so it can learn to skip it | For the rover, keep it as a direction. In the mazes the two are the same (98.6% of sky cells either way) |
 | **Distance readout:** shape the encoder? | No | Depth already reaches the encoder through its input and the other losses | Judge it on drawn frames (now in `recall.py`) |
 | **Order inside one frame:** nearest first? | No | It changes nothing: 60.5% against 60.8% now, and no order can pass 64.3% (`order.txt`) | Closed |
 

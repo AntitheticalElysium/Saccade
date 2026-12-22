@@ -1,0 +1,56 @@
+{
+ "drive_teacher": 45,
+ "drive_wheels": 0,
+ "drive_calibrated": 4,
+ "drive_heading": 7,
+ "inset_wheels": 0,
+ "inset_calibrated": 5,
+ "inset_heading": 17,
+ "inset_periodic": 44,
+ "followup_cal": 26,
+ "new_cal": 34,
+ "new_basic": 17,
+ "new_drift": 27,
+ "routes": {
+  "distance_best_fixed_seconds": [
+   -0.022916666666666672,
+   -0.153125,
+   0.11148437499999775
+  ],
+  "distance_best_fixed_success": [
+   0.010416666666666666,
+   -0.04166666666666667,
+   0.0625
+  ],
+  "distance_swapped_seconds": [
+   0.8989583333333333,
+   0.6375,
+   1.1469010416666645
+  ],
+  "distance_swapped_success": [
+   0.3125,
+   0.20833333333333331,
+   0.41666666666666663
+  ],
+  "encoder_best_fixed_seconds": [
+   -0.028125,
+   -0.18541666666666667,
+   0.13854166666666667
+  ],
+  "encoder_best_fixed_success": [
+   0.052083333333333336,
+   -0.010416666666666666,
+   0.11458333333333333
+  ],
+  "encoder_swapped_seconds": [
+   0.8885416666666667,
+   0.66875,
+   1.1156249999999999
+  ],
+  "encoder_swapped_success": [
+   0.3958333333333333,
+   0.3020833333333333,
+   0.4895833333333333
+  ]
+ }
+}

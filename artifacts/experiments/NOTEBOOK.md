@@ -17258,3 +17258,9 @@ The one-pass spatial writer preserved revision and occlusion after matched 411-u
 The accelerated learner including eye, motion and perception projected to 13.40 and 13.83 h on mixed streams for 25.6M observations, with separate overhead estimates. The heavier persistent trial projected to 14.40 h. Periphery error rose 0.374% in a 16-update numerical comparison. Exact resume passed on the optimized learner through the 64→256 switch. No canonical edits or AP1 launch.
 
 [Findings](20261221_memory_runtime/RESULTS.md) · [Writer](20261221_memory_runtime/WRITER_RESULTS.md) · [Time](20261221_memory_runtime/TIME_RESULTS.md) · [Reset](20261221_memory_runtime/ORIGIN.md) · [Benchmarks](20261221_memory_runtime/clock.json) · [Verification](20261221_memory_runtime/audit.json)
+
+### 2026-12-22 · Classic and the first Earth rover mission
+
+Keep Classic for the imminent AP1 and a bounded AW1. Prototype the rover in parallel. The original AP1 recovered 94.5% of terrain unseen for over eight steps versus 67.9% with the current read withheld (4,639 cells, 404 episodes). The new chart uses that checkpoint only. Scripted MuJoCo tests reached the pad and returned on 45/48 maps with exact pose. A calibrated short sensor model with ideal heading improved 17 to 34 returns on 48 further layouts. Even the best single image-grid shift matched only 56.8% of co-visible surface centres at 0.5 s. Previous experience improved a simple braking rule, but the improvement disappeared when the current approach could inform the threshold. A directional route test distinguished correct and swapped history yet failed to beat the stronger layout-only time reference. No learned rover policy or AP1 launch.
+
+[Report](20261222_rover_decision/RESULTS.md) · [Implementation scope](20261222_rover_decision/ROADMAP.md) · [Reproduction](20261222_rover_decision/METHOD.md) · [Scripted clip](20261222_rover_decision/home.mp4) · [S1 graphic](20261222_rover_decision/craftax.png)

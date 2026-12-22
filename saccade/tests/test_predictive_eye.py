@@ -19,8 +19,8 @@ def test_gaze_physical_tokens_match_native_current_frame():
     """The look pass is the world's own current-frame computation, spatial RoPE included (AGENT.md decision 3 item 7):
     its temporal layers rotate by the cells' location phases, which within one frame don't cancel."""
     cfg=TR.load_cfg()
-    cfg["record"]={"read":"mlp","modes":2,"read_init_seed":29}
-    cfg["denoiser"].update(width=32,heads=2,cond_channels=32,mlp_hidden=64,past_glimpses=True,spatial_rope=4)
+    cfg["record"]["modes"]=2
+    cfg["denoiser"].update(width=32,heads=2,cond_channels=32,mlp_hidden=64,spatial_rope=4)
     torch.manual_seed(18)
     den=M.Denoiser(cfg).eval()
     # Exercise actual attention, record reads and location phases, even at an untrained checkpoint.
@@ -47,13 +47,14 @@ def test_gaze_physical_tokens_match_native_current_frame():
         seen=[]
         handle=den.final_norm.register_forward_hook(lambda _m,_x,y:seen.append(y[:,0,:M.N]))
         try:
-            den.step((p,g,v),code,code,(b,rec),fix,den.new_cache(),pos=pos)
-            den.step((p,-3*g,v),code,code,(b,rec),fix.flip(0),den.new_cache(),pos=pos)
+            den.step((p,g,v),code,code,(b,rec),fix,den.new_cache(),pos)
+            den.step((p,-3*g,v),code,code,(b,rec),fix.flip(0),den.new_cache(),pos)
         finally:
             handle.remove()
         torch.testing.assert_close(fast,seen[0],atol=2e-5,rtol=2e-5)
         torch.testing.assert_close(seen[0],seen[1],atol=0,rtol=0)
-        assert (current_tokens(den,base,b,(a.cos(),a.sin()))-fast).abs().max()>1e-3   # the rotations are not vacuous
+        none=torch.ones_like(t),torch.zeros_like(t)
+        assert (current_tokens(den,base,b,(a.cos(),a.sin()),none)-fast).abs().max()>1e-3   # the rotations are not vacuous
 
 
 def test_interrupted_checkpoint_keeps_previous_complete_state(tmp_path,monkeypatch):

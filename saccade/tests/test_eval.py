@@ -19,9 +19,8 @@ def test_reversed_actions_swap_opposite_moves_only():
 
 def test_paired_split_keeps_each_physical_episode_on_one_side():
     ep = np.repeat(np.arange(128), 5)
-    te = G.episode_split(ep, ep, np.random.default_rng(0))
-    both = np.r_[ep, ep]
-    assert all(len(set(te[both == e])) == 1 for e in range(128)) and 0 < te.mean() < 1
+    te = G.episode_split(ep, np.random.default_rng(0))
+    assert all(len(set(te[ep == e])) == 1 for e in range(128)) and 0 < te.mean() < 1
 
 
 def test_revisit_age_comes_from_the_compared_clear_sighting():

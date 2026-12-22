@@ -1,8 +1,10 @@
-"""M0 checks before any long run (saccade/design/M0_CODE.md, tests section). GPU tests are skipped without CUDA.
-Run: .venv/bin/python -m pytest saccade/tests -q
+"""AP1's core: data alignment, perception, the belief's bookkeeping, the outcome heads, the gradient routes, resuming, and
+the denoiser with shortcut forcing against Dreamer 4's reimplementation. GPU tests are skipped without CUDA.
+Run: MAMBA_DETERMINISTIC=1 .venv/bin/python -m pytest saccade/tests -q
 """
-import copy, io, math
+import copy, io, json, os, re
 from dataclasses import fields
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -10,6 +12,7 @@ import torch
 
 from saccade import data as D, model as M, train as TR
 
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")              # read when CUDA starts: for `bitwise`
 CUDA = torch.cuda.is_available()
 gpu = pytest.mark.skipif(not CUDA, reason="needs CUDA (Triton Mamba kernel)")
 
@@ -23,16 +26,17 @@ def free_gpu():
         torch.cuda.empty_cache()
 
 
+@pytest.fixture
+def bitwise():
+    """PyTorch's fused attention sums its gradients with atomics: two identical steps differ by rounding without this."""
+    torch.use_deterministic_algorithms(True)
+    yield
+    torch.use_deterministic_algorithms(False)
+
+
 @pytest.fixture(scope="module")
 def cfg():
     return TR.load_cfg()
-
-
-@pytest.fixture(scope="module")
-def forecast_cfg(cfg):
-    c = copy.deepcopy(cfg)                                              # the canonical forecasts plus F5's TSP forecast
-    c["heads"]["forecast"]["tsp"] = True
-    return c
 
 
 @pytest.fixture(scope="module")
@@ -40,18 +44,29 @@ def split(cfg):
     return D.load_split(cfg)
 
 
+def test_every_configured_number_is_read(cfg):
+    """No key of m0.yaml that nothing reads: every name is looked up somewhere in saccade/."""
+    code = "".join(p.read_text() for p in (TR.ROOT / "saccade").rglob("*.py") if "tests" not in p.parts)
+
+    def names(node):
+        for k, v in node.items() if isinstance(node, dict) else ():
+            yield k
+            yield from names(v)
+    assert [k for k in names(cfg) if not re.search(rf"[\"'/]{k}[\"']|\b{k}=", code)] == []
+
+
 # ---- data ----
 
 def test_streams_follow_episodes_and_are_deterministic(cfg, split):
     eps = split["train"][:6]
-    a, b = D.Streams(eps, 3, 8, seed=5), D.Streams(eps, 3, 8, seed=5)
+    a, b = (D.Streams(eps, 3, 8, 5, cfg["memory"]["sensor"]) for _ in range(2))
     prev = None
     for steps in (40, 64, 64, 64):
         ca, cb = a.next(steps), b.next(steps)
         for k in ca:
             assert np.array_equal(ca[k], cb[k]), k
         if prev is not None:                                            # the prefix is the previous chunk's tail
-            for k in ("frames", "fixation", "episode", "action", "reward", "first"):
+            for k in ("frames", "fixation", "episode", "action", "reward", "first", "position", "world"):
                 assert np.array_equal(ca[k][:, :8], prev[k][:, -8:]), k
         prev = ca
         for i in range(3):
@@ -60,13 +75,16 @@ def test_streams_follow_episodes_and_are_deterministic(cfg, split):
             assert np.all((np.diff(ep) == 0) | first[1:])               # a new episode only at a first frame
     # alignment against the store: o_t arrives with r_{t-1}, terminated_{t-1}; a_t is the action taken at t
     recs = [[(0, 1, t, 4, 4) for t in range(eps[0].T + 1)]]
-    c = D.gather(eps, recs)
-    f = D.RP.episode_fields(eps[0].shard, eps[0].slot)
+    c = D.gather(eps, recs, cfg["memory"]["sensor"])
+    f = D.episode_fields(eps[0])
     assert np.array_equal(c["reward"][0, 1:], f["rewards"].numpy()) and c["reward"][0, 0] == 0
     assert np.array_equal(c["terminated"][0, 1:], f["terminated"].numpy())
     assert np.array_equal(c["action"][0, :-1], f["actions_taken"].numpy()) and c["action"][0, -1] == 0
     assert np.array_equal(c["prev_action"][0, 1:], f["actions_taken"].numpy()) and c["prev_action"][0, 0] == -1
     assert np.array_equal(c["frames"][0], f["observations"].numpy())
+    step = np.diff(c["position"][0], axis=0)                            # the motion sensor: at most one cell, only on a move
+    assert not c["position"][0, 0].any() and np.abs(step).sum(1).max() == 1
+    assert not step[~np.isin(c["action"][0, :-1], (1, 2, 3, 4))].any()
 
 
 # ---- perception ----
@@ -90,28 +108,6 @@ def test_perception_is_causal_frame_local_and_bounded(cfg):
     assert max(float(t.abs().max()) for t in P.parts()) < 3.0
 
 
-def test_fovea_checkpoint_pieces_equal_stored_activations(cfg):
-    """AP1-P (32 px cells): the fovea recomputed in pieces of frames gives the stored path's tokens and gradients."""
-    c = copy.deepcopy(cfg)
-    c["perception"]["cell"] = 32
-    torch.manual_seed(0)
-    per = M.Perception(c)
-    frames = torch.randint(0, 256, (2, 3, 288, 288, 3), dtype=torch.uint8)
-    fix = torch.randint(1, 8, (2, 3, 2))
-    out = {}
-    for piece in (None, 4):
-        per.piece = piece
-        per.zero_grad()
-        g = per(frames, fix).g
-        g.square().sum().backward()
-        out[piece] = g.detach(), [p.grad.clone() for p in per.fovea.parameters()]
-    assert torch.equal(out[None][0], out[4][0])
-    with torch.no_grad():                                                 # without gradients: pieces, no recomputation
-        assert torch.equal(per(frames, fix).g, out[None][0])
-    for a, b in zip(out[None][1], out[4][1]):                         # weight gradients summed piece by piece: fp32
-        assert torch.allclose(a, b, rtol=1e-4, atol=1e-5)                # addition order only
-
-
 def test_periphery_is_equivariant_to_whole_cell_shifts(cfg):
     torch.manual_seed(0)
     per = M.Perception(cfg).eval()
@@ -130,11 +126,36 @@ def _tokens(B, L, W, seed=0):
     return torch.randn(B, L, W, generator=g)
 
 
+def near(a, b):
+    """Mamba-3's kernel rounds its angles to bf16 at chunk boundaries (FunctionalMamba3): relative norms 0.06-0.17% on
+    P1.5's checks (20261116_p15/checks.json), 0.3-0.8% on these inputs and random carries; a dropped carry or reset is
+    O(1)."""
+    return float((a - b).float().norm() / b.float().norm()) < 1e-2
+
+
+def world(cfg, seed=0):
+    """A calibrated world whose zero-initialised gates and heads are off zero, so every route is active."""
+    torch.manual_seed(seed)
+    model = M.M0(cfg).cuda()
+    TR.set_location(model, cfg)
+    with torch.no_grad():
+        for m in [b.mod for b in model.denoiser.blocks] + [model.denoiser.final_mod, *model.denoiser.out, model.denoiser.record_read[-1]]:
+            m.weight.normal_(std=0.02)
+        for gate in model.denoiser.place.gate:
+            gate.normal_(std=0.02)
+    return model
+
+
+def losses(model, cfg, chunk):
+    """p1_losses from the start of every stream."""
+    B, L = chunk["valid"].shape
+    P = cfg["data"]["context_prefix"]
+    return TR.p1_losses(model, chunk, model.belief.initial(B, "cuda"), torch.zeros(B, P + 1, cfg["belief"]["width"], device="cuda"),
+                        cfg, np.zeros(B, bool), 0, model.record.zero(B, "cuda"), model.denoiser.place.store(B, L, "cuda", blank=P))[0]
+
+
 @gpu
-@pytest.mark.parametrize("mixer", ["mamba3", "mamba2"])
-def test_mamba_chunks_steps_and_resets(cfg, mixer):
-    cfg = copy.deepcopy(cfg)
-    cfg["belief"]["mixer"] = mixer
+def test_mamba_chunks_steps_and_resets(cfg):
     torch.manual_seed(0)
     bel = M.Belief(cfg).cuda()
     W = cfg["belief"]["width"]
@@ -145,27 +166,24 @@ def test_mamba_chunks_steps_and_resets(cfg, mixer):
         full, cf = bel(x, c0)
         a, ca = bel(x[:, :10], c0)
         b, cb = bel(x[:, 10:], ca)
-        assert near(torch.cat([a, b], 1), full, mixer)                                # chunked = contiguous
+        assert near(torch.cat([a, b], 1), full)                                # chunked = contiguous
         steps, c = [], c0
         for t in range(0, 24, 2):                                                     # whole frames: the memory reads pairs
             y, c = bel(x[:, t:t + 2], c)
             steps.append(y)
-        assert near(torch.cat(steps, 1), full, mixer)                                 # step-by-step = scan
+        assert near(torch.cat(steps, 1), full)                                 # step-by-step = scan
         # an episode start at token 8 (local seq_idx 0 before, 1 after) = carried scan before, fresh scan after
         seq = (torch.arange(24, device="cuda") >= 8).long().expand(2, -1).contiguous()
         y, cr = bel(x, c0, seq)
         before, _ = bel(x[:, :8], c0)
         after, cafter = bel(x[:, 8:], bel.initial(2, "cuda"))
-        assert near(y[:, :8], before, mixer) and near(y[:, 8:], after, mixer)
+        assert near(y[:, :8], before) and near(y[:, 8:], after)
         for u, v in zip(cr, cafter):                                                  # carry = the new episode's
-            assert all(near(getattr(u, f.name), getattr(v, f.name), mixer) for f in fields(u))
+            assert all(near(getattr(u, f.name), getattr(v, f.name)) for f in fields(u))
         # a chunk starting with an episode start (first index 1) drops the carried state
         y1, _ = bel(x, c0, torch.ones(2, 24, dtype=torch.long, device="cuda"))
         y0, _ = bel(x, bel.initial(2, "cuda"))
-        assert near(y1, y0, mixer)
-        if mixer == "mamba2":                                           # Mamba-3 has no pure-torch reference
-            yr, _ = bel(x, c0, seq, "reference")                        # the reference agrees with the kernel, resets included
-            assert torch.allclose(yr, y, atol=5e-3)
+        assert near(y1, y0)
 
 
 @gpu
@@ -174,61 +192,69 @@ def test_prefix_uses_cached_beliefs_and_is_never_replayed(cfg, split, monkeypatc
     beliefs of one contiguous scan; Mamba only ever scans the chunk's own 2T tokens."""
     cfg = copy.deepcopy(cfg)
     cfg["p1"]["precision"] = "fp32"
-    torch.manual_seed(0)
-    model = M.M0(cfg).cuda()
+    model = world(cfg)
     eps = sorted(split["train"], key=lambda e: e.T)[:3]                 # short episodes: the chunks cross resets
-    s = D.Streams(eps, 1, 8, seed=0, sensor=cfg["memory"]["sensor"])
+    s = D.Streams(eps, 1, 8, 0, cfg["memory"]["sensor"])
     chunks = [s.next(20) for _ in range(3)]
     seen, lengths = [], []
     orig_mem, orig_fwd = model.belief.memory, model.belief.forward
     monkeypatch.setattr(model.belief, "memory", lambda b: (seen.append(b.detach().float()), orig_mem(b))[1])
     monkeypatch.setattr(model.belief, "forward", lambda x, *a, **k: (lengths.append(x.shape[1]), orig_fwd(x, *a, **k))[1])
     carry, cache = model.belief.initial(1, "cuda"), torch.zeros(1, 9, cfg["belief"]["width"], device="cuda")
-    record = model.record.zero(1, "cuda")
+    record, place = model.record.zero(1, "cuda"), model.denoiser.place.store(1, 8 + 60, "cuda", blank=8)
     with torch.no_grad():
         for c in chunks:
-            _, carry, cache, record = TR.p1_losses(model, c, carry, cache, None, cfg, np.zeros(1, bool), 0, record=record)
-    assert lengths == [40] * 3 * (1 + cfg["losses"]["route_by_role"])   # the routed pass scans the same 2T tokens
+            _, carry, cache, record = TR.p1_losses(model, c, carry, cache, cfg, np.zeros(1, bool), 0, record, place)
+            place.t += 20
+    assert lengths == [40] * 6                                           # the attached and the routed pass, the new 2T tokens
     # contiguous reference: every emitted frame once, in order
     frames = {k: np.concatenate([c[k][:, 8:] for c in chunks], 1) for k in chunks[0]}
     t = TR.tensors(frames, "cuda")
     with torch.no_grad():
         Pc = model.perception(t["frames"], t["fixation"])
-        _, rst = model.record.scan(model.record.input(Pc.p, Pc.g, Pc.fix), t["first"], model.record.zero(1, "cuda"))
+        _, rst = model.record.scan(Pc.p, t["first"], model.record.zero(1, "cuda"))
         x = model.belief.tokens(model.belief.percept_embed(Pc, rst), t["reward"], t["terminated"], t["action"])
         y, _ = orig_fwd(x, model.belief.initial(1, "cuda"), t["first"].long().cumsum(1).repeat_interleave(2, 1))
         ref = torch.cat([torch.zeros_like(y[:, :1]), y[:, 1::2][:, :-1]], 1) * (~t["first"])[..., None]
     for k in (1, 2):                                                    # chunk k: prefix + its 20 frames
         lo = 20 * k - 8
-        assert near(seen[k][0], ref[0, lo:lo + 28], cfg["belief"].get("mixer", "mamba2")), k
+        assert near(seen[k][0], ref[0, lo:lo + 28]), k
 
 
 # ---- denoiser ----
 
-def near(a, b, mixer, atol=2e-3):
-    """Mamba-2 elementwise. Mamba-3's kernel rounds its angles to bf16 at chunk boundaries (FunctionalMamba3): relative
-    norms 0.06-0.17% on P1.5's checks (artifacts/experiments/20261116_p15/checks.json), 0.3-0.8% on these inputs and
-    random carries (12-10); a dropped carry or reset is O(1)."""
-    if mixer == "mamba3":
-        return float((a - b).float().norm() / b.float().norm()) < 1e-2
-    return torch.allclose(a, b, atol=atol)
+def _denoiser(cfg):
+    """The canonical denoiser off its zero-initialised gates, adaLN and output heads (they would pass a broken mask
+    vacuously, Codex), with random location phases."""
+    torch.manual_seed(0)
+    den = M.Denoiser(cfg).eval()
+    with torch.no_grad():
+        for p in den.parameters():
+            p.add_(torch.randn_like(p) * 0.02)
+        loc = den.place.location
+        loc.W.normal_(), loc.psi.normal_(), loc.world.copy_(torch.rand(M.N) > .3)
+    return den
 
 
 def _den_inputs(cfg, B, T, seed=0):
-    g = torch.Generator().manual_seed(seed)
-    dims = [(M.N, cfg["perception"]["periphery"]["token_dim"]), (M.G, cfg["perception"]["fovea"]["token_dim"]),
-            (cfg["perception"]["lighting"]["dim"],)]
+    """(x, (memory tokens, record), previous actions, fixations, positions) and the parts' shapes."""
+    g, pc = torch.Generator().manual_seed(seed), cfg["perception"]
+    dims = [(M.N, pc["periphery"]["token_dim"]), (M.G, pc["fovea"]["token_dim"]), (pc["lighting"]["dim"],)]
     x = tuple(torch.randn(B, T, *d, generator=g) for d in dims)
-    mem = torch.randn(B, T, cfg["denoiser"]["memory_tokens"], cfg["denoiser"]["width"], generator=g)
-    sigma = torch.rand(B, T, generator=g) * 3 + 0.05
-    act = torch.randint(0, 17, (B, T), generator=g)
+    mem = (torch.randn(B, T, cfg["denoiser"]["memory_tokens"], cfg["denoiser"]["width"], generator=g),
+           torch.randn(B, T, M.N, M.Record.size(cfg), generator=g))
+    act = torch.randint(-1, 17, (B, T), generator=g)
     fix = torch.randint(1, 8, (B, T, 2), generator=g)
-    return x, mem, sigma, act, fix, dims
+    return x, mem, act, fix, torch.randint(-1, 2, (B, T, 2), generator=g).cumsum(1), dims
+
+
+def cut(mem, f):
+    return tuple(f(m) for m in mem)
 
 
 def test_resume_rejects_another_recipe_seed_or_identity(cfg):
     identity = {"git_commit": "a", "source_sha256": {"model": "a"}, "inputs_sha256": {"sensor": "d"},
-                "manifest_sha256": "b", "targets_sha256": "c", "torch": "same"}
+                "manifest_sha256": "b", "torch": "same"}
     ck = {"cfg": copy.deepcopy(cfg), "world_seed": 1, "provenance": copy.deepcopy(identity)}
     TR.validate_resume(ck, cfg, 1, {**identity, "git_commit": "documentation-only-commit"})
     with pytest.raises(ValueError, match="world seed"):
@@ -237,7 +263,7 @@ def test_resume_rejects_another_recipe_seed_or_identity(cfg):
     changed["optimizer"]["lr"] *= 2
     with pytest.raises(ValueError, match="configuration"):
         TR.validate_resume(ck, changed, 1, identity)
-    for key in ("source_sha256", "inputs_sha256", "manifest_sha256", "targets_sha256", "torch"):
+    for key in ("source_sha256", "inputs_sha256", "manifest_sha256", "torch"):
         with pytest.raises(ValueError, match=key):
             TR.validate_resume(ck, cfg, 1, {**identity, key: "changed"})
 
@@ -277,118 +303,74 @@ def test_reward_decoding_and_bin_probabilities(cfg):
 # ---- gradient routes, per loss ----
 
 @gpu
-def test_gradient_routes_per_loss(forecast_cfg, split, monkeypatch):
-    cfg = forecast_cfg
-    torch.manual_seed(0)
-    model = M.M0(cfg).cuda()
-    for blk in model.denoiser.blocks:
-        torch.nn.init.normal_(blk.mod.weight, std=0.02)
-    for m in model.denoiser.out:
-        torch.nn.init.normal_(m.weight, std=0.02)
-    eps = split["train"][:4]
-    s = D.Streams(eps, 2, 8, seed=0, targets_offsets=D.frame_offsets(eps), sensor=cfg["memory"]["sensor"])
+def test_gradient_routes_per_loss(cfg, split, monkeypatch):
+    model = world(cfg)
+    s = D.Streams(split["train"][:4], 2, 8, 0, cfg["memory"]["sensor"])
     s.next(8)
     chunk = s.next(16)
-    targets = np.random.default_rng(0).random((int(D.frame_offsets(eps)[-1]), 9, 9, 2)).astype(np.float16)
-    W = cfg["belief"]["width"]
+    norm = lambda mod: sum(float(p.grad.norm()) for p in mod.parameters() if p.grad is not None)
 
-    def grads(term, detach_memory=False):
+    def grads(term):
         model.zero_grad(set_to_none=True)
-        if detach_memory:
-            orig = model.belief.memory
-            monkeypatch.setattr(model.belief, "memory", lambda b: orig(b).detach())
-        terms = TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"), torch.zeros(2, 9, W, device="cuda"),
-                             targets, cfg, np.zeros(2, bool), 0, record=model.record.zero(2, "cuda"))[0]
-        terms[term].backward()
-        if detach_memory:
-            monkeypatch.undo()
-        norm = lambda mod: sum(float(p.grad.norm()) for p in mod.parameters() if p.grad is not None)
+        losses(model, cfg, chunk)[term].backward()
         return {k: norm(getattr(model, k)) for k in ("perception", "belief", "denoiser", "tsp", "pixels", "outcome", "movement")}
 
-    g = grads("g1")
-    assert g["perception"] > 0 and g["belief"] > 0 and g["denoiser"] > 0
-    g = grads("g1", detach_memory=True)                                 # only the memory tokens reach the encoder
-    assert g["perception"] == 0 and g["belief"] == 0 and g["denoiser"] > 0
-    g = grads("tsp")
-    assert g["perception"] > 0 and g["belief"] > 0 and g["tsp"] > 0 and g["denoiser"] == 0
-    g = grads("rec")
-    assert g["perception"] > 0 and g["belief"] == 0 and g["denoiser"] == 0
-    fovea = sum(float(p.grad.norm()) for p in model.perception.fovea.parameters() if p.grad is not None)
-    assert fovea > 0
-    assert model.change is None and "change" not in TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"),
-        torch.zeros(2, 9, W, device="cuda"), None, cfg, np.zeros(2, bool), 0, record=model.record.zero(2, "cuda"))[0]
-    routed = cfg["losses"]["route_by_role"]                             # P1.5: outcome and forecast heads, never the encoder
-    for term in ("reward", "cont"):
-        g = grads(term)
-        assert (g["perception"] == 0) == routed and g["belief"] > 0 and g["outcome"] > 0 and g["denoiser"] == 0
-    g = grads("tsp_forecast")                                           # P1-F5: belief (and past percepts), never the denoiser
-    assert g["perception"] > 0 and g["belief"] > 0 and g["tsp"] > 0 and g["pixels"] > 0 and g["denoiser"] == 0
-    assert g["outcome"] == 0 and float(model.tsp.mask.grad.norm()) > 0
-    for term in ("reward_forecast", "cont_forecast"):
-        g = grads(term)
-        assert (g["perception"] == 0) == routed and g["belief"] > 0 and g["outcome"] > 0 and g["denoiser"] == 0
-        assert g["tsp"] == 0
+    def reached(term):
+        return {k for k, v in grads(term).items() if v > 0}
+    assert reached("g1") == {"perception", "belief", "denoiser"}
+    orig = model.belief.memory
+    with monkeypatch.context() as m:                                     # only the memory tokens reach the encoder
+        m.setattr(model.belief, "memory", lambda b: orig(b).detach())
+        assert reached("g1") == {"denoiser"}
+    assert reached("tsp") == {"perception", "belief", "tsp", "pixels"}
+    assert reached("rec") == {"perception", "tsp", "pixels"} and norm(model.perception.fovea) > 0
+    assert reached("noise") == {"pixels"}                                # the scale network's own weights
+    for term in ("reward", "cont", "reward_forecast", "cont_forecast"):   # routed by role: Mamba, never the encoder
+        assert reached(term) == {"belief", "outcome"}
     assert float(model.outcome.mask.grad.norm()) > 0
-    g = grads("movement")                                               # decision 6 item 8: its own weights only
-    assert g["movement"] > 0 and g["perception"] == g["belief"] == g["denoiser"] == g["outcome"] == 0
-    assert grads("g1")["movement"] == 0
+    assert reached("movement") == {"movement"}                           # decision 6 item 8: its own weights only
 
 
 @gpu
-def test_forecasts_never_read_the_frame_they_forecast(forecast_cfg, split, monkeypatch):
-    """Changing a frame changes its forecast targets, never its forecasts (Codex, 11-11); reactive readers do change."""
-    cfg = forecast_cfg
-    torch.manual_seed(0)
-    model = M.M0(cfg).cuda()
-    eps = split["train"][:4]
-    s = D.Streams(eps, 2, 8, seed=0, targets_offsets=D.frame_offsets(eps), sensor=cfg["memory"]["sensor"])
+def test_forecasts_never_read_the_frame_they_forecast(cfg, split, monkeypatch):
+    """Changing a frame changes its forecast targets, never its forecasts (Codex, 11-11); the reactive readers do
+    change."""
+    model = world(cfg)
+    s = D.Streams(split["train"][:4], 2, 8, 0, cfg["memory"]["sensor"])
     s.next(8)
-    chunk = s.next(16)
-    fw = np.random.default_rng(0).integers(49, size=(2, 16))
-    seen = []
+    chunk, seen, features = s.next(16), [], model.outcome.features
 
-    def record(name, fn):
-        def wrapped(*a):
-            out = fn(*a)
-            seen.append((name, a[1] is None, out.detach().float().clone()))
-            return out
-        return wrapped
-    monkeypatch.setattr(model.tsp, "predict", record("tsp", model.tsp.predict))
-    monkeypatch.setattr(model.outcome, "features", record("outcome", model.outcome.features))
+    def record(belief, embed):
+        out = features(belief, embed)
+        seen.append((embed is None, out[:, -16:].detach().float().clone()))   # the new frames
+        return out
+    monkeypatch.setattr(model.outcome, "features", record)
 
     def run(frames):
         seen.clear()
         with torch.no_grad():
-            terms = TR.p1_losses(model, {**chunk, "frames": frames}, model.belief.initial(2, "cuda"),
-                                 torch.zeros(2, 9, cfg["belief"]["width"], device="cuda"), None, cfg,
-                                 np.zeros(2, bool), 0, fw, record=model.record.zero(2, "cuda"))[0]
+            terms = losses(model, cfg, {**chunk, "frames": frames})
         return {k: float(v) for k, v in terms.items()}, list(seen)
     t0, a = run(chunk["frames"])
     other = chunk["frames"].copy()
     other[:, -1] = 255 - other[:, -1]                                   # only the last frame: its targets and readers
     t1, b = run(other)
-    assert [(n, f) for n, f, _ in a] == [(n, f) for n, f, _ in b] and {f for _, f, _ in a} == {True, False}
-    for (name, forecast, x), (_, _, y) in zip(a, b):
-        if forecast:
-            assert torch.equal(x, y), name                               # forecasts never read the frame
-        else:
-            assert not torch.equal(x[:, -1], y[:, -1]), name             # reactive readers do
-    assert t0["tsp_forecast"] != t1["tsp_forecast"] and t0["reward_forecast"] == t1["reward_forecast"]
+    assert sorted(f for f, _ in a) == [False, True] and [f for f, _ in a] == [f for f, _ in b]
+    for (forecast, x), (_, y) in zip(a, b):
+        assert torch.equal(x, y) if forecast else not torch.equal(x[:, -1], y[:, -1])
+    assert t0["tsp"] != t1["tsp"] and t0["reward_forecast"] == t1["reward_forecast"]
 
 
 # ---- resume ----
 
 @gpu
-def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkeypatch):
-    torch.manual_seed(9)
-    model = M.M0(cfg).cuda()
-    TR.set_location(model, cfg)
+def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkeypatch, bitwise):
+    model = world(cfg, 9)
     model.denoiser.checkpoint = True
     eps = sorted(split["train"], key=lambda e: e.T)[:4]
-    streams = D.Streams(eps, 2, 8, seed=0, sensor=cfg["memory"]["sensor"])
+    streams = D.Streams(eps, 2, 8, 0, cfg["memory"]["sensor"])
     chunk = streams.next(8)
-    terms = TR.p1_losses(model, chunk, model.belief.initial(2, "cuda"), torch.zeros(2, 9, cfg["belief"]["width"],
-                         device="cuda"), None, cfg, np.zeros(2, bool), 0, record=model.record.zero(2, "cuda"))[0]
+    terms = losses(model, cfg, chunk)
     total = model.harmoniser(TR.groups(terms))
     params = tuple(model.parameters())
     expected = torch.autograd.grad(total, params, retain_graph=True, allow_unused=True)
@@ -406,8 +388,8 @@ def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkey
 
     accumulated = [None if p.grad is None else p.grad.clone() for p in params]
     TR.encoder_diagnostics(model, chunk, model.belief.initial(1, "cuda"),
-                           torch.zeros(1, 9, cfg["belief"]["width"], device="cuda"), None, cfg, np.zeros(2, bool), 0,
-                           record=model.record.zero(1, "cuda"))
+                           torch.zeros(1, 9, cfg["belief"]["width"], device="cuda"), cfg, np.zeros(2, bool), 0,
+                           model.record.zero(1, "cuda"), model.denoiser.place.store(1, 16, "cuda", blank=8))
     for p, g in zip(params, accumulated):
         assert p.grad is None if g is None else torch.equal(p.grad, g)
     assert torch.equal(cpu, torch.get_rng_state()) and torch.equal(cuda, torch.cuda.get_rng_state())
@@ -432,18 +414,12 @@ def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkey
         TR.monitor(model, cfg, eps, n_windows=2)
     assert not model.training and [len(m._forward_hooks) for m in modules] == hooks_before
 
-def _tiny(cfg, tmp_path, monkeypatch):
+
+def _tiny(cfg, monkeypatch):
     c = copy.deepcopy(cfg)
     split = D.load_split(c)
     split = {**split, "train": split["train"][:20], "monitor": split["monitor"][:2]}
     monkeypatch.setattr(D, "load_split", lambda cfg: split)
-    # Exercise the real new target constructor and metadata, without depending on a multi-million-frame side file.
-    if c["heads"].get("change_map"):                                    # historical recipes only (P1-F5 removed it)
-        import lightgbm as lgb
-        directory = tmp_path / "targets"
-        teacher = lgb.Booster(model_file=str(D.ROOT / "artifacts/saccade_m0/targets/change_teacher.txt"))
-        D.change_targets(split["train"], directory, teacher)
-        c["p1"]["change_targets_dir"] = str(directory)
     c["p1"]["frames"] = 4 * 256
     c["p1"]["monitor"]["windows"] = 4
     c["optimizer"]["warmup_frames"] = 256
@@ -457,19 +433,25 @@ def _same(a, b):
 
 
 @gpu
-def test_resumed_run_equals_uninterrupted(forecast_cfg, tmp_path, monkeypatch):
-    c = _tiny(forecast_cfg, tmp_path, monkeypatch)
-    a = TR.p1(c, 3, tmp_path / "a", updates=4, n_episodes=20)
-    TR.p1(c, 3, tmp_path / "b", updates=2, n_episodes=20)
-    b = TR.p1(c, 3, tmp_path / "b", updates=4, n_episodes=20)
+def test_resumed_run_equals_uninterrupted(cfg, tmp_path, monkeypatch, bitwise):
+    """A run stopped between checkpoints goes on from the last one: the same weights, and one log with every update once,
+    not the interrupted updates' rows again."""
+    c = _tiny(cfg, monkeypatch)
+    c["p1"]["frames"], c["p1"]["checkpoint_every_fraction"] = 8 * 256, .25   # checkpoints after updates 2 and 4
+    a = TR.p1(c, 3, tmp_path / "a", updates=4, n_episodes=20, log_every=1)
+    TR.p1(c, 3, tmp_path / "b", updates=3, n_episodes=20, log_every=1)
+    b = TR.p1(c, 3, tmp_path / "b", updates=4, n_episodes=20, log_every=1)
     assert _same(a, b) == 0
+    log = lambda d: [{k: v for k, v in json.loads(r).items() if k not in ("sec_per_update", "peak_gib", "eye_release_seconds")}
+                     for r in (tmp_path / d / "log.jsonl").read_text().splitlines()]
+    assert log("a") == log("b") and [r["update"] for r in log("b") if "g1" in r] == [1, 2, 3, 4]
 
 
 @gpu
-def test_restart_before_the_first_checkpoint_resumes(forecast_cfg, tmp_path, monkeypatch):
+def test_restart_before_the_first_checkpoint_resumes(cfg, tmp_path, monkeypatch, bitwise):
     """A run stopped before its first checkpoint, its gaze trace already written, restarts from the startup recovery
     point (Codex's review, 20261211_ap1_review: the trace guard refused it)."""
-    c = _tiny(forecast_cfg, tmp_path, monkeypatch)
+    c = _tiny(cfg, monkeypatch)
     c["p1"]["frames"], c["p1"]["checkpoint_every_fraction"] = 64 * 256, 0.5   # no checkpoint within two updates
     a = TR.p1(c, 3, tmp_path / "a", updates=2, n_episodes=20)
     TR.p1(c, 3, tmp_path / "b", updates=1, n_episodes=20)
@@ -478,22 +460,7 @@ def test_restart_before_the_first_checkpoint_resumes(forecast_cfg, tmp_path, mon
     assert _same(a, b) == 0
 
 
-# ---- the denoiser (canonical since P1-F4): dense temporal attention, shortcut forcing, decision 1 ----
-
-def _f4(cfg):
-    """The canonical denoiser with non-trivial adaLN, final modulation and output heads (zero-initialised heads would
-    pass a broken mask vacuously, Codex)."""
-    c = copy.deepcopy(cfg)
-    c["denoiser"]["spatial_rope"] = 0                                    # the mechanics, time-only (spatial: test_spatial_rope)
-    torch.manual_seed(0)
-    den = M.Denoiser(c).eval()
-    for blk in den.blocks:
-        torch.nn.init.normal_(blk.mod.weight, std=0.02)
-    torch.nn.init.normal_(den.final_mod.weight, std=0.02)
-    for m in den.out:
-        torch.nn.init.normal_(m.weight, std=0.02)
-    return c, den
-
+# ---- the denoiser: dense temporal attention, shortcut forcing, decision 1 ----
 
 def _codes(B, T, seed):
     g = torch.Generator().manual_seed(seed)
@@ -503,15 +470,14 @@ def _codes(B, T, seed):
 def test_dense_streaming_equals_chunked(cfg):
     """Dense temporal layers: the streaming form (cache of every token of the last `window` frames) equals the chunked
     form (window slots), across an episode reset and beyond the window, under per-group shortcut codes."""
-    c, den = _f4(cfg)
-    B, T = 2, 11
-    x, mem, _, act, fix, _ = _den_inputs(c, B, T)
+    den, B, T = _denoiser(cfg), 2, 11
+    x, mem, act, fix, pos, _ = _den_inputs(cfg, B, T)
     code = (_codes(B, T, 1), _codes(B, T, 2))
     episode = torch.zeros(B, T, dtype=torch.long)
     episode[1, 6:] = 1
     valid = torch.ones(B, T, dtype=torch.bool)
     with torch.no_grad():
-        ref = den(x, code, act, mem, fix, episode, valid)
+        ref = den(x, code, act, mem, fix, episode, valid, pos)
         for b in range(B):
             cache = den.new_cache()
             for t in range(T):
@@ -519,62 +485,51 @@ def test_dense_streaming_equals_chunked(cfg):
                     cache = den.new_cache()
                 sl = lambda a: a[b:b + 1, t:t + 1]
                 cd = tuple(sl(z) for z in code)
-                out, new = den.step(tuple(sl(a) for a in x), cd, sl(act), sl(mem), sl(fix), cache)
+                out, new = den.step(tuple(sl(a) for a in x), cd, sl(act), cut(mem, sl), sl(fix), cache, sl(pos))
                 cache = den.commit(cache, new)
                 assert all(k.shape[1] <= den.window for k, _ in cache["kv"])
                 for o, r in zip(out, ref):
                     assert torch.allclose(o[0, 0], r[b, t], atol=1e-4), (b, t)
 
 
-@pytest.mark.parametrize("past", [False, True])
-def test_dense_physical_outputs_ignore_glimpse_and_fixation(cfg, past):
+def test_dense_physical_outputs_ignore_glimpse_and_fixation(cfg):
     """Decision 1 holds with dense temporal layers: periphery and lighting outputs depend on neither their frame's
-    glimpse input, glimpse code nor fixation; glimpse outputs do. Earlier frames' glimpses: never read without
-    past_glimpses; with it (12-03) read by every later frame of the window, and never by earlier ones."""
-    c = copy.deepcopy(cfg)
-    c["denoiser"]["past_glimpses"] = past
-    c, den = _f4(c)
-    B, T, s = 2, 7, 3
-    x, mem, _, act, fix, _ = _den_inputs(c, B, T)
+    glimpse input, glimpse code nor fixation; glimpse outputs do. Earlier frames' glimpses are read by every later frame
+    of the window, and never by earlier ones."""
+    den, B, T, s = _denoiser(cfg), 2, 7, 3
+    x, mem, act, fix, pos, _ = _den_inputs(cfg, B, T)
     episode, valid = torch.zeros(B, T, dtype=torch.long), torch.ones(B, T, dtype=torch.bool)
     g2 = torch.Generator().manual_seed(9)
-    x2 = (x[0], torch.randn(x[1].shape, generator=g2), x[2])
-    fix2 = torch.randint(1, 8, fix.shape, generator=g2)
-    code, code2 = (_codes(B, T, 1), _codes(B, T, 2)), (_codes(B, T, 1), _codes(B, T, 3))
-    at = lambda new, old, j: torch.cat([old[:, :j], new[:, j:j + 1], old[:, j + 1:]], 1)   # frame j's from new
+    at = lambda new, old: torch.cat([old[:, :s], new[:, s:s + 1], old[:, s + 1:]], 1)   # frame s's from new
+    code, glim = _codes(B, T, 1), _codes(B, T, 2)
     with torch.no_grad():
-        a = den(x, code, act, mem, fix, episode, valid)
-        b = den(x2, code2, act, mem, fix2, episode, valid)
-        one = den((x[0], at(x2[1], x[1], s), x[2]), (code[0], at(code2[1], code[1], s)), act, mem, at(fix2, fix, s),
-                  episode, valid)
-    assert not torch.allclose(a[1], b[1])
+        a = den(x, (code, glim), act, mem, fix, episode, valid, pos)
+        b = den((x[0], at(torch.randn(x[1].shape, generator=g2), x[1]), x[2]), (code, at(_codes(B, T, 3), glim)), act, mem,
+                at(torch.randint(1, 8, fix.shape, generator=g2), fix), episode, valid, pos)
+    assert not torch.allclose(a[1][:, s], b[1][:, s])
     for i in (0, 2):
-        assert torch.equal(a[i][:, :s + 1], one[i][:, :s + 1])           # frame s and earlier: never its glimpse
-        if past:
-            assert not torch.allclose(a[i][:, s + 1], one[i][:, s + 1])  # the next frame reads it
-        else:
-            assert torch.equal(a[i], b[i])
+        assert torch.equal(a[i][:, :s + 1], b[i][:, :s + 1])             # frame s and earlier: never its glimpse
+        assert not torch.allclose(a[i][:, s + 1], b[i][:, s + 1])        # the next frame reads it
 
 
 def test_dense_glimpse_step_equals_full_step(cfg):
     """The cascade's stage 2 with dense temporal layers: every block's entry kept from one full step (spatial physical
     keys, temporal full-frame keys) gives, for another glimpse input and code, the full step's glimpse output."""
-    c, den = _f4(cfg)
-    B, T = 2, 6
-    x, mem, _, act, fix, _ = _den_inputs(c, B, T, seed=1)
+    den, B, T = _denoiser(cfg), 2, 6
+    x, mem, act, fix, pos, _ = _den_inputs(cfg, B, T, seed=1)
     sl = lambda a, t: a[:, t:t + 1]
     with torch.no_grad():
         cache = den.new_cache()
         for t in range(T - 1):
-            cache = M.context_pass(den, tuple(sl(p, t) for p in x), sl(act, t), sl(mem, t), sl(fix, t), cache, c,
-                                   torch.Generator().manual_seed(t))
-        xt, at, mt, ft = tuple(sl(p, T - 1) for p in x), sl(act, T - 1), sl(mem, T - 1), sl(fix, T - 1)
+            cache = M.context_pass(den, cut(x, lambda z: sl(z, t)), sl(act, t), cut(mem, lambda z: sl(z, t)), sl(fix, t), cache,
+                                   sl(pos, t), cfg, torch.Generator().manual_seed(t))
+        xt, at, mt, ft, pt = (cut(z, lambda a: sl(a, T - 1)) if isinstance(z, tuple) else sl(z, T - 1) for z in (x, act, mem, fix, pos))
         cp, kept = torch.full((B, 1), M.shortcut_code(7, 3, 8)), []
-        den.step(xt, (cp, torch.full((B, 1), M.shortcut_code(2, 2, 8))), at, mt, ft, cache, kept)
+        den.step(xt, (cp, torch.full((B, 1), M.shortcut_code(2, 2, 8))), at, mt, ft, cache, pt, kept)
         g2 = torch.randn(xt[1].shape, generator=torch.Generator().manual_seed(7))
         cg = torch.full((B, 1), M.shortcut_code(4, 2, 8))
-        full = den.step((xt[0], g2, xt[2]), (cp, cg), at, mt, ft, cache)[0][1]
-        alone = den.glimpse_step(g2, cg, at, ft, cache, kept)
+        full = den.step((xt[0], g2, xt[2]), (cp, cg), at, mt, ft, cache, pt)[0][1]
+        alone = den.glimpse_step(g2, cg, at, ft, cache, kept, pt)
     assert len(kept) == len(den.blocks) and cache["kv"][0][0].shape[1] == den.window
     assert torch.allclose(alone, full, atol=1e-6), float((alone - full).abs().max())
 
@@ -583,11 +538,10 @@ def test_shortcut_cascade_equals_recomputed_history(cfg):
     """The whole cached shortcut sampler (K = 4 evaluations per stage, then one context pass per frame) equals a sampler
     that recomputes the full history with the chunked form and the stored context copies, under identical draws:
     several frames beyond the window, an episode reset, branch duplication, a cache round trip."""
-    c, den = _f4(cfg)
-    k, ctx = 8, 7
-    clamp = c["perception"]["periphery"]["tanh_clamp"]
+    den, k, ctx = _denoiser(cfg), 8, 7
+    clamp = cfg["perception"]["tanh_clamp"]
     B, T = 1, 13
-    _, mem, _, act, fix, dims = _den_inputs(c, B, T)
+    _, mem, act, fix, pos, dims = _den_inputs(cfg, B, T)
     ladder = [(i * 2, i / 4) for i in range(4)]
     cc = M.shortcut_code(ctx, 3, k)
 
@@ -601,12 +555,12 @@ def test_shortcut_cascade_equals_recomputed_history(cfg):
         p, v = (torch.randn((reps, 1, *dims[i]), generator=gen) for i in (0, 2))
         g0 = torch.zeros((reps, 1, *dims[1]))
         for s_, tau in ladder:
-            out = den(seq((p, g0, v)), codes(M.shortcut_code(s_, 2, k), M.shortcut_code(s_, 2, k)), sl(act), sl(mem), sl(fix), ep, va)
+            out = den(seq((p, g0, v)), codes(M.shortcut_code(s_, 2, k), M.shortcut_code(s_, 2, k)), sl(act), cut(mem, sl), sl(fix), ep, va, sl(pos))
             p, v = move(p, out[0][:, -1:], tau), move(v, out[2][:, -1:], tau)
         pc, vc = ((1 - ctx / k) * torch.randn(a.shape, generator=gen) + ctx / k * a for a in (p, v))
         g = torch.randn((reps, 1, *dims[1]), generator=gen)
         for s_, tau in ladder:
-            out = den(seq((pc, g, vc)), codes(cc, M.shortcut_code(s_, 2, k)), sl(act), sl(mem), sl(fix), ep, va)
+            out = den(seq((pc, g, vc)), codes(cc, M.shortcut_code(s_, 2, k)), sl(act), cut(mem, sl), sl(fix), ep, va, sl(pos))
             g = move(g, out[1][:, -1:], tau)
         x = (p, g, v)
         return x, tuple((1 - ctx / k) * torch.randn(a.shape, generator=gen) + ctx / k * a for a in x)
@@ -626,8 +580,8 @@ def test_shortcut_cascade_equals_recomputed_history(cfg):
                 buf.seek(0)
                 cache = torch.load(buf, weights_only=False)
             sl = lambda a: a[:, t:t + 1].repeat_interleave(reps, 0)
-            xa = M.sample(den, dims, sl(act), sl(mem), sl(fix), cache, c, ga)
-            cache = M.context_pass(den, xa, sl(act), sl(mem), sl(fix), cache, c, ga)
+            xa = M.sample(den, sl(act), cut(mem, sl), sl(fix), cache, sl(pos), cfg, ga)
+            cache = M.context_pass(den, xa, sl(act), cut(mem, sl), sl(fix), cache, sl(pos), cfg, ga)
             xb, ctx_copy = recompute(hist, t, gb, reps)
             hist.append(ctx_copy)
             for u, w in zip(xa, xb):
@@ -635,13 +589,12 @@ def test_shortcut_cascade_equals_recomputed_history(cfg):
 
 
 def test_shortcut_cascade_periphery_ignores_fixation_and_choose(cfg):
-    c, den = _f4(cfg)
-    B = 2
-    _, mem, _, act, fix, dims = _den_inputs(c, B, 1)
+    den, B = _denoiser(cfg), 2
+    _, mem, act, fix, pos, _ = _den_inputs(cfg, B, 1)
     with torch.no_grad():
-        outs = [M.sample(den, dims, act, mem, f, den.new_cache(), c, torch.Generator().manual_seed(5))
+        outs = [M.sample(den, act, mem, f, den.new_cache(), pos, cfg, torch.Generator().manual_seed(5))
                 for f in (fix, torch.full_like(fix, 4))]
-        chosen = M.sample(den, dims, act, mem, fix, den.new_cache(), c, torch.Generator().manual_seed(5),
+        chosen = M.sample(den, act, mem, fix, den.new_cache(), pos, cfg, torch.Generator().manual_seed(5),
                           choose=lambda p, v: torch.full_like(fix, 4))
     assert torch.equal(outs[0][0], outs[1][0]) and torch.equal(outs[0][2], outs[1][2])
     (frame, f_out) = chosen
@@ -688,9 +641,8 @@ def test_shortcut_loss_equals_dreamer4_reimplementation(cfg, start):
     """M.shortcut_loss with both groups at the same draws equals the transcribed (single-group) reimplementation: flow
     rows first, bootstrap rows last as there; the ramp, both half steps, the (1 - tau)^2 x-space scaling and the row
     combination (one code conditions both groups, Denoiser.conds)."""
-    c, den = _f4(cfg)
-    B, T, k = 6, 5, 8
-    x, mem, _, act, fix, dims = _den_inputs(c, B, T, seed=2)
+    den, (B, T, k) = _denoiser(cfg), (6, 5, 8)
+    x, mem, act, fix, pos, dims = _den_inputs(cfg, B, T, seed=2)
     episode, valid = torch.zeros(B, T, dtype=torch.long), torch.ones(B, T, dtype=torch.bool)
     boot = torch.tensor([False] * 4 + [True] * 2)
     torch.manual_seed(11)
@@ -702,10 +654,10 @@ def test_shortcut_loss_equals_dreamer4_reimplementation(cfg, start):
 
     def dyn(rows, step_idx, sigma_idx, z):
         r = lambda a: a[rows]
-        return flat(den(unflat(z), M.shortcut_code(sigma_idx, step_idx, k), r(act), r(mem), r(fix), r(episode), r(valid)))
+        return flat(den(unflat(z), M.shortcut_code(sigma_idx, step_idx, k), r(act), cut(mem, r), r(fix), r(episode), r(valid), r(pos)))
 
     with torch.no_grad():
-        ours = M.shortcut_loss(den, x, act, mem, fix, episode, valid, c["edm"]["shortcut"], boot, start, [(sig, stp)] * 2, noise).mean()
+        ours = M.shortcut_loss(den, x, act, mem, fix, episode, valid, pos, cfg["shortcut"], boot, start, [(sig, stp)] * 2, noise).mean()
         ref = _nh_pretrain_loss(dyn, flat(x), k, 2, start, sig.float() / k, sig, stp, flat(noise))
     assert torch.allclose(ours, ref, rtol=1e-5, atol=1e-7), (float(ours), float(ref))
 
@@ -713,34 +665,33 @@ def test_shortcut_loss_equals_dreamer4_reimplementation(cfg, start):
 def test_shortcut_loss_factorised_groups(cfg):
     """Factorised: each part uses its own group's level in the interpolation, the ramp, both half steps and the
     bootstrap scaling (an explicit per-part computation of the same formulas)."""
-    c, den = _f4(cfg)
-    B, T, k = 4, 4, 8
-    x, mem, _, act, fix, _ = _den_inputs(c, B, T, seed=3)
+    den, (B, T, k) = _denoiser(cfg), (4, 4, 8)
+    x, mem, act, fix, pos, _ = _den_inputs(cfg, B, T, seed=3)
     episode, valid = torch.zeros(B, T, dtype=torch.long), torch.ones(B, T, dtype=torch.bool)
     boot = torch.tensor([False, True, False, True])
     torch.manual_seed(12)
     lv = [M.shortcut_levels((B, T), k, boot, torch.device("cpu")) for _ in range(2)]
     noise = tuple(torch.randn(a.shape) for a in x)
     with torch.no_grad():
-        ours = M.shortcut_loss(den, x, act, mem, fix, episode, valid, c["edm"]["shortcut"], boot, True, lv, noise)
+        ours = M.shortcut_loss(den, x, act, mem, fix, episode, valid, pos, cfg["shortcut"], boot, True, lv, noise)
         part = lambda pair: (pair[0], pair[1], pair[0])
-        sig, stp = part((lv[0][0], lv[1][0])), part((lv[0][1], lv[1][1]))
+        sig = part((lv[0][0], lv[1][0]))
         tau = [s.float() / k for s in sig]
         bc = lambda a, z: a.reshape(*a.shape, *([1] * (z.ndim - a.ndim)))
         zt = tuple((1 - bc(t, a)) * n + bc(t, a) * a for a, n, t in zip(x, noise, tau))
         code = lambda s, e: (M.shortcut_code(s[0], e[0], k), M.shortcut_code(s[1], e[1], k))
-        out = den(zt, code((lv[0][0], lv[1][0]), (lv[0][1], lv[1][1])), act, mem, fix, episode, valid)
+        out = den(zt, code((lv[0][0], lv[1][0]), (lv[0][1], lv[1][1])), act, mem, fix, episode, valid, pos)
         n_el = sum(a[0, 0].numel() for a in x)
         per = lambda terms: sum(e.flatten(2).sum(-1) for e in terms) / n_el
         w = [0.9 * t + 0.1 for t in tau]
         flow = per([bc(wt, a) * (o - a) ** 2 for o, a, wt in zip(out, x, w)])
         h = [(lv[g][0], lv[g][1] + boot[:, None].long()) for g in range(2)]   # half steps (bootstrap rows; the others unused)
         dh = part(tuple(2.0 ** -(e.float()) for _, e in h))
-        h1 = den(zt, code((h[0][0], h[1][0]), (h[0][1], h[1][1])), act, mem, fix, episode, valid)
+        h1 = den(zt, code((h[0][0], h[1][0]), (h[0][1], h[1][1])), act, mem, fix, episode, valid, pos)
         b1 = [(o - z) / bc(1 - t, z) for o, z, t in zip(h1, zt, tau)]
         z1 = [z + b * bc(d, z) for z, b, d in zip(zt, b1, dh)]
         pl = [(h[g][0] + k // 2 ** h[g][1], h[g][1]) for g in range(2)]
-        h2 = den(tuple(z1), code((pl[0][0], pl[1][0]), (pl[0][1], pl[1][1])), act, mem, fix, episode, valid)
+        h2 = den(tuple(z1), code((pl[0][0], pl[1][0]), (pl[0][1], pl[1][1])), act, mem, fix, episode, valid, pos)
         b2 = [(o - z) / bc(1 - t - d, z) for o, z, t, d in zip(h2, z1, tau, dh)]
         vh = [(o - z) / bc(1 - t, z) for o, z, t in zip(out, zt, tau)]
         bt = per([bc(wt * (1 - t) ** 2, z) * (v - (a + b_) / 2) ** 2 for v, a, b_, z, t, wt in zip(vh, b1, b2, zt, tau, w)])
@@ -772,7 +723,7 @@ def test_shortcut_sampler_equals_dreamer4_reimplementation(cfg):
     f = lambda t, code: 0.5 * torch.tanh(t + 0.1 * bc(code, t))
 
     class Stub:
-        k_max = 8
+        k_max, inp = 8, [SimpleNamespace(in_features=n) for n in (5, 2, 4)]
 
         def step(self, x, code, *a, **kw):
             cp, cg = code if isinstance(code, tuple) else (code, code)
@@ -781,9 +732,10 @@ def test_shortcut_sampler_equals_dreamer4_reimplementation(cfg):
         def glimpse_step(self, g, code, *a, **kw):
             return f(g, code)
 
-    dims = [(5,), (3, 2), (4,)]
+    dims = [(M.N, 5), (M.G, 2), (4,)]
     ga, gb = torch.Generator().manual_seed(3), torch.Generator().manual_seed(3)
-    out = M.sample(Stub(), dims, None, torch.zeros(2, 1, 1), None, None, c, ga)
+    act = torch.zeros(2, 1, dtype=torch.long)
+    out = M.sample(Stub(), act, None, None, None, None, c, ga)
     K, code = 4, lambda i: torch.full((2, 1), M.shortcut_code(i * 2, 2, 8))
     walk = lambda z, x1, i: z + (x1 - z) / max(1e-4, 1 - i / K) * (1 / K)
     p, v = (torch.randn((2, 1, *d), generator=gb) for d in (dims[0], dims[2]))
@@ -795,95 +747,20 @@ def test_shortcut_sampler_equals_dreamer4_reimplementation(cfg):
     for i in range(K):
         g = walk(g, f(g, code(i)), i)
     assert all(torch.allclose(a, b, atol=1e-6) for a, b in zip(out, (p, g, v)))
-    c["edm"]["sampler"]["steps"] = 16
+    c["shortcut"]["sampler_steps"] = 16
     with pytest.raises(AssertionError):
-        M.sample(Stub(), dims, None, torch.zeros(2, 1, 1), None, None, c, ga)
+        M.sample(Stub(), act, None, None, None, None, c, ga)
 
 
 def test_bootstrap_rows_fraction_and_determinism(cfg):
-    c = _f4(cfg)[0]
-    a, b, d = TR.bootstrap_rows(c, 1, 10), TR.bootstrap_rows(c, 1, 10), TR.bootstrap_rows(c, 1, 11)
+    a, b, d = (TR.bootstrap_rows(cfg, 1, u) for u in (10, 10, 11))
     assert a.sum() == 4 and np.array_equal(a, b) and not np.array_equal(a, d)
 
 
 def test_shortcut_conditioning_reads_signal_and_step(cfg):
-    c, den = _f4(cfg)
-    act = torch.zeros(1, 1, dtype=torch.long)
+    den, act = _denoiser(cfg), torch.zeros(1, 1, dtype=torch.long)
     with torch.no_grad():
         base = den.cond(torch.full((1, 1), M.shortcut_code(3, 1, 8)), act)
         assert not torch.allclose(base, den.cond(torch.full((1, 1), M.shortcut_code(3, 2, 8)), act))
         assert not torch.allclose(base, den.cond(torch.full((1, 1), M.shortcut_code(4, 1, 8)), act))
     assert den.signal_embed.num_embeddings == 9 and den.step_embed.num_embeddings == 4
-    for key, old in ((("denoiser", "factorised"), False), (("denoiser", "temporal_attention"), "per_token"), (("edm", "objective"), "edm")):
-        o = copy.deepcopy(cfg); o[key[0]][key[1]] = old
-        with pytest.raises(AssertionError):
-            M.Denoiser(o)
-
-
-def test_fovea_record_writes_where_it_looks(cfg):
-    """P1.6 (G1): Record.input places each glimpse at its window and zero elsewhere; the periphery group is the P1.5
-    record bit for bit; a never-fixated cell's fovea record stays zero; the fovea group follows the S4D recurrence; a
-    chunked scan from the carried state equals the contiguous scan."""
-    import copy
-    base = copy.deepcopy(cfg)
-    base["record"] = {"basis": "s4d_lin", "modes": 32, "dt": 1 / 32}
-    fov = copy.deepcopy(base)
-    fov["record"]["fovea_modes"] = 8
-    R0, R1 = M.Record(base), M.Record(fov)
-    assert R1.dim == R0.dim + 2 * 64 * 8 and M.Record.size(fov) == R1.dim
-    torch.manual_seed(0)
-    B, L = 2, 12
-    p, g = torch.randn(B, L, 81, 16), torch.randn(B, L, 9, 64)
-    fix = torch.randint(1, 8, (B, L, 2))
-    fix[0, :, 0] = torch.randint(1, 4, (L,))                             # stream 0 never looks at the bottom rows
-    first = torch.zeros(B, L, dtype=torch.bool)
-    first[1, 5] = True
-    x = R1.input(p, g, fix)
-    assert torch.equal(R0.input(p), p) and x.shape[-1] == 80 and torch.equal(x[..., :16], p)
-    cells = M.window(fix)
-    for b in range(B):
-        for t in range(L):
-            assert torch.equal(x[b, t, cells[b, t], 16:], g[b, t])
-            off = torch.ones(81, dtype=torch.bool)
-            off[cells[b, t]] = False
-            assert x[b, t, off, 16:].abs().max() == 0
-    i0, s0 = R0.scan(p, first, R0.zero(B))
-    i1, s1 = R1.scan(x, first, R1.zero(B))
-    assert torch.equal(i1[..., :R0.dim], i0) and torch.equal(s1[..., :R0.dim], s0)
-    assert s1[0, :, 80, R0.dim:].abs().max() == 0                        # row 8 is never inside stream 0's windows
-    c, ch, m = int(cells[1, 7, 4]), 3, 5                                 # one fixated cell, channel, mode: explicit
-    h = torch.zeros((), dtype=torch.complex64)
-    for t in range(L):
-        h = torch.zeros_like(h) if first[1, t] else h
-        h = R1.a_f[m] * h + R1.b_f[m] * x[1, t, c, 16 + ch]
-        k = R0.dim + ch * 8 + m
-        assert torch.allclose(s1[1, t, c, k], h.real, atol=1e-5) and torch.allclose(s1[1, t, c, k + 64 * 8], h.imag, atol=1e-5)
-    a_, b_ = R1.scan(x[:, :5], first[:, :5], R1.zero(B))
-    c_, d_ = R1.scan(x[:, 5:], first[:, 5:], b_[:, -1])
-    assert torch.allclose(torch.cat([a_, c_], 1), i1, atol=1e-6) and torch.allclose(torch.cat([b_, d_], 1), s1, atol=1e-6)
-
-
-def test_two_stream_estimate_equals_per_frame_windows(cfg):
-    """P1.6's world-eye (Denoiser.estimate): each frame's output from the two-stream pass equals forward() on that
-    frame's own window [the context stream's earlier frames, the query stream's frame], across an episode reset, an
-    invalid frame and beyond the temporal window, under different context and query codes."""
-    c, den = _f4(cfg)
-    B, T, w = 2, 13, den.window
-    xc, mem, _, act, fix, _ = _den_inputs(c, B, T, 3)
-    xq = _den_inputs(c, B, T, 4)[0]
-    cc, cq = _codes(B, T, 5), _codes(B, T, 6)
-    episode = torch.zeros(B, T, dtype=torch.long)
-    episode[1, 7:] = 1
-    valid = torch.ones(B, T, dtype=torch.bool)
-    valid[0, 4] = False
-    with torch.no_grad():
-        out = den.estimate(xc, xq, (cc, cq), act, mem, fix, episode, valid)
-        for b in range(B):
-            for t in range(T):
-                a = max(0, t - w)
-                sl = lambda z: torch.cat([z[b:b + 1, a:t], z[b:b + 1, t:t + 1]], 1)
-                xs = tuple(torch.cat([u[b:b + 1, a:t], q[b:b + 1, t:t + 1]], 1) for u, q in zip(xc, xq))
-                code = torch.cat([cc[b:b + 1, a:t], cq[b:b + 1, t:t + 1]], 1)
-                ref = den(xs, code, sl(act), sl(mem), sl(fix), sl(episode), sl(valid))
-                for o, r in zip(out, ref):
-                    assert torch.allclose(o[b, t], r[0, -1], atol=1e-4), (b, t)

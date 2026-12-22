@@ -67,7 +67,7 @@ def test_training_pass_matches_native_forward_and_backward():
         xs = tuple(z.clone().requires_grad_(True) for z in x)
         with torch.autocast("cuda", torch.bfloat16):
             place = den.place.run(den.place.store(B, T, "cuda", blank=1), M.Percept(*(z[:, 1:] for z in x), fix[:, 1:]), chunk, 1)
-            out = den(xs, code, prev, memory, fix, episode, valid, place, pos=pos)
+            out = den(xs, code, prev, memory, fix, episode, valid, pos, place)
         assert place.index[2][:, 1].any()                                # some frame reads a sighting
         sum((o.float() * w).sum() for o, w in zip(out, weight)).backward()
         return ([o.detach() for o in out], [z.grad for z in xs],
@@ -85,7 +85,8 @@ def test_record_matches_native():
     """The record's recurrence with a life starting inside the chunk and one at its start."""
     cfg = TR.load_cfg()
     rec, g = M.Record(cfg).cuda(), torch.Generator(device="cuda").manual_seed(2)
-    p, state = torch.randn(3, 20, M.N, rec.channels, device="cuda", generator=g), torch.randn(3, M.N, rec.dim, device="cuda", generator=g)
+    p = torch.randn(3, 20, M.N, cfg["perception"]["periphery"]["token_dim"], device="cuda", generator=g)
+    state = torch.randn(3, M.N, rec.dim, device="cuda", generator=g)
     first = torch.zeros(3, 20, dtype=torch.bool, device="cuda")
     first[1, 7] = first[2, 0] = True
     (bn, an), (bf, af) = native_and_fused(lambda: rec.scan(p, first, state))

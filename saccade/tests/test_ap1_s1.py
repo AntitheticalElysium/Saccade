@@ -12,7 +12,7 @@ from saccade.gaze_credit import CREDIT_TARGETS
 
 
 def eye_state(cfg, served):
-    head = GR.LookHead(2 * cfg["denoiser"]["width"])
+    head = GR.LookHead(2 * cfg["denoiser"]["width"], cfg["fixation"]["predictive_eye"]["hidden"])
     return dict(
         cfg=cfg,
         fixation_controller=dict(
@@ -112,7 +112,7 @@ def test_own_fixation_is_an_outcome():
     r = fake(10)
 
     def context(d):
-        return s1.conditioning_features([d], np.array([0]), np.array([7]), 8, sensed=True)
+        return s1.conditioning_features([d], np.array([0]), np.array([7]), 8)
 
     changed = copy.deepcopy(r)
     changed["fix"][7] = torch.tensor([1, 1]) if r["fix"][7, 0] > 1 else torch.tensor([7, 7])
@@ -186,10 +186,10 @@ def test_stream_matches_native_and_never_commits_a_query(monkeypatch):
                 (model.belief.memory(get("bp")), rec),
                 get("fix"),
                 cache,
+                bank.frame[0],
                 cfg,
                 R.generator(ev.dev, 7300000 + i),
                 place=bank,
-                pos=bank.frame[0],
             )
         rec = model.record.scan(get("p"), torch.zeros(1, 1, dtype=torch.bool, device=ev.dev), rec)[1][:, -1]
     with T.autocast(ev.dev, cfg):
@@ -229,7 +229,6 @@ def test_completed_ap1_validates_selected_early_boundary_and_digest(monkeypatch,
         "inputs_sha256": {},
         "torch": "v",
         "manifest_sha256": "m",
-        "targets_sha256": None,
     }
     ck.update(cfg=cfg, provenance=provenance, world_seed=3)
     values = [1, 0.5, 0.6, 0.7, 0.8, 0.6, 0.5, 0.9, 0.8, 0.7]

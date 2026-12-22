@@ -82,10 +82,8 @@ def sample_fixation(rollout, pc, vc, command, memory, u, pos):
     tc = rollout.context
     code = torch.full_like(command, M.shortcut_code(tc, den.k_max.bit_length() - 1, den.k_max))
     base = GR.physical_base(den, pc, vc, memory[1], code, command)
-    spatial = None
-    if den.spatial:                                                      # the look pass's temporal rotations (spatial RoPE)
-        a = den.time_angles(pos.new_zeros((), dtype=torch.float), pos).unsqueeze(-3)
-        spatial = a.cos(), a.sin()
+    a = den.time_angles(pos.new_zeros((), dtype=torch.float), pos).unsqueeze(-3)      # the look pass's temporal rotations
+    spatial = a.cos(), a.sin()
     features = GR.take_windows(GR.current_tokens(den, base, memory[0], rollout.rotary, spatial), rollout.windows)
     with torch.autocast(pc.device.type, enabled=False):
         probs = GR.probabilities(
@@ -106,14 +104,13 @@ class Evaluation:
         if cfg["data"]["corpus"] != "artifacts/craftax_support_v2" or cfg["data"]["context_prefix"] != 8:
             raise ValueError("This S1 panel requires Craftax support-v2 and the eight-frame context")
         e = ck["fixation_controller"]
-        self.head = GR.LookHead(2 * cfg["denoiser"]["width"]).to(device)
+        self.head = GR.LookHead(2 * cfg["denoiser"]["width"], e["settings"]["hidden"]).to(device)
         self.head.load_state_dict(e["published"])
         self.head.eval().requires_grad_(False)
         self.mean, self.std = [e[k].to(device) for k in ("mean", "std")]
         self.identity = dict(
             scope="smoke" if smoke else "full",
             recipe="AP1",
-            temporal_positions=cfg["denoiser"]["positions"]["temporal"],
             eye=dict(
                 policy="published" if self.version else "uniform_no_release",
                 served_version=self.version,
@@ -144,7 +141,7 @@ class Evaluation:
             r["record_tile"],
             self.cfg["p1"]["precision"] == "bf16_autocast",
         )
-        eye.context = self.cfg["edm"]["shortcut"]["context_signal"]
+        eye.context = self.cfg["shortcut"]["context_signal"]
         return eye
 
     @torch.no_grad()
@@ -164,7 +161,7 @@ class Evaluation:
                 [(i, i + 1, t, 1, 1) if t <= ep.T else None for t in range(width)]
                 for i, ep in enumerate(group)
             ]
-            data = T.tensors(D.gather(group, rows, sensor=self.cfg["memory"]["sensor"]), self.dev)
+            data = T.tensors(D.gather(group, rows, self.cfg["memory"]["sensor"]), self.dev)
             # Rebuilding the small recording graph when batch size changes keeps its state shapes exact.
             if b != size:
                 eye = self.rollout(model)
@@ -204,20 +201,12 @@ class Evaluation:
         else:
             train_tape = dev_tape = None
 
-        def run(L, fix, reference):
-            data = encode(model, L, self.cfg, reference, ap1=fix, retain=False)
-            # Only the real acquired sequence is replayed during one-step generation.
-            for r in data:
-                r.pop("record_every", None)
-                r.pop("reads", None)
-            return data
-
         # The fixed uniform-history comparator sees exactly the same actions, targets and outcomes.
         baseline = None
         if self.version:
-            baseline = forecast_rows(encode(model, dv, self.cfg, retain=False))
-        a = run(tr, train_tape, untrained)
-        b = run(dv, dev_tape, untrained)
+            baseline = forecast_rows(encode(model, dv, self.cfg))
+        a = encode(model, tr, self.cfg, untrained, train_tape)
+        b = encode(model, dv, self.cfg, untrained, dev_tape)
         self.identity["eye"].update(eye_report(b, baseline))
         from .s1 import LABELS
         from .ap1_replay import FACTS

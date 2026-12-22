@@ -80,7 +80,6 @@ def draw(evaluation, model, cache, bank, command, bp, record, seed):
         u = torch.rand(command.shape, dtype=torch.float64, generator=g, device=device)
         return sample_fixation(eye, pc, vc, command, memory, u, bank.frame[0])
 
-    shape = [(M.N, den.inp[0].in_features), (M.G, den.inp[1].in_features), (den.inp[2].in_features,)]
     head = model.outcome
     h = head.features(bp, None)
     g = generator(device, seed + 2)
@@ -88,16 +87,15 @@ def draw(evaluation, model, cache, bank, command, bp, record, seed):
     stop = torch.rand(command.shape, device=device, generator=g) > head.cont_logit(h, reward).sigmoid()
     (p, crop, v), fix = M.sample(
         den,
-        shape,
         command,
         memory,
         placeholder,
         cache,
+        bank.frame[0],
         evaluation.cfg,
         generator(device, seed),
         choose=choose,
         place=bank,
-        pos=bank.frame[0],
     )
     return dict(p=p[:, 0], v=v[:, 0], g=crop[:, 0], fix=fix[:, 0], r=reward[:, 0], term=stop[:, 0])
 
@@ -207,13 +205,12 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
         bank = M.PlaceStream(den.place, B, dev, end)
         cache = den.new_cache()
         state = model.record.zero(B, dev)
-        placeholder = torch.ones((B, 1, 2), dtype=torch.long, device=dev)
         previous = None
         for lo in range(0, end, 8):
             hi = min(lo + 8, end)
             tile = slice_chunk(records, lo, hi, dev)
             before, after = model.record.scan(
-                model.record.input(tile["p"]), torch.zeros((B, hi - lo), device=dev, dtype=torch.bool), state
+                tile["p"], torch.zeros((B, hi - lo), device=dev, dtype=torch.bool), state
             )
             state = after[:, -1].clone()
             del after
@@ -300,10 +297,10 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
                         (model.belief.memory(f["bp"].float()), mem0),
                         f["fix"],
                         cache,
+                        bank.frame[0],
                         cfg,
                         generator(dev, 7300000 + gidx * 50000 + t),
                         place=bank,
-                        pos=bank.frame[0],
                     )
                     previous = pos
                 if controls or tests:

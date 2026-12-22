@@ -51,8 +51,9 @@ def stream(n_chunks=3, seed=2):
     act = draw(0, 17, B, F_).masked_fill(first | ~valid, -1)
     gauss = lambda *s: torch.randn(B, F_, *s, generator=g, device=DEV)
     x = gauss(M.N, 16), gauss(M.G, 64), gauss(8)
+    memory = gauss(4, 256), gauss(M.N, 1024)                             # the belief's tokens and the record
     return dict(episode=life, world=world, first=first, position=pos, valid=valid, prev_action=act,
-                fixation=draw(1, 8, B, F_, 2)), x, gauss(4, 256), tuple(torch.randn_like(z) for z in x)
+                fixation=draw(1, 8, B, F_, 2)), x, memory, tuple(torch.randn_like(z) for z in x)
 
 
 def cut(c, a, b):
@@ -65,8 +66,8 @@ def percept(x, c, a, b):
 
 def chunked(model, data, capacity=200, chunks=None):
     """The chunks in their context role through the store: the store after them."""
-    c, x, belief, noise = data
-    den, cfg = model.denoiser, model.cfg
+    c, x, memory, noise = data
+    den = model.denoiser
     store, F_ = den.place.store(B, capacity, DEV, blank=P), c["valid"].shape[1]
     reads = []
     for a in range(0, F_ - P if chunks is None else chunks * T, T):
@@ -76,7 +77,7 @@ def chunked(model, data, capacity=200, chunks=None):
         zc = tuple(7 / 8 * z[:, sl] + 1 / 8 * n[:, sl] for z, n in zip(x, noise))
         code = torch.full(cc["valid"].shape, M.shortcut_code(7, 3, 8), device=DEV)
         with torch.no_grad():
-            den(zc, (code, code), cc["prev_action"], belief[:, sl], cc["fixation"], cc["episode"], cc["valid"], run, pos=cc["position"])
+            den(zc, (code, code), cc["prev_action"], tuple(m[:, sl] for m in memory), cc["fixation"], cc["episode"], cc["valid"], cc["position"], run)
         store.t += T
         reads.append(run.reads)
     return store, reads
@@ -159,11 +160,11 @@ def test_read_and_gradients_equal_the_direct_computation(model):
     assert mem.clock_error() < 1e-3
 
 
-def test_streaming_equals_chunked(model):
+def test_streaming_equals_chunked(model, monkeypatch):
     """The per-frame stream (context_pass) writes the rows the chunks write: keys, all four values, facts and quality,
     across chunks, a death and a new world. Each value's pass carries the earlier reads, so the reads agree too."""
     den, data = model.denoiser, stream()
-    c, x, belief, noise = data
+    c, x, memory, noise = data
     store, _ = chunked(model, data)
     for lane in range(B):
         bank, one = M.PlaceStream(den.place, 1, DEV, 16), lambda z, f: z[lane:lane + 1, f:f + 1]   # 16 rows: it grows
@@ -172,9 +173,10 @@ def test_streaming_equals_chunked(model):
                 cache = den.new_cache()
             pos = one(c["position"], f)
             bank.read(pos, one(c["episode"], f), one(c["world"], f))
-            cache = M.context_pass(den, tuple(one(z, f) for z in x), one(c["prev_action"], f), one(belief, f), one(c["fixation"], f),
-                                   cache, model.cfg, place=bank, pos=pos,
-                                   prepared=tuple(7 / 8 * one(z, f) + 1 / 8 * one(n, f) for z, n in zip(x, noise)))
+            draw = tuple(one(n, f) for n in noise)                       # the chunked form's own draw
+            monkeypatch.setattr(M, "context_noise", lambda parts, tau, gen=None: tuple(tau * z + (1 - tau) * n for z, n in zip(parts, draw)))
+            cache = M.context_pass(den, tuple(one(z, f) for z in x), one(c["prev_action"], f), tuple(one(m, f) for m in memory),
+                                   one(c["fixation"], f), cache, pos, model.cfg, place=bank)
         st, at = bank.rows, slice(P, store.t)
         assert st.t == store.t - P
         for k in ("pos", "world", "life", "quality"):
@@ -225,16 +227,16 @@ def test_zero_gates_are_the_world_without_memory_and_train(model):
     memory parameter through the activation-checkpointed bf16 training pass, none reaches the percepts through the keys,
     and the teacher passes read detached rows."""
     m = copy.deepcopy(model)
-    den, cfg, (c, x, belief, _) = m.denoiser, m.cfg, stream(1)
+    den, cfg, (c, x, memory, _) = m.denoiser, m.cfg, stream(1)
     pv = percept(x, c, P, P + T)
     leaf = M.Percept(pv.p.clone().requires_grad_(), pv.g, pv.v.clone().requires_grad_(), pv.fix)
     run = lambda: den.place.run(den.place.store(B, P + T, DEV, blank=P), leaf, c, P)
     code = torch.randint(0, 9, (B, P + T), device=DEV)
-    args = c["prev_action"], belief, c["fixation"], c["episode"], c["valid"]
+    args = c["prev_action"], memory, c["fixation"], c["episode"], c["valid"], c["position"]
     with torch.no_grad():
         for gate in den.place.gate:
             gate.zero_()
-        plain, with_memory = (den(x, (code, code), *args, r, pos=c["position"]) for r in (None, run()))
+        plain, with_memory = (den(x, (code, code), *args, r) for r in (None, run()))
         for gate in den.place.gate:
             gate.fill_(0.1)
     assert all(torch.equal(a, b) for a, b in zip(plain, with_memory))
@@ -242,7 +244,7 @@ def test_zero_gates_are_the_world_without_memory_and_train(model):
     den.checkpoint = True
     boot = torch.tensor([False, True], device=DEV)
     with torch.autocast(DEV, torch.bfloat16):
-        loss = M.shortcut_loss(den, x, *args, cfg["edm"]["shortcut"], boot, True, place=run(), pos=c["position"])
+        loss = M.shortcut_loss(den, x, *args, cfg["shortcut"], boot, True, place=run())
     loss.sum().backward()
     grads = {n: p.grad for n, p in den.place.named_parameters()}
     assert all(v is not None and v.isfinite().all() and v.abs().sum() > 0 for v in grads.values()), \
@@ -253,14 +255,14 @@ def test_zero_gates_are_the_world_without_memory_and_train(model):
 def test_dreams_never_write_the_real_store(model):
     """A fork copies its rows on its first write: what a dream commits leaves the real stream's rows unchanged, and the
     real stream's later rows never reach the dream."""
-    den, (c, x, belief, _) = model.denoiser, stream(1)
+    den, (c, x, memory, _) = model.denoiser, stream(1)
     real, cache = M.PlaceStream(den.place, B, DEV, 64), den.new_cache()
 
     def live(bank, cache, f):
         one = lambda z: z[:, f:f + 1]
         bank.read(one(c["position"]), one(c["episode"]), one(c["world"]))
-        return M.context_pass(den, tuple(map(one, x)), one(c["prev_action"]), one(belief), one(c["fixation"]), cache, model.cfg,
-                              place=bank, pos=one(c["position"]))
+        return M.context_pass(den, tuple(map(one, x)), one(c["prev_action"]), tuple(map(one, memory)), one(c["fixation"]), cache,
+                              one(c["position"]), model.cfg, place=bank)
     for f in range(P, P + 12):
         cache = live(real, cache, f)
     keep = [getattr(real.rows, k).clone() for k in (*M.PlaceStore.ROWS, "value")]

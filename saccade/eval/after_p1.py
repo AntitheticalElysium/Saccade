@@ -63,14 +63,11 @@ def exec_s1(command, log_path):
 def run_selected(run, seed, parent, expected):
     """One selection path for an explicit completed run and a bound service exit."""
     from saccade import train as TR
+    from .ap1 import source_digest, validate_eye
     import torch
 
     cfg = TR.load_cfg()
-    if cfg.get("memory"):
-        from .ap1 import source_digest
-        source = source_digest()
-    else:
-        source = TR.file_sha256(TR.ROOT / "saccade/eval/s1.py")
+    source = source_digest()
     if expected is not None and expected != source:
         raise RuntimeError("S1 source changed after the follow-up was queued")
     out = run / "s1"
@@ -91,14 +88,12 @@ def run_selected(run, seed, parent, expected):
     if final["state"]["frames"] < cfg["p1"]["frames"]:
         raise ValueError("Final checkpoint has not completed P1")
     chosen = run / f"ckpt_{decision['checkpoint']:02d}.pt"
-    if cfg.get("memory"):
-        from .ap1 import validate_eye
-        selected = final if decision["checkpoint"] == len(records) else torch.load(
-            chosen, map_location="cpu", weights_only=False, mmap=True)
-        TR.validate_resume(selected, cfg, seed, provenance)
-        for payload, number in ((selected, decision["checkpoint"]), (final, len(records))):
-            verify_boundary(payload, records[number - 1])
-            validate_eye(payload)
+    selected = final if decision["checkpoint"] == len(records) else torch.load(
+        chosen, map_location="cpu", weights_only=False, mmap=True)
+    TR.validate_resume(selected, cfg, seed, provenance)
+    for payload, number in ((selected, decision["checkpoint"]), (final, len(records))):
+        verify_boundary(payload, records[number - 1])
+        validate_eye(payload)
     command = [sys.executable, "-u", "-m", "saccade.eval.s1", str(chosen), str(result)]
     decision.update(parent=parent, checkpoint_path=str(chosen), checkpoint_sha256=TR.file_sha256(chosen),
                     evaluation_source_sha256=source, command=command)

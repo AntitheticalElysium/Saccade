@@ -70,6 +70,9 @@ image, look, reward and termination do not.
    "you didn't move". The first 128 states are ordinary; the other 64 were chosen for interactions, so never pool their event
    rates.
 
+**Not read yet:** Mamba's read of the store (withheld, or another world's) and the movement head on held-out games and forks. Both
+are new in the next AP1, so its S1 needs them. Panels for later lives in one world come with a corpus that has them.
+
 Matched effects use 2,000 resamples of whole games; with fewer than two exposed games there is no interval. Every world is
 reported alone.
 

@@ -67,8 +67,23 @@ learning.
 The event and revisit programs reproduce their saved references exactly (287 and 83 values), and the label program reproduces its
 file on six episodes. The pixel probe and the outcome references (`calib`, which needs LightGBM, absent from this environment) weren't rerun.
 
+## Is everything we wanted in AP1 live?
+
+`paths.py`: canonical AP1 on real frames, its zero-started gates opened, each path cut in turn on the same noise. Repeating a run
+changes nothing.
+- **Every path changes the losses it should:** the denoiser's and Mamba's memory reads, the record's two reads, the place phases
+  and the belief's tokens.
+- **Earlier glimpses reach the coarse prediction, the current one never does:** changing frame 20's glimpse moves the coarse tokens of
+  frames 21 to 28 and no others.
+- **A second life in the same world reads the first:** the losses change when four lives share a world.
+- **All parameters (16.1 M) get a gradient.**
+
+This shows the paths work, not that training will use them.
+
 ## Still open
 
+- **Two parts have no S1 reading:** Mamba's memory read and the movement head.
+- **Left out without a recorded decision:** the record at 1/16 noise. **Undecided:** CAER. Both are now in `WORLD.md`, Kept for later.
 - **Worlds with several lives.** The loader treats every episode as its own world, the motion labels cover only the present corpus, and
   S1 assumes one life per episode. This comes with the new corpus.
 - **Older experiment scripts** import what was removed. They, and older checkpoints, run from their own commits.

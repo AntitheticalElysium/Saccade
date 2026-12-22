@@ -143,6 +143,12 @@ systemd-run --user --unit=saccade-p1-world1 --working-directory="$PWD" -p Memory
 
 ## Kept for later
 
+- **The denoiser's record at 1/16 noise** (the user, 12-06, for the canonical recipe). Left out when AP1 was built on 12-10, without
+  a recorded decision. Its one run didn't reduce the ghosts lost in self-fed dreams (33.5% to 39.2%, difference +0.046
+  [−0.053, +0.166]), but that run also changed the corpus (`20261206_ap1_pacman_v4`). Reopen with dreams.
+- **Weighting cells by how much the action changes them** (CAER). Undecided. In matched continuations it raised Pac-Man starts with both
+  commands right from 33 to 42 of 96; in Craftax its paper form helped coal counts (+13 points) and more than doubled false stone changes (5.2% to
+  13.3%) (`20261206_steering_culprit`).
 - **Full-resolution periphery** as a comparison.
 - **A coarse colour target for the periphery.** Weak where it matters: a 1 x 1 colour summary finds night zombies at 0.59
   average precision.

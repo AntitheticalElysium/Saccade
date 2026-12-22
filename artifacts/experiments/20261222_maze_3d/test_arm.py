@@ -1,6 +1,7 @@
 """The 3D arm's parts against their definitions, on a synthetic walk in a room (exact poses, exact depths).
-Run: PYTHONPATH=<this folder> MAMBA_DETERMINISTIC=1 python -P -m pytest test_arm.py -q"""
-import copy, math
+Run: PYTHONPATH=<this folder> MAMBA_DETERMINISTIC=1 python -P -m pytest test_arm.py -q
+Without a GPU, the kernels interpreted (slow): ARM_DEVICE=cpu TRITON_INTERPRET=1 CUDA_VISIBLE_DEVICES= , the same line"""
+import copy, math, os
 
 import numpy as np
 import pytest
@@ -9,7 +10,7 @@ import torch.nn.functional as F
 
 from saccade import model as M, space as SP, train as TR
 
-B, P, T, DEV = 2, 8, 24, "cuda"
+B, P, T, DEV = 2, 8, 24, os.environ.get("ARM_DEVICE", "cuda")
 FOCAL = 32 / np.tan(np.radians(40))
 
 
@@ -36,7 +37,7 @@ def model():
     m = M.M0(TR.load_cfg()).to(DEV)
     g = torch.Generator(DEV).manual_seed(1)
     with torch.no_grad():
-        for p in [*m.denoiser.parameters(), *m.belief.association.parameters()]:
+        for p in [*m.denoiser.parameters(), *m.belief.association.parameters()]:                 # (zero gates and terms opened)
             p.add_(torch.randn(p.shape, generator=g, device=DEV) * 0.03)
     return m.eval()
 
@@ -70,6 +71,29 @@ def chunked(m, data, chunks):
         store.t += T
         outs.append(tuple(q[:, P:] for q in o)), runs.append(run)
     return store, outs, runs
+
+
+def test_what_two_views_say_of_each_other():
+    """SP.terms against plain trigonometry, and unmoved by a shift and a turn of the whole world."""
+    g = torch.as_tensor(room(40, 4)).double()
+    v, x = SP.view(g[30]), SP.point(g[:26]).flatten(0, 1)
+    row = torch.arange(26).repeat_interleave(81)
+    uv, w = SP.project(v, x[:, :3])
+    keep = (w > 0.3) & (uv > 0).all(-1) & (uv < 9).all(-1)
+    x, row, uv, w = x[keep], row[keep], uv[keep], w[keep]
+    a = SP.terms(x, w, uv - uv.floor() - .5, SP.eye(g[30]).expand(len(x), 3), SP.eye(g)[row])
+    here, there = x[:, :3] - SP.eye(g[30]), x[:, :3] - SP.eye(g)[row]
+    flat = lambda q: torch.atan2(q[:, 1], q[:, 0])
+    side = torch.sin(flat(there) - flat(here)) * here[:, :2].norm(dim=1) / here.norm(dim=1) * there[:, :2].norm(dim=1) / there.norm(dim=1)
+    assert torch.allclose(a[:, 6], F.cosine_similarity(here, there), atol=1e-6) and torch.allclose(a[:, 7], side, atol=1e-5) and torch.allclose(a[:, 0].exp(), w)
+    c, s, shift = math.cos(1.1), math.sin(1.1), torch.tensor([7., -3., 2.], dtype=torch.float64)
+    R = torch.tensor([[c, -s, 0], [s, c, 0], [0, 0, 1]], dtype=torch.float64)
+    move = lambda q: q @ R.T + shift
+    b = SP.terms(torch.cat([move(x[:, :3]), x[:, 3:]], 1), w, uv - uv.floor() - .5, move(SP.eye(g[30])).expand(len(x), 3), move(SP.eye(g)[row]))
+    assert torch.allclose(a, b, atol=1e-6)
+    down = torch.as_tensor(SP.grid(np.array([[3., 4.], [5., 2.]])))
+    t = SP.terms(SP.point(down[0]), torch.ones(81), torch.zeros(81, 2), SP.eye(down[1]).expand(81, 3), SP.eye(down[0]).expand(81, 3))
+    assert torch.allclose(t[:, 6], torch.ones(81), atol=1e-5) and t[:, 7].abs().max() < 1e-4      # seen from above, every view is the same
 
 
 def test_projection_returns_each_cell_to_its_centre():
@@ -126,7 +150,9 @@ def direct(mem, s, x, store, index, key, val):
     z = z.masked_fill(~ok[..., None], -torch.inf)
     soft = torch.cat([mem.miss(q)[:, None, :mem.soft], z[..., :mem.soft]], 1).softmax(1)[:, 1:]
     left = F.pad(-F.softplus(z[..., mem.soft:]).cumsum(1), (0, 0, 1, -1)).exp()
-    y = torch.einsum("qmh,qmc->qhc", torch.cat([soft, torch.sigmoid(z[..., mem.soft:]) * left], -1), val.flatten(0, 2)[off])
+    w = torch.cat([soft, torch.sigmoid(z[..., mem.soft:]) * left], -1)
+    y, view = torch.einsum("qmh,qmc->qhc", w, val.flatten(0, 2)[off]), torch.einsum("qmh,qmf->qhf", w, pair[at]) / w.sum(1)[..., None].clamp(min=1e-4)
+    y = y + torch.einsum("qhj,qhp,pjk->qhk", y, view, mem.carry[s])
     return torch.einsum("qhj,hkj->qk", y, mem.output[s]).view(*x.shape[:2], S, mem.c)
 
 
@@ -154,5 +180,5 @@ def test_read_and_gradients_equal_the_direct_computation(model):
         res.append((y.detach(), hh.grad, {n: p.grad for n, p in mem.named_parameters() if p.grad is not None}))
     (y0, g0, p0), (y1, g1, p1) = res
     near = lambda u, v: float((u - v).abs().max() / v.abs().max().clamp(min=1e-9))
-    assert near(y0, y1) < 5e-3 and near(g0, g1) < 5e-3 and p0.keys() == p1.keys() and "pair" in p0
+    assert near(y0, y1) < 5e-3 and near(g0, g1) < 5e-3 and p0.keys() == p1.keys() and {"pair", "carry"} <= p0.keys()
     assert max(near(p0[n], p1[n]) for n in p0) < 5e-3, {n: near(p0[n], p1[n]) for n in p0}

@@ -1,9 +1,9 @@
 # From Craftax to a camera: Memory Maze, then the rover
 
-**For:** the user and Codex. Reviewed by Codex on 22 December; corrected since. **No maze run is scheduled.** A second audit, of what
-Craftax gave us for free, found gaps this document doesn't have yet: read `artifacts/experiments/20261222_shift_audit/AUDIT.md` and `PROPOSAL.md`
-first. The judge described below is retired: it asked the memory, not the camera, what had been seen.
-**Status:** the 3D memory is built and tested in an arm (`artifacts/experiments/20261222_maze_3d`). It hasn't been trained. The
+**For:** the user and Codex. **No maze run is scheduled.** The principles agreed on 23 December, the order and what is still open are in
+[PROPOSAL.md](../../artifacts/experiments/20261222_shift_audit/PROPOSAL.md); what Craftax gave for free is in
+[AUDIT.md](../../artifacts/experiments/20261222_shift_audit/AUDIT.md). This document says how the arm is built.
+**Status, 23 December:** the 3D memory, the direction and the new inputs are built in an arm (`artifacts/experiments/20261222_maze_3d`). It hasn't been trained. The
 rover has a body that drives. `saccade/` is unchanged by either; each part moves there only once its test passes.
 
 ## The idea
@@ -22,17 +22,18 @@ address finds exactly the sightings that today's integer address finds, in the s
 
 | Part | Today | In the arm | Lesson from the literature |
 |---|---|---|---|
-| **A frame's place** | row and column | the camera's matrix, each cell's 3D point and distance, the sensed motion (`space.py`) | Mirage and MosaicMem lift each latent cell or patch to 3D with depth |
+| **A frame's place** | row and column | the camera's matrix and place, each cell's 3D point and distance, the sensed motion (`space.py`) | Mirage and MosaicMem lift each latent cell or patch to 3D with depth |
 | **Candidates** | same address | points that project into the cell | Mirage keeps only the nearest point and leaves moving things out. We keep all of them |
-| **Choosing among them** | content, age, address match | content, age, and what the two views say of each other: depth now, how much closer or farther than then, distance from the cell's centre | MosaicMem lets attention decide |
+| **Choosing among them** | content, age, address match | content, age, and what the two views say of each other: distance now and then, place in the cell, **and the direction it was seen from** (+9.8 points of colour on long returns; `20261223_maze_memory_facts`). All on one scale | WorldMem and Context as Memory choose by how much two views overlap |
+| **Using what was chosen** | as it is | turned by how the chosen views differ from this one, on average, per head, from zero (+1.0 point; the part to drop if it costs) | MosaicMem warps the content |
 | **Recent frames** (temporal attention) | bands that carry the location code | a past token sits where its point appears in the present view | RayRoPE, with known depth; MosaicMem's warped RoPE; frequencies down to one patch help (2612.00223) |
 | **Image** | 3 channels | 4: colour and log depth, through the same encoder, fovea and glimpse prediction | DayDreamer: every sensor into one encoder |
-| **Movement head** | five moves | forward, left and turn, one after the other, each over 64 bins | Navigation World Models' action |
+| **Movement head** | five moves | forward, left and turn, one after the other, each over 64 bins, given the last motion | Navigation World Models' action |
+| **What Mamba feels** | reward and ending | also its own last motion, and the colour it is asked for. The picture never shows the instruction: the denoiser and the eye hear of it through the belief, one step later | π0's state token |
 | **Distance readout** | none | each cell's distance from its token, so a dreamed frame can enter the memory | Mirage re-estimates depth for each generated chunk |
 | **Loader** | positions from Craftax labels | geometry from the corpus | — |
 
-About 320 lines, 63 of them the new `space.py`, all listed as exact replacements in `edits.py`. Mamba, the record, the denoiser's depth and width, the losses,
-the eye's training and the trainer's loop are untouched.
+All listed as exact replacements in `edits.py`, beside the hand-written `space.py`. The record, the denoiser's depth and width, the losses, the eye's training and the trainer's loop are untouched.
 
 **The frame being predicted never reveals its own depth.** Its tokens use only their place on the screen. A test destroys the
 target's depth and checks that its prediction doesn't move by a single bit, while later frames do.
@@ -62,49 +63,30 @@ labels, for about 4% more training time than PRoPE, another camera encoding).
 
 ## Memory Maze
 
-- **Corpus.** The official environment, 9 × 9 and 15 × 15 in equal parts, 1,000 steps per maze, as its offline benchmark. The player walks shortest
-  paths to random points, or half the time to the requested object, with 0, 5, 10 or 25% random actions. 130 batches of 24
-  mazes: 2,880 for training, 48 monitor, 96 DEV, 96 FINAL. Complete around 18:30 on 22 December.
-- **Exact.** Our faster stepping gives the official poses and rewards step for step. Images come from a software renderer:
-  0.2 of 255 from the GPU's on average.
-- **Cost, measured** with the eye taught and served: 2.16 s per update at 64 steps, 8.3 s at 256. A full AP1 takes about **15.5
-  hours**, against about 14 for Craftax. Peak GPU memory 3.9 GB.
+- **Corpus** (`20261223_maze_judge/collect.py`). The official environment, 9 × 9 and 15 × 15 in equal parts, 1,000 steps per maze, step for step (no pixel differs). The picture is clean and the instruction stored apart. The player walks shortest paths to random points, or half the time
+  to the requested object, with 0, 5, 10 or 25% random commands. A quarter of the players also start bursts of eight forward commands, so that they meet walls; another quarter now and then turn once round. **480 trial mazes exist, with 48 monitor and 96 DEV. The full corpus (2,880, and 96 FINAL)
+  waits for the user.**
+- **Cost, measured before the last changes:** 2.16 s per update at 64 steps, 8.3 s at 256. A full AP1 takes about **15.5 hours**, against about 14 for Craftax. Peak GPU memory 3.9 GB.
 - **No deaths,** so the eye's release drops its death guard, and the continuation head learns a constant.
 
-### How the maze run is judged
+### How a maze run is judged
 
-`recall.py`, on the 96 held-out mazes, at the first checkpoint (2.56 M frames, about 1.6 hours in) and at the end. The same frame is
-predicted four times, with the same noise, record and belief:
+By a program that never imports Saccade ([20261223_maze_judge](../../artifacts/experiments/20261223_maze_judge/RESULTS.md), frozen). The simulator writes the questions and their truths; `answers.py` lets a checkpoint answer; `judge.py` grades.
 
-| Memory | What beating it shows |
+| Question | A pass |
 |---|---|
-| **its own** | — |
-| **none** | The memory helps |
-| **its own places and ages, another maze's contents** | It helps by *what* it remembers |
-| **another maze's, whole** | This maze matters. Not decisive alone: in 21% of long returns that memory has no point in the cell at all |
+| **Memory:** places out of view for 65 steps or more | its own memory beats average contents *and* another maze's, both sizes |
+| **Walls:** a first meeting, on a command not taken | it holds back more than in the open, and more than a network that feels only its own motion |
+| **Commands:** the picture after each of the six | nearest to its own command's |
+| **Instruction:** reward | expected if, and only if, the object touched is the one asked for |
 
-**The cells that count** were last seen 65 or more steps ago, over *every* earlier frame: 17,866 cells, in all 96 mazes. The first
-version of this test skipped the last eight frames instead of counting them. 71% of its "long returns" had been seen within
-those eight frames, most of them one step before (Codex's review, `20261222_launch_review`).
-
-**Decision,** fixed before any training. Both sizes pooled, resampling the 48 pairs of mazes that lend each other their memory:
-- **gain:** its own beats none *and* the swapped contents, both intervals above zero, in both sizes. The run goes on.
-- **harm,** or a broken reading: the run holds until one of us releases it.
-- **unclear:** the run goes on to the second checkpoint and is read again. Anything but a gain then holds it. The first reading comes at a
-  tenth of training, before the denoiser's shortcut training starts, so "not yet" is a real possibility.
-
-Reported beside it, never deciding: prediction from pure noise; cells inside the coloured border, and above the floor; places never
-seen and just seen; the movement head against each command's own distribution, by likelihood and by medians; distance read from
-drawn frames. The looks are uniform: this tests the memory, not the eye. Every cell's error is saved, so Codex's grader
-can check the result independently.
-
-**Before the run starts,** the queue requires all 130 batches whole, in the right splits and sizes, then rehearses the training loop, an exact resume
-and the judge. Any failure holds.
+Read at the first checkpoint (2.56 M frames, about 1.6 hours) and at the end. **The rule the user agreed:** a gain goes on; unclear is read again at the second checkpoint, then holds; anything else holds. Beside it, at the first checkpoint, the object test (`20261223_maze_object_test`): from the stored codes alone, where is the
+thing I can't see? Raw patches give 88%, and 99% of "never seen" said rightly.
 
 **What to call it:** predictive memory in Memory Maze, *given exact position and depth*. The published benchmark differs in more than
 that: 30 M steps per size, one model per size, frozen probes of the walls and objects. That test comes later.
 
-Later, with dreams: walk away and back in imagination, and compare the wall with the one that was there. That's also the demo.
+Later, with dreams: walk away and back in imagination, or turn once round, and compare the wall with the one that was there. That's also the demo.
 
 ## The rover
 
@@ -122,7 +104,7 @@ close, the wrong wheels, a battery below zero, too much sensing); all are fixed.
 | | Needed for the maze | Also needed for the rover |
 |---|---|---|
 | **3D memory, temporal attention, movement head, depth** | yes | the same code; motion gains height, tilt and roll |
-| **Body senses** | no | a small input beside reward and termination, to Mamba and to the forecasts |
+| **Body senses** | no | a few typed tokens, drawn with the picture by the one predictor, through their own small encoder and decoder and **with their own normalised loss:** one battery number would vanish beside the picture's 1,880 (agreed 23 December). Movement stays drawn first |
 | **Image** | 63 × 63 | 126 × 126, cells of 14 pixels: the cell size becomes a setting. The coarse view stays as coarse, so the eye finally matters |
 | **Own body in view** | no | `covers`: cells that never show the world (already in the arm) |
 | **Light** | constant | sun, shadow, headlights: one lighting code per frame may not be enough |
@@ -135,8 +117,7 @@ close, the wrong wheels, a battery below zero, too much sensing); all are fixed.
 ## Order
 
 1. AP1.5 on Craftax (running).
-2. The arm's open choices settled with the user, tested on the GPU, then a short maze pilot. Then AP1 on the mazes, with the check
-   above at its first checkpoint.
+2. The arm tested on the GPU, the full corpus on the user's word, then a pilot to the first checkpoint, judged. Then AP1 on the mazes.
 3. What passed moves into `saccade/`, Craftax becoming the `w = 1` case.
 4. The rover's senses and mission, with a small pilot corpus. The simple controllers first.
 5. AP1 on the rover.
@@ -145,10 +126,10 @@ close, the wrong wheels, a battery below zero, too much sensing); all are fixed.
 
 | Question | For this run | Evidence | Later |
 |---|---|---|---|
-| **Footprints:** may a stored cell fill several cells seen from closer? | Under discussion | Up to 3 cells wide, coverage rises from 79 to 88% of cells for 11% more candidates (`footprint.txt`). It needs a new gradient in the kernel, tested on the GPU | Wider when position is uncertain: the rover needs it |
+| **Footprints:** may a stored cell fill several cells seen from closer? | No, deferred | Up to 3 cells wide, coverage rises from 79 to 88% of cells for 11% more candidates (`footprint.txt`), but false matches on places never seen rise from 23 to 31% (Codex) | Wider when position is uncertain: the rover needs it |
 | **The screen record:** should it follow the world? | No | It holds motion and recent change; the store holds the world | Measure it by turning speed first |
 | **The sky:** store it? | Yes, as now | It is 30% of the candidates and the newest one in 11% of long returns. Skipping it would put the right surface first in 69% of them instead of 61%. The reader is given each point's distance, so it can learn to skip it | For the rover, keep it as a direction. In the mazes the two are the same (98.6% of sky cells either way) |
-| **Distance readout:** shape the encoder? | No | Depth already reaches the encoder through its input and the other losses | Judge it on drawn frames (now in `recall.py`) |
+| **Distance readout:** shape the encoder? | No | Depth already reaches the encoder through its input and the other losses | Judge it on drawn frames (not measured yet; needed for dreams) |
 | **Order inside one frame:** nearest first? | No | It changes nothing: 60.5% against 60.8% now, and no order can pass 64.3% (`order.txt`) | Closed |
 
 ## Sources

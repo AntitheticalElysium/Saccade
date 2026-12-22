@@ -1,9 +1,9 @@
 # The maze arm
 
-Design, cost and judging: [EMBODIED.md](../../../saccade/design/EMBODIED.md). Reviewed by Codex: `20261222_launch_review`.
+Principles, order and what is settled: [PROPOSAL.md](../20261222_shift_audit/PROPOSAL.md). Design and cost: [EMBODIED.md](../../../saccade/design/EMBODIED.md).
 
-- `build.py` + `edits.py`: the package, from `saccade/` by exact replacements. Do not rerun while the maze run is unfinished.
-- `parity.py`: Craftax addresses. `test_arm.py`, `miniature.py`: correctness, resume. `bench.py`: cost.
-- `collect.py`, `convert.py`: the corpus, whole or nothing. `coverage.py`, `order.py`: what stored points cover, and which comes first.
-- `recall.py`: the judge and its decision; `test_recall.py`: the judge on planted results and against Codex's census.
-- `launch.sh`: the maze run, started by hand once the design is settled, with its holds.
+- `build.py` + `edits.py`: the package, from `saccade/` by exact replacements; `saccade/space.py` is written by hand. Do not rerun while a maze run is unfinished.
+- **Correctness:** `parity.py` (Craftax addresses), `test_arm.py` (the read, its gradients, streaming), `test_pairs.py` (real mazes: the sightings and terms measured in `20261223_maze_memory_facts`), `test_felt.py` (motion and instruction), `miniature.py` (training, resume). `bench.py`: cost.
+- **Corpus:** collected by `20261223_maze_judge/collect.py`; `convert.py` turns it into the loader's store, whole or nothing. `collect.py` here made the first, retired one.
+- **Judging:** `answers.py` lets a checkpoint answer the frozen judge's questions; `20261223_maze_judge/judge.py` grades them.
+- `launch.sh`: the maze run, started by hand on the user's word, with its holds.

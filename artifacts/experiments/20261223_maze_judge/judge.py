@@ -1,0 +1,151 @@
+"""Grades a model's answers to the panel's questions (PLAN.md, 2). It knows the panel and the answers: no model, no memory, no Saccade.
+
+    python judge.py PANEL.npz ANSWERS.npz OUT.json
+
+ANSWERS holds any of these, one row per row of the panel:
+  recall [cells, 4]        the error of each cell of the frame, drawn with: its own memory; none; average contents; another maze's contents
+                           (the maze it is paired with, 2i and 2i + 1), everything else equal. Further recall_NAME arrays are reported, never judged
+  move [forks, 6, 3]       the motion predicted for each command from the recorded past: forward, left (metres), turn to the left (radians)
+  move_prompt              the same with another prompt on the picture's frame
+  draw [drawn, 6, 6]       the error of the picture predicted for command a (row) against the true picture after command b (column)
+  count [rows, 6]          the probability of a reward if the prompt were object 0, 1, ... (nan beyond the maze's objects)
+Intervals are 95%, resampling the pairs of mazes within each size.
+"""
+import json, sys
+from pathlib import Path
+
+import numpy as np
+
+SIMILAR, WALL, MARGIN = 30, 0.05, 0.02                                   # degrees; metres a wall must change; the share of its error a guard may lose
+NEW, JUST, MIDDLE, RETURN = 1, 2, 3, 4                                   # panel.py's labels
+ARMS = ("none", "average contents", "another maze's contents")
+
+
+def interval(v, maze, large, draws=4000):
+    pair, boot = maze // 2, np.random.default_rng(0)
+    ids, inv = np.unique(pair, return_inverse=True)
+    s, c, big = np.bincount(inv, v), np.bincount(inv), np.array([large[pair == i][0] for i in ids])
+    num, den = 0, 0
+    for q in np.unique(big):
+        i = np.flatnonzero(big == q)[boot.integers((big == q).sum(), size=(draws, (big == q).sum()))]
+        num, den = num + s[i].sum(1), den + c[i].sum(1)
+    return [float(v.mean()), *np.percentile(num / den, [2.5, 97.5]).tolist()]
+
+
+def tested(v, maze, large):
+    """A quantity that should be above zero: pooled with its interval, and in each size."""
+    return {"all": interval(v, maze, large), "9x9": float(v[~large].mean()), "15x15": float(v[large].mean()), "rows": len(v), "pairs of mazes": len(np.unique(maze // 2))}
+
+
+def above(r):
+    return min(r["all"][1], r["9x9"], r["15x15"]) > 1e-9                 # (rounding is not a gain)
+
+
+def recall(p, e):
+    label, maze, large = p["cell_label"], p["cell_maze"], p["cell_size"] == 15
+    back, similar, thing = label == RETURN, p["cell_angle"] < SIMILAR, p["cell_on_object"] >= 5
+
+    def saved(m):
+        return {"cells": int(m.sum()), "error with its own": float(e[m, 0].mean()), **{f"saved against {a}": tested(e[m, i + 1] - e[m, 0], maze[m], large[m]) for i, a in enumerate(ARMS)}}
+    groups = {"long returns": back, "long returns, seen from a similar direction": back & similar, "long returns, from other directions only": back & ~similar,
+              "long returns, objects": back & thing, "long returns, walls": back & (p["cell_kind"] == 2) & ~thing, "long returns, floor": back & (p["cell_kind"] == 1) & ~thing,
+              "out of view for 9 to 64 steps": label == MIDDLE, "in view within 8 steps": label == JUST, "never in view": label == NEW}
+    out = {k: saved(m) for k, m in groups.items() if len(np.unique(maze[m] // 2)) > 1 and len(np.unique(large[m])) == 2}
+    refs = [out["long returns"][f"saved against {a}"] for a in ARMS[1:]]
+    cost = {k: interval(e[label == q, 0] - (1 + MARGIN) * e[label == q, 1], maze[label == q], large[label == q]) for k, q in (("in view within 8 steps", JUST), ("never in view", NEW))}
+    out["cost beyond the margin elsewhere"] = cost
+    out["verdict"] = "harm" if any(r["all"][2] < 0 for r in refs) or any(c[1] > 0 for c in cost.values()) else "gain" if all(map(above, refs)) else "unclear"
+    return out
+
+
+def size(x):
+    return np.linalg.norm(x, axis=-1)                                    # a radian counts as a metre
+
+
+def held_back(p, y):
+    """The share of the motion without walls that a prediction withholds, per command."""
+    free = p["move_motion_no_walls"][..., :2]
+    return ((free - y[..., :2]) * free).sum(-1) / np.maximum((free ** 2).sum(-1), 1e-9)
+
+
+def move(p, y, other=None):
+    maze, large, true, free = p["move_maze"], p["move_large"], p["move_motion"], p["move_motion_no_walls"]
+    effect, error, k, recorded = size((true - free)[..., :2]), size((y - true)[..., :2]), np.arange(len(y)), p["move_recorded"]
+    rest = np.arange(6) != recorded[:, None]
+    # First meetings: the step before touched no wall, so nothing but sight tells. Commands not taken, that would have moved the body 10 cm.
+    asked = rest & ~p["move_against"][:, None] & (size(free[..., :2]) > 0.1)
+    hit, open_ = asked & (effect > WALL), asked & (effect < 1e-6)
+    speed = np.digitize(size(free[..., :2]), np.quantile(size(free[..., :2])[hit], [.25, .5, .75]))
+    cell, row, col = np.arange(6) * 4 + speed, *np.nonzero(hit)
+
+    def apart(q):
+        """Held back at a wall, minus in the open, for the same command at the same speed."""
+        b = held_back(p, q)
+        rest_ = np.array([b[open_ & (cell == c)].mean() if (open_ & (cell == c)).any() else np.nan for c in range(24)])
+        return b[hit] - rest_[cell[hit]]
+    ok = np.isfinite(apart(true))
+    mine, blind, truth = (apart(q)[ok] for q in (y, p["move_blind"], true))
+    row = row[ok]
+    each = lambda v, m: (v * m).sum(1) / m.sum(1)
+    moved = size(true - true[k, recorded][:, None])
+    out = {"moments": len(y), "first meetings with a wall": int(ok.sum()), "held back at a wall beyond the open, of the motion": tested(mine, maze[row], large[row]), "truly": float(truth.mean()),
+           "without seeing": float(blind.mean()), "beyond what blindness gives": tested(mine - blind, maze[row], large[row]),
+           "error there (m)": float(error[hit].mean()), "error in the open (m)": float(error[open_].mean()), "error of the turn (radians)": float(np.abs(y - true)[..., 2].mean()),
+           "saved against the recorded motion, on the five other commands": tested(each(moved - size(y - true), rest), maze, large)}
+    out["knows walls"] = above(out["held back at a wall beyond the open, of the motion"]) and above(out["beyond what blindness gives"])
+    out["follows commands"] = above(out["saved against the recorded motion, on the five other commands"])
+    if other is not None:
+        out["cost of another prompt beyond the margin (m)"] = interval((size((other - true)[..., :2]) - (1 + MARGIN) * error).mean(1), maze, large)
+        out["the prompt moves the body"] = out["cost of another prompt beyond the margin (m)"][1] > 0
+    return out
+
+
+def draw(p, d):
+    maze, large, fork = p["draw_maze"], p["draw_large"], p["draw_fork"]
+    m = p["draw_motion"]
+    apart = size(m[:, :, None] - m[:, None]) > WALL                      # commands that lead to different views from there
+    own = np.einsum("naa->na", d)[:, :, None]
+    v = ((d - own) * apart).sum((1, 2)) / np.maximum(apart.sum((1, 2)), 1)
+    beats = np.where(apart, d > own, True).all(2)
+    out = {"moments": len(fork), "saved against the other commands' pictures": tested(v, maze, large), "commands whose own picture is nearest, %": 100 * float(beats[apart.any(2)].mean())}
+    out["pictures follow commands"] = above(out["saved against the other commands' pictures"])
+    return out
+
+
+def count(p, y):
+    maze, large, touched, n = p["count_maze"], p["count_large"], p["count_touched"], p["count_objects"]
+    real, y = np.arange(6) < n[:, None], np.clip(np.nan_to_num(y), 1e-4, 1 - 1e-4)
+    loss = lambda q: (-np.where(np.arange(6) == touched[:, None], np.log(q), np.log(1 - q)) * real).sum(1) / n
+    hit, base = touched >= 0, np.clip(np.broadcast_to(1 / n[:, None], y.shape), 1e-4, 1 - 1e-4)
+    right = y[hit, touched[hit]]
+    wrong = np.where(real[hit] & (np.arange(6) != touched[hit][:, None]), y[hit], -1).max(1)
+    out = {"touches": int(hit.sum()), "P(reward), the prompted object touched": float(right.mean()), "P(reward), another touched": float(((y * real).sum(1)[hit] - right).sum() / (n[hit] - 1).sum()),
+           "P(reward), none touched": float((y * real)[~hit].sum() / real[~hit].sum()), "touches where the right prompt pays most, %": 100 * float((right > wrong).mean()),
+           "saved against knowing the touch but not the prompt (nats)": tested((loss(base) - loss(y))[hit], maze[hit], large[hit])}
+    out["follows the prompt"] = above(out["saved against knowing the touch but not the prompt (nats)"])
+    return out
+
+
+def load(path):
+    p = dict(np.load(path))
+    p["move_blind"] = np.load(Path(path).with_name(Path(path).stem + "-blind.npz"))["motion"]
+    large = np.zeros(len(p["mazes"]), bool)
+    large[p["cell_maze"]] = p["cell_size"] == 15
+    for k in ("move", "draw", "count"):
+        p[f"{k}_large"] = large[p[f"{k}_maze"]]
+    at = {v: i for i, v in enumerate(zip(p["move_maze"].tolist(), p["move_t"].tolist()))}
+    p["draw_motion"] = p["move_motion"][[at[v] for v in zip(p["draw_maze"].tolist(), p["draw_t"].tolist())]]
+    return p
+
+
+def grade(p, a):
+    out = {k: recall(p, a[k].astype(np.float64)) for k in a if k.startswith("recall")}
+    if "move" in a:
+        out["move"] = move(p, a["move"], a.get("move_prompt"))
+    return out | {k: f(p, a[k].astype(np.float64)) for k, f in (("draw", draw), ("count", count)) if k in a}
+
+
+if __name__ == "__main__":
+    out = grade(load(sys.argv[1]), dict(np.load(sys.argv[2])))
+    Path(sys.argv[3]).write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))

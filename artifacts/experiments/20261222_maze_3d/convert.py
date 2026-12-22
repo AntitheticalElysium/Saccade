@@ -14,8 +14,8 @@ import torch
 
 from saccade import space as SP
 
-RAW = Path.home() / ".cache/saccade_runs/20261222_maze_3d/raw"
-STORE = Path(__file__).resolve().parents[3] / "artifacts/maze_v1"
+RAW = Path.home() / ".cache/saccade_runs/20261223_maze_judge/raw"      # the second form: a clean picture, the prompt apart
+STORE = Path(__file__).resolve().parents[3] / "artifacts/maze_v2"
 BATCHES, MAZES, STEPS = 130, 24, 1000
 EXPECTED = {"train": 2880, "monitor": 48, "dev": 96, "final": 96}
 FOCAL, CENTRE = 32 / np.tan(np.radians(40)), 32.                         # the official 64 x 64 image, 80 degrees; cropped to 63
@@ -40,8 +40,7 @@ def main():
                 no = torch.zeros(T, dtype=torch.bool)
                 episodes.append(dict(observations=torch.from_numpy(q("image")), actions_taken=torch.from_numpy(q("action").astype(np.int64)),
                                      rewards=torch.from_numpy(q("reward")), terminated=no, truncated=no.clone(), geometry=torch.from_numpy(geometry),
-                                     layout=torch.from_numpy(q("layout")), targets=torch.from_numpy(q("targets")), size=int(q("size")),
-                                     epsilon=float(q("eps")), split=split, episode_id=f"maze-v1:{g}:{j}"))
+                                     asked=torch.from_numpy(q("colours")[q("goal")]), size=int(q("size")), split=split, episode_id=f"maze-v2:{g}:{j}"))
             torch.save({"format": "d4mj_episode_store_v1", "episodes": episodes}, path.with_suffix(".partial"))
             os.replace(path.with_suffix(".partial"), path)
         eps = torch.load(path, weights_only=False, mmap=True)["episodes"]
@@ -57,7 +56,7 @@ def main():
         count[s["split"]] += s["episodes"]
     if not partial and dict(count) != EXPECTED:
         sys.exit(f"HOLD: splits {dict(count)}, expected {EXPECTED}")
-    (STORE / "manifest.json").write_text(json.dumps(dict(format="d4mj_episode_store_v1", kind="maze_v1", shards=shards), indent=1) + "\n")
+    (STORE / "manifest.json").write_text(json.dumps(dict(format="d4mj_episode_store_v1", kind="maze_v2", shards=shards), indent=1) + "\n")
     print(len(shards), "shards", dict(count))
 
 

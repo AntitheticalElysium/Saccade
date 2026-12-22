@@ -259,32 +259,37 @@ span(m, "class Movement(nn.Module):", "class M0(nn.Module):", '''class Movement(
         self.register_buffer("lo", lo), self.register_buffer("width", (hi - lo) / h["bins"])
         self.bins = h["bins"]
         self.command = nn.Embedding(cfg["data"]["actions"], h["command_dim"])
-        self.key = nn.Sequential(nn.Linear(h["command_dim"], h["query_dim"]), nn.GELU())
+        self.key = nn.Sequential(nn.Linear(h["command_dim"] + len(lo), h["query_dim"]), nn.GELU())
         self.query, self.position = nn.Linear(h["query_dim"], h["heads"] * W), nn.Linear(h["query_dim"], h["heads"] * n)
         self.read = nn.Sequential(nn.Linear(h["heads"] * W, h["query_dim"]), nn.LayerNorm(h["query_dim"]), nn.GELU())
         self.out = nn.ModuleList([mlp([h["query_dim"] + i, *h["hidden"], self.bins]) for i in range(len(lo))])
         self.H, self.W = h["heads"], W
 
-    def features(self, tok: Tensor, action: Tensor) -> Tensor:
-        """tok [B, n, W], action [B] -> [B, query_dim]."""
+    def unit(self, x):
+        """The first coordinates of a motion [B, i], in half-ranges from the middle."""
+        i = x.shape[-1]
+        return (x - self.lo[:i]) / (self.width[:i] * self.bins) * 2 - 1
+
+    def features(self, tok: Tensor, action: Tensor, last: Tensor) -> Tensor:
+        """tok [B, n, W], action [B], last [B, D]: the motion sensed into the frame, which momentum carries on -> [B, query_dim]."""
         k = F.layer_norm(tok.float(), (self.W,))
-        q = self.key(self.command(action))
+        q = self.key(torch.cat([self.command(action), self.unit(last)], -1))
         att = (torch.einsum("bhw,bnw->bhn", self.query(q).view(-1, self.H, self.W), k) * self.W ** -0.5
                + self.position(q).view(-1, self.H, k.shape[1])).softmax(-1)
         return self.read(torch.einsum("bhn,bnw->bhw", att, k).flatten(1))
 
     def logits(self, h, i, before):
-        """The i-th coordinate's, given the ones before it [B, i], in half-ranges from the middle."""
-        return self.out[i](torch.cat([h, (before - self.lo[:i]) / (self.width[:i] * self.bins) * 2 - 1], -1)).float()
+        """The i-th coordinate's, given the ones before it [B, i]."""
+        return self.out[i](torch.cat([h, self.unit(before)], -1)).float()
 
-    def forward(self, tok, action, motion):
+    def forward(self, tok, action, last, motion):
         """-log P(bins of motion [B, D]), summed over the coordinates [B]."""
-        h, at = self.features(tok, action), ((motion - self.lo) / self.width).floor().long().clamp(0, self.bins - 1)
+        h, at = self.features(tok, action, last), ((motion - self.lo) / self.width).floor().long().clamp(0, self.bins - 1)
         return sum(F.cross_entropy(self.logits(h, i, motion[:, :i]), at[:, i], reduction="none") for i in range(len(self.out)))
 
-    def sample(self, tok, action, gen=None):
+    def sample(self, tok, action, last, gen=None):
         """One displacement [B, D], uniform within its bins."""
-        h, x = self.features(tok, action), tok.new_zeros(len(tok), 0).float()
+        h, x = self.features(tok, action, last), tok.new_zeros(len(tok), 0).float()
         for i in range(len(self.out)):
             k = torch.multinomial(self.logits(h, i, x).softmax(-1), 1, generator=gen)
             x = torch.cat([x, self.lo[i] + self.width[i] * (k + torch.rand(k.shape, device=k.device, generator=gen))], -1)
@@ -323,6 +328,25 @@ sub(f, "tensors = (q, z, empty, key, val, src, where, spans, sim, quality, basis
 sub(f, "ctx.args = dict(CENTRE=centre, TLEN=length if fresh else 1, NEW=ctx.new, NS=len(sim),", "ctx.args = dict(TLEN=length if fresh else 1, NEW=ctx.new, NS=len(q) // len(where),")
 sub(f, "de.to(empty.dtype), *([None] * 12), *fresh)", "de.to(empty.dtype), *([None] * 11), *fresh)")
 
+# ---- what the agent feels with a frame, beside the picture: its own motion, and what it is asked for ----
+sub(m, "        self.outcome_in = nn.Linear(2, W)\n", '        self.outcome_in = nn.Linear(2 + cfg["data"]["felt"], W)\n')
+sub(m, "    def tokens(self, embed: Tensor, reward: Tensor, terminated: Tensor, action: Tensor) -> Tensor:\n        \"\"\"[B, T, W] percept embeddings + outcomes, actions [B, T] -> interleaved [B, 2T, W].\"\"\"\n",
+       '    def tokens(self, embed: Tensor, reward: Tensor, terminated: Tensor, action: Tensor, felt: Tensor) -> Tensor:\n'
+       '        """[B, T, W] percept embeddings + outcomes and what is felt [B, T, F] (data.gather), actions [B, T] -> interleaved\n'
+       '        [B, 2T, W]. The denoiser hears of the instruction only through the belief: it changes no wall."""\n')
+sub(m, "self.outcome_in(torch.stack([SYMLOG(reward), terminated.float()], -1).to(embed.dtype))",
+       "self.outcome_in(torch.cat([torch.stack([SYMLOG(reward), terminated.float()], -1), felt], -1).to(embed.dtype))")
+t = "train.py"
+sub(t, 'x = model.belief.tokens(emb, t["reward"][:, P:], t["terminated"][:, P:], t["action"][:, P:])', 'x = model.belief.tokens(emb, *(t[k][:, P:] for k in ("reward", "terminated", "action", "felt")))')
+sub(t, 'x = model.belief.tokens(torch.cat(embs, 1), c["reward"], c["terminated"], c["action"])', 'x = model.belief.tokens(torch.cat(embs, 1), c["reward"], c["terminated"], c["action"], c["felt"])')
+sub("gaze_credit.py", '*(data[q][r,tt,None] for q in ("reward","terminated","action"))', '*(data[q][r,tt,None] for q in ("reward","terminated","action","felt"))')
+sub("gaze_credit.py", '("frames","prev_action","reward","terminated","action","position")', '("frames","prev_action","reward","terminated","action","felt","position")')
+sub("gaze_rollout.py", "raw,p,v,rst,pred,first,fresh,valid,reward,done,action,uniform,pos,*tail", "raw,p,v,rst,pred,first,fresh,valid,reward,done,action,felt,uniform,pos,*tail")
+sub("gaze_rollout.py", "model.belief.tokens(emb,reward,done,action)", "model.belief.tokens(emb,reward,done,action,felt)")
+sub("gaze_rollout.py", '("reward","terminated","action")', '("reward","terminated","action","felt")')
+sub("predictive_eye.py", '("frames","prev_action","first","valid","reward","terminated","action","position","world")', '("frames","prev_action","first","valid","reward","terminated","action","felt","position","world")')
+sub("predictive_eye.py", 'fields=("reward","terminated","action")', 'fields=("reward","terminated","action","felt")')
+
 # ---- the loader ----
 d = "data.py"
 sub(d, "ROOT = Path(__file__).resolve().parents[1]\n", "from saccade import space as SP\n\nROOT = Path(__file__).resolve().parents[4]\n")
@@ -334,7 +358,10 @@ span(d, "@functools.cache\ndef _sensor(directory: str):", "class Streams:", '''d
 ''')
 sub(d, '    s = episode_fields(episodes[next(r for row in recs for r in row if r is not None)[0]])["observations"].shape[1]\n    c = {"frames": np.zeros((n, L, s, s, 3), np.uint8),',
        '    s = episode_fields(episodes[next(r for row in recs for r in row if r is not None)[0]])["observations"].shape[1:]\n    c = {"frames": np.zeros((n, L, *s), np.uint8),')
-sub(d, '"position": np.zeros((n, L, 2), np.int64)}', '"position": np.zeros((n, L, SP.SIZE), np.float32)}')
+sub(d, '"position": np.zeros((n, L, 2), np.int64)}', '"position": np.zeros((n, L, SP.SIZE), np.float32),\n         "felt": np.zeros((n, L, SP.MOTION + 3), np.float32)}')
+sub(d, '            c["position"][i, j:k + 1] = position(sensor, ep, ts)\n', '            c["position"][i, j:k + 1] = position(sensor, ep, ts)\n'
+       '            c["felt"][i, j:k + 1] = np.concatenate([SP.motion(c["position"][i, j:k + 1]), f["asked"].numpy()[ts]], 1)\n')
+sub(d, "time in its life, position = the motion sensor's (position).", "time in its life, position = its geometry (position), felt = the motion into it and the colour asked for.")
 
 # ---- the trainer ----
 t = "train.py"
@@ -349,9 +376,9 @@ sub(t, '            "inputs_sha256": {p: file_sha256(ROOT / p) for p in inputs},
 sub(t, 'for key in ("source_sha256", "inputs_sha256", "manifest_sha256", "torch"):', 'for key in ("source_sha256", "manifest_sha256", "torch"):')
 span(t, "def set_location(model: M.M0, cfg):", "def lr_factor(", "")
 sub(t, "    set_location(model, cfg)\n", "")
-span(t, "        d = t[\"position\"][:, P + 1:] - t[\"position\"][:, P:-1]", "        movement = (ce", '''        ok = t["valid"][:, P:-1] & t["valid"][:, P + 1:] & ~first[:, P + 1:]   # command at t -> the sensed displacement into
-        ce = model.movement(tok[:, P:-1].detach()[ok], t["action"][:, P:-1][ok],   # t + 1, each frame weighted by its
-                            SP.motion(t["position"])[:, P + 1:][ok])          # physical ramp
+span(t, "        d = t[\"position\"][:, P + 1:] - t[\"position\"][:, P:-1]", "        movement = (ce", '''        ok = t["valid"][:, P:-1] & t["valid"][:, P + 1:] & ~first[:, P + 1:]   # command at t -> the sensed motion into
+        motion = SP.motion(t["position"])                                # t + 1, given the one into t; each frame weighted by
+        ce = model.movement(tok[:, P:-1].detach()[ok], t["action"][:, P:-1][ok], motion[:, P:-1][ok], motion[:, P + 1:][ok])   # its
 ''')
 sub(t, "        nf = ~first[:, P:] & t[\"valid\"][:, P:]\n", '''        distance = (model.distance(Pc.p.detach()) - SP.point(t["position"])[:, P:, :, 3].clamp(min=1e-3).log()).square().mean()
         nf = ~first[:, P:] & t["valid"][:, P:]
@@ -370,10 +397,11 @@ sub("gaze_credit.py", "angle=den.time_angles(torch.arange(code.shape[1],device=c
 # ---- the numbers ----
 y = "m0.yaml"
 span(y, "  corpora:  ", "  streams: 16", '''  corpora:
-    - store: artifacts/maze_v1                # Memory Maze 9x9 and 15x15, 1,000 steps each (collect.py, convert.py)
+    - store: artifacts/maze_v2                # Memory Maze 9x9 and 15x15, 1,000 steps each (20261223_maze_judge/collect.py; convert.py)
       share: 1.0
   monitor_fraction: 0.0                       # the corpus names its monitor mazes
   channels: 4                                 # colour and log depth, 8 bits each
+  felt: 6                                     # beside the picture: the motion into the frame (3), the colour asked for (3)
 ''')
 sub(y, "  actions: 17                                 # Craftax-Classic action count", "  actions: 6                                  # Memory Maze's")
 span(y, "  location: artifacts/experiments/20261125", "  stores: 4", '''  cells: 81                                   # the screen cells that show the world: all, there is no display,

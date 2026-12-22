@@ -87,6 +87,30 @@ def test_streams_follow_episodes_and_are_deterministic(cfg, split):
     assert not step[~np.isin(c["action"][0, :-1], (1, 2, 3, 4))].any()
 
 
+def test_a_world_keeps_its_lives_and_the_corpora_their_shares(cfg, split):
+    """Streams alternate between the corpora; a world's lives follow each other from home, under one world id and a new
+    life id; a new world starts only after the last life; a resumed state gives the same chunks."""
+    corpora = cfg["data"]["corpora"]
+    single, lived = ([e for e in split["train"] if e.store == c["store"]] for c in corpora)
+    first = [e for e in lived if e.world in {lived[0].world, lived[-1].world}]
+    assert [e.life for e in first if e.world == lived[0].world] == list(range(sum(e.world == lived[0].world for e in first)))
+    s = D.Streams(single[:4] + first, 4, 8, 3, cfg["memory"]["sensor"], corpora)
+    assert s.pool == [0, 1, 0, 1]
+    c, state = s.next(1500), None
+    state = copy.deepcopy(s.state())
+    d = s.next(1500)
+    again = D.Streams(single[:4] + first, 4, 8, 9, cfg["memory"]["sensor"], corpora)
+    again.load_state(state)
+    assert all(np.array_equal(v, d[k]) for k, v in again.next(1500).items())
+    c = {k: np.concatenate([c[k][:, 8:], d[k][:, 8:]], 1) for k in c}
+    for i in range(4):
+        new_life, new_world = (np.diff(c[k][i]) != 0 for k in ("episode", "world"))
+        assert np.array_equal(new_life, c["first"][i, 1:]) and not (new_world & ~new_life).any()
+        assert not c["position"][i][c["first"][i]].any()                 # every life starts where its world began
+        lives = [len(np.unique(c["episode"][i][c["world"][i] == w])) for w in np.unique(c["world"][i])]
+        assert max(lives) > 1 if i % 2 else max(lives) == 1
+
+
 # ---- perception ----
 
 def test_perception_is_causal_frame_local_and_bounded(cfg):
@@ -418,7 +442,11 @@ def test_periodic_diagnostics_preserve_gradients_rng_and_mode(cfg, split, monkey
 def _tiny(cfg, monkeypatch):
     c = copy.deepcopy(cfg)
     split = D.load_split(c)
-    split = {**split, "train": split["train"][:20], "monitor": split["monitor"][:2]}
+    lived = [e for e in split["train"] if e.world]                       # single lives and two worlds of several
+    world = lambda k: [e for e in lived if e.world == k]
+    watched = [e for e in split["monitor"] if e.world]
+    split = {**split, "train": split["train"][:20] + world(lived[0].world) + world(lived[-1].world),
+             "monitor": split["monitor"][:2] + [e for e in watched if e.world == watched[0].world]}
     monkeypatch.setattr(D, "load_split", lambda cfg: split)
     c["p1"]["frames"] = 4 * 256
     c["p1"]["monitor"]["windows"] = 4

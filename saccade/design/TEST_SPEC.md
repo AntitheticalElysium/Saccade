@@ -70,8 +70,24 @@ image, look, reward and termination do not.
    "you didn't move". The first 128 states are ordinary; the other 64 were chosen for interactions, so never pool their event
    rates.
 
-**Not read yet:** Mamba's read of the store (withheld, or another world's) and the movement head on held-out games and forks. Both
-are new in the next AP1, so its S1 needs them. Panels for later lives in one world come with a corpus that has them.
+## The memory over several lives (S1, a second program)
+
+`saccade/eval/memory.py`, on the persistent corpus's 144 DEV worlds, uniform looks. It reads what the single-life panel cannot:
+
+1. **Mamba's read** (`belief`). Forecasts of reward and continuation with the read intact, cut to the present life, with another
+   world's earlier lives in their place, and removed. Intact against another world's says whether it recalls *this* world. By
+   life, on changed rewards, and in worlds where each law is changed or standard.
+2. **The denoiser's read** (`world`). One-step error of each cell with the store intact, cut to the present life, and empty. By
+   what memory could know: a place never seen, seen in this life or only in an earlier one, unchanged or changed since; and at
+   sleep onsets.
+3. **The movement head** (`movement`). How surely it tells a step that works from a blocked one, beside each command's own
+   frequency.
+
+```sh
+MAMBA_DETERMINISTIC=1 .venv/bin/python -m saccade.eval.memory CHECKPOINT NEW_RESULTS.json
+```
+
+About 30 minutes. Its intervals resample whole worlds. The movement head under six commands from one state (the forks) is still unread.
 
 Matched effects use 2,000 resamples of whole games; with fewer than two exposed games there is no interval. Every world is
 reported alone.

@@ -8,8 +8,12 @@
 # folders of artifacts/experiments.
 
 data:
-  corpus: artifacts/craftax_support_v2        # train split: 7,672 episodes, 2.43 M transitions, after the monitor's
-  monitor_fraction: 0.05                      # fixed held-out share of the train episodes (397)
+  corpora:                                    # share: of the streams (the user 12-22; 20261221_memory_readings/corpus_mix:
+    - store: artifacts/craftax_support_v2     # new ground against returns). Single lives, standard rules: 7,672 train
+      share: 0.5                              # episodes, 2.43 M transitions, after the monitor's
+    - store: artifacts/craftax_persistent_v1  # 2,064 train worlds of 2,520 steps that outlive the player, each with its own
+      share: 0.5                              # rules (20261222_persistent_corpus)
+  monitor_fraction: 0.05                      # fixed held-out share of the single-life train episodes (397)
   streams: 16                                 # episodes per optimizer update (20261023_system_design E1 / E1d; DRAMA 16 x 128)
   chunk_steps: [64, 256]                      # first / second half of P1's frames
   accumulate_at_64: 2                         # 2 microbatches x 8 streams at 64 steps, 8 x 2 at 256 (6 GB card; the split

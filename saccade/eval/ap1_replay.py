@@ -23,7 +23,7 @@ def fork_panel(L, smoke):
     for name, digest in FACTS.items():
         if T.file_sha256(PANEL / name) != digest:
             raise ValueError("Simulator panel changed")
-    manifest = D.load_split(T.load_cfg())["dev"]
+    manifest = [e for e in D.load_split(T.load_cfg())["dev"] if not e.world]   # the single lives
     names = {(e.shard, e.slot): e.key for e in manifest}
     if not smoke and (set(names) != set(zip(L["ep_shard"], L["ep_slot"]))):
         raise ValueError("Missing DEV games")

@@ -101,7 +101,8 @@ class Evaluation:
         self.path = Path(path)
         self.smoke = smoke
         self.version = validate_eye(ck)
-        if cfg["data"]["corpus"] != "artifacts/craftax_support_v2" or cfg["data"]["context_prefix"] != 8:
+        from .s1 import SUPPORT
+        if SUPPORT not in [c["store"] for c in cfg["data"]["corpora"]] or cfg["data"]["context_prefix"] != 8:
             raise ValueError("This S1 panel requires Craftax support-v2 and the eight-frame context")
         e = ck["fixation_controller"]
         self.head = GR.LookHead(2 * cfg["denoiser"]["width"], e["settings"]["hidden"]).to(device)
@@ -336,6 +337,7 @@ def evaluation_sources():
         "calib.py",
         "probe.py",
         "after_p1.py",
+        "memory.py",
     )
     return {name: T.file_sha256(Path(__file__).with_name(name)) for name in files}
 

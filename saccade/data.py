@@ -1,8 +1,8 @@
 """The corpus as training streams (saccade/design/WORLD.md, Training).
 
-A corpus is a store of episodes: manifest.json and memory-mapped shards (collect_support's format). A stream plays
-episodes in order in consecutive chunks; a chunk carries the previous P frames of its stream as context only. Per
-frame t: the percept o_t arrives with the reward and termination of the transition
+A corpus is a store of episodes: manifest.json and memory-mapped shards (collect_support's format). An episode is one life; a
+world holds one or several, in order. A stream plays the worlds of one corpus, life after life, in consecutive chunks; a chunk
+carries the previous P frames of its stream as context only. Per frame t: the percept o_t arrives with the reward and termination of the transition
 t-1 -> t (0 / False at an episode's first frame); a_t is the action taken at t (0 at an episode's last frame, which has
 none: its output is never used, the next frame starts a new episode from the zero belief); prev_action = a_{t-1}
 (-1 at a first frame: DreamerV3's reset, a zero action input).
@@ -16,6 +16,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 GRID = 9
+LIVES = 4096                                                             # life ids per world visit (gather)
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,8 @@ class Episode:
     slot: int
     T: int                                                               # actions; frames 0..T
     key: str = ""
+    world: str = ""                                                      # the world it is lived in ("": its own)
+    life: int = 0                                                        # its place among that world's lives
 
 
 @functools.cache
@@ -42,17 +45,28 @@ def episode_fields(ep: Episode) -> dict:
 
 
 def load_split(cfg) -> dict:
-    """train / monitor / dev / final episode lists in manifest order. Monitor = a fixed fraction of train episodes chosen
-    by the sha256 of the episode id: the same for every run and seed."""
-    store, frac = cfg["data"]["corpus"], cfg["data"]["monitor_fraction"]
+    """train / monitor / dev / final episode lists, corpus by corpus in manifest order. A corpus of several lives per world
+    names its monitor worlds; in one of single lives, a fixed fraction of the train episodes, chosen by the sha256 of the
+    episode id: the same for every run and seed."""
     out = {"train": [], "monitor": [], "dev": [], "final": []}
-    for sh in range(len(manifest(store)["shards"])):
-        for slot, e in enumerate(shard(store, sh)):
-            ep, split = Episode(store, sh, slot, len(e["actions_taken"]), e["episode_id"]), e["split"]
-            if split == "train" and int(hashlib.sha256(ep.key.encode()).hexdigest(), 16) % 10_000 < frac * 10_000:
-                split = "monitor"
-            out[split].append(ep)
+    for store in (c["store"] for c in cfg["data"]["corpora"]):
+        for sh in range(len(manifest(store)["shards"])):
+            for slot, e in enumerate(shard(store, sh)):
+                split, world = e["split"], str(e.get("world", ""))
+                ep = Episode(store, sh, slot, len(e["actions_taken"]), e["episode_id"], world, e.get("life", 0))
+                draw = int(hashlib.sha256(ep.key.encode()).hexdigest(), 16) % 10_000
+                if split == "train" and not world and draw < cfg["data"]["monitor_fraction"] * 10_000:
+                    split = "monitor"
+                out[split].append(ep)
     return out
+
+
+def worlds(episodes) -> list:
+    """The episodes' indices, world by world, each world's lives in order."""
+    out = {}
+    for i, ep in enumerate(episodes):
+        out.setdefault((ep.store, ep.world or i), []).append(i)
+    return list(out.values())
 
 
 def fixation_prior(rng, shape) -> np.ndarray:
@@ -74,39 +88,49 @@ def _sensor(directory: str):
 
 
 def position(sensor: str, ep: Episode, ts) -> np.ndarray:
-    """The place memory's motion sensor (AGENT.md decision 6): the integrated displacement of frames ts since the
-    episode's first frame [len(ts), 2], from the S0 labels' positions (their differences only; 20261125_place_memory)."""
+    """The place memory's motion sensor (AGENT.md decision 6): the integrated displacement of frames ts since the world's
+    first frame [len(ts), 2]: the corpus's own where it records one (every life starts at home, 20261222_persistent_corpus),
+    else from the S0 labels' positions (their differences only; 20261125_place_memory)."""
+    if "position" in episode_fields(ep):
+        return episode_fields(ep)["position"].numpy()[np.asarray(ts)]
     rows, pos = _sensor(sensor)
     first = rows[ep.shard, ep.slot]
     return pos[first + np.asarray(ts)] - pos[first]
 
 
 class Streams:
-    """n episode streams. A finished episode is followed by the next one of a shared queue, reshuffled at each pass
-    (no padding). A fixation is drawn once per emitted frame and kept with it, so a frame reused as context keeps
-    the glimpse its memory was computed with. Deterministic given the seed and the call sequence. sensor: the motion
-    sensor's labels (position)."""
+    """n streams of worlds. A finished life is followed by its world's next one, a finished world by the next one of its
+    corpus's queue, reshuffled at each pass (no padding). corpora: the configuration's, each with its share of the streams,
+    interleaved so that a microbatch holds them all (None: every episode in one queue). A fixation is drawn once per
+    emitted frame and kept with it, so a frame reused as context keeps the glimpse its memory was computed with.
+    Deterministic given the seed and the call sequence. sensor: the motion sensor's labels (position)."""
 
-    def __init__(self, episodes, n, prefix, seed, sensor):
+    def __init__(self, episodes, n, prefix, seed, sensor, corpora=None):
         self.eps, self.prefix, self.sensor = episodes, prefix, sensor
-        self.rng, self.queue, self.uid = np.random.default_rng(seed), [], 0
-        self.cur = [self._pull() for _ in range(n)]
-        self.t = [0] * n
+        every = worlds(episodes)
+        self.pools = [every] if corpora is None else [[w for w in every if episodes[w[0]].store == c["store"]] for c in corpora]
+        shares, self.pool = [1.] if corpora is None else [c["share"] for c in corpora], []
+        for i in range(n):                                               # the corpus furthest below its share
+            self.pool.append(max(range(len(shares)), key=lambda k: shares[k] * (i + 1) - self.pool.count(k)))
+        self.rng, self.queue, self.uid = np.random.default_rng(seed), [[] for _ in self.pools], 0
+        self.cur = [self._pull(k) for k in self.pool]                    # (world, its uid)
+        self.at = [(0, 0)] * n                                           # (life, frame)
         self.hist = [[] for _ in range(n)]                               # the last `prefix` emitted records
 
-    def _pull(self):
-        if not self.queue:
-            self.queue = self.rng.permutation(len(self.eps)).tolist()
+    def _pull(self, k):
+        if not self.queue[k]:
+            self.queue[k] = self.rng.permutation(len(self.pools[k])).tolist()
         self.uid += 1
-        return self.queue.pop(), self.uid
+        return self.queue[k].pop(), self.uid
 
     def state(self) -> dict:
-        return {"rng": self.rng.bit_generator.state, "queue": list(self.queue), "uid": self.uid, "cur": list(self.cur),
-                "t": list(self.t), "hist": [list(h) for h in self.hist]}
+        return {"rng": self.rng.bit_generator.state, "queue": [list(q) for q in self.queue], "uid": self.uid,
+                "cur": list(self.cur), "at": list(self.at), "hist": [list(h) for h in self.hist]}
 
     def load_state(self, s):
         self.rng.bit_generator.state = s["rng"]
-        self.queue, self.uid, self.cur, self.t = list(s["queue"]), s["uid"], [tuple(c) for c in s["cur"]], list(s["t"])
+        self.queue, self.uid = [list(q) for q in s["queue"]], s["uid"]
+        self.cur, self.at = ([tuple(c) for c in s[k]] for k in ("cur", "at"))
         self.hist = [[tuple(r) for r in h] for h in s["hist"]]
 
     def next(self, steps: int) -> dict:
@@ -115,12 +139,15 @@ class Streams:
         for i in range(len(self.cur)):
             new = []
             for _ in range(steps):
-                (e, uid), t = self.cur[i], self.t[i]
-                new.append((e, uid, t, *(int(x) for x in fixation_prior(self.rng, ()))))
-                if t == self.eps[e].T:
-                    self.cur[i], self.t[i] = self._pull(), 0
+                (w, uid), (life, t) = self.cur[i], self.at[i]
+                lives = self.pools[self.pool[i]][w]
+                new.append((lives[life], uid, t, *(int(x) for x in fixation_prior(self.rng, ()))))
+                if t < self.eps[lives[life]].T:
+                    self.at[i] = life, t + 1
+                elif life + 1 < len(lives):
+                    self.at[i] = life + 1, 0
                 else:
-                    self.t[i] = t + 1
+                    self.cur[i], self.at[i] = self._pull(self.pool[i]), (0, 0)
             pad = [None] * (self.prefix - len(self.hist[i]))
             recs.append(pad + self.hist[i] + new)
             self.hist[i] = (self.hist[i] + new)[-self.prefix:]
@@ -129,8 +156,8 @@ class Streams:
 
 def gather(episodes, recs, sensor) -> dict:
     """Records (episode index, uid, t, fixation row, fixation col) or None (no frame) -> chunk arrays; ts = each frame's
-    time in its episode, position = the motion sensor's (position). episode = the frame's life, world = the world it is
-    lived in (-1: no frame), whose memory it can read: here every episode is its own world."""
+    time in its life, position = the motion sensor's (position). world = uid, this visit of a world, whose memory the frame
+    can read (-1: no frame); episode = the frame's life in it."""
     n, L = len(recs), len(recs[0])
     s = episode_fields(episodes[next(r for row in recs for r in row if r is not None)[0]])["observations"].shape[1]
     c = {"frames": np.zeros((n, L, s, s, 3), np.uint8), "action": np.zeros((n, L), np.int64),
@@ -146,7 +173,7 @@ def gather(episodes, recs, sensor) -> dict:
                 continue
             e, uid, t0 = row[j][:3]
             k = j
-            while k + 1 < L and row[k + 1] is not None and row[k + 1][1] == uid:
+            while k + 1 < L and row[k + 1] is not None and row[k + 1][:2] == (e, uid):
                 k += 1
             ts = np.array([r[2] for r in row[j:k + 1]])
             ep = episodes[e]
@@ -159,7 +186,7 @@ def gather(episodes, recs, sensor) -> dict:
             c["reward"][i, j:k + 1] = np.where(has_prev, rew[np.maximum(ts - 1, 0)], 0.0)
             c["terminated"][i, j:k + 1] = has_prev & term[np.maximum(ts - 1, 0)]
             c["first"][i, j:k + 1] = ts == 0
-            c["episode"][i, j:k + 1] = c["world"][i, j:k + 1] = uid
+            c["world"][i, j:k + 1], c["episode"][i, j:k + 1] = uid, uid * LIVES + ep.life
             c["valid"][i, j:k + 1] = True
             c["fixation"][i, j:k + 1] = [r[3:5] for r in row[j:k + 1]]
             c["ts"][i, j:k + 1] = ts

@@ -114,11 +114,17 @@ per-patch content becomes rich (natural images, 3D), or if S1 shows collapse.
 
 ## Training
 
+- **Two corpora, half the streams each** (the user, 12-22). The old single lives under standard rules: new ground, and clumsy and
+  random players. Persistent worlds of 2,520 steps and several lives, each with its own rules, played carefully: returns, and
+  memory across lives. Persistent worlds alone would show half the new ground (`20261221_memory_readings/corpus_mix.txt`). The
+  mix meets diamonds and iron tools about as often as world 1 did, from three times as many examples
+  (`20261222_persistent_corpus`).
 - **Streams.** Sixteen episodes play in parallel, in order, in chunks of 64 frames for the first half of training and 256 for
   the second. Mamba's state, the record and the store are carried between chunks, without gradient. Each chunk also shows the
   denoiser the previous eight frames, without loss.
 - **Budget.** 25.6 M frames, 15,625 updates. Learning rates follow the frames seen: a linear warm-up, then a cosine to a tenth.
-- **Held out.** 5% of the training episodes, chosen by a hash of their name, for the monitor and the eye's releases.
+- **Held out.** 5% of the single-life training episodes, chosen by a hash of their name, for the monitor and the eye's releases; and
+  72 persistent worlds for the monitor, read apart. Its `g1` is the mean of the two; only the first compares with world 1.
 - **Monitor.** At each of the ten checkpoints: G1's error on 2,000 fixed windows, with fixed noise and fixed looks, at every
   noise level.
 - **Which checkpoint is used.** The last one, unless the monitor rose at three consecutive checkpoints; then the lowest,

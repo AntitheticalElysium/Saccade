@@ -32,12 +32,13 @@ from saccade.eval.probe import KEEP, RING
 DEV = torch.device("cuda")
 ROOT = Path(__file__).resolve().parents[2]
 LABELS = ROOT / "artifacts/eda/s0"
+SUPPORT = "artifacts/craftax_support_v2"                                # S1's panel: the single lives, as world 1's
 STRATA = ((1, 4), (5, 8), (9, 16), (17, 64))
 SIDES = ("top", "bottom", "left", "right")
 
 
 def episodes(L):
-    return [D.Episode("artifacts/craftax_support_v2", int(s), int(o), int(T)) for s, o, T in zip(L["ep_shard"], L["ep_slot"], L["ep_T"])]
+    return [D.Episode(SUPPORT, int(s), int(o), int(T)) for s, o, T in zip(L["ep_shard"], L["ep_slot"], L["ep_T"])]
 
 
 @torch.no_grad()

@@ -38,7 +38,7 @@ def run_provenance(cfg) -> dict:
     return {"git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "source_sha256": {p: file_sha256(ROOT / p) for p in sources},
             "inputs_sha256": {p: file_sha256(ROOT / p) for p in inputs},
-            "manifest_sha256": file_sha256(ROOT / cfg["data"]["corpus"] / "manifest.json"),
+            "manifest_sha256": {c["store"]: file_sha256(ROOT / c["store"] / "manifest.json") for c in cfg["data"]["corpora"]},
             "torch": str(torch.__version__)}
 
 
@@ -258,9 +258,18 @@ def monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
 def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
     """The fixed held-out reading: the flow term of G1 (ramp-weighted x-space error) on the target
     frame of fixed windows at every finest-grid signal level (8 context frames at the context signal level), fixed noise
-    draws, fixed fixations; beliefs and the spatial history from each episode's start; the store written over the whole
-    episode in 64-frame chunks in their context role (as in life), every window's frames reading it at each level. Also
-    token diagnostics (never gates): the effective rank of the periphery tokens; and the clock's interpolation error."""
+    draws, fixed fixations; beliefs and the spatial history from each life's start; the store written over the whole
+    world in 64-frame chunks in their context role (as in life), every window's frames reading it at each level. Read on
+    each corpus apart (`corpora`); `g1` is their mean by the streams' shares. Also token diagnostics (never gates): the
+    effective rank of the periphery tokens; and the clock's interpolation error."""
+    corpora = [c for c in cfg["data"]["corpora"] if any(e.store == c["store"] for e in episodes)]
+    out = {c["store"]: _read(model, cfg, [e for e in episodes if e.store == c["store"]], n_windows) for c in corpora}
+    return {"g1": sum(c["share"] * out[c["store"]]["g1"] for c in corpora) / sum(c["share"] for c in corpora), "windows": next(iter(out.values()))["windows"],
+            "corpora": out, "clock_error": model.denoiser.place.clock_error()}
+
+
+def _read(model: M.M0, cfg, episodes, n_windows) -> dict:
+    """_monitor on one corpus's episodes."""
     m, sc = cfg["p1"]["monitor"], cfg["shortcut"]
     place = model.denoiser.place
     P, dev = cfg["data"]["context_prefix"], next(model.parameters()).device
@@ -272,13 +281,16 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
     k = sc["k_max"]
     levels = torch.arange(k, device=dev)
     losses, toks = [], []
-    for i in np.unique(ep_of):
-        ep = episodes[i]
-        recs = [(i, 1, t, *D.fixation_prior(np.random.default_rng([m["fixed_fixation_seed"], int(i), t]), ())) for t in range(ep.T + 1)]
+    for lives in D.worlds(episodes):
+        if not np.isin(lives, ep_of).any():
+            continue
+        recs = [(i, 1, t, *D.fixation_prior(np.random.default_rng([m["fixed_fixation_seed"], int(i), t]), ()))
+                for i in lives for t in range(episodes[i].T + 1)]
+        L = len(recs)
         c = tensors(D.gather(episodes, [recs], cfg["memory"]["sensor"]), dev)
         with autocast(dev, cfg):
             parts, embs, rins, state = [], [], [], model.record.zero(1, dev)
-            for a in range(0, ep.T + 1, 256):                            # in pieces: a long episode's frames and records
+            for a in range(0, L, 256):                                   # in pieces: a long world's frames and records
                 s = slice(a, a + 256)                                    # exceed the 6 GB card; the denoiser's reads of the
                 pe = model.perception(c["frames"][:, s], c["fixation"][:, s])   # record wait on the host
                 ri, rs = model.record.scan(pe.p, c["first"][:, s], state)
@@ -287,12 +299,13 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
             Pe, rin = M.Percept(*(torch.cat(z, 1) for z in zip(*parts)), c["fixation"]), torch.cat(rins, 1)
             toks.append(Pe.p[0, ::8].reshape(-1, Pe.p.shape[-1]).float())
             x = model.belief.tokens(torch.cat(embs, 1), c["reward"], c["terminated"], c["action"])
-            y, _ = model.belief(x, model.belief.initial(1, dev))
-            b_pred = torch.cat([torch.zeros_like(y[:, :1]), y[:, 1::2][:, :-1]], 1)
-            st = place.store(1, P + ep.T + 1, dev, blank=P)
-            gc = torch.Generator(device=dev).manual_seed(m["fixed_noise_seed"] * 1_000_003 + int(i) * 4_099 + 4_098)
-            for a in range(0, ep.T + 1, 64):
-                j = torch.arange(a - P, min(a + 64, ep.T + 1), device=dev)
+            fresh = torch.arange(L, device=dev)[None] == 0
+            y, _ = model.belief(x, model.belief.initial(1, dev), c["first"].long().cumsum(1).repeat_interleave(2, 1), fresh=fresh)
+            b_pred = torch.cat([torch.zeros_like(y[:, :1]), y[:, 1::2][:, :-1]], 1) * (~c["first"])[..., None]
+            st = place.store(1, P + L, dev, blank=P)
+            gc = torch.Generator(device=dev).manual_seed(m["fixed_noise_seed"] * 1_000_003 + int(lives[0]) * 4_099 + 4_098)
+            for a in range(0, L, 64):
+                j = torch.arange(a - P, min(a + 64, L), device=dev)
                 ok, j = j[None] >= 0, j.clamp(min=0)
                 cc = {**{n: c[n][:, j] for n in ("position", "episode", "world", "first", "prev_action", "fixation")}, "valid": ok}
                 run = place.run(st, M.Percept(*(z[:, j[P:]] for z in (*Pe.parts(), Pe.fix))), cc, P)
@@ -300,8 +313,10 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                                 (model.belief.memory(b_pred[:, j]), rin[:, j.cpu()].to(dev)), cc["fixation"], cc["episode"],
                                 ok, cc["position"], run, cfg, gc)
                 st.t += len(j) - P
-            for t in (picks[ep_of == i] - off[i] + 1).tolist():          # target frame t >= 1
-                sl = slice(max(0, t - P), t + 1)
+            at = np.cumsum([0, *(episodes[i].T + 1 for i in lives)])       # each life's first frame
+            for i, t in ((i, int(t)) for i in lives for t in picks[ep_of == i] - off[i] + 1):   # target: a life's frame t >= 1
+                end = int(at[lives.index(i)]) + t
+                sl = slice(max(0, end - P), end + 1)
                 n = sl.stop - sl.start
                 rep = lambda a: a[:, sl].expand(len(levels), *a[:, sl].shape[1:])
                 g = torch.Generator(device=dev).manual_seed(m["fixed_noise_seed"] * 1_000_003 + int(i) * 4_099 + t)
@@ -316,11 +331,10 @@ def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
                                     torch.zeros(len(levels), dtype=torch.bool, device=dev), False,
                                     [(sg, torch.full_like(sg, k.bit_length() - 1))] * 2, noise, run)
                 losses.append(l[:, -1].float().cpu())
-    L = torch.stack(losses)                                              # [windows, levels]
+    G1 = torch.stack(losses)                                             # [windows, levels]
     ev = torch.linalg.eigvalsh(torch.cov(torch.cat(toks).T)).clamp(min=0)
-    return {"g1": float(L.mean()), "g1_by_level": L.mean(0).tolist(), "levels": (levels.float() / k).tolist(),
-            "periphery_effective_rank": float(ev.sum() ** 2 / (ev ** 2).sum()), "windows": len(L),
-            "clock_error": place.clock_error()}
+    return {"g1": float(G1.mean()), "g1_by_level": G1.mean(0).tolist(), "levels": (levels.float() / k).tolist(),
+            "periphery_effective_rank": float(ev.sum() ** 2 / (ev ** 2).sum()), "windows": len(G1)}
 
 
 def atomic_checkpoint(state, path):
@@ -335,11 +349,14 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
     dev = torch.device("cuda")
     torch.manual_seed(world_seed)
     split = D.load_split(cfg)
-    eps = split["train"][:n_episodes] if n_episodes else split["train"]
+    eps = split["train"]
+    if n_episodes:                                                       # each corpus's first episodes (smoke tests)
+        eps = [e for c in cfg["data"]["corpora"] for e in [e for e in eps if e.store == c["store"]][:n_episodes]]
+    single = [e for e in split["monitor"] if not e.world]
     provenance = {**run_provenance(cfg), "kernels": pin_kernels()}
     d, P = cfg["data"], cfg["data"]["context_prefix"]
     assert max(d["accumulate_at_64"], d["accumulate_at_256"]) <= d["streams"], "a microbatch without streams"
-    streams = D.Streams(eps, d["streams"], P, seed=world_seed, sensor=cfg["memory"]["sensor"])
+    streams = D.Streams(eps, d["streams"], P, seed=world_seed, sensor=cfg["memory"]["sensor"], corpora=d["corpora"])
     model = M.M0(cfg).to(dev)
     model.denoiser.checkpoint = cfg["p1"]["activation_checkpointing"]
     set_reward_values(model, split["train"])
@@ -352,8 +369,9 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
     carry = model.belief.initial(d["streams"], dev)
     cache = torch.zeros(d["streams"], P + 1, W, device=dev)
     record = model.record.zero(d["streams"], dev)
-    place = model.denoiser.place.store(d["streams"], max(e.T + 1 for e in eps) + P + (steps or max(d["chunk_steps"])), dev,
-                                       blank=P)                          # room for the longest world, its context and a chunk
+    longest = max(sum(eps[i].T + 1 for i in w) for w in D.worlds(eps))
+    place = model.denoiser.place.store(d["streams"], longest + P + (steps or max(d["chunk_steps"])), dev, blank=P)   # room for
+                                                                         # the longest world, its context and a chunk
     latest = out_dir / "latest.pt"
     if latest.exists():
         ck = torch.load(latest, weights_only=False, map_location=dev)
@@ -438,7 +456,7 @@ def p1(cfg, world_seed, out_dir: Path, updates=None, steps=None, n_episodes=None
         if checkpoints and st["frames"] >= st["next_ckpt"] * every:
             tr = time.time()                                             # the eye's release, before the checkpoint holds it
             with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
-                controller.release(model, split["monitor"], st["frames"])
+                controller.release(model, single, st["frames"])          # the eye's test: single lives, as world 1's
             log.write(json.dumps({"update": st["update"], "eye_release_seconds": time.time() - tr}) + "\n")
             log.flush(); t0, u0 = time.time(), st["update"]
             ck = snapshot()

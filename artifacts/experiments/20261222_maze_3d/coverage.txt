@@ -1,0 +1,14 @@
+['/home/antithetical/.cache/saccade_runs/20261222_maze_3d/raw/raw-00000.npz', '/home/antithetical/.cache/saccade_runs/20261222_maze_3d/raw/raw-00001.npz']
+motion per step: forward, left, turn(rad), height, tilt(deg); quantiles 0,1,50,99,100
+[[-3.500e-02 -1.190e-01 -3.880e-01 -5.000e-03  5.711e+00]
+ [-7.000e-03 -1.100e-01 -3.270e-01 -0.000e+00  5.711e+00]
+ [ 4.580e-01  0.000e+00  0.000e+00  0.000e+00  5.711e+00]
+ [ 5.000e-01  1.100e-01  3.270e-01  0.000e+00  5.711e+00]
+ [ 5.000e-01  1.190e-01  3.280e-01  5.000e-03  5.711e+00]]
+maze 9: candidates per cell mean 102, max 6173; cells with a stored point of their surface: own cell 86%, with footprints 94%; frontmost is the right surface 69%; candidates on the right surface 34%; sky 29%
+   after 50-250 steps: 62% / 79%, candidates 22
+   after 250-500 steps: 88% / 97%, candidates 78
+   after 500-1001 steps: 94% / 98%, candidates 143
+maze 15: candidates per cell mean 113, max 5806; cells with a stored point of their surface: own cell 73%, with footprints 81%; frontmost is the right surface 65%; candidates on the right surface 19%; sky 30%
+   after 50-250 steps: 43% / 54%, candidates 20
+   after 250-500 steps: 55% / 71%, candidates 65

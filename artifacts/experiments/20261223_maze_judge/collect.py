@@ -26,6 +26,8 @@ N, T, SEED = 24, 1000, 20261223
 EPS = np.repeat([0., 0.05, 0.1, 0.25], [6, 8, 6, 4])                     # random share of the commands, per maze of a batch
 BURSTS = np.isin(np.arange(N), [0, 1, 6, 7, 14, 21])                     # a quarter of the mazes, at every random share and in both sizes
 BURST, START = 8, 0.02                                                   # eight forward commands, begun at 2% of decisions (20261222_camera_transfer)
+TURNS = np.isin(np.arange(N), [2, 3, 8, 9, 15, 22])                      # from batch 20 on (the user, 23 December), another quarter looks around:
+ROUND, BEGIN = 20, 0.005                                                 # 20 turning commands to one side, once round, begun at 0.5% of decisions
 SIZES = ((tasks.memory_maze_9x9, 9), (tasks.memory_maze_15x15, 15))      # the two sizes of the offline benchmark, half each
 DEPTH = (0.1, 100.)                                                      # metres: the image's 4th channel, log depth in 8 bits
 CELL = 7 * np.arange(9) + 3                                              # each 7-pixel cell's centre pixel: its exact depth
@@ -122,21 +124,19 @@ def motion(a, b):
 
 
 class Player:
-    """Shortest paths to a goal: half the time the prompted object, else a random free square; and, in some mazes, bursts of forward."""
+    """Shortest paths to a goal: half the time the prompted object, else a random free square; and a habit, in some mazes: bursts of
+    forward commands ("bursts"), or turning once round on the spot ("turns")."""
 
-    def __init__(self, maze, eps, bursts, seeds):
-        self.z, self.eps, self.bursts, self.goal, self.left, self.forced = maze, eps, bursts, None, 0, 0
+    def __init__(self, maze, eps, habit, seeds):
+        self.z, self.eps, self.habit, self.goal, self.left, self.forced = maze, eps, habit, None, 0, []
         self.rng, self.burst = (np.random.default_rng(s) for s in seeds)
         self.free = np.argwhere(maze.layout > 0)[:, ::-1]
 
     def act(self, pos, forward):
         a, who = self.path(pos, forward)
-        if self.bursts and not self.forced and self.burst.random() < START:
-            self.forced = BURST
-        if self.forced:
-            self.forced -= 1
-            return 1, FORCED
-        return a, who
+        if self.habit and not self.forced and self.burst.random() < (START if self.habit == "bursts" else BEGIN):
+            self.forced = [1] * BURST if self.habit == "bursts" else [int(self.burst.integers(2, 4))] * ROUND
+        return (self.forced.pop(), FORCED) if self.forced else (a, who)
 
     def path(self, pos, forward):
         z, here = self.z, self.z.place(pos[:2])
@@ -219,7 +219,8 @@ def new(g, j):
     make, size = SIZES[(g + j) % 2]
     seed = int(np.random.default_rng([SEED, g, j]).integers(1, 2 ** 31))
     z = Maze(make, seed)
-    return z, Player(z, EPS[j], BURSTS[j], ([SEED, g, j, 1], [SEED, g, j, 2])), size, seed
+    habit = "bursts" if BURSTS[j] else "turns" if TURNS[j] and g >= 20 else None
+    return z, Player(z, EPS[j], habit, ([SEED, g, j, 1], [SEED, g, j, 2])), size, seed
 
 
 def batch(g):
@@ -239,7 +240,7 @@ def batch(g):
         for k, v in row.items():
             out[f"{j}_{k}"] = np.asarray(v, TYPES[k.replace("fork_", "").replace("drawn_", "") if k != "fork_drawn" else "drawn"])
         out.update({f"{j}_layout": z.layout.astype(np.uint8), f"{j}_colours": z.colours, f"{j}_size": size, f"{j}_eps": EPS[j],
-                    f"{j}_bursts": BURSTS[j], f"{j}_seed": seed})
+                    f"{j}_bursts": BURSTS[j], f"{j}_turns": player.habit == "turns", f"{j}_seed": seed})
         z.env.close()
     RAW.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp.npz")

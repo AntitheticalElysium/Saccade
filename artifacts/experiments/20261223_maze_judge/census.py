@@ -97,13 +97,14 @@ def main():
         raw = np.load(RAW[name] / f"raw-{g:05d}.npz")
         for j in range(24):
             q = lambda k: raw[f"{j}_{k}"]
-            rows.append((int(q("size")), name == "v2" and bool(q("bursts")), maze(q, name, np.random.default_rng([g, j]))))
+            habit = "bursts" if name == "v2" and q("bursts") else "turns" if f"{j}_turns" in raw and q("turns") else ""
+            rows.append((int(q("size")), habit, maze(q, name, np.random.default_rng([g, j]))))
         print(name, g, flush=True, file=sys.stderr)
     groups = {"all": lambda s, b: True, "9x9": lambda s, b: s == 9, "15x15": lambda s, b: s == 15}
     if name == "v2":
-        groups |= {"with bursts": lambda s, b: b, "without": lambda s, b: not b}
-    out = {k: table([r for s, b, r in rows if f(s, b)]) for k, f in groups.items()}
-    Path(f"census-{name}.json").write_text(json.dumps(out, indent=1) + "\n")
+        groups |= {"with bursts": lambda s, b: b == "bursts", "with turns": lambda s, b: b == "turns", "neither": lambda s, b: not b}
+    out = {k: table(q) for k, f in groups.items() if (q := [r for s, b, r in rows if f(s, b)])}
+    Path(f"census-{name}{'-turns' if 'with turns' in out else ''}.json").write_text(json.dumps(out, indent=1) + "\n")
     print(f"{name:52s}" + "".join(f"{k:>13s}" for k in out))
     for k in out["all"]:
         print(f"{k:52s}" + "".join(f"{v[k]:13.2f}" for v in out.values()))

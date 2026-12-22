@@ -1,6 +1,6 @@
 """S0 step 4 (2026-10-27): a simulator-oracle sampler for the multi-step (S2) gates, their power, and references.
 
-Dev windows of 16 consecutive EXOGENOUS actions (CURRICULUM: only these support distributional scoring; all come from
+Dev windows of 16 consecutive EXOGENOUS actions (only these support distributional scoring; all come from
 eps = 1.0 episodes). The replayed start state is stepped 16 times with the recorded actions and FRESH random keys:
 true samples from the environment's conditional distribution GIVEN THE FULL STATE (sharper than any belief can be, so
 the oracle's scores are a floor, not a target). 16 samples per window: set A (8) plays a perfect model, set B (8) is

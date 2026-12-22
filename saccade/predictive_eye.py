@@ -228,7 +228,8 @@ class Controller:
                                     head_updates=self.updates,loss=loss))+"\n")
 
     def fit(self,rows,steps,gen,initialize=False,replay=None):
-        """Fit normalized joint outcome and future visual credit with equal weight."""
+        """Fit normalized joint outcome and future visual credit with equal weight. The scale stays the bootstrap's: both
+        credits grow together with the world, and refitting at their current scale gained nothing (20261222_saccade_audit)."""
         def tensors(cohort):
             x,y=(z.to(self.device).float() for z in cohort)
             return x,y-y.mean(1,keepdim=True)

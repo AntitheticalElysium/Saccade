@@ -1,4 +1,4 @@
-"""S0 step 2 (2026-10-27): observable-level event statistics, dev references, and the gates' power (TEST_SPEC v1.1).
+"""S0 step 2 (2026-10-27): observable-level event statistics, dev references, and the gates' power (TEST_SPEC.md, S0).
 
 Everything is computed from what a percept reader could output: a 7x9 grid of entity kinds around the player, HUD values
 (health, food, drink, energy), the camera shift between frames, action, reward and termination. Simulator labels supply

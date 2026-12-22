@@ -1,9 +1,7 @@
-# System design discussion — reading notes and measurements (2026-10-23)
+# Research background: reading notes and measurements (from 2026-10-23)
 
-Context: design discussion with the user (offline imagination training; reconstruction-free except a fixed-budget,
-consequence-driven fovea; jointly trained encoder; grounded targets = reward, termination, fovea pixels). Three open
-questions: (1) state structure, (2) keeping imagined states readable, (3) "the model doesn't know" and dynamic horizons.
-Nothing here is a decision; decisions are recorded only when the user agrees.
+What was read and measured while the world was designed, in the order it was read. Nothing here is a decision: the design is in
+WORLD.md, AGENT.md and EYE_AND_MEMORY.md. Some notes weigh ideas that weren't built (object records, chance codes).
 Scripts named below (eda_*.py, ana_*.py, t1_/t2_*) are in artifacts/experiments/20261023_system_design/; dated folders
 (2026MMDD_*) are under artifacts/experiments/.
 
@@ -821,7 +819,7 @@ Scripts named below (eda_*.py, ana_*.py, t1_/t2_*) are in artifacts/experiments/
   lambda is forgiving (0.01-0.2 keeps > 80% success). Temporally Centered SIGReg (arXiv 2607.26924): on LeWM, SIGReg
   spends variance on temporally persistent content and suppresses the residual that carries dynamics. ACPC (arXiv
   2608.12939): LeWM without SIGReg collapses (median latent distance 17-19 -> 0.006): SIGReg is its ONLY anti-collapse.
-  SLIM (arXiv 2610.03137): plain LeWM stayed collapsed at 3x the SIGReg weight. Record: COLLAPSE.md.
+  SLIM (arXiv 2610.03137): plain LeWM stayed collapsed at 3x the SIGReg weight. See WORLD.md.
 
 ## Final-audit sources (2026-10-27, Codex's pre-build audit; each checked in source)
 - Token scale: I-JEPA (`src/train.py`: `F.layer_norm(h, (h.size(-1),))` on target tokens) and V-JEPA 2-AC

@@ -1,4 +1,4 @@
-"""AP1's published eye and causal, full-episode S1 replay. See design/AP1_S1.md."""
+"""AP1's published eye and causal, full-episode S1 replay. See design/TEST_SPEC.md, S1."""
 
 import hashlib
 import json

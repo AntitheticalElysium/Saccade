@@ -25,7 +25,7 @@ def mlp(sizes, act=nn.GELU):
 
 
 def out_map(x: Tensor, s: float) -> Tensor:
-    """Token scale (LOSSES principle 7): layer norm over the token's channels without affine, then C(z) = s tanh(z / s)."""
+    """Token scale (WORLD.md): layer norm over the token's channels without affine, then C(z) = s tanh(z / s)."""
     return s * torch.tanh(F.layer_norm(x.float(), x.shape[-1:]) / s)
 
 
@@ -929,7 +929,7 @@ class PlaceMemory(nn.Module):
     def sight(self, P: Percept, motion, prev_action, slots):
         """Each world cell's key [B, T, S, H hd] from what was sensed: its coarse token, whether the glimpse covered it,
         the lighting, the sensed step into the frame, the command before it (-1: none) and which cell it is. Detached
-        percepts: the encoder learns nothing from the memory (losses.stop_gradient)."""
+        percepts: the encoder learns nothing from the memory."""
         look = P.p.new_zeros(*P.p.shape[:2], N).scatter(-1, window(P.fix), 1.)[:, :, slots]
         frame = torch.cat([P.v.detach().float(), motion.float(), F.one_hot(prev_action + 1, self.actions + 1).float()], -1)
         p = P.p.detach()[:, :, slots].float()
@@ -1115,7 +1115,7 @@ def shortcut_levels(shape, k_max, bootstrap, device, gen=None):
 
 def shortcut_loss(den: Denoiser, x0, prev_action, memory, fix, episode, valid, pos, sc, bootstrap, start, levels=None,
                   noise=None, place=None, hidden=None):
-    """LOSSES G1, shortcut forcing, per frame [B, T] (mean over each frame's percept scalars, every scalar equal; ramp
+    """G1, shortcut forcing, per frame [B, T] (mean over each frame's percept scalars, every scalar equal; ramp
     weight w(tau) = 0.9 tau + 0.1 per element at its group's level). Rows `bootstrap` [B] bool train the self-consistency
     (bootstrap) term at a coarser step, the others the flow term at the finest step; before the bootstrap start (start
     False) the bootstrap rows contribute 0, as in both reimplementations. Physical (p, v) and glimpse levels are drawn
@@ -1250,7 +1250,7 @@ def pixel_nll(mean: Tensor, log_s: Tensor, pixels: Tensor) -> Tensor:
 
 class PixelDecoder(nn.Module):
     """Per-cell pixel likelihood shared by TSP and the fovea reconstruction: mean from a per-cell feature, log scale
-    (floored, PixelCNN++) from the lighting latent and the cell's screen position only (PERCEPTION, TSP noise model)."""
+    (floored, PixelCNN++) from the lighting latent and the cell's screen position only."""
 
     def __init__(self, cfg):
         super().__init__()
@@ -1287,7 +1287,7 @@ class TSP(nn.Module):
 
 
 class Outcome(nn.Module):
-    """Reward: a categorical over uniform bins of symlog(r) (LOSSES G3); a sampled bin decodes to the train-split mean of
+    """Reward: a categorical over uniform bins of symlog(r); a sampled bin decodes to the train-split mean of
     its rewards (buffer bin_value). Continuation: Bernoulli given (belief, percept, reward). The forecasts read the same
     trunk and layers with a learned mask in the percept's place, and one further reward layer per distance ahead
     (Dreamer 4's multi-token prediction, Eq. 9)."""
@@ -1319,7 +1319,7 @@ class Outcome(nn.Module):
         return self.trunk(torch.cat([belief, embed], -1))
 
     def bin_of(self, r: Tensor) -> Tensor:
-        """The LOSSES G3 bin of a raw reward (as saccade.eval.calib.reward_bin)."""
+        """The bin of a raw reward (as saccade.eval.calib.reward_bin)."""
         lo, hi = self.edges[0], self.edges[-1]
         return ((SYMLOG(r.float()) - lo) / (hi - lo) * self.bins).floor().long().clamp(0, self.bins - 1)
 
@@ -1339,7 +1339,7 @@ class Outcome(nn.Module):
 
 
 class Harmoniser(nn.Module):
-    """HarmonyDream: sum over groups of L_g / sigma_g + log(1 + sigma_g) (LOSSES principle 4). sigma_g is set, at every
+    """HarmonyDream: sum over groups of L_g / sigma_g + log(1 + sigma_g). sigma_g is set, at every
     training call, to the objective's stationary point for the group's running mean loss mu_g, sigma^2 = mu (1 + sigma)
     (HarmonyDream App. B), mu_g an exponential running mean at `rate` (DreamerV3's normalisers: 0.01, danijar/dreamerv3
     configs.yaml), started at the first loss; no gradient reaches sigma."""
@@ -1365,7 +1365,7 @@ class Record(nn.Module):
     """The spatial history (20261116_temporal_memory, tests 2-3): per periphery cell, a fixed S4D-Lin record of every
     channel of its own coarse token (Gu et al. 2022, S4D: A_n = -1/2 + i pi n for n < modes, B = 1, the S4D listing's
     bilinear step at dt), reset at episode starts; features = real then imaginary parts (channel-major, then mode).
-    Built from stop-gradient tokens: a denoiser input (LOSSES principle 7a). No parameters."""
+    Built from stop-gradient tokens: a denoiser input. No parameters."""
 
     def __init__(self, cfg):
         super().__init__()

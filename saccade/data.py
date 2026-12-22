@@ -1,8 +1,8 @@
-"""The corpus as training streams (saccade/design/CURRICULUM.md section 1).
+"""The corpus as training streams (saccade/design/WORLD.md, Training).
 
 A corpus is a store of episodes: manifest.json and memory-mapped shards (collect_support's format). A stream plays
 episodes in order in consecutive chunks; a chunk carries the previous P frames of its stream as context only. Per
-frame t (CURRICULUM section 1, alignment): the percept o_t arrives with the reward and termination of the transition
+frame t: the percept o_t arrives with the reward and termination of the transition
 t-1 -> t (0 / False at an episode's first frame); a_t is the action taken at t (0 at an episode's last frame, which has
 none: its output is never used, the next frame starts a new episode from the zero belief); prev_action = a_{t-1}
 (-1 at a first frame: DreamerV3's reset, a zero action input).
@@ -43,7 +43,7 @@ def episode_fields(ep: Episode) -> dict:
 
 def load_split(cfg) -> dict:
     """train / monitor / dev / final episode lists in manifest order. Monitor = a fixed fraction of train episodes chosen
-    by the sha256 of the episode id: the same for every run and seed (CURRICULUM, Budgets)."""
+    by the sha256 of the episode id: the same for every run and seed."""
     store, frac = cfg["data"]["corpus"], cfg["data"]["monitor_fraction"]
     out = {"train": [], "monitor": [], "dev": [], "final": []}
     for sh in range(len(manifest(store)["shards"])):
@@ -56,7 +56,7 @@ def load_split(cfg) -> dict:
 
 
 def fixation_prior(rng, shape) -> np.ndarray:
-    """Window centres uniform over the 49 positions of a 3x3 window on the 9x9 screen, HUD included (STEP_SPEC 7)."""
+    """Window centres uniform over the 49 positions of a 3x3 window on the 9x9 screen, HUD included."""
     return rng.integers(1, GRID - 1, size=(*shape, 2))
 
 

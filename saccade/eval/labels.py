@@ -1,4 +1,4 @@
-"""S0 step 1 (2026-10-27): simulator labels for a corpus split, for EVALUATION only (TEST_SPEC v1.1).
+"""S0 step 1 (2026-10-27): simulator labels for a corpus split, for EVALUATION only (TEST_SPEC.md, S0).
 
 Replays every dev episode of support-v2 exactly (artifacts/eda/replay.py) and records, per state s_0..s_T: player
 position / direction / light / sleep / health / food / drink / energy / inventory / achievements, and per entity kind

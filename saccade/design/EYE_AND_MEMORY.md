@@ -1,8 +1,7 @@
 # Saccade · The eye, memory and belief
 
-**Memory design revised 21 December 2026** (user and Claude), tested by Codex and canonical in `saccade/` since
-22 December ([AGENT.md](AGENT.md) decision 6 gives the exact form). It has not been trained from scratch yet: the next
-AP1 does that. The eye section is unchanged from the design of 18 December.
+Designed by the user and Claude, tested by Codex, canonical in `saccade/` ([AGENT.md](AGENT.md) decision 6 gives the exact
+form). It has not been trained from scratch yet: the next AP1 does that.
 
 ## Memory in one paragraph
 
@@ -37,7 +36,7 @@ how much an entry's age matters, is decided by each reader. No game fact or rule
    objectives. No new training signal, recall task, game fact or recency rule enters the agent.
 5. **Legible from the first read.** A read learns its output side first, so its first, diffuse reads must already
    carry signal. Each field is stored in the code its users already have. Raw evidence and freshly learned codes
-   failed for this reason (the 12-21 row below).
+   failed for this reason (How we decide).
 6. **Distinguish sensing, recalling and imagining.** Dreams read private copies and never write factual entries.
    One observation read twice is not two pieces of evidence.
 7. **Present from the start.** Memory develops with the agent in AP1, as the hippocampus matures through use. It
@@ -73,9 +72,8 @@ One entry per world and step, written once the step's evidence exists:
 - the sensed periphery tokens, the glimpse with its fixation, and lighting;
 - sensed motion and the learned place code;
 - the action taken;
-- the observed reward and termination, in the categorical code the reward head predicts. This field is a
-  scaffold for testing; it is removed once Mamba learns the outcome from its own stored state (user, 21 December);
-- Mamba's state after the step, which already carries the outcome because reward and termination enter its input;
+- Mamba's state after the step, which carries the observed outcome because reward and termination enter its input. A
+  separate field for the outcome added nothing (`20261221_phase5`), so there is none;
 - time and life.
 
 There is no belief-at-encoding field and no event type. On death, commit pending entries and reset the body,
@@ -87,7 +85,7 @@ discontinuity. A new world starts a new store. A dream reads a private overlay.
 **Write.** Every step appends one entry. In training, the denoiser's part comes from the scored pass itself, so it is
 computed at that frame's noise level. The level is stored with the entry as a fact and the reader adds its log to the
 score; in life and dreams it is constant. This isn't write strength: nothing about the step's content or importance sets
-it. The scored pass has already recalled, so an entry also carries some of what was recalled (the 12-22 row below).
+it. The scored pass has already recalled, so an entry also carries some of what was recalled.
 
 **Read.** Consumer `c` asking at step `t` weighs every eligible entry `i` by its own similarity and normalizes:
 
@@ -96,19 +94,19 @@ weight(c, t, i) ∝ similarity_c(q_c(t), k_c(i))        answer = Σ_i weight(c, 
 ```
 
 - **Denoiser:** one query per cell; its key draws on the place code and the entry's age, and its value is that
-  cell's tokens. Mixed heads, as in Phase 2 and the request-context run: softmax heads, and stick-breaking heads,
+  cell's tokens. Mixed heads: softmax heads, and stick-breaking heads,
   where the newest entry the query accepts takes the weight first
   ([Tan et al. 2025](https://arxiv.org/abs/2410.17980)). Stick-breaking is recency gated by content, inside the
   reader; it added 5.7 and 4.8 points on revision; its cost behind obstructions is unresolved (lower bound −1.43).
   Restricting candidates to the same place stays as a shortcut for cost.
 - **Mamba:** one query per step from its residual stream before mixer 4, with the normalized positive kernel
   (eight channels): with Mamba's own stored state as the value it beat softmax clearly (4.5% against 0.7% over no
-  history, Codex). Its value can draw on any field, including its own stored state and the observed outcome. Whether
-  the percept or the action token asks is open; the two were equal within noise. The kernel read can be kept as an
-  associative table (8 × 256 for the outcome read, equal to the row read within 9 × 10⁻⁸).
+  history, Codex). Its value is that state's view of the next step. Asking from the percept or from the action token was
+  equal within noise. The kernel read is kept as an associative table (8 × 256), equal to reading the rows within
+  2.7 × 10⁻⁷.
 - **Later:** the eye, the motor (value from the action field) and the value function (returns, in AL1).
-- An explicit empty answer is an option per reader, kept only where it helps: the denoiser's reader works with
-  one; Phase 3's reader closed with one.
+- An explicit empty answer is an option per reader, kept only where it helps: the denoiser's softmax heads have one.
+  Mamba's read has none: with one, an earlier form learned to answer nothing (`20261218_memory_in_belief`).
 
 **Time.** The store keeps each entry's time; each reader decides what to do with it. The denoiser has a learned clock on
 log age, so its resolution falls with age as the brain's time cells' does
@@ -200,8 +198,10 @@ location statistic can solve some questions without retrieving a particular even
 
 Keep the current acuity and predictive eye. Give equal weight to visual and joint reward/continuation
 credit. Teach continuously in shadow, start uniform, then use 80% learned looks after qualification and
-the learned distribution in use. Compare with uniform and the incumbent on their own histories. Rebuild
-rehearsal and calibration under a coherent model version. Track exposure separately from objective weights.
+the learned distribution in use. Compare with uniform and the incumbent on their own histories. Track exposure
+separately from objective weights. The first fit's sites stay as half of every later fit, and its scale stays too: on
+world 1 at 23 M frames, dropping both gained nothing (`20261222_saccade_audit`). What limits the eye there is the noise in
+a single credit draw: a head trained on three times the labels per site explained only 3% and 7% of it.
 
 After memory helps reproducibly, compare two feasible sharp looks at one real moment. Replay the same
 actions and subsequent observations with matched noise and separate writes, retrievals and beliefs.
@@ -210,15 +210,29 @@ including later lives for sensory prediction. Motor returns end at death.
 
 ## How we decide
 
-| Phase | Required evidence |
-|---|---|
-| 1 · Locate the error | [Completed](../../artifacts/experiments/20261217_phase1_evidence/RESULTS.md). Old-only viewpoints and mixed values both contributed stale evidence. |
-| 2 · Memory in the world | [Partial pass](../../artifacts/experiments/20261218_phase2/RESULTS.md). The world revised current predictions across views, 14 points above the four-store blend. Its softmax-only reader still trailed the newest sighting by 13.5 points: its weight on new evidence followed their share of sightings. The world's present task never needs a particular earlier visit, because the newest clear sighting is right by construction, so encounter recall is reported, not required. [Capability reader](../../artifacts/experiments/20261218_capability_reader/RESULTS.md), same locked test: +2.95 over Phase 2's reader, which narrowly fails its 98⅓% bound [−0.24, +6.14]; all guardrails pass. The stick-breaking heads added 5.7 points. The belief at encoding, added to shared keys without a gate from the request's state, cost 7.1 points and gave no recall. Without it the reader reaches 77.7% on changes (newest 81.2%), keeps 96.9% behind obstructions (newest 88.5%) and lowers ordinary-frame error below the blend, as the plain mean also does. [Request-context run](../../artifacts/experiments/20261218_request_context/RESULTS.md), 96 fresh worlds, no rehearsal, the whole request from the reader's state: +11.0 over Phase 2's reader (locked pass); the belief at encoding costs nothing within 1 point against the same reader without it (pass, at the bar on changes), though the trained reader keeps the belief term (withholding it at test gains 1.5 points). Use of the belief was not shown: the rehearsal control taught neither arm to recall, so it cannot separate an unusable belief from an unlearnable need, and under that unmet rehearsal the belief arm lost 5.7 points of revision. Stick-breaking heads +4.8 without the belief; removing rehearsal +3.0. Newest still leads where updated sightings are under 5% (−6.3), and the learned output projections write the awake appearance into sleep onsets, because reader training excluded every stationary frame ([audit](../../artifacts/experiments/20261218_request_audit/RESULTS.md)). Stick-breaking's cost behind obstructions is unresolved (lower bound −1.43). |
-| 3 · Memory in belief | Allow one recall, deny subsequent access and isolate lasting effects through Mamba. Test calibration and repeated recall. Judge recall of particular encounters here, where the belief can need it. [First run](../../artifacts/experiments/20261218_memory_in_belief/RESULTS.md), packed with the Phase 2 fix (Mamba fine-tuned under AP1's own losses, one read before mixer 4, zero-initialised projection, 1,800 updates, 96 fresh worlds): no use learned. Read on, off, shuffled, and the informative earlier-life transition forced into every head agree within 0.1 point, on the panels and on Codex's 752 cross-life counters. Early on every head read, half the weight on earlier lives; by update 600 the two softmax heads and one stick-breaking head had closed and the other copies the newest readable transition (97.3% over all 96 worlds, Codex's audit). Continued Mamba training alone cost 2.0 points on the cross-life counter and raised sleep-onset error. The world's reader trained on every frame cut the sleep-onset overwrite by 27% (still 2.6× the empty read) with revision intact. |
-| 4 · Memory and gaze | Change the earlier memory and measure the next look. Change that look and measure its later benefit through the actual write and read. |
-| Memory content, 12-19 to 12-21 | Codex's outcome read on Mamba's forecast features beat a matched fit by 12.6% ([results](../../artifacts/experiments/20261221_ap1_decision/RESULTS.md)). Two thirds of the gain is on damage: mostly a per-world estimate of how dangerous life is, from the player and the damage law; learned addressing adds about 10% ([readings](../../artifacts/experiments/20261221_memory_readings/readings.json)). Phase 3's value projection never trained: its reward column grew late, after the heads had closed. Codex's matched factorial inside Mamba, preliminary and one seed, each against its own no-memory fit: outcome categories 0.1291 against 0.1413; Mamba's own post-step state with a learned reading 0.1316, about 80% of that gain; a plain softmax over rows 0.1303; keys from sensory content and action 0.1303; Phase 3's reader with raw evidence 0.1564 and with outcome categories only 0.1437, both worse than none; learned codes of reward and termination and sensory content alone, no gain ([study](../../artifacts/experiments/20261221_shared_memory/PLAN.md)). The trained read grouped steps by what follows: moving, danger, achievements, going to sleep ([organization](../../artifacts/experiments/20261221_memory_readings/organization.json)). |
-| 5 · This design | Asked for: (1) one live store read by the denoiser (softmax and stick-breaking heads) and Mamba (positive kernel, learned value from its own post-step state), trained together with the world and Mamba under ordinary losses, against each reader alone; neither loses beyond a declared tolerance, and each keeps its gain on Phase 2's revision test and the cross-life outcome forecast in all four law conditions. (2) Mamba's value from its own state alone, and with the observed-outcome scaffold. (3) Equal writes, entry age available to both readers' keys. (4) Spatial revision, obstruction, sleep onsets, ordinary frames, denied and misleading memory, the visual guard, cost and exact resume. (5) From scratch in AP1: intact, denied and earlier-lives-cut reads at every 2.56M frames. **[Compatibility passed on a continuation](../../artifacts/experiments/20261221_phase5/RESULTS.md)** (Codex, 12-21). The run continued the law-control parent of world 1 with pretrained readers: 411 updates on the first 768 steps of 216 balanced worlds, perception and eye frozen. It tests sharing, not development; (5) is untested. Mamba stores its layer-3 command state as the key and its layer-3 view of the next step as the value. Spatial entries come from a separate unweighted pass at 7/8 signal. Results: both readers together match the spatial reader alone on revision (82.34%, the same 576 cases) and the belief reader alone on the forecast (0.14519 against 0.14527, 3.3% better than spatial only). No interference and no synergy: two copies of the store would score the same, so one store rests on simplicity. The outcome scaffold adds nothing (+0.00009 nats): remove it. The one-step misleading-belief test failed. On 48 new roots, cutting earlier lives costs 0.0042 nats and permuting them within lives 0.0005: mostly what kind of world this is, about a tenth binding, no single-event recall. Mixed against softmax-only heads: +2.39 points on changes, −0.65 behind obstructions (lower bound −1.56, inside the predeclared 2 points, not the earlier 1) and +0.95% ordinary-frame error [0.07%, 1.92%]. Mamba's learned age exponent ended at 0.0037 (unused); its age-free kernel spreads weight by age as a uniform read would, within 3% per age bin ([reading](../../artifacts/experiments/20261221_memory_readings/recency_kernel.json)). The continuation itself cost 2.30 revision points against the parent, equally with the spatial reader alone (world −1.30, reader −1.13); a quarter learning rate left −1.74. Sleep: average unresolved, rare bad draws, keep the S1 tail check. Exact resume across the 64→256 switch and 201 deaths after pinning seven Mamba-3 kernel configurations. Untested: reads across fields (each reader read only its own), dreams. **The prerequisites it left:** (a) a respawn frame without simulator positions: the inherited eligibility flag used the true respawn, cutting 376 of 6,467 later lives (5.8%) from earlier-life spatial reads. Settled by the clear home cell (Experience), to be built with the corpus. (b) Full AP1 under 14 h, (c) a faster spatial scan, (d) pinned kernels in the resume contract and (e) replacing the four stores: done 12-22, next row. (f) The from-scratch checks of (5) inside AP1: open. |
-| Runtime and canonical form, 12-22 | [Codex's runtime study](../../artifacts/experiments/20261221_memory_runtime/RESULTS.md) and [the canonical code](../../artifacts/experiments/20261222_memory_canonical/README.md). **One-pass writer,** matched 411-update fine-tunes against a separate clean pass: changed places +0.56 [−0.35, 1.56], obstruction equal, 16% less time; ordinary error +2.30% [0.14, 5.46] on the first 192 targets (over the 1% guard) and −0.18% [−0.39, 0.03] on 3,072 added afterwards; sleep onsets +4.16% [−0.36, 10.48], unresolved. The old learned write strength made it worse (+2.02% periphery error against +1.39%). Echo: without recall while writing, +1.09 [0.65, 1.61] on changes, +0.16% ordinary error. **Time:** Mamba gains at most 0.022% of the forecast loss from any of four time codes; the denoiser loses 2.69 points on changes without its clock. **Table:** equal to the row read within 2.7 × 10⁻⁷. **Canonical against Codex's code** on his weights: reads and outputs within 0.3%, gradient within 0.5%. All of this is on continuations. Open: quality and time on the real corpus, learning from scratch, dreams, and whether the echo grows over a full run. |
+**What is known.** All of it comes from continuations of world 1; each line's numbers are in its folder.
+
+| Question | Answer | Source |
+|---|---|---|
+| Does the world use the memory to revise a place that changed? | Yes. Stick-breaking heads add about 5 points; what they cost behind obstructions is unresolved | `20261218_phase2`, `20261218_capability_reader`, `20261218_request_context` |
+| Can one store serve the denoiser and Mamba? | Yes, without interference and without synergy. One store rests on simplicity | `20261221_phase5` |
+| What does Mamba's read give? | Mostly what kind of world this is, above all how dangerous; about a tenth is tied to what happened when. No recall of a single event | `20261221_ap1_decision`, `20261221_memory_readings`, `20261221_phase5` |
+| What must a value be? | Something its reader can already read: raw evidence and new codes left the read worse than none | `20261221_shared_memory` |
+| Can the scored pass write the store? | Yes: revision and obstruction hold, 16% less time. A small echo of what was just recalled remains | `20261221_memory_runtime` |
+| Does Mamba's read need an age term? | No (under 0.03% of its loss). The denoiser's does: 2.7 points on changed places | `20261221_memory_runtime` |
+| Does the canonical code match the tested one? | Within 0.3% on outputs, 0.5% on gradients | `20261222_memory_canonical` |
+
+**What is not known:** learning from scratch, dreams, recall of a particular event, quality and time on the persistent corpus,
+whether the echo grows over a full run, and rare bad draws at sleep onset.
+
+**What the next AP1 must show.** At every checkpoint, the store intact, emptied, and cut to the present life:
+- **the world:** places that changed, places behind obstructions, sleep onsets, ordinary frames;
+- **the belief:** the forecast of outcomes across lives, under each law;
+- **the cost** in time, and an exact resume.
+
+**After it:**
+- **Memory and gaze.** Change the earlier memory and measure the next look. Change that look and measure its later benefit
+  through the actual write and read.
 
 Predeclare tests and controls. Keep learning and scoring separate. A supplied answer, a fitted probe or
 an artificial comparison can locate a failure. State exactly what remains untested. Stop to discuss

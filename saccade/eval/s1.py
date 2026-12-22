@@ -1,4 +1,4 @@
-"""S1: AP1's dissection after training (design/AP1_S1.md). DEV split for readings; 400 TRAIN episodes for probe fitting;
+"""S1: AP1's dissection after training (design/TEST_SPEC.md, S1). DEV split for readings; 400 TRAIN episodes for probe fitting;
 simulator labels for evaluation only.
 
 1. What the percept tokens keep: a per-cell probe (probe.py's definition) on the cell's periphery token and the lighting
@@ -210,7 +210,7 @@ def retention(dv, kp):
 
 
 def perception_blocker(trained, untrained, reference=None):
-    """TEST_SPEC S3.2 (perception), per kind on rings 1-2, day and night: a kind's recall or precision more than 0.10
+    """TEST_SPEC.md S1.1, per kind on rings 1-2, day and night: a kind's recall or precision more than 0.10
     below the pixel reference at acuity 3, or below the untrained copy by > 0.02 beyond 3 SE (means of the probe seeds)."""
     ref = reference if reference is not None else json.loads(
         (ROOT / "artifacts/eda/system_design_v1/acuity/acuity_precision.json").read_text())["results"]["3"]

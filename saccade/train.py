@@ -1,4 +1,4 @@
-"""AP1's training (saccade/design/AGENT.md; CURRICULUM.md; LOSSES.md): one-step world training on episode streams with
+"""AP1's training (saccade/design/WORLD.md; AGENT.md): one-step world training on episode streams with
 carried Mamba state (truncated backpropagation), diffusion forcing over chunks with an 8-frame context prefix, and
 harmonised groups G1 (next percept, shortcut forcing), G2 (TSP, fovea reconstruction), G3 (reward, continuation) and G4
 (their forecasts). The predictive eye (saccade/predictive_eye.py) chooses each target frame's glimpse, taught throughout
@@ -100,7 +100,7 @@ def bootstrap_rows(cfg, world_seed, update) -> np.ndarray:
 
 
 def set_reward_values(model: M.M0, episodes):
-    """LOSSES G3: a sampled bin decodes to the mean of the train-split rewards falling in it (bin centre if none)."""
+    """A sampled bin decodes to the mean of the train-split rewards falling in it (bin centre if none)."""
     r = torch.as_tensor(np.concatenate([D.episode_fields(e)["rewards"].numpy() for e in episodes]))
     out = model.outcome
     k = out.bin_of(r.to(out.edges.device))
@@ -119,7 +119,7 @@ def set_location(model: M.M0, cfg):
 
 
 def lr_factor(frames: float, cfg) -> float:
-    """Linear warm-up, then cosine to min_lr_ratio, both indexed by frames seen (CURRICULUM, Budgets)."""
+    """Linear warm-up, then cosine to min_lr_ratio, both indexed by frames seen."""
     o, total = cfg["optimizer"], cfg["p1"]["frames"]
     if frames < o["warmup_frames"]:
         return frames / o["warmup_frames"]
@@ -180,7 +180,7 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, cfg, bootstrap, update, re
         bp, cells = b_pred[:, P:], M.window(fix[:, P:])
         pix = M.cell_pixels(M.crop(t["frames"][:, P:], fix[:, P:]))
         vs = Pc.v.detach()                                               # the scale's lighting input (the mean never reads it)
-        mt, st = model.pixels(model.tsp.predict(bp, Pc.p, Pc.v, cells), vs, cells)   # LOSSES G2: the mean by squared
+        mt, st = model.pixels(model.tsp.predict(bp, Pc.p, Pc.v, cells), vs, cells)   # G2: the mean by squared
         mr, sr = model.pixels(model.tsp.reconstruct(Pc.g, Pc.v, cells), vs, cells)   # error, the scale by the NLL at the
         y = pix.float() / 127.5 - 1                                                  # detached mean (Stirn et al. 2023)
         tsp, rec = (mt.float() - y).square().mean(), (mr.float() - y).square().mean()
@@ -213,7 +213,7 @@ def p1_losses(model: M.M0, chunk: dict, carry, cache, cfg, bootstrap, update, re
 
 
 def groups(terms: dict) -> dict:
-    """LOSSES terms table: G1 next percept; G2 grounding (TSP, fovea reconstruction); G3 consequences; G4 their forecasts
+    """G1 next percept; G2 grounding (TSP, fovea reconstruction); G3 consequences; G4 their forecasts
     before the frame. The scale network's term (noise) and the movement head's reach only their own weights: outside."""
     return {"G1": terms["g1"], "G2": terms["tsp"] + terms["rec"], "G3": terms["reward"] + terms["cont"],
             "G4": terms["reward_forecast"] + terms["cont_forecast"]}
@@ -256,7 +256,7 @@ def monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
 
 @torch.no_grad()
 def _monitor(model: M.M0, cfg, episodes, n_windows=None) -> dict:
-    """The fixed held-out reading (CURRICULUM, Budgets): the flow term of G1 (ramp-weighted x-space error) on the target
+    """The fixed held-out reading: the flow term of G1 (ramp-weighted x-space error) on the target
     frame of fixed windows at every finest-grid signal level (8 context frames at the context signal level), fixed noise
     draws, fixed fixations; beliefs and the spatial history from each episode's start; the store written over the whole
     episode in 64-frame chunks in their context role (as in life), every window's frames reading it at each level. Also

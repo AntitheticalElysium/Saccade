@@ -196,12 +196,12 @@ location statistic can solve some questions without retrieving a particular even
 
 ## Eye and learning
 
-Keep the current acuity and predictive eye. Give equal weight to visual and joint reward/continuation
-credit. Teach continuously in shadow, start uniform, then use 80% learned looks after qualification and
-the learned distribution in use. Compare with uniform and the incumbent on their own histories. Track exposure
-separately from objective weights. The first fit's sites stay as half of every later fit, and its scale stays too: on
-world 1 at 23 M frames, dropping both gained nothing (`20261222_saccade_audit`). What limits the eye there is the noise in
-a single credit draw: a head trained on three times the labels per site explained only 3% and 7% of it.
+Keep the current acuity and predictive eye. Give equal weight to visual and joint reward/continuation credit. Teach
+continuously in shadow, start uniform, then use 80% learned looks after qualification and the learned distribution in
+use. Compare with uniform and the incumbent on their own histories. Track exposure separately from objective weights.
+The first fit's sites stay as half of every later fit, and its scale stays too: on world 1 at 23 M frames, dropping
+both gained nothing (`20261222_saccade_audit`). Neither did a new head trained on three times the labels per site.
+Whether the credit's noise or the head's inputs limit the eye there is open.
 
 After memory helps reproducibly, compare two feasible sharp looks at one real moment. Replay the same
 actions and subsequent observations with matched noise and separate writes, retrievals and beliefs.

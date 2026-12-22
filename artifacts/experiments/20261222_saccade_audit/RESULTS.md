@@ -28,7 +28,7 @@ same weights.
 sites stay as half of every later fit. By 23 M frames the credits are 5.5 times larger, the fit's loss is 5-10 times its first value
 and the gradient clip is always active. This could hold the eye back, and could explain why no candidate passed after 15 M frames.
 
-**The competing explanation.** One credit draw is mostly noise, so no scale would help.
+**The competing explanation.** Something other than the scale limits the head, such as noise in each credit draw, so no scale would help.
 
 **The test** (`credit_bank.py`, `credit_scale.py`): world 1 at 23.04 M frames, frozen; 5,120 fresh sites from 1,010 episodes, each
 labelled at 12 windows. The run's candidate continues for 2,000 steps under each scale, with and without the first cohort. The control
@@ -45,10 +45,10 @@ is a new head trained on three times the labels per site. All are read on episod
 - **The equal weight held.** The credits grew together: 5.54-fold for the outcome, 5.60-fold for the visual.
 - **Rescaling gains nothing.** Current scale without the cohort, minus the run's own form: −0.09 [−0.20, +0.01], both credits summed
   in units of their size.
-- **The limit is the credit's noise.** The control explains no more of the outcome, and only 7% of the visual. 1% of the sites hold
-  more than half of the squared credit.
-- **Left as it is.** The new head's visual gain (+0.06 [+0.02, +0.20] in the same units) says more labels per site might help the
-  visual half a little. Its total isn't better, so it isn't a reason to change AP1.
+- **The scale isn't what limits the eye.** The control, free of the old scale and cohort and with more labels, isn't better either:
+  −0.03 [−0.19, +0.16] in total, −0.09 [−0.20, +0.02] on the outcome, +0.06 [−0.05, +0.20] on the visual.
+- **What does limit it is open.** The credit is heavy-tailed: 1% of the sites hold more than half of its square, which fits a limit set
+  by noise. But every head read the same features, so a limit in what the head can see isn't excluded.
 
 One world and one checkpoint. It doesn't test a scale that had followed the world from the start, nor what the looks do to the world's
 learning.

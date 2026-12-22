@@ -143,9 +143,19 @@ systemd-run --user --unit=saccade-p1-world1 --working-directory="$PWD" -p Memory
 
 ## Kept for later
 
-- **The denoiser's record at 1/16 noise** (the user, 12-06, for the canonical recipe). Left out when AP1 was built on 12-10, without
-  a recorded decision. Its one run didn't reduce the ghosts lost in self-fed dreams (33.5% to 39.2%, difference +0.046
-  [−0.053, +0.166]), but that run also changed the corpus (`20261206_ap1_pacman_v4`). Reopen with dreams.
+- **Noise on the denoiser's record.** The record is the one input from the past that training always sees clean and a dream builds from
+  generated frames. In Craftax it carried 94% of the creatures lost in dreams (`20261119_s2`), so noise was meant to steady dreams (the
+  user, 12-06, at 1/16). Left out when AP1 was built on 12-10, without a recorded decision. No tried form has helped:
+  - **the world's own estimates, Craftax, 4,000 updates:** it leaned on the record less and lost creatures faster
+    (`20261120_switching_dissection`);
+  - **the world's own errors, or 1/8 noise, Pac-Man, 128-320 updates:** no better than clean training
+    (`20261205_dynamic_record`, `20261205_pacman_rollout_cause`);
+  - **full training noise, Pac-Man, from scratch:** steering fell from 32 to 10 of 96, and the last motion could be read from the record
+    1% of the time instead of 94% (new data came with it; `20261206_ap1_pacman_v3`, `20261206_pacman_census`);
+  - **1/16, Pac-Man, from scratch:** ghosts lost in dreams 33.5% to 39.2%, +0.046 [−0.053, +0.166] (new data came with it;
+    `20261206_ap1_pacman_v4`).
+
+  Never tried: small noise alone, from scratch, in Craftax. Reopen with dreams.
 - **Weighting cells by how much the action changes them** (CAER). Undecided. In matched continuations it raised Pac-Man starts with both
   commands right from 33 to 42 of 96; in Craftax its paper form helped coal counts (+13 points) and more than doubled false stone changes (5.2% to
   13.3%) (`20261206_steering_culprit`).

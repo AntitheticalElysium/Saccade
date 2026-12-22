@@ -59,6 +59,21 @@ expect("recalls old places, but spoils what was in view", r["verdict"], "harm")
 r = verdict(error(full[partner], average, average, full))
 expect("brings back the wrong maze", r["verdict"], "harm")
 
+back, near_view = p["cell_label"] == J.RETURN, p["cell_angle"] < J.SIMILAR
+flat = np.ones((n, 4)) + rng.normal(0, .05, (n, 4))                       # Codex's two (20261223_ap15_review/maze.py), under noise
+off, familiar = flat.copy(), flat.copy()
+off[back] += [0, -.1, .1, .1]
+familiar[back & near_view, 0] -= .4
+familiar[back & ~near_view, 0] += .2
+expect("beats other contents, but no memory at all is better", verdict(off)["verdict"], "harm")
+r = verdict(familiar)
+expect("good on familiar views, 20% worse from other directions", r["verdict"], "harm", f"from other directions: {r['from other directions']}")
+r = verdict(error(full, average, average, full[partner]))
+print(f"        the perfect copier, from other directions only: {r['from other directions']}")
+turned = np.where((back & ~near_view)[:, None, None], average + .5 * (today - average), full)
+r = verdict(error(turned, average, average, full[partner]))
+expect("a copier that also adapts what it recalls", (r["verdict"], r["from other directions"]), (("gain", "gain"),))
+
 for f in (.01, .02, .03, .05, .1, .2, .4):                                   # the smallest real gain it can see: a diluted copy, under a model's own noise
     r = verdict(error(average + f * (full - average) + noise(.1), average + noise(.1), average + noise(.1), average + f * (full[partner] - average) + noise(.1)))
     s = r["long returns"]["saved against average contents"]["all"]

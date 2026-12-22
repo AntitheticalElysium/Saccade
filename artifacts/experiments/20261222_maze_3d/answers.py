@@ -8,11 +8,13 @@ Real history from the start, uniform looks. Per pair of mazes (they lend each ot
              instruction was given; at every step all six commands. So "had it been asked for g" and "had it done a" are the model's own beliefs
   recall     each panel frame's coarse tokens, denoised from every signal level, with its own memory; none; its own places, ages and keys
              holding average contents (of 16 training mazes, by patch of the screen); the same holding the other maze's. recall_drawn: from pure noise
+  parts      its own memory again; with the screen record emptied; and with a memory written by a pass that recalled nothing
+  distance   log (distance read from a token / true distance), of the real token and of the one drawn from pure noise
   move       the movement head's medians for each command. move_prompt: with another object asked for since the instruction was given
   draw       the frame after each command, drawn at the place the movement head gives, against the true pictures after each
   count      the chance of a reward before the next frame is seen, for each object asked for
 """
-import copy, sys, tempfile
+import copy, sys
 from pathlib import Path
 
 import numpy as np
@@ -71,8 +73,8 @@ def believe(model, c, emb, colours):
     return out, torch.stack(reward), new
 
 
-def write(model, cfg, c, Pe, record, bp, gen):
-    """Both mazes' stores over their whole length, in the context role."""
+def write(model, cfg, c, Pe, record, bp, gen, silent=False):
+    """Both mazes' stores over their whole length, in the context role. silent: the pass that writes recalls nothing."""
     den, k, tc = model.denoiser, model.denoiser.k_max, cfg["shortcut"]["context_signal"]
     L, st = c["first"].shape[1], den.place.store(2, P + c["first"].shape[1], DEV, blank=P)
     for a in range(0, L, 64):
@@ -80,6 +82,11 @@ def write(model, cfg, c, Pe, record, bp, gen):
         ok, j = (j[None] >= 0).expand(2, -1), j.clamp(min=0)
         cc = {**{q: c[q][:, j] for q in ("position", "episode", "world", "first", "prev_action", "fixation")}, "valid": ok}
         run = den.place.run(st, M.Percept(*(z[:, j[P:]] for z in (*Pe.parts(), Pe.fix))), cc, P)
+        if silent:
+            n = ok.shape[1]                                              # the same rows, asked for by frames of no world: nothing to read
+            row = torch.arange(st.t - P, st.t - P + n, device=DEV).expand(2, -1).flatten()
+            lane, none = torch.arange(2, device=DEV).repeat_interleave(n), torch.full((2 * n,), -1, device=DEV)
+            run.index = st.candidates(lane, row, cc["position"].flatten(0, 1), none, cc["episode"].flatten(), st.t + n - P)
         z = tuple(q[:, j] for q in Pe.parts())
         z = tuple(q.to(o.dtype) for q, o in zip(M.context_noise(tuple(q.float() for q in z), tc / k, gen), z))
         code = torch.full(ok.shape, M.shortcut_code(tc, k.bit_length() - 1, k), device=DEV)
@@ -151,12 +158,13 @@ class Asker:
 @torch.no_grad()
 def answer(model, cfg, p, pairs=None):
     split = D.load_split(cfg)
-    dev = {D.episode_fields(e)["episode_id"]: e for e in split["dev"]}
+    dev = {D.episode_fields(e)["episode_id"]: e for k in ("dev", "final", "turns") for e in split[k]}
     mazes = [dev[f"maze-v2:{g}:{j}"] for g, j in p["mazes"]]
     den, k = model.denoiser, model.denoiser.k_max
-    out = {"recall": np.full((len(p["cell_maze"]), 4), np.nan, np.float32), "recall_drawn": np.full((len(p["cell_maze"]), 4), np.nan, np.float32),
-           "move": np.full((len(p["move_maze"]), 6, 3), np.nan), "move_prompt": np.full((len(p["move_maze"]), 6, 3), np.nan),
-           "draw": np.full((len(p["draw_maze"]), 6, 6), np.nan), "count": np.full((len(p["count_maze"]), OBJECTS), np.nan)}
+    forked, blank = "move_maze" in p, lambda key, *shape: np.full((len(p[f"{key}_maze"]), *shape), np.nan)
+    out = {"recall": blank("cell", 4), "recall_drawn": blank("cell", 4), "parts": blank("cell", 3), "distance": blank("cell", 2)}
+    if forked:
+        out |= {"move": blank("move", 6, 3), "move_prompt": blank("move", 6, 3), "draw": blank("draw", 6, 6), "count": blank("count", OBJECTS)}
     average, checks = 0, {}
     train = [e for e in split["train"]][:: max(1, len(split["train"]) // 16)][:16]
     for i in range(0, len(train), 2):                                    # what an average memory holds, by patch of the screen
@@ -184,6 +192,7 @@ def answer(model, cfg, p, pairs=None):
             same = max(near(as_done[m, torch.arange(L - 1), 1 + goal[m][:-1]], as_done[m, :, 0]) for m in range(2))
             checks["asked for the real object, against the real belief"] = max(checks.get("asked for the real object, against the real belief", 0), same)
             st = write(model, cfg, c, Pe, record, bp, gen)
+            quiet = write(model, cfg, c, Pe, record, bp, torch.Generator(DEV).manual_seed(n), silent=True)
             mean, swapped = copy.copy(st), copy.copy(st)
             mean.value, swapped.value = average[:, None, None].expand_as(st.value).to(st.value.dtype).contiguous(), st.value.flip(1)
             ask = Asker(model, cfg, c, Pe, record, bp, st)
@@ -204,6 +213,19 @@ def answer(model, cfg, p, pairs=None):
                         out["recall"][r, a] = (x.unflatten(0, (f, k)) - true[:, None]).square().mean((1, -1)).cpu().numpy()
                         x = ask.draw(ask.window(fill(m, f), t), seed(), store, fill(source, f), fill(world, f))
                         out["recall_drawn"][r, a] = (x - true).square().mean(-1).cpu().numpy()
+                        if a == 0:
+                            far = SP.point(c["position"][m, t])[..., 3].log()
+                            out["distance"][r] = torch.stack([model.distance(q).float() - far for q in (true, x)], -1).cpu().numpy()
+                    out["parts"][r, 0] = out["recall"][r, 0]
+                    for a, store in ((1, st), (2, quiet)):
+                        w = ask.window(fill(m, f * k), t.repeat_interleave(k))
+                        if a == 1:
+                            w["record"] = torch.zeros_like(w["record"])
+                        z, s = ask.noised(w, torch.arange(k, device=DEV).float().repeat(f), seed(), same=k)
+                        x, _ = ask(w, z, M.shortcut_code(s.long(), ask.e, k), store, fill(m, f * k), fill(1, f * k))
+                        out["parts"][r, a] = (x.unflatten(0, (f, k)) - true[:, None]).square().mean((1, -1)).cpu().numpy()
+                if not forked:
+                    continue
                 # --- move: every command, as asked and had another object been asked for
                 rows, since = on("move"), torch.cummax(torch.where(new[m], torch.arange(L, device=DEV), 0), 0)[0]
                 for part in np.array_split(rows, max(1, len(rows) // 32)):
@@ -262,9 +284,9 @@ def main():
         model.load_state_dict(ck["model"])
     pairs = 2 if rehearse else int(sys.argv[4]) if len(sys.argv) > 4 else None
     out = answer(model.to(DEV).eval(), cfg, p, pairs)
-    path = Path(tempfile.mkdtemp()) / "answers.npz" if rehearse else Path(sys.argv[3])
-    np.savez_compressed(path, **out)
-    print({k: (v.shape, f"answered {100 * np.isfinite(v).any(tuple(range(1, v.ndim))).mean():.1f}%") for k, v in out.items()}, path)
+    if not rehearse:
+        np.savez_compressed(sys.argv[3], **out)
+    print({k: (v.shape, f"answered {100 * np.isfinite(v).any(tuple(range(1, v.ndim))).mean():.1f}%") for k, v in out.items()})
 
 
 if __name__ == "__main__":

@@ -4,7 +4,10 @@
 
 ANSWERS holds any of these, one row per row of the panel:
   recall [cells, 4]        the error of each cell of the frame, drawn with: its own memory; none; average contents; another maze's contents
-                           (the maze it is paired with, 2i and 2i + 1), everything else equal. Further recall_NAME arrays are reported, never judged
+                           (the maze it is paired with, 2i and 2i + 1), everything else equal. Further recall_NAME arrays are reported, never judged.
+                           On the panel of whole turns, the judged cells are those last in view 9 to 64 steps ago
+  parts [cells, 3]         reported: with its own memory; and the screen record emptied; and a memory written by a pass that recalled nothing
+  distance [cells, 2]      reported: log (distance read from the token / true), of the real token and of one drawn from pure noise
   move [forks, 6, 3]       the motion predicted for each command from the recorded past: forward, left (metres), turn to the left (radians)
   move_prompt              the same with another prompt on the picture's frame
   draw [drawn, 6, 6]       the error of the picture predicted for command a (row) against the true picture after command b (column)
@@ -43,21 +46,46 @@ def above(r, least=1e-9):
     return min(r["all"][1], r["9x9"], r["15x15"]) > least
 
 
-def recall(p, e):
+def recall(p, e, turns=False):
     label, maze, large = p["cell_label"], p["cell_maze"], p["cell_size"] == 15
-    back, similar, thing = label == RETURN, p["cell_angle"] < SIMILAR, p["cell_on_object"] >= 5
+    back, similar, thing = label == (MIDDLE if turns else RETURN), p["cell_angle"] < SIMILAR, p["cell_on_object"] >= 5
 
     def saved(m):
         return {"cells": int(m.sum()), "error with its own": float(e[m, 0].mean()), **{f"saved against {a}": tested(e[m, i + 1] - e[m, 0], maze[m], large[m]) for i, a in enumerate(ARMS)}}
+    if turns:                                                            # what was in view as the turn began
+        out = {"after a whole turn": saved(back), "in view within 8 steps": saved(label == JUST)}
+        refs = [out["after a whole turn"][f"saved against {a}"] for a in ARMS]
+        least = MARGIN * e[back, 0].mean()
+        return out | {"verdict": "harm" if any(r["all"][2] < -least for r in refs) else "gain" if all(above(r, least) for r in refs) else "unclear"}
     groups = {"long returns": back, "long returns, seen from a similar direction": back & similar, "long returns, from other directions only": back & ~similar,
               "long returns, objects": back & thing, "long returns, walls": back & (p["cell_kind"] == 2) & ~thing, "long returns, floor": back & (p["cell_kind"] == 1) & ~thing,
               "out of view for 9 to 64 steps": label == MIDDLE, "in view within 8 steps": label == JUST, "never in view": label == NEW}
     out = {k: saved(m) for k, m in groups.items() if len(np.unique(maze[m] // 2)) > 1 and len(np.unique(large[m])) == 2}
-    refs = [out["long returns"][f"saved against {a}"] for a in ARMS[1:]]
     cost = {k: interval(e[label == q, 0] - (1 + MARGIN) * e[label == q, 1], maze[label == q], large[label == q]) for k, q in (("in view within 8 steps", JUST), ("never in view", NEW))}
     out["cost beyond the margin elsewhere"] = cost
-    out["verdict"] = "harm" if any(r["all"][2] < 0 for r in refs) or any(c[1] > 0 for c in cost.values()) else "gain" if all(above(r, MARGIN * e[back, 0].mean()) for r in refs) else "unclear"
+    # Better than no memory, than average contents and than another maze's: on long returns together, and never worse on those seen only from
+    # other directions, which copying can't serve (Codex, 20261223_ap15_review: both could hide behind the first two references).
+    refs = [[out[k][f"saved against {a}"] for a in ARMS] for k in ("long returns", "long returns, from other directions only")]
+    least = [MARGIN * e[m, 0].mean() for m in (back, back & ~similar)]
+    harm = [any(r["all"][2] < -x for r in q) for q, x in zip(refs, least)] + [c[1] > 0 for c in cost.values()]
+    out["from other directions"] = "harm" if harm[1] else "gain" if all(above(r, least[1]) for r in refs[1]) else "unclear"
+    out["verdict"] = "harm" if any(harm) else "gain" if all(above(r, least[0]) for r in refs[0]) else "unclear"
     return out
+
+
+def parts(p, e):
+    """What removing each part costs, as a share of the error (above zero: the part helps)."""
+    maze, large, out = p["cell_maze"], p["cell_size"] == 15, {}
+    for k, q in (("long returns", RETURN), ("out of view for 9 to 64 steps", MIDDLE), ("in view within 8 steps", JUST), ("never in view", NEW)):
+        m = p["cell_label"] == q
+        if len(np.unique(maze[m] // 2)) > 1:
+            out[k] = {name: [100 * v / e[m, 0].mean() for v in interval(e[m, i] - e[m, 0], maze[m], large[m])] for i, name in ((1, "the record, % of the error"), (2, "recalling while writing, % of the error"))}
+    return out
+
+
+def distance(p, d):
+    solid = p["cell_label"] != 0
+    return {k: {"median error, %": 100 * float(np.median(np.abs(np.expm1(d[solid, i])))), "within 15%, % of cells": 100 * float((np.abs(d[solid, i]) < 0.15).mean())} for i, k in enumerate(("real token", "drawn from pure noise"))}
 
 
 def follows(d, apart):
@@ -137,21 +165,23 @@ def count(p, y):
 
 def load(path):
     p = dict(np.load(path))
-    p["move_blind"] = np.load(Path(path).with_name(Path(path).stem + "-blind.npz"))["motion"]
     large = np.zeros(len(p["mazes"]), bool)
     large[p["cell_maze"]] = p["cell_size"] == 15
-    for k in ("move", "draw", "count"):
-        p[f"{k}_large"] = large[p[f"{k}_maze"]]
-    at = {v: i for i, v in enumerate(zip(p["move_maze"].tolist(), p["move_t"].tolist()))}
-    p["draw_motion"] = p["move_motion"][[at[v] for v in zip(p["draw_maze"].tolist(), p["draw_t"].tolist())]]
+    if "move_maze" in p:
+        p["move_blind"] = np.load(Path(path).with_name(Path(path).stem + "-blind.npz"))["motion"]
+        for k in ("move", "draw", "count"):
+            p[f"{k}_large"] = large[p[f"{k}_maze"]]
+        at = {v: i for i, v in enumerate(zip(p["move_maze"].tolist(), p["move_t"].tolist()))}
+        p["draw_motion"] = p["move_motion"][[at[v] for v in zip(p["draw_maze"].tolist(), p["draw_t"].tolist())]]
     return p
 
 
 def grade(p, a):
-    out = {k: recall(p, a[k].astype(np.float64)) for k in a if k.startswith("recall")}
-    if "move" in a:
+    turns = "move_maze" not in p
+    out = {k: recall(p, a[k].astype(np.float64), turns) for k in a if k.startswith("recall")}
+    if "move" in a and not turns:
         out["move"] = move(p, a["move"], a.get("move_prompt"))
-    return out | {k: f(p, a[k].astype(np.float64)) for k, f in (("draw", draw), ("count", count)) if k in a}
+    return out | {k: f(p, a[k].astype(np.float64)) for k, f in (("draw", draw), ("count", count), ("parts", parts), ("distance", distance)) if k in a and not (turns and k in ("draw", "count"))}
 
 
 if __name__ == "__main__":

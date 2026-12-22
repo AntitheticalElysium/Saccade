@@ -1,5 +1,6 @@
 """The mazes into the loader's store format (saccade/data.py): one shard per raw batch, one episode per maze, with each frame's
-geometry (space.py) in place of a position. Raw batches 0-1 monitor, 2-5 DEV, 6-9 FINAL, the rest TRAIN: whole mazes.
+geometry (space.py) in place of a position. Raw batches 0-1 monitor, 2-5 DEV, 6-9 FINAL, 10-129
+TRAIN, 130-131 whole turns, 132-141 probes: whole mazes.
 The whole corpus or nothing: every one of the BATCHES must be there, whole, in both sizes, before a manifest is written (Codex,
 20261222_launch_review: a lost worker's share would have trained in silence).
 
@@ -16,8 +17,8 @@ from saccade import space as SP
 
 RAW = Path.home() / ".cache/saccade_runs/20261223_maze_judge/raw"      # the second form: a clean picture, the prompt apart
 STORE = Path(__file__).resolve().parents[3] / "artifacts/maze_v2"
-BATCHES, MAZES, STEPS = 130, 24, 1000
-EXPECTED = {"train": 2880, "monitor": 48, "dev": 96, "final": 96}
+BATCHES, MAZES, STEPS = 142, 24, 1000
+EXPECTED = {"train": 2880, "monitor": 48, "dev": 96, "final": 96, "turns": 48, "probe": 240}
 FOCAL, CENTRE = 32 / np.tan(np.radians(40)), 32.                         # the official 64 x 64 image, 80 degrees; cropped to 63
 
 
@@ -30,7 +31,7 @@ def main():
     shards = []
     for raw in sorted(RAW.glob("raw-?????.npz")):
         g = int(raw.stem[4:])
-        path, split = STORE / f"shard-{g:06d}.pt", "monitor" if g < 2 else "dev" if g < 6 else "final" if g < 10 else "train"
+        path, split = STORE / f"shard-{g:06d}.pt", "monitor" if g < 2 else "dev" if g < 6 else "final" if g < 10 else "train" if g < 130 else "turns" if g < 132 else "probe"
         if not path.exists() or path.stat().st_mtime < raw.stat().st_mtime:
             a, episodes = np.load(raw), []
             for j in range(24):

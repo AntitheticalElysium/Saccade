@@ -3,7 +3,8 @@ its physics, rewards and pictures, without the prompt painted on them. The first
 
     V=~/.cache/sims/memory-maze-venv/bin/python
     $V collect.py check                 # against the official environment and itself: pictures, poses, rewards, prompts, forks
-    $V collect.py batch G [G ...]       # -> RAW/raw-G.npz, 24 mazes each. G 0-1 monitor, 2-5 DEV, 6-9 FINAL, 10 and up TRAIN
+    $V collect.py batch G [G ...]       # -> RAW/raw-G.npz, 24 mazes each. G 0-1 monitor, 2-5 DEV, 6-9 FINAL, 10-129 TRAIN;
+                                        # 130-131 every player turns round, 132-141 for probes: held out, never trained on
 
 DEV and FINAL also get forks: every fourth step, all six commands from the same state, with walls and with walls that let the body
 through; and 24 of those moments drawn, all six next pictures each. The judge reads them; no model is trained on them.
@@ -219,7 +220,7 @@ def new(g, j):
     make, size = SIZES[(g + j) % 2]
     seed = int(np.random.default_rng([SEED, g, j]).integers(1, 2 ** 31))
     z = Maze(make, seed)
-    habit = "bursts" if BURSTS[j] else "turns" if TURNS[j] and g >= 20 else None
+    habit = "turns" if g in (130, 131) else "bursts" if BURSTS[j] else "turns" if TURNS[j] and g >= 20 else None
     return z, Player(z, EPS[j], habit, ([SEED, g, j, 1], [SEED, g, j, 2])), size, seed
 
 
@@ -235,7 +236,7 @@ def batch(g):
         out[f"{j}_shown_pixels"] = np.stack([np.bincount(s.ravel(), minlength=len(z.targets) + 1)[1:] for s in row["shown"]]).astype(np.uint16)
         if held:
             row.update({f"fork_{k}": v for k, v in forks(z, states, np.random.default_rng([SEED, g, j, 3])).items()})
-        else:
+        elif g < 130:                                                    # (the held-out ones keep which object each pixel shows)
             del row["shown"]
         for k, v in row.items():
             out[f"{j}_{k}"] = np.asarray(v, TYPES[k.replace("fork_", "").replace("drawn_", "") if k != "fork_drawn" else "drawn"])

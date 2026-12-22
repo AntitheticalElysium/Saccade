@@ -2,7 +2,8 @@
 
     python probe.py SOURCE [SEED]        # -> OUT/SOURCE-SEED.npz and a printed line
 SOURCE: raw | wide | blind, or what a checkpoint stored (codes.py): NAME/percept | NAME/key | NAME/value0 .. 3 | NAME/value (all four)
-Every source is read at the same stored frames, one in three.
+Fitted on batches 132-136 and tested on 137-141: mazes that no world trains on (Codex, 20261223_ap15_review). Every stored frame is read. An
+answer is right if the patch shows the object: at least SHOWS of its pixels.
 """
 import sys, time
 from pathlib import Path
@@ -12,15 +13,15 @@ import torch
 import torch.nn as nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "20261223_maze_memory_facts"))
-from extract import POOL, RAW, RAY
+from extract import POOL, RAW
 
 OUT = Path.home() / ".cache/saccade_runs/20261223_maze_object_test"
-FIT, TEST, MOMENTS, EVERY, GAP, RADIUS = range(10, 20), range(20, 30), 24, 3, 65, 0.6
+FIT, TEST, MOMENTS, GAP, SHOWS = range(132, 137), range(137, 142), 24, 65, 4
 PASSES, WIDTH = 6, 64
 
 
 def maze(raw, g, j, source):
-    """One maze: every stored patch's code [T / EVERY, 81, C], which object its point lies on [T / EVERY, 81] (0: none), and the objects' pixels in each frame."""
+    """One maze: every stored patch's code [T, 81, C], which object it shows [T, 81] (0: none), and the objects' pixels in each frame."""
     q = lambda k: raw[f"{j}_{k}"]
     T = len(q("goal"))
     if "/" in source:
@@ -29,16 +30,15 @@ def maze(raw, g, j, source):
         code = z[field] if field in z else z["value"][:, :, int(field[5:])]
         code = code.reshape(len(code), 81, -1)
     else:
-        code = np.einsum("trhcwk,ih,jw->trcijk", q("image")[::EVERY, ..., :3].reshape(-1, 9, 7, 9, 7, 3).astype(np.float32), POOL, POOL, optimize=True).reshape(-1, 9, 9, 27) / 127.5 - 1
+        code = np.einsum("trhcwk,ih,jw->trcijk", q("image")[..., :3].reshape(-1, 9, 7, 9, 7, 3).astype(np.float32), POOL, POOL, optimize=True).reshape(-1, 9, 9, 27) / 127.5 - 1
         if source == "wide":                                             # beside its own nine colours, the mean colours of the 3 x 3 cells around it
             pad = np.pad(code, ((0, 0), (1, 1), (1, 1), (0, 0)), mode="edge")
             code = np.concatenate([code, sum(pad[:, a:a + 9, b:b + 9] for a in range(3) for b in range(3)) / 9], -1)
         code = code.reshape(len(code), 81, -1)
-    depth = q("depth").reshape(T, 81).astype(float)
-    x = q("cam")[:, None] + np.einsum("tij,cj,tc->tci", q("rot").reshape(-1, 3, 3), RAY[4::9], depth)
-    away = np.linalg.norm(x[:, :, None] - q("objects")[None, None], axis=-1)
-    on = np.where((away < RADIUS + 0.03 + 0.01 * depth[..., None]).any(-1) & (x[..., 2] > 0.03) & (depth < 99), away.argmin(-1) + 1, 0)
-    return dict(code=torch.from_numpy(code.astype(np.float16)), on=torch.from_numpy(on[::EVERY]), pixels=q("shown_pixels").astype(int), colours=torch.from_numpy(q("colours")), goal=q("goal"))
+    shown, n = q("shown").reshape(T, 9, 7, 9, 7).transpose(0, 1, 3, 2, 4).reshape(T, 81, 49), len(q("colours"))
+    pixels = np.stack([(shown == o).sum(-1) for o in range(1, n + 1)], -1)
+    on = np.where(pixels.max(-1) >= SHOWS, pixels.argmax(-1) + 1, 0)
+    return dict(code=torch.from_numpy(code.astype(np.float16)), on=torch.from_numpy(on), pixels=q("shown_pixels").astype(int), colours=torch.from_numpy(q("colours")), goal=q("goal"))
 
 
 def questions(z, rng):
@@ -74,8 +74,7 @@ def load(groups, source):
 
 
 def store(z, t):
-    n = len(range(0, t - 4, EVERY))                                      # one stored frame in EVERY, up to the denoiser's window
-    return z["code"][:n].flatten(0, 1).float(), z["on"][:n].flatten()
+    return z["code"][:t - 4].flatten(0, 1).float(), z["on"][:t - 4].flatten()   # up to the denoiser's window
 
 
 def main():
@@ -96,7 +95,7 @@ def main():
             code, on = store(z, t)
             logp = net(code, hue(z, o)).log_softmax(1)
             right = torch.cat([torch.from_numpy(~seen)[:, None], on[None] == torch.from_numpy(o)[:, None] + 1], 1)
-            ok = right.any(1)                                            # an object seen only beside every patch's centre has no answer here
+            ok = right.any(1)                                            # an object seen, but never in SHOWS pixels of one patch, has no answer
             if ok.any():
                 loss = -logp[ok].masked_fill(~right[ok], -torch.inf).logsumexp(1).mean()
                 opt.zero_grad(), loss.backward(), opt.step()

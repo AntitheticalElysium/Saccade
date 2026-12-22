@@ -3,6 +3,7 @@
     V=~/.cache/sims/memory-maze-venv/bin/python
     $V panel.py cells G [G ...]     # -> OUT/cells-G.npz: for the chosen frames, when each cell's surface was last in view
     $V panel.py join dev            # -> OUT/dev.npz: every question of the split
+    $V panel.py join turns          # -> OUT/turns.npz: only cells, at the end of whole turns on the spot (batches 130 and 131)
 
 A cell is 7 x 7 pixels; nine of its pixels (rows and columns 1, 3, 5) are followed. A pixel's surface point is where its ray meets the
 scene. It was in view at an earlier frame if it falls inside that picture and a ray from that camera reaches the same point (within a millimetre;
@@ -17,7 +18,7 @@ import numpy as np
 import collect as C
 
 OUT = C.RAW.parent / "panel"
-SPLITS = {"dev": range(2, 6), "final": range(6, 10)}
+SPLITS = {"dev": range(2, 6), "final": range(6, 10), "turns": range(130, 132)}
 FRAMES, LONG, RECENT, ENOUGH = 48, 65, 8, 5                              # frames per maze; steps; steps; points of a cell's nine
 FOCAL, MID = 32 / np.tan(np.radians(40)), 32.                            # 64 x 64 pixels, 80 degrees; the first 63 are kept
 at = (7 * np.arange(9)[:, None] + np.array([1, 3, 5])).ravel()           # the 27 rows (and columns) of followed pixels
@@ -88,6 +89,15 @@ def frames(z, cam, rot, shown, rng):
     return np.sort(np.concatenate([chosen, rng.choice(rest, FRAMES - len(chosen), replace=False)])).astype(int)
 
 
+def rounds(who, action, rng):
+    """The last four frames of whole turns on the spot (20 forced commands to one side): what was in view as the turn began comes back."""
+    spin = np.r_[0, (who == C.FORCED) & np.isin(action, (2, 3)), 0]
+    start, stop = (np.flatnonzero(np.diff(spin) == v) for v in (1, -1))
+    ends = np.concatenate([np.arange(b, a, -C.ROUND) for a, b in zip(start, stop) if b - a >= C.ROUND] or [np.empty(0, int)])
+    t = np.unique((ends[:, None] - np.arange(4)).ravel())
+    return np.sort(rng.permutation(t[t >= 30])[:FRAMES])
+
+
 def cells(g):
     raw, out = np.load(C.RAW / f"raw-{g:05d}.npz"), []
     for j in range(C.N):
@@ -95,7 +105,8 @@ def cells(g):
         z, kind = scene(g, j)
         assert np.array_equal(z.layout, q("layout")) and np.allclose(z.d.geom_xpos[z.geoms], q("objects"))
         cam, rot, image, depth = q("cam"), q("rot").reshape(-1, 3, 3), q("image")[..., :3], q("depth").reshape(-1, 81)
-        for t in frames(z, cam, rot, q("shown"), np.random.default_rng([C.SEED, g, j, 4])):
+        rng = np.random.default_rng([C.SEED, g, j, 4])
+        for t in (rounds(q("who"), q("action"), rng) if g in SPLITS["turns"] else frames(z, cam, rot, q("shown"), rng)):
             t = int(t)
             x, geom, d = surface(z, cam[t], rot[t])
             seen, px = in_view(z, cam[:t], rot[:t], x, geom)
@@ -153,7 +164,7 @@ def join(split):
     i = np.lexsort((c["cell"], c["t"], c["maze"]))
     out = {f"cell_{k}": v[i] for k, v in c.items()}
     move, draw, count = [], [], []
-    for n, (g, j) in enumerate(order):
+    for n, (g, j) in enumerate(order if split != "turns" else []):       # (no forks there)
         raw = np.load(C.RAW / f"raw-{g:05d}.npz")
         q = lambda k: raw[f"{j}_{k}"]
         t, action, goal, sizes = q("fork_t"), q("action"), q("goal"), len(q("colours"))
@@ -171,7 +182,7 @@ def join(split):
         row = np.concatenate([hit, none])
         count.append(dict(maze=np.full(len(row), n), t=row[:, 0], action=row[:, 1], prompt=goal[row[:, 0]], objects=np.full(len(row), sizes),
                           touched=np.where(row[:, 2] > 0, np.log2(np.maximum(row[:, 2], 1)).astype(int), -1)))
-    for name, rows in (("move", move), ("draw", draw), ("count", count)):
+    for name, rows in (("move", move), ("draw", draw), ("count", count)) if split != "turns" else ():
         out.update({f"{name}_{k}": np.concatenate([r[k] for r in rows]) for k in rows[0]})
     out["mazes"] = np.array(order)
     np.savez_compressed(OUT / f"{split}.npz", **out)

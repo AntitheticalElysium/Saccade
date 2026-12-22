@@ -13,26 +13,30 @@ ok    knows that something was there, not what                                 u
 ok    better with any contents                                                 unclear  though it saves +0.0104 against none
 ok    recalls old places, but spoils what was in view                          harm     
 ok    brings back the wrong maze                                               harm     
+ok    beats other contents, but no memory at all is better                     harm     
+ok    good on familiar views, 20% worse from other directions                  harm     from other directions: harm
+        the perfect copier, from other directions only: unclear
+ok    a copier that also adapts what it recalls                                ('gain', 'gain') 
 ok    a copy at 1% strength                                                    unclear  
-        a copy at   1% strength: unclear  saves   1.4% of the error
-        a copy at   2% strength: unclear  saves   1.9% of the error
-        a copy at   3% strength: gain     saves   2.8% of the error
-        a copy at   5% strength: gain     saves   5.5% of the error
+        a copy at   1% strength: unclear  saves   0.9% of the error
+        a copy at   2% strength: unclear  saves   2.4% of the error
+        a copy at   3% strength: gain     saves   3.1% of the error
+        a copy at   5% strength: gain     saves   5.4% of the error
 ok    a copy at 10% strength                                                   gain     
-        a copy at  10% strength: gain     saves  10.2% of the error
+        a copy at  10% strength: gain     saves  10.3% of the error
 ok    a copy at 20% strength                                                   gain     
-        a copy at  20% strength: gain     saves  21.3% of the error
+        a copy at  20% strength: gain     saves  21.7% of the error
 ok    a copy at 40% strength                                                   gain     
         a copy at  40% strength: gain     saves  41.1% of the error
 ok    no difference at all, over 300 shuffles                                  1.0%     called a gain (at most 5%)
 ok    knows walls, to 2 cm                                                     (True, True, False) 700 first meetings; without seeing, 10% held back of 64%
 ok    walls ignored, but its exact motion known                                False    -9.7% of the motion [-11.4, -8.1]
-ok    the same, to 1 cm                                                        False    -9.5% of the motion [-11.0, -8.0]
+ok    the same, to 1 cm                                                        False    -9.9% of the motion [-11.6, -8.2]
 ok    always expects to be slowed by 10%                                       False    -9.7% of the motion [-11.4, -8.1]
 ok    knows only its own motion                                                False    +0.0% of the motion [0.0, 0.0]
-ok    sees walls at 10% strength, to 2 cm                                      False    -3.6% of the motion [-5.5, -1.7]
-ok    at 20%                                                                   True     +2.9% of the motion [1.0, 4.7]
-ok    at 40%                                                                   True     +15.7% of the motion [13.7, 17.6]
+ok    sees walls at 10% strength, to 2 cm                                      False    -3.2% of the motion [-4.8, -1.7]
+ok    at 20%                                                                   True     +3.3% of the motion [1.3, 5.2]
+ok    at 40%                                                                   True     +15.7% of the motion [13.6, 17.7]
 ok    the recorded motion, whatever the command                                False    own motion nearest for 17%
 ok    one average motion for every command                                     False    own motion nearest for 17%
 ok    the average over the six commands, from this very state                  False    own motion nearest for 17%

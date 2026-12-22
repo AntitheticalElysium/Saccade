@@ -1,5 +1,5 @@
-"""What a checkpoint's memory holds of the trial mazes, for the object test (PLAN.md): every stored patch's percept code, its key, and its four
-values, every third frame. GPU; uses the maze arm's own passes.
+"""What a checkpoint's memory holds of the probe mazes, for the object test (PLAN.md): every stored patch's percept code, its key and its four
+values, and the belief before each frame. GPU; uses the maze arm's own passes.
 
     PYTHONPATH=<the maze arm> python -P codes.py CHECKPOINT NAME      # -> OUT/codes-NAME/G-J.npz
 """
@@ -25,7 +25,7 @@ def main():
     model.to(A.DEV).eval()
     to = OUT / f"codes-{sys.argv[2]}"
     to.mkdir(parents=True, exist_ok=True)
-    eps = D.load_split(cfg)["train"]
+    eps = D.load_split(cfg)["probe"]
     for i in range(0, len(eps), 2):
         name = [D.episode_fields(e)["episode_id"].split(":")[1:] for e in eps[i:i + 2]]
         with TR.autocast(A.DEV, cfg):
@@ -35,7 +35,7 @@ def main():
             st = A.write(model, cfg, c, Pe, record, bp, torch.Generator(A.DEV).manual_seed(i))
         half = lambda x: x.to(torch.float16).cpu().numpy()
         for m, (g, j) in enumerate(name):
-            np.savez(to / f"{g}-{j}.npz", percept=half(Pe.p[m, ::3]), key=half(st.key[m, A.P:st.t:3]), value=half(st.value[:, m, A.P:st.t:3].permute(1, 2, 0, 3)))
+            np.savez(to / f"{g}-{j}.npz", percept=half(Pe.p[m]), key=half(st.key[m, A.P:st.t]), value=half(st.value[:, m, A.P:st.t].permute(1, 2, 0, 3)), belief=half(bp[m]))
         if i % 48 == 0:
             print(i, len(eps), flush=True)
 

@@ -15,7 +15,8 @@ cfg["optimizer"]["warmup_frames"] = 1024
 cfg["fixation"]["predictive_eye"].update(label_after_frames=0, label_interval=1024, bootstrap_sites=32, bootstrap_steps=20, bootstrap_alternatives=4)
 cfg["fixation"]["predictive_eye"]["release"].update(draws=2, bootstrap=200)
 cfg["data"]["chunk_steps"] = [64, 128]
-whole, parts = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
+kept = [tempfile.TemporaryDirectory(), tempfile.TemporaryDirectory()]     # (/tmp is memory: nothing may stay there)
+whole, parts = (Path(d.name) for d in kept)
 a = TR.p1(cfg, 1, whole, log_every=1)
 TR.p1(cfg, 1, parts, updates=5, log_every=1)                             # stopped after the first checkpoint
 b = TR.p1(cfg, 1, parts, log_every=1)

@@ -24,4 +24,5 @@ def serve(self, frames):                                                 # serve
 
 
 E.Controller.learn = serve
-TR.p1(cfg, 1, Path(tempfile.mkdtemp()), updates=updates, steps=steps, checkpoints=False, log_every=max(1, updates // 6))
+with tempfile.TemporaryDirectory() as d:                                 # (/tmp is memory: nothing may stay there)
+    TR.p1(cfg, 1, Path(d), updates=updates, steps=steps, checkpoints=False, log_every=max(1, updates // 6))

@@ -378,6 +378,7 @@ sub("predictive_eye.py", 'fields=("reward","terminated","action")', 'fields=("re
 
 # ---- the loader ----
 d = "data.py"
+sub(d, 'out = {"train": [], "monitor": [], "dev": [], "final": []}', 'out = {k: [] for k in ("train", "monitor", "dev", "final", "turns", "probe")}   # (the last two: held out for their own tests)')
 sub(d, "ROOT = Path(__file__).resolve().parents[1]\n", "from saccade import space as SP\n\nROOT = Path(__file__).resolve().parents[4]\n")
 span(d, "@functools.cache\ndef _sensor(directory: str):", "class Streams:", '''def position(sensor: str, ep: Episode, ts) -> np.ndarray:
     """Each frame's geometry (space.py) [len(ts), SIZE], from the camera pose and depth the corpus records."""
@@ -421,6 +422,12 @@ sub(t, 'cfg["memory"]["sensor"]', "None", 2)
 # ---- the eye: its prefix pass takes the place angles; a maze has no deaths, so no death guard ----
 sub("predictive_eye.py", 'cfg["memory"]["sensor"]', "None")
 sub("predictive_eye.py", 'GUARDS=("visual","reward","changed_reward","continued","termination")', 'GUARDS=("visual","reward","changed_reward","continued")')
+# ... and rewards are rare in one window per maze: 13 events in all. Windows over each whole maze give about 200 (the user, 22 December)
+sub("predictive_eye.py", """            roots.append((i,int(rng.integers(L-1,ep.T)),0))
+""", """            ends=np.linspace(L-1,ep.T-1,min(r["windows"],1+(ep.T-L)//(r["looks"]+1))).astype(int)
+            roots+=[(i,int(t),0) for t in ends]
+""")
+sub("predictive_eye.py", "Held-out windows: each monitor episode's interior window and, when it\n    terminates, its ending window.", "Held-out windows: `windows` over each monitor maze, their looks\n    apart, from end to end.")
 sub("gaze_credit.py", "angle=den.time_angles(torch.arange(code.shape[1],device=code.device),pos,fix)", "angle=den._places(torch.arange(code.shape[1],device=code.device),pos,fix)")
 
 # ---- the numbers ----
@@ -449,3 +456,5 @@ sub(y, "losses:  ", '''  distance: {hidden: [128], position_dim: 8}  # each cell
 losses:  ''')
 sub(y, "  spatial_rope: 16 ", "  place_periods: [1.0, 32.0]                  # in cells, log-spaced per axis: arXiv 2612.00223 (down to one patch)\n  spatial_rope: 16 ")
 sub(y, "  out_dir: artifacts/saccade_ap1\n", "  out_dir: artifacts/saccade_ap1_maze\n")
+sub(y, "      looks: 32  ", """      windows: 15                             # per maze of 1,000 steps: 48 x 15 x 32 looks, about 200 rewards (20261223_maze_judge)
+      looks: 32  """)

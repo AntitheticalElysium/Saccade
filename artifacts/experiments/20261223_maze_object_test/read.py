@@ -17,14 +17,15 @@ def share(v, m, maze, draws=4000):
 
 
 out = {}
-for source in sys.argv[1:] or ("raw", "wide", "blind"):
+for source in sys.argv[1:] or ("raw", "blind"):
     source = source.replace("/", "-")
     z = np.load(OUT / f"{source}-0.npz")
     r = dict(zip(COLS, z["rows"].T))
     seen, said, maze = r["seen"] == 1, r["margin"] > z["threshold"], r["maze"]
     good = r["found"] * said
     groups = {"all seen before": seen, "  9x9": seen & (r["objects"] == 3), "  15x15": seen & (r["objects"] == 6), "  never asked for before": seen & (r["prompted"] == 0),
-              "  never filled half a patch": seen & (r["filled"] == 0), "  no patch centre ever on it": seen & (r["centre"] == 0)}
+              "  never filled half a patch": seen & (r["filled"] == 0), "  a right answer exists": seen & (r["centre"] == 1), "  never filled half a patch, a right answer exists": seen & (r["filled"] == 0) & (r["centre"] == 1),
+              "  never asked for before, a right answer exists": seen & (r["prompted"] == 0) & (r["centre"] == 1)}
     out[source] = {"found (says where, and is right)": {k: [int(m.sum()), *share(good, m, maze)] for k, m in groups.items() if m.sum() > 20},
                    "says where, and is wrong": share((said & (r["found"] == 0)).astype(float), seen, maze), "never seen: says so": share((~said).astype(float), ~seen, maze)}
     if "swapped" in z.files:

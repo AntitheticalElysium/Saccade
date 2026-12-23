@@ -1,0 +1,13 @@
+R2 on 144 new worlds    water_drink      cow_food    plant_food hunger_period thirst_period fatigue_perio recover_perio zombie_damage
+post3                         -0.28          0.08         -0.01          0.37          0.44          0.78          0.72          0.39
+post4                          0.01          0.06          0.01          0.36          0.49          0.79          0.83          0.52
+post5                          0.00          0.05          0.01          0.33          0.47          0.77          0.88          0.60
+post6                         -0.01          0.05          0.01          0.22          0.48          0.78          0.93          0.58
+cmd3                           0.04          0.08         -0.01          0.32          0.48          0.72          0.41          0.42
+cmd6                          -0.00          0.05          0.01          0.28          0.51          0.78          0.91          0.60
+
+The same with Mamba's read switched off (extract.py quiet; rules.py on q*.npz):
+quiet post3                   -0.28          0.08         -0.01          0.37          0.44          0.78          0.72          0.39
+quiet post4                    0.00          0.06          0.01          0.38          0.48          0.79          0.83          0.49
+quiet post6                    0.01          0.05          0.01          0.21          0.47          0.76          0.93          0.54
+quiet cmd6                     0.00          0.05          0.01          0.28          0.49          0.76          0.91          0.60

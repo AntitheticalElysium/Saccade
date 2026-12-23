@@ -1,7 +1,8 @@
 #!/usr/bin/bash
-# The maze pilot (the user, 23 December): AP1 on the mazes to its FIRST checkpoint, every reading of it, and stop. Nothing here can continue the
-# run: a full one needs the user's word and a script of its own. Its checkpoint is exact, so the full run would go on from it.
-# Started by hand: systemd-run --user --unit=maze-pilot bash pilot.sh [check]        # check: every step but the training, on an untrained network
+# AP1 on the mazes. Without a word: to its FIRST checkpoint, every reading of it, and stop (the pilot, done 23 December: a gain, RESULTS.md).
+# full: on from the exact checkpoint to the end, the same readings of the last one, and stop (the user, 23 December, after the pilot's gain).
+# check: every step but the training, on an untrained network.
+# Started by hand: systemd-run --user --unit=maze-full bash pilot.sh full
 # Never edit this file while its unit runs: Bash reads a script as it goes.
 cd /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA || exit 1
 export MAMBA_DETERMINISTIC=1 JAX_PLATFORMS=cpu PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
@@ -15,6 +16,14 @@ $PY $J/freeze.py check || stop "the judge isn't the frozen one"
 arm $A/convert.py || stop "the corpus is not whole"
 if [ "$1" = check ]; then R=$RUN/20261222_maze_3d/check NAME=check CK=$R/untrained.pt; rm -rf $R; mkdir -p $R
   arm $A/untrained.py $CK || stop "no untrained network"
+elif [ "$1" = full ]; then R=$MZ/readings_10 NAME=maze10 CK=$MZ/ckpt_10.pt; mkdir -p $R
+  [ -s $MZ/ckpt_01.pt ] && [ -s $MZ/latest.pt ] || stop "no first checkpoint to go on from"
+  for try in 1 2 3; do                                       # a crash goes on from the last checkpoint, which is exact
+    [ -s $CK ] && break
+    say "training to the end (start $try)"; arm -m saccade.train p1 1 --out $MZ >> $MZ/train.out 2>&1 || say "the trainer stopped (train.out)"
+  done
+  [ -s $CK ] || stop "no last checkpoint"
+elif [ -n "$1" ]; then stop "check, full, or nothing"
 else R=$MZ/readings_01 NAME=pilot01 CK=$MZ/ckpt_01.pt; mkdir -p $R
   [ -e $CK ] || { say "training to the first checkpoint"; arm -m saccade.train p1 1 --out $MZ --updates $FIRST >> $MZ/train.out 2>&1 || stop "the trainer (train.out)"; }
   [ -s $CK ] || stop "no first checkpoint"
@@ -28,4 +37,4 @@ arm $A/in_use.py $CK $R/in_use.json > $R/in_use.txt 2>&1 && say "read: which par
 PYTHONPATH=$A $PY -P $O/codes.py $CK $NAME > $R/codes.log 2>&1 || say "FAILED: the stored codes (codes.log)"
 for s in percept key value0 value1 value2 value3 value; do (cd $O && CUDA_VISIBLE_DEVICES= $PY probe.py $NAME/$s 0); done > $R/objects.txt 2>&1; say "read: the hidden objects"
 $PY $A/summary.py $R | tee $R/summary.txt
-say "the pilot is over. Nothing follows"
+say "over. Nothing follows"

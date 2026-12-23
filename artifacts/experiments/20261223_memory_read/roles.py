@@ -79,15 +79,20 @@ def main():
         """What each job hands the reader at steps `at` of one world: everything from steps at least LAG before."""
         s, u, x, ce = stored(q, p, r)
         s = (s - ms) / ss
-        k = at - LAG + 1
+        k = at - LAG                                                     # as the running model: the read before outcome `at` holds rows five frames old
         total = lambda v: torch.cat([torch.zeros(1, v.shape[1], dtype=torch.float64), v.double().cumsum(0)])[k].float()
         nk = k[:, None].float()
         past = torch.arange(LEN)[None] < k[:, None]
-        near = lambda a, b, beta: torch.exp(beta * (F.normalize(a - m, dim=-1) @ F.normalize(b - m, dim=-1).T - 1)) * past
-        m = q.float().mean(0)
-        kq = near(q[at].float(), q.float(), 10.)                         # the present command's situation against every past one
-        m = torch.zeros(W)
-        ks = near(s[at - 1], s, 10.)                                     # the last outcome's surprise against every past one, and what came after
+
+        def near(a, b, beta, c):
+            """Cosine similarity after taking away each question's own centre c [steps, W]."""
+            bc, cc, ac = c @ b.T, c.square().sum(1, keepdim=True), (a * c).sum(1, keepdim=True)
+            dot = a @ b.T - bc - ac + cc
+            size = (a.square().sum(1, keepdim=True) - 2 * ac + cc).sqrt() * (b.square().sum(1) - 2 * bc + cc).clamp_min(1e-9).sqrt()
+            return torch.exp(beta * (dot / size.clamp_min(1e-9) - 1)) * past
+        kq = near(q[at].float(), q.float(), 10., total(q.float()) / nk)  # the present command's situation against every past one, centred on what is past (Codex:
+                                                                         # the first version centred on the whole world, future included)
+        ks = near(s[at - 1], s, 10., torch.zeros(len(at), W)) * (torch.arange(LEN)[None] < k[:, None] - 1)                                     # the last outcome's surprise against every past one, and what came after
         after = torch.cat([x[1:], x[-1:]]), torch.cat([s[1:], s[-1:]])
         wide = lambda K, v: K @ v / K.sum(1, keepdim=True).clamp_min(1e-9)
         score = lambda K, v: K @ v / K.square().sum(1, keepdim=True).sqrt().clamp_min(1e-9)
@@ -153,7 +158,7 @@ def main():
     mon = D.load_split(ck["cfg"])["monitor"]
     ids = [w for w in D.worlds(mon) if mon[w[0]].world]
     things, rng = {"water": 3, "tree": 5, "coal": 8, "iron": 9, "crafting table": 11}, np.random.default_rng(0)
-    vec, seen, new = {"the state": [], "surprise about the state": [], "surprise about the outcome": []}, [], []
+    vec, seen, new = {"the state": [], "surprise about the state": [], "surprise about the outcome": [], "surprise about the outcome, its direction": []}, [], []
     for j, w in enumerate(ids):
         L, _ = E.labels([mon[i] for i in w])
         first = np.r_[tuple(np.arange(mon[i].T + 1) == 0 for i in w)]
@@ -161,7 +166,7 @@ def main():
         there = np.stack([(L["view"].reshape(len(first), -1) == v).any(1) for v in things.values()], 1)
         before = np.stack([np.roll(there, k, 0) for k in range(1, 6)])
         s, u, x, _ = stored(*(v[j] for v in test))
-        for k, v in zip(vec, (x, u, s)):
+        for k, v in zip(vec, (x, u, s, F.normalize(s, dim=-1))):
             vec[k].append(v.numpy())
         seen.append(there[keep]), new.append(np.where(~before.any(0), 1, np.where(before.all(0), 2, 0))[keep])
     seen, new = np.stack(seen), np.stack(new)                            # new: 1 the thing was out of view for the five steps before, 2 in view throughout
@@ -185,7 +190,7 @@ def main():
             row[thing] = {"just appeared": float(auc(score[here & (how == 1)], score[~here & (how == 1)])), "in view for a while": float(auc(score[here & (how == 2)], score[~here & (how == 1)])), "cases": [int((here & (how == q)).sum()) for q in (1, 2)]}
         res["B"][k] = row
         mean = {c: np.mean([q[c] for q in row.values()]) for c in ("just appeared", "in view for a while")}
-        print(f"   {k:28s} just appeared {mean['just appeared']:.2f}   in view for a while {mean['in view for a while']:.2f}   ", {t: (round(q["just appeared"], 2), round(q["in view for a while"], 2)) for t, q in row.items()}, flush=True)
+        print(f"   {k:42s} just appeared {mean['just appeared']:.2f}   in view for a while {mean['in view for a while']:.2f}   ", {t: (round(q["just appeared"], 2), round(q["in view for a while"], 2)) for t, q in row.items()}, flush=True)
     (HERE / "roles.json").write_text(json.dumps(res, indent=1) + "\n")
 
 

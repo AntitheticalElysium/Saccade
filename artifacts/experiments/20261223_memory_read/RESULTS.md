@@ -100,14 +100,16 @@ The next reward, forecast from the state after layer 3 without AP1.5's upper lay
 | What the reader gets | Saved | |
 |---|---:|---|
 | The average state | +0.7 [−0.7, 2.1] | no surprise |
-| **Cue:** what followed past surprises like the last one | +2.0 [0.6, 3.4] | |
-| **Gate:** the state, stored more strongly when its outcome surprised | +4.1 [1.8, 6.4] | |
-| **Content:** the sum of surprises | +6.5 [4.4, 8.8] | |
+| **Cue:** what followed past surprises like the last one | +2.0 [0.4, 3.5] | |
+| **Gate:** the state, stored more strongly when its outcome surprised | +4.3 [2.0, 6.6] | |
+| **Content:** the sum of surprises | +6.6 [4.4, 8.8] | |
 | Content, and the average state beside it | +6.3 [3.9, 8.7] | the state adds nothing here |
 | **Bound:** the surprises met in situations like this one | +7.6 [5.1, 10.2] | |
-| **Content and bound together** | **+9.0 [6.2, 12.1]** | binding adds +2.4 [1.3, 3.7] |
+| **Content and bound together** | **+9.0 [6.2, 12.2]** | binding adds +2.5 [1.3, 3.8] |
 
 *Situations like this one:* cosine similarity of the command's state after layer 3, one fixed sharpness, not tuned.
+
+**Corrected after [Codex's audit](../20261223_context_review/AUDIT.md).** The first version centred situations on the average of the *whole* world, future included, and read one step earlier than the running model does. Both are fixed: changing only the future now changes no read. The numbers above are the corrected ones; the largest move was 0.2, and binding adds +2.5 instead of +2.4. He also notes that the cue, the gate and the content differ in more than their role, so the table ranks these versions, not the roles themselves.
 
 ### What surprise cannot do
 
@@ -118,8 +120,9 @@ One stored moment, a linear reader, 24 held-out worlds: was there water, a tree,
 | The state | 0.65 | 0.78 |
 | Surprise about the state | 0.63 | 0.68 |
 | Surprise about the outcome | **0.51** | **0.52** |
+| The same, its direction alone | 0.58 | 0.69 |
 
-**So neither replaces the other.** The state says what was there and little about the rules; the outcome's surprise the reverse. Surprise about the state keeps what is new and drops part of what was expected.
+**So neither replaces the other,** but the split is softer than I first wrote: scaled to its direction, the outcome's surprise does carry some of the scene (Codex: 0.60 and 0.70), because it is computed from the state before the outcome. What it cannot carry is what was *new* in the image. Surprise about the state keeps what is new and drops part of what was expected.
 
 ### Does it generalise beyond changed rules?
 

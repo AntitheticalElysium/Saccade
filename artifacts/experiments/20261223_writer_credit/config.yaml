@@ -1,0 +1,9 @@
+# Every number of the fine-tune, with its source. All else is AP1.5's own configuration, read from its checkpoint.
+start: artifacts/saccade_ap15/p1_world1/ckpt_10.pt
+frames: 5120000            # 1,250 updates of 16 streams x 256 steps. size.json: the two arms differ most there (+2.67 [2.12, 3.25] thousandths of a nat;
+                           # +0.82 at 625 updates, +1.66 at 2,500). About 2.4 h an arm at AP1.5's 6.86 s an update
+checkpoints: 2             # half way and at the end; the end is the one judged
+memory_lr: 1.0e-3          # the memory's weights only (writer, address, query, read), falling to a tenth over the run by the trainer's cosine
+                           # (min_lr_ratio). size.json: best of 3e-4, 1e-3, 3e-3 on the monitor worlds, for both arms and all three lengths.
+                           # The other weights stay at 1e-5, where AP1.5's schedule ended
+harm: 0.01                 # a relative loss elsewhere that counts as harm: the eye release's own margin (m0.yaml, outcome_margin: at most 1%)

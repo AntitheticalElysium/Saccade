@@ -45,3 +45,25 @@ No reader came near 4.4, so by the rule above the difference is in the lessons o
 ## Third part, added before `confirm.py`
 
 What would break it: the one-step predictor was taught beforehand (so: learn it along the way, from nothing); it only works beside the old memory (so: alone); it was judged on worlds used all day (so: the 144 DEV worlds, with rewards further ahead and endings, and the worlds sorted by rule).
+
+## Fourth part: which job does surprise have? (the user's question, 23 December, evening)
+
+*Is surprise the thing stored, a cue that retrieves similar situations, or part of a stored belief beside the context?* The literature gives it four jobs. Two questions, on the CPU, with fixed vectors and the same small reader for each (`roles.py`):
+
+**A. "What is this world like?"** (the next reward, late in a world, forecast from the state after layer 3)
+
+| Job | What the reader gets |
+|---|---|
+| Content: evidence about the context | The sum of outcome surprises |
+| Gate: surprising moments are stored more strongly | The average state, weighted by how surprising its outcome was |
+| Part of the record: belief and surprise together | The average state and the sum of surprises |
+| Cue: a surprise now retrieves similar past surprises | What followed them |
+| Bound to its situation | The surprises met in situations like the present one; the states that followed them |
+
+**B. "What did I see?"** From one stored moment, was there water, a tree, coal, iron, a table in view? Asked of the state and of the surprise, apart for things that had *just come into view* and things *already in view* for five steps.
+
+| Outcome | What it means |
+|---|---|
+| The sum wins A and fails B, the state the reverse | Two different contents for two different questions: neither replaces the other |
+| Surprise answers B as well as the state | The state need not be stored |
+| Binding to the situation beats the plain sum in A | The memory of rules needs addresses |

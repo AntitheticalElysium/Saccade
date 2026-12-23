@@ -88,3 +88,73 @@ These are single fits, and such fits differ by about one unit. They clear a susp
 3. **Next test, for the user to decide:** AP1.5 fine-tuned jointly with this memory, against the same fine-tune with nothing to read, judged as already written in [20261223_writer_credit](../20261223_writer_credit/PLAN.md), pictures included.
 
 To reproduce, from the repository root with `MAMBA_DETERMINISTIC=1`: `20261223_writer_credit/rate.py states`, then `walk.py`, `order.py states`, `order.py fits`, `surprise.py`, `real.py`, `confirm.py`, `rules.py` (`PYTHONPATH=.:artifacts/experiments/20261223_memory_read`).
+
+## 8. Which job does surprise have? (the user's question; `roles.py`, on the CPU)
+
+**Correction to the wording above.** The sum of surprises is not a memory of what happened. It is evidence about the *context*: what kind of world this is. That is the brain's use of it too. Calling it "the memory" hid the difference.
+
+### Four jobs, side by side
+
+The next reward, forecast from the state after layer 3 without AP1.5's upper layers; the same small reader; 1,000 training worlds, 72 held out; three fits each. Loss without memory: 156.8.
+
+| What the reader gets | Saved | |
+|---|---:|---|
+| The average state | +0.7 [−0.7, 2.1] | no surprise |
+| **Cue:** what followed past surprises like the last one | +2.0 [0.6, 3.4] | |
+| **Gate:** the state, stored more strongly when its outcome surprised | +4.1 [1.8, 6.4] | |
+| **Content:** the sum of surprises | +6.5 [4.4, 8.8] | |
+| Content, and the average state beside it | +6.3 [3.9, 8.7] | the state adds nothing here |
+| **Bound:** the surprises met in situations like this one | +7.6 [5.1, 10.2] | |
+| **Content and bound together** | **+9.0 [6.2, 12.1]** | binding adds +2.4 [1.3, 3.7] |
+
+*Situations like this one:* cosine similarity of the command's state after layer 3, one fixed sharpness, not tuned.
+
+### What surprise cannot do
+
+One stored moment, a linear reader, 24 held-out worlds: was there water, a tree, coal, iron, a crafting table in view? (0.5 is chance, 1 is always right.)
+
+| Stored | It had just appeared | It had been in view for a while |
+|---|---:|---:|
+| The state | 0.65 | 0.78 |
+| Surprise about the state | 0.63 | 0.68 |
+| Surprise about the outcome | **0.51** | **0.52** |
+
+**So neither replaces the other.** The state says what was there and little about the rules; the outcome's surprise the reverse. Surprise about the state keeps what is new and drops part of what was expected.
+
+### Does it generalise beyond changed rules?
+
+- **Not limited to changed rules.** On DEV, against the empty reader, it saves about as much in worlds where healing is standard (4.1 [2.8, 5.7], 78 worlds) as where it is not (5.2 [3.6, 6.8], 66 worlds): general knowledge leaves the question open, so "this one is normal" is information too.
+- **It covers anything stable that general knowledge leaves open:** for a rover, how much this ground slips, a worn wheel, a tired battery.
+- **It does not cover** events, places or objects, nor anything where every situation is alike and already known.
+- **Not shown:** contexts that *change*. The sum weighs all evidence equally. From sand to rock, old evidence would mislead it. Binding to the situation helps when the change can be seen; a hidden change needs a new context. None of our data has one.
+
+### What the literature says about each job
+
+| Job | Evidence |
+|---|---|
+| **Surprise shifts the context** | Prediction error is both a learning signal and "a segmentation signal indicating when a new latent cause is active" ([Gershman et al. 2017](https://doi.org/10.7554/eLife.23763), read in the parts on prediction error). Reward surprises create event boundaries ([Rouhani et al. 2020](https://doi.org/10.1016/j.cognition.2020.104269)). A sustained surprise shifts the state feedback is tied to; a one-off does so briefly ([Razmi & Nassar 2022](https://doi.org/10.1523/JNEUROSCI.0387-21.2022)). In motor learning, inferring the context governs the creation, updating and expression of memories ([Heald et al. 2021](https://doi.org/10.1038/s41586-021-04129-3)) |
+| **Context is a belief** | Place cells remap with the *inferred* hidden state ([Sanders et al. 2020](https://doi.org/10.7554/eLife.51140)); mice need the ventral hippocampus to infer it ([2024](https://doi.org/10.1126/science.adq5874)) |
+| **Surprise gates storage** | Larger reward surprises, better remembered items, by a mechanism apart from learning the reward ([Rouhani et al. 2018](https://doi.org/10.1037/xlm0000518)) |
+| **Surprise as a retrieval cue: mixed** | A network that learns when to retrieve does so when *uncertain*, before the outcome ([Lu et al. 2022](https://doi.org/10.7554/eLife.74445), read in part). Relevant past events are reactivated at event boundaries ([Hahamy et al. 2023](https://doi.org/10.1038/s41593-023-01331-6)). But a broken prediction itself shifts the hippocampus from retrieving towards storing ([Bein et al. 2020](https://doi.org/10.1038/s41467-020-17287-1)) |
+
+Abstracts only, unless marked.
+
+### What MERLIN does (paper and methods, read in depth)
+
+- **It stores the belief with the surprise absorbed.** Before each step it predicts a distribution over the next state; what it sees gives a correction, *added to* that prediction; the result is stored. Every step is kept, unweighted: surprise is no gate and no cue.
+- **It adds what came next.** Each row also gets a fading sum of the states that followed. From that part alone, the later reward of an object could be read with 93% accuracy; removing it hurt.
+- **One store, two askers.** The predictor asks with keys from its recurrent state, the policy with its own. Shown an object in a glass box, the policy recalled the moment it had seen that object, longer ago than its training window.
+
+## 9. One store, three questions (proposal)
+
+Each step writes one row: **where and when**, **what was there** (the belief after seeing), **what surprised**.
+
+| Who asks | By | Gets | State |
+|---|---|---|---|
+| The denoiser | place | what was there | works today |
+| Mamba | situation, and the world as a whole | what surprised: the context | this study |
+| **The goal, later** | **what** | **where**, or "never seen" | before a motor |
+
+**The goal's question uses *what was there*, not the surprise.** It is the denoiser's question turned round, over the same rows: from the thing to the place. A small learned reader already finds a known object 80 to 92% of the time from stored patches ([object test](../20261223_maze_object_test/RESULTS.md)). The question itself would come from the belief that holds the instruction, as MERLIN's policy does it, and as the prefrontal cortex is thought to use the current context to retrieve ([Eichenbaum 2017](https://doi.org/10.1038/nrn.2017.74)).
+
+**Surprise serves the goal in two other ways:** bound to its row, it says what happened there ("this ground slipped"); as context, it says what going there will be like now.

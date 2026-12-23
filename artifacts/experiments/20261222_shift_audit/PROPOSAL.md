@@ -1,7 +1,7 @@
 # One picture, four questions
 
 **For:** the user and Codex. How to think about the move to a camera, and in what order to proceed. **Updated 23 December** with what the user agreed and Codex's reviews. The judge and the trial corpus exist
-([20261223_maze_judge](../20261223_maze_judge/RESULTS.md)); no maze model has been trained.
+([20261223_maze_judge](../20261223_maze_judge/RESULTS.md)). **State, 23 December evening: steps 1 to 6 are done and the architecture for the pilot is built and tested; step 7 waits for the user's word.** No maze model has been trained beyond a thrown-away rehearsal.
 
 ## Two principles (agreed 23 December, in Codex's words)
 
@@ -106,8 +106,8 @@ where it is stays relative, uncertain and correctable.* In the mazes, exact posi
 | 3 | A trial corpus and its census | **Done:** 240 mazes with clumsy players; 240 more where some players also turn around |
 | 4 | Which facts about a sighting are worth telling the reader | **Done** ([results](../20261223_maze_memory_facts/RESULTS.md)): the direction, +9.8 points; carrying, +1.0 |
 | 5 | The changes, in the arm | **Done:** the read and its gradients equal a direct computation, streaming equals whole passes, Craftax's addresses unchanged on 7.6 M candidates, a stopped run resumes exactly, no more memory than before |
-| 6 | The full corpus | about 3 hours of CPU, on the user's word |
-| 7 | The pilot, to its first checkpoint, then the judge and the object test | about 1.5 hours of GPU, then 40 minutes to read it, on the user's word |
+| 6 | The full corpus | **Done:** 2,880 training mazes and 528 held out, whole and converted; the [census](../20261223_maze_judge/census-full.txt) matches the trial's |
+| 7 | The pilot, to its first checkpoint, then the judge and the object test | **Ready, not started.** Rehearsed twice: a short training in which every part learned, and every reading on an untrained network, which passed nothing it shouldn't. About 1.5 hours of GPU, then about 2.5 hours to read it |
 | 8 | We discuss, then decide on the full run | — |
 
 Nothing moves to the next step by itself.

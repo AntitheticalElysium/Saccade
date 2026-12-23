@@ -21,16 +21,20 @@ It had never been tested. Codex compared a result at three layers with a predict
 
 So the approximation is fine **on the condition that its writer learns**.
 
+**Read this with care (added the same evening):** all these gains belong to a small fresh reader wired straight to the forecast. AP1.5's real memory, trained for 1,250 updates, gave at most 1.4 ([rate.py](../20261223_writer_credit/PLAN.md), 4b). They say what is *in* the writes at each depth, not what Saccade would gain.
+
 ## 2. Did AP1.5's writer learn?
 
 | | |
 |---|---:|
-| AP1.5's own memory, in its own forecast (read on against off) | +1.95 [1.04, 2.86] |
+| AP1.5's own memory, in its own forecast (read on against off) | +1.95 [1.04, 2.86], which flatters it: see below |
 | Its own writes, given to a fresh reader on top of that | −0.18 [−0.69, +0.37] |
 | A fixed random writer, on top of that | +1.36 [0.40, 2.44] |
 | A trained writer, on top of that | +6.84 [5.38, 8.49] |
 
-Its memory helps, and a fresh reader finds nothing more in what it wrote. A writer that learned would have given several times as much, from the same layer.
+A fresh reader finds nothing more in what it wrote. A writer that learned would have given that reader several times as much, from the same layer.
+
+**Corrected:** switching a read off also takes away what it says of any world. Against *another* world's earlier lives, AP1.5's own are worth only 0.38 ± 0.25 on later lives (its stored evaluation, `s1/memory.json`): barely resolved.
 
 ## 3. Reach of the credit (Codex's question)
 

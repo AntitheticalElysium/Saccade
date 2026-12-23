@@ -6,4 +6,6 @@ checkpoints: 2             # half way and at the end; the end is the one judged
 memory_lr: 1.0e-3          # the memory's weights only (writer, address, query, read), falling to a tenth over the run by the trainer's cosine
                            # (min_lr_ratio). size.json: best of 3e-4, 1e-3, 3e-3 on the monitor worlds, for both arms and all three lengths.
                            # The other weights stay at 1e-5, where AP1.5's schedule ended
+high: [""]                 # the names the rate applies to (prefixes; "": the whole memory). rate.json: at 1,250 updates 1e-3 on the whole memory beats 1e-3 on the
+                           # value path alone (Codex's preference: +0.29 near, +0.17 far) and 3e-4 on either, for both arms
 harm: 0.01                 # a relative loss elsewhere that counts as harm: the eye release's own margin (m0.yaml, outcome_margin: at most 1%)

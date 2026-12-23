@@ -8,7 +8,7 @@ E=artifacts/experiments/20261223_writer_credit PY=.venv/bin/python OUT=$HOME/.ca
 stop() { echo "$(date '+%d %b %H:%M') STOPPED: $*"; exit 1; }
 CUDA_VISIBLE_DEVICES= $PY $E/test_credit.py | tail -1 || stop "the mechanism is not exact"
 for arm in far near; do
-  [ -s $OUT/$arm/ckpt_02.pt ] || $PY -u $E/train.py $arm > $OUT/$arm.out 2>&1 || stop "$arm ($arm.out)"
+  $PY -u $E/train.py $arm >> $OUT/$arm.out 2>&1 || stop "$arm ($arm.out)"      # a finished run of exactly this code is kept; anything else stops here
   echo "$(date '+%d %b %H:%M') trained: $arm"
 done
 for q in "start artifacts/saccade_ap15/p1_world1/ckpt_10.pt" "near $OUT/near/ckpt_02.pt" "far $OUT/far/ckpt_02.pt"; do

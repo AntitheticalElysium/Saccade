@@ -31,3 +31,13 @@
 ## Limits
 
 One seed, one checkpoint. Exact position is given: a rover will have to estimate it. Mamba's own memory can't be judged here (no hidden rules). The object test's colours are easy: an untrained network already scores 80%.
+
+## The run to the end: one stop, and a leak at checkpoints
+
+The run went on from the first checkpoint on 23 December at 23:45 and stopped on the 24th at 05:04, seconds after the fourth checkpoint's readings, out of graphics memory. It restarted by itself from that checkpoint; nothing but those seconds was lost.
+
+**Cause.** Each checkpoint leaves about 0.22 GiB behind (peak 4.07, 4.28, 4.54, then none left). The diagnostic of the encoder's gradients keeps its computation graph and never frees it, and since the memory was added that graph can't be collected: the memory's run holds its reads, the reads their graph, and the graph, through the layers' replay functions, the run. `leak.py` shows it on the CPU: an ordinary update leaves 0, the diagnostic the same amount at every call, and the diagnostic followed by one pass that frees the graph 0. AP1.5 grew by the same 0.22 GiB a checkpoint; the first AP1, without the memory, didn't.
+
+**Effect.** Memory only: the diagnostic changes no gradient and no random draw. A start lasts three checkpoints or more, and the second half's longer chunks need less memory, so the starts left should reach the end.
+
+**Fix,** once the run is over, since a changed trainer would refuse to resume: one line at the end of `encoder_grad_norms`, here and in `saccade/train.py`, which has the same code.

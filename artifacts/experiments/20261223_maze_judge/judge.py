@@ -6,7 +6,7 @@ ANSWERS holds any of these, one row per row of the panel:
   recall [cells, 4]        the error of each cell of the frame, drawn with: its own memory; none; average contents; another maze's contents
                            (the maze it is paired with, 2i and 2i + 1), everything else equal. Further recall_NAME arrays are reported, never judged.
                            On the panel of whole turns, the judged cells are those last in view 9 to 64 steps ago
-  parts [cells, 3]         reported: with its own memory; and the screen record emptied; and a memory written by a pass that recalled nothing
+  parts [cells, 1 + n]     reported: with its own memory; then with one part removed at a time (PARTS)
   distance [cells, 2]      reported: log (distance read from the token / true), of the real token and of one drawn from pure noise
   move [forks, 6, 3]       the motion predicted for each command from the recorded past: forward, left (metres), turn to the left (radians)
   move_prompt              the same with another prompt on the picture's frame
@@ -73,13 +73,17 @@ def recall(p, e, turns=False):
     return out
 
 
+PARTS = ("the record", "recalling while writing", "the direction in the choice", "turning what is recalled")
+
+
 def parts(p, e):
     """What removing each part costs, as a share of the error (above zero: the part helps)."""
     maze, large, out = p["cell_maze"], p["cell_size"] == 15, {}
-    for k, q in (("long returns", RETURN), ("out of view for 9 to 64 steps", MIDDLE), ("in view within 8 steps", JUST), ("never in view", NEW)):
-        m = p["cell_label"] == q
+    apart = lambda p: (p["cell_label"] == RETURN) & (p["cell_angle"] >= SIMILAR)
+    for k, q in (("long returns", RETURN), ("long returns, from other directions only", apart), ("out of view for 9 to 64 steps", MIDDLE), ("in view within 8 steps", JUST), ("never in view", NEW)):
+        m = q(p) if callable(q) else p["cell_label"] == q
         if len(np.unique(maze[m] // 2)) > 1:
-            out[k] = {name: [100 * v / e[m, 0].mean() for v in interval(e[m, i] - e[m, 0], maze[m], large[m])] for i, name in ((1, "the record, % of the error"), (2, "recalling while writing, % of the error"))}
+            out[k] = {name: [100 * v / e[m, 0].mean() for v in interval(e[m, i] - e[m, 0], maze[m], large[m])] for i, name in enumerate((f"{q}, % of the error" for q in PARTS), 1)}
     return out
 
 

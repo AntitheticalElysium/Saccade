@@ -1,0 +1,11 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+as it is                                      g1 0.00929 (+0.0% ±0.0)  movement 3.47145 (+0.0% ±0.0)  reward 0.01200 (+0.0% ±0.0)  reward_forecast 0.05509 (+0.0% ±0.0)  tsp 0.01305 (+0.0% ±0.0)
+no memory of places                           g1 0.00966 (+3.9% ±0.3)  movement 3.47107 (-0.0% ±0.0)  reward 0.01200 (+0.0% ±0.0)  reward_forecast 0.05509 (+0.0% ±0.0)  tsp 0.01305 (+0.0% ±0.0)
+no direction in the choice                    g1 0.00930 (+0.0% ±0.0)  movement 3.47150 (+0.0% ±0.0)  reward 0.01200 (+0.0% ±0.0)  reward_forecast 0.05509 (+0.0% ±0.0)  tsp 0.01305 (+0.0% ±0.0)
+no viewpoint terms at all                     g1 0.00939 (+1.0% ±0.1)  movement 3.47128 (-0.0% ±0.0)  reward 0.01200 (+0.0% ±0.0)  reward_forecast 0.05509 (+0.0% ±0.0)  tsp 0.01305 (+0.0% ±0.0)
+what is recalled isn't turned                 g1 0.00932 (+0.2% ±0.0)  movement 3.47147 (+0.0% ±0.0)  reward 0.01200 (+0.0% ±0.0)  reward_forecast 0.05509 (+0.0% ±0.0)  tsp 0.01305 (+0.0% ±0.0)
+its own motion hidden from Mamba              g1 0.00929 (-0.0% ±0.0)  movement 3.47127 (-0.0% ±0.0)  reward 0.01193 (-0.6% ±1.5)  reward_forecast 0.05509 (+0.0% ±0.3)  tsp 0.01303 (-0.1% ±0.0)
+another object asked for                      g1 0.00929 (-0.0% ±0.0)  movement 3.47075 (-0.0% ±0.0)  reward 0.01394 (+16.1% ±6.3)  reward_forecast 0.05857 (+6.3% ±2.1)  tsp 0.01301 (-0.3% ±0.1)
+the movement head not told the last motion    g1 0.00929 (+0.0% ±0.0)  movement 8.87399 (+155.6% ±5.6)  reward 0.01200 (+0.0% ±0.0)  reward_forecast 0.05509 (+0.0% ±0.0)  tsp 0.01305 (+0.0% ±0.0)
+{"gates": [0.00739, 0.00656, 0.01503, 0.01765, 0.01417, 0.01302, 0.01251, 0.01106], "viewpoint terms": [0.05469, 0.04992, 0.02798, 0.03471, 0.05817, 0.03106, 0.02009, 0.00248, 0.01003, 0.02376], "turn": [0.01925, 0.01429, 0.03192, 0.0309, 0.03552, 0.03168, 0.02718, 0.00659, 0.01089, 0.02484]}

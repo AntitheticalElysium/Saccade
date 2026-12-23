@@ -8,7 +8,8 @@ Real history from the start, uniform looks. Per pair of mazes (they lend each ot
              instruction was given; at every step all six commands. So "had it been asked for g" and "had it done a" are the model's own beliefs
   recall     each panel frame's coarse tokens, denoised from every signal level, with its own memory; none; its own places, ages and keys
              holding average contents (of 16 training mazes, by patch of the screen); the same holding the other maze's. recall_drawn: from pure noise
-  parts      its own memory again; with the screen record emptied; and with a memory written by a pass that recalled nothing
+  parts      its own memory again; with the screen record emptied; with a memory written by a pass that recalled nothing; choosing without the
+             direction each place was seen from; and without turning what is recalled
   distance   log (distance read from a token / true distance), of the real token and of the one drawn from pure noise
   move       the movement head's medians for each command. move_prompt: with another object asked for since the instruction was given
   draw       the frame after each command, drawn at the place the movement head gives, against the true pictures after each
@@ -162,7 +163,7 @@ def answer(model, cfg, p, pairs=None):
     mazes = [dev[f"maze-v2:{g}:{j}"] for g, j in p["mazes"]]
     den, k = model.denoiser, model.denoiser.k_max
     forked, blank = "move_maze" in p, lambda key, *shape: np.full((len(p[f"{key}_maze"]), *shape), np.nan)
-    out = {"recall": blank("cell", 4), "recall_drawn": blank("cell", 4), "parts": blank("cell", 3), "distance": blank("cell", 2)}
+    out = {"recall": blank("cell", 4), "recall_drawn": blank("cell", 4), "parts": blank("cell", 5), "distance": blank("cell", 2)}
     if forked:
         out |= {"move": blank("move", 6, 3), "move_prompt": blank("move", 6, 3), "draw": blank("draw", 6, 6), "count": blank("count", OBJECTS)}
     average, checks = 0, {}
@@ -217,13 +218,18 @@ def answer(model, cfg, p, pairs=None):
                             far = SP.point(c["position"][m, t])[..., 3].log()
                             out["distance"][r] = torch.stack([model.distance(q).float() - far for q in (true, x)], -1).cpu().numpy()
                     out["parts"][r, 0] = out["recall"][r, 0]
-                    for a, store in ((1, st), (2, quiet)):
+                    for a, store, weights, off in ((1, st, None, None), (2, quiet, None, None), (3, st, den.place.pair, slice(6, 8)), (4, st, den.place.turn, slice(None))):
+                        if weights is not None:
+                            kept = weights.detach().clone()
+                            weights[off] = 0
                         w = ask.window(fill(m, f * k), t.repeat_interleave(k))
                         if a == 1:
                             w["record"] = torch.zeros_like(w["record"])
                         z, s = ask.noised(w, torch.arange(k, device=DEV).float().repeat(f), seed(), same=k)
                         x, _ = ask(w, z, M.shortcut_code(s.long(), ask.e, k), store, fill(m, f * k), fill(1, f * k))
                         out["parts"][r, a] = (x.unflatten(0, (f, k)) - true[:, None]).square().mean((1, -1)).cpu().numpy()
+                        if weights is not None:
+                            weights.copy_(kept)
                 if not forked:
                     continue
                 # --- move: every command, as asked and had another object been asked for

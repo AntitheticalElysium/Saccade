@@ -144,14 +144,14 @@ class Asker:
         return o[0][:, -1].float(), o[2][:, -1].float()
 
     def draw(self, w, gen, store, source, world, same=1):
-        """The last frame's coarse tokens from pure noise, by the sampler's ladder."""
-        ladder, coarse, d = M.shortcut_ladder(self.cfg)
+        """The last frame's coarse tokens from pure noise, in k_max of the finest steps: the larger steps of the sampler are only learned from
+        update shortcut.bootstrap_start on, after a pilot's end."""
         z, _ = self.noised(w, torch.zeros(len(source), device=DEV), gen, same)
-        for s, tau in ladder:
-            code = torch.full(w["row"].shape, M.shortcut_code(self.tc, self.e, self.k), device=DEV)
-            code[:, -1] = M.shortcut_code(s, coarse, self.k)
+        code = torch.full(w["row"].shape, M.shortcut_code(self.tc, self.e, self.k), device=DEV)
+        for i in range(self.k):
+            code[:, -1] = M.shortcut_code(i, self.e, self.k)
             for q, x in zip((z[0], z[2]), self(w, z, code, store, source, world)):
-                q[:, -1] += (x.clamp(-3, 3) - q[:, -1]) / (1 - tau) * d
+                q[:, -1] += (x.clamp(-3, 3) - q[:, -1]) / (self.k - i)
         return z[0][:, -1]
 
 

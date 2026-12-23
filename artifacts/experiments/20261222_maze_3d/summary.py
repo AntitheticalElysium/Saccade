@@ -27,7 +27,11 @@ if d:
         print(f"PARTS, {k}: " + ", ".join(f"{name.split(',')[0]} saves {x[0]:+.1f}% [{x[1]:+.1f}, {x[2]:+.1f}]" for name, x in q.items()))
     print("DISTANCE read from a token: " + ", ".join(f"{k}: median error {q['median error, %']:.0f}%, within 15% in {q['within 15%, % of cells']:.0f}% of cells" for k, q in d["distance"].items()))
 if eye:
-    print(f"EYE: do looks differ? Agreement between noises {eye['visual: agreement between noises']:.2f} (AP1.5 on Craftax 0.51, untrained 0.14); the preferred look, scored again {eye['visual: the preferred look, scored again (nats per value)'][0]:+.5f} (0.00677; 0); before a reward {eye['outcome: the best look against the average, before a reward (nats)'][0]:+.3f} (0.164; 0.031)")
+    print(f"EYE: do looks differ? Agreement between noises {eye['visual: agreement between noises']:.2f} (AP1.5 at the same point 0.85, untrained 0.14); the preferred look, scored again {eye['visual: the preferred look, scored again (nats per value)'][0]:+.5f} (0.0554; 0); before a reward {eye['outcome: the best look against the average, before a reward (nats)'][0]:+.3f} (0.317; 0.031)")
+u = R / "in_use.txt"
+if u.exists():
+    print("IN USE: each part removed or falsified, the trainer's own losses")
+    print("".join("  " + l + "\n" for l in u.read_text().splitlines() if "g1" in l), end="")
 o = R / "objects.txt"
 if o.exists():
     print("HIDDEN OBJECTS, from the stored codes alone:")

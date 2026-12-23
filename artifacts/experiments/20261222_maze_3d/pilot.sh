@@ -24,6 +24,7 @@ for panel in dev turns; do
   { arm $A/answers.py $CK $PANEL/$panel.npz $R/answers_$panel.npz && $PY $J/judge.py $PANEL/$panel.npz $R/answers_$panel.npz $R/judge_$panel.json; } > $R/judge_$panel.log 2>&1 && say "judged: $panel" || say "FAILED: the judge on $panel (judge_$panel.log)"
 done
 arm $A/eye_test.py $CK $R/eye.json > $R/eye.log 2>&1 && say "read: is there anything for the eye to learn" || say "FAILED: the eye's test (eye.log)"
+arm $A/in_use.py $CK $R/in_use.json > $R/in_use.txt 2>&1 && say "read: which parts are in use" || say "FAILED: the parts in use (in_use.txt)"
 PYTHONPATH=$A $PY -P $O/codes.py $CK $NAME > $R/codes.log 2>&1 || say "FAILED: the stored codes (codes.log)"
 for s in percept key value0 value1 value2 value3 value; do (cd $O && CUDA_VISIBLE_DEVICES= $PY probe.py $NAME/$s 0); done > $R/objects.txt 2>&1; say "read: the hidden objects"
 $PY $A/summary.py $R | tee $R/summary.txt

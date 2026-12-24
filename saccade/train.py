@@ -85,7 +85,11 @@ def encoder_diagnostics(model, chunk, carry, cache, cfg, bootstrap, update, reco
     and the accumulated .grad stay as they were."""
     bounded = {k: v[:1, :cfg["data"]["context_prefix"] + 64] for k, v in chunk.items()}
     with torch.random.fork_rng(devices=[cache.device.index]):
-        return encoder_grad_norms(model, p1_losses(model, bounded, carry, cache, cfg, bootstrap[:1], update, record, place)[0])
+        terms = p1_losses(model, bounded, carry, cache, cfg, bootstrap[:1], update, record, place)[0]
+        norms = encoder_grad_norms(model, terms)
+        torch.autograd.grad(sum(terms.values()), [w for w in model.parameters() if w.requires_grad], allow_unused=True)
+    return norms                                                         # (a last pass that keeps nothing: the memory's run
+                                                                         # and its graph hold each other, 0.22 GiB a call)
 
 
 def bootstrap_rows(cfg, world_seed, update) -> np.ndarray:

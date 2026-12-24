@@ -11,8 +11,14 @@ shown it since the start of the maze. It is 20261224_maze_score/players.py's pla
     $V teacher.py check SIZE FIRST LAST             # it can't be using what it hasn't seen
     $V teacher.py score SIZE FIRST LAST OUT.json    # what it scores in the official game, on the mazes of 20261224_maze_score, without random commands
     $V teacher.py batch G [G ...]       # -> RAW/raw-G.npz, 24 mazes of 1,000 steps it plays, in the corpus's format (collect.py) plus the labels
-    $V teacher.py label FOLDER G [G ...]            # -> LABELS/label-G.npz: what it would do at every step of games already recorded, whoever played
-                                        #    (it needs their poses and what was in view, no picture is drawn)
+    $V teacher.py label FOLDER G [G ...]            # -> LABELS/label-G.npz: what it would do at every step of games already recorded, whoever played, if
+                                        #    asked for each of the maze's things in turn: J_teach, J_taught, J_noticed [steps, things]. It needs their poses and
+                                        #    what was in view; no picture is drawn. Its next command only: later ones follow from its own (Codex, 20261224_maze_motor_review)
+
+Why every thing: the recorded players knew the maze, so where they were heading gave the answer away. A pupil without any memory matched the teacher in 55% of the
+lessons that need one (20261225_free_questions). Drawing the goal apart from the player removes that.
+When it explores, a label is the way to the nearest square it hasn't searched, chosen afresh at every step: an aim held since some earlier step would be a
+secret from the pupil. It plays as well so (aim.txt).
 """
 import json, os, sys, time
 from pathlib import Path
@@ -40,11 +46,14 @@ class Teacher(Q.Player):
             if z.m.geom(i).name.startswith("walker/"):
                 z.m.geom_group[i] = 5                                    # its own body never hides the view
 
-    def command(self, t, cam, rot, pixels):
-        """pixels: how many of the picture's each object fills. -> what is done, what it would do, whether that is a lesson, whether it knows where to go."""
+    def notice(self, t, cam, rot, pixels):
         known = self.there.copy()
         self.see(t, cam, rot)
         self.there = np.where(pixels >= NOTICE, t, known)
+
+    def command(self, t, cam, rot, pixels):
+        """pixels: how many of the picture's each object fills. -> what is done, what it would do, whether that is a lesson, whether it knows where to go."""
+        self.notice(t, cam, rot, pixels)
         own = self.act(t, cam, -rot[:2, 2])
         done = int(self.noise.integers(6)) if self.noise.random() < self.eps else own
         return done, own, not self.lost, self.there[self.z.goal] >= 0
@@ -99,20 +108,33 @@ def batch(g):
 
 
 def label(folder, g, mazes=N):
-    raw, out = np.load(Path(folder) / f"raw-{g:05d}.npz"), {}
+    path = LABELS / f"label-{Path(folder).parent.name}-{g:05d}.npz"
+    if path.exists():
+        return
+    tic, raw, out = time.monotonic(), np.load(Path(folder) / f"raw-{g:05d}.npz"), {}
     for j in range(mazes):
         q = lambda k: raw[f"{j}_{k}"]
         z = C.Maze(Q.MAKE[int(q("size"))], int(q("seed")))
         assert np.array_equal(z.layout, q("layout")) and np.allclose(z.d.geom_xpos[z.geoms], q("objects"))
-        teacher, rows = Teacher(z, 0., 0), []
+        eyes, each, rows = Teacher(z, 0., 0), [Teacher(z, 0., 0) for _ in z.targets], []
+        for a in each:                                                   # one memory of the maze for all
+            a.open, a.wall, a.searched = eyes.open, eyes.wall, eyes.searched
+        cam, rot, pixels = q("cam"), q("rot").reshape(-1, 3, 3), q("shown_pixels").astype(int)
         for t in range(len(q("action"))):
-            z.task._current_target_ix = int(q("goal")[t])                # what was asked for then
-            rows.append(teacher.command(t, q("cam")[t], q("rot")[t].reshape(3, 3), q("shown_pixels")[t].astype(int))[1:])
+            eyes.notice(t, cam[t], rot[t], pixels[t])
+            row = []
+            for o, a in enumerate(each):
+                z.task._current_target_ix, a.there, a.aim = o, eyes.there, None
+                row.append((a.act(t, cam[t], -rot[t][:2, 2]), not a.lost, eyes.there[o] >= 0))
+            rows.append(row)
         z.env.close()
-        out.update({f"{j}_{k}": np.asarray(v, np.uint8) for k, v in zip(("teach", "taught", "knows"), zip(*rows))})
+        out.update({f"{j}_{k}": v for k, v in zip(("teach", "taught", "noticed"), np.array(rows, np.uint8).transpose(2, 0, 1))})
     LABELS.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(LABELS / f"label-{Path(folder).parent.name}-{g:05d}.npz", **out)
-    return raw, out
+    tmp = path.with_suffix(".tmp.npz")
+    np.savez_compressed(tmp, **out)
+    os.replace(tmp, path)
+    mean = lambda k: float(np.mean([v.mean() for n, v in out.items() if n.endswith(k)]))
+    print(json.dumps(dict(g=g, seconds=round(time.monotonic() - tic, 1), taught=mean("taught"), noticed=mean("noticed"))), flush=True)
 
 
 def score(size, first, last, out):

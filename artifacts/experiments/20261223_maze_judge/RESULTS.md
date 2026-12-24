@@ -56,3 +56,7 @@ planned changes must show.
 - **Reading a trained model.** `20261222_maze_3d/answers.py` lets a checkpoint answer every question: 38 minutes on the laptop's GPU. It has only read an untrained network: no gain, walls unknown, commands and instruction ignored, as it should be.
 - **FINAL** (batches 6–9) isn't collected. **The full corpus** waits for the discussion.
 - The judge is frozen in `frozen.json` (`python freeze.py check`). It was frozen again on 23 December for the two faults above and for the turning players (from batch 20); its mazes and its questions haven't changed.
+
+## A fault in the reward question (found 24 December)
+
+It asks about every touch, also when the body was already against the object. The game never pays there: the first contact pays and changes the instruction, and a new one skips what is being touched. That is 16,412 of the 19,087 touches, and in none was the object really the one asked for. So "not followed" can come from a model that knows the game well. **Read it on fresh contacts only:** [instruction.py](../20261222_maze_3d/instruction.py). The frozen files are unchanged, and the other questions don't use touches.

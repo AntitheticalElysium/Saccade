@@ -107,7 +107,8 @@ where it is stays relative, uncertain and correctable.* In the mazes, exact posi
 | 4 | Which facts about a sighting are worth telling the reader | **Done** ([results](../20261223_maze_memory_facts/RESULTS.md)): the direction, +9.8 points; carrying, +1.0 |
 | 5 | The changes, in the arm | **Done:** the read and its gradients equal a direct computation, streaming equals whole passes, Craftax's addresses unchanged on 7.6 M candidates, a stopped run resumes exactly, no more memory than before |
 | 6 | The full corpus | **Done:** 2,880 training mazes and 528 held out, whole and converted; the [census](../20261223_maze_judge/census-full.txt) matches the trial's |
-| 7 | The pilot, to its first checkpoint, then the judge and the object test | **Done: gain.** Not yet: the instruction, and an eye good enough to serve ([results](../20261222_maze_3d/RESULTS.md)) |
-| 8 | We discuss, then decide on the full run | — |
+| 7 | The pilot, to its first checkpoint, then the judge and the object test | **Done: gain** ([results](../20261222_maze_3d/RESULTS.md)) |
+| 8 | The full run, on the user's word, then the same readings | **Done,** 24 December: memory, walls, commands and the instruction hold; looks have almost nothing left to earn |
+| 9 | We discuss | — |
 
 Nothing moves to the next step by itself.

@@ -211,6 +211,33 @@ def test_mamba_chunks_steps_and_resets(cfg):
 
 
 @gpu
+def test_mamba_phase_gradient_crosses_calls_but_not_life_boundaries(cfg):
+    """A phase from the preceding call advances the continuing lane only."""
+    torch.manual_seed(63540)
+    layer = M.FunctionalMamba3(cfg["belief"]).cuda()
+    x = _tokens(2, 32, cfg["belief"]["width"]).cuda().requires_grad_()
+    carry = layer.initial(2, "cuda")
+    carry.angle.requires_grad_()
+    seq = torch.zeros(2, 32, dtype=torch.long, device="cuda")
+    seq[1, 12:] = 1
+    with torch.autocast("cuda", torch.bfloat16):
+        out, state = layer(x, carry, seq)
+    assert state.angle.dtype == torch.float32
+    assert state.angle.requires_grad
+    before, dx = torch.autograd.grad(state.angle.sum(), (carry.angle, x))
+    torch.testing.assert_close(before[0], torch.ones_like(before[0]))
+    torch.testing.assert_close(before[1], torch.zeros_like(before[1]))
+    assert torch.isfinite(dx).all()
+    assert dx[0].norm() > 0 and dx[1, 12:].norm() > 0
+    assert dx[1, :12].count_nonzero() == 0
+    with torch.no_grad(), torch.autocast("cuda", torch.bfloat16):
+        out_eval, state_eval = layer(x, carry, seq)
+    assert torch.equal(out, out_eval)
+    assert torch.equal(state.angle, state_eval.angle)
+    assert not state_eval.angle.requires_grad
+
+
+@gpu
 def test_prefix_uses_cached_beliefs_and_is_never_replayed(cfg, split, monkeypatch):
     """Chunked P1 bookkeeping (8-frame prefix, cached predicted beliefs, carried state, resets) gives the predicted
     beliefs of one contiguous scan; Mamba only ever scans the chunk's own 2T tokens."""

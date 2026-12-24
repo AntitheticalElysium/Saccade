@@ -184,7 +184,7 @@ class FunctionalMamba3(nn.Module):
             last = torch.cat([stream[1:] != stream[:-1], torch.tensor([True], device=inputs.device)])
         flat = lambda t: t.reshape(1, Bn * L, *t.shape[2:])
         heads = lambda t: rearrange(t.reshape(1, Bn * L, -1), "b l h -> b h l")
-        y, angle, ssm, k, v = mamba3_siso_combined(
+        y, kernel_angle, ssm, k, v = mamba3_siso_combined(
             Q=flat(C.squeeze(2)), K=flat(B.squeeze(2)), V=flat(x), ADT=heads(ADT), DT=heads(DT), Trap=heads(trap),
             Q_bias=c.C_bias.squeeze(1), K_bias=c.B_bias.squeeze(1), Angles=flat(angles), D=c.D,
             Z=flat(z) if not c.is_outproj_norm else None, chunk_size=c.chunk_size, Input_States=states,
@@ -201,6 +201,11 @@ class FunctionalMamba3(nn.Module):
             _, angle = angle_dt_fwd(flat(angles).to(torch.bfloat16).float(), heads(DT).float().contiguous(),
                                     init_state=states[0].float().contiguous(), chunk_size=c.chunk_size,
                                     return_output_state=True, cu_seqlens=cu)
+        # Across calls in the same loss, carry the fused endpoint's derivative as well as the precise value.
+        # The higher-precision recomputation above runs without autograd. The trainer still detaches between updates.
+        if torch.is_grad_enabled() and kernel_angle.requires_grad:
+            endpoint = kernel_angle.float()
+            angle = angle + (endpoint - endpoint.detach())
         return c.out_proj(y.to(x.dtype)), Mamba3Carry(angle[last], ssm[last].float(), k[last], v[last])
 
 

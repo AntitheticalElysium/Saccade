@@ -4,9 +4,10 @@ No model, no training. The players differ only in how long they remember what th
     knows      the whole maze from the start (nobody can, it bounds the driver)
     all        everything it has seen since the start of the maze
     N          only what it saw in its last N steps; 0: the present view alone
+    (all, N)   where every object it has seen is, but walls and open squares for N steps only (and the reverse)
 
 Each heads for the object asked for if it remembers where it is, by the shortest path that isn't known to be blocked; if not, for the nearest
-square it doesn't remember having seen (0: for a square in view, drawn at random, farther ones likelier). It keeps a destination until it is
+square whose middle, where objects stand, it doesn't remember having seen (0: for a square in view, drawn at random, farther ones likelier). It keeps a destination until it is
 reached or seen. A square is seen when a followed pixel's ray (the judge's 729) lands on it.
 
     V=~/.cache/sims/memory-maze-venv/bin/python; $V players.py SIZE MAZES OUT.json [SEED]
@@ -25,6 +26,7 @@ from memory_maze import tasks
 MAKE = {9: tasks.memory_maze_9x9, 11: tasks.memory_maze_11x11, 13: tasks.memory_maze_13x13, 15: tasks.memory_maze_15x15}
 STEPS = {9: 1000, 11: 2000, 13: 3000, 15: 4000}                          # the benchmark's episode lengths
 NEVER = -10 ** 9
+STRAIGHT = 0.12                                                          # radians within which it goes straight on (one turning command: 0.31)
 ROOM, SHARP = 0.22, 1.0                                                  # half the body's width, in squares; radians above which it turns on the spot
 
 
@@ -46,9 +48,12 @@ def way(blocked, start, goals):
 
 
 class Player:
+    reach = np.inf                                                       # metres within which seeing a square is enough to have searched it
+
     def __init__(self, z, memory):
         self.z, self.memory, shape = z, memory, z.layout.shape
-        self.open, self.wall, self.there = np.full(shape, NEVER), np.full(shape, NEVER), np.full(len(z.targets), NEVER)   # when each was last seen
+        self.open, self.wall, self.searched = (np.full(shape, NEVER) for _ in range(3))                                 # when each was last seen
+        self.there = np.full(len(z.targets), NEVER)
         self.squares = [self.square(z.d.geom_xpos[g, :2]) for g in z.geoms]
         self.rng, self.last, self.stuck, self.aim = np.random.default_rng(0), None, 0, None
 
@@ -61,13 +66,22 @@ class Player:
         x, geom, d = P.surface(z, cam, rot)
         hit = geom >= 0
         wall = hit & z.walls[np.maximum(geom, 0)]
-        for on, points, to in ((hit & ~wall & (x[:, 2] < 0.05), x, self.open), (wall, x + 0.05 * d, self.wall)):
-            q = np.clip(z.place(points[on][:, :2]).astype(int), 0, np.array(z.layout.shape)[::-1] - 1)
+        floor = hit & ~wall & (x[:, 2] < 0.05)
+        at = z.place(x[:, :2])
+        off = np.abs(at - at.round())                                     # a wall's face lies on a line between squares: the wall is the one across it
+        face, flat = off.argmin(1), off.max(1) > 0.05                     # (a point in a corner belongs to neither)
+        behind = np.floor(at)
+        middle = np.linalg.norm(at - behind - 0.5, axis=1) < 0.29         # floor that an object there would cover (0.6 m, in squares of 2 m)
+        n = np.arange(len(at))
+        behind[n, face] = at.round()[n, face] - (d[n, face] < 0)
+        for on, squares, to in ((floor, at, self.open), (floor & middle & (np.linalg.norm(x - cam, axis=1) < self.reach), at, self.searched), (wall & flat, behind, self.wall)):
+            q = np.floor(squares[on]).astype(int)
+            q = q[((q >= 0) & (q < np.array(z.layout.shape)[::-1])).all(1)]   # (the outer wall is outside the map)
             to[q[:, 1], q[:, 0]] = t
         for i, g in enumerate(z.geoms):
             if (geom == g).any():
                 self.there[i] = t
-        self.open[self.square(cam[:2])] = t
+        self.open[self.square(cam[:2])] = self.searched[self.square(cam[:2])] = t
 
     def act(self, t, cam, forward):
         z, here = self.z, self.square(cam[:2])
@@ -75,10 +89,10 @@ class Player:
             blocked, goal = z.layout == 0, True
             unknown = np.zeros_like(blocked)
         else:
-            since = 0 if self.memory == "all" else t - self.memory
+            things, since = (0 if n == "all" else t - n for n in (self.memory if isinstance(self.memory, tuple) else (self.memory,) * 2))
             seen_wall = (self.wall >= since) & (self.open < since)
-            blocked, goal = seen_wall, self.there[z.goal] >= since
-            unknown = ~seen_wall & (self.open < since)
+            blocked, goal = seen_wall, self.there[z.goal] >= things
+            unknown = ~seen_wall & (self.searched < since)
         blocked = blocked.copy()
         blocked[here] = False
         goals = np.zeros(z.layout.shape, bool)
@@ -103,7 +117,8 @@ class Player:
             self.aim = path[-1]
         moved = self.last is None or np.linalg.norm(cam[:2] - self.last) > 0.02
         self.stuck, self.last = 0 if moved else self.stuck + 1, cam[:2].copy()
-        if path is None or self.stuck > 12:                               # nowhere left to go, or held by a corner: a random command
+        self.lost = path is None or self.stuck > 12                       # nowhere left to go, or held by a corner: a random command
+        if self.lost:
             return int(self.rng.integers(1, 6))
         at = z.place(cam[:2])
         ends = [np.array(s[::-1]) + 0.5 for s in path[1:]] or [at]
@@ -121,7 +136,7 @@ class Player:
         turn = np.arctan2(forward[0] * want[1] - forward[1] * want[0], forward @ want)
         if abs(turn) > SHARP:
             return 2 if turn > 0 else 3
-        return 1 if abs(turn) < 0.12 else (4 if turn > 0 else 5)
+        return 1 if abs(turn) < STRAIGHT else (4 if turn > 0 else 5)
 
 
 def score(size, seed, memory, steps):
@@ -144,7 +159,7 @@ def score(size, seed, memory, steps):
 if __name__ == "__main__":
     size, mazes, out, first = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 0
     done = {}
-    for memory in ("knows", "all", 256, 64, 0):
+    for memory in (("all", 64), ("all", 0), (64, "all")) if sys.argv[-1] == "split" else ("knows", "all", 256, 64, 0):
         tic, rows = time.monotonic(), []
         for k in range(first, first + mazes):
             r = np.array(score(size, 9_000_000 + k, memory, STEPS[size]))

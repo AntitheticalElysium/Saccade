@@ -1,18 +1,23 @@
-"""The scripted players' scores, pooled over the runs of players.py. -> table.txt
+"""The scripted players' scores and the teacher's, pooled over the runs. -> table.txt
     python table.py"""
 import json
 from pathlib import Path
 
 import numpy as np
 
-OUT = Path.home() / ".cache/saccade_runs/20261224_maze_score"
-NAMES = {"knows": "knows the whole maze", "all": "remembers all it has seen", "256": "remembers 256 steps", "64": "remembers 64 steps", "0": "sees only the present"}
+CACHE = Path.home() / ".cache/saccade_runs"
+NAMES = {"knows": "knows the whole maze", "all": "remembers all it has seen", "('all', 64)": "  things: all; walls: 64 steps", "256": "remembers 256 steps", "64": "remembers 64 steps", "0": "sees only the present"}
 for size in (9, 15):
-    runs = [json.loads(p.read_text()) for p in sorted(OUT.glob(f"{size}-*.json"))]
-    s = {k: np.concatenate([r[k] for r in runs]) for k in NAMES}
-    n = len(s["all"])
-    draw = np.random.default_rng(0).integers(n, size=(10000, n))
-    ci = lambda x: "{:5.1f} [{:.1f}, {:.1f}]".format(x.mean(), *np.percentile(x[draw].mean(1), [2.5, 97.5]))
-    print(f"{size} x {size}: {n} mazes, the same for every player")
-    for k, name in NAMES.items():
-        print(f"  {name:28s}{ci(s[k][:, 0])}   first 1,000 steps {ci(s[k][:, 1] if size == 15 else s[k][:, 0])}   less than all it has seen {ci(s['all'][:, 0] - s[k][:, 0])}")
+    s = {}
+    for p in sorted(CACHE.glob(f"20261224_maze_score/{size}-*.json")) + sorted(CACHE.glob(f"20261224_maze_score/split{size}-*.json")):
+        for k, v in json.loads(p.read_text()).items():
+            s.setdefault(k, []).extend(v)
+    s["teacher"] = [r for p in sorted(CACHE.glob(f"20261224_maze_teacher/score{size}-*.json")) for r in json.loads(p.read_text())]
+    print(f"{size} x {size}, the same mazes for every player")
+    for k, name in {**NAMES, "teacher": "the teacher"}.items():
+        if k not in s:
+            continue
+        x = np.array(s[k])
+        draw = np.random.default_rng(0).integers(len(x), size=(10000, len(x)))
+        ci = lambda v: "{:5.1f} [{:.1f}, {:.1f}]".format(v.mean(), *np.percentile(v[draw].mean(1), [2.5, 97.5]))
+        print(f"  {name:32s}{ci(x[:, 0])}  worst {x[:, 0].min():3.0f}   first 1,000 steps {ci(x[:, 1] if size == 15 else x[:, 0])}   {len(x)} mazes")

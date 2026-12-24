@@ -1,8 +1,10 @@
-# Use Saccade's own forecast, made before it remembers; and remember over several spans
+# Use Saccade's own forecast; and remember over several spans
 
 **For:** the user and Codex. 23 December, night. An answer to [Codex's review](../20261223_context_review/RESULTS.md). AP1.5 frozen but for its associative memory (trained too) and one small reader before layer 4; the run's own 1,250 chunks, 5.1 M actions, persistent worlds and ordinary games half and half; all the trainer's outcome losses. Three fits each unless said. Judged on the 144 DEV worlds and 397 ordinary games, step by step as in life. [Plan, with what was added and when](PLAN.md).
 
 Unit: thousandths of a nat of next-reward loss saved against the same reader with nothing to read (100.1 late in a world, 89.2 in ordinary games). 95% intervals resample worlds or games.
+
+> **Corrected on 24 December. My explanation of the live forecast's failure was wrong.** I blamed a feedback loop. Codex found another cause ([his review](../20261223_feedback_review/RESULTS.md)): my live runs were the only ones that ran Mamba's upper layers in pieces inside a training step, and at each join [the wrapper](../../../saccade/model.py) recomputes the carried phase without its gradient. In his CPU copy, that cut alone costs a reader with *nothing to remember* 31 [28, 34], as much as the live one, and with the gradient restored the live forecast learns for the whole 5.1 M actions and does as well as the second pass. I checked the cause in my code and his figures in his files. The same test on the GPU is still to come. The four spans (section 2) and the comparison with my extra predictor aren't affected: those runs never split a training step.
 
 ## 1. Whose errors?
 
@@ -14,12 +16,11 @@ Unit: thousandths of a nat of next-reward loss saved against the same reader wit
 | The same, every 64 steps in training (Codex's proposal) | −24.1 [−27.4, −20.8] | −23.5 | −39.8 | none |
 
 - **Codex is right that the extra predictor is unnecessary.** The agent's own layers and reward head do better: +0.5 [−0.1, 1.1] late, **+0.9 [0.5, 1.3]** over all steps, +0.2 [0.1, 0.3] on ordinary games.
-- **But its *live* forecast makes a loop, and the loop runs away.** The memory corrects the forecast, so the error shrinks, so the memory fades, so the error returns. All three fits learn normally for 2 to 3 M actions, then their training loss climbs far above the empty reader's. Without the delay the same happens, less violently: the delay aggravates it, the loop causes it. Freezing the old memory softens it and doesn't cure it.
-- **Codex could not have seen this.** His fits stop at 0.4 M actions, where mine still improve too. I recomputed his contrasts from his files; they are exact.
-- **The cure costs almost nothing.** The upper three Mamba layers and the head run a second time on the same stream, without the new read, and *that* forecast is compared with what happened. No loop, no order of computation imposed on training, about 0.01 s on an update of 6.9 s.
+- **Its *live* forecast failed here, most likely through a fault of this rig, not a loop.** All three fits learn normally for 2 to 3 M actions, then their training loss climbs far above the empty reader's. See the correction above: the live arms alone cut a gradient inside each training step.
+- **A second pass isn't shown to be needed.** The upper three Mamba layers and the head run again on the same stream, without the new read: about 0.01 s on an update of 6.9 s, no weights. It works, and it lets training run in one piece; Codex's repaired live forecast does as well without it.
 - **No cost elsewhere here:** false alarms on quiet steps +0.01 points [−0.02, 0.05], real changes foreseen exactly +1.6 points [0.9, 2.3]. The small cost on ordinary games in his test is gone once such games are in the training.
 
-**In words:** *the memory of a world holds what general knowledge gets wrong about it.* So it must be measured against general knowledge alone, not against a forecast that memory has already corrected.
+**In words:** the memory of a world holds what the forecast gets wrong about it. Whether that forecast should already know what the memory says is open again.
 
 ## 2. When the context changes without notice
 
@@ -47,14 +48,14 @@ Each DEV world follows another one, either announced (the memory is emptied) or 
 
 ## 4. What this does not show
 
-- **No joint training.** Pictures are unmeasured, and layers 4 to 6 were frozen. A lower learning rate might keep the live loop stable for longer; I'd rather not depend on it.
+- **No joint training.** Pictures are unmeasured, and layers 4 to 6 were frozen.
 - One world seed. "Own, exact" is one fit. DEV has been visited before; FINAL is untouched.
 - The spans are a fixed spread, not tuned and not learned. Four spans also give the reader more inputs, though three of them would be redundant if time didn't matter.
 - **An old context that comes back** is not tested: the sums forget it. People recognise it ([Heald et al. 2021](https://doi.org/10.1038/s41586-021-04129-3)). Binding errors to their situation is the natural next step.
 
 ## 5. Proposal
 
-1. **Errors:** the agent's own reward and ending forecasts, made without this memory, as a gradient on the belief. No extra predictor.
+1. **Errors:** the agent's own reward and ending forecasts, as a gradient on the belief. No extra predictor. Live or without this memory: to be settled by Codex's GPU test, live being the simpler.
 2. **Memory of the world:** their sums over the whole past and three shorter spans, read before layer 4, in place of today's association.
 3. **Memory of places:** unchanged. It holds what was there, for the denoiser now and for the goal later.
 4. **Next:** one joint fine-tune of AP1.5 with this memory against the same one with nothing to read, pictures and ordinary games included, for the user to decide.

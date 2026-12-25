@@ -247,8 +247,19 @@ which tests this form on one consumer.
   round that can be repeated.
 - **First reading, without training:** in the finished motor, does leaving out each round change its choices, and do its questions differ?
 
-**How to test all this:** the plan and the counts behind it are in `20261225_way_of_asking`. One experiment serves depth and "several": the same motor asks in steps, or all at once.
-Nothing of it has been run.
+**A chain, or many questions at once?** Neither is better in general. A chain is needed when the next question is in the last answer; independent facts are better asked for together, being easier to
+learn and quicker. When old walls decide the way in a large maze (measured without a model, `20261225_way_of_asking/way.txt`), one volley around the body gives the right command 12% of the time, a pure chain 81%
+after four steps, and one step followed by a volley 88%: first where the thing is, then all the old walls near the line to it.
+
+**A third way: memories that attend to each other.** Agents that ask and average explored but didn't plan; those whose stored steps attended to one another, several times with the same weights, did
+([Ritter et al. 2021](https://arxiv.org/abs/2006.03662)). Looking inside another transformer that finds its way from memory gave the same picture: the route is marked among the memories, spreading from the goal
+([Fang & Rajan 2025](https://arxiv.org/abs/2506.19686)). None of our readers does this. It may be why no motor has yet learned to use old walls.
+
+**Focus is not learned yet.** MERLIN, the DNC and its masked version ([Csordás & Schmidhuber 2019](https://arxiv.org/abs/1904.10278)) set how sharply to compare, and the last one also which parts, for each question.
+The first motor has one setting per head, and it has hardly moved from its starting value.
+
+**How to test all this:** the plan, the counts and the works read are in `20261225_way_of_asking`. One experiment serves depth and "several": the same motor asks in steps, or all at once, on lessons where each
+should win. Nothing of it has been run.
 
 ## Experience
 

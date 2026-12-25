@@ -251,16 +251,22 @@ which tests this form on one consumer.
 learn and quicker. When old walls decide the way in a large maze (measured without a model, `20261225_way_of_asking/way.txt`), one volley around the body gives the right command 12% of the time, a pure chain 81%
 after four steps, and one step followed by a volley 88%: first where the thing is, then all the old walls near the line to it.
 
-**A third way: memories that attend to each other.** Agents that ask and average explored but didn't plan; those whose stored steps attended to one another, several times with the same weights, did
-([Ritter et al. 2021](https://arxiv.org/abs/2006.03662)). Looking inside another transformer that finds its way from memory gave the same picture: the route is marked among the memories, spreading from the goal
-([Fang & Rajan 2025](https://arxiv.org/abs/2506.19686)). None of our readers does this. It may be why no motor has yet learned to use old walls.
-
 **Focus belongs to each question.** MERLIN, the DNC and its masked version ([Csordás & Schmidhuber 2019](https://arxiv.org/abs/1904.10278)) set how sharply to compare, and the last one also which parts, for each question.
 The first motor can too, by adding to what it looks for: from 0.6 to 3.4 times its head's sharpness, moment by moment. What it lacked was variety: its eight tokens had become copies of each other
 (`20261224_maze_motor/RESULTS.md`).
 
-**How to test all this:** the plan, the counts and the works read are in `20261225_way_of_asking`. One experiment serves depth and "several": the same motor asks in steps, or all at once, on lessons where each
-should win. Nothing of it has been run.
+**The programme** (`20261225_way_of_asking/PLAN.md`; nothing of it has been run). The user, 25 December: the aim is how an agent recalls, guided by the brain, whatever it does and wherever it lives. A world shows whether a
+faculty works; it never justifies one. Seven phases, each ending with a discussion:
+
+| Phase | Question |
+|---|---|
+| 1 | What can bring back what? The recall panel, without training, and the yardstick afterwards |
+| 2 | The cue: parts chosen by us, or the whole present state? |
+| 3 | Whether to recall at all: a gate that opens when the present leaves a gap |
+| 4 | One event, several kept apart, or the gist |
+| 5 | What comes back, and who hears it: one recall into the belief for everyone, or private ones |
+| 6 | And then? The answer as the next cue, across moments first; following an event forward |
+| 7 | Grown together, in a new AP1, in more than one world |
 
 ## Experience
 

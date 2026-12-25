@@ -1,12 +1,105 @@
-# One way of asking: what to test, and how to test it fairly
+# How Saccade should ask its memory: a programme
 
-**For:** the user and Codex, to discuss. 25 December 2026, second version: rewritten after reading who has done this before. **Nothing here has been built or run,** except the counts and readings marked *measured*. The idea and its open questions: [EYE_AND_MEMORY.md](../../../saccade/design/EYE_AND_MEMORY.md), "Open: one way of asking".
+**For:** the user and Codex, to discuss. 25 December 2026, third version. **Nothing here has been built or run,** except what is marked *measured*.
 
-**The questions.** Does a reader need to ask *in steps* (depth), or *many questions at once*? To find *one* memory or a *blend* (focus)? To get *several different* ones, kept apart? Does one form of question serve every consumer?
+The first two versions asked how to fix a motor in a maze. The user: Saccade doesn't end in Memory Maze, nor in the rover. The question is **how an agent recalls**, whatever it does and wherever it lives, and the brain is the guide. Worlds are instruments: they show whether a faculty works. They never justify one.
 
-## When is a chain better, and when are many questions better?
+## How the brain recalls, and what Saccade does today
 
-**A chain is needed when the next question is in the last answer,** and there are more possibilities than questions to cover them. **Many at once are better when the facts don't depend on each other:** nothing waits, no mistake is passed on, and it is easier to learn. In principle a chain can do whatever a volley can, since each step may ask many things and ignore what it was told. So a volley never wins on ability, only on ease of learning, time and robustness.
+| | In the brain | Saccade today |
+|---|---|---|
+| **1. The cue** | The whole present state can be a cue, and any part of an event can bring back the rest ([Horner et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4506995/)). What we are after limits which parts count ([Morcom & Rugg 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3516616)) | Three cues whose parts I chose by hand: the world asks by place, Mamba by situation, the motor by look, situation, place and age |
+| **2. Whether to recall** | Selective. People recall more when they are unsure what comes next. A network taught only to predict learned the same: recall when uncertain, hold back when a wrong memory would cost, ask more when things feel familiar ([Lu, Hasson & Norman 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9000961)) | Always: every reader, at every step |
+| **3. Settling** | Fast recall shows one memory at a time and flickers between rivals ([Jezek et al. 2011](https://doi.org/10.1038/nature10439)). Regularities across many come more slowly ([Richards et al. 2014](https://doi.org/10.1038/nn.3736)), perhaps by a pathway of their own ([Schapiro et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5124075), a model) | The world: sharp or blended. Mamba: always a blend of everything. The motor: either |
+| **4. What comes back** | The event, not an answer. The areas that were active then are active again, each in its own code ([Danker & Anderson 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2853176); the index theory, [Teyler & DiScenna 1986](https://doi.org/10.1037/0735-7044.100.2.147)). A place is turned into "from here" ([Bicanski & Burgess 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6122954), a model) | A private value for each reader. What one recalls, the others never hear |
+| **5. Judging it** | Feeling that something is familiar and recalling it come apart: one patient lost the first and kept the second ([Bowles et al. 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC1995093)). After recall, a frontal area chooses among what came up ([Badre & Wagner 2007](https://doi.org/10.1016/j.neuropsychologia.2007.06.015)) | "Nothing" is a possible answer for some readers. None is told how good the match was |
+| **6. And then?** | The answer goes back in as the next cue ([Koster et al. 2018](https://discovery-pp.ucl.ac.uk/10118276/1/big_loop_koster_duzel_final.pdf)). An episode unfolds forward, faster than it was lived, and skips ([Michelmann et al. 2019](https://doi.org/10.1038/s41562-018-0491-4)) | The motor: four fixed rounds. Entries are linked to what followed, but only Mamba's read uses it, one step ahead |
+
+**What this doesn't settle.** Much of it comes from people recalling words and pictures in a scanner, and from rats on tracks. Some of it is models. It gives principles to test, not numbers to copy.
+
+## The question underneath
+
+**Is recall one act of the whole agent, or a private act of each part?**
+
+- **One act, shared.** The brain has one hippocampal system; what it completes is reinstated across the cortex. In Lu, Hasson & Norman's model the cue is the whole state, and the answer is added back to that state. For Saccade: the belief asks, the event comes back into the belief, and the world, the eye, the motor and later the value read it there.
+- **One way of asking, many askers.** What the hippocampus sends differs by where it goes, though its most active cells send to several areas at once ([Ciocchi et al. 2015](https://doi.org/10.1126/science.aaa3245), abstract). Our own pilot of 20 December gave three readers a common cue, and places that had changed were predicted 13% worse (`20261220_joint_init`; one short run). This is what our design says today.
+
+Phases 2 to 4 are useful either way. Phase 5 decides between them.
+
+## What a mechanism must pass to get in
+
+1. **A principle of the brain,** with its evidence, and a reason why it helps any agent.
+2. **We'd want it if no benchmark existed.**
+3. **It serves unlike jobs or unlike worlds:** at least two consumers, or Craftax and the mazes, with the same code. The rover joins when it is there.
+4. **It costs nothing where it isn't needed,** and can be used when it is.
+5. **It is learned through the objectives the agent already has.** No recall loss, no rule.
+
+A score in a game never decides. The readings are each consumer's own loss, and the recall panel of Phase 1.
+
+## The phases
+
+One at a time. Each ends with a discussion, and any of them may change the next.
+
+### Phase 1. What can bring back what? *(no training)*
+
+**Why first.** Everything after depends on whether our entries are *events*, bound together, or lists of parts. We have never looked.
+
+**The recall panel.** Take a moment from the agent's past. Hide some of its parts: what was seen, where, when, the situation, what was done, what followed. Give the rest as the cue. Does the right moment come back, and are the hidden parts right? Every combination, in Craftax and in the mazes, with the same code.
+
+- **The brain's own test:** in people, recalling one part of an event predicts recalling its other parts (Horner). Is that so here?
+- **Rival explanation:** neighbouring moments look alike, so anything seems recalled. So only moments from another visit count, more than 64 steps away, against two baselines: the newest entry, and another world's memory.
+- **It decides:** whether to go on, or to mend how events are written first. **It then serves as the yardstick for every later phase.**
+
+### Phase 2. The cue: chosen parts, or the whole state?
+
+**Claim.** A cue made from the whole present state, whose parts are weighted by the moment, does at least as well as the parts I picked for each reader. **Rival.** The picked parts were right, and more parts only blur the cue.
+
+- **Three forms, same size, same number of reads:** today's hand-picked parts; the whole state with equal weights; the whole state, each question setting its own weights (the masks of [Csordás & Schmidhuber 2019](https://arxiv.org/abs/1904.10278); the motor can already do it).
+- **In two unlike consumers:** Mamba, which predicts, and the motor, which acts.
+- **It decides:** whether a cue is something we design or something the agent learns. Watch places that have changed, where December's common cue failed.
+
+### Phase 3. Whether to recall
+
+**Claim.** A learned gate, fed by the agent's own uncertainty and by how familiar the moment is, avoids harm from wrong memories. **Rival.** An empty answer already does that.
+
+- **Where a memory can mislead,** which we have in number: an earlier life in the same world (46,566 training cases, *measured*, [lives.txt](lives.txt)), a place that has changed, a look-alike.
+- **Three forms:** always recalling; an empty answer; a gate.
+- **Its signature is Lu's:** open when the present leaves a gap, closed when recent events already fill it.
+- **It decides** whether recall is an act that the agent chooses, and whether readers should be told how good a match was.
+
+### Phase 4. One event, several, or the gist?
+
+**Claim.** An agent needs both: single events, and what many have in common. A blend can't give the first (*measured*, [average.txt](average.txt): from the average of two memories, which place goes with which look is known 9% of the time, 86% from the two side by side). **Rival.** A second blend of the same size does as well.
+
+- **One event:** Mamba, its own state cut to 64 steps. "Did this already pay, *since I was reborn*?" 332,569 training cases. Remove that one event: the forecast must fall back. Remove another: it must not move.
+- **Several, kept apart:** two past events that fit the cue equally well and differ in what followed.
+- **The gist:** today's blend, which must lose nothing.
+- **It decides** whether there are one or two kinds of recall, as the two pathways suggest, and whether rivals need to take turns.
+
+### Phase 5. What comes back, and who hears it?
+
+**Claim.** One recall into the belief, the whole event, serves everyone. **Rival.** The belief is too narrow (256 numbers), and each part must ask for itself.
+
+- **Two forms with the same number of memories read:** private recalls, as today; or one recall inside Mamba, which the world, the eye and the motor hear only through the belief. The world keeps its reading by place in both: completing a view is closer to perceiving than to remembering an event.
+- **Two signs to look for:** a part that never asked is helped by what another part's cue brought back; and nobody loses.
+- **It decides the question underneath.**
+
+### Phase 6. And then? From one recall to the next
+
+**Claim.** The answer should become the next cue. **Rivals:** many questions at once; or a deeper reader.
+
+- **First across moments:** what was recalled is in the belief, and the belief asks again at the next step. That is depth for free, and it is the brain's loop.
+- **Then within a moment,** and only if that isn't enough: a round that can repeat, and a learned number of rounds.
+- **Then forward in time:** following an event to what came after it. It is also the road to replay and to dreams.
+- **Known already, not to be tested again:** neither way is better in general (table below).
+
+### Phase 7. Grown together
+
+Whatever has passed, as one faculty, present from the first step of a new AP1, in more than one world. Against today's three readers: every consumer's own loss, the recall panel, the cost. Only then does it become canonical, and AW1's motor and eye, then AL1's value and dreams, are built on it.
+
+## What we already know
+
+**Asking in steps, or many questions at once?** A chain is needed when the next question is in the last answer. Many at once are better when the facts are independent: quicker, easier to learn, no mistake passed on.
 
 | Evidence | One step | Several steps |
 |---|---|---|
@@ -19,21 +112,13 @@
 
 Counting is a warning: with little data the steps looked harmful, with ten times more they won. **Harder to learn isn't unable.**
 
-**In our mazes, the best is one step and then a volley** (*measured*, [way.txt](way.txt)). When old walls decide the way to a thing out of view:
+Counting is a warning: with little data the steps looked harmful, with ten times more they won. **Harder to learn isn't unable.** So we read learning curves, not only ends.
 
-| How it asks | The command is right |
-|---|---:|
-| One volley, all old walls within 3 squares of the body | 12% (28% within 4) |
-| Step by step: plan, look up the squares it crosses, plan again | 33% after one step, 55% after two, **81% after four**, 95% after eight |
-| **First where the thing is, then all old walls within 3 squares of the line to it** | **88%, in two steps** |
-
-There are at most about 24 walls that close to the line, and the motor is built to ask 32 questions a step. *(The pilot asked 4: its eight tokens were copies of each other, [RESULTS.md](../20261224_maze_motor/RESULTS.md). Its successor doesn't start that way.)*
-
-## What others have built, and what it tells us
+**Works read for this** (code too where it is public):
 
 | Work | What they did | What it changes here |
 |---|---|---|
-| [Episodic Planning Networks](https://arxiv.org/abs/2006.03662), 2021 (paper; only its environments are public) | An agent in unknown places. Readers that *ask and average* (MERLIN, MRA) learned to explore, not to plan a route: 14.5 goals. **Letting the memories attend to each other,** several times with the same weights: 28.7. One round wasn't enough | The nearest to us, and a third way beside chain and volley. It may be why none of last night's four small motors learned to use old walls |
+| [Episodic Planning Networks](https://arxiv.org/abs/2006.03662), 2021 (paper; only its environments are public) | An agent in unknown places. Readers that *ask and average* (MERLIN, MRA) learned to explore, not to plan a route: 14.5 goals. **Letting the memories attend to each other,** several times with the same weights: 28.7. One round wasn't enough | **Not a mechanism to copy.** Its agent didn't know where its memories lay from each other; ours do. And it would put a small planner inside the memory, where we agreed that memory keeps and readers ask |
 | [From memories to maps](https://arxiv.org/abs/2506.19686), 2025 (paper) | Looked inside a transformer that finds its way from memory. The route is marked *among the memories*, spreading from the goal; the decision then needs only the memories of where it stands | The same conclusion, found independently |
 | [Scene Memory Transformer](https://arxiv.org/abs/1903.03878), 2019 (paper) | A robot's memories attend to each other, then one question reads them. Without the first part, its search score falls by 23.7 | The same, in realistic houses |
 | [DETR](https://arxiv.org/abs/2005.12872), 2020 (paper and code) | 100 questions at once to one picture. After one round, several find the same object; once questions see each other between rounds, the duplicates go | For "several": one volley repeats itself. A second round that sees the first may be all the turn-taking we need |
@@ -42,9 +127,7 @@ There are at most about 24 walls that close to the line, and the motor is built 
 | [Grokked transformers](https://arxiv.org/abs/2405.15071), 2024 (paper) | Two-step questions fail on new combinations when each step has its own weights: the second step never learned what the first knows. Shared weights repair it, slowly. Comparing two facts at once doesn't have this problem | Our four rounds each have their own weights. Not settled: sharing them did *worse* in the memory networks (11.0% against 7.9% errors) |
 | [ParallelSearch](https://arxiv.org/abs/2508.09303), 2025 (paper; its code isn't reachable) | Trained on both kinds of question, one model takes 2.1 steps for independent facts and 3.6 for chains | Depth can adapt to the question. It was rewarded for that, with the kinds labelled |
 
-**So we needn't test** that chained questions need steps, or that one volley finds duplicates. **Only we can say** whether it matters with 128 questions at hand, from the teacher's commands alone, on decisions that count.
-
-## What the failed experiments ask of a fair test
+**What our failed experiments ask of a fair test:**
 
 | Rule | Where we learned it |
 |---|---|
@@ -57,84 +140,4 @@ There are at most about 24 walls that close to the line, and the motor is built 
 | **In the agent's own reader,** not a small probe | Small readers promised 4 to 7 times too much (`20261223_mamba_write_depth`) |
 | **Read learning curves, not only the end** | Counting, above |
 
-## Is there a need? *(measured)*
-
-| Need | Where | How often | Script |
-|---|---|---|---|
-| **One memory** | Large mazes: where is the thing asked for? | Decides 36% of the decisions when it is out of view | [mazes.txt](mazes.txt) |
-| **Many independent ones** | Large mazes: which squares have I searched? | 11% of exploring decisions, 21% after step 300 | [mazes.txt](mazes.txt) |
-| **A step, then a volley** | Large mazes: the old walls on the way to it | 7% of the decisions, but 52 against 72 points of score (`20261224_maze_score`) | [way.txt](way.txt) |
-| **Several alike, kept apart** | **Nowhere.** No two things of a maze look alike | 0 of 120 mazes. It has to be made | [mazes.txt](mazes.txt) |
-| **One event, for Mamba** | Craftax: did this already pay, *since I was reborn*? | 332,569 training cases, if Mamba's own state is cut to 64 steps; in 46,566 more, an earlier life is a match that misleads | [lives.txt](lives.txt) |
-
-## Test A. In steps, or all at once?
-
-The maze motor, trained on the same lessons, with one switch:
-
-- **In steps:** as today. A later question has seen the earlier answers.
-- **All at once:** the same questions, weights and reads, but every question is formed before any answer is seen, of this frame or of the frames before it (its last thoughts carry them). The answers are then given as usual.
-- **Handed over:** in steps, and the place it needs to find is written into its input.
-
-**Lessons on which each should win, with the prediction written down first:**
-
-| Lesson | Kind | Prediction |
-|---|---|---|
-| The thing asked for | One fact | A tie. If not, the switch itself does harm and the test is void |
-| Exploring, when squares searched long ago decide | Many independent facts | A tie in the end; all at once learns it as fast or faster |
-| **"The other one"** | The second question depends on the first answer | In steps wins |
-| The way there, when old walls decide | A step, then a volley | In steps wins, *if* the motor can turn walls into a way at all. The works above say it may not: then handed over fails too, and it is Test D's question |
-
-**"The other one":** two things of a maze get the same colour. After touching one, the motor is asked for that colour again. This is foraging: not the rock I have just sampled. Recorded games can be replayed exactly with one thing repainted (*measured*: same path to the last digit, 24 s of one processor per game).
-
-"Go to the nearest" would be a poor test: a single question solves it 91% of the time ([twins.txt](twins.txt)). "The other one" has shortcuts too:
-
-| Shortcut | Picks the right one |
-|---|---|
-| The farther of the two | 49%, once 64 steps have passed since the touch |
-| The one seen longest ago | 75%: 94% soon after the touch, 53% after 256 steps |
-| Heading for the average of the two | gives the right command in 20% of the moments where it matters |
-
-So it is judged only where distance and time since seen both point to the wrong one: 6,692 such moments in the 120 held-out mazes. An averaged answer can't solve it (*measured* on the motor's own codes, [average.txt](average.txt)): two memories side by side say which place goes with which look 86% of the time, their average 9%. A memory is a sum of its parts, so an average keeps the parts and loses who belongs to whom.
-
-**What we read:** the same command as the teacher, by kind of lesson, **along the training and at the end**, on 120 mazes never seen; whether both of the two alike are found, by two questions or one after the other; then the same with another maze's memory. Intervals are about ±2 points, ±4 on old walls (25 December). One training each, so a gap under 5 points is called unresolved, not a win.
-
-| If | Then |
-|---|---|
-| The predictions hold | Keep a **short chain of wide volleys**. Then ask whether the number of steps can be learned (Test C) |
-| A tie everywhere, all well learned | Many questions replace the chain. Depth stays small and fixed |
-| "The other one" fails in both, and **handed over** does well | Rounds that see each other aren't enough. Then, and only then, build turn-taking or competition between questions |
-| **Handed over** fails too | The motor can't use such a fact. Nothing is learned about recall |
-
-## Test B. Can Mamba recall one event? The focus question
-
-**Claim.** A focused read recovers a fact that only one past event holds. **Rival.** A second blended read of the same size does as well. **The need:** Mamba's own state is cut to 64 steps, so that it forgets what has already paid. *(Known, 20 December: its belief that an old achievement will pay again then rises from 1% to 25%.)*
-
-Three arms beside today's blended read, which stays: nothing; a second blended read; a focused read in the motor's form. The ordinary outcome losses and nothing else.
-
-- **"Did it already happen?" (first lives).** A sum can answer it. The blend should do well.
-- **"Did it happen since I was reborn?" (later lives).** Earlier lives are matches that mislead. Only the right event answers it.
-- **The check:** remove that one event from the store, and the forecast must fall back. Remove another, and it must not move.
-- **The trap:** a reader that always says "already paid" looks good on repeats. So first payments in a new life are read beside them.
-
-This shows a capability, not a gain for today's agent: Mamba, uncut, already remembers this. It matters for worlds that outlast its state.
-
-## Test C. Can depth be learned? Only if Test A shows that steps matter
-
-One round that can be repeated, with a learned chance of stopping after each ([Frey et al. 2026](https://arxiv.org/abs/2603.08391)), against the fixed four. Its signature is not the average number of steps but where they go: more on dependent lessons, one on the others, as ParallelSearch's did.
-
-## Test D. Can memories work the way out among themselves? Only if the way there stays unlearned
-
-What the three navigation works share, and we don't have. In the form that costs least ([Episodic Planning Networks](https://arxiv.org/abs/2006.03662), appendix A.4): a set of working tokens reads the store, then they attend to each other, several times with the same weights. Our motor already has this shape, with 8 tokens. Theirs had 50 for 100 memories, and kept 92% of the full version's score. The switch would be their number, and one set of weights.
-
-## Before Test A: a motor whose questions differ
-
-The pilot's eight tokens were copies of each other, so it asked 4 questions a step, eight times each, and it didn't chain: with every question formed blind it lost 0.7 points out of 65 ([RESULTS.md](../20261224_maze_motor/RESULTS.md)). Comparing "in steps" with "all at once" on such a motor would mean nothing.
-The repaired one is trained first, on the same budget.
-
-## The general form
-
-It waits for the pilot, then for Test B: the same form of question, in a second consumer with another job. If it works in both, it becomes the one way of asking. The world keeps its place rule, for its cost.
-
-## Order and cost
-
-Test A, then B; C and D only on their conditions. One at a time, each discussed. Test A: about half an hour to replay the games, then three trainings of about half an hour each, from the pilot's measured speed and learning curve. Test B's cost isn't measured yet.
+**Lessons the pilot motor added** ([RESULTS.md](../20261224_maze_motor/RESULTS.md)): look at what the parts really do before comparing them (its eight tokens were copies), and look at the agent living before proposing a cure (it lost games in which its memory had the answer).

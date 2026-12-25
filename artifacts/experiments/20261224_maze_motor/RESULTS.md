@@ -40,6 +40,8 @@
 
 ### What it doesn't show
 
+- **Why it loses.** Added after replaying its 24 small official games (the same scores to the point; `official-9.pt` beside its weights). In 8 it stops scoring in the first half, for good. **In 7 of those 8 it knows where the thing is,** and the thing isn't in view. It turns left, right, left, right on the spot, 65 to 96% of its commands, half sure of each. It was never
+  taught to keep to a decision. That is no failure of memory.
 - Whether the score comes from memory: the run with memory cut to 64 steps was dropped, since the motor is being replaced.
 - One seed; scores swing a lot from maze to maze: 1 to 32 in the small ones, 0 to 79 in the large. In 11 of the 24 large ones it scored 5 or less; in two, 63 and 79, like its teacher.
 
@@ -50,3 +52,6 @@ The judge plays 12 mazes at once instead of 8, with one simulator process each; 
 ## The next run: the same, with a view of its own for each token
 
 Same budget, lessons, mazes and seed. The log now says how far apart the tokens are.
+
+**Stopped by the user's decision after its first exam (update 800),** level with the pilot at the same point: 62.7% like the teacher against 63.2%, 66.0 against 66.1% when it must remember, 44.1 against 45.6% when it explores. Its tokens stayed different, about 14% apart. Two of last night's small motors already suggested it: with clearly different questions one did no
+better (`20261225_free_questions`). So the copies were a mistake, but not what holds the motor back.

@@ -154,7 +154,7 @@ For each thing the agent may want back, how close to the present is the recalled
 | **5. Who hears it** | Even a perfect single recall would cost each want 4 to 10 points | Open: only the real system can tell |
 | **6. And then?** | An event stays a guide for 8 to 16 steps | Open: across moments first |
 
-**A hypothesis to discuss: ask with the outside, bring back the inside.** What is seen and where find the event. What comes back is what the agent then believed, and what followed. Kinds are left to the weights, which know them already.
+**A hypothesis, since found wrong** (the user doubted it, and [the second panel](../20261225_one_recall/RESULTS.md) agrees: every direction has its asker)**: ask with the outside, bring back the inside.** What is seen and where find the event. What comes back is what the agent then believed, and what followed. Kinds are left to the weights, which know them already.
 
 **What must come before any training:** what does the belief lack that memory has? For rewards, little: in the mazes it tells them almost perfectly, and in Craftax its forecast showed no gap that grows with age ([20261220_reward_memory](../20261220_reward_memory/RESULTS.md)). For places out of sight, a lot: the world and the motor already live on it.
 

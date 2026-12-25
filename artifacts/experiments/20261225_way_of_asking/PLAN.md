@@ -50,6 +50,8 @@ One at a time. Each ends with a discussion, and any of them may change the next.
 - **Rival explanation:** neighbouring moments look alike, so anything seems recalled. So only moments from another visit count, more than 64 steps away, against two baselines: the newest entry, and another world's memory.
 - **It decides:** whether to go on, or to mend how events are written first. **It then serves as the yardstick for every later phase.**
 
+*Phases 2, 3, 4 and part of 6 were then measured without training, for all the askers and not only Mamba: [one operation for every asker](../20261225_one_recall/RESULTS.md).*
+
 ### Phase 2. The cue: chosen parts, or the whole state?
 
 **Claim.** A cue made from the whole present state, whose parts are weighted by the moment, does at least as well as the parts I picked for each reader. **Rival.** The picked parts were right, and more parts only blur the cue.

@@ -54,3 +54,20 @@ Value: how long until it goes well?                       50       56 [54, 58]  
   Value, hearing the motor's answer (thing asked for, seen before, out of view): the belief itself 57 [54, 59]; how far the spot recalled is 62 [59, 65]; together (x0.1) 59 [57, 62], (x0.3) 61 [59, 63], (x1.0) 63 [61, 66]; together (x1) - the belief +6 [+3, +10]
   All sightings of the spot alike, its look: 36 [32, 40]
   The thing wanted, imagined: is the one recalled such a thing? look alone 74 [70, 79]; look alone, in daylight 34 [29, 39]; thing alone 71 [66, 76]; thing alone, in daylight 30 [25, 34]; own alone 61 [55, 66]; own alone, in daylight 43 [37, 49]; the newest look alike 56 [53, 60]
+
+Explorations (explore.py), Craftax monitor worlds
+
+One plain key for all, each asker reshaping its question?
+a look as it was, both sides                         what stands there, from another light 66%; a thing wanted 99%, imagined by day 100%
+freed from the light, both sides                     what stands there, from another light 75%; a thing wanted 72%, imagined by day 92%
+the question freed, the key as it was                what stands there, from another light 63%; a thing wanted 45%, imagined by day 57%
+a question learned from returns, the key as it was   what stands there, from another light 64%; a thing wanted 82%, imagined by day 97%
+
+Why does the motor miss?
+water      431 questions: such a thing 100%, still there 99%, one within 2 cells 100%; that need met before 98%, and then one still near that place 100%
+tree       434 questions: such a thing 100%, still there 75%, one within 2 cells 79%; that need met before 100%, and then one still near that place 46%
+stone      184 questions: such a thing 96%, still there 85%, one within 2 cells 90%; that need met before 99%, and then one still near that place 74%
+coal       830 questions: such a thing 100%, still there 58%, one within 2 cells 60%; that need met before 94%, and then one still near that place 12%
+iron       798 questions: such a thing 100%, still there 52%, one within 2 cells 53%; that need met before 85%, and then one still near that place 9%
+diamond    458 questions: such a thing 99%, still there 86%, one within 2 cells 86%; that need met before 21%, and then one still near that place 0%
+all       3135 questions: such a thing 100%, still there 70%, one within 2 cells 72%; that need met before 83%, and then one still near that place 35%

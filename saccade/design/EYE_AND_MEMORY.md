@@ -278,6 +278,23 @@ faculty works; it never justifies one. Seven phases, each ending with a discussi
 
 Proposed, not agreed: decide phases 2 to 4 by design from these facts instead of small trainings, and first ask what the belief lacks that memory has.
 
+**What the second panel found** (`20261225_one_recall/RESULTS.md`; no training, same agents and worlds, eight claims with their marks set first). The user: one could ask by the inside for the outside, or by both; and the denoiser, the eye and the motor ask too.
+- **The brain seems to have one operation and many questions.** Theories of recall, recognition and categorisation arrived at it separately: compare part by part, each part counting as much as attention gives it. What it keeps apart is other
+  learners that ask nothing (habits, regularities). Whether familiarity is a system of its own is disputed.
+- **Six askers of ours can share one operation,** with four to seven weights each: the world, the eye, the motor both ways, the belief, the value. No rule made for one of them did noticeably better.
+- **Every direction has its asker.** The motor finds what it wants in the mazes 76% of the time asking from outside, 73% from inside, 84% from both.
+- **An answer can be asked again.** In Craftax nearly all the motor's misses were true memories gone out of date; "what stands there now?" lifts 70 to 85%. In the mazes the asker gives that second answer no weight.
+- **How much the recalled memories disagree** tells the eye where it will be surprised (62 and 69%, 50 being no telling; how long ago it was seen: 52 and 59).
+- **Recalling single events adds nothing to the belief** about rewards, harm or waits (under half a point), on top of the blended read it was trained with. The world, the motor and the eye are the ones who need to ask.
+
+**Proposed shape, for the user to accept or not.** *A memory, a question and an answer are the same kind of thing: an experience, some of whose parts are filled.*
+- **Parts** of a thing seen: its look, as it was and freed from the light; its spot. Of the moment: where I stood and faced, the light, what I needed, whether that need was met, what I believed, when.
+- **`recall(question, weights)`** compares like with like in one key that all askers share, and gives back the event and how strong the match was. Each asker keeps its own contents, as each area of the cortex does.
+- **The asker's own:** what it puts in each part (what is present, what it wishes for, or nothing) and how much each part counts. That one setting covers direction, focus and recency.
+- **The answer** is an experience too: it can be asked again, and heard by others.
+- **Mamba's blended read** is not a rival: from the same cue it learns this world's regularities, as the hippocampus's second pathway may.
+- **Open:** whether an agent learns these weights, whether askers disturb each other through a shared key, how the look freed from the light is learned, and the cost of a question over every memory.
+
 ## Experience
 
 Use persistent Classic worlds. Terrain, plants, laws and time survive respawn. Reset all transient

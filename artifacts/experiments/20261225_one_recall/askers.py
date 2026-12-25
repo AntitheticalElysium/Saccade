@@ -422,7 +422,7 @@ def read(world_, split):
     """Every asker with the weights that were chosen: what counts is read here."""
     tools = Tools(world_, G.load(world_, "trained", "monitor"))
     best = torch.load(OUT / f"weights-{world_}.pt")["best"]
-    mixes = {k: torch.tensor(sorted({m[:len(GRIDS[k])] for (r, _), m in best.items() if KIND[r] == k})) for k in ASKERS}
+    mixes = {k: torch.tensor(sorted({m[:len(GRIDS[k])] for (r, _), m in best.items() if KIND[r] == k and not isinstance(m, str)})) for k in ASKERS}
     pasts = G.load(world_, "trained", split)
     got = ask_all(world_, pasts, tools, mixes)
     if split == "monitor":                                               # how much a second answer should count is chosen here too: not at all, if once is as good

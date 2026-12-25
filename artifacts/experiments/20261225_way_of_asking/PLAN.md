@@ -50,7 +50,7 @@ One at a time. Each ends with a discussion, and any of them may change the next.
 - **Rival explanation:** neighbouring moments look alike, so anything seems recalled. So only moments from another visit count, more than 64 steps away, against two baselines: the newest entry, and another world's memory.
 - **It decides:** whether to go on, or to mend how events are written first. **It then serves as the yardstick for every later phase.**
 
-*Phases 2, 3, 4 and part of 6 were then measured without training, for all the askers and not only Mamba: [one operation for every asker](../20261225_one_recall/RESULTS.md).*
+*Phases 2, 3, 4 and part of 6 were then measured without training, for all the askers and not only Mamba: [one operation for every asker](../20261225_one_recall/RESULTS.md). The user accepted its shape on 25 December, and that a part is simply a field of the memory. The next step is phase 7, one full test of it: [grown together](../20261225_grown_together/PLAN.md).*
 
 ### Phase 2. The cue: chosen parts, or the whole state?
 
@@ -112,8 +112,6 @@ Whatever has passed, as one faculty, present from the first step of a new AP1, i
 | Text questions with a chain of facts (same, MuSiQue) | 13.8% | **23.0%** |
 | Two independent facts to compare ([ParallelSearch](https://arxiv.org/abs/2508.09303), 2wiki) | **69.1%**, asking both at once | 62.4%, one after the other |
 
-Counting is a warning: with little data the steps looked harmful, with ten times more they won. **Harder to learn isn't unable.**
-
 Counting is a warning: with little data the steps looked harmful, with ten times more they won. **Harder to learn isn't unable.** So we read learning curves, not only ends.
 
 **Works read for this** (code too where it is public):
@@ -129,7 +127,52 @@ Counting is a warning: with little data the steps looked harmful, with ten times
 | [Grokked transformers](https://arxiv.org/abs/2405.15071), 2024 (paper) | Two-step questions fail on new combinations when each step has its own weights: the second step never learned what the first knows. Shared weights repair it, slowly. Comparing two facts at once doesn't have this problem | Our four rounds each have their own weights. Not settled: sharing them did *worse* in the memory networks (11.0% against 7.9% errors) |
 | [ParallelSearch](https://arxiv.org/abs/2508.09303), 2025 (paper; its code isn't reachable) | Trained on both kinds of question, one model takes 2.1 steps for independent facts and 3.6 for chains | Depth can adapt to the question. It was rewarded for that, with the kinds labelled |
 
-**What our failed experiments ask of a fair test:**
+## Still open, and what is known (moved here from the memory design, 25 December)
+
+### Rival memories: kept apart, or averaged? (phase 4)
+
+- **Fast recall keeps them apart, by taking turns.** When a rat's surroundings are switched at once, its recall network flickers between the two places, often with a
+  complete replacement from one cycle of about 125 ms to the next, "rather than sliding through a continuum of intermediate activity states" ([Jezek et al. 2011](https://doi.org/10.1038/nature10439)).
+  At a fork, the two possible paths alternate in the same way ([Kay et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7126188)). In people, competing memories come back at
+  different moments of the same rhythm ([Kerrén et al. 2022](https://elifesciences.org/articles/80633); seen after repeated recall).
+- **Blending exists, slowly or by another path.** Mice that met many goal places match their distribution better after 30 days than after one ([Richards et al. 2014](https://doi.org/10.1038/nn.3736)).
+  A model of the hippocampus gives single episodes and regularities a pathway each ([Schapiro et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5124075)). People's choices
+  are explained better by recalling single past outcomes than by a running average ([Bornstein et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5490260)).
+- **A chain brings back several, but not all, and only if it doesn't turn back.** In a model that predicts how many words people recall, each word calls the one most like it, except the
+  one just recalled. It ends up going round in circles: about √(3πM/2) of M are found ([Naim et al. 2020](https://arxiv.org/abs/1905.02403)).
+- **Focus is not binary, but success may be.** People either fail to recall a place or recall it with varying precision
+  ([Harlow & Yonelinas](https://pmc.ncbi.nlm.nih.gov/articles/PMC4466092)). In the model closest to attention, a cue can settle on one memory,
+  on the average of a few alike, or on the average of all ([Ramsauer et al. 2020](https://arxiv.org/abs/2008.02217)).
+- **What an average loses,** measured on the motor's codes (`20261225_way_of_asking`): two memories side by side say which place goes with which look 86% of the time, their average 9%.
+  An entry is a sum of its parts, so an average keeps the parts and loses who belongs to whom.
+- **Ours:** every question returns one average. The motor is built to ask 32 at a time, and each could settle on a different match, but nothing makes
+  them differ. In the pilot they didn't: 4 questions, eight times each.
+- **Candidates:** taking turns, where a later round passes over what an earlier one found (the world's newest-first heads already do this along
+  time); or returning the best few as separate answers. "Several" must mean several places or events, not several sightings of one.
+- **The need:** in mazes each thing has its own colour, so rival matches are rare. Similar situations that ended differently are the real case.
+
+### How many times to ask: can it be learned? (phase 6)
+
+| | Who decides the depth | How |
+|---|---|---|
+| [LoopFormer](https://arxiv.org/abs/2602.11451) (read in full) | **The user.** Its authors name depth per input as future work | One block repeated, told where it is and how big its step is. A short route is trained to end where the full one does. 1.5 times the training computation |
+| [T-LoopFormer](https://arxiv.org/abs/2609.15160) | Each token, before it starts | A small router reads its first state. 3.7 loops of 8 on average |
+| [Frey et al. 2026](https://arxiv.org/abs/2603.08391) | Each token, at every loop | A learned chance of stopping weighs every loop's result. The ordinary loss alone; no penalty on depth |
+| [MEMO](https://arxiv.org/abs/2001.10913) | The reader of a memory, at every hop | It stops once its attention no longer moves, as in a model of human recall (REMERGE). Trained by reward, with a cost per hop |
+
+- **What fits us:** Frey's stopping needs no new objective and no rule, and MEMO's signal is the natural one for a memory: ask again while the
+  answers still change. LoopFormer's training is the shortcut idea our denoiser already uses. It would make depth adjustable, not learned.
+- **A warning from LoopFormer:** simply stopping early in a looped model gives states that barely change from loop to loop. Depth has to be trained for.
+- **What stands in the way:** the motor's four rounds have their own weights, each beside another pair of the world's layers. Learned depth needs a
+  round that can be repeated.
+- **First reading, without training:** in the finished motor, does leaving out each round change its choices, and do its questions differ?
+
+**A chain, or many questions at once?** Neither is better in general. A chain is needed when the next question is in the last answer; independent facts are better asked for together, being easier to
+learn and quicker. When old walls decide the way in a large maze (measured without a model, `20261225_way_of_asking/way.txt`), one volley around the body gives the right command 12% of the time, a pure chain 81%
+after four steps, and one step followed by a volley 88%: first where the thing is, then all the old walls near the line to it.
+
+## What our failed experiments ask of a fair test
+
 
 | Rule | Where we learned it |
 |---|---|

@@ -255,7 +255,7 @@ after four steps, and one step followed by a volley 88%: first where the thing i
 The first motor can too, by adding to what it looks for: from 0.6 to 3.4 times its head's sharpness, moment by moment. What it lacked was variety: its eight tokens had become copies of each other
 (`20261224_maze_motor/RESULTS.md`).
 
-**The programme** (`20261225_way_of_asking/PLAN.md`; nothing of it has been run). The user, 25 December: the aim is how an agent recalls, guided by the brain, whatever it does and wherever it lives. A world shows whether a
+**The programme** (`20261225_way_of_asking/PLAN.md`; phase 1 is done). The user, 25 December: the aim is how an agent recalls, guided by the brain, whatever it does and wherever it lives. A world shows whether a
 faculty works; it never justifies one. Seven phases, each ending with a discussion:
 
 | Phase | Question |
@@ -267,6 +267,16 @@ faculty works; it never justifies one. Seven phases, each ending with a discussi
 | 5 | What comes back, and who hears it: one recall into the belief for everyone, or private ones |
 | 6 | And then? The answer as the next cue, across moments first; following an event forward |
 | 7 | Grown together, in a new AP1, in more than one world |
+
+**What phase 1 found** (`20261225_recall_panel/RESULTS.md`; no training, Craftax and mazes, one trained agent each, read once on held-out worlds):
+- **Two kinds of recall.** Sight and place lead back to the same event (47 and 42% of the time by plain likeness of looks; the belief 12 and 21%, chance 4%). The belief leads back to the same kind of moment,
+  and another world's past does it nearly as well. What it recalls, it already knows: read directly it tells rewards to come better (0.81 and 0.99, against 0.62 and 0.90; 0.5 is no telling).
+- **An event wants one memory, a kind wants many.** How sharply to recall belongs to the question.
+- **What is wanted decides which parts of the present count.** One mix for all costs each want 4 to 16 points of closeness. Even one perfect recall for all would cost 4 to 10.
+- **The look holds the thing, but its likeness compares the picture.** In another light, plain likeness finds 9% of the events, a view learned from the agent's own returns 44%. So looks need a learned comparison, not another code.
+- **A match says how far to trust it:** familiar or new, right or wrong. None of our readers is told.
+
+Proposed, not agreed: decide phases 2 to 4 by design from these facts instead of small trainings, and first ask what the belief lacks that memory has.
 
 ## Experience
 

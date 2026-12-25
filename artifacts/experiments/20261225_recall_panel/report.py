@@ -75,6 +75,38 @@ show = lambda m, sign="", d=0: f"{m[0]:{sign}.{d}f} [{m[1]:{sign}.{d}f}, {m[2]:{
 ONE = ("sight", "small sight", "sight*", "read sight", "true sight", "felt", "place", "rough", "command", "belief", "inner")
 
 
+def marks(split="judge", net="trained"):
+    """The claims of PLAN.md at their marks, as differences between two readings of the same questions."""
+    print(marks.__doc__)
+    for w in WORLDS:
+        r = Reading(w, net, split)
+        now, good = r.z["follows"][:, 0], lambda c: 100. * r.z[c][:, COLUMNS.index("good")]
+        ok = ~np.isnan(good("belief"))
+
+        def better(x, y):
+            """How much more often x tells when something good comes than y does."""
+            out = []
+            for n in r.names:
+                p, q = ok & (r.world == n) & (now == 1), ok & (r.world == n) & (now == 0)
+                if p.any() and q.any():
+                    out.append((p.sum() * q.sum(), *(((v[p][:, None] > v[q]).sum() + .5 * (v[p][:, None] == v[q]).sum()) for v in (x, y))))
+            o = np.array(out, float)
+            t = lambda i: (o[i, 1] - o[i, 2]).sum(-1) / o[i, 0].sum(-1)
+            return t(np.arange(len(o))), *np.percentile(t(np.random.default_rng(0).integers(len(o), size=(DICE, len(o)))), [2.5, 97.5])
+        hit = lambda a, b, what="things", on=True: show(r.hit(a, what, b, on=on), "+", 1)
+        print(f"\n{w}, {net}: {len(r.world)} questions, {len(r.names)} worlds")
+        print(f"  A  the same event: sight - belief {hit('sight', 'belief')}; belief - its moments of the same ages {hit('belief', 'belief|ages')}")
+        for c in ("sight", "felt", "belief", "inner"):
+            a, b = r.lift(good(c), now), r.lift(good(c + "|elsewhere"), now)
+            print(f"     something good, foretold by {c:7s} this past {show(a, '+', 1)}, another world's {show(b, '+', 1)}: {100 * b[0] / a[0]:.0f}% of it")
+        says = r.z["belief says"]
+        print(f"  B  the belief itself - the best one it recalls {show(better(says, good('belief')), '+', 3)}; - a blend of them (x4) {show(better(says, good('belief x4')), '+', 3)}")
+        print(f"  C  what the belief recalls: a blend (x4) - the best one {show(better(good('belief x4'), good('belief')), '+', 3)}; the event sight and a rough place find: a blend (x1) - the best one {hit('sight*+rough x1', 'sight*+rough')}")
+        print(f"  D  the learned view - plain likeness {hit('sight*', 'sight')}" + (f"; when every true return was in another light {hit('sight*', 'sight', on=r.z['light gap'] >= .4)}; - names read from the looks {hit('sight*', 'read sight')}" if w == "craftax" else ""))
+        print(f"  F  sight and a rough place - sight: same things {hit('sight*+rough', 'sight*')}, same place {hit('sight*+rough', 'sight*', 'place')}; all five parts alike - sight {hit('sight+felt+rough+command+belief', 'sight')}")
+        print(f"     the place known exactly: place {show(r.hit('place', 'things'))}, with sight {show(r.hit('sight+place', 'things'))}, the difference {hit('sight+place', 'place')}")
+
+
 @torch.no_grad()
 def form(world):
     """How to compare two sights, chosen on the monitor worlds: hits on the same things, and on the same place, with the look of what is in view as the only cue.
@@ -123,6 +155,8 @@ def follows(split="judge", *nets):
             for e in ("good", "bad")[:2 if w == "craftax" else 1]:
                 print(f"\n{w}, {net}: something {e} follows {100 * np.nanmean(r.z['follows'][:, ('good', 'bad').index(e)]):.1f}% of the moments")
                 for c in (*ONE, "sight+felt", "sight+felt+belief", "sight+felt+place+command+belief", "newest", "random", "true things", "true state"):
+                    if c not in r.z:
+                        continue
                     a, b, d = r.follow(c, e)
                     other = r.follow(c + "|elsewhere", e)[2] if c + "|elsewhere" in r.z else None
                     dealt = r.follow(c + "|dealt", e)[2] if c + "|dealt" in r.z else None
@@ -195,6 +229,23 @@ def kinds(split="judge", *nets):
                 tell = lambda k: r.tells(good(k), ok & (now == 1), ok & (now == 0))
                 print(f"  {c:36s}{show(r.hit(c, 'things')) if c != 'address' else '-':>16s}{show(r.lift(good(c), now), '+'):>18s}{show(r.lift(good(c + '|dealt'), now), '+') if c != 'address' else '-':>18s}"
                       + (f"{show(r.lift(good(other), now), '+'):>18s}{show(r.lift(good(c) - good(other), now), '+'):>18s}" if other else " " * 36) + f"{show(tell(c), d=2):>20s}" + (f" / {tell(other)[0]:.2f}" if other else ""))
+
+
+def foretells(split="judge", *nets):
+    """What comes back, and from whose past? How often what is brought back is higher when something good (bad) comes within 8 steps than when not, among the moments of
+    one world, so that a world where more happens gives nothing away (0.5: no telling). In this past / in another world's. Last: the belief itself, without any memory."""
+    print(foretells.__doc__)
+    for w in WORLDS:
+        for net in nets or NETS:
+            r = Reading(w, net, split)
+            for e in ("good", "bad")[:2 if w == "craftax" else 1]:
+                now, of = r.z["follows"][:, ("good", "bad").index(e)], lambda c: r.z[c][:, COLUMNS.index(e)]
+                tell = lambda x: show(r.tells(x, (now == 1) & ~np.isnan(x), (now == 0) & ~np.isnan(x)), d=2)
+                print(f"\n{w}, {net}: something {e}")
+                for c in ("sight", "sight*+rough", "place", "felt", "belief", "belief x4", "inner", "address"):
+                    print(f"  {c:16s}{tell(of(c)):>20s}" + (f"  / {tell(of(c + '|elsewhere'))}" if c + "|elsewhere" in r.z else ""))
+                if e == "good":
+                    print(f"  the belief itself{tell(r.z['belief says']):>19s}")
 
 
 def says(split="judge", *nets):

@@ -1,6 +1,6 @@
 # How Saccade should ask its memory: a programme
 
-**For:** the user and Codex, to discuss. 25 December 2026, third version. **Nothing here has been built or run,** except what is marked *measured*.
+**For:** the user and Codex, to discuss. 25 December 2026, third version. **Nothing here has been built or run,** except phase 1 and what is marked *measured*.
 
 The first two versions asked how to fix a motor in a maze. The user: Saccade doesn't end in Memory Maze, nor in the rover. The question is **how an agent recalls**, whatever it does and wherever it lives, and the brain is the guide. Worlds are instruments: they show whether a faculty works. They never justify one.
 
@@ -40,7 +40,7 @@ A score in a game never decides. The readings are each consumer's own loss, and 
 
 One at a time. Each ends with a discussion, and any of them may change the next.
 
-### Phase 1. What can bring back what? *(no training)*
+### Phase 1. What can bring back what? *(no training)* · **Done, 25 December: [RESULTS.md](../20261225_recall_panel/RESULTS.md)**
 
 **Why first.** Everything after depends on whether our entries are *events*, bound together, or lists of parts. We have never looked.
 

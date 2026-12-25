@@ -1,0 +1,158 @@
+The monitor worlds (72 of Craftax, 48 mazes), where every choice was made. The judged worlds are in readings.txt.
+The main readings with one choice changed (monitor worlds): hits on the same things, and good things foretold, in this past (in another world's).
+
+craftax                                       chance       sight      sight*      belief       innerinner*things   good:        sight      belief       inner
+  as it is                                         6          51          70          14          16          37              +9 (+3)   +28 (+20)   +32 (+26)
+  returns 256 steps old or more                    6          53          69          14          17          43              +9 (+2)   +30 (+19)   +33 (+27)
+  half the numbers of what it carries              6          51          70          14          17          28              +9 (+3)   +28 (+20)   +31 (+26)
+  looks at random                                  6          51          70          14          17          38              +9 (+3)   +26 (+21)   +31 (+26)
+  untrained                                        6          51          61          20          21          44              +7 (+3)   +24 (+20)   +24 (+19)
+  untrained, other first weights                   6          48          60          20          21          45              +8 (+3)   +24 (+20)   +25 (+20)
+
+maze                                          chance       sight      sight*      belief       innerinner*things   good:        sight      belief       inner
+  as it is                                         4          46          48          22          26          52            +41 (+11)   +81 (+75)   +77 (+73)
+  returns 256 steps old or more                    4          47          49          24          27          60            +46 (+14)   +85 (+83)   +85 (+79)
+  half the numbers of what it carries              4          46          48          22          26          47            +41 (+11)   +81 (+75)   +77 (+72)
+  each cell with its best partner                  4          50          49          22          26          52            +42 (+13)   +81 (+75)   +77 (+73)
+  looks at random                                  4          46          48          22          26          51            +41 (+11)   +81 (+74)   +77 (+72)
+  untrained                                        4          46          47           8           8          25            +42 (+12)     +9 (+6)     +8 (+5)
+  untrained, other first weights                   4          46          47           9          10          29            +42 (+10)    +12 (+5)    +14 (+4)
+3b. What one is after decides which parts should count. For each want, how good the recalled moment is in that respect (closeness; for "good", how much more often
+    something good followed it when something good comes now): from its best single part (chosen on the monitor worlds), from all parts alike, from the one mix that
+    serves all wants best, and from its own mix; then what the own mix loses without each part (points; only where the interval leaves out zero).
+
+craftax, trained                            best single part           all alike     one mix for all         its own mix   own - one for all   it can't do without
+  things                                 rough 80 [79, 81]         73 [72, 74]         78 [77, 79]         85 [84, 86]   +7.5 [+6.8, +8.2]   rough 11.8, sight* 5.6, inner 0.0
+  place                                  rough 92 [91, 93]         88 [88, 89]         92 [92, 93]         96 [96, 96]   +4.1 [+3.7, +4.4]   rough 20.8, sight* 3.8
+  state                                   felt 88 [87, 89]         76 [75, 77]         83 [82, 84]         90 [89, 90]   +7.1 [+6.4, +7.9]   felt 6.5, inner 0.8, sight* 0.2, recent 0.2
+  hidden                                  felt 81 [79, 82]         70 [69, 71]         77 [75, 78]         85 [83, 86]   +8.3 [+7.3, +9.4]   felt 3.0, recent 2.8, inner 0.6, rough 0.2, belief 0.2
+  good                                   inner 32 [29, 35]         27 [23, 30]         29 [25, 33]         30 [27, 33]   +0.9 [-1.9, +3.8]   
+  the one past moment closest in all four respects together (truth): things 87 [86, 88]   place 96 [96, 96]   state 92 [92, 93]   hidden 84 [83, 86]
+  weights (their direction): sight*  rough  felt  command  belief  inner  recent
+    things          0.65    0.76    0.01    0.01   -0.02   -0.00   -0.02
+    place           0.58    0.81    0.07   -0.01   -0.01    0.00    0.04
+    state           0.08    0.00    0.92    0.02   -0.05    0.36    0.09
+    hidden         -0.08    0.04    0.67   -0.00   -0.26    0.42    0.54
+    good           -0.01    0.45    0.35    0.18    0.50    0.63    0.02
+    everything      0.33    0.48    0.71    0.06   -0.04    0.39    0.03
+
+maze, trained                            best single part           all alike     one mix for all         its own mix   own - one for all   it can't do without
+  things                                sight* 74 [72, 76]         73 [71, 75]         69 [67, 71]         79 [77, 81]  +9.6 [+8.6, +10.5]   sight* 7.1, rough 4.8, felt 0.3
+  place                                  rough 82 [81, 84]         84 [83, 84]         77 [76, 78]         89 [89, 90]+12.2 [+11.2, +13.2]   rough 12.3, sight* 4.6, felt 0.1
+  state                                   felt 78 [76, 79]         63 [61, 65]         72 [70, 74]         80 [79, 82]   +8.6 [+7.4, +9.9]   felt 3.9, recent 1.2, belief 0.3
+  hidden                                newest 75 [72, 78]         50 [49, 51]         58 [57, 60]         75 [72, 78]+16.7 [+14.7, +18.8]   recent 18.1
+  good                                  belief 81 [76, 85]         52 [44, 59]         75 [70, 79]         83 [79, 88]  +8.8 [+5.2, +12.5]   felt 5.2, belief 4.0
+  the one past moment closest in all four respects together (truth): things 89 [87, 91]   place 91 [91, 92]   state 78 [77, 79]   hidden 67 [65, 68]
+  weights (their direction): sight*  rough  felt  command  belief  inner  recent
+    things          0.86    0.47   -0.10   -0.03    0.06    0.12   -0.13
+    place           0.65    0.74   -0.07    0.01    0.08    0.14   -0.00
+    state           0.05   -0.00    0.98   -0.04    0.13    0.05    0.15
+    hidden          0.01    0.01   -0.01    0.07   -0.03   -0.00    1.00
+    good            0.10   -0.04   -0.36    0.25    0.51    0.72   -0.13
+    everything      0.26    0.22   -0.10    0.07    0.26    0.83    0.33
+Which moment, or what kind of moment? For each cue: hits on the same things (which), and what kind: how much more often something good followed what it recalls when
+    something good comes now than when not (points), in this past, dealt to other questions, in another world's past, where nothing is the same moment, and what only
+    this past gives. Last: how often what it brings back is higher when something good comes than when not (0.5: no telling), in this past and in another's. address:
+    Mamba's own memory of situations as it reads today, a blend of everything.
+
+craftax, trained: chance 6 [4, 8] hits                hits       good: this past             dealt     another world    only this past          told apart
+  sight                                    51 [48, 54]      +9 [+6, +12]       +4 [+2, +6]       +3 [+0, +5]      +6 [+3, +10]   0.53 [0.51, 0.55] / 0.50
+  small sight                              45 [42, 48]      +9 [+7, +12]       +4 [+2, +6]                                       0.53 [0.52, 0.54]
+  sight*                                   70 [67, 72]     +10 [+8, +13]       +4 [+2, +6]                                       0.53 [0.52, 0.55]
+  place                                    99 [98, 99]    +14 [+11, +18]       +6 [+3, +8]                                       0.56 [0.54, 0.58]
+  felt                                     13 [11, 16]    +30 [+27, +34]     +10 [+8, +13]    +22 [+18, +27]      +8 [+4, +13]   0.61 [0.59, 0.63] / 0.58
+  belief                                   14 [12, 16]    +28 [+25, +30]       +6 [+4, +9]    +20 [+17, +23]      +7 [+4, +11]   0.61 [0.60, 0.62] / 0.59
+  inner                                    16 [14, 19]    +32 [+29, +35]      +7 [+5, +10]    +26 [+23, +29]      +6 [+2, +10]   0.63 [0.61, 0.64] / 0.60
+  address                                            -       +7 [+4, +9]                 -       +2 [+0, +5]       +4 [+2, +7]   0.50 [0.48, 0.53] / 0.51
+
+craftax, untrained: chance 6 [4, 8] hits                hits       good: this past             dealt     another world    only this past          told apart
+  sight                                    51 [49, 54]      +7 [+4, +10]       +4 [+2, +5]       +3 [+0, +5]       +4 [+1, +8]   0.52 [0.51, 0.54] / 0.51
+  small sight                              46 [43, 49]      +8 [+5, +11]       +4 [+2, +5]                                       0.52 [0.51, 0.54]
+  sight*                                   61 [58, 63]      +9 [+7, +12]       +4 [+2, +6]                                       0.53 [0.52, 0.54]
+  place                                    99 [98, 99]    +14 [+11, +18]       +6 [+3, +8]                                       0.56 [0.54, 0.58]
+  felt                                     12 [10, 15]    +30 [+26, +34]     +11 [+8, +14]    +24 [+19, +29]      +6 [+2, +11]   0.62 [0.61, 0.65] / 0.59
+  belief                                   20 [17, 24]    +24 [+21, +28]      +7 [+5, +10]    +20 [+16, +23]       +5 [+1, +8]   0.59 [0.57, 0.61] / 0.57
+  inner                                    21 [18, 25]    +24 [+21, +27]       +7 [+5, +9]    +19 [+16, +23]       +5 [+1, +9]   0.59 [0.58, 0.61] / 0.57
+  address                                            -       +5 [+4, +7]                 -       +2 [+0, +4]       +3 [+1, +5]   0.49 [0.46, 0.52] / 0.53
+
+maze, trained: chance 4 [4, 5] hits                hits       good: this past             dealt     another world    only this past          told apart
+  sight                                    46 [42, 49]    +41 [+34, +46]       +1 [+0, +1]     +11 [+7, +15]    +30 [+22, +37]   0.70 [0.66, 0.73] / 0.55
+  small sight                              44 [40, 48]    +38 [+32, +44]       +1 [+0, +2]                                       0.69 [0.66, 0.72]
+  sight*                                   48 [44, 51]    +41 [+35, +47]       +1 [+0, +2]                                       0.70 [0.67, 0.73]
+  place                                    59 [56, 62]    +39 [+32, +44]       +1 [+0, +2]                                       0.69 [0.66, 0.71]
+  felt                                        6 [5, 7]       +6 [+3, +9]       +1 [+0, +2]       -0 [-3, +2]      +6 [+3, +10]   0.53 [0.51, 0.55] / 0.49
+  belief                                   22 [19, 25]    +81 [+76, +85]       +0 [-0, +1]    +75 [+69, +80]      +7 [+1, +12]   0.90 [0.88, 0.92] / 0.87
+  inner                                    26 [23, 29]    +77 [+71, +82]       +0 [-0, +1]    +73 [+67, +79]      +4 [-3, +12]   0.88 [0.85, 0.91] / 0.86
+  address                                            -       +1 [+0, +2]                 -       +1 [-0, +1]       +1 [+0, +2]   0.42 [0.39, 0.45] / 0.47
+
+maze, untrained: chance 4 [4, 5] hits                hits       good: this past             dealt     another world    only this past          told apart
+  sight                                    46 [42, 49]    +42 [+35, +48]       +1 [+0, +2]     +12 [+7, +16]    +30 [+22, +37]   0.70 [0.67, 0.73] / 0.56
+  small sight                              45 [41, 49]    +38 [+32, +43]       +1 [+0, +1]                                       0.68 [0.65, 0.71]
+  sight*                                   47 [43, 51]    +41 [+35, +47]       +1 [+0, +2]                                       0.70 [0.67, 0.73]
+  place                                    59 [56, 62]    +39 [+32, +44]       +1 [+0, +2]                                       0.69 [0.66, 0.71]
+  felt                                        6 [5, 7]       +6 [+3, +9]       +1 [+0, +2]       -0 [-3, +2]      +6 [+3, +10]   0.53 [0.51, 0.55] / 0.49
+  belief                                      8 [6, 9]      +9 [+3, +14]       +2 [+1, +3]      +6 [+2, +10]      +3 [-5, +10]   0.53 [0.51, 0.56] / 0.53
+  inner                                      8 [7, 10]      +8 [+4, +12]       +2 [+1, +3]      +5 [+1, +10]       +3 [-4, +8]   0.53 [0.51, 0.55] / 0.53
+  address                                            -       +1 [+1, +2]                 -       +1 [+0, +1]       +1 [+0, +1]   0.43 [0.41, 0.46] / 0.52
+Without any memory: how often the belief itself, read by the best linear reading, is higher when something good comes within 8 steps than when not (0.5: no telling);
+    then what the moment recalled by the belief tells, and by sight and a rough place.
+craftax, trained: the belief itself 0.81 [0.79, 0.83]   recalled by belief 0.61 [0.60, 0.62]   recalled by sight*+rough 0.54 [0.53, 0.56]
+craftax, untrained: the belief itself 0.76 [0.73, 0.78]   recalled by belief 0.59 [0.57, 0.61]   recalled by sight*+rough 0.54 [0.53, 0.56]
+maze, trained: the belief itself 0.99 [0.99, 1.00]   recalled by belief 0.90 [0.88, 0.92]   recalled by sight*+rough 0.68 [0.65, 0.71]
+maze, untrained: the belief itself 0.77 [0.74, 0.79]   recalled by belief 0.53 [0.51, 0.56]   recalled by sight*+rough 0.68 [0.65, 0.71]
+One moment, or a blend? The same cue recalls its best moment, or an average of its past in which the more alike count more (x8: a few, x1: nearly all). What it
+    tells of the moment: how often what it brings back is higher when something good comes than when not (0.5: no telling), in this past / in another world's; and which
+    moment it is: the share of what it brings back that had half of this in view.
+
+craftax, trained                        the best one                  blend x8                  blend x4                  blend x2                  blend x1
+  belief: good              0.61 [0.60, 0.62] / 0.59  0.67 [0.65, 0.69] / 0.64  0.67 [0.65, 0.69] / 0.65  0.67 [0.65, 0.69] / 0.65  0.65 [0.63, 0.67] / 0.62
+  belief: same things                    14 [12, 16]                11 [9, 14]                10 [8, 12]                 9 [7, 11]                  7 [6, 9]
+  sight*+rough: good               0.54 [0.53, 0.56]         0.58 [0.56, 0.61]         0.59 [0.57, 0.62]         0.60 [0.58, 0.63]         0.61 [0.59, 0.64]
+  sight*+rough: same things               80 [78, 82]               78 [76, 80]               74 [72, 76]               64 [62, 67]               47 [44, 49]
+
+maze, trained                        the best one                  blend x8                  blend x4                  blend x2                  blend x1
+  belief: good              0.90 [0.88, 0.92] / 0.87  0.95 [0.93, 0.97] / 0.93  0.95 [0.93, 0.97] / 0.94  0.95 [0.93, 0.97] / 0.94  0.95 [0.93, 0.97] / 0.94
+  belief: same things                    22 [19, 25]               19 [16, 21]               15 [13, 16]                10 [9, 11]                  7 [6, 7]
+  sight*+rough: good               0.68 [0.65, 0.71]         0.71 [0.66, 0.75]         0.71 [0.66, 0.75]         0.70 [0.66, 0.74]         0.70 [0.65, 0.74]
+  sight*+rough: same things               50 [47, 53]               49 [46, 52]               46 [43, 49]               39 [36, 41]               27 [25, 28]
+Does it know? How often the match is stronger (0.5: it can't tell): right or wrong: when the recall is a true one than when it is false, a true one being there to
+    find; familiar or new: when half of this had been seen before than when less than a tenth had; and the same by how alike the two are, not by how much the best match
+    stands out from the past.
+craftax, trained: 20% of the moments are new
+  sight                               right or wrong 0.79 [0.77, 0.81]   familiar or new 0.59 [0.57, 0.62]   by raw likeness 0.76 [0.74, 0.78]
+  sight*                              right or wrong 0.70 [0.68, 0.72]   familiar or new 0.67 [0.65, 0.70]   by raw likeness 0.80 [0.78, 0.82]
+  belief                              right or wrong 0.43 [0.39, 0.47]   familiar or new 0.49 [0.46, 0.51]   by raw likeness 0.70 [0.67, 0.73]
+  inner                               right or wrong 0.49 [0.45, 0.52]   familiar or new 0.57 [0.54, 0.59]   by raw likeness 0.73 [0.70, 0.76]
+  rough                               right or wrong 0.48 [0.46, 0.50]   familiar or new 0.96 [0.95, 0.96]
+  sight*+rough                        right or wrong 0.76 [0.75, 0.78]   familiar or new 0.97 [0.96, 0.97]
+  sight+felt+rough+command+belief     right or wrong 0.57 [0.56, 0.59]   familiar or new 0.89 [0.88, 0.90]
+maze, trained: 11% of the moments are new
+  sight                               right or wrong 0.65 [0.63, 0.67]   familiar or new 0.63 [0.60, 0.67]   by raw likeness 0.76 [0.73, 0.79]
+  sight*                              right or wrong 0.66 [0.64, 0.68]   familiar or new 0.65 [0.61, 0.70]   by raw likeness 0.79 [0.76, 0.82]
+  belief                              right or wrong 0.65 [0.63, 0.67]   familiar or new 0.56 [0.52, 0.60]   by raw likeness 0.65 [0.61, 0.68]
+  inner                               right or wrong 0.64 [0.62, 0.67]   familiar or new 0.59 [0.55, 0.64]   by raw likeness 0.66 [0.62, 0.70]
+  rough                               right or wrong 0.50 [0.48, 0.53]   familiar or new 0.88 [0.86, 0.90]
+  sight*+rough                        right or wrong 0.77 [0.75, 0.79]   familiar or new 0.89 [0.87, 0.91]
+  sight+felt+rough+command+belief     right or wrong 0.76 [0.74, 0.77]   familiar or new 0.85 [0.84, 0.87]
+
+How sights are compared (run.sh WORLD report.py form:WORLD)
+maze     aligned         things 44.5   place 54.5
+maze     anywhere        things 50.7   place 63.6
+maze     displaced       things 44.9   place 55.1
+maze     aligned-rare    things 43.9   place 54.5
+maze     anywhere-rare   things 50.3   place 63.9
+maze     displaced-rare  things 45.7   place 56.8
+craftax  aligned         things 44.2   place 45.0
+craftax  anywhere        things 19.4   place 13.2
+craftax  displaced       things 47.7   place 48.9
+craftax  aligned-rare    things 46.2   place 47.2
+craftax  anywhere-rare   things 20.6   place 14.5
+craftax  displaced-rare  things 50.1   place 52.1
+
+Another world's past, with eight other worlds (run.sh WORLD donors.py)
+maze    sight    eight other worlds, one at a time: 0.546 (from 0.54 to 0.57)
+maze    felt     eight other worlds, one at a time: 0.498 (from 0.49 to 0.51)
+maze    belief   eight other worlds, one at a time: 0.872 (from 0.86 to 0.88)
+craftax sight    eight other worlds, one at a time: 0.514 (from 0.50 to 0.53)
+craftax felt     eight other worlds, one at a time: 0.573 (from 0.55 to 0.58)
+craftax belief   eight other worlds, one at a time: 0.585 (from 0.57 to 0.60)

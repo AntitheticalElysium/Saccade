@@ -202,7 +202,8 @@ affordable: in mazes, about 90 candidates per cell, not the 40,000 in store. It 
 
 **First test: can Mamba recall a single event?** Beside its blended read, which stays as it is:
 - a second read in the motor's form: situation compared with situation, a learned focus, an empty answer, an output that starts at zero;
-- **the need first** (principle 8): a task where one past event decides the forecast. Classic offers almost none, since its rules never change;
+- **the need first** (principle 8): a task where one past event decides the forecast. "Did this already pay, since I was reborn?", with Mamba's own state cut to
+  64 steps: 332,569 training cases in the persistent worlds, and 46,566 more where an earlier life is a match that misleads. "Did it ever happen?" isn't enough: a sum answers it;
 - **the control:** a second blended read of the same size. If it does as well, what helped was capacity, not focus;
 - **the check:** take that one event out of the store. If the forecast doesn't change, it wasn't recalled.
 
@@ -210,12 +211,20 @@ Nothing is replaced unless the focused read adds what the blended one can't, and
 which tests this form on one consumer.
 
 **Open question 1: can several matches be kept apart instead of averaged?**
-- **The brain does keep them apart, by taking turns.** In rats at a fork, the two possible paths alternate, one per cycle of about 125 ms
-  ([Kay et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7126188)). In people, competing memories come back at different moments of the
-  same rhythm, the more so the less they interfere ([Kerrén et al. 2022](https://elifesciences.org/articles/80633); seen after repeated recall).
+- **Fast recall keeps them apart, by taking turns.** When a rat's surroundings are switched at once, its recall network flickers between the two places, often with a
+  complete replacement from one cycle of about 125 ms to the next, "rather than sliding through a continuum of intermediate activity states" ([Jezek et al. 2011](https://doi.org/10.1038/nature10439)).
+  At a fork, the two possible paths alternate in the same way ([Kay et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7126188)). In people, competing memories come back at
+  different moments of the same rhythm ([Kerrén et al. 2022](https://elifesciences.org/articles/80633); seen after repeated recall).
+- **Blending exists, slowly or by another path.** Mice that met many goal places match their distribution better after 30 days than after one ([Richards et al. 2014](https://doi.org/10.1038/nn.3736)).
+  A model of the hippocampus gives single episodes and regularities a pathway each ([Schapiro et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5124075)). People's choices
+  are explained better by recalling single past outcomes than by a running average ([Bornstein et al. 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5490260)).
+- **A chain brings back several, but not all, and only if it doesn't turn back.** In a model that predicts how many words people recall, each word calls the one most like it, except the
+  one just recalled. It ends up going round in circles: about √(3πM/2) of M are found ([Naim et al. 2020](https://arxiv.org/abs/1905.02403)).
 - **Focus is not binary, but success may be.** People either fail to recall a place or recall it with varying precision
   ([Harlow & Yonelinas](https://pmc.ncbi.nlm.nih.gov/articles/PMC4466092)). In the model closest to attention, a cue can settle on one memory,
   on the average of a few alike, or on the average of all ([Ramsauer et al. 2020](https://arxiv.org/abs/2008.02217)).
+- **What an average loses,** measured on the motor's codes (`20261225_way_of_asking`): two memories side by side say which place goes with which look 82% of the time, their average 8%.
+  An entry is a sum of its parts, so an average keeps the parts and loses who belongs to whom.
 - **Ours:** every question returns one average. The motor asks 32 at a time, and each could settle on a different match, but nothing makes
   them differ.
 - **Candidates:** taking turns, where a later round passes over what an earlier one found (the world's newest-first heads already do this along
@@ -237,6 +246,9 @@ which tests this form on one consumer.
 - **What stands in the way:** the motor's four rounds have their own weights, each beside another pair of the world's layers. Learned depth needs a
   round that can be repeated.
 - **First reading, without training:** in the finished motor, does leaving out each round change its choices, and do its questions differ?
+
+**How to test all this:** the plan and the counts behind it are in `20261225_way_of_asking`. One experiment serves depth and "several": the same motor asks in steps, or all at once.
+Nothing of it has been run.
 
 ## Experience
 

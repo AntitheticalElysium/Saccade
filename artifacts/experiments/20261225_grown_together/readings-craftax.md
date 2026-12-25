@@ -54,6 +54,16 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | without where | -0.4 [-1.0, +0.1] | -0.3 [-0.5, -0.1] | +0.000 [-0.003, +0.003] | +0.001 [-0.000, +0.003] |
 | without stood | -0.1 [-0.7, +0.6] | +0.3 [-0.1, +0.7] | +0.009 [+0.002, +0.016] | +0.011 [+0.007, +0.014] |
 
+**The motor's habit, after a fifth** (seen after the readings; awake only). In %: how often it repeats the last command; and how often it does what is best, where that is to repeat it, and where it is something else
+
+|  | old memory: it repeats | old memory: right, best is to repeat (301) | old memory: right, best is another (1,151) | recent will do: it repeats | recent will do: right, best is to repeat (1,634) | recent will do: right, best is another (4,128) |
+|---|---:|---:|---:|---:|---:|---:|
+| what is best | 20.7 |  |  | 28.4 |  |  |
+| as it is | 33.8 [30.6, 37.3] | 72.4 [66.4, 78.6] | 25.0 [22.3, 27.8] | 40.1 [37.7, 42.3] | 90.1 [88.5, 91.7] | 54.0 [52.1, 56.1] |
+| another world's | 34.0 [31.2, 37.2] | 70.4 [64.9, 76.5] | 21.0 [18.3, 23.7] | 41.2 [38.8, 43.4] | 89.1 [87.5, 90.7] | 48.3 [46.4, 50.2] |
+| none | 28.9 [26.2, 32.1] | 62.5 [56.5, 68.7] | 24.1 [20.9, 27.2] | 35.6 [33.4, 37.7] | 79.3 [77.3, 81.2] | 50.2 [48.2, 52.2] |
+| last 64 steps | 32.2 [29.1, 35.7] | 70.4 [64.0, 77.1] | 25.2 [22.4, 27.9] | 38.9 [36.6, 41.1] | 88.7 [87.1, 90.2] | 54.8 [52.8, 56.8] |
+
 **What each asker's questions lean on,** in % of a question: at the start, after a fifth
 
 | Asker | look | sharp | light | moved | command | told | belief | came | surprised | broken | where | stood | sharpness | recency |

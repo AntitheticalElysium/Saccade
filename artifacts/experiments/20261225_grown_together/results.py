@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 import exam as E, judge as J
-from saccade import model as M, motor as MO
+from saccade import data as D, model as M, motor as MO
 
 WORLD = next(a for a in ("craftax", "maze") if a in str(Path(M.__file__)))
 OUT = Path(next(iter(sys.argv[1:]), E.RUNS / "20261225_grown_together"))
@@ -71,9 +71,36 @@ def motor():
                 row(names[c], *(cell(E.drawn(x[:, 0] - x[:, c], q[:, 0]), 100, True) for x, q in zip(right, groups)), *(cell(E.drawn(q[:, 4] - q[:, 4 + c], q[:, 0]), 1, True, 3) for q in groups))
 
 
+def habit():
+    """What memory gives the motor (seen after the readings): does it tell it to keep going? How often it repeats the last command, and is right, where that is best and where it isn't."""
+    for ck, age in AGES.items():
+        z = load(f"{ck}-motor")
+        if z is None:
+            continue
+        r, names, every = z["rows"], [str(n) for n in z["names"]], games()
+        n, last = len(names), np.full(len(r), -1)
+        for i in np.unique(r[:, 0]).astype(int):                         # the command before each frame (a life's first frame has none)
+            on = r[:, 0] == i
+            last[on] = np.concatenate([np.r_[-1, D.episode_fields(e)["actions_taken"].numpy()] for e in every[i]])[r[on, 1].astype(int)]
+        ok = (last >= 0) & (r[:, 2] < 2) & ~(sleeping(r) if WORLD == "craftax" else np.zeros(len(r), bool))
+        print(f"\n**The motor's habit, after {age}** (seen after the readings{'; awake only' if WORLD == 'craftax' else ''}). In %: how often it repeats the last command; and how often it does what is best, where that is to repeat it, and where it is something else\n")
+        groups = [(need, ok & (r[:, 2] == k)) for k, need in enumerate(E.NEEDS[:2])]
+        head("", *(f"{need}: {what}" for need, q in groups for what in ("it repeats", f"right, best is to repeat ({(q & (r[:, 3] == last)).sum():,})", f"right, best is another ({(q & (r[:, 3] != last)).sum():,})")))
+        row("what is best", *(x for _, q in groups for x in (f"{100 * (r[q, 3] == last[q]).mean():.1f}", "", "")))
+        for name in ("own", "another world's", "none", "last 64 steps"):
+            a = r[:, 4 + n + names.index(name)]
+            row({"own": "as it is"}.get(name, name), *(cell(E.drawn(v[on].astype(float), r[on, 0]), 100) for _, q in groups
+                                                       for v, on in ((a == last, q), (a == r[:, 3], q & (r[:, 3] == last)), (a == r[:, 3], q & (r[:, 3] != last)))))
+
+
+def games():
+    """The exam's held-out worlds, each a list of its lives."""
+    return E.games(torch.load(LOG / "ckpt_01.pt", weights_only=False, map_location="cpu", mmap=True)["cfg"])
+
+
 def sleeping(r):
     """Craftax: whether the player sleeps at each of the exam's moments, by the simulator."""
-    every, out, kept = E.games(torch.load(LOG / "ckpt_01.pt", weights_only=False, map_location="cpu", mmap=True)["cfg"]), np.zeros(len(r), bool), {}
+    every, out, kept = games(), np.zeros(len(r), bool), {}
     for i in np.unique(r[:, 0]).astype(int):
         g = every[i][0].shard
         if g not in kept:
@@ -177,7 +204,7 @@ def friction(block=8, draws=4000):
 
 if __name__ == "__main__":
     print(f"# {'Craftax' if WORLD == 'craftax' else 'The mazes'}: the readings\n\nMade by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.")
-    for f in (places, motor, shares, blank, friction, rules):
+    for f in (places, motor, habit, shares, blank, friction, rules):
         f()
     for n in ("02-search",):
         if (p := OUT / f"{WORLD}-{n}.txt").exists():

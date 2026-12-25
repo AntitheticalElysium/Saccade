@@ -60,7 +60,15 @@ How often the motor does what is best, and what it loses (points) when something
 - **What it recalls does matter, and all of it is recent.** Another world's memories also take away its own last minute; that is what costs.
 - **There was something to use.** The expert it watches would lose 0.6 nats per moment without what is older than 64 steps (at most: a policy that has just been reset is also a little lost). The motor's gain from it is 0.02. In 40% of these moments, the expert who remembers and the one who forgets both walk, but in different directions.
 - **It leans on what it did and where it stood:** its last commands (6% of its questions at the start, 16% now), its motion, the spots where it stood (10 to 14%).
-- **Rival explanations, not told apart yet:** it could ask better but hasn't learned to (the search, later today); a fifth of a training of watching is too short for it (it is still improving: right on 47% of its lessons at half-way, 50% at the end); or Mamba's belief already brings it what it needs.
+- **It repeats itself too much** (seen after the readings): it gives its last command again in 34% of the moments that need an old memory, where that would be best in 21%, and in 40% of the others, where it would be best in 28%. When the best is to walk another way than a moment ago, it keeps going 6 times out of 10. Its memory
+  adds a little to this: with nothing to recall it repeats 5 points less. Part of it is to be expected: whoever knows less than its model exaggerates what is frequent.
+- **Rival explanations, not told apart yet:**
+  1. It could ask better but hasn't learned to (the search, later today).
+  2. A fifth of a training of watching is too short for it: it is still improving (right on 47% of its lessons at half-way, 50% at the end).
+  3. Mamba's belief already brings it what it needs.
+  4. **Watching gives little reason to look back.** Once someone is on the way, their last command tells the next one; an old memory matters only when they turn. This trap is known: [Wen et al. 2020](https://arxiv.org/abs/2010.14876) call it the copycat problem (its mark: the learner's commands follow from the last ones more
+     than the expert's do). [T4CT, November 2026](https://arxiv.org/abs/2611.40505) shows what it does to memory: in a simulated robot arm trained by watching, the colour to remember could be read in what memory returned 97% of the time, but the arm took that colour 39% of the time (chance: 20%), and followed a swapped memory 16% of the time. A second way out, trained
+     to choose from the present view and the memory alone, brought this to 96 and 95%. (Part of their leak, the noised action that their arm is trained on, doesn't exist here. Read: the first in its sections 1 to 5, the second without its appendix.)
 
 ## Claim 3, Craftax: the broken organ is dropped; the good ones aren't used by the motor
 

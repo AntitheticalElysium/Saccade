@@ -47,5 +47,7 @@ optimizer:                      # AdamW, small motors
 judge:
   first_seed: 9000000           # the official mazes that the scripted players played (20261224_maze_score)
   mazes: 24
-  at_once: 8
+  at_once: 12                   # as many as fit: 24 large mazes would need 5.5 GB of the card and 14 GB of RAM
+  workers: 12                   # simulator processes: one maze each
+  memories: 2000000             # read at once: 1 GB. The judge has the card to itself
   steps: {9: 1000, 15: 4000}    # the official lengths

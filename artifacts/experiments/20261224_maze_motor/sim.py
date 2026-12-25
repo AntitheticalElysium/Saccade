@@ -88,18 +88,17 @@ def serve(path, names):
     with Client(path, "AF_UNIX") as line:
         line.send(names)                                                 # who is calling
         mazes, eyes = zip(*make(names, path + ".turn"))
-        beside, paid, t = [K.Every(z) for z in mazes], [(0., 0, 0)] * len(mazes), 0
+        beside, paid, t, advice = [K.Every(z) for z in mazes], [(0., 0, 0)] * len(mazes), 0, np.zeros((len(mazes), 6, 3), np.uint8)
         line.send([z.colours for z in mazes])
         while True:
-            rows = []
-            for z, eye, every, (reward, wall, touched) in zip(mazes, eyes, beside, paid):
-                (cam, rot), (image, depth, shown) = z.pose(), eye.look()
+            seen = [(*z.pose(), *eye.look()) for z, eye in zip(mazes, eyes)]
+            line.send([(image, depth.astype(np.float32), cam, rot, z.goal, reward, touched, said)
+                       for z, (cam, rot, image, depth, shown), (reward, wall, touched), said in zip(mazes, seen, paid, advice)])
+            advice = np.full((len(mazes), 6, 3), (6, 0, 0), np.uint8)    # the teacher speaks while Saccade thinks, and is heard with the next frame.
+            for i, (z, every, (cam, rot, _, _, shown)) in enumerate(zip(mazes, beside, seen)):              # Up to six things: command (6: no lesson), noticed, in view
                 pixels = K.fills(shown, z)
-                advice = np.full((6, 3), (6, 0, 0), np.uint8)            # up to six things: command (6: no lesson), noticed, in view
                 for o, (do, lesson, noticed) in enumerate(every(t, cam, rot.reshape(3, 3), pixels)):
-                    advice[o] = do if lesson else 6, noticed, pixels[o] >= K.NOTICE
-                rows.append((image, depth.astype(np.float32), cam, rot, z.goal, reward, touched, advice))
-            line.send(rows)
+                    advice[i, o] = do if lesson else 6, noticed, pixels[o] >= K.NOTICE
             do, t = line.recv(), t + 1
             if do is None:
                 break

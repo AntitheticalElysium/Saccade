@@ -65,7 +65,7 @@ class Motor(nn.Module):
         assert (W, m["heads"]) == (d["width"], d["heads"]), "it reads the world's own keys"
         self.a, self.entries, self.window = a, cfg["lessons"]["entries"], d["temporal_window"]
         look, fine, D = pc["periphery"]["token_dim"], pc["fovea"]["token_dim"], a["width"]
-        self.start = nn.Parameter(torch.randn(m["tokens"], W) * 0.02)
+        self.start = nn.Parameter(torch.randn(m["tokens"], W) * 0.5)
         self.layers = nn.ModuleList([M.Block(W, m["heads"], m["mlp_hidden"], (i + 1) % d["temporal_every"] == 0) for i in range(d["layers"])])
         for b in self.layers:
             b.mod.bias.data.view(6, W)[[2, 5]] = m["gate"]
@@ -75,7 +75,8 @@ class Motor(nn.Module):
         self.entry, self.key, self.value = nn.LayerNorm(D), nn.Linear(D, D, bias=False), nn.Linear(D, D, bias=False)
         self.none = nn.Parameter(torch.zeros(a["heads"], 1, D // a["heads"]))
         self.alike = nn.Linear(world["belief"]["width"], a["situation"], bias=False)
-        self.goal, self.belief = nn.Linear(D, W), nn.Linear(world["belief"]["width"], W)
+        self.goal, self.belief = nn.Linear(D, W * m["tokens"]), nn.Linear(world["belief"]["width"], W * m["tokens"])     # a view of its own for each token:
+                                                                         # given the same one, they became copies of each other (RESULTS.md)
         self.correct, self.norm, self.out = nn.Linear(W, W, bias=False), nn.RMSNorm(W, eps=1e-5), nn.Linear(W, world["data"]["actions"])
         for l in (self.correct, self.out):
             nn.init.zeros_(l.weight)
@@ -166,10 +167,11 @@ class Motor(nn.Module):
         with torch.autocast("cuda", torch.bfloat16):
             asking, look, T = self.remember(seen, store, every, since, whose, table), self.look(goal), len(self.start)
             b = (torch.stack([seen.before, seen.after], 2) - self.belief_mean) / self.belief_std                    # [B, S, 2, W]: before the look, after it
-            h = self.start + (self.goal(self.write(look))[:, :, None] + self.belief(b))[:, :, :, None]              # [B, S, 2, T, W]
+            h = self.start + (self.goal(self.write(look))[:, :, None] + self.belief(b)).unflatten(-1, self.start.shape)          # [B, S, 2, T, W]
             given = torch.cat([look[:, :, None].expand(-1, -1, 2, -1), self.situation(b)], -1).repeat_interleave(T, 2).flatten(0, 1)
             h, past = self.think(h.flatten(2, 3), seen, asking, given, past, asked)
-            guess, looked = h[:, :, 0], h[:, :, T]
+            guess, looked, last = h[:, :, 0], h[:, :, T], h[:, :, T:].detach().float()
+            self.apart = ((last - last.mean(2, keepdim=True)).norm(dim=-1) / last.norm(dim=-1)).mean()              # how much its tokens differ; copies: 0
             if asked is not None:
                 asked.append(asking[1])
             return self.out(self.norm(guess + self.correct(looked))).float(), self.out(self.norm(guess)).float(), past

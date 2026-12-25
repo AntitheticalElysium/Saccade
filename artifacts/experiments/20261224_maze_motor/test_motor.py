@@ -200,6 +200,15 @@ def test_the_world_hears_nothing_from_the_motor(world, motor, games):
     motor.zero_grad(set_to_none=True)
 
 
+def test_tokens_are_not_copies(world, motor, games):
+    """Given the same view, the first motor's eight tokens became one: 0.1% apart, where these begin with more than half of their size between them."""
+    streams = L.Lessons(*games, 2, world.P, 0)
+    for _, cc, seen, store in world.lessons(T.tensors(streams.next(16)), world.begin(2, 64), 2):
+        with torch.no_grad():
+            motor(seen, store, T.goals(world, cc, CFG["motor"]["goal_depths"]))
+    assert motor.apart > 0.5
+
+
 def test_nothing_comes_from_later(world, motor, games):
     s, c = lived(world, games, 1)
     k, other = P + 40, {q: v.clone() for q, v in c.items()}

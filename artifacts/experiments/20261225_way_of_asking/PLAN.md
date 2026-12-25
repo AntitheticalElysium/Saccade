@@ -27,7 +27,7 @@ Counting is a warning: with little data the steps looked harmful, with ten times
 | Step by step: plan, look up the squares it crosses, plan again | 33% after one step, 55% after two, **81% after four**, 95% after eight |
 | **First where the thing is, then all old walls within 3 squares of the line to it** | **88%, in two steps** |
 
-There are at most about 24 walls that close to the line, and the motor asks 32 questions a step.
+There are at most about 24 walls that close to the line, and the motor is built to ask 32 questions a step. *(The pilot asked 4: its eight tokens were copies of each other, [RESULTS.md](../20261224_maze_motor/RESULTS.md). Its successor doesn't start that way.)*
 
 ## What others have built, and what it tells us
 
@@ -38,7 +38,7 @@ There are at most about 24 walls that close to the line, and the motor asks 32 q
 | [Scene Memory Transformer](https://arxiv.org/abs/1903.03878), 2019 (paper) | A robot's memories attend to each other, then one question reads them. Without the first part, its search score falls by 23.7 | The same, in realistic houses |
 | [DETR](https://arxiv.org/abs/2005.12872), 2020 (paper and code) | 100 questions at once to one picture. After one round, several find the same object; once questions see each other between rounds, the duplicates go | For "several": one volley repeats itself. A second round that sees the first may be all the turn-taking we need |
 | [Slot attention](https://arxiv.org/abs/2006.15055), 2020 (paper and code) | Questions compete for each thing, so that no two take the same one | The simplest tool if rounds aren't enough |
-| [Masked DNC](https://arxiv.org/abs/1904.10278), 2019 (paper and code) | "The query key contains partial information (it is a partial memory)." Each question chooses **which parts to compare and how sharply**. With the masks, errors fell from 15.3% to 11.0% | It is our principle. But our motor sets both **per head, not per question**, and they have hardly moved from where I put them. MERLIN and the DNC set the sharpness per question too |
+| [Masked DNC](https://arxiv.org/abs/1904.10278), 2019 (paper and code) | "The query key contains partial information (it is a partial memory)." Each question chooses **which parts to compare and how sharply**. With the masks, errors fell from 15.3% to 11.0% | It is our principle, and our motor can do the same: a question may add to what it looks for, which changes both. *Measured* on the pilot: from 0.6 to 3.4 times its head's starting sharpness, moment by moment |
 | [Grokked transformers](https://arxiv.org/abs/2405.15071), 2024 (paper) | Two-step questions fail on new combinations when each step has its own weights: the second step never learned what the first knows. Shared weights repair it, slowly. Comparing two facts at once doesn't have this problem | Our four rounds each have their own weights. Not settled: sharing them did *worse* in the memory networks (11.0% against 7.9% errors) |
 | [ParallelSearch](https://arxiv.org/abs/2508.09303), 2025 (paper; its code isn't reachable) | Trained on both kinds of question, one model takes 2.1 steps for independent facts and 3.6 for chains | Depth can adapt to the question. It was rewarded for that, with the kinds labelled |
 
@@ -94,7 +94,7 @@ The maze motor, trained on the same lessons, with one switch:
 | The one seen longest ago | 75%: 94% soon after the touch, 53% after 256 steps |
 | Heading for the average of the two | gives the right command in 20% of the moments where it matters |
 
-So it is judged only where distance and time since seen both point to the wrong one: 6,692 such moments in the 120 held-out mazes. An averaged answer can't solve it (*measured* on the motor's own codes, [average.txt](average.txt)): two memories side by side say which place goes with which look 82% of the time, their average 8%. A memory is a sum of its parts, so an average keeps the parts and loses who belongs to whom.
+So it is judged only where distance and time since seen both point to the wrong one: 6,692 such moments in the 120 held-out mazes. An averaged answer can't solve it (*measured* on the motor's own codes, [average.txt](average.txt)): two memories side by side say which place goes with which look 86% of the time, their average 9%. A memory is a sum of its parts, so an average keeps the parts and loses who belongs to whom.
 
 **What we read:** the same command as the teacher, by kind of lesson, **along the training and at the end**, on 120 mazes never seen; whether both of the two alike are found, by two questions or one after the other; then the same with another maze's memory. Intervals are about ±2 points, ±4 on old walls (25 December). One training each, so a gap under 5 points is called unresolved, not a win.
 
@@ -126,9 +126,10 @@ One round that can be repeated, with a learned chance of stopping after each ([F
 
 What the three navigation works share, and we don't have. In the form that costs least ([Episodic Planning Networks](https://arxiv.org/abs/2006.03662), appendix A.4): a set of working tokens reads the store, then they attend to each other, several times with the same weights. Our motor already has this shape, with 8 tokens. Theirs had 50 for 100 memories, and kept 92% of the full version's score. The switch would be their number, and one set of weights.
 
-## Before Test A: one repair I recommend
+## Before Test A: a motor whose questions differ
 
-**Let each question choose which parts to compare and how sharply,** as MERLIN, the DNC and the masked DNC do, in place of one setting per head. It goes into every arm. Without it, "learned focus" would be a name for my starting values.
+The pilot's eight tokens were copies of each other, so it asked 4 questions a step, eight times each, and it didn't chain: with every question formed blind it lost 0.7 points out of 65 ([RESULTS.md](../20261224_maze_motor/RESULTS.md)). Comparing "in steps" with "all at once" on such a motor would mean nothing.
+The repaired one is trained first, on the same budget.
 
 ## The general form
 

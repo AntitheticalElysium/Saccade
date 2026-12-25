@@ -149,7 +149,7 @@ def main():
         opt.step(), plan.step()
         done += 1
         if done % 25 == 0:
-            write(update=done, recorded=tell(news), own=tell(news, True), norm=float(norm), lr=plan.get_last_lr()[0],
+            write(update=done, recorded=tell(news), own=tell(news, True), norm=float(norm), tokens_apart=float(motor.apart), lr=plan.get_last_lr()[0],
                   seconds_per_update=(time.time() - tic) / len(news), peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30)
             news, tic = [], time.time()
         if done % g["every"] == 0 or done == updates:

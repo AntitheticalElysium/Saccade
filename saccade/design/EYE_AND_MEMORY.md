@@ -223,10 +223,10 @@ which tests this form on one consumer.
 - **Focus is not binary, but success may be.** People either fail to recall a place or recall it with varying precision
   ([Harlow & Yonelinas](https://pmc.ncbi.nlm.nih.gov/articles/PMC4466092)). In the model closest to attention, a cue can settle on one memory,
   on the average of a few alike, or on the average of all ([Ramsauer et al. 2020](https://arxiv.org/abs/2008.02217)).
-- **What an average loses,** measured on the motor's codes (`20261225_way_of_asking`): two memories side by side say which place goes with which look 82% of the time, their average 8%.
+- **What an average loses,** measured on the motor's codes (`20261225_way_of_asking`): two memories side by side say which place goes with which look 86% of the time, their average 9%.
   An entry is a sum of its parts, so an average keeps the parts and loses who belongs to whom.
-- **Ours:** every question returns one average. The motor asks 32 at a time, and each could settle on a different match, but nothing makes
-  them differ.
+- **Ours:** every question returns one average. The motor is built to ask 32 at a time, and each could settle on a different match, but nothing makes
+  them differ. In the pilot they didn't: 4 questions, eight times each.
 - **Candidates:** taking turns, where a later round passes over what an earlier one found (the world's newest-first heads already do this along
   time); or returning the best few as separate answers. "Several" must mean several places or events, not several sightings of one.
 - **The need:** in mazes each thing has its own colour, so rival matches are rare. Similar situations that ended differently are the real case.
@@ -255,8 +255,9 @@ after four steps, and one step followed by a volley 88%: first where the thing i
 ([Ritter et al. 2021](https://arxiv.org/abs/2006.03662)). Looking inside another transformer that finds its way from memory gave the same picture: the route is marked among the memories, spreading from the goal
 ([Fang & Rajan 2025](https://arxiv.org/abs/2506.19686)). None of our readers does this. It may be why no motor has yet learned to use old walls.
 
-**Focus is not learned yet.** MERLIN, the DNC and its masked version ([Csordás & Schmidhuber 2019](https://arxiv.org/abs/1904.10278)) set how sharply to compare, and the last one also which parts, for each question.
-The first motor has one setting per head, and it has hardly moved from its starting value.
+**Focus belongs to each question.** MERLIN, the DNC and its masked version ([Csordás & Schmidhuber 2019](https://arxiv.org/abs/1904.10278)) set how sharply to compare, and the last one also which parts, for each question.
+The first motor can too, by adding to what it looks for: from 0.6 to 3.4 times its head's sharpness, moment by moment. What it lacked was variety: its eight tokens had become copies of each other
+(`20261224_maze_motor/RESULTS.md`).
 
 **How to test all this:** the plan, the counts and the works read are in `20261225_way_of_asking`. One experiment serves depth and "several": the same motor asks in steps, or all at once, on lessons where each
 should win. Nothing of it has been run.

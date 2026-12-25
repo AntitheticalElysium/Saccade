@@ -97,7 +97,7 @@ The first one was in the maze world's own training too (AP1, 24 December): the s
 # from this folder; a crash or a kill resumes from the last round, five times at most
 systemd-run --user --unit=maze-motor -p MemoryMax=12G -p MemorySwapMax=0 -p Restart=on-failure -p StartLimitIntervalSec=infinity -p StartLimitBurst=5 -p WorkingDirectory=$PWD \
   -E PYTHONPATH=$PWD:$PWD/../20261222_maze_3d -E MAMBA_DETERMINISTIC=1 -E PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -E JAX_PLATFORMS=cpu \
-  $PWD/../../../.venv/bin/python -P train.py first 0
+  $PWD/../../../.venv/bin/python -P train.py own_view 0        # (the pilot was `first`: RESULTS.md)
 ```
 
 ## How we'd judge it

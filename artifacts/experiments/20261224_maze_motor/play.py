@@ -21,8 +21,8 @@ from motor import Motor
 from world import DEV, Life, World
 
 HERE = Path(__file__).resolve().parent
-FOCAL, CENTRE, WORKERS = 32 / np.tan(np.radians(40)), 32., 6             # the corpus's camera (20261222_maze_3d/convert.py)
-AT_ONCE = 500_000                                                        # memories read at once: 0.4 GB (the player shares a 6 GB card with the lessons)
+FOCAL, CENTRE = 32 / np.tan(np.radians(40)), 32.                          # the corpus's camera (20261222_maze_3d/convert.py)
+WORKERS, AT_ONCE = 6, 500_000                                            # simulator processes, and memories read at once (0.4 GB): beside the lessons. `main` has the machine to itself
 
 
 class Simulators:
@@ -69,9 +69,11 @@ class Play:
     def frame(self):
         """The simulators' word on this step: the frame's facts [n, 1, ..] for the world, and what is asked."""
         images, depth, cam, rot, goal, paid, touched, advice = (np.stack(z) for z in zip(*self.sims.rows()))
+        if self.log:
+            self.log[-1]["advice"] = advice                              # (the teacher's word on a frame comes with the next one: sim.py)
         last, self.pose = self.pose, (cam, rot.reshape(-1, 3, 3), depth.reshape(self.n, 81).astype(np.float64))
         where = np.stack([SP.camera(*(np.stack([q[i] for q in both if q is not None]) for both in zip(last, self.pose)), FOCAL, CENTRE, 7)[-1] for i in range(self.n)])
-        self.log.append(dict(observations=images, geometry=where, goal=goal, reward=paid, touched=touched, advice=advice))
+        self.log.append(dict(observations=images, geometry=where, goal=goal, reward=paid, touched=touched))
         on = lambda x, t=None: torch.as_tensor(x, device=DEV, dtype=t)[:, None]
         g, one = torch.as_tensor(goal.astype(np.int64), device=DEV), torch.ones(self.n, 1, dtype=torch.long, device=DEV)
         facts = dict(frames=on(images), prev_action=self.did[:, None], reward=on(paid, torch.float32), terminated=one == 0, first=(one == 1) & (self.t == 0), episode=one, world=one,
@@ -115,7 +117,7 @@ class Play:
         no, colours, out = torch.zeros(self.steps, dtype=torch.bool), self.colours.cpu(), []
         for i in range(self.n):
             q = {k: v[i].clone() for k, v in whole.items()}
-            advice = q["advice"][:-1]
+            advice = q["advice"]
             out.append(dict(fields=dict(observations=q["observations"], actions_taken=q["action"].long(), rewards=q["reward"].float()[1:], terminated=no, truncated=no.clone(),
                                         geometry=q["geometry"], asked=colours[i][q["goal"].long()]),
                             facts=dict(teach=advice[..., 0], noticed=advice[..., 1], shown=advice[..., 2], touched=q["touched"][1:], colours=colours[i], goal=q["goal"])))
@@ -180,7 +182,9 @@ def serve(path):
 
 
 def main():
+    global WORKERS, AT_ONCE
     cfg = yaml.safe_load((HERE / "motor.yaml").read_text())
+    WORKERS, AT_ONCE = cfg["judge"]["workers"], cfg["judge"]["memories"]
     ck, j = torch.load(sys.argv[1], map_location="cpu", weights_only=False), cfg["judge"]
     world = World(cfg["world"]["checkpoint"], j["first_seed"])
     motor = Motor(cfg, world.cfg).to(DEV)

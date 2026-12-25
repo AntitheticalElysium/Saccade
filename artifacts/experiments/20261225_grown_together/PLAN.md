@@ -125,6 +125,9 @@ games replayed command for command): 25% of the moments. There the motor is comp
 
 *The marks are mine, to be agreed.* Such readings are known to about 3%, hence 5. A tenth is a working value.
 
+*How claim 3 is read* (made precise during the night, before any of its readings): an organ is **used** if blanking it changes what an asker does or foresees by a measurable amount, its whole 95% interval on one side of zero. The broken one **matters** if blanking it does, for better or for
+worse. The motor: `exam.py`, field by field. Mamba: `blank.py`, the same lives with fields of its past left blank; a share given to a part that holds nothing counts for nothing, so it also reads what its questions hold. The denoiser: its shares, and the search of claim 2, which turns every field up and down.
+
 *Why "what came of it" is the organ that joins late:* the panel says what it is worth. In the mazes the motor finds what it wants 76% of the time from the outside alone, 84% when it can also ask "where did this go well?".
 
 ## What each outcome decides
@@ -214,6 +217,6 @@ hears the redrawn instruction differs, in the fourth digit.
 
 - **The form:** `asking.py` (fields, the key, the question, the denoiser's kernels), `motor.py` (the motor and how it learns), `watch.py` (what it watches). `edits.py` and `build.py` make each world's package from the one its finished agent was trained with, by exact replacements; Mamba's asking is in
   `edits.py`.
-- **The judges:** `judge.py` (claims 1 and 5), `exam.py` (claims 2, 3 and 4), `needs.py` (which moments need an old memory).
+- **The judges:** `judge.py` (claims 1 and 5), `exam.py` (claims 2, 3 and 4), `blank.py` (claim 3 for Mamba), `needs.py` (which moments need an old memory).
 - **The night:** `night.sh` trains and judges both agents, one after the other; `rehearse.py`. `run.sh` runs everything.
 - **Checks made for the plan:** `fields.py`, `eye_need.py`, `recency.py`, `motor_time.py`, with their `.txt`, and `measured.txt`.

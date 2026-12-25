@@ -39,3 +39,5 @@ read_at maze 01 "$TODAY_M" 48
 judged craftax-02-search env NEW=1 ./run.sh craftax exam.py search "$A/saccade_asking_craftax/p1_world1/ckpt_02.pt"
 judged maze-02-search env NEW=1 ./run.sh maze exam.py search "$A/saccade_asking_maze/p1_world1/ckpt_02.pt"
 say "all done"
+judged craftax-02-blank env NEW=1 ./run.sh craftax blank.py "$A/saccade_asking_craftax/p1_world1/ckpt_02.pt" "$O/craftax-02-blank.npz" 72
+say "claim 3 for Mamba: done"

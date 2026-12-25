@@ -54,4 +54,4 @@ The judge plays 12 mazes at once instead of 8, with one simulator process each; 
 Same budget, lessons, mazes and seed. The log now says how far apart the tokens are.
 
 **Stopped by the user's decision after its first exam (update 800),** level with the pilot at the same point: 62.7% like the teacher against 63.2%, 66.0 against 66.1% when it must remember, 44.1 against 45.6% when it explores. Its tokens stayed different, about 14% apart. Two of last night's small motors already suggested it: with clearly different questions one did no
-better (`20261225_free_questions`). So the copies were a mistake, but not what holds the motor back.
+better (`20261225_free_questions`). So the copies were a mistake, but probably not what holds the motor back.

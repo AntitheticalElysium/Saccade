@@ -121,7 +121,7 @@ the maze agent, places long out of view, 1.7 times after a tenth and 2.3 after a
 *Claim 5 in the mazes:* they have no hidden rules, and today's agent learned its rewards from walks that gave the answer away. Its reward forecasts there are read, but compared with nothing.
 
 *Moments that need an old memory* are told by someone who forgets: the mazes' teacher and Craftax's expert are asked what they would do without what is older than 64 steps. Where they change their mind, memory is needed. *Measured* in Craftax (`needs.py`, 144 held-out worlds, the
-games replayed command for command): 25% of the moments. There the motor is compared with the expert's *favourite* command: the one it gave is a draw, and is its favourite 70% of the time.
+games replayed command for command): 25% of the moments (*seen after the readings:* 20% of those awake; while the player sleeps, the game ignores its commands, and what the expert would rather do means nothing). There the motor is compared with the expert's *favourite* command: the one it gave is a draw, and is its favourite 70% of the time.
 
 *The marks are mine, to be agreed.* Such readings are known to about 3%, hence 5. A tenth is a working value.
 

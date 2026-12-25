@@ -13,7 +13,8 @@ A list of pasts, one per world, each a dict of [moments, ...]:
             command (-1: none), xy (where it senses it is, in cells or metres), asks, held [.., 8] (the address at which Mamba's own memory of situations asks
             now, and the one under which it keeps this moment: saccade/model.py Association)
     truth   view [.., 3, 4] and point [.., cells, 4] (space.py: what each cell shows, in the world, and how far), kind [.., cells] (what stood there),
-            state, hidden, after [.., facts] (what followed over HORIZON steps; nan: not known), light, heading
+            state, hidden, after [.., facts] (what followed over HORIZON steps; nan: not known), light, heading; gain (the reward that arrives with each moment),
+            end (the last moment of its life). glow [.., 8]: the light, as the agent senses it
 """
 import importlib.util, sys
 from pathlib import Path
@@ -81,17 +82,17 @@ def live(m, cfg, eps, lives, seed, looks):
     else:
         for f, k in zip(c["fixation"], looks):
             f[:len(k)] = k.to(DEV)
-    p, e, state = [], [], m.record.zero(B, DEV)
+    p, e, v, state = [], [], [], m.record.zero(B, DEV)
     with torch.autocast("cuda", torch.bfloat16):
         for a in range(0, L, 256):
             s = slice(a, a + 256)
             P = m.perception(c["frames"][:, s], c["fixation"][:, s])
             _, after = m.record.scan(P.p, c["first"][:, s], state)
             state = after[:, -1].clone()
-            p.append(P.p.float()), e.append(m.belief.percept_embed(P, after))
+            p.append(P.p.float()), v.append(P.v.float()), e.append(m.belief.percept_embed(P, after))
         x = m.belief.tokens(torch.cat(e, 1), *(c[k] for k in ("reward", "terminated", "action", "felt") if k in c))
         y, _ = m.belief(x, m.belief.initial(B, DEV), c["first"].long().cumsum(1).repeat_interleave(2, 1), fresh=torch.arange(L, device=DEV).expand(B, -1) == 0)
-    p, y = torch.cat(p, 1), y[:, ::2].float()
+    p, y, c["glow"] = torch.cat(p, 1), y[:, ::2].float(), torch.cat(v, 1)
     return [({k: v[i, :n] for k, v in c.items()}, p[i, :n], y[i, :n], (x[i:i + 1, :2 * n].half(), c["first"][i:i + 1, :n]), c["fixation"][i, :n].cpu()) for i, n in enumerate(ends)]
 
 
@@ -196,7 +197,8 @@ def craftax(net, split):
         out.append(dict(sight=p[:, :63].half().cpu(), felt=p[:, 63:].flatten(1).half().cpu(), belief=b.half().cpu(), command=torch.from_numpy(act), xy=torch.from_numpy(pos).float(),
                         kind=torch.from_numpy(view.astype(np.int8)),
                         state=torch.from_numpy(state).float(), hidden=torch.from_numpy(z["s_ach"][rows]).float(), after=torch.from_numpy(after).float(),
-                        light=torch.from_numpy(z["s_light"][rows]).float(), heading=torch.zeros(len(rows)), name=eps[world[0]].world))
+                        light=torch.from_numpy(z["s_light"][rows]).float(), heading=torch.zeros(len(rows)), name=eps[world[0]].world,
+                        glow=c["glow"].half().cpu(), gain=torch.from_numpy(gain).float(), end=torch.from_numpy(end).long()))
     return finish(m, out, lived)
 
 
@@ -227,7 +229,8 @@ def maze(net, split):
         out.append(dict(sight=p.half().cpu(), felt=c["felt"].half().cpu(), belief=b.half().cpu(), command=torch.cat([f["actions_taken"].long(), torch.tensor([-1])]),
                         xy=torch.from_numpy(eye[:, :2]).float(), view=SP.view(g).clone(), point=SP.point(g).clone(), kind=torch.zeros(T, 81, dtype=torch.int8),
                         state=torch.from_numpy(state).float(), hidden=torch.from_numpy(known.astype(np.float64)).float(), after=torch.from_numpy(after).float(),
-                        light=torch.ones(T), heading=torch.from_numpy(heading).float(), name=f"{f['size']}:{e.key}"))
+                        light=torch.ones(T), heading=torch.from_numpy(heading).float(), name=f"{f['size']}:{e.key}",
+                        glow=c["glow"].half().cpu(), gain=torch.from_numpy(np.r_[0., f["rewards"].double().numpy()]).float(), end=torch.full((T,), T - 1)))
     return finish(m, out, lived)
 
 

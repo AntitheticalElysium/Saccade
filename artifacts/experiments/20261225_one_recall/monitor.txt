@@ -1,0 +1,56 @@
+The monitor worlds (72 of Craftax, 48 mazes), where every weight was chosen. The judged worlds are in readings.txt.
+Every asker, one operation. In %. World, what: how often right; look: share of its variance recalled; motor: how often right; belief, value: how often two moments of one
+world are put in the right order (50: no telling). outside: only looks, spots, places, scenes and light may ask; inside: only needs, needs met and the belief; both: all.
+
+craftax, monitor: 72 worlds
+                                                      chance           outside            inside              both    both - outside     both - inside a rule of its own the most there is
+World: what stands there now?                              -    100 [100, 100]                 -    100 [100, 100]       +0 [+0, +0]                 -    100 [100, 100]    100 [100, 100]
+World: how does it look now?                               0       76 [75, 78]                 -       76 [75, 78]       +0 [+0, +0]                 -       28 [23, 32]       77 [74, 79]
+Motor: where is one of what I want?                 8 [7, 8]       71 [67, 75]       25 [23, 27]       71 [67, 75]       +0 [+0, +0]    +46 [+43, +50]       65 [61, 69]                 -
+  the same, that need met before                    9 [8, 9]       66 [62, 70]       30 [27, 32]       66 [62, 70]       +0 [+0, +0]    +36 [+33, +40]       61 [57, 65]                 -
+Motor: where is the nearest?                        3 [2, 3]       51 [48, 54]       13 [11, 14]       51 [48, 54]       +0 [+0, +0]    +39 [+35, +42]       41 [38, 44]                 -
+Motor: what is this place good for?              34 [33, 36]       65 [64, 67]       52 [50, 55]       65 [64, 67]       +0 [+0, +0]    +13 [+11, +15]                 -       98 [97, 98]
+Belief: is something good coming?                         50       63 [61, 66]       72 [69, 74]       72 [70, 75]      +9 [+7, +11]       +1 [+0, +1]                 -       81 [79, 83]
+Belief: is harm coming?                                   50       52 [50, 54]       68 [65, 71]       68 [65, 71]    +16 [+13, +19]       +0 [-0, +0]                 -       83 [81, 85]
+Value: how long until it goes well?                       50       59 [56, 61]       66 [64, 68]       66 [64, 68]       +7 [+6, +9]       +0 [-0, +0]                 -       74 [72, 76]
+    what    both: spot 3000, recent 30; outside: spot 3000, recent 30
+    look    both: spot 100, light 30, recent 1; outside: spot 100, light 30, recent 1
+    found   both: look 100, thing 100, light 10, recent 3; outside: look 100, thing 100, light 10, recent 3; inside: met 30, recent 1
+    nearest both: look 100, thing 100, light 10, near 30, recent 3; outside: look 100, thing 100, light 10, near 30, recent 3; inside: met 30, recent 1
+    good    both: scene 3, need 10, belief 3; outside: place 10, scene 3, recent 1; inside: need 10, belief 3
+    bad     both: place 3, belief 10; outside: place 30; inside: belief 10
+    wait    both: place 3, need 10, belief 3; outside: place 10, scene 3; inside: need 10, belief 3
+    use     both: place 3, scene 3; outside: place 3, scene 3; inside: need 10
+  Belief: is something good coming?         the belief itself 81 [79, 83]; with what is recalled added 81 [80, 83]: +0 [+0, +1]   (3.0, 10.0, 10.0, 0.0, 0.30000001192092896, 0.3)
+  Belief: is harm coming?                   the belief itself 83 [81, 85]; with what is recalled added 83 [81, 85]: +0 [-0, +0]   (0.0, 3.0, 0.0, 30.0, 1.0, 0.1)
+  Value: how long until it goes well?       the belief itself 74 [72, 76]; with what is recalled added 74 [72, 76]: +0 [-0, +0]   (3.0, 3.0, 3.0, 0.0, 0.30000001192092896, 0.3)
+  Eye: where will I be surprised, among the cells of one view (50: no telling)? How long ago it was seen 51 [49, 53]; how strong the match is 53 [50, 56]; how much what comes back disagrees 59 [56, 61]; both 62 [60, 65]; both - how long ago +12 [+9, +15]
+  Newest first, or a weight on recency? A spot that once was different: recency weighed 99 [98, 99], newest first 100 [100, 100], all sightings alike 72 [68, 75]; weighed - newest first -1 [-2, -1]
+  Motor, the answer asked again (what stands there now?), found: 84 [80, 87]; again - once +13 [+10, +15]   (asked again x10.0); trusting the second answer entirely 84 [80, 87]
+  Motor, the answer asked again (what stands there now?), nearest: 65 [62, 68]; again - once +14 [+12, +16]   (asked again x0.3); trusting the second answer entirely 51 [48, 54]
+  All sightings of the spot alike, its look: 36 [32, 39]
+  The thing wanted, imagined: is the one recalled such a thing? look alone 98 [96, 99]; look alone, in daylight 98 [97, 99]; thing alone 74 [70, 78]; thing alone, in daylight 88 [85, 90]; own alone 84 [82, 86]; own alone, in daylight 61 [57, 65]; the newest look alike 96 [94, 98]
+
+maze, monitor: 48 worlds
+                                                      chance           outside            inside              both    both - outside     both - inside a rule of its own the most there is
+World: how does it look now?                               0       62 [58, 66]                 -       62 [58, 66]       +0 [+0, +0]                 -        12 [4, 19]       75 [72, 79]
+Motor: where is one of what I want?                 4 [3, 4]       79 [74, 84]       71 [65, 77]       86 [83, 90]      +8 [+4, +11]    +16 [+11, +20]       57 [54, 61]                 -
+  the same, that need met before                    4 [4, 5]       90 [86, 94]    100 [100, 100]      98 [96, 100]      +9 [+5, +13]       -2 [-4, +0]       65 [61, 68]                 -
+Motor: where is the nearest?                        4 [3, 4]       79 [74, 84]       71 [65, 77]       86 [83, 90]      +8 [+4, +11]    +16 [+11, +20]       57 [54, 61]                 -
+Motor: what is this place good for?              24 [20, 27]       68 [60, 74]       69 [61, 76]       69 [61, 76]       +1 [+0, +3]       +0 [+0, +0]                 -       69 [61, 76]
+Belief: is something good coming?                         50       79 [75, 82]       95 [93, 97]       95 [93, 97]    +16 [+13, +19]       +0 [+0, +0]                 -      99 [99, 100]
+Value: how long until it goes well?                       50       56 [54, 58]       60 [57, 62]       61 [59, 64]       +5 [+4, +7]       +2 [+1, +3]                 -       67 [66, 69]
+    look    both: spot 100, place 10, light 3, recent 0.3; outside: spot 100, place 10, light 3, recent 0.3
+    found   both: thing 100, met 30; outside: look 100, thing 100; inside: met 30, light 10
+    nearest both: thing 100, met 30; outside: look 100, thing 100; inside: met 30, light 10
+    good    both: belief 10, recent 0.3; outside: place 10, scene 30; inside: belief 10, recent 0.3
+    wait    both: place 10, scene 10, belief 30; outside: place 10, scene 30; inside: belief 30
+    use     both: need 3; outside: place 3, scene 30; inside: need 3
+  Belief: is something good coming?         the belief itself 99 [99, 100]; with what is recalled added 99 [99, 100]: +0 [-0, +1]   (0.0, 0.0, 0.0, 3.0, 1.0, 0.3)
+  Value: how long until it goes well?       the belief itself 67 [66, 69]; with what is recalled added 68 [66, 69]: +0 [+0, +1]   (30.0, 0.0, 10.0, 3.0, 0.0, 0.1)
+  Eye: where will I be surprised, among the cells of one view (50: no telling)? How long ago it was seen 58 [56, 61]; how strong the match is 62 [60, 63]; how much what comes back disagrees 71 [68, 73]; both 71 [69, 73]; both - how long ago +12 [+10, +15]
+  Motor, the answer asked again (what stands there now?), found: once is as good; trusting the second answer entirely 78 [75, 81]
+  Motor, the answer asked again (what stands there now?), nearest: once is as good; trusting the second answer entirely 78 [75, 81]
+  Value, hearing the motor's answer (thing asked for, seen before, out of view): the belief itself 57 [54, 59]; how far the spot recalled is 62 [59, 65]; together (x0.1) 59 [57, 62], (x0.3) 61 [59, 63], (x1.0) 63 [61, 66]; together (x1) - the belief +6 [+3, +10]
+  All sightings of the spot alike, its look: 36 [32, 40]
+  The thing wanted, imagined: is the one recalled such a thing? look alone 74 [70, 79]; look alone, in daylight 34 [29, 39]; thing alone 71 [66, 76]; thing alone, in daylight 30 [25, 34]; own alone 61 [55, 66]; own alone, in daylight 43 [37, 49]; the newest look alike 56 [53, 60]

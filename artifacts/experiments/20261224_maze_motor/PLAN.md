@@ -29,47 +29,73 @@ Eight tokens beside the finished world's eight layers. They read what the world 
 
 ## What it learns from
 
-The teacher's next command, and nothing else, from two kinds of games, half each:
+The teacher's next command, and nothing else, from two kinds of games:
 
 - **The recorded games, asked again.** Their players knew the maze, so where they headed gave the goal away. Each game is now lived under another instruction, by the official rule: the first thing is drawn; when the player happens to touch it, that is a reward, and another is drawn. Mamba and the eye live it so too.
-- **Its own games.** Every 125 updates it plays eight fresh mazes, half of each size, and the teacher says beside it what it would have done. Its commands are drawn there, not the likeliest: untrained, its likeliest is to stand still. It plays before the first update, too. A game read again is asked again.
+- **Its own games.** Every 100 updates a player in a process of its own takes the motor as it is and plays twelve fresh mazes, half of each size, beside the lessons. The teacher says what it would have done. Its commands are drawn there, not the likeliest: untrained, its likeliest is to stand still. Each game is read three times, first as it was lived, then asked
+  again. That makes about a third of all lessons.
+
+**Two mistakes in this recipe, found by looking at the batches before any run:**
+
+| Mistake | What it did | Now |
+|---|---|---|
+| Recorded games all last 1,000 steps, and all 16 streams began together | They stayed together: exploring was 83% of one batch and 6% of another | Each stream leaves its first game at another moment: 5 to 50%, what chance gives with 16 streams |
+| Its own games were drawn at random from all those so far | The first ones, an untrained motor's, would have been read about 25 times and the last ones once | Three times each, as soon as they are there |
+
+The first one was in the maze world's own training too (AP1, 24 December): the same streams, the same length. It didn't stop it from learning, but the next maze or rover world should spread them.
+
+## Made fast, and checked against what it was
+
+| | 25 December, morning | Now |
+|---|---:|---:|
+| **One update** (1,024 lessons, 5,120 memories each) | 4.3 s | **1.6 s** alone, about 2.0 s with the player beside it |
+| of which writing out and asking the memories | 2.9 s | 0.35 s |
+| GPU memory for the lessons | 3.9 GB | 2.3 GB |
+| **A round of its own games** | 3 minutes for 8 mazes, lessons waiting | 160 s for 12 mazes, beside the lessons |
+| One maze in the simulator | 1 GB | 0.3 GB |
+| One step at 4,000 steps of memory, 8 mazes, without the simulator | 475 ms | 100 ms |
+
+- **[recall.py](recall.py):** a memory's content is written once, not again for each frame that asks. Both decisions, before and after the look, ask in the same reading. Scores are never stored: the way back makes them again from one number per question ([FlashAttention-2](https://arxiv.org/abs/2307.08691)). All rounds share one way back. The kernels now run at the
+  speed of the card's memory.
+- **The world's side:** its keys are taken from its own pass, not made again; the search for remembered points in view is one kernel; live, it takes in one frame, not nine.
+- **The simulator:** the scene is laid out once a step, not three times, and pictures of walls that a maze doesn't show are given back.
+
+**Is it still the same motor?**
+
+- Against the same computation in full precision, the new gradients are off by 0.6%, the old ones by 0.7 to 2.3%. One old gradient was off by 16%.
+- Old and new, given the same start and the same lessons, learn the same curve: 1.303 and 1.306 nats after 40 updates.
+- The simulator's pictures are the same bit for bit, against mazes nobody touched.
 
 ## Checked before any training
 
-[test_motor.py](test_motor.py), 11 tests, most of them from Codex's list:
+[test_motor.py](test_motor.py) and [test_recall.py](test_recall.py), 20 tests, many of them from Codex's list:
 
 - Asked for what they were really asked, the recorded games give back their own rewards and instructions, all 48.
-- What the motor reads of the world is what the world itself computed: one of the world's tokens, made again from it, comes out the same in all eight layers.
+- What the motor reads of the world is what the world itself computed.
 - The world hears nothing: no gradient, no changed weight. Every part of the motor gets a gradient.
 - Nothing comes from later, its own command at that moment included. The first guess doesn't change when the look does.
-- Life, one frame at a time, gives what lessons give 64 at a time: beliefs, memory and commands.
+- Life, one frame at a time, gives what lessons give 64 at a time: beliefs, looks, memory and commands, to 3% (lessons cut at another frame differ from themselves by up to 2%: half precision).
 - Only its own maze's past can be remembered. A place from here is right to the millimetre.
-- What the fused attention computes is the score that is written down, to 0.1 nat (half precision).
+- It learns 128 frames by heart within 40 steps: no label, goal or memory is crossed with another.
 - A game it played comes back as a lesson with the same pictures, places, commands, rewards and labels.
+- None of the 24 official mazes is among the 3,408 recorded ones.
 
 **Before any lesson, a question can already start** ([questions.txt](questions.txt)): the ones that care most for looks put 53% of their attention on the thing asked for (0.3% if spread evenly), 14 m away and out of view. When it has never been seen, only 13% goes to "nothing", and the rest to what looks a little like it: coming back empty has to be learned.
 
-The whole program was rehearsed for 30 updates on short games, with a crash and a restart on purpose. That was to see that it runs, not to judge it.
+**The run was rehearsed as it will be, for 200 updates,** under the 12 GB cap (it took 8.6), and with a crash on purpose on shorter games. That was to see that it runs, not to judge it. It killed three rehearsals before it ran: twice too little RAM while mazes were made, once too little GPU memory. Mazes are now made in turn, and each process has its share of the card.
 
-**Faults these checks found, mended:** a place from here was rounded to 12 cm; memories that don't exist yet could spoil a chunk that reads them all; with memory cut to 64 steps, "nothing" was weighed as if all of it were there; an untrained motor would have spent its first games
-standing still; a crash before the first checkpoint couldn't restart.
+**Other faults found and mended:** a place from here was rounded to 12 cm; memories that don't exist yet could spoil a chunk that reads them all; with memory cut to 64 steps, "nothing" was weighed as if all of it were there; a small gradient would have been lost in half precision; when its own games came in, a stream could have gone on in the wrong maze.
 
 ## Cost, added up from measured steps
 
 | | |
 |---|---:|
-| One update (1,024 lessons, 5,120 memories each) | 4.2 s, 3.9 GB of GPU |
-| One round of its own games (8 mazes, 1,000 steps) | about 3 minutes, 10 GB of RAM: the simulator draws on the processor |
-| **The run:** 3,000 updates, 24 rounds, 4 exams on 48 held-out games | **about 5 hours**, 4 GB of disk |
-| The official score, as it is | about 1.5 hours, nearly all in the large mazes. The same again for each control |
-
-**Where an update goes** (4.3 s): the frozen world and its eye 1.1, the motor's own layers 0.3, writing out and asking the memories 2.9. Not optimised yet: that last part, and live play, where the world passes nine frames again to take in one and the GPU waits for the simulator.
-
-At 4,000 steps the motor weighs 312,000 memories per maze at every step: a third of a second for eight mazes together.
+| **The run:** 3,000 updates, 30 rounds (360 games), 4 exams on 48 held-out games | **about 1¾ hours**, 6 GB of disk |
+| The official score, as it is | about half an hour, most of it in the large mazes. The same again for each control |
 
 ```sh
-# from this folder; a crash or a kill resumes from the last round
-systemd-run --user --unit=maze-motor -p MemoryMax=12G -p MemorySwapMax=0 -p Restart=on-failure -p WorkingDirectory=$PWD \
+# from this folder; a crash or a kill resumes from the last round, five times at most
+systemd-run --user --unit=maze-motor -p MemoryMax=12G -p MemorySwapMax=0 -p Restart=on-failure -p StartLimitIntervalSec=infinity -p StartLimitBurst=5 -p WorkingDirectory=$PWD \
   -E PYTHONPATH=$PWD:$PWD/../20261222_maze_3d -E MAMBA_DETERMINISTIC=1 -E PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True -E JAX_PLATFORMS=cpu \
   $PWD/../../../.venv/bin/python -P train.py first 0
 ```
@@ -98,5 +124,6 @@ systemd-run --user --unit=maze-motor -p MemoryMax=12G -p MemorySwapMax=0 -p Rest
 
 ## To decide
 
-1. **The run:** 3,000 updates, 3 million lessons, about 5 hours of GPU, in one job capped at 12 GB.
-2. **Deciding twice** costs a quarter of each update (4.2 s against 3.2), and until the eye learns from the motor nothing else reads the first guess. Keep it from the start (my advice: it is in the design, and the eye comes next), or add it with the eye.
+**The run:** 3,000 updates, 3 million lessons, in one job capped at 12 GB. After the first quarter (about 27 minutes) comes the first exam, with eight rounds of its own games beside it: a moment to stop or go on.
+
+Deciding twice, before and after the look, is kept: both now share one reading of memory.

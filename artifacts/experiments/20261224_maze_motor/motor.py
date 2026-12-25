@@ -13,30 +13,16 @@ belief. The second adds a correction that starts at zero (20261220_aw1_campaign:
 will be given once it learns from the motor. Until then nothing reads it.
 """
 import math
-from dataclasses import dataclass
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.checkpoint import checkpoint
 
+import recall as R
 from saccade import model as M, space as SP
 from world import body
 
 mlp = lambda a, b, c: nn.Sequential(nn.Linear(a, b), nn.GELU(), nn.Linear(b, c))
-
-
-@dataclass
-class Memories:
-    """The memories offered to each asking frame [F = B S frames, H heads, 1 + n]; the first is the empty answer. A question's score for a memory is one inner
-    product, over channels that stand side by side: the learned key, the look, the situation, then the empty answer's two and the one that shuts out."""
-    key: torch.Tensor                                                    # [F, H, 1 + n, d]
-    value: torch.Tensor                                                  # [F, H, 1 + n, d], the first channels of which are used
-    bulk: torch.Tensor                                                   # [F]: log of how many there are over how many a lesson draws
-    at: tuple                                                            # (row, cell, place from here) of each
-
-
-SHUT = 1e4                                                               # what isn't a memory (the sky, another game's) scores this much less
 
 
 class Ask(nn.Module):
@@ -54,26 +40,21 @@ class Ask(nn.Module):
         nn.init.zeros_(self.want.weight), nn.init.zeros_(self.want.bias)
         self.sizes = look, S
 
-    def question(self, h, mem, given):
-        """h [F, T, W], given: the goal's look and the present situation [F, 16 + 16] -> [F, H, T, d].
-        Score = key . ask / sqrt(d) + the sum over looks and situations of 16 care (likeness - enough), the likeness a cosine; the empty answer's is
-        key . ask / sqrt(d) + bulk."""
+    def forward(self, h, token, mem, given, none, bulk, seen=None):
+        """h [F, T, W]; given: the goal's look and the present situation [F, T, 16 + 16]; bulk [F]: log of how many memories there are over how many a lesson draws.
+        A memory's score = key . ask / sqrt(d) + the sum over look and situation of 16 care (likeness - enough), the likeness a cosine. The empty answer's =
+        its learned key . ask / sqrt(d) + bulk. What is the same for every memory is given to the empty answer instead."""
         x, heads = self.norm(h), lambda z: z.unflatten(-1, (self.H, -1)).transpose(1, 2)
-        q, wish = heads(self.ask(x)), given[:, None, None] + heads(self.want(x))
+        q, wish = heads(self.ask(x)), given[:, None] + heads(self.want(x))
         with torch.autocast("cuda", enabled=False):
+            q = q.float() / q.shape[-1] ** 0.5
             gain = torch.cat([(16 * c / n)[:, None].expand(-1, n) for c, n in zip(self.care, self.sizes)], 1)       # [H, 16 + 16]
-            empty = (16 * self.care * self.enough).sum(0) + mem.bulk[:, None]                                       # [F, H]: the same for all, so given to the empty one
-            whole = empty.detach().round()                               # (in two channels: half precision holds 45.3 to a quarter only)
-            tail = torch.stack([whole, empty - whole, torch.full_like(empty, -SHUT)], -1)[:, :, None].expand(-1, -1, h.shape[1], -1)
-            q = torch.cat([q.float() / q.shape[-1] ** 0.5, wish.float() * gain[:, None], tail], -1)
-        return F.pad(q, (0, mem.key.shape[-1] - q.shape[-1])).to(mem.key.dtype)
-
-    def forward(self, h, mem, given, seen=None):
-        q = self.question(h, mem, given)
-        if seen is not None:
-            seen.append((q.float() @ mem.key.float().transpose(-1, -2)).softmax(-1))                                # [F, H, T, 1 + n]
-        told = F.scaled_dot_product_attention(q.contiguous(), mem.key, mem.value, scale=1.)                         # the fused kernel: it keeps no scores for the gradient
-        return self.back(told[..., :self.ask.out_features // self.H].transpose(1, 2).flatten(-2))
+            empty = (q * none).sum(-1) + ((16 * self.care * self.enough).sum(0) + bulk[:, None])[..., None]
+            q = torch.cat([q, wish.float() * gain[:, None]], -1)
+            told = R.Ask.apply(token, mem, q, empty)
+            if seen is not None:
+                seen.append(R.attention(q, empty, mem))                  # [F, H, T, 1 + n], the empty answer first
+        return self.back(told.transpose(1, 2).flatten(-2))
 
 
 class Motor(nn.Module):
@@ -93,13 +74,14 @@ class Motor(nn.Module):
         self.what, self.sharp, self.there, self.when = mlp(look, D, D), nn.Linear(fine, D), mlp(6 * len(a["waves"]) + 5, D, D), nn.Linear(world["belief"]["width"], D)
         self.entry, self.key, self.value = nn.LayerNorm(D), nn.Linear(D, D, bias=False), nn.Linear(D, D, bias=False)
         self.none = nn.Parameter(torch.zeros(a["heads"], 1, D // a["heads"]))
-        self.likes = look, a["situation"]
         self.alike = nn.Linear(world["belief"]["width"], a["situation"], bias=False)
         self.goal, self.belief = nn.Linear(D, W), nn.Linear(world["belief"]["width"], W)
         self.correct, self.norm, self.out = nn.Linear(W, W, bias=False), nn.RMSNorm(W, eps=1e-5), nn.Linear(W, world["data"]["actions"])
         for l in (self.correct, self.out):
             nn.init.zeros_(l.weight)
         nn.init.zeros_(self.out.bias)
+        self.register_buffer("waves", 2 * math.pi / torch.tensor(a["waves"]), persistent=False)
+        assert (D // a["heads"], look + a["situation"], D, len(a["waves"])) == (R.D, R.A, R.C, R.WAVES), "the kernels' sizes"
         for k, n in (("look", look), ("belief", world["belief"]["width"])):   # how looks and situations are spread (`spread`): what they all share says nothing
             self.register_buffer(f"{k}_mean", torch.zeros(n)), self.register_buffer(f"{k}_std", torch.ones(n))
 
@@ -112,19 +94,22 @@ class Motor(nn.Module):
         s = self.alike(b)
         return F.normalize(s.float(), dim=-1) * s.shape[-1] ** 0.5
 
-    def write(self, look=None, fine=None, there=None, when=None):
-        """An experience, from the parts it has."""
-        return sum(f(x) for f, x in ((self.what, look), (self.sharp, fine), (self.there, there), (self.when, when)) if x is not None)
+    def write(self, look=None, fine=None, when=None):
+        """An experience, from the parts it has. (Where it is from here and how long ago are added for each asking frame, in recall.py.)"""
+        return sum(f(x) for f, x in ((self.what, look), (self.sharp, fine), (self.when, when)) if x is not None)
 
-    def place(self, x, far, age):
-        """A point from here (ahead, left, up; metres), how far away it was then and how many steps ago."""
-        k = 2 * math.pi / torch.tensor(self.a["waves"], device=x.device)
-        w = (x[..., None] * k).flatten(-2)
-        return torch.cat([w.sin(), w.cos(), x / 10, far.clamp(min=.05).log()[..., None], (age + 1.).log()[..., None]], -1)
+    def contents(self, store, a, b):
+        """The rows a to b of the store as experiences without a place: a table [streams, rows, 81, 128 + 16 + 16], with each one's look and situation beside it."""
+        look, states = self.look(store.look[:, a:b]), (store.belief[:, a:b].float() - self.belief_mean) / self.belief_std
+        with torch.autocast("cuda", torch.bfloat16):
+            e = self.write(look, None, states[:, :, None]).float()
+            fine = self.write(None, store.fine[:, a:b].float()).float()  # the glimpse, at the nine cells where it fell
+            e = e.scatter_add(2, M.window(store.fix[:, a:b])[..., None].expand_as(fine), fine)
+            return torch.cat([e, look, self.situation(states)[:, :, None].expand(-1, -1, M.N, -1)], -1)
 
-    def remember(self, seen, store, every, since=None, whose=None):
+    def remember(self, seen, store, every, since=None, whose=None, table=None):
         """The memories of each asking frame: `entries` drawn from all that its world has shown before it, or all (every); since: only the last so many steps;
-        whose [B]: the streams whose memories they are (None: their own)."""
+        whose [B]: the streams whose memories they are (None: their own); table: `contents` of all the rows, if they are at hand."""
         B, S = seen.row.shape
         whose = torch.arange(B, device=seen.row.device) if whose is None else whose
         lane, now, start = whose.repeat_interleave(S), seen.row.flatten(), seen.start.flatten()
@@ -134,40 +119,26 @@ class Motor(nn.Module):
             r = torch.arange(max(int(n.max()), 1), device=n.device).expand(B * S, -1)
         else:
             r = (torch.rand(B * S, self.entries, device=n.device) * n[:, None]).long()
-        ok, row, cell = r < n[:, None], (start[:, None] + r // M.N).clamp(max=store.t - 1), r % M.N
-        x, age = store.point[lane[:, None], row, cell], (now[:, None] - row).clamp(min=0)
-        ok = ok & (x[..., 3] < self.a["far"])
-        pose, look = seen.pose.flatten(0, 1), self.look(store.look[lane[:, None], row, cell])
-        with torch.autocast("cuda", enabled=False):                      # (half precision would round 20 m to 12 cm)
-            here = (x[..., :3] - SP.eye(pose)[:, None]) @ body(pose).transpose(-1, -2)
-        off = torch.stack([cell // M.GRID, cell % M.GRID], -1) - store.fix[lane[:, None], row] + 1  # its place in the glimpse of that frame, if it was in it
-        inside = ((off >= 0) & (off < 3)).all(-1)
-        fine = store.fine[lane[:, None], row, (off[..., 0] * 3 + off[..., 1]).clamp(0, M.G - 1)] * inside[..., None]
-        states, H, bf = (store.belief[:, :store.t].float() - self.belief_mean) / self.belief_std, self.a["heads"], torch.bfloat16
-
-        def written(look, fine, place):
-            e = self.entry(self.write(look, fine, place) + self.when(states)[lane[:, None], row]).to(bf)
-            c = self.none.shape[-1] + sum(self.likes)                    # the channels before the empty answer's two and the one that shuts out,
-            d = -(c + 3) % 8 + 3                                         # and how many follow: the kernel wants a multiple of 8
-            flags = torch.cat([torch.zeros_like(look[..., :2], dtype=bf), (~ok)[..., None].to(bf), torch.zeros_like(look[..., :d - 3], dtype=bf)], -1)
-            alike = torch.cat([look.to(bf), self.situation(states)[lane[:, None], row].to(bf), flags], -1)
-            heads = lambda z: z.unflatten(-1, (H, -1)).transpose(1, 2)
-            k, v = torch.cat([heads(self.key(e)), alike[:, None].expand(-1, H, -1, -1)], -1), heads(self.value(e))
-            empty = torch.cat([self.none, self.none.new_tensor([0.] * sum(self.likes) + [1., 1.] + [0.] * (d - 2)).expand(H, 1, -1)], -1)    # a learned key, nothing to say
-            return torch.cat([empty.to(bf).expand(len(k), -1, -1, -1), k], 2), F.pad(v, (0, c + d - v.shape[-1], 1, 0))
-        k, v = checkpoint(written, look, fine, self.place(here, x[..., 3], age), use_reentrant=False) if torch.is_grad_enabled() else written(look, fine, self.place(here, x[..., 3], age))
-        bulk = (n.clamp(min=1) / self.entries).log() if every else torch.zeros_like(n, dtype=torch.float)
-        return Memories(k, v, bulk, (row, cell, here))
+        table = self.contents(store, 0, store.t) if table is None else table
+        T = table.shape[1]
+        at, point = ((lane * T + start) * M.N)[:, None] + r, store.point[:, :T].reshape(-1, 4)
+        ok = r < n[:, None]
+        ok = ok & (point[torch.where(ok, at, 0), 3] < self.a["far"])     # (beyond, a cell shows no surface)
+        pose = seen.pose.flatten(0, 1)
+        mem = R.Memories(torch.where(ok, at, -1).int(), (point, torch.cat([body(pose).flatten(1), SP.eye(pose)], 1).contiguous(), (lane * T + now).int(), self.waves))
+        token = R.Write.apply(mem, table.flatten(0, 2), self.there[0].weight, self.there[0].bias, self.there[2].weight, self.there[2].bias, self.entry.weight, self.entry.bias,
+                              self.key.weight, self.value.weight)
+        return token, mem, (n.clamp(min=1) / self.entries).log() if every else torch.zeros_like(n, dtype=torch.float)
 
     # ---- deciding
 
-    def think(self, h, seen, mem, given, past, glimpse, asked=None):
-        """The tokens h [B, S, T, W] through the eight layers. past: their own keys and values in the window before these frames, per temporal layer.
-        glimpse: whether the frame's own may be read. Returns h, and `past` for the next frames."""
-        (B, S, T, _), w, c, new = h.shape, self.window, F.silu(seen.cond.float()), []
+    def think(self, h, seen, asking, given, past, asked=None):
+        """The tokens h [B, S, 2 T, W] through the eight layers: T that have not seen the frame's glimpse, then T that have. Neither half sees the other. past:
+        their own keys and values in the window before these frames, per temporal layer. Returns h, and `past` for the next frames."""
+        (B, S, T, _), w, c, new, late = h.shape, self.window, F.silu(seen.cond.float()), [], torch.arange(h.shape[2], device=h.device) >= h.shape[2] // 2
         for i, (b, (wk, wv, ok)) in enumerate(zip(self.layers, seen.layers)):
             shift, scale, gate, shift2, scale2, gate2 = b.mod(c).unsqueeze(2).chunk(6, -1)
-            q, k, v = b.attn.heads(b.n1(h) * (1 + scale) + shift)        # [B, S, H, T, 64]
+            q, k, v = b.attn.heads(b.n1(h) * (1 + scale) + shift)        # [B, S, H, 2 T, 64]
             if b.temporal:                                               # its own last thoughts, too: an intention lasts
                 old = past[len(new)] if past is not None else tuple(z.new_zeros(B, w, *z.shape[2:]) for z in (k, v))
                 k, v = (torch.cat([o.to(z.dtype), z], 1) for o, z in zip(old, (k, v)))
@@ -178,29 +149,27 @@ class Motor(nn.Module):
                 q, mine = M.rope(q, seen.turn[:, :, None]), seen.window.repeat_interleave(T, -1)
             else:
                 mine = seen.window.new_ones(B, S, T)
-            if not glimpse:                                              # (the frame's own tokens are the last of the world's)
-                own = wk.shape[3] - seen.tokens
-                cut = lambda z, d: torch.cat([z.narrow(d, 0, own + seen.glimpse.start), z.narrow(d, own + seen.glimpse.stop, z.shape[d] - own - seen.glimpse.stop)], d)
-                wk, wv, ok = cut(wk, 3), cut(wv, 3), None if ok is None else cut(ok, 2)
-            ok = seen.window.new_ones(B, S, wk.shape[3]) if ok is None else ok
-            h = h + gate * b.attn.attend(q, torch.cat([wk.to(k.dtype), k], 3), torch.cat([wv.to(v.dtype), v], 3), torch.cat([ok, mine], -1)[:, :, None, None])
+            m, own = wk.shape[3], wk.shape[3] - seen.tokens              # (the frame's own tokens are the last of the world's)
+            glimpse = torch.zeros(m, dtype=torch.bool, device=h.device)
+            glimpse[own + seen.glimpse.start:own + seen.glimpse.stop] = True
+            ok = (seen.window.new_ones(B, S, m) if ok is None else ok)[:, :, None] & (late[:, None] | ~glimpse)     # [B, S, 2 T, m]
+            mine = mine[:, :, None] & (late[:, None] == late.repeat(mine.shape[-1] // T))
+            h = h + gate * b.attn.attend(q, torch.cat([wk.to(k.dtype), k], 3), torch.cat([wv.to(v.dtype), v], 3), torch.cat([ok, mine], -1)[:, :, None])
             if str(i) in self.asks:
-                h = h + self.asks[str(i)](h.flatten(0, 1), mem, given, asked).unflatten(0, (B, S))
+                h = h + self.asks[str(i)](h.flatten(0, 1), *asking[:2], given, self.none, asking[2], asked).unflatten(0, (B, S))
             h = h + gate2 * b.mlp(b.n2(h) * (1 + scale2) + shift2)
         return h, new
 
-    def forward(self, seen, store, goal, past=(None, None), every=False, since=None, whose=None, asked=None):
+    def forward(self, seen, store, goal, past=None, every=False, since=None, whose=None, table=None, asked=None):
         """goal [B, S, 16]: the look of the thing asked for at each frame. -> the logits of the next command [B, S, 6], those of the first guess, and `past` for
-        the next frames. asked: a list that receives what the questions after the look attended to, round by round (then `Memories.at`)."""
+        the next frames. asked: a list that receives what the questions attended to, round by round, then the memories (R.Memories)."""
         with torch.autocast("cuda", torch.bfloat16):
-            mem, look, thoughts, carried = self.remember(seen, store, every, since, whose), self.look(goal), [], []
-            wanted = self.goal(self.write(look))
-            for belief, own, glimpse in ((seen.before, past[0], False), (seen.after, past[1], True)):
-                b = (belief - self.belief_mean) / self.belief_std
-                h = self.start + (wanted + self.belief(b))[:, :, None]
-                h, new = self.think(h, seen, mem, torch.cat([look, self.situation(b)], -1).flatten(0, 1), own, glimpse, asked if glimpse else None)
-                thoughts.append(h[:, :, 0]), carried.append(new)
-            guess, looked = thoughts
+            asking, look, T = self.remember(seen, store, every, since, whose, table), self.look(goal), len(self.start)
+            b = (torch.stack([seen.before, seen.after], 2) - self.belief_mean) / self.belief_std                    # [B, S, 2, W]: before the look, after it
+            h = self.start + (self.goal(self.write(look))[:, :, None] + self.belief(b))[:, :, :, None]              # [B, S, 2, T, W]
+            given = torch.cat([look[:, :, None].expand(-1, -1, 2, -1), self.situation(b)], -1).repeat_interleave(T, 2).flatten(0, 1)
+            h, past = self.think(h.flatten(2, 3), seen, asking, given, past, asked)
+            guess, looked = h[:, :, 0], h[:, :, T]
             if asked is not None:
-                asked.append(mem.at)
-            return self.out(self.norm(guess + self.correct(looked))).float(), self.out(self.norm(guess)).float(), tuple(carried)
+                asked.append(asking[1])
+            return self.out(self.norm(guess + self.correct(looked))).float(), self.out(self.norm(guess)).float(), past

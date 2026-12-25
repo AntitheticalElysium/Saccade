@@ -2,7 +2,7 @@
 
     PYTHONPATH=.:../20261222_maze_3d MAMBA_DETERMINISTIC=1 python -P -m pytest -q -c /dev/null --rootdir . test_motor.py      # needs the GPU
 """
-from dataclasses import fields
+from dataclasses import fields, replace
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +15,7 @@ import lessons as L
 import train as T
 from motor import Motor, body
 from saccade import data as D, model as M, space as SP
-from world import DEV, Seen, World
+from world import DEV, Life, Seen, World
 
 CFG = yaml.safe_load((Path(__file__).parent / "motor.yaml").read_text())
 P, S = 8, 64
@@ -64,7 +64,7 @@ def lived(world, games, chunks, n=1):
             c["fixation"][:, :P] = last
         last = c["fixation"][:, -P:].clone()
         if k < chunks:
-            world(c, s), world.act(c, s)
+            world(c, s)
     return s, c
 
 
@@ -81,6 +81,11 @@ def when(seen, a, b):
 def near(a, b, tolerance=0.02):
     a, b = a.float(), b.float()
     assert (a - b).abs().max() <= tolerance * b.abs().max().clamp(min=1e-6), float((a - b).abs().max() / b.abs().max())
+
+
+def off(a, b):
+    """How far a is from b, over how large b is."""
+    return float((a.float() - b.float()).norm() / b.float().norm())
 
 
 def decide(world, motor, c, s, **how):
@@ -117,13 +122,30 @@ def test_lessons_are_the_corpus_and_the_teacher(games):
             assert np.array_equal(a["felt"][i, j, -3:], f["colours"][f["goal"][t]])
 
 
-def test_a_game_read_again_is_asked_again(games):
-    one = [e for e in games[0] if D.episode_fields(e)["size"] == 15][0]
-    s = L.Lessons([one], games[1], 1, P, 0, False)
-    first = s.games[1]["goal"]
-    for _ in range(16):
-        s.next(S)
-    assert np.array_equal(first, games[1][one.key]["goal"].numpy()) and not np.array_equal(first, s.games[2]["goal"]) and s.games[2]["goal"].max() < 6
+def test_its_own_games_come_first_and_are_asked_again(games):
+    """A new game is read at once: as it was lived, then asked again. When none is left, recorded games are read; one under way is read to its end."""
+    ep = [e for e in games[0] if D.episode_fields(e)["size"] == 15][0]
+    own = replace(ep, store=str(D.ROOT / ep.store), key="0000:0")        # (a recorded game under another name)
+    s, was = L.Lessons(games[0][:3], games[1], 1, P, 0), games[1][ep.key]["goal"].numpy()
+    s.add([(own, games[1][ep.key])], 3)
+    read, mine = [], []
+    for _ in range(64):
+        c = s.next(S)
+        read += [g for u, g in sorted(s.games.items()) if u > len(read)]
+        mine += c["own"][0, P:].tolist()
+    assert [g["own"] for g in read] == [False, True, True, True, False] and mine == [0] * 1001 + [1] * 3003 + [0] * 92
+    assert np.array_equal(read[1]["goal"], was) and not np.array_equal(read[2]["goal"], was) and not np.array_equal(read[3]["goal"], read[2]["goal"])
+
+
+def test_streams_are_spread_over_the_game(games):
+    s = L.Lessons(*games, 8, P, 0, spread=0.5)
+    for _ in range(40):
+        c = s.next(S)
+        whole = np.diff(c["ts"][:, P - 1:], axis=1)
+        assert ((whole == 1) | (c["ts"][:, P:] == 0)).all() and (c["first"] == (c["valid"] & (c["ts"] == 0))).all()
+        assert all((np.diff(w[w >= 0]) >= 0).all() for w in c["world"])
+    t = np.sort(c["ts"][:, -1])
+    assert t[0] < 200 and t[-1] > 800 and np.diff(t).max() < 250
 
 
 def test_it_reads_the_world_s_own_keys(world, games):
@@ -145,6 +167,26 @@ def test_it_reads_the_world_s_own_keys(world, games):
         see = see.expand(*k.shape[:2], -1) if ok is None else ok & see
         w = (q @ k.float().transpose(-1, -2) / 8).masked_fill(~see[:, :, None, None], -torch.inf).softmax(-1)
         near((w @ v.float())[..., 0, :].flatten(-2), got[i][:, P:, M.N], 0.03)
+
+
+def test_the_kernel_finds_the_world_s_sightings(world, games):
+    """Store.candidates against the world's own: the same places seen, in the same order, with the same terms. A point on the line between two cells may fall
+    on either side of it."""
+    streams, s = L.Lessons(*games, 2, P, 0, True), world.begin(2, 1200)
+    for k in range(17):                                                  # into each stream's second maze
+        for _ in world.lessons(T.tensors(streams.next(S)), s, 2):
+            pass
+    st = s.store
+    row = torch.arange(st.t - 72, st.t, device=DEV).repeat(2)
+    lane = torch.arange(2, device=DEV).repeat_interleave(72)
+    pos = torch.from_numpy(np.concatenate([D.position(None, streams.eps[streams.pools[0][w][0]], np.arange(t - 72, t)) for (w, _), (_, t) in zip(streams.cur, [(0, 300), (0, 700)])])).to(DEV)
+    a = (lane, row, pos, st.world[lane, row], st.life[lane, row], st.t)
+    (src, where, spans, pair), (src_, where_, spans_, pair_) = st.candidates(*a), M.PlaceStore.candidates(st, *a)
+    name = lambda src, spans: torch.repeat_interleave(torch.arange(len(spans), device=DEV), spans[:, 1].long()) * 10 ** 9 + src    # who asks, and what
+    x, y = name(src, spans), name(src_, spans_)
+    both, both_ = torch.isin(x, y), torch.isin(y, x)
+    assert len(x) > 5 * 10 ** 4 and (~both).sum() + (~both_).sum() <= 2 + len(x) // 10 ** 6
+    assert torch.equal(x[both], y[both_]) and torch.equal(where, where_) and (pair[both] - pair_[both_]).abs().max() < 0.01
 
 
 def test_the_world_hears_nothing_from_the_motor(world, motor, games):
@@ -182,84 +224,115 @@ def test_the_first_guess_has_not_seen_the_look(world, motor, games):
 
 
 def test_one_at_a_time_is_all_at_once(world, motor, games, quiet):
-    """Life (a chunk of one new frame, the command given afterwards) against lessons (64 at once): the world's side and the motor's."""
-    s, c = lived(world, games, 1)
-    alone, looks = copy(s), T.goals(world, c, CFG["motor"]["goal_depths"])
+    """Life (one frame at a time, streaming, the command given afterwards, the contents of memory kept) against lessons (64 at once): the world's side and the
+    motor's, from a maze's first frame on."""
+    s, c = lived(world, games, 0, 2)
+    looks, life = T.goals(world, c, CFG["motor"]["goal_depths"]), Life(world, 2, 60)
     seen = world(c, s)
     with torch.no_grad():
         logits, guess, _ = motor(seen, s.store, looks, every=True)
-        cold = [motor(when(seen, 0, 4), s.store, looks[:, :4], every=True)]
-        past = cold[0][2]                                                # (the motor's own last frames start empty in both)
-        for t in range(12):
-            piece = {q: v[:, t:t + P + 1].clone() for q, v in c.items()}
-            did = piece["action"][:, -1].clone()
-            piece["action"][:, -1] = 0
-            one = world(piece, alone)
-            world.act(piece, alone, did)
-            near(one.after[:, 0], seen.after[:, t]), near(one.before[:, 0], seen.before[:, t])
-            for (_, v1, _), (_, v, _) in zip(one.layers, seen.layers):   # (the keys' angles count from each chunk's start; the logits below compare them)
-                near(v1[:, 0, :, -seen.tokens:], v[:, t, :, -seen.tokens:], 0.05)
-            near(alone.store.value[:, :, alone.store.t - 1], s.store.value[:, :, alone.store.t - 1], 0.06)
-            if t >= 4:
-                a, b, past = motor(one, alone.store, looks[:, t:t + 1], past, every=True)
-                near(a[:, 0], logits[:, t], 0.05), near(b[:, 0], guess[:, t], 0.05)
+        table, past, worst = torch.zeros(2, 60, M.N, 160, device=DEV, dtype=torch.float16), None, 0.
+        for t in range(48):
+            one = life.see({k: v[:, P + t:P + t + 1].clone() for k, v in c.items() if k != "action"})
+            a, b, past = motor(one, life.store, looks[:, t:t + 1], past, every=True, table=table)
+            table[:, t:t + 1] = motor.contents(life.store, t, t + 1)
+            life.act(c["action"][:, P + t])
+            for x, y, least in ((one.after[:, 0], seen.after[:, t], 0.05), (life.store.value[:, :, t], s.store.value[:, :, P + t], 0.01), (a[:, 0], logits[:, t], 0.05),
+                                (b[:, 0], guess[:, t], 0.05), *((v1[:, 0, :, -seen.tokens:], v[:, t, :, -seen.tokens:], 0.02) for (_, v1, _), (_, v, _) in zip(one.layers, seen.layers))):
+                assert off(x, y) < least, (t, off(x, y), least)          # half precision: lessons cut at another frame differ from themselves by 0.7 to 1.8%
+                worst = max(worst, off(x, y))
+    print("life against lessons, at worst", worst)
+
+
+def test_the_eye_looks_alike_in_life_and_lessons(world, games, monkeypatch):
+    """The same draws, without the look pass's noise (its context at the clean end): the same looks, but where rounding tips a draw."""
+    s, c = lived(world, games, 0, 4)
+    draws, life, alike = torch.rand((4, S), dtype=torch.float64, device=DEV, generator=torch.Generator(DEV).manual_seed(0)), Life(world, 4, S), []
+    monkeypatch.setattr(world, "context", world.m.denoiser.k_max)
+    at = [slice(None)]
+    monkeypatch.setattr(torch, "rand", lambda *a, **k: draws[:, at[0]])
+    every = world.choose(c, s)
+    for t in range(S):
+        at[0] = slice(t, t + 1)
+        c1 = {k: v[:, P + t:P + t + 1].clone() for k, v in c.items() if k not in ("action", "fixation")}
+        one = world.choose(dict(c1, action=c["action"][:, :1] * 0, valid=c["valid"][:, P + t:P + t + 1]), life, 0)
+        alike.append((one[:, 0] == every[:, t]).all(-1))
+        life.see(dict(c1, fixation=every[:, t:t + 1]), torch.Generator(DEV).manual_seed(0))        # (the lesson's look is followed, so that one tipped draw doesn't change the next)
+        life.act(c["action"][:, P + t])
+    alike = torch.stack(alike).float()
+    print("looks alike", float(alike.mean()))
+    assert alike.mean() > 0.9 and len(every.flatten(0, 1).unique(dim=0)) > 5
 
 
 def test_a_score_is_what_it_is_said_to_be(world, motor, games):
+    """Ask's formula, by hand, from its parts; and what is told is the values' average under it."""
     s, c = lived(world, games, 1)
-    seen, h = world(c, s), torch.randn(S, 8, 256, device=DEV)
+    seen, h, F_, ask, H = world(c, s), torch.randn(S, 16, 256, device=DEV), S, motor.asks["0"], 4
     with torch.no_grad(), torch.autocast("cuda", torch.bfloat16):
-        mem = motor.remember(seen, s.store, False)
-        look, now = motor.look(T.goals(world, c, CFG["motor"]["goal_depths"])), motor.situation((seen.after - motor.belief_mean) / motor.belief_std)
-        ask, given = motor.asks["0"], torch.cat([look, now], -1).flatten(0, 1)
-        fused, w = ask(h, mem, given), []
-        near(ask(h, mem, given, w), fused, 1e-6)                         # (reading the attention changes nothing)
-        q, x = ask.question(h, mem, given).float(), ask.norm(h)
-        key, i = mem.key.float(), slice(1, None)
-        want = ask.want(x).unflatten(-1, (4, 32)).float()
-        like = [torch.einsum("fnd,fthd->fhtn", key[:, 0, i, a], given[:, None, None, b] + want[..., b]) / 16 for a, b in ((slice(32, 48), slice(0, 16)), (slice(48, 64), slice(16, 32)))]
-        by_key = lambda j: torch.einsum("fhnd,fthd->fhtn", key[:, :, j, :32], ask.ask(x).float().unflatten(-1, (4, 32))) / 32 ** 0.5
-        score = by_key(i) + sum(16 * ask.care[p].view(1, 4, 1, 1) * (l - ask.enough[p].view(1, 4, 1, 1)) for p, l in enumerate(like))
-        fused = q @ key.transpose(-1, -2)
-        fused, by_hand = fused[..., 1:] - fused[..., :1], score - by_key(slice(0, 1)) - mem.bulk.view(-1, 1, 1, 1)                  # against the empty answer
-        ok = (key[:, 0, 1:, 66] == 0)[:, None, None].expand_as(score)
-    assert (fused - by_hand)[ok].abs().max() < 1.5 and (fused - by_hand)[ok].square().mean().sqrt() < 0.15     # nats, of scores up to 76: half precision
-    assert w[0].masked_select(~F.pad(ok, (1, 0), value=True)).max() == 0 and torch.allclose(w[0].sum(-1), torch.ones_like(w[0][..., 0]), atol=1e-3)
+        token, mem, bulk = motor.remember(seen, s.store, False)
+        given, w = torch.cat([motor.look(torch.randn(F_, 16, 16, device=DEV)), motor.situation(torch.randn(F_, 16, 256, device=DEV))], -1), []
+        told = ask(h, token, mem, given, motor.none, bulk, w)
+        x, heads = ask.norm(h), lambda z: z.float().unflatten(-1, (H, -1)).transpose(1, 2)
+        q, want, key, value = heads(ask.ask(x)), heads(ask.want(x)), heads(mem.key), heads(mem.value)
+    with torch.no_grad():                                                # (in full precision)
+        beside = mem.table[mem.idx.clamp(min=0).long(), 128:].float()                                  # each memory's look and situation
+        z = q @ key.transpose(-1, -2) / 32 ** 0.5
+        for part, d in enumerate((slice(0, 16), slice(16, 32))):
+            like = ((given[:, None] + want)[..., d] @ beside[:, None, :, d].transpose(-1, -2)) / 16
+            z = z + 16 * ask.care[part].view(1, H, 1, 1) * (like - ask.enough[part].view(1, H, 1, 1))
+        nothing = (q * motor.none).sum(-1) / 32 ** 0.5 + bulk.view(-1, 1, 1)
+        p = torch.cat([nothing[..., None], z.masked_fill(mem.idx[:, None, None] < 0, -torch.inf)], -1).softmax(-1)
+        by_hand = ask.back((p[..., 1:] @ value).transpose(1, 2).flatten(-2))
+    assert (p - w[0]).abs().max() < 0.01 and off(told, by_hand) < 0.01
+    assert w[0][..., 1:].masked_select((mem.idx < 0)[:, None, None].expand_as(z)).max() == 0
 
 
 def test_memories_are_its_own_past(world, motor, games):
-    """Only this maze's rows before the frame; and a place from here is where the depth sensor says."""
+    """Only this maze's rows before the frame; what each holds is what was seen there and then; and a place from here is where the depth sensor says."""
     streams, s = L.Lessons(*games, 2, P, 0, True), world.begin(2, 1200)
     for k in range(16):                                                  # into the second maze of each stream
         c = T.tensors(streams.next(S))
         s.store.room(S, P)
         seen = world(c, s)
-        world.act(c, s)
     assert (c["ts"][:, P:] == 0).any() and (seen.row >= seen.start).all()
-    with torch.no_grad(), torch.autocast("cuda", torch.bfloat16):
-        mem = motor.remember(seen, s.store, False)
-        few = motor.remember(when(seen, 60, 64), s.store, True, since=5) # (the judge's cut: the last five frames alone, and "nothing" weighed for as many)
-    age = seen.row[:, 60:].flatten()[:, None] - few.at[0]
-    assert few.key.shape[2] == 1 + 5 * 81 and age[few.key[:, 0, 1:, 66] == 0].max() == 5 and torch.allclose(few.bulk.exp(), torch.tensor(5 * 81 / 5120, device=DEV))
-    row, cell, here = mem.at
-    ok, now, start = mem.key[:, 0, 1:, 66] == 0, seen.row.flatten()[:, None], seen.start.flatten()[:, None]
+    with torch.no_grad():
+        _, mem, _ = motor.remember(seen, s.store, False)
+        _, few, bulk = motor.remember(when(seen, 60, 64), s.store, True, since=5)      # (the judge's cut: the last five frames alone, and "nothing" weighed for as many)
+    T_, (point, pose, at_now, _) = s.store.t, mem.geometry
     lane = torch.arange(2, device=DEV).repeat_interleave(S)[:, None]
-    assert ((row < now) & (row >= start) & (s.store.world[lane, row] == c["world"][:, P:].flatten()[:, None]))[ok].all()
-    assert not ok[(now == start)[:, 0]].any()                            # a maze's first frame remembers nothing
-    far = s.store.point[lane, row, cell][..., :3]
-    near(here.norm(dim=-1), (far - SP.eye(seen.pose.flatten(0, 1))[:, None]).norm(dim=-1), 1e-5)                                   # to the millimetre, 100 m away
-    x, g = SP.point(seen.pose[:, -1]), seen.pose[:, -1]
-    here = torch.einsum("bij,bnj->bni", body(g), x[..., :3] - SP.eye(g)[:, None])
+    row, cell, ok = mem.idx // 81 - lane * T_, mem.idx % 81, mem.idx >= 0
+    now, start = seen.row.flatten()[:, None], seen.start.flatten()[:, None]
+    assert ((row < now) & (row >= start) & (s.store.world[lane, row.clamp(min=0)] == c["world"][:, P:].flatten()[:, None]))[ok].all() and ok.float().mean() > 0.5
+    assert not ok[(now == start)[:, 0]].any() and torch.equal(at_now[:, None], lane * T_ + now)       # a maze's first frame remembers nothing
+    assert torch.equal(point[mem.idx[ok].long()], s.store.point[lane.expand_as(row)[ok], row[ok], cell[ok]])
+    assert torch.allclose(mem.table[mem.idx[ok].long(), 128:144].float(), motor.look(s.store.look[lane.expand_as(row)[ok], row[ok], cell[ok]]), atol=5e-3)
+    age = seen.row[:, 60:].flatten()[:, None] - (few.idx // 81 - torch.arange(2, device=DEV).repeat_interleave(4)[:, None] * T_)
+    assert few.idx.shape[1] == 5 * 81 and age[few.idx >= 0].min() >= 1 and age[few.idx >= 0].max() == 5 and torch.allclose(bulk.exp(), torch.tensor(5 * 81 / 5120, device=DEV))
+    g = seen.pose[:, -1]
+    x = SP.point(g)
+    here = (x[..., :3] - SP.eye(g)[:, None]) @ body(g).transpose(1, 2)
     near(here[..., 0], x[..., 3], 1e-4)
     assert (here[:, 40, 1:].abs() < 0.05 * x[:, 40, 3:]).all() and (here[:, 36, 1] > 0).all() and (here[:, 4, 2] > here[:, 76, 2]).all()     # centre, left column, top above bottom
+
+
+def test_contents_hold_the_glimpse_where_it_fell(world, motor, games):
+    s, c = lived(world, games, 0)
+    world(c, s)
+    with torch.no_grad():
+        a = motor.contents(s.store, P, s.store.t)
+        s.store.fine[:, P + 10] += 1
+        b = motor.contents(s.store, P, s.store.t)
+    changed = (a != b).any(-1)[0]                                        # [rows, 81]
+    assert changed[10].nonzero()[:, 0].tolist() == sorted(M.window(s.store.fix[0, P + 10]).tolist()) and changed.sum() == 9
 
 
 def test_simulator_a_game_played_is_a_lesson(world, motor, tmp_path):
     """What it lived is what it will learn from: pictures, places, commands, what was asked and paid, and the teacher's word."""
     from play import play
     rows = play(world, motor, CFG["motor"]["goal_depths"], [(9, 20000000), (15, 20000001)], 24, drawn=True)
-    own = L.keep(rows, tmp_path / "0000")
-    c = L.Lessons([e for e, _ in own], {e.key: f for e, f in own}, 2, P, 0, False).next(24)
+    L.keep(rows, tmp_path / "0000")
+    own = L.kept(tmp_path / "0000")
+    c = L.Lessons([e for e, _ in own], dict((e.key, f) for e, f in own), 2, P, 0).next(24)
     for i in range(2):
         r = rows[[k for k in range(2) if np.array_equal(rows[k]["fields"]["observations"][0], c["frames"][i, P])][0]]
         f, a = r["fields"], r["facts"]

@@ -21,16 +21,19 @@ motor:
   goal_depths: [90, 110, 130, 150]            # the depth codes of the plain picture (20261224_maze_motor/picture.py)
 
 lessons:
-  streams: 16                   # as the world's training; half recorded games, half its own (DESIGN.md 8.3). Working: Ross et al. 2011 keep every game and mix them all
+  streams: 16                   # as the world's training, spread over the game's length from the start; half of them read its own games first (DESIGN.md 8.3)
   own_share: 0.5
   steps: 64                     # the world's shorter chunk
   rows_at_once: 2               # streams per backward pass (6 GB card)
   entries: 5120                 # memories drawn per lesson; in use, all of them (small motors)
+  gpu_share: 0.6                # of the card, at most: 3.4 GB, and
 
 own_games:                      # Saccade plays, the teacher says what it would have done (DAgger, Ross et al. 2011, with beta = 0 after the recorded games)
-  games: 8                      # at a time: a rendered large maze takes 0.85 GB
+  games: 12                     # at a time, in 6 processes
   steps: 1000                   # as the recorded games. Its commands are drawn there: an untrained motor's likeliest is to stand still. Scored games: the likeliest
-  every: 125                    # updates between two rounds: a round lasts 3 minutes, its lessons 9. Each game is then read about eight times, asked again after the first; working
+  every: 100                    # updates between two rounds: a round is played beside the lessons, and is over before they are; working
+  reads: 3                      # of each game: once as it was lived, then asked again; working. They fill 70% of its streams, about a third of all lessons
+  gpu_share: 0.3                # 1.7 GB for the player: neither can crowd the other out
   first_seed: 20000000          # fresh mazes, apart from every other set (the official ones start at 9,000,000)
 
 optimizer:                      # AdamW, small motors
@@ -44,4 +47,5 @@ optimizer:                      # AdamW, small motors
 judge:
   first_seed: 9000000           # the official mazes that the scripted players played (20261224_maze_score)
   mazes: 24
+  at_once: 8
   steps: {9: 1000, 15: 4000}    # the official lengths

@@ -3,9 +3,10 @@
     PYTHONPATH=.:../20261222_maze_3d MAMBA_DETERMINISTIC=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -P train.py NAME SEED [--updates N] [--out DIR]
         -> OUT/NAME/ckpt.pt, log.jsonl, games/ (its own games)
 
-A round: `own_games.every` updates, then it plays `own_games.games` fresh mazes, which join its lessons. It plays before the first update too: an untrained
-motor's clumsy games are lessons in getting unstuck. A crash resumes from the last round: the motor, its optimizer and its games are kept, the streams
-start on other mazes.
+A round: every `own_games.every` updates, a player in a process of its own (play.py) takes the motor as it is and plays `own_games.games` fresh mazes, while the
+lessons go on. They join the lessons when the next round begins, however quick or slow the player was. The first round is an untrained
+motor's: its clumsy games are lessons in getting unstuck. A crash resumes from the last round: the motor, its optimizer and its finished games are kept, the streams start
+on other mazes, and the round under way is played again.
 """
 import argparse, json, math, time
 from pathlib import Path
@@ -17,7 +18,7 @@ import yaml
 
 import lessons as L
 from motor import Motor
-from play import play, reading
+from play import Player
 from world import DEV, World
 
 HERE = Path(__file__).resolve().parent
@@ -37,7 +38,7 @@ def goals(world, c, depths):
 @torch.no_grad()
 def spread(world, motor, games, facts, steps):
     """How looks and situations are spread over the monitor games (Motor's buffers), before any lesson."""
-    streams = L.Lessons(games, facts, 16, world.P, 0, True)
+    streams = L.Lessons(games, facts, 16, world.P, 0)
     s, looks, states = world.begin(16, 1001 + steps), [], []
     for _ in range(1000 // steps):
         for _, _, seen, store in world.lessons(tensors(streams.next(steps)), s, 4):
@@ -62,7 +63,7 @@ class Course:
         lessons = int((c["teach"][:, P:] < L.NONE).sum())
         for a, few, seen, store in self.world.lessons(c, self.state, self.at_once):
             with torch.set_grad_enabled(learn):
-                logits, guess, self.past[a] = motor(seen, store, goals(self.world, few, self.cfg["motor"]["goal_depths"]), self.past.get(a, (None, None)))
+                logits, guess, self.past[a] = motor(seen, store, goals(self.world, few, self.cfg["motor"]["goal_depths"]), self.past.get(a))
                 teach = few["teach"][:, P:]
                 loss = F.cross_entropy(logits.flatten(0, 1), teach.flatten(), ignore_index=L.NONE, reduction="none")
                 if learn:
@@ -71,13 +72,13 @@ class Course:
         look = iter(c["fixation"][:, -P:].tolist())
         for q in self.sets:                                              # the frames kept as context keep their looks
             q.hist = [[(*r[:3], *xy) for r, xy in zip(h, next(look), strict=True)] for h in q.hist]
-        return [torch.cat(q) for q in zip(*out)], {k: v[:, P:] for k, v in c.items() if k in ("teach", "known", "shown")}
+        return [torch.cat(q) for q in zip(*out)], {k: v[:, P:] for k, v in c.items() if k in ("teach", "known", "shown", "own")}
 
 
-def tell(readings):
-    """Lessons read together: the loss, and how often it does as the teacher, by what the lesson needs. Recorded and own games apart when both are there."""
+def tell(readings, own=False):
+    """Lessons read together, from recorded games or from its own: the loss, and how often it does as the teacher, by what the lesson needs."""
     (loss, right, guess), f = [torch.cat(q) for q in zip(*(r[0] for r in readings))], {k: torch.cat([r[1][k] for r in readings]) for k in readings[0][1]}
-    on = f["teach"] < L.NONE
+    on = (f["teach"] < L.NONE) & (f["own"] == own)
     kinds = {"in view": f["shown"] > 0, "must remember the thing": (f["known"] > 0) & (f["shown"] == 0), "explores": f["known"] == 0}
     mean = lambda x, m: float(x[m].float().mean()) if m.any() else None
     return {"lessons": int(on.sum()), "nats": mean(loss, on), "like the teacher": mean(right, on), "its first guess": mean(guess, on), **{k: mean(right, on & m) for k, m in kinds.items()}}
@@ -91,6 +92,7 @@ def main():
     o, l, g, updates = cfg["optimizer"], cfg["lessons"], cfg["own_games"], a.updates or cfg["optimizer"]["updates"]
     depths, own = cfg["motor"]["goal_depths"], round(l["streams"] * l["own_share"])
     out.mkdir(parents=True, exist_ok=True)
+    torch.cuda.set_per_process_memory_fraction(l["gpu_share"])           # (the player has the rest)
     torch.manual_seed(a.seed)
     world = World(cfg["world"]["checkpoint"], a.seed)
     motor = Motor(cfg, world.cfg).to(DEV)
@@ -106,26 +108,40 @@ def main():
     else:
         spread(world, motor, monitor, facts, l["steps"])
     assert (motor.belief_std != 1).all() and (motor.look_std != 1).all(), "the motor doesn't know how looks and situations are spread"
-    done, mine = (ck["update"], ck["games"]) if ck else (0, [])
+    done, games = ck["update"] if ck else 0, lambda k: out / f"games/{k:04d}"
     log = (out / "log.jsonl").open("a")
 
     def write(**row):
         log.write(json.dumps(row) + "\n"), log.flush()
         print(json.dumps(row), flush=True)
 
-    def round_(k):
-        """It plays; its games join the lessons."""
-        tic, first = time.time(), g["first_seed"] + 100_000 * a.seed + k * g["games"]
-        rows = play(world, motor, depths, [((9, 15)[i % 2], first + i) for i in range(g["games"])], g["steps"], drawn=True)
-        read = reading(rows)
-        write(update=done, round=k, played={f"{size}x{size}": {q: float(np.mean([r[q] for r in read[i::2]])) for q in ("score", "like_teacher", "squares")} for i, size in enumerate((9, 15))},
-              seconds=time.time() - tic)
-        return L.keep(rows, out / f"games/{k:04d}")
+    player = Player()
 
-    if not mine:
-        mine = round_(0)
-    sets = [L.Lessons(recorded, facts, l["streams"] - own, world.P, a.seed + done, True), L.Lessons([e for e, _ in mine], {e.key: f for e, f in mine}, own, world.P, a.seed + done, False)]
-    course, tic, news = Course(cfg, world, sets, l["steps"]), time.time(), []
+    def begin(k):
+        """The motor is saved, and asked to play round k."""
+        torch.save(dict(motor=motor.state_dict(), opt=opt.state_dict(), plan=plan.state_dict(), update=done, cfg=cfg, seed=a.seed), out / "ckpt.partial")
+        (out / "ckpt.partial").replace(out / "ckpt.pt")
+        first = g["first_seed"] + 100_000 * a.seed + k * g["games"]
+        if done < updates:
+            player.ask(str(out / "ckpt.pt"), [((9, 15)[i % 2], first + i) for i in range(g["games"])], g["steps"], first, str(games(k)))
+
+    def end(k):
+        """Round k's games join the lessons."""
+        tic = time.time()
+        read, seconds = player.answer()
+        sets[1].add(L.kept(games(k)), g["reads"])
+        write(update=done, round=k, played={f"{size}x{size}": {q: float(np.mean([r[q] for r in read[i::2]])) for q in ("score", "like_teacher", "squares")} for i, size in enumerate((9, 15))},
+              seconds=seconds, waited=time.time() - tic)
+
+    def exam():
+        course = Course(cfg, world, [L.Lessons(monitor, facts, l["streams"], world.P, 0)], l["steps"])
+        write(update=done, monitor=tell([course(motor, learn=False) for _ in range(math.ceil(len(monitor) / l["streams"]) * 1001 // l["steps"])]))
+
+    sets = [L.Lessons(recorded, facts, n, world.P, a.seed + done + 7919 * i, spread=(0.25, 0.75)[i]) for i, n in enumerate((l["streams"] - own, own))]
+    if done >= g["every"]:                                               # (after a restart: the last round's games; the ones before have had their turn)
+        sets[1].add(L.kept(games(done // g["every"] - 1)), g["reads"])
+    course, news, tic = Course(cfg, world, sets, l["steps"]), [], time.time()
+    begin(done // g["every"])
     while done < updates:
         opt.zero_grad(set_to_none=True)
         news.append(course(motor))
@@ -133,20 +149,13 @@ def main():
         opt.step(), plan.step()
         done += 1
         if done % 25 == 0:
-            half = lambda i: [([x[i] for x in q], {k: v[i] for k, v in f.items()}) for q, f in news]
-            write(update=done, recorded=tell(half(slice(0, l["streams"] - own))), own=tell(half(slice(l["streams"] - own, None))), norm=float(norm), lr=plan.get_last_lr()[0],
+            write(update=done, recorded=tell(news), own=tell(news, True), norm=float(norm), lr=plan.get_last_lr()[0],
                   seconds_per_update=(time.time() - tic) / len(news), peak_gib=torch.cuda.max_memory_allocated() / 2 ** 30)
-            tic, news = time.time(), []
+            news, tic = [], time.time()
         if done % g["every"] == 0 or done == updates:
-            for e, f in round_(done // g["every"]) if done < updates else []:
-                mine.append((e, f)), sets[1].add(e, f)
-            new = out / "ckpt.partial"
-            torch.save(dict(motor=motor.state_dict(), opt=opt.state_dict(), plan=plan.state_dict(), update=done, games=mine, cfg=cfg, seed=a.seed), new)
-            new.replace(out / "ckpt.pt")
+            end((done - 1) // g["every"]), begin(done // g["every"])
             if done % (updates // 4) < g["every"] or done == updates:
-                exam = Course(cfg, world, [L.Lessons(monitor, facts, l["streams"], world.P, 0, True)], l["steps"])
-                write(update=done, monitor=tell([exam(motor, learn=False) for _ in range(math.ceil(len(monitor) / l["streams"]) * 1001 // l["steps"])]))
-                del exam
+                exam()
             tic = time.time()
 
 

@@ -32,12 +32,13 @@ def shows(key):
 
 @torch.no_grad()
 def read(world, motor, games, facts, steps, chunks, n=16, seed=0):
-    streams, s, past, rows = L.Lessons(games, facts, n, world.P, seed, True), world.begin(n, 1001 + 2 * steps), {}, []
+    streams, s, past, rows = L.Lessons(games, facts, n, world.P, seed), world.begin(n, 1001 + 2 * steps), {}, []
     for _ in range(chunks):
         for a, cc, seen, store in world.lessons(T.tensors(streams.next(steps)), s, 1):
             asked = []
-            *_, past[a] = motor(seen, store, T.goals(world, cc, CFG["motor"]["goal_depths"]), past.get(a, (None, None)), asked=asked)
-            row, cell, here = asked.pop()
+            *_, past[a] = motor(seen, store, T.goals(world, cc, CFG["motor"]["goal_depths"]), past.get(a), asked=asked)
+            mem = asked.pop()                                            # (one stream: its row of the store is its row of the table)
+            row, cell, real = mem.idx.clamp(min=0).long() // 81, mem.idx.clamp(min=0).long() % 81, mem.idx >= 0
             game = streams.games.get(int(cc["world"][0, -1]))
             on = (cc["world"][0, world.P:] == cc["world"][0, -1]) & (cc["ts"][0, world.P:] > 100)            # one game, and some past
             if game is None or not on.any():
@@ -45,15 +46,16 @@ def read(world, motor, games, facts, steps, chunks, n=16, seed=0):
             t = cc["ts"][0, world.P:].cpu().numpy()
             goal = torch.as_tensor(game["goal"][t], device=DEV)
             thing = torch.as_tensor(game["objects"], device=DEV)[goal]   # [S, 3]
-            g, w = seen.pose[0], torch.stack(asked).unflatten(1, (1, -1))[:, 0]                              # [rounds, S, H, T, 1 + n]
+            g, w = seen.pose[0], torch.stack(asked).unflatten(3, (2, -1))[:, :, :, 1]                        # after the look: [rounds, S, H, T, 1 + n]
+            here = (store.point[0, row, cell, :3] - SP.eye(g)[:, None]) @ body(g).transpose(1, 2)
             at = (row - seen.start[0][:, None]).clamp(min=0)             # the frame of its game that a memory is of
-            hit = shows(game["key"])[at, cell, goal[:, None]] & (store.point[0, row, cell, 3] < 95)
+            hit = shows(game["key"])[at, cell, goal[:, None]] & real
             share = torch.einsum("rshtn,sn->rsth", w[..., 1:], hit.float())
             full = w[..., 1:].sum(-1).clamp(min=1e-6)
             point = torch.einsum("rshtn,snd->rsthd", w[..., 1:], here) / full.transpose(2, 3)[..., None]
             true = torch.einsum("sij,sj->si", body(g), thing - SP.eye(g))
             off = (point - true[None, :, None, None])[..., :2].norm(dim=-1)
-            age = (seen.row[0][:, None] - row).float()
+            age = (seen.row[0][:, None] - row).clamp(min=0).float()
             old = torch.einsum("rshtn,sn->rsth", w[..., 1:], age.add(1).log()) / full.transpose(2, 3)
             for i in torch.nonzero(on)[::4, 0].tolist():                 # (neighbours in time say the same)
                 rows.append((int(cc["known"][0, world.P + i]), int(cc["shown"][0, world.P + i]), int(hit[i].sum()), float(hit[i].float().mean()), float(true[i].norm()),

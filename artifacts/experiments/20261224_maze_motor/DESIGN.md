@@ -150,7 +150,7 @@ By maze it goes from 0.71 to 0.98, lowest where none of the looks drawn mattered
 
 1. **Done:** the teacher's lessons on the recorded games.
 2. **Built, for review** ([PLAN.md](PLAN.md)): the motor with the general read, in an arm. World frozen, as Codex also advises.
-3. **Train it on two kinds of lessons from the start:** the recorded games, and its own, labelled by the teacher as it plays. Section 3 shows why the first kind isn't enough. Measured on the real motor: about 5 hours (my "about 2 hours" was a guess).
+3. **Train it on two kinds of lessons from the start:** the recorded games, and its own, labelled by the teacher as it plays. Section 3 shows why the first kind isn't enough. Measured on the real motor, once made fast: about 1¾ hours.
 4. Play, judge, discuss. AL1 isn't needed.
 
 ## 8. Decided

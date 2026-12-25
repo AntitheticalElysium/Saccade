@@ -7,7 +7,8 @@ gave the answer away (20261225_free_questions). Here the first thing is drawn at
 thing is drawn, by the official rule. It is the same walk under another instruction, and the world and its eye live it as such.
 
 The motor's own games (play.py) keep what they were asked the first time they are read: they are its life, and only the teacher's word on it is added. Read
-again, they are asked again.
+again, they are asked again. Each is read `reads` times, as soon as it is there, and when none is left its streams read recorded games: drawn at random from all
+of them, the first games, an untrained motor's, would have been read 25 times and the last ones once.
 """
 import json, sys
 from pathlib import Path
@@ -53,33 +54,45 @@ def asked(touched, things, first, dice):
 class Lessons(D.Streams):
     """n streams of games, whole and in order (data.Streams), with what is asked and the teacher's command."""
 
-    def __init__(self, episodes, facts, n, prefix, seed, again):
-        """again: ask anew from the first reading on; otherwise a game keeps its own instructions and rewards the first time."""
-        self.facts, self.again, self.games, self.dice, self.known = facts, again, {}, np.random.default_rng([seed, 1]), set()
+    def __init__(self, episodes, facts, n, prefix, seed, again=True, spread=None):
+        """again: False leaves every game as it was. spread: every stream leaves its first game at another moment, stream i after (i + spread) / n of it. Recorded
+        games all last 1,000 steps, and streams that begin together stay together: 88% of one batch's lessons were exploring, and none of another's."""
+        self.facts, self.again, self.games, self.dice, self.known, self.guests = dict(facts), again, {}, np.random.default_rng([seed, 1]), set(), len(episodes)
         super().__init__(list(episodes), n, prefix, seed, None)
+        self.leave = {} if spread is None else {i: round((i + spread) / n * self.eps[0].T) for i in range(n)}
 
     def _pull(self, k):
+        if not self.queue[k]:                                            # every recorded game once, in a new order
+            self.queue[k] = self.rng.permutation(self.guests).tolist()
         w, uid = super()._pull(k)
         ep = self.eps[self.pools[k][w][0]]
         f = {q: v.numpy() for q, v in self.facts[ep.key].items()}
-        if self.again or ep.key in self.known:
+        if self.again and (ep.store == CORPUS or ep.key in self.known):
             things = int((f["teach"] < NONE).any(0).sum())
             goal, reward = asked(f["touched"], things, self.dice.integers(things), self.dice)
         else:
             goal, reward = f["goal"].astype(np.int64), np.concatenate([[0.], D.episode_fields(ep)["rewards"].numpy()])
         self.known.add(ep.key)
-        self.games[uid] = dict(f, goal=goal, reward=reward, key=ep.key)
+        self.games[uid] = dict(f, goal=goal, reward=reward, key=ep.key, own=ep.store != CORPUS)
         return w, uid
 
-    def add(self, episode, facts):
-        """A new game, next in the queue."""
-        self.eps.append(episode), self.pools[0].append([len(self.eps) - 1]), self.queue[0].append(len(self.pools[0]) - 1)
-        self.facts[episode.key] = facts
+    def add(self, games, reads):
+        """The motor's own games [(episode, facts)]: next in the queue, each of them once, then each again."""
+        new = range(len(self.pools[0]), len(self.pools[0]) + len(games))
+        for ep, facts in games:
+            self.eps.append(ep), self.pools[0].append([len(self.eps) - 1])
+            self.facts[ep.key] = facts
+        self.queue[0] += [new[i] for _ in range(reads) for i in self.rng.permutation(len(new))]
 
     def next(self, steps):
-        """data.gather's chunk, with teach (the command to imitate), known and shown (whether the teacher has noticed the thing, and sees it now)."""
+        """data.gather's chunk, with teach (the command to imitate), known and shown (whether the teacher has noticed the thing, and sees it now), and whether the
+        game is the motor's own."""
+        for i, last in list(self.leave.items()):
+            if self.at[i][1] >= last:                                    # its first game ends here (`spread`)
+                self.cur[i], self.at[i] = self._pull(0), (0, 0)
+                del self.leave[i]
         c = super().next(steps)
-        c |= {k: np.full(c["ts"].shape, fill) for k, fill in (("teach", NONE), ("known", 0), ("shown", 0))}
+        c |= {k: np.full(c["ts"].shape, fill) for k, fill in (("teach", NONE), ("known", 0), ("shown", 0), ("own", 0))}
         for i, row in enumerate(c["world"]):
             for uid in np.unique(row[row >= 0]):
                 on, f = row == uid, self.games[int(uid)]
@@ -87,7 +100,7 @@ class Lessons(D.Streams):
                 goal, u = f["goal"][t], np.minimum(t, len(f["teach"]) - 1)
                 c["felt"][i, on, -3:], c["reward"][i, on] = f["colours"][goal], f["reward"][t]
                 c["teach"][i, on] = np.where(t < len(f["teach"]), f["teach"][u, goal], NONE)
-                c["known"][i, on], c["shown"][i, on] = f["noticed"][u, goal], f["shown"][u, goal]
+                c["known"][i, on], c["shown"][i, on], c["own"][i, on] = f["noticed"][u, goal], f["shown"][u, goal], f["own"]
         alive = {u for _, u in self.cur} | {r[1] for h in self.hist for r in h}
         self.games = {u: g for u, g in self.games.items() if u in alive}
         return c
@@ -99,11 +112,16 @@ def recorded(cfg, split):
 
 
 def keep(rows, path):
-    """Games just played (play.py's rows), saved as the corpus keeps its own: -> their (episode, facts). After a crash a round is played again, and replaced."""
+    """Games just played (play.py's rows), saved as the corpus keeps its own, with their facts. After a crash a round is played again, and replaced."""
     path.mkdir(parents=True, exist_ok=True)
     torch.save({"episodes": [r["fields"] for r in rows]}, path / "games.pt")
+    torch.save([r["facts"] for r in rows], path / "facts.pt")
     (path / "manifest.json").write_text(json.dumps({"shards": [{"file": "games.pt"}]}))
-    return [(D.Episode(str(path), 0, i, len(r["fields"]["actions_taken"]), f"{path.name}:{i}"), r["facts"]) for i, r in enumerate(rows)]
+
+
+def kept(path):
+    """-> their (episode, facts)."""
+    return [(D.Episode(str(path), 0, i, len(f["teach"]), f"{path.name}:{i}"), f) for i, f in enumerate(torch.load(path / "facts.pt"))]
 
 
 if __name__ == "__main__":

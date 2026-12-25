@@ -488,7 +488,12 @@ comes from continuations of world 1.
 **Deferred:**
 - **When storage has to scale:** compress or drop entries by how much the readers used them (EYE_AND_MEMORY.md). A new entry
   only where the stored one predicts badly: 97.3% of cell writes re-sight a stored place, but only 7.6% repeat its token.
-- **The agent's own read of memory,** off-screen places included, so that "where was water" can be retrieved.
+
+**The agent's own read of memory** (agreed 12-25, the user; an arm for now, `20261224_maze_motor/DESIGN.md` section 3). A question is an
+experience with parts missing, and memory fills them in. The motor's tokens ask the same store, off-screen places included, in several
+rounds, and nobody assigns their questions. A goal is written as a memory with blanks, so there is no goal query. Memories and questions are
+compared like with like. In small motors such questions found what was asked for by themselves (`20261225_free_questions`). The first full
+motor is written and not trained.
 
 ## Decision 7: the fast channel, adapting in context (undecided)
 
@@ -595,7 +600,7 @@ missions. It is the lifetime judge's protocol with natural changes instead of ed
 
 | Decision | Status | Built |
 |---|---|---|
-| 1. The choice faculty | Agreed 11-22; motor tokens' form 12-17 | The look token as a readout |
+| 1. The choice faculty | Agreed 11-22; motor tokens' form 12-17; how they ask memory 12-25 (decision 6) | The look token as a readout; a first motor in an arm, untrained |
 | 2. Dreaming | Agreed 11-22 / 11-23; reopened with AL1 for learning from dreams | No |
 | 3. How each part learns | Agreed 11-23; AP1's recipe (item 7); AW1 written and deferred (item 8) | AP1: the world and the eye |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |

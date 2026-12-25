@@ -107,6 +107,26 @@ def batch(g):
     print(json.dumps(dict(g=g, seconds=round(time.monotonic() - tic, 1), rewards=float(np.mean([out[f"{j}_reward"].sum() for j in range(N)])), taught=mean("taught"), knows=mean("knows"))), flush=True)
 
 
+class Every:
+    """What it would do at each moment if asked for each of the maze's things in turn, with one memory of the maze for all."""
+
+    def __init__(self, z):
+        self.z, self.eyes, self.each = z, Teacher(z, 0., 0), [Teacher(z, 0., 0) for _ in z.targets]
+        for a in self.each:
+            a.open, a.wall, a.searched = self.eyes.open, self.eyes.wall, self.eyes.searched
+
+    def __call__(self, t, cam, rot, pixels):
+        """-> per thing: the command, whether it is a lesson, whether the thing has been noticed. The game's own goal is left as it was."""
+        self.eyes.notice(t, cam, rot, pixels)
+        task, row = self.z.task, []
+        asked = task._current_target_ix
+        for o, a in enumerate(self.each):
+            task._current_target_ix, a.there, a.aim = o, self.eyes.there, None
+            row.append((a.act(t, cam, -rot[:2, 2]), not a.lost, self.eyes.there[o] >= 0))
+        task._current_target_ix = asked
+        return row
+
+
 def label(folder, g, mazes=N):
     path = LABELS / f"label-{Path(folder).parent.name}-{g:05d}.npz"
     if path.exists():
@@ -116,17 +136,8 @@ def label(folder, g, mazes=N):
         q = lambda k: raw[f"{j}_{k}"]
         z = C.Maze(Q.MAKE[int(q("size"))], int(q("seed")))
         assert np.array_equal(z.layout, q("layout")) and np.allclose(z.d.geom_xpos[z.geoms], q("objects"))
-        eyes, each, rows = Teacher(z, 0., 0), [Teacher(z, 0., 0) for _ in z.targets], []
-        for a in each:                                                   # one memory of the maze for all
-            a.open, a.wall, a.searched = eyes.open, eyes.wall, eyes.searched
-        cam, rot, pixels = q("cam"), q("rot").reshape(-1, 3, 3), q("shown_pixels").astype(int)
-        for t in range(len(q("action"))):
-            eyes.notice(t, cam[t], rot[t], pixels[t])
-            row = []
-            for o, a in enumerate(each):
-                z.task._current_target_ix, a.there, a.aim = o, eyes.there, None
-                row.append((a.act(t, cam[t], -rot[t][:2, 2]), not a.lost, eyes.there[o] >= 0))
-            rows.append(row)
+        every, cam, rot, pixels = Every(z), q("cam"), q("rot").reshape(-1, 3, 3), q("shown_pixels").astype(int)
+        rows = [every(t, cam[t], rot[t], pixels[t]) for t in range(len(q("action")))]
         z.env.close()
         out.update({f"{j}_{k}": v for k, v in zip(("teach", "taught", "noticed"), np.array(rows, np.uint8).transpose(2, 0, 1))})
     LABELS.mkdir(parents=True, exist_ok=True)

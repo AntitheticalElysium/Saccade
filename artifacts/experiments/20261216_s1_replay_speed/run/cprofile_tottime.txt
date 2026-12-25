@@ -1,0 +1,53 @@
+         23365921 function calls (21761438 primitive calls) in 208.802 seconds
+
+   Ordered by: internal time
+   List reduced from 828 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   526468   19.318    0.000   19.318    0.000 {built-in method torch._C._nn.linear}
+      753   14.722    0.020   37.923    0.050 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:956(route)
+   105328    8.533    0.000   16.317    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:387(rope)
+   243284    7.658    0.000    7.658    0.000 {built-in method torch.rms_norm}
+915813/232647    6.659    0.000  139.868    0.001 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1782(_call_impl)
+    52664    6.539    0.000  117.221    0.002 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:439(forward)
+   400814    5.872    0.000    5.872    0.000 {built-in method torch.cat}
+  2656955    5.592    0.000    5.592    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1954(__getattr__)
+    93104    5.409    0.000    5.409    0.000 {built-in method torch._C._nn.scaled_dot_product_attention}
+915813/232647    4.299    0.000  140.986    0.001 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1774(_wrapped_call_impl)
+   526468    3.844    0.000   25.138    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:130(forward)
+   137312    3.785    0.000   16.322    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:472(<lambda>)
+   102984    3.578    0.000    3.943    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:474(<lambda>)
+    17497    3.297    0.000    3.297    0.000 {built-in method unique_dim}
+   121713    3.016    0.000    3.016    0.000 {built-in method torch.stack}
+    33216    2.982    0.000    4.134    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:807(sightings)
+   299521    2.950    0.000    2.950    0.000 {method 'flatten' of 'torch._C.TensorBase' objects}
+    52664    2.885    0.000   11.624    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:879(inject)
+  1075527    2.538    0.000    2.538    0.000 {built-in method torch._C._get_tracing_state}
+   169044    2.198    0.000    2.198    0.000 {built-in method torch._C._nn.silu}
+765118/567131    2.192    0.000    5.226    0.000 {built-in method builtins.len}
+    52664    2.183    0.000   32.661    0.001 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:402(project)
+    43833    2.003    0.000    7.008    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:803(phase)
+    71356    2.000    0.000   13.743    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:414(attend)
+    28682    1.729    0.000    2.279    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:41(window)
+    34803    1.638    0.000    1.638    0.000 {method 'nonzero' of 'torch._C.TensorBase' objects}
+   146736    1.615    0.000    1.615    0.000 {method 'cos' of 'torch._C.TensorBase' objects}
+    91628    1.591    0.000    1.591    0.000 {method 'index_select' of 'torch._C.TensorBase' objects}
+   375058    1.582    0.000    1.582    0.000 {method 'reshape' of 'torch._C.TensorBase' objects}
+    58776    1.574    0.000   11.046    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:435(mlp)
+    41819    1.573    0.000    8.972    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/triton/runtime/jit.py:708(run)
+   240282    1.521    0.000    3.435    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/_tensor.py:1343(unflatten)
+   162754    1.512    0.000    1.512    0.000 {method 'chunk' of 'torch._C.TensorBase' objects}
+   195965    1.487    0.000    1.487    0.000 {method 'float' of 'torch._C.TensorBase' objects}
+   876946    1.481    0.000    1.483    0.000 {built-in method builtins.isinstance}
+   240282    1.481    0.000    1.481    0.000 {function Tensor.unflatten at 0x7f7e82152160}
+   774332    1.442    0.000    1.442    0.000 {built-in method triton._C.libtriton.native_specialize_impl}
+   243284    1.419    0.000   11.344    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py:423(forward)
+   102984    1.372    0.000    1.555    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:493(<lambda>)
+   243284    1.354    0.000    9.452    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/nn/functional.py:2992(rms_norm)
+   227386    1.350    0.000    1.350    0.000 {method 'to' of 'torch._C.TensorBase' objects}
+   102984    1.345    0.000    1.525    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:495(<lambda>)
+   146736    1.297    0.000    1.297    0.000 {method 'sin' of 'torch._C.TensorBase' objects}
+   159714    1.219    0.000    2.166    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/torch/_tensor.py:1179(__len__)
+   617904    1.094    0.000    1.094    0.000 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/saccade/model.py:473(<lambda>)
+
+

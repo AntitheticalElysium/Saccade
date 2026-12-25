@@ -1,5 +1,5 @@
 """saccade: a reconstruction-free, foveated world model with a Mamba belief, trained offline for imagination.
 
-Design (living specification): saccade/design/ (DECISIONS.md is the index). Dated EDA and results stay in
+Design: saccade/design/ (AGENT.md the agent, WORLD.md the world model, EYE_AND_MEMORY.md, TEST_SPEC.md). Dated EDA and results stay in
 artifacts/experiments/.
 """

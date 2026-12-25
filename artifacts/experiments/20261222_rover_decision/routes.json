@@ -1,0 +1,90 @@
+{
+ "always_forward": {
+  "penalized_s": 4.188541666666667,
+  "miss": 21,
+  "beats_blind": 11,
+  "paired_s_vs_best_reactive": [
+   -0.40520833333333334,
+   -0.5843749999999999,
+   -0.23958333333333331
+  ],
+  "fastest": 57
+ },
+ "always_reverse": {
+  "penalized_s": 4.322916666666667,
+  "miss": 25,
+  "beats_blind": 3,
+  "paired_s_vs_best_reactive": [
+   -0.5395833333333334,
+   -0.7510416666666666,
+   -0.33854166666666663
+  ],
+  "fastest": 44
+ },
+ "best_fixed": {
+  "penalized_s": 3.7833333333333337,
+  "miss": 9,
+  "beats_blind": 0,
+  "paired_s_vs_best_reactive": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fastest": 82
+ },
+ "best_reactive": {
+  "penalized_s": 3.7833333333333337,
+  "miss": 9,
+  "beats_blind": 0,
+  "paired_s_vs_best_reactive": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fastest": 82
+ },
+ "distance": {
+  "penalized_s": 3.806250000000001,
+  "miss": 8,
+  "beats_blind": 10,
+  "paired_s_vs_best_reactive": [
+   -0.02291666666666668,
+   -0.153125,
+   0.11249999999999998
+  ],
+  "fastest": 72
+ },
+ "encoder": {
+  "penalized_s": 3.811458333333334,
+  "miss": 4,
+  "beats_blind": 11,
+  "paired_s_vs_best_reactive": [
+   -0.028125,
+   -0.1875,
+   0.14166666666666664
+  ],
+  "fastest": 61
+ },
+ "swapped": {
+  "penalized_s": 4.705208333333334,
+  "miss": 38,
+  "beats_blind": 4,
+  "paired_s_vs_best_reactive": [
+   -0.921875,
+   -1.1041666666666667,
+   -0.7374999999999999
+  ],
+  "fastest": 29
+ },
+ "hindsight": {
+  "penalized_s": 3.584375,
+  "miss": 2,
+  "beats_blind": 14,
+  "paired_s_vs_best_reactive": [
+   0.19895833333333335,
+   0.08958333333333332,
+   0.3239583333333333
+  ],
+  "fastest": 96
+ }
+}

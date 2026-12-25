@@ -1,0 +1,7 @@
+# Full clock and interference
+
+Git started background object packing concurrent with the first optimized run. During the first short trace it occupied about 9 GiB host RAM and up to 8.7 CPU cores, then declined. The GPU had no other compute job. Keep all original times and repeat the entire first mixed schedule after packing ends, without choosing the faster values. It is a contention check, not a third independent map draw.
+
+Keep the original overhead sensitivity using historical eye releases and 128 full-length monitor worlds. Also time the user's stated 64-monitor-world plan separately at the same 2,000 requests and eight noise levels, charging ten full monitors. Use the earlier release panel on all 397 old monitor episodes, timed with the fast gaze operations and six draws. This diagnostic does not use memory by design. Charge ten of those calls, including the served head each time. A monitor that must also keep all old episodes separate from the 64 new ones needs a new end-to-end measurement.
+
+Keep all input loader time as an extra conservative serial charge even though the live benchmark already gathers resident frames, and allow 120 seconds for process, save and initial eye costs. The projection assumes the historical world 1 eye schedule and 25.6M observations. Show sensitivity to releasing at the first instead of second checkpoint, and to charging the larger monitor. State both conditions and do not present a projection as a measured full run.

@@ -1,0 +1,110 @@
+{
+ "accuracy": {
+  "world_on": {
+   "aligned": 481,
+   "conflict": 11,
+   "changed_from_on": 0
+  },
+  "world_off": {
+   "aligned": 481,
+   "conflict": 10,
+   "changed_from_on": 6
+  },
+  "world_shuffled": {
+   "aligned": 479,
+   "conflict": 10,
+   "changed_from_on": 7
+  },
+  "world_force": {
+   "aligned": 482,
+   "conflict": 10,
+   "changed_from_on": 14
+  },
+  "world_deny8": {
+   "aligned": 482,
+   "conflict": 10,
+   "changed_from_on": 11
+  },
+  "world_ap1": {
+   "aligned": 547,
+   "conflict": 6,
+   "changed_from_on": 308
+  },
+  "blend_ap1": {
+   "aligned": 560,
+   "conflict": 6,
+   "changed_from_on": 303
+  }
+ },
+ "conflict_n": 508,
+ "local": {
+  "base": {
+   "goal": 0.007042253521126761,
+   "follows_vanilla": 0.954225352112676,
+   "one_below": 0.34507042253521125,
+   "held_n": 1
+  },
+  "mimic": {
+   "goal": 0.8697183098591549,
+   "follows_vanilla": 0.02464788732394366,
+   "one_below": 0.12323943661971831,
+   "held_n": 124
+  },
+  "visual_cache": {
+   "goal": 0.007042253521126761,
+   "follows_vanilla": 0.954225352112676,
+   "one_below": 0.34507042253521125,
+   "held_n": 1
+  },
+  "target_record": {
+   "goal": 0.8802816901408451,
+   "follows_vanilla": 0.02112676056338028,
+   "one_below": 0.10915492957746478,
+   "held_n": 126
+  },
+  "cache_records": {
+   "goal": 0.007042253521126761,
+   "follows_vanilla": 0.9471830985915493,
+   "one_below": 0.3485915492957746,
+   "held_n": 1
+  },
+  "both_records": {
+   "goal": 0.8838028169014085,
+   "follows_vanilla": 0.02112676056338028,
+   "one_below": 0.10915492957746478,
+   "held_n": 126
+  },
+  "sham": {
+   "goal": 0.007042253521126761,
+   "follows_vanilla": 0.9507042253521126,
+   "one_below": 0.34507042253521125,
+   "held_n": 1
+  },
+  "control": {
+   "goal": 0.0,
+   "follows_vanilla": 0.36971830985915494,
+   "one_below": 0.9436619718309859,
+   "held_n": 0
+  },
+  "prior10": {
+   "goal": 0.0035211267605633804,
+   "follows_vanilla": 0.9049295774647887,
+   "one_below": 0.3204225352112676,
+   "held_n": 0
+  },
+  "prior50": {
+   "goal": 0.017605633802816902,
+   "follows_vanilla": 0.4154929577464789,
+   "one_below": 0.09507042253521127,
+   "held_n": 2
+  }
+ },
+ "force_vs_saved_changed": 1,
+ "exact_source_effect": 0.001953125,
+ "correct_forced_vs_wrong": 0.00390625,
+ "mass_replication_mean_abs": [
+  0.000925263506360352,
+  0.0010229594772681594
+ ],
+ "legal_simulated_n": 752
+}

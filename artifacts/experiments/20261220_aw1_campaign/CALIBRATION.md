@@ -1,0 +1,7 @@
+# Is the current motor a meaningful teacher?
+
+In a tiny TRAIN check of the revision controller at update 50, log likelihood of the observed action differed across crops by only 0.00093 nats on average within site. This was below the provisional RMS floor of 0.01. A fit on 22 fixed demonstrations reduced the C2 error from 0.042 to 0.003, establishing trainability, not useful out-of-sample prediction.
+
+Before the factorial, replay the same TRAIN scenes under the published eye with the saved controllers. At each sampled time use eight feasible windows and repeat under an independent draw of current context corruption. Check nonrandom demonstrations only. Evaluate the standard deviation of the likelihood, ordering under the paired draws, the same window twice, and the independence of the provisional policy from its current crop. Report changes with training. This is a training-side diagnostic to size the teaching signal. Only fit a common outcome normalization from training data. Never choose a treatment on DEV.
+
+Use a forecast that both reacts to the evidence and has demonstrable repeatability. Prefer the residual motor if it is competitive with post-only on TRAIN, otherwise use the full post motor paired with the prior-only latent to avoid building the factorial on a broken teacher. Keep an explicit check for the contribution of the correct latent and the actual decision effect. A negative on a channel with no measurable signal would be evidence about the training setup only. Keep the same grade for every cell.

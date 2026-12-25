@@ -1,0 +1,18 @@
+{
+  "parent": {
+    "OnSuccess": "saccade-ap1-s1-world1.service",
+    "ActiveState": "active",
+    "InvocationID": "0d8c39f945e943ef8064ee5ebe52a9f9",
+    "MainPID": "917824"
+  },
+  "evaluator": {
+    "LoadState": "loaded",
+    "ActiveState": "inactive",
+    "Restart": "no",
+    "ExecStart": "{ path=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python ; argv[]=/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/bin/python -u -m saccade.eval.after_p1 /home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/saccade_ap1/p1_world1 1 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+    "MemoryMax": "21474836480",
+    "Environment": "MAMBA_DETERMINISTIC=1 JAX_PLATFORMS=cpu PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 SACCADE_P1_UNIT=saccade-ap1-world1.service SACCADE_P1_INVOCATION=0d8c39f945e943ef8064ee5ebe52a9f9 SACCADE_S1_SHA256=5ff6eb848debf9b6f889973ebf4dc44976e56194ff7f8f20fc404dc8137017c1"
+  },
+  "unit_file": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/saccade_ap1/p1_world1/saccade-ap1-s1-world1.service",
+  "evaluation_source_sha256": "5ff6eb848debf9b6f889973ebf4dc44976e56194ff7f8f20fc404dc8137017c1"
+}

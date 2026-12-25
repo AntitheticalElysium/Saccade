@@ -1,0 +1,36 @@
+{
+ "census_fresh_test": {
+  "change": 576,
+  "stable": 192,
+  "stale": 96,
+  "passive": 94,
+  "same": 96,
+  "once": 84,
+  "occluded": 192,
+  "ordinary": 192,
+  "pair": 384,
+  "matched": 286
+ },
+ "request_context": {
+  "parameters": 49388,
+  "min_grad": 2.0647819837904535e-05
+ },
+ "no_belief": {
+  "parameters": 31916,
+  "min_grad": 2.081872480630409e-05
+ },
+ "softmax_no_belief": {
+  "parameters": 31916,
+  "min_grad": 2.0298375602578744e-05
+ },
+ "request_context_recall": {
+  "parameters": 49388,
+  "min_grad": 2.06425174837932e-05
+ },
+ "no_belief_recall": {
+  "parameters": 31916,
+  "min_grad": 2.0814935851376504e-05
+ },
+ "zero_request_equals_no_belief": 0.0,
+ "future": 0.0
+}

@@ -1,0 +1,20 @@
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+opportunities {'zombies': 3, 'cows': 3, 'skeletons': 3, 'arrows': 3, 'none': 3}
+encoded 0/30
+S1 replay 1 groups 15 of 15 elapsed 11.1
+zombies: all       real:0.667 pass 1:0.667 pass 2:0.667 pass 3:0.667 pass 4:0.667 final:0.667 tau0.25:0.667 tau0.5:0.667 tau0.75:0.667
+zombies: day       real:1.000 pass 1:1.000 pass 2:1.000 pass 3:1.000 pass 4:1.000 final:1.000 tau0.25:1.000 tau0.5:1.000 tau0.75:1.000
+zombies: night     real:0.000 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.000 final:0.000 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000
+cows: all          real:1.000 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.333 final:0.333 tau0.25:0.333 tau0.5:1.000 tau0.75:1.000
+cows: day          real:1.000 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.500 final:0.500 tau0.25:0.500 tau0.5:1.000 tau0.75:1.000
+cows: night        real:1.000 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.000 final:0.000 tau0.25:0.000 tau0.5:1.000 tau0.75:1.000
+skeletons: all     real:0.667 pass 1:0.000 pass 2:0.000 pass 3:0.667 pass 4:0.667 final:0.667 tau0.25:0.000 tau0.5:0.000 tau0.75:0.667
+skeletons: day     real:1.000 pass 1:0.000 pass 2:0.000 pass 3:1.000 pass 4:1.000 final:1.000 tau0.25:0.000 tau0.5:0.000 tau0.75:1.000
+skeletons: night   real:0.500 pass 1:0.000 pass 2:0.000 pass 3:0.500 pass 4:0.500 final:0.500 tau0.25:0.000 tau0.5:0.000 tau0.75:0.500
+arrows: all        real:0.333 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.000 final:0.000 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000
+arrows: day        real:0.500 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.000 final:0.000 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000
+arrows: night      real:0.000 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.000 final:0.000 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000
+none: all          real:0.000 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.000 final:0.000 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000
+none: day          real:0.000 pass 1:0.000 pass 2:0.000 pass 3:0.000 pass 4:0.000 final:0.000 tau0.25:0.000 tau0.5:0.000 tau0.75:0.000
+none: night        

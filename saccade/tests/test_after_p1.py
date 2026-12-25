@@ -72,7 +72,7 @@ def test_failure_manual_stop_or_other_invocation_is_rejected(key, value):
 
 
 def test_handler_selects_once_and_requests_full_s1_without_episode_limits(tmp_path, monkeypatch):
-    from saccade.eval import after_p1 as A
+    from saccade.eval import after_p1 as A, ap1
     from saccade import train as TR
     import torch
 
@@ -85,6 +85,9 @@ def test_handler_selects_once_and_requests_full_s1_without_episode_limits(tmp_pa
         (tmp_path / f"ckpt_{i:02d}.pt").write_bytes(b"checkpoint fixture")
     monkeypatch.setattr(TR, "load_cfg", lambda: CFG)
     monkeypatch.setattr(TR, "file_sha256", lambda p: "identity")
+    monkeypatch.setattr(ap1, "source_digest", lambda: "identity")
+    monkeypatch.setattr(ap1, "validate_eye", lambda ck: None)           # the payloads themselves: test_ap1_s1.py
+    monkeypatch.setattr(A, "verify_boundary", lambda payload, record: None)
     monkeypatch.setattr(TR, "run_provenance", lambda cfg: {})
     validations = []
     monkeypatch.setattr(TR, "validate_resume", lambda *args: validations.append(args))
@@ -93,7 +96,7 @@ def test_handler_selects_once_and_requests_full_s1_without_episode_limits(tmp_pa
     launches = []
     monkeypatch.setattr(A, "exec_s1", lambda command, log: launches.append((command, log)))
     A.main()
-    assert len(validations) == len(launches) == 1 and validations[0][2] == 1
+    assert len(launches) == 1 and [v[2] for v in validations] == [1, 1]   # the final and the chosen checkpoint
     command, log = launches[0]
     assert len(command) == 6 and command[1:4] == ["-u", "-m", "saccade.eval.s1"]
     assert command[4] == str(tmp_path / "ckpt_02.pt") and command[5] == str(tmp_path / "s1/results.json")

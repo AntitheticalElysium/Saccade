@@ -1,0 +1,29 @@
+{
+ "encode_calls_checked": {
+  "checked": 0,
+  "L1": 0,
+  "chunks": 0
+ },
+ "tests": 2583,
+ "parity": {
+  "episodes": 64,
+  "tests": 1315,
+  "replay_calls_checked": 953,
+  "reference_s": 167.3426514370003,
+  "checked_s": 182.52565651500026,
+  "output_differences": [],
+  "bit_identical": true
+ },
+ "lanes": {
+  "32": {
+   "wall_s": 251.08662239600017,
+   "s_per_test": 0.0972073644583818,
+   "peak_gpu_mib": 1577.15478515625
+  },
+  "64": {
+   "wall_s": 205.54677466900011,
+   "s_per_test": 0.07957676138946965,
+   "peak_gpu_mib": 2895.35888671875
+  }
+ }
+}

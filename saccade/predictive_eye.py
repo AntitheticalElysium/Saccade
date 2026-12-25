@@ -1,9 +1,10 @@
 """AP1's predictive eye at the P1 controller boundary (AGENT.md decision 3 item 7).
 
 The candidate look head learns throughout from the teacher's sparse counterfactual credit (gaze_credit.py), in shadow
-until a release serves it. At each checkpoint the current candidate is tested at the inference share against an
-independent uniform tape on held-out windows (qualify); a pass serves it. From the first release, training acquisition
-mixes the served head's distribution at learned_share with uniform.
+until a release serves it. At each checkpoint the current candidate and the served head are tested at the inference
+share on held-out windows (qualify), against an independent uniform tape and against each other; a candidate that
+passes against uniform and is not worse than the served head is served (release). From the first release, training
+acquisition mixes the served head's distribution at learned_share with uniform.
 """
 from copy import deepcopy
 from pathlib import Path
@@ -13,7 +14,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from saccade import chooser as C, data as D, gaze_credit as GC, model as M
+from saccade import data as D, gaze_credit as GC, model as M
 from saccade.gaze_credit import CREDIT_TARGETS, Credit
 from saccade.gaze_rollout import LookHead, Rollout
 
@@ -46,19 +47,15 @@ class Controller:
         self.settings=dict(cfg["fixation"]["predictive_eye"])
         self.seed=int(seed)
         self.context=cfg["data"]["context_prefix"]
-        if model.record is None or model.record.fovea or cfg["belief"].get("mixer")!="mamba3":
-            raise ValueError("Predictive gaze requires the coarse spatial record and Mamba-3")
-        if model.gaze_forecast is not None or "G5" in model.harmoniser.groups:
-            raise ValueError("Remove the old chooser forecast and its loss group before enabling predictive gaze")
         recipe=self.settings
-        if self.context!=8 or model.denoiser.window>self.context:
+        if self.context!=8:
             raise ValueError("Predictive credit expects eight committed history frames")
         if min(recipe["label_interval"],recipe["sites"],recipe["bootstrap_sites"],recipe["replay_sites"],
                recipe["head_steps"],recipe["bootstrap_steps"],recipe["record_tile"]) < 1:
             raise ValueError("Predictive eye batch budgets and tile size must be positive")
         if recipe["replay_sites"]<recipe["bootstrap_sites"]:
             raise ValueError("The eye buffer needs room for its bootstrap cohort")
-        if not 4<=recipe["bootstrap_alternatives"]<=len(C.CENTRES):
+        if not 4<=recipe["bootstrap_alternatives"]<=len(M.CENTRES):
             raise ValueError("Bootstrap needs between four alternatives and all fixation windows")
         if not 0<recipe["learned_share"]<=recipe["inference_share"]<=1 or recipe["release"]["looks"]<9:
             raise ValueError("Shares in (0, 1]; a release window needs eight looks before its last")
@@ -67,10 +64,10 @@ class Controller:
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(self.seed+73091)
             width=2*model.denoiser.W
-            self.candidate=LookHead(width).to(device)
-            self.published=LookHead(width).to(device).eval().requires_grad_(False)
+            self.candidate=LookHead(width,recipe["hidden"]).to(device)
+            self.published=LookHead(width,recipe["hidden"]).to(device).eval().requires_grad_(False)
             self.published.load_state_dict(self.candidate.state_dict())
-        self.opt=torch.optim.AdamW(self.candidate.parameters(),lr=recipe["lr"],weight_decay=.05)
+        self.opt=torch.optim.AdamW(self.candidate.parameters(),lr=recipe["lr"],weight_decay=recipe["weight_decay"])
         self.mean=torch.zeros(width,device=device)
         self.std=torch.ones(width,device=device)
         self.scale=torch.ones(2,device=device)
@@ -89,22 +86,37 @@ class Controller:
 
     @torch.no_grad()
     def release(self,model,episodes,frames):
-        """At a checkpoint: test the current candidate (qualify); a pass serves it, and the first switches training
-        acquisition to learned_share. A failure keeps the served head and share. Logged in predictive_gaze.jsonl."""
+        """At a checkpoint: the candidate and the served head, each against uniform on the current world and against
+        each other on the same tapes (qualify; Codex, 20261216_ap1_integration and _stability). The candidate is served
+        when it passes every guard against uniform and is not credibly worse than the served head: no cohort's upper
+        bound below minus its margin. Otherwise the served head stays, unless it is now credibly worse than uniform the
+        same way, which returns training acquisition to uniform. An inconclusive candidate (a lower bound short of its
+        margin, no harm shown) keeps the served head, with no further draws until a predeclared extension is studied:
+        most of the visual variance is sampling within games, so more draws would narrow it (Codex's precision.json).
+        The first serving switches acquisition to learned_share.
+        Logged in predictive_gaze.jsonl."""
         if not self.initialized:
             return None
         r=self.settings["release"]
+        margin=lambda k:r["visual_margin"] if k=="visual" else r["outcome_margin"]
         readings=qualify(model,self,episodes)
-        passed=all(readings[k] is not None and readings[k]["lower"]>=-(r["visual_margin"] if k=="visual" else r["outcome_margin"])
-                   for k in GUARDS)
+        worse=lambda q:q is not None and any(q[k] is not None and q[k]["upper"]<-margin(k) for k in GUARDS)
+        passed=all(readings["candidate"][k] is not None and readings["candidate"][k]["lower"]>=-margin(k) for k in GUARDS) \
+            and not worse(readings["versus"])
+        status=("served" if passed else "worse than the served head" if worse(readings["versus"]) else
+                "worse than uniform" if worse(readings["candidate"]) else "inconclusive")
         if passed:
             self.published.load_state_dict(self.candidate.state_dict())
             self.served_version=self.version
             self.mixture.fill_(self.settings["learned_share"])
+        elif worse(readings["served"]):
+            self.served_version=0
+            self.mixture.zero_()
+            status+="; served head withdrawn"
         with self.log.open("a") as f:
-            f.write(json.dumps(dict(release_frames=frames,version=self.version,passed=passed,
+            f.write(json.dumps(dict(release_frames=frames,version=self.version,passed=passed,status=status,
                                     served_version=self.served_version,readings=readings))+"\n")
-        print("eye release",json.dumps(dict(frames=frames,version=self.version,passed=passed,readings=readings)),flush=True)
+        print("eye release",json.dumps(dict(frames=frames,version=self.version,status=status,readings=readings)),flush=True)
         return passed
 
     def state(self):
@@ -157,20 +169,20 @@ class Controller:
         served=self.served_version>0
         if len(sites) or served:
             data={k:torch.as_tensor(chunk[k],device=self.device) for k in
-                  ("frames","prev_action","first","valid","reward","terminated","action","position") if k in chunk}
+                  ("frames","prev_action","first","valid","reward","terminated","action","position","world")}
             gen=torch.Generator(device=self.device).manual_seed(seed+3)
             u=torch.rand(ix.shape,device=self.device,dtype=torch.float64,generator=gen) if served else \
-                (torch.as_tensor(ix,device=self.device,dtype=torch.float64)+.5)/len(C.CENTRES)
+                (torch.as_tensor(ix,device=self.device,dtype=torch.float64)+.5)/len(M.CENTRES)
             choice,prob=self.rollout(data,prefix,carry,belief,record,u,
-                                     self.cfg["edm"]["shortcut"]["context_signal"],seed+4,credit)
+                                     self.cfg["shortcut"]["context_signal"],seed+4,credit)
             choice,prob=choice.cpu().numpy(),prob.cpu().numpy()
             if not served and not np.array_equal(choice,ix):
                 raise RuntimeError("A shadow eye changed the uniform fixation tape")
         else:
             choice=ix
-            prob=np.full(ix.shape,1/len(C.CENTRES),dtype=np.float32)
+            prob=np.full(ix.shape,1/len(M.CENTRES),dtype=np.float32)
         if served:
-            fix=C.CENTRES[choice].numpy()
+            fix=M.CENTRES[choice].numpy()
             chunk["fixation"][:,prefix:]=fix
             for i,hist in enumerate(streams.hist):
                 streams.hist[i]=[(*row[:3],*map(int,fix[i,-len(hist)+j])) for j,row in enumerate(hist)]
@@ -216,7 +228,8 @@ class Controller:
                                     head_updates=self.updates,loss=loss))+"\n")
 
     def fit(self,rows,steps,gen,initialize=False,replay=None):
-        """Fit normalized joint outcome and future visual credit with equal weight."""
+        """Fit normalized joint outcome and future visual credit with equal weight. The scale stays the bootstrap's: both
+        credits grow together with the world, and refitting at their current scale gained nothing (20261222_saccade_audit)."""
         def tensors(cohort):
             x,y=(z.to(self.device).float() for z in cohort)
             return x,y-y.mean(1,keepdim=True)
@@ -238,13 +251,14 @@ class Controller:
             pred=self.candidate(features[i])
             return ((pred-pred.mean(1,keepdim=True)-labels[i])**2).mean()
 
+        batch=self.settings["batch"]
         for _ in range(steps):
-            loss=sample_loss(x,target,32 if replay is None else 16)
+            loss=sample_loss(x,target,batch if replay is None else batch//2)
             if replay is not None:
-                loss=.5*(loss+sample_loss(old_x,old_target,16))
+                loss=.5*(loss+sample_loss(old_x,old_target,batch//2))
             self.opt.zero_grad(set_to_none=True)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(self.candidate.parameters(),1.0,error_if_nonfinite=True)
+            torch.nn.utils.clip_grad_norm_(self.candidate.parameters(),self.settings["grad_clip"],error_if_nonfinite=True)
             self.opt.step()
         self.updates+=steps
         self.version+=1
@@ -273,15 +287,17 @@ def qualify(model,eye,episodes):
     the candidate at the inference share, and uniform. Reciprocal pairs (Codex's review, 20261211_ap1_review): each
     pair's two independent tapes are scored in both assignments, the warm-up, diffusion noise and visual probe held, so
     a neutral eye cancels exactly. Scored per look: the forecasts of the next reward and of continuation; at the last
-    look, the teacher's future visual credit for a probe window the arms share (gaze_credit.scores). Neither arm reads
-    the place memory: the visual credit is the store-free diagnostic, labelled as such. The ordinary visual guard reads
-    interior windows (an ending window's last look forecasts a terminal frame, logged as ending_visual). Returns per
-    cohort the mean candidate-minus-uniform difference and its one-sided 95% lower bound, resampling episodes, and the
-    panel's census."""
+    look, the teacher's future visual credit for a probe window the arms share (gaze_credit.scores). In every arm the
+    denoiser reads no store, and Mamba's association holds only what the window itself showed. The visual guard reads
+    interior windows (an ending window's last look forecasts a terminal frame, logged as ending_visual). Once a head is
+    served it runs too, on the candidate's tapes, so the two heads differ only by their weights. Returns per cohort the
+    mean difference and its one-sided 95% bounds, resampling episodes: candidate minus uniform, served minus uniform
+    and candidate minus served (None before the first release), and the panel's census."""
     r,cfg,dev,den=eye.settings["release"],eye.cfg,eye.device,model.denoiser
+    share=eye.settings["inference_share"]
     warm,n=r["warm"],cfg["data"]["streams"]
     L=warm+r["looks"]+1
-    tc=cfg["edm"]["shortcut"]["context_signal"]
+    tc=cfg["shortcut"]["context_signal"]
     tau,code=tc/den.k_max,M.shortcut_code(tc,den.k_max.bit_length()-1,den.k_max)
     rng=np.random.default_rng(r["seed"])
     roots=[]                                                            # (episode, last frame, ending window)
@@ -294,25 +310,26 @@ def qualify(model,eye,episodes):
     roots=np.array(roots[:census["kept"]])
     autocast=torch.autocast(dev.type,torch.bfloat16,enabled=cfg["p1"]["precision"]=="bf16_autocast")
     fields=("reward","terminated","action")
-    served,share=deepcopy(eye.published.state_dict()),eye.mixture.clone()
+    served,mixture=deepcopy(eye.published.state_dict()),eye.mixture.clone()
+    heads=[(0.,None,0),(share,deepcopy(eye.candidate.state_dict()),1),(0.,None,1),(share,None,0)]
+    if eye.served_version:                                              # the served head on the same tapes
+        heads+=[(share,served,1),(share,None,0)]
     rows=[]
     try:
-        eye.published.load_state_dict(eye.candidate.state_dict())
         for pair in range(r["draws"]//2):
             for b in range(0,len(roots),n):
                 batch,seed=roots[b:b+n],r["seed"]*1_000_003+pair*10_007+b
                 look=D.fixation_prior(np.random.default_rng(seed),(n,L))
                 recs=[[(int(e),j+1,t,*xy) for t,xy in zip(range(end-L+1,end+1),look[j])] for j,(e,end,_) in enumerate(batch)]
-                d={k:torch.as_tensor(v,device=dev) for k,v in D.gather(episodes,recs,sensor=cfg["memory"]["sensor"]).items()
-                   if k!="target"}
+                d={k:torch.as_tensor(v,device=dev) for k,v in D.gather(episodes,recs,cfg["memory"]["sensor"]).items()}
                 d["first"][:,0]=True
                 gen=torch.Generator(device=dev).manual_seed(seed)
                 tapes=torch.rand((2,n,L-warm),dtype=torch.float64,device=dev,generator=gen)
-                probe=torch.randint(len(C.CENTRES),(n,),device=dev,generator=gen)
+                probe=torch.randint(len(M.CENTRES),(n,),device=dev,generator=gen)
                 with autocast:
                     p,v=model.perception.periphery(d["frames"])
                     g=model.perception.sharp(M.crop(d["frames"][:,:warm],d["fixation"][:,:warm]).flatten(0,1)).unflatten(0,(n,warm))
-                    reads,rs=model.record.scan(model.record.input(p),d["first"],model.record.zero(n,dev))
+                    reads,rs=model.record.scan(p,d["first"],model.record.zero(n,dev))
                     emb=model.belief.percept_embed(M.Percept(p[:,:warm],g,v[:,:warm],d["fixation"][:,:warm]),rs[:,:warm])
                     y,carry=model.belief(model.belief.tokens(emb,*(d[k][:,:warm] for k in fields)),model.belief.initial(n,dev))
                 belief=torch.zeros(n,warm+1,y.shape[-1],device=dev)
@@ -323,8 +340,10 @@ def qualify(model,eye,episodes):
                 pc,vc,ng=noise
                 t,past=L-2,slice(L-10,L-2)
                 rw,end=d["reward"][:,warm+1:],d["terminated"][:,warm+1:]
-                arm=[]                                                  # uniform A, candidate B, uniform B, candidate A
-                for share_,tape in zip((0.,eye.settings["inference_share"])*2,tapes[[0,1,1,0]]):
+                arm=[]                          # uniform A, candidate B, uniform B, candidate A (+ served B, served A)
+                for share_,head,tape in ((s,h,tapes[i]) for s,h,i in heads):
+                    if head is not None:
+                        eye.published.load_state_dict(head)
                     eye.mixture.fill_(share_)
                     audit=Trace(t)
                     choice,_=eye.rollout(d,warm,carry,belief,model.record.zero(n,dev),tape,tc,seed,audit)
@@ -337,21 +356,24 @@ def qualify(model,eye,episodes):
                         fine=model.perception.sharp(M.crop(d["frames"][:,past],xy).flatten(0,1)).unflatten(0,(n,8))
                         cache=GC.prefix_cache(den,(pc[:,past],tau*fine+ng[:,past],vc[:,past]),
                                               torch.full_like(d["prev_action"][:,past],code),d["prev_action"][:,past],
-                                              (model.belief.memory(b_[:,-10:-2]),reads[:,past]),xy,None,d["position"][:,past])
+                                              (model.belief.memory(b_[:,-10:-2]),reads[:,past]),xy,d["position"][:,past])
                         idx=torch.arange(n,device=dev)
                         visual=GC.scores(model,cfg,M.Percept(p,ng,v,d["fixation"]),d,reads,rs,idx,torch.full_like(idx,t),
                                          choice[:,-1:],probe,seed,(pc[:,t:t+1],ng[:,t:t+1],vc[:,t:t+1]),
                                          (model.belief.memory(b_[:,-2:-1]),reads[:,t:t+1]),cache,audit.carry)[:,0,1]
                     arm.append((lp,cl,visual.float()))
-                for u_,c_ in ((arm[0],arm[1]),(arm[2],arm[3])):
-                    rows.append(dict(episode=batch[:,0],ending=batch[:,2]==1,reward=rw.cpu().numpy(),end=end.cpu().numpy(),
-                                     **{k:(c-u).cpu().numpy() for k,c,u in zip(("lp","cl","visual"),c_,u_)}))
+                for j,(u_,c_) in enumerate(((arm[0],arm[1]),(arm[2],arm[3]))):
+                    row=dict(episode=batch[:,0],ending=batch[:,2]==1,reward=rw.cpu().numpy(),end=end.cpu().numpy(),
+                             **{k:(c-u).cpu().numpy() for k,c,u in zip(("lp","cl","visual"),c_,u_)})
+                    if len(arm)>4:
+                        row.update({"served_"+k:(s-u).cpu().numpy() for k,s,u in zip(("lp","cl","visual"),arm[4+j],u_)})
+                    rows.append(row)
     finally:
         eye.published.load_state_dict(served)
-        eye.mixture.copy_(share)
+        eye.mixture.copy_(mixture)
     cat=lambda k:np.concatenate([q[k] for q in rows])
-    games,lp,cl,rw,end=cat("episode"),cat("lp"),cat("cl"),cat("reward"),cat("end")
-    each=np.repeat(games,lp.shape[1])
+    games,rw,end,ending=cat("episode"),cat("reward"),cat("end"),cat("ending")
+    each,alive=np.repeat(games,rw.shape[1]),~end
 
     def lower(values,ids,keep):
         values,ids=values.reshape(-1)[keep.reshape(-1)],ids[keep.reshape(-1)]
@@ -360,9 +382,15 @@ def qualify(model,eye,episodes):
             return None
         sums,counts=np.bincount(inv,values,len(u)),np.bincount(inv,minlength=len(u))
         pick=np.random.default_rng(r["seed"]).integers(len(u),size=(r["bootstrap"],len(u)))
-        return dict(mean=float(values.mean()),lower=float(np.quantile(sums[pick].sum(1)/counts[pick].sum(1),.05)),
-                    episodes=len(u),events=len(values))
-    alive,ending=~end,cat("ending")
-    return dict(visual=lower(cat("visual"),games,~ending),ending_visual=lower(cat("visual"),games,ending),
-                reward=lower(lp,each,alive&(rw==0)),changed_reward=lower(lp,each,alive&(rw!=0)),
-                continued=lower(cl,each,alive),termination=lower(cl,each,end),census=census)
+        low,high=np.quantile(sums[pick].sum(1)/counts[pick].sum(1),[.05,.95])
+        return dict(mean=float(values.mean()),lower=float(low),upper=float(high),episodes=len(u),events=len(values))
+
+    def cohorts(lp,cl,visual):
+        return dict(visual=lower(visual,games,~ending),ending_visual=lower(visual,games,ending),
+                    reward=lower(lp,each,alive&(rw==0)),changed_reward=lower(lp,each,alive&(rw!=0)),
+                    continued=lower(cl,each,alive),termination=lower(cl,each,end))
+    c=[cat(k) for k in ("lp","cl","visual")]
+    if "served_lp" not in rows[0]:
+        return dict(candidate=cohorts(*c),served=None,versus=None,census=census)
+    s=[cat("served_"+k) for k in ("lp","cl","visual")]
+    return dict(candidate=cohorts(*c),served=cohorts(*s),versus=cohorts(*(a-b for a,b in zip(c,s))),census=census)

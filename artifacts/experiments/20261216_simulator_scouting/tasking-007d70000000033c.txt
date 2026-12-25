@@ -1,0 +1,1802 @@
+# carb.tasking scheduler state dump (best-effort; captured on the crash/dump path).
+schema = "carb.tasking.state-dump"
+version = 1
+pid = 8028
+unique_id = "007d70000000033c"
+
+[scheduler]
+thread_count = 16
+worker_idle = 0
+worker_running = 12
+timer_thread_alive = true
+timer_thread_tid = 8153
+total_tasks = 133
+counts = { pending = 119, new = 0, running = 12, waiting = 2, finished = 0 }
+runnable_queue = { low = 0, medium = 0, high = 0, critical = 0, resume = 0 }
+
+[[worker]]
+slot = 0
+tid = 8109
+state = "running"
+current_task = 0x600000849
+
+[[worker]]
+slot = 1
+tid = 8110
+state = "searching"
+current_task = 0x0
+
+[[worker]]
+slot = 2
+tid = 8111
+state = "running"
+current_task = 0x60000087c
+
+[[worker]]
+slot = 3
+tid = 8112
+state = "running"
+current_task = 0x600000869
+
+[[worker]]
+slot = 4
+tid = 8113
+state = "running"
+current_task = 0x600000878
+
+[[worker]]
+slot = 5
+tid = 8114
+state = "running"
+current_task = 0x600000874
+
+[[worker]]
+slot = 6
+tid = 8115
+state = "running"
+current_task = 0x600000807
+
+[[worker]]
+slot = 7
+tid = 8116
+state = "searching"
+current_task = 0x0
+
+[[worker]]
+slot = 8
+tid = 8117
+state = "running"
+current_task = 0x60000085a
+
+[[worker]]
+slot = 9
+tid = 8118
+state = "running"
+current_task = 0x60000085e
+
+[[worker]]
+slot = 10
+tid = 8119
+state = "searching"
+current_task = 0x0
+
+[[worker]]
+slot = 11
+tid = 8120
+state = "running"
+current_task = 0x60000084b
+
+[[worker]]
+slot = 12
+tid = 8121
+state = "running"
+current_task = 0x600000810
+
+[[worker]]
+slot = 13
+tid = 8122
+state = "searching"
+current_task = 0x0
+
+[[worker]]
+slot = 14
+tid = 8123
+state = "running"
+current_task = 0x60000081b
+
+[[worker]]
+slot = 15
+tid = 8124
+state = "running"
+current_task = 0x500000829
+
+[[task]]
+context = 0x1000000cf
+pointer = 0x7efcf4054f80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683d7460
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000d0
+pointer = 0x7efcf4055080
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcf6f7b560
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000d2
+pointer = 0x7efcf4055280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea6a67c1d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000d3
+pointer = 0x7efcf4055380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683ce490
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000d6
+pointer = 0x7efcf4055680
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea6b69b290
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000d7
+pointer = 0x7efcf4055780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683d8c90
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000d9
+pointer = 0x7efcf4055980
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea68b62170
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000de
+pointer = 0x7efcf4055e80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683d3b90
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000df
+pointer = 0x7efcf4055f80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea6a45a4d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000e1
+pointer = 0x7efcf4056180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683cc630
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000e4
+pointer = 0x7efcf4056480
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcf6f7b890
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000e5
+pointer = 0x7efcf4056580
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683d0e00
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000e7
+pointer = 0x7efcf4056780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683ca560
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000e9
+pointer = 0x7efcf4056980
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683cf0c0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000000ea
+pointer = 0x7efcf4056a80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683c86a0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000245
+pointer = 0x7efcfc054580
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcfe835f90
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000246
+pointer = 0x7efcfc054680
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcfedcd250
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000248
+pointer = 0x7efcfc054880
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcfdb57dd0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000024b
+pointer = 0x7efcfc054b80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcfe2ee0d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000024c
+pointer = 0x7efcfc054c80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcfe836010
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000024e
+pointer = 0x7efcfc054e80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcff18d9d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000250
+pointer = 0x7efcfc055080
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcff2255c0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000251
+pointer = 0x7efcfc055180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efcff225a50
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000003b0
+pointer = 0x7efd04063080
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd0607f8f0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000003b1
+pointer = 0x7efd04063180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd0529e3d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000003b3
+pointer = 0x7efd04063380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd04009fd0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000003b4
+pointer = 0x7efd04063480
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd1e57e710
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000003b7
+pointer = 0x7efd04063780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd044f2750
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000003b8
+pointer = 0x7efd04063880
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd040bd610
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000003ba
+pointer = 0x7efd04063a80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd0607c9d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005a2
+pointer = 0x7efd64012280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd65219c20
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005a3
+pointer = 0x7efd64012380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd65219da0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005a5
+pointer = 0x7efd64012580
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd652a9970
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005a6
+pointer = 0x7efd64012680
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd652a9bb0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005a9
+pointer = 0x7efd64012980
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd652a9cb0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005aa
+pointer = 0x7efd64012a80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd65a03020
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005ac
+pointer = 0x7efd64012c80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd652a8f20
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005b1
+pointer = 0x7efd64013180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd652a95e0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005b2
+pointer = 0x7efd64013280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd661dd9d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005b4
+pointer = 0x7efd64013480
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd661ddde0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005b7
+pointer = 0x7efd64013780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd661de220
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005b8
+pointer = 0x7efd64013880
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd661de660
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005ba
+pointer = 0x7efd64013a80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd660ae090
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005bc
+pointer = 0x7efd64013c80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd660ae4d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000005bd
+pointer = 0x7efd64013d80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd660ae910
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006cf
+pointer = 0x7efcf4074f80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd16877ee0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006d0
+pointer = 0x7efcf4075080
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd1764ee30
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006d2
+pointer = 0x7efcf4075280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd16878b10
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006d3
+pointer = 0x7efcf4075380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea6a812710
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006d6
+pointer = 0x7efcf4075680
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7efd178fb2b0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006d7
+pointer = 0x7efcf4075780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea6afb4dd0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006d9
+pointer = 0x7efcf4075980
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea699316e0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006de
+pointer = 0x7efcf4075e80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683c97d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006df
+pointer = 0x7efcf4075f80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683cf210
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006e1
+pointer = 0x7efcf4076180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683dd5d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006e4
+pointer = 0x7efcf4076480
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683d0c50
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006e5
+pointer = 0x7efcf4076580
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683c8750
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006e7
+pointer = 0x7efcf4076780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea6ba1e1d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006e9
+pointer = 0x7efcf4076980
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea6a3d09d0
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000006ea
+pointer = 0x7efcf4076a80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x7eea683ca810
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000801
+pointer = 0x11f90180
+state = "waiting"
+priority = "medium"
+flags = 0xb0000000
+task_fn = 0x7efc5df3abf0
+task_arg = 0x138df120
+name = "ResourceAllocator::garbageCollectionThread"
+
+[[task]]
+context = 0x100000802
+pointer = 0x11f90280
+state = "waiting"
+priority = "medium"
+flags = 0xb0000000
+task_fn = 0x7efc5d9b38e0
+task_arg = 0x18487980
+name = "MemoryBudgetManager::budgetTask"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x18488080
+
+[[task]]
+context = 0x600000803
+pointer = 0x11f90380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22af8180
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000807
+pointer = 0x11f90780
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2257ee00
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x600000808
+pointer = 0x11f90880
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22d3f8f0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000810
+pointer = 0x11f91080
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x230835f0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x600000811
+pointer = 0x11f91180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x229d0b50
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000812
+pointer = 0x11f91280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x230972f0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000813
+pointer = 0x11f91380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x1a6feae0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000817
+pointer = 0x11f91780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x226bff90
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000819
+pointer = 0x11f91980
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x233235d0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x60000081b
+pointer = 0x11f91b80
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2293e7f0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x600000822
+pointer = 0x11f92280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22b945f0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x500000829
+pointer = 0x11f92980
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2314f2c0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x60000082b
+pointer = 0x11f92b80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22a32c90
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x60000082d
+pointer = 0x11f92d80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x1a6994e0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x60000082e
+pointer = 0x11f92e80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x228f8390
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x500000832
+pointer = 0x11f93280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22b04240
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000833
+pointer = 0x11f93380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22cf1e60
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x500000837
+pointer = 0x11f93780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2269a2e0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x60000083a
+pointer = 0x11f93a80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23144320
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x60000083f
+pointer = 0x11f93f80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22f10240
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000840
+pointer = 0x11f94080
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22a88be0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000843
+pointer = 0x11f94380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22e17180
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000847
+pointer = 0x11f94780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2150f2a0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000849
+pointer = 0x11f94980
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x230b6eb0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x60000084b
+pointer = 0x11f94b80
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22f2dde0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x700000855
+pointer = 0x11f95580
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x1d058420
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000857
+pointer = 0x11f95780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22931950
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000858
+pointer = 0x11f95880
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22d9bbb0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x60000085a
+pointer = 0x11f95a80
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23131ec0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x60000085e
+pointer = 0x11f95e80
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23160e40
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x600000863
+pointer = 0x11f96380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x226320a0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000864
+pointer = 0x11f96480
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x257c2890
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000866
+pointer = 0x11f96680
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22f41080
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000869
+pointer = 0x11f96980
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2269b4c0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x60000086a
+pointer = 0x11f96a80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x1ce0c5a0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x60000086d
+pointer = 0x11f96d80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23063970
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x70000086f
+pointer = 0x11f96f80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22dcffe0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x500000870
+pointer = 0x11f97080
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23173760
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000872
+pointer = 0x11f97280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22c5ebe0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000873
+pointer = 0x11f97380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22e34b90
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000874
+pointer = 0x11f97480
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23182ee0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x600000875
+pointer = 0x11f97580
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x21c1ab60
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x600000878
+pointer = 0x11f97880
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23349a10
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x60000087c
+pointer = 0x11f97c80
+state = "running"
+priority = "low"
+flags = 0xa0000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22a4a2f0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+
+[[task]]
+context = 0x100000880
+pointer = 0x259e0080
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23125980
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000881
+pointer = 0x259e0180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2267bb40
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000882
+pointer = 0x259e0280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x23343230
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000883
+pointer = 0x259e0380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x233b6400
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000884
+pointer = 0x259e0480
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22a21aa0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000885
+pointer = 0x259e0580
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x228425f0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000886
+pointer = 0x259e0680
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2290f280
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000887
+pointer = 0x259e0780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x230ca6f0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000888
+pointer = 0x259e0880
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2150cbe0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000889
+pointer = 0x259e0980
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22f24c60
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000088a
+pointer = 0x259e0a80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22da1660
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000088b
+pointer = 0x259e0b80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22f43e60
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000088c
+pointer = 0x259e0c80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x233d03a0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000088d
+pointer = 0x259e0d80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x231124e0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000088e
+pointer = 0x259e0e80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22e1b520
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000088f
+pointer = 0x259e0f80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22c623a0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000890
+pointer = 0x259e1080
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2336b660
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000891
+pointer = 0x259e1180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22a37ea0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000892
+pointer = 0x259e1280
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x2299de20
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000893
+pointer = 0x259e1380
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x225824e0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000894
+pointer = 0x259e1480
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x22c86560
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000895
+pointer = 0x259e1580
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x215d30e0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000896
+pointer = 0x259e1680
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x1d069f20
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x100000897
+pointer = 0x259e1780
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9eeaf0
+task_arg = 0x1c6c0ae0
+name = "PsoRaytracing::buildShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000089d
+pointer = 0x259e1d80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x22cd5710
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x10000089f
+pointer = 0x259e1f80
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x1855d390
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+
+[[task]]
+context = 0x1000008a1
+pointer = 0x259e2180
+state = "pending"
+priority = "low"
+flags = 0x00000000
+task_fn = 0x7efc5d9ef1d0
+task_arg = 0x232e3490
+name = "PsoRaytracing::buildOnDemandShaderGroupPipeline"
+[[task.waiting_on]]
+type = "semaphore"
+addr = 0x22626500
+

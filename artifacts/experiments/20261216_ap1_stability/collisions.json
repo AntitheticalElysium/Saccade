@@ -1,0 +1,1504 @@
+{
+ "sample": {
+  "all": {
+   "n": 967,
+   "mean_occupancy": {
+    "n": 967,
+    "episodes": 187,
+    "mean": 0.01964839710444674,
+    "reference": 0.03707403165824646,
+    "difference": -0.017425634553799706,
+    "ci95": [
+     -0.025207686714959293,
+     -0.00924762100530609
+    ]
+   },
+   "motion": {
+    "n": 967,
+    "episodes": 187,
+    "mean": 0.749741468459152,
+    "reference": 0.7648190356931944,
+    "difference": -0.01507756723404248,
+    "ci95": [
+     -0.03149861115774368,
+     0.0010196577234993075
+    ]
+   },
+   "accuracy": {
+    "n": 967,
+    "episodes": 187,
+    "mean": 0.9152016546018614,
+    "ci95": [
+     0.8968848180719656,
+     0.9313141145057129
+    ]
+   },
+   "real_occupancy": {
+    "n": 967,
+    "episodes": 187,
+    "mean": 0.03205791106514995,
+    "ci95": [
+     0.020770897718457956,
+     0.04485301628647858
+    ]
+   },
+   "real_motion": {
+    "n": 967,
+    "episodes": 187,
+    "mean": 0.7683557394002068,
+    "ci95": [
+     0.7198253534764788,
+     0.8118893227350904
+    ]
+   },
+   "camera_errors_with_mob_absent": 22,
+   "camera_errors_with_mob_added": 9,
+   "ghost_move": 1,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    9,
+    7,
+    6
+   ],
+   "gained_per_type": [
+    7,
+    2,
+    0
+   ]
+  },
+  "confirmed_open": {
+   "n": 504,
+   "mean_occupancy": {
+    "n": 504,
+    "episodes": 128,
+    "mean": 0.0,
+    "reference": 0.0,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "motion": {
+    "n": 504,
+    "episodes": 128,
+    "mean": 0.9523809523809523,
+    "reference": 1.0,
+    "difference": -0.047619047619047616,
+    "ci95": [
+     -0.0672482018495262,
+     -0.03105469690403968
+    ]
+   },
+   "accuracy": {
+    "n": 504,
+    "episodes": 128,
+    "mean": 0.9523809523809523,
+    "ci95": [
+     0.9327517981504738,
+     0.9689453030959604
+    ]
+   },
+   "real_occupancy": {
+    "n": 504,
+    "episodes": 128,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_motion": {
+    "n": 504,
+    "episodes": 128,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "confirmed_block": {
+   "n": 181,
+   "mean_occupancy": {
+    "n": 181,
+    "episodes": 88,
+    "mean": 0.016574585635359115,
+    "reference": 0.019840899880008415,
+    "difference": -0.003266314244649301,
+    "ci95": [
+     -0.012835326068553804,
+     0.00823331795146865
+    ]
+   },
+   "motion": {
+    "n": 181,
+    "episodes": 88,
+    "mean": 0.06077348066298342,
+    "reference": 0.0,
+    "difference": 0.06077348066298342,
+    "ci95": [
+     0.02793231129011303,
+     0.10106532393019363
+    ]
+   },
+   "accuracy": {
+    "n": 181,
+    "episodes": 88,
+    "mean": 0.9392265193370166,
+    "ci95": [
+     0.8989346760698064,
+     0.9720676887098869
+    ]
+   },
+   "real_occupancy": {
+    "n": 181,
+    "episodes": 88,
+    "mean": 0.016574585635359115,
+    "ci95": [
+     0.0,
+     0.03826910794123899
+    ]
+   },
+   "real_motion": {
+    "n": 181,
+    "episodes": 88,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 1,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    1,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "mobile": {
+   "n": 288,
+   "mean_occupancy": {
+    "n": 288,
+    "episodes": 121,
+    "mean": 0.05555555555555555,
+    "reference": 0.10824636585943542,
+    "difference": -0.05269081030387987,
+    "ci95": [
+     -0.07520172106303094,
+     -0.02858602348589414
+    ]
+   },
+   "motion": {
+    "n": 288,
+    "episodes": 121,
+    "mean": 0.7638888888888888,
+    "reference": 0.7565952710110453,
+    "difference": 0.007293617877843538,
+    "ci95": [
+     -0.026437471777414775,
+     0.04151698022783573
+    ]
+   },
+   "accuracy": {
+    "n": 288,
+    "episodes": 121,
+    "mean": 0.84375,
+    "ci95": [
+     0.7999832775919733,
+     0.8813124707168515
+    ]
+   },
+   "real_occupancy": {
+    "n": 288,
+    "episodes": 121,
+    "mean": 0.10069444444444445,
+    "ci95": [
+     0.06707317073170732,
+     0.13954030044778273
+    ]
+   },
+   "real_motion": {
+    "n": 288,
+    "episodes": 121,
+    "mean": 0.7604166666666666,
+    "ci95": [
+     0.6877196501973372,
+     0.8280701754385965
+    ]
+   },
+   "camera_errors_with_mob_absent": 22,
+   "camera_errors_with_mob_added": 8,
+   "ghost_move": 1,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    9,
+    7,
+    6
+   ],
+   "gained_per_type": [
+    7,
+    1,
+    0
+   ]
+  },
+  "missing_in_dream": {
+   "n": 24,
+   "mean_occupancy": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 0.0,
+    "reference": 0.2721014525784496,
+    "difference": -0.2721014525784496,
+    "ci95": [
+     -0.35653896522270384,
+     -0.19496214755914676
+    ]
+   },
+   "motion": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 0.9166666666666666,
+    "reference": 0.6224297974215504,
+    "difference": 0.2942368692451163,
+    "ci95": [
+     0.15381544012654344,
+     0.4295812607532246
+    ]
+   },
+   "accuracy": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 0.08333333333333333,
+    "ci95": [
+     0.0,
+     0.20838815789473655
+    ]
+   },
+   "real_occupancy": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_motion": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 22,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    9,
+    7,
+    6
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "extra_in_dream": {
+   "n": 12,
+   "mean_occupancy": {
+    "n": 12,
+    "episodes": 12,
+    "mean": 1.0,
+    "reference": 0.32490064642549243,
+    "difference": 0.6750993535745075,
+    "ci95": [
+     0.5712597196364758,
+     0.7736635785686392
+    ]
+   },
+   "motion": {
+    "n": 12,
+    "episodes": 12,
+    "mean": 0.08333333333333333,
+    "reference": 0.546387030879472,
+    "difference": -0.46305369754613873,
+    "ci95": [
+     -0.6721157971142321,
+     -0.24003345442126192
+    ]
+   },
+   "accuracy": {
+    "n": 12,
+    "episodes": 12,
+    "mean": 0.25,
+    "ci95": [
+     0.0,
+     0.5333333333333333
+    ]
+   },
+   "real_occupancy": {
+    "n": 12,
+    "episodes": 12,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_motion": {
+    "n": 12,
+    "episodes": 12,
+    "mean": 0.8333333333333334,
+    "ci95": [
+     0.6,
+     1.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 9,
+   "ghost_move": 1,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    7,
+    2,
+    0
+   ]
+  },
+  "misses": {
+   "n": 85,
+   "mean_occupancy": {
+    "n": 85,
+    "episodes": 85,
+    "mean": 0.10588235294117647,
+    "reference": 0.12777885232917816,
+    "difference": -0.021896499388001697,
+    "ci95": [
+     -0.08065021948741624,
+     0.04173356751902709
+    ]
+   },
+   "motion": {
+    "n": 85,
+    "episodes": 85,
+    "mean": 0.3764705882352941,
+    "reference": 0.7343396271380804,
+    "difference": -0.35786903890278626,
+    "ci95": [
+     -0.5178290732599441,
+     -0.18939296754239476
+    ]
+   },
+   "accuracy": {
+    "n": 85,
+    "episodes": 85,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 85,
+    "episodes": 85,
+    "mean": 0.25882352941176473,
+    "ci95": [
+     0.16666666666666666,
+     0.3544405879951
+    ]
+   },
+   "real_motion": {
+    "n": 85,
+    "episodes": 85,
+    "mean": 0.6235294117647059,
+    "ci95": [
+     0.5168539325842697,
+     0.7282642243692968
+    ]
+   },
+   "camera_errors_with_mob_absent": 22,
+   "camera_errors_with_mob_added": 9,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    9,
+    7,
+    6
+   ],
+   "gained_per_type": [
+    7,
+    2,
+    0
+   ]
+  },
+  "unsupported": {
+   "n": 39,
+   "mean_occupancy": {
+    "n": 39,
+    "episodes": 39,
+    "mean": 0.0,
+    "reference": 0.0028044871794871795,
+    "difference": -0.0028044871794871795,
+    "ci95": [
+     -0.007133394798136646,
+     0.0
+    ]
+   },
+   "motion": {
+    "n": 39,
+    "episodes": 39,
+    "mean": 0.28205128205128205,
+    "reference": 0.717948717948718,
+    "difference": -0.4358974358974359,
+    "ci95": [
+     -0.7142857142857143,
+     -0.13513513513513514
+    ]
+   },
+   "accuracy": {
+    "n": 39,
+    "episodes": 39,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 39,
+    "episodes": 39,
+    "mean": 0.02564102564102564,
+    "ci95": [
+     0.0,
+     0.08333333333333333
+    ]
+   },
+   "real_motion": {
+    "n": 39,
+    "episodes": 39,
+    "mean": 0.717948717948718,
+    "ci95": [
+     0.5675675675675675,
+     0.8571428571428571
+    ]
+   },
+   "camera_errors_with_mob_absent": 1,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    1,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "prior": {
+  "all": {
+   "n": 954,
+   "mean_occupancy": {
+    "n": 954,
+    "episodes": 187,
+    "mean": 0.0220125786163522,
+    "reference": 0.03736221808230361,
+    "difference": -0.015349639465951411,
+    "ci95": [
+     -0.023359107289255856,
+     -0.006996326078429008
+    ]
+   },
+   "motion": {
+    "n": 954,
+    "episodes": 187,
+    "mean": 0.7473794549266247,
+    "reference": 0.7632289029472318,
+    "difference": -0.015849448020607004,
+    "ci95": [
+     -0.033457961010548855,
+     0.0005173933629412673
+    ]
+   },
+   "accuracy": {
+    "n": 954,
+    "episodes": 187,
+    "mean": 0.9067085953878407,
+    "ci95": [
+     0.8878821339098802,
+     0.9235920640293185
+    ]
+   },
+   "real_occupancy": {
+    "n": 954,
+    "episodes": 187,
+    "mean": 0.033542976939203356,
+    "ci95": [
+     0.02213057906557582,
+     0.046610718363045575
+    ]
+   },
+   "real_motion": {
+    "n": 954,
+    "episodes": 187,
+    "mean": 0.7651991614255765,
+    "ci95": [
+     0.7177916221025651,
+     0.8078211548122579
+    ]
+   },
+   "camera_errors_with_mob_absent": 23,
+   "camera_errors_with_mob_added": 10,
+   "ghost_move": 1,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    10,
+    7,
+    6
+   ],
+   "gained_per_type": [
+    7,
+    3,
+    0
+   ]
+  },
+  "confirmed_open": {
+   "n": 500,
+   "mean_occupancy": {
+    "n": 500,
+    "episodes": 128,
+    "mean": 0.0,
+    "reference": 0.0,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "motion": {
+    "n": 500,
+    "episodes": 128,
+    "mean": 0.948,
+    "reference": 1.0,
+    "difference": -0.052,
+    "ci95": [
+     -0.07158437717567047,
+     -0.03427319456553328
+    ]
+   },
+   "accuracy": {
+    "n": 500,
+    "episodes": 128,
+    "mean": 0.948,
+    "ci95": [
+     0.9284156228243295,
+     0.9657268054344667
+    ]
+   },
+   "real_occupancy": {
+    "n": 500,
+    "episodes": 128,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_motion": {
+    "n": 500,
+    "episodes": 128,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "confirmed_block": {
+   "n": 179,
+   "mean_occupancy": {
+    "n": 179,
+    "episodes": 88,
+    "mean": 0.01675977653631285,
+    "reference": 0.02006258591218728,
+    "difference": -0.003302809375874433,
+    "ci95": [
+     -0.012871300226261737,
+     0.008484151637628563
+    ]
+   },
+   "motion": {
+    "n": 179,
+    "episodes": 88,
+    "mean": 0.07262569832402235,
+    "reference": 0.0,
+    "difference": 0.07262569832402235,
+    "ci95": [
+     0.03749417701863354,
+     0.11511483121195348
+    ]
+   },
+   "accuracy": {
+    "n": 179,
+    "episodes": 88,
+    "mean": 0.9273743016759777,
+    "ci95": [
+     0.8848851687880466,
+     0.9625058229813664
+    ]
+   },
+   "real_occupancy": {
+    "n": 179,
+    "episodes": 88,
+    "mean": 0.01675977653631285,
+    "ci95": [
+     0.0,
+     0.03848039215686264
+    ]
+   },
+   "real_motion": {
+    "n": 179,
+    "episodes": 88,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 1,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    1,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "mobile": {
+   "n": 281,
+   "mean_occupancy": {
+    "n": 281,
+    "episodes": 119,
+    "mean": 0.06405693950177936,
+    "reference": 0.10901988423906547,
+    "difference": -0.04496294473728611,
+    "ci95": [
+     -0.06898117131906366,
+     -0.01931308700519282
+    ]
+   },
+   "motion": {
+    "n": 281,
+    "episodes": 119,
+    "mean": 0.7580071174377224,
+    "reference": 0.7524548183185803,
+    "difference": 0.005552299119142116,
+    "ci95": [
+     -0.03265931287853958,
+     0.040159578441239095
+    ]
+   },
+   "accuracy": {
+    "n": 281,
+    "episodes": 119,
+    "mean": 0.8362989323843416,
+    "ci95": [
+     0.7911629394289487,
+     0.875
+    ]
+   },
+   "real_occupancy": {
+    "n": 281,
+    "episodes": 119,
+    "mean": 0.10676156583629894,
+    "ci95": [
+     0.0737986682751443,
+     0.14528089761947371
+    ]
+   },
+   "real_motion": {
+    "n": 281,
+    "episodes": 119,
+    "mean": 0.7508896797153025,
+    "ci95": [
+     0.675763033113618,
+     0.8188412633305988
+    ]
+   },
+   "camera_errors_with_mob_absent": 23,
+   "camera_errors_with_mob_added": 9,
+   "ghost_move": 1,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    10,
+    7,
+    6
+   ],
+   "gained_per_type": [
+    7,
+    2,
+    0
+   ]
+  },
+  "missing_in_dream": {
+   "n": 24,
+   "mean_occupancy": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 0.0,
+    "reference": 0.25487315871081145,
+    "difference": -0.25487315871081145,
+    "ci95": [
+     -0.3409812118137062,
+     -0.1756265870650056
+    ]
+   },
+   "motion": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 0.9583333333333334,
+    "reference": 0.6396580912891886,
+    "difference": 0.31867524204414477,
+    "ci95": [
+     0.22014254447319695,
+     0.4308812379379767
+    ]
+   },
+   "accuracy": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 0.041666666666666664,
+    "ci95": [
+     0.0,
+     0.14285714285714285
+    ]
+   },
+   "real_occupancy": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_motion": {
+    "n": 24,
+    "episodes": 24,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 23,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    10,
+    7,
+    6
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "extra_in_dream": {
+   "n": 13,
+   "mean_occupancy": {
+    "n": 13,
+    "episodes": 13,
+    "mean": 1.0,
+    "reference": 0.3166894721278733,
+    "difference": 0.6833105278721268,
+    "ci95": [
+     0.5836466524909805,
+     0.7780110633169441
+    ]
+   },
+   "motion": {
+    "n": 13,
+    "episodes": 13,
+    "mean": 0.07692307692307693,
+    "reference": 0.5644991530767093,
+    "difference": -0.48757607615363247,
+    "ci95": [
+     -0.6758054651424338,
+     -0.2790060245588801
+    ]
+   },
+   "accuracy": {
+    "n": 13,
+    "episodes": 13,
+    "mean": 0.23076923076923078,
+    "ci95": [
+     0.0,
+     0.5
+    ]
+   },
+   "real_occupancy": {
+    "n": 13,
+    "episodes": 13,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_motion": {
+    "n": 13,
+    "episodes": 13,
+    "mean": 0.8461538461538461,
+    "ci95": [
+     0.625,
+     1.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 10,
+   "ghost_move": 1,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    7,
+    3,
+    0
+   ]
+  },
+  "misses": {
+   "n": 92,
+   "mean_occupancy": {
+    "n": 92,
+    "episodes": 92,
+    "mean": 0.10869565217391304,
+    "reference": 0.12454009410392118,
+    "difference": -0.015844441930008137,
+    "ci95": [
+     -0.07258530856072315,
+     0.04645727530855052
+    ]
+   },
+   "motion": {
+    "n": 92,
+    "episodes": 92,
+    "mean": 0.391304347826087,
+    "reference": 0.7190838633748867,
+    "difference": -0.32777951554879964,
+    "ci95": [
+     -0.48088150526816986,
+     -0.17032661392338092
+    ]
+   },
+   "accuracy": {
+    "n": 92,
+    "episodes": 92,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 92,
+    "episodes": 92,
+    "mean": 0.25,
+    "ci95": [
+     0.16325976042590948,
+     0.33755764563106766
+    ]
+   },
+   "real_motion": {
+    "n": 92,
+    "episodes": 92,
+    "mean": 0.6086956521739131,
+    "ci95": [
+     0.5060240963855421,
+     0.7087409364630699
+    ]
+   },
+   "camera_errors_with_mob_absent": 23,
+   "camera_errors_with_mob_added": 10,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    10,
+    7,
+    6
+   ],
+   "gained_per_type": [
+    7,
+    3,
+    0
+   ]
+  },
+  "unsupported": {
+   "n": 44,
+   "mean_occupancy": {
+    "n": 44,
+    "episodes": 44,
+    "mean": 0.0,
+    "reference": 0.01006155303030303,
+    "difference": -0.01006155303030303,
+    "ci95": [
+     -0.027919871794871796,
+     0.0
+    ]
+   },
+   "motion": {
+    "n": 44,
+    "episodes": 44,
+    "mean": 0.3181818181818182,
+    "reference": 0.6818181818181818,
+    "difference": -0.36363636363636365,
+    "ci95": [
+     -0.6363636363636364,
+     -0.08325000000000045
+    ]
+   },
+   "accuracy": {
+    "n": 44,
+    "episodes": 44,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 44,
+    "episodes": 44,
+    "mean": 0.022727272727272728,
+    "ci95": [
+     0.0,
+     0.07317073170731707
+    ]
+   },
+   "real_motion": {
+    "n": 44,
+    "episodes": 44,
+    "mean": 0.6818181818181818,
+    "ci95": [
+     0.5416249999999999,
+     0.8181818181818182
+    ]
+   },
+   "camera_errors_with_mob_absent": 1,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    1,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "sensed": {
+  "all": {
+   "n": 1235,
+   "mean_occupancy": {
+    "n": 1235,
+    "episodes": 190,
+    "mean": 0.022672064777327937,
+    "reference": 0.041740385911842696,
+    "difference": -0.019068321134514763,
+    "ci95": [
+     -0.02761212921536037,
+     -0.009937621342036483
+    ]
+   },
+   "motion": {
+    "n": 1235,
+    "episodes": 190,
+    "mean": 0.7813765182186235,
+    "reference": 0.7697459749405078,
+    "difference": 0.011630543278115638,
+    "ci95": [
+     0.0022055641986513494,
+     0.02311432965788501
+    ]
+   },
+   "accuracy": {
+    "n": 1235,
+    "episodes": 190,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 1235,
+    "episodes": 190,
+    "mean": 0.03562753036437247,
+    "ci95": [
+     0.024587740917146654,
+     0.047699691788487694
+    ]
+   },
+   "real_motion": {
+    "n": 1235,
+    "episodes": 190,
+    "mean": 0.7813765182186235,
+    "ci95": [
+     0.7411325986393772,
+     0.8171059333196734
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 15,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "confirmed_open": {
+   "n": 596,
+   "mean_occupancy": {
+    "n": 596,
+    "episodes": 133,
+    "mean": 0.0,
+    "reference": 0.0,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "motion": {
+    "n": 596,
+    "episodes": 133,
+    "mean": 1.0,
+    "reference": 1.0,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "accuracy": {
+    "n": 596,
+    "episodes": 133,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 596,
+    "episodes": 133,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_motion": {
+    "n": 596,
+    "episodes": 133,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "confirmed_block": {
+   "n": 203,
+   "mean_occupancy": {
+    "n": 203,
+    "episodes": 99,
+    "mean": 0.014778325123152709,
+    "reference": 0.017844595459514893,
+    "difference": -0.003066270336362185,
+    "ci95": [
+     -0.0116212823882057,
+     0.0072317955889306985
+    ]
+   },
+   "motion": {
+    "n": 203,
+    "episodes": 99,
+    "mean": 0.0,
+    "reference": 0.0,
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "accuracy": {
+    "n": 203,
+    "episodes": 99,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 203,
+    "episodes": 99,
+    "mean": 0.014778325123152709,
+    "ci95": [
+     0.0,
+     0.03383308345827077
+    ]
+   },
+   "real_motion": {
+    "n": 203,
+    "episodes": 99,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "mobile": {
+   "n": 355,
+   "mean_occupancy": {
+    "n": 355,
+    "episodes": 136,
+    "mean": 0.05352112676056338,
+    "reference": 0.10660912394560117,
+    "difference": -0.05308799718503778,
+    "ci95": [
+     -0.0732649687851143,
+     -0.03144638515447945
+    ]
+   },
+   "motion": {
+    "n": 355,
+    "episodes": 136,
+    "mean": 0.780281690140845,
+    "reference": 0.7787320524182711,
+    "difference": 0.0015496377225739722,
+    "ci95": [
+     -0.02366300664201155,
+     0.025982218014034122
+    ]
+   },
+   "accuracy": {
+    "n": 355,
+    "episodes": 136,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 355,
+    "episodes": 136,
+    "mean": 0.10140845070422536,
+    "ci95": [
+     0.07105188397129186,
+     0.13411167602929674
+    ]
+   },
+   "real_motion": {
+    "n": 355,
+    "episodes": 136,
+    "mean": 0.780281690140845,
+    "ci95": [
+     0.7189146959459459,
+     0.835449313300104
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 10,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "missing_in_dream": {
+   "n": 36,
+   "mean_occupancy": {
+    "n": 36,
+    "episodes": 32,
+    "mean": 0.0,
+    "reference": 0.27992677858416315,
+    "difference": -0.27992677858416315,
+    "ci95": [
+     -0.35860216340773543,
+     -0.2051505319747861
+    ]
+   },
+   "motion": {
+    "n": 36,
+    "episodes": 32,
+    "mean": 0.0,
+    "reference": 0.6219829436380591,
+    "difference": -0.6219829436380591,
+    "ci95": [
+     -0.7160197905645171,
+     -0.5315279183304447
+    ]
+   },
+   "accuracy": {
+    "n": 36,
+    "episodes": 32,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 36,
+    "episodes": 32,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_motion": {
+    "n": 36,
+    "episodes": 32,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "extra_in_dream": {
+   "n": 20,
+   "mean_occupancy": {
+    "n": 20,
+    "episodes": 15,
+    "mean": 1.0,
+    "reference": 0.2642386334693305,
+    "difference": 0.7357613665306696,
+    "ci95": [
+     0.6443553541862728,
+     0.8065998023420928
+    ]
+   },
+   "motion": {
+    "n": 20,
+    "episodes": 15,
+    "mean": 0.75,
+    "reference": 0.5347244491041244,
+    "difference": 0.2152755508958756,
+    "ci95": [
+     0.1278425756883764,
+     0.3220344997131772
+    ]
+   },
+   "accuracy": {
+    "n": 20,
+    "episodes": 15,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "real_occupancy": {
+    "n": 20,
+    "episodes": 15,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "real_motion": {
+    "n": 20,
+    "episodes": 15,
+    "mean": 0.75,
+    "ci95": [
+     0.5185185185185185,
+     0.9474342105263154
+    ]
+   },
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 15,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "misses": {
+   "n": 0,
+   "mean_occupancy": null,
+   "motion": null,
+   "accuracy": null,
+   "real_occupancy": null,
+   "real_motion": null,
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  },
+  "unsupported": {
+   "n": 0,
+   "mean_occupancy": null,
+   "motion": null,
+   "accuracy": null,
+   "real_occupancy": null,
+   "real_motion": null,
+   "camera_errors_with_mob_absent": 0,
+   "camera_errors_with_mob_added": 0,
+   "ghost_move": 0,
+   "ghost_real_move": 0,
+   "lost_per_type": [
+    0,
+    0,
+    0
+   ],
+   "gained_per_type": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

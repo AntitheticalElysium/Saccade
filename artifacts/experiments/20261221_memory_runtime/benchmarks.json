@@ -1,0 +1,660 @@
+{
+ "clean": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 2.220681493554366,
+   "gaze": 0.34101313320320514,
+   "world": 1.8449230230430658,
+   "teach": 0.02889075117309403,
+   "optimizer": 0.005854586135001227
+  },
+  "train_hours_at_this_rate": 15.79151284305327,
+  "peak": 3.673506736755371,
+  "warm": 5,
+  "complete": true
+ },
+ "compact-heavy": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.9416232897048016,
+   "gaze": 0.30492311978416875,
+   "world": 1.601074214971582,
+   "teach": 0.03011934205313824,
+   "optimizer": 0.005506612895912535
+  },
+  "train_hours_at_this_rate": 13.807098949011923,
+  "peak": 3.7985892295837402,
+  "warm": 38,
+  "complete": true
+ },
+ "compact-long": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.8493415268557731,
+   "gaze": 0.3068683527563583,
+   "world": 1.5094446641717871,
+   "teach": 0.031661811007666074,
+   "optimizer": 0.001366698919961588
+  },
+  "train_hours_at_this_rate": 13.150873079863276,
+  "peak": 3.6141018867492676,
+  "warm": 9,
+  "complete": true
+ },
+ "deep": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 2.0632115161131677,
+   "gaze": 0.30280459486359884,
+   "world": 1.7287478658032127,
+   "teach": 0.030334448621734584,
+   "optimizer": 0.0013246068246214942
+  },
+  "train_hours_at_this_rate": 14.671726336804747,
+  "peak": 4.0524067878723145,
+  "warm": 9,
+  "complete": true
+ },
+ "empty": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.840668240828336,
+   "gaze": 0.34241641602079653,
+   "world": 1.4649001507848425,
+   "teach": 0.027657778122147647,
+   "optimizer": 0.005693895900549251
+  },
+  "train_hours_at_this_rate": 13.089196379223722,
+  "peak": 3.064178943634033,
+  "warm": 5,
+  "complete": true
+ },
+ "fast-mixed-long-41849": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.7430150651568017,
+   "gaze": 0.2927957812504347,
+   "world": 1.4166447255029704,
+   "teach": 0.03221136808425248,
+   "optimizer": 0.0013631903191442991
+  },
+  "train_hours_at_this_rate": 12.39477379667059,
+  "peak": 3.6424365043640137,
+  "warm": 9,
+  "complete": true
+ },
+ "fast-mixed-long-781206": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.8246095665143496,
+   "gaze": 0.2894764035927564,
+   "world": 1.5025182691251378,
+   "teach": 0.03130727403386244,
+   "optimizer": 0.0013076197625928722
+  },
+  "train_hours_at_this_rate": 12.975001361879821,
+  "peak": 3.6405911445617676,
+  "warm": 9,
+  "complete": true
+ },
+ "fast-mixed-shadow-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.5013354815987678,
+   "gaze": 0.0797568938073829,
+   "world": 1.3839528329586563,
+   "teach": 0.0319049388897503,
+   "optimizer": 0.005720815942978382
+  },
+  "train_hours_at_this_rate": 10.676163424702349,
+  "peak": 3.825035572052002,
+  "warm": 38,
+  "complete": true
+ },
+ "fast-mixed-shadow-781206": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.5608388823274684,
+   "gaze": 0.07929697954529347,
+   "world": 1.4463128262747205,
+   "teach": 0.029757921180960597,
+   "optimizer": 0.00547115532649394
+  },
+  "train_hours_at_this_rate": 11.09929871877311,
+  "peak": 3.8250327110290527,
+  "warm": 38,
+  "complete": true
+ },
+ "fast-mixed-short-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.9223930644531755,
+   "gaze": 0.3004559175334826,
+   "world": 1.578501333110251,
+   "teach": 0.0366626182673264,
+   "optimizer": 0.0067731955421155175
+  },
+  "train_hours_at_this_rate": 13.670350680555913,
+  "peak": 3.8250842094421387,
+  "warm": 38,
+  "complete": true
+ },
+ "fast-mixed-short-781206": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.944647375822976,
+   "gaze": 0.2990485573340158,
+   "world": 1.6097737319845944,
+   "teach": 0.030302099661950802,
+   "optimizer": 0.005522986842415297
+  },
+  "train_hours_at_this_rate": 13.82860356140783,
+  "peak": 3.8250784873962402,
+  "warm": 38,
+  "complete": true
+ },
+ "fast-persistent-long-41849": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.7544045712346208,
+   "gaze": 0.28689689103266064,
+   "world": 1.4346969474811682,
+   "teach": 0.031514427816779926,
+   "optimizer": 0.0012963049040119283
+  },
+  "train_hours_at_this_rate": 12.475765839890636,
+  "peak": 3.6405792236328125,
+  "warm": 9,
+  "complete": true
+ },
+ "fast-persistent-long-781206": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.9165808702818292,
+   "gaze": 0.2897531314316224,
+   "world": 1.594164925970334,
+   "teach": 0.03132496636324175,
+   "optimizer": 0.0013378465166308867
+  },
+  "train_hours_at_this_rate": 13.62901952200412,
+  "peak": 3.644272804260254,
+  "warm": 9,
+  "complete": true
+ },
+ "fast-persistent-shadow-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.5046382579413375,
+   "gaze": 0.07858059351998523,
+   "world": 1.3901245201715913,
+   "teach": 0.030314584140898517,
+   "optimizer": 0.005618560108862432
+  },
+  "train_hours_at_this_rate": 10.699649834249513,
+  "peak": 3.8283472061157227,
+  "warm": 38,
+  "complete": true
+ },
+ "fast-persistent-shadow-781206": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.6530673733533856,
+   "gaze": 0.07659271260625869,
+   "world": 1.5406554096931526,
+   "teach": 0.030426386408365896,
+   "optimizer": 0.0053928646456082975
+  },
+  "train_hours_at_this_rate": 11.75514576606852,
+  "peak": 3.8250293731689453,
+  "warm": 38,
+  "complete": true
+ },
+ "fast-persistent-short-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.8751035332528725,
+   "gaze": 0.2912995060403259,
+   "world": 1.5473791092224594,
+   "teach": 0.031024751206730705,
+   "optimizer": 0.005400166783356565
+  },
+  "train_hours_at_this_rate": 13.334069569798205,
+  "peak": 3.8285179138183594,
+  "warm": 38,
+  "complete": true
+ },
+ "fast-persistent-short-781206": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.9974229408139883,
+   "gaze": 0.29309357218434534,
+   "world": 1.6690934429741326,
+   "teach": 0.0299182754932453,
+   "optimizer": 0.0053176501622649655
+  },
+  "train_hours_at_this_rate": 14.203896468010583,
+  "peak": 3.8250722885131836,
+  "warm": 38,
+  "complete": true
+ },
+ "fused": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.8270837457009748,
+   "gaze": 0.2959454271490358,
+   "world": 1.500274558208048,
+   "teach": 0.025704588466624045,
+   "optimizer": 0.005159171877266999
+  },
+  "train_hours_at_this_rate": 12.99259552498471,
+  "peak": 3.621321678161621,
+  "warm": 5,
+  "complete": true
+ },
+ "guard": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.9459131527355567,
+   "gaze": 0.2952240683555374,
+   "world": 1.6189432339842824,
+   "teach": 0.026451974224528385,
+   "optimizer": 0.005293876171208467
+  },
+  "train_hours_at_this_rate": 13.83760464167507,
+  "peak": 3.673506736755371,
+  "warm": 5,
+  "complete": true
+ },
+ "isolated": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.9395622705111748,
+   "gaze": 0.29025849500641243,
+   "world": 1.6132010360045967,
+   "teach": 0.03077880261415089,
+   "optimizer": 0.005323936886014735
+  },
+  "train_hours_at_this_rate": 13.79244281252391,
+  "peak": 3.363485336303711,
+  "warm": 8,
+  "complete": true
+ },
+ "live-long": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 2.453602392471844,
+   "gaze": 0.3486176208511438,
+   "world": 2.0632997414019703,
+   "teach": 0.04019685354153227,
+   "optimizer": 0.00148817667719767
+  },
+  "train_hours_at_this_rate": 17.447839235355335,
+  "peak": 4.0524067878723145,
+  "warm": 9,
+  "complete": true
+ },
+ "live2": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 2.230115256844556,
+   "gaze": 0.3417255865201696,
+   "world": 1.8528050734460066,
+   "teach": 0.029584284561678942,
+   "optimizer": 0.006000312316700729
+  },
+  "train_hours_at_this_rate": 15.85859738200573,
+  "peak": 3.673262596130371,
+  "warm": 5,
+  "complete": true
+ },
+ "mirror": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.7522415445284878,
+   "gaze": 0.2869259056581086,
+   "world": 1.433004176169561,
+   "teach": 0.026771393163471657,
+   "optimizer": 0.005540069537346426
+  },
+  "train_hours_at_this_rate": 12.460384316647023,
+  "peak": 3.3158645629882812,
+  "warm": 5,
+  "complete": true
+ },
+ "mixed-long-41849": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.7839542446012047,
+   "gaze": 0.30403174655507176,
+   "world": 1.4475257369513075,
+   "teach": 0.031085087835138994,
+   "optimizer": 0.001311673259686409
+  },
+  "train_hours_at_this_rate": 12.685896850497457,
+  "peak": 4.00938606262207,
+  "warm": 9,
+  "complete": true
+ },
+ "mixed-long-781206": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.8848381573614386,
+   "gaze": 0.30522459817127073,
+   "world": 1.5473836415746216,
+   "teach": 0.03094356621602401,
+   "optimizer": 0.0012863513995221689
+  },
+  "train_hours_at_this_rate": 13.403293563459117,
+  "peak": 4.009380340576172,
+  "warm": 9,
+  "complete": true
+ },
+ "mixed-shadow-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.5755072429612937,
+   "gaze": 0.07948527582799982,
+   "world": 1.4612660278833058,
+   "teach": 0.029356187036156417,
+   "optimizer": 0.005399752213831657
+  },
+  "train_hours_at_this_rate": 11.203607061058088,
+  "peak": 2.5800881385803223,
+  "warm": 38,
+  "complete": true
+ },
+ "mixed-shadow-781206": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.7062066021292377,
+   "gaze": 0.08146988412249812,
+   "world": 1.5884985649930023,
+   "teach": 0.030682049240370268,
+   "optimizer": 0.00555610377336722
+  },
+  "train_hours_at_this_rate": 12.133024726252357,
+  "peak": 2.5819334983825684,
+  "warm": 38,
+  "complete": true
+ },
+ "mixed-short-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.9123094283254491,
+   "gaze": 0.2959027515152301,
+   "world": 1.5816301950068417,
+   "teach": 0.02945061088903338,
+   "optimizer": 0.005325870914344034
+  },
+  "train_hours_at_this_rate": 13.59864482364764,
+  "peak": 2.580136775970459,
+  "warm": 38,
+  "complete": true
+ },
+ "mixed-short-781206": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 2.066407601435721,
+   "gaze": 0.30525245515446525,
+   "world": 1.7262622487918047,
+   "teach": 0.029479743474780662,
+   "optimizer": 0.005413154014670333
+  },
+  "train_hours_at_this_rate": 14.694454054654017,
+  "peak": 2.581979274749756,
+  "warm": 38,
+  "complete": true
+ },
+ "mixed_oom": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.8548615722693285,
+   "gaze": 0.29271978027622936,
+   "world": 1.5567148696220556,
+   "teach": 0.000251300775744312,
+   "optimizer": 0.0051756215952991624
+  },
+  "train_hours_at_this_rate": 13.190126736137447,
+  "peak": 4.006753444671631,
+  "warm": 2,
+  "complete": false
+ },
+ "nativecheck": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 2.4787666261772756,
+   "gaze": 0.49760045840230305,
+   "world": 1.944581725780381,
+   "teach": 0.030487653322097685,
+   "optimizer": 0.006096788672493858
+  },
+  "train_hours_at_this_rate": 17.626784897260627,
+  "peak": 3.7004613876342773,
+  "warm": 5,
+  "complete": true
+ },
+ "packcheck": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.7297812423919368,
+   "gaze": 0.2962205281335173,
+   "world": 1.4027637593699183,
+   "teach": 0.025321074610928918,
+   "optimizer": 0.005475880277572287
+  },
+  "train_hours_at_this_rate": 12.300666612564884,
+  "peak": 3.5687026977539062,
+  "warm": 5,
+  "complete": true
+ },
+ "persistent-long-41849": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.8226466508516461,
+   "gaze": 0.30476302620425283,
+   "world": 1.4856035368116711,
+   "teach": 0.03096496104543828,
+   "optimizer": 0.0013151267902837087
+  },
+  "train_hours_at_this_rate": 12.961042850500595,
+  "peak": 4.01410436630249,
+  "warm": 9,
+  "complete": true
+ },
+ "persistent-long-781206": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.9749342632372369,
+   "gaze": 0.3040290253098179,
+   "world": 1.6387646405715055,
+   "teach": 0.030850342936459028,
+   "optimizer": 0.0012902544194541103
+  },
+  "train_hours_at_this_rate": 14.043976983020352,
+  "peak": 4.010814666748047,
+  "warm": 9,
+  "complete": true
+ },
+ "persistent-shadow-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.6229380402167313,
+   "gaze": 0.07956922627870786,
+   "world": 1.5084456974205438,
+   "teach": 0.029479434595869908,
+   "optimizer": 0.005443681921609536
+  },
+  "train_hours_at_this_rate": 11.54089273043009,
+  "peak": 2.581554412841797,
+  "warm": 38,
+  "complete": true
+ },
+ "persistent-shadow-781206": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.7671684123398204,
+   "gaze": 0.07991501790926529,
+   "world": 1.6521115361845324,
+   "teach": 0.029816222989534492,
+   "optimizer": 0.005325635256488233
+  },
+  "train_hours_at_this_rate": 12.56653093219428,
+  "peak": 2.5782365798950195,
+  "warm": 38,
+  "complete": true
+ },
+ "persistent-short-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 2.0017624349547627,
+   "gaze": 0.3067022846159106,
+   "world": 1.6597353425424899,
+   "teach": 0.02989154093986719,
+   "optimizer": 0.005433266856495098
+  },
+  "train_hours_at_this_rate": 14.234755093011644,
+  "peak": 2.5817251205444336,
+  "warm": 38,
+  "complete": true
+ },
+ "persistent-short-781206": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 2.140270524850657,
+   "gaze": 0.30533871944495977,
+   "world": 1.7998628190000725,
+   "teach": 0.02960383467908693,
+   "optimizer": 0.005465151726537586
+  },
+  "train_hours_at_this_rate": 15.219701510049115,
+  "peak": 2.5782852172851562,
+  "warm": 38,
+  "complete": true
+ },
+ "poly": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.7290073285209928,
+   "gaze": 0.2968188822308093,
+   "world": 1.402130577338312,
+   "teach": 0.024709183799132006,
+   "optimizer": 0.005348685152739563
+  },
+  "train_hours_at_this_rate": 12.295163225038172,
+  "peak": 3.553558349609375,
+  "warm": 5,
+  "complete": true
+ },
+ "polynomial": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.8180477594403517,
+   "gaze": 0.29756371104541457,
+   "world": 1.4888102513026524,
+   "teach": 0.0304047125104666,
+   "optimizer": 0.0012690845818181312
+  },
+  "train_hours_at_this_rate": 12.928339622686947,
+  "peak": 3.9903197288513184,
+  "warm": 9,
+  "complete": true
+ },
+ "reduced": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.7659955568319674,
+   "gaze": 0.30284199960419755,
+   "world": 1.4323240142573468,
+   "teach": 0.025475181058709495,
+   "optimizer": 0.005354361911713568
+  },
+  "train_hours_at_this_rate": 12.558190626360657,
+  "peak": 3.2893753051757812,
+  "warm": 5,
+  "complete": true
+ },
+ "repeat-mixed-long-41849": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 1.7289265841205923,
+   "gaze": 0.28926813427669157,
+   "world": 1.407447891629153,
+   "teach": 0.030898734781854068,
+   "optimizer": 0.001311823432893612
+  },
+  "train_hours_at_this_rate": 12.294589042635321,
+  "peak": 3.6424365043640137,
+  "warm": 9,
+  "complete": true
+ },
+ "repeat-mixed-shadow-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.4744260790773989,
+   "gaze": 0.07819911469428724,
+   "world": 1.361160750616962,
+   "teach": 0.029609439428967516,
+   "optimizer": 0.005456774337182268
+  },
+  "train_hours_at_this_rate": 10.48480767343928,
+  "peak": 3.825035572052002,
+  "warm": 38,
+  "complete": true
+ },
+ "repeat-mixed-short-41849": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.8208048463979989,
+   "gaze": 0.2894405810789486,
+   "world": 1.4961110171664191,
+   "teach": 0.029879868702515095,
+   "optimizer": 0.005373379450116102
+  },
+  "train_hours_at_this_rate": 12.94794557438577,
+  "peak": 3.8250842094421387,
+  "warm": 38,
+  "complete": true
+ },
+ "short-stack": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 1.8647050174273807,
+   "gaze": 0.30472382831393274,
+   "world": 1.5258784885033423,
+   "teach": 0.028820140359952208,
+   "optimizer": 0.005282560250153578
+  },
+  "train_hours_at_this_rate": 13.260124568372484,
+  "peak": 3.934107780456543,
+  "warm": 26,
+  "complete": false
+ },
+ "whole1": {
+  "frames_per_update": 1024,
+  "milliseconds_per_frame": {
+   "total": 2.396720408796682,
+   "gaze": 0.4868655466850669,
+   "world": 1.87177233104876,
+   "teach": 0.03177286875484242,
+   "optimizer": 0.006309662308012776
+  },
+  "train_hours_at_this_rate": 17.04334512922085,
+  "peak": 3.7002172470092773,
+  "warm": 5,
+  "complete": true
+ },
+ "wholelong": {
+  "frames_per_update": 4096,
+  "milliseconds_per_frame": {
+   "total": 2.63857747603069,
+   "gaze": 0.49328448954118664,
+   "world": 2.1088725229496674,
+   "teach": 0.034985683186050665,
+   "optimizer": 0.0014347803537854513
+  },
+  "train_hours_at_this_rate": 18.763217607329352,
+  "peak": 4.020027160644531,
+  "warm": 6,
+  "complete": false
+ }
+}

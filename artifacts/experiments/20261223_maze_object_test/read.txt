@@ -1,0 +1,76 @@
+
+raw
+  found (says where, and is right), all seen before               89.2% [87.6, 90.8]   11911 questions
+        9x9                                                       96.8% [95.5, 98.0]   2901 questions
+        15x15                                                     86.7% [84.7, 88.7]   9010 questions
+        never asked for before                                    70.6% [65.9, 75.4]   3293 questions
+        never filled half a patch                                 17.9% [8.3, 28.4]   647 questions
+        no patch centre ever on it                                 0.0% [0.0, 0.0]   446 questions
+  says where, and is wrong                                       [0.7, 0.3, 1.2]
+  never seen: says so                                            [96.3, 93.4, 98.5]
+  asked for another object, points at that one                   [83.5, 81.4, 85.5]
+  asked for another object, still points at the first            [1.6, 1.0, 2.2]
+  other seeds, found                                             [91.9, 91.8]
+
+wide
+  found (says where, and is right), all seen before               90.6% [89.1, 92.2]   11911 questions
+        9x9                                                       96.8% [95.5, 98.0]   2901 questions
+        15x15                                                     88.7% [86.7, 90.6]   9010 questions
+        never asked for before                                    75.5% [71.0, 79.8]   3293 questions
+        never filled half a patch                                 15.9% [6.8, 26.2]   647 questions
+        no patch centre ever on it                                 0.0% [0.0, 0.0]   446 questions
+  says where, and is wrong                                       [0.9, 0.5, 1.5]
+  never seen: says so                                            [94.3, 91.1, 97.1]
+  asked for another object, points at that one                   [83.4, 81.4, 85.5]
+  asked for another object, still points at the first            [1.6, 1.0, 2.3]
+  other seeds, found                                             []
+
+blind
+  found (says where, and is right), all seen before                2.8% [1.9, 3.7]   11911 questions
+        9x9                                                        2.2% [1.0, 3.8]   2901 questions
+        15x15                                                      2.9% [1.8, 4.1]   9010 questions
+        never asked for before                                     2.0% [0.8, 3.4]   3293 questions
+        never filled half a patch                                  0.3% [0.0, 1.0]   647 questions
+        no patch centre ever on it                                 0.0% [0.0, 0.0]   446 questions
+  says where, and is wrong                                       [12.3, 8.7, 16.3]
+  never seen: says so                                            [91.5, 86.2, 96.0]
+  other seeds, found                                             []
+
+untrained-percept
+  found (says where, and is right), all seen before               87.5% [85.6, 89.3]   11911 questions
+        9x9                                                       96.8% [95.6, 97.9]   2901 questions
+        15x15                                                     84.5% [82.2, 86.7]   9010 questions
+        never asked for before                                    65.0% [60.2, 70.0]   3293 questions
+        never filled half a patch                                  3.4% [0.0, 9.6]   647 questions
+        no patch centre ever on it                                 0.0% [0.0, 0.0]   446 questions
+  says where, and is wrong                                       [0.5, 0.2, 0.9]
+  never seen: says so                                            [97.5, 94.9, 99.4]
+  asked for another object, points at that one                   [82.3, 80.2, 84.4]
+  asked for another object, still points at the first            [1.3, 0.8, 1.9]
+  other seeds, found                                             []
+
+untrained-key
+  found (says where, and is right), all seen before               84.5% [82.4, 86.5]   11911 questions
+        9x9                                                       95.2% [93.4, 96.8]   2901 questions
+        15x15                                                     81.0% [78.5, 83.5]   9010 questions
+        never asked for before                                    58.4% [53.0, 63.6]   3293 questions
+        never filled half a patch                                  2.5% [0.0, 8.3]   647 questions
+        no patch centre ever on it                                 0.0% [0.0, 0.0]   446 questions
+  says where, and is wrong                                       [1.2, 0.7, 1.8]
+  never seen: says so                                            [95.3, 92.5, 97.8]
+  asked for another object, points at that one                   [79.7, 77.6, 81.8]
+  asked for another object, still points at the first            [2.0, 1.3, 2.7]
+  other seeds, found                                             []
+
+untrained-value
+  found (says where, and is right), all seen before               79.8% [77.8, 82.0]   11911 questions
+        9x9                                                       93.2% [91.0, 95.2]   2901 questions
+        15x15                                                     75.5% [73.0, 78.0]   9010 questions
+        never asked for before                                    50.0% [45.1, 54.7]   3293 questions
+        never filled half a patch                                  0.0% [0.0, 0.0]   647 questions
+        no patch centre ever on it                                 0.0% [0.0, 0.0]   446 questions
+  says where, and is wrong                                       [3.6, 2.5, 4.7]
+  never seen: says so                                            [91.5, 87.8, 94.8]
+  asked for another object, points at that one                   [75.9, 73.7, 78.2]
+  asked for another object, still points at the first            [1.6, 1.0, 2.3]
+  other seeds, found                                             []

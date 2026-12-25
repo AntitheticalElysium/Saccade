@@ -1,0 +1,165 @@
+{
+ "decoder_on_truth": 1.0,
+ "worlds": 96,
+ "by_type": {
+  "drink": {
+   "same_le8": {
+    "cases": 313,
+    "worlds": 28,
+    "world_pilot": {
+     "correct": 0.051118210862619806,
+     "standard_rule": 0.8226837060702875,
+     "unchanged": 0.05990415335463259
+    }
+   },
+   "same_9_64": {
+    "cases": 99,
+    "worlds": 26,
+    "world_pilot": {
+     "correct": 0.0025252525252525255,
+     "standard_rule": 0.8484848484848485,
+     "unchanged": 0.13383838383838384
+    }
+   },
+   "same_gt64": {
+    "cases": 315,
+    "worlds": 31,
+    "world_pilot": {
+     "correct": 0.0015873015873015873,
+     "standard_rule": 0.9261904761904762,
+     "unchanged": 0.06507936507936508
+    }
+   },
+   "earlier_life_only": {
+    "cases": 276,
+    "worlds": 34,
+    "world_pilot": {
+     "correct": 0.006340579710144928,
+     "standard_rule": 0.8858695652173914,
+     "unchanged": 0.08876811594202899
+    }
+   },
+   "none": {
+    "cases": 41,
+    "worlds": 34,
+    "world_pilot": {
+     "correct": 0.006097560975609756,
+     "standard_rule": 0.9024390243902439,
+     "unchanged": 0.06097560975609756
+    }
+   },
+   "reference_standard_compatible": {
+    "cases": 566,
+    "worlds": 88,
+    "world_pilot": {
+     "correct": 0.9045936395759717,
+     "standard_rule": 0.9045936395759717,
+     "unchanged": 0.16651943462897525
+    }
+   }
+  },
+  "cow": {
+   "same_le8": {
+    "cases": 45,
+    "worlds": 15,
+    "world_pilot": {
+     "correct": 0.016666666666666666,
+     "standard_rule": 0.21666666666666667,
+     "unchanged": 0.6888888888888889
+    }
+   },
+   "same_9_64": {
+    "cases": 180,
+    "worlds": 21,
+    "world_pilot": {
+     "correct": 0.009722222222222222,
+     "standard_rule": 0.23055555555555557,
+     "unchanged": 0.7041666666666667
+    }
+   },
+   "same_gt64": {
+    "cases": 277,
+    "worlds": 27,
+    "world_pilot": {
+     "correct": 0.00631768953068592,
+     "standard_rule": 0.29061371841155237,
+     "unchanged": 0.648014440433213
+    }
+   },
+   "earlier_life_only": {
+    "cases": 187,
+    "worlds": 32,
+    "world_pilot": {
+     "correct": 0.004010695187165776,
+     "standard_rule": 0.37433155080213903,
+     "unchanged": 0.5828877005347594
+    }
+   },
+   "none": {
+    "cases": 29,
+    "worlds": 23,
+    "world_pilot": {
+     "correct": 0.017241379310344827,
+     "standard_rule": 0.4396551724137931,
+     "unchanged": 0.5172413793103449
+    }
+   },
+   "reference_standard_compatible": {
+    "cases": 206,
+    "worlds": 77,
+    "world_pilot": {
+     "correct": 0.47572815533980584,
+     "standard_rule": 0.47572815533980584,
+     "unchanged": 0.625
+    }
+   }
+  },
+  "plant": {
+   "same_9_64": {
+    "cases": 4,
+    "worlds": 4,
+    "world_pilot": {
+     "correct": 0.0,
+     "standard_rule": 0.0,
+     "unchanged": 1.0
+    }
+   },
+   "same_gt64": {
+    "cases": 10,
+    "worlds": 6,
+    "world_pilot": {
+     "correct": 0.0,
+     "standard_rule": 0.0,
+     "unchanged": 0.975
+    }
+   },
+   "earlier_life_only": {
+    "cases": 31,
+    "worlds": 13,
+    "world_pilot": {
+     "correct": 0.016129032258064516,
+     "standard_rule": 0.0,
+     "unchanged": 0.967741935483871
+    }
+   },
+   "none": {
+    "cases": 27,
+    "worlds": 22,
+    "world_pilot": {
+     "correct": 0.027777777777777776,
+     "standard_rule": 0.009259259259259259,
+     "unchanged": 0.8796296296296297
+    }
+   },
+   "reference_standard_compatible": {
+    "cases": 72,
+    "worlds": 57,
+    "world_pilot": {
+     "correct": 0.3715277777777778,
+     "standard_rule": 0.3715277777777778,
+     "unchanged": 0.9340277777777778
+    }
+   }
+  }
+ }
+}

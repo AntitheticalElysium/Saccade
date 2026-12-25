@@ -1,4 +1,6 @@
 """The fused CUDA kernels (saccade/fused.py) against the native bf16 code they replace (AGENT.md decision 3 item 7)."""
+from types import SimpleNamespace
+
 import pytest
 import torch
 
@@ -15,8 +17,9 @@ def denoiser(seed=3):
     with torch.no_grad():                                                # leave adaLN-Zero's zeros: every route active
         for m in [b.mod for b in den.blocks] + [den.final_mod, *den.out, den.record_read[-1]]:
             m.weight.normal_(std=.03), m.bias.normal_(std=.03)
-        loc = den.place.location                                         # spatial RoPE's phases, non-trivial
-        loc.W.normal_(), loc.psi.normal_(), loc.world.copy_(torch.rand(M.N, device="cuda") > .3)
+        for gate in den.place.gate:
+            gate.normal_(std=.03)
+        TR.set_location(SimpleNamespace(denoiser=den), cfg)              # spatial RoPE's phases and the memory's addresses
     return cfg, den
 
 
@@ -37,7 +40,8 @@ def close(a, b, tol):
 
 def test_training_pass_matches_native_forward_and_backward():
     """The chunked factorised pass: per-group adaLN, fused QK-norm and rotary, SwiGLU, windowed temporal attention with
-    past glimpses and an episode boundary inside the chunk."""
+    past glimpses and an episode boundary inside the chunk, the memory's reads injected (their kernel has no native twin:
+    test_place.py)."""
     cfg, den = denoiser()
     B, T, K = 2, 12, den.K
     g = torch.Generator(device="cuda").manual_seed(5)
@@ -55,12 +59,16 @@ def test_training_pass_matches_native_forward_and_backward():
     valid[1, 3] = False
     weight = [torch.randn(z.shape, device="cuda", generator=g) for z in x]
     pos = torch.randint(-1, 2, (B, T, 2), device="cuda", generator=g).cumsum(1)
+    chunk = dict(valid=valid, episode=episode, world=episode, position=pos, first=episode != episode.roll(1, 1),
+                 prev_action=prev, fixation=fix)
 
     def run():
         den.zero_grad(set_to_none=True)
         xs = tuple(z.clone().requires_grad_(True) for z in x)
         with torch.autocast("cuda", torch.bfloat16):
-            out = den(xs, code, prev, memory, fix, episode, valid, pos=pos)
+            place = den.place.run(den.place.store(B, T, "cuda", blank=1), M.Percept(*(z[:, 1:] for z in x), fix[:, 1:]), chunk, 1)
+            out = den(xs, code, prev, memory, fix, episode, valid, pos, place)
+        assert place.index[2][:, 1].any()                                # some frame reads a sighting
         sum((o.float() * w).sum() for o, w in zip(out, weight)).backward()
         return ([o.detach() for o in out], [z.grad for z in xs],
                 {n: p.grad.clone() for n, p in den.named_parameters() if p.grad is not None})
@@ -69,7 +77,21 @@ def test_training_pass_matches_native_forward_and_backward():
     assert pn.keys() == pf.keys()
     assert all(close(a, b, 1e-2) for a, b in zip(of, on))
     assert all(close(a, b, 2e-2) for a, b in zip(gf, gn))
-    assert all(close(pf[k], pn[k], 3e-2) for k in pn), max((float((pf[k] - pn[k]).norm() / pn[k].norm()), k) for k in pn)
+    off = {k: float((pf[k] - pn[k]).norm() / (pn[k].norm() + 0.05)) for k in pn}   # the floor: the no-match biases'
+    assert max(off.values()) < 3e-2, max(off, key=off.get)               # gradients (norm 0.01) are bf16 rounding in both
+
+
+def test_record_matches_native():
+    """The record's recurrence with a life starting inside the chunk and one at its start."""
+    cfg = TR.load_cfg()
+    rec, g = M.Record(cfg).cuda(), torch.Generator(device="cuda").manual_seed(2)
+    p = torch.randn(3, 20, M.N, cfg["perception"]["periphery"]["token_dim"], device="cuda", generator=g)
+    state = torch.randn(3, M.N, rec.dim, device="cuda", generator=g)
+    first = torch.zeros(3, 20, dtype=torch.bool, device="cuda")
+    first[1, 7] = first[2, 0] = True
+    (bn, an), (bf, af) = native_and_fused(lambda: rec.scan(p, first, state))
+    torch.testing.assert_close(bf, bn, rtol=1e-5, atol=1e-5)
+    torch.testing.assert_close(af, an, rtol=1e-5, atol=1e-5)
 
 
 def test_look_pass_matches_native():

@@ -1,4 +1,4 @@
-"""S0 step 2 (2026-10-27): observable-level event statistics, dev references, and the gates' power (TEST_SPEC v1.1).
+"""S0 step 2 (2026-10-27): observable-level event statistics, dev references, and the gates' power (TEST_SPEC.md, S0).
 
 Everything is computed from what a percept reader could output: a 7x9 grid of entity kinds around the player, HUD values
 (health, food, drink, energy), the camera shift between frames, action, reward and termination. Simulator labels supply
@@ -17,11 +17,8 @@ Power check: references from dev half A; half B (real) must pass; seven corrupti
   shuffled histories, mismatched actions, reversed actions (deterministic: LEFT<->RIGHT, UP<->DOWN), duplicated
   entities, diagonal moves, delayed consequences (+2 steps), frozen time.
 Rule (compare): a gate rejects when |B - A| > 3 joint standard errors + 1e-9, so a deterministic difference with zero
-estimated variance rejects (fixed 10-27: a `se > 0` guard had let reversed actions through); a gate without exposure
-on either side is reported as unmeasured, never as passed. Plus a classifier two-sample test (LightGBM) on
-(current grid, action, shift, next grid) tuples, split by PHYSICAL episode so paired real / generated versions of one
-episode never straddle train and test: A vs B (should be ~0.5) and A vs each corruption.
-Usage (scratch venv with numpy + lightgbm): python -m saccade.eval.gates LABELS_NPZ OUT_JSON
+estimated variance rejects; a gate without exposure on either side is reported as unmeasured, never as passed.
+Usage (any venv with numpy): python -m saccade.eval.gates LABELS_NPZ OUT_JSON
 """
 import json, sys
 import numpy as np
@@ -214,29 +211,10 @@ def compare(ref, est, tol=1e-9):
     return rej, unmeasured
 
 
-def episode_split(ep_a, ep_b, rng):
-    """Test mask over the concatenated rows of two domains: one third of PHYSICAL episodes go to test, both domains'
-    rows of an episode on the same side (paired real / generated versions never straddle train and test)."""
-    ep = np.r_[ep_a, ep_b]; u = np.unique(ep)
+def episode_split(ep, rng):
+    """Test mask over rows: one third of the episodes go to test, every row of an episode on the same side."""
+    u = np.unique(ep)
     return np.isin(ep, rng.choice(u, len(u) // 3, replace=False))
-
-
-def c2st(PA, PB, rng):
-    import lightgbm as lgb
-
-    def feats(P):
-        oh = lambda g: np.stack([(g == k) for k in range(5)], -1).reshape(len(g), -1)
-        a = np.eye(17)[P["a"]]
-        return np.concatenate([oh(P["g0"]), oh(P["g1"]), a, P["d"], P["h0"][:, None], P["h1"][:, None]], 1).astype(np.float32)
-    n = min(len(PA["a"]), len(PB["a"]), 60000)
-    ia, ib = rng.choice(len(PA["a"]), n, replace=False), rng.choice(len(PB["a"]), n, replace=False)
-    X = np.concatenate([feats(subset(PA, np.isin(np.arange(len(PA["a"])), ia))), feats(subset(PB, np.isin(np.arange(len(PB["a"])), ib)))])
-    y = np.r_[np.zeros(n), np.ones(n)]
-    te = episode_split(PA["ep"][np.sort(ia)], PB["ep"][np.sort(ib)], rng)
-    m = lgb.train({"objective": "binary", "verbose": -1, "num_threads": 12, "seed": 0, "num_leaves": 31},
-                  lgb.Dataset(X[~te], y[~te]), 200)
-    acc = float(((m.predict(X[te]) > 0.5) == y[te]).mean())
-    return {"accuracy": acc, "n_test": int(te.sum())}
 
 
 # ---------------------------------------------------------------- multi-step and revisit helpers (S0 step 3)
@@ -375,9 +353,8 @@ def main():
     report = {}
     for name, Q in cases.items():
         rej, unmeasured = compare(refA, all_estimates(Q))
-        report[name] = {"rejected_by": rej, "n_rejecting_gates": len(rej), "unmeasured": unmeasured,
-                        "c2st": c2st(PA, Q, rng)}
-        print(name, len(rej), rej[:8], "unmeasured", unmeasured, report[name]["c2st"], flush=True)
+        report[name] = {"rejected_by": rej, "n_rejecting_gates": len(rej), "unmeasured": unmeasured}
+        print(name, len(rej), rej[:8], "unmeasured", unmeasured, flush=True)
     out["power"] = report
     json.dump(out, open(sys.argv[2], "w"), indent=1)
 

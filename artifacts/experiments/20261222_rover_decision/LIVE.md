@@ -1,0 +1,9 @@
+# Does current motion already tell the agent enough?
+
+The prior vs fixed-threshold contrast may simply measure a controller that ignores observable speed. This follow-up uses the same development and test panels, followed by new terrain and intermediate friction. Compare conditional braking decisions just after five frames of the current forward run. Each condition has the same candidate stop times (frames 6–20). Each estimates the risk of each brake time by nonparametric regression from 36 examples. Use longitudinal body displacement, wheel travel, or both (first five increments). Test adding the corresponding five-frame reverse history. Current and prior kernels have separately chosen bandwidths, including zero weight for either. Select by leaving a whole development layout out, optimizing mean absolute stopping error, with no test fitting. Compare with the hindsight best and deliberately mismatched prior, reporting mean error and tolerance counts.
+
+Confirm on 48 additional random layouts 2000–2047 with friction 0.20, 0.55, 0.90 and on unseen layouts with the three development levels. In this test every trial is equally weighted. Friction is a property of contacts for this diagnostic, not a sand simulation. A robust improvement over current-only motion could motivate repeating it with a trained agent. If current motion suffices, plan a mission that forces the route decision before contact.
+
+## Check the change in action space
+
+The conditional menu spends all its observation budget in the first five frames, while a threshold rule has feedback through braking. As a sensitivity check keep the same thresholds in the original test (0.25–0.90 m by .01), but trigger only from frame six onward. Learn which threshold to use with the same layout holdout, just from prior experience, current progress, or both. Repeat all previously scored maps without selecting among the results. Retain the entire menu test.

@@ -1,0 +1,41 @@
+previous 120 p prev_capable0 hard True
+previous 120 p prev_capable0 mse True
+previous 120 p prev_capable0 allmse True
+previous 120 p prev_capable0 hits_all True
+previous 120 p prev_capable1 hard True
+previous 120 p prev_capable1 mse True
+previous 120 p prev_capable1 allmse True
+previous 120 p prev_capable1 hits_all True
+previous 120 p prev_no_belief0 hard True
+previous 120 p prev_no_belief0 mse True
+previous 120 p prev_no_belief0 allmse True
+previous 120 p prev_no_belief0 hits_all True
+previous 120 p prev_no_belief1 hard True
+previous 120 p prev_no_belief1 mse True
+previous 120 p prev_no_belief1 allmse True
+previous 120 p prev_no_belief1 hits_all True
+previous 120 p prev_capable_off0 hard True
+previous 120 p prev_capable_off0 mse True
+previous 120 p prev_capable_off0 allmse True
+previous 120 p prev_capable_off0 hits_all True
+previous 120 p prev_capable_off1 hard True
+previous 120 p prev_capable_off1 mse True
+previous 120 p prev_capable_off1 allmse True
+previous 120 p prev_capable_off1 hits_all True
+previous 120 b prev_capable0 hard True
+previous 120 b prev_capable0 mse True
+previous 120 b prev_capable0 allmse True
+previous 120 b prev_capable0 hits_all True
+previous 120 b prev_capable1 hard True
+previous 120 b prev_capable1 mse True
+previous 120 b prev_capable1 allmse True
+previous 120 b prev_capable1 hits_all True
+frame 273 3474 sightings per cell min/median/max 47 215.5 495 age median 266.0 share older than 1000 steps 0.378
+empty                frame mse 0.0087 cells over 0.1: 3 of 81
+refine0              frame mse 0.0093 cells over 0.1: 3 of 81
+refine1              frame mse 0.0103 cells over 0.1: 3 of 81
+request_context0     frame mse 0.1096 cells over 0.1: 51 of 81
+request_context1     frame mse 0.2732 cells over 0.1: 63 of 81
+softmax_no_belief0   frame mse 0.2614 cells over 0.1: 63 of 81
+softmax_no_belief1   frame mse 0.2588 cells over 0.1: 63 of 81
+mean norm: truth 3.55 empty 3.54 request_context 3.44

@@ -1,0 +1,39 @@
+{
+ "damage": 6130,
+ "deaths": 1004,
+ "causes": {
+  "zombie": {
+   "events": 4561,
+   "reward_nll_share": 0.15520523488521576,
+   "asleep": 0.17803113352335015,
+   "night": 0.4678798509098882,
+   "deaths": 912
+  },
+  "arrow_or_other": {
+   "events": 731,
+   "reward_nll_share": 0.1572340875864029,
+   "asleep": 0.2270861833105335,
+   "night": 0.359781121751026,
+   "deaths": 32
+  },
+  "starvation": {
+   "events": 838,
+   "reward_nll_share": 0.06371880322694778,
+   "asleep": 0.11813842482100238,
+   "night": 0.4224343675417661,
+   "deaths": 60
+  }
+ },
+ "deaths_asleep": 0.5099601593625498,
+ "deaths_night": 0.4940239043824701,
+ "cont_share_deaths": {
+  "asleep": 0.18947534263134003,
+  "awake_night": 0.2666912376880646,
+  "awake_day": 0.2882694900035858
+ },
+ "zombie_attacker": {
+  "in_view_at_attack": 0.9923262442446832,
+  "out_of_view_some_prior_8": 0.30388072791054593,
+  "out_of_view_all_prior_8": 0.0
+ }
+}

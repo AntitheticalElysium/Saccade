@@ -1,0 +1,1110 @@
+{
+ "primary": {
+  "observations": 9920,
+  "n": 310,
+  "episodes": 117,
+  "F": {
+   "hits": 7968,
+   "old_errors": 999,
+   "other_errors": 953,
+   "new_rescues": 0,
+   "lost": 0,
+   "old_rescues": 0,
+   "nonold_rescues": 0,
+   "old_into_wrong_other": 0,
+   "first_hits": 8291,
+   "first_correct_now_wrong": 667,
+   "first_wrong_now_correct": 344,
+   "changed_into_old": 495,
+   "old_from_first": 504,
+   "distinct_open": 184,
+   "wrong_all": 11,
+   "majority_wrong": 52,
+   "fails_with_sensor_error": 184,
+   "fails_no_donor": 26,
+   "fails_source_error": 143
+  },
+  "A": {
+   "hits": 8623,
+   "old_errors": 430,
+   "other_errors": 867,
+   "new_rescues": 675,
+   "lost": 20,
+   "old_rescues": 526,
+   "nonold_rescues": 149,
+   "old_into_wrong_other": 51,
+   "first_hits": 8915,
+   "first_correct_now_wrong": 474,
+   "first_wrong_now_correct": 182,
+   "changed_into_old": 237,
+   "old_from_first": 193,
+   "distinct_open": 156,
+   "wrong_all": 7,
+   "majority_wrong": 33,
+   "fails_with_sensor_error": 184,
+   "fails_no_donor": 26,
+   "fails_source_error": 134
+  },
+  "B": {
+   "hits": 8473,
+   "old_errors": 577,
+   "other_errors": 870,
+   "new_rescues": 516,
+   "lost": 11,
+   "old_rescues": 361,
+   "nonold_rescues": 155,
+   "old_into_wrong_other": 67,
+   "first_hits": 8794,
+   "first_correct_now_wrong": 549,
+   "first_wrong_now_correct": 228,
+   "changed_into_old": 345,
+   "old_from_first": 232,
+   "distinct_open": 168,
+   "wrong_all": 6,
+   "majority_wrong": 35,
+   "fails_with_sensor_error": 184,
+   "fails_no_donor": 26,
+   "fails_source_error": 115
+  },
+  "AB": {
+   "hits": 8948,
+   "old_errors": 210,
+   "other_errors": 762,
+   "new_rescues": 1005,
+   "lost": 25,
+   "old_rescues": 735,
+   "nonold_rescues": 270,
+   "old_into_wrong_other": 60,
+   "first_hits": 9145,
+   "first_correct_now_wrong": 350,
+   "first_wrong_now_correct": 153,
+   "changed_into_old": 129,
+   "old_from_first": 81,
+   "distinct_open": 136,
+   "wrong_all": 4,
+   "majority_wrong": 23,
+   "fails_with_sensor_error": 183,
+   "fails_no_donor": 26,
+   "fails_source_error": 100,
+   "error_fraction_reduced": 0.5020491803278688,
+   "error_versus_empty": {
+    "n": 310,
+    "games": 117,
+    "mean": 0.902016129032258,
+    "reference": 0.4147177419354839,
+    "difference": 0.4872983870967742,
+    "ci95": [
+     0.4389123489201505,
+     0.5336621900714831
+    ],
+    "ci_family": [
+     0.4280634043613866,
+     0.5429700636668987
+    ]
+   }
+  },
+  "table": {
+   "hits": 8048,
+   "old_errors": 1004,
+   "other_errors": 868,
+   "new_rescues": 115,
+   "lost": 35,
+   "old_rescues": 35,
+   "nonold_rescues": 80,
+   "old_into_wrong_other": 6,
+   "first_hits": 8369,
+   "first_correct_now_wrong": 638,
+   "first_wrong_now_correct": 317,
+   "changed_into_old": 475,
+   "old_from_first": 529,
+   "distinct_open": 182,
+   "wrong_all": 11,
+   "majority_wrong": 49,
+   "fails_with_sensor_error": 184,
+   "fails_no_donor": 26,
+   "fails_source_error": 143
+  },
+  "table_AB": {
+   "hits": 9044,
+   "old_errors": 193,
+   "other_errors": 683,
+   "new_rescues": 1095,
+   "lost": 19,
+   "old_rescues": 758,
+   "nonold_rescues": 337,
+   "old_into_wrong_other": 51,
+   "first_hits": 9243,
+   "first_correct_now_wrong": 333,
+   "first_wrong_now_correct": 134,
+   "changed_into_old": 119,
+   "old_from_first": 74,
+   "distinct_open": 131,
+   "wrong_all": 4,
+   "majority_wrong": 20,
+   "fails_with_sensor_error": 183,
+   "fails_no_donor": 26,
+   "fails_source_error": 100
+  },
+  "clear": {
+   "hits": 9055,
+   "old_errors": 188,
+   "other_errors": 677,
+   "new_rescues": 1106,
+   "lost": 19,
+   "old_rescues": 763,
+   "nonold_rescues": 343,
+   "old_into_wrong_other": 51,
+   "first_hits": 9243,
+   "first_correct_now_wrong": 323,
+   "first_wrong_now_correct": 135,
+   "changed_into_old": 114,
+   "old_from_first": 74,
+   "distinct_open": 129,
+   "wrong_all": 4,
+   "majority_wrong": 20,
+   "fails_with_sensor_error": 183,
+   "fails_no_donor": 26,
+   "fails_source_error": 99,
+   "error_fraction_reduced": 0.5568647540983607,
+   "error_versus_empty": {
+    "n": 310,
+    "games": 117,
+    "mean": 0.9128024193548387,
+    "reference": 0.4147177419354839,
+    "difference": 0.49808467741935486,
+    "ci95": [
+     0.44601892248376623,
+     0.5482209952346041
+    ],
+    "ci_family": [
+     0.435452655926501,
+     0.5611551240047006
+    ]
+   }
+  },
+  "latest_pose": {
+   "hits": 8180,
+   "old_errors": 744,
+   "other_errors": 996,
+   "new_rescues": 601,
+   "lost": 389,
+   "old_rescues": 433,
+   "nonold_rescues": 168,
+   "old_into_wrong_other": 63,
+   "first_hits": 8280,
+   "first_correct_now_wrong": 431,
+   "first_wrong_now_correct": 331,
+   "changed_into_old": 289,
+   "old_from_first": 455,
+   "distinct_open": 174,
+   "wrong_all": 8,
+   "majority_wrong": 51,
+   "fails_with_sensor_error": 182,
+   "fails_no_donor": 26,
+   "fails_source_error": 180
+  },
+  "latest": {
+   "hits": 8756,
+   "old_errors": 361,
+   "other_errors": 803,
+   "new_rescues": 975,
+   "lost": 187,
+   "old_rescues": 661,
+   "nonold_rescues": 314,
+   "old_into_wrong_other": 87,
+   "first_hits": 9008,
+   "first_correct_now_wrong": 410,
+   "first_wrong_now_correct": 158,
+   "changed_into_old": 245,
+   "old_from_first": 116,
+   "distinct_open": 145,
+   "wrong_all": 5,
+   "majority_wrong": 29,
+   "fails_with_sensor_error": 184,
+   "fails_no_donor": 26,
+   "fails_source_error": 194,
+   "error_fraction_reduced": 0.4036885245901639,
+   "error_versus_empty": {
+    "n": 310,
+    "games": 117,
+    "mean": 0.8826612903225807,
+    "reference": 0.4147177419354839,
+    "difference": 0.4679435483870968,
+    "ci95": [
+     0.41744354050593085,
+     0.5182761270491804
+    ],
+    "ci_family": [
+     0.4055733947639566,
+     0.5284132717370624
+    ]
+   }
+  },
+  "last_raw": {
+   "hits": 8724,
+   "old_errors": 380,
+   "other_errors": 816,
+   "new_rescues": 971,
+   "lost": 215,
+   "old_rescues": 659,
+   "nonold_rescues": 312,
+   "old_into_wrong_other": 87,
+   "first_hits": 8983,
+   "first_correct_now_wrong": 414,
+   "first_wrong_now_correct": 155,
+   "changed_into_old": 246,
+   "old_from_first": 134,
+   "distinct_open": 149,
+   "wrong_all": 6,
+   "majority_wrong": 30,
+   "fails_with_sensor_error": 184,
+   "fails_no_donor": 26,
+   "fails_source_error": 194
+  },
+  "whole_empty": {
+   "hits": 4114,
+   "old_errors": 3025,
+   "other_errors": 2781,
+   "new_rescues": 200,
+   "lost": 4054,
+   "old_rescues": 184,
+   "nonold_rescues": 16,
+   "old_into_wrong_other": 265,
+   "first_hits": 4113,
+   "first_correct_now_wrong": 717,
+   "first_wrong_now_correct": 718,
+   "changed_into_old": 1352,
+   "old_from_first": 1673,
+   "distinct_open": 290,
+   "wrong_all": 82,
+   "majority_wrong": 180,
+   "fails_with_sensor_error": 192,
+   "fails_no_donor": 26,
+   "fails_source_error": 262
+  },
+  "neutral": {
+   "hits": 4434,
+   "old_errors": 2934,
+   "other_errors": 2552,
+   "new_rescues": 167,
+   "lost": 3701,
+   "old_rescues": 149,
+   "nonold_rescues": 18,
+   "old_into_wrong_other": 261,
+   "first_hits": 4147,
+   "first_correct_now_wrong": 683,
+   "first_wrong_now_correct": 970,
+   "changed_into_old": 1372,
+   "old_from_first": 1562,
+   "distinct_open": 290,
+   "wrong_all": 62,
+   "majority_wrong": 174,
+   "fails_with_sensor_error": 192,
+   "fails_no_donor": 26,
+   "fails_source_error": 268
+  },
+  "stale": {
+   "hits": 1521,
+   "old_errors": 7881,
+   "other_errors": 518,
+   "new_rescues": 24,
+   "lost": 6471,
+   "old_rescues": 0,
+   "nonold_rescues": 24,
+   "old_into_wrong_other": 6,
+   "first_hits": 1011,
+   "first_correct_now_wrong": 71,
+   "first_wrong_now_correct": 581,
+   "changed_into_old": 72,
+   "old_from_first": 7809,
+   "distinct_open": 290,
+   "wrong_all": 121,
+   "majority_wrong": 277,
+   "fails_with_sensor_error": 192,
+   "fails_no_donor": 24,
+   "fails_source_error": 287
+  },
+  "no_recent": {
+   "hits": 7624,
+   "old_errors": 1066,
+   "other_errors": 1230,
+   "new_rescues": 281,
+   "lost": 625,
+   "old_rescues": 156,
+   "nonold_rescues": 125,
+   "old_into_wrong_other": 52,
+   "first_hits": 8225,
+   "first_correct_now_wrong": 1007,
+   "first_wrong_now_correct": 406,
+   "changed_into_old": 579,
+   "old_from_first": 487,
+   "distinct_open": 236,
+   "wrong_all": 6,
+   "majority_wrong": 57,
+   "fails_with_sensor_error": 146,
+   "fails_no_donor": 33,
+   "fails_source_error": 149
+  },
+  "zero_record": {
+   "hits": 7955,
+   "old_errors": 1000,
+   "other_errors": 965,
+   "new_rescues": 288,
+   "lost": 301,
+   "old_rescues": 116,
+   "nonold_rescues": 172,
+   "old_into_wrong_other": 79,
+   "first_hits": 8258,
+   "first_correct_now_wrong": 655,
+   "first_wrong_now_correct": 352,
+   "changed_into_old": 440,
+   "old_from_first": 560,
+   "distinct_open": 187,
+   "wrong_all": 10,
+   "majority_wrong": 52,
+   "fails_with_sensor_error": 174,
+   "fails_no_donor": 28,
+   "fails_source_error": 136
+  },
+  "clear_no_record": {
+   "hits": 9124,
+   "old_errors": 171,
+   "other_errors": 625,
+   "new_rescues": 1234,
+   "lost": 78,
+   "old_rescues": 787,
+   "nonold_rescues": 447,
+   "old_into_wrong_other": 54,
+   "first_hits": 9236,
+   "first_correct_now_wrong": 293,
+   "first_wrong_now_correct": 181,
+   "changed_into_old": 102,
+   "old_from_first": 69,
+   "distinct_open": 118,
+   "wrong_all": 5,
+   "majority_wrong": 20,
+   "fails_with_sensor_error": 173,
+   "fails_no_donor": 28,
+   "fails_source_error": 88
+  },
+  "clear_no_recent": {
+   "hits": 8768,
+   "old_errors": 220,
+   "other_errors": 932,
+   "new_rescues": 1118,
+   "lost": 318,
+   "old_rescues": 739,
+   "nonold_rescues": 379,
+   "old_into_wrong_other": 82,
+   "first_hits": 9238,
+   "first_correct_now_wrong": 648,
+   "first_wrong_now_correct": 178,
+   "changed_into_old": 174,
+   "old_from_first": 46,
+   "distinct_open": 197,
+   "wrong_all": 2,
+   "majority_wrong": 21,
+   "fails_with_sensor_error": 145,
+   "fails_no_donor": 33,
+   "fails_source_error": 114
+  },
+  "breakdown": {
+   "only_joint": 113,
+   "A_alone": 381,
+   "B_alone": 222,
+   "either": 294,
+   "all_still_wrong": 821,
+   "residual_responds_to_no_cache": 140,
+   "residual_responds_to_no_record": 169
+  },
+  "residual_classes": [
+   [
+    [
+     "STONE",
+     "PATH",
+     "SAND"
+    ],
+    280
+   ],
+   [
+    [
+     "GRASS",
+     "CRAFTING_TABLE",
+     "PATH"
+    ],
+    128
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "STONE"
+    ],
+    57
+   ],
+   [
+    [
+     "GRASS",
+     "FURNACE",
+     "PATH"
+    ],
+    56
+   ],
+   [
+    [
+     "GRASS",
+     "PLANT",
+     "GRASS"
+    ],
+    51
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "DIAMOND"
+    ],
+    51
+   ],
+   [
+    [
+     "GRASS",
+     "PLANT",
+     "TREE"
+    ],
+    46
+   ],
+   [
+    [
+     "PATH",
+     "FURNACE",
+     "PATH"
+    ],
+    37
+   ],
+   [
+    [
+     "PATH",
+     "CRAFTING_TABLE",
+     "PATH"
+    ],
+    32
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "GRASS"
+    ],
+    15
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "CRAFTING_TABLE"
+    ],
+    11
+   ],
+   [
+    [
+     "GRASS",
+     "FURNACE",
+     "TREE"
+    ],
+    9
+   ],
+   [
+    [
+     "PATH",
+     "FURNACE",
+     "IRON"
+    ],
+    9
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "IRON"
+    ],
+    8
+   ]
+  ]
+ },
+ "separate": {
+  "observations": 8192,
+  "n": 256,
+  "episodes": 256,
+  "F": {
+   "hits": 6970,
+   "old_errors": 602,
+   "other_errors": 620,
+   "new_rescues": 0,
+   "lost": 0,
+   "old_rescues": 0,
+   "nonold_rescues": 0,
+   "old_into_wrong_other": 0,
+   "first_hits": 7067,
+   "first_correct_now_wrong": 407,
+   "first_wrong_now_correct": 310,
+   "changed_into_old": 288,
+   "old_from_first": 314,
+   "distinct_open": 139,
+   "wrong_all": 4,
+   "majority_wrong": 29,
+   "fails_with_sensor_error": 131,
+   "fails_no_donor": 0,
+   "fails_source_error": 44
+  },
+  "A": {
+   "hits": 7486,
+   "old_errors": 224,
+   "other_errors": 482,
+   "new_rescues": 524,
+   "lost": 8,
+   "old_rescues": 344,
+   "nonold_rescues": 180,
+   "old_into_wrong_other": 42,
+   "first_hits": 7561,
+   "first_correct_now_wrong": 238,
+   "first_wrong_now_correct": 163,
+   "changed_into_old": 131,
+   "old_from_first": 93,
+   "distinct_open": 95,
+   "wrong_all": 2,
+   "majority_wrong": 16,
+   "fails_with_sensor_error": 134,
+   "fails_no_donor": 0,
+   "fails_source_error": 33
+  },
+  "B": {
+   "hits": 7416,
+   "old_errors": 308,
+   "other_errors": 468,
+   "new_rescues": 453,
+   "lost": 7,
+   "old_rescues": 263,
+   "nonold_rescues": 190,
+   "old_into_wrong_other": 38,
+   "first_hits": 7536,
+   "first_correct_now_wrong": 277,
+   "first_wrong_now_correct": 157,
+   "changed_into_old": 172,
+   "old_from_first": 136,
+   "distinct_open": 116,
+   "wrong_all": 2,
+   "majority_wrong": 18,
+   "fails_with_sensor_error": 130,
+   "fails_no_donor": 0,
+   "fails_source_error": 33
+  },
+  "AB": {
+   "hits": 7725,
+   "old_errors": 97,
+   "other_errors": 370,
+   "new_rescues": 769,
+   "lost": 14,
+   "old_rescues": 473,
+   "nonold_rescues": 296,
+   "old_into_wrong_other": 35,
+   "first_hits": 7784,
+   "first_correct_now_wrong": 157,
+   "first_wrong_now_correct": 98,
+   "changed_into_old": 59,
+   "old_from_first": 38,
+   "distinct_open": 76,
+   "wrong_all": 1,
+   "majority_wrong": 12,
+   "fails_with_sensor_error": 132,
+   "fails_no_donor": 0,
+   "fails_source_error": 26,
+   "error_fraction_reduced": 0.6178396072013094,
+   "error_versus_empty": {
+    "n": 256,
+    "games": 256,
+    "mean": 0.9429931640625,
+    "reference": 0.5245361328125,
+    "difference": 0.41845703125,
+    "ci95": [
+     0.3731658935546875,
+     0.4667999267578125
+    ],
+    "ci_family": [
+     0.36234130859375,
+     0.4765228271484375
+    ]
+   }
+  },
+  "table": {
+   "hits": 6977,
+   "old_errors": 599,
+   "other_errors": 616,
+   "new_rescues": 13,
+   "lost": 6,
+   "old_rescues": 7,
+   "nonold_rescues": 6,
+   "old_into_wrong_other": 2,
+   "first_hits": 7065,
+   "first_correct_now_wrong": 404,
+   "first_wrong_now_correct": 316,
+   "changed_into_old": 286,
+   "old_from_first": 313,
+   "distinct_open": 137,
+   "wrong_all": 4,
+   "majority_wrong": 28,
+   "fails_with_sensor_error": 134,
+   "fails_no_donor": 0,
+   "fails_source_error": 43
+  },
+  "table_AB": {
+   "hits": 7731,
+   "old_errors": 96,
+   "other_errors": 365,
+   "new_rescues": 775,
+   "lost": 14,
+   "old_rescues": 477,
+   "nonold_rescues": 298,
+   "old_into_wrong_other": 33,
+   "first_hits": 7781,
+   "first_correct_now_wrong": 149,
+   "first_wrong_now_correct": 99,
+   "changed_into_old": 55,
+   "old_from_first": 41,
+   "distinct_open": 74,
+   "wrong_all": 1,
+   "majority_wrong": 12,
+   "fails_with_sensor_error": 132,
+   "fails_no_donor": 0,
+   "fails_source_error": 25
+  },
+  "clear": {
+   "hits": 7736,
+   "old_errors": 96,
+   "other_errors": 360,
+   "new_rescues": 779,
+   "lost": 13,
+   "old_rescues": 477,
+   "nonold_rescues": 302,
+   "old_into_wrong_other": 33,
+   "first_hits": 7782,
+   "first_correct_now_wrong": 149,
+   "first_wrong_now_correct": 103,
+   "changed_into_old": 55,
+   "old_from_first": 41,
+   "distinct_open": 74,
+   "wrong_all": 1,
+   "majority_wrong": 12,
+   "fails_with_sensor_error": 132,
+   "fails_no_donor": 0,
+   "fails_source_error": 25,
+   "error_fraction_reduced": 0.6268412438625205,
+   "error_versus_empty": {
+    "n": 256,
+    "games": 256,
+    "mean": 0.9443359375,
+    "reference": 0.5245361328125,
+    "difference": 0.4197998046875,
+    "ci95": [
+     0.374755859375,
+     0.4682647705078125
+    ],
+    "ci_family": [
+     0.364215087890625,
+     0.4781951904296876
+    ]
+   }
+  },
+  "latest_pose": {
+   "hits": 7201,
+   "old_errors": 432,
+   "other_errors": 559,
+   "new_rescues": 521,
+   "lost": 290,
+   "old_rescues": 360,
+   "nonold_rescues": 161,
+   "old_into_wrong_other": 44,
+   "first_hits": 7098,
+   "first_correct_now_wrong": 170,
+   "first_wrong_now_correct": 273,
+   "changed_into_old": 164,
+   "old_from_first": 268,
+   "distinct_open": 95,
+   "wrong_all": 4,
+   "majority_wrong": 27,
+   "fails_with_sensor_error": 146,
+   "fails_no_donor": 0,
+   "fails_source_error": 72
+  },
+  "latest": {
+   "hits": 7594,
+   "old_errors": 171,
+   "other_errors": 427,
+   "new_rescues": 709,
+   "lost": 85,
+   "old_rescues": 433,
+   "nonold_rescues": 276,
+   "old_into_wrong_other": 41,
+   "first_hits": 7644,
+   "first_correct_now_wrong": 169,
+   "first_wrong_now_correct": 119,
+   "changed_into_old": 109,
+   "old_from_first": 62,
+   "distinct_open": 81,
+   "wrong_all": 2,
+   "majority_wrong": 15,
+   "fails_with_sensor_error": 132,
+   "fails_no_donor": 0,
+   "fails_source_error": 61,
+   "error_fraction_reduced": 0.5106382978723404,
+   "error_versus_empty": {
+    "n": 256,
+    "games": 256,
+    "mean": 0.927001953125,
+    "reference": 0.5245361328125,
+    "difference": 0.4024658203125,
+    "ci95": [
+     0.3583953857421875,
+     0.4508056640625
+    ],
+    "ci_family": [
+     0.3467193603515625,
+     0.4600067138671876
+    ]
+   }
+  },
+  "last_raw": {
+   "hits": 7583,
+   "old_errors": 179,
+   "other_errors": 430,
+   "new_rescues": 707,
+   "lost": 94,
+   "old_rescues": 433,
+   "nonold_rescues": 274,
+   "old_into_wrong_other": 41,
+   "first_hits": 7645,
+   "first_correct_now_wrong": 178,
+   "first_wrong_now_correct": 116,
+   "changed_into_old": 117,
+   "old_from_first": 62,
+   "distinct_open": 81,
+   "wrong_all": 2,
+   "majority_wrong": 15,
+   "fails_with_sensor_error": 132,
+   "fails_no_donor": 0,
+   "fails_source_error": 61
+  },
+  "whole_empty": {
+   "hits": 4297,
+   "old_errors": 2002,
+   "other_errors": 1893,
+   "new_rescues": 169,
+   "lost": 2842,
+   "old_rescues": 149,
+   "nonold_rescues": 20,
+   "old_into_wrong_other": 171,
+   "first_hits": 4627,
+   "first_correct_now_wrong": 684,
+   "first_wrong_now_correct": 354,
+   "changed_into_old": 824,
+   "old_from_first": 1178,
+   "distinct_open": 235,
+   "wrong_all": 53,
+   "majority_wrong": 110,
+   "fails_with_sensor_error": 162,
+   "fails_no_donor": 0,
+   "fails_source_error": 87
+  },
+  "neutral": {
+   "hits": 4412,
+   "old_errors": 1993,
+   "other_errors": 1787,
+   "new_rescues": 158,
+   "lost": 2716,
+   "old_rescues": 146,
+   "nonold_rescues": 12,
+   "old_into_wrong_other": 154,
+   "first_hits": 4544,
+   "first_correct_now_wrong": 587,
+   "first_wrong_now_correct": 455,
+   "changed_into_old": 862,
+   "old_from_first": 1131,
+   "distinct_open": 229,
+   "wrong_all": 48,
+   "majority_wrong": 113,
+   "fails_with_sensor_error": 149,
+   "fails_no_donor": 0,
+   "fails_source_error": 94
+  },
+  "stale": {
+   "hits": 1260,
+   "old_errors": 6565,
+   "other_errors": 367,
+   "new_rescues": 3,
+   "lost": 5713,
+   "old_rescues": 0,
+   "nonold_rescues": 3,
+   "old_into_wrong_other": 16,
+   "first_hits": 855,
+   "first_correct_now_wrong": 38,
+   "first_wrong_now_correct": 443,
+   "changed_into_old": 40,
+   "old_from_first": 6525,
+   "distinct_open": 236,
+   "wrong_all": 96,
+   "majority_wrong": 230,
+   "fails_with_sensor_error": 179,
+   "fails_no_donor": 0,
+   "fails_source_error": 91
+  },
+  "no_recent": {
+   "hits": 6729,
+   "old_errors": 690,
+   "other_errors": 773,
+   "new_rescues": 186,
+   "lost": 427,
+   "old_rescues": 120,
+   "nonold_rescues": 66,
+   "old_into_wrong_other": 37,
+   "first_hits": 7099,
+   "first_correct_now_wrong": 655,
+   "first_wrong_now_correct": 285,
+   "changed_into_old": 405,
+   "old_from_first": 285,
+   "distinct_open": 167,
+   "wrong_all": 4,
+   "majority_wrong": 31,
+   "fails_with_sensor_error": 140,
+   "fails_no_donor": 0,
+   "fails_source_error": 53
+  },
+  "zero_record": {
+   "hits": 6932,
+   "old_errors": 653,
+   "other_errors": 607,
+   "new_rescues": 245,
+   "lost": 283,
+   "old_rescues": 100,
+   "nonold_rescues": 145,
+   "old_into_wrong_other": 50,
+   "first_hits": 7153,
+   "first_correct_now_wrong": 422,
+   "first_wrong_now_correct": 201,
+   "changed_into_old": 306,
+   "old_from_first": 347,
+   "distinct_open": 136,
+   "wrong_all": 7,
+   "majority_wrong": 33,
+   "fails_with_sensor_error": 155,
+   "fails_no_donor": 0,
+   "fails_source_error": 50
+  },
+  "clear_no_record": {
+   "hits": 7726,
+   "old_errors": 104,
+   "other_errors": 362,
+   "new_rescues": 849,
+   "lost": 93,
+   "old_rescues": 476,
+   "nonold_rescues": 373,
+   "old_into_wrong_other": 53,
+   "first_hits": 7805,
+   "first_correct_now_wrong": 165,
+   "first_wrong_now_correct": 86,
+   "changed_into_old": 54,
+   "old_from_first": 50,
+   "distinct_open": 78,
+   "wrong_all": 3,
+   "majority_wrong": 11,
+   "fails_with_sensor_error": 157,
+   "fails_no_donor": 0,
+   "fails_source_error": 28
+  },
+  "clear_no_recent": {
+   "hits": 7555,
+   "old_errors": 154,
+   "other_errors": 483,
+   "new_rescues": 743,
+   "lost": 158,
+   "old_rescues": 446,
+   "nonold_rescues": 297,
+   "old_into_wrong_other": 38,
+   "first_hits": 7829,
+   "first_correct_now_wrong": 349,
+   "first_wrong_now_correct": 75,
+   "changed_into_old": 105,
+   "old_from_first": 49,
+   "distinct_open": 122,
+   "wrong_all": 2,
+   "majority_wrong": 9,
+   "fails_with_sensor_error": 136,
+   "fails_no_donor": 0,
+   "fails_source_error": 25
+  },
+  "breakdown": {
+   "only_joint": 74,
+   "A_alone": 242,
+   "B_alone": 171,
+   "either": 282,
+   "all_still_wrong": 428,
+   "residual_responds_to_no_cache": 66,
+   "residual_responds_to_no_record": 104
+  },
+  "residual_classes": [
+   [
+    [
+     "STONE",
+     "PATH",
+     "DIAMOND"
+    ],
+    96
+   ],
+   [
+    [
+     "GRASS",
+     "CRAFTING_TABLE",
+     "PATH"
+    ],
+    73
+   ],
+   [
+    [
+     "GRASS",
+     "PLANT",
+     "TREE"
+    ],
+    43
+   ],
+   [
+    [
+     "PATH",
+     "CRAFTING_TABLE",
+     "PATH"
+    ],
+    37
+   ],
+   [
+    [
+     "GRASS",
+     "FURNACE",
+     "PATH"
+    ],
+    34
+   ],
+   [
+    [
+     "TREE",
+     "GRASS",
+     "SAND"
+    ],
+    23
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "SAND"
+    ],
+    22
+   ],
+   [
+    [
+     "GRASS",
+     "PLANT",
+     "GRASS"
+    ],
+    21
+   ],
+   [
+    [
+     "PATH",
+     "STONE",
+     "PATH"
+    ],
+    13
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "STONE"
+    ],
+    11
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "TREE"
+    ],
+    10
+   ],
+   [
+    [
+     "TREE",
+     "GRASS",
+     "TREE"
+    ],
+    10
+   ],
+   [
+    [
+     "COAL",
+     "PATH",
+     "SAND"
+    ],
+    8
+   ],
+   [
+    [
+     "STONE",
+     "PATH",
+     "GRASS"
+    ],
+    7
+   ]
+  ]
+ },
+ "motion_original": {
+  "all": {
+   "cells": 310,
+   "observed_errors": 54,
+   "prior_hurts": 134,
+   "prior_helps": 4,
+   "replayed_wrong": 54,
+   "AB_same_hits": 283,
+   "F_rate": 0.8032258064516129,
+   "AB_rate": 0.902016129032258
+  },
+  "motion_correct": {
+   "cells": 305,
+   "observed_errors": 54,
+   "prior_hurts": 133,
+   "prior_helps": 4,
+   "replayed_wrong": 54,
+   "AB_same_hits": 278,
+   "F_rate": 0.8006147540983607,
+   "AB_rate": 0.9006147540983607
+  },
+  "motion_wrong": {
+   "cells": 5,
+   "observed_errors": 0,
+   "prior_hurts": 1,
+   "prior_helps": 0,
+   "replayed_wrong": 0,
+   "AB_same_hits": 5,
+   "F_rate": 0.9625,
+   "AB_rate": 0.9875
+  },
+  "confident_right": {
+   "cells": 299,
+   "observed_errors": 54,
+   "prior_hurts": 129,
+   "prior_helps": 4,
+   "replayed_wrong": 54,
+   "AB_same_hits": 272,
+   "F_rate": 0.8015259197324415,
+   "AB_rate": 0.9036371237458194
+  }
+ }
+}

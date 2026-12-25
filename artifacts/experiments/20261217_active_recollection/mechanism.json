@@ -1,0 +1,53 @@
+{
+ "9123": {
+  "accuracy": {
+   "learned": 0.895,
+   "empty": 0.49875,
+   "first": 0.10625,
+   "exchange": 0.1025,
+   "random": 0.55375
+  },
+  "paid_to_unpaid_same_action_factor": 2.7066450119018555,
+  "first_mass_on_transfer": 0.9997017979621887,
+  "on_natural_past": {
+   "mean_mass_first": 0.036791834980249405,
+   "mean_mass_interactions": 0.9038994312286377,
+   "mean_mass_positive": 0.3268098533153534,
+   "mean_null": 0.00013446807861328125
+  }
+ },
+ "9124": {
+  "accuracy": {
+   "learned": 0.9925,
+   "empty": 0.5,
+   "first": 0.0075,
+   "exchange": 0.0075,
+   "random": 0.51125
+  },
+  "paid_to_unpaid_same_action_factor": 4.003295421600342,
+  "first_mass_on_transfer": 0.9997832775115967,
+  "on_natural_past": {
+   "mean_mass_first": 0.03642886132001877,
+   "mean_mass_interactions": 0.9702458381652832,
+   "mean_mass_positive": 0.4163898527622223,
+   "mean_null": 0.0009101033210754395
+  }
+ },
+ "9125": {
+  "accuracy": {
+   "learned": 0.97125,
+   "empty": 0.49625,
+   "first": 0.02875,
+   "exchange": 0.02,
+   "random": 0.78625
+  },
+  "paid_to_unpaid_same_action_factor": 1.896329641342163,
+  "first_mass_on_transfer": 0.9995829463005066,
+  "on_natural_past": {
+   "mean_mass_first": 0.033154018223285675,
+   "mean_mass_interactions": 0.8237988352775574,
+   "mean_mass_positive": 0.25193676352500916,
+   "mean_null": 5.704164505004883e-05
+  }
+ }
+}

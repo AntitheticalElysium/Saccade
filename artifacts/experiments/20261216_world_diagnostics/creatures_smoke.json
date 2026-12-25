@@ -1,0 +1,1069 @@
+{
+ "queries": 15,
+ "opportunities": 15,
+ "zombies: all": {
+  "final": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 1": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 2": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 3": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 4": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "zombies: day": {
+  "final": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "real": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "pass 1": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "pass 2": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "pass 3": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "pass 4": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "zombies: night": {
+  "final": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 1": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 2": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 3": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 4": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.25": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.5": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.75": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  }
+ },
+ "cows: all": {
+  "final": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.3333333333333333,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "pass 1": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 2": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 3": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 4": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.3333333333333333,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.3333333333333333,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "cows: day": {
+  "final": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "pass 1": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 2": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 3": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 4": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "cows: night": {
+  "final": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 1.0,
+   "ci95": null
+  },
+  "pass 1": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 2": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 3": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 4": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.25": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.5": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 1.0,
+   "ci95": null
+  },
+  "real noised to 0.75": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 1.0,
+   "ci95": null
+  }
+ },
+ "skeletons: all": {
+  "final": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 1": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 2": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 3": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 4": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 3,
+   "episodes": 2,
+   "mean": 0.6666666666666666,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "skeletons: day": {
+  "final": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 1.0,
+   "ci95": null
+  },
+  "real": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 1.0,
+   "ci95": null
+  },
+  "pass 1": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 2": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 3": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 1.0,
+   "ci95": null
+  },
+  "pass 4": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 1.0,
+   "ci95": null
+  },
+  "real noised to 0.25": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.5": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.75": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 1.0,
+   "ci95": null
+  }
+ },
+ "skeletons: night": {
+  "final": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 1": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 2": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 3": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 4": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "arrows: all": {
+  "final": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.3333333333333333,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 1": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 2": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 3": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 4": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "arrows: day": {
+  "final": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pass 1": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 2": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 3": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 4": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 2,
+   "episodes": 2,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "arrows: night": {
+  "final": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 1": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 2": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 3": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "pass 4": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.25": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.5": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  },
+  "real noised to 0.75": {
+   "n": 1,
+   "episodes": 1,
+   "mean": 0.0,
+   "ci95": null
+  }
+ },
+ "none: all": {
+  "final": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 1": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 2": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 3": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 4": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "none: day": {
+  "final": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 1": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 2": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 3": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pass 4": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.25": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.5": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real noised to 0.75": {
+   "n": 3,
+   "episodes": 3,
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "none: night": {
+  "final": null,
+  "real": null,
+  "pass 1": null,
+  "pass 2": null,
+  "pass 3": null,
+  "pass 4": null,
+  "real noised to 0.25": null,
+  "real noised to 0.5": null,
+  "real noised to 0.75": null
+ }
+}

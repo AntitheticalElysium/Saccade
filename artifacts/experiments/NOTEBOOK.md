@@ -17072,3 +17072,195 @@ On the same 96 DEV games with two seeds each, transporting the frozen record int
 S1 now exercises the published predictive eye, S4D, complete real history, four ridge stores and the sampler. Separate the sensed-motion conditional score from address-held action forks. Compare current stored evidence with prior-only reads. Score the representative 30,000 draws separately from the census of 65 clear archived returns whose terrain differs from the last sighting. The repeat and full-width checks are for the evaluator. No AP1 world launched.
 
 [Protocol](../../saccade/design/AP1_S1.md) · [Validation](20261215_ap1_s1/RESULTS.md) · [Panel support](20261215_ap1_s1/census.json).
+
+### 2026-12-16 · AP1 world 1, eye qualification and imagined decisions
+
+Replayed 25.6M training looks and reconstructed the 96,928 teaching sites. The eye trained throughout. The last qualified head, v3521 at 60%, tracked moving zombies and beat the final challenger on nonzero reward and termination likelihood in a paired frozen test. The published eye improved the number of best immediate forecast choices from 107 to 115 of 138 without a clear change in realized reward. Removing returning destination reads alone cost nine open-direction choices in 102 tests. In 192 self-fed branches the scene followed the applied step on all 86 first departures, but live movement diverged from the recording 44.3% versus 22.7% for the real engine. Fifteen-step reward error did not improve with retrieval. Keep v3521, re-evaluate the incumbent when the world changes, and distinguish action information from learned motor performance.
+
+[Report](20261216_ap1_integration/RESULTS.md) · [Paired arrays](20261216_ap1_integration/paired.npz) · [Reproduction](20261216_ap1_integration/REPRODUCE.md).
+
+### 2026-12-16 · AP1 world 1, rehearsal stability, dynamic entities and action-specific memory
+
+The experimental 96-frame reset discarded earlier action–outcome information. Carrying Mamba alone through the cut reduced 15-step return error from .295 to .193 in matched imagination, without a reliable change in plan ranking. On 172 different games, selectively removing the earlier reward that matched a successful repeat raised predicted large-reward probability to 59.30%, versus .00394% removing the other reward. The effect was 50 points smaller on failed repeats. Death remains underpredicted. S4D supports most moving-entity persistence. Cleaning context did little, doubling sampling recovered 1.56 points of a 23.4-point deficit. Rehearsal labels age substantially. The incumbent, candidate and all four replay pilots missed the final visual non-inferiority bound. Keep released weights. Recheck incumbents and use coherent real dream starts. No actor training or canonical edits.
+
+[Report](20261216_ap1_stability/RESULTS.md) · [Distant memory](20261216_ap1_stability/MEMORY.md) · [Paired data](20261216_ap1_stability/paired.npz) · [Checks](20261216_ap1_stability/verified.json).
+
+### 2026-12-16 · Frozen AP1, locomotion and place memory before acting
+
+A command query on the completed context learned movement from odometry. More opening-only replay got 74.3% on 1,024 simulator alternatives. An equal number of early and late observations gave 99.85%. On the same 192 full-life dream starts with two fits and paired draws, step-15 position agreement rose from 60.2% to 68.5% and unsupported first departures dropped from 72 to 44. Return error did not clearly improve. Confidence on generated histories remains excessive relative to resampled real futures. Ordinary eight-action imitation barely used the current place read. Querying the same four stores ahead reached 93.5% on 256 selected forks with a learned query trained on actual movements. With visible route evidence shared, unfiltered arrival was 53.2% against 52.4%, with better probability scores but uncertain choice benefit and no reward gain. Train the motion head on real experience, preserve direct sensory access, and test goal-conditioned memory use separately. CPU-only. No changes to Saccade or launches of AW1 or AL1.
+
+[Report](20261216_aw1_readouts/RESULTS.md) · [Paired data](20261216_aw1_readouts/paired.npz) · [Reproduction](20261216_aw1_readouts/REPRODUCE.md) · [Checks](20261216_aw1_readouts/verified.json).
+
+### 2026-12-16–17 · Prospective retrieval, real decisions and the AP1 diagnostic reruns
+
+On 3,027 ordinary Craftax DEV decisions against a controller seeing the full visible portion of each route, the learned address read raised five-step simulator reward by 0.01279 [0.00735, 0.01828]. Removing the terminal memory cost 0.01382. The whole projected-view comparison also gained 0.0129 without selected contact slots. A local predictor trained only on recorded play gained 0.01829 against its own reference, still behind the stronger branch-trained visual baseline. Repeated choices produced a daylight gain for the address controller against its matched reference (+0.0474 over 25 steps) but no consistent improvement across the projected reference, mixed starts or night. One frozen world and eight externally offered plans. No policy promotion.
+
+CUDA confirmed action-linked reward memory under the previously missing same-command, unrewarded controls. The eye extension matched the six published draws and rejected both candidates against v3521 at 24 draws. Crossing last glimpse with prior history in 30,000 direct forecasts showed contributions from both. The sampler audit recovered the original rows, then corrected the player-cell mask and tested individual transitions. About 22% of tracked arrows detected at an earlier pass went missing at the end.
+
+[Report](20261216_prospective_choice/RESULTS.md) · [Diagnostics](20261216_prospective_choice/DIAGNOSTICS.md) · [Reproduction](20261216_prospective_choice/REPRODUCE.md) · [Paired decisions](20261216_prospective_choice/paired.npz) · [Verification](20261216_prospective_choice/verified.json)
+
+### 2026-12-17 · Memory in action, moving queries and the age of evidence
+
+Frozen AP1 world 1. In 320 matched real Craftax Classic resets up to 256 commands, training the action readout to use predicted displacement to steer a second read added .326 [.109, .535] averaged over both sensory sources. The early effect repeated on 320 other starts. Additional direct store access gave no reward gain. Switching the rotation off in the trained policies changed behavior but its return effect alone was unresolved. Memory helped value particular paths, especially longer routes with a terminal interaction. Freely sampling conditional action sequences helped both scorers. Ordinary single-future training had smaller absolute reward and retained some memory gains.
+
+On the world's own drawing task, the same four stores often held a newer view of a changed location. An elapsed-time and phase score trained from return observations raised accuracy there from 68.7% to 85.2% on 596 targeted cases. A further 128-game ordinary sample confirmed a gain concentrated on 115 such returns, only .0145 points across all clear cells. Cue-specific reward memory confirmed under same-command controls. No changes to canonical Saccade or release.
+
+[Report](20261217_memory_in_action/RESULTS.md) · [Mechanisms](20261217_memory_in_action/MECHANISMS.md) · [Research](20261217_memory_in_action/SOURCES.md) · [Reproduction](20261217_memory_in_action/REPRODUCE.md) · [Paired data](20261217_memory_in_action/paired.npz) · [Checks](20261217_memory_in_action/verified.json)
+
+### 2026-12-17 · Active recollection, gaze and choice
+
+Frozen AP1 world 1, checkpoint 10. The time-weighted place read reduced G1 by 1.196% across 305,907 DEV inputs. In 950 matched returns a forced earlier look increased terrain recall from 90.2% to 91.4%. Transplanting only the read reproduced the gain. On directed searches a dense correspondence learner with place evidence found unique returning targets 88.6% vs 76.7% with recent evidence, at some cost in false attraction to stale positions.
+
+A common sensory comparison linked actual earlier encounters to candidate destinations. The original 95.3% held-out-pair result fell to 55.8% with four unsuccessful attempts. Teaching only the 266 event-selection parameters on one to three additional attempts restored 95.5% vs 55.0% under matched continued teaching, and 97.7% vs 54.0% in 40 decisive games with delayed success and five to seven misses. Moving reward to the wrong earlier command restored chance. This was a controlled exercise. Its value predictor failed zero-shot on general routes. With valuation refitted, better event selection did not raise attained return on the 3,027 ordinary offers. Scoring each event per proposed step also gave no clear additional payoff.
+
+The published eye improved prediction of changed rewards and terminal events. Six gaze conditions in 320 matched free-play resets did not establish incremental gains from current place access or motor priority. The encouraging published-vs-uniform difference did not replicate in the other 689. Across all 1,009 the descriptive undiscounted reward difference was +.066 [−.126, +.262]. No canonical changes.
+
+[Report](20261217_active_recollection/RESULTS.md) · [Mechanisms](20261217_active_recollection/MECHANISMS.md) · [Research](20261217_active_recollection/SOURCES.md) · [Reproduction](20261217_active_recollection/REPRODUCE.md) · [Per-episode evidence](20261217_active_recollection/paired.npz)
+
+### 2026-12-17 · Experience and architecture review before the next AP1
+
+Isolated review on 5a093f05. In Classic the mask-only respawn reactivates old positive-health creatures on DO, even without spawning. Reinitializing transient arrays reduces lives started per 5,000 steps from 136.91 to 44.80 for the random player, 12.85 to 11.26 at 10% action noise. Exclude the former body from spawn occupancy too. At the third matched standard-rule respawn, restoring original terrain and plants added 63.9 [31.8, 96.8] actions in a 512-action evaluation. The whole effect cannot be attributed solely to loss of trees.
+
+512 paired worlds per corrected condition. At AP1's original transition mix, varying the three yields versus all 21 laws gave 3,277 vs 3,215 cross-life, distinct-site opportunities per million steps for those three consequences. The difference was unresolved. Lives started per world were 23.97 vs 37.65. These are opportunities for inference of world state. A compact summary can explain them, leaving the need for specific episodic recall open. Five-frame grouping preserves the store graph only with a differentiable internal carry. On the real denoiser, fixed evidence, long microbatch forward/backward cost rose from .524s to 3.233s. No Saccade training or recipe change.
+
+[Results](20261217_memory_design_review/RESULTS.md) · [Four proposals](20261217_memory_design_review/DECISIONS.md) · [Protocol](20261217_memory_design_review/PLAN.md) · [Reproduction](20261217_memory_design_review/REPRODUCE.md)
+
+### 2026-12-17 · Phase 1, where old evidence reaches a changed place
+
+Frozen AP1 world 1 checkpoint 10, learned place blend. Plan c3b09a9b. Identical factual histories and 32 common draws at each of 310 archived returns after a witnessed change in 117 games, then 256 returns in 256 other games. Removing outdated viewpoints and revising old contributions inside mixed viewpoints raised correct terrain from 80.32% to 90.20% (+9.88 points [6.96, 13.24], family adjusted) and 85.08% to 94.30% (+9.22 [6.97, 11.61]). Both corrections independently helped. At the old S1 noise, 24 of 50 errors shared with an empty read were rescued, as were all four harmful flips. One correct prediction was lost. The table bypass alone gave +0.81 and +0.09 points, with larger effects plausible at high load. Always supplying the last clear observation hurt stable controls. The witnessed-change subset accounted for 6.86% of archived cells and 32.06% of archived errors in ordinary S1.
+
+These were evaluator-assisted interventions on the current read. No trained writer, new corpus, change to Saccade, or demonstration of episode recall or behavioral transfer. Phase 2 awaits design review.
+
+[Results](20261217_phase1_evidence/RESULTS.md) · [Protocol](20261217_phase1_evidence/PLAN.md) · [Sources](20261217_phase1_evidence/SOURCES.md) · [Paired verification](20261217_phase1_evidence/REPRODUCE.md)
+
+### 2026-12-17 · Spatial revision before Phase 2
+
+Research and descriptive checks only, base 2712ed67. Replayed the previously recorded corrected Classic actions, 512 paired 5,000-action worlds under standard and three-yield settings (5.12M transitions), checking seven saved fields. Measured original AP1 DEV with the same clear-return definition. Three-yield, weighted by the old player time mix, gives 10.30% of archived returns after a witnessed change. 83.97% of archived queries exceed 256 earlier written poses. Only 7.66% of changed returns would share a 256-row chunk with the original witness under a random chunk phase, versus 39.63% on first returns. These are exposure and dependency counts.
+
+In the raw three-yield sample there were 2,789 distinct clear consecutive changes without immediate manipulation with later returns, 1,956 revisited at a viewpoint whose old evidence conflicted. Their previous ground classes never occur as the source class of a matched passive temporary obstruction. Even after aimed commands, matching world, command, prior terrain and exact location gives 20 possible change/obstruction pairs and zero under the one-sighting restriction. Recommendation for discussion is to preserve ordered observations, derive a local current estimate, and score different nuisance controls separately. No agent fit, recipe change, new corpus or Phase 2 launch.
+
+[Design](20261217_revision_design/DESIGN.md) · [Census](20261217_revision_design/RESULTS.md) · [Research](20261217_revision_design/RESEARCH.md) · [Checks](20261217_revision_design/REPRODUCE.md)
+
+### 2026-12-18 · What evidence reaches a Saccade memory write?
+
+CPU design audit on 69cb8fb0. Emptying only the first current place injection changed all three later pending values in 436/436 Phase 1 requests. The effect on future accuracy is unknown. Storing the delivered reduced image, single selected crop and lighting statistics takes 3,534 bytes per Classic observation plus metadata. CPU FP32 encoder outputs and tested parameter gradients agreed exactly on 436 observations and an all-window control.
+
+In the 960 cached DEV games, the S1 reader missed 4/2,116 deep-dark first change observations versus 250/3,226 deep-dark first returns after changes. Most edits are nearby where the renderer adds less static. The existing three-yield replay supports 122 potential deep-dark vs daylight change/confirmation sets after controlling previous terrain, action, aim, screen slot and daylight return, only two with one clear updated sighting. Keep obstruction and noise tests separate. Proposed reference retains ordered observations and estimates at read time. No Phase 2 model or canonical edit.
+
+[Walkthrough](20261218_memory_contract/FLOW.md) · [Evidence and checks](20261218_memory_contract/EVIDENCE.md)
+
+### 2026-12-18 · A shared evidence store and learned use
+
+Design discussion and CPU reanalysis only, base e7ab2fb2. The earlier scalar update scores observations individually and combines them by a newest-first stick-breaking weight, with a forced oldest observation. The independent log-space attention expansion matched all 185,871 predicted labels, peak weight discrepancy 1.40e-7. Keeping the latest fixed and reversing older observations cost 14.03 points on witnessed changes. Using only the last two cost 4.86 points on occluded returns. The latest alone beat the ordered reader on repeated-pose changes by 4.01 points and lost on occlusions by 13.76. This does not establish a need for a deep reader or an autonomous revision module. Proposed comparison is time-aware attention within the world versus ordered weighting on the same evidence. No Phase 2 implementation or canonical edit.
+
+[Review and sources](20261218_shared_store_review/DISCUSSION.md) · [Methods and results](20261218_shared_store_review/RESULTS.md) · [Verification](20261218_shared_store_review/verify.py)
+
+### 2026-12-18 · Where do the associations form?
+
+Predeclared 823b2ac0. Isolated the effect of prior recall at the last clear observation through just that slot's new value at the later query. Frozen AP1 world 1 with learned blend, 295 original and 236 disjoint additional sites, 16 paired draws each. Forcing updated vs old evidence during encoding gained 0.15 points [−0.02, +0.32] and 0.21 [+0.05, +0.40] through the normal mixture. Only a median 5.93% and 7.32% of the local difference in vector norm reached that read. Directly changing the final evidence was a strong positive control. Ordinary reconstructed vs empty recall at encoding had no clear accuracy effect through that single pathway. This does not settle the need for linking distinct events. The design note separates contextual indexing at encounter time, replay and repeated retrieval, with a revaluation check. No training, Phase 2 implementation or canonical change.
+
+[Results](20261218_association_audit/RESULTS.md) · [Research](20261218_association_audit/RESEARCH.md) · [Proposed comparison](20261218_association_audit/DESIGN.md) · [Methods](20261218_association_audit/METHODS.md)
+
+### 2026-12-18 · Do associations form at encoding or retrieval?
+
+Completed the four-arm reader comparison from 52a0f67e. Protocol b06f9b5c, fit lock 63faa6e9, scoring ebcd82ab, post hoc timing controls faaad5d0. Each arm had 3 seeds and 2,000 matched updates on AP1 perceptual strips from real persistent histories. Test on 512 fresh standard-law worlds. Independently encoded encounters with repeated retrieval and contextual keys with a single retrieval both learned indirect links, 81.7% and 84.8% across controlled exchanges versus 50.0% baseline. Gains transferred through the frozen physical sampler. Neither learned reliable revaluation. Paired correct before and after the reversed second link was highest at 14.72% for repeated retrieval, while direct current and past recall stayed high. On 752 real changed cases in 344 worlds that reader got 29.19% paired by latent distance and 10.39% paired through AP1 terrain draws. Transferring just the direct question's learned period preferences raised counterbalanced success to 47.07% and worsened ordinary error. No canonical change. This is a conditional prediction task with the cue and horizon supplied. No live or jointly retrained AP1 inference claim.
+
+[Results and interpretation](20261218_association_factorial/RESULTS.md) · [Methods and verification](20261218_association_factorial/METHODS.md) · [Protocol](20261218_association_factorial/PLAN.md)
+
+### 2026-12-18 · Phase 2 · Revision and recall inside the AP1 world
+
+Design ac81b273, plan f9dcb332, fit lock bbf355c0, evaluation d8cfb6f6. 216 persistent Classic worlds, 1.08M actions. Two matched 97,994-parameter readers trained from physical predictions in frozen AP1 world 1, checkpoint 10 with v3521. Two seeds and 1,152 updates per arm per seed. Held out 96 worlds, four paired draws. Correct terrain on 573 returns after witnessed changes rose from 53.66% with the matched four-store blend to 67.67% with independent observations. Newest alone reached 81.15% but lost to the learned read on temporary obstructions, 88.48% vs 96.79%. Stable and unrelated checks passed. On 284 pairs differing in historical outcome, learned access recovered both on 3.74% vs 53.52% with the requested evidence supplied. Equalizing age achieved 4.05%. Validation showed opposing gradients on shared cue strength. Same-depth feedback had no clear gain. Preserve the evidence, hold Phase 3 for discussion. No change to production code.
+
+[Results](20261218_phase2/RESULTS.md) · [Methods](20261218_phase2/METHODS.md) · [Validation](20261218_phase2/VALIDATION.md) · [Decisions](20261218_phase2/LOCK.md)
+
+### 2026-12-18 · Request-context replication, sleep interference and the next consumer
+
+Audit protocols 7ec94a67 and 4c802762 after ebbaccdc. The reader's +11.02 points on changes and marginal −0.99826-point historical-belief tolerance bound reproduce. The output projections trained on returns alone interfere with entering sleep. World 273 reproduced and 380 other onsets in 95 worlds show 13.13% closer to the awake rendering vs 0.92% empty. Neutral projections give 0.86% but cost 3.45 points on changes. Newest alone gives 0.86%, or 14.18% with the learned projections. Restricting injection to returning locations preserves revision but loses 0.48 points on ordinary terrain. No training, launch or canonical change. In 1,446 real cross-life opportunities, alternate compatible yields always changed the visible counter and never changed reward or continuation through eight available actions. Direct access by the current place filter misses every individually decisive older-life source on 309/752 fresh cases. Keep the compact world-context control and isolate delayed credit separately.
+
+[Results and decision](20261218_request_audit/RESULTS.md) · [Methods](20261218_request_audit/METHODS.md) · [Raw checks](20261218_request_audit/verified.json)
+
+### 2026-12-18 · Phase 3 read placement and entry availability
+
+Predeclared diagnostic dd70d8b6. Frozen AP1 world 1, real interleaved tokens, one untrained read after mixer 3. Zero gate gives identical outputs and carry. One read changes subsequent upper-stack state until the reset and receives gradients from eight steps later, with no direct effect on subsequent queries at fixed inputs. On 752 supplied earlier resource transitions from 48 variable worlds, the additional nonlinear diagnostic recovers the counter change at 73.6% from the input embedding, 88.2% before adding the record and 100% from the complete periphery. The straightforward 5,000-step input rebuild from on-device sensory tokens took 765 ms with record replay, 5.3 ms for the sensory path. No agent training or canonical changes.
+
+[Findings and limitations](20261218_midread_review/RESULTS.md) · [Scan checks](20261218_midread_review/scan.json) · [Protocol](20261218_midread_review/PLAN.md)
+
+### 2026-12-19 · Phase 3 belief audit and frozen decoder sensitivity
+
+Audit plan d0343560 after 5b210197. On 508 opportunities that contradicted standard Classic the tuned model drew the right counter in 11/2,032 draws, the forced transition in 10. Corrected causal rotation gave 10 and a one-head copy of the newest eligible transition 11. Recounting every question once in 96 worlds shows a 97.26% age-five head and almost no weight on older decisive experiences. Ranking without the null shows weak selectivity on drinks. Supplied increments are difficult to decode from the output projection. On 71 conflicting drink questions, changing only the S4D counter record to a fabricated count one below the target gave 126/142 correct on separate noise draws vs 1/142 factual, 1/142 changing recent visual tokens alone and 2/142 after a large target-informed belief perturbation. This localizes decoder dependence on the old rule and is never a viable intervention for play. The 27% reduction in sleep error only holds with original AP1 beliefs. The combined model has no demonstrated reduction vs the start. No training of the agent or recipe changes.
+
+[Results](20261219_belief_audit/RESULTS.md) · [Reproduction](20261219_belief_audit/METHODS.md) · [Independent checks](20261219_belief_audit/verified.json)
+
+### 2026-12-19 · Phase 4, the influence of memory on gaze and gaze on prediction
+
+Protocol f2672375 and lock 55c90558. Three matched direct-query pairs on the 49-choice archive, then 847 paired interventions in 96 new persistent worlds and a repeat correcting the Phase 3 harness's 7/8 context-step code. No reliable delayed gain for the published eye or advantage for a dedicated query. A post hoc switch preserved physical samples exactly while letting fine tokens see memory through the scene alone. It reduced generated fine-token MSE by 2.25% on ordinary scenes and 1.83% on returning cells. Replicate before promotion. Separate Sword audit traced 25.6 M training positions and compared cache writes on 480 samples. No rollout training or canonical changes.
+
+[Evidence](20261219_phase4/RESULTS.md) · [Design](20261219_phase4/DECISION.md) · [Reproduction](20261219_phase4/METHODS.md) · [Sword](20261219_phase4/SWORD.md)
+
+### 2026-12-19 · Independent Phase 4 replay, memory admission review and trained Sword pilot
+
+Scope 6024f388, lock 108525d4. 96 previously unseen persistent worlds, 845 paired moments. The frozen delayed chooser failed to beat v3521. Supplying the relevant entry let all three query fits recover a 37-step-old gaze location while free search failed. Removing the fine residual helps the experimental Phase 3 spatial interface and has no established benefit for native AP1. Across identical opening histories, Phase 3 with physical-only delivery lowered both physical and fine flow errors about 8% against intact AP1. One seed, frozen reader substitution. Two AP1 continuations of 256 updates with matched extra replay compared detached reconstruction history to factual history. No 32-step energy gain on 256 random-command DEV games and reduced creature counts. The 128 lower-noise games are secondary. Keep both interventions experimental. No canonical changes.
+
+[Results and limitations](20261219_phase4_sword/RESULTS.md) · [Joint proposal review](20261219_phase4_sword/REVIEW.md) · [Reproduction](20261219_phase4_sword/METHODS.md)
+
+### 2026-12-20 · Retrieval in belief, gaze and physical prediction
+
+Plans 2f150a0a and 09019f58. Matched readers on legal histories, paired content questions, spatial interventions on 478 returns, gradients on 752 opportunities and fresh predictive head fits. Relative time, normalized comparison and the response's interaction with each window separate temporal access from use. Cue-aligned initialization supported content recall at fixed width. These are instructed capabilities. No extra gaze query passed the natural objective. Direct physical access still dominates terrain prediction. No canonical changes or permanent diagnostic losses.
+
+[Results](20261220_retrieval/RESULTS.md) · [Content tests](20261220_retrieval/CONTENT.md) · [Methods and reproduction](20261220_retrieval/METHODS.md)
+
+### 2026-12-20 · A common address in three live readers and the evidence carried by belief
+
+Plan a4f0f30c, controls 4bd7bdb7 and schedule de87d6a8. Three AP1 world 1 continuations, 144 updates each, with actual crop choices and ordinary prediction credit. Neither primary passed on 96 fresh worlds. Copied versus no extra score increased return error 3.95% and error on revisits to witnessed changes 13.39%. The new gaze modulation acquired a common response. In a paired 32-world follow-up, the mean from other worlds reproduced the loss of occupied-cell coverage and removing it restored coverage from 14% to 48%. There was no demonstrated advantage over omitting that response. On 752 archived questions, predicted and corrected belief exposed little of the exact increment, even when the true event was supplied. Comparing compatible sensory channels recovered substantially more. These checks taught no recall objective to the agent. No changes to canonical Saccade.
+
+[Live results](20261220_joint_init/RESULTS.md) · [Implementation and evidence](20261220_joint_init/METHODS.md) · [Belief, innovation and neuroscience](20261220_joint_init/INNOVATION.md)
+
+### 2026-12-20 · Eye decision before AP1
+
+Plan 80fb6ff0. Nine CPU fits of the actual AP1 look head on frozen pre-crop features, three seeds times three context choices. No clear improvement from adding both temporal context and the current place read. Varying outcome and visual weights traded their benefits. Across 1,009 ordinary decisions the top body action depended on the crop in 17.54% of states, including 15.16% even with degraded crops. Adding forecast imitation priority raised immediate payoff slightly but did not improve imitation on either judge and degraded event forecasts. Retain predictive gaze, measure motor usefulness at zero weight in AW1, test real advantage in AL1. Proposal awaits approval. No canonical change.
+
+[Stage design](20261220_eye_decision/STAGES.md) · [Findings](20261220_eye_decision/RESULTS.md) · [Verification](20261220_eye_decision/verified.json)
+
+### 2026-12-20 · Layer-by-layer gaze, provisional action and the corrected decision
+
+Plans 1c787ed3, fbe747a5 and 1bba2932. Actual one-way attention at eight physical layers, 27 fitted eyes and six compact, cross-fitted imitation bodies on AP1 world 1. Against the matched endpoint, direct layerwise feedback lost 0.0212 nats on changed rewards and 0.0357 on death. Letting the evolving token steer pooling reduced the loss but did not pass. A provisional distribution predicted 41.35% of 549 demonstrated decisions. Correct versus wrong intention shifted gaze with no clear reward or imitation gain. Post-look motor accuracy was 39.37% and expected reward fell. At fixed location sharp versus degraded acuity changed the preferred action on 10.89% of ordinary moments, with a small one-step reward benefit and mixed fits. These are conditional, frozen-world tests with a new compact body. No autonomous AW1 or canonical changes.
+
+[Results](20261220_layer_look/RESULTS.md) · [Design and choices](20261220_layer_look/DESIGN.md) · [Reproduction](20261220_layer_look/METHODS.md) · [Verification](20261220_layer_look/verified.json)
+
+### 2026-12-21 · Full AW1 motor, layerwise eye and gaze driven by action
+
+AP1 world 1, isolated continuations. A provisional motor followed by a learned residual after the glimpse beat post-only by +0.306 discounted return [0.132, 0.484] over 640 DEV maps. Still far below the stronger historical goal-conditioned controller. The layerwise eye's apparent visual advantage stayed with the fitted world under policy exchange. Correcting the first-packet mixing error and matching temperature, B3 + C2 did not improve play. Action credit alone anticipated useful looks on changed-reward demonstrations on both panels, but following it exclusively severely hurt outcome forecasts at terminal steps. No canonical changes.
+
+[Report](20261220_aw1_campaign/RESULTS.md) · [Methods](20261220_aw1_campaign/METHODS.md) · [Locked confirmation](20261220_aw1_campaign/confirmation.json) · [Verification](20261220_aw1_campaign/verified.json)
+
+### 2026-12-21 · A natural task for associative retrieval before AP1
+
+The law oracle helped the forecast of reward and continuation. Correctly associating pre-outcome features and observed outcomes from earlier lives improves forecasts without supplying the agent with rules or events. On 96 worlds a small delayed read at the forecast boundary cut joint loss 12.6% against matched calibration. Its advantage over pooling was smaller (+0.00180 nats). Transfer to 96 disjoint worlds and interference controls passed. Mid-stack reading worked too with some harmful outliers. The A2 developmental advantage did not repeat. Old motor skill survives identical fixation tapes and newer world features. Single-step recovery localized mostly to the record. Sparse Sword-style auxiliary compute is affordable, with quality still unproved. No new AW1 or full AP1 launch.
+
+[Study](20261221_ap1_decision/RESULTS.md) · [Stage decisions for review](20261221_ap1_decision/NEXT.md) · [Research](20261221_ap1_decision/RESEARCH.md) · [Replication](20261221_ap1_decision/METHODS.md) · [Verification](20261221_ap1_decision/verified.json)
+
+### 2026-12-21 · Shared memory and retrieval inside Mamba
+
+A learned read before Mamba mixer four can use ordinary stored percept states after a command without a historical reward field. Prior lives improve next reward and continuation predictions. The older reader weakly represented outcomes, and the older population provided little predictive work even for the new reader. Balancing body clocks and damage removed a reproducible regression on independent maps. The state-only positive-kernel read lowered joint loss 4.46% on 24 fresh maps × four settings. The gate follow-up reached 5.15% on the same maps. The gate-free visual guard passed. No policy improvement was established. Explicit rows and a fast table agree for matched positive features. Order-sensitive spatial revision still requires distinguishable evidence. Test both consumers together before choosing shared write strength. No canonical change, full AP1 or AW1 launch.
+
+[Results](20261221_shared_memory/RESULTS.md) · [Design review](20261221_shared_memory/DESIGN.md) · [Biology](20261221_shared_memory/BIOLOGY.md) · [Methods](20261221_shared_memory/METHODS.md) · [Verification](20261221_shared_memory/verified.json)
+
+### 2026-12-21 · Phase 5, the live shared history
+
+Joint AP1 continuation kept changed-place accuracy at 82.34%, exactly the spatial-only result, and forecast loss at 0.14519 vs 0.14527 for belief-only. Across 48 further maps under four conditions, the joint forecast beat the spatial-only control by 3.38%. Removing prior lives, reassigning their values, and shifting by eight or 32 steps hurt. The original one-step shift was unresolved. The separate outcome field gave no clear gain. Mixed heads gained 2.39 points on changes versus softmax. A 2.30-point gap to the older parent remained. A slower continuation reached 82.90% and further improved forecasts. Pinned GPU kernels gave exact replay through the chunk switch, 52 updates and 201 deaths. No canonical change or full AP1 launch.
+
+[Report](20261221_phase5/RESULTS.md) · [Plan](20261221_phase5/PLAN.md) · [Independent test](20261221_phase5/replication.json) · [Schedule follow-up](20261221_phase5/retention.json) · [Reproduction](20261221_phase5/REPRODUCE.md)
+
+### 2026-12-22 · Shared memory, time, orientation and AP1 cost
+
+The one-pass spatial writer preserved revision and occlusion after matched 411-update fits. Ordinary periphery error rose 2.30% on the original 192 cases and fell 0.18% on 3,072 other moments on the same maps. Earlier replies influence derived features. Keep the sensory measurements intact. Age mattered for spatial revision. Overlapping time fields and relative phase had tiny effects for Mamba, which can use an age-free table. The inherited simulator reset flag was privileged. Visual registration corrected 53 of 58 offsets but harmed overall prediction through false matches. Prefer a passable home for Classic.
+
+The accelerated learner including eye, motion and perception projected to 13.40 and 13.83 h on mixed streams for 25.6M observations, with separate overhead estimates. The heavier persistent trial projected to 14.40 h. Periphery error rose 0.374% in a 16-update numerical comparison. Exact resume passed on the optimized learner through the 64→256 switch. No canonical edits or AP1 launch.
+
+[Findings](20261221_memory_runtime/RESULTS.md) · [Writer](20261221_memory_runtime/WRITER_RESULTS.md) · [Time](20261221_memory_runtime/TIME_RESULTS.md) · [Reset](20261221_memory_runtime/ORIGIN.md) · [Benchmarks](20261221_memory_runtime/clock.json) · [Verification](20261221_memory_runtime/audit.json)
+
+### 2026-12-22 · Classic and the first Earth rover mission
+
+Keep Classic for the imminent AP1 and a bounded AW1. Prototype the rover in parallel. The original AP1 recovered 94.5% of terrain unseen for over eight steps versus 67.9% with the current read withheld (4,639 cells, 404 episodes). The new chart uses that checkpoint only. Scripted MuJoCo tests reached the pad and returned on 45/48 maps with exact pose. A calibrated short sensor model with ideal heading improved 17 to 34 returns on 48 further layouts. Even the best single image-grid shift matched only 56.8% of co-visible surface centres at 0.5 s. Previous experience improved a simple braking rule, but the improvement disappeared when the current approach could inform the threshold. A directional route test distinguished correct and swapped history yet failed to beat the stronger layout-only time reference. No learned rover policy or AP1 launch.
+
+[Report](20261222_rover_decision/RESULTS.md) · [Implementation scope](20261222_rover_decision/ROADMAP.md) · [Reproduction](20261222_rover_decision/METHOD.md) · [Scripted clip](20261222_rover_decision/home.mp4) · [S1 graphic](20261222_rover_decision/craftax.png)

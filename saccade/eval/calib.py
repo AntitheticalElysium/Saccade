@@ -1,14 +1,14 @@
-"""S0 step 6 (2026-10-27): reward and continuation evaluator, with information references (TEST_SPEC v1.1, S1.3).
+"""S0 step 6 (2026-10-27): reward and continuation evaluator, with information references (TEST_SPEC.md, S1).
 
 The outcome models predict reward from (predicted belief, next percept) and continuation from (predicted belief, next
-percept, reward) (STEP_SPEC 2.5). In Craftax-Classic (dev labels): reward = unlocks + 0.1 * health change, the unlock
+percept, reward). In Craftax-Classic (dev labels): reward = unlocks + 0.1 * health change, the unlock
 part is 0 or 1 per step; termination happens exactly when the HUD shows health 0 at t+1 (no other case).
 So the health part and continuation are READABLE from the next percept; the unlock part is not displayed and needs the
 visible changes plus memory of which achievements are already unlocked.
 Evaluator (applied later to model outputs): reward NLL in nats of the recorded value (each recorded value is its own
 bin of the discretised density), unlock-event Brier and ECE (10 equal-mass bins), continuation NLL / Brier / ECE;
 episode-bootstrap SE for the means.
-Common outcome bins (LOSSES G3): 256 uniform bins in symlog space over REWARD_SUPPORT. A learned reward density is
+Common outcome bins: 256 uniform bins in symlog space over REWARD_SUPPORT. A learned reward density is
 scored by its mass on the recorded reward's bin (integrate the density over the bin, never compare density values);
 the categorical references below put mass on reward VALUES, which equals bin mass because every observed value has its
 own bin (checked in main).
@@ -16,7 +16,7 @@ Information references (fit on train-400 minus 40 held-out episodes for early st
 FINITE-LEARNER references (LightGBM on chosen features), not information limits: R2 is not a memory-free bound
 (review 10-27: adding visible entity / terrain counts of the same frame pair, no older history, lowered its NLL by
 13%), and R2 / R3 read the simulator's neighbouring terrain even under an entity, which a pixel reader cannot see.
-Memory is established by the matched controls and direct probes of TEST_SPEC S1.2, not by beating R2.
+Memory is established by the matched controls and direct probes of S1, not by beating R2.
   R0 marginal reward / continuation frequencies;
   R1 + the HUD health part (exact) with the marginal unlock rate;
   R2 + visible changes of the percept pair (HUD and inventory at t and t+1, sleep, light, action, facing direction,
@@ -33,7 +33,7 @@ REWARD_SUPPORT = (-0.9, 1.1)          # the support-v2 train split's reward rang
 
 
 def reward_bin(r, n=256):
-    """Index of r's LOSSES G3 bin: n uniform bins in symlog space over REWARD_SUPPORT (edges clipped)."""
+    """Index of r's reward bin: n uniform bins in symlog space over REWARD_SUPPORT (edges clipped)."""
     lo, hi = (np.sign(x) * np.log1p(abs(x)) for x in REWARD_SUPPORT)
     x = np.sign(r) * np.log1p(np.abs(r))
     return np.clip(np.floor((x - lo) / (hi - lo) * n).astype(int), 0, n - 1)

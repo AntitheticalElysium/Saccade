@@ -1,0 +1,275 @@
+{
+ "A": {
+  "content: the sum of surprises": {
+   "saved": [
+    6.5552144050598145,
+    4.39191220998764,
+    8.820787620544435
+   ],
+   "per fit": [
+    6.56154203414917,
+    7.019987106323242,
+    6.084114074707031
+   ]
+  },
+  "the state's average": {
+   "saved": [
+    0.7044273614883423,
+    -0.6808602482080459,
+    2.14279774427414
+   ],
+   "per fit": [
+    1.3638736009597778,
+    0.8934831619262695,
+    -0.14407460391521454
+   ]
+  },
+  "gate: the state, by how surprising": {
+   "saved": [
+    4.3145575523376465,
+    1.963732734322548,
+    6.6258782863616945
+   ],
+   "per fit": [
+    4.910459518432617,
+    4.138395309448242,
+    3.89481782913208
+   ]
+  },
+  "record: state and surprise": {
+   "saved": [
+    6.305709362030029,
+    3.8933006465435027,
+    8.788631224632264
+   ],
+   "per fit": [
+    6.081253528594971,
+    6.511903285980225,
+    6.323971271514893
+   ]
+  },
+  "cue: what followed similar surprises": {
+   "saved": [
+    1.9725592136383057,
+    0.43737102597951893,
+    3.4614009857177734
+   ],
+   "per fit": [
+    2.210698366165161,
+    1.9726282358169556,
+    1.7343509197235107
+   ]
+  },
+  "bound: surprises in situations like this": {
+   "saved": [
+    7.545794486999512,
+    5.052875506877899,
+    10.196893310546875
+   ],
+   "per fit": [
+    8.081978797912598,
+    7.679142475128174,
+    6.876262664794922
+   ]
+  },
+  "bound: states that followed situations like this": {
+   "saved": [
+    3.933969020843506,
+    2.5421263098716738,
+    5.40182363986969
+   ],
+   "per fit": [
+    4.620090007781982,
+    3.428248882293701,
+    3.753567934036255
+   ]
+  },
+  "content and bound surprises": {
+   "saved": [
+    9.043082237243652,
+    6.237998723983765,
+    12.15144021511078
+   ],
+   "per fit": [
+    10.058377265930176,
+    8.70828628540039,
+    8.362582206726074
+   ]
+  },
+  "what binding adds to the sum": [
+   2.4878673553466797,
+   1.3240961939096452,
+   3.7548590958118444
+  ]
+ },
+ "B": {
+  "the state": {
+   "water": {
+    "just appeared": 0.5877872873923147,
+    "in view for a while": 0.8806499958839586,
+    "cases": [
+     602,
+     25443
+    ]
+   },
+   "tree": {
+    "just appeared": 0.6668925142528637,
+    "in view for a while": 0.8147667997215067,
+    "cases": [
+     636,
+     26368
+    ]
+   },
+   "coal": {
+    "just appeared": 0.6705034963773241,
+    "in view for a while": 0.7806088115035367,
+    "cases": [
+     396,
+     6770
+    ]
+   },
+   "iron": {
+    "just appeared": 0.6375409306070662,
+    "in view for a while": 0.728604497095207,
+    "cases": [
+     320,
+     5676
+    ]
+   },
+   "crafting table": {
+    "just appeared": 0.6845833215955828,
+    "in view for a while": 0.7064857818935923,
+    "cases": [
+     800,
+     15431
+    ]
+   }
+  },
+  "surprise about the state": {
+   "water": {
+    "just appeared": 0.6436131799075175,
+    "in view for a while": 0.7619684698379439,
+    "cases": [
+     602,
+     25443
+    ]
+   },
+   "tree": {
+    "just appeared": 0.598181060177993,
+    "in view for a while": 0.675461337517375,
+    "cases": [
+     636,
+     26368
+    ]
+   },
+   "coal": {
+    "just appeared": 0.6749109759553067,
+    "in view for a while": 0.6908763903737593,
+    "cases": [
+     396,
+     6770
+    ]
+   },
+   "iron": {
+    "just appeared": 0.6525173848331055,
+    "in view for a while": 0.6215002379106125,
+    "cases": [
+     320,
+     5676
+    ]
+   },
+   "crafting table": {
+    "just appeared": 0.5663817327736774,
+    "in view for a while": 0.627073631269793,
+    "cases": [
+     800,
+     15431
+    ]
+   }
+  },
+  "surprise about the outcome": {
+   "water": {
+    "just appeared": 0.523124630552772,
+    "in view for a while": 0.4926507138704528,
+    "cases": [
+     602,
+     25443
+    ]
+   },
+   "tree": {
+    "just appeared": 0.5325731355218296,
+    "in view for a while": 0.5126154589269868,
+    "cases": [
+     636,
+     26368
+    ]
+   },
+   "coal": {
+    "just appeared": 0.4545824624682255,
+    "in view for a while": 0.49892352376910776,
+    "cases": [
+     396,
+     6770
+    ]
+   },
+   "iron": {
+    "just appeared": 0.4922830250829592,
+    "in view for a while": 0.5446488957962522,
+    "cases": [
+     320,
+     5676
+    ]
+   },
+   "crafting table": {
+    "just appeared": 0.5556435925967661,
+    "in view for a while": 0.5266681210249918,
+    "cases": [
+     800,
+     15431
+    ]
+   }
+  },
+  "surprise about the outcome, its direction": {
+   "water": {
+    "just appeared": 0.45957970735037984,
+    "in view for a while": 0.7471201324748251,
+    "cases": [
+     602,
+     25443
+    ]
+   },
+   "tree": {
+    "just appeared": 0.6533851811526318,
+    "in view for a while": 0.733290284923254,
+    "cases": [
+     636,
+     26368
+    ]
+   },
+   "coal": {
+    "just appeared": 0.5221155143363158,
+    "in view for a while": 0.6828950799809145,
+    "cases": [
+     396,
+     6770
+    ]
+   },
+   "iron": {
+    "just appeared": 0.5351366386882686,
+    "in view for a while": 0.6607657509687344,
+    "cases": [
+     320,
+     5676
+    ]
+   },
+   "crafting table": {
+    "just appeared": 0.747879950983154,
+    "in view for a while": 0.6236780451128253,
+    "cases": [
+     800,
+     15431
+    ]
+   }
+  }
+ }
+}

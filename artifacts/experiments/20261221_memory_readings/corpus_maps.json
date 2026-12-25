@@ -1,0 +1,165 @@
+{
+ "dev_states": 76853,
+ "train_maps": [
+  64,
+  128,
+  256,
+  512,
+  1024,
+  2048,
+  4096,
+  8069
+ ],
+ "coverage": {
+  "3x3": [
+   {
+    "maps": 64,
+    "patch_share": 0.743960548059282,
+    "distinct_dev_patterns_seen": 0.09170074464609596,
+    "distinct_train_patterns": 12362
+   },
+   {
+    "maps": 128,
+    "patch_share": 0.788821330517816,
+    "distinct_dev_patterns_seen": 0.14684511135895095,
+    "distinct_train_patterns": 21964
+   },
+   {
+    "maps": 256,
+    "patch_share": 0.8248091439873153,
+    "distinct_dev_patterns_seen": 0.21203825746054278,
+    "distinct_train_patterns": 34574
+   },
+   {
+    "maps": 512,
+    "patch_share": 0.8639328142223279,
+    "distinct_dev_patterns_seen": 0.31111787037975824,
+    "distinct_train_patterns": 59976
+   },
+   {
+    "maps": 1024,
+    "patch_share": 0.8915056759565106,
+    "distinct_dev_patterns_seen": 0.4111099845663366,
+    "distinct_train_patterns": 95968
+   },
+   {
+    "maps": 2048,
+    "patch_share": 0.9167282251273767,
+    "distinct_dev_patterns_seen": 0.5184809670260344,
+    "distinct_train_patterns": 154860
+   },
+   {
+    "maps": 4096,
+    "patch_share": 0.9349957525591528,
+    "distinct_dev_patterns_seen": 0.6129868081606904,
+    "distinct_train_patterns": 237911
+   },
+   {
+    "maps": 8069,
+    "patch_share": 0.9502590288324092,
+    "distinct_dev_patterns_seen": 0.6981085313235774,
+    "distinct_train_patterns": 367100
+   }
+  ],
+  "5x5": [
+   {
+    "maps": 64,
+    "patch_share": 0.14752492854323623,
+    "distinct_dev_patterns_seen": 0.011179592313381516,
+    "distinct_train_patterns": 29876
+   },
+   {
+    "maps": 128,
+    "patch_share": 0.17048651321353753,
+    "distinct_dev_patterns_seen": 0.019086792354902748,
+    "distinct_train_patterns": 59342
+   },
+   {
+    "maps": 256,
+    "patch_share": 0.1960053608837651,
+    "distinct_dev_patterns_seen": 0.030152201274182874,
+    "distinct_train_patterns": 106942
+   },
+   {
+    "maps": 512,
+    "patch_share": 0.2285731634852684,
+    "distinct_dev_patterns_seen": 0.0496048995056378,
+    "distinct_train_patterns": 223705
+   },
+   {
+    "maps": 1024,
+    "patch_share": 0.2603073399867279,
+    "distinct_dev_patterns_seen": 0.07392077229495647,
+    "distinct_train_patterns": 426726
+   },
+   {
+    "maps": 2048,
+    "patch_share": 0.29303648957533646,
+    "distinct_dev_patterns_seen": 0.10463610530823028,
+    "distinct_train_patterns": 827622
+   },
+   {
+    "maps": 4096,
+    "patch_share": 0.324026388039504,
+    "distinct_dev_patterns_seen": 0.13734705264113975,
+    "distinct_train_patterns": 1526196
+   },
+   {
+    "maps": 8069,
+    "patch_share": 0.35695678763353417,
+    "distinct_dev_patterns_seen": 0.1745215326525581,
+    "distinct_train_patterns": 2894323
+   }
+  ],
+  "7x9": [
+   {
+    "maps": 64,
+    "patch_share": 0.0003643319063667001,
+    "distinct_dev_patterns_seen": 9.751530990365488e-05,
+    "distinct_train_patterns": 3496
+   },
+   {
+    "maps": 128,
+    "patch_share": 0.00044240302915956437,
+    "distinct_dev_patterns_seen": 0.00017552755782657877,
+    "distinct_train_patterns": 7040
+   },
+   {
+    "maps": 256,
+    "patch_share": 0.0006766163975381572,
+    "distinct_dev_patterns_seen": 0.0004095643015953505,
+    "distinct_train_patterns": 13201
+   },
+   {
+    "maps": 512,
+    "patch_share": 0.001288173526082261,
+    "distinct_dev_patterns_seen": 0.00079962554120997,
+    "distinct_train_patterns": 28052
+   },
+   {
+    "maps": 1024,
+    "patch_share": 0.001561422455857286,
+    "distinct_dev_patterns_seen": 0.0010921714709209345,
+    "distinct_train_patterns": 55805
+   },
+   {
+    "maps": 2048,
+    "patch_share": 0.0024982759293716576,
+    "distinct_dev_patterns_seen": 0.0018527908881694425,
+    "distinct_train_patterns": 112972
+   },
+   {
+    "maps": 4096,
+    "patch_share": 0.003031761935122897,
+    "distinct_dev_patterns_seen": 0.002515894995514296,
+    "distinct_train_patterns": 217030
+   },
+   {
+    "maps": 8069,
+    "patch_share": 0.0036563309174658114,
+    "distinct_dev_patterns_seen": 0.003257011350782073,
+    "distinct_train_patterns": 428290
+   }
+  ]
+ }
+}

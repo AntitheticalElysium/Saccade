@@ -1,0 +1,24 @@
+{
+ "tests": 2583,
+ "parity": {
+  "episodes": 64,
+  "tests": 1315,
+  "route_calls_checked": 953,
+  "canonical_s": 173.93886807700005,
+  "checked_s": 174.599599314,
+  "output_differences": [],
+  "bit_identical": true
+ },
+ "lanes": {
+  "32": {
+   "wall_s": 238.32831293999993,
+   "s_per_test": 0.09226802668989545,
+   "peak_gpu_mib": 1577.1552734375
+  },
+  "64": {
+   "wall_s": 190.4035503160003,
+   "s_per_test": 0.07371411162059632,
+   "peak_gpu_mib": 2895.359375
+  }
+ }
+}

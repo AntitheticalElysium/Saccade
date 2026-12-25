@@ -1,0 +1,15 @@
+The first 1,000 steps of 24 large mazes (the scripted players' mazes). Scripted: teacher 14.9, present view only 2.2.
+
+commands drawn at random from the motor's distribution
+  present, lessons on the recorded goals       0.8 [0.4, 1.2]   worst 0, best 3
+  free questions, lessons on recorded goals    0.2 [0.0, 0.4]   worst 0, best 2
+  my two questions                             0.0
+the likeliest command
+  free questions (experience)                  0.0    98 m walked over 5 squares
+  my two questions (mine)                      0.0    37 m over 4 squares
+  free, look with look (parts)                 0.0    40 m over 4 squares
+  the same, memory cut to 64 steps             0.2 [0.0, 0.4]
+  the same, asked for the wrong thing          0.0
+
+Why (8 mazes, 400 steps, the teacher beside the motor `parts`): it goes left, left, right, right from the first second, before it has seen any object. It does what the teacher would in 30% of its own
+moments, against 71 to 80% on recorded games. It holds no intention from one step to the next, its body turns on for a step after a command, and no recorded player ever stood like that.

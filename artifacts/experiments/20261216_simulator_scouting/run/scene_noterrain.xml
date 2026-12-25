@@ -1,0 +1,67 @@
+
+<mujoco model="scouting_rover">
+  <compiler angle="degree"/>
+  <option timestep="0.005"/>
+  <visual><headlight ambient=".25 .25 .25" diffuse="0 0 0" specular="0 0 0"/><quality shadowsize="2048"/>
+          <global offwidth="512" offheight="512"/>
+          <map znear="0.0005" zfar="1.5"/></visual>  <!-- relative to the 85 m extent: 4 cm .. 127 m -->
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1=".45 .65 .9" rgb2=".1 .15 .3" width="256" height="256"/>
+    <texture name="soil" type="2d" builtin="checker" rgb1=".55 .45 .33" rgb2=".5 .41 .3" mark="random"
+             random="0.08" markrgb=".35 .3 .22" width="512" height="512"/>
+    <material name="soil" texture="soil" texrepeat="40 40"/>
+    
+  </asset>
+  <worldbody>
+    <light name="sun" directional="true" pos="0 0 20" dir="-0.4 -0.3 -1" diffuse=".85 .85 .8" specular=".2 .2 .2"
+           castshadow="true"/>
+    
+    <geom name="rock0" type="ellipsoid" size="0.21 0.58 0.29" pos="0.64 24.33 0.49" euler="0 0 76" rgba=".45 .43 .4 1"/><geom name="rock1" type="ellipsoid" size="0.40 0.16 0.49" pos="17.70 -4.90 1.19" euler="0 0 97" rgba=".45 .43 .4 1"/><geom name="rock2" type="ellipsoid" size="0.29 0.35 0.21" pos="-9.19 15.58 1.49" euler="0 0 73" rgba=".45 .43 .4 1"/><geom name="rock3" type="ellipsoid" size="0.49 0.28 0.37" pos="-16.01 -12.84 0.88" euler="0 0 177" rgba=".45 .43 .4 1"/><geom name="rock4" type="ellipsoid" size="0.39 0.27 0.22" pos="24.93 12.14 1.38" euler="0 0 175" rgba=".45 .43 .4 1"/><geom name="rock5" type="ellipsoid" size="0.43 0.50 0.43" pos="0.87 -20.74 0.92" euler="0 0 165" rgba=".45 .43 .4 1"/><geom name="rock6" type="ellipsoid" size="0.36 0.18 0.44" pos="-24.86 1.54 0.93" euler="0 0 153" rgba=".45 .43 .4 1"/><geom name="rock7" type="ellipsoid" size="0.53 0.38 0.38" pos="5.02 -12.95 1.59" euler="0 0 136" rgba=".45 .43 .4 1"/><geom name="rock8" type="ellipsoid" size="0.46 0.50 0.24" pos="-19.01 17.26 0.88" euler="0 0 144" rgba=".45 .43 .4 1"/><geom name="rock9" type="ellipsoid" size="0.53 0.54 0.54" pos="-16.67 -22.60 1.24" euler="0 0 85" rgba=".45 .43 .4 1"/><geom name="rock10" type="ellipsoid" size="0.44 0.47 0.53" pos="-12.20 -26.62 0.86" euler="0 0 51" rgba=".45 .43 .4 1"/><geom name="rock11" type="ellipsoid" size="0.51 0.58 0.22" pos="-15.38 7.52 0.97" euler="0 0 87" rgba=".45 .43 .4 1"/><geom name="rock12" type="ellipsoid" size="0.42 0.16 0.45" pos="21.31 -4.17 1.23" euler="0 0 165" rgba=".45 .43 .4 1"/><geom name="rock13" type="ellipsoid" size="0.45 0.26 0.50" pos="17.65 20.82 0.32" euler="0 0 38" rgba=".45 .43 .4 1"/><geom name="rock14" type="ellipsoid" size="0.52 0.22 0.32" pos="17.89 -23.61 1.32" euler="0 0 57" rgba=".45 .43 .4 1"/><geom name="rock15" type="ellipsoid" size="0.33 0.15 0.27" pos="10.33 -17.36 0.97" euler="0 0 76" rgba=".45 .43 .4 1"/><geom name="rock16" type="ellipsoid" size="0.32 0.48 0.44" pos="-21.28 7.19 0.83" euler="0 0 78" rgba=".45 .43 .4 1"/><geom name="rock17" type="ellipsoid" size="0.51 0.30 0.39" pos="19.84 7.14 1.50" euler="0 0 35" rgba=".45 .43 .4 1"/><geom name="rock18" type="ellipsoid" size="0.27 0.18 0.27" pos="26.79 -13.87 1.06" euler="0 0 137" rgba=".45 .43 .4 1"/><geom name="rock19" type="ellipsoid" size="0.32 0.34 0.45" pos="10.69 -20.05 0.32" euler="0 0 82" rgba=".45 .43 .4 1"/><geom name="rock20" type="ellipsoid" size="0.48 0.31 0.35" pos="4.67 18.34 1.47" euler="0 0 66" rgba=".45 .43 .4 1"/><geom name="rock21" type="ellipsoid" size="0.28 0.29 0.29" pos="-21.07 -16.02 1.03" euler="0 0 104" rgba=".45 .43 .4 1"/><geom name="rock22" type="ellipsoid" size="0.51 0.49 0.42" pos="25.47 14.83 0.85" euler="0 0 165" rgba=".45 .43 .4 1"/><geom name="rock23" type="ellipsoid" size="0.18 0.37 0.25" pos="10.24 0.02 0.88" euler="0 0 24" rgba=".45 .43 .4 1"/><geom name="rock24" type="ellipsoid" size="0.28 0.50 0.39" pos="0.33 15.39 1.66" euler="0 0 27" rgba=".45 .43 .4 1"/><geom name="rock25" type="ellipsoid" size="0.28 0.53 0.21" pos="25.11 -5.31 0.77" euler="0 0 132" rgba=".45 .43 .4 1"/><geom name="rock26" type="ellipsoid" size="0.25 0.53 0.33" pos="-16.86 -5.81 1.14" euler="0 0 175" rgba=".45 .43 .4 1"/><geom name="rock27" type="ellipsoid" size="0.38 0.29 0.33" pos="6.76 10.46 1.40" euler="0 0 169" rgba=".45 .43 .4 1"/><geom name="rock28" type="ellipsoid" size="0.49 0.31 0.44" pos="-16.14 26.36 1.31" euler="0 0 69" rgba=".45 .43 .4 1"/><geom name="rock29" type="ellipsoid" size="0.16 0.37 0.59" pos="-6.40 0.21 1.69" euler="0 0 51" rgba=".45 .43 .4 1"/><geom name="rock30" type="ellipsoid" size="0.24 0.56 0.16" pos="13.40 -3.09 0.51" euler="0 0 55" rgba=".45 .43 .4 1"/><geom name="rock31" type="ellipsoid" size="0.53 0.42 0.51" pos="26.95 -12.84 0.99" euler="0 0 113" rgba=".45 .43 .4 1"/><geom name="rock32" type="ellipsoid" size="0.16 0.35 0.32" pos="-7.41 14.08 1.27" euler="0 0 86" rgba=".45 .43 .4 1"/><geom name="rock33" type="ellipsoid" size="0.40 0.32 0.51" pos="-20.11 -14.98 0.84" euler="0 0 109" rgba=".45 .43 .4 1"/><geom name="rock34" type="ellipsoid" size="0.42 0.28 0.50" pos="19.51 12.55 0.88" euler="0 0 45" rgba=".45 .43 .4 1"/><geom name="rock35" type="ellipsoid" size="0.39 0.50 0.39" pos="-22.94 24.99 1.42" euler="0 0 110" rgba=".45 .43 .4 1"/><geom name="rock36" type="ellipsoid" size="0.45 0.41 0.22" pos="-25.17 -16.91 1.39" euler="0 0 171" rgba=".45 .43 .4 1"/><geom name="rock37" type="ellipsoid" size="0.21 0.47 0.27" pos="-18.66 0.56 1.58" euler="0 0 24" rgba=".45 .43 .4 1"/><geom name="rock38" type="ellipsoid" size="0.24 0.39 0.35" pos="-24.52 -17.56 1.44" euler="0 0 172" rgba=".45 .43 .4 1"/><geom name="rock39" type="ellipsoid" size="0.45 0.53 0.57" pos="24.52 16.01 0.54" euler="0 0 4" rgba=".45 .43 .4 1"/><geom name="trunk0" type="cylinder" size="0.12 1.0" pos="-20.62 -7.55 1.59" rgba=".4 .26 .13 1"/><geom name="crown0" type="sphere" size="0.9" pos="-20.62 -7.55 2.99" rgba=".15 .45 .15 1"/><geom name="trunk1" type="cylinder" size="0.12 1.0" pos="-21.95 5.37 1.90" rgba=".4 .26 .13 1"/><geom name="crown1" type="sphere" size="0.9" pos="-21.95 5.37 3.30" rgba=".15 .45 .15 1"/><geom name="trunk2" type="cylinder" size="0.12 1.0" pos="-12.94 -12.73 1.91" rgba=".4 .26 .13 1"/><geom name="crown2" type="sphere" size="0.9" pos="-12.94 -12.73 3.31" rgba=".15 .45 .15 1"/><geom name="trunk3" type="cylinder" size="0.12 1.0" pos="-11.43 -21.72 1.60" rgba=".4 .26 .13 1"/><geom name="crown3" type="sphere" size="0.9" pos="-11.43 -21.72 3.00" rgba=".15 .45 .15 1"/><geom name="trunk4" type="cylinder" size="0.12 1.0" pos="13.01 8.14 2.60" rgba=".4 .26 .13 1"/><geom name="crown4" type="sphere" size="0.9" pos="13.01 8.14 4.00" rgba=".15 .45 .15 1"/><geom name="trunk5" type="cylinder" size="0.12 1.0" pos="5.75 -25.16 1.47" rgba=".4 .26 .13 1"/><geom name="crown5" type="sphere" size="0.9" pos="5.75 -25.16 2.87" rgba=".15 .45 .15 1"/><geom name="trunk6" type="cylinder" size="0.12 1.0" pos="-3.81 10.00 2.01" rgba=".4 .26 .13 1"/><geom name="crown6" type="sphere" size="0.9" pos="-3.81 10.00 3.41" rgba=".15 .45 .15 1"/><geom name="trunk7" type="cylinder" size="0.12 1.0" pos="-18.56 -6.17 1.89" rgba=".4 .26 .13 1"/><geom name="crown7" type="sphere" size="0.9" pos="-18.56 -6.17 3.29" rgba=".15 .45 .15 1"/><geom name="trunk8" type="cylinder" size="0.12 1.0" pos="-25.93 -22.58 2.47" rgba=".4 .26 .13 1"/><geom name="crown8" type="sphere" size="0.9" pos="-25.93 -22.58 3.87" rgba=".15 .45 .15 1"/><geom name="trunk9" type="cylinder" size="0.12 1.0" pos="-15.31 -4.61 2.40" rgba=".4 .26 .13 1"/><geom name="crown9" type="sphere" size="0.9" pos="-15.31 -4.61 3.80" rgba=".15 .45 .15 1"/><geom name="trunk10" type="cylinder" size="0.12 1.0" pos="-1.99 20.76 1.85" rgba=".4 .26 .13 1"/><geom name="crown10" type="sphere" size="0.9" pos="-1.99 20.76 3.25" rgba=".15 .45 .15 1"/><geom name="trunk11" type="cylinder" size="0.12 1.0" pos="-9.90 -25.84 1.92" rgba=".4 .26 .13 1"/><geom name="crown11" type="sphere" size="0.9" pos="-9.90 -25.84 3.32" rgba=".15 .45 .15 1"/><geom name="pad" type="cylinder" size="0.6 0.02" pos="4.0 0.0 1.11" rgba=".1 .4 .9 1" contype="0" conaffinity="0"/>
+    <body name="item0" pos="17.62 -23.66 1.57"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".9 .1 .1 1"/></body><body name="item1" pos="-21.98 25.01 1.71"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".1 .8 .2 1"/></body><body name="item2" pos="13.68 -8.76 1.78"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".95 .55 .05 1"/></body><body name="item3" pos="-19.86 -6.12 1.06"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".7 .1 .8 1"/></body><body name="item4" pos="-8.68 20.22 1.88"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".9 .9 .9 1"/></body><body name="item5" pos="-4.39 -22.57 1.27"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".9 .1 .1 1"/></body><body name="item6" pos="23.05 6.60 2.06"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".1 .8 .2 1"/></body><body name="item7" pos="-20.70 -20.89 1.94"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".95 .55 .05 1"/></body><body name="item8" pos="-1.84 -22.03 1.31"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".7 .1 .8 1"/></body><body name="item9" pos="7.11 6.28 1.84"><freejoint/><geom type="box" size="0.1 0.1 0.1" mass="0.3" rgba=".9 .9 .9 1"/></body>
+    
+    <body name="rover" pos="0 0 1.209977031849367">
+      <freejoint name="rover"/>
+      <geom name="chassis" type="box" size="0.3 0.2 0.08" mass="8" rgba=".85 .75 .2 1"/>
+      
+      <body name="wheel_fl" pos="0.22 0.25 -0.05" euler="90 0 0">
+        <joint name="fl" type="hinge" axis="0 0 1" damping="0.05"/>
+        <geom type="cylinder" size="0.1 0.04" mass="0.5" friction="1.2 0.02 0.001" rgba=".08 .08 .08 1"/>
+      </body>
+      <body name="wheel_fr" pos="0.22 -0.25 -0.05" euler="90 0 0">
+        <joint name="fr" type="hinge" axis="0 0 1" damping="0.05"/>
+        <geom type="cylinder" size="0.1 0.04" mass="0.5" friction="1.2 0.02 0.001" rgba=".08 .08 .08 1"/>
+      </body>
+      <body name="wheel_bl" pos="-0.22 0.25 -0.05" euler="90 0 0">
+        <joint name="bl" type="hinge" axis="0 0 1" damping="0.05"/>
+        <geom type="cylinder" size="0.1 0.04" mass="0.5" friction="1.2 0.02 0.001" rgba=".08 .08 .08 1"/>
+      </body>
+      <body name="wheel_br" pos="-0.22 -0.25 -0.05" euler="90 0 0">
+        <joint name="br" type="hinge" axis="0 0 1" damping="0.05"/>
+        <geom type="cylinder" size="0.1 0.04" mass="0.5" friction="1.2 0.02 0.001" rgba=".08 .08 .08 1"/>
+      </body>
+      <body name="mast" pos="0.15 0 0.08">
+        <geom type="cylinder" size="0.02 0.2" pos="0 0 0.2" mass="0.2" rgba=".3 .3 .3 1"/>
+        <body name="pan" pos="0 0 0.42">
+          <joint name="pan" type="hinge" axis="0 0 1" range="-170 170" damping="0.2"/>
+          <geom type="box" size="0.03 0.05 0.03" mass="0.1" rgba=".2 .2 .2 1"/>
+          <body name="tilt" pos="0 0 0.04">
+            <joint name="tilt" type="hinge" axis="0 1 0" range="-60 45" damping="0.2"/>
+            <geom type="box" size="0.04 0.03 0.03" mass="0.1" rgba=".1 .1 .1 1"/>
+            <camera name="eye" pos="0.05 0 0" xyaxes="0 -1 0 0 0 1" fovy="40"/>
+          </body>
+        </body>
+      </body>
+      <camera name="wide" pos="0.31 0 0.06" xyaxes="0 -1 0 0 0 1" fovy="110"/>
+      <light name="headlamp" pos="0.31 0 0.1" dir="1 0 -0.25" directional="false" cutoff="50" exponent="5"
+             diffuse="0 0 0" specular="0 0 0" castshadow="false"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="fl" joint="fl" kv="3" ctrlrange="-15 15" forcerange="-8 8"/>
+    <velocity name="bl" joint="bl" kv="3" ctrlrange="-15 15" forcerange="-8 8"/>
+    <velocity name="fr" joint="fr" kv="3" ctrlrange="-15 15" forcerange="-8 8"/>
+    <velocity name="br" joint="br" kv="3" ctrlrange="-15 15" forcerange="-8 8"/>
+    <position name="pan" joint="pan" kp="3" ctrlrange="-170 170"/>
+    <position name="tilt" joint="tilt" kp="3" ctrlrange="-60 45"/>
+  </actuator>
+</mujoco>

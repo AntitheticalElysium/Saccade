@@ -1,0 +1,168 @@
+{
+ "coefficients": [
+  0.8410910964012146,
+  -1.676139235496521
+ ],
+ "unsupported": [
+  {
+   "game": 196,
+   "t": 45,
+   "slot": 40,
+   "old_best": 0.9992884993553162,
+   "recent_best": 1.0,
+   "threshold": 0.7047429257582584,
+   "recent_wins": true,
+   "exact_pose": false
+  },
+  {
+   "game": 441,
+   "t": 216,
+   "slot": 32,
+   "old_best": 0.9996147751808167,
+   "recent_best": 1.0,
+   "threshold": 0.7047429257582584,
+   "recent_wins": true,
+   "exact_pose": false
+  },
+  {
+   "game": 898,
+   "t": 243,
+   "slot": 45,
+   "old_best": 0.9996405839920044,
+   "recent_best": 1.0,
+   "threshold": 0.7047429257582584,
+   "recent_wins": true,
+   "exact_pose": false
+  },
+  {
+   "game": 324,
+   "t": 350,
+   "slot": 22,
+   "old_best": 0.9984558820724487,
+   "recent_best": 1.0,
+   "threshold": 0.7047429257582584,
+   "recent_wins": true,
+   "exact_pose": false
+  }
+ ],
+ "terrain_compared": 27468,
+ "terrain_disagree": 21,
+ "primary": {
+  "all": {
+   "n": 310,
+   "correct_in_packed_F": 256,
+   "correct_in_packed_AB": 283,
+   "rescued": 28,
+   "lost": 1,
+   "class_mismatch": 2
+  },
+  "original_wrong": {
+   "n": 54,
+   "correct_in_packed_F": 0,
+   "correct_in_packed_AB": 28,
+   "rescued": 28,
+   "lost": 0,
+   "class_mismatch": 2
+  },
+  "wrong_both": {
+   "n": 50,
+   "correct_in_packed_F": 0,
+   "correct_in_packed_AB": 24,
+   "rescued": 24,
+   "lost": 0,
+   "class_mismatch": 2
+  },
+  "wrong_memory_only": {
+   "n": 4,
+   "correct_in_packed_F": 0,
+   "correct_in_packed_AB": 4,
+   "rescued": 4,
+   "lost": 0,
+   "class_mismatch": 0
+  },
+  "original_reversion": {
+   "n": 29,
+   "correct_in_packed_F": 0,
+   "correct_in_packed_AB": 23,
+   "rescued": 23,
+   "lost": 0,
+   "class_mismatch": 1
+  },
+  "original_hit": {
+   "n": 256,
+   "correct_in_packed_F": 256,
+   "correct_in_packed_AB": 255,
+   "rescued": 0,
+   "lost": 1,
+   "class_mismatch": 0
+  }
+ },
+ "prevalence": {
+  "controls": {
+   "frames": 4096,
+   "clear": {
+    "cells": 247969,
+    "frames": 4096,
+    "mistakes": 5851
+   },
+   "unseen": {
+    "cells": 5020,
+    "frames": 894,
+    "mistakes": 1497
+   },
+   "recent": {
+    "cells": 238310,
+    "frames": 4096,
+    "mistakes": 4185
+   },
+   "archive": {
+    "cells": 4639,
+    "frames": 836,
+    "mistakes": 169
+   },
+   "archive_changed": {
+    "cells": 0,
+    "frames": 0,
+    "mistakes": 0
+   },
+   "archive_after_seen_change": {
+    "cells": 310,
+    "frames": 180,
+    "mistakes": 54
+   }
+  },
+  "ordinary": {
+   "frames": 30000,
+   "clear": {
+    "cells": 1816450,
+    "frames": 30000,
+    "mistakes": 43473
+   },
+   "unseen": {
+    "cells": 35874,
+    "frames": 6244,
+    "mistakes": 10799
+   },
+   "recent": {
+    "cells": 1745089,
+    "frames": 30000,
+    "mistakes": 31289
+   },
+   "archive": {
+    "cells": 35487,
+    "frames": 6258,
+    "mistakes": 1385
+   },
+   "archive_changed": {
+    "cells": 6,
+    "frames": 6,
+    "mistakes": 4
+   },
+   "archive_after_seen_change": {
+    "cells": 2434,
+    "frames": 1556,
+    "mistakes": 444
+   }
+  }
+ }
+}

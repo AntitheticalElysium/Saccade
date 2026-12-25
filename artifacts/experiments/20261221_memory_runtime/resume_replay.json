@@ -1,0 +1,96 @@
+{
+ "before": {
+  "version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+  "flags": "2cb9181a1d2b2aae6a2262a7f413d7f2d05538b08a7dad476d8d1973ae010eed",
+  "mamba": "f45aed88d69cbf99a97ef5eabdda3de80fad41c903c59e4a01370122f9951cdf",
+  "model": "02a92a2190ee0d1f78234f485a220963a69974d1b7b1dd6d410a617f4b35f659",
+  "opt": "6998209dd954b38154194056bea63e6965bab87ea72fcc2cc4d621970b49bc6f",
+  "parts": "85d9eb49ab4a96d0fa149ff7b9c787061bf9d92dae946d7c46473d25386892f0",
+  "fix": "c10fe442e3a8bfdd67fbdd7c515ef0fb985d18d231a02be0de945e19570f96fa",
+  "eye": "257abb290783e6003387cdddb43c647df9a619644711dbb0abf4bcc222c96baa",
+  "trace": "bbfcf8fef3ba876083888e7b1946e1e8fc4a2864caae6237790dc870ab2ee753",
+  "log": "452c43334e26218639b238c4acb7f90e91090beedb09df4d5ae31b242492225f",
+  "rng": "10304ff1b7c127d126bfdc7248019b9f37a135176982c029cd10331681d08b9b"
+ },
+ "profile": {
+  "angle_dt_fwd_kernel": {
+   "num_warps": 4,
+   "num_ctas": 1,
+   "num_stages": 2
+  },
+  "angle_dt_bwd_kernel": {
+   "num_warps": 4,
+   "num_ctas": 1,
+   "num_stages": 2
+  },
+  "mamba3_siso_fwd_kernel": {
+   "num_warps": 4,
+   "num_ctas": 1,
+   "num_stages": 2
+  },
+  "mamba3_siso_bwd_kernel_dzdo": {
+   "CHUNK_SIZE": 32,
+   "num_warps": 4,
+   "num_ctas": 1,
+   "num_stages": 2
+  },
+  "mamba3_siso_bwd_kernel_dqkv": {
+   "num_warps": 4,
+   "num_ctas": 1,
+   "num_stages": 2
+  },
+  "mamba3_siso_bwd_kernel_rotary_bias_angles": {
+   "num_warps": 4,
+   "num_ctas": 1,
+   "num_stages": 2
+  },
+  "mamba3_siso_bwd_kernel_ddt_dtrap_dinput_states": {
+   "CHUNK_SIZE": 64,
+   "num_warps": 4,
+   "num_ctas": 1,
+   "num_stages": 2
+  }
+ },
+ "observations": 8192,
+ "history_deaths": 8,
+ "later_deaths": 35,
+ "measurements": [
+  {
+   "step": 256,
+   "labels": 16,
+   "grad": 2.516371011734009,
+   "quality": [
+    0.0010342743480578065,
+    0.1126796305179596,
+    0.007889633066952229,
+    1.5915493965148926
+   ],
+   "fix_hash": "d8c370c864ac159395063cf060940df000dd0b8854eea12db57f2a1bf59b48c6"
+  },
+  {
+   "step": 512,
+   "labels": 16,
+   "grad": 2.9441161155700684,
+   "quality": [
+    0.0010771611705422401,
+    0.1320708692073822,
+    0.006987497676163912,
+    1.5885975360870361
+   ],
+   "fix_hash": "24046b44bf86445ce994fd17ef0a7c466b350f735e17187f0f813ab5920a1151"
+  }
+ ],
+ "after": {
+  "version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+  "flags": "2cb9181a1d2b2aae6a2262a7f413d7f2d05538b08a7dad476d8d1973ae010eed",
+  "mamba": "f45aed88d69cbf99a97ef5eabdda3de80fad41c903c59e4a01370122f9951cdf",
+  "model": "cd231a2502843be8a1c04b5220b7b4ff8ed309352f12acd940d722c3be367296",
+  "opt": "5de1dccfb07d7243d82daa1efd5d11efc86029c5dc651cc1aebd41626015259f",
+  "parts": "4e01f35068a9faefa0aa6434b0eb9f142563c0426b61dfd49e9399796443df4f",
+  "fix": "57bdc4465f234fa7e92d9e8695a352b60727bab0883277e9589ed08f68d544cd",
+  "eye": "b85871d170297efe1449ad9f71a4647619e2b4c7b26fe2bd1bb0a838af7c9f5e",
+  "trace": "d2224a9f21b1c4290db42c26c5e2ccd444968f84969a2a18d1b4f9cea6cfba4d",
+  "log": "76e8ea0a3c93ee287e27fb580f9813fb9770c2e980c0954cb0baa99953c6b580",
+  "rng": "3be396b44384a17ca3019468e117a3be133ea93ad8cbdb767b3565ab6df47268"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "warp": "1.20.1",
+ "mujoco_warp": "4.1.0",
+ "16": {
+  "physics_s_per_frame": 0.030780691300003583,
+  "render_s_per_frame": 0.000977505299999848,
+  "agent_frames_per_s": 503.80694475574444,
+  "physics_only_frames_per_s": 519.8063891436427,
+  "render_only_frames_per_s": 16368.197696731148,
+  "gpu_mib_above_baseline": 257
+ },
+ "64": {
+  "physics_s_per_frame": 0.03271827240000107,
+  "render_s_per_frame": 0.0028044983000029334,
+  "agent_frames_per_s": 1801.661265121777,
+  "physics_only_frames_per_s": 1956.093500829155,
+  "render_only_frames_per_s": 22820.48093947251,
+  "gpu_mib_above_baseline": 321
+ },
+ "256": {
+  "physics_s_per_frame": 0.044408529399998994,
+  "render_s_per_frame": 0.01163591500000507,
+  "agent_frames_per_s": 4567.803334311963,
+  "physics_only_frames_per_s": 5764.658354122525,
+  "render_only_frames_per_s": 22000.84823581888,
+  "gpu_mib_above_baseline": 578
+ },
+ "1024": {
+  "physics_s_per_frame": 0.12148851449999824,
+  "render_s_per_frame": 0.04662356179999847,
+  "agent_frames_per_s": 6091.174545799242,
+  "physics_only_frames_per_s": 8428.780318982457,
+  "render_only_frames_per_s": 21963.1439655482,
+  "gpu_mib_above_baseline": 1633
+ }
+}

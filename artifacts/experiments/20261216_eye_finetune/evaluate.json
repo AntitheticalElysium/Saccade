@@ -1,0 +1,1611 @@
+{
+ "retrospective": {
+  "2": {
+   "version": 1021,
+   "served_before": 0,
+   "logged_passed": true,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "served",
+   "served_version": 1021,
+   "candidate": {
+    "visual": {
+     "mean": 0.06938,
+     "lower": 0.05998,
+     "upper": 0.079296
+    },
+    "reward": {
+     "mean": 0.002256,
+     "lower": -0.001462,
+     "upper": 0.006653
+    },
+    "changed_reward": {
+     "mean": 0.125124,
+     "lower": 0.101935,
+     "upper": 0.148935
+    },
+    "continued": {
+     "mean": -0.002362,
+     "lower": -0.003052,
+     "upper": -0.001727
+    },
+    "termination": {
+     "mean": 0.269488,
+     "lower": 0.230858,
+     "upper": 0.308223
+    },
+    "ending_visual": {
+     "mean": 0.01796,
+     "lower": 0.010462,
+     "upper": 0.025544
+    }
+   },
+   "served": null,
+   "versus": null
+  },
+  "3": {
+   "version": 1646,
+   "served_before": 1021,
+   "logged_passed": false,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "worse than the served head",
+   "served_version": 1021,
+   "candidate": {
+    "visual": {
+     "mean": -0.002035,
+     "lower": -0.004384,
+     "upper": 0.000212
+    },
+    "reward": {
+     "mean": -0.01093,
+     "lower": -0.014116,
+     "upper": -0.00806
+    },
+    "changed_reward": {
+     "mean": 0.195564,
+     "lower": 0.171293,
+     "upper": 0.221726
+    },
+    "continued": {
+     "mean": -0.003139,
+     "lower": -0.003682,
+     "upper": -0.002641
+    },
+    "termination": {
+     "mean": 0.568637,
+     "lower": 0.503245,
+     "upper": 0.631737
+    },
+    "ending_visual": {
+     "mean": 0.018066,
+     "lower": 0.010849,
+     "upper": 0.025967
+    }
+   },
+   "served": {
+    "visual": {
+     "mean": 0.00538,
+     "lower": 0.003486,
+     "upper": 0.00742
+    },
+    "reward": {
+     "mean": -0.00751,
+     "lower": -0.010615,
+     "upper": -0.004664
+    },
+    "changed_reward": {
+     "mean": 0.158394,
+     "lower": 0.133512,
+     "upper": 0.184682
+    },
+    "continued": {
+     "mean": -0.00178,
+     "lower": -0.002315,
+     "upper": -0.001261
+    },
+    "termination": {
+     "mean": 0.487924,
+     "lower": 0.423998,
+     "upper": 0.552094
+    },
+    "ending_visual": {
+     "mean": 0.020875,
+     "lower": 0.012899,
+     "upper": 0.029537
+    }
+   },
+   "versus": {
+    "visual": {
+     "mean": -0.007415,
+     "lower": -0.009953,
+     "upper": -0.005052
+    },
+    "reward": {
+     "mean": -0.00342,
+     "lower": -0.005198,
+     "upper": -0.001705
+    },
+    "changed_reward": {
+     "mean": 0.03717,
+     "lower": 0.023371,
+     "upper": 0.051896
+    },
+    "continued": {
+     "mean": -0.001358,
+     "lower": -0.001729,
+     "upper": -0.001031
+    },
+    "termination": {
+     "mean": 0.080713,
+     "lower": 0.057267,
+     "upper": 0.104906
+    },
+    "ending_visual": {
+     "mean": -0.002809,
+     "lower": -0.008694,
+     "upper": 0.002258
+    }
+   }
+  },
+  "4": {
+   "version": 2271,
+   "served_before": 1021,
+   "logged_passed": true,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "worse than the served head",
+   "served_version": 1021,
+   "candidate": {
+    "visual": {
+     "mean": 0.002649,
+     "lower": 0.000709,
+     "upper": 0.004735
+    },
+    "reward": {
+     "mean": -0.001228,
+     "lower": -0.003114,
+     "upper": 0.000637
+    },
+    "changed_reward": {
+     "mean": 0.101123,
+     "lower": 0.084034,
+     "upper": 0.118938
+    },
+    "continued": {
+     "mean": -0.001373,
+     "lower": -0.002057,
+     "upper": -0.000714
+    },
+    "termination": {
+     "mean": 0.195421,
+     "lower": 0.157023,
+     "upper": 0.237973
+    },
+    "ending_visual": {
+     "mean": 0.016659,
+     "lower": 0.008588,
+     "upper": 0.025516
+    }
+   },
+   "served": {
+    "visual": {
+     "mean": 0.00472,
+     "lower": 0.002619,
+     "upper": 0.00705
+    },
+    "reward": {
+     "mean": 0.003916,
+     "lower": 0.001489,
+     "upper": 0.00642
+    },
+    "changed_reward": {
+     "mean": 0.08376,
+     "lower": 0.066195,
+     "upper": 0.101459
+    },
+    "continued": {
+     "mean": 8.4e-05,
+     "lower": -0.000731,
+     "upper": 0.000921
+    },
+    "termination": {
+     "mean": 0.128537,
+     "lower": 0.091067,
+     "upper": 0.169783
+    },
+    "ending_visual": {
+     "mean": 0.015684,
+     "lower": 0.007987,
+     "upper": 0.024079
+    }
+   },
+   "versus": {
+    "visual": {
+     "mean": -0.002071,
+     "lower": -0.003978,
+     "upper": -0.000285
+    },
+    "reward": {
+     "mean": -0.005143,
+     "lower": -0.007452,
+     "upper": -0.002775
+    },
+    "changed_reward": {
+     "mean": 0.017363,
+     "lower": 0.00438,
+     "upper": 0.031016
+    },
+    "continued": {
+     "mean": -0.001456,
+     "lower": -0.001944,
+     "upper": -0.001017
+    },
+    "termination": {
+     "mean": 0.066884,
+     "lower": 0.042291,
+     "upper": 0.092484
+    },
+    "ending_visual": {
+     "mean": 0.000976,
+     "lower": -0.00339,
+     "upper": 0.005159
+    }
+   }
+  },
+  "5": {
+   "version": 2896,
+   "served_before": 2271,
+   "logged_passed": true,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "served",
+   "served_version": 2896,
+   "candidate": {
+    "visual": {
+     "mean": 0.002771,
+     "lower": 0.001297,
+     "upper": 0.004319
+    },
+    "reward": {
+     "mean": -0.003282,
+     "lower": -0.005489,
+     "upper": -0.001233
+    },
+    "changed_reward": {
+     "mean": 0.232304,
+     "lower": 0.201331,
+     "upper": 0.264349
+    },
+    "continued": {
+     "mean": -0.003658,
+     "lower": -0.004295,
+     "upper": -0.003049
+    },
+    "termination": {
+     "mean": 0.779707,
+     "lower": 0.695205,
+     "upper": 0.869788
+    },
+    "ending_visual": {
+     "mean": -0.039861,
+     "lower": -0.070548,
+     "upper": -0.018093
+    }
+   },
+   "served": {
+    "visual": {
+     "mean": 0.000804,
+     "lower": -0.000318,
+     "upper": 0.002018
+    },
+    "reward": {
+     "mean": -0.003279,
+     "lower": -0.005426,
+     "upper": -0.001298
+    },
+    "changed_reward": {
+     "mean": 0.21871,
+     "lower": 0.187416,
+     "upper": 0.251203
+    },
+    "continued": {
+     "mean": -0.003328,
+     "lower": -0.003939,
+     "upper": -0.002743
+    },
+    "termination": {
+     "mean": 0.740729,
+     "lower": 0.654906,
+     "upper": 0.83076
+    },
+    "ending_visual": {
+     "mean": -0.035436,
+     "lower": -0.065525,
+     "upper": -0.014485
+    }
+   },
+   "versus": {
+    "visual": {
+     "mean": 0.001967,
+     "lower": 0.00084,
+     "upper": 0.003055
+    },
+    "reward": {
+     "mean": -3e-06,
+     "lower": -0.001146,
+     "upper": 0.001115
+    },
+    "changed_reward": {
+     "mean": 0.013594,
+     "lower": 0.005433,
+     "upper": 0.022069
+    },
+    "continued": {
+     "mean": -0.00033,
+     "lower": -0.000533,
+     "upper": -0.000138
+    },
+    "termination": {
+     "mean": 0.038977,
+     "lower": 0.024439,
+     "upper": 0.05454
+    },
+    "ending_visual": {
+     "mean": -0.004424,
+     "lower": -0.007945,
+     "upper": -0.001489
+    }
+   }
+  },
+  "6": {
+   "version": 3521,
+   "served_before": 2896,
+   "logged_passed": true,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "served",
+   "served_version": 3521,
+   "candidate": {
+    "visual": {
+     "mean": 0.001985,
+     "lower": 0.000701,
+     "upper": 0.003304
+    },
+    "reward": {
+     "mean": -0.005596,
+     "lower": -0.008303,
+     "upper": -0.002948
+    },
+    "changed_reward": {
+     "mean": 0.196285,
+     "lower": 0.169182,
+     "upper": 0.224331
+    },
+    "continued": {
+     "mean": -0.005457,
+     "lower": -0.006393,
+     "upper": -0.004579
+    },
+    "termination": {
+     "mean": 0.598276,
+     "lower": 0.525845,
+     "upper": 0.672178
+    },
+    "ending_visual": {
+     "mean": -0.003924,
+     "lower": -0.010954,
+     "upper": 0.002372
+    }
+   },
+   "served": {
+    "visual": {
+     "mean": 0.001692,
+     "lower": 0.000597,
+     "upper": 0.002801
+    },
+    "reward": {
+     "mean": -0.005684,
+     "lower": -0.008345,
+     "upper": -0.003053
+    },
+    "changed_reward": {
+     "mean": 0.201967,
+     "lower": 0.17423,
+     "upper": 0.230853
+    },
+    "continued": {
+     "mean": -0.0058,
+     "lower": -0.006726,
+     "upper": -0.004913
+    },
+    "termination": {
+     "mean": 0.613719,
+     "lower": 0.539702,
+     "upper": 0.68869
+    },
+    "ending_visual": {
+     "mean": -0.003903,
+     "lower": -0.011181,
+     "upper": 0.002658
+    }
+   },
+   "versus": {
+    "visual": {
+     "mean": 0.000294,
+     "lower": -0.000372,
+     "upper": 0.000969
+    },
+    "reward": {
+     "mean": 8.8e-05,
+     "lower": -0.001018,
+     "upper": 0.001176
+    },
+    "changed_reward": {
+     "mean": -0.005682,
+     "lower": -0.011746,
+     "upper": 0.000286
+    },
+    "continued": {
+     "mean": 0.000343,
+     "lower": 0.000103,
+     "upper": 0.000583
+    },
+    "termination": {
+     "mean": -0.015443,
+     "lower": -0.028617,
+     "upper": -0.003415
+    },
+    "ending_visual": {
+     "mean": -2.2e-05,
+     "lower": -0.002,
+     "upper": 0.002281
+    }
+   }
+  },
+  "7": {
+   "version": 4146,
+   "served_before": 3521,
+   "logged_passed": false,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "worse than the served head",
+   "served_version": 3521,
+   "candidate": {
+    "visual": {
+     "mean": -0.000804,
+     "lower": -0.002185,
+     "upper": 0.000505
+    },
+    "reward": {
+     "mean": -0.000141,
+     "lower": -0.003005,
+     "upper": 0.002655
+    },
+    "changed_reward": {
+     "mean": 0.180534,
+     "lower": 0.152132,
+     "upper": 0.21155
+    },
+    "continued": {
+     "mean": -0.003852,
+     "lower": -0.004606,
+     "upper": -0.003139
+    },
+    "termination": {
+     "mean": 0.590356,
+     "lower": 0.521189,
+     "upper": 0.662055
+    },
+    "ending_visual": {
+     "mean": -0.014251,
+     "lower": -0.029683,
+     "upper": -0.002254
+    }
+   },
+   "served": {
+    "visual": {
+     "mean": 0.001501,
+     "lower": 0.000428,
+     "upper": 0.002542
+    },
+    "reward": {
+     "mean": -0.000967,
+     "lower": -0.003738,
+     "upper": 0.001706
+    },
+    "changed_reward": {
+     "mean": 0.175367,
+     "lower": 0.146964,
+     "upper": 0.205724
+    },
+    "continued": {
+     "mean": -0.00418,
+     "lower": -0.004978,
+     "upper": -0.003416
+    },
+    "termination": {
+     "mean": 0.583989,
+     "lower": 0.513165,
+     "upper": 0.655941
+    },
+    "ending_visual": {
+     "mean": -0.017004,
+     "lower": -0.034014,
+     "upper": -0.00389
+    }
+   },
+   "versus": {
+    "visual": {
+     "mean": -0.002306,
+     "lower": -0.003752,
+     "upper": -0.001011
+    },
+    "reward": {
+     "mean": 0.000826,
+     "lower": -0.001186,
+     "upper": 0.002873
+    },
+    "changed_reward": {
+     "mean": 0.005168,
+     "lower": -0.00241,
+     "upper": 0.012471
+    },
+    "continued": {
+     "mean": 0.000328,
+     "lower": 9.3e-05,
+     "upper": 0.00055
+    },
+    "termination": {
+     "mean": 0.006367,
+     "lower": -0.006813,
+     "upper": 0.020946
+    },
+    "ending_visual": {
+     "mean": 0.002753,
+     "lower": 0.000851,
+     "upper": 0.004865
+    }
+   }
+  },
+  "8": {
+   "version": 4771,
+   "served_before": 3521,
+   "logged_passed": false,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "worse than the served head",
+   "served_version": 3521,
+   "candidate": {
+    "visual": {
+     "mean": -0.002589,
+     "lower": -0.00381,
+     "upper": -0.001361
+    },
+    "reward": {
+     "mean": -0.000914,
+     "lower": -0.004488,
+     "upper": 0.002694
+    },
+    "changed_reward": {
+     "mean": 0.164817,
+     "lower": 0.137341,
+     "upper": 0.193426
+    },
+    "continued": {
+     "mean": -0.003507,
+     "lower": -0.004278,
+     "upper": -0.002772
+    },
+    "termination": {
+     "mean": 0.60462,
+     "lower": 0.526793,
+     "upper": 0.684025
+    },
+    "ending_visual": {
+     "mean": -0.027577,
+     "lower": -0.04894,
+     "upper": -0.011068
+    }
+   },
+   "served": {
+    "visual": {
+     "mean": 0.00113,
+     "lower": -0.000131,
+     "upper": 0.002386
+    },
+    "reward": {
+     "mean": -0.001937,
+     "lower": -0.005405,
+     "upper": 0.001491
+    },
+    "changed_reward": {
+     "mean": 0.154867,
+     "lower": 0.127417,
+     "upper": 0.182908
+    },
+    "continued": {
+     "mean": -0.004056,
+     "lower": -0.004875,
+     "upper": -0.003278
+    },
+    "termination": {
+     "mean": 0.599841,
+     "lower": 0.522563,
+     "upper": 0.67893
+    },
+    "ending_visual": {
+     "mean": -0.028689,
+     "lower": -0.050973,
+     "upper": -0.011544
+    }
+   },
+   "versus": {
+    "visual": {
+     "mean": -0.003719,
+     "lower": -0.004794,
+     "upper": -0.002623
+    },
+    "reward": {
+     "mean": 0.001023,
+     "lower": -0.001305,
+     "upper": 0.003436
+    },
+    "changed_reward": {
+     "mean": 0.00995,
+     "lower": 0.00398,
+     "upper": 0.015831
+    },
+    "continued": {
+     "mean": 0.00055,
+     "lower": 0.000312,
+     "upper": 0.000806
+    },
+    "termination": {
+     "mean": 0.004779,
+     "lower": -0.007315,
+     "upper": 0.018517
+    },
+    "ending_visual": {
+     "mean": 0.001111,
+     "lower": -0.001008,
+     "upper": 0.003223
+    }
+   }
+  },
+  "9": {
+   "version": 5396,
+   "served_before": 3521,
+   "logged_passed": false,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "worse than the served head",
+   "served_version": 3521,
+   "candidate": {
+    "visual": {
+     "mean": -0.001037,
+     "lower": -0.002158,
+     "upper": 0.0001
+    },
+    "reward": {
+     "mean": 0.002628,
+     "lower": -0.000921,
+     "upper": 0.006353
+    },
+    "changed_reward": {
+     "mean": 0.184215,
+     "lower": 0.15388,
+     "upper": 0.215645
+    },
+    "continued": {
+     "mean": -0.004511,
+     "lower": -0.005375,
+     "upper": -0.00367
+    },
+    "termination": {
+     "mean": 0.529553,
+     "lower": 0.457185,
+     "upper": 0.605181
+    },
+    "ending_visual": {
+     "mean": -0.037293,
+     "lower": -0.078048,
+     "upper": -0.009642
+    }
+   },
+   "served": {
+    "visual": {
+     "mean": 0.000223,
+     "lower": -0.000926,
+     "upper": 0.001399
+    },
+    "reward": {
+     "mean": 0.001352,
+     "lower": -0.002304,
+     "upper": 0.005123
+    },
+    "changed_reward": {
+     "mean": 0.171239,
+     "lower": 0.141527,
+     "upper": 0.201781
+    },
+    "continued": {
+     "mean": -0.004393,
+     "lower": -0.005261,
+     "upper": -0.003564
+    },
+    "termination": {
+     "mean": 0.518222,
+     "lower": 0.445436,
+     "upper": 0.593837
+    },
+    "ending_visual": {
+     "mean": -0.035087,
+     "lower": -0.073253,
+     "upper": -0.009392
+    }
+   },
+   "versus": {
+    "visual": {
+     "mean": -0.00126,
+     "lower": -0.002172,
+     "upper": -0.000369
+    },
+    "reward": {
+     "mean": 0.001276,
+     "lower": -2.8e-05,
+     "upper": 0.002653
+    },
+    "changed_reward": {
+     "mean": 0.012976,
+     "lower": 0.005782,
+     "upper": 0.02026
+    },
+    "continued": {
+     "mean": -0.000118,
+     "lower": -0.000305,
+     "upper": 7.1e-05
+    },
+    "termination": {
+     "mean": 0.011331,
+     "lower": 0.001242,
+     "upper": 0.022607
+    },
+    "ending_visual": {
+     "mean": -0.002206,
+     "lower": -0.005621,
+     "upper": 0.000815
+    }
+   }
+  },
+  "10": {
+   "version": 6021,
+   "served_before": 3521,
+   "logged_passed": false,
+   "parity_mean_and_lower_difference": {
+    "visual": [
+     0.0,
+     0.0
+    ],
+    "reward": [
+     0.0,
+     0.0
+    ],
+    "changed_reward": [
+     0.0,
+     0.0
+    ],
+    "continued": [
+     0.0,
+     0.0
+    ],
+    "termination": [
+     0.0,
+     0.0
+    ]
+   },
+   "status": "worse than the served head",
+   "served_version": 3521,
+   "candidate": {
+    "visual": {
+     "mean": 0.000595,
+     "lower": -0.000286,
+     "upper": 0.00141
+    },
+    "reward": {
+     "mean": 0.001012,
+     "lower": -0.002107,
+     "upper": 0.004217
+    },
+    "changed_reward": {
+     "mean": 0.148408,
+     "lower": 0.1219,
+     "upper": 0.175273
+    },
+    "continued": {
+     "mean": -0.003266,
+     "lower": -0.003969,
+     "upper": -0.00262
+    },
+    "termination": {
+     "mean": 0.568842,
+     "lower": 0.491665,
+     "upper": 0.645402
+    },
+    "ending_visual": {
+     "mean": -0.034242,
+     "lower": -0.081112,
+     "upper": -0.004021
+    }
+   },
+   "served": {
+    "visual": {
+     "mean": 0.000113,
+     "lower": -0.000953,
+     "upper": 0.00114
+    },
+    "reward": {
+     "mean": 0.000946,
+     "lower": -0.002668,
+     "upper": 0.004558
+    },
+    "changed_reward": {
+     "mean": 0.165011,
+     "lower": 0.135683,
+     "upper": 0.195972
+    },
+    "continued": {
+     "mean": -0.003306,
+     "lower": -0.004005,
+     "upper": -0.002665
+    },
+    "termination": {
+     "mean": 0.606413,
+     "lower": 0.527356,
+     "upper": 0.685743
+    },
+    "ending_visual": {
+     "mean": -0.03466,
+     "lower": -0.077899,
+     "upper": -0.005948
+    }
+   },
+   "versus": {
+    "visual": {
+     "mean": 0.000482,
+     "lower": -0.000502,
+     "upper": 0.001425
+    },
+    "reward": {
+     "mean": 6.6e-05,
+     "lower": -0.003475,
+     "upper": 0.003428
+    },
+    "changed_reward": {
+     "mean": -0.016603,
+     "lower": -0.030552,
+     "upper": -0.003435
+    },
+    "continued": {
+     "mean": 4e-05,
+     "lower": -0.000158,
+     "upper": 0.000253
+    },
+    "termination": {
+     "mean": -0.037572,
+     "lower": -0.056993,
+     "upper": -0.018491
+    },
+    "ending_visual": {
+     "mean": 0.000418,
+     "lower": -0.00294,
+     "upper": 0.003274
+    }
+   }
+  }
+ },
+ "arms": {
+  "slow": {
+   "version": 4146,
+   "against_v3521": {
+    "status": "inconclusive",
+    "served_version": 3521,
+    "candidate": {
+     "visual": {
+      "mean": 0.000822,
+      "lower": -0.000314,
+      "upper": 0.001931
+     },
+     "reward": {
+      "mean": -0.000887,
+      "lower": -0.003619,
+      "upper": 0.001656
+     },
+     "changed_reward": {
+      "mean": 0.178597,
+      "lower": 0.150387,
+      "upper": 0.208575
+     },
+     "continued": {
+      "mean": -0.003932,
+      "lower": -0.004707,
+      "upper": -0.003207
+     },
+     "termination": {
+      "mean": 0.588212,
+      "lower": 0.5185,
+      "upper": 0.660124
+     },
+     "ending_visual": {
+      "mean": -0.014545,
+      "lower": -0.02885,
+      "upper": -0.003244
+     }
+    },
+    "served": {
+     "visual": {
+      "mean": 0.001501,
+      "lower": 0.000428,
+      "upper": 0.002542
+     },
+     "reward": {
+      "mean": -0.000967,
+      "lower": -0.003738,
+      "upper": 0.001706
+     },
+     "changed_reward": {
+      "mean": 0.175367,
+      "lower": 0.146964,
+      "upper": 0.205724
+     },
+     "continued": {
+      "mean": -0.00418,
+      "lower": -0.004978,
+      "upper": -0.003416
+     },
+     "termination": {
+      "mean": 0.583989,
+      "lower": 0.513165,
+      "upper": 0.655941
+     },
+     "ending_visual": {
+      "mean": -0.017004,
+      "lower": -0.034014,
+      "upper": -0.00389
+     }
+    },
+    "versus": {
+     "visual": {
+      "mean": -0.000679,
+      "lower": -0.001449,
+      "upper": 0.000107
+     },
+     "reward": {
+      "mean": 8e-05,
+      "lower": -0.000784,
+      "upper": 0.000984
+     },
+     "changed_reward": {
+      "mean": 0.00323,
+      "lower": -0.000823,
+      "upper": 0.007223
+     },
+     "continued": {
+      "mean": 0.000247,
+      "lower": 0.000126,
+      "upper": 0.000369
+     },
+     "termination": {
+      "mean": 0.004223,
+      "lower": -0.004223,
+      "upper": 0.013576
+     },
+     "ending_visual": {
+      "mean": 0.002459,
+      "lower": 0.000233,
+      "upper": 0.00555
+     }
+    }
+   },
+   "against_v4146": {
+    "status": "inconclusive",
+    "served_version": 4146,
+    "candidate": {
+     "visual": {
+      "mean": 0.000822,
+      "lower": -0.000314,
+      "upper": 0.001931
+     },
+     "reward": {
+      "mean": -0.000887,
+      "lower": -0.003619,
+      "upper": 0.001656
+     },
+     "changed_reward": {
+      "mean": 0.178597,
+      "lower": 0.150387,
+      "upper": 0.208575
+     },
+     "continued": {
+      "mean": -0.003932,
+      "lower": -0.004707,
+      "upper": -0.003207
+     },
+     "termination": {
+      "mean": 0.588212,
+      "lower": 0.5185,
+      "upper": 0.660124
+     },
+     "ending_visual": {
+      "mean": -0.014545,
+      "lower": -0.02885,
+      "upper": -0.003244
+     }
+    },
+    "served": {
+     "visual": {
+      "mean": -0.000804,
+      "lower": -0.002185,
+      "upper": 0.000505
+     },
+     "reward": {
+      "mean": -0.000141,
+      "lower": -0.003005,
+      "upper": 0.002655
+     },
+     "changed_reward": {
+      "mean": 0.180534,
+      "lower": 0.152132,
+      "upper": 0.21155
+     },
+     "continued": {
+      "mean": -0.003852,
+      "lower": -0.004606,
+      "upper": -0.003139
+     },
+     "termination": {
+      "mean": 0.590356,
+      "lower": 0.521189,
+      "upper": 0.662055
+     },
+     "ending_visual": {
+      "mean": -0.014251,
+      "lower": -0.029683,
+      "upper": -0.002254
+     }
+    },
+    "versus": {
+     "visual": {
+      "mean": 0.001626,
+      "lower": 0.000389,
+      "upper": 0.003045
+     },
+     "reward": {
+      "mean": -0.000746,
+      "lower": -0.002502,
+      "upper": 0.000974
+     },
+     "changed_reward": {
+      "mean": -0.001938,
+      "lower": -0.008678,
+      "upper": 0.004487
+     },
+     "continued": {
+      "mean": -8.1e-05,
+      "lower": -0.000279,
+      "upper": 0.000118
+     },
+     "termination": {
+      "mean": -0.002144,
+      "lower": -0.012042,
+      "upper": 0.006216
+     },
+     "ending_visual": {
+      "mean": -0.000294,
+      "lower": -0.001805,
+      "upper": 0.001418
+     }
+    }
+   }
+  },
+  "refresh": {
+   "version": 4146,
+   "against_v3521": {
+    "status": "inconclusive",
+    "served_version": 3521,
+    "candidate": {
+     "visual": {
+      "mean": 0.000602,
+      "lower": -0.000566,
+      "upper": 0.001731
+     },
+     "reward": {
+      "mean": 9.6e-05,
+      "lower": -0.002922,
+      "upper": 0.003064
+     },
+     "changed_reward": {
+      "mean": 0.175627,
+      "lower": 0.14694,
+      "upper": 0.207384
+     },
+     "continued": {
+      "mean": -0.004176,
+      "lower": -0.004963,
+      "upper": -0.00344
+     },
+     "termination": {
+      "mean": 0.599092,
+      "lower": 0.526966,
+      "upper": 0.673553
+     },
+     "ending_visual": {
+      "mean": -0.017204,
+      "lower": -0.040671,
+      "upper": -0.000759
+     }
+    },
+    "served": {
+     "visual": {
+      "mean": 0.001501,
+      "lower": 0.000428,
+      "upper": 0.002542
+     },
+     "reward": {
+      "mean": -0.000967,
+      "lower": -0.003738,
+      "upper": 0.001706
+     },
+     "changed_reward": {
+      "mean": 0.175367,
+      "lower": 0.146964,
+      "upper": 0.205724
+     },
+     "continued": {
+      "mean": -0.00418,
+      "lower": -0.004978,
+      "upper": -0.003416
+     },
+     "termination": {
+      "mean": 0.583989,
+      "lower": 0.513165,
+      "upper": 0.655941
+     },
+     "ending_visual": {
+      "mean": -0.017004,
+      "lower": -0.034014,
+      "upper": -0.00389
+     }
+    },
+    "versus": {
+     "visual": {
+      "mean": -0.000899,
+      "lower": -0.00185,
+      "upper": 6.8e-05
+     },
+     "reward": {
+      "mean": 0.001063,
+      "lower": -0.001151,
+      "upper": 0.003235
+     },
+     "changed_reward": {
+      "mean": 0.00026,
+      "lower": -0.008572,
+      "upper": 0.008891
+     },
+     "continued": {
+      "mean": 3e-06,
+      "lower": -0.000251,
+      "upper": 0.000266
+     },
+     "termination": {
+      "mean": 0.015103,
+      "lower": -0.000168,
+      "upper": 0.031166
+     },
+     "ending_visual": {
+      "mean": -0.0002,
+      "lower": -0.007354,
+      "upper": 0.005415
+     }
+    }
+   },
+   "against_v4146": {
+    "status": "inconclusive",
+    "served_version": 4146,
+    "candidate": {
+     "visual": {
+      "mean": 0.000602,
+      "lower": -0.000566,
+      "upper": 0.001731
+     },
+     "reward": {
+      "mean": 9.6e-05,
+      "lower": -0.002922,
+      "upper": 0.003064
+     },
+     "changed_reward": {
+      "mean": 0.175627,
+      "lower": 0.14694,
+      "upper": 0.207384
+     },
+     "continued": {
+      "mean": -0.004176,
+      "lower": -0.004963,
+      "upper": -0.00344
+     },
+     "termination": {
+      "mean": 0.599092,
+      "lower": 0.526966,
+      "upper": 0.673553
+     },
+     "ending_visual": {
+      "mean": -0.017204,
+      "lower": -0.040671,
+      "upper": -0.000759
+     }
+    },
+    "served": {
+     "visual": {
+      "mean": -0.000804,
+      "lower": -0.002185,
+      "upper": 0.000505
+     },
+     "reward": {
+      "mean": -0.000141,
+      "lower": -0.003005,
+      "upper": 0.002655
+     },
+     "changed_reward": {
+      "mean": 0.180534,
+      "lower": 0.152132,
+      "upper": 0.21155
+     },
+     "continued": {
+      "mean": -0.003852,
+      "lower": -0.004606,
+      "upper": -0.003139
+     },
+     "termination": {
+      "mean": 0.590356,
+      "lower": 0.521189,
+      "upper": 0.662055
+     },
+     "ending_visual": {
+      "mean": -0.014251,
+      "lower": -0.029683,
+      "upper": -0.002254
+     }
+    },
+    "versus": {
+     "visual": {
+      "mean": 0.001406,
+      "lower": 0.000176,
+      "upper": 0.002833
+     },
+     "reward": {
+      "mean": 0.000237,
+      "lower": -0.001214,
+      "upper": 0.00166
+     },
+     "changed_reward": {
+      "mean": -0.004908,
+      "lower": -0.014737,
+      "upper": 0.004406
+     },
+     "continued": {
+      "mean": -0.000325,
+      "lower": -0.000534,
+      "upper": -0.000104
+     },
+     "termination": {
+      "mean": 0.008735,
+      "lower": -0.006504,
+      "upper": 0.023166
+     },
+     "ending_visual": {
+      "mean": -0.002953,
+      "lower": -0.011859,
+      "upper": 0.003656
+     }
+    }
+   }
+  },
+  "original v4146": {
+   "version": 4146,
+   "against_v3521": {
+    "status": "worse than the served head",
+    "served_version": 3521,
+    "candidate": {
+     "visual": {
+      "mean": -0.000804,
+      "lower": -0.002185,
+      "upper": 0.000505
+     },
+     "reward": {
+      "mean": -0.000141,
+      "lower": -0.003005,
+      "upper": 0.002655
+     },
+     "changed_reward": {
+      "mean": 0.180534,
+      "lower": 0.152132,
+      "upper": 0.21155
+     },
+     "continued": {
+      "mean": -0.003852,
+      "lower": -0.004606,
+      "upper": -0.003139
+     },
+     "termination": {
+      "mean": 0.590356,
+      "lower": 0.521189,
+      "upper": 0.662055
+     },
+     "ending_visual": {
+      "mean": -0.014251,
+      "lower": -0.029683,
+      "upper": -0.002254
+     }
+    },
+    "served": {
+     "visual": {
+      "mean": 0.001501,
+      "lower": 0.000428,
+      "upper": 0.002542
+     },
+     "reward": {
+      "mean": -0.000967,
+      "lower": -0.003738,
+      "upper": 0.001706
+     },
+     "changed_reward": {
+      "mean": 0.175367,
+      "lower": 0.146964,
+      "upper": 0.205724
+     },
+     "continued": {
+      "mean": -0.00418,
+      "lower": -0.004978,
+      "upper": -0.003416
+     },
+     "termination": {
+      "mean": 0.583989,
+      "lower": 0.513165,
+      "upper": 0.655941
+     },
+     "ending_visual": {
+      "mean": -0.017004,
+      "lower": -0.034014,
+      "upper": -0.00389
+     }
+    },
+    "versus": {
+     "visual": {
+      "mean": -0.002306,
+      "lower": -0.003752,
+      "upper": -0.001011
+     },
+     "reward": {
+      "mean": 0.000826,
+      "lower": -0.001186,
+      "upper": 0.002873
+     },
+     "changed_reward": {
+      "mean": 0.005168,
+      "lower": -0.00241,
+      "upper": 0.012471
+     },
+     "continued": {
+      "mean": 0.000328,
+      "lower": 9.3e-05,
+      "upper": 0.00055
+     },
+     "termination": {
+      "mean": 0.006367,
+      "lower": -0.006813,
+      "upper": 0.020946
+     },
+     "ending_visual": {
+      "mean": 0.002753,
+      "lower": 0.000851,
+      "upper": 0.004865
+     }
+    }
+   }
+  }
+ },
+ "panel": {
+  "moments": 1024,
+  "moments_with_a_zombie": 349,
+  "slow drift per 25 versions": {
+   "mean": 0.11159285441040993,
+   "last_half": 0.11258356273174286,
+   "snapshots": 26
+  },
+  "refresh drift per 25 versions": {
+   "mean": 0.2612840959429741,
+   "last_half": 0.2551897420332982,
+   "snapshots": 26
+  },
+  "total variation from v3521": {
+   "v3521": 0.0,
+   "v4146 (original)": 0.7531014084815979,
+   "slow final": 0.4579392671585083,
+   "refresh final": 0.6214599013328552
+  },
+  "total variation from v4146": {
+   "v3521": 0.7531014084815979,
+   "v4146 (original)": 0.0,
+   "slow final": 0.5917927622795105,
+   "refresh final": 0.6397590041160583
+  },
+  "zombie coverage": {
+   "v3521": 0.7529534697532654,
+   "v4146 (original)": 0.7788881659507751,
+   "slow final": 0.8171984553337097,
+   "refresh final": 0.8682400584220886,
+   "uniform": 0.157534647096661
+  }
+ }
+}

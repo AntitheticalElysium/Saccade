@@ -1,0 +1,263 @@
+{
+ "standard": {
+  "length": 2145.5390625,
+  "achievements": 20.609375,
+  "died": 0.234375
+ },
+ "anchor_eps_0.1": {
+  "length": 633.234375,
+  "achievements": 17.5703125,
+  "died": 0.9765625
+ },
+ "retained": {
+  "cow_food": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8
+  ],
+  "water_drink": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "plant_food": [
+   1,
+   2,
+   4,
+   6,
+   8
+  ],
+  "hunger_period": [
+   10,
+   15,
+   20,
+   25,
+   35,
+   50
+  ],
+  "thirst_period": [
+   8,
+   12,
+   16,
+   20,
+   30,
+   40
+  ],
+  "fatigue_period": [
+   10,
+   20,
+   30,
+   45,
+   60
+  ],
+  "recover_period": [
+   10,
+   15,
+   25,
+   40,
+   60
+  ],
+  "zombie_damage": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "zombie_sleep_damage": [
+   3,
+   5,
+   7,
+   9
+  ],
+  "zombie_cooldown": [
+   2,
+   3,
+   5,
+   8,
+   12
+  ],
+  "skeleton_cooldown": [
+   2,
+   3,
+   4,
+   6,
+   8
+  ],
+  "arrow_damage": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "plant_ripe": [
+   100,
+   300,
+   600,
+   1200
+  ],
+  "day_length": [
+   100,
+   150,
+   300,
+   600,
+   1200
+  ],
+  "zombie_health": [
+   1,
+   3,
+   5,
+   8,
+   12
+  ],
+  "cow_health": [
+   1,
+   2,
+   3,
+   5,
+   8
+  ],
+  "skeleton_health": [
+   1,
+   2,
+   3,
+   5,
+   8
+  ],
+  "spawn_cow_chance": [
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ],
+  "spawn_zombie_base_chance": [
+   0.005,
+   0.01,
+   0.02,
+   0.04,
+   0.08
+  ],
+  "spawn_zombie_night_chance": [
+   0.025,
+   0.05,
+   0.1,
+   0.2,
+   0.4
+  ],
+  "spawn_skeleton_chance": [
+   0.0125,
+   0.025,
+   0.05,
+   0.1,
+   0.2
+  ]
+ },
+ "joint": {
+  "eps_0.0": {
+   "length_joint": 1185.4921875,
+   "length_standard": 2219.01171875,
+   "achievements_joint": 18.2421875,
+   "achievements_standard": 20.68359375,
+   "length_diff": [
+    -1033.51953125,
+    -1178.82333984375,
+    -887.5487304687501
+   ],
+   "achievements_diff": [
+    -2.44140625,
+    -2.93359375,
+    -1.9452148437500005
+   ]
+  },
+  "eps_0.1": {
+   "length_joint": 473.6015625,
+   "length_standard": 654.73828125,
+   "achievements_joint": 15.3984375,
+   "achievements_standard": 17.61328125,
+   "length_diff": [
+    -181.13671875,
+    -274.4998046875,
+    -90.63369140625008
+   ],
+   "achievements_diff": [
+    -2.21484375,
+    -2.7890625,
+    -1.66015625
+   ]
+  },
+  "eps_0.25": {
+   "length_joint": 254.515625,
+   "length_standard": 283.9140625,
+   "achievements_joint": 11.83984375,
+   "achievements_standard": 13.5,
+   "length_diff": [
+    -29.3984375,
+    -62.4271484375,
+    1.9549804687499899
+   ],
+   "achievements_diff": [
+    -1.66015625,
+    -2.27734375,
+    -1.09375
+   ]
+  },
+  "eps_0.5": {
+   "length_joint": 178.7890625,
+   "length_standard": 174.16015625,
+   "achievements_joint": 7.72265625,
+   "achievements_standard": 8.34375,
+   "length_diff": [
+    4.62890625,
+    -13.39931640625,
+    24.77714843749998
+   ],
+   "achievements_diff": [
+    -0.62109375,
+    -1.1171875,
+    -0.078125
+   ]
+  },
+  "eps_1.0": {
+   "length_joint": 130.30859375,
+   "length_standard": 140.01171875,
+   "achievements_joint": 2.01953125,
+   "achievements_standard": 2.21875,
+   "length_diff": [
+    -9.703125,
+    -20.99736328125,
+    1.7075195312499973
+   ],
+   "achievements_diff": [
+    -0.19921875,
+    -0.33203125,
+    -0.0625
+   ]
+  }
+ },
+ "joint_meets_criterion": true
+}
+cow_food {'1': (20.32, 1577, True), '2': (20.77, 2155, True), '3': (20.6, 2226, True), '4': (20.59, 2249, True), '8': (20.63, 2169, True)}
+water_drink {'2': (20.82, 2178, True), '3': (20.8, 2290, True), '4': (20.94, 2269, True)}
+plant_food {'1': (20.59, 2148, True), '2': (20.63, 2136, True), '6': (20.66, 2143, True), '8': (20.64, 2138, True)}
+hunger_period {'10': (20.41, 1829, True), '15': (20.62, 2090, True), '20': (20.66, 2080, True), '35': (20.73, 2277, True), '50': (20.53, 2289, True)}
+thirst_period {'8': (19.69, 1742, True), '12': (20.22, 2035, True), '16': (20.57, 2270, True), '30': (20.83, 2363, True), '40': (20.84, 2312, True)}
+fatigue_period {'10': (19.86, 1940, True), '20': (20.52, 2180, True), '45': (20.87, 2350, True), '60': (21.0, 2269, True)}
+recover_period {'10': (20.83, 2299, True), '15': (20.83, 2259, True), '40': (20.77, 2271, True), '60': (20.53, 2227, True)}
+zombie_damage {'1': (20.83, 2293, True), '3': (20.24, 1860, True), '4': (19.79, 1719, True), '5': (18.64, 1337, True)}
+zombie_sleep_damage {'3': (20.71, 2199, True), '5': (20.67, 2168, True), '9': (20.35, 2071, True)}
+zombie_cooldown {'2': (20.52, 2087, True), '3': (20.64, 2126, True), '8': (20.58, 2118, True), '12': (20.59, 2124, True)}
+skeleton_cooldown {'2': (20.52, 2138, True), '3': (20.57, 2205, True), '6': (20.8, 2257, True), '8': (20.7, 2206, True)}
+arrow_damage {'1': (20.71, 2204, True), '3': (20.65, 2184, True), '4': (20.4, 2034, True)}
+plant_ripe {'100': (20.9, 2137, True), '300': (20.73, 2130, True), '1200': (20.45, 2148, True)}
+day_length {'100': (20.57, 2182, True), '150': (20.71, 2229, True), '600': (20.77, 2346, True), '1200': (20.51, 2227, True)}
+zombie_health {'1': (20.73, 2273, True), '3': (20.7, 2236, True), '8': (20.42, 2004, True), '12': (20.19, 1905, True)}
+cow_health {'1': (20.77, 2177, True), '2': (20.76, 2177, True), '5': (20.59, 2186, True), '8': (20.57, 2223, True)}
+skeleton_health {'1': (20.59, 2109, True), '2': (20.59, 2109, True), '5': (20.35, 2033, True), '8': (20.36, 2101, True)}
+spawn_cow_chance {'0.02': (20.27, 1519, True), '0.05': (20.62, 2156, True), '0.2': (20.72, 2294, True)}
+spawn_zombie_base_chance {'0.005': (20.73, 2294, True), '0.01': (20.74, 2327, True), '0.04': (20.26, 2131, True), '0.08': (20.01, 2054, True)}
+spawn_zombie_night_chance {'0.025': (20.82, 2289, True), '0.05': (20.65, 2313, True), '0.2': (20.49, 2071, True), '0.4': (20.34, 1965, True)}
+spawn_skeleton_chance {'0.0125': (20.67, 2259, True), '0.025': (20.73, 2234, True), '0.1': (20.66, 2200, True), '0.2': (20.72, 2210, True)}

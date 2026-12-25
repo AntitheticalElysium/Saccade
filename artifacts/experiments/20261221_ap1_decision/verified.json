@@ -1,0 +1,90 @@
+{
+ "verified": {
+  "supply": 336,
+  "binding": 36,
+  "binding_output": 24,
+  "benefit": 192,
+  "scan": 204,
+  "other_worlds": 65,
+  "inside": 288,
+  "other_inside": 55,
+  "output": 252,
+  "other_output": 105,
+  "same_tape": 80,
+  "retest": 80,
+  "frozen": 1092
+ },
+ "cost": {
+  "64": {
+   "median": 2.2404537274924223,
+   "median_added": 0.06382003412982012
+  },
+  "256": {
+   "median": 8.844446791001246,
+   "median_added": 0.04743365945143055
+  }
+ },
+ "world_diagnostics": {
+  "inside_all-none_joint": {
+   "positive": 91,
+   "min": -0.15918306021243145,
+   "median": 0.014074142507202955,
+   "worst_worlds": [
+    940,
+    948,
+    898,
+    956,
+    935
+   ]
+  },
+  "output_all-none_joint": {
+   "positive": 95,
+   "min": -0.010766110993240692,
+   "median": 0.016022705635710732,
+   "worst_worlds": [
+    940,
+    944,
+    948,
+    935,
+    956
+   ]
+  },
+  "scan_all-none": {
+   "positive": 96,
+   "min": 0.004646348294696145,
+   "median": 0.01056134419684413,
+   "worst_worlds": [
+    912,
+    922,
+    943,
+    891,
+    889
+   ]
+  },
+  "scan_truncated-none": {
+   "positive": 96,
+   "min": 9.530540509398027e-05,
+   "median": 0.008694048818538129,
+   "worst_worlds": [
+    940,
+    947,
+    956,
+    895,
+    889
+   ]
+  }
+ },
+ "checkpoint_sha256": {
+  "world": "aa9474087a1e281d2e79e2cf33ba74dfb35b45cfa63e877913620628d79bee58",
+  "control": "4573c89ec494709e7a555bfd5fe7a3ec23bab0ece8d3270955c0c220eed6a2c3",
+  "oracle": "8e94491d22bfc07752a4a2d56aebd141d28899c2b003ad08e02ac2f0503624ee"
+ },
+ "locks": {
+  "INSIDE.md": "fe04dbd5eb5f7eefad784625fc25ed1d1344c620d819053c2ff7866858fe2b7d",
+  "PRIOR.md": "3d938c889a64e1bc539f7345654a9a79b927268f7c319d3c6cc0ccc093fef2e6",
+  "STRESS.md": "f3413dccc35085e8132d2bfa1caec1de2493ab5bab18a3fda6551c76f36b4994",
+  "PLAN.md": "a31a496bea7bb2b7d2dd5b2d650d762ce83b3d69fa47d46c9c6bee64ee282321",
+  "OUTPUT.md": "158b08952d825590fa0127a72a90f922ac7371e864c8f713a73ac710267d711b",
+  "SWORD.md": "588427c17932123bf416bbb674b6f91b44aabb76cbfeeafa42352e9d97759841"
+ }
+}

@@ -1,0 +1,3 @@
+# Same-position control for the return path
+
+A post-crop motor decision processes more inputs and computation than its prior, including the newly observed outcome and coarse evidence in the corrected belief. In addition to the original interventions, on the 1,009 ordinary DEV states rerun all 49 branches with the exact same locations and re-expand each cell after pooling to peripheral resolution. Change both the direct fine evidence and the belief caused by it. Use the original per-location noise variates. Compare with the sharp intervention on the same bodies and with equal selection probabilities. A post-versus-prior gain alone is insufficient to establish use of acuity. This adds evaluation only.

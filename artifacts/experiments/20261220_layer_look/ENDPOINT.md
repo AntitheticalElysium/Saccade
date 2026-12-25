@@ -1,0 +1,3 @@
+# Is motor communication limited by the new look-token interface?
+
+Both full-depth look variants failed active protection on changed rewards and deaths. Testing the motor message only through one losing design would make a negative ambiguous. Before seeing the new bodies' results, repeat just the forward message on the existing endpoint. Use the current scene query plus a zero-initialized projection of the detached pre-crop distribution (17×48), mean-distribution control and wrong-world and no-message interventions. Same three seeds, pretrained world, trainer, packets, probabilities and primary comparisons. No changes to the motor decision. This is an exploratory cross-check, with no new loss or additional task input.

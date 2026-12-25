@@ -1,0 +1,47 @@
+{
+ "train": {
+  "n": 33532,
+  "refreshed": 6440,
+  "both_clear": 131408,
+  "changed": 2006,
+  "confirmed": 1861,
+  "changed_cases": 1077,
+  "confirmed_cases": 1021,
+  "strict": 490,
+  "strict_worlds": 216,
+  "loss_old": 0.2990133327430379,
+  "loss_late": 0.3112153599297339,
+  "old_closer": 0.5091614906832298,
+  "equal": 0.00015527950310559007
+ },
+ "valid": {
+  "n": 4943,
+  "refreshed": 898,
+  "both_clear": 18352,
+  "changed": 247,
+  "confirmed": 225,
+  "changed_cases": 163,
+  "confirmed_cases": 150,
+  "strict": 78,
+  "strict_worlds": 31,
+  "loss_old": 0.31407603879635587,
+  "loss_late": 0.3323110974851277,
+  "old_closer": 0.4922048997772829,
+  "equal": 0.0
+ },
+ "test": {
+  "n": 50087,
+  "refreshed": 9107,
+  "both_clear": 185550,
+  "changed": 3138,
+  "confirmed": 2881,
+  "changed_cases": 1652,
+  "confirmed_cases": 1527,
+  "strict": 752,
+  "strict_worlds": 344,
+  "loss_old": 0.29534453666499744,
+  "loss_late": 0.3100694897718582,
+  "old_closer": 0.5093883825628638,
+  "equal": 0.0
+ }
+}

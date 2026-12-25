@@ -1,4 +1,4 @@
-"""S0 step 3 (2026-10-27): revisit references and their power (TEST_SPEC v1.1, S2.2).
+"""S0 step 3 (2026-10-27): revisit references and their power (TEST_SPEC.md, S0).
 
 A revisit = a cell entering the view whose terrain was seen before; its gap = steps since that terrain was last seen
 clear (no entity, not the player's cell; G.revisit_events, aged from the compared sighting since the 10-27 review fix).

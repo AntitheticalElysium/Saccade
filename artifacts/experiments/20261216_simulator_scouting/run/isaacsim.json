@@ -1,0 +1,57 @@
+{
+ "resolution": 128,
+ "stages": {
+  "startup": {
+   "seconds": 7.495722959999966,
+   "gpu_mib_used": 1586,
+   "peak_rss_mib": 6562.4921875
+  },
+  "mjcf_import": {
+   "seconds": 1.8432458469999347,
+   "usd": "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261216_simulator_scouting/run/isaac_usd/scene_3/scene.usda",
+   "prims": 81,
+   "rover": [
+    "/scouting_rover/Geometry/rover"
+   ],
+   "lights_imported": [],
+   "sample": [
+    "/scouting_rover",
+    "/scouting_rover/Geometry",
+    "/scouting_rover/Geometry/rover",
+    "/scouting_rover/Geometry/rover/wheel_fl",
+    "/scouting_rover/Geometry/rover/wheel_fl/Cylinder",
+    "/scouting_rover/Geometry/rover/wheel_fr",
+    "/scouting_rover/Geometry/rover/wheel_fr/Cylinder",
+    "/scouting_rover/Geometry/rover/wheel_bl",
+    "/scouting_rover/Geometry/rover/wheel_bl/Cylinder",
+    "/scouting_rover/Geometry/rover/wheel_br",
+    "/scouting_rover/Geometry/rover/wheel_br/Cylinder",
+    "/scouting_rover/Geometry/rover/mast"
+   ],
+   "gpu_mib_used": 1759,
+   "peak_rss_mib": 6667.953125
+  },
+  "camera": {
+   "seconds": 0.33468129399989266,
+   "shape": "<class 'tuple'>",
+   "gpu_mib_used": 1911,
+   "peak_rss_mib": 6806.12890625
+  },
+  "frames": {
+   "frames": 100,
+   "seconds": 1.0437811560000227,
+   "fps": 95.80552343291951,
+   "gpu_mib_above_before": 1490,
+   "image_shape": [
+    128,
+    128,
+    3
+   ],
+   "image_mean": 218.2886759440104,
+   "image_std": 11.617448419010094,
+   "gpu_mib_used": 1935,
+   "peak_rss_mib": 6810.62890625
+  }
+ },
+ "gpu_mib_before": 445
+}

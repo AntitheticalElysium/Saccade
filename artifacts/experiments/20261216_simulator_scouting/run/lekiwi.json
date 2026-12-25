@@ -1,0 +1,84 @@
+{
+ "warp": {
+  "16": {
+   "steps_per_frame": 50,
+   "physics_s_per_frame": 0.03353114509999955,
+   "frames_per_s": 477.16831477968867,
+   "base_x_after_3s_mean": 0.17565613985061646
+  },
+  "256": {
+   "steps_per_frame": 50,
+   "physics_s_per_frame": 0.048065639399999326,
+   "frames_per_s": 5326.050026497798,
+   "base_x_after_3s_mean": 0.17565611004829407
+  }
+ },
+ "cpu": {
+  "timestep": 0.002,
+  "nbody": 39,
+  "ngeom": 65,
+  "nv": 33,
+  "nu": 9,
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "tracking": {
+   "forward": {
+    "commanded": [
+     0.15,
+     0,
+     0
+    ],
+    "wheel_rad_s": [
+     1.732,
+     -1.732,
+     0.0
+    ],
+    "achieved_mean": [
+     0.095,
+     0.0,
+     -0.001
+    ]
+   },
+   "left": {
+    "commanded": [
+     0,
+     0.15,
+     0
+    ],
+    "wheel_rad_s": [
+     -1.0,
+     -1.0,
+     2.0
+    ],
+    "achieved_mean": [
+     -0.001,
+     0.094,
+     -0.02
+    ]
+   },
+   "rotate": {
+    "commanded": [
+     0,
+     0,
+     1.0
+    ],
+    "wheel_rad_s": [
+     -2.5,
+     -2.5,
+     -2.5
+    ],
+    "achieved_mean": [
+     0.0,
+     0.0,
+     0.987
+    ]
+   }
+  },
+  "physics_steps_per_s": 15488.902702669668,
+  "sim_seconds_per_wall_second": 30.977805405339335,
+  "render_64_fps": 385.677778557632,
+  "render_128_fps": 383.3120514009202
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "all_steps": {
+  "asleep": 0.15035208333333333,
+  "light": 0.581245481967926,
+  "next_damage": 0.019385416666666665,
+  "next_achievement": 0.028891666666666666,
+  "next_death": 0.005622916666666667
+ },
+ "fact": {
+  "mean_max_weight": 0.8569903373718262,
+  "effective_channels": 2.3686394691467285,
+  "channels": [
+   {
+    "channel": 0,
+    "share": 0.01249375,
+    "asleep": 0.00033350008337502084,
+    "light": 0.637116014957428,
+    "next_damage": 0.003168250792062698,
+    "next_achievement": 0.8751042187760547,
+    "next_death": 0.0013340003335000834,
+    "random_player": 0.03184925796231449,
+    "top_actions": {
+     "do": 0.223,
+     "place_table": 0.207,
+     "make_wood_pickaxe": 0.133
+    },
+    "damage_rate_across_worlds": [
+     0.0,
+     0.0,
+     0.014166666666666668
+    ]
+   },
+   {
+    "channel": 1,
+    "share": 0.004614583333333333,
+    "asleep": 0.0,
+    "light": 0.48610973358154297,
+    "next_damage": 0.0600451467268623,
+    "next_achievement": 0.2252821670428894,
+    "next_death": 0.02437923250564334,
+    "random_player": 0.002257336343115124,
+    "top_actions": {
+     "do": 0.998,
+     "make_stone_pickaxe": 0.001,
+     "left": 0.0
+    },
+    "damage_rate_across_worlds": [
+     0.022727272727272728,
+     0.05405405405405406,
+     0.12121212121212122
+    ]
+   },
+   {
+    "channel": 2,
+    "share": 0.015877083333333333,
+    "asleep": 0.0001312163758037003,
+    "light": 0.5931440591812134,
+    "next_damage": 0.004986222280540612,
+    "next_achievement": 0.23199055242094213,
+    "next_death": 0.0006560818790185015,
+    "random_player": 0.2759480383151817,
+    "top_actions": {
+     "do": 0.998,
+     "sleep": 0.001,
+     "up": 0.0
+    },
+    "damage_rate_across_worlds": [
+     0.0,
+     0.0,
+     0.01801645049035116
+    ]
+   },
+   {
+    "channel": 3,
+    "share": 0.00113125,
+    "asleep": 0.0,
+    "light": 0.6156595945358276,
+    "next_damage": 0.016574585635359115,
+    "next_achievement": 0.8011049723756906,
+    "next_death": 0.003683241252302026,
+    "random_player": 0.007366482504604052,
+    "top_actions": {
+     "do": 0.965,
+     "place_furnace": 0.035,
+     "right": 0.0
+    },
+    "damage_rate_across_worlds": null
+   },
+   {
+    "channel": 4,
+    "share": 0.07553333333333333,
+    "asleep": 0.011418799646954986,
+    "light": 0.4880390465259552,
+    "next_damage": 0.1460447925860547,
+    "next_achievement": 0.043634157105030894,
+    "next_death": 0.031636142983230364,
+    "random_player": 0.21157877316857898,
+    "top_actions": {
+     "do": 0.303,
+     "make_iron_pickaxe": 0.104,
+     "place_furnace": 0.08
+    },
+    "damage_rate_across_worlds": [
+     0.09276216369144143,
+     0.15568560618240673,
+     0.19378493718819498
+    ]
+   },
+   {
+    "channel": 5,
+    "share": 0.0033833333333333332,
+    "asleep": 0.0,
+    "light": 0.5462209582328796,
+    "next_damage": 0.0024630541871921183,
+    "next_achievement": 0.7038177339901478,
+    "next_death": 0.0006157635467980296,
+    "random_player": 0.020320197044334975,
+    "top_actions": {
+     "do": 0.989,
+     "place_table": 0.009,
+     "place_furnace": 0.002
+    },
+    "damage_rate_across_worlds": [
+     0.0,
+     0.0,
+     0.012500000000000011
+    ]
+   },
+   {
+    "channel": 6,
+    "share": 0.8850479166666667,
+    "asleep": 0.1685454883563272,
+    "light": 0.5888856649398804,
+    "next_damage": 0.00882014391876146,
+    "next_achievement": 0.007513717477631861,
+    "next_death": 0.0032860744357061647,
+    "random_player": 0.11718292088705179,
+    "top_actions": {
+     "down": 0.159,
+     "left": 0.154,
+     "up": 0.153
+    },
+    "damage_rate_across_worlds": [
+     0.005226107762436469,
+     0.008309300358559805,
+     0.013927477156641471
+    ]
+   },
+   {
+    "channel": 7,
+    "share": 0.00191875,
+    "asleep": 0.16286644951140064,
+    "light": 0.5342826843261719,
+    "next_damage": 0.06514657980456026,
+    "next_achievement": 0.0010857763300760044,
+    "next_death": 0.09337676438653637,
+    "random_player": 0.2290988056460369,
+    "top_actions": {
+     "sleep": 0.758,
+     "do": 0.077,
+     "left": 0.076
+    },
+    "damage_rate_across_worlds": [
+     0.05555555555555555,
+     0.05555555555555555,
+     0.05555555555555555
+    ]
+   }
+  ]
+ },
+ "percept": {
+  "mean_max_weight": 0.8242029547691345,
+  "effective_channels": 3.6131091117858887,
+  "channels": [
+   {
+    "channel": 0,
+    "share": 0.007154166666666666,
+    "asleep": 0.0,
+    "light": 0.6821863651275635,
+    "next_damage": 0.00029120559114735004,
+    "next_achievement": 0.9863133372160745,
+    "next_death": 0.00029120559114735004,
+    "random_player": 0.0,
+    "top_actions": {
+     "make_wood_pickaxe": 0.232,
+     "place_table": 0.227,
+     "place_stone": 0.185
+    },
+    "damage_rate_across_worlds": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "channel": 1,
+    "share": 0.008477083333333333,
+    "asleep": 0.0002457606291472106,
+    "light": 0.5988016724586487,
+    "next_damage": 0.004177930695502581,
+    "next_achievement": 0.55419021872696,
+    "next_death": 0.0009830425165888424,
+    "random_player": 0.10346522487097567,
+    "top_actions": {
+     "do": 0.731,
+     "place_table": 0.092,
+     "place_plant": 0.042
+    },
+    "damage_rate_across_worlds": [
+     0.0,
+     0.0,
+     0.01832010582010582
+    ]
+   },
+   {
+    "channel": 2,
+    "share": 0.012745833333333333,
+    "asleep": 0.00016345210853220007,
+    "light": 0.6576429009437561,
+    "next_damage": 0.0024517816279830008,
+    "next_achievement": 0.16475972540045766,
+    "next_death": 0.00016345210853220007,
+    "random_player": 0.21477607061131088,
+    "top_actions": {
+     "do": 0.973,
+     "sleep": 0.025,
+     "right": 0.001
+    },
+    "damage_rate_across_worlds": [
+     0.0,
+     0.0,
+     0.012658227848101266
+    ]
+   },
+   {
+    "channel": 3,
+    "share": 0.183525,
+    "asleep": 0.011510693366026427,
+    "light": 0.5248174667358398,
+    "next_damage": 0.07206102710802342,
+    "next_achievement": 0.028243200290605276,
+    "next_death": 0.018457975752622258,
+    "random_player": 0.27000181628297687,
+    "top_actions": {
+     "do": 0.162,
+     "make_iron_pickaxe": 0.099,
+     "place_furnace": 0.083
+    },
+    "damage_rate_across_worlds": [
+     0.05030712157148939,
+     0.07889669124083332,
+     0.10598150710855628
+    ]
+   },
+   {
+    "channel": 4,
+    "share": 0.22364791666666667,
+    "asleep": 0.6627791077866065,
+    "light": 0.5997185707092285,
+    "next_damage": 0.011597469981648983,
+    "next_achievement": 0.03037698763868059,
+    "next_death": 0.008411658950545407,
+    "random_player": 0.126519548024704,
+    "top_actions": {
+     "do": 0.216,
+     "sleep": 0.085,
+     "make_iron_sword": 0.068
+    },
+    "damage_rate_across_worlds": [
+     0.006988264793526043,
+     0.010993394762499827,
+     0.01740922829103158
+    ]
+   },
+   {
+    "channel": 5,
+    "share": 0.0013729166666666666,
+    "asleep": 0.0,
+    "light": 0.6427804827690125,
+    "next_damage": 0.0015174506828528073,
+    "next_achievement": 0.8861911987860395,
+    "next_death": 0.0,
+    "random_player": 0.0,
+    "top_actions": {
+     "do": 1.0,
+     "noop": 0.0,
+     "right": 0.0
+    },
+    "damage_rate_across_worlds": null
+   },
+   {
+    "channel": 6,
+    "share": 0.0
+   },
+   {
+    "channel": 7,
+    "share": 0.5630770833333333,
+    "asleep": 1.109972361688194e-05,
+    "light": 0.5888737440109253,
+    "next_damage": 0.0062084454097092985,
+    "next_achievement": 0.0032744184669801723,
+    "next_death": 0.0006067848910562127,
+    "random_player": 0.07732067471519959,
+    "top_actions": {
+     "down": 0.23,
+     "up": 0.22,
+     "left": 0.217
+    },
+    "damage_rate_across_worlds": [
+     0.002249124196457476,
+     0.005078552289654438,
+     0.011612797511663057
+    ]
+   }
+  ]
+ }
+}

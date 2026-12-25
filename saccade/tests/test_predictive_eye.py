@@ -1,3 +1,4 @@
+import json
 import numpy as np
 import pytest
 import torch
@@ -18,8 +19,8 @@ def test_gaze_physical_tokens_match_native_current_frame():
     """The look pass is the world's own current-frame computation, spatial RoPE included (AGENT.md decision 3 item 7):
     its temporal layers rotate by the cells' location phases, which within one frame don't cancel."""
     cfg=TR.load_cfg()
-    cfg["record"]={"read":"mlp","modes":2,"read_init_seed":29}
-    cfg["denoiser"].update(width=32,heads=2,cond_channels=32,mlp_hidden=64,past_glimpses=True,spatial_rope=4)
+    cfg["record"]["modes"]=2
+    cfg["denoiser"].update(width=32,heads=2,cond_channels=32,mlp_hidden=64,spatial_rope=4)
     torch.manual_seed(18)
     den=M.Denoiser(cfg).eval()
     # Exercise actual attention, record reads and location phases, even at an untrained checkpoint.
@@ -46,13 +47,14 @@ def test_gaze_physical_tokens_match_native_current_frame():
         seen=[]
         handle=den.final_norm.register_forward_hook(lambda _m,_x,y:seen.append(y[:,0,:M.N]))
         try:
-            den.step((p,g,v),code,code,(b,rec),fix,den.new_cache(),pos=pos)
-            den.step((p,-3*g,v),code,code,(b,rec),fix.flip(0),den.new_cache(),pos=pos)
+            den.step((p,g,v),code,code,(b,rec),fix,den.new_cache(),pos)
+            den.step((p,-3*g,v),code,code,(b,rec),fix.flip(0),den.new_cache(),pos)
         finally:
             handle.remove()
         torch.testing.assert_close(fast,seen[0],atol=2e-5,rtol=2e-5)
         torch.testing.assert_close(seen[0],seen[1],atol=0,rtol=0)
-        assert (current_tokens(den,base,b,(a.cos(),a.sin()))-fast).abs().max()>1e-3   # the rotations are not vacuous
+        none=torch.ones_like(t),torch.zeros_like(t)
+        assert (current_tokens(den,base,b,(a.cos(),a.sin()),none)-fast).abs().max()>1e-3   # the rotations are not vacuous
 
 
 def test_interrupted_checkpoint_keeps_previous_complete_state(tmp_path,monkeypatch):
@@ -70,8 +72,10 @@ def test_interrupted_checkpoint_keeps_previous_complete_state(tmp_path,monkeypat
 
 
 def test_release_serves_only_a_passing_candidate(tmp_path,monkeypatch):
-    """AGENT.md decision 3 item 7: a pass serves the candidate and switches training to learned_share; a failure, a
-    missing cohort or an untrained eye leaves the served head and share."""
+    """AGENT.md decision 3 item 7: a candidate that passes against uniform and is not credibly worse than the served
+    head is served (the first switches training to learned_share); a failure, a missing cohort, a candidate worse than
+    the served head or an untrained eye leaves the served head and share; a served head credibly worse than uniform is
+    withdrawn to uniform acquisition."""
     eye=object.__new__(Controller)
     eye.initialized,eye.version,eye.served_version=True,3,0
     eye.settings={"learned_share":.8,"release":{"outcome_margin":.01,"visual_margin":.0002}}
@@ -79,27 +83,37 @@ def test_release_serves_only_a_passing_candidate(tmp_path,monkeypatch):
     eye.candidate,eye.published=torch.nn.Linear(2,2),torch.nn.Linear(2,2)
     eye.log=tmp_path/"predictive_gaze.jsonl"
     cohorts=("visual","reward","changed_reward","continued","termination")
-    readings={}
+    readings={"served":None,"versus":None}
     monkeypatch.setattr(PE,"qualify",lambda *args:readings)
+    fine=lambda:{k:{"lower":-.0001 if k=="visual" else -.009,"upper":.001} for k in cohorts}
     for visual,outcome,missing in ((-.0003,0.,None),(0.,-.02,None),(0.,0.,"termination")):
-        readings.clear()
-        readings.update({k:{"lower":visual if k=="visual" else outcome} for k in cohorts})
+        readings["candidate"]={k:{"lower":visual if k=="visual" else outcome,"upper":.001} for k in cohorts}
         if missing:
-            readings[missing]=None
+            readings["candidate"][missing]=None
         assert eye.release(None,[],100) is False and eye.served_version==0 and float(eye.mixture)==0
-    readings.update({k:{"lower":-.0001 if k=="visual" else -.009} for k in cohorts})
+    readings["candidate"]=fine()
     assert eye.release(None,[],200) is True and eye.served_version==3 and float(eye.mixture)==pytest.approx(.8)
     for a,b in zip(eye.candidate.parameters(),eye.published.parameters()):
         torch.testing.assert_close(a,b,rtol=0,atol=0)
     served={k:v.clone() for k,v in eye.published.state_dict().items()}
     eye.version=4
     torch.nn.init.zeros_(eye.candidate.weight)
-    readings["termination"]={"lower":-.5}
+    readings["candidate"]["termination"]={"lower":-.5,"upper":-.2}                # fails against uniform
+    readings["served"],readings["versus"]=fine(),fine()
     assert eye.release(None,[],300) is False and eye.served_version==3 and float(eye.mixture)==pytest.approx(.8)
+    readings["candidate"]=fine()                                                    # passes, but worse than served
+    readings["versus"]["termination"]={"lower":-.06,"upper":-.02}
+    assert eye.release(None,[],350) is False and eye.served_version==3 and float(eye.mixture)==pytest.approx(.8)
     assert all(torch.equal(v,eye.published.state_dict()[k]) for k,v in served.items())
+    readings["candidate"]["visual"]={"lower":-.0009,"upper":.001}                   # inconclusive; the served head
+    readings["versus"]=fine()                                                       # credibly worse than uniform
+    readings["served"]["visual"]={"lower":-.002,"upper":-.0005}
+    assert eye.release(None,[],375) is False and eye.served_version==0 and float(eye.mixture)==0
+    status=[json.loads(x).get("status") for x in eye.log.read_text().splitlines()]
+    assert status[-3:]==["worse than uniform","worse than the served head","inconclusive; served head withdrawn"]
     eye.initialized=False
     assert eye.release(None,[],400) is None
-    assert len(eye.log.read_text().splitlines())==5
+    assert len(eye.log.read_text().splitlines())==7
 
 
 def test_sites_keep_half_uniform_and_stratify_the_rest_by_outcome():

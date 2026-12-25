@@ -1,0 +1,15 @@
+9 x 9, the same mazes for every player
+  knows the whole maze             28.0 [26.3, 29.8]  worst  14   first 1,000 steps  28.0 [26.3, 29.8]   48 mazes
+  remembers all it has seen        26.5 [24.8, 28.4]  worst  13   first 1,000 steps  26.5 [24.8, 28.4]   48 mazes
+  remembers 256 steps              26.5 [24.8, 28.3]  worst  13   first 1,000 steps  26.5 [24.8, 28.3]   48 mazes
+  remembers 64 steps               19.2 [16.8, 21.5]  worst   0   first 1,000 steps  19.2 [16.8, 21.5]   48 mazes
+  sees only the present             7.3 [6.4, 8.3]  worst   0   first 1,000 steps   7.3 [6.4, 8.3]   48 mazes
+  the teacher                      26.6 [24.8, 28.5]  worst  17   first 1,000 steps  26.6 [24.8, 28.5]   24 mazes
+15 x 15, the same mazes for every player
+  knows the whole maze             75.3 [70.3, 80.6]  worst  47   first 1,000 steps  18.9 [17.4, 20.4]   24 mazes
+  remembers all it has seen        71.7 [66.7, 77.0]  worst  45   first 1,000 steps  15.1 [13.8, 16.5]   24 mazes
+    things: all; walls: 64 steps   52.4 [43.1, 61.0]  worst   2   first 1,000 steps   8.7 [6.3, 11.1]   24 mazes
+  remembers 256 steps              51.1 [44.5, 58.3]  worst  18   first 1,000 steps  12.3 [10.7, 14.1]   24 mazes
+  remembers 64 steps               14.5 [10.8, 18.3]  worst   2   first 1,000 steps   4.1 [3.2, 5.0]   24 mazes
+  sees only the present             8.5 [6.5, 10.7]  worst   1   first 1,000 steps   2.2 [1.5, 2.8]   24 mazes
+  the teacher                      73.4 [68.7, 78.3]  worst  48   first 1,000 steps  14.9 [13.7, 16.1]   24 mazes

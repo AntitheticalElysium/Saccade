@@ -1,0 +1,280 @@
+{
+ "memory_gain": {
+  "dev": {
+   "joint_loss": {
+    "all": 0.12754762172698975,
+    "none": 0.14599797129631042,
+    "pooled": 0.12934894859790802
+   },
+   "by_player": [
+    {
+     "varied": false,
+     "eps": 0.1,
+     "worlds": 26,
+     "pooled": 0.007969437167048454,
+     "addressed": 0.009628123603761196,
+     "addressed_first_life": 0.004893363453447819,
+     "addressed_later_lives": 0.010374239645898342,
+     "deaths_per_world": 11.73076923076923
+    },
+    {
+     "varied": false,
+     "eps": 0.25,
+     "worlds": 10,
+     "pooled": 0.01326694618910551,
+     "addressed": 0.014696688391268253,
+     "addressed_first_life": 0.007675947621464729,
+     "addressed_later_lives": 0.015223182737827301,
+     "deaths_per_world": 25.8
+    },
+    {
+     "varied": false,
+     "eps": 0.5,
+     "worlds": 6,
+     "pooled": 0.017743144184350967,
+     "addressed": 0.0187165979295969,
+     "addressed_first_life": 0.005532963201403618,
+     "addressed_later_lives": 0.01902926154434681,
+     "deaths_per_world": 43.5
+    },
+    {
+     "varied": false,
+     "eps": 1.0,
+     "worlds": 6,
+     "pooled": 0.015738917514681816,
+     "addressed": 0.01604146882891655,
+     "addressed_first_life": 0.009965993463993073,
+     "addressed_later_lives": 0.016239719465374947,
+     "deaths_per_world": 48.166666666666664
+    },
+    {
+     "varied": true,
+     "eps": 0.1,
+     "worlds": 26,
+     "pooled": 0.02180716209113598,
+     "addressed": 0.023448331281542778,
+     "addressed_first_life": 0.009973105043172836,
+     "addressed_later_lives": 0.02450309321284294,
+     "deaths_per_world": 24.23076923076923
+    },
+    {
+     "varied": true,
+     "eps": 0.25,
+     "worlds": 10,
+     "pooled": 0.028427738696336746,
+     "addressed": 0.03035442903637886,
+     "addressed_first_life": -0.0006612000288441777,
+     "addressed_later_lives": 0.031708113849163055,
+     "deaths_per_world": 39.8
+    },
+    {
+     "varied": true,
+     "eps": 0.5,
+     "worlds": 6,
+     "pooled": 0.021501369774341583,
+     "addressed": 0.026256293058395386,
+     "addressed_first_life": -0.015480183064937592,
+     "addressed_later_lives": 0.027572261169552803,
+     "deaths_per_world": 48.166666666666664
+    },
+    {
+     "varied": true,
+     "eps": 1.0,
+     "worlds": 6,
+     "pooled": 0.012877387925982475,
+     "addressed": 0.0157738346606493,
+     "addressed_first_life": -0.0005979625857435167,
+     "addressed_later_lives": 0.01616096682846546,
+     "deaths_per_world": 44.833333333333336
+    }
+   ],
+   "by_event": {
+    "death": {
+     "share": 0.005622916666666667,
+     "addressed_reward": 0.00060591462533921,
+     "addressed_cont": 0.000356848759111017,
+     "pooled_reward": 0.0003878488496411592,
+     "pooled_cont": 0.0002843360707629472
+    },
+    "damage": {
+     "share": 0.019385416666666665,
+     "addressed_reward": 0.012322220019996166,
+     "addressed_cont": 0.0003810421039815992,
+     "pooled_reward": 0.010945920832455158,
+     "pooled_cont": 0.0003346723678987473
+    },
+    "achievement": {
+     "share": 0.028891666666666666,
+     "addressed_reward": -0.00010586789721855894,
+     "addressed_cont": 8.506710855726851e-07,
+     "pooled_reward": 0.00012614972365554422,
+     "pooled_cont": 3.0845825449432596e-07
+    },
+    "health_gain": {
+     "share": 0.01628125,
+     "addressed_reward": 0.00211121398024261,
+     "addressed_cont": 2.305593625351321e-06,
+     "pooled_reward": 0.0014970424817875028,
+     "pooled_cont": 8.176168194040656e-06
+    },
+    "quiet": {
+     "share": 0.92981875,
+     "addressed_reward": 0.002840380882844329,
+     "addressed_cont": -6.461532029788941e-05,
+     "pooled_reward": 0.0031034345738589764,
+     "pooled_cont": -3.889618892571889e-05
+    }
+   },
+   "corr_world_gain_deaths": 0.32830925292751034
+  },
+  "alt": {
+   "joint_loss": {
+    "all": 0.10470987111330032,
+    "none": 0.1166347935795784,
+    "pooled": 0.10625310987234116
+   },
+   "by_player": [
+    {
+     "varied": false,
+     "eps": 0.1,
+     "worlds": 26,
+     "pooled": 0.0070183249190449715,
+     "addressed": 0.008949576877057552,
+     "addressed_first_life": 0.004319155588746071,
+     "addressed_later_lives": 0.00953766331076622,
+     "deaths_per_world": 11.115384615384615
+    },
+    {
+     "varied": false,
+     "eps": 0.25,
+     "worlds": 10,
+     "pooled": 0.013266617432236671,
+     "addressed": 0.015058149583637714,
+     "addressed_first_life": 0.010286073200404644,
+     "addressed_later_lives": 0.015333645977079868,
+     "deaths_per_world": 25.7
+    },
+    {
+     "varied": false,
+     "eps": 0.5,
+     "worlds": 6,
+     "pooled": 0.01736197993159294,
+     "addressed": 0.01828278973698616,
+     "addressed_first_life": 0.011978087946772575,
+     "addressed_later_lives": 0.01852910965681076,
+     "deaths_per_world": 43.166666666666664
+    },
+    {
+     "varied": false,
+     "eps": 1.0,
+     "worlds": 6,
+     "pooled": 0.01567070186138153,
+     "addressed": 0.01585037261247635,
+     "addressed_first_life": 0.010401422157883644,
+     "addressed_later_lives": 0.016000233590602875,
+     "deaths_per_world": 47.333333333333336
+    },
+    {
+     "varied": true,
+     "eps": 0.1,
+     "worlds": 26,
+     "pooled": 0.0073670693673193455,
+     "addressed": 0.009171110577881336,
+     "addressed_first_life": 0.005755158606916666,
+     "addressed_later_lives": 0.009552770294249058,
+     "deaths_per_world": 11.653846153846153
+    },
+    {
+     "varied": true,
+     "eps": 0.25,
+     "worlds": 10,
+     "pooled": 0.012254071421921253,
+     "addressed": 0.013610237278044224,
+     "addressed_first_life": 0.0064362091943621635,
+     "addressed_later_lives": 0.014008698984980583,
+     "deaths_per_world": 26.5
+    },
+    {
+     "varied": true,
+     "eps": 0.5,
+     "worlds": 6,
+     "pooled": 0.019777128472924232,
+     "addressed": 0.020842744037508965,
+     "addressed_first_life": 0.0005878850934095681,
+     "addressed_later_lives": 0.02126595564186573,
+     "deaths_per_world": 41.166666666666664
+    },
+    {
+     "varied": true,
+     "eps": 1.0,
+     "worlds": 6,
+     "pooled": 0.008426198735833168,
+     "addressed": 0.009519211947917938,
+     "addressed_first_life": 0.00522670429199934,
+     "addressed_later_lives": 0.009730751626193523,
+     "deaths_per_world": 32.333333333333336
+    }
+   ],
+   "by_event": {
+    "death": {
+     "share": 0.004370833333333333,
+     "addressed_reward": -0.00022166456619743258,
+     "addressed_cont": -0.0004410750116221607,
+     "pooled_reward": -0.00011203798931092024,
+     "pooled_cont": -0.0005269036046229303
+    },
+    "damage": {
+     "share": 0.02026875,
+     "addressed_reward": 0.007366967853158712,
+     "addressed_cont": 0.000440250092651695,
+     "pooled_reward": 0.00661176024004817,
+     "pooled_cont": 0.00041385696385987103
+    },
+    "achievement": {
+     "share": 0.026941666666666666,
+     "addressed_reward": -0.00028059101896360517,
+     "addressed_cont": 2.5522779196762713e-06,
+     "pooled_reward": -0.0002796304761432111,
+     "pooled_cont": 2.692995622055605e-06
+    },
+    "health_gain": {
+     "share": 0.018472916666666665,
+     "addressed_reward": -0.0013780499575659633,
+     "addressed_cont": 1.3405043318925891e-05,
+     "pooled_reward": -0.0004785330384038389,
+     "pooled_cont": 1.331233488599537e-05
+    },
+    "quiet": {
+     "share": 0.9299458333333334,
+     "addressed_reward": 0.006138138473033905,
+     "addressed_cont": 0.0002849893062375486,
+     "pooled_reward": 0.004417575430124998,
+     "pooled_cont": 0.00031960729393176734
+    }
+   },
+   "corr_world_gain_deaths": 0.7999723635352177
+  }
+ },
+ "phase3_value_projection": {
+  "600": {
+   "obs_mean": 0.15008296072483063,
+   "obs_max": 0.177191823720932,
+   "reward": 0.14857754111289978,
+   "done": 0.169418066740036,
+   "reward_rank": 2336,
+   "done_rank": 3,
+   "columns": 3877,
+   "init_scale": 0.14835816560388523
+  },
+  "1800": {
+   "obs_mean": 0.1504736691713333,
+   "obs_max": 0.184140145778656,
+   "reward": 0.16638170182704926,
+   "done": 0.17319071292877197,
+   "reward_rank": 22,
+   "done_rank": 5,
+   "columns": 3877,
+   "init_scale": 0.14835816560388523
+  }
+ }
+}

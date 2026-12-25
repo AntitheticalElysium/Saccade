@@ -1,0 +1,142 @@
+S1.1 perception, trained encoder, recall at night (2 probe seeds); columns AP1 P1.5 P1.6 AP1-u, then AP1 (and AP1-u) - mean(P)
+  r1_2 presence_recall   0.962 0.965 0.963 0.962  -0.003 -0.003  |P1.5-P1.6| 0.002
+  r1_2 presence_precision 0.998 0.998 0.998 0.998  +0.000 +0.000  |P1.5-P1.6| 0.000
+  r1_2 recall_zombies    0.983 0.982 0.984 0.983  -0.001 -0.001  |P1.5-P1.6| 0.002
+  r1_2 recall_cows       0.981 0.985 0.982 0.981  -0.003 -0.003  |P1.5-P1.6| 0.003
+  r1_2 recall_skeletons  0.946 0.951 0.945 0.946  -0.002 -0.002  |P1.5-P1.6| 0.006
+  r1_2 recall_arrows     0.834 0.854 0.842 0.834  -0.013 -0.013  |P1.5-P1.6| 0.012
+  r1_2 precision_zombies 0.999 1.000 0.999 0.999  -0.000 -0.000  |P1.5-P1.6| 0.000
+  r1_2 precision_cows    0.997 0.995 0.996 0.997  +0.001 +0.001  |P1.5-P1.6| 0.002
+  r1_2 precision_skeletons 0.999 0.996 0.998 0.999  +0.002 +0.002  |P1.5-P1.6| 0.002
+  r1_2 precision_arrows  0.995 0.993 0.992 0.995  +0.003 +0.003  |P1.5-P1.6| 0.001
+  r1_4 presence_recall   0.854 0.865 0.858 0.854  -0.008 -0.008  |P1.5-P1.6| 0.007
+  r1_4 presence_precision 0.980 0.973 0.980 0.980  +0.003 +0.003  |P1.5-P1.6| 0.007
+  r1_4 recall_zombies    0.889 0.892 0.896 0.889  -0.004 -0.004  |P1.5-P1.6| 0.004
+  r1_4 recall_cows       0.855 0.874 0.857 0.855  -0.011 -0.011  |P1.5-P1.6| 0.017
+  r1_4 recall_skeletons  0.780 0.783 0.777 0.780  -0.001 -0.001  |P1.5-P1.6| 0.006
+  r1_4 recall_arrows     0.756 0.776 0.765 0.756  -0.014 -0.014  |P1.5-P1.6| 0.012
+  r1_4 precision_zombies 0.982 0.982 0.984 0.982  -0.001 -0.001  |P1.5-P1.6| 0.002
+  r1_4 precision_cows    0.974 0.958 0.976 0.974  +0.007 +0.007  |P1.5-P1.6| 0.017
+  r1_4 precision_skeletons 0.982 0.967 0.978 0.982  +0.010 +0.010  |P1.5-P1.6| 0.012
+  r1_4 precision_arrows  0.956 0.945 0.955 0.956  +0.006 +0.006  |P1.5-P1.6| 0.009
+
+S1.2 belief probe: achievement AP (2 seeds)
+  collect_wood           0.998 0.999 0.999 0.998  -0.000 -0.000  |P1.5-P1.6| 0.000
+  place_table            0.998 0.999 0.999 0.998  -0.000 -0.000  |P1.5-P1.6| 0.000
+  eat_cow                0.981 0.979 0.980 0.981  +0.002 +0.002  |P1.5-P1.6| 0.001
+  collect_sapling        0.853 0.850 0.853 0.854  +0.001 +0.002  |P1.5-P1.6| 0.002
+  collect_drink          0.959 0.962 0.964 0.959  -0.004 -0.004  |P1.5-P1.6| 0.002
+  make_wood_pickaxe      0.996 0.996 0.997 0.996  -0.001 -0.001  |P1.5-P1.6| 0.001
+  make_wood_sword        0.904 0.907 0.901 0.905  -0.000 +0.000  |P1.5-P1.6| 0.006
+  place_plant            0.825 0.828 0.831 0.827  -0.004 -0.002  |P1.5-P1.6| 0.003
+  defeat_zombie          0.965 0.969 0.968 0.965  -0.004 -0.004  |P1.5-P1.6| 0.001
+  collect_stone          0.994 0.995 0.996 0.994  -0.001 -0.001  |P1.5-P1.6| 0.001
+  place_stone            0.986 0.986 0.987 0.986  -0.000 -0.000  |P1.5-P1.6| 0.001
+  eat_plant              0.223 0.259 0.238 0.229  -0.026 -0.020  |P1.5-P1.6| 0.021
+  defeat_skeleton        0.916 0.917 0.922 0.916  -0.004 -0.003  |P1.5-P1.6| 0.005
+  make_stone_pickaxe     0.944 0.950 0.954 0.944  -0.008 -0.008  |P1.5-P1.6| 0.005
+  make_stone_sword       0.964 0.961 0.966 0.966  +0.001 +0.002  |P1.5-P1.6| 0.004
+  wake_up                0.988 0.989 0.989 0.988  -0.001 -0.001  |P1.5-P1.6| 0.001
+  place_furnace          0.976 0.977 0.980 0.976  -0.002 -0.002  |P1.5-P1.6| 0.002
+  collect_coal           0.962 0.962 0.963 0.962  -0.000 -0.000  |P1.5-P1.6| 0.001
+  collect_iron           0.941 0.948 0.950 0.941  -0.008 -0.008  |P1.5-P1.6| 0.002
+  collect_diamond        0.073 0.084 0.082 0.074  -0.010 -0.009  |P1.5-P1.6| 0.002
+  make_iron_pickaxe      0.777 0.827 0.820 0.783  -0.047 -0.041  |P1.5-P1.6| 0.007
+  make_iron_sword        0.892 0.896 0.905 0.893  -0.009 -0.007  |P1.5-P1.6| 0.009
+
+S1.2 HUD exact (belief / current percept / last 8 steps), mean over 16 and over health-food-drink-energy
+  belief all 16          0.701 0.701 0.705 0.701  -0.002 -0.002  |P1.5-P1.6| 0.004
+  belief body 4          0.572 0.561 0.573 0.570  +0.005 +0.003  |P1.5-P1.6| 0.011
+    belief health        0.992 0.987 0.988 0.991  +0.004 +0.004  |P1.5-P1.6| 0.000
+    belief food          0.346 0.321 0.340 0.345  +0.016 +0.015  |P1.5-P1.6| 0.019
+    belief drink         0.428 0.409 0.424 0.425  +0.012 +0.008  |P1.5-P1.6| 0.015
+    belief energy        0.522 0.527 0.539 0.519  -0.011 -0.013  |P1.5-P1.6| 0.012
+    belief wood          0.474 0.501 0.499 0.472  -0.026 -0.027  |P1.5-P1.6| 0.002
+    belief stone         0.494 0.494 0.497 0.493  -0.002 -0.002  |P1.5-P1.6| 0.003
+    belief coal          0.552 0.552 0.549 0.551  +0.002 +0.001  |P1.5-P1.6| 0.003
+    belief iron          0.734 0.732 0.734 0.735  +0.002 +0.002  |P1.5-P1.6| 0.002
+    belief diamond       0.980 0.980 0.980 0.980  +0.000 +0.000  |P1.5-P1.6| 0.000
+    belief sapling       0.925 0.924 0.924 0.925  +0.000 +0.001  |P1.5-P1.6| 0.000
+    belief wood_pickaxe  0.795 0.799 0.801 0.795  -0.005 -0.005  |P1.5-P1.6| 0.003
+    belief stone_pickaxe 0.771 0.778 0.783 0.771  -0.009 -0.009  |P1.5-P1.6| 0.005
+    belief iron_pickaxe  0.844 0.858 0.860 0.846  -0.016 -0.013  |P1.5-P1.6| 0.002
+    belief wood_sword    0.737 0.732 0.734 0.738  +0.004 +0.005  |P1.5-P1.6| 0.002
+    belief stone_sword   0.757 0.759 0.759 0.763  -0.002 +0.004  |P1.5-P1.6| 0.001
+    belief iron_sword    0.865 0.866 0.868 0.865  -0.002 -0.002  |P1.5-P1.6| 0.002
+  control_current_perc all 16 0.921 0.930 0.925 0.928  -0.006 -0.000  |P1.5-P1.6| 0.005
+  control_current_perc body 4 0.909 0.919 0.908 0.918  -0.005 +0.004  |P1.5-P1.6| 0.011
+  control_last_8_steps all 16 0.869 0.882 0.876 0.883  -0.010 +0.004  |P1.5-P1.6| 0.005
+  control_last_8_steps body 4 0.762 0.784 0.773 0.795  -0.016 +0.017  |P1.5-P1.6| 0.011
+
+S1.2 departed creatures, belief AP by steps since last seen (zombies, cows, skeletons, arrows)
+  zombies 1-4            0.235 0.227 0.240 0.205  +0.001 -0.029  |P1.5-P1.6| 0.013
+  zombies 5-8            0.131 0.130 0.135 0.118  -0.002 -0.014  |P1.5-P1.6| 0.005
+  zombies 9-16           0.170 0.171 0.174 0.158  -0.002 -0.014  |P1.5-P1.6| 0.003
+  zombies 17-64          0.387 0.363 0.372 0.351  +0.020 -0.016  |P1.5-P1.6| 0.009
+  cows 1-4               0.129 0.130 0.134 0.129  -0.003 -0.003  |P1.5-P1.6| 0.003
+  cows 5-8               0.085 0.085 0.082 0.085  +0.001 +0.001  |P1.5-P1.6| 0.002
+  cows 9-16              0.122 0.119 0.119 0.121  +0.002 +0.002  |P1.5-P1.6| 0.000
+  cows 17-64             0.302 0.306 0.311 0.300  -0.006 -0.008  |P1.5-P1.6| 0.005
+  skeletons 1-4          0.081 0.087 0.090 0.079  -0.007 -0.009  |P1.5-P1.6| 0.003
+  skeletons 5-8          0.054 0.056 0.057 0.054  -0.003 -0.003  |P1.5-P1.6| 0.001
+  skeletons 9-16         0.086 0.088 0.087 0.085  -0.001 -0.002  |P1.5-P1.6| 0.001
+  skeletons 17-64        0.299 0.307 0.309 0.298  -0.009 -0.010  |P1.5-P1.6| 0.001
+  arrows 1-4             0.126 0.131 0.140 0.120  -0.010 -0.016  |P1.5-P1.6| 0.009
+  arrows 5-8             0.062 0.064 0.066 0.060  -0.004 -0.006  |P1.5-P1.6| 0.002
+  arrows 9-16            0.083 0.086 0.083 0.082  -0.002 -0.003  |P1.5-P1.6| 0.003
+  arrows 17-64           0.301 0.302 0.300 0.297  -0.000 -0.004  |P1.5-P1.6| 0.002
+
+S1.3 generated vs real: classifier accuracy (0.5 = indistinguishable), and its power controls
+  AP1   generated 0.913  shuffled_history 0.978  frozen_time 0.829  mismatched_actions 0.827
+  P1.5  generated 0.920  shuffled_history 0.977  frozen_time 0.881  mismatched_actions 0.793
+  P1.6  generated 0.874  shuffled_history 0.976  frozen_time 0.909  mismatched_actions 0.804
+  AP1-u generated 0.886  shuffled_history 0.979  frozen_time 0.872  mismatched_actions 0.826
+S1.3 mean visible count, generated / real (reader)
+  zombies    AP1 0.373/0.421  P1.5 0.391/0.421  P1.6 0.389/0.424  AP1-u 0.365/0.421
+  cows       AP1 0.414/0.468  P1.5 0.407/0.472  P1.6 0.407/0.470  AP1-u 0.415/0.468
+  skeletons  AP1 0.129/0.154  P1.5 0.125/0.153  P1.6 0.120/0.154  AP1-u 0.130/0.154
+  arrows     AP1 0.050/0.092  P1.5 0.048/0.092  P1.6 0.045/0.093  AP1-u 0.050/0.092
+S1.3 reactive calibration (real next percept)
+  AP1   reward nll 0.00685 ece 0.00043  continuation nll 4.20e-07
+  P1.5  reward nll 0.00640 ece 0.00006  continuation nll 1.07e-07
+  P1.6  reward nll 0.00669 ece 0.00008  continuation nll 6.20e-08
+  AP1-u reward nll 0.00754 ece 0.00044  continuation nll 1.88e-06
+
+S1.4 glimpse likelihood (nats/pixel) and the same crops' baselines
+  AP1   all 2.041 day 1.667 night 2.798  copy_previous 3.784  ratio 0.539
+  P1.5  all 2.011 day 1.663 night 2.716  copy_previous 3.680  ratio 0.547
+  P1.6  all 2.012 day 1.664 night 2.716  copy_previous 3.680  ratio 0.547
+  AP1-u all 2.106 day 1.796 night 2.734  copy_previous 3.680  ratio 0.572
+
+AP1 only: eye (published) against the paired uniform history, forecast nll
+  reward          eye 0.07407 uniform 0.08294 delta -0.00886 (se 0.00040)
+  changed_reward  eye 0.75245 uniform 0.88797 delta -0.13552 (se 0.00450)
+  continuation    eye 0.00087 uniform 0.00045 delta +0.00042 (se 0.00003)
+  termination     eye 0.75816 uniform 1.49943 delta -0.74127 (se 0.03524)
+  joint           eye 0.07744 uniform 0.08833 delta -0.01089 (se 0.00050)
+  gaze share: HUD rows 6-7 0.108 (uniform 0.286); player window (3,4) 0.040; row 7 0.046
+Place memory, ground accuracy of generated cells by cohort (the same 4,096 moments; each world's own reader), and periphery MSE against the real percept
+  clear                            n 247969  AP1 real 0.989 gen 0.976 mse 0.0154 (empty store 0.0192)  AP1-u gen 0.976 mse 0.0158  P1.5 real 0.989 gen 0.952 mse 0.0200  P1.6 real 0.989 gen 0.952 mse 0.0202
+  unseen                           n   5020  AP1 real 0.994 gen 0.701 mse 0.1968 (empty store 0.1979)  AP1-u gen 0.702 mse 0.1968  P1.5 real 0.994 gen 0.702 mse 0.2043  P1.6 real 0.995 gen 0.700 mse 0.2055
+  recent                           n 238310  AP1 real 0.989 gen 0.982 mse 0.0111 (empty store 0.0120)  AP1-u gen 0.982 mse 0.0115  P1.5 real 0.989 gen 0.963 mse 0.0127  P1.6 real 0.989 gen 0.963 mse 0.0128
+  archive                          n   4639  AP1 real 0.988 gen 0.945 mse 0.0406 (empty store 0.1992)  AP1-u gen 0.944 mse 0.0418  P1.5 real 0.990 gen 0.681 mse 0.1969  P1.6 real 0.990 gen 0.681 mse 0.1997
+  stable_archive                   n   4639  AP1 real 0.988 gen 0.945 mse 0.0406 (empty store 0.1992)  AP1-u gen 0.944 mse 0.0418  P1.5 real 0.990 gen 0.681 mse 0.1969  P1.6 real 0.990 gen 0.681 mse 0.1997
+  archive_after_seen_change        n    310  AP1 real 0.981 gen 0.671 mse 0.1193 (empty store 0.2616)  AP1-u gen 0.655 mse 0.1256  P1.5 real 0.977 gen 0.387 mse 0.3095  P1.6 real 0.981 gen 0.397 mse 0.2964
+  stable_recent_after_seen_change  n  16597  AP1 real 0.975 gen 0.962 mse 0.0117 (empty store 0.0121)  AP1-u gen 0.962 mse 0.0118  P1.5 real 0.975 gen 0.911 mse 0.0154  P1.6 real 0.974 gen 0.910 mse 0.0154
+  exact_archive                    n   2032  AP1 real 0.988 gen 0.939 mse 0.0453 (empty store 0.2038)  AP1-u gen 0.937 mse 0.0463  P1.5 real 0.989 gen 0.676 mse 0.2025  P1.6 real 0.991 gen 0.679 mse 0.2067
+  shifted_archive                  n   2607  AP1 real 0.988 gen 0.950 mse 0.0369 (empty store 0.1956)  AP1-u gen 0.949 mse 0.0382  P1.5 real 0.991 gen 0.684 mse 0.1925  P1.6 real 0.990 gen 0.682 mse 0.1943
+  gap_9_16                         n   1112  AP1 real 0.990 gen 0.939 mse 0.0378 (empty store 0.2031)  AP1-u gen 0.940 mse 0.0384  P1.5 real 0.987 gen 0.690 mse 0.1914  P1.6 real 0.990 gen 0.694 mse 0.1942
+  gap_17_64                        n   1990  AP1 real 0.989 gen 0.952 mse 0.0369 (empty store 0.2094)  AP1-u gen 0.951 mse 0.0380  P1.5 real 0.991 gen 0.686 mse 0.1933  P1.6 real 0.992 gen 0.692 mse 0.1960
+  gap_65_256                       n   1049  AP1 real 0.983 gen 0.949 mse 0.0441 (empty store 0.1839)  AP1-u gen 0.946 mse 0.0465  P1.5 real 0.990 gen 0.683 mse 0.1961  P1.6 real 0.989 gen 0.669 mse 0.2028
+  gap_257_plus                     n    488  AP1 real 0.986 gen 0.922 mse 0.0548 (empty store 0.1817)  AP1-u gen 0.918 mse 0.0550  P1.5 real 0.992 gen 0.633 mse 0.2259  P1.6 real 0.988 gen 0.631 mse 0.2213
+  changed                          n    449  AP1 real 1.000 gen 0.951 mse 0.0142 (empty store 0.0135)  AP1-u gen 0.962 mse 0.0142  P1.5 real 1.000 gen 0.929 mse 0.0303  P1.6 real 1.000 gen 0.944 mse 0.0271
+Movement read from generated frames (exact camera shift; AP1 from the sensed displacement or the held address, P1.5 / P1.6 from the action alone)
+  AP1 real       exact 0.977 open 0.975 blocked 0.986 stationary 0.983 confident 0.944 (n active 13550, open 10648)
+  AP1 sensed     exact 0.977 open 0.974 blocked 0.988 stationary 0.987 confident 0.954 (n active 13550, open 10648)
+  AP1 held       exact 0.205 open 0.004 blocked 0.984 stationary 0.990 confident 0.972 (n active 1829, open 1454)
+  AP1-u sensed   exact 0.977 open 0.974 blocked 0.987 stationary 0.987 confident 0.954 (n active 13550, open 10648)
+  P1.5 real      exact 0.974 open 0.972 blocked 0.982 stationary 0.982 confident 0.943 (n active 13550, open 10648)
+  P1.5 generated exact 0.967 open 0.963 blocked 0.980 stationary 0.983 confident 0.942 (n active 13550, open 10648)
+  P1.6 real      exact 0.974 open 0.971 blocked 0.983 stationary 0.980 confident 0.941 (n active 13550, open 10648)
+  P1.6 generated exact 0.966 open 0.962 blocked 0.980 stationary 0.983 confident 0.939 (n active 13550, open 10648)
+AP1 only: 192 engine forks, held address: {'open': 0.013, 'blocked': 1.0, 'both_open_blocked': 0.0, 'two_open': 0.006, 'stationary': 0.99, 'interaction_and_wait': 0.969, 'best_immediate_reward': 0.938, 'reward_regret': 0.013, 'random_regret': 0.617}

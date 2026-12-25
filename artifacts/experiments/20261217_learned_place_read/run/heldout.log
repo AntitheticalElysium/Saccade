@@ -1,0 +1,40 @@
+Running as unit: run-p381128-i342658.scope; invocation ID: 856a3d260f264b428fbba2b721432f76
+/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/.venv/lib/python3.12/site-packages/mamba_ssm/utils/determinism.py:73: UserWarning: Deterministic mode: set TRITON_CACHE_AUTOTUNING=1 for cached autotuning.
+  warnings.warn(msg)
+10 {'canonical': 0.001211394718848169, 'even': 0.001200512022478506, 'learned': 0.0011947630147915334}
+20 {'canonical': 0.0012687890193774365, 'even': 0.0012540911542600953, 'learned': 0.0012473071954445913}
+30 {'canonical': 0.0012905069073894993, 'even': 0.0012753881552877526, 'learned': 0.0012687743049658213}
+40 {'canonical': 0.001278773234662367, 'even': 0.0012667037146457006, 'learned': 0.0012605782772880047}
+{
+ "learned_coef": [
+  0.8410910964012146,
+  -1.676139235496521
+ ],
+ "microbatches": 80,
+ "mean": {
+  "canonical": 0.001278773234662367,
+  "even": 0.0012667037146457006,
+  "learned": 0.0012605782772880047
+ },
+ "learned_vs_canonical_relative": {
+  "mean": -0.016106086805470092,
+  "ci95": [
+   -0.01966084490859661,
+   -0.012747459657443153
+  ]
+ },
+ "even_vs_canonical_relative": {
+  "mean": -0.010773572172795686,
+  "ci95": [
+   -0.014032671441665841,
+   -0.00794694588600468
+  ]
+ },
+ "learned_vs_even_relative": {
+  "mean": -0.005409012508491499,
+  "ci95": [
+   -0.006668030297911036,
+   -0.004250384519026823
+  ]
+ }
+}

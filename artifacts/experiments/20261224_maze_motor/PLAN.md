@@ -1,6 +1,6 @@
 # The first maze motor: plan, for review
 
-**For:** the user and Codex. 25 December 2026. The code is written, tested and rehearsed. **Nothing has been trained.** The design and its reasons: [DESIGN.md](DESIGN.md). Every number and its source: [motor.yaml](motor.yaml).
+**For:** the user and Codex. 25 December 2026. The code is written, tested and rehearsed. **Nothing has been trained.** It is a pilot of AW1's motor, not AW1: the world and the eye stay frozen. The design and its reasons: [DESIGN.md](DESIGN.md). Every number and its source: [motor.yaml](motor.yaml).
 
 ## What it is
 
@@ -62,6 +62,8 @@ standing still; a crash before the first checkpoint couldn't restart.
 | One round of its own games (8 mazes, 1,000 steps) | about 3 minutes, 10 GB of RAM: the simulator draws on the processor |
 | **The run:** 3,000 updates, 24 rounds, 4 exams on 48 held-out games | **about 5 hours**, 4 GB of disk |
 | The official score, as it is | about 1.5 hours, nearly all in the large mazes. The same again for each control |
+
+**Where an update goes** (4.3 s): the frozen world and its eye 1.1, the motor's own layers 0.3, writing out and asking the memories 2.9. Not optimised yet: that last part, and live play, where the world passes nine frames again to take in one and the GPU waits for the simulator.
 
 At 4,000 steps the motor weighs 312,000 memories per maze at every step: a third of a second for eight mazes together.
 

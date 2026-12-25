@@ -491,7 +491,7 @@ canonical code gives the same addresses, matches and keys, reads and outputs wit
 
 **One way of asking** (agreed 12-25, the user; an arm until a whole agent has learned to live with it). A memory, a question and an answer are the same kind of
 thing: an experience, some of whose parts are filled. A part is a field, and a field is whatever one of the agent's organs delivers, so nobody chooses the parts. Every
-asker (the world, the motor, later the eye and the value) compares like with like in one shared key, sets how much each part counts, and keeps its own contents. A goal is
+asker (the denoiser, Mamba since 12-26, the motor, later the eye and the value) compares like with like in one shared key, sets how much each part counts, and keeps its own contents. A goal is
 an experience with blanks, so there is no goal query. The form and its reasons: [EYE_AND_MEMORY.md](EYE_AND_MEMORY.md#one-way-of-asking-agreed-25-december-the-user); the
 test: `20261225_grown_together/PLAN.md`. A first motor on a frozen maze world (`20261224_maze_motor`) used its memory to find what was asked for and lost its games by not
 keeping to a decision.

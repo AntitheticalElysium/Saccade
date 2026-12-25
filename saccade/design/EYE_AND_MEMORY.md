@@ -183,13 +183,13 @@ It becomes canonical once a whole agent has learned to live with it ([the test](
 readers described above stay.
 
 **A part is a field, and a field is whatever one of the agent's organs delivers** (the user). Nobody chooses the parts. Each sense, the agent's own motion, its command, what
-came of it, its belief: one field each, in the code that organ already gives. A new organ adds a field to every memory, a blank to every question and a weight to every asker.
-Older memories hold a blank there. A blank matches nothing.
+came of it, how that surprised, its belief: one field each, in the code that organ already gives. A new organ adds a field to every memory, a blank to every question and a weight to
+every asker. Older memories hold a blank there. A blank matches nothing.
 
 | | Fields today |
 |---|---|
 | **Of each thing in view** | its look; its sharp look, where the eye was; where it is |
-| **Of the moment** | the light; where I stood and faced; my motion; my command; what came of it (reward, ending); what my body or the instruction says (Craftax's display, the mazes' colour); my belief; when |
+| **Of the moment** | the light; where I stood and faced; my motion; my command; what came of it (reward, ending); **what surprised** (what came, less what I had foreseen: 26 December, the user); what my body or the instruction says (Craftax's display, the mazes' colour); my belief; when |
 
 **One operation.**
 
@@ -205,8 +205,12 @@ what comes back = the memories, each counting for softmax(score)          how st
 - **Its contents are its own,** as each area of the cortex keeps its own ([Gershman, Fiete & Irie 2025](https://arxiv.org/abs/2501.02950v2)).
 - **The answer is an experience too:** it can be asked again, by the same asker or heard by another. Several questions at once show where memory disagrees.
 - **Shortcuts for speed change nothing of the form.** The world asks "this very spot" of the few memories that show it.
-- **Mamba's blended read stays.** It isn't a rival: from the same cue it learns this world's regularities, as the hippocampus's second pathway may
-  ([Singh & Schapiro 2026](https://doi.org/10.1098/rstb.2025.0243)).
+- **Mamba asks too** (26 December, the user), in place of its blended read, its own key and the notes it had to learn to write. It asks all the earlier moments of its world. A question that
+  holds nothing blends the whole past: with what surprised, that is December's best memory of a world's rules (`20261223_memory_read`, `20261223_own_errors`), and several weights on recency are its
+  several spans. A share on the situation asks "in moments like this one". What to take from a moment is learned when it is read, so no lesson travels back in time.
+- **No wall between kinds of evidence.** The old split, spatial questions for the denoiser and contextual ones for Mamba, lives on in which memories each one searches (its own spot; its whole
+  world) and in what it gets back. It is not imposed on what a question may hold: the motor needs both kinds in the mazes, and "when the ground looked like this, how much did I slip?" crosses it.
+  Whether the split appears by itself is read in the test.
 
 **Why.**
 - **The brain** seems to have one operation and many questions: theories of recall, recognition and categorisation arrived at it separately. It keeps apart other *learners* that ask nothing
@@ -218,7 +222,8 @@ what comes back = the memories, each counting for softmax(score)          how st
   ([mFAR, Li et al. 2025](https://arxiv.org/abs/2410.20056), paper and code). A model of how people learn categories finds what each dimension is worth by gradient descent on its own errors
   ([ALCOVE, Kruschke 1990](https://papers.nips.cc/paper_files/paper/1990/hash/8fe0093bb30d6f8c31474bd0764e6ac0-Abstract.html)).
 
-**What it replaces:** the world's mixed key and its two kinds of heads, the motor's separate comparisons of looks and of situations, and every choice of parts by hand.
+**What it replaces:** the world's mixed key and its two kinds of heads, Mamba's key, addresses and learned notes, the motor's separate comparisons of looks and of situations, and every choice
+of parts by hand.
 
 **Not known, and what the test is for:** whether an agent learns these weights by itself, and whether askers disturb each other through the shared views (in December a common address, added to every reader's own,
 cost the world 13% on places that had changed: `20261220_joint_init`). Not in the test: rival memories kept apart, how many times to ask, who else hears an answer

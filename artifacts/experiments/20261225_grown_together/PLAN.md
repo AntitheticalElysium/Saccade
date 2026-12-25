@@ -1,6 +1,7 @@
 # One memory, asked one way, by a whole agent: the test
 
-**For:** the user and Codex, to discuss. 25 December 2026, night. **Nothing here is built or trained.** Only what is marked *measured* has been run, on agents already finished.
+**For:** the user and Codex. Agreed on 26 December 2026 (the user): the eye stays out, the motor gets no picture of its goal, the marks stand, **Mamba asks too, and what surprised is a field**. Launched the same night at the user's word, once
+[everything below](#what-was-checked-before-the-run) had passed. Only what is marked *measured* had been run before.
 
 ## What we want to know
 
@@ -39,44 +40,88 @@ showed too (`20261220_retrieval_learnability`). [ReMEmbR](https://arxiv.org/abs/
 
 ## What is built
 
+```
+ each organ fills one field of every memory
+ ┌──────┬───────┬───────┬───────┬────────┬─────────┬──────┬────────┬───────────┬────────────────┐
+ │ look │ sharp │ where │ light │ motion │ command │ told │ belief │ what came │ what surprised │  (+ a broken organ: noise)
+ └──────┴───────┴───────┴───────┴────────┴─────────┴──────┴────────┴───────────┴────────────────┘
+   for each thing seen   │        for the whole moment             └── known one step later; join halfway
+                         ▼  compared field by field, each in two learned ways: ONE KEY
+ QUESTION = the same fields: what is present, what is wished for, or nothing
+ score    = sharpness x (share of each field x its likeness, added up) - recency x log(age);   beside it, "nothing"
+                         │
+     ┌───────────────────┼──────────────────────────┐
+  DENOISER             MAMBA                       MOTOR                                   EYE
+  4 questions for      4 questions at each         32 questions, 4 times, before and       asks nothing
+  each spot, among     moment, over all earlier    after the look, over all it has seen
+  that spot's          moments of its world        (5,120 memories drawn per lesson)
+  sightings
+  gets its own notes   gets a view of its own of   gets the look, the moment, where it is
+  on that spot         the whole moment            from here
+        └──────────── all are told how strong the match was, and how old ────────────┘
+```
+
 | | Today | In the test |
 |---|---|---|
-| **A memory** | what each reader needed, chosen by us | one field per organ: look, sharp look, where it is; light, where I stood, my motion, my command, what the display or the instruction says, belief, when. Two more join on the way (claim 3) |
-| **Its key** | the world: a mixture of six things; the motor: another | one, the same for every asker: each field centred, scaled, and seen through two learned views |
-| **A question** | the world: free, 2 heads that blend and 2 that take the newest; the motor: free, with two likenesses set by hand | in each part, what is present, changed as the asker learns to; how much each part counts (the shares add up to 1), how sharply, how recent: all set by the asker at that moment |
-| **At the start** | sharpness given by hand, head by head | shares, sharpness and recency spread out over the questions, so that they begin different. No part is assigned to anyone |
-| **The world** | 4 questions per spot, among the sightings of that spot | the same number, the same sightings, the same contents and gates |
-| **The motor** | 8 tokens, 4 rounds, on a frozen world; given a picture of what is asked | the same 8 tokens and 4 rounds, from the first step, beside a world that learns. **No picture:** it must learn to imagine what it wants |
-| **Mamba, the eye** | | unchanged |
+| **A memory** | what each reader needed, chosen by us | what each organ delivered, as it is |
+| **Its key** | three: the world's mixture of six things, Mamba's 8 addresses, the motor's own | one, the same for every asker: each field centred, scaled, and seen through two learned views |
+| **A question** | the world: free, 2 heads that blend and 2 that take the newest; Mamba: an address; the motor: free, with two likenesses set by hand | what goes in each part, how much each part counts (the shares add up to 1), how sharply, how recent: all set by the asker at that moment |
+| **At the start** | sharpness given by hand, head by head | shares, sharpness and recency spread out over the questions, so that they begin different. No part is assigned to anyone. The motor's questions hold the present; Mamba's hold nothing, so each blends the whole past over a span of its own |
+| **The denoiser** | 4 questions per spot, among the sightings of that spot | the same number, the same sightings, the same contents and gates |
+| **Mamba** | reads a blend of notes that it had to learn to write; another world's cost it 0.1 of 105 | asks the rows themselves, before its 4th layer as today; what to take from them is learned at the time of asking, so no lesson has to travel back in time |
+| **The motor** | 8 tokens, 4 rounds, on a frozen world; given a picture of what is asked | the same 8 tokens and 4 rounds, from the first step, beside a world that learns. **No picture:** it must learn to imagine what it wants. It learns from half of the streams, to halve its time |
+| **The eye** | | unchanged |
 
 - **Losses:** the ones we have. The motor learns the next command only, and nothing of it enters the world but through the shared key. Its loss joins the others under the same balance, so that no asker shouts.
-- **What goes:** the world's mixed key and its two kinds of heads, the motor's hand-set likenesses, the picture of the goal, every choice of parts.
+- **What goes:** the world's mixed key and its two kinds of heads, Mamba's key, addresses and learned notes, the motor's hand-set likenesses, the picture of the goal, every choice of parts.
+- **What surprised** is what came with the next frame less what Mamba had expected of it: the reward, bin by bin, and the ending. Signed, in the forecast's own units, from the forecast that the agent makes anyway.
+- **Which moments Mamba may ask:** those before the present block of 64 steps, whose frames are computed at once. Codex measured no loss against a delay of 5 steps (`20261223_feedback_review`: 0.09403 against 0.09401).
+- **In the mazes the world too lives under the redrawn instruction** (below): it sees the same walls as today's agent, but other wishes and rewards.
+
+### Where surprise went, and why Mamba asks
+
+On 23 December, storing *what the agent had failed to foresee* saved 5 to 6 thousandths of a nat of next-reward loss late in a world, where Mamba's own memory gave 1.4 (`20261223_memory_read`, `20261223_own_errors`; confirmed by Codex). I left it out of the first form of this plan without
+saying so, and left Mamba's read as it was because recalling *what followed* added at most 0.4 points to what it knows (`20261225_one_recall`). That panel never tried surprises. The user asked; it fits:
+
+- **As a field:** its organ is the comparison between what was foreseen and what came.
+- **As a question:** December's sum over a world is the question that holds nothing; its four time spans are four weights on recency; "in situations like this one" is a share on the parts of the moment; and "nothing" is what one knew before: little evidence, small answer.
+- **It is what a real rover does** ([Ostafew et al. 2016](https://www.dynsyslab.org/wp-content/papercite-data/pdf/ostafew-jfr16.pdf), eqs 18 to 25): it stores the situation with how far it ended from its simple model's forecast, and asks by likeness, with a learned relevance for each component. When conditions change,
+  [a later one](https://arxiv.org/abs/1803.04065) picks the past run that best explains the last seconds, and forgets nothing.
+- **Recalling by likeness can act as Bayesian inference** ([Shi et al. 2010](https://sites.socsci.uci.edu/~lpearl/courses/readings/ShiEtAl2010InPress_ExemplarBayesApprox.pdf), eqs 3 and 12), if the memories sample what one may meet and likeness follows likelihood.
+- **The brain is less direct.** In [a 2024 model](https://clewettlab.psych.ucla.edu/wp-content/uploads/sites/16/2025/04/rouhani2024_jocn_preprint.pdf) surprise shapes the context in which things are stored; I found no study where the stored error itself is recalled.
+- **What came may do as well.** *Measured by Codex* (`20261223_context_review/heads_belief.json`, DEV): blended over everything, surprise saves 5.9 and the outcome itself 4.2; from moments like the present one, 5.3 and 5.2, since today's forecast supplies the expectation. The size of the surprise without its
+  direction: 0.5. Both are fields here; the agent chooses.
+
 
 ## The run: one agent per world, a fifth of a full training each, one night
 
 | | Craftax | Mazes |
 |---|---|---|
-| **Why this world** | Things change and get used up, light comes and goes, lives follow each other | The same place is seen from other angles, and an instruction says what to want |
+| **Why this world** | Things change and get used up, light comes and goes, lives follow each other, and each world has rules of its own | The same place is seen from other angles, and an instruction says what to want |
 | **The motor watches** | the corpus's own expert (AW1's rule, its random commands left out). It leans on what it saw long ago: 30% of its choices depend on more than 64 steps back (`20261219_memory_demand`) | the teacher, whose next command is known for every thing in every maze. The instruction is redrawn, so that the walk doesn't give it away |
-| **Compared with** | AP1.5 at the same point of its own training: same seed, same games in the same order | the maze agent of 24 December, likewise |
-| **One update,** *measured* | 1.52 s, and 0.58 s for the motor (timed in the mazes) | 2.16 s, and 0.58 s |
-| **5,000 updates** (5.1 M frames) | **2.9 h** | **3.8 h** |
+| **Compared with** | AP1.5 at the same point of its own training: same seed, same first weights, same games in the same order, same noise | the maze agent of 24 December, likewise |
+| **One update,** *measured* at full size, stores full | 2.5 s (today's agent alone: 1.5) | 3.2 s (2.2) |
+| **5,000 updates** (5.1 M frames) | **3.5 h,** and 20 minutes for two monitors and two releases of the eye | **4.5 h,** and 15 minutes |
 
 **Why only a fifth.** The question is whether something is learned or lost, and memory shows early. *Measured,* on the checkpoints the finished agents kept: after a tenth of its training, AP1.5 already redrew places from an earlier life with 10 times less error than without its memory (11 times after a fifth);
-the maze agent, places long out of view, 1.7 times after a tenth. We read at a tenth, then at a fifth.
+the maze agent, places long out of view, 1.7 times after a tenth and 2.3 after a fifth (3.5 at the end; the frozen judge of `20261223_maze_judge`). After a fifth, the maze's memory already saves 91% of what it saves at the end. We read at a tenth, then at a fifth.
 
 **No second arm to begin with.** What each claim must be told from is inside the run, or already trained: today's agents *are* the arm with a key for each reader. A run of the new form with a key each is needed only if something is lost.
 
-## Four claims
+## Five claims
 
 | Claim | The rival explanation | What separates them | It falls if |
 |---|---|---|---|
-| **1. Nothing is lost.** The world remembers as well with the general question as with its own special reader | The two runs differ in other ways | Read with memory on and emptied: a loss must be in what memory gives, not in what is in view | its error is over 5% above today's at both checkpoints, on places long out of view, or on places that changed and were seen since |
+| **1. Nothing is lost.** The world remembers as well with the general question as with its own special reader | The two runs differ in other ways | Read with memory on and emptied: a loss must be in what memory gives, not in what is in view. In pictures, never in codes: each agent has codes of its own (`judge.py`) | its error is over 5% above today's at both checkpoints, on places long out of view, or on places that changed and were seen since |
 | **2. It learns to ask.** Its weights end near the best ones, and what it recalls decides what it does | They stayed where they began; or the present view and Mamba do the work | Search for better weights on the trained agent. Give it another world's memories. Hand it the right memory: does it fail to find, or to use? | searching finds more than 3 points; or, on moments that need an old memory, another world's memories cost the motor less than 10 points in the mazes (the pilot: 36), or nothing measurable in Craftax |
-| **3. A new organ joins by itself.** | Anything added gets used, or nothing does | At the first checkpoint two organs join every memory: **what came of it** (reward, ending), and **a broken one** that gives pure noise | the first is still ignored at the end though a search says it would help; or the broken one keeps any weight that matters |
-| **4. The askers can share one key.** | They don't disturb each other because they don't use it | Claim 2. And after each asker's own step on the key, the *other's* loss is read again ([Fifty et al. 2021](https://arxiv.org/abs/2109.04617)) | one asker's step undoes, on average, more than a tenth of what the other's own step gains |
+| **3. A new organ joins by itself.** | Anything added gets used, or nothing does | At the first checkpoint organs join every memory from then on: **what came of it** (reward, ending) with **what surprised** in it, and **a broken one** that gives pure noise | the first is still ignored at the end though a search says it would help; or the broken one keeps any weight that matters |
+| **4. The askers can share one key.** | They don't disturb each other because they don't use it | Claim 2. And at every update, what each asker's real step on the key does to the *other's* loss, to first order: the product of their gradients, from different streams, so that noise can't pass for agreement (after [Fifty et al. 2021](https://arxiv.org/abs/2109.04617)) | one asker's step undoes, on average, more than a tenth of what the other's own step gains |
+| **5. Mamba learns the rules of its world** (Craftax; added on the 26th) | Its forecast is better for some other reason | The same life, but Mamba asks another world's past, of the same age; or nothing. And today's agent on the same steps | late in a held-out world (from step 1,265 on), its forecast of the next reward is worse than today's (the whole 95% interval above zero); or another world's past costs it nothing measurable (the interval reaches zero; today's memory: 0.1; December's surprises: 13) |
 
-*Moments that need an old memory* are told by someone who forgets: the mazes' teacher and Craftax's expert are asked what they would do without what is older than 64 steps. Where they change their mind, memory is needed.
+*Claim 5 in the mazes:* they have no hidden rules, and today's agent learned its rewards from walks that gave the answer away. Its reward forecasts there are read, but compared with nothing.
+
+*Moments that need an old memory* are told by someone who forgets: the mazes' teacher and Craftax's expert are asked what they would do without what is older than 64 steps. Where they change their mind, memory is needed. *Measured* in Craftax (`needs.py`, 144 held-out worlds, the
+games replayed command for command): 25% of the moments. There the motor is compared with the expert's *favourite* command: the one it gave is a draw, and is its favourite 70% of the time.
 
 *The marks are mine, to be agreed.* Such readings are known to about 3%, hence 5. A tenth is a working value.
 
@@ -86,11 +131,12 @@ the maze agent, places long out of view, 1.7 times after a tenth. We read at a t
 
 | If | Then |
 |---|---|
-| **All four hold** | Both agents go on to the end: 11 hours more for Craftax, 15½ for the mazes. They are the next AP1, motor included, and the form becomes canonical |
-| **1 falls** | First, claim 2's search: do better weights bring it back? Then the form is right and its learning too slow. If not, one more night in that world with a key for each asker. If the loss goes, sharing was to blame: one way of asking, a key each. If it stays, the world keeps its own reader, and the form is for those that search |
+| **All five hold** | Both agents go on to the end: 11 hours more for Craftax, 15½ for the mazes. They are the next AP1, motor included, and the form becomes canonical |
+| **1 falls** | First, claim 2's search: do better weights bring it back? Then the form is right and its learning too slow. If the world wastes its weight on contextual fields, a world that may only ask with sensory ones is the cheapest thing to try. If neither, one more night in that world with a key for each asker. If the loss goes, sharing was to blame: one way of asking, a key each. If it stays, the world keeps its own reader, and the form is for those that search |
 | **2 falls, but the best weights work when handed over** | The shape is right and learning it is the problem: look at how questions start, not at new machinery |
 | **2 falls, handed over or not** | Recall isn't what the motor lacks. Stop and look at the motor |
 | **3 falls** | Fields can't simply be added: each new organ needs a test of its own |
+| **5 falls** | If its past is asked but tells it nothing: look at what it takes from the rows, against December's sums. The rest of the test stands without it |
 
 ## The eye stays as it is (I had proposed otherwise)
 
@@ -103,7 +149,8 @@ what Craftax's eye already predicts, they bring −0.005 nats [−0.016, +0.005]
 
 ## Also read, with no claim
 
-- What each question ends up leaning on, asker by asker, against what the panels found.
+- What each question ends up leaning on, asker by asker, against what the panels found. **A prediction (the user's old split between sensory and contextual evidence, 26 December):** starting neutral, the world comes to lean on look, light and recency, Mamba on belief, display, outcomes and surprise, the
+  motor on both. We build no wall: in the mazes the motor finds its goal 76% of the time by sensory cues, 73% by contextual ones, 84% by both; the rover's best question crosses the wall ("when the ground looked like this, how much did I slip?"); and someone would have to say, for each new organ, who may use it.
 - Whether the motor asks its answers again ("and what stands there now?"): by search, worth 15 points in Craftax.
 - Whether the second view of a look has become free of the light and of the angle. If not, what two visits to one place share could teach it, but that would be a new loss, and yours to decide.
 
@@ -120,23 +167,53 @@ what Craftax's eye already predicts, they bring −0.005 nats [−0.016, +0.005]
 - **By learning, not yet.** *Measured* in AP1.5: after a whole training, the score of its two blending heads falls by 0.3 to 0.6 when a memory's age is multiplied by 2.7. The search finds 30 for "what stands there now?", 1 for "how does it look?". They had newest-first heads beside them, and may never have needed
   more. But in December a reader with blending heads only was right about 6 points less often where things had changed ([20261218_capability_reader](../20261218_capability_reader/RESULTS.md)).
 - **So questions start with recencies spread out,** from 0.3 to 30, each its own, as language models have done with success ([ALiBi](https://arxiv.org/abs/2108.12409)). A question that needs the newest then finds one ready, and only has to be used.
-- **Where it would show:** Craftax, places that changed, after a tenth of the training, about an hour and a half in. If it is lost, claim 2's search says at once whether more recency brings it back.
+- **Where it would show:** Craftax, places that changed, after a tenth of the training, about two hours in. If it is lost, claim 2's search says at once whether more recency brings it back.
 
 ## What else could go wrong
 
 | Risk | What we'd see, and when |
 |---|---|
 | Without a picture of the goal, the motor may never learn to imagine it | The first checkpoint: does what it recalls show the thing? It can start from another part, "where this instruction went well" |
-| The motor's gradient drowns the world's in the shared key | Claim 4's reading, every 100 updates from the start |
-| 6 GB of graphics memory | The rehearsal. Today's agents peak at 4.0 to 4.1 GB at this stage; the motor's part runs after the world's has been freed |
+| The motor's gradient drowns the world's in the shared key | Claim 4's reading, at every update from the start |
+| 6 GB of graphics memory | The rehearsal: 4.2 to 4.4 GB, as today's agents (4.0 to 4.1); the motor's part runs after the world's has been freed |
+| At its second half, a full training reads blocks of 256 steps: Mamba's newest memory would then be up to 256 steps old | Not in this test. To settle before going on to the end |
 
-## Before the run
+## What was checked before the run
 
-1. The code, for review: one file for the fields, the key and the question; two kernels changed; the same edits applied to both worlds' packages.
-2. Trials on made-up worlds, and against plain PyTorch, gradients included. With the late organs masked, nothing may change by a bit.
-3. The judges written and frozen before training: places that changed for Craftax, the moments that need memory in both worlds.
-4. A rehearsal of 200 updates in each world.
+**The comparison is fair.** *Measured:* at the first update, every loss of the new Craftax agent equals AP1.5's to the last digit logged (nine losses): same weights, same games, same looks, same noise, and a memory that says nothing yet. In the mazes the pictures' loss is equal too; only what
+hears the redrawn instruction differs, in the fourth digit.
+
+**Trials** (`test_asking.py`, 6; `test_arm.py`, 14 in each world, on real games):
+
+| What | Against |
+|---|---|
+| The denoiser's asking, Mamba's and the motor's | the formula written out plainly, question by question; gradients too |
+| What each memory holds, and when | the recorded game: what came and what surprised arrive one step later, never at a life's end |
+| Nothing comes from later | later frames, rewards and commands changed: no prediction moves before them. A frame's own reward, changed alone, tells nobody anything about that frame |
+| Mamba's past | its own world's rows, from before the chunk; emptied when another world begins, in the middle of a chunk too |
+| The eye's compiled pass and the trainer | the same beliefs for the same looks |
+| Everything else begins as before | the first weights and both random states of today's agents |
+| The lessons | the command given, never a random one; in the mazes the teacher's, for the redrawn instruction, with its rewards |
+| Who disturbs whom | made-up gradients with known quarrels, under noise ten times larger |
+| The motor can learn at all | two streams learned by heart |
+| A training stopped and started again | the same training uninterrupted: no farther apart than two uninterrupted ones (one part in 10,000 to a million) |
+
+**Rehearsals at full size,** in both worlds: stores full, organs joining, the eye's release, a checkpoint, the monitor, a second life from that checkpoint. Peaks of 4.2 and 4.4 GB of 5.7, no allocation refused.
+
+**Mistakes of mine that this caught:**
+- The motor's present held the reward of the very next frame. Hidden now.
+- My first reading of claim 4 took small steps and read the losses again: the steps changed them less than rounding does. Replaced by the product of the gradients, at every update.
+- Comparing the two agents' errors in their own codes: each agent's codes are its own. Now in pictures.
+- The motor cost three times what I had planned (I had left out its clean pass over the world), and the card was full to the last megabyte. It now watches half of the streams, the denoiser's gradient is computed with a quarter of the arithmetic, and the peak is back near today's.
+- A sum over four heads that the kernel compiler (Triton 3.7.1) silently counts twice. Found by finite differences; without the guard against it, the trial fails.
+- Surprise, left out of the design without a word (above).
+
+**A suspicion that was wrong:** that the denoiser could find the reward of the frame it is drawing in the row before it. It can't: it asks only what is older than its four-frame window. A trial guards it now.
 
 ## Files
 
-`fields.py`, `fields.txt`: parts by hand against plain fields. `eye_need.py`, `eye_need.txt`: does memory know what a look is worth? `recency.py`, `motor_time.py` and `measured.txt`: the plan's other numbers. `run.sh` runs them.
+- **The form:** `asking.py` (fields, the key, the question, the denoiser's kernels), `motor.py` (the motor and how it learns), `watch.py` (what it watches). `edits.py` and `build.py` make each world's package from the one its finished agent was trained with, by exact replacements; Mamba's asking is in
+  `edits.py`.
+- **The judges:** `judge.py` (claims 1 and 5), `exam.py` (claims 2, 3 and 4), `needs.py` (which moments need an old memory).
+- **The night:** `night.sh` trains and judges both agents, one after the other; `rehearse.py`. `run.sh` runs everything.
+- **Checks made for the plan:** `fields.py`, `eye_need.py`, `recency.py`, `motor_time.py`, with their `.txt`, and `measured.txt`.

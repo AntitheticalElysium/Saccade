@@ -493,7 +493,7 @@ comes from continuations of world 1.
 experience with parts missing, and memory fills them in. The motor's tokens ask the same store, off-screen places included, in several
 rounds, and nobody assigns their questions. A goal is written as a memory with blanks, so there is no goal query. Memories and questions are
 compared like with like. In small motors such questions found what was asked for by themselves (`20261225_free_questions`). The first full
-motor is written and not trained.
+motor is in training. Whether every consumer should ask this way is open ([EYE_AND_MEMORY.md](EYE_AND_MEMORY.md#open-one-way-of-asking-the-user-25-december)).
 
 ## Decision 7: the fast channel, adapting in context (undecided)
 

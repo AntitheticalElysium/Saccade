@@ -176,6 +176,68 @@ A capability enters `saccade/` once an arm shows that it costs nothing, within a
 isn't needed, and that it can be used when the need exists. It does not have to show that current data needs it.
 An explicit graph between entries, selective writes and a separate search are hypotheses for AL1 and the rover.
 
+## Open: one way of asking (the user, 25 December)
+
+**The idea.** One way of asking for every consumer, never one question. A question is a memory with parts missing. Each consumer learns
+which parts to give, how sharply to focus (one match or many) and how many times to ask. It is written here as an open question. Nothing is
+replaced for it.
+
+**Where the readers stand.** All three already compare a cue with the entries, sharpen the scores and blend the answers, which is the form
+most memory models share ([Millidge et al. 2022](https://proceedings.mlr.press/v162/millidge22a.html)):
+
+| Reader | Its cue | Focus | Depth |
+|---|---|---|---|
+| World | This exact spot, then content and age | Learned; two heads take the newest match first | One read per pair of layers |
+| Mamba | The situation | None: it always blends everything | One read |
+| Motor (`20261224_maze_motor`; the eye later) | Look, situation, place, age | Learned, from one match to many | Four rounds |
+
+**For it.** In the brain any part of an event can bring back the rest ([Horner et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4506995/)).
+TEM asks one memory by place or by what was seen; its transformer version proposes that any subset of parts could be the cue, their likenesses
+added up, and doesn't test it ([Whittington et al. 2022](https://arxiv.org/abs/2112.04035), section 7). MERLIN's world model and policy share
+the store and the formula, and each learns its own questions.
+
+**Against forcing it.** On 20 December the world, the eye and Mamba were given a common cue. Returns to places that had changed were predicted
+13.4% worse, and neither main goal was met (`20261220_joint_init`; a short continuation in Classic). The world's place rule also makes its read
+affordable: in mazes, about 90 candidates per cell, not the 40,000 in store. It stays, until a rover's uncertain position turns "this spot" into "somewhere like this".
+
+**First test: can Mamba recall a single event?** Beside its blended read, which stays as it is:
+- a second read in the motor's form: situation compared with situation, a learned focus, an empty answer, an output that starts at zero;
+- **the need first** (principle 8): a task where one past event decides the forecast. Classic offers almost none, since its rules never change;
+- **the control:** a second blended read of the same size. If it does as well, what helped was capacity, not focus;
+- **the check:** take that one event out of the store. If the forecast doesn't change, it wasn't recalled.
+
+Nothing is replaced unless the focused read adds what the blended one can't, and costs nothing elsewhere. It waits for the result of the first motor,
+which tests this form on one consumer.
+
+**Open question 1: can several matches be kept apart instead of averaged?**
+- **The brain does keep them apart, by taking turns.** In rats at a fork, the two possible paths alternate, one per cycle of about 125 ms
+  ([Kay et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7126188)). In people, competing memories come back at different moments of the
+  same rhythm, the more so the less they interfere ([Kerrén et al. 2022](https://elifesciences.org/articles/80633); seen after repeated recall).
+- **Focus is not binary, but success may be.** People either fail to recall a place or recall it with varying precision
+  ([Harlow & Yonelinas](https://pmc.ncbi.nlm.nih.gov/articles/PMC4466092)). In the model closest to attention, a cue can settle on one memory,
+  on the average of a few alike, or on the average of all ([Ramsauer et al. 2020](https://arxiv.org/abs/2008.02217)).
+- **Ours:** every question returns one average. The motor asks 32 at a time, and each could settle on a different match, but nothing makes
+  them differ.
+- **Candidates:** taking turns, where a later round passes over what an earlier one found (the world's newest-first heads already do this along
+  time); or returning the best few as separate answers. "Several" must mean several places or events, not several sightings of one.
+- **The need:** in mazes each thing has its own colour, so rival matches are rare. Similar situations that ended differently are the real case.
+
+**Open question 2: can depth be learned instead of fixed at four?**
+
+| | Who decides the depth | How |
+|---|---|---|
+| [LoopFormer](https://arxiv.org/abs/2602.11451) (read in full) | **The user.** Its authors name depth per input as future work | One block repeated, told where it is and how big its step is. A short route is trained to end where the full one does. 1.5 times the training computation |
+| [T-LoopFormer](https://arxiv.org/abs/2609.15160) | Each token, before it starts | A small router reads its first state. 3.7 loops of 8 on average |
+| [Frey et al. 2026](https://arxiv.org/abs/2603.08391) | Each token, at every loop | A learned chance of stopping weighs every loop's result. The ordinary loss alone; no penalty on depth |
+| [MEMO](https://arxiv.org/abs/2001.10913) | The reader of a memory, at every hop | It stops once its attention no longer moves, as in a model of human recall (REMERGE). Trained by reward, with a cost per hop |
+
+- **What fits us:** Frey's stopping needs no new objective and no rule, and MEMO's signal is the natural one for a memory: ask again while the
+  answers still change. LoopFormer's training is the shortcut idea our denoiser already uses. It would make depth adjustable, not learned.
+- **A warning from LoopFormer:** simply stopping early in a looped model gives states that barely change from loop to loop. Depth has to be trained for.
+- **What stands in the way:** the motor's four rounds have their own weights, each beside another pair of the world's layers. Learned depth needs a
+  round that can be repeated.
+- **First reading, without training:** in the finished motor, does leaving out each round change its choices, and do its questions differ?
+
 ## Experience
 
 Use persistent Classic worlds. Terrain, plants, laws and time survive respawn. Reset all transient

@@ -13,7 +13,7 @@ Conditions: the same frames, looks, world, weights and draws of memories; only w
     handed over       (mazes) only the memories that show the thing asked for: the search is done for it
     without FIELD     that field counts for nothing in any of its questions (redundant fields hide each other: read them together)
 
-What a moment needs is told by someone who forgets (needs.py; ../20261225_free_questions/labels.py), who also says what is best there (the expert's favourite command, the teacher's):
+What a moment needs is told by someone who forgets (needs.py; needs_maze.py), who also says what is best there (the expert's favourite command, the teacher's):
     old memory        whoever it watches would do something else, had it forgotten what is older than 64 steps
     recent will do    it would do the same
 """
@@ -29,7 +29,7 @@ from saccade import data as D, model as M, motor as MO, train as TR, watch as WA
 DEV, P, S, MAZE = J.DEV, J.P, 64, J.MAZE
 CHUNKS, SKIP, DRAWN = 8, 8, 8192                                         # windows per world; a window's first frames, whose last thoughts are missing, aren't read; memories drawn
 RUNS = Path.home() / ".cache/saccade_runs"
-LABELS = RUNS / "20261225_free_questions/any"
+LABELS = RUNS / "20261225_grown_together/any"                             # the mazes' teacher, who gave the lessons too (corrected on 26 December: needs_maze.py)
 NEEDS = ("old memory", "recent will do", "not told")
 FAR = (1, 2, 3, 4)                                                       # judge.KINDS where memory has something to say
 

@@ -141,6 +141,27 @@ worse. The motor: `exam.py`, field by field. Mamba: `blank.py`, the same lives w
 | **3 falls** | Fields can't simply be added: each new organ needs a test of its own |
 | **5 falls** | If its past is asked but tells it nothing: look at what it takes from the rows, against December's sums. The rest of the test stands without it |
 
+## Another fifth, the mazes only (26 December, the user's decision)
+
+**The question:** does more of the same training solve the motor's problem by itself? After a fifth its recall had only begun ([RESULTS.md](RESULTS.md)). *Written before the run went on.*
+
+**What runs:** the mazes' agent goes on from update 5,000 to 10,000, unchanged: same games in the same order, same lessons, losses and schedule (`on.sh`). Its known faults stay too, so that time is the only thing that changes. Checkpoints at 7,500 and 10,000. About 5 hours, then an hour and a half of readings. The paired lessons that Codex proposes stay an option for later.
+
+| Reading | Now | It is solved if |
+|---|---:|---|
+| **Its recall decides what it does:** what another maze's memories cost it where an old memory is needed (`exam.py`) | 1.9 points [−0.2, 4.1]; 1.0 at a tenth | **10 points or more** at 10,000: the mark of claim 2, as it stood |
+| **It finds what it has only seen:** the same, for things out of view for 65 steps whose instruction has never paid | 0.7 [−1.0, 2.4] | read, no mark |
+| **It does as it is told:** the same walk under two instructions that call for different commands; how often both are right (`pairs.py`, all 48 mazes) | 4% in Codex's test (10 mazes) | read, no mark. December's motor there: 41% |
+| Focus, rounds, chain (`anatomy.py`); the world against today's agent at the same ages (claim 1); the shared key (claim 4) | | read, no mark |
+
+| If | Then |
+|---|---|
+| **It passes 10 points** | Time was what it needed. Craftax goes on too |
+| **It grows, and stays below** | We look at the curve together: how much longer, or a start |
+| **It doesn't grow** (under 4 points) | More of the same isn't enough. A start, or lessons in which the memory decides |
+
+**What this can't tell:** time from experience. In its second fifth the agent meets many walks again under another instruction, about five times more often than in the first (Codex's count, `20261226_memory_review/EXPOSURE.md`). If it gets there, we will know that nothing had to be added, not which of the two did it.
+
 ## The eye stays as it is (I had proposed otherwise)
 
 I had said the eye would ask too. Our own record says it has no use for it yet: two studies in December, its own question and an address shared with others, gained nothing (`20261219_phase4`, `20261220_joint_init`). The panel then showed that memory's doubt tells where the world will be wrong. So I checked whether it also tells what a look is worth.

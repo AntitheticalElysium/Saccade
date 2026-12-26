@@ -204,11 +204,11 @@ track; they don't shape this design (the user, 11-22).
    1. **Pretraining:** the world and the eye, by its predictive teacher (item 7), which needs no motor choice.
    2. **Watching:** the act tokens and imitation join, and the world's losses continue (Dreamer 4's phase 2).
    3. **Life:** decision 4.
-   - **Why the motor waits (the user, 12-27).** Video is abundant and video with commands is rare, on the rover as in robotics
-     at large. So the world learns from the first, and the motor joins at stage 2. Dreamer 4 (§4.3) needed the commands of
-     100 of its 2,541 hours: that went 85% of the way from no commands to all of them in PSNR, 100% in SSIM.
-     *What still ties AP1 to labelled data:* it reads the command, the sensed motion and the reward at every frame. A missing
-     command is allowed (zeroed), and was never trained with; motion from the images alone is designed and shelved (decision 6).
+   - **Why the motor waits (the user, 12-27).** It learns by copying an expert, and an expert's play is rare; ordinary play is
+     abundant, on the rover as in robotics at large. So the world and the eye learn first, from recorded play with its commands,
+     its sensed motion and its rewards, whoever was playing. A command that was given is a condition of what follows, never a
+     lesson: nothing in stage 1 says what should have been done. The motor joins at stage 2, where there is someone to copy.
+     *Not meant:* video without commands. The belief has no code for a missing one (`20261226_query_speed/commands.py`).
    - **What one pretraining update does.** A no-gradient look pass chooses each frame's window, then the training pass
      runs.
    - **The look pass is sequential.** The eye reads the belief, which holds the last glimpse, so it can't batch the

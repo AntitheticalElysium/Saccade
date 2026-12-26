@@ -1,0 +1,211 @@
+{
+ "stat": {
+  "mean_look": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_look": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_sharp": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_sharp": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_light": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_light": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_moved": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_moved": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_command": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_command": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_told": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_told": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_belief": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_belief": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_came": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_came": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_surprised": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_surprised": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "mean_broken": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  },
+  "var_broken": {
+   "rel": 0.0,
+   "max": 0.0,
+   "changed": 0
+  }
+ },
+ "bmm": {
+  "base": {
+   "forward": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+   },
+   "backward": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+   }
+  },
+  "bmm": {
+   "forward": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+   },
+   "backward": {
+    "rel": 4.807644955868696e-09,
+    "max": 9.5367431640625e-07,
+    "changed": 231247
+   }
+  },
+  "bmm+merge": {
+   "forward": {
+    "rel": 8.839041683895254e-08,
+    "max": 4.76837158203125e-07,
+    "changed": 12002
+   },
+   "backward": {
+    "rel": 2.424467868850927e-07,
+    "max": 9.1552734375e-05,
+    "changed": 795048
+   }
+  }
+ },
+ "reuse": {
+  "entries": 641811,
+  "cases": [
+   {
+    "queries": 992,
+    "candidates": 304034
+   },
+   {
+    "queries": 1984,
+    "candidates": 337777
+   }
+  ]
+ },
+ "seams": [
+  {
+   "frames": 41,
+   "tile": 13,
+   "drawn": 128,
+   "logits": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+   },
+   "nll": 3.660095691680908,
+   "error": 0.0,
+   "gradients": {
+    "rel": 0.006582601456144009,
+    "max": 0.018761292099952698,
+    "changed": 8830608
+   },
+   "shared": {
+    "rel": 0.004972837039745513,
+    "max": 0.018761292099952698,
+    "changed": 16432
+   },
+   "cache": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+   }
+  },
+  {
+   "frames": 64,
+   "tile": 32,
+   "drawn": 384,
+   "logits": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+   },
+   "nll": 4.013570785522461,
+   "error": 0.0,
+   "gradients": {
+    "rel": 9.009469185500247e-05,
+    "max": 0.000731348991394043,
+    "changed": 8598107
+   },
+   "shared": {
+    "rel": 5.705926314728262e-05,
+    "max": 0.00038105249404907227,
+    "changed": 16423
+   },
+   "cache": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+   }
+  }
+ ]
+}

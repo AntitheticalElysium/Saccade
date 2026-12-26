@@ -8,7 +8,6 @@ from context import M, TR, MO, E, D, HERE, torch, BASE, np, F
 from saccade import gaze_credit as GC, gaze_rollout as GR
 from unittest.mock import patch
 import sys, time
-from choose import choose
 
 dev = torch.device("cuda")
 
@@ -298,6 +297,7 @@ def make(n):
 
 @torch.no_grad()
 def main(part, n):
+    from choose import choose
     TR.pin_kernels()
     m, cfg, w = E.load(BASE / "ckpt_02.pt")
     top = HERE / "run" / ("rank_" + part)

@@ -109,9 +109,9 @@ def release(m, cfg, split, state, prev, small, steps):
     # Fresh rollout buffers in each case. The gating tapes themselves are unchanged.
     with tempfile.TemporaryDirectory(dir=DIR / "run") as out:
         cfg = copy.deepcopy(cfg)
-        if steps:
-            cfg["fixation"]["predictive_eye"]["release"]["draws"] = 2
         single = split["monitor"] if MAZE else [e for e in split["monitor"] if not e.world]
+        if steps:
+            single=single[:steps]
         with torch.no_grad():
             eye = Controller(m, cfg, out, torch.device("cuda"), 1)
             s = {

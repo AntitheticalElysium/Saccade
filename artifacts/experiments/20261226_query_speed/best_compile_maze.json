@@ -1,0 +1,82 @@
+[
+ {
+  "name": "_winner",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp16",
+   "*fp16",
+   "*i32",
+   "*i32",
+   "*i32",
+   "*fp32",
+   "*fp32",
+   "*i32",
+   "*fp32",
+   "*fp32"
+  ],
+  "kw": {
+   "NS": 62,
+   "PAIR": 3,
+   "WIDE": 8,
+   "TABLE": true,
+   "BLOCK": 16
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 11,
+   "REG": 72,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 1024
+ },
+ {
+  "name": "_winner",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp16",
+   "*fp16",
+   "*i32",
+   "*i32",
+   "*i32",
+   "*fp32",
+   "*fp32",
+   "*i32",
+   "*fp32",
+   "*fp32"
+  ],
+  "kw": {
+   "NS": 81,
+   "PAIR": 10,
+   "WIDE": 16,
+   "TABLE": false,
+   "BLOCK": 16
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 11,
+   "REG": 72,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 1024
+ }
+]

@@ -93,6 +93,18 @@ def main(few):
     labels = list(full["names"])
     start = time.monotonic()
     parts = []
+    copies={}
+    # Repeat the three archive controls directly using the original methods,
+    # on the exact same in-memory state, without caching the old keys.
+    def original(win,j):
+        with ExitStack() as s:
+            if j==5:s.enter_context(A.key(w.fields,init))
+            if j==12:
+                part=list(w.motor.asks.values())[2]
+                hook=part.register_forward_hook(lambda m,x,y: m.back(y.new_zeros(*y.shape[:-1],m.back.in_features)).to(y.dtype))
+                s.callback(hook.remove)
+            return w.motor(w.fields,win.store,win.seen,None,draw=torch.Generator(E.DEV).manual_seed(win.a),
+                  whose=torch.tensor([win.lane],device=E.DEV))[0][0]
     with TR.autocast(E.DEV, cfg):
         for i, world, life, store, lane, begin, best, need in E.walk(m, cfg, w, 48):
             for a in map(int, begin):
@@ -108,13 +120,28 @@ def main(few):
                 np.testing.assert_array_equal(r[:, 1], t)
                 for col, old in [(0, "as it is"), (5, "first key"), (12, "without round 3")]:
                     j = labels.index(old)
-                    assert np.mean(cmd[:, col] == r[:, 4 + len(labels) + j]) > 0.97, (i, a, old)
+                    check=original(win,col)
+                    torch.testing.assert_close(check,list(y.values())[col],rtol=0,atol=0)
+                    historical=r[:,4+len(labels)+j]
+                    missed=cmd[:,col]!=historical
+                    gaps=pred[:,col].topk(2,-1).values.diff(dim=-1).abs().flatten().cpu().numpy()
+                    valid=r[:,3]<pred.size(-1)
+                    err=np.abs(p[valid,col]-r[valid,4+j])
+                    row=copies.setdefault(old,dict(count=0,changed=0,low_windows=[],max_label_error=0.,sum_label_error=0.,scored=0,max_switched_gap=0.))
+                    row['count']+=len(missed);row['changed']+=int(missed.sum())
+                    if valid.any():
+                        row['max_label_error']=max(row['max_label_error'],float(err.max()))
+                        row['sum_label_error']+=float(err.sum());row['scored']+=int(valid.sum())
+                    if missed.any():row['max_switched_gap']=max(row['max_switched_gap'],float(gaps[missed].max()))
+                    if missed.mean()>=.03:
+                        row['low_windows'].append(dict(i=int(i),a=int(a),t=t[missed].tolist(),gaps=gaps[missed].tolist(),saved=historical[missed].tolist(),current=cmd[missed,col].tolist()))
                 parts.append(np.column_stack([r[:, :4], p, cmd]))
                 del win, y
             print(i, time.monotonic() - start, flush=True)
             if len(parts) >= 8 * few:
                 break
     z = np.concatenate(parts)
+    save("alignment_"+WORLD,copies)
     reports = actions(z, names, metadata(WORLD, z))
     extra = np.column_stack([z[:, :4], z[:, [10, 11, 10 + len(names), 11 + len(names)]]])
     reports["empty_only"] = actions(extra, ["empty", "empty_state"], metadata(WORLD, z))

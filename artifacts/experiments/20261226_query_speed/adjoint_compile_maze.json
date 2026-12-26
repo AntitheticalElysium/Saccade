@@ -1,0 +1,162 @@
+[
+ {
+  "name": "_adjoint",
+  "signature": [
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*fp32",
+   "*fp32",
+   "*bf16",
+   "*bf16"
+  ],
+  "kw": {
+   "N": 5120,
+   "T": 32,
+   "ROWS": 64,
+   "LANES": 32
+  },
+  "num_warps": 2,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 190,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 12288
+ },
+ {
+  "name": "_adjoint",
+  "signature": [
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*fp32",
+   "*fp32",
+   "*bf16",
+   "*bf16"
+  ],
+  "kw": {
+   "N": 5120,
+   "T": 32,
+   "ROWS": 64,
+   "LANES": 32
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 114,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 12288
+ },
+ {
+  "name": "_adjoint",
+  "signature": [
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*fp32",
+   "*fp32",
+   "*bf16",
+   "*bf16"
+  ],
+  "kw": {
+   "N": 5120,
+   "T": 64,
+   "ROWS": 64,
+   "LANES": 32
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 146,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 16384
+ },
+ {
+  "name": "_adjoint",
+  "signature": [
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*fp32",
+   "*fp32",
+   "*bf16",
+   "*bf16"
+  ],
+  "kw": {
+   "N": 5120,
+   "T": 64,
+   "ROWS": 64,
+   "LANES": 32
+  },
+  "num_warps": 8,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 144,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 16384
+ },
+ {
+  "name": "_adjoint",
+  "signature": [
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*fp32",
+   "*fp32",
+   "*bf16",
+   "*bf16"
+  ],
+  "kw": {
+   "N": 5120,
+   "T": 128,
+   "ROWS": 64,
+   "LANES": 32
+  },
+  "num_warps": 8,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 255,
+   "STACK": 8,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 24576
+ }
+]

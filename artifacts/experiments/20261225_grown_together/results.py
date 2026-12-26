@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-import codex_pairs as C, exam as E, judge as J, pairs as P
+import by_heart as H, codex_pairs as C, exam as E, judge as J, pairs as P
 from saccade import data as D, model as M, motor as MO, watch as WA
 
 WORLD = next(a for a in ("craftax", "maze") if a in str(Path(M.__file__)))
@@ -184,6 +184,14 @@ def told():
         n, mazes, _ = next(iter(read.values()))[name]
         for i, what in enumerate(("both commands right, in %", "the command changes, in %", "goes to what is asked rather than to the other, in points", "its odds move by, in nats")):
             row(f"{name} ({n:,} pairs, {mazes} mazes): {what}", *(cell(v[name][2][i], 1 if i == 3 else 100, i > 1, 3 if i == 3 else 1) for v in read.values()))
+    rows = {age: z["rows"] for ck, age in AGES.items() if (z := load(f"{ck}-pairs")) is not None}
+    if len(rows) > 1:
+        print("\n**What changed from one checkpoint to the next,** on the same pairs, in points\n")
+        head("", *(f"{a} to {b}" for a, b in zip(rows, list(rows)[1:])))
+        grew = [P.pairs(rows[b], rows[a]) for a, b in zip(rows, list(rows)[1:])]
+        for name in grew[0]:
+            for i, what in ((0, "both commands right"), (2, "goes to what is asked rather than to the other")):
+                row(f"{name}: {what}", *(cell(g[name][2][i], 100, True) for g in grew))
     read = {age: C.pairs(p) for ck, age in AGES.items() if (p := OUT / f"maze-{ck}-codex.npz").exists()}
     if read:
         n, mazes = next(iter(read.values()))[:2]
@@ -194,6 +202,19 @@ def told():
         row("the command changes", *(v[3] for v in read.values()), round(n * old["switched"][0]))
         row("goes to what is asked rather than to the other, in points", *(cell(v[5], 100, True) for v in read.values()), cell(old["net"], 100, True))
         row("one question's attention follows what is asked, in points", *(cell(v[6], 100, True) for v in read.values()), cell(old["target_lead"], 100, True))
+
+
+def heart():
+    """Does the motor know its walks by heart? (by_heart.py) The mazes it learned from beside the exam's, both under instructions drawn afresh."""
+    for ck, age in AGES.items():
+        if (z := load(f"{ck}-heart")) is None:
+            continue
+        found = H.sets(z["rows"])
+        print(f"\n**The mazes it learned from, beside those that it never met, after {age}.** The same exam on both, under instructions drawn afresh. How often it does what is best, in %, and what another maze's "
+              "memories cost it, in points; and how far apart the two are\n")
+        head("", *(f"{what}: {x}" for what in ("right", "another maze's memories cost") for x in ("learned from", "never met", "apart")))
+        for name, (known, new, apart) in found.items():
+            row(f"{name} ({known[0]:,} and {new[0]:,} moments; {known[1]} and {new[1]} mazes)", *(cell(v, 100, sign) for i in (0, 1) for v, sign in ((known[2][i], i > 0), (new[2][i], i > 0), (apart[i], True))))
 
 
 def habit():
@@ -445,7 +466,7 @@ def hows(ck, age):
 
 if __name__ == "__main__":
     print(f"# {'Craftax' if WORLD == 'craftax' else 'The mazes'}: the readings\n\nMade by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.")
-    for f in (places, motor, paid, told, habit, shares, how, blank, friction, rules, asleep):
+    for f in (places, motor, paid, told, heart, habit, shares, how, blank, friction, rules, asleep):
         f()
     found = [l for a in ("motor", "world") if (p := OUT / f"{WORLD}-02-search-{a}.txt").exists() for l in p.read_text().splitlines() if l.startswith("the ")]
     if found:

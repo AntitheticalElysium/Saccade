@@ -68,19 +68,24 @@ def main(path, out, few=None):
     table(out)
 
 
-def pairs(r):
-    """{which pairs: how many, in how many mazes, and with their intervals: both commands right; the command changes; it goes to what is asked rather than to the other; its odds move by}."""
+def pairs(r, before=None):
+    """{which pairs: how many, in how many mazes, and with their intervals: both commands right; the command changes; it goes to what is asked rather than to the other; its odds move by}.
+    With another checkpoint's answers to the same pairs (before): how much each has changed since."""
+    def does(r):
+        c = {n: r[:, i] for i, n in enumerate(COLUMNS)}
+        a, b = c["does a"] == c["best a"], c["does b"] == c["best b"]
+        return (a & b, c["does a"] != c["does b"], .5 * ((a * 1. + b) - ((c["does a"] == c["best b"]) * 1. + (c["does b"] == c["best a"]))), (c["log odds under a"] - c["log odds under b"]) / 2)
     c = {n: r[:, i] for i, n in enumerate(COLUMNS)}
     differ = (c["goal a"] != c["goal b"]) & (c["best a"] < WA.MAZE_LOST) & (c["best b"] < WA.MAZE_LOST) & (c["best a"] != c["best b"]) & (c["noticed a"] > 0) & (c["noticed b"] > 0)
     far = [c[f"unseen {x}"] >= 65 for x in "ab"]
-    a, b = c["does a"] == c["best a"], c["does b"] == c["best b"]
-    toward = .5 * ((a * 1. + b) - ((c["does a"] == c["best b"]) * 1. + (c["does b"] == c["best a"])))
-    out = {}
-    for name, q in (("both hidden", far[0] & far[1]), ("both hidden, neither has paid", far[0] & far[1] & (c["paid a"] + c["paid b"] == 0)), ("both hidden, one has paid", far[0] & far[1] & (c["paid a"] + c["paid b"] == 1)),
+    found, out = [x.astype(float) for x in does(r)], {}
+    if before is not None:
+        found = [x - y for x, y in zip(found, does(before))]
+    for name, q in (("both hidden", far[0] & far[1]), ("both hidden, neither has paid", far[0] & far[1] & (c["paid a"] + c["paid b"] == 0)), ("both hidden, one has paid", far[0] & far[1] & (c["paid a"] + c["paid b"] == 1)), ("both hidden, both have paid", far[0] & far[1] & (c["paid a"] + c["paid b"] == 2)),
                     ("one in view, the other hidden", (c["unseen a"] == 0) & far[1] | (c["unseen b"] == 0) & far[0])):
         q = q & differ
         if q.sum() >= 50:
-            out[name] = int(q.sum()), len(np.unique(r[q, 0])), [E.drawn(v[q].astype(float), r[q, 0]) for v in (a & b, c["does a"] != c["does b"], toward, (c["log odds under a"] - c["log odds under b"]) / 2)]
+            out[name] = int(q.sum()), len(np.unique(r[q, 0])), [E.drawn(v[q], r[q, 0]) for v in found]
     return out
 
 

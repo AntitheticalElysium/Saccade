@@ -160,6 +160,8 @@ worse. The motor: `exam.py`, field by field. Mamba: `blank.py`, the same lives w
 | **It grows, and stays below** | We look at the curve together: how much longer, or a start |
 | **It doesn't grow** (under 4 points) | More of the same isn't enough. A start, or lessons in which the memory decides |
 
+*Read on the night of the 26th:* 5.5 points [1.8, 8.9], the middle case ([RESULTS.md](RESULTS.md#another-fifth-the-mazes-is-time-all-it-needs)).
+
 **What this can't tell:** time from experience. In its second fifth the agent meets many walks again under another instruction, about five times more often than in the first (Codex's count, `20261226_memory_review/EXPOSURE.md`). If it gets there, we will know that nothing had to be added, not which of the two did it.
 
 ## The eye stays as it is (I had proposed otherwise)
@@ -239,6 +241,6 @@ hears the redrawn instruction differs, in the fourth digit.
 - **The form:** `asking.py` (fields, the key, the question, the denoiser's kernels), `motor.py` (the motor and how it learns), `watch.py` (what it watches). `edits.py` and `build.py` make each world's package from the one its finished agent was trained with, by exact replacements; Mamba's asking is in
   `edits.py`.
 - **The judges:** `judge.py` (claims 1 and 5), `exam.py` (claims 2, 3 and 4), `blank.py` (claim 3 for Mamba), `needs.py` and `needs_maze.py` (which moments need an old memory).
-- **Another fifth:** `on.sh` trains and reads; `pairs.py` (the same walk under two instructions), `codex_pairs.py` (Codex's own 386 pairs, on any checkpoint). `results.py` makes all the tables.
+- **Another fifth:** `on.sh` trains and reads; `pairs.py` (the same walk under two instructions), `codex_pairs.py` (Codex's own 386 pairs, on any checkpoint), `by_heart.py` (the exam on mazes that it learned from; added while the readings ran). `results.py` makes all the tables.
 - **The night:** `night.sh` trains and judges both agents, one after the other; `rehearse.py`. `run.sh` runs everything.
 - **Checks made for the plan:** `fields.py`, `eye_need.py`, `recency.py`, `motor_time.py`, with their `.txt`, and `measured.txt`.

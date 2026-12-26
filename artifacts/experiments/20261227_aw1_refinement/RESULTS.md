@@ -1,0 +1,15 @@
+# AW1 investigation
+
+Implementation and coverage evidence are separate from learning. The matched continuation can start only after the new parent finishes its own evaluation. The [plan](PLAN.md) and [judgement](MEASURE.md) specify which comparisons identify the mechanism.
+
+## Before the parent completes
+
+- Across 45,056 recorded observations, the stream and the labels matched independent replays, including a fresh reload of the stream and transitions between 64 and 256 steps. There were 30,150 available labels and 15,181 in the eight watched streams. Every sensor array remained identical. [Replay](stream_check.json)
+- The four policies each have 9,425,105 parameters. A four-step CPU test on one real stream using fresh test weights established useful gradients and exact restoration of private temporal and optimizer state, with the rest of the model unchanged. Neither those weights nor their results choose the trained controller. [CPU fixture](dry_0.json)
+- With a deliberately sensitive test readout I recomputed 49 real crops, each also at reduced resolution, including a later moment after prior evidence became accessible. The original factual movement logits replayed within 0.00000030. The common-batch pre-look state was invariant to the choice. [Causal test](sweep_test_0.json)
+- Updating just the new nine fine slots in streaming inference agreed with a second literal pass on the same state and noise. The carried controller went through 70 steps including one refresh. The incoming command, outgoing command and displacement matched the recorded stream exactly. [Recorded-play test](playback_0.json)
+- The fresh-game simulator reproduced the original renders, rewards, terminations and sensed displacement on 16 held-out tapes for 35 steps. It also ran a uniform action reference on four groups of 16 fresh starts. [Simulator calibration](classic_fixture_16.json)
+- [The original collector](../20261222_persistent_corpus/collect.py) samples commands from the expert. Of 268,035 eligible awake demonstrations in the persistent DEV trajectories, 50,176 differ from the expert's most likely command. The expected count under the teacher distribution was 49,906. The checked 24-world panel contains 7,968 actual demonstrations and 334 opportunities where truncating the instructor’s history changes the favorite action. These distinctions motivated the separate log loss, probability and accuracy reports. [Census](opportunities.json)
+- In the exploratory window scorer's first synthetic check the lower bound was +0.194 versus the +0.20 target. This used 52 test rows and six training epochs. The revised fixture uses the intended 24 epochs and a separate 256 rows. More importantly, it forms independent pairs of **episodes** before swapping cues and resamples those pairs. The resulting lower bound was +0.395. The identical-policy contrast was exactly zero. No real agent was tested by that fixture. [Positive and negative controls](known_answer.json)
+
+This is preflight evidence. No result from a parent younger than the full run licenses an inference about AW1.

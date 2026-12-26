@@ -1,0 +1,57 @@
+# A motor that can revise its decision
+
+This study belongs in AW1. The only permitted trained parent is the independent [motor-free world](../20261227_ap1_shared/README.md), after the full 25.6M observations and all ten readings. AP1 remains usable on its own. None of the code in this directory is imported by that run.
+
+Read [the comparison and budget](PLAN.md), [what is being measured](MEASURE.md) and [results](RESULTS.md) together. See the [older eye interventions](../20261226_motor_and_eye/RESULTS.md) for the earlier causal observations that motivated the comparison.
+
+## Decisions and controls
+
+Four independently optimized actors see exactly the same stream of evidence. The policy with a second fresh activation bank and the policy carrying its state through the same stack have comparable depth. Splitting the stack and waiting for the crop have a smaller matched depth. All four preserve one learned set of eight starting vectors and a shared memory key for the competing questions within that actor.
+
+[Simulation](classic.py) → [preparation, look and real decision](play.py) → [paired scores](live_scores.py). The controller sees the image, displacement, earlier command, observed reward and end flag. In each simulated life, the pre-look computation uses masked placeholders. Only real glimpses enter any stored row or persistent attention state. Incoming action, outgoing action and sensed displacement occupy different fields. A second full evaluation checks whether updating only nine fine slots agrees with recomputing everything. The simulator truncates the score at the first death.
+
+[Labels](lessons.py) remain outside the world chunk. [Matched update](stage.py) and [controller gradients](policy.py) carry the world's own optimizer and evidence forward, with no expert gradient into its predictive machinery. The learned eye and its ordinary labels keep advancing. [Held-out imitation](panel.py) uses common, uniform training-independent gaze tapes for comparisons. [Scores](decisions.py) include the additional distribution-based reference. The [eye intervention](assay.py) tests giving the provisional state to the eye on *this* learner using a separate [readout](look_rank.py). The readout learns on TRAIN games and stays separate from the released predictive eye.
+
+## Reproduce
+
+Use the original local environments, `artifacts/craftax_support_v2`, persistent worlds, sensor labels and the 25 December instructor history files. The [shared package](../20261227_ap1_shared/build.py) and [operator study](../20261226_query_speed/README.md) fix the exact source and hardware path. Run these checks from the repository root on independent CPU workers with memory limits. Replace 1 with another released evaluation checkpoint if needed. The parent recovery check takes the age of the **current complete** atomic recovery and verifies that its weights match the evaluation file at that age. It never opens its logs for writing.
+
+```bash
+A=artifacts/experiments/20261227_aw1_refinement
+F=artifacts/experiments/20261226_query_speed
+P=.venv/bin/python
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES=''
+"$P" "$A/lessons.py"
+"$P" "$A/decisions.py"
+"$P" "$A/panel.py" audit
+"$P" "$A/assay.py" count
+"$P" "$A/look_rank.py"
+"$P" "$A/dry.py" 1
+"$P" "$A/check_assay.py" 1
+"$P" "$A/check_play.py" 1
+"$P" "$A/classic.py" verify 16
+"$P" "$A/recover.py" 10
+```
+
+The pilot uses the guarded GPU wrapper one process at a time. Substitute the **actual** name, size, microbatch count, number of held-out maps and numbers of selector training and test episodes from the results. Do not invoke the reference commands while another run occupies the accelerator. The restore test checks exact state before continuing. There is a separate command to check it without continuing.
+
+```bash
+W=../20261227_aw1_refinement
+bash "$F/run.sh" gpu craftax "$W/stage.py" "$NAME" --budget "$N" --micro "$MICRO" --stop 4
+bash "$F/run.sh" gpu craftax "$W/stage.py" "$NAME" --budget "$N" --micro "$MICRO" --verify-only
+bash "$F/run.sh" gpu craftax "$W/stage.py" "$NAME" --budget "$N" --micro "$MICRO"
+bash "$F/run.sh" gpu craftax "$W/panel.py" "$NAME" "$MAPS" 8
+"$P" "$A/decisions.py" "$NAME" "$MAPS" 8
+bash "$F/run.sh" gpu craftax "$W/assay.py" "$NAME" "$TRAIN" "$TEST"
+"$P" "$A/look_rank.py" "$NAME" "$TRAIN" "$TEST"
+bash "$F/run.sh" gpu craftax "$W/classic.py" "$NAME" matched 1 16
+bash "$F/run.sh" gpu craftax "$W/classic.py" "$NAME" feedback 1 16 "selectors_${TRAIN}_${TEST}"
+"$P" "$A/live_scores.py" "$NAME" 1 16 matched
+"$P" "$A/live_scores.py" "$NAME" 1 16 feedback
+```
+
+## Storage
+
+Each study writes only into its own subdirectory. The guarded training scratch directory under /tmp is private to this UID. It holds the full world and actor recovery point, its private gaze trace and log and the training chronology. The run name must be kept together with those files. The completed evaluation export in this directory's ignored run subdirectory contains the four motors, their matched world and eye and identifying hashes. It omits optimizer state. A temporary recovery file is not durable across a reboot. No state in the original AP1 directory is pointed at by the child's log or opened for update.

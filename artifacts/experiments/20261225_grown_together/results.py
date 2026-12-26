@@ -2,14 +2,14 @@
 
     CUDA_VISIBLE_DEVICES= NEW=1 ./run.sh craftax|maze results.py [FOLDER] > readings-WORLD.md
 """
-import json, sys
+import functools, json, sys
 from pathlib import Path
 
 import numpy as np
 import torch
 
 import exam as E, judge as J
-from saccade import data as D, model as M, motor as MO
+from saccade import data as D, model as M, motor as MO, watch as WA
 
 WORLD = next(a for a in ("craftax", "maze") if a in str(Path(M.__file__)))
 OUT = Path(next(iter(sys.argv[1:]), E.RUNS / "20261225_grown_together"))
@@ -36,6 +36,15 @@ def head(*cells):
     row(*cells), print("|---|" + "---:|" * (len(cells) - 1))
 
 
+def beside(a, b, k, draws=4000):
+    """How the new agent's error over today's, on cells of kind k, compares with the same in view (1: as good at the one as at the other), worlds drawn again. How well an agent draws anything
+    at all moves from one checkpoint to the next; this leaves it out."""
+    x = np.stack([J.pull(z, c, 3)[0] for z, c in ((a, k), (b, k), (b, 0), (a, 0))])
+    i = np.flatnonzero(x[0])[np.random.default_rng(0).integers((x[0] != 0).sum(), size=(draws, (x[0] != 0).sum()))]
+    of = lambda y: y[0] / y[1] * y[2] / y[3]
+    return of(x[:, x[0] != 0].sum(1)), *np.percentile(of(x[:, i].sum(-1)), [2.5, 97.5])
+
+
 def places():
     """Claim 1."""
     for ck, age in AGES.items():
@@ -44,41 +53,98 @@ def places():
             continue
         assert np.array_equal(a["rows"][:, :3], b["rows"][:, :3]), "not the same cells"
         print(f"\n**Claim 1, after {age} of the training.** Error of the pictures it redraws, the new agent's over today's; and how many times larger each agent's error is without its memory\n")
-        head("Cells", "How many", "New / today's, with memory", "the same, without", "Without memory: new", "today's", "New / today's, drawn from pure noise")
+        head("Cells", "How many", "New / today's, with memory", "that, over the same in view", "New / today's, without memory", "Without memory: new", "today's", "New / today's, drawn from pure noise")
         for k, name in enumerate(J.KINDS):
             n = J.pull(a, k, 3)[1]
             if n.sum() < 50:
                 continue
             r = lambda x, c, y, d: cell(J.ratio(J.pull(x, k, c)[0], J.pull(y, k, d)[0]), digits=3 if x is not y else 2)
-            row(name, f"{n.sum():,}", r(a, 3, b, 3), r(a, 4, b, 4), r(a, 4, a, 3) + "×", r(b, 4, b, 3) + "×", r(a, 5, b, 5))
+            row(name, f"{n.sum():,}", r(a, 3, b, 3), cell(beside(a, b, k), digits=3) if k else "", r(a, 4, b, 4), r(a, 4, a, 3) + "×", r(b, 4, b, 3) + "×", r(a, 5, b, 5))
+
+
+@functools.cache
+def games():
+    """The exam's held-out worlds, each a list of its lives."""
+    return E.games(torch.load(LOG / "ckpt_01.pt", weights_only=False, map_location="cpu", mmap=True)["cfg"])
+
+
+@functools.cache
+def asked(i):
+    """The mazes: what the exam's world i is asked for at each frame, and what that pays (drawn as in exam.lived)."""
+    s = WA.Lessons(games()[i], 1, 0, i, None)
+    v = s.visits[s.cur[0][1]]
+    return np.asarray(v["goal"]), np.asarray(v["reward"])
+
+
+def exam(ck):
+    """The motor's answers at a checkpoint, and the names of the conditions. The mazes': what is best, and what a moment needs, is told again by the teacher who gave the lessons
+    (needs_maze.py); the losses in nats, saved for the other teacher's word, are left out."""
+    z = load(f"{ck}-motor")
+    if z is None:
+        return None, []
+    r, names = z["rows"].copy(), [str(n) for n in z["names"]]
+    for i in np.unique(r[:, 0]).astype(int) if WORLD == "maze" else ():
+        on = r[:, 0] == i
+        best, need = E.needs(games()[i], asked(i)[0])
+        r[on, 2], r[on, 3] = need[r[on, 1].astype(int)], best[r[on, 1].astype(int)]
+    return r, names
 
 
 def motor():
     """Claims 2 and 3."""
     for ck, age in AGES.items():
-        z = load(f"{ck}-motor")
-        if z is None:
+        r, names = exam(ck)
+        if r is None:
             continue
-        r, names = z["rows"], [str(n) for n in z["names"]]
         n, asleep = len(names), sleeping(r) if WORLD == "craftax" else None
-        for which, on in (("", np.ones(len(r), bool)),) + ((" Awake only: the game ignores what a sleeper commands, so what is best there means nothing (seen after the readings).", ~asleep),) * (asleep is not None):
+        awake = [] if asleep is None else [(" Awake only: the game ignores what a sleeper commands, so what is best there means nothing (seen after the readings).", ~asleep)]
+        for which, on in [("", np.ones(len(r), bool)), *awake]:
             print(f"\n**Claims 2 and 3, the motor, after {age}.**{which} How often it does what is best, in %, and the points it loses when something is taken from it ({len(np.unique(r[:, 0]))} held-out worlds)\n")
             groups = [r[on & (r[:, 2] == k)] for k in range(2)]
-            head("", *(f"{name} ({len(q):,} moments)" for name, q in zip(E.NEEDS, groups)), *(f"{name}, in nats" for name in E.NEEDS[:2]))
+            nats = groups * (WORLD == "craftax")
+            head("", *(f"{name} ({len(q):,} moments)" for name, q in zip(E.NEEDS, groups)), *(f"{name}, in nats" for name, _ in zip(E.NEEDS, nats)))
             right = [(q[:, 4 + n:] == q[:, 3:4]).astype(float) for q in groups]
-            row("as it is", *(cell(E.drawn(x[:, 0], q[:, 0]), 100) for x, q in zip(right, groups)), *(f"{-q[:, 4].mean():.3f}" for q in groups))
+            row("as it is", *(cell(E.drawn(x[:, 0], q[:, 0]), 100) for x, q in zip(right, groups)), *(f"{-q[:, 4].mean():.3f}" for q in nats))
             for c in range(1, n):
-                row(names[c], *(cell(E.drawn(x[:, 0] - x[:, c], q[:, 0]), 100, True) for x, q in zip(right, groups)), *(cell(E.drawn(q[:, 4] - q[:, 4 + c], q[:, 0]), 1, True, 3) for q in groups))
+                row(names[c], *(cell(E.drawn(x[:, 0] - x[:, c], q[:, 0]), 100, True) for x, q in zip(right, groups)), *(cell(E.drawn(q[:, 4] - q[:, 4 + c], q[:, 0]), 1, True, 3) for q in nats))
+
+
+def paid():
+    """The mazes, seen after the readings: a thing that the teacher has noticed and that has been out of view for 65 steps or more. Has going for it, under this same instruction, already
+    paid in this maze?"""
+    for ck, age in AGES.items() if WORLD == "maze" else ():
+        r, names = exam(ck)
+        if r is None:
+            continue
+        n, (far, before, shown) = len(names), np.zeros((3, len(r)), bool)
+        for i in np.unique(r[:, 0]).astype(int):
+            (goal, reward), f, on = asked(i), WA.facts()[games()[i][0].key], r[:, 0] == i
+            t = r[on, 1].astype(int)
+            u = np.minimum(t, games()[i][0].T - 1)
+            seen = f["shown"].numpy() > 0
+            last, shown[on] = np.maximum.accumulate(np.where(seen, np.arange(len(seen))[:, None], -1), 0)[u, goal[t]], seen[u, goal[t]]
+            far[on] = (f["noticed"].numpy()[u, goal[t]] > 0) & (last >= 0) & (u - last >= 65)
+            pays = [(k, goal[k - 1]) for k in np.flatnonzero(reward > 0)]                           # (a reward arrives with the frame after)
+            before[on] = [any(k <= a and g == goal[a] for k, g in pays) for a in t]
+        far, shown = far & (r[:, 3] < WA.MAZE_LOST), shown & (r[:, 3] < WA.MAZE_LOST)
+        many = lambda q: {i for i in np.unique(r[q, 0]) if (q & (r[:, 0] == i)).sum() > 20}
+        same = np.isin(r[:, 0], list(many(far & before) & many(far & ~before)))
+        print(f"\n**The thing asked for in view, or unseen for 65 steps or more, after {age}** (seen after the readings). How often the motor does what is best, in %, and the points it loses\n")
+        groups = [("in view", shown)] + [("unseen, " + what, far & q) for what, q in (("never paid", ~before), ("has paid before", before), ("the same mazes, never paid", same & ~before),
+                                                                                       ("the same mazes, has paid", same & before))]
+        head("", *(f"{what} ({q.sum():,} moments, {len(np.unique(r[q, 0]))} mazes)" for what, q in groups))
+        right = (r[:, 4 + n:] == r[:, 3:4]).astype(float)
+        for c, name in enumerate(names):
+            row(name if c else "as it is", *(cell(E.drawn(right[q, 0] - right[q, c] * (c > 0), r[q, 0]), 100, c > 0) for _, q in groups))
 
 
 def habit():
     """What memory gives the motor (seen after the readings): does it tell it to keep going? How often it repeats the last command, and is right, where that is best and where it isn't."""
     for ck, age in AGES.items():
-        z = load(f"{ck}-motor")
-        if z is None:
+        r, names = exam(ck)
+        if r is None:
             continue
-        r, names, every = z["rows"], [str(n) for n in z["names"]], games()
-        n, last = len(names), np.full(len(r), -1)
+        n, last, every = len(names), np.full(len(r), -1), games()
         for i in np.unique(r[:, 0]).astype(int):                         # the command before each frame (a life's first frame has none)
             on = r[:, 0] == i
             last[on] = np.concatenate([np.r_[-1, D.episode_fields(e)["actions_taken"].numpy()] for e in every[i]])[r[on, 1].astype(int)]
@@ -91,11 +157,6 @@ def habit():
             a = r[:, 4 + n + names.index(name)]
             row({"own": "as it is"}.get(name, name), *(cell(E.drawn(v[on].astype(float), r[on, 0]), 100) for _, q in groups
                                                        for v, on in ((a == last, q), (a == r[:, 3], q & (r[:, 3] == last)), (a == r[:, 3], q & (r[:, 3] != last)))))
-
-
-def games():
-    """The exam's held-out worlds, each a list of its lives."""
-    return E.games(torch.load(LOG / "ckpt_01.pt", weights_only=False, map_location="cpu", mmap=True)["cfg"])
 
 
 def sleeping(r):
@@ -226,7 +287,7 @@ def asleep():
 def life_of(j, kept={}):
     """One held-out Craftax world, frame by frame, by the simulator: before each frame, was the player asleep, did something that hits stand within 2 steps, what was commanded; has waking
     already paid in this life, and in how many lives of this world; and how many steps awake cost one point of energy."""
-    world = kept.setdefault("games", games())[j]
+    world = games()[j]
     if world[0].shard not in kept:
         kept[world[0].shard] = dict(np.load(J.TR.ROOT / world[0].store / f"labels/batch-{world[0].shard:06d}.npz"))
     z, out = kept[world[0].shard], []
@@ -259,7 +320,7 @@ def friction(block=8, draws=4000):
 
 if __name__ == "__main__":
     print(f"# {'Craftax' if WORLD == 'craftax' else 'The mazes'}: the readings\n\nMade by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.")
-    for f in (places, motor, habit, shares, blank, friction, rules, asleep):
+    for f in (places, motor, paid, habit, shares, blank, friction, rules, asleep):
         f()
     for n in ("02-search",):
         if (p := OUT / f"{WORLD}-{n}.txt").exists():

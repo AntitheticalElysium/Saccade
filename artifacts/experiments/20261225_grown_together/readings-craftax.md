@@ -2,15 +2,61 @@
 
 Made by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.
 
+**Claim 1, after a tenth of the training.** Error of the pictures it redraws, the new agent's over today's; and how many times larger each agent's error is without its memory
+
+| Cells | How many | New / today's, with memory | that, over the same in view | New / today's, without memory | Without memory: new | today's | New / today's, drawn from pure noise |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| in view | 308,745 | 1.207 [1.190, 1.223] |  | 1.197 [1.183, 1.213] | 1.15 [1.12, 1.18]× | 1.16 [1.13, 1.20]× | 1.237 [1.218, 1.257] |
+| out of view | 25,541 | 1.260 [1.187, 1.342] | 1.044 [0.984, 1.110] | 0.994 [0.986, 1.002] | 15.45 [14.20, 16.81]× | 19.58 [17.83, 21.61]× | 1.482 [1.366, 1.623] |
+| earlier life | 17,023 | 1.018 [0.918, 1.126] | 0.841 [0.757, 0.933] | 1.005 [0.993, 1.017] | 6.40 [5.49, 7.69]× | 6.48 [5.41, 7.98]× | 1.115 [0.987, 1.249] |
+| revised | 6,335 | 1.217 [1.126, 1.310] | 1.009 [0.932, 1.087] | 1.076 [1.063, 1.089] | 8.00 [7.38, 8.69]× | 9.05 [8.20, 10.00]× | 1.398 [1.270, 1.535] |
+| never seen | 1,437 | 1.000 [0.963, 1.033] | 0.828 [0.797, 0.858] | 1.004 [0.971, 1.037] | 1.00 [0.97, 1.04]× | 1.00 [0.96, 1.04]× | 0.978 [0.950, 1.006] |
+
 **Claim 1, after a fifth of the training.** Error of the pictures it redraws, the new agent's over today's; and how many times larger each agent's error is without its memory
 
-| Cells | How many | New / today's, with memory | the same, without | Without memory: new | today's | New / today's, drawn from pure noise |
-|---|---:|---:|---:|---:|---:|---:|
-| in view | 308,745 | 0.918 [0.909, 0.928] | 0.872 [0.861, 0.883] | 1.22 [1.19, 1.26]× | 1.29 [1.25, 1.32]× | 0.883 [0.871, 0.896] |
-| out of view | 25,541 | 0.875 [0.832, 0.918] | 0.896 [0.882, 0.910] | 30.81 [28.39, 33.36]× | 30.09 [27.62, 32.86]× | 0.846 [0.790, 0.906] |
-| earlier life | 17,023 | 1.083 [0.937, 1.240] | 0.919 [0.905, 0.932] | 6.92 [5.63, 8.86]× | 8.15 [6.79, 10.09]× | 1.099 [0.986, 1.211] |
-| revised | 6,335 | 0.892 [0.802, 0.984] | 1.059 [1.044, 1.074] | 15.90 [13.91, 18.35]× | 13.39 [11.94, 15.16]× | 1.018 [0.911, 1.126] |
-| never seen | 1,437 | 0.903 [0.842, 0.966] | 0.970 [0.923, 1.016] | 1.01 [0.96, 1.07]× | 0.94 [0.88, 0.99]× | 0.879 [0.813, 0.945] |
+| Cells | How many | New / today's, with memory | that, over the same in view | New / today's, without memory | Without memory: new | today's | New / today's, drawn from pure noise |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| in view | 308,745 | 0.918 [0.909, 0.928] |  | 0.872 [0.861, 0.883] | 1.22 [1.19, 1.26]× | 1.29 [1.25, 1.32]× | 0.883 [0.871, 0.896] |
+| out of view | 25,541 | 0.875 [0.832, 0.918] | 0.953 [0.907, 0.999] | 0.896 [0.882, 0.910] | 30.81 [28.39, 33.36]× | 30.09 [27.62, 32.86]× | 0.846 [0.790, 0.906] |
+| earlier life | 17,023 | 1.083 [0.937, 1.240] | 1.176 [1.016, 1.350] | 0.919 [0.905, 0.932] | 6.92 [5.63, 8.86]× | 8.15 [6.79, 10.09]× | 1.099 [0.986, 1.211] |
+| revised | 6,335 | 0.892 [0.802, 0.984] | 0.971 [0.872, 1.072] | 1.059 [1.044, 1.074] | 15.90 [13.91, 18.35]× | 13.39 [11.94, 15.16]× | 1.018 [0.911, 1.126] |
+| never seen | 1,437 | 0.903 [0.842, 0.966] | 0.983 [0.914, 1.052] | 0.970 [0.923, 1.016] | 1.01 [0.96, 1.07]× | 0.94 [0.88, 0.99]× | 0.879 [0.813, 0.945] |
+
+**Claims 2 and 3, the motor, after a tenth.** How often it does what is best, in %, and the points it loses when something is taken from it (96 held-out worlds)
+
+|  | old memory (2,400 moments) | recent will do (6,895 moments) | old memory, in nats | recent will do, in nats |
+|---|---:|---:|---:|---:|
+| as it is | 25.5 [23.0, 28.2] | 53.6 [51.8, 55.5] | 2.319 | 1.460 |
+| another world's | +1.4 [-0.5, +3.3] | +4.1 [+3.2, +5.0] | +0.113 [+0.077, +0.153] | +0.129 [+0.109, +0.150] |
+| none | +5.3 [+3.4, +7.4] | +8.1 [+7.0, +9.2] | +0.168 [+0.129, +0.209] | +0.217 [+0.191, +0.241] |
+| last 64 steps | -0.0 [-0.8, +0.7] | +0.3 [-0.1, +0.8] | +0.001 [-0.006, +0.008] | +0.025 [+0.020, +0.030] |
+| without look | -0.0 [-0.4, +0.3] | +0.1 [-0.1, +0.3] | +0.003 [+0.001, +0.004] | -0.001 [-0.002, +0.000] |
+| without sharp | +0.1 [-0.1, +0.3] | +0.0 [-0.1, +0.2] | +0.001 [+0.000, +0.001] | -0.000 [-0.001, +0.000] |
+| without light | -0.2 [-0.5, +0.1] | +0.1 [-0.1, +0.3] | -0.000 [-0.002, +0.001] | +0.003 [+0.002, +0.004] |
+| without moved | +1.2 [+0.4, +1.9] | +2.8 [+2.1, +3.5] | +0.023 [+0.011, +0.036] | +0.082 [+0.074, +0.091] |
+| without command | +0.7 [-0.1, +1.6] | +1.6 [+1.0, +2.2] | +0.018 [+0.007, +0.028] | +0.049 [+0.041, +0.057] |
+| without told | -0.1 [-0.4, +0.2] | +0.1 [-0.1, +0.3] | +0.000 [-0.001, +0.002] | +0.000 [-0.001, +0.001] |
+| without belief | -0.0 [-0.4, +0.3] | -0.1 [-0.3, +0.1] | -0.001 [-0.004, +0.000] | -0.000 [-0.001, +0.001] |
+| without where | +0.1 [-0.3, +0.6] | -0.1 [-0.4, +0.2] | -0.000 [-0.003, +0.002] | +0.001 [-0.001, +0.002] |
+| without stood | +0.4 [-0.2, +0.9] | +0.2 [-0.1, +0.6] | -0.001 [-0.006, +0.005] | +0.018 [+0.014, +0.021] |
+
+**Claims 2 and 3, the motor, after a tenth.** Awake only: the game ignores what a sleeper commands, so what is best there means nothing (seen after the readings). How often it does what is best, in %, and the points it loses when something is taken from it (96 held-out worlds)
+
+|  | old memory (1,452 moments) | recent will do (5,762 moments) | old memory, in nats | recent will do, in nats |
+|---|---:|---:|---:|---:|
+| as it is | 32.7 [30.0, 35.6] | 59.7 [58.2, 61.1] | 2.051 | 1.239 |
+| another world's | +2.1 [+0.0, +4.2] | +4.3 [+3.3, +5.2] | +0.179 [+0.126, +0.241] | +0.143 [+0.122, +0.164] |
+| none | +5.8 [+3.9, +7.7] | +8.5 [+7.3, +9.6] | +0.275 [+0.216, +0.339] | +0.246 [+0.218, +0.271] |
+| last 64 steps | +0.3 [-0.7, +1.4] | +0.5 [+0.0, +1.1] | +0.003 [-0.009, +0.014] | +0.029 [+0.023, +0.035] |
+| without look | -0.2 [-0.7, +0.2] | +0.1 [-0.1, +0.4] | +0.004 [+0.002, +0.006] | -0.001 [-0.003, +0.000] |
+| without sharp | +0.1 [-0.2, +0.5] | +0.1 [-0.1, +0.2] | +0.001 [+0.000, +0.002] | -0.000 [-0.001, +0.001] |
+| without light | -0.3 [-0.8, +0.1] | +0.1 [-0.1, +0.3] | +0.000 [-0.002, +0.003] | +0.004 [+0.002, +0.005] |
+| without moved | +1.9 [+0.7, +3.2] | +3.4 [+2.6, +4.1] | +0.038 [+0.019, +0.059] | +0.099 [+0.089, +0.108] |
+| without command | +1.1 [-0.1, +2.2] | +1.9 [+1.3, +2.5] | +0.023 [+0.007, +0.040] | +0.053 [+0.044, +0.063] |
+| without told | -0.1 [-0.6, +0.4] | +0.1 [-0.1, +0.3] | +0.000 [-0.002, +0.003] | +0.001 [-0.001, +0.002] |
+| without belief | +0.0 [-0.4, +0.4] | -0.0 [-0.2, +0.2] | -0.001 [-0.003, +0.001] | +0.000 [-0.001, +0.002] |
+| without where | -0.1 [-0.7, +0.5] | -0.1 [-0.4, +0.2] | -0.001 [-0.004, +0.003] | +0.001 [-0.001, +0.003] |
+| without stood | +0.3 [-0.5, +1.2] | +0.3 [-0.1, +0.7] | -0.002 [-0.010, +0.006] | +0.020 [+0.016, +0.024] |
 
 **Claims 2 and 3, the motor, after a fifth.** How often it does what is best, in %, and the points it loses when something is taken from it (96 held-out worlds)
 
@@ -54,6 +100,16 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | without where | -0.4 [-1.0, +0.1] | -0.3 [-0.5, -0.1] | +0.000 [-0.003, +0.003] | +0.001 [-0.000, +0.003] |
 | without stood | -0.1 [-0.7, +0.6] | +0.3 [-0.1, +0.7] | +0.009 [+0.002, +0.016] | +0.011 [+0.007, +0.014] |
 
+**The motor's habit, after a tenth** (seen after the readings; awake only). In %: how often it repeats the last command; and how often it does what is best, where that is to repeat it, and where it is something else
+
+|  | old memory: it repeats | old memory: right, best is to repeat (301) | old memory: right, best is another (1,151) | recent will do: it repeats | recent will do: right, best is to repeat (1,634) | recent will do: right, best is another (4,128) |
+|---|---:|---:|---:|---:|---:|---:|
+| what is best | 20.7 |  |  | 28.4 |  |  |
+| as it is | 34.5 [31.6, 37.7] | 71.1 [65.1, 77.1] | 22.7 [19.9, 25.5] | 42.2 [39.7, 44.5] | 89.4 [87.6, 90.9] | 48.0 [46.1, 49.9] |
+| another world's | 35.1 [32.2, 38.4] | 69.1 [63.3, 74.9] | 20.6 [18.3, 22.8] | 43.4 [41.0, 45.6] | 87.9 [85.9, 89.7] | 42.6 [40.9, 44.3] |
+| none | 30.6 [27.7, 33.7] | 57.5 [51.1, 63.9] | 18.9 [16.6, 21.3] | 37.8 [35.7, 39.8] | 75.0 [72.6, 77.4] | 41.8 [40.0, 43.6] |
+| last 64 steps | 34.1 [31.1, 37.4] | 69.8 [63.9, 75.8] | 22.6 [20.0, 25.3] | 40.7 [38.2, 43.1] | 87.0 [84.9, 88.9] | 48.2 [46.2, 50.1] |
+
 **The motor's habit, after a fifth** (seen after the readings; awake only). In %: how often it repeats the last command; and how often it does what is best, where that is to repeat it, and where it is something else
 
 |  | old memory: it repeats | old memory: right, best is to repeat (301) | old memory: right, best is another (1,151) | recent will do: it repeats | recent will do: right, best is to repeat (1,634) | recent will do: right, best is another (4,128) |
@@ -64,15 +120,18 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | none | 28.9 [26.2, 32.1] | 62.5 [56.5, 68.7] | 24.1 [20.9, 27.2] | 35.6 [33.4, 37.7] | 79.3 [77.3, 81.2] | 50.2 [48.2, 52.2] |
 | last 64 steps | 32.2 [29.1, 35.7] | 70.4 [64.0, 77.1] | 25.2 [22.4, 27.9] | 38.9 [36.6, 41.1] | 88.7 [87.1, 90.2] | 54.8 [52.8, 56.8] |
 
-**What each asker's questions lean on,** in % of a question: at the start, after a fifth
+**What each asker's questions lean on,** in % of a question: at the start, after a tenth, after a fifth
 
 | Asker | look | sharp | light | moved | command | told | belief | came | surprised | broken | where | stood | sharpness | recency |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | the denoiser: start | 11 | 9 | 12 | 9 | 7 | 7 | 7 | 11 | 12 | 16 |  |  |  |  |
+| the denoiser: after a tenth | 45 | 20 | 14 | 8 | 5 | 4 | 5 |  |  |  |  |  | 28.0 | 1.46 |
 | the denoiser: after a fifth | 40 | 17 | 10 | 6 | 5 | 3 | 4 | 7 | 5 | 3 |  |  | 30.9 | 2.31 |
 | Mamba: start |  |  | 7 | 16 | 10 | 9 | 12 | 5 | 19 | 23 |  |  |  |  |
+| Mamba: after a tenth |  |  | 9 | 27 | 13 | 20 | 31 |  |  |  |  |  | 17.2 | 0.30 |
 | Mamba: after a fifth |  |  | 6 | 17 | 8 | 12 | 21 | 6 | 21 | 10 |  |  | 22.0 | 0.41 |
 | the motor: start | 10 | 9 | 7 | 7 | 6 | 9 | 8 | 8 | 6 | 8 | 9 | 10 |  |  |
+| the motor: after a tenth | 10 | 10 | 6 | 11 | 19 | 8 | 8 |  |  |  | 13 | 15 | 15.8 | 0.53 |
 | the motor: after a fifth | 8 | 10 | 5 | 8 | 16 | 6 | 7 | 6 | 4 | 3 | 12 | 14 | 15.6 | 0.53 |
 
 **Claim 4, updates 1 to 5000.** Of what an asker's own steps on the shared key gain it, how much another's steps undo, in % (less than nothing: they help)
@@ -82,6 +141,22 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | the denoiser |  | -0.0 [-0.5, 0.4] | -5.8 [-14.5, 1.7] | 1.8 |
 | Mamba | -0.0 [-0.1, 0.2] |  | -6.9 [-30.2, 20.5] | 3.8 |
 | the motor | -0.0 [-0.1, 0.0] | -0.1 [-0.6, 0.2] |  | 31 |
+
+**Claim 5, after a tenth.** Mamba's loss, in thousandths of a nat per step (144 held-out worlds); above zero: worse than today's agent, or a cost
+
+|  | new | today's | new − today's | asking another world's past | asking nothing |
+|---|---:|---:|---:|---:|---:|
+| next reward, early | 215.1 | 216.1 | -1.0 [-2.1, -0.0] | +0.1 [-0.1, +0.2] | -0.0 [-0.3, +0.3] |
+| next reward, late | 211.1 | 212.3 | -1.1 [-2.2, -0.0] | +0.4 [+0.1, +0.7] | +1.2 [+0.9, +1.6] |
+| life's end, early | 11.5 | 11.4 | +0.0 [-0.1, +0.1] | +0.0 [-0.0, +0.0] | +0.0 [-0.0, +0.0] |
+| life's end, late | 13.6 | 13.6 | +0.1 [-0.0, +0.2] | +0.0 [-0.0, +0.0] | -0.0 [-0.0, -0.0] |
+| next reward, step 0 to 64 | 205.3 | 209.6 | -4.3 [-8.4, -0.2] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| next reward, step 64 to 256 | 262.2 | 264.0 | -1.9 [-3.9, +0.1] | -0.2 [-0.7, +0.4] | -0.9 [-1.8, -0.1] |
+| next reward, step 256 to 512 | 205.0 | 205.6 | -0.6 [-2.0, +0.7] | +0.1 [-0.4, +0.6] | -0.6 [-1.3, -0.0] |
+| next reward, step 512 to 1024 | 201.8 | 202.2 | -0.4 [-1.6, +0.8] | +0.2 [-0.0, +0.3] | +0.6 [+0.1, +1.0] |
+| next reward, step 1024 to 1536 | 212.7 | 214.2 | -1.5 [-3.0, +0.0] | +0.2 [-0.1, +0.6] | +0.7 [+0.3, +1.2] |
+| next reward, step 1536 to 2048 | 210.6 | 211.5 | -1.0 [-2.5, +0.4] | +0.2 [-0.1, +0.5] | +0.9 [+0.4, +1.4] |
+| next reward, step 2048 on | 214.1 | 215.1 | -1.0 [-2.5, +0.4] | +0.6 [+0.2, +1.0] | +1.6 [+1.2, +2.1] |
 
 **Claim 5, after a fifth.** Mamba's loss, in thousandths of a nat per step (144 held-out worlds); above zero: worse than today's agent, or a cost
 
@@ -98,6 +173,41 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | next reward, step 1024 to 1536 | 172.5 | 176.6 | -4.1 [-5.9, -2.3] | +1.7 [+0.6, +3.2] | +2.5 [+1.2, +4.0] |
 | next reward, step 1536 to 2048 | 170.4 | 173.2 | -2.8 [-4.4, -1.3] | +1.9 [+0.7, +3.3] | +2.4 [+1.1, +4.0] |
 | next reward, step 2048 on | 173.7 | 176.6 | -2.9 [-4.5, -1.5] | +2.3 [+1.2, +3.7] | +2.2 [+0.9, +3.7] |
+
+**Claim 5 taken apart, after a tenth** (seen after the readings). What it costs the forecast of the next reward to ask something else, or with fields left blank
+
+| Thousandths of a nat per such step | steps | another world's past | asking nothing |
+|---|---:|---:|---:|
+| asleep, late in a world | 35,289 | +1.4 [+0.4, +2.7] | -0.6 [-1.8, +0.5] |
+| something that hits within 2 steps | 50,500 | +0.1 [-0.1, +0.3] | +2.0 [+1.6, +2.5] |
+| doing, placing or making | 37,272 | +0.4 [+0.1, +0.7] | +4.1 [+2.8, +5.5] |
+| walking or waiting | 58,163 | +0.0 [-0.0, +0.0] | -0.1 [-0.2, -0.1] |
+| a life's first sleep, where one tires every 10 steps: all | 5,747 in 14 worlds | +5.5 [+0.7, +11.7] | -8.4 [-13.6, -4.5] |
+| a life's first sleep, where one tires every 10 steps: no earlier life has woken there | 1,539 in 14 worlds | +3.1 [+0.1, +19.5] | +0.2 [-2.8, +6.1] |
+| a life's first sleep, where one tires every 10 steps: 1 or 2 have | 1,541 in 11 worlds | -0.7 [-12.1, +15.8] | -10.8 [-25.0, +1.7] |
+| a life's first sleep, where one tires every 10 steps: 3 or more have | 2,667 in 10 worlds | +10.5 [+4.2, +17.4] | -12.1 [-18.1, -6.5] |
+| a life's first sleep, where one tires every 20 steps: all | 3,401 in 23 worlds | -8.8 [-13.5, -4.9] | -20.7 [-27.8, -14.6] |
+| a life's first sleep, where one tires every 20 steps: no earlier life has woken there | 868 in 23 worlds | -14.4 [-40.7, +0.9] | -25.4 [-57.2, -8.8] |
+| a life's first sleep, where one tires every 20 steps: 1 or 2 have | 913 in 17 worlds | -12.6 [-26.2, -2.2] | -24.4 [-38.1, -12.5] |
+| a life's first sleep, where one tires every 20 steps: 3 or more have | 1,620 in 11 worlds | -3.7 [-7.4, +0.6] | -16.2 [-25.0, -8.4] |
+| a life's first sleep, where one tires every 30 steps (as usual): all | 8,643 in 80 worlds | -0.9 [-2.7, +0.7] | +0.6 [-2.6, +3.4] |
+| a life's first sleep, where one tires every 30 steps (as usual): no earlier life has woken there | 1,959 in 80 worlds | -1.2 [-5.2, +2.6] | +2.4 [-2.4, +7.5] |
+| a life's first sleep, where one tires every 30 steps (as usual): 1 or 2 have | 3,956 in 62 worlds | +0.4 [-1.8, +2.7] | +3.3 [+0.3, +6.5] |
+| a life's first sleep, where one tires every 30 steps (as usual): 3 or more have | 2,728 in 33 worlds | -2.6 [-6.6, +0.3] | -4.7 [-13.3, +2.0] |
+| a life's first sleep, where one tires every 45 steps: all | 1,619 in 15 worlds | +4.6 [+1.2, +9.4] | +20.6 [+9.4, +35.9] |
+| a life's first sleep, where one tires every 45 steps: no earlier life has woken there | 205 in 15 worlds | -0.0 [-9.6, +11.4] | +26.2 [+8.2, +48.6] |
+| a life's first sleep, where one tires every 45 steps: 1 or 2 have | 1,016 in 12 worlds | +5.2 [+1.1, +15.1] | +12.4 [+5.6, +29.2] |
+| a life's first sleep, where one tires every 45 steps: 3 or more have | 398 in 9 worlds | +5.5 [-2.2, +17.0] | +38.9 [+17.8, +53.2] |
+| a life's first sleep, where one tires every 60 steps: all | 1,080 in 12 worlds | +22.5 [+12.0, +37.0] | +46.1 [+31.3, +64.6] |
+| a life's first sleep, where one tires every 60 steps: no earlier life has woken there | 232 in 12 worlds | +23.2 [+9.8, +47.9] | +44.6 [+24.9, +76.2] |
+| a life's first sleep, where one tires every 60 steps: 1 or 2 have | 392 in 11 worlds | +21.9 [+4.7, +52.2] | +41.5 [+20.7, +79.7] |
+| a life's first sleep, where one tires every 60 steps: 3 or more have | 456 in 8 worlds | +22.8 [+11.6, +43.3] | +50.8 [+33.1, +69.2] |
+
+| Nats, at a waking that pays (once in a life) | times | another world's past | asking nothing |
+|---|---:|---:|---:|
+| all | 590 | +0.12 [+0.08, +0.16] | +0.35 [+0.29, +0.41] |
+| the borrowed world's player has already been paid in its present life | 308 | +0.22 [+0.17, +0.28] | +0.39 [+0.32, +0.46] |
+| it hasn't | 282 | -0.00 [-0.04, +0.04] | +0.30 [+0.23, +0.37] |
 
 **Claim 5 taken apart, after a fifth** (seen after the readings). What it costs the forecast of the next reward to ask something else, or with fields left blank
 
@@ -133,3 +243,9 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | all | 590 | +0.60 [+0.44, +0.78] | -0.11 [-0.18, -0.04] |
 | the borrowed world's player has already been paid in its present life | 308 | +1.03 [+0.80, +1.30] | -0.11 [-0.20, -0.02] |
 | it hasn't | 282 | +0.13 [-0.00, +0.27] | -0.11 [-0.19, -0.02] |
+
+**Claim 2, the search for better weights** (as printed by `exam.py`)
+
+```
+
+```

@@ -207,6 +207,7 @@ def run(tag, nt, ne):
     name = tag + f"_{nt}_{ne}_gaze"
     models["model"] = m
     torch.save(models, HERE / "run" / tag / f"selectors_{nt}_{ne}.pt")
+    np.savez_compressed(HERE / "run" / tag / f"choices_{nt}_{ne}.npz", **p)
     result = summaries(b, p) | dict(model=m, train=len(a["t"]), train_games=len(t), temperature=TEMP)
     (HERE / (name + ".json")).write_text(
         json.dumps(result, indent=1, allow_nan=False, default=lambda v: v.tolist()) + "\n"

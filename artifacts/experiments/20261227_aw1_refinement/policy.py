@@ -44,8 +44,10 @@ class Learners:
         self.nets = C.build(cfg, f, kinds, seed, device)
         self.none = cfg["data"]["actions"]
         self.width = cfg["motor"]["entries"]
-        self.context_noise = torch.Generator(device).manual_seed(seed * 1_000_003 + 17)
-        self.samples = torch.Generator(device).manual_seed(seed * 1_000_003 + 71)
+        # Change only initialization in the independent policy replicate.
+        # The sensory and memory draw streams have fixed seeds.
+        self.context_noise = torch.Generator(device).manual_seed(1226 * 1_000_003 + 17)
+        self.samples = torch.Generator(device).manual_seed(1226 * 1_000_003 + 71)
         self.watch = tuple(watch or [0, 1, 2, 3, 8, 9, 10, 11])
         self.hist = {k: {i: None for i in self.watch} for k in self.nets}
         self.labels = 0

@@ -34,3 +34,47 @@ Both image channels contribute. The gap is larger at high signal, +697 millionth
 **First outcome signal.** Late in 144 persistent worlds the true past forecast loss was 0.212166 nats, versus 0.212389 on AP1.5, unresolved. Giving this world a different history cost 0.001304 [0.000664, 0.002061]. 92.5% of that aggregate came from sleep. The first checkpoint is just *before* the consequence and prediction-error channels join. A useful difference between real and foreign histories can already be computed from the other channels. There is no reliable first-checkpoint effect of masking just the new command field.
 
 Correction to my own analysis. The initial action check looked up the field at the unpadded observation index. It failed before reporting any field results on the new model. I corrected it to use the eight leading storage positions and strengthened it to check the entire set of settled entries. Every one of the 60,480 real transitions across the 24 diagnostic worlds had exactly its recorded outgoing action, with no extra settled rows. This affected the separate diagnostic only. [Reward and continuation](outcomes_1_old_1.json) · [Joint prototype](outcomes_1_pilot_1.json) · [Field interventions](demand_new_1_24.json)
+
+## At 5.12M observations
+
+On the full held-out denoising monitor the earlier 13.7% excess over the previous recipe fell to 0.30%. The loss was 0.002148 against 0.002141 for AP1.5. The 25 December joint pilot was still better at 0.002005. The first two stages of the new parent averaged 1.375 and 1.664 seconds per 64-step update away from monitors, against 1.512 and 1.586 for AP1.5 and 2.724 and 2.740 for the original joint pilot. Only the direct engineering replays isolate speed from dropping the motor.
+
+The second candidate (version 1021) scored +0.05560 on vision, +0.03496 on changed reward and +0.04318 on termination relative to uniform. All three improved against the incumbent. It passed the original test. What had **actually collected** that interval's experience was version 396, released at the first checkpoint. That older mixture put a zombie inside the sharp crop on 10.2% of 744,504 awake observations containing one geometrically. The exact opportunity at uniform was 16.6%. With those same fixation preferences applied independently of which image was shown, it was 11.8%. The eye touched the HUD 47.7% of all observations versus 28.6% at uniform. This eye could pass the prediction test before it learned to look at visual threats. [Measured exposure](attention_new_2.json) · [Census protocol](ATTENTION.md)
+
+**Lagging reward forecasts.** On the 144 worlds' uniform recorded histories the new world lost 0.17954 nats late in the game, against 0.17378 for AP1.5 and 0.17090 for the joint prototype. It assigned more probability to unchanged rewards, losing less on the many zero-reward steps, and paid for it when something happened. Swapping the past cost 0.00189 [0.00126, 0.00264] against 0.00005 for AP1.5. Almost all of the swap penalty still came during sleep. The awake penalty, 0.00014 [−0.00003, +0.00030], was unresolved. Greater use of memory and a better prediction are separate tests. [Earlier recipe](outcomes_2_old_2.json) · [Same-age pilot](outcomes_2_pilot_2.json)
+
+**One specific event really comes back.** On the same 24 worlds as at 2.56M, the first Mamba head's top result was the earlier paid wake of the current life on 150 of 196 repeat awakenings, up from 29. Its median effective support conditional on giving an answer was roughly 615 observations in late awake play, 2.2 on those repeats. Withholding just the stored belief hurt those repeats by 0.0689 nats [0.0344, 0.1128]. It also made the first reward of a new life easier to predict. Forcing each question to pick exactly one winner cost 0.188 [0.019, 0.335] nats on the 98 eligible first cases. There was mixed evidence on the settled outgoing command, with a small benefit on repeats, a penalty on first cases and no dependable effect over the late panel. One seed and exploratory subgroups. [Results](demand_new_2_24.json) · [Available fields](DECOMPOSE.md)
+
+### The 5.12M gap is not just a bias toward zero
+
+The nonzero-reward rate late in these worlds was 5.42%. The new forecast averaged 4.79%, the previous recipe 5.71%. Anticipating too few events was real. A second defect was in identifying when the events would happen. For negative rewards, average precision was 0.192 for the new parent, 0.314 for AP1.5 and 0.323 for the joint pilot. This compares all agents on the same **uniform** fixation histories. It does not establish why training created the difference.
+
+| Late reward excess loss over AP1.5, nats | Estimate | Paired interval |
+|---|---:|---:|
+| Event or no event | 0.00335 | 0.00213 to 0.00459 |
+| Remaining loss for amount and sign, averaged over all steps | 0.00241 | 0.00189 to 0.00297 |
+| Total | 0.00576 | 0.00437 to 0.00717 |
+| Total after each agent's event odds are recalibrated on other maps | 0.00532 | 0.00413 to 0.00652 |
+
+The bin decomposition is exact up to numerical precision. The diagnostic calibration fit takes away about 8% of the excess. This does not call for a deployed correction. [Question](CALIBRATION.md) · [All estimates](odds_2.json) · [How the test is being extended to active histories](CONTROLLED_VISION.md)
+
+### When the eye makes a difference
+
+In 32 persistent DEV worlds, 793 distinct moments and 49 possible looks at two resolutions per moment, I replayed two histories. The old visual observations were identical. One version allowed Mamba to retrieve earlier moments, the other removed that route at every step since reset. All decisions used the second checkpoint's deployed head. The test isolates how access to memory influences gaze through the incoming belief. It covers only a single subsequent forecast.
+
+| Sampling rule | Sites | Gain from the chosen distribution over uniform, nats | Gain of real detail over degraded evidence at the same locations |
+|---|---:|---:|---:|
+| Random | 256 | −0.0013 [−0.0072, 0.0039] | +0.0022 [−0.0011, 0.0079] |
+| Changed reward | 256 | +0.0234 [−0.0002, 0.0490] | +0.0551 [0.0334, 0.0794] |
+| Health lost | 256 | +0.0632 [0.0335, 0.0914] | +0.1513 [0.1098, 0.1922] |
+| Termination | 73 | +0.1585 [0.0664, 0.2523] | +0.2747 [0.1709, 0.3860] |
+
+The score is the sum of log probabilities for the next reward and continuation conditional on that reward. The enriched rows overlap, and must not be combined to estimate an average-traffic gain. Removing retrieval changed the most likely look at **0 of 793** moments. Total variation between the look distributions averaged 0.00098 on the random sample. Its effect through the chosen location alone was tiny, −0.000004 nats. This rules out a large effect in this intervention. It tells us little about whether the eye uses its other inputs. On the 73 selected terminations, the *direct and indirect* effects of memory together actually reduced the log score by 0.0527 [0.0184, 0.0870] nats. Access to evidence can hurt a forecast. The ordinary replay and selected counterfactual branch agreed to 0.000007 mean absolute reward score error. [Protocol](EYE_ROUTE.md) · [Detailed paired results](route_2_32.json)
+
+The small gaze response has a positive sensitivity control. On the same 256 ordinary moments, removing the **whole** incoming belief changed the most likely look 10.9% of the time. Blanking the spatial record changed 15.2% and blanking both changed 19.1%. Feeding the same life's eight-step-old belief changed 1.2%. None establishes that flips were useful. The controller can react to history, while the particular contribution of Mamba's external read barely changes the look. [Controls](context_2_32.json)
+
+## At 7.68M
+
+The new G1 monitor was 0.002136 against 0.001852 on AP1.5. The candidate, v1646, improved termination predictions by 0.390 nats and changed-reward predictions by 0.157, yet lost 0.00264 [0.00125, 0.00405] on the ordinary visual score. The allowed visual loss is 0.0002. The rule refused the candidate. The incumbent v1021 stayed in service.
+
+During the preceding 2.56M interval the actual mixture with v1021 included a zombie in 35.7% of 731,937 awake sightings, against 16.7% at random and 16.5% from its own center preferences. This is a real shift from v396's 10.2%, although the historical eye at the same age reached 61.2%. Arrows remained difficult, 13.1% versus 16.5% at random. [The new exposure](attention_new_3.json) · [Earlier exposure](attention_old_3.json)

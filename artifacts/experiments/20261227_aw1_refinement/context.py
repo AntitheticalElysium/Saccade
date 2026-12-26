@@ -27,6 +27,7 @@ assert J.M is E.M is M and J.TR is TR
 assert G.resolve() != S.resolve()
 MODE = json.loads((S / "decision.json").read_text())["settings"]
 ACTORS = ("packed", "carry", "split", "late")
+EXPANDED = ACTORS + ("parallel", "carry_direct", "split_skip", "early")
 DIR = HERE / "run"
 
 
@@ -113,6 +114,7 @@ __all__ = [
     "ROOT",
     "save",
     "ACTORS",
+    "EXPANDED",
     "DIR",
     "G",
     "S",

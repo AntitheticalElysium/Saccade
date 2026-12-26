@@ -75,7 +75,9 @@ def sweep(m, cfg, mo, tape, t, check=0):
     # Its prior is computed entirely before looking. The masked training
     # protocol is also checked afterwards by exact common-batch replay.
     features, dm, src, carry = pilot.before(m, cfg, tape, None, t, a)
-    plan = first[0][0, 0, 0].clone()
+    population = first[0][0, 0].float().clone()
+    plan = population[0]
+    choice = mo.out(mo.norm(first[0][0, 0, 0])).float().softmax(-1)
     ref = full.logits[0, j].clone()
     pdrift = float((plan - full.plan[0, j, 0]).abs().max())
     del seen, bank, full
@@ -140,6 +142,8 @@ def sweep(m, cfg, mo, tape, t, check=0):
     res = dict(
         features=features.half(),
         intent=plan.float(),
+        population=population,
+        proposal=choice,
         belief=loc.before[0, 0].float(),
         logits=score.float(),
         fix=torch.tensor(index),

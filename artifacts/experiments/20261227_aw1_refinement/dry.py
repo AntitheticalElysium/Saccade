@@ -17,6 +17,7 @@ from context import (
     BASE,
     np,
     ACTORS,
+    EXPANDED,
     REVIEW,
     fingerprint,
     save,
@@ -144,16 +145,17 @@ def inspect_actors(learners, net, cfg, a, bank):
                     torch.testing.assert_close(first.plan, prior[0], atol=0, rtol=0)
                     torch.testing.assert_close(first.final, post, atol=0, rtol=0)
             out[name] = float(err)
-            assert err > 1e-7
+            assert (err == 0) if name == "early" else (err > 1e-7)
     return out
 
 
-def main(age):
+def main(age, expand=False):
+    variants = EXPANDED if expand else ACTORS
     ref()
     net, cfg = sample(age)
     f = net.denoiser.place.fields
     src = build(D.load_split(cfg)["train"], 1, 8, 10, cfg)
-    test = Learners(net, cfg, 6, watch=(0,), device="cpu")
+    test = Learners(net, cfg, 6, watch=(0,), device="cpu", kinds=variants)
     for mo in test.nets.values():
         mo.entries = 160
     rows = []
@@ -172,14 +174,14 @@ def main(age):
             impact = inspect_actors(test, net, cfg, side, bank)
     assert zero == fingerprint(net.state_dict())
     assert all(p.grad is None for p in net.parameters())
-    assert all(max(z["scores"][k][2] for z in rows) > 0.0 for k in ACTORS)
+    assert all(max(z["scores"][k][2] for z in rows) > 0.0 for k in variants)
     assert all(p.requires_grad for p in f.parameters())
     buf = io.BytesIO()
     torch.save(test.state(), buf)
     mark = fingerprint(test.state())
     del test
     buf.seek(0)
-    new = Learners(net, cfg, 6, watch=(0,), device="cpu")
+    new = Learners(net, cfg, 6, watch=(0,), device="cpu", kinds=variants)
     new.load(torch.load(buf, map_location="cpu", weights_only=False))
     assert mark == fingerprint(new.state())
     result = dict(
@@ -191,10 +193,10 @@ def main(age):
         unchanged_world=zero,
         offers=160,
     )
-    save(f"dry_{age}", result)
+    save(f"dry_{age}" + ("_expanded" if expand else ""), result)
     assert not torch.cuda.is_initialized()
     print("OK", impact, flush=True)
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 0, "--expanded" in sys.argv)

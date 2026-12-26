@@ -23,6 +23,7 @@ from context import (
     identity,
     fingerprint,
     ACTORS,
+    EXPANDED,
     save,
 )
 from lessons import build, lesson
@@ -102,7 +103,7 @@ class Trial:
             run = data["aw1"]
             assert run["parent"] == self.hash and self.extra == run["code"]
             assert run["micro"] == self.micro and run["budget"] == settings.budget
-            assert len(ACTORS) == 4
+            assert tuple(run["actors"]) == (EXPANDED if settings.expanded else ACTORS)
         torch.manual_seed(1)
         d = cfg["data"]
         self.n = d["streams"]
@@ -133,9 +134,12 @@ class Trial:
         self.bank.load(data["place"])
         self.st = data["state"].copy()
         self.carry, self.cache, self.record = to_device([data[k] for k in ("carry", "cache", "record")], dev)
-        self.learner = Learners(m, cfg, settings.budget)
+        self.learner = Learners(
+            m, cfg, settings.budget, seed=settings.init, kinds=EXPANDED if settings.expanded else ACTORS
+        )
         self.count = 0 if self.start_fresh else data["aw1"]["turn"]
         self.digest = "0" * 64 if self.start_fresh else data["aw1"]["tape_sha256"]
+        self.lessons = "0" * 64 if self.start_fresh else data["aw1"]["lesson_sha256"]
         assert self.st["update"] == TERMINAL + self.count
         assert self.st["frames"] == 25600000 + self.count * 16 * S
         assert self.st["frames"] < 28160000
@@ -180,6 +184,8 @@ class Trial:
             proof=proof,
             labels=self.learner.labels,
             tape=self.digest,
+            lessons=self.lessons,
+            init=settings.init,
             utc=utc(),
             eye=[self.ctrl.labelled, self.ctrl.version, self.ctrl.served_version],
             code=self.extra,
@@ -215,6 +221,7 @@ class Trial:
             c, self.tape, (*self.carry[:-1], past), self.cache, self.record, st["frames"], st["update"]
         )
         del past
+        self.lessons = fingerprint([self.lessons, *[c[k] for k in ("episode", "ts", "action", "reward")], y])
         self.digest = fingerprint(
             [self.digest, *[c[k] for k in ("episode", "ts", "action", "reward", "fixation")], y]
         )
@@ -279,6 +286,7 @@ class Trial:
             eye=(self.ctrl.labelled, self.ctrl.version, self.ctrl.served_version),
             peak=torch.cuda.max_memory_allocated() / 2**30,
             digest=self.digest,
+            lessons=self.lessons,
             elapsed=time.monotonic() - start,
             utc=utc(),
             **actors,
@@ -317,15 +325,18 @@ class Trial:
             aw1=dict(
                 turn=self.count,
                 micro=self.micro,
+                actors=tuple(self.learner.nets),
                 learners=self.learner.state(),
                 tape_sha256=self.digest,
+                lesson_sha256=self.lessons,
+                init=self.opt.init,
                 parent=self.hash,
                 code=self.extra,
                 budget=self.opt.budget,
                 log_bytes=table(self.folder).stat().st_size,
             ),
         )
-        assert shutil.disk_usage(self.folder).free > 1.6 * 2**30
+        assert shutil.disk_usage(self.folder).free > (2.0 if self.opt.expanded else 1.6) * 2**30
         write_blob(ck, self.folder / "latest.pt")
         print(utc(), "saved", self.count, (self.folder / "latest.pt").stat().st_size, flush=True)
         if self.count == self.opt.budget:
@@ -336,7 +347,7 @@ class Trial:
             snap["actors"] = ck["aw1"]["learners"]["agents"]
             snap["origin"] = {k: v for k, v in ck["aw1"].items() if k != "learners"}
             snap["origin"]["labels"] = self.learner.labels
-            assert shutil.disk_usage(dst).free > 400 * 2**20
+            assert shutil.disk_usage(dst).free > (760 if self.opt.expanded else 500) * 2**20
             write_blob(snap, dst / "actors.pt")
             for f in [
                 *self.folder.glob("restore_*.json"),
@@ -350,6 +361,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("tag")
     p.add_argument("--budget", required=True, type=int)
+    p.add_argument("--init", type=int, default=1226, choices=(1226, 3319))
+    p.add_argument("--expanded", action="store_true")
     p.add_argument("--stop", type=int)
     p.add_argument("--micro", type=int, default=2)
     p.add_argument("--verify-only", action="store_true")

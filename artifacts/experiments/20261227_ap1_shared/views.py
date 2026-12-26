@@ -18,15 +18,19 @@ from paired import load, cuts, scene, ci, bootstrap, totals
 WORLDS = np.linspace(0, 143, 24, dtype=int)
 
 
+def worlds(n):
+    return np.arange(144) if n == 144 else WORLDS[:n]
+
+
 def scores(dev, role, age, n):
     if dev == "archive":
         assert age in (1, 2) and role in ("old", "pilot")
         ref = load("craftax", age, "places", other=role == "old")
-        return ref["rows"][np.isin(ref["rows"][:, 0], WORLDS[:n])].astype(float)
+        return ref["rows"][np.isin(ref["rows"][:, 0], worlds(n))].astype(float)
     folder = R / f"spatial_{dev}_{role}_{age}"
-    assert 0 < n <= len(WORLDS)
+    assert 0 < n <= len(WORLDS) or n == 144
     rows = []
-    for idx in WORLDS[:n]:
+    for idx in worlds(n):
         with np.load(folder / f"{idx:03d}.npz") as tape:
             v = tape["rows"].astype(float)
             assert np.all(v[:, 0] == idx) and np.isfinite(v).all()
@@ -59,11 +63,11 @@ def run(left, right, n=24):
     np.testing.assert_array_equal(x[:, :3], y[:, :3])
     z = np.load(REVIEW / "craftax_cells.npz")
     labels = z["rows"]
-    labels = labels[np.isin(labels[:, 0], WORLDS[:n])]
+    labels = labels[np.isin(labels[:, 0], worlds(n))]
     np.testing.assert_array_equal(x[:, :3], labels[:, :3])
     c = dict(zip(z["names"].tolist(), labels.T))
     groups = cuts("craftax", c) | {"returns": np.isin(c["kind"], [1, 2, 3])}
-    out = dict(left=left, right=right, worlds=WORLDS[:n], groups={})
+    out = dict(left=left, right=right, worlds=worlds(n), groups={})
     for name, mask in groups.items():
         if mask.sum() < 30 or np.unique(x[mask, 0]).size < 3:
             continue
@@ -88,7 +92,7 @@ def run(left, right, n=24):
             continue
         # Resample visible and returning cells from the same world together.
         masks = (groups["current"], groups[q])
-        ids = np.searchsorted(WORLDS[:n], x[:, 0])
+        ids = np.searchsorted(worlds(n), x[:, 0])
         w = bootstrap(n)
 
         def weighted(a, on):

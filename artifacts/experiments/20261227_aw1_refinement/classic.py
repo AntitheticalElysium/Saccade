@@ -125,7 +125,7 @@ def summarize(t):
     )
 
 
-def validate(n):
+def validate(n, batches=4):
     start = time.monotonic()
     sim = simulator(n)
     rp, jax, init, tick = sim
@@ -148,7 +148,7 @@ def validate(n):
     assert result["max_pixel"] <= 1
     print("exact slots", len(batch), L, result["max_pixel"], round(time.monotonic() - start, 2), flush=True)
     fresh = {}
-    for b in range(4):
+    for b in range(batches):
         tape = keys(jax, b, n)
         sample = trial(sim, tape[0], tape[1:], reference=True, seed=b)
         fresh[b] = summarize(sample)
@@ -226,6 +226,6 @@ def real(tag, name="matched", batches=1, n=16, chooser=None):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "verify":
-        validate(int(a[1]))
+        validate(*map(int, a[1:]))
     else:
         real(a[0], a[1], int(a[2]), int(a[3]), a[4] if len(a) > 4 else None)

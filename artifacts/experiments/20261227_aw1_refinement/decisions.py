@@ -9,7 +9,9 @@ sys.path.insert(0, str(HERE.parent / "20261226_memory_review"))
 from paired import estimate
 
 ARMS = ("packed", "carry", "split", "late")
+EXPANDED = ARMS + ("parallel", "carry_direct", "split_skip", "early")
 PAIRS = [(1, 0), (2, 3), (2, 0), (0, 3), (1, 3)]
+EXTRAS = [(4, 0), (1, 4), (5, 1), (6, 2), (6, 1), (2, 5), (1, 7), (3, 7)]
 
 
 def gather(base, n):
@@ -17,7 +19,7 @@ def gather(base, n):
     which = set()
     for i in np.linspace(0, 143, n, dtype=int):
         with np.load(base / f"{i:03d}.npz") as x:
-            assert int(x["world"]) == i and tuple(x["arms"]) == ARMS
+            assert int(x["world"]) == i and tuple(x["arms"]) in (ARMS, EXPANDED)
             which.add(str(x["parent"]))
             data = {k: x[k] for k in x.files if k not in ("world", "arms", "parent")}
         assert np.isfinite(data["agent"]).all()
@@ -34,7 +36,7 @@ def stats(x):
     avg = logits - logits.max(-1, keepdims=True)
     logp = avg - np.log(np.exp(avg).sum(-1, keepdims=True))
     choice = logits.argmax(-1)
-    assert choice.shape == (len(logits), 4, 3)
+    assert choice.shape in ((len(logits), 4, 3), (len(logits), 8, 3))
     forecast = x["prob"][:, None, None, :]
     ce = -np.sum(forecast * logp, axis=-1)
     entropy = -(forecast * np.log(forecast.clip(1e-300))).sum(-1)
@@ -86,6 +88,10 @@ def run(tag, n=24, steps=8):
     base = HERE / "run" / tag / f"panel_{n}_{steps}"
     x, key = gather(base, n)
     s = stats(x)
+    summarize(tag, n, steps, x, key, s)
+
+
+def summarize(tag, n, steps, x, key, s):
     groups = dict(
         all=x["keep"],
         old=x["keep"] & (x["need"] == 0),
@@ -98,25 +104,26 @@ def run(tag, n=24, steps=8):
         first_life=x["keep"] & (x["life"] == 0),
         other_life=x["keep"] & (x["life"] > 0),
     )
-    result = dict(file=key, worlds=n, commands=len(x["keep"]), groups={})
+    variants = ARMS if s["nll"].shape[1] == 4 else EXPANDED
+    result = dict(file=key, worlds=n, commands=len(x["keep"]), groups={}, variants=variants)
     for name, on in groups.items():
         worlds = x["world"][on]
         if on.sum() < 15 or len(np.unique(worlds)) < 4:
             continue
         byarm = {}
-        for j, a in enumerate(ARMS):
+        for j, a in enumerate(variants):
             use = [
                 k
                 for k in s
-                if a != "late"
+                if a not in ("early", "late")
                 or k not in ("early_nll", "early_right", "revision_nats", "revision_correct", "changes")
             ]
             byarm[a] = dict(zip(use, estimate([s[k][on, j] for k in use], worlds)))
         pairs = {}
-        for i, j in PAIRS:
+        for i, j in PAIRS + ([] if variants == ARMS else EXTRAS):
             use = ["nll", "accuracy", "teacher_kl", "mode", "memory_nats", "memory_expected"]
             v = [s[k][on, i] - s[k][on, j] for k in use]
-            pairs[ARMS[i] + "_minus_" + ARMS[j]] = dict(zip(use, estimate(v, worlds)))
+            pairs[variants[i] + "_minus_" + variants[j]] = dict(zip(use, estimate(v, worlds)))
         result["groups"][name] = dict(n=int(on.sum()), worlds=len(np.unique(worlds)), agents=byarm, contrasts=pairs)
         if name in ("all", "old", "recent"):
             print(

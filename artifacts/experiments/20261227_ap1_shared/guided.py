@@ -91,14 +91,14 @@ def draw(end=None):
             ax.text(
                 ix[1],
                 ix[0],
-                f"{arr[ix] * 100:.0f}",
+                f"{arr[ix] * 100:.0f}%",
                 ha="center",
                 va="center",
-                size=8,
+                size=7.5,
                 weight="bold",
                 color="white" if arr[ix] > 0.25 * upper else TEXT,
             )
-        ax.set_xlabel(f"Window {row['phase']}   ·   HUD {row['hud']:.1%}", color=GREY, size=10, labelpad=7)
+        ax.set_xlabel(f"Interval {row['phase']}   ·   HUD {row['hud']:.1%}", color=GREY, size=10, labelpad=7)
     fig.text(
         0.06,
         0.405,
@@ -115,7 +115,7 @@ def draw(end=None):
         ax.plot(x, y(old, "rate"), "o--", c=OLD, label="AP1.5", lw=1.8, ms=4)
         ax.plot(x, y(new, "same_centers"), ":", c="#BD642E", label="Same centers, unrelated scene", lw=2)
         ax.plot(x, y(new, "rate"), "o-", c=NEW, label="New", lw=2.5, ms=4)
-        limit = max(y(new, "rate").max(), y(old, "rate").max()) * 1.22
+        limit = max(y(new, "rate").max(), y(old, "rate").max()) * 1.37
         ax.set_ylim(0, max(30, limit))
         ax.set_xticks(x)
         ax.set_xlim(0.75, end + 0.25)
@@ -131,7 +131,7 @@ def draw(end=None):
     fig.text(
         0.06,
         0.032,
-        "Horizontal axis shows training interval. Awake observations only. Coverage measures a geometric opportunity to see, not recognition or successful play.",
+        "Curves use awake observations. A crop covering a creature tells us the eye had a chance to see it. The agent may still miss it.",
         color=GREY,
         size=9,
     )

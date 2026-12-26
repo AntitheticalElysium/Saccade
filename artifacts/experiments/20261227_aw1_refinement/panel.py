@@ -14,6 +14,7 @@ from context import (
     np,
     REVIEW,
     ACTORS,
+    EXPANDED,
     DIR,
     save,
     identity,
@@ -36,7 +37,9 @@ def read(tag, device="cuda"):
     assert cfg == stage.config()
     m = M.M0(cfg).to(device).eval().requires_grad_(False)
     m.load_state_dict(ck["model"])
-    heads = C.build(cfg, m.denoiser.place.fields, ACTORS, 1226, device)
+    variants = tuple(ck["actors"])
+    assert variants in (ACTORS, EXPANDED)
+    heads = C.build(cfg, m.denoiser.place.fields, variants, 1226, device)
     for k, net in heads.items():
         net.load_state_dict(ck["actors"][k])
         net.entries = KLOOK
@@ -192,10 +195,10 @@ def grade(tag, n=24, count=8):
             offsets = windows(L, int(i), count)
             score = np.concatenate([predict(nets, m, cfg, w, store, int(a)) for a in offsets])
             tests = tile(col, (offsets[:, None] + np.arange(SKIP, LENGTH)).flatten())
-            assert score.shape == (len(tests["t"]), 4, 3, 17)
+            assert score.shape == (len(tests["t"]), len(nets), 3, 17)
             assert not np.any(tests["keep"] & (tests["action"] >= 17))
             with fn.with_suffix(".tmp").open("wb") as g:
-                np.savez_compressed(g, **tests, agent=score, arms=list(ACTORS), world=int(i), parent=wsum)
+                np.savez_compressed(g, **tests, agent=score, arms=list(nets), world=int(i), parent=wsum)
             fn.with_suffix(".tmp").replace(fn)
             del w, store
             print(

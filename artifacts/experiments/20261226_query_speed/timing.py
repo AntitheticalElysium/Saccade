@@ -365,7 +365,12 @@ class Trial:
         self.inloop = False
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats()
-        with tempfile.TemporaryDirectory(dir=DIR / "run", prefix="trial-") as out, variants.install(self.mode), hooks(g.profile):
+        no_expert=contextlib.nullcontext()
+        if "world" in variants.flags(self.mode):
+            import world_only
+            no_expert=world_only.without_teacher()
+            self.info["expert_access_disabled"]=True
+        with tempfile.TemporaryDirectory(dir=DIR / "run", prefix="trial-") as out, variants.install(self.mode), hooks(g.profile),no_expert:
             self.trainer()(cfg, 1, Path(out), updates=g.ck * 2500 + g.n, steps=g.steps, checkpoints=False, log_every=1)
         assert len(self.rows) == g.n
         s = g.skip

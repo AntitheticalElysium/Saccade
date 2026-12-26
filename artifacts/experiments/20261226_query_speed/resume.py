@@ -86,9 +86,9 @@ def execute(mode, root, n):
     torch.cuda.set_per_process_memory_fraction(0.85)
     with install(mode):
         if "world" in mode.split("+"):
-            from world_only import trainer
+            from world_only import trainer,without_teacher
 
-            trainer(on_loaded)(cfg, 1, root, updates=n, log_every=1)
+            with without_teacher():trainer(on_loaded)(cfg, 1, root, updates=n, log_every=1)
         else:
             TR.p1(cfg, 1, root, updates=n, log_every=1)
 

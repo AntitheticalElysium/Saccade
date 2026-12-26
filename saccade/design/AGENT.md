@@ -464,8 +464,8 @@ much age matters. No write strength, no forget gate.
 
 **Checked** (`20261222_memory_canonical`): on Codex's trained weights and 768 steps of two persistent worlds, the
 canonical code gives the same addresses, matches and keys, reads and outputs within 0.3%, and the full gradient within
-0.5% (bf16 rounding). **Untested:** learning from scratch, dreams, and quality over the full run. All the evidence above
-comes from continuations of world 1.
+0.5% (bf16 rounding). The evidence above comes from continuations of world 1; AP1.5 then learned this memory from scratch
+(`20261222_persistent_corpus/AP15_READINGS.md`). **Untested:** dreams.
 
 **What earlier forms taught** (each in its experiment folder):
 - **One fetch shared by the whole frame drifts to recent frames,** whatever trains it, because most cells need the last few
@@ -488,7 +488,13 @@ comes from continuations of world 1.
 **Deferred:**
 - **When storage has to scale:** compress or drop entries by how much the readers used them (EYE_AND_MEMORY.md). A new entry
   only where the stored one predicts badly: 97.3% of cell writes re-sight a stored place, but only 7.6% repeat its token.
-- **The agent's own read of memory,** off-screen places included, so that "where was water" can be retrieved.
+
+**One way of asking** (agreed 12-25, the user; an arm until a whole agent has learned to live with it). A memory, a question and an answer are the same kind of
+thing: an experience, some of whose parts are filled. A part is a field, and a field is whatever one of the agent's organs delivers, so nobody chooses the parts. Every
+asker (the denoiser, Mamba since 12-26, the motor, later the eye and the value) compares like with like in one shared key, sets how much each part counts, and keeps its own contents. A goal is
+an experience with blanks, so there is no goal query. The form and its reasons: [EYE_AND_MEMORY.md](EYE_AND_MEMORY.md#one-way-of-asking-agreed-25-december-the-user); the
+test: `20261225_grown_together/PLAN.md`. A first motor on a frozen maze world (`20261224_maze_motor`) used its memory to find what was asked for and lost its games by not
+keeping to a decision.
 
 ## Decision 7: the fast channel, adapting in context (undecided)
 
@@ -595,12 +601,12 @@ missions. It is the lifetime judge's protocol with natural changes instead of ed
 
 | Decision | Status | Built |
 |---|---|---|
-| 1. The choice faculty | Agreed 11-22; motor tokens' form 12-17 | The look token as a readout |
+| 1. The choice faculty | Agreed 11-22; motor tokens' form 12-17; how they ask memory 12-25 (decision 6) | The look token as a readout; a first motor in an arm, trained once on a frozen maze world |
 | 2. Dreaming | Agreed 11-22 / 11-23; reopened with AL1 for learning from dreams | No |
 | 3. How each part learns | Agreed 11-23; AP1's recipe (item 7); AW1 written and deferred (item 8) | AP1: the world and the eye |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Memory | This form 12-22 | Yes; not trained from scratch yet |
+| 6. Memory | This form 12-22; one way of asking agreed 12-25 | The form of 12-22: trained from scratch in Craftax (AP1.5) and, in 3D, on the mazes. One way of asking: no |
 | 7. The fast channel | Undecided | No |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

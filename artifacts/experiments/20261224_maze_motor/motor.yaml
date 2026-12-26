@@ -1,0 +1,53 @@
+# The first motor for a camera world: every number, each with its source. "small motors" = 20261225_free_questions, the four small motors of 25 December;
+# AW1 = saccade/design/AGENT.md decision 3 item 8; "working" = a declared starting value.
+
+world:
+  checkpoint: artifacts/saccade_ap1_maze/p1_world1/ckpt_10.pt   # the finished maze world (20261222_maze_3d/RESULTS.md) and the eye it released, both frozen (DESIGN.md 8.2)
+
+motor:
+  width: 256                    # AW1: the world's own, so that it can read the world's keys, with
+  heads: 4                      # its heads,
+  mlp_hidden: 172               # a quarter of its MLP,
+  gate: 0.1                     # and its blocks' gates a little open from the start (Codex, 20261220_aw1_campaign/net.py)
+  tokens: 8                     # small motors
+  ask:                          # one read of the store, at the first layer of each of the world's four pairs: where the denoiser reads
+    width: 128                  # small motors, as all of this block unless said otherwise
+    heads: 4
+    waves: [1.5, 3, 6, 12, 24, 48]            # metres: the periods in which a place from here is written
+    far: 95.                    # metres: beyond, a cell shows no surface (the sky)
+    care: [0., 0.25, 1., 4.]    # how much a head minds that looks are alike, at the start: none to much (gains of 0 to 64 on a cosine)
+    enough: 0.7                 # the likeness as good as nothing remembered, at the start
+    situation: 16               # the shared code in which two situations are compared: as wide as a look's; working
+  goal_depths: [90, 110, 130, 150]            # the depth codes of the plain picture (20261224_maze_motor/picture.py)
+
+lessons:
+  streams: 16                   # as the world's training, spread over the game's length from the start; half of them read its own games first (DESIGN.md 8.3)
+  own_share: 0.5
+  steps: 64                     # the world's shorter chunk
+  rows_at_once: 2               # streams per backward pass (6 GB card)
+  entries: 5120                 # memories drawn per lesson; in use, all of them (small motors)
+  gpu_share: 0.6                # of the card, at most: 3.4 GB, and
+
+own_games:                      # Saccade plays, the teacher says what it would have done (DAgger, Ross et al. 2011, with beta = 0 after the recorded games)
+  games: 12                     # at a time, in 6 processes
+  steps: 1000                   # as the recorded games. Its commands are drawn there: an untrained motor's likeliest is to stand still. Scored games: the likeliest
+  every: 100                    # updates between two rounds: a round is played beside the lessons, and is over before they are; working
+  reads: 3                      # of each game: once as it was lived, then asked again; working. They fill 70% of its streams, about a third of all lessons
+  gpu_share: 0.3                # 1.7 GB for the player: neither can crowd the other out
+  first_seed: 20000000          # fresh mazes, apart from every other set (the official ones start at 9,000,000)
+
+optimizer:                      # AdamW, small motors
+  lr: 1.0e-3
+  betas: [0.9, 0.98]
+  weight_decay: 0.01
+  warmup: 0.05                  # of the updates; then a cosine to zero
+  grad_clip: 1.0
+  updates: 3000                 # 3 million lessons, one pass over the recorded games' half; working, to be set with the measured time
+
+judge:
+  first_seed: 9000000           # the official mazes that the scripted players played (20261224_maze_score)
+  mazes: 24
+  at_once: 12                   # as many as fit: 24 large mazes would need 5.5 GB of the card and 14 GB of RAM
+  workers: 12                   # simulator processes: one maze each
+  memories: 2000000             # read at once: 1 GB. The judge has the card to itself
+  steps: {9: 1000, 15: 4000}    # the official lengths

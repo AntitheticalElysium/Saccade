@@ -1,0 +1,16 @@
+719496 decisions: the thing in view   3.2%, noticed before and out of view  68.3%, never noticed  28.5%
+
+The thing is out of view (491149); median distance 13 m, last seen 142 steps ago
+  straight at it is the right command               49.9%
+  the way matters: walls make the command another    50.1%
+  forgetting where it is after 64 steps changes it    35.9%
+  forgetting the walls after 64 steps changes it       6.9%
+  of those last seen over 64 steps ago ( 73.3% of them): the place changes it  48.9%, the walls   9.2%
+
+The thing was never noticed (205215)
+  forgetting the walls and searched squares after 64 steps changes it  10.8%
+    steps 0-100:   0.8% of 59034
+    steps 100-300:   9.1% of 73492
+    steps 300-1000:  20.6% of 72689
+
+Things that look alike: the two closest colours of a maze are 0.30 apart (median; RGB, 0 to 1), under 0.1 in 0% of the 120 mazes, under 0.2 in 0%

@@ -1,0 +1,22 @@
+What the plan's numbers rest on. All of it read from agents already finished; nothing trained.
+
+1. How long an update takes (both runs' own logs, artifacts/saccade_ap15 and saccade_ap1_maze, p1_world1/log.jsonl; median)
+   Craftax 1.52 s per 1,024 frames over the first fifth, at most 4.01 GiB. A fifth (5,000 updates) with the motor's 0.58 s: 2.9 h. From there to the end: 11.0 h
+   mazes   2.16 s per 1,024 frames over the first fifth, at most 4.09 GiB. A fifth (5,000 updates) with the motor's 0.58 s: 3.8 h. From there to the end: 15.5 h
+
+2. The motor's own part (motor_time.py)
+   per 1,024 lessons: the frozen world and its eye 0.82 s, the motor 0.58 s; at most 2.19 GiB
+
+3. How early memory shows in Craftax: AP1.5's checkpoints, python -m saccade.eval.memory CHECKPOINT OUT 48 (the end: all 144 worlds).
+   The error of a place's code, and how much larger it is with the memory emptied (errors of different checkpoints are not comparable: the codes change)
+   after a tenth  out of view for more than 8 steps, this life   0.0046    10.2 times larger without (+- 1.8)   1138 cells
+   after a tenth  seen only in an earlier life                   0.0054    10.4 times larger without (+- 1.5)   3203 cells
+   after a fifth  out of view for more than 8 steps, this life   0.0044    12.3 times larger without (+- 1.8)   1138 cells
+   after a fifth  seen only in an earlier life                   0.0053    11.0 times larger without (+- 1.3)   3203 cells
+   at the end     out of view for more than 8 steps, this life   0.0069     8.4 times larger without (+- 0.7)   3157 cells
+   at the end     seen only in an earlier life                   0.0070     7.5 times larger without (+- 0.5)   10036 cells
+
+4. How strongly today's Craftax world prefers the newest sighting (recency.py): the change of a sighting's score when its age is multiplied by e
+   blending heads:      -0.27 [-0.87, +0.23]   -0.63 [-1.18, -0.14]      (median, 10th and 90th percentiles; 192,000 questions, ages 8 to 2,048)
+   newest-first heads:  -0.51 [-1.59, -0.04]   -0.01 [-0.25, +0.26]
+   by search (../20261225_one_recall/monitor.txt): -30 for "what stands there now?", -1 for "how does it look now?"

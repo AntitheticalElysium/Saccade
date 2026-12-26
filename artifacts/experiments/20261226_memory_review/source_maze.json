@@ -1,0 +1,360 @@
+{
+ "earlier1": {
+  "path": "artifacts/saccade_ap1_maze/p1_world1/ckpt_01.pt",
+  "zip_dir": "03ad66dbcb10118a559a8e54b3e17722da8286160f1de26762582358122171a6",
+  "train_commit": "970dd5aae866d5e2257786a96dc84995915b7fdf",
+  "seed": 1,
+  "check": {
+   "source_sha256": {
+    "count": 9,
+    "mismatch": [
+     "artifacts/experiments/20261222_maze_3d/saccade/train.py"
+    ]
+   },
+   "inputs_sha256": {
+    "count": 0,
+    "mismatch": []
+   },
+   "manifest_sha256": {
+    "count": 1,
+    "mismatch": []
+   },
+   "restored_in_memory": {
+    "artifacts/experiments/20261222_maze_3d/saccade/train.py": true
+   }
+  },
+  "torch": "2.13.0+cu130",
+  "step": 2500,
+  "frames": 2560000
+ },
+ "pilot1": {
+  "path": "artifacts/saccade_asking_maze/p1_world1/ckpt_01.pt",
+  "zip_dir": "9059f74e7fc67addd2a93cb3f4d56105a2ccf0e844544c5d225ed8156222d510",
+  "train_commit": "8a624b0eb036253369684592511cec8a98c9554e",
+  "seed": 1,
+  "check": {
+   "source_sha256": {
+    "count": 12,
+    "mismatch": []
+   },
+   "inputs_sha256": {
+    "count": 0,
+    "mismatch": []
+   },
+   "manifest_sha256": {
+    "count": 1,
+    "mismatch": []
+   },
+   "restored_in_memory": {}
+  },
+  "torch": "2.13.0+cu130",
+  "step": 2500,
+  "frames": 2560000,
+  "grad": {
+   "look": {
+    "elements": 544,
+    "nz": 544,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.00011730489752937808,
+    "scale": [
+     1.0000852394405495,
+     1.0001265172256482,
+     1.0001420316212508
+    ]
+   },
+   "sharp": {
+    "elements": 2080,
+    "nz": 2080,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 9.798469160145634e-05,
+    "scale": [
+     1.0001020465523578,
+     1.0002671277626667,
+     1.0003461519506067
+    ]
+   },
+   "light": {
+    "elements": 144,
+    "nz": 144,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.00023279644847025964,
+    "scale": [
+     1.0000429517433145,
+     1.000075140349027,
+     1.0000856570542536
+    ]
+   },
+   "moved": {
+    "elements": 64,
+    "nz": 64,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.00028682921513625576,
+    "scale": [
+     1.000034860600605,
+     1.0000534436408268,
+     1.000067858487776
+    ]
+   },
+   "command": {
+    "elements": 128,
+    "nz": 128,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.0002645820163884871,
+    "scale": [
+     1.000037795707326,
+     1.0001460209926882,
+     1.0001812540829225
+    ]
+   },
+   "told": {
+    "elements": 64,
+    "nz": 64,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.00020699694941074193,
+    "scale": [
+     1.0000483054202545,
+     1.0000656879234766,
+     1.0000729494080909
+    ]
+   },
+   "belief": {
+    "elements": 4112,
+    "nz": 4112,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.0005599573108413308,
+    "scale": [
+     1.0000178572050018,
+     1.0000329041758858,
+     1.0000361159630835
+    ]
+   },
+   "came": {
+    "elements": 48,
+    "nz": 0,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 1.0,
+    "median": 0.0,
+    "scale": null
+   },
+   "surprised": {
+    "elements": 4128,
+    "nz": 0,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 1.0,
+    "median": 0.0,
+    "scale": null
+   },
+   "broken": {
+    "elements": 144,
+    "nz": 0,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 1.0,
+    "median": 0.0,
+    "scale": null
+   }
+  },
+  "validated": true
+ },
+ "earlier2": {
+  "path": "artifacts/saccade_ap1_maze/p1_world1/ckpt_02.pt",
+  "zip_dir": "f8f40346cb32b23acbf72868c940e1ff53e60785ec637eefd91c984056e4fc1d",
+  "train_commit": "91ee94275f161c57baa5c0508807156a8dd24fb7",
+  "seed": 1,
+  "check": {
+   "source_sha256": {
+    "count": 9,
+    "mismatch": [
+     "artifacts/experiments/20261222_maze_3d/saccade/train.py"
+    ]
+   },
+   "inputs_sha256": {
+    "count": 0,
+    "mismatch": []
+   },
+   "manifest_sha256": {
+    "count": 1,
+    "mismatch": []
+   },
+   "restored_in_memory": {
+    "artifacts/experiments/20261222_maze_3d/saccade/train.py": true
+   }
+  },
+  "torch": "2.13.0+cu130",
+  "step": 5000,
+  "frames": 5120000
+ },
+ "pilot2": {
+  "path": "artifacts/saccade_asking_maze/p1_world1/ckpt_02.pt",
+  "zip_dir": "0211d9d0dfcd2d32a7fcb7dfddf94f7c9f8c226d4d54ce4f1dc5156c4659ca85",
+  "train_commit": "8a624b0eb036253369684592511cec8a98c9554e",
+  "seed": 1,
+  "check": {
+   "source_sha256": {
+    "count": 12,
+    "mismatch": []
+   },
+   "inputs_sha256": {
+    "count": 0,
+    "mismatch": []
+   },
+   "manifest_sha256": {
+    "count": 1,
+    "mismatch": []
+   },
+   "restored_in_memory": {}
+  },
+  "torch": "2.13.0+cu130",
+  "step": 5000,
+  "frames": 5120000,
+  "grad": {
+   "look": {
+    "elements": 544,
+    "nz": 544,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.00030398921178630855,
+    "scale": [
+     1.000032892900045,
+     1.000109388718115,
+     1.0001289859635027
+    ]
+   },
+   "sharp": {
+    "elements": 2080,
+    "nz": 2080,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 9.434768281407471e-05,
+    "scale": [
+     1.0001059819920541,
+     1.0003238361054914,
+     1.0004643484740185
+    ]
+   },
+   "light": {
+    "elements": 144,
+    "nz": 144,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.0003212994307106381,
+    "scale": [
+     1.0000311213656756,
+     1.00004420477623,
+     1.000046570150933
+    ]
+   },
+   "moved": {
+    "elements": 64,
+    "nz": 64,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.0004409175043582052,
+    "scale": [
+     1.0000226777774341,
+     1.0000373160008256,
+     1.0000384684363948
+    ]
+   },
+   "command": {
+    "elements": 128,
+    "nz": 128,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.0003531616204451651,
+    "scale": [
+     1.0000283132935415,
+     1.0001426434316323,
+     1.0001714919368119
+    ]
+   },
+   "told": {
+    "elements": 64,
+    "nz": 64,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.0009543770220342055,
+    "scale": [
+     1.0000104897408253,
+     1.0000196081197286,
+     1.0000249894048618
+    ]
+   },
+   "belief": {
+    "elements": 4112,
+    "nz": 4112,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.001438961876897296,
+    "scale": [
+     1.0000069487595242,
+     1.000012158540686,
+     1.000014002334535
+    ]
+   },
+   "came": {
+    "elements": 48,
+    "nz": 32,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.3333333333333333,
+    "median": 0.00010823806721127596,
+    "scale": [
+     1.0000526788744808,
+     1.0001615269634012,
+     1.0001937779255674
+    ]
+   },
+   "surprised": {
+    "elements": 4128,
+    "nz": 4128,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 1.6508139302480596e-07,
+    "scale": [
+     1.0605697685878455,
+     1.1588993082213177,
+     1.1918732624246047
+    ]
+   },
+   "broken": {
+    "elements": 144,
+    "nz": 144,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.00020100771971236496,
+    "scale": [
+     1.00004992291244,
+     1.0000936380445855,
+     1.0001250679160119
+    ]
+   }
+  },
+  "validated": true
+ }
+}

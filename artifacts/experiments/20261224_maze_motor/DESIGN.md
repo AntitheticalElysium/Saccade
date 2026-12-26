@@ -1,7 +1,7 @@
 # A motor that asks its memory, and an eye that learns what looks are worth
 
 **For:** the user and Codex, to discuss. 24 December 2026; section 3 rewritten on the 25th after the user's question ("is there a more general principle?") and [Codex's review](../20261224_maze_motor_review/RESULTS.md).
-Built so far: the teacher, and small motors to test the principle ([20261225_free_questions](../20261225_free_questions/PLAN.md)). It is the first AW1 for a camera world.
+Built so far: the teacher, small motors to test the principle ([20261225_free_questions](../20261225_free_questions/PLAN.md)), and the motor itself, for review and untrained ([PLAN.md](PLAN.md)). It is a pilot of AW1's new half, the motor. In AW1 itself the world and the eye go on learning beside it; here both are frozen.
 
 ## 1. Why the eye and motor queries failed in Craftax
 
@@ -149,11 +149,13 @@ By maze it goes from 0.71 to 0.98, lowest where none of the looks drawn mattered
 ## 7. Steps and cost
 
 1. **Done:** the teacher's lessons on the recorded games.
-2. **Build the motor** with the general read, in an arm, for review. World frozen, as Codex also advises.
-3. **Train it on two kinds of lessons from the start:** the recorded games, and its own, labelled by the teacher as it plays (24 games of 1,000 steps take 5 minutes). Section 3 shows why the first kind isn't enough. The GPU time will be measured on the real motor before any launch: my "about 2 hours" was not.
+2. **Built, for review** ([PLAN.md](PLAN.md)): the motor with the general read, in an arm. World frozen, as Codex also advises.
+3. **Train it on two kinds of lessons from the start:** the recorded games, and its own, labelled by the teacher as it plays. Section 3 shows why the first kind isn't enough. Measured on the real motor, once made fast: about 1¾ hours.
 4. Play, judge, discuss. AL1 isn't needed.
 
-## 8. To decide
+## 8. Decided
+
+The user agreed to the first three on the 25th. The fourth stands as proposed.
 
 1. **The principle of section 3:** one read, questions that nobody assigns, a goal written as an experience with blanks. It replaces the two questions and the view from above.
 2. **World frozen** for this first motor (my advice, and Codex's), or learning alongside as planned for AW1.

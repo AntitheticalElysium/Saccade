@@ -1,0 +1,364 @@
+{
+ "earlier1": {
+  "path": "artifacts/saccade_ap15/p1_world1/ckpt_01.pt",
+  "zip_dir": "a0159494ace156a5e24a5590231e5dc8656a59589eb3d4f42c228777dfc2faaa",
+  "train_commit": "25bae8b3793b281d6d6ebf283c524ae5fdb320f9",
+  "seed": 1,
+  "check": {
+   "source_sha256": {
+    "count": 8,
+    "mismatch": [
+     "saccade/model.py",
+     "saccade/train.py"
+    ]
+   },
+   "inputs_sha256": {
+    "count": 3,
+    "mismatch": []
+   },
+   "manifest_sha256": {
+    "count": 2,
+    "mismatch": []
+   },
+   "restored_in_memory": {
+    "saccade/model.py": true,
+    "saccade/train.py": true
+   }
+  },
+  "torch": "2.13.0+cu130",
+  "step": 2500,
+  "frames": 2560000
+ },
+ "pilot1": {
+  "path": "artifacts/saccade_asking_craftax/p1_world1/ckpt_01.pt",
+  "zip_dir": "dbd2603a3e1bcf582a0901f3596e849f670b2951bfcd111750d8fee69de3feba",
+  "train_commit": "a947e94705e8b36e8b39b3f71c185ba7aff9203c",
+  "seed": 1,
+  "check": {
+   "source_sha256": {
+    "count": 11,
+    "mismatch": []
+   },
+   "inputs_sha256": {
+    "count": 3,
+    "mismatch": []
+   },
+   "manifest_sha256": {
+    "count": 2,
+    "mismatch": []
+   },
+   "restored_in_memory": {}
+  },
+  "torch": "2.13.0+cu130",
+  "step": 2500,
+  "frames": 2560000,
+  "grad": {
+   "look": {
+    "elements": 544,
+    "nz": 544,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.0001243738295027896,
+    "scale": [
+     1.0000803947833183,
+     1.0001382630016458,
+     1.000153768783764
+    ]
+   },
+   "sharp": {
+    "elements": 2080,
+    "nz": 2080,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 8.512483370005578e-05,
+    "scale": [
+     1.0001174627832659,
+     1.0001811319136622,
+     1.0002374599302315
+    ]
+   },
+   "light": {
+    "elements": 144,
+    "nz": 144,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.0001951723662468475,
+    "scale": [
+     1.0000512318644392,
+     1.00006558409134,
+     1.0000703538397542
+    ]
+   },
+   "moved": {
+    "elements": 48,
+    "nz": 48,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.0005060661877402328,
+    "scale": [
+     1.0000197821521275,
+     1.0000399849234753,
+     1.0000445087251277
+    ]
+   },
+   "command": {
+    "elements": 304,
+    "nz": 304,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.0009099888120270372,
+    "scale": [
+     1.0000109880503145,
+     1.0000208971046887,
+     1.0000241363627835
+    ]
+   },
+   "told": {
+    "elements": 4880,
+    "nz": 4880,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.0002627302014433552,
+    "scale": [
+     1.0000380580534955,
+     1.0000589074478816,
+     1.0000815493086548
+    ]
+   },
+   "belief": {
+    "elements": 4112,
+    "nz": 4112,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 0.0,
+    "median": 0.0003906138631035431,
+    "scale": [
+     1.0000255981697617,
+     1.0000342326686904,
+     1.000037651320285
+    ]
+   },
+   "came": {
+    "elements": 48,
+    "nz": 0,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 1.0,
+    "median": 0.0,
+    "scale": null
+   },
+   "surprised": {
+    "elements": 4128,
+    "nz": 0,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 1.0,
+    "median": 0.0,
+    "scale": null
+   },
+   "broken": {
+    "elements": 144,
+    "nz": 0,
+    "eps": 1e-08,
+    "step": 2500,
+    "fraction_below": 1.0,
+    "median": 0.0,
+    "scale": null
+   }
+  },
+  "validated": true
+ },
+ "earlier2": {
+  "path": "artifacts/saccade_ap15/p1_world1/ckpt_02.pt",
+  "zip_dir": "d2dcd3e88c4936c30b53668c5ac19010178328d656af90830b0653509f0bfe48",
+  "train_commit": "25bae8b3793b281d6d6ebf283c524ae5fdb320f9",
+  "seed": 1,
+  "check": {
+   "source_sha256": {
+    "count": 8,
+    "mismatch": [
+     "saccade/model.py",
+     "saccade/train.py"
+    ]
+   },
+   "inputs_sha256": {
+    "count": 3,
+    "mismatch": []
+   },
+   "manifest_sha256": {
+    "count": 2,
+    "mismatch": []
+   },
+   "restored_in_memory": {
+    "saccade/model.py": true,
+    "saccade/train.py": true
+   }
+  },
+  "torch": "2.13.0+cu130",
+  "step": 5000,
+  "frames": 5120000
+ },
+ "pilot2": {
+  "path": "artifacts/saccade_asking_craftax/p1_world1/ckpt_02.pt",
+  "zip_dir": "7930365b4be54d2c60204dcca45eec03d9ec61e8a8e5f542a24f52f9178e761c",
+  "train_commit": "a947e94705e8b36e8b39b3f71c185ba7aff9203c",
+  "seed": 1,
+  "check": {
+   "source_sha256": {
+    "count": 11,
+    "mismatch": []
+   },
+   "inputs_sha256": {
+    "count": 3,
+    "mismatch": []
+   },
+   "manifest_sha256": {
+    "count": 2,
+    "mismatch": []
+   },
+   "restored_in_memory": {}
+  },
+  "torch": "2.13.0+cu130",
+  "step": 5000,
+  "frames": 5120000,
+  "grad": {
+   "look": {
+    "elements": 544,
+    "nz": 544,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 8.657392422801752e-05,
+    "scale": [
+     1.0001154966691836,
+     1.000156366445453,
+     1.000188352969568
+    ]
+   },
+   "sharp": {
+    "elements": 2080,
+    "nz": 2080,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.00010154448075486131,
+    "scale": [
+     1.0000984691710961,
+     1.0001784173637547,
+     1.000241147254146
+    ]
+   },
+   "light": {
+    "elements": 144,
+    "nz": 144,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.00018994097366184154,
+    "scale": [
+     1.0000526427417435,
+     1.0000839418376717,
+     1.0000911092412115
+    ]
+   },
+   "moved": {
+    "elements": 48,
+    "nz": 48,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.0005229151604784836,
+    "scale": [
+     1.000019121659883,
+     1.000035437154755,
+     1.0000384745470654
+    ]
+   },
+   "command": {
+    "elements": 304,
+    "nz": 304,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.0008298443787113607,
+    "scale": [
+     1.0000120492887343,
+     1.000021830679253,
+     1.0000267197623587
+    ]
+   },
+   "told": {
+    "elements": 4880,
+    "nz": 4880,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.00026044979293575433,
+    "scale": [
+     1.0000383912763269,
+     1.0000639113794567,
+     1.0000882555712494
+    ]
+   },
+   "belief": {
+    "elements": 4112,
+    "nz": 4112,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.0002744690491620112,
+    "scale": [
+     1.000036430337062,
+     1.0000462911744024,
+     1.00004990779471
+    ]
+   },
+   "came": {
+    "elements": 48,
+    "nz": 48,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.00011120224884335724,
+    "scale": [
+     1.0000899728385928,
+     1.000572900861636,
+     1.0007859341753766
+    ]
+   },
+   "surprised": {
+    "elements": 4128,
+    "nz": 4128,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.09205426356589147,
+    "median": 2.272542800313797e-08,
+    "scale": [
+     1.4399723637498552,
+     2.1565556665858727,
+     2.4960695897713134
+    ]
+   },
+   "broken": {
+    "elements": 144,
+    "nz": 144,
+    "eps": 1e-08,
+    "step": 5000,
+    "fraction_below": 0.0,
+    "median": 0.00013941025611097604,
+    "scale": [
+     1.000071723614179,
+     1.0001234195087398,
+     1.0001295346201111
+    ]
+   }
+  },
+  "validated": true
+ }
+}

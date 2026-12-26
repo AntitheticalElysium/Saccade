@@ -1,0 +1,141 @@
+{
+ "train9": {
+  "games": 1440,
+  "opportunities": 4320000,
+  "labels": 4319112,
+  "hidden25": 3616849,
+  "hidden0": 3443792,
+  "goaldiff": 1212931,
+  "goalsall": 1439704,
+  "matches": 586154,
+  "actions": 1440000,
+  "cmd_change": 720421,
+  "cmd_pairs": 1438560,
+  "reward_offset": 12109,
+  "rewards": 16068
+ },
+ "train15": {
+  "games": 1440,
+  "opportunities": 8640000,
+  "labels": 8639004,
+  "hidden25": 5952737,
+  "hidden0": 5796745,
+  "goaldiff": 1273379,
+  "goalsall": 1439834,
+  "matches": 584095,
+  "actions": 1440000,
+  "cmd_change": 711192,
+  "cmd_pairs": 1438560,
+  "reward_offset": 7151,
+  "rewards": 9499
+ },
+ "monitor9": {
+  "games": 24,
+  "opportunities": 72000,
+  "labels": 72000,
+  "hidden25": 60455,
+  "hidden0": 57588,
+  "goaldiff": 20815,
+  "goalsall": 24000,
+  "matches": 9660,
+  "actions": 24000,
+  "cmd_change": 12245,
+  "cmd_pairs": 23976,
+  "reward_offset": 196,
+  "rewards": 267
+ },
+ "monitor15": {
+  "games": 24,
+  "opportunities": 144000,
+  "labels": 144000,
+  "hidden25": 100696,
+  "hidden0": 98348,
+  "goaldiff": 21279,
+  "goalsall": 24000,
+  "matches": 9363,
+  "actions": 24000,
+  "cmd_change": 12004,
+  "cmd_pairs": 23976,
+  "reward_offset": 121,
+  "rewards": 151
+ },
+ "dev9": {
+  "games": 48,
+  "opportunities": 144000,
+  "labels": 143877,
+  "hidden25": 120358,
+  "hidden0": 114562,
+  "goaldiff": 40402,
+  "goalsall": 47959,
+  "matches": 19652,
+  "actions": 48000,
+  "cmd_change": 24486,
+  "cmd_pairs": 47952,
+  "reward_offset": 394,
+  "rewards": 508
+ },
+ "dev15": {
+  "games": 48,
+  "opportunities": 288000,
+  "labels": 287700,
+  "hidden25": 196285,
+  "hidden0": 191074,
+  "goaldiff": 41599,
+  "goalsall": 47950,
+  "matches": 19859,
+  "actions": 48000,
+  "cmd_change": 23556,
+  "cmd_pairs": 47952,
+  "reward_offset": 252,
+  "rewards": 333
+ },
+ "probe9": {
+  "games": 120,
+  "opportunities": 360000,
+  "labels": 359781,
+  "hidden25": 302109,
+  "hidden0": 287723,
+  "goaldiff": 100108,
+  "goalsall": 119927,
+  "matches": 48870,
+  "actions": 120000,
+  "cmd_change": 59819,
+  "cmd_pairs": 119880,
+  "reward_offset": 1011,
+  "rewards": 1318
+ },
+ "probe15": {
+  "games": 120,
+  "opportunities": 720000,
+  "labels": 719496,
+  "hidden25": 491149,
+  "hidden0": 478681,
+  "goaldiff": 104599,
+  "goalsall": 119916,
+  "matches": 48619,
+  "actions": 120000,
+  "cmd_change": 58803,
+  "cmd_pairs": 119880,
+  "reward_offset": 617,
+  "rewards": 806
+ },
+ "audit": {
+  "all": {
+   "n": 119916,
+   "num": 24950,
+   "frac": 0.20806231028386538
+  },
+  "known": {
+   "n": 72630,
+   "num": 0,
+   "frac": 0.0
+  },
+  "search": {
+   "n": 47286,
+   "num": 24950,
+   "frac": 0.5276403163727107
+  },
+  "any": 110881,
+  "any_total": 720000
+ }
+}

@@ -1,7 +1,7 @@
 # Saccade · The eye, memory and belief
 
 Designed by the user and Claude, tested by Codex, canonical in `saccade/` ([AGENT.md](AGENT.md) decision 6 gives the exact
-form). It has not been trained from scratch yet: the next AP1 does that.
+form). AP1.5 learned it from scratch in Craftax (22 December) and, with places in 3D, another agent did on the mazes (24 December).
 
 ## Memory in one paragraph
 
@@ -29,9 +29,8 @@ how much an entry's age matters, is decided by each reader. No game fact or rule
    codes it used then. It is lossy and improves as the encoders improve. Entries are not rebuilt when weights
    change: a world's store lives for about 40–80 training updates, and reads that kept their original keys worked.
    Exact raw data stays in the corpus and the simulator logs, for training and evaluation, outside the agent.
-3. **One interface, many questions.** Every consumer reads the same entries and learns its own query, key and value
-   projections. Keys are per consumer: one shared address made predictions at changed places 13.4% worse (12-20
-   pilot). The similarity a reader uses can differ by job (below).
+3. **One interface, many questions.** Every consumer reads the same entries, asks its own questions and keeps its own
+   contents. Today each also has its own key; the agreed form gives them one ([below](#one-way-of-asking-agreed-25-december-the-user)).
 4. **Learned, never ruled.** What is found, how recent it should be and what it means are learned through existing
    objectives. No new training signal, recall task, game fact or recency rule enters the agent.
 5. **Legible from the first read.** A read learns its output side first, so its first, diffuse reads must already
@@ -176,6 +175,60 @@ A capability enters `saccade/` once an arm shows that it costs nothing, within a
 isn't needed, and that it can be used when the need exists. It does not have to show that current data needs it.
 An explicit graph between entries, selective writes and a separate search are hypotheses for AL1 and the rover.
 
+## One way of asking (agreed 25 December, the user)
+
+> **A memory, a question and an answer are the same kind of thing: an experience, some of whose parts are filled.**
+
+It becomes canonical once a whole agent has learned to live with it ([the test](../../artifacts/experiments/20261225_grown_together/PLAN.md)). Until then the
+readers described above stay.
+
+**A part is a field, and a field is whatever one of the agent's organs delivers** (the user). Nobody chooses the parts. Each sense, the agent's own motion, its command, what
+came of it, how that surprised, its belief: one field each, in the code that organ already gives. A new organ adds a field to every memory, a blank to every question and a weight to
+every asker. Older memories hold a blank there. A blank matches nothing.
+
+| | Fields today |
+|---|---|
+| **Of each thing in view** | its look; its sharp look, where the eye was; where it is |
+| **Of the moment** | the light; where I stood and faced; my motion; my command; what came of it (reward, ending); **what surprised** (what came, less what I had foreseen: 26 December, the user); what my body or the instruction says (Craftax's display, the mazes' colour); my belief; when |
+
+**One operation.**
+
+```text
+score(memory) = sharpness · Σ share(part) · likeness(question's part, memory's part) − recency · log(age)
+what comes back = the memories, each counting for softmax(score)          how strong the match was = log Σ exp(score)
+```
+
+- **One key for everyone.** Like is compared with like, field by field. Codes are compared by their cosine, in two learned views each; places by how near they are, at several scales.
+  The views belong to the memory and are the same for every asker.
+- **The asker's own,** set at each moment from its own state: what each part holds (what is present, what it wishes for, or nothing), how much each part counts (the shares add up to 1),
+  how sharp the choice is, and how much recency matters. That covers direction, one match or a blend, and "the newest".
+- **Its contents are its own,** as each area of the cortex keeps its own ([Gershman, Fiete & Irie 2025](https://arxiv.org/abs/2501.02950v2)).
+- **The answer is an experience too:** it can be asked again, by the same asker or heard by another. Several questions at once show where memory disagrees.
+- **Shortcuts for speed change nothing of the form.** The world asks "this very spot" of the few memories that show it.
+- **Mamba asks too** (26 December, the user), in place of its blended read, its own key and the notes it had to learn to write. It asks all the earlier moments of its world. A question that
+  holds nothing blends the whole past: with what surprised, that is December's best memory of a world's rules (`20261223_memory_read`, `20261223_own_errors`), and several weights on recency are its
+  several spans. A share on the situation asks "in moments like this one". What to take from a moment is learned when it is read, so no lesson travels back in time.
+- **No wall between kinds of evidence.** The old split, spatial questions for the denoiser and contextual ones for Mamba, lives on in which memories each one searches (its own spot; its whole
+  world) and in what it gets back. It is not imposed on what a question may hold: the motor needs both kinds in the mazes, and "when the ground looked like this, how much did I slip?" crosses it.
+  Whether the split appears by itself is read in the test.
+
+**Why.**
+- **The brain** seems to have one operation and many questions: theories of recall, recognition and categorisation arrived at it separately. It keeps apart other *learners* that ask nothing
+  (habits, regularities). Any element of an event brings back the others, in any direction. Sources, and what was read of each: [RESULTS.md](../../artifacts/experiments/20261225_one_recall/RESULTS.md).
+- **Six askers of ours can live with it,** each with four to seven weights (`20261225_one_recall`, nothing trained). Every direction has its asker: the motor finds what it wants in the mazes 76% of the
+  time asking from outside, 73% from inside, 84% from both. No rule made for one asker did noticeably better.
+- **Fields do as well as parts chosen by hand** (`20261225_grown_together/fields.txt`): nothing lost in Craftax, by any asker. In the mazes the motor loses 5 points with one comparison per field, 1 with two.
+- **Others do the same.** A search engine whose records are fields, their scores added with weights that the question sets, beat its rivals; with fixed weights it got 23% fewer first answers right
+  ([mFAR, Li et al. 2025](https://arxiv.org/abs/2410.20056), paper and code). A model of how people learn categories finds what each dimension is worth by gradient descent on its own errors
+  ([ALCOVE, Kruschke 1990](https://papers.nips.cc/paper_files/paper/1990/hash/8fe0093bb30d6f8c31474bd0764e6ac0-Abstract.html)).
+
+**What it replaces:** the world's mixed key and its two kinds of heads, Mamba's key, addresses and learned notes, the motor's separate comparisons of looks and of situations, and every choice
+of parts by hand.
+
+**Not known, and what the test is for:** whether an agent learns these weights by itself, and whether askers disturb each other through the shared views (in December a common address, added to every reader's own,
+cost the world 13% on places that had changed: `20261220_joint_init`). Not in the test: rival memories kept apart, how many times to ask, who else hears an answer
+([the programme](../../artifacts/experiments/20261225_way_of_asking/PLAN.md), phases 4 to 6), and the cost of a question over a very long life.
+
 ## Experience
 
 Use persistent Classic worlds. Terrain, plants, laws and time survive respawn. Reset all transient
@@ -210,7 +263,7 @@ including later lives for sensory prediction. Motor returns end at death.
 
 ## How we decide
 
-**What is known.** All of it comes from continuations of world 1; each line's numbers are in its folder.
+**What continuations of world 1 taught;** each line's numbers are in its folder.
 
 | Question | Answer | Source |
 |---|---|---|
@@ -222,15 +275,18 @@ including later lives for sensory prediction. Motor returns end at death.
 | Does Mamba's read need an age term? | No (under 0.03% of its loss). The denoiser's does: 2.7 points on changed places | `20261221_memory_runtime` |
 | Does the canonical code match the tested one? | Within 0.3% on outputs, 0.5% on gradients | `20261222_memory_canonical` |
 
-**What is not known:** learning from scratch, dreams, recall of a particular event, quality and time on the persistent corpus,
-whether the echo grows over a full run, and rare bad draws at sleep onset.
+**Learned from scratch** (AP1.5, one seed; `20261222_persistent_corpus/AP15_READINGS.md`): places seen only in an earlier life are redrawn with 7 times less error than without
+memory; ground that had changed before the agent left is drawn right 91% of the time, against 67% for world 1; sleep onsets aren't harmed. Mamba's read is used, but hardly for what is
+particular to a world. On the mazes, places long out of view are redrawn with 3.5 times less error than without memory (`20261222_maze_3d/RESULTS.md`).
 
-**What the next AP1 must show.** At every checkpoint, the store intact, emptied, and cut to the present life:
+**What is not known:** dreams, recall of a particular event by the belief, whether the echo grows over a full run.
+
+**What any new form must show.** At its checkpoints, the store intact, emptied, and cut to the present life:
 - **the world:** places that changed, places behind obstructions, sleep onsets, ordinary frames;
 - **the belief:** the forecast of outcomes across lives, under each law;
 - **the cost** in time, and an exact resume.
 
-**After it:**
+**Later:**
 - **Memory and gaze.** Change the earlier memory and measure the next look. Change that look and measure its later benefit
   through the actual write and read.
 
@@ -238,7 +294,7 @@ Predeclare tests and controls. Keep learning and scoring separate. A supplied an
 an artificial comparison can locate a failure. State exactly what remains untested. Stop to discuss
 findings that challenge the design.
 
-Then compare the integrated AP1 from scratch with world 1. AW1 adds imitation and measures acuity
+AW1 adds imitation and measures acuity
 (sharp versus blurred at the same position) and allocation (two different sharp looks), initially with
 zero action weight in eye learning. AL1 tests independent decisions, return and qualified dream practice.
 

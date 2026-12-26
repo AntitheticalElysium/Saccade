@@ -1,0 +1,2429 @@
+{
+ "summary": {
+  "dev": {
+   "n": 96,
+   "any_active": 3,
+   "any_conflict": 2,
+   "conflicting": [
+    {
+     "kind": "dev",
+     "id": 3,
+     "g": 2,
+     "j": 6,
+     "own": 0,
+     "redrawn": [
+      1,
+      2
+     ],
+     "mask": 4,
+     "contact": 0,
+     "conflict": [
+      0,
+      1
+     ]
+    },
+    {
+     "kind": "dev",
+     "id": 82,
+     "g": 4,
+     "j": 21,
+     "own": 2,
+     "redrawn": [
+      2,
+      3
+     ],
+     "mask": 4,
+     "contact": 0,
+     "conflict": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "probe": {
+   "n": 48,
+   "any_active": 0,
+   "any_conflict": 0,
+   "conflicting": []
+  }
+ },
+ "rows": [
+  {
+   "kind": "probe",
+   "id": 0,
+   "g": 132,
+   "j": 1,
+   "own": 3,
+   "redrawn": [
+    3,
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 2,
+   "g": 132,
+   "j": 5,
+   "own": 2,
+   "redrawn": [
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 5,
+   "g": 132,
+   "j": 11,
+   "own": 2,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 7,
+   "g": 132,
+   "j": 15,
+   "own": 1,
+   "redrawn": [
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 10,
+   "g": 132,
+   "j": 21,
+   "own": 0,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 12,
+   "g": 133,
+   "j": 0,
+   "own": 5,
+   "redrawn": [
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 15,
+   "g": 133,
+   "j": 6,
+   "own": 2,
+   "redrawn": [
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 17,
+   "g": 133,
+   "j": 10,
+   "own": 1,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 20,
+   "g": 133,
+   "j": 16,
+   "own": 0,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 22,
+   "g": 133,
+   "j": 20,
+   "own": 3,
+   "redrawn": [
+    5,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 25,
+   "g": 134,
+   "j": 3,
+   "own": 5,
+   "redrawn": [
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 27,
+   "g": 134,
+   "j": 7,
+   "own": 0,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 30,
+   "g": 134,
+   "j": 13,
+   "own": 3,
+   "redrawn": [
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 32,
+   "g": 134,
+   "j": 17,
+   "own": 5,
+   "redrawn": [
+    4,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 35,
+   "g": 134,
+   "j": 23,
+   "own": 1,
+   "redrawn": [
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 37,
+   "g": 135,
+   "j": 2,
+   "own": 5,
+   "redrawn": [
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 40,
+   "g": 135,
+   "j": 8,
+   "own": 3,
+   "redrawn": [
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 43,
+   "g": 135,
+   "j": 14,
+   "own": 4,
+   "redrawn": [
+    5,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 45,
+   "g": 135,
+   "j": 18,
+   "own": 0,
+   "redrawn": [
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 48,
+   "g": 136,
+   "j": 1,
+   "own": 3,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 50,
+   "g": 136,
+   "j": 5,
+   "own": 5,
+   "redrawn": [
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 53,
+   "g": 136,
+   "j": 11,
+   "own": 0,
+   "redrawn": [
+    4,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 55,
+   "g": 136,
+   "j": 15,
+   "own": 1,
+   "redrawn": [
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 58,
+   "g": 136,
+   "j": 21,
+   "own": 5,
+   "redrawn": [
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 60,
+   "g": 137,
+   "j": 0,
+   "own": 3,
+   "redrawn": [
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 63,
+   "g": 137,
+   "j": 6,
+   "own": 0,
+   "redrawn": [
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 65,
+   "g": 137,
+   "j": 10,
+   "own": 4,
+   "redrawn": [
+    4,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 68,
+   "g": 137,
+   "j": 16,
+   "own": 3,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 70,
+   "g": 137,
+   "j": 20,
+   "own": 2,
+   "redrawn": [
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 73,
+   "g": 138,
+   "j": 3,
+   "own": 3,
+   "redrawn": [
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 75,
+   "g": 138,
+   "j": 7,
+   "own": 1,
+   "redrawn": [
+    5,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 78,
+   "g": 138,
+   "j": 13,
+   "own": 3,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 81,
+   "g": 138,
+   "j": 19,
+   "own": 3,
+   "redrawn": [
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 83,
+   "g": 138,
+   "j": 23,
+   "own": 0,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 86,
+   "g": 139,
+   "j": 4,
+   "own": 0,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 88,
+   "g": 139,
+   "j": 8,
+   "own": 3,
+   "redrawn": [
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 91,
+   "g": 139,
+   "j": 14,
+   "own": 3,
+   "redrawn": [
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 93,
+   "g": 139,
+   "j": 18,
+   "own": 5,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 96,
+   "g": 140,
+   "j": 1,
+   "own": 1,
+   "redrawn": [
+    3,
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 98,
+   "g": 140,
+   "j": 5,
+   "own": 2,
+   "redrawn": [
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 101,
+   "g": 140,
+   "j": 11,
+   "own": 1,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 103,
+   "g": 140,
+   "j": 15,
+   "own": 2,
+   "redrawn": [
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 106,
+   "g": 140,
+   "j": 21,
+   "own": 5,
+   "redrawn": [
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 108,
+   "g": 141,
+   "j": 0,
+   "own": 4,
+   "redrawn": [
+    2,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 111,
+   "g": 141,
+   "j": 6,
+   "own": 5,
+   "redrawn": [
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 113,
+   "g": 141,
+   "j": 10,
+   "own": 0,
+   "redrawn": [
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 116,
+   "g": 141,
+   "j": 16,
+   "own": 0,
+   "redrawn": [
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0
+   ]
+  },
+  {
+   "kind": "probe",
+   "id": 119,
+   "g": 141,
+   "j": 22,
+   "own": 3,
+   "redrawn": [
+    3,
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 0,
+   "g": 2,
+   "j": 0,
+   "own": 0,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 1,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 1,
+   "g": 2,
+   "j": 2,
+   "own": 1,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 2,
+   "g": 2,
+   "j": 4,
+   "own": 2,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 3,
+   "g": 2,
+   "j": 6,
+   "own": 0,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 4,
+   "contact": 0,
+   "conflict": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 4,
+   "g": 2,
+   "j": 8,
+   "own": 2,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 5,
+   "g": 2,
+   "j": 10,
+   "own": 0,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 6,
+   "g": 2,
+   "j": 12,
+   "own": 1,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 7,
+   "g": 2,
+   "j": 14,
+   "own": 1,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 8,
+   "g": 2,
+   "j": 16,
+   "own": 1,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 9,
+   "g": 2,
+   "j": 18,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 10,
+   "g": 2,
+   "j": 20,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 11,
+   "g": 2,
+   "j": 22,
+   "own": 1,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 12,
+   "g": 3,
+   "j": 1,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 13,
+   "g": 3,
+   "j": 3,
+   "own": 1,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 14,
+   "g": 3,
+   "j": 5,
+   "own": 0,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 15,
+   "g": 3,
+   "j": 7,
+   "own": 1,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 16,
+   "g": 3,
+   "j": 9,
+   "own": 2,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 17,
+   "g": 3,
+   "j": 11,
+   "own": 2,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 18,
+   "g": 3,
+   "j": 13,
+   "own": 2,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 19,
+   "g": 3,
+   "j": 15,
+   "own": 0,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 20,
+   "g": 3,
+   "j": 17,
+   "own": 2,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 21,
+   "g": 3,
+   "j": 19,
+   "own": 1,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 22,
+   "g": 3,
+   "j": 21,
+   "own": 2,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 23,
+   "g": 3,
+   "j": 23,
+   "own": 1,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 24,
+   "g": 4,
+   "j": 0,
+   "own": 1,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 25,
+   "g": 4,
+   "j": 2,
+   "own": 0,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 26,
+   "g": 4,
+   "j": 4,
+   "own": 2,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 27,
+   "g": 4,
+   "j": 6,
+   "own": 0,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 28,
+   "g": 4,
+   "j": 8,
+   "own": 2,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 29,
+   "g": 4,
+   "j": 10,
+   "own": 1,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 30,
+   "g": 4,
+   "j": 12,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 31,
+   "g": 4,
+   "j": 14,
+   "own": 2,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 32,
+   "g": 4,
+   "j": 16,
+   "own": 2,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 33,
+   "g": 4,
+   "j": 18,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 34,
+   "g": 4,
+   "j": 20,
+   "own": 1,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 35,
+   "g": 4,
+   "j": 22,
+   "own": 1,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 36,
+   "g": 5,
+   "j": 1,
+   "own": 1,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 37,
+   "g": 5,
+   "j": 3,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 38,
+   "g": 5,
+   "j": 5,
+   "own": 1,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 39,
+   "g": 5,
+   "j": 7,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 40,
+   "g": 5,
+   "j": 9,
+   "own": 2,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 41,
+   "g": 5,
+   "j": 11,
+   "own": 0,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 42,
+   "g": 5,
+   "j": 13,
+   "own": 2,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 43,
+   "g": 5,
+   "j": 15,
+   "own": 1,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 44,
+   "g": 5,
+   "j": 17,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 45,
+   "g": 5,
+   "j": 19,
+   "own": 0,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 46,
+   "g": 5,
+   "j": 21,
+   "own": 0,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 47,
+   "g": 5,
+   "j": 23,
+   "own": 2,
+   "redrawn": [
+    2,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 48,
+   "g": 2,
+   "j": 1,
+   "own": 1,
+   "redrawn": [
+    2,
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 49,
+   "g": 2,
+   "j": 3,
+   "own": 1,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 50,
+   "g": 2,
+   "j": 5,
+   "own": 4,
+   "redrawn": [
+    4,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 51,
+   "g": 2,
+   "j": 7,
+   "own": 3,
+   "redrawn": [
+    2,
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 52,
+   "g": 2,
+   "j": 9,
+   "own": 5,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 53,
+   "g": 2,
+   "j": 11,
+   "own": 0,
+   "redrawn": [
+    2,
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 54,
+   "g": 2,
+   "j": 13,
+   "own": 5,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 55,
+   "g": 2,
+   "j": 15,
+   "own": 5,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 56,
+   "g": 2,
+   "j": 17,
+   "own": 4,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 57,
+   "g": 2,
+   "j": 19,
+   "own": 2,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 58,
+   "g": 2,
+   "j": 21,
+   "own": 2,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 59,
+   "g": 2,
+   "j": 23,
+   "own": 2,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 60,
+   "g": 3,
+   "j": 0,
+   "own": 5,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 61,
+   "g": 3,
+   "j": 2,
+   "own": 1,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 62,
+   "g": 3,
+   "j": 4,
+   "own": 5,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 63,
+   "g": 3,
+   "j": 6,
+   "own": 0,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 64,
+   "g": 3,
+   "j": 8,
+   "own": 3,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 65,
+   "g": 3,
+   "j": 10,
+   "own": 4,
+   "redrawn": [
+    4,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 66,
+   "g": 3,
+   "j": 12,
+   "own": 4,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 67,
+   "g": 3,
+   "j": 14,
+   "own": 4,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 68,
+   "g": 3,
+   "j": 16,
+   "own": 3,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 69,
+   "g": 3,
+   "j": 18,
+   "own": 0,
+   "redrawn": [
+    4,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 70,
+   "g": 3,
+   "j": 20,
+   "own": 1,
+   "redrawn": [
+    4,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 71,
+   "g": 3,
+   "j": 22,
+   "own": 0,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 72,
+   "g": 4,
+   "j": 1,
+   "own": 4,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 73,
+   "g": 4,
+   "j": 3,
+   "own": 5,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 74,
+   "g": 4,
+   "j": 5,
+   "own": 5,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 75,
+   "g": 4,
+   "j": 7,
+   "own": 2,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 76,
+   "g": 4,
+   "j": 9,
+   "own": 2,
+   "redrawn": [
+    2,
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 77,
+   "g": 4,
+   "j": 11,
+   "own": 2,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 78,
+   "g": 4,
+   "j": 13,
+   "own": 2,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 79,
+   "g": 4,
+   "j": 15,
+   "own": 4,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 80,
+   "g": 4,
+   "j": 17,
+   "own": 1,
+   "redrawn": [
+    2,
+    3
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 81,
+   "g": 4,
+   "j": 19,
+   "own": 0,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 82,
+   "g": 4,
+   "j": 21,
+   "own": 2,
+   "redrawn": [
+    2,
+    3
+   ],
+   "mask": 4,
+   "contact": 0,
+   "conflict": [
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 83,
+   "g": 4,
+   "j": 23,
+   "own": 2,
+   "redrawn": [
+    4,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 84,
+   "g": 5,
+   "j": 0,
+   "own": 5,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 85,
+   "g": 5,
+   "j": 2,
+   "own": 4,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 86,
+   "g": 5,
+   "j": 4,
+   "own": 0,
+   "redrawn": [
+    4,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 87,
+   "g": 5,
+   "j": 6,
+   "own": 5,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 88,
+   "g": 5,
+   "j": 8,
+   "own": 1,
+   "redrawn": [
+    0,
+    1
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 89,
+   "g": 5,
+   "j": 10,
+   "own": 2,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 90,
+   "g": 5,
+   "j": 12,
+   "own": 1,
+   "redrawn": [
+    4,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 91,
+   "g": 5,
+   "j": 14,
+   "own": 2,
+   "redrawn": [
+    1,
+    2
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 92,
+   "g": 5,
+   "j": 16,
+   "own": 5,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 93,
+   "g": 5,
+   "j": 18,
+   "own": 4,
+   "redrawn": [
+    4,
+    5
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 94,
+   "g": 5,
+   "j": 20,
+   "own": 0,
+   "redrawn": [
+    3,
+    4
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "dev",
+   "id": 95,
+   "g": 5,
+   "j": 22,
+   "own": 0,
+   "redrawn": [
+    5,
+    0
+   ],
+   "mask": 0,
+   "contact": 0,
+   "conflict": [
+    0,
+    0
+   ]
+  }
+ ]
+}

@@ -169,3 +169,14 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | next reward, step 64 to 256 | 5.6 | 6.3 | -0.7 [-2.0, +0.5] | +0.2 [+0.0, +0.3] | +0.1 [-0.0, +0.2] |
 | next reward, step 256 to 512 | 4.9 | 3.5 | +1.4 [-0.1, +3.6] | -0.1 [-0.3, +0.1] | +0.0 [-0.1, +0.1] |
 | next reward, step 512 to 1024 | 4.0 | 3.8 | +0.2 [-0.4, +0.7] | +0.2 [-0.0, +0.3] | +0.0 [-0.0, +0.1] |
+
+**Claim 2, the search for better weights,** after a fifth (as printed by `exam.py`)
+
+```
+the motor: misses, in %: chosen on half of the worlds (45.0 there), read on the others: 58.3 -> 59.8; turned {'look': 1.5, 'surprised': -3.0}
+the motor: misses, in %: chosen on half of the worlds (56.4 there), read on the others: 46.2 -> 48.7; turned {'command': 1.5, 'surprised': 3.0}
+the motor: misses, in %: with its own weights 52.2, with the best found 54.2; 257 s
+the world: error, in % of what it is: chosen on half of the worlds (98.8 there), read on the others: 100.0 -> 100.8; turned {'sharp': -3.0, 'command': -1.5, 'belief': 1.5, 'broken': -3.0, 'fresh': -0.75}; {'out of view': 101.1, 'other angle': 100.6}
+the world: error, in % of what it is: chosen on half of the worlds (99.0 there), read on the others: 100.0 -> 100.0; turned {'sharp': -1.5, 'moved': 1.5, 'told': -3.0, 'belief': -3.0, 'surprised': -1.5, 'broken': 1.5, 'fresh': 0.75}; {'out of view': 100.7, 'other angle': 99.3}
+the world: error, in % of what it is: with its own weights 100.0, with the best found 100.4; 313 s
+```

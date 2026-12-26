@@ -134,6 +134,17 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | the motor: after a tenth | 10 | 10 | 6 | 11 | 19 | 8 | 8 |  |  |  | 13 | 15 | 15.8 | 0.53 |
 | the motor: after a fifth | 8 | 10 | 5 | 8 | 16 | 6 | 7 | 6 | 4 | 3 | 12 | 14 | 15.6 | 0.53 |
 
+**Claim 3, Mamba, after a fifth.** What it costs its forecasts to have fields of its past left blank, in thousandths of a nat per step (72 held-out worlds)
+
+|  | next reward, early | next reward, late | life's end, early | life's end, late |
+|---|---:|---:|---:|---:|
+| without what came | -0.2 [-0.6, +0.1] | +0.3 [+0.0, +0.6] | +0.0 [-0.0, +0.0] | -0.0 [-0.0, +0.0] |
+| without what surprised | +0.7 [+0.2, +1.4] | +1.0 [+0.3, +1.8] | -0.0 [-0.0, +0.0] | +0.0 [-0.0, +0.0] |
+| without either | +0.3 [-0.3, +0.8] | +1.2 [+0.4, +2.1] | +0.0 [-0.0, +0.0] | -0.0 [-0.0, +0.0] |
+| without the broken one | -0.0 [-0.1, +0.0] | +0.0 [-0.0, +0.1] | -0.0 [-0.0, +0.0] | -0.0 [-0.0, +0.0] |
+| without its belief | +2.8 [+1.4, +4.5] | +2.5 [+0.7, +4.7] | +0.0 [-0.0, +0.1] | -0.1 [-0.1, -0.0] |
+| without all of these | +2.5 [+1.2, +4.1] | +2.4 [+0.6, +4.6] | +0.0 [-0.0, +0.1] | -0.1 [-0.1, -0.0] |
+
 **Claim 4, updates 1 to 5000.** Of what an asker's own steps on the shared key gain it, how much another's steps undo, in % (less than nothing: they help)
 
 | Whose gain | undone by the denoiser | undone by Mamba | undone by the motor | how hard it pulls (root of its own gain) |
@@ -244,8 +255,46 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | the borrowed world's player has already been paid in its present life | 308 | +1.03 [+0.80, +1.30] | -0.11 [-0.20, -0.02] |
 | it hasn't | 282 | +0.13 [-0.00, +0.27] | -0.11 [-0.19, -0.02] |
 
-**Claim 2, the search for better weights** (as printed by `exam.py`)
+**Claim 5 taken apart, after a fifth** (seen after the readings). What it costs the forecast of the next reward to ask something else, or with fields left blank
+
+| Thousandths of a nat per such step | steps | without what came | without what surprised | without either | without the broken one | without its belief | without all of these |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| asleep, late in a world | 18,286 | +1.2 [-0.1, +2.9] | +4.5 [+1.4, +8.2] | +5.3 [+1.7, +9.9] | +0.0 [-0.2, +0.3] | +12.6 [+4.1, +23.1] | +12.0 [+3.5, +22.6] |
+| something that hits within 2 steps | 24,689 | -0.0 [-0.1, +0.1] | +0.2 [+0.0, +0.3] | +0.2 [+0.1, +0.3] | +0.0 [-0.0, +0.1] | -0.7 [-1.4, -0.1] | -0.7 [-1.4, -0.1] |
+| doing, placing or making | 18,628 | +0.1 [+0.0, +0.2] | +0.1 [-0.0, +0.3] | +0.2 [+0.0, +0.3] | +0.0 [-0.0, +0.1] | +0.5 [+0.2, +0.9] | +0.5 [+0.2, +1.0] |
+| walking or waiting | 29,009 | +0.0 [-0.0, +0.1] | -0.0 [-0.1, +0.1] | -0.0 [-0.1, +0.1] | -0.0 [-0.0, +0.0] | +0.1 [-0.0, +0.3] | +0.1 [-0.0, +0.3] |
+| a life's first sleep, where one tires every 10 steps: all | 4,093 in 10 worlds | -1.2 [-13.2, +8.9] | +32.1 [+13.2, +57.5] | +21.5 [+1.8, +46.7] | -0.3 [-1.2, +0.3] | +80.0 [+33.7, +140.9] | +76.0 [+30.5, +137.2] |
+| a life's first sleep, where one tires every 10 steps: no earlier life has woken there | 1,447 in 10 worlds | -16.8 [-102.4, -2.8] | -1.2 [-6.7, +6.0] | -18.6 [-113.8, -3.0] | -0.3 [-2.1, +0.8] | +14.3 [+4.4, +65.8] | +7.5 [+1.6, +38.1] |
+| a life's first sleep, where one tires every 10 steps: 1 or 2 have | 952 in 7 worlds | -5.2 [-17.9, +7.9] | +48.7 [+25.2, +98.5] | +18.7 [+3.7, +59.9] | -0.6 [-2.5, +0.4] | +112.6 [+45.5, +211.0] | +106.4 [+40.3, +201.0] |
+| a life's first sleep, where one tires every 10 steps: 3 or more have | 1,694 in 7 worlds | +14.4 [+3.9, +23.3] | +51.2 [+31.2, +73.9] | +57.3 [+34.8, +79.5] | -0.2 [-1.7, +1.0] | +117.8 [+59.3, +178.8] | +117.5 [+56.3, +181.4] |
+| a life's first sleep, where one tires every 20 steps: all | 1,816 in 12 worlds | +0.6 [-4.7, +6.8] | +8.3 [+1.9, +17.0] | +7.4 [-0.9, +18.9] | -0.0 [-0.5, +0.5] | +25.0 [+12.7, +45.6] | +22.5 [+9.8, +43.4] |
+| a life's first sleep, where one tires every 20 steps: no earlier life has woken there | 644 in 12 worlds | -3.0 [-8.9, +5.9] | +3.7 [-0.0, +11.0] | +0.3 [-5.6, +16.3] | -0.3 [-0.7, +0.9] | +22.8 [+7.4, +63.3] | +19.7 [+4.8, +60.1] |
+| a life's first sleep, where one tires every 20 steps: 1 or 2 have | 525 in 9 worlds | -6.6 [-11.0, -1.6] | +9.1 [-4.5, +28.0] | +0.9 [-8.5, +12.0] | +0.0 [-0.8, +1.0] | +19.7 [+4.6, +38.6] | +15.4 [+0.4, +34.8] |
+| a life's first sleep, where one tires every 20 steps: 3 or more have | 647 in 5 worlds | +10.0 [-0.4, +27.7] | +12.3 [+2.7, +29.1] | +19.7 [+2.4, +51.8] | +0.2 [-1.1, +1.5] | +31.6 [+16.2, +62.9] | +31.2 [+14.7, +63.0] |
+| a life's first sleep, where one tires every 30 steps (as usual): all | 3,658 in 36 worlds | +0.4 [-2.1, +3.0] | -0.2 [-3.0, +2.1] | +0.7 [-2.8, +4.0] | +0.3 [-0.4, +1.0] | +1.2 [-2.5, +4.8] | +0.6 [-2.9, +4.0] |
+| a life's first sleep, where one tires every 30 steps (as usual): no earlier life has woken there | 870 in 36 worlds | +4.0 [-0.3, +7.9] | -0.2 [-1.1, +0.8] | +3.6 [-0.4, +7.4] | +0.1 [-0.6, +0.7] | -1.2 [-4.0, +1.3] | +0.2 [-2.8, +1.9] |
+| a life's first sleep, where one tires every 30 steps (as usual): 1 or 2 have | 1,607 in 26 worlds | -0.2 [-3.0, +2.4] | +0.3 [-3.6, +3.8] | +1.3 [-3.7, +6.3] | -0.3 [-1.3, +0.6] | +2.6 [-2.0, +8.1] | +0.9 [-3.5, +6.2] |
+| a life's first sleep, where one tires every 30 steps (as usual): 3 or more have | 1,181 in 13 worlds | -1.4 [-8.0, +5.5] | -1.0 [-7.8, +4.4] | -2.2 [-11.2, +6.4] | +1.3 [-0.8, +3.6] | +0.9 [-12.0, +10.4] | +0.4 [-12.1, +9.5] |
+| a life's first sleep, where one tires every 45 steps: all | 676 in 8 worlds | +4.7 [-4.0, +14.0] | -2.7 [-7.3, +0.9] | +5.1 [-5.4, +16.5] | +0.0 [-0.6, +0.6] | -9.1 [-20.9, -0.8] | -7.7 [-18.7, +0.2] |
+| a life's first sleep, where one tires every 45 steps: no earlier life has woken there | 122 in 8 worlds | +16.0 [-1.4, +29.6] | +0.7 [-6.8, +7.1] | +17.0 [-7.1, +35.1] | -0.6 [-1.4, -0.0] | -22.7 [-38.1, -7.1] | -16.1 [-31.6, -2.1] |
+| a life's first sleep, where one tires every 45 steps: 1 or 2 have | 216 in 6 worlds | +1.0 [-3.0, +6.4] | -4.8 [-9.0, -1.9] | -0.6 [-6.6, +6.9] | +1.0 [-0.6, +3.6] | -6.2 [-23.8, +3.5] | -5.7 [-23.0, +4.3] |
+| a life's first sleep, where one tires every 45 steps: 3 or more have | 338 in 5 worlds | +3.0 [-9.7, +18.0] | -2.6 [-10.1, +1.6] | +4.4 [-11.1, +22.8] | -0.4 [-1.2, +1.1] | -6.0 [-15.3, +1.8] | -5.9 [-13.8, +1.2] |
+| a life's first sleep, where one tires every 60 steps: all | 544 in 6 worlds | -5.3 [-10.4, +0.3] | -2.2 [-7.1, +0.7] | -4.0 [-11.6, +1.6] | -1.5 [-2.1, -0.8] | -6.8 [-19.0, +2.1] | -4.4 [-18.0, +5.7] |
+| a life's first sleep, where one tires every 60 steps: no earlier life has woken there | 128 in 6 worlds | -1.5 [-5.6, +4.1] | +0.0 [-2.2, +3.1] | -0.3 [-3.6, +3.7] | -0.9 [-2.4, +0.4] | -16.8 [-50.0, -3.1] | -14.3 [-47.7, +0.2] |
+| a life's first sleep, where one tires every 60 steps: 1 or 2 have | 210 in 6 worlds | -3.4 [-13.9, +2.4] | +0.2 [-9.0, +8.9] | -1.6 [-14.0, +5.1] | -3.1 [-6.5, -1.3] | -0.5 [-28.4, +15.1] | +3.2 [-25.8, +18.6] |
+| a life's first sleep, where one tires every 60 steps: 3 or more have | 206 in 3 worlds | -9.6 [-26.9, -4.0] | -6.1 [-26.0, +1.4] | -8.8 [-38.8, -3.6] | -0.2 [-1.7, +1.0] | -6.9 [-28.6, -4.0] | -5.9 [-29.6, -2.5] |
+
+| Nats, at a waking that pays (once in a life) | times | without what came | without what surprised | without either | without the broken one | without its belief | without all of these |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all | 294 | +0.03 [-0.02, +0.07] | -0.12 [-0.17, -0.08] | -0.06 [-0.11, +0.00] | +0.00 [-0.00, +0.01] | -0.29 [-0.37, -0.22] | -0.26 [-0.34, -0.19] |
+
+**Claim 2, the search for better weights,** after a fifth (as printed by `exam.py`)
 
 ```
-
+the motor: misses, in %: chosen on half of the worlds (64.3 there), read on the others: 72.5 -> 74.5; turned {'look': 3.0, 'sharp': 1.5, 'moved': 1.5}
+the motor: misses, in %: chosen on half of the worlds (68.6 there), read on the others: 67.9 -> 69.0; turned {'light': -3.0, 'fresh': -1.5}
+the motor: misses, in %: with its own weights 70.2, with the best found 71.8; 200 s
+the world: error, in % of what it is: chosen on half of the worlds (94.4 there), read on the others: 100.0 -> 99.4; turned {'light': -1.5, 'command': -3.0, 'told': -1.5, 'belief': -1.5, 'broken': -3.0, 'fresh': 1.5}; {'out of view': 105.7, 'earlier life': 95.6, 'revised': 96.9}
+the world: error, in % of what it is: chosen on half of the worlds (95.8 there), read on the others: 100.0 -> 100.2; turned {'moved': 1.5, 'command': -3.0, 'broken': -3.0, 'fresh': 1.5}; {'out of view': 96.1, 'earlier life': 100.0, 'revised': 104.5}
+the world: error, in % of what it is: with its own weights 100.0, with the best found 99.8; 208 s
 ```

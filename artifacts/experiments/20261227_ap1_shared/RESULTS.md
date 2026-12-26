@@ -78,3 +78,46 @@ The small gaze response has a positive sensitivity control. On the same 256 ordi
 The new G1 monitor was 0.002136 against 0.001852 on AP1.5. The candidate, v1646, improved termination predictions by 0.390 nats and changed-reward predictions by 0.157, yet lost 0.00264 [0.00125, 0.00405] on the ordinary visual score. The allowed visual loss is 0.0002. The rule refused the candidate. The incumbent v1021 stayed in service.
 
 During the preceding 2.56M interval the actual mixture with v1021 included a zombie in 35.7% of 731,937 awake sightings, against 16.7% at random and 16.5% from its own center preferences. This is a real shift from v396's 10.2%, although the historical eye at the same age reached 61.2%. Arrows remained difficult, 13.1% versus 16.5% at random. [The new exposure](attention_new_3.json) · [Earlier exposure](attention_old_3.json)
+
+### Did the new reader forget more, or draw worse even when it could see?
+
+At 5.12M observations I re-ran both parents on 24 identical persistent DEV worlds with the CPU equations, the same random noise and all eight denoising levels. The color reader was fit on separate monitor episodes for each encoder. On 4,358 same-life returns the new mean squared error was 0.000966, versus 0.000743 for AP1.5. But the error on visible cells was also higher, 0.000636 versus 0.000387. Hiding the scene added 0.000330 versus 0.000356. The paired difference of these increments was −0.000026 [−0.000140, +0.000063]. Removing spatial answers made the new model’s errors 21.9 times as large on those returns. Useful recall is present. The larger absolute error alone does not identify a memory deficit. [All 24 worlds](views_cpu_new_2_cpu_old_2_24.json)
+
+The same 32 short episodes from the earliest check now showed a small and unresolved difference in the periphery term, −0.000013 [−0.000043, +0.000018]. Their fine term retained a clear +0.000221 gap [0.000133, 0.000309]. These first 64 observations per life are a narrower panel than the full monitor. That is one reason for the [controlled-gaze comparison](CONTROLLED_VISION.md). [Earlier recipe](levels_new_old_2_32.json) · [Joint prototype](levels_new_pilot_2_32.json)
+
+### Evidence about events while awake
+
+At 7.68M the late reward score reversed. The new model lost 0.15004 versus 0.15362 nats for AP1.5, an improvement of 0.00358 [0.00126, 0.00595] per action. Substituting another world’s past now cost 0.00652 nats on late awake decisions, and denying direct retrieval cost 0.00499 there. Both effects were tiny at the preceding checkpoint. A large part of the new signal came from losses of health. Denying earlier lives cost 0.00234 nats while awake, while the same intervention **improved** predictions during sleep by 0.00189. A useful prior can be misleading across lives. [All outcomes](outcomes_3_old_3.json) · [Follow-up on the exact rule](DAMAGE.md)
+
+### The eye through 10.24M observations
+
+The fourth candidate improved termination forecasts by 0.119 relative to its predecessor. It lost 0.00299 [0.00146, 0.00464] on ordinary visual prediction relative to the same incumbent. The guard rightly kept v1021 under its stated threshold. Its actual crop covered 37.3% of geometric zombie sightings that interval against 16.7% at uniform, and touched the HUD 42.9% of the time. The held-out G1 monitor was 0.001825 against 0.001767 on AP1.5. [Training exposure](attention_new_4.json)
+
+## What it is learning across deaths
+
+The 7.68M result led to a stricter [rule-identity test](DAMAGE.md). The same map was never used as its own substitute. The learned agent never got a simulator damage label. History, including earlier lives, was extracted from normal recorded play. The evaluation excludes the default amount of 2.
+
+**An independent past.** On 458 single awake attacks with sufficient health and no coincident achievement, a donor matching the recipient’s damage setting saved 0.270 nats [0.067, 0.480] of actual reward forecast loss over a different-setting donor. AP1.5 scored −0.004 [−0.010, +0.004]. The new forecast log odds favoring the correct nominal amount rose by 0.556 [0.077, 1.049]. The original pairing produced these results in 16 independent groups of four. Only nine groups favored the correct amount. Splitting the result by severity after looking at those groups changed the interpretation.
+
+| Comparison of damage laws | Attacks | Independent groups | Log odds toward the correct amount |
+|---|---:|---:|---:|
+| Includes damage 1 | 161 | 6 | +1.652 [1.596, 1.821] |
+| Only 3, 4 and 5 | 297 | 10 | −0.038 [−0.099, +0.009] |
+
+There is also a smaller, independent effect of fatigue. On 7,193 first-sleep observations, a same-fatigue-period donor saved 0.0100 [0.0043, 0.0162] nats versus a distinct nonstandard value. The earlier recipe scored 0.00038 [−0.00011, 0.00086]. Other game details and donor experiences still differ. [Real-history test](specific_new_3.json) · [Previous recipe](specific_old_3.json) · [Group totals and paired differences](resolution_3.json)
+
+**An intervention within a world.** Change only the recorded outcomes and corresponding prediction errors of earlier unambiguous attacks. Keep the original perceptions, beliefs, queries and all subsequent observed states. Ask whether the predicted odds move toward the amount recorded in that edited history. A positive shift means that the contents of the stored records, by themselves, changed the relative prediction. This does not model the rest of the game under a different law.
+
+| What the memory says instead | Eligible late incidents | Log odds shift toward the substitute |
+|---|---:|---:|
+| Change from 1 to a higher amount | 113 | +2.191 [1.943, 2.344] |
+| Change from a higher amount to 1 | 350 | +0.860 [0.685, 1.053] |
+| Change one high amount to another | The same 350 | −0.026 [−0.036, −0.018] |
+
+On the 274 of 463 late cases where **all** edited evidence the model could consult came from a previous life, the original, intact memory saved 0.162 [0.106, 0.223] nats of actual log loss over the edited record. The record edits had exactly zero effect on all 197,638 control forecasts made before any changed row could have been read, including 88 unambiguous early attacks. Altering the comparison vectors alone moved the odds by 0.618, and altering only what came back moved them by 0.097, against 0.738 for both. These nonlinear effects are separate interventions and need not add.
+
+The early result supports a learned distinction between low and higher damage, including consequences beyond a life. It argues against claiming the model already identifies fine distinctions among high costs. [All outcomes](penalty_3.json) · [Severity splits and mechanisms](changes_3.json)
+
+## Halfway
+
+After 12.8M observations and 6 h 40 min of wall time the new monitor was 0.001828 against 0.001846 on AP1.5. The original guard promoted version 2896. Its gain over uniform was 0.0030 on ordinary visual prediction and 0.164 on termination. The ending visual score fell by 0.023. This readout is logged separately and is not a serving guard. The first four blocks of real 256-frame training continued the new 80% mixture. The changed length does not slow down the publication of moment observations to Mamba. [Actual interval leading up to release](attention_new_5.json)

@@ -15,3 +15,9 @@ Use judge.py from 25 December on common returns and all eight scheduled noise le
 ## Policy
 
 The old eight-controller stress plan in the companion study predates the decision to spend the GPU budget on a proper motor-free parent. Any direct AW1 test starts on a separate copy with independent actor optimizers. Leave enough to assess the pretraining result first. Keep the world and eye learning, train actions only for actual choices with a demonstration, and never give an upcoming label to the controller as input. If time allows only wiring tests, state that plainly. Compare only matched exposures and avoid treating a partial fit as a selection criterion.
+
+## Same-age trajectory
+
+Following the very different reward results at 5.12M and 7.68M, extend the same paired forecast replay across the available ages, including the change in chunk length at 12.8M and the final checkpoint. Within each age take all 144 persistent DEV worlds and both directions of the already chosen 72 pairs. Keep the fixed uniform histories for this learning curve. Do not pool timepoints as if the evaluation worlds or optimizers had been resampled. The trajectory is descriptive, the endpoint remains the primary comparison. The [operational test](CONTROLLED_VISION.md) is separate and uses each eye's own earlier looks.
+
+The [earlier availability study](../20261226_query_speed/WINDOWS.md) predated this training. At the first checkpoint after moving to 256-step blocks and on the finished parent, re-run it with this world's weights. Preserve the blocks of arithmetic and absolute clock, and let subsequent beliefs and writes respond to how often the past is made available. Include the four phases of the longer interval. The cost of hiding a row on the current world does not predict the effect of training a new world with slower access.

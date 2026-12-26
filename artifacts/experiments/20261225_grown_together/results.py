@@ -187,6 +187,61 @@ def rules():
                     *(cell(E.drawn(-r[on, 4 + 2 * m] - own, ids), 1000, True) for m in range(1, len(names))))
 
 
+def asleep():
+    """Claim 5 taken apart (seen after the readings), Craftax: what does its past tell Mamba? Nearly all of it is about sleep: an event (waking pays once in a life: has it already?) and a
+    rule (how fast one tires in this world)."""
+    for name, age in (("01-rewards", AGES["01"]), ("02-rewards", AGES["02"]), ("02-blank", AGES["02"])) if WORLD == "craftax" else ():
+        z = load(name)
+        if z is None:
+            continue
+        r, names = z["rows"], [str(n) for n in z["names"]]
+        i, t, own, lives = r[:, 0].astype(int), r[:, 1].astype(int), -r[:, 4], {}
+        for j in np.unique(i):
+            lives[j] = life_of(j)
+        half = 72                                                        # (judge.foresee: the borrowed world is the other half's)
+        for j in list(lives):
+            lives.setdefault((j + half) % (2 * half), life_of((j + half) % (2 * half)))
+        at = lambda k: np.array([lives[a][k][b] for a, b in zip(i, t)])
+        sleep, had, act, near = (at(k) for k in ("asleep", "woken", "command", "danger"))
+        paid, tires = sleep & ~had & (r[:, 2] > .5), np.array([lives[a]["tires"] for a in i])
+        theirs = np.array([lives[(a + half) % (2 * half)]["woken"][min(b // 64 * 64, len(lives[(a + half) % (2 * half)]["woken"]) - 1)] for a, b in zip(i, t)])    # (its memories end where the block of 64 begins)
+        cost = lambda c, on, times=1000, digits=1: cell(E.drawn((-r[on, 4 + 2 * c] - own[on]), i[on]), times, True, digits) if on.sum() > 9 else ""
+        late, cols = r[:, 1] >= 1265, range(1, len(names))
+        title = {"none": "asking nothing", "another world's": "another world's past"}
+        print(f"\n**Claim 5 taken apart, after {age}** (seen after the readings). What it costs the forecast of the next reward to ask something else, or with fields left blank\n")
+        head("Thousandths of a nat per such step", "steps", *(title.get(names[c], names[c]) for c in cols))
+        for what, on in (("asleep, late in a world", sleep), ("something that hits within 2 steps", near & ~sleep), ("doing, placing or making", (act >= 5) & ~near & ~sleep), ("walking or waiting", (act < 5) & ~near & ~sleep)):
+            row(what, f"{(on & late).sum():,}", *(cost(c, on & late) for c in cols))
+        nights = at("nights")
+        for x in np.unique(tires):
+            for what, on in (("all", nights >= 0), ("no earlier life has woken there", nights == 0), ("1 or 2 have", (nights > 0) & (nights < 3)), ("3 or more have", nights > 2)):
+                on = on & sleep & ~had & (tires == x)
+                row(f"a life's first sleep, where one tires every {x:.0f} steps{' (as usual)' if x == 30 else ''}: {what}", f"{on.sum():,} in {len(np.unique(i[on]))} worlds", *(cost(c, on) for c in cols))
+        print()
+        head("Nats, at a waking that pays (once in a life)", "times", *(title.get(names[c], names[c]) for c in cols))
+        for what, on in (("all", paid), ("the borrowed world's player has already been paid in its present life", paid & theirs), ("it hasn't", paid & ~theirs)) if "another world's" in names else (("all", paid),):
+            row(what, f"{on.sum()}", *(cost(c, on, 1, 2) for c in cols))
+
+
+def life_of(j, kept={}):
+    """One held-out Craftax world, frame by frame, by the simulator: before each frame, was the player asleep, did something that hits stand within 2 steps, what was commanded; has waking
+    already paid in this life, and in how many lives of this world; and how many steps awake cost one point of energy."""
+    world = kept.setdefault("games", games())[j]
+    if world[0].shard not in kept:
+        kept[world[0].shard] = dict(np.load(J.TR.ROOT / world[0].store / f"labels/batch-{world[0].shard:06d}.npz"))
+    z, out = kept[world[0].shard], []
+    frame, step = np.r_[0, np.cumsum(z["ep_T"] + 1)], np.r_[0, np.cumsum(z["ep_T"])]
+    for e in world:
+        a, b, c = frame[e.slot], frame[e.slot + 1], slice(step[e.slot], step[e.slot + 1])
+        was = np.r_[a, np.arange(a, b - 1)]
+        far = np.stack([np.where(z[f"s_{m}_m"][was], np.abs(z[f"s_{m}_p"][was] - z["s_pos"][was][:, None]).max(-1), 99).min(1) for m in ("zombies", "skeletons", "arrows")]).min(0)
+        wake = z["s_sleep"][was] & (np.r_[0, z["t_reward"][c]] > .5)
+        out.append((z["s_sleep"][was], far <= 2, np.r_[-1, z["t_action"][c]], np.cumsum(wake) - wake > 0, wake))
+    out = dict(zip(("asleep", "danger", "command", "woken", "nights"), (np.concatenate(x) for x in zip(*out))))
+    out["nights"] = np.cumsum(out["nights"]) - out["nights"]
+    return dict(out, tires=float(z["ep_laws"][world[0].slot][z["laws"].tolist().index("fatigue_period")]))
+
+
 def friction(block=8, draws=4000):
     """Claim 4."""
     log = LOG / "log.jsonl"
@@ -204,7 +259,7 @@ def friction(block=8, draws=4000):
 
 if __name__ == "__main__":
     print(f"# {'Craftax' if WORLD == 'craftax' else 'The mazes'}: the readings\n\nMade by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.")
-    for f in (places, motor, habit, shares, blank, friction, rules):
+    for f in (places, motor, habit, shares, blank, friction, rules, asleep):
         f()
     for n in ("02-search",):
         if (p := OUT / f"{WORLD}-{n}.txt").exists():

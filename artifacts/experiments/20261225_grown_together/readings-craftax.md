@@ -98,3 +98,38 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | next reward, step 1024 to 1536 | 172.5 | 176.6 | -4.1 [-5.9, -2.3] | +1.7 [+0.6, +3.2] | +2.5 [+1.2, +4.0] |
 | next reward, step 1536 to 2048 | 170.4 | 173.2 | -2.8 [-4.4, -1.3] | +1.9 [+0.7, +3.3] | +2.4 [+1.1, +4.0] |
 | next reward, step 2048 on | 173.7 | 176.6 | -2.9 [-4.5, -1.5] | +2.3 [+1.2, +3.7] | +2.2 [+0.9, +3.7] |
+
+**Claim 5 taken apart, after a fifth** (seen after the readings). What it costs the forecast of the next reward to ask something else, or with fields left blank
+
+| Thousandths of a nat per such step | steps | another world's past | asking nothing |
+|---|---:|---:|---:|
+| asleep, late in a world | 35,289 | +9.4 [+4.3, +15.5] | +10.6 [+4.6, +17.9] |
+| something that hits within 2 steps | 50,500 | +0.4 [+0.1, +0.7] | -0.2 [-1.0, +0.6] |
+| doing, placing or making | 37,272 | +0.2 [-0.0, +0.4] | +1.0 [+0.6, +1.5] |
+| walking or waiting | 58,163 | +0.1 [-0.1, +0.2] | +0.3 [+0.1, +0.5] |
+| a life's first sleep, where one tires every 10 steps: all | 5,747 in 14 worlds | +47.2 [+12.6, +92.8] | +77.7 [+39.1, +127.4] |
+| a life's first sleep, where one tires every 10 steps: no earlier life has woken there | 1,539 in 14 worlds | -13.1 [-79.3, +1.6] | +7.7 [+2.9, +28.5] |
+| a life's first sleep, where one tires every 10 steps: 1 or 2 have | 1,541 in 11 worlds | +24.8 [-1.9, +81.0] | +65.5 [+28.3, +134.5] |
+| a life's first sleep, where one tires every 10 steps: 3 or more have | 2,667 in 10 worlds | +94.9 [+39.8, +153.4] | +125.1 [+70.5, +179.7] |
+| a life's first sleep, where one tires every 20 steps: all | 3,401 in 23 worlds | +0.8 [-4.1, +7.5] | +14.3 [+7.0, +22.7] |
+| a life's first sleep, where one tires every 20 steps: no earlier life has woken there | 868 in 23 worlds | +6.2 [-11.3, +38.4] | +6.6 [+0.0, +14.4] |
+| a life's first sleep, where one tires every 20 steps: 1 or 2 have | 913 in 17 worlds | -5.9 [-19.5, +7.7] | +16.1 [+1.9, +32.9] |
+| a life's first sleep, where one tires every 20 steps: 3 or more have | 1,620 in 11 worlds | +1.6 [-4.2, +10.7] | +17.3 [+5.9, +32.5] |
+| a life's first sleep, where one tires every 30 steps (as usual): all | 8,643 in 80 worlds | +11.8 [+6.6, +17.7] | -1.0 [-3.2, +1.1] |
+| a life's first sleep, where one tires every 30 steps (as usual): no earlier life has woken there | 1,959 in 80 worlds | +21.4 [+10.2, +33.7] | -1.1 [-4.3, +1.4] |
+| a life's first sleep, where one tires every 30 steps (as usual): 1 or 2 have | 3,956 in 62 worlds | +7.7 [+1.9, +14.7] | -0.5 [-3.7, +2.8] |
+| a life's first sleep, where one tires every 30 steps (as usual): 3 or more have | 2,728 in 33 worlds | +10.9 [+3.5, +19.4] | -1.6 [-6.7, +2.7] |
+| a life's first sleep, where one tires every 45 steps: all | 1,619 in 15 worlds | +26.3 [+2.3, +61.1] | +2.9 [-2.5, +9.5] |
+| a life's first sleep, where one tires every 45 steps: no earlier life has woken there | 205 in 15 worlds | +93.9 [+23.2, +167.5] | -2.3 [-8.1, +4.5] |
+| a life's first sleep, where one tires every 45 steps: 1 or 2 have | 1,016 in 12 worlds | +4.5 [-9.4, +27.6] | -0.3 [-7.8, +9.0] |
+| a life's first sleep, where one tires every 45 steps: 3 or more have | 398 in 9 worlds | +47.2 [+11.8, +91.1] | +13.9 [+3.6, +20.6] |
+| a life's first sleep, where one tires every 60 steps: all | 1,080 in 12 worlds | +93.4 [+56.0, +141.1] | +18.3 [+7.4, +30.9] |
+| a life's first sleep, where one tires every 60 steps: no earlier life has woken there | 232 in 12 worlds | +151.5 [+78.8, +265.7] | +18.7 [+7.5, +37.7] |
+| a life's first sleep, where one tires every 60 steps: 1 or 2 have | 392 in 11 worlds | +113.6 [+39.8, +239.6] | +14.4 [-5.3, +37.6] |
+| a life's first sleep, where one tires every 60 steps: 3 or more have | 456 in 8 worlds | +46.5 [+23.9, +75.2] | +21.4 [+8.5, +33.7] |
+
+| Nats, at a waking that pays (once in a life) | times | another world's past | asking nothing |
+|---|---:|---:|---:|
+| all | 590 | +0.60 [+0.44, +0.78] | -0.11 [-0.18, -0.04] |
+| the borrowed world's player has already been paid in its present life | 308 | +1.03 [+0.80, +1.30] | -0.11 [-0.20, -0.02] |
+| it hasn't | 282 | +0.13 [-0.00, +0.27] | -0.11 [-0.19, -0.02] |

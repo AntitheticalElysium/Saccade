@@ -134,7 +134,7 @@ worse. The motor: `exam.py`, field by field. Mamba: `blank.py`, the same lives w
 
 | If | Then |
 |---|---|
-| **All five hold** | Both agents go on to the end: 11 hours more for Craftax, 15½ for the mazes. They are the next AP1, motor included, and the form becomes canonical |
+| **All five hold** | Both agents go on to the end: about 16 hours more for Craftax and 20 for the mazes (*corrected on the 26th from the speeds of the run;* I had written 11 and 15½, from an estimate of the motor's cost made before it was built). They are the next AP1, motor included, and the form becomes canonical |
 | **1 falls** | First, claim 2's search: do better weights bring it back? Then the form is right and its learning too slow. If the world wastes its weight on contextual fields, a world that may only ask with sensory ones is the cheapest thing to try. If neither, one more night in that world with a key for each asker. If the loss goes, sharing was to blame: one way of asking, a key each. If it stays, the world keeps its own reader, and the form is for those that search |
 | **2 falls, but the best weights work when handed over** | The shape is right and learning it is the problem: look at how questions start, not at new machinery |
 | **2 falls, handed over or not** | Recall isn't what the motor lacks. Stop and look at the motor |
@@ -179,7 +179,7 @@ what Craftax's eye already predicts, they bring −0.005 nats [−0.016, +0.005]
 | Without a picture of the goal, the motor may never learn to imagine it | The first checkpoint: does what it recalls show the thing? It can start from another part, "where this instruction went well" |
 | The motor's gradient drowns the world's in the shared key | Claim 4's reading, at every update from the start |
 | 6 GB of graphics memory | The rehearsal: 4.2 to 4.4 GB, as today's agents (4.0 to 4.1); the motor's part runs after the world's has been freed |
-| At its second half, a full training reads blocks of 256 steps: Mamba's newest memory would then be up to 256 steps old | Not in this test. To settle before going on to the end |
+| At its second half, a full training reads blocks of 256 steps: Mamba's newest memory would then be up to 256 steps old | Not in this test. To settle before going on to the end. *Proposed on the 26th:* stay at blocks of 64, and take a step every four blocks as today's agents do in that half. Long blocks save no time (*measured* in today's agents, per 1,024 frames: 1.72 s against 1.57 in Craftax, 2.44 against 2.45 in the mazes). They were meant to teach Mamba's own state over longer spans; what it asks of the store needs no such lesson |
 
 ## What was checked before the run
 

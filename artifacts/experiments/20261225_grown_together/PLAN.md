@@ -134,7 +134,7 @@ worse. The motor: `exam.py`, field by field. Mamba: `blank.py`, the same lives w
 
 | If | Then |
 |---|---|
-| **All five hold** | Both agents go on to the end: about 16 hours more for Craftax and 20 for the mazes (*corrected on the 26th from the speeds of the run;* I had written 11 and 15½, from an estimate of the motor's cost made before it was built). They are the next AP1, motor included, and the form becomes canonical |
+| **All five hold** | Both agents go on to the end: about 16 hours more for Craftax and 20 for the mazes (*corrected on the 26th from the speeds of the run;* I had written 11 and 15½, from an estimate of the motor's cost made before it was built). The form becomes canonical. *Corrected on the 27th:* I had written "they are the next AP1, motor included". The motor stays out of AP1 and joins in AW1 (the user; `saccade/design/AGENT.md`, decision 3, item 6). It is here to see whether three askers can share a key while they all learn |
 | **1 falls** | First, claim 2's search: do better weights bring it back? Then the form is right and its learning too slow. If the world wastes its weight on contextual fields, a world that may only ask with sensory ones is the cheapest thing to try. If neither, one more night in that world with a key for each asker. If the loss goes, sharing was to blame: one way of asking, a key each. If it stays, the world keeps its own reader, and the form is for those that search |
 | **2 falls, but the best weights work when handed over** | The shape is right and learning it is the problem: look at how questions start, not at new machinery |
 | **2 falls, handed over or not** | Recall isn't what the motor lacks. Stop and look at the motor |

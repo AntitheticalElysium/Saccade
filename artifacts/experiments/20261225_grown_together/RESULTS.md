@@ -330,11 +330,14 @@ compromise that they have negotiated: they share the codes themselves, centred a
 
 ## What to decide, together
 
-1. **The motor.** It must learn two things at once, to picture what it wants and to act on what comes back, and each waits for the other. In the mazes, more of the same training moves it, and hasn't yet solved it. *Two things can be tried next:*
-   - **the same fifth in Craftax, unchanged.** Craftax has no instructions, so no walk comes back under another one: it would show what time does alone. If its motor still uses nothing older than a minute, it needs a start, or lessons in which the memory decides;
-   - **lessons in pairs,** as Codex proposes: the same walk under two instructions that call for different commands. An option for later (the user, 26 December). It is also how the rats were taught whose memory depends on hunger or thirst: one place, two needs, two right choices ([Kennedy & Shapiro 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC6729595)).
-2. **Before any full training, repairs:** store with each moment the command that was given at it; leave the sleeping moments out of the motor's lessons; let the averages learn from a block after it has been used. And, since nobody needed to train it: could the key simply be fixed?
-3. **Then,** which form goes on to the end.
+1. **The motor leaves AP1** (the user, 27 December, and our design: [AGENT.md](../../../saccade/design/AGENT.md), decision 3, item 6). It was in this test for one question: can three askers share a key while they all learn? They can, and the key hardly needs to be learned. My plan went too far when it called these agents "the next AP1, motor included".
+   - *What carries over:* nothing of the motor reaches the world but its gradient on the key, and that gradient undid nobody's learning. So the world and Mamba should do as well without it (expected, not tested).
+   - *What it saves:* 0.9 s of the 3.1 that an update takes in Craftax, 1.1 of 4.0 in the mazes (Codex's profile, `20261226_query_speed`).
+   - *The same fifth in Craftax,* which I had proposed on the 26th, would show what time does to a motor that grows up with its world. We don't want that arrangement, so I no longer propose it.
+2. **The motor, in AW1.** It must learn two things at once, to picture what it wants and to act on what comes back, and each waits for the other. There it will find a finished world, and fewer lessons. Here it had watched 1.3 million frames before it recalled anything, and at 5.1 million it is still short of the mark. So a start that needs no action data is worth looking for. *Lessons in pairs,* as Codex
+   proposes (the same walk under two instructions that call for different commands), stay an option for later (the user, 26 December). It is also how the rats were taught whose memory depends on hunger or thirst: one place, two needs, two right choices ([Kennedy & Shapiro 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC6729595)).
+3. **Before any full training, repairs:** store with each moment the command that was given at it; let the averages learn from a block after it has been used; and, for AW1, leave the sleeping moments out of the motor's lessons. And, since nobody needed to train it: could the key simply be fixed?
+4. **Then,** the next AP1: the world, Mamba and the eye on one memory.
 
 ## Mistakes of mine
 

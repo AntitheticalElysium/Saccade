@@ -68,22 +68,28 @@ def main(path, out, few=None):
     table(out)
 
 
-def table(path):
-    r = np.load(path)["rows"]
+def pairs(r):
+    """{which pairs: how many, in how many mazes, and with their intervals: both commands right; the command changes; it goes to what is asked rather than to the other; its odds move by}."""
     c = {n: r[:, i] for i, n in enumerate(COLUMNS)}
     differ = (c["goal a"] != c["goal b"]) & (c["best a"] < WA.MAZE_LOST) & (c["best b"] < WA.MAZE_LOST) & (c["best a"] != c["best b"]) & (c["noticed a"] > 0) & (c["noticed b"] > 0)
     far = [c[f"unseen {x}"] >= 65 for x in "ab"]
     a, b = c["does a"] == c["best a"], c["does b"] == c["best b"]
-    show = lambda v, q, times=100, digits=1: "{:.{d}f} [{:.{d}f}, {:.{d}f}]".format(*(times * x for x in E.drawn(v[q].astype(float), r[q, 0])), d=digits)
-    print(f"{path}: the same walk under two instructions that call for different commands. In %; 95% intervals, whole mazes drawn again")
+    toward = .5 * ((a * 1. + b) - ((c["does a"] == c["best b"]) * 1. + (c["does b"] == c["best a"])))
+    out = {}
     for name, q in (("both hidden", far[0] & far[1]), ("both hidden, neither has paid", far[0] & far[1] & (c["paid a"] + c["paid b"] == 0)), ("both hidden, one has paid", far[0] & far[1] & (c["paid a"] + c["paid b"] == 1)),
                     ("one in view, the other hidden", (c["unseen a"] == 0) & far[1] | (c["unseen b"] == 0) & far[0])):
         q = q & differ
-        if q.sum() < 50:
-            continue
-        toward = .5 * ((a * 1. + b) - ((c["does a"] == c["best b"]) * 1. + (c["does b"] == c["best a"])))
-        print(f"  {name}: {q.sum()} pairs in {len(np.unique(r[q, 0]))} mazes. Both right {show(a & b, q)}; one command right {show((a * 1. + b) / 2, q)}; the command changes {show(c['does a'] != c['does b'], q)}; "
-              f"goes to what is asked rather than to the other {show(toward, q)}; its odds move by {show((c['log odds under a'] - c['log odds under b']) / 2, q, 1, 3)} nats")
+        if q.sum() >= 50:
+            out[name] = int(q.sum()), len(np.unique(r[q, 0])), [E.drawn(v[q].astype(float), r[q, 0]) for v in (a & b, c["does a"] != c["does b"], toward, (c["log odds under a"] - c["log odds under b"]) / 2)]
+    return out
+
+
+def table(path):
+    print(f"{path}: the same walk under two instructions that call for different commands; 95% intervals, whole mazes drawn again")
+    show = lambda v, times=100, digits=1: "{:.{d}f} [{:.{d}f}, {:.{d}f}]".format(*(times * x for x in v), d=digits)
+    for name, (n, mazes, (both, changes, toward, odds)) in pairs(np.load(path)["rows"]).items():
+        print(f"  {name}: {n} pairs in {mazes} mazes. Both right {show(both)} %; the command changes in {show(changes)} %; goes to what is asked rather than to the other {show(toward)} points; "
+              f"its odds move by {show(odds, 1, 3)} nats")
 
 
 if __name__ == "__main__":

@@ -239,5 +239,6 @@ hears the redrawn instruction differs, in the fourth digit.
 - **The form:** `asking.py` (fields, the key, the question, the denoiser's kernels), `motor.py` (the motor and how it learns), `watch.py` (what it watches). `edits.py` and `build.py` make each world's package from the one its finished agent was trained with, by exact replacements; Mamba's asking is in
   `edits.py`.
 - **The judges:** `judge.py` (claims 1 and 5), `exam.py` (claims 2, 3 and 4), `blank.py` (claim 3 for Mamba), `needs.py` and `needs_maze.py` (which moments need an old memory).
+- **Another fifth:** `on.sh` trains and reads; `pairs.py` (the same walk under two instructions), `codex_pairs.py` (Codex's own 386 pairs, on any checkpoint). `results.py` makes all the tables.
 - **The night:** `night.sh` trains and judges both agents, one after the other; `rehearse.py`. `run.sh` runs everything.
 - **Checks made for the plan:** `fields.py`, `eye_need.py`, `recency.py`, `motor_time.py`, with their `.txt`, and `measured.txt`.

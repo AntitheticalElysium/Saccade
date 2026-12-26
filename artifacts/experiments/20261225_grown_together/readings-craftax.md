@@ -151,7 +151,7 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | where |  |  |  |  | 12 | -0.3 [-0.6, -0.1] |
 | stood |  |  |  |  | 14 | +0.2 [-0.1, +0.5] |
 
-**Focus, depth and the key.** The same costs. Best only: each question takes the memory it likes best; sharper, softer: its choice four times; first key: the shared views as they were before any training; seen, felt only: its questions may use only what is seen (looks and light), or only the rest; without a round: its answers withheld; chain cut: every question formed before any answer is heard
+**Focus, depth and the key, after a fifth.** The same costs. Best only: each question takes the memory it likes best; sharper, softer: its choice four times; first key: the shared views as they were before any training; seen, felt only: its questions may use only what is seen (looks and light), or only the rest; without a round: its answers withheld; chain cut: every question formed before any answer is heard
 
 |  | denoiser: out of view | denoiser: earlier life | denoiser: revised | Mamba | motor: old memory | motor: recent will do |
 |---|---:|---:|---:|---:|---:|---:|
@@ -168,7 +168,7 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | without round 4 | +3.8 [-0.9, +9.4] | -0.9 [-1.6, +0.2] | +8.5 [+4.0, +17.2] |  | +1.5 [+0.4, +2.8] | +0.0 [-0.5, +0.6] |
 | chain cut | +113.2 [+68.8, +169.6] | +3.5 [-1.1, +9.9] | +25.8 [+8.0, +62.6] |  | -0.5 [-1.6, +0.6] | +0.2 [-0.3, +0.7] |
 
-**How a question spreads.** How many memories it blends (the exponential of its entropy), the weight of the best one, of "nothing"; and how many different ones are the best of some question
+**How a question spreads, after a fifth.** How many memories it blends (the exponential of its entropy), the weight of the best one, of "nothing"; and how many different ones are the best of some question
 
 | Asker | memories within reach | blended by a question | the best one's weight | nothing | different ones brought back, of how many questions |
 |---|---:|---:|---:|---:|---:|
@@ -182,7 +182,7 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | the motor, round 3 | 8192 drawn | 151, from 26 moments | 13% | 7% |  |
 | the motor, round 4 | 8192 drawn | 89, from 20 moments | 23% | 4% |  |
 
-**What training made of the shared key.** For each field, how the likenesses between 1,000 stored codes under today's key go with those under the untrained one (1: the same): light 1.00, moved 1.00, command 0.99, told 0.92, belief 0.97, came 1.00, surprised 0.98, broken 1.00, look 1.00, sharp 1.00
+**What training made of the shared key, after a fifth.** For each field, how the likenesses between 1,000 stored codes under today's key go with those under the untrained one (1: the same): light 1.00, moved 1.00, command 0.99, told 0.92, belief 0.97, came 1.00, surprised 0.98, broken 1.00, look 1.00, sharp 1.00
 
 **Claim 3, Mamba, after a fifth.** What it costs its forecasts to have fields of its past left blank, in thousandths of a nat per step (72 held-out worlds)
 

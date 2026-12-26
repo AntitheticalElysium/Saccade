@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-import exam as E, judge as J
+import codex_pairs as C, exam as E, judge as J, pairs as P
 from saccade import data as D, model as M, motor as MO, watch as WA
 
 WORLD = next(a for a in ("craftax", "maze") if a in str(Path(M.__file__)))
 OUT = Path(next(iter(sys.argv[1:]), E.RUNS / "20261225_grown_together"))
 LOG = J.TR.ROOT / f"artifacts/saccade_asking_{WORLD}/p1_world1"
-AGES = {"01": "a tenth", "02": "a fifth"}
+AGES = {"01": "a tenth", "02": "a fifth", "03": "three tenths", "04": "two fifths"}      # (the last two: the mazes only)
 NAMES = {"denoiser": "the denoiser", "mamba": "Mamba", "motor": "the motor"}
 
 
@@ -117,7 +117,8 @@ def motor():
 
 def paid():
     """The mazes, seen after the readings: a thing that the teacher has noticed and that has been out of view for 65 steps or more. Has going for it, under this same instruction, already
-    paid in this maze?"""
+    paid in this maze? First how each reading moved from one checkpoint to the next, then all of them at each."""
+    curve = {}
     for ck, age in AGES.items() if WORLD == "maze" else ():
         r, names = exam(ck)
         if r is None:
@@ -140,8 +141,38 @@ def paid():
                                                                                        ("the same mazes, has paid", same & before))]
         head("", *(f"{what} ({q.sum():,} moments, {len(np.unique(r[q, 0]))} mazes)" for what, q in groups))
         right = (r[:, 4 + n:] == r[:, 3:4]).astype(float)
+        curve[age] = [cell(E.drawn(right[q, 0] - right[q, c] * (c > 0), r[q, 0]), 100, c > 0) for _, q in [("", r[:, 2] == 0), *groups[:3]] for c in (0, 1)]
         for c, name in enumerate(names):
             row(name if c else "as it is", *(cell(E.drawn(right[q, 0] - right[q, c] * (c > 0), r[q, 0]), 100, c > 0) for _, q in groups))
+    if curve:
+        print("\n**The motor, from one checkpoint to the next.** How often it does what is best, in %; and what another maze's memories cost it, in points\n")
+        head("", *curve)
+        for i, what in enumerate(("an old memory is needed (the mark)", "the thing asked for is in view", "unseen, never paid", "unseen, has paid before")):
+            for c, of in enumerate(("right", "another maze's memories cost")):
+                row(f"{what}: {of}", *(v[2 * i + c] for v in curve.values()))
+
+
+def told():
+    """The mazes: does it do as it is told? The same walk under two instructions (pairs.py), checkpoint by checkpoint."""
+    read = {age: P.pairs(z["rows"]) for ck, age in AGES.items() if WORLD == "maze" and (z := load(f"{ck}-pairs")) is not None}
+    if not read:
+        return
+    print("\n**The same walk under two instructions that call for different commands** (pairs.py; whole mazes drawn again)\n")
+    head("", *read)
+    for name in next(iter(read.values())):
+        n, mazes, _ = next(iter(read.values()))[name]
+        for i, what in enumerate(("both commands right, in %", "the command changes, in %", "goes to what is asked rather than to the other, in points", "its odds move by, in nats")):
+            row(f"{name} ({n:,} pairs, {mazes} mazes): {what}", *(cell(v[name][2][i], 1 if i == 3 else 100, i > 1, 3 if i == 3 else 1) for v in read.values()))
+    read = {age: C.pairs(p) for ck, age in AGES.items() if (p := OUT / f"maze-{ck}-codex.npz").exists()}
+    if read:
+        n, mazes = next(iter(read.values()))[:2]
+        print(f"\n**The same, on Codex's {n} pairs in {mazes} mazes** (codex_pairs.py; December's motor as Codex measured it, `historical_motor.json`)\n")
+        old = json.loads((C.REVIEW / "historical_motor.json").read_text())["all"]["old"]
+        head("", *read, "December's motor")
+        row("both commands right", *(f"{v[2]}: {cell(v[4], 100)} %" for v in read.values()), f"{old['n_both']}: {cell(old['both'], 100)} %")
+        row("the command changes", *(v[3] for v in read.values()), round(n * old["switched"][0]))
+        row("goes to what is asked rather than to the other, in points", *(cell(v[5], 100, True) for v in read.values()), cell(old["net"], 100, True))
+        row("one question's attention follows what is asked, in points", *(cell(v[6], 100, True) for v in read.values()), cell(old["target_lead"], 100, True))
 
 
 def habit():
@@ -325,12 +356,17 @@ def friction(block=8, draws=4000):
 
 
 def how():
-    """How each asker asks, after a fifth (anatomy.py): what each change costs it, in its own measure; and how its questions spread over the memories."""
-    den, mam, mot = (load(f"02-how-{w}") for w in MO.ASKERS)
-    r, answers = exam("02")
+    for ck, age in AGES.items():
+        hows(ck, age)
+
+
+def hows(ck, age):
+    """How each asker asks at a checkpoint (anatomy.py): what each change costs it, in its own measure; and how its questions spread over the memories."""
+    den, mam, mot = (load(f"{ck}-how-{w}") for w in MO.ASKERS)
+    r, answers = exam(ck)
     if None in (den, mam, mot) or r is None:
         return
-    lean = json.loads(str(load("02-motor")["lean"]))
+    lean = json.loads(str(load(f"{ck}-motor")["lean"]))
     names = {w: [str(n) for n in z["names"]] for w, z in zip(MO.ASKERS, (den, mam, mot))}
     rng, far = np.random.default_rng(0), [k for k in E.FAR if (den["rows"][:, 2] == k).sum() > 50]
 
@@ -358,20 +394,20 @@ def how():
         x, n0, j = x[x[:, 2] < 2 if need is None else x[:, 2] == need], 4 + len(n), n.index(c)
         return tuple(100 * v for v in E.drawn((x[:, n0] == x[:, 3]).astype(float) - (x[:, n0 + j] == x[:, 3]), x[:, 0]))
     show = lambda v, d=1: f"{v[0]:+.{d}f} [{v[1]:+.{d}f}, {v[2]:+.{d}f}]"
-    print("\n**Each asker, field by field, after a fifth.** What its questions lean on, in %; and what it costs when that field counts for nothing in them: the denoiser, % more error on remembered places; "
+    print(f"\n**Each asker, field by field, after {age}.** What its questions lean on, in %; and what it costs when that field counts for nothing in them: the denoiser, % more error on remembered places; "
           "Mamba, thousandths of a nat per step of its forecast of the next reward, late in a world; the motor, points in how often it does what is best\n")
     head("Field", "denoiser leans", "without it", "Mamba leans", "without it", "motor leans", "without it")
     for f in lean["motor"]:
         if f not in ("sharpness", "recency"):
             row(f, *(x for w, cost in (("denoiser", drawing), ("mamba", foreseeing), ("motor", doing)) for x in ((f"{100 * lean[w][f]:.0f}", show(cost(f"without {f}"))) if f in lean[w] else ("", ""))))
     changes = ("no recency", "best only", "sharper", "softer", "first key", "seen only", "felt only", *(f"without round {i}" for i in range(1, 5)), "chain cut")
-    print("\n**Focus, depth and the key.** The same costs. Best only: each question takes the memory it likes best; sharper, softer: its choice four times; first key: the shared views as they were before any "
+    print(f"\n**Focus, depth and the key, after {age}.** The same costs. Best only: each question takes the memory it likes best; sharper, softer: its choice four times; first key: the shared views as they were before any "
           "training; seen, felt only: its questions may use only what is seen (looks and light), or only the rest; without a round: its answers withheld; chain cut: every question formed before any answer is heard\n")
     kinds = [J.KINDS[k] for k in far]
     head("", *(f"denoiser: {k}" for k in kinds), "Mamba", *(f"motor: {n}" for n in E.NEEDS[:2]))
     for c in changes:
         row(c, *(show(drawing(c, [k])) if c in names["denoiser"] else "" for k in far), show(foreseeing(c)) if c in names["mamba"] else "", *(show(doing(c, k)) if c in names["motor"] else "" for k in range(2)))
-    print("\n**How a question spreads.** How many memories it blends (the exponential of its entropy), the weight of the best one, of \"nothing\"; and how many different ones are the best of some question\n")
+    print(f"\n**How a question spreads, after {age}.** How many memories it blends (the exponential of its entropy), the weight of the best one, of \"nothing\"; and how many different ones are the best of some question\n")
     head("Asker", "memories within reach", "blended by a question", "the best one's weight", "nothing", "different ones brought back, of how many questions")
     gm = lambda x: np.exp(np.log(np.maximum(x, 1e-9)).mean(0))
     a = den["looks"][den["looks"][:, 4] > 0, 1:]
@@ -382,13 +418,13 @@ def how():
     c = mot["looks"][:, 1:]
     for i in range(4):
         row(f"the motor, round {i + 1}", f"{c[:, 16].mean():.0f} drawn", f"{gm(c[:, 4 * i]):.0f}, from {gm(c[:, 4 * i + 3]):.0f} moments", f"{100 * c[:, 4 * i + 1].mean():.0f}%", f"{100 * c[:, 4 * i + 2].mean():.0f}%", f"{c[:, 17].mean():.0f} of 128" if i == 0 else "")
-    print("\n**What training made of the shared key.** For each field, how the likenesses between 1,000 stored codes under today's key go with those under the untrained one (1: the same): "
+    print(f"\n**What training made of the shared key, after {age}.** For each field, how the likenesses between 1,000 stored codes under today's key go with those under the untrained one (1: the same): "
           + ", ".join(f"{n} {v:.2f}" for n, v in json.loads(str(den["first"])).items()))
 
 
 if __name__ == "__main__":
     print(f"# {'Craftax' if WORLD == 'craftax' else 'The mazes'}: the readings\n\nMade by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.")
-    for f in (places, motor, paid, habit, shares, how, blank, friction, rules, asleep):
+    for f in (places, motor, paid, told, habit, shares, how, blank, friction, rules, asleep):
         f()
     found = [l for a in ("motor", "world") if (p := OUT / f"{WORLD}-02-search-{a}.txt").exists() for l in p.read_text().splitlines() if l.startswith("the ")]
     if found:

@@ -9,11 +9,13 @@ All tables come from what the judges saved, by `results.py`: [Craftax](readings-
 
 - **The world and Mamba live well with one memory and one way of asking.** Places are redrawn as well as by today's agent, and Mamba gets more from its past than today's does.
 - **A new organ joined by itself.** What surprised, added half-way, is used by Mamba, above all to learn how fast one tires in its world. The broken organ, added at the same moment, is worth nothing to anyone.
-- **The motor is the weak point.** In the mazes, another maze's memories cost it 2 points where our mark asks for 10. In Craftax it uses nothing older than a minute. No other weighting of its questions would help: what they hold, or what it does with the answers, is the trouble.
+- **The motor is the weak point.** In the mazes, another maze's memories cost it 2 points where our mark asks for 10. In Craftax it uses nothing older than a minute. No other balance between its fields would help. It can't yet picture what it wants, and it hardly acts on the right memory when it is handed one.
 - **But in the mazes its recall is just starting.** Between a tenth and a fifth of the training, it learned to find again what an instruction had already led it to (from 2 points to 14), and one of its questions began to follow the instruction.
-- **No wall and no separate key was needed so far:** nobody measurably undoes another's learning.
+- **No wall and no separate key was needed so far:** nobody measurably undoes another's learning, and the shared key is still practically the untrained one.
+- **Focus and depth were learned where they serve** ([read afterwards](#how-each-asker-asks)): the denoiser chains its questions, Mamba splits its own between the gist and single moments. The motor does neither.
 
-**Codex reviewed the test at the same time** (`20261226_memory_review`, not finished). Its own calculations of these readings give the same numbers. It found a mistake in my exam of the mazes and several things that I had missed. Where a result is Codex's, I say so, and whether I have made it again from its saved files.
+**Codex reviewed the test at the same time** ([its review](../20261226_memory_review/RESULTS.md)). Its own calculations of these readings give the same numbers. It found a mistake in my exam of the mazes and several things that I had missed or misread. Where a result is Codex's, I say so, and whether I have made it again from its saved files. *This page was corrected
+after its final report,* on the afternoon of the 26th.
 
 ## The test in one place
 
@@ -34,9 +36,9 @@ noise, same first weights, but a key and a way of asking for each reader.
 
 | Claim | It falls if | Craftax | Mazes |
 |---|---|---|---|
-| **1. Nothing is lost** | the world's error is over 5% above today's at both checkpoints, on places long out of view, or on places that changed and were seen since | **Holds.** Out of view: 26% more error at a tenth, 12% less at a fifth. Changed: 22% more, then 11% less. The whole agent wobbles; for what it remembers it is level | **Holds.** Out of view: 4% more, then 10% less. From another angle: 4% more, then 9% less |
+| **1. Nothing is lost** | the world's error is over 5% above today's at both checkpoints, on places long out of view, or on places that changed and were seen since | **Holds.** Out of view: 26% more error at a tenth, 12% less at a fifth. Changed: 22% more, then 11% less. A slow start, then a little better | **Holds.** Out of view: 4% more, then 10% less. From another angle: 4% more, then 9% less |
 | **2. It learns to ask** | a search finds more than 3 points; or, where an old memory is needed, another world's memories cost the motor nothing measurable (mazes: less than 10 points) | The search finds nothing better. Another world's memories cost 3.6 points awake [1.9, 5.6]. **The letter of the mark holds, its point doesn't:** what is older than 64 steps changes nothing, at either age | The search finds nothing better. Another maze's memories cost 1.9 points [−0.2, 4.1]: **it falls** |
-| **3. A new organ joins by itself** | what came and what surprised are ignored though they would help; or the broken organ matters | **Holds.** Mamba uses what surprised: without it, it loses 1.0 thousandths of a nat [0.3, 1.8], of the 2.4 that its whole past is worth. The broken one is worth nothing to anyone. The motor ignores the good ones, and no search says that they would help it | The motor ignores them all, and no search says that they would help it. Mamba has nothing to remember there |
+| **3. A new organ joins by itself** | what came and what surprised are ignored though they would help; or the broken organ matters | **Holds.** Mamba uses what surprised: without it, it loses 1.0 thousandths of a nat [0.3, 1.8], where hiding its belief, what came and what surprised together costs 2.4. The broken one is worth nothing to anyone. The motor ignores the good ones, and no search says that they would help it | The motor ignores them all, and no search says that they would help it. Mamba has nothing to remember there |
 | **4. The askers can share one key** | an asker's steps undo, on average, more than a tenth of what another's own steps gain | **Holds.** The motor's steps *help* the denoiser if anything: −6% undone [−15, +2]; for Mamba −7%, poorly known [−30, +21] | **Holds for the denoiser:** −6% [−26, +9]. Mamba can't be read: its own steps gain it next to nothing there |
 | **5. Mamba learns the rules of its world** (Craftax) | late in a world, its forecast of the next reward is worse than today's; or another world's past costs it nothing measurable | **Holds, nearly all of it about sleep.** Better than today's by 3.0 thousandths of a nat [1.9, 4.1]; another world's past costs 2.0 [1.0, 3.2] | no claim |
 
@@ -64,15 +66,17 @@ Intervals: 95%, whole worlds drawn again. They say how much a reading would move
 | **changed, and seen since** | 1.22 [1.13, 1.31] | 0.89 [0.80, 0.98] | | |
 | from another angle | | | 1.04 [1.01, 1.07] | 0.91 [0.88, 0.95] |
 | last seen in an earlier life | 1.02 [0.92, 1.13] | 1.08 [0.94, 1.24] | | |
-| *out of view, compared with in view* | 1.04 [0.98, 1.11] | 0.95 [0.91, 1.00] | 0.95 [0.93, 0.97] | 1.03 [1.00, 1.06] |
-| *changed, compared with in view* | 1.01 [0.93, 1.09] | 0.97 [0.87, 1.07] | | |
+| *what being hidden adds: out of view* | 1.31 [1.17, 1.47] | **0.81** [0.71, 0.92] | 1.02 [0.99, 1.05] | **0.91** [0.87, 0.94] |
+| *... changed* | 1.22 [1.11, 1.33] | 0.89 [0.77, 1.00] | | |
 
-- **Neither the lag nor the lead is about memory.** At a tenth the new agent drew everything in Craftax some 20% worse, at a fifth 8% better, in view as well. Over the whole training the two agents' picture losses are level: new over today's, 1.00 to 1.02 in Craftax and 0.94 to 1.01 in the mazes, thousand updates by thousand updates. So one checkpoint wobbles by
-  much more than the 6% that I had written, and the "12% less error" that I announced this morning was mostly a good moment. What is steady is how well each agent redraws what it *remembers* compared with what it *sees*: the same in both, to about 5%.
+- **A slow start, then a little better than today's agent.** How well an agent draws anything at all moves a lot from one checkpoint to the next (in view, 21% worse, then 8% better), so the last rows ask something narrower: how much does *being hidden* add to a place's error? A third more than for today's agent at a tenth in Craftax, a fifth less at a fifth. In the mazes:
+  the same, then a tenth less. *I had concluded that memory itself was level in both agents, by dividing by the error in view, as if both errors were of one kind. Codex objected, and was right.* The gain is clearest on places that changed within the present life: 30% less [16, 42] (Codex's split).
+- **One checkpoint of one training,** all the same: over the whole training, the two agents' picture losses are level (new over today's, 1.00 to 1.02 in Craftax, 0.94 to 1.01 in the mazes, thousand updates by thousand updates).
+- **In the mazes, floors and walls make four fifths of the gain** (Codex). On the things themselves, out of view for 65 steps, the two agents are level: 0.99 [0.94, 1.04].
 - **The mazes' first checkpoint was a bad moment** for the new agent: saved 25 updates after a jump in its loss, gone 25 updates later.
 - **The main risk of the plan didn't show.** "Take the newest" was built into today's agent and had to be learned here. Where things changed and an old sighting misleads, the new agent does as well.
 - **One odd moment: the first frame of a new life** (found by Codex, made again). Places last seen in an earlier life are undecided because two opposite effects meet there: in bright light the new agent makes 54% more error than today's [41, 67], in the dark 41% less [31, 50]. From the second frame on they are level (1.00 [0.87, 1.15], Codex). The hour goes on from one
-  life to the next: in all 796 cases, the light at birth is exactly the light at the last death. So it could be recalled. Neither agent seems to, since each does well in one light only (Codex is testing that directly).
+  life to the next: in all 796 cases, the light at birth is exactly the light at the last death. So it could be recalled. Codex tested that on 35 early rebirths: the last frame before death tells bright from dark almost fully (94%), the first forecast of the new life hardly at all (0.4% in today's agent, 1.5% in the new one). Both guess the same middling light.
 
 ## Claim 2, the mazes: the motor has only begun to look for what it wants
 
@@ -94,13 +98,14 @@ How often it does what its teacher would do, and what it loses (points) when som
 - **It has only begun to look for things that it has merely seen** (Codex's replays of 12 mazes, counted again). At a tenth, none of its 256 questions followed the instruction. At a fifth, the best one gives the thing 8.8% [4.9, 14.2] of its attention when it is asked for, and 3.3% [1.2, 5.9] when another is; spread evenly, it would be 0.3%. Its commands
   hardly follow yet: asked for one thing, then for the other, it is right both times in 4% of the pairs (1% at a tenth). December's motor: 41%, in a like test.
 - **What it would find is there.** A plain picture of the colour asked for, coded by the agent's own eye, finds the right thing 73% [55, 85] of the time among the very memories that the motor was offered (Codex, not made again).
-- **So the likely missing link is picturing what it wants,** one of the plan's risks. December's motor was given that picture in its questions. When Codex changes only that picture, its commands follow the new one nearly as well as when the goal itself is changed: right both times in 147 of 386 pairs, against 157.
+- **One missing link is picturing what it wants,** one of the plan's risks. December's motor was given that picture in its questions. When Codex changes only that picture, its commands follow the new one nearly as well as when the goal itself is changed: right both times in 147 of 386 pairs, against 157.
+- **The other is acting on what comes back** (Codex, counted again). With the right picture forced into its questions, a question gives the thing 30% of its attention instead of 2, and the motor is right both times in 19 pairs of 386 instead of 17. Handed the right memory itself: 18. A wrong one: 12. I had named the first link only.
 - **Such a cold start is known.** [REALM, 2020](https://arxiv.org/abs/2002.08909) (section 3, *Initialization*): when what is retrieved is unrelated at first, the reader learns to ignore it, and the asker then gets no signal to improve, "a vicious cycle". They start by practising: given a sentence, find the text that it came from. That is our own principle, a part that
   asks for the whole. In people who had learned pairs of faces and scenes and were told which face to look for, the *scene* that went with it could be read in the brain before the search began ([Zhou and Geng, 2025](https://elifesciences.org/articles/104041), abstract only): a cue calls up the look of what was learned with it.
 
-**Still open:** does it only need more time, since its recall has begun? Does it follow an answer when it gets a good one (Codex is testing that)? And how much is due to the world being young too: December's motor read a finished one, and also learned from its own games.
+**Still open:** does it only need more time, since its recall has begun? Lessons in which the memory decides more often? A better start? And how much is due to the world being young too: December's motor read a finished one, and also learned from its own games.
 
-## The search: no other weights would do better
+## The search: no other balance between the fields would do better
 
 | | with its own weights | with the best found |
 |---|---:|---:|
@@ -109,7 +114,8 @@ How often it does what its teacher would do, and what it loses (points) when som
 | World, Craftax: error on remembered places, in % of what it is | 100 | 99.8 |
 | World, mazes: the same | 100 | 100.4 |
 
-Each field, the sharpness and the recency were turned up and down, for all the questions of an asker together; chosen on half of 24 worlds, read on the other half. So the motor doesn't lack a better weighting. *Limit:* this can't try out a better *wish*, which is what the mazes point to.
+Each field and the recency were turned up and down, for all the questions of an asker together; chosen on half of 24 worlds, read on the other half. So the motor doesn't lack a better balance. *Limit:* this can't try out a better *wish*, nor a balance for each question apart. *A mistake of mine:* the sharpness should have been turned too, and never was. It had the same name
+in the program as a field ("sharp", the sharp look), which was turned twice in its place. What sharper or softer questions do is read [below](#how-each-asker-asks).
 
 ## Claim 2, Craftax: the motor uses the last minute, not what is older
 
@@ -144,7 +150,7 @@ After a fifth; moments awake only:
 - **What surprised joined by itself,** 2,500 updates before the end. The broken one joined at the same moment, and nobody uses it.
 - **A rule and an event travel by different fields,** and nobody assigned that. How fast one tires here comes in good part through what surprised. "Have I been paid for this already?" comes mostly through what came: hiding it in that one memory multiplies the odds of a second payment by 1.61, hiding what surprised by 1.25, removing the memory by 1.70 (Codex's edits, scored
   again).
-- **Everything needs its belief:** without that field, its past is worth nothing. (It was blanked as a cue and as an answer at once; this can't tell which one counts.)
+- **Everything needs its belief:** without that field, its past is worth nothing. It counts as an answer, not as a cue ([below](#how-each-asker-asks)).
 - **Its four questions have become different:** two lean on surprises and look far back (some 340 steps on average), one on its motion, one on its belief.
 - *Control:* handed its own past with nothing blanked, its beliefs don't move at all.
 
@@ -168,6 +174,7 @@ What each asker's questions lean on, in %, in Craftax and in the mazes (the star
 
 - **The motor's steps on the shared key don't undo the denoiser's gains,** and nobody undoes the motor's (0%), in both worlds.
 - *What this reading leaves out:* the motor pulls 17 times harder on the key than the denoiser in Craftax, 43 times in the mazes. The optimizer divides each step by the whole pull, so the denoiser's own steps are smaller than they would be alone. That would show as a loss in claim 1, and doesn't.
+- *Read afterwards:* for all that pulling, the key has hardly moved ([below](#how-each-asker-asks)).
 
 ## Claim 5, Craftax: it has learned to ask about sleep, and hardly about anything else yet
 
@@ -194,7 +201,64 @@ What each asker's questions lean on, in %, in Craftax and in the mazes (the star
 | 30 steps, as usual, at a fifth | −1 [−4, 1] | −1 [−4, 3] | −2 [−7, 3] |
 
   Where the world is as usual, its past adds nothing to what Mamba knows anyway. Where one tires three times faster, its past is worth more with each night lived there, and that was learned between the two checkpoints. *Caution:* these are 14 worlds, and half of them make most of the total. The other speeds (20, 45, 60 steps) are in the tables, and less clear.
-- **A first sign on how hard zombies hit,** which I had missed (Codex, not made again): with the past of a world where they hit as hard as here, rather than otherwise, Mamba foresees an attack's cost better by 0.020 nats [0.009, 0.031]. It shows on 1,243 attacks, not over all steps.
+- **How hard zombies hit: no.** Codex found a first sign (the past of a world where they hit as hard as here helps on attacks), and it went away when worlds with the usual setting were left out. The rule about tiring stays: 0.033 nats per step [0.017, 0.048] better with the past of a world that tires as this one does.
+
+## How each asker asks
+
+*Read on the afternoon of the 26th, at the user's questions: what does each field do for each asker, and what of focus and depth? On the finished agents, nothing trained (`anatomy.py`): 48 worlds and 48 mazes for the denoiser and the motor, 72 worlds and 24 mazes for Mamba. The plan had left focus and depth out of the test.*
+
+**What each field is worth, as part of a question** (Craftax; the share it has, and what is lost when it counts for nothing and the others share its weight):
+
+| | Denoiser: % more error on remembered places | Mamba: thousandths of a nat, late in a world | Motor: points, awake |
+|---|---:|---:|---:|
+| look | 40%: **+514** [417, 674] | | 8%: 0 |
+| sharp look | 17%: +3 [1, 5] | | 10%: 0 |
+| light | 10%: **+11** [6, 17] | 6%: 0.1 [−0.1, 0.3] | 5%: 0 |
+| motion | 6%: +2 [1, 3] | 17%: 0.0 [−0.1, 0.1] | 8%: 0 |
+| command | 5%: 0 | 8%: −0.1 [−0.3, 0.1] | 16%: 0.6 [0.1, 1.1] |
+| display | 3%: +1 [0, 2] | 12%: 0.2 [−0.1, 0.4] | 6%: −0.3 [−0.4, −0.1] |
+| belief | 4%: +2 [0, 4] | 21%: 0.2 [−0.1, 0.6] | 7%: 0 |
+| what came | 7%: +2 [1, 4] | 6%: −0.1 [−0.4, 0.2] | 6%: 0 |
+| what surprised | 5%: 0 | 21%: **0.8** [0.3, 1.4] | 4%: 0 |
+| the broken one | 3%: 0 | 10%: 0.0 [−0.1, 0.0] | 3%: 0 |
+| place: where, stood | (it asks its own spot) | | 26%: 0 |
+| recency | +22 | −0.3 [−0.6, 0.0] | +1 |
+
+- **The denoiser asks by the look.** Without it, its error is six times larger (out of view, 18 times).
+- **It would lose by a wall.** With what is seen alone (look, sharp look, light), 51% more error out of view in Craftax [21, 98], 12% in the mazes [7, 17], though no single contextual field is worth more than 5%.
+- **Mamba asks by what surprised it, and reads its belief.** Its belief costs 2.5 when it is blanked everywhere, and nothing measurable when it is only taken out of the questions: it counts as an answer, not as a cue. What surprised is the reverse: 0.8 of its 1.0 is lost by taking it out of the questions.
+- **In the mazes** the denoiser's only cue of weight is the look (+11% [7, 16]), and the motor's are places (where: 1.1 points, stood: 1.5).
+
+**Focus: one memory, or a blend?**
+
+| | Within its reach | A question blends | The best memory's weight | Only the best one | Four times softer |
+|---|---:|---:|---:|---:|---:|
+| Denoiser, Craftax; mazes | 69; 198 sightings of its spot | 12; 8 | 27%; 40% | +27% error out of view; +11% | 12 times the error; +47% |
+| Mamba, Craftax, question by question | 1,896 moments | 321, 333, 27, **5** | 10, 8, 25, **54%** | +0.3 [−0.3, 0.8] | +1.2 [0.2, 2.5] |
+| Motor, Craftax; mazes | everything (8,192 drawn) | 66 to 151, from 12 to 26 moments; 58 to 213 | 13 to 23%; 9 to 26% | 0; 1 point | 0 to 1 point; 1 to 2 |
+
+- **Focus is learned, asker by asker and question by question.** Mamba's four questions split by themselves: two take in the gist of some 330 moments, one about 27, one about 5.
+- **And it changes with the moment.** The question that finds the single paid waking is the widest of the four: it blends some 420 moments on ordinary steps, narrows to about 9 when the player wakes, and gives 40% of its weight to that one memory among the 1,900 (from Codex's replays, 1,216 later wakings).
+- **The denoiser is well tuned:** sharper or softer, it does worse, in both worlds.
+- **The motor's questions are a blur:** a hundred memories, from the last moments. It hardly matters to it whether they are sharpened.
+- **Several memories at once, kept apart:** that is what the many questions are for. Mamba's four bring back four different ones, the denoiser's sixteen between 7 and 8, the motor's 128 between 69 and 84.
+
+**Depth: does an answer shape the next question?** The denoiser and the motor ask four times over. "Chain cut": every question is formed before any answer is heard, then all the answers are given.
+
+| | Chain cut | Without round 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|---:|
+| Denoiser, Craftax: % more error out of view | **+113** [69, 170] | 2,116 | 1,526 | 432 | 4 |
+| ... places that changed | **+26** [8, 63] | 735 | 268 | 270 | 8 |
+| Denoiser, mazes: out of view | **+12** [7, 17] | 7 | 72 | 95 | 64 |
+| Motor, Craftax: points, old memories | 0 | 1 | 0 | 0 | 2 |
+| Motor, mazes: things that have paid | −1.5 [−3.0, −0.6] | −1 | 1 | **13** [8, 18] | −1 |
+
+- **The denoiser chains, in both worlds:** what comes back shapes what it asks next. Nothing asked it to.
+- **The motor doesn't.** In the mazes, one round of its four does nearly all of its recall.
+- **Mamba can't:** it asks once per moment, and its answer enters above the layers that make its next question (Codex: the next questions are identical, whatever the answer). Asking twice within a moment, at two depths, would give it the means.
+
+**The key that they share has hardly been trained.** After 5,000 updates its weights have moved by 2 to 14% of their length, and the likenesses that it gives go with those of the first, untrained key at 0.91 to 1.00, in both worlds. Put the first key back, and nobody loses anything measurable, but for 3% [1, 8] on Craftax's changed places. So the three askers don't share a
+compromise that they have negotiated: they share the codes themselves, centred and scaled.
 
 ## Is a fifth of a training long enough?
 
@@ -202,9 +266,9 @@ What each asker's questions lean on, in %, in Craftax and in the mazes (the star
 
 ## What to decide, together
 
-1. **The motor: does it need time, or a start?** *Proposed:* both agents go on exactly as they are for another fifth of a training (about 5 hours for the mazes, 4 for Craftax and 2 of readings; nothing to write), with the mark as it stands: where an old memory is needed, another maze's memories must cost 10 points. If they do, it needed time. If they don't, it needs a start, for
-   instance practice at recalling from its own experience, with no picture handed over. In Craftax: does it begin at all? If it doesn't while the mazes' does, the lessons are the likelier trouble there, not the way of asking. The same hours read claims 1 and 5 at two more ages.
-2. **Before any full training, repairs:** store with each moment the command that was given at it; leave the sleeping moments out of the motor's lessons; let the averages learn from a block after it has been used.
+1. **The motor.** It must learn two things at once, to picture what it wants and to act on what comes back, and each waits for the other. *Codex proposes* two continuations of the mazes' agent from here: one unchanged, one in which a share of the motor's lessons come in pairs, the same walk under two instructions that call for different commands. I had proposed to let both
+   agents go on unchanged; his plan tells more, and I agree with it. It is also how the rats were taught whose memory depends on hunger or thirst: one place, two needs, two right choices ([Kennedy & Shapiro 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC6729595)).
+2. **Before any full training, repairs:** store with each moment the command that was given at it; leave the sleeping moments out of the motor's lessons; let the averages learn from a block after it has been used. And, since nobody needed to train it: could the key simply be fixed?
 3. **Then,** which form goes on to the end.
 
 ## Mistakes of mine
@@ -218,6 +282,7 @@ What each asker's questions lean on, in %, in Craftax and in the mazes (the star
 - **Sleep.** While the player sleeps, Craftax ignores its commands, so what the expert would "rather do" means nothing. I had not left those moments out: they are 19% of the lessons that the motor was given in training, and 40% of the held-out moments that I had counted as needing an old memory. Both readings are in the tables; they agree.
 - **The mark of claim 2 was too weak for Craftax.** Another world's memories take away the last minute along with the rest.
 - **The averages by which each field is centred and scaled take in a block's own later frames,** in training only (Codex). It measured changes of 0.004 at most in the motor's scores, and none in its choices.
+- **The search never turned the sharpness** (above), and I had written that it did.
 - **The search broke through its memory limit** at its second half, for having been rehearsed on a tiny set only. It was run again in two halves; nothing measured changed.
 
 ## What this can't tell

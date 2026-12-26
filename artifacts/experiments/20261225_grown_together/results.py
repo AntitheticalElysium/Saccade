@@ -37,12 +37,13 @@ def head(*cells):
 
 
 def beside(a, b, k, draws=4000):
-    """How the new agent's error over today's, on cells of kind k, compares with the same in view (1: as good at the one as at the other), worlds drawn again. How well an agent draws anything
-    at all moves from one checkpoint to the next; this leaves it out."""
-    x = np.stack([J.pull(z, c, 3)[0] for z, c in ((a, k), (b, k), (b, 0), (a, 0))])
-    i = np.flatnonzero(x[0])[np.random.default_rng(0).integers((x[0] != 0).sum(), size=(draws, (x[0] != 0).sum()))]
-    of = lambda y: y[0] / y[1] * y[2] / y[3]
-    return of(x[:, x[0] != 0].sum(1)), *np.percentile(of(x[:, i].sum(-1)), [2.5, 97.5])
+    """What being hidden adds to the error of a place (its error less the error in view, the same agent), the new agent's over today's; worlds drawn again. How well an agent draws anything at
+    all moves from one checkpoint to the next; this leaves it out. (Until Codex's review I divided by the error in view, as if both were of one kind.)"""
+    x = np.stack([v for c, z in ((k, a), (k, b), (0, a), (0, b)) for v in J.pull(z, c, 3)]).astype(float)      # sums and numbers: hidden new, hidden today's, in view new, in view today's
+    on = np.flatnonzero(x[1])
+    i = on[np.random.default_rng(0).integers(len(on), size=(draws, len(on)))]
+    of = lambda y: (y[0] / y[1] - y[4] / y[5]) / (y[2] / y[3] - y[6] / y[7])
+    return of(x[:, on].sum(1)), *np.percentile(of(x[:, i].sum(-1)), [2.5, 97.5])
 
 
 def places():
@@ -53,7 +54,7 @@ def places():
             continue
         assert np.array_equal(a["rows"][:, :3], b["rows"][:, :3]), "not the same cells"
         print(f"\n**Claim 1, after {age} of the training.** Error of the pictures it redraws, the new agent's over today's; and how many times larger each agent's error is without its memory\n")
-        head("Cells", "How many", "New / today's, with memory", "that, over the same in view", "New / today's, without memory", "Without memory: new", "today's", "New / today's, drawn from pure noise")
+        head("Cells", "How many", "New / today's, with memory", "what being hidden adds: new / today's", "New / today's, without memory", "Without memory: new", "today's", "New / today's, drawn from pure noise")
         for k, name in enumerate(J.KINDS):
             n = J.pull(a, k, 3)[1]
             if n.sum() < 50:
@@ -82,12 +83,17 @@ def exam(ck):
     z = load(f"{ck}-motor")
     if z is None:
         return None, []
-    r, names = z["rows"].copy(), [str(n) for n in z["names"]]
+    return graded(z["rows"]), [str(n) for n in z["names"]]
+
+
+def graded(r):
+    """An exam's moments, the mazes' told by the teacher who gave the lessons."""
+    r = r.copy()
     for i in np.unique(r[:, 0]).astype(int) if WORLD == "maze" else ():
         on = r[:, 0] == i
         best, need = E.needs(games()[i], asked(i)[0])
         r[on, 2], r[on, 3] = need[r[on, 1].astype(int)], best[r[on, 1].astype(int)]
-    return r, names
+    return r
 
 
 def motor():
@@ -318,9 +324,71 @@ def friction(block=8, draws=4000):
         row(NAMES[who], *(show(j) for j in range(3)), f"{np.sqrt(max(own, 0)):.2g}")
 
 
+def how():
+    """How each asker asks, after a fifth (anatomy.py): what each change costs it, in its own measure; and how its questions spread over the memories."""
+    den, mam, mot = (load(f"02-how-{w}") for w in MO.ASKERS)
+    r, answers = exam("02")
+    if None in (den, mam, mot) or r is None:
+        return
+    lean = json.loads(str(load("02-motor")["lean"]))
+    names = {w: [str(n) for n in z["names"]] for w, z in zip(MO.ASKERS, (den, mam, mot))}
+    rng, far = np.random.default_rng(0), [k for k in E.FAR if (den["rows"][:, 2] == k).sum() > 50]
+
+    def drawing(c, kinds=far):
+        """The denoiser: by how many % its error on remembered places grows, each kind counting the same."""
+        x = den["rows"]
+        sums = np.stack([[np.bincount(x[x[:, 2] == k, 0].astype(int), x[x[:, 2] == k, 3 + j], 200) for j in (0, names["denoiser"].index(c))] for k in kinds])                # [kinds, 2, worlds]
+        on = np.flatnonzero(sums.sum((0, 1)))
+        of = lambda y: 100 * (np.exp(np.log(y[:, 1] / y[:, 0]).mean(0)) - 1)
+        i = on[rng.integers(len(on), size=(4000, len(on)))]
+        return of(sums[..., on].sum(-1)), *np.percentile(of(sums[..., i].sum(-1)), [2.5, 97.5])
+
+    def foreseeing(c):
+        """Mamba: thousandths of a nat per step, next reward, late in a world."""
+        x = mam["rows"]
+        late = x[:, 1] >= (1265 if WORLD == "craftax" else x[:, 1].max() / 2)
+        return tuple(1000 * v for v in E.drawn((x[:, 3] - x[:, 3 + names["mamba"].index(c)])[late], x[late, 0]))
+
+    awake = r[~sleeping(r)] if WORLD == "craftax" else r
+
+    def doing(c, need=None):
+        """The motor: points lost in how often it does what is best (what the fields are worth: from the exam)."""
+        x, n = (awake, answers) if c in answers else (graded(mot["rows"]), names["motor"])
+        x = x if c in answers or WORLD == "maze" else x[~sleeping(x)]
+        x, n0, j = x[x[:, 2] < 2 if need is None else x[:, 2] == need], 4 + len(n), n.index(c)
+        return tuple(100 * v for v in E.drawn((x[:, n0] == x[:, 3]).astype(float) - (x[:, n0 + j] == x[:, 3]), x[:, 0]))
+    show = lambda v, d=1: f"{v[0]:+.{d}f} [{v[1]:+.{d}f}, {v[2]:+.{d}f}]"
+    print("\n**Each asker, field by field, after a fifth.** What its questions lean on, in %; and what it costs when that field counts for nothing in them: the denoiser, % more error on remembered places; "
+          "Mamba, thousandths of a nat per step of its forecast of the next reward, late in a world; the motor, points in how often it does what is best\n")
+    head("Field", "denoiser leans", "without it", "Mamba leans", "without it", "motor leans", "without it")
+    for f in lean["motor"]:
+        if f not in ("sharpness", "recency"):
+            row(f, *(x for w, cost in (("denoiser", drawing), ("mamba", foreseeing), ("motor", doing)) for x in ((f"{100 * lean[w][f]:.0f}", show(cost(f"without {f}"))) if f in lean[w] else ("", ""))))
+    changes = ("no recency", "best only", "sharper", "softer", "first key", "seen only", "felt only", *(f"without round {i}" for i in range(1, 5)), "chain cut")
+    print("\n**Focus, depth and the key.** The same costs. Best only: each question takes the memory it likes best; sharper, softer: its choice four times; first key: the shared views as they were before any "
+          "training; seen, felt only: its questions may use only what is seen (looks and light), or only the rest; without a round: its answers withheld; chain cut: every question formed before any answer is heard\n")
+    kinds = [J.KINDS[k] for k in far]
+    head("", *(f"denoiser: {k}" for k in kinds), "Mamba", *(f"motor: {n}" for n in E.NEEDS[:2]))
+    for c in changes:
+        row(c, *(show(drawing(c, [k])) if c in names["denoiser"] else "" for k in far), show(foreseeing(c)) if c in names["mamba"] else "", *(show(doing(c, k)) if c in names["motor"] else "" for k in range(2)))
+    print("\n**How a question spreads.** How many memories it blends (the exponential of its entropy), the weight of the best one, of \"nothing\"; and how many different ones are the best of some question\n")
+    head("Asker", "memories within reach", "blended by a question", "the best one's weight", "nothing", "different ones brought back, of how many questions")
+    gm = lambda x: np.exp(np.log(np.maximum(x, 1e-9)).mean(0))
+    a = den["looks"][den["looks"][:, 4] > 0, 1:]
+    row("the denoiser, a spot", f"{a[:, 3].mean():.0f} sightings", f"{gm(a[:, 0]):.0f}", f"{100 * a[:, 1].mean():.0f}%", f"{100 * a[:, 2].mean():.0f}%", f"{a[:, 4].mean():.1f} of 16")
+    b = mam["looks"][:, 1:]
+    for h in range(4):
+        row(f"Mamba, question {h + 1}", f"{b[:, 12].mean():.0f} moments", f"{gm(b[:, h]):.0f}", f"{100 * b[:, 4 + h].mean():.0f}%", f"{100 * b[:, 8 + h].mean():.0f}%", f"{b[:, 13].mean():.1f} of 4" if h == 0 else "")
+    c = mot["looks"][:, 1:]
+    for i in range(4):
+        row(f"the motor, round {i + 1}", f"{c[:, 16].mean():.0f} drawn", f"{gm(c[:, 4 * i]):.0f}, from {gm(c[:, 4 * i + 3]):.0f} moments", f"{100 * c[:, 4 * i + 1].mean():.0f}%", f"{100 * c[:, 4 * i + 2].mean():.0f}%", f"{c[:, 17].mean():.0f} of 128" if i == 0 else "")
+    print("\n**What training made of the shared key.** For each field, how the likenesses between 1,000 stored codes under today's key go with those under the untrained one (1: the same): "
+          + ", ".join(f"{n} {v:.2f}" for n, v in json.loads(str(den["first"])).items()))
+
+
 if __name__ == "__main__":
     print(f"# {'Craftax' if WORLD == 'craftax' else 'The mazes'}: the readings\n\nMade by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.")
-    for f in (places, motor, paid, habit, shares, blank, friction, rules, asleep):
+    for f in (places, motor, paid, habit, shares, how, blank, friction, rules, asleep):
         f()
     found = [l for a in ("motor", "world") if (p := OUT / f"{WORLD}-02-search-{a}.txt").exists() for l in p.read_text().splitlines() if l.startswith("the ")]
     if found:

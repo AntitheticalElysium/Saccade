@@ -4,23 +4,23 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 
 **Claim 1, after a tenth of the training.** Error of the pictures it redraws, the new agent's over today's; and how many times larger each agent's error is without its memory
 
-| Cells | How many | New / today's, with memory | that, over the same in view | New / today's, without memory | Without memory: new | today's | New / today's, drawn from pure noise |
+| Cells | How many | New / today's, with memory | what being hidden adds: new / today's | New / today's, without memory | Without memory: new | today's | New / today's, drawn from pure noise |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | in view | 308,745 | 1.207 [1.190, 1.223] |  | 1.197 [1.183, 1.213] | 1.15 [1.12, 1.18]× | 1.16 [1.13, 1.20]× | 1.237 [1.218, 1.257] |
-| out of view | 25,541 | 1.260 [1.187, 1.342] | 1.044 [0.984, 1.110] | 0.994 [0.986, 1.002] | 15.45 [14.20, 16.81]× | 19.58 [17.83, 21.61]× | 1.482 [1.366, 1.623] |
-| earlier life | 17,023 | 1.018 [0.918, 1.126] | 0.841 [0.757, 0.933] | 1.005 [0.993, 1.017] | 6.40 [5.49, 7.69]× | 6.48 [5.41, 7.98]× | 1.115 [0.987, 1.249] |
-| revised | 6,335 | 1.217 [1.126, 1.310] | 1.009 [0.932, 1.087] | 1.076 [1.063, 1.089] | 8.00 [7.38, 8.69]× | 9.05 [8.20, 10.00]× | 1.398 [1.270, 1.535] |
-| never seen | 1,437 | 1.000 [0.963, 1.033] | 0.828 [0.797, 0.858] | 1.004 [0.971, 1.037] | 1.00 [0.97, 1.04]× | 1.00 [0.96, 1.04]× | 0.978 [0.950, 1.006] |
+| out of view | 25,541 | 1.260 [1.187, 1.342] | 1.306 [1.172, 1.471] | 0.994 [0.986, 1.002] | 15.45 [14.20, 16.81]× | 19.58 [17.83, 21.61]× | 1.482 [1.366, 1.623] |
+| earlier life | 17,023 | 1.018 [0.918, 1.126] | 0.982 [0.867, 1.109] | 1.005 [0.993, 1.017] | 6.40 [5.49, 7.69]× | 6.48 [5.41, 7.98]× | 1.115 [0.987, 1.249] |
+| revised | 6,335 | 1.217 [1.126, 1.310] | 1.219 [1.112, 1.331] | 1.076 [1.063, 1.089] | 8.00 [7.38, 8.69]× | 9.05 [8.20, 10.00]× | 1.398 [1.270, 1.535] |
+| never seen | 1,437 | 1.000 [0.963, 1.033] | 0.993 [0.955, 1.028] | 1.004 [0.971, 1.037] | 1.00 [0.97, 1.04]× | 1.00 [0.96, 1.04]× | 0.978 [0.950, 1.006] |
 
 **Claim 1, after a fifth of the training.** Error of the pictures it redraws, the new agent's over today's; and how many times larger each agent's error is without its memory
 
-| Cells | How many | New / today's, with memory | that, over the same in view | New / today's, without memory | Without memory: new | today's | New / today's, drawn from pure noise |
+| Cells | How many | New / today's, with memory | what being hidden adds: new / today's | New / today's, without memory | Without memory: new | today's | New / today's, drawn from pure noise |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | in view | 308,745 | 0.918 [0.909, 0.928] |  | 0.872 [0.861, 0.883] | 1.22 [1.19, 1.26]× | 1.29 [1.25, 1.32]× | 0.883 [0.871, 0.896] |
-| out of view | 25,541 | 0.875 [0.832, 0.918] | 0.953 [0.907, 0.999] | 0.896 [0.882, 0.910] | 30.81 [28.39, 33.36]× | 30.09 [27.62, 32.86]× | 0.846 [0.790, 0.906] |
-| earlier life | 17,023 | 1.083 [0.937, 1.240] | 1.176 [1.016, 1.350] | 0.919 [0.905, 0.932] | 6.92 [5.63, 8.86]× | 8.15 [6.79, 10.09]× | 1.099 [0.986, 1.211] |
-| revised | 6,335 | 0.892 [0.802, 0.984] | 0.971 [0.872, 1.072] | 1.059 [1.044, 1.074] | 15.90 [13.91, 18.35]× | 13.39 [11.94, 15.16]× | 1.018 [0.911, 1.126] |
-| never seen | 1,437 | 0.903 [0.842, 0.966] | 0.983 [0.914, 1.052] | 0.970 [0.923, 1.016] | 1.01 [0.96, 1.07]× | 0.94 [0.88, 0.99]× | 0.879 [0.813, 0.945] |
+| out of view | 25,541 | 0.875 [0.832, 0.918] | 0.810 [0.712, 0.916] | 0.896 [0.882, 0.910] | 30.81 [28.39, 33.36]× | 30.09 [27.62, 32.86]× | 0.846 [0.790, 0.906] |
+| earlier life | 17,023 | 1.083 [0.937, 1.240] | 1.114 [0.940, 1.308] | 0.919 [0.905, 0.932] | 6.92 [5.63, 8.86]× | 8.15 [6.79, 10.09]× | 1.099 [0.986, 1.211] |
+| revised | 6,335 | 0.892 [0.802, 0.984] | 0.885 [0.774, 1.001] | 1.059 [1.044, 1.074] | 15.90 [13.91, 18.35]× | 13.39 [11.94, 15.16]× | 1.018 [0.911, 1.126] |
+| never seen | 1,437 | 0.903 [0.842, 0.966] | 0.903 [0.840, 0.967] | 0.970 [0.923, 1.016] | 1.01 [0.96, 1.07]× | 0.94 [0.88, 0.99]× | 0.879 [0.813, 0.945] |
 
 **Claims 2 and 3, the motor, after a tenth.** How often it does what is best, in %, and the points it loses when something is taken from it (96 held-out worlds)
 
@@ -133,6 +133,56 @@ Made by `results.py` from what the judges saved; 95% intervals, whole worlds dra
 | the motor: start | 10 | 9 | 7 | 7 | 6 | 9 | 8 | 8 | 6 | 8 | 9 | 10 |  |  |
 | the motor: after a tenth | 10 | 10 | 6 | 11 | 19 | 8 | 8 |  |  |  | 13 | 15 | 15.8 | 0.53 |
 | the motor: after a fifth | 8 | 10 | 5 | 8 | 16 | 6 | 7 | 6 | 4 | 3 | 12 | 14 | 15.6 | 0.53 |
+
+**Each asker, field by field, after a fifth.** What its questions lean on, in %; and what it costs when that field counts for nothing in them: the denoiser, % more error on remembered places; Mamba, thousandths of a nat per step of its forecast of the next reward, late in a world; the motor, points in how often it does what is best
+
+| Field | denoiser leans | without it | Mamba leans | without it | motor leans | without it |
+|---|---:|---:|---:|---:|---:|---:|
+| look | 40 | +513.5 [+416.7, +674.3] |  |  | 8 | -0.2 [-0.4, +0.1] |
+| sharp | 17 | +2.7 [+0.9, +4.6] |  |  | 10 | -0.1 [-0.3, +0.1] |
+| light | 10 | +11.0 [+5.9, +16.6] | 6 | +0.1 [-0.1, +0.3] | 5 | -0.1 [-0.3, +0.1] |
+| moved | 6 | +2.2 [+1.2, +3.3] | 17 | +0.0 [-0.1, +0.1] | 8 | -0.0 [-0.5, +0.4] |
+| command | 5 | -0.2 [-0.9, +0.3] | 8 | -0.1 [-0.3, +0.1] | 16 | +0.6 [+0.1, +1.1] |
+| told | 3 | +1.0 [+0.2, +1.7] | 12 | +0.2 [-0.1, +0.4] | 6 | -0.3 [-0.4, -0.1] |
+| belief | 4 | +1.8 [+0.3, +3.6] | 21 | +0.2 [-0.1, +0.6] | 7 | +0.0 [-0.2, +0.2] |
+| came | 7 | +2.5 [+0.8, +4.3] | 6 | -0.1 [-0.4, +0.2] | 6 | -0.1 [-0.4, +0.1] |
+| surprised | 5 | +0.3 [-0.1, +0.8] | 21 | +0.8 [+0.3, +1.4] | 4 | -0.1 [-0.2, +0.1] |
+| broken | 3 | -0.4 [-0.7, -0.1] | 10 | -0.0 [-0.1, +0.0] | 3 | -0.0 [-0.2, +0.1] |
+| where |  |  |  |  | 12 | -0.3 [-0.6, -0.1] |
+| stood |  |  |  |  | 14 | +0.2 [-0.1, +0.5] |
+
+**Focus, depth and the key.** The same costs. Best only: each question takes the memory it likes best; sharper, softer: its choice four times; first key: the shared views as they were before any training; seen, felt only: its questions may use only what is seen (looks and light), or only the rest; without a round: its answers withheld; chain cut: every question formed before any answer is heard
+
+|  | denoiser: out of view | denoiser: earlier life | denoiser: revised | Mamba | motor: old memory | motor: recent will do |
+|---|---:|---:|---:|---:|---:|---:|
+| no recency | +27.3 [+16.0, +41.6] | +12.3 [+4.9, +19.0] | +26.5 [+15.2, +42.8] | -0.3 [-0.6, -0.0] | +0.4 [-1.1, +1.9] | +1.5 [+0.8, +2.2] |
+| best only | +27.4 [+9.1, +53.0] | -1.2 [-4.8, +1.9] | +14.5 [+2.4, +40.7] | +0.3 [-0.3, +0.8] | +0.0 [-1.3, +1.3] | -0.5 [-1.1, +0.2] |
+| sharper | +15.7 [+1.1, +33.6] | -2.2 [-5.3, +0.6] | +7.2 [+1.1, +17.5] | +0.1 [-0.5, +0.6] | +0.4 [-0.8, +1.7] | -0.3 [-0.8, +0.2] |
+| softer | +1135.0 [+763.9, +1678.0] | +156.6 [+114.9, +218.7] | +201.0 [+142.0, +290.3] | +1.2 [+0.2, +2.5] | +0.5 [-0.8, +2.2] | +0.7 [+0.0, +1.4] |
+| first key | +0.7 [-2.8, +4.1] | +0.0 [-0.9, +0.6] | +3.3 [+0.8, +7.6] | -0.1 [-0.2, -0.0] | -0.1 [-0.8, +0.5] | -0.1 [-0.4, +0.2] |
+| seen only | +50.9 [+21.1, +97.7] | +4.1 [+1.1, +8.1] | +5.0 [-0.2, +11.8] |  |  |  |
+| felt only | +2658.7 [+2028.9, +3493.3] | +314.8 [+236.3, +469.4] | +436.1 [+308.3, +684.5] |  |  |  |
+| without round 1 | +2116.2 [+1519.6, +2874.6] | +93.4 [+49.6, +186.3] | +734.8 [+436.6, +1338.2] |  | +1.2 [-0.6, +2.9] | +2.1 [+1.0, +3.2] |
+| without round 2 | +1526.4 [+1158.3, +2054.8] | +82.2 [+43.3, +162.8] | +267.6 [+160.6, +474.6] |  | -0.5 [-1.8, +0.7] | +1.0 [+0.4, +1.6] |
+| without round 3 | +431.8 [+293.9, +610.4] | +17.1 [+5.8, +42.7] | +270.3 [+155.1, +492.5] |  | +0.1 [-0.7, +1.1] | +0.0 [-0.4, +0.5] |
+| without round 4 | +3.8 [-0.9, +9.4] | -0.9 [-1.6, +0.2] | +8.5 [+4.0, +17.2] |  | +1.5 [+0.4, +2.8] | +0.0 [-0.5, +0.6] |
+| chain cut | +113.2 [+68.8, +169.6] | +3.5 [-1.1, +9.9] | +25.8 [+8.0, +62.6] |  | -0.5 [-1.6, +0.6] | +0.2 [-0.3, +0.7] |
+
+**How a question spreads.** How many memories it blends (the exponential of its entropy), the weight of the best one, of "nothing"; and how many different ones are the best of some question
+
+| Asker | memories within reach | blended by a question | the best one's weight | nothing | different ones brought back, of how many questions |
+|---|---:|---:|---:|---:|---:|
+| the denoiser, a spot | 69 sightings | 12 | 27% | 35% | 7.6 of 16 |
+| Mamba, question 1 | 1896 moments | 321 | 10% | 0% | 3.9 of 4 |
+| Mamba, question 2 | 1896 moments | 333 | 8% | 0% |  |
+| Mamba, question 3 | 1896 moments | 27 | 25% | 0% |  |
+| Mamba, question 4 | 1896 moments | 5 | 54% | 0% |  |
+| the motor, round 1 | 8192 drawn | 66, from 12 moments | 16% | 19% | 69 of 128 |
+| the motor, round 2 | 8192 drawn | 117, from 19 moments | 14% | 21% |  |
+| the motor, round 3 | 8192 drawn | 151, from 26 moments | 13% | 7% |  |
+| the motor, round 4 | 8192 drawn | 89, from 20 moments | 23% | 4% |  |
+
+**What training made of the shared key.** For each field, how the likenesses between 1,000 stored codes under today's key go with those under the untrained one (1: the same): light 1.00, moved 1.00, command 0.99, told 0.92, belief 0.97, came 1.00, surprised 0.98, broken 1.00, look 1.00, sharp 1.00
 
 **Claim 3, Mamba, after a fifth.** What it costs its forecasts to have fields of its past left blank, in thousandths of a nat per step (72 held-out worlds)
 

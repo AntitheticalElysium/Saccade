@@ -344,18 +344,18 @@ def turn(run, name, ids, fields, levels):
         mine, others = ids[h::2], ids[1 - h::2]
         tilt = {"part": torch.zeros(64, device=DEV), "sharp": 0., "fresh": 0.}
         low = run(tilt, mine)[0]
-        for knob in [*fields, "sharp", "fresh"]:
+        for knob in [*fields, "sharpness", "recency"]:                   # (until 26 December the first was called "sharp", like a field, which was turned twice in its place)
             start = tilt
             for by in levels:
                 new = {**start, "part": start["part"].clone()}
                 if knob in fields:
                     new["part"][fields[knob]] += by
                 else:
-                    new[knob] += by / 2
+                    new[{"sharpness": "sharp", "recency": "fresh"}[knob]] += by / 2
                 s = run(new, mine)[0]
                 if s < low:
                     low, tilt = s, new
-        turned = {k: round(float(tilt["part"][v[0]]), 1) for k, v in fields.items() if tilt["part"][v[0]]} | {k: tilt[k] for k in ("sharp", "fresh") if tilt[k]}
+        turned = {k: round(float(tilt["part"][v[0]]), 1) for k, v in fields.items() if tilt["part"][v[0]]} | {n: tilt[k] for n, k in (("sharpness", "sharp"), ("recency", "fresh")) if tilt[k]}
         before.append(run({"part": torch.zeros(64, device=DEV)}, others)[0])
         s, more = run(tilt, others)
         after.append(s)

@@ -1,7 +1,7 @@
 """What does the motor do with its memory, and do the askers ask well? (PLAN.md, claims 2, 3 and 4.) On held-out games that nobody learned from.
 
     NEW=1 ./run.sh craftax|maze exam.py take CHECKPOINT OUT.npz [WORLDS]      # the motor's answers under each condition, what the questions lean on, and the tables
-    NEW=1 ./run.sh craftax|maze exam.py search CHECKPOINT [WORLDS]            # are there better weights than the ones it learned? the motor's, then the world's
+    NEW=1 ./run.sh craftax|maze exam.py search CHECKPOINT motor|world [WORLDS]      # are there better weights than the ones it learned? the motor's, or the world's
     NEW=1 ./run.sh craftax|maze exam.py table OUT.npz
     NEW=1 ./run.sh craftax|maze exam.py friction LOG.jsonl                    # does a step of one asker on the shared key undo the other's?
 
@@ -279,16 +279,23 @@ def table(path):
         print(f"\n{who} leans on: " + ", ".join(f"{a} {100 * v:.0f}%" for a, v in list(l.items())[:-2]) + f"; sharpness {l['sharpness']:.1f}, recency {l['recency']:.2f}")
 
 
+class Rows(dict):
+    """The stretches of a world's record that will be read (judge.draw), and nothing else: whole, it takes .4 GB of memory per world."""
+
+    def __getitem__(self, at):
+        return super().__getitem__((at[1].start, at[1].stop))
+
+
 @torch.no_grad()
-def search(path, few=24, levels=(-3., -1.5, 1.5, 3.)):
+def search(path, asker, few=24, levels=(-3., -1.5, 1.5, 3.)):
     """Claim 2: turn each field, the sharpness and the recency up and down, for all of an asker's questions together, and keep what helps; chosen on half of the worlds, read on
     the other half. The motor: how often it does what is best where an old memory is needed. The world: its error, in its own codes, on the cells of claim 1 (judge.py), each
-    kind counting the same."""
+    kind counting the same. One asker per process: what the motor saw of its windows fills several GB."""
     model, cfg, w = load(path)
     place = model.denoiser.place
     with TR.autocast(DEV, cfg):
         wins = []
-        for i, world, life, store, lane, begin, best, need in walk(model, cfg, w, few, chunks=2):
+        for i, world, life, store, lane, begin, best, need in walk(model, cfg, w, few, chunks=2) if asker == "motor" else ():
             for a in map(int, begin):
                 on = (need[a:a + S] == 0) & (np.arange(S) >= SKIP)
                 if on.any():
@@ -302,8 +309,8 @@ def search(path, few=24, levels=(-3., -1.5, 1.5, 3.)):
                     right.append(((answer(w, win.to(DEV), tilt=tilt, keep=False).argmax(-1) == best) & on).sum())
                     win.to("cpu")
             return 100 * (1 - float(sum(right)) / float(sum(on.sum() for i, _, _, on in wins if i in among))), None
-        turn(motor, "the motor: misses, in %", sorted({x[0] for x in wins}), groups(w.fields, "motor"), levels)
-        wins.clear()
+        if asker == "motor":
+            return turn(motor, "the motor: misses, in %", sorted({x[0] for x in wins}), groups(w.fields, "motor"), levels)
         panel, sights = J.Panel(D.load_split(cfg)), []
         for n in np.linspace(0, len(panel.worlds) - 1, int(few)).astype(int):
             times, kind = panel.frames(n)
@@ -311,6 +318,7 @@ def search(path, few=24, levels=(-3., -1.5, 1.5, 3.)):
             st.rekey(w.fields, st.t)
             life["c"].pop("frames")
             rich = np.argsort(-np.isin(kind, FAR[1:]).sum(1), kind="stable")[:6]                  # the frames with most of the rarer kinds
+            life["record"] = Rows({(max(0, t - P), t + 1): life["record"][:, max(0, t - P):t + 1].clone() for t in map(int, times[rich])})
             sights.append((n, life, st, [(int(times[j]), torch.as_tensor(kind[j], device=DEV)) for j in rich]))
         base = {}
 

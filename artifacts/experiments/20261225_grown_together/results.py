@@ -322,6 +322,6 @@ if __name__ == "__main__":
     print(f"# {'Craftax' if WORLD == 'craftax' else 'The mazes'}: the readings\n\nMade by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.")
     for f in (places, motor, paid, habit, shares, blank, friction, rules, asleep):
         f()
-    for n in ("02-search",):
-        if (p := OUT / f"{WORLD}-{n}.txt").exists():
-            print("\n**Claim 2, the search for better weights** (as printed by `exam.py`)\n\n```\n" + "\n".join(l for l in p.read_text().splitlines() if l.startswith("the ")) + "\n```")
+    found = [l for a in ("motor", "world") if (p := OUT / f"{WORLD}-02-search-{a}.txt").exists() for l in p.read_text().splitlines() if l.startswith("the ")]
+    if found:
+        print("\n**Claim 2, the search for better weights,** after a fifth (as printed by `exam.py`)\n\n```\n" + "\n".join(found) + "\n```")

@@ -29,3 +29,38 @@ The rehearsals are disposable runs. The accelerated teaching schedule and synthe
 The folder is `artifacts/saccade_ap1_shared_craftax/p1_world1/`. Preserve `latest.pt`, `predictive_gaze.bin`, `predictive_gaze.jsonl` and `log.jsonl` together. The first nine numbered snapshots hold full-precision model and eye weights for evaluation, configuration and provenance. They omit the duplicate optimizer, rehearsal buffer and stream tensors, and are explicitly marked evaluation-only. The latest checkpoint is always a full, atomically replaced recovery point. The final numbered snapshot and latest name reference the same full file. Restart a training run only from the recovery point. If the operating system stops the process between releases, the post-checkpoint trace is truncated to the previous recovery offset on resumption. No old study is deleted.
 
 The [disk estimate](storage.json) accounts for the longest physical world, old and new recoveries coexisting during a save, learned weights, eye, trace and ten evaluation snapshots. It is an estimate of the maximum new data required, with some overhead. Check the actual free space and preserve other projects' files.
+
+## Reproduce the readings
+
+Run a separate process for each model. The CPU queries run the literal attention reduction and an independent blocked Mamba recurrence. They read a finished numbered snapshot. Replace the age with the desired checkpoint and review [the protocol](EVALUATION.md) before combining results. Ages are 1 to 10. Only the first two ages have corresponding pilot references in Craftax.
+
+```bash
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+P=.venv/bin/python
+"$P" "$Z/progress.py"
+"$P" "$Z/forecast.py" old 2 4
+"$P" "$Z/forecast.py" pilot 2 4
+"$P" "$Z/outcomes.py" verify
+"$P" "$Z/forecast.py" old 10 72
+"$P" "$Z/forecast.py" new 10 72
+"$P" "$Z/outcomes.py" 10 old 10
+"$P" "$Z/demand.py" collect new 2 24
+"$P" "$Z/demand.py" report new 2 24
+for source in old pilot new; do "$P" "$Z/levels.py" "$source" 1 32; done
+"$P" "$Z/levels.py" report new old 1 32
+"$P" "$Z/readings.py" final
+"$P" "$Z/account.py" final
+"$P" "$Z/attention.py" prepare
+"$P" "$Z/attention.py" old,pilot,new 10
+```
+
+The spatial exam uses the existing 25 December panel selection and independent display reader. With the accelerator free, run each model separately through the GPU guard or select CPU for both. Never compare a CPU observation to a GPU one as if they shared the same draws.
+
+```bash
+for source in old new; do
+  bash "$F/run.sh" gpu craftax ../20261227_ap1_shared/spatial_read.py cuda "$source" 10
+done
+"$P" "$Z/views.py" cuda_new_10 cuda_old_10 24
+```
+
+The earlier 26 December diagnostic directory supplies the cohort metadata and bootstrap implementation. Raw sensor-derived caches and weights stay outside Git. [Early channel comparison](levels.py) · [Field interventions](DECOMPOSE.md) · [What the eye covered](ATTENTION.md)

@@ -13,3 +13,11 @@ Implementation and coverage evidence are separate from learning. The matched con
 - In the exploratory window scorer's first synthetic check the lower bound was +0.194 versus the +0.20 target. This used 52 test rows and six training epochs. The revised fixture uses the intended 24 epochs and a separate 256 rows. More importantly, it forms independent pairs of **episodes** before swapping cues and resamples those pairs. The resulting lower bound was +0.395. The identical-policy contrast was exactly zero. No real agent was tested by that fixture. [Positive and negative controls](known_answer.json)
 
 This is preflight evidence. No result from a parent younger than the full run licenses an inference about AW1.
+
+## Recheck on the first real snapshot
+
+I loaded the atomic state and the evaluation snapshot at 2.56M on CPU. Weights matched. The optimizer, carried state, streams, record, historical store, random state and both eye heads restored exactly. The handoff created a private empty trace with the same predictor, candidate, published version 396, scale and fitted state. Generating the next 1,024 observations with the separate teacher lookup reproduced all sensor fields and returned 677 voluntary labels. No parent state was changed. [Parent checks](parent_1.json)
+
+The four disposable policies each retained gradients to both the final correction and the projection that reads earlier moments. On step four the four memory projection gradient norms ranged from 0.0387 to 0.0450. Using independent mixed-precision scopes prevents the temporary, untrained offer in the first pass from affecting the gradient in the next. This CPU check establishes connectivity. It doesn't test mixed-precision GPU behavior. [Gradients](dry_1.json)
+
+The two natural locations reproduced their factual movement logits to within 0.000048 while sweeping windows. An independent single-step replay matched its complete recomputation of action logits within 0.000001. I checked the carried policy through a refresh at 64 steps. Incoming and outgoing commands and motion in the stored fields matched exactly. These tests needed nonzero policy readouts for sensitivity. They do not tell us which, if any, is the best trained policy. [Crop sweep](sweep_test_1.json) · [Streaming](playback_1.json)

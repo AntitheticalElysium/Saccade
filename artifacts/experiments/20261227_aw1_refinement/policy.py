@@ -109,27 +109,27 @@ class Learners:
     def lane(self, seen, store, i, verify=False):
         # These are the very same offers at this instant. The selection
         # module does not see the target or even whether the step is scored.
-        offers = C.Offers(next(iter(self.nets.values())), self.f, store, seen, self.samples)
+        # The first network supplies temporary values under no_grad. End
+        # that autocast scope before any trainable projection is evaluated.
+        with TR.autocast(self.device, self.cfg):
+            offers = C.Offers(next(iter(self.nets.values())), self.f, store, seen, self.samples)
         self.seen.append(i)
-        proof = []
         for name, mo in self.nets.items():
-            values = offers.for_motor(mo)
-            if verify and name == next(iter(self.nets)):
-                assert torch.equal(values[1], offers.v)
-            r = mo.decide(self.f, seen, values, self.hist[name][i])
-            self.hist[name][i] = remember_graph(r.memory)
-            # Access to demonstrations starts after the command is computed.
-            y = torch.as_tensor(self.y[i : i + 1], device=r.logits.device)
-            loss, right, count = C.metrics(r.logits, y, self.none)
+            with TR.autocast(self.device, self.cfg):
+                values = offers.for_motor(mo)
+                assert values[1].requires_grad and not values[0].requires_grad
+                if verify and name == next(iter(self.nets)):
+                    assert torch.equal(values[1], offers.v)
+                r = mo.decide(self.f, seen, values, self.hist[name][i])
+                self.hist[name][i] = remember_graph(r.memory)
+                # Access to demonstrations starts after the command is computed.
+                y = torch.as_tensor(self.y[i : i + 1], device=r.logits.device)
+                loss, right, count = C.metrics(r.logits, y, self.none)
+                self.measures[name].append(torch.stack([loss.detach(), right, count]))
+            (loss / max(1, self.num)).backward()
             if verify:
-                proof.append((name, r.logits.detach().float().cpu()))
-            self.measures[name].append(torch.stack([loss.detach(), right, count]))
-            # Only learner parameters have a gradient. Autocast is disabled
-            # for the backward even when the caller is in an autocast region.
-            with torch.autocast(self.device.type, enabled=False):
-                (loss / max(1, self.num)).backward()
+                assert mo.whole.weight.grad is not None
             del loss, r, values
-        return proof
 
     def observe(self, aside, store, rows, verify=False):
         """One world microbatch and its watched streams, contiguous by construction."""
@@ -144,10 +144,11 @@ class Learners:
             state = fingerprint(self.f.state_dict())
             rng = torch.get_rng_state()
             gpur = torch.cuda.get_rng_state() if self.device.type == "cuda" else None
-        with read_only(self.f), TR.autocast(self.device, self.cfg):
+        with read_only(self.f):
             part = MO.each(aside, lambda x: x[sl].detach())
             bank = store.lanes(sl)
-            features = MO.look_on(self.model, self.cfg, part, bank, self.context_noise)
+            with TR.autocast(self.device, self.cfg):
+                features = MO.look_on(self.model, self.cfg, part, bank, self.context_noise)
             assert not features.after.requires_grad and not features.before.requires_grad
             if verify:
                 for n in self.f.NEXT:
@@ -168,10 +169,22 @@ class Learners:
         assert sorted(self.seen) == sorted(self.watch)
         self.labels += self.num
         stats = {}
+        traces = {}
         for k, mo in self.nets.items():
+            if len(self.seen):
+                traces[k] = torch.stack(
+                    [p.grad.float().norm() for p in (mo.out.weight, mo.correct.weight, mo.whole.weight)]
+                ).tolist()
             gn = torch.nn.utils.clip_grad_norm_(mo.parameters(), self.recipe["grad_clip"], error_if_nonfinite=True)
             self.options[k].step()
             loss, correct, count = torch.stack(self.measures[k]).sum(0).tolist()
             assert count == self.num
             stats[k] = [loss / max(1, count), correct / max(1, count), float(gn)]
-        return dict(n=self.num, labels=self.labels, scores=stats, rate=self.rate, actor_elapsed=self.cost)
+        return dict(
+            n=self.num,
+            labels=self.labels,
+            scores=stats,
+            readout_grad=traces,
+            rate=self.rate,
+            actor_elapsed=self.cost,
+        )

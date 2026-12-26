@@ -75,8 +75,11 @@ def collect(role, age, n, offset=0, step=1):
             codes, exists = store.split(f, slice(0, store.t))
             if role == "new":
                 settled = exists[commands]
-                assert bool(settled[0, clock].all())
-                recorded = codes[commands][0, clock].float().argmax(-1) - 1
+                # Store indices start after the eight blank context slots.
+                # A completed transition has a command and no other slot may.
+                at = cfg["data"]["context_prefix"] + clock
+                np.testing.assert_array_equal(np.flatnonzero(settled[0].numpy()), at)
+                recorded = codes[commands][0, at].float().argmax(-1) - 1
                 np.testing.assert_array_equal(recorded.numpy(), meta["action"][index])
             for key, dropped in fields.items():
                 allowed = {i: (torch.zeros_like(v) if i in dropped else v) for i, v in exists.items()}

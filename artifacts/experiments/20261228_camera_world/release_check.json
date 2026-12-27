@@ -1,0 +1,91 @@
+{
+ "seconds": 4.291667779965792,
+ "result": {
+  "candidate": {
+   "visual": {
+    "mean": -3.1615298212273046e-05,
+    "lower": -0.0035196940104166665,
+    "upper": 0.00020092328389485677,
+    "episodes": 2,
+    "events": 96
+   },
+   "ending_visual": null,
+   "reward": {
+    "mean": 2.0027488062623888e-05,
+    "lower": -1.2510556265018144e-05,
+    "upper": 2.2219523604705995e-05,
+    "episodes": 2,
+    "events": 3042
+   },
+   "changed_reward": null,
+   "continued": {
+    "mean": 3.928211533832382e-09,
+    "lower": -9.126401782448093e-09,
+    "upper": 4.798518392511318e-09,
+    "episodes": 2,
+    "events": 3072
+   },
+   "termination": null
+  },
+  "served": {
+   "visual": {
+    "mean": -0.0004317412676755339,
+    "lower": -0.0035726229349772134,
+    "upper": -0.0002223491668701172,
+    "episodes": 2,
+    "events": 96
+   },
+   "ending_visual": null,
+   "reward": {
+    "mean": 9.858923476713244e-06,
+    "lower": -3.6986365709405313e-06,
+    "upper": 1.077227360822195e-05,
+    "episodes": 2,
+    "events": 3042
+   },
+   "changed_reward": null,
+   "continued": {
+    "mean": 3.83912546197962e-09,
+    "lower": -1.173089618037674e-08,
+    "upper": 4.877126988686895e-09,
+    "episodes": 2,
+    "events": 3072
+   },
+   "termination": null
+  },
+  "versus": {
+   "visual": {
+    "mean": 0.00040012598037719727,
+    "lower": 5.2928924560546875e-05,
+    "upper": 0.00042327245076497394,
+    "episodes": 2,
+    "events": 96
+   },
+   "ending_visual": null,
+   "reward": {
+    "mean": 1.0168564585910644e-05,
+    "lower": -8.811919694077611e-06,
+    "upper": 1.1447249996484045e-05,
+    "episodes": 2,
+    "events": 3042
+   },
+   "changed_reward": null,
+   "continued": {
+    "mean": 8.908559306908259e-11,
+    "lower": -7.860859617557657e-11,
+    "upper": 2.6044943979286472e-09,
+    "episodes": 2,
+    "events": 3072
+   },
+   "termination": null
+  },
+  "census": {
+   "episodes": 2,
+   "too_short": 0,
+   "roots": 30,
+   "kept": 16
+  }
+ },
+ "episodes": 2,
+ "peak": 1.7635340690612793
+}

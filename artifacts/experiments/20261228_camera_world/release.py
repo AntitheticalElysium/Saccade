@@ -53,7 +53,7 @@ class Empty:
         q, r = self.net.noise(step)
         self.growth = torch.stack((q, q, r), -1)
         s = bundle.pack(d["frames"]) / 255.0
-        depths = self.net.dnn(s.flatten(0, 1))[:, 1::3, 1::3].view(n, t, 81)
+        depths = self.net.dnn(s.flatten(0, 1))[:, 1::3, 1::3].reshape(n, t, 81)
         d["position"] = local.O.pack(self.motion, depths, step)
         self.phase = "warm"
         return d

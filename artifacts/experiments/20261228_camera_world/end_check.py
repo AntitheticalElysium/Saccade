@@ -147,7 +147,7 @@ def chronology_step(net, book, ctrl, opt, cfg, streams, sensor, raw, SZ, idx, fl
         place.room(SZ, 8)
         place.first_observation = 0
     phase = ctrl._phase
-    fields.join(0 if phase in ("start", "learn") else 25_600_000)
+    fields.join(0 if phase in ("start", "learn", "bootstrap") else 25_600_000)
     chunk, ref = S.instrument(raw, cache.device, 0.05, 1254 + idx)
     chunk["position"] = np.zeros((*chunk["felt"].shape[:2], M.SP.SIZE), np.float32)
     chunk["position"][..., -3:] = chunk["felt"][..., :3]
@@ -185,7 +185,7 @@ def chronology_step(net, book, ctrl, opt, cfg, streams, sensor, raw, SZ, idx, fl
         # lanes() maps all registered row fields, including camera_var.
         assert mine.camera_var.shape[0] == len(rows)
         c = TR.D.select(chunk, rows)
-        with bundle.use() if flavor in ("bundle", "keep") else contextlib.nullcontext():
+        with bundle.use() if flavor in ("bundle", "keep", "rapid", "retained") else contextlib.nullcontext():
             packet = chronology.Publication(net, c, portion(book, sl), ref[sl], mine, idx * 1000, True)
             net.current_segment = packet
             try:
@@ -238,6 +238,7 @@ def chronology_step(net, book, ctrl, opt, cfg, streams, sensor, raw, SZ, idx, fl
         norm=float(gn),
         version=ctrl.version,
         labels=ctrl.labelled,
+        head_updates=ctrl.updates,
         rows=ctrl.trace_rows,
         cursor=place.t,
     )
@@ -271,7 +272,7 @@ def coherent():
 def world(phase):
     # In shadow we charge a full look pass on each teaching update. The
     # early uniform shortcuts are intentionally excluded for this clock.
-    if phase in ("start", "learn"):
+    if phase in ("start", "learn", "bootstrap"):
         with install(FAST.replace("+shadow", "")), optimized(A.GROUP), S.routed(True, True), choice("fast"):
             yield
     else:
@@ -280,6 +281,9 @@ def world(phase):
 
 
 def run(name, length=64, number=16, warm=4, flavor="basic", phase="full"):
+    import work_order
+    import stream_rgb
+
     check()
     TR.pin_kernels()
     torch.cuda.set_per_process_memory_fraction(0.868)
@@ -289,18 +293,22 @@ def run(name, length=64, number=16, warm=4, flavor="basic", phase="full"):
     with tempfile.TemporaryDirectory(dir=HERE / "run", prefix="sessions-") as tmp, telemetry(True) as hw:
         net, cfg, book, streams, eye, opt = init(Path(tmp), 1, not boot)
         live = Live(net, True)
-        assert phase in ("start", "learn", "middle", "full")
+        assert phase in ("start", "learn", "middle", "full", "bootstrap")
+        if phase == "bootstrap":
+            eye = PE.Controller(net, cfg, Path(tmp), torch.device("cuda"), 1)
         eye._phase = phase
-        if phase in ("start", "learn"):
+        if phase in ("start", "learn", "bootstrap"):
             eye.served_version = 0
             eye.mixture.zero_()
             if phase == "start":
                 eye.settings["label_after_frames"] = 786432
         with (
             world(phase),
+            stream_rgb.use() if flavor in ("rapid", "retained") else contextlib.nullcontext(),
+            work_order.active("global" if flavor in ("rapid", "retained") else None),
             contextlib.nullcontext() if flavor == "legacy" else pool.shared(),
             replay.use(shared=True),
-            keep.projections() if flavor == "keep" else contextlib.nullcontext(),
+            keep.projections() if flavor in ("keep", "retained") else contextlib.nullcontext(),
             patch.object(S, "prepare", coherent()),
         ):
             for i in range(number):
@@ -329,6 +337,8 @@ def run(name, length=64, number=16, warm=4, flavor="basic", phase="full"):
                 assert np.isfinite(st["objectives"]).all() and np.isfinite(st["norm"])
                 assert st["labels"] == (0 if phase == "start" else ((i + 1) * length * 16 // 4096) * 16)
                 log.append(st)
+    if phase == "bootstrap" and number >= 152:
+        assert eye.initialized and eye.labelled >= 600 and eye.updates >= 700
     valid = log[warm:]
     mean = np.mean([q["seconds"] for q in valid])
     results = dict(

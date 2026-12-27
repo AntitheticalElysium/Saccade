@@ -16,9 +16,9 @@ def area(a, b):
     return float((r[len(a) :].mean() - (len(b) + 1) / 2) / len(a))
 
 
-def describe(path=HERE / "run"):
+def describe(label="adapt", path=HERE / "run"):
     x, y = [
-        np.log(np.load(path / ("adapt-" + s + ".npz"))["factor"][:, 1:].astype(np.float64))
+        np.log(np.load(path / (label + "-" + s + ".npz"))["factor"][:, 1:].astype(np.float64))
         for s in ("clean", "intact")
     ]
     rows = []
@@ -39,8 +39,11 @@ def describe(path=HERE / "run"):
             )
         )
     print(rows)
-    (HERE / "separation.json").write_text(json.dumps(rows, indent=1, allow_nan=False) + "\n")
+    dst = "separation" if label == "adapt" else "separation_" + label
+    (HERE / (dst + ".json")).write_text(json.dumps(rows, indent=1, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
-    describe()
+    import sys
+
+    describe(*sys.argv[1:])

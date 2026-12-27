@@ -43,7 +43,11 @@ def score():
                     v[x] = np.log(f["factor"][:, 1:, k]).mean(1)
             return v
 
-    learners = [a for a in ("pilot", "adapt", "adaptblind") if (ROOT / (a + "-intact.npz")).exists()]
+    learners = [
+        a
+        for a in ("pilot", "adapt", "adaptblind", "expected", "expectedblind", "expectedlow")
+        if (ROOT / (a + "-intact.npz")).exists()
+    ]
     data = {
         label: {k: load(label, k) for k in TESTS if (ROOT / (label + "-" + k + ".npz")).exists()}
         for label in learners
@@ -67,8 +71,8 @@ def score():
             if "travel" in x:
                 for z in ["travel", "heading"]:
                     score_detail[z] = np.exp(ci(x[z])).tolist()
-            if tag == "adapt" and "adaptblind" in data and k in data["adaptblind"]:
-                score_detail["versus_neutral"] = pair(x, data["adaptblind"][k])
+            if tag + "blind" in data and k in data[tag + "blind"]:
+                score_detail["versus_neutral"] = pair(x, data[tag + "blind"][k])
             for control, ref in [
                 ("count", "count" if k == "intact" else "clean_count"),
                 ("shifted", "wrong" if k == "intact" else "clean_wrong"),

@@ -10,6 +10,7 @@ import fcntl, hashlib, json, math, os, shutil, sys, tempfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import arm
+import maze_instrument_schedule as causal
 from arm import TR, torch
 
 DECISION = HERE / "decision.json"
@@ -25,6 +26,7 @@ def identity(cfg):
     for path in [
         Path(__file__).resolve(),
         HERE / "launch.sh",
+        HERE / "maze_instrument_schedule.py",
         REFERENCE,
         arm.V.parent / "20261226_query_speed/run.sh",
         arm.V.parent / "20261228_sensed_place/transfer.py",
@@ -94,7 +96,7 @@ class Review(Exception):
     pass
 
 
-class Watched(arm.Engine):
+class Watched(causal.Engine):
     def __init__(self, root, reviewed):
         super().__init__()
         self.root = root

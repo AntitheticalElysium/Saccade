@@ -1,8 +1,12 @@
 # AP1.6 camera and three memory rounds
 
+**Projected at 12 h 41 min. No full launch.** [See the final timing](#budget-on-the-owner-version) and [final version checks](#checks-on-the-final-identity). The initial integration and the later chronological sensor are distinguished below.
+
 **For joint review.** The model, optimizer, camera, 64 and 256 schedules, activation checks, memory, controller, checkpoint recovery and full monitors have run together in a short rehearsal. I left production inactive. The new option has its own location in the experiment tree and cannot resume the older exact-geometry package. Neither `saccade/` nor [the staged launch](../20261227_ap16_mazes/PLAN.md) changed here.
 
 [What the agent learns](../20261228_camera_world/DESIGN.md) · [Controlled result with a trained world](../20261228_camera_world/READOUT.md) · [Cost and safeguards](../20261228_camera_world/PRICE.md) · [Editable schedule](../20261228_camera_world/clock.html)
+
+[Measurement requirements](../20261228_relative_teacher/RESULTS.md) · [The three rounds](../20261228_camera_world/ROUNDS.md) · [AW1 handoff](../20261228_aw1_camera_contract/RESULTS.md)
 
 ## Proposed configuration
 
@@ -14,7 +18,7 @@
 
 ## Real controller and monitor
 
-This test used the actual controller with 16 real streams. I compressed the schedule to 16 short updates and four long updates for 32,768 frames. I moved the start of teaching and late memory fields forward, used 32 bootstrap sites and 32 first head updates, and moved the onset of world bootstrapping to update eight. The full qualification **panel** and full visual monitor in this test retained the original settings.
+The original rehearsal, before the final sensor draw revision, used the actual controller with 16 real streams. I compressed the schedule to 16 short updates and four long updates for 32,768 frames. I moved the start of teaching and late memory fields forward, used 32 bootstrap sites and 32 first head updates, and moved the onset of world bootstrapping to update eight. The full qualification **panel** and full visual monitor in this test retained the original settings.
 
 | At rehearsal update | First check, 16 | Second check, 20 |
 |---|---:|---:|
@@ -74,3 +78,31 @@ The full-rate entry has an additional [disposable start test](standard_start.jso
 ## Decision
 
 This is an available option for the owner to review. The full training, held-out scientific evaluation, checkpoint-specific calibration and live AW1 policy have **not** been run on it. The short measurement includes the eye, the location lesson and memory paths. The study of actual correction quality used a longer model fit with recorded uniform fixations. It is possible for the controller and location mechanism to pass their respective tests and develop differently together. I would compare the first actual checkpoint to its own counting-only and foreign-map controls before making claims about the full system.
+
+## Final sensor boundary
+
+Checking causality for [the AW1 handoff](../20261228_aw1_camera_contract/RESULTS.md) uncovered a separate reproducibility problem. At a fixed instrument input, earlier outputs were already protected. But when **generating** measurement errors the disturbance table was sized by the longest total journey in the whole batch. Changing later movement could therefore shift the earlier random draws. Replacing the second half with stillness changed the first half in 372 of 512 lane-steps at length 64 and 1,536 of 2,048 at length 256. This is a failure of a fixed-randomness intervention. It is not evidence that the model inferred the future from the distribution in ordinary training.
+
+The [owner version](maze_instrument_schedule.py) now reserves a fixed group of draws by observation and lane. The slow gain changes at 20 m from the last world boundary within the update. Starting a new world also starts a new gain. Earlier prefixes use previously recorded movements. The teacher retains its own clean record. Each update still draws a new disturbance, so persistence over more than one optimizer update is not modeled by the corruption itself.
+
+The [test on real chunks](chronological.json) now gives **zero** change in earlier observations following a later edit, under shortening, on other lanes and after a reset when the preceding world changes. It exercises a positive change too. On 4,096 artificial constant-speed walks the standard deviations were within 0.3% of the intended ones. Correlation of horizontal noise along the travel direction was .487 within and −.002 across gain segments, against .5 and 0 expected. This is a new source identity. Older experimental runs used their original disturbances, and the paired performance tests use fixed measured paths at evaluation. Neither the earlier trajectories nor their receipts have been relabeled.
+
+## Budget on the owner version
+
+**Use 12 h 41 min for planning, reserving all 13 hours.** This rerun of the expensive stages changed histories and the disturbance generator, using another permutation of real mazes. It is a sensitivity test. The 32 warmed short updates averaged **1.681 s** and the 24 warmed long updates **7.545 s** including routine collection. Peak allocation on the two paths was 4.27 GiB. The 28 long updates including warm-up retained and reused 1,792 projections, and the amount allocated between long steps was constant at .7211 GiB.
+
+Reusing the five thousand earlier update rates, all controller, monitor and save charges and the extra stationary scale estimate, the projected total is **45,633 s** for 25.6 million observations. This is 181 s more than the first optimized estimate. It leaves 19 min 27 s. Charging the slowest observed quarter of both expensive stages brings that to 12 h 53 min. A sustained 5% slowdown in training would instead take 13 h 17 min. The long-step limit at the other observed rates is 7.918 s. Monitor averages over many updates including those that teach the eye. This price measures training on an otherwise free card with a warm compiler cache. It excludes later stress tests, deployment corrections, the full independent scientific judge and AW1.
+
+[Raw 64](final_price_short.json) · [Raw 256](final_price_long.json) · [Arithmetic](priced.json) · [Recheck](final_price.py) · [Interactive schedule](../20261228_camera_world/clock.html)
+
+### Checks on the final identity
+
+[Chronological replay](final_check.py) · [Full panel](final_direct.json) · [Restart](final_held.json) · [Agreement across panels](paired_drills.json) · [Recompute the ledger](evidence.py)
+
+I repeated the end-to-end checks after changing the simulated sensor. At 16 and 20 updates the genuine full guard qualified the eye as v3 and v7. The first decision took 99.71 seconds and the second, including the incumbent, 153.85. Monitored G1 was .27903 and .25478. The learned mixture was 80% for updates 17–20. Visual moves were again very small, +0.0000000054 then −0.0000000185. Reward deltas were −0.000367 then +0.000288, both inside the guard's allowance. Do not infer a mature policy from a 32,768-frame rehearsal.
+
+- The reduced-panel trajectory restored in another process and equaled the uninterrupted run, including all the controller state and logs. It exercised 256 verified projection reuses, none at the short length.
+- The first enlarged-panel process completed the monitor and wrote its receipt but returned status 143 in the shell. The service reported 6.2 GB peak host memory within the cap. I could not identify the sender. The next process checked the checkpoint, restored at update 16 and completed the four long steps and next full panel with exit 0. A separate comparison with the uninterrupted trial verified identical parameters, learning history, eye weights, trace and all comparable state groups. The full and reduced trials necessarily differ in configuration and in the controller's settings and log lengths.
+- The uncompressed two-update [start test](standard_start.json), [initialization boundary](boundary.json), both gate trials and the [time records](final_price_long.json) agree on the same owner identity. The first versions are kept for audit. None of these programs starts production, changes readiness or touches another run.
+
+With the same isolated wrapper, `final_check.py held cut`, `held restore` and `held continuous` exercise the reduced panel. Use `direct cut` and `direct restore` for the two full panels. `entry.py canary` exercises the first two ordinary steps in a temporary directory. `final_price.py short` and `final_price.py long` exercise the two costs. Use separate new destinations for a fresh rehearsal. The CPU checks are `causal_checks.py`, `final_check.py verify held`, `final_check.py verify direct`, `paired_drills.py`, `final_price.py report`, and `evidence.py`. The last one needs only the committed measurements.

@@ -12,7 +12,7 @@ Three questions decide it. Each has a rival answer and a control that tells the 
 - **Claim.** The further off the belief is, the worse the next picture gets. So a step back towards the truth pays, and the loss itself can teach the head.
 - **Rivals.** (a) The loss hardly notices, because the last frames already show nearly everything. (b) It notices, but beyond some distance it is flat: it says "wrong" without saying which way to go.
 - **Measured.** The maze agent that grew with one way of asking (two fifths of a training), on held-out mazes. Its memories older than 64 steps are moved and turned as a whole around the camera, as they would lie for an agent that is off by that much. The last 64 steps stay, since they drifted along with it.
-  0.25 to 8 m in one random direction, 2.5 to 160 degrees to one random side. Same frame, same noise, eight noise levels.
+  0.25 to 8 m in one random direction, 2.5 to 160 degrees to one random side. Same frame, same noise, four noise levels.
 - **Controls.** The exact place; the same frame without its old memories (what being completely lost costs).
 - **Read.** The error on cells unseen for 65 steps or more, and on the whole picture. And, frame by frame: from this far off, does going half-way back lower it?
 - **Rules out.** If the whole picture doesn't notice an error of 1 m, today's loss can't be the only teacher. If going half-way back stops paying beyond some distance, no gradient brings a lost agent back from there: it has to recognise the place and jump.
@@ -22,7 +22,7 @@ Three questions decide it. Each has a rival answer and a control that tells the 
 - **Claim.** If the belief is corrected whenever an old place is recognised, and old memories stay where they were filed, then what is recalled is nearly as right as if the whole past had been fitted again.
 - **Rival.** What was filed while it was off stays there as a ghost, and misleads.
 - **Measured** (`drift.py`). No network: the true walks and distances of held-out mazes (about 370 m each), and made-up outings of a rover: six days from one base, about 200 m a day on open ground, out one way and back another, with a turn on the spot each morning. Sensed motion drifts. Two strengths: a good robot
-  (2% slip that changes every 20 m, 1 degree per 100 m) and a poor one (5%, 5 degrees). An old standpoint can be recognised within 1 m and 15 degrees in the mazes (the recall panel: the look finds it then 82% of the time), within 3 m and 30 degrees in the open (assumed). Each such step succeeds
+  (2% slip that changes every 20 m, 1 degree per 100 m) and a poor one (5%, 5 degrees). An old standpoint can be recognised within 1 m and 15 degrees in the mazes (the recall panel: the look finds it then 78% of the time), within 3 m and 30 degrees in the open (assumed). Each such step succeeds
   half of the time, to within 10 cm and 1.5 degrees.
 - **Conditions.** All of them get the same steps and believe the same recognitions.
 
@@ -39,8 +39,12 @@ Three questions decide it. Each has a rival answer and a control that tells the 
 - **Read.** For cells whose surface was seen 65 steps ago or more: is the newest memory filed there the right surface (within 0.5 m)? Is any?
 - **Rules out.** Within 3 points of fitting everything again: no graph is needed, at these distances. More than 10 points behind: adding memories isn't enough.
 
+*The panel of questions 1 and 3:* held-out mazes 1 to 24 of the frozen panel (planned: 1 to 40; cut for time before any of their results were seen). Maze 0 was the trial.
+
 *Changed after trials on one walk of each kind (number 0), which are left out of the results:* my first agent jumped fully onto every recognition and did worse than one that never corrects, because a recognition has its own error; it has to weigh. It also refused right recognitions, because I had reckoned
 its doubt wrongly, and could stay lost for good after a mistake. And I replaced "the reader knows how sure the agent was when filing", which changed nothing, by the two cheap remedies in the table. The graph was made robust to wrong recognitions at the same time.
+
+*A mistake found by my own checks* (`test_drift.py`), after a first full run: the mazes' camera looks 5.7 degrees down, and I had it level, so a quarter of the points fell in the wrong cell. The maze walks were run again; the rover's have their own camera and stand.
 
 ## 3. Has a sense of place already grown in Mamba?
 

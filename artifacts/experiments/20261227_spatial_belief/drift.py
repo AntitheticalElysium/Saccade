@@ -1,6 +1,6 @@
 """If only the present is corrected and old memories stay where they were filed, how much of what is recalled is right? (PLAN.md, question 2.) No network: true walks, drifting motion.
 
-    CUDA_VISIBLE_DEVICES= python drift.py maze|rover FIRST LAST OUT.npz      # walks FIRST to LAST - 1
+    CUDA_VISIBLE_DEVICES= python drift.py maze|rover FIRST LAST OUT.npz [METRES DEGREES]      # walks FIRST to LAST - 1; how near an old standpoint must be to be recognised, if not as in SPOT
     CUDA_VISIBLE_DEVICES= python drift.py table OUT.npz [OUT.npz ...]
 
 A walk is its true poses (x, y, heading) and what each of the 81 cells showed, measured from the camera: forward, left, up. An agent files each moment under the pose it believes in.
@@ -40,7 +40,7 @@ def between(a, b):
 # ---- the walks
 
 def maze(n):
-    """Held-out maze n of the frozen panel: poses, cells from the camera, the camera's focal length in cells, and which cells show a surface."""
+    """Held-out maze n of the frozen panel: poses, cells from the camera, the camera (look), and which cells show a surface."""
     import torch
     g, j = np.load(Path.home() / ".cache/saccade_runs/20261223_maze_judge/panel/dev.npz")["mazes"][n]
     G = torch.load(ROOT / f"artifacts/maze_v2/shard-{int(g):06d}.pt", weights_only=False, mmap=True)["episodes"][int(j)]["geometry"].numpy().astype(np.float64)
@@ -48,10 +48,10 @@ def maze(n):
     pose = np.concatenate([eye[:, :2], np.arctan2(v[:, 2, 1], v[:, 2, 0])[:, None]], 1)
     off = x[..., :3] - eye[:, None]
     cells = np.concatenate([turn(off[..., :2], -pose[:, None, 2]), off[..., 2:]], -1)
-    # column = u / w with u = view . (point, 1): the focal length in cells is the length of the first row without its part along the third
+    # column = u / w: the first row is the focal length times the camera's right side, plus the centre times where it looks; the third is where it looks, a little down in these mazes
     r = v[0, :, :3]
-    focal = np.linalg.norm(r[0] - (r[0] @ r[2]) / (r[2] @ r[2]) * r[2]) / np.linalg.norm(r[2])
-    return pose, cells, focal, x[..., 3] < 25
+    centre = r[0] @ r[2]
+    return pose, cells, (np.linalg.norm(r[0] - centre * r[2]), np.arcsin(-r[2, 2]), centre), x[..., 3] < 25
 
 
 def rover(n, days=6, size=110.):
@@ -77,21 +77,21 @@ def rover(n, days=6, size=110.):
         round_[:, 2] += np.linspace(0, 2 * np.pi, 36, endpoint=False)
         out, was = out + [pose[was:i], round_], i
     pose = np.concatenate(out + [pose[was:]])
-    focal, tilt = 4.5, np.radians(15)
+    focal, tilt, centre = 4.5, np.radians(15), 4.5
     c, r = np.meshgrid((np.arange(9) + .5 - 4.5) / focal, (np.arange(9) + .5 - 4.5) / focal)
     f, l, u = np.cos(tilt) - np.sin(tilt) * r.ravel(), -c.ravel(), -np.sin(tilt) - np.cos(tilt) * r.ravel()
     far = np.where(u < -1e-3, .9 / np.maximum(-u, 1e-3), 1e3)
     cells = np.stack([f * far, l * far, u * far], -1)
     seen = np.hypot(cells[:, 0], cells[:, 1]) < 12
-    return pose, np.broadcast_to(cells, (len(pose), 81, 3)), (focal, tilt), np.broadcast_to(seen, (len(pose), 81))
+    return pose, np.broadcast_to(cells, (len(pose), 81, 3)), (focal, tilt, centre), np.broadcast_to(seen, (len(pose), 81))
 
 
-def look(focal, q):
-    """Points in the camera's axes (forward, left, up) -> the cell each falls in (81: none)."""
-    f, tilt = focal if isinstance(focal, tuple) else (focal, 0.)
+def look(camera, q):
+    """Points in the camera's axes (forward, left, up) -> the cell each falls in (81: none). camera: focal length in cells, how far down it is tilted, its centre."""
+    f, tilt, centre = camera
     w, up = np.cos(tilt) * q[..., 0] - np.sin(tilt) * q[..., 2], np.sin(tilt) * q[..., 0] + np.cos(tilt) * q[..., 2]
     ok = w > .05
-    c, r = (np.floor(f * z / np.where(ok, w, 1.) + 4.5) for z in (-q[..., 1], -up))
+    c, r = (np.floor(f * z / np.where(ok, w, 1.) + centre) for z in (-q[..., 1], -up))
     return np.where(ok & (c >= 0) & (c < 9) & (r >= 0) & (r < 9), r * 9 + c, 81).astype(int)
 
 
@@ -275,4 +275,6 @@ def table(*paths):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 7 and sys.argv[1] != "table":
+        SPOT[sys.argv[1]] = float(sys.argv[5]), np.radians(float(sys.argv[6]))
     table(*sys.argv[2:]) if sys.argv[1] == "table" else run(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])

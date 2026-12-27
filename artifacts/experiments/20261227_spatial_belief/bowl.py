@@ -13,7 +13,25 @@ HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "20261226_memory_review"))
 AWAY, TURNED = (.25, .5, 1., 2., 4., 8.), (2.5, 5., 10., 20., 40., 80., 160.)
 CASES = ["exact", "without old"] + [f"{a} m" for a in AWAY] + [f"{a} deg" for a in TURNED]
+LEVELS, BEFORE = (0, 2, 4, 6), 4                                         # noise levels (0: nothing but noise; 8 would be the frame itself); frames before the one drawn
 OLD, FRAMES = 64, (4, 2)                                                 # memories older than this are the old ones; frames per maze: those that show most of what was unseen for long, and any
+
+
+def drawn(model, cfg, w, st, t):
+    """Frame t's coarse codes from each of LEVELS [levels, 81, 16], as the judge draws them (judge.draw), after the BEFORE frames that the attention over time reaches. The same noise whatever the store."""
+    import torch
+    from maze_cpu import M, J
+    den, c, k, s = model.denoiser, w["c"], model.denoiser.k_max, slice(t - BEFORE, t + 1)
+    rep = lambda q: q[:, s].expand(len(LEVELS), *q[:, s].shape[1:])
+    gen, x0 = torch.Generator().manual_seed(t), tuple(rep(q).float() for q in w["P"].parts())
+    noise = tuple(torch.randn(q.shape[1:], generator=gen).expand_as(q) for q in x0)
+    sg = torch.full((len(LEVELS), BEFORE + 1), cfg["shortcut"]["context_signal"])
+    sg[:, -1] = torch.tensor(LEVELS)
+    x = tuple((1 - M._bcast(sg / k, q)) * a + M._bcast(sg / k, q) * q for q, a in zip(x0, noise))
+    row = torch.arange(s.start, s.stop).expand(len(LEVELS), -1) + J.P
+    run = M.PlaceRun(den.place, st, torch.zeros_like(row), row, rep(c["position"]), rep(c["world"]), rep(c["episode"]), st.t)
+    return den(x, M.shortcut_code(sg, k.bit_length() - 1, k), rep(c["prev_action"]), (model.belief.memory(rep(w["before"])), rep(w["record"])), rep(c["fixation"]), rep(c["episode"]), rep(c["valid"]),
+               rep(c["position"]), run)[0][:, -1].float()
 
 
 def moved(store, before, eye, shift, angle):
@@ -33,6 +51,7 @@ def live(out, number, *mazes):
     import torch
     from maze_cpu import net, DATA, J
     model, cfg, _ = net(int(number))
+    torch.set_num_threads(2)
     z, out = np.load(J.PANEL), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     with torch.no_grad():
@@ -41,6 +60,7 @@ def live(out, number, *mazes):
             ep = DATA.Episode("artifacts/maze_v2", int(g), int(j), 1000, f"maze-v2:{g}:{j}")
             size = DATA.episode_fields(ep)["size"]
             w, st = J.life(model, cfg, [ep], [0, int(g), int(j)])
+            w["record"] = w["record"].float()                            # (the processor doesn't mix number formats)
             DATA.shard.cache_clear()
             st.rekey(model.denoiser.place.fields, st.t)
             at = np.flatnonzero(z["cell_maze"] == n).reshape(-1, 81)
@@ -64,7 +84,7 @@ def live(out, number, *mazes):
                     elif name != "exact":
                         a = float(name.split()[0])
                         s = moved(st, t + J.P - OLD, eye, (a * np.cos(way), a * np.sin(way)) if name.endswith("m") else (0., 0.), np.radians(a) * side if name.endswith("deg") else 0.)
-                    x = J.draw(model, cfg, w, s, t, none=False)[0]       # [8 noise levels, 81, 16], the same noise for every case
+                    x = drawn(model, cfg, w, s, t)
                     rows.append(np.stack([np.full(81, n), np.full(81, t), np.full(81, f < FRAMES[0]), label[i], np.full(81, c), (x - real).square().mean((0, -1)).numpy(), (x[0] - real).square().mean(-1).numpy()], 1))
                 print(f"  frame {t}: {time.time() - tic:.0f} s", flush=True)
             np.savez_compressed(out / f"maze-{n:02d}.npz", rows=np.concatenate(rows).astype(np.float32), size=size, after=w["after"][0].float().numpy().astype(np.float16),
@@ -82,6 +102,7 @@ def table(out):
     ids = np.unique(r[:, 0])
     print(f"{len(ids)} mazes. Error of the next picture against the exact place's, in %; and what being off costs, as a share of what losing the old memories costs")
     for label, some in (("cells unseen for 65 steps or more, in the frames that show most of them", lambda q: (q[:, 3] == 4) & (q[:, 2] == 1)), ("the whole picture, any frame", lambda q: q[:, 2] == 0),
+                        ("walls, floors and things only (no sky), any frame", lambda q: (q[:, 2] == 0) & (q[:, 3] != 0)), ("the same, seen within the last 8 steps", lambda q: (q[:, 2] == 0) & (q[:, 3] == 2)),
                         ("the whole picture, frames that show most of what was unseen for long", lambda q: q[:, 2] == 1)):
         q = r[some(r)]
         of = lambda c: np.array([q[(q[:, 0] == i) & (q[:, 4] == c), 5].sum() for i in ids])
@@ -90,10 +111,13 @@ def table(out):
         for c, name in enumerate(CASES):
             e, s = ci(of(c), base), ci(of(c) - base, lost - base)
             print(f"  {name:12s} {100 * (e[0] - 1):7.1f} [{100 * (e[1] - 1):6.1f}, {100 * (e[2] - 1):6.1f}]      {100 * s[0]:6.0f} [{100 * s[1]:4.0f}, {100 * s[2]:4.0f}]")
-    print("\nFrame by frame: from this far off, how often does going half-way back lower the error, and by how much of it (whole picture; frames that show most of what was unseen for long / any frame)")
+    print("\nTwo guesses, the right place and one that is off by this much: how often the right one foresees the frame better (whole picture; frames that show most of what was unseen for long / any frame)")
     whole = {}
     for row in r:
         whole.setdefault((row[2], row[0], row[1]), np.zeros(len(CASES)))[int(row[4])] += row[5]
+    for c, name in list(enumerate(CASES))[1:]:
+        print(f"  {name:12s} " + "      ".join(f"{100 * np.mean([e[0] < e[c] for (q, _, _), e in whole.items() if q == kind]):4.0f}%" for kind in (1, 0)))
+    print("\nFrame by frame: from this far off, how often does going half-way back lower the error, and by how much of it (whole picture; frames that show most of what was unseen for long / any frame)")
     for names, first in ((AWAY, 2), (TURNED, 2 + len(AWAY))):
         for k, a in enumerate(names):
             line = []

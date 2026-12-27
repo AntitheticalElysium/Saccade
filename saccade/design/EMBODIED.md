@@ -126,6 +126,10 @@ remembering the last trip adds nothing to its braking; and choosing the less sli
 **Proposed there, awaiting the user:** a memory never says where in the world it was. It keeps what was sensed, measured from the camera, how the agent had moved, and which earlier moment it recognised. Positions are worked out from these, and worked out again when something is
 recognised, so nothing stored is ever changed. The maze arm stores world points today (`PlaceStore.point`).
 
+**The user's alternative, the same evening; also awaiting a decision:** a running belief of the place, with its doubt, which a small learned head refines at every step from sensed movement, what is seen, Mamba's belief and what the memory brings back. Each moment stays filed under the place
+believed in then. Checked without training in [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md): correcting only the present brings about nine tenths of what working out all positions again would bring, and the next picture holds the lesson the head
+needs. If the user agrees, it replaces the proposal above.
+
 ## Order (agreed 27 December: one run of each until there is funding)
 
 1. AP1 in Craftax on the shared memory, without a motor (Codex, ends the evening of 27 December); then its test of four motors.

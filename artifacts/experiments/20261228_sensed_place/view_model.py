@@ -49,7 +49,7 @@ class Step(nn.Module):
         nn.init.normal_(self.out[-1].weight, std=0.01)
         nn.init.zeros_(self.out[-1].bias)
 
-    def forward(self, previous=None, current=None, actions=None):
+    def forward(self, previous=None, current=None, actions=None, mask=None):
         codes = []
         if self.rgb:
 
@@ -69,6 +69,9 @@ class Step(nn.Module):
             codes.append(
                 ((actions[..., None] == torch.arange(6, device=actions.device)).float() * 2).flatten(1)
             )
+        if mask is not None:
+            assert self.rgb and self.cmd
+            codes = [v * mask[:, i, None].to(v) for i, v in enumerate(codes)]
         u = self.out(torch.cat(codes, 1))
         return u * u.new_tensor([0.5, 0.25, 0.4])
 

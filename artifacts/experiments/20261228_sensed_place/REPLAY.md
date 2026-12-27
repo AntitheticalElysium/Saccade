@@ -54,3 +54,14 @@ I then scored the 12 smaller and 12 larger mazes in the later `fresh` panel. The
 | Two recent retrospective updates | 60.7% | 33.2% | 47.8% | .64 m | 59.8% |
 
 The gains over an online read were **9.2 [5.2, 13.9] and 10.2 [7.8, 12.4] points**. A control retaining the live agent trajectory but addressing the original versions of its old entries reached 43.4% and 43.7%. Thus part of the measured gain is associated with the new live trajectory, part with where old evidence was subsequently placed. That comparison does not causally separate the two during learning, since the estimated trajectory itself could already depend on those changes. The lower coverage of the nominal confidence region repeats. I would test replay as occasional refinement of **poses attached to sensory evidence**, and keep the raw observations unchanged. The agent must not count the same episode as new independent information. A fixed two replays per stretch is not yet justified, particularly given the compute goal. [New scores](fresh.json)
+
+## The lower-cost option
+
+After this analysis, the design moved to only re-estimating the path of the last one or two completed blocks. There is no second read of the old experiences. I extended the audit to the new outputs using exactly the same denominator. Re-running the first four conditions reproduced every original number.
+
+| Condition | Small | Large | Newest, pooled | Gain over online | Anchored error | Within nominal 95% |
+|---|---:|---:|---:|---:|---:|---:|
+| Only back through the last 64 | 54.3% | 29.4% | 42.6% | +5.0 [2.4, 7.5] | .713 m | 78.2% |
+| Back through the last 128 | 55.4% | 31.5% | 44.2% | +6.6 [4.1, 9.0] | .724 m | 75.3% |
+
+One hundred and twenty-eight recovers much of the address gain at less cost to calibration than asking again. It does not improve absolute anchoring. Updating the last two segments can still cost time. Claude's Python `carried_back` is a serial reference. A cheap batched implementation is possible. When two successive windows overlap, use the **original filtered inputs** each time, as in the study. Using previously smoothed beliefs as new independent observations would count evidence twice. Use these two extra tags in [external.py](external.py) alongside its original four fresh tags, `both-exact-own-old-poor-rows2048-cells12-late1-fresh` and `both-exact-own-old-poor-rows2048-cells12-late2-fresh`.

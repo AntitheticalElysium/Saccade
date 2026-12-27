@@ -184,7 +184,7 @@ For surfaces seen 65 steps ago or more: how often the newest such memory lies cl
 | At every step, with a judge that also keeps count of its doubt | 13% [9, 16] | 24% [18, 31] | 0.47 / 0.18 |
 
 - **Each step brings new evidence:** 13 points [9, 16] more than one step in eight. The rival, that neighbouring steps repeat the same mistake, is out.
-- **The danger is new ground.** There the question still "recognises" something, metres away. The best judge hardly listens there. The one that keeps a doubt, like a Kalman filter, believes more the less sure it is, and counts the same wrong answer again at each step. It ends no better than never asking.
+- **The danger is new ground.** There the question still "recognises" something, metres away. The best judge hardly listens there. The one that keeps a doubt, like a Kalman filter, believes more the less sure it is, and counts the same wrong answer again at each step. It ends hardly better than never asking (13 against 7% within 25 cm, the same within 50).
 - **So a hand-made filter isn't the safe choice.** What is needed is a judge that remembers what it has already been told, and is taught on whole walks: a recurrent network.
 - **Silence comes by itself.** In half of the steps between 65 and 250, less than a quarter of the view had been seen before. The longest such stretch of a life lasts 64 steps (median).
 - *Limits:* both judges learned from single answers, so this says nothing against a *learned* doubt. A hand-written question, mazes only, a poor robot only. All of them stay far from exact places.

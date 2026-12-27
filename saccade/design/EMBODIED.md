@@ -14,7 +14,7 @@ and occlusion decide where a place appears.
 
 **The change is one idea: each stored cell keeps the 3D point it showed.** To recall, the points of the store are projected into
 the present view, and each screen cell's candidates are the points that land in it. The rest of the memory stays: one append-only
-store, one writer, the learned reader, its clock, and Mamba's own read.
+store, one writer, one way of asking.
 
 Craftax is the special case where the camera looks straight down. On 7.6 million candidates from real Craftax streams, the 3D
 address finds exactly the sightings that today's integer address finds, in the same order (`parity.py`).
@@ -42,8 +42,8 @@ target's depth and checks that its prediction doesn't move by a single bit, whil
 ### Why not just the nearest point
 
 On our mazes the nearest stored point is the right surface in only 65–69% of cells: mazes have corners, and points behind a wall
-fall in the same cells. Only 19–34% of all candidates lie on the surface the cell shows. The reader must learn occlusion, so it
-gets the depth and both kinds of head: softmax heads can prefer the nearest, stick-breaking heads the newest.
+fall in the same cells. Only 19–34% of all candidates lie on the surface the cell shows. The world must learn occlusion, so each
+of its questions is told the depths, and weighs nearness and age in its own way.
 
 ### What stored points cover
 
@@ -127,7 +127,8 @@ believed in at the time, and is never moved. The next picture teaches it. There 
 
 ## Order (agreed 27 December: one run of each until there is funding)
 
-1. AP1 in Craftax on the shared memory, without a motor (Codex). Finished on 27 December, about level with AP1.5: rewards foreseen 2% better, pictures 2% worse. Its test of four motors is running.
+1. AP1 in Craftax on the shared memory, without a motor (Codex). Finished on 27 December, about level with AP1.5: rewards foreseen 2% better, pictures 2% worse. Its test of eight motors chose the one around the look
+   ([AGENT.md](AGENT.md), decision 1).
 2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba. [The plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md) and the code wait for Codex's review; nothing is launched.
 3. Dreams with a moving camera: watch 500 steps, imagine the next 500.
 4. AW1 in the mazes, and the game's score.

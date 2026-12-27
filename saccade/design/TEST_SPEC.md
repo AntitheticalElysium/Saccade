@@ -74,10 +74,11 @@ image, look, reward and termination do not.
 
 `saccade/eval/memory.py`, on the persistent corpus's 144 DEV worlds, uniform looks. It reads what the single-life panel cannot:
 
-1. **Mamba's read** (`belief`). Forecasts of reward and continuation with the read intact, cut to the present life, with another
-   world's earlier lives in their place, and removed. Intact against another world's says whether it recalls *this* world. By
-   life, on changed rewards, and in worlds where each law is changed or standard.
-2. **The denoiser's read** (`world`). One-step error of each cell with the store intact, cut to the present life, empty, and with its
+1. **What Mamba asks** (`belief`). Forecasts of reward and continuation when it asks its own world's moments, only those of the present life,
+   another world's of the same age, and none. Its own against another world's says whether it recalls *this* world. By
+   life, on changed rewards, and in worlds where each law is changed or standard. Each time the world is lived again, since what it files
+   depends on what it recalled.
+2. **What the denoiser asks** (`world`). One-step error of each cell with the store intact, cut to the present life, empty, and with its
    own places holding another world's contents. By when the cell was *last* seen, over every earlier frame: never, in the last eight,
    earlier in this life, or only in an earlier one; unchanged or changed since. Four panels, never averaged together: ordinary frames;
    frames showing at least five cells last seen in an earlier life; all 94 frames showing one of those changed; sleep onsets.

@@ -1,24 +1,25 @@
 # Saccade · The eye, memory and belief
 
 Designed by the user and Claude, tested by Codex, canonical in `saccade/` ([AGENT.md](AGENT.md) decision 6 gives the exact
-form). AP1.5 learned it from scratch in Craftax (22 December) and, with places in 3D, another agent did on the mazes (24 December).
+form). A whole agent learned it from scratch in Craftax (Codex's AP1, 27 December), Mamba asking once per step. Its three rounds are
+canonical since the 28th, and untrained.
 
 ## Memory in one paragraph
 
 One store per world holds the agent's own experience, one entry per step, written once in the codes the agent used
-at that moment. The memory keeps, binds, orders and serves. Every part that needs the past reads it with its own
-learned question and its own reading of the answer, trained only by the objective it already has. What matters, and
-how much an entry's age matters, is decided by each reader. No game fact or rule decides what is kept or found.
+at that moment. The memory keeps, binds, orders and serves. Every part that needs the past asks it in the same way, with its own
+learned questions and its own reading of the answer, trained only by the objective it already has. What matters, and
+how much an entry's age matters, is decided by each asker. No game fact or rule decides what is kept or found.
 
 ```text
-  step t: sensed tokens · look · motion · action · observed outcome · Mamba's state after the step
+  step t: what is seen, coarse and sharp · light · motion · command · what came of it, and how it surprised · Mamba's belief
                                    │ written once, never re-weighted
                                    ▼
                   one store per world: ordered, timestamped, causal, never decays
-                                   │ one read interface; each reader its own kernel
+                                   │ one key, one way of asking
         ┌──────────────────┬───────┴──────────┬────────────────────────┐
-     denoiser        Mamba, mid-stack       eye, later        motor and value (AW1, AL1)
-        each with its own query, key and value projections, trained only by its own loss
+     denoiser        Mamba, three rounds    the motor (AW1)      eye and value, later
+        each with its own questions and its own contents, trained only by its own loss
 ```
 
 ## Principles
@@ -29,8 +30,8 @@ how much an entry's age matters, is decided by each reader. No game fact or rule
    codes it used then. It is lossy and improves as the encoders improve. Entries are not rebuilt when weights
    change: a world's store lives for about 40–80 training updates, and reads that kept their original keys worked.
    Exact raw data stays in the corpus and the simulator logs, for training and evaluation, outside the agent.
-3. **One interface, many questions.** Every consumer reads the same entries, asks its own questions and keeps its own
-   contents. Today each also has its own key; the agreed form gives them one ([below](#one-way-of-asking-agreed-25-december-the-user)).
+3. **One key, many questions.** Every consumer asks the same entries through the same key, with its own questions, and keeps its own
+   contents ([below](#one-way-of-asking-agreed-25-december-the-user)).
 4. **Learned, never ruled.** What is found, how recent it should be and what it means are learned through existing
    objectives. No new training signal, recall task, game fact or recency rule enters the agent.
 5. **Legible from the first read.** A read learns its output side first, so its first, diffuse reads must already
@@ -43,7 +44,7 @@ how much an entry's age matters, is decided by each reader. No game fact or rule
 8. **Test the need.** Before attributing a failure to architecture, establish that the experience demands the
    skill, the evidence is accessible, the loss rewards its use and credit reaches the relevant weights.
 
-## What memory does, and what the readers do
+## What memory does, and what the askers do
 
 **The memory** (agreed with the user, 21 December):
 1. **Keeps** every step, written once in the agent's own codes. Nothing decays and no strength is applied.
@@ -51,74 +52,57 @@ how much an entry's age matters, is decided by each reader. No game fact or rule
 3. **Orders and links:** each entry's time, life and world boundaries, and the link from a moment to what followed.
 4. **Serves:** causal access (a read at `t` sees entries through `t−5`, and earlier lives after a signalled death),
    one store per world, private overlays for dreams, never rewritten by recall or dreams.
-5. **Later, when storage is limited (the rover):** compresses or drops entries, chosen by how much the readers have
+5. **Later, when storage is limited (the rover):** compresses or drops entries, chosen by how much the askers have
    used them, as MERLIN overwrites its least-used row, with replay re-encoding old entries into current codes.
 
-**Each reader:** whether and when to ask, what to ask, what counts as a match (its own key over any field, the
-entry's age included), how sharply to select, how much recency matters, and how to use the answer.
+**Each asker:** what to ask, how much each field counts in a match, how sharply to select, how much recency matters, whether anything
+matches at all, and how to use the answer.
 
 **Recency and salience are not memory mechanisms.** A shared write strength and a forget gate per reader were
 dropped on 21 December. Codex's fits gave them a small, inconsistent gain (+0.001 nats, one of three fits negative)
 and learned strengths that disagreed across fits; a common decay cannot single out one stale place; and the outcome
 stream gains nothing from forgetting (no time constant beats none by more than 0.0005 nats,
 [recency](../../artifacts/experiments/20261221_memory_readings/recency.json)). Salience at encoding, if needed when
-storage is limited, is recorded as a fact about the entry for readers to use, never applied as a weight.
+storage is limited, is recorded as a fact about the entry for askers to use, never applied as a weight.
 
 ## What an entry holds
 
-One entry per world and step, written once the step's evidence exists:
+One entry per world and step, each part in the code that its organ already gives:
 
-- the sensed periphery tokens, the glimpse with its fixation, and lighting;
-- sensed motion and the learned place code;
-- the action taken;
-- Mamba's state after the step, which carries the observed outcome because reward and termination enter its input. A
-  separate field for the outcome added nothing (`20261221_phase5`), so there is none;
-- time and life.
+- **of each thing in view:** its look; the sharp look, where the eye was; where it is;
+- **of the moment:** the light, the agent's own motion, the command that led there, what the display says, and Mamba's belief once it has
+  taken the frame in;
+- **with the next frame:** what came of it (reward, ending), how that surprised (what came, less what had been foreseen), and the command that was
+  carried out;
+- time, life and world.
 
-There is no belief-at-encoding field and no event type. On death, commit pending entries and reset the body,
+There is no event type. On death, commit pending entries and reset the body,
 recent attention, S4D record, Mamba, action and intention. Keep the store and the weights, and signal the
 discontinuity. A new world starts a new store. A dream reads a private overlay.
 
 ## Memory operations
 
 **Write.** Every step appends one entry. In training, the denoiser's part comes from the scored pass itself, so it is
-computed at that frame's noise level. The level is stored with the entry as a fact and the reader adds its log to the
+computed at that frame's noise level. The level is stored with the entry as a fact and the denoiser's question adds its log to the
 score; in life and dreams it is constant. This isn't write strength: nothing about the step's content or importance sets
 it. The scored pass has already recalled, so an entry also carries some of what was recalled.
 
-**Read.** Consumer `c` asking at step `t` weighs every eligible entry `i` by its own similarity and normalizes:
+**Ask.** One operation, for every asker, described in [the next section](#one-way-of-asking-agreed-25-december-the-user). What differs is which moments each one
+searches, and what it brings back:
 
-```text
-weight(c, t, i) ∝ similarity_c(q_c(t), k_c(i))        answer = Σ_i weight(c, t, i) · v_c(i)
-```
+- **The denoiser:** four questions for each world cell, among the sightings of that very spot. It brings back what it wrote there itself. The restriction to the same
+  place is a shortcut for cost.
+- **Mamba:** four questions per step and round, among all the moments of its world lived before the 64 frames being computed. It brings back its own view of a whole
+  moment. Three rounds, before its fourth, fifth and sixth layers: a later one hears what came back before it.
+- **The motor:** four questions per token, at every second layer, among all that its world has shown. It brings back the whole memory, and where it is from here.
+- **Later:** the eye, and the value function (returns, in AL1).
 
-- **Denoiser:** one query per cell; its key draws on the place code and the entry's age, and its value is that
-  cell's tokens. Mixed heads: softmax heads, and stick-breaking heads,
-  where the newest entry the query accepts takes the weight first
-  ([Tan et al. 2025](https://arxiv.org/abs/2410.17980)). Stick-breaking is recency gated by content, inside the
-  reader; it added 5.7 and 4.8 points on revision; its cost behind obstructions is unresolved (lower bound −1.43).
-  Restricting candidates to the same place stays as a shortcut for cost.
-- **Mamba:** one query per step from its residual stream before mixer 4, with the normalized positive kernel
-  (eight channels): with Mamba's own stored state as the value it beat softmax clearly (4.5% against 0.7% over no
-  history, Codex). Its value is that state's view of the next step. Asking from the percept or from the action token was
-  equal within noise. The kernel read is kept as an associative table (8 × 256), equal to reading the rows within
-  2.7 × 10⁻⁷.
-- **Later:** the eye, the motor (value from the action field) and the value function (returns, in AL1).
-- An explicit empty answer is an option per reader, kept only where it helps: the denoiser's softmax heads have one.
-  Mamba's read has none: with one, an earlier form learned to answer nothing (`20261218_memory_in_belief`).
+"Nothing" is always one of the answers, and how much it weighs is part of the question.
 
-**Time.** The store keeps each entry's time; each reader decides what to do with it. The denoiser has a learned clock on
-log age, so its resolution falls with age as the brain's time cells' does
-([Cao et al. 2022](https://elifesciences.org/articles/75353)). Mamba's reader has none, which makes its read an exact
-8 × 256 table at constant cost.
+**Time.** The store keeps each entry's time; each question decides what to do with it, through its weight on the log of the age. So resolution falls with age, as the
+brain's time cells' does ([Cao et al. 2022](https://elifesciences.org/articles/75353)).
 
-**What is stored today.** Only what the two readers use, with position, life, world, noise level and time. The full entry
-above is the design; the corpus keeps the raw frames, and a new reader (the eye, the motor) adds the field it needs.
-Codex's version also archived every sensed field on the CPU; nothing in AP1 reads it.
-
-**Cost.** No mechanism beyond the reads: each reader's projections and heads. Codex projects AP1 at 13.4–13.8 h on a half
-original, half persistent mixture, and 14.4 h if the draw is all persistent and heavy. The canonical trainer runs at the
-same speed. Longer worlds cost more, so the corpus's world length sets the margin under 14 h.
+**Cost.** Codex's Craftax AP1 took 14 h 21 min for 25.6 M frames, checks included, on a 6 GB card. Longer worlds cost more: the asking grows with what there is to search.
 
 ## One step
 
@@ -179,8 +163,8 @@ An explicit graph between entries, selective writes and a separate search are hy
 
 > **A memory, a question and an answer are the same kind of thing: an experience, some of whose parts are filled.**
 
-It becomes canonical once a whole agent has learned to live with it ([the test](../../artifacts/experiments/20261225_grown_together/PLAN.md)). Until then the
-readers described above stay.
+Canonical since 28 December. Whole agents have learned to live with it, in Craftax and, for two fifths of a training, in the mazes
+([the first test](../../artifacts/experiments/20261225_grown_together/RESULTS.md), [the whole AP1](../../artifacts/experiments/20261227_ap1_shared/RESULTS.md)).
 
 **A part is a field, and a field is whatever one of the agent's organs delivers** (the user). Nobody chooses the parts. Each sense, the agent's own motion, its command, what
 came of it, how that surprised, its belief: one field each, in the code that organ already gives. A new organ adds a field to every memory, a blank to every question and a weight to
@@ -189,7 +173,7 @@ every asker. Older memories hold a blank there. A blank matches nothing.
 | | Fields today |
 |---|---|
 | **Of each thing in view** | its look; its sharp look, where the eye was; where it is |
-| **Of the moment** | the light; where I stood and faced; my motion; my command; what came of it (reward, ending); **what surprised** (what came, less what I had foreseen: 26 December, the user); what my body or the instruction says (Craftax's display, the mazes' colour); my belief; when |
+| **Of the moment** | the light; where I stood and faced; my motion; the command that led there, and the one I gave; what came of it (reward, ending); **what surprised** (what came, less what I had foreseen: 26 December, the user); what my body or the instruction says (Craftax's display, the mazes' colour); my belief; when |
 
 **One operation.**
 
@@ -205,7 +189,8 @@ what comes back = the memories, each counting for softmax(score)          how st
 - **Its contents are its own,** as each area of the cortex keeps its own ([Gershman, Fiete & Irie 2025](https://arxiv.org/abs/2501.02950v2)).
 - **The answer is an experience too:** it can be asked again, by the same asker or heard by another. Several questions at once show where memory disagrees.
 - **Shortcuts for speed change nothing of the form.** The world asks "this very spot" of the few memories that show it.
-- **Mamba asks too** (26 December, the user), in place of its blended read, its own key and the notes it had to learn to write. It asks all the earlier moments of its world. A question that
+- **Mamba asks too** (26 December, the user), in place of a blended read, a key of its own and notes it had to learn to write. It asks all the earlier moments of its world, in three
+  rounds (27 December, the user): with a single one, its question was formed below the layer where answers enter, so it never heard them (`20261227_mamba_rounds`). A question that
   holds nothing blends the whole past: with what surprised, that is December's best memory of a world's rules (`20261223_memory_read`, `20261223_own_errors`), and several weights on recency are its
   several spans. A share on the situation asks "in moments like this one". What to take from a moment is learned when it is read, so no lesson travels back in time.
 - **No wall between kinds of evidence.** The old split, spatial questions for the denoiser and contextual ones for Mamba, lives on in which memories each one searches (its own spot; its whole
@@ -222,12 +207,27 @@ what comes back = the memories, each counting for softmax(score)          how st
   ([mFAR, Li et al. 2025](https://arxiv.org/abs/2410.20056), paper and code). A model of how people learn categories finds what each dimension is worth by gradient descent on its own errors
   ([ALCOVE, Kruschke 1990](https://papers.nips.cc/paper_files/paper/1990/hash/8fe0093bb30d6f8c31474bd0764e6ac0-Abstract.html)).
 
-**What it replaces:** the world's mixed key and its two kinds of heads, Mamba's key, addresses and learned notes, the motor's separate comparisons of looks and of situations, and every choice
+**What it replaced:** the world's mixed key and its two kinds of heads, Mamba's key, addresses and learned notes, the motor's separate comparisons of looks and of situations, and every choice
 of parts by hand.
 
-**Not known, and what the test is for:** whether an agent learns these weights by itself, and whether askers disturb each other through the shared views (in December a common address, added to every reader's own,
-cost the world 13% on places that had changed: `20261220_joint_init`). Not in the test: rival memories kept apart, how many times to ask, who else hears an answer
-([the programme](../../artifacts/experiments/20261225_way_of_asking/PLAN.md), phases 4 to 6), and the cost of a question over a very long life.
+**What a whole agent showed** (Craftax, 25.6 M frames, against AP1.5; one training; Codex, `20261227_ap1_shared`):
+
+| | AP1.5 | One way of asking |
+|---|---:|---:|
+| Rewards foreseen, loss | 0.1034 | **0.1010** |
+| Late in a world | 0.1013 | **0.0970** |
+| What another world's memory costs, in place of its own | 0.0002 | **0.0217** |
+| Damage dealt in this world, amount right | 55% | **73%** |
+| The pictures' monitor | **0.00160** | 0.00163 |
+
+- **The weights are learned.** One of Mamba's questions narrows from about 122 memories on ordinary waking steps to 2.6 on repeated awakenings, and ranks the earlier paid one
+  first in 182 cases of 196. The denoiser's sixteen questions prefer about seven different sightings per return.
+- **Following up matters.** Keeping the denoiser's earlier answers from shaping its later questions more than tripled its error on places hidden within a life.
+- **The shared views learn little,** so the askers can hardly disturb each other through them. Put back to their first state in the trained agent, they serve nearly as well; whether a key
+  fixed from the start would have done is open.
+
+**Not known:** what three rounds bring to Mamba; rival memories kept apart; who else should hear an answer
+([the programme](../../artifacts/experiments/20261225_way_of_asking/PLAN.md), phases 4 to 6); the cost of a question over a very long life.
 
 ## Experience
 
@@ -263,7 +263,7 @@ including later lives for sensory prediction. Motor returns end at death.
 
 ## How we decide
 
-**What continuations of world 1 taught;** each line's numbers are in its folder.
+**What continuations of world 1 taught,** with the readers of that time; each line's numbers are in its folder.
 
 | Question | Answer | Source |
 |---|---|---|
@@ -273,13 +273,12 @@ including later lives for sensory prediction. Motor returns end at death.
 | What must a value be? | Something its reader can already read: raw evidence and new codes left the read worse than none | `20261221_shared_memory` |
 | Can the scored pass write the store? | Yes: revision and obstruction hold, 16% less time. A small echo of what was just recalled remains | `20261221_memory_runtime` |
 | Does Mamba's read need an age term? | No (under 0.03% of its loss). The denoiser's does: 2.7 points on changed places | `20261221_memory_runtime` |
-| Does the canonical code match the tested one? | Within 0.3% on outputs, 0.5% on gradients | `20261222_memory_canonical` |
 
 **Learned from scratch** (AP1.5, one seed; `20261222_persistent_corpus/AP15_READINGS.md`): places seen only in an earlier life are redrawn with 7 times less error than without
 memory; ground that had changed before the agent left is drawn right 91% of the time, against 67% for world 1; sleep onsets aren't harmed. Mamba's read is used, but hardly for what is
 particular to a world. On the mazes, places long out of view are redrawn with 3.5 times less error than without memory (`20261222_maze_3d/RESULTS.md`).
 
-**What is not known:** dreams, recall of a particular event by the belief, whether the echo grows over a full run.
+**What is not known:** dreams; whether the echo grows over a full run, now that the belief is stored too and holds what it recalled.
 
 **What any new form must show.** At its checkpoints, the store intact, emptied, and cut to the present life:
 - **the world:** places that changed, places behind obstructions, sleep onsets, ordinary frames;

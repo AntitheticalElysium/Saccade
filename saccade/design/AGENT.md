@@ -8,9 +8,11 @@ Beside it: the world model as built ([WORLD.md](WORLD.md)), the eye, memory and 
 evaluation ([TEST_SPEC.md](TEST_SPEC.md)), literature ([READING.md](READING.md)), and measurements in their experiment
 folders' RESULTS.md.
 
-**Built, canonical in `saccade/`:** the world, the experience store with its two readers, the movement head and the predictive
-eye with its look head (decision 3 item 7). **Not built:** motor tokens, watching, dreams and the life cycle. AP1 world 1
-(12-15) used an earlier memory and runs from its own commit, 2f5c69b1.
+**Built, canonical in `saccade/`:** the world; the experience store, which every part asks in one way (the denoiser, Mamba in
+three rounds, the motor); the movement head; the predictive eye with its look head (decision 3 item 7); the motor around the
+look, and how it learns by watching (decision 1; decision 3 item 8); the agent living by all of them (`live.py`). **Not built:**
+dreams and the life cycle. **In test:** a learned sense of place ([PLACE.md](PLACE.md)). An agent trained before 28 December
+runs from the code of its own run.
 
 ## What Saccade is (the user, 11-22)
 
@@ -45,8 +47,8 @@ keep improving over its life, carrying what it learns into new tasks.
 | Senses | Periphery and lighting, always on; the eye, a 3x3-cell full-resolution crop where the agent looks | Prediction and reconstruction. The gaze teacher equally weights future visual credit and the joint outcome of reward and continuation |
 | Imagination and understanding | Denoiser and record, with an 8-frame window | Predicting everything perceived, from real experience |
 | What matters | The belief (Mamba) | Reward and continuation, now and forecast |
-| Place memory | Every real frame stored at a learned location code, read by the world (decision 6) | The world's prediction, through its read |
-| Choice | Agent tokens inside the world, with two outputs: where to look next, and the motor action (decision 1) | Imitation, dreams, real advantages (decision 3) |
+| Memory | Every step, kept as the agent's organs delivered it; every part asks it in the same way (decision 6) | Each asker's own objective |
+| Choice | Where to look, read from the world's view of the coarse frame; what to do, a few tokens beside the world's layers, before and after the look (decision 1) | Imitation, dreams, real advantages (decision 3) |
 | Practice | Dreams branched from real states (decision 2) | — |
 | Experience | Replay: the corpus plus its own life (decision 4) | — |
 
@@ -65,18 +67,37 @@ keep improving over its life, carrying what it learns into new tasks.
   - The hidden clocks are drawn from the record (swap effect 0.99), and Mamba doesn't carry them (0.000).
   - A mob's cell is 0.99 from the frame against 0.116 from the belief.
   - Perceiving and imagining share one substrate in the brain (Dijkstra et al. 2019).
-- **Look, then act, inside one split pass.**
-  - Physical tokens never read their own frame's glimpse. In the temporal layers they read the earlier frames' glimpses
-    (the user, 12-03), so past fine evidence can reach the coarse prediction directly and the physical draw still never
-    depends on the current look. Added to a trained world, this route went unused (`20261203_past_glimpse_route`); AP1
-    trains it from scratch.
-  - Look tokens sit in the pass's physical half, before the crop. Motor tokens come after it, so the glimpse informs
-    the action.
+- **Think, look, decide** (the user, 27 December; canonical since the 28th). The motor is one set of eight tokens and one stack of
+  eight layers, split around the look:
+
+  ```text
+  the coarse frame ──► the world's pass, no glimpse yet        the look ──► the crop comes in ──► the world's pass, whole frame
+  the belief foreseen ──► the motor's layers 1-4: a thought       │         Mamba takes the frame in ──► layers 5-8: the command
+                                          └── carried on ─────────┴── moved by what the look changed in its inputs ──┘
+  ```
+
+  - **Why around the look.** Physical tokens never read their own frame's glimpse, so half of the computation is ready before the eye
+    has chosen. In the temporal layers they read the earlier frames' glimpses (the user, 12-03): past fine evidence can reach the
+    coarse prediction, and the physical draw never depends on the current look.
+  - **Why this form.** Codex compared eight, trained side by side on the finished Craftax AP1 (`20261227_aw1_refinement`; one training,
+    256 games each; random play earns 1.52 and the expert 18.29):
+
+    | The motor's layers | Rewards per game | Its computation, 64 frames of training |
+    |---|---:|---:|
+    | **Four before the look, four after, one thought** | **9.68** | **55 ms** |
+    | Eight before and eight after, starting afresh | 9.65 | 63 ms |
+    | Eight before and eight after, the thought carried on | 8.92 | 101 ms |
+    | Eight, all after the look | 9.59 | 55 ms |
+
+    It is as good as the first motor for less, within [−0.50, +0.55]. Erasing the thought at the look costs it 0.49 nats per decision.
+  - **What it means to do isn't told to the eye.** Told, it moved 88.5% of the looks and gained nothing: −0.39 rewards
+    [−0.85, +0.06] against another game's intention. An experiment, not part of the agent.
+  - **The crop itself gives little yet.** Blurred in place, it changes the preferred command in 0.4-0.6% of cases in Craftax, and 0.2% in the
+    mazes. Most of what the second half adds is the corrected belief.
 - **The full eye stays.** The user, 11-23: no cut without proven equivalence. The whole system is optimised instead.
-- **Build checks.**
-  - Swapping the current crop, with the pre-look inputs held, leaves the look's logits identical.
-  - Swapping the recorded motor label leaves the logits predicting that action identical.
-  - The world's outputs are unchanged when the agent tokens change.
+- **Checked in the code** (`saccade/tests/test_motor.py`): the thought is the same whatever the look shows; the decision reads nothing from
+  later frames, nor the command it should give; the world goes on, to the last bit, as if nobody watched; a life lived step by step
+  gives the answers of the training pass.
 - **Open, once it works.** Two readings:
   - agent tokens reading the denoiser's inputs only, against its activations, with the same weights (Codex: what the
     computation adds). A weaker form (`20261216_aw1_readouts`, frozen world 1, imitation only, one layer) found nothing
@@ -151,9 +172,8 @@ track; they don't shape this design (the user, 11-22).
 1. **The world** learns by the P1 losses on real experience: the corpus while watching, its own transitions while
    living. No outcome-selected data reaches its loss (Dreamer 4: "to avoid optimistic generations").
 2. **The motor choice.**
-   - **Watching:** imitation of expert-flagged actions with multi-token prediction of length 8. Exogenous actions are
-     masked per target (only 35.7% of eight-action windows are all expert). The crop-swap and label-swap checks
-     apply.
+   - **Watching:** imitation of the next command, wherever the one watched chose it: the commands that the collection drew at random, and
+     those of sleep, are no lesson (item 8). Dreamer 4 predicts the next eight at once; untried here.
    - **Dreams:** PMPO, α 0.5, plus a reverse KL at β 0.3 to a frozen reference policy (Dreamer 4).
      - The trade-off's solution is π ∝ π_ref exp(A / β). The policy moves freely within what the reference does, and
        barely toward what it never does, however good a dream says it is. That caps dream exploitation.
@@ -257,73 +277,37 @@ track; they don't shape this design (the user, 11-22).
      - Most of the visual bound's width is sampling within games (72-93%, `20261216_ap1_stability/precision.json`), so more
        draws would narrow it. A predeclared extension for inconclusive cases is worth studying; until then, none is taken.
    - **Speed:** fused CUDA kernels for the training pass and the look pass (Liger-style operator fusion, FlashAttention's
-     memory traffic). Native code stays as the reference; the two agree within bf16 rounding, not bitwise. 1.93 s per update at
-     64 steps and 7.5 s at 256 with the eye live, 3.7 GB (`20261222_memory_canonical`). Mamba-3's kernels run at pinned
-     launch settings, recorded in the run's provenance.
+     memory traffic). Native code stays as the reference; the two agree within bf16 rounding, not bitwise. From fresh weights, 1.46 s
+     per update at 64 steps and 7.2 s at 256, 3.5 GiB (`20261228_canonical`); the last whole AP1 took 14 h 21 min, checks included.
+     Mamba-3's kernels run at pinned launch settings, recorded in the run's provenance.
    - **Outside AP1:** motor tokens and imitation (watching), dreams, the relevance drive. A direct memory read for the eye
      has a measured case only where two similar views need different actions.
-8. **AW1, the watching run (the user, 12-17; deferred until the next AP1 is read).** It measures acuity and allocation as
-   [EYE_AND_MEMORY.md](EYE_AND_MEMORY.md#how-we-decide) describes.
-   - **What continues unchanged:** the world's P1 losses on the corpus streams from AP1's last saved state; its optimizer, with
-     its groups, moments and final rates; the movement head; the eye, its teacher, its acquisition and its release rule.
-   - **Added: motor tokens inside the world's pass** (decision 1).
-     - **Count:** one per frame. Dreamer 4 does not state its count; both public reimplementations default to one
-       (nicklashansen/dreamer4 `n_agent`, edwhu/dreamer4-jax).
-     - **Their own weights, layer for layer with the world's eight blocks:** the world's block design at width 256 and
-       four heads, so they attend to the world's keys and values. MLP hidden 172, a quarter of the world's. About 6.3 M
-       parameters (the world: 17.0 M). This is π0's action expert (arXiv 2410.24164): "a separate set of weights for
-       the robotics-specific (action and state) tokens led to an improvement in performance"; the two sets interact
-       only through attention.
-     - **What they attend to:** at every layer, every token of their frame, the glimpse included (spatial layers), and
-       every token of the window's earlier frames (temporal layers). Nothing attends to them, so the world's outputs
-       don't depend on them (Dreamer 4 3.3: "crucial for avoiding causal confusion").
-     - **No gradient into the world.** The world's keys and values reach the motor stream detached, and so does the
-       belief it reads, so the motor's losses train only its own weights. This is the goal-shaping default on hold
-       since 11-22 (Parked). Dreamer 4 instead finetunes the world with the cloning loss, and the JAX reimplementation
-       does too, "to prevent collapse". Whether imitation may shape the world is the user's call when goal shaping
-       resumes; lifting it removes the detach.
-     - **Input:** a learned embedding plus a linear read of the corrected belief, Mamba's state after the frame's
-       percept and before its action. **Conditioning:** the glimpse group's, signal level and previous action.
-     - **Imitation:** Dreamer 4's Eq. 9 policy term, multi-token prediction of length 8: a small MLP with one output
-       layer per distance, the sum over n = 0..7 of −log p(a_{t+n} | h_t). Each target is masked separately by the
-       collector's exogenous flag (regenerated from the seed tree, `saccade/eval/labels.py`; 29% of TRAIN transitions
-       are exogenous), by the episode's end and by the chunk's end. The flag is the corpus's annotation of which
-       actions are the expert's; no simulator state is read.
-     - **Where they train:** where Dreamer 4 trains them, in the training pass on the frames' noisy representations,
-       while the video loss continues. **Acting:** the context pass on each finished frame; Mamba takes the frame's percept
-       first, so the motor stream reads the corrected belief, then the chosen action enters Mamba.
-     - **Why inside rather than a readout** (the user, 12-17):
-       - The frozen-readout test read one layer, the one nearest the output, judged by imitation alone. Diffusion networks
-         keep their most readable features in middle layers (Xiang et al. 2023).
-       - Dreamer 4: cloning from the world model's representations beat cloning from scratch and from Gemma 3, the gap
-         growing with the milestone's difficulty.
-       - The motor stream's first layer sees the same inputs a readout would use, so the readout is a special case.
-   - **The new modules' rate:** their own group at 15× the backbone's final rate (1.5e-4), warm-up, then cosine to 0.1 over
-     the run (World-T3 App. C.3).
-   - **Off:** the eye's action credit (item 4's watching drive) stays at weight zero and is measured: the demonstrated
-     action's log-probability with the real glimpse against the same window at periphery acuity. No dreams, value or
-     reference policy yet (stage 3).
-   - **Budget:** 2.56 M frames, 625 updates. Imitation monitored at each quarter; the eye's release at the end. The values go
-     in a `watching` block of `saccade/m0.yaml`, each with its source.
-   - **Build checks before launch:**
-     - the world's outputs bit-identical with and without the motor stream;
-     - the motor logits identical when the predicted action, every later action and every later frame change;
-     - no world parameter receives a gradient from the motor losses;
-     - swapping the current crop leaves the look's logits identical (decision 1);
-     - the training pass and the streamed context pass give the same motor logits at matched inputs and level;
-     - the exogenous flags line up with the corpus: the label file's actions equal the corpus's on every TRAIN
-       transition;
-     - the update's cost, profiled.
+8. **AW1, the watching run** (`motor.Watcher`, canonical since 28 December). It goes on from an AP1's last state.
+   - **What continues unchanged:** the world's P1 losses on the same streams; its optimizer, with its groups, moments and final rates; the
+     movement head; the eye, its teacher, its acquisition and its release rule.
+   - **What joins: the motor** (decision 1), with its own weights and its own AdamW. It watches eight of the sixteen streams, always the
+     same ones, and learns the next command of whoever plays there.
+     - **What it is given:** at every layer the world's own keys and values, of the frame and of the window's earlier frames; its own last
+       thoughts; the belief, foreseen before the look and corrected after it; the present moment; and, at every second layer, what the
+       whole memory gives back (decision 6). They come from one more pass of the world, in its context role, as in life.
+     - **Nothing goes back.** Everything reaches it detached, the memory's key included, and its draws are its own. So the world's training
+       is, to the last bit, what it would have been. Dreamer 4 instead finetunes its world with the cloning loss. Whether imitation may
+       shape the world is the user's call when goal shaping resumes (Parked).
+     - **Why beside the world's layers rather than reading its output** (the user, 12-17): diffusion networks keep their most readable
+       features in middle layers (Xiang et al. 2023); in Dreamer 4, cloning from the world model beat cloning from scratch, by more
+       on harder milestones; and a motor of its own weights is π0's action expert (arXiv 2410.24164).
+   - **The budget:** 1.28 M frames, 1,250 updates (`motor` in `saccade/m0.yaml`, each value with its source).
+   - **What the first one gave** (Codex, `20261227_aw1_refinement`): 9.68 rewards per game, about half the expert's 18.29, and 9.93 when it lives by `live.py` (`20261228_canonical`). It uses its memory:
+     without it, 0.13 nats worse per decision, and 0.33 where the expert itself needed the past.
    - **The judge** (readings after the run; decisions with the user):
-     - held-out imitation on DEV, next action and all eight distances, by action type;
-     - live play from fresh resets with the published eye, against the demonstrations at 10% and 25% random actions and
-       Codex's best frozen policy (`20261217_memory_in_action`: 13.26, 10.64 and 10.72 over 256 steps);
-     - per-achievement success, the retained-skill panel the reference inherits at handover;
-     - memory in use on visited states: return with the store emptied, or another game's;
-     - the world after AW1 against the AP1 it continues, on S1, for drift;
-     - the movement head on the simulator forks and in dreams;
-     - the eye's action-credit reading.
-   - **Open, for Codex's review:** the motor stream's size (one token, MLP 172: working values).
+     - held-out imitation on DEV, by command;
+     - play from fresh starts with the published eye, beside random play and the expert;
+     - per-achievement success, the skills that the reference inherits at handover;
+     - memory in use: the return with the store emptied, or another game's;
+     - the world after AW1 against the AP1 it continues, for drift;
+     - what the sharp look adds to a decision, against the same window blurred.
+   - **Off:** the eye learns nothing from the motor (item 4's watching drive), and there is no dream, value or reference policy yet (stage 3).
+   - **If the motor doesn't follow its instruction:** pairs of the same history under two instructions, the user's option for later.
 
 ## Decision 4: the life cycle (agreed 11-23; the numbers provisional until measured)
 
@@ -405,7 +389,7 @@ track; they don't shape this design (the user, 11-22).
 - **Never:** raw prediction error (the noisy TV: our pixel surprise fell for night static), Mamba's Δ, or the decoder's
   scale.
 
-## Decision 6: memory beyond the frame and the episode (agreed 11-23; this form 12-22)
+## Decision 6: memory beyond the frame and the episode (agreed 11-23; this form 12-25, canonical since 12-28)
 
 **Its jobs:**
 - **Places beyond the frame.** The world redraws what it has seen, in life and in dreams. Without a memory P1.5 recalled
@@ -418,48 +402,45 @@ track; they don't shape this design (the user, 11-22).
 form (Whittington et al. 2020) in its attention version, TEM-t. Nothing in it is a grid, an integer address or a
 Craftax fact.
 
-**The form** (the user 12-21 / 12-22; [design and evidence](EYE_AND_MEMORY.md);
-Codex's readers and writer, `20261218_capability_reader`, `20261221_phase5`, `20261221_memory_runtime`; canonical in
-`saccade/model.py` since 12-22). The memory keeps, binds, orders and serves; each reader decides what is relevant and how
-much age matters. No write strength, no forget gate.
+**The principle of asking** (the user, 12-25). *A memory, a question and an answer are the same kind of thing: an experience, some of whose parts
+are filled.* A part is a field, and a field is whatever one of the agent's organs delivers, so nobody chooses the parts. Every asker compares
+like with like in one shared key, sets how much each part counts, and keeps its own contents. A goal is an experience with blanks, so there is
+no goal query. The memory keeps, binds, orders and serves; each asker decides what is relevant and how much age matters. No write strength, no
+forget gate. Why, and what it rests on: [EYE_AND_MEMORY.md](EYE_AND_MEMORY.md#one-way-of-asking-agreed-25-december-the-user).
+
+**The form** (`saccade/asking.py`, `saccade/model.py`, `saccade/motor.py`):
 1. **Location:** stage A's learned code, frozen (`20261125_place_memory`). A frame's phases are W x, where x is the integrated sensed
    motion since the episode's start; the camera is a learned offset per screen cell. At start-up the trainer reads the
    code's own matches into one address per sighting (`Location.calibrate`, which fails if the code doesn't give one), so a
    cell finds its earlier sightings by equality. The learned code still decides what is the same place; the address only
    makes the search cheap. The score separating a match from none was fitted without labels.
-2. **The store:** one row per frame, append-only, one store per world.
-   - It holds, for each world cell, the denoiser's key and four values, one per pair of layers. It also holds the
-     frame's position, life and world, the signal level its values were computed at, and its time (the row's order).
-   - A death keeps the store. A new world starts empty.
-   - Mamba's rows (item 5) are kept as their sum, which is all its reader needs.
-   - It holds only what a reader uses. The corpus keeps the raw frames; a new reader adds the field it needs.
-3. **The write: one pass.**
-   - **In training,** the scored pass writes its own hidden states, each frame at its own noise level. That level is
-     stored as a fact about the row, and the reader adds its log to the score. **In life and dreams** the context pass
-     writes, always at the same level.
-   - Codex's matched fine-tunes against a separate clean writer: changed places 82.94% against 82.38% (+0.56 [−0.35,
-     1.56]), behind obstructions 98.96% in both, 16% less time. Ordinary error +2.3% [0.1, 5.5] on the first 192 frames
-     and −0.18% [−0.39, 0.03] on 3,072 more. Sleep onsets +4.2% [−0.4, 10.5], unresolved.
-   - **Known cost:** a value carries what the pass had just recalled. Removing recall while writing gains 1.09 points
-     [0.65, 1.61] on changed places and costs 0.16% on ordinary frames.
-4. **The denoiser's reader** (eight layers, four reads).
-   - Each world cell asks its own sightings: every row of its world at that address that is at least 5 frames old, or
-     from an earlier life.
-   - A sighting's key is made of what was sensed: its coarse token, whether the glimpse covered it, the lighting, the
-     motion, the command and the cell. A learned clock on log age and match quality is added to it.
-   - Two softmax heads with a learned empty answer, and two stick-breaking heads, newest first
-     ([Tan et al. 2024](https://arxiv.org/abs/2410.17980)).
-   - Both layers of a pair add the same read through their own read-in and a gate started at zero.
-   - The kernel interpolates the clock from 22 points; every monitor reports the error (`clock_error`).
-5. **Mamba's reader:** before its fourth layer, the current percept asks what followed earlier situations like it.
-   - The key is Mamba's state after the command, the value its view of the next step, compared through a positive
-     kernel of eight channels.
-   - It has no age term: Codex's refits of four time codes all stayed under 0.03% of the forecast loss, and the learned
-     exponent ended at 0.0037. So the whole past reduces exactly to an 8 × 256 table and a five-step queue.
-   - On death everything becomes readable; a new world clears it.
-6. **Dreams:** the same read. A dream's rows go into a copy, never the real store.
+2. **The store:** one row per frame, append-only, one store per world. A death keeps it; a new world starts empty. A row holds:
+   - **of each world cell:** its look, and the sharp look where the eye was;
+   - **of the moment:** the light, the motion, the command that led there, what the display says, Mamba's belief; and, once the next frame has
+     brought them, what came of it (reward, ending), how that surprised, and the command that was carried out;
+   - its place, life and world, and its time, which is the row's order;
+   - what the denoiser wrote there (item 3).
+3. **What the denoiser writes: in one pass.** The scored pass writes its own hidden states, each frame at its own noise level, which is kept
+   with the row and added to the score as its log. In life and dreams the context pass writes, always at the same level.
+4. **The key, one for everyone.** Each field in two learned views, from codes freed of their running mean and spread, which are updated only once every
+   stream has finished its pass, so that no later frame reaches an earlier answer. It is made anew before each chunk.
+5. **Who asks, and what each brings back:**
+
+   | | Asks | Among | Brings back |
+   |---|---|---|---|
+   | **The denoiser,** in every pair of its eight layers | four questions per world cell | the sightings of that very spot, at least 5 frames old or from an earlier life | what it wrote there |
+   | **Mamba,** before its 4th, 5th and 6th layers: three rounds | four questions per step and round | the moments of its world | its own view of each |
+   | **The motor,** at every second layer | four questions per token | everything its world has shown | the whole memory, and where it is from here |
+
+   - **Mamba's rounds** (the user, 12-27). With one, its question was formed below the layer where answers enter, so it could never follow up on what
+     it had recalled. Every round has its own questions and its own view of a memory; the later ones hear the earlier answers.
+   - **Mamba asks the moments before the 64 frames being computed.** What it may ask is renewed every 64 frames, also inside a chunk of 256: a
+     whole chunk's delay hid what a first waking had paid from the next one (0.068 nats on such wakings, `20261227_ap1_shared`).
+   - Both layers of a pair of the denoiser's add the same answer through their own read-in and a gate started at zero.
+6. **Dreams:** the same questions. A dream's rows go into a copy, never the real store.
 7. **Learning:**
-   - **From scratch (AP1):** the memory trains at the shared rate, as every module new to a recipe has (the user, 12-03).
+   - **From scratch (AP1):** the memory trains at the shared rate, as every module new to a recipe has (the user, 12-03). What came of each moment, and how it
+     surprised, join after 2.56 M frames: before that, the surprise says nothing yet.
    - **A fine-tune** gives the memory its own group at 15x the backbone rate, with warm-up and cosine to 0.1 (World-T3
      App. C.3), and the rest continues its optimizer. That 15x is World-T3's memory stage: new modules added to a
      trained backbone running at its fine-tuning rate.
@@ -467,10 +448,14 @@ much age matters. No write strength, no forget gate.
    command, trained on the scored pass. A dream reads memory at the position it gives. Untested in dreams with this
    memory.
 
-**Checked** (`20261222_memory_canonical`): on Codex's trained weights and 768 steps of two persistent worlds, the
-canonical code gives the same addresses, matches and keys, reads and outputs within 0.3%, and the full gradient within
-0.5% (bf16 rounding). The evidence above comes from continuations of world 1; AP1.5 then learned this memory from scratch
-(`20261222_persistent_corpus/AP15_READINGS.md`). **Untested:** dreams.
+**What it gave from scratch,** with one round for Mamba (Codex's Craftax AP1, 27 December, `20261227_ap1_shared`; one training, against AP1.5, whose denoiser
+and Mamba each had a key of their own):
+- **Rewards foreseen 2.3% better,** 4.3% late in a world; the pictures' monitor 1.7% worse.
+- **Mamba now recalls its own world.** Another world's memory in place of its own costs 0.022 nats, against 0.0002 for AP1.5. The rule that sets a
+  world's damage is read from its earlier fights, those of previous lives included: 73% of amounts right, against 55%.
+- **Places seen before are redrawn from it:** without the denoiser's questions, the error is 53 times larger on returns within a life, and 9 times across lives.
+- **Not shown yet:** what three rounds add. They trained nowhere so far; nothing suggested that they would help to foresee the next reward
+  (`20261227_mamba_rounds`), and the learned place needs them ([PLACE.md](PLACE.md)).
 
 **What earlier forms taught** (each in its experiment folder):
 - **One fetch shared by the whole frame drifts to recent frames,** whatever trains it, because most cells need the last few
@@ -488,18 +473,11 @@ canonical code gives the same addresses, matches and keys, reads and outputs wit
   0.95.
 - **The trail graph and repair:** ORB-SLAM's spread-back of corrections, and a fresh local trail when lost.
 - **The replacement (the user, 27 December): a learned belief of the place,** judged by Mamba, which asks the memory at every
-  step, and taught by the next picture. Old memories stay where they were filed. In review: [PLACE.md](PLACE.md).
+  step. What teaches it, and when a memory's place becomes final: [PLACE.md](PLACE.md).
 
 **Deferred:**
 - **When storage has to scale:** compress or drop entries by how much the readers used them (EYE_AND_MEMORY.md). A new entry
   only where the stored one predicts badly: 97.3% of cell writes re-sight a stored place, but only 7.6% repeat its token.
-
-**One way of asking** (agreed 12-25, the user; an arm until a whole agent has learned to live with it). A memory, a question and an answer are the same kind of
-thing: an experience, some of whose parts are filled. A part is a field, and a field is whatever one of the agent's organs delivers, so nobody chooses the parts. Every
-asker (the denoiser, Mamba since 12-26, the motor, later the eye and the value) compares like with like in one shared key, sets how much each part counts, and keeps its own contents. A goal is
-an experience with blanks, so there is no goal query. The form and its reasons: [EYE_AND_MEMORY.md](EYE_AND_MEMORY.md#one-way-of-asking-agreed-25-december-the-user); the
-test: `20261225_grown_together/PLAN.md`. A first motor on a frozen maze world (`20261224_maze_motor`) used its memory to find what was asked for and lost its games by not
-keeping to a decision.
 
 ## Decision 7: the fast channel, adapting in context (undecided)
 
@@ -606,12 +584,12 @@ missions. It is the lifetime judge's protocol with natural changes instead of ed
 
 | Decision | Status | Built |
 |---|---|---|
-| 1. The choice faculty | Agreed 11-22; motor tokens' form 12-17; how they ask memory 12-25 (decision 6) | The look token as a readout; a first motor in an arm, trained once on a frozen maze world |
+| 1. The choice faculty | Agreed 11-22; around the look 12-27 | The look, as a readout; the motor. Its form was trained once, by Codex, on the finished Craftax AP1 |
 | 2. Dreaming | Agreed 11-22 / 11-23; reopened with AL1 for learning from dreams | No |
-| 3. How each part learns | Agreed 11-23; AP1's recipe (item 7); AW1 written and deferred (item 8) | AP1: the world and the eye |
+| 3. How each part learns | Agreed 11-23; AP1's recipe (item 7); AW1's (item 8) | AP1: the world and the eye. AW1: the motor |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Memory | This form 12-22; one way of asking agreed 12-25 | The form of 12-22: trained from scratch in Craftax (AP1.5) and, in 3D, on the mazes. One way of asking: in arms (Craftax AP1 of 12-27; AP1.6 planned) |
+| 6. Memory | One way of asking, 12-25; three rounds for Mamba, 12-27 | Yes. Trained from scratch in Craftax with one round (AP1 of 12-27); with three, first in the mazes (AP1.6, planned) |
 | 7. The fast channel | Undecided | No |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

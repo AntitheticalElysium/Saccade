@@ -8,7 +8,7 @@ from contextlib import contextmanager, ExitStack
 from unittest.mock import patch
 import hashlib
 
-from runtime import B, FAST, HERE, X, F, TR, M, AS, install, optimized, check
+from runtime import B, FAST, HERE, X, F, TR, M, AS, install, optimized, verify_parent
 from saccade import gaze_rollout as GR, predictive_eye as PE
 
 SCORE = "frame+panel+pair+batch+nograd+memo+cast+sight"
@@ -64,7 +64,7 @@ def chosen(tag=SCORE):
     assert tag == SCORE
     # During grading keep the original reference arithmetic for look and
     # charge measurement. The training instance keeps its compiled graph.
-    check()
+    verify_parent()
     import readings
 
     fields = [

@@ -38,6 +38,11 @@ def check():
     import quiet
 
     quiet.start()
+    return verify_parent()
+
+
+def verify_parent():
+    # The staging code owns production scheduling. Benchmarks always use check().
     assert B.MAZE and Path(M.__file__).parent == H / "arm/maze/saccade"
     anchor = json.loads((HERE.parent / "20261227_localization_review/measurement_price.json").read_text())
     assert FAST == anchor["mode"]

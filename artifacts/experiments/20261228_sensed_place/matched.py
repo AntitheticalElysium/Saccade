@@ -14,6 +14,7 @@ from combined import D, C, panel, INDEX, N, pinned, records, eligible, drift, O
 from teach import load, getrows
 from grade import read
 import cue
+import precision
 
 clock = D.HOME.parent / "20261228_maze_clock"
 sys.path.insert(0, str(clock))
@@ -66,14 +67,14 @@ def crop_reference():
 
 
 def inputs(name, device):
-    assert name in (*NAMES, "cue")
+    assert name in (*NAMES, "cue", "variance")
     shards = list(D.SPLIT["fit"])
     # Same color code as in TEACH. Only RGB, a previously learned optical
     # estimate and the motion tape are needed. No absolute geometry file.
     data, spread = load(shards, "inferred")
-    if name == "cue":
+    if name in ("cue", "variance"):
         data["cue"] = cue.commands(shards)
-    if name in ("reliable", "cue"):
+    if name in ("reliable", "cue", "variance"):
         data["pose"] = O.integrate(torch.cat([read(i, "instrument") for i in shards]).double())
     assert torch.count_nonzero(data["pose"][:, 0]) == 0
     return {k: v.to(device) for k, v in data.items()}, spread
@@ -146,10 +147,12 @@ def train(name, dev="cuda", engine="fast", n=LIMIT):
         assert (D.HOME / (engine + "_" + dev + "_matched.json")).exists()
     data, spread = inputs(name, dev)
     torch.manual_seed(SEED)
-    model = (cue.model(data) if name == "cue" else C.Where()).to(dev)
+    model = (
+        cue.model(data) if name == "cue" else precision.model(name, data) if name == "variance" else C.Where()
+    ).to(dev)
     optim = torch.optim.AdamW(model.parameters(), 0.003, weight_decay=0.001)
     batch = crop_reference() if name == "nearby" else C.practise
-    if name == "cue":
+    if name in ("cue", "variance"):
         batch = cue.sample()
     log = []
     start = time.monotonic()
@@ -187,8 +190,12 @@ def train(name, dev="cuda", engine="fast", n=LIMIT):
                 group["lr"] = (
                     0.003 * min(1.0, (i + 1) / 100) * (0.05 + 0.95 * 0.5 * (1.0 + math.cos(math.pi * i / n)))
                 )
+            if name == "variance":
+                model.end()
             z = batch(data, model, BATCH, ROWS, CELLS, "exact")
-            if name == "cue":
+            if name == "variance":
+                model.sense(z["u"], z.pop("cue"))
+            elif name == "cue":
                 model.hear.expectation = z.pop("cue")
             # 'exact' here disables any *additional* corruption of the recorded teacher.
             # It cannot turn an estimate into the true trajectory.
@@ -250,8 +257,15 @@ def trial_inputs(spread, dev):
 @torch.no_grad()
 def test(name, dev="cuda", engine="fast"):
     stage(dev)
-    endpoint = torch.load(OUT / f"motion-{name}.pt", map_location="cpu", weights_only=False)
-    model = cue.model() if name == "cue" else C.Where()
+    srcname = "reliable" if name.startswith("q") else name
+    endpoint = torch.load(OUT / f"motion-{srcname}.pt", map_location="cpu", weights_only=False)
+    model = (
+        cue.model()
+        if name == "cue"
+        else precision.model(name)
+        if name.startswith("q") or name == "variance"
+        else C.Where()
+    )
     model.load_state_dict(endpoint["state"])
     model.to(dev).eval()
     data = trial_inputs(endpoint["spread"], dev)
@@ -269,9 +283,11 @@ def test(name, dev="cuda", engine="fast"):
         dtype=torch.float32,
     )
     start = time.monotonic()
-    if name == "cue":
+    if name in ("cue", "variance"):
         forecast = cue.for_test(panel, INDEX).to(dev)
-    for key in tuple(FIXTURE) + (("estimated-2-foreign", "clean-2-foreign") if name == "cue" else ()):
+    for key in tuple(FIXTURE) + (
+        ("estimated-2-foreign", "clean-2-foreign") if name in ("cue", "variance") else ()
+    ):
         target = OUT / f"matched-{name}-{key}.npz"
         if target.is_file():
             continue
@@ -279,6 +295,10 @@ def test(name, dev="cuda", engine="fast"):
         late = int(key.split("-")[1])
         state = torch.zeros((N, 1001, 3), dtype=torch.float64, device=dev)
         live = C.Lives(data, torch.arange(N, device=dev), state, active.to(dev))
+        if name.startswith("q"):
+            live.P *= model.amount
+            live.var *= model.amount
+            live.doubt *= model.amount
         live.path[:, 1:] = torch.nan
         online = state.clone()
         cov = torch.zeros((N, 1001, 3, 3), device=dev)
@@ -312,11 +332,14 @@ def test(name, dev="cuda", engine="fast"):
                 ):
                     z = live.stretch(model, ROWS, CELLS, n, bad, True, generator)
                 z.pop("true")
-                if name == "cue":
+                if name in ("cue", "variance"):
                     expected = forecast[:, live.now]
                     if key.endswith("foreign"):
                         expected = expected.unflatten(0, (2, -1)).roll(1, dims=1).flatten(0, 1)
-                    model.hear.expectation = expected
+                    if name == "cue":
+                        model.hear.expectation = expected
+                    else:
+                        model.sense(z["u"], expected)
                 out, stateh = model(
                     z["x0"],
                     z["P0"],
@@ -366,6 +389,9 @@ if __name__ == "__main__":
     elif op == "fit":
         train(*sys.argv[2:])
         test(*sys.argv[2:])
+    elif op == "sweep":
+        for name in ("q0", "q1", "q2", "q3"):
+            test(name)
     elif op == "test":
         test(*sys.argv[2:])
     else:

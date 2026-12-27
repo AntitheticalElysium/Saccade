@@ -1,0 +1,145 @@
+{
+ "hashes": {
+  "20261227_ap16_mazes/base.py": "8b62d8e59e174036ef3f5b6c47850af78fc8a588dffb41ecc4f619e49218bd73",
+  "20261227_ap16_mazes/build.py": "131fe65f5c8012205c7d4ee81cd1abff1e806f25ab2153451597383522355649",
+  "20261227_ap16_mazes/package.json": "741e9a2fd8aab0168f5c947ad6a50d6b13f16a3819300d725f92c2695081f27c",
+  "20261227_ap16_mazes/card.py": "d1efcd17b748d27519c721fac274cec30f8e430eb73a30658ce0cb6c6d9f99a0",
+  "20261227_ap16_mazes/run.py": "86e1561f38d9ed854a0871cc7eb6954fe841a52192b33b074089088e8a305b30",
+  "20261226_query_speed/variants.py": "7fac1b8f9980606a43fb7a2f02b4e1a9021698520ce5891aba02a7a722915801",
+  "20261226_query_speed/form.py": "735f21e72325f4cf8dd203e69ff52098767decf863dda4c275d4252a6219c70b",
+  "20261226_query_speed/spatial.py": "86aba7dad6e2d9848588d15fa173efc0d9a7e10c51a4f65d84154fbf8d09576a",
+  "20261226_query_speed/temporal.py": "97fd8c4b9956371f1400cfc0c5d42f18c0729b99aa3d346ba3ae1f24c7d8b49b",
+  "20261226_query_speed/tuning.py": "9e2ad5259b6b507d348d4dedd4a2c4e1c343a9bdf04b5d0c7d4eb9224fa25352",
+  "20261226_query_speed/rotating.py": "02f584aae0478a6eacbb9b82f6761e52fad8265069837a86d5c41834247f40a7",
+  "20261226_query_speed/shadow.py": "45356a66023594d5c2810599e779058d95af7b9b33dcb7144d85243baa6c84bc",
+  "20261226_query_speed/refresh.py": "81ff9c061a8e4155cc210eb074b5c85311f42f322423fb68a54493710713c49f",
+  "20261226_query_speed/projection.py": "ba9aff41b7a6d7b555dc29187e0944a04a8b7088e0d0087b6fe2eabb9f4480de",
+  "20261226_query_speed/tune_maze.json": "67adc8614968c38b2829acc360514ccfda1be31af1bcbbf5b803e2b1aca99155",
+  "artifacts/experiments/20261228_maze_clock/runtime.py": "c9cafe11082c0fc4823e98955c5dbda07dbe1a4227b803c22cc9e3f88ef02d9c",
+  "artifacts/experiments/20261228_maze_clock/frame.py": "fa3f288a1265f5679d04745aafe792d2411a6a86e269a217a5ff0b944f295ad9",
+  "artifacts/experiments/20261228_maze_clock/heads.py": "2251cdde5fd41ca558a5e595ef598afce2906ade5b867604a94e951cd577370a",
+  "artifacts/experiments/20261228_maze_clock/panel.py": "1c51061e4077293e9150df6c6e99f9260ca24ccbae993fa4868de9f424639be5",
+  "artifacts/experiments/20261228_maze_clock/cache_look.py": "53a8dd51f3cd76d8ed4176b490039dd2be534919ef70de01d5d42dd2b1f06f89",
+  "artifacts/experiments/20261228_maze_clock/segments.py": "442b471d10aee95d3625d99e3227e7dc97ea9d5b61fc214a0575ab4789a96f8b",
+  "artifacts/experiments/20261228_maze_clock/sight.py": "a661be0c238f5fb17ef20ea5ab5f9aa881daf324232f8cb9e7ebc89e4aba9296",
+  "artifacts/experiments/20261228_maze_clock/sight.cu": "8961b413220208aeb666a59da28ae6d74b17923be3591f5fd13142dcbf154bf3",
+  "artifacts/experiments/20261228_maze_clock/speedups.py": "05b18713c8241c2bfe9e8dff238bb1301656cce1d966b14d0eb0068f7042b7db",
+  "artifacts/experiments/20261228_maze_clock/installation.py": "a3be0b2b2b77e618b47377a2cc92aa3fbfdbbe0d046a019c307710ce5eac9180",
+  "artifacts/experiments/20261228_maze_clock/readings.py": "0a0f6ef81f4fa68b3142144f09c56151e50cac691d9c93e010dce7d2c29063bc",
+  "artifacts/experiments/20261228_maze_clock/quiet.py": "7112d8a2087b4b1dc51c6892fe141cd74198305e35b29145d5742af84282f890",
+  "artifacts/experiments/20261226_query_speed/warp.py": "ac08f8773c5208ebe05f350ba8c6909e84f1a930e17fa7b01626acc931468a80",
+  "artifacts/experiments/20261226_query_speed/measurements.py": "30a9a9c88f4869710acb1f44541e754b738d6e09865d1f5a21d2d1f9b0de361a",
+  "artifacts/experiments/20261227_monitor_cost/independent.py": "321604c957f38431cdf3b68fd056d708ba6bb249e332e6bc735be17756834db1",
+  "artifacts/experiments/20261227_monitor_cost/release.py": "2c32781b6ab9a868f46eacc45571239ee0f74e77a447cfff0c878ec5787e3cfc",
+  "pilot.py": "da60745a2a6e4be86aef0cefddb7b5d916194b2b93bd1052e77e7b2eb594b771",
+  "local.py": "9caeb35af6bea7dbdf79f998f1e079adc8c9ba777b62eb428933187c36f2d6dd",
+  "session.py": "79a9c222d1f45109670eea79c8d3eebc42ac26804c100ba59ee41162a9776086",
+  "exercise_time.py": "0ec1204648f3d9245d040ba54c8f1735d43f30b794c92c69a35acf7f839fe2bd",
+  "replay.py": "30d144c8cdfd0f42a9e5d3937ed14d1dcf41f2b4d9ba4558ac9b8a663ae5c1b1",
+  "chronology.py": "0ccf1531b1c7f0ff892577dbfdbb60e392c6ec194a6af66ba283b2bdcb9b431b",
+  "place_ref.py": "e5c3e7c6a7160168f979d55dbc280591853867425ae706fe02fcaf52fe7f96d7",
+  "walk3.cu": "ed9294f933f63f90a978bde3aeea1fce10a407a894d716c73942bcec7b320d88",
+  "walk3.py": "09e706fd2e07acc1888e80df34657685dc727f8917c0ac1fa73db8399d70c96c",
+  "evidence_kernel.py": "d687cfc0660ef3a687c16aba2060717c3abebdf9e1ade41a1dfbe201c78fe5a8",
+  "before.py": "60e54896da4c72818fd76539102e5fae3a73207503ff2252b05363c502b16193",
+  "installation.py": "a3be0b2b2b77e618b47377a2cc92aa3fbfdbbe0d046a019c307710ce5eac9180",
+  "reference": "bffad0e1e0086e346950bb7464f90af0dab4fd7b48f43cdc1ec86c28f687dece"
+ },
+ "regions": 512,
+ "streams": 8,
+ "updates": 1024,
+ "seed": 711,
+ "stream_seed": 188,
+ "slice": 64,
+ "history": [
+  {
+   "index": 1,
+   "elapsed": 1.9092558360425755,
+   "peak": 3.402419090270996,
+   "amplitude": 0.0002926829268292683,
+   "loss": 17.53672218322754,
+   "position": -14.368453979492188,
+   "photo": -3.2188286781311035,
+   "g1": 0.43829506635665894,
+   "known": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reads": 3,
+   "revisions": [
+    0.0
+   ],
+   "poses_by_span": [
+    0
+   ],
+   "derivatives": {
+    "scene": 0.2661830484867096,
+    "belief": 0.09234992414712906,
+    "range": 0.0038576542865484953,
+    "trust-0": 0.09452485293149948,
+    "trust-1": 0.09519748389720917,
+    "trust-2": 0.08631931990385056,
+    "look-0": 0.0,
+    "look-1": 0.0,
+    "look-2": 0.0,
+    "focus": 0.0
+   },
+   "global_grad": 7.575652599334717
+  },
+  {
+   "index": 2,
+   "elapsed": 2.4882034710026346,
+   "peak": 3.653796672821045,
+   "amplitude": 0.0005853658536585366,
+   "loss": 23.93304443359375,
+   "position": -7.941905975341797,
+   "photo": -3.2514007091522217,
+   "g1": 0.42115411162376404,
+   "known": [
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048,
+    2048
+   ],
+   "reads": 3,
+   "revisions": [
+    0.9372844696044922
+   ],
+   "poses_by_span": [
+    16384
+   ],
+   "derivatives": {
+    "scene": 0.1198337972164154,
+    "belief": 0.11469415575265884,
+    "range": 0.0018661601934581995,
+    "trust-0": 0.41431060433387756,
+    "trust-1": 0.44565990567207336,
+    "trust-2": 0.43918734788894653,
+    "look-0": 2.4297790446325962e-08,
+    "look-1": 2.1159161534001214e-08,
+    "look-2": 5.99830052294692e-09,
+    "focus": 0.04672941938042641
+   },
+   "global_grad": 16.15322494506836
+  }
+ ],
+ "eye": "uniform",
+ "optimizer": {
+  "peak": 0.0001,
+  "encoder": 0.3,
+  "camera": 0.001,
+  "clip": 1.0,
+  "warm": 100
+ },
+ "current": 6
+}

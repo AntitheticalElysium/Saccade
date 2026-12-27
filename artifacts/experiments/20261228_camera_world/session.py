@@ -34,16 +34,17 @@ def instrument(chunk, dev, noise=0.0, seed=21):
     # Simulated instrument. The body state and the sensory teacher are distinct.
     assert np.all(step[tape["first"][:, PRE:]] == 0.0)
     felt = tape["felt"].copy()
-    if noise > 0:
+    if np.any(np.asarray(noise) > 0.0):
+        levels = np.broadcast_to(np.asarray(noise, dtype=np.float64), (len(step),))[:, None]
         rng = np.random.default_rng(seed)
         increments = step[..., :2]
         speed = np.linalg.norm(increments, axis=-1)
         parts = (speed.cumsum(1) // 20).astype(int)
         slip = np.take_along_axis(rng.normal(size=(len(step), int(parts.max()) + 1)), parts, 1)
-        felt[:, PRE:, :2] += noise * (
+        felt[:, PRE:, :2] += levels[..., None] * (
             increments * slip[..., None] + speed[..., None] * rng.standard_normal(increments.shape)
         )
-        felt[:, PRE:, 2] += np.deg2rad(noise * 100) * np.sqrt(speed / 100) * rng.standard_normal(speed.shape)
+        felt[:, PRE:, 2] += np.deg2rad(levels * 100) * np.sqrt(speed / 100) * rng.standard_normal(speed.shape)
     return dict(tape, felt=felt), torch.as_tensor(step, device=dev)
 
 

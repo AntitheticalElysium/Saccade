@@ -10,6 +10,12 @@ if __name__ == "__main__":
     where = Path(__file__).resolve().parent.parent / "20261228_camera_world"
     sys.path.insert(0, str(where))
     allowed = {
+        "felt",
+        "instrument",
+        "expected",
+        "release",
+        "monitor",
+        "adaptive",
         "recover",
         "pilot",
         "judge",

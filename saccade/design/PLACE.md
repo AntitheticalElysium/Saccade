@@ -1,22 +1,20 @@
 # Where am I? A learned sense of place
 
-**For:** Codex, which reviews it, and the user. **Status, 27 December 2026, night.** Agreed by the user: a running belief of the place, with its doubt; old memories never moved; the next picture as teacher; **Mamba as the judge, asking at every step.** The form below is my proposal. Nothing is built, and nothing will be before the review.
-**Where it applies:** wherever the agent isn't handed its exact place: the rover, and the mazes once we take the exact place away there, which a fair score needs anyway.
-**Behind it:** the checks, their numbers, and how much was read of each paper: [the sense of place](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md), [asking again](../../artifacts/experiments/20261227_mamba_rounds/RESULTS.md).
-**From the review I'd like:** what breaks this. My own doubts are in [section 8](#8-where-im-least-sure).
+**For:** the user, and Codex as reviewer. **Status, 28 December 2026, night.**
+**Agreed** (the user, 27 December): a running belief of the place, with its doubt; Mamba as its judge, asking the memory at every step; no graph of positions, no list of guesses, no rule about which memory to prefer. It has to be learned inside AP1 (28 December), from recordings that may lack true positions and distances.
+**Proposed here, after the night's tests, and not yet agreed:** its own movement as the teacher, in place of the next picture; and memories that settle for a while before their place is final.
+**Behind it:** [movement teaches sight](../../artifacts/experiments/20261228_motion_teaches_sight/RESULTS.md) (mine) · [distance and movement from pictures](../../artifacts/experiments/20261228_sensed_place/RESULTS.md) (Codex) · [the sense of place](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md) and [Codex's review of it](../../artifacts/experiments/20261227_localization_review/RESULTS.md) · [asking again](../../artifacts/experiments/20261227_mamba_rounds/RESULTS.md).
 
 ## In short
 
-> Saccade keeps a running belief of where it is, and of how sure it is. The steps it senses move the place along. **Mamba judges it:** at every step it asks the shared memory "where have I seen this?", weighs the answers, and says through a small spatial head how far off the count is, and how unsure it is. Each moment is filed under the place believed in at the time, and is never moved.
-> It learns from the loss we already have: the next picture.
+> **Movement is right over a short way and wrong over a long one. Sight is the other way round. So each teaches the other.**
+> 1. **Over a short way, movement teaches sight:** how far things are, and which looks belong to one place.
+> 2. **Over a long way, sight corrects movement:** at every step Mamba asks the memory "where have I seen this?".
+> 3. **Once a stretch is over, it settles:** what its end has revealed is carried back along it, and its moments are filed for good.
 
-| Who | Does what |
-|---|---|
-| **Arithmetic** | carries the place: a few numbers, moved by each step |
-| **The shared memory** | keeps what was where |
-| **Mamba** | judges: whom to believe, how far off the count is, how unsure it is. Its belief holds what else the place could be, and perhaps a map |
+It is what the world already does, turned round. The world hides the look and foresees it from the place. Here the agent hides its place and finds it from the look. Both complete an experience that has a blank in it, with the same memory and the same way of asking.
 
-**No second network, no graph of positions, no explicit loop closure, no list of guesses, no rule about when to ask or which memory to prefer.** All of that has to come out of what Mamba and the other askers learn. [Section 6](#6-how-we-will-know) says how we'll see whether it did.
+**No second network, no graph of positions, no explicit loop closure, no list of guesses, no rule about when to ask or which memory to prefer.**
 
 ## 1. One step
 
@@ -25,152 +23,117 @@
                              │
  1 MOVE            the place I believed in moves along
                              │
- 2 FORESEE         the world draws the next picture from there ──► right place, right memories, right picture:
-                             │                                     THIS IS THE TEACHER
- 3 SEE, ASK        the real picture arrives, and Mamba asks:
+ 2 FORESEE         the world draws the next picture from there
+                             │
+ 3 SEE, ASK        the real picture arrives, and Mamba asks, three times over:
                              │         "where have I seen these surfaces?"   ──► places
                              │         "when was it like this?"  (as today)  ──► moments
-                             │         and again, from what came back
- 4 JUDGE           SPATIAL HEAD reads Mamba: how far to follow each answer, my own correction, how unsure I am
+ 4 JUDGE           a small spatial head reads Mamba: how far to trust what it recognised, and how unsure it is
                              │
- 5 FILE            this moment goes under that place, for good, with Mamba's belief beside it, as today
+ 5 FILE            this moment goes under that place, with Mamba's belief beside it
+                             │
+ 6 SETTLE          when the stretch is over: what its end revealed is carried back along it, and it asks once more. Then its places are final
 ```
 
-1. **Move.** `x⁻ = x ∘ step`. The place is where the camera stands and which way it faces. On the rover it includes the height, and gravity gives the tilt.
-2. **Foresee.** The world asks its memory from `x⁻`, as it does today from the exact place, and hears Mamba's message, as today. In doubt, it is also offered memories that land *next to* the cell that asks. How much that distance counts, its reader learns already (`lie`).
-3. **See and ask.** Each cell in view puts the question to the memory in the agreed way: four questions, their parts filled with what is present and with where this surface is from here, weighed by Mamba's state. What comes back: where that surface was filed, how strong and how old the match is, and what Mamba believed then.
-   For each question, the one movement that lays the whole view on its answers is worked out in closed form. That gives four places. They enter Mamba like its other answers.
-4. **Judge.** `x = x⁻ ⊕ (own + Σ followₖ · (placeₖ ⊖ x⁻))`. The four `follow` and a "stay" add up to one. `own` is Mamba's own correction, answer or no answer: for ground that slips, or a wall that isn't where its state expected it. The spatial head reads all this from Mamba's output, with the doubt in metres and degrees: about ten numbers.
-5. **File.** The row is written as today, laid out from `x`.
-
-In a dream there is no sight: the place goes on with the foreseen steps. A dreamed picture is no evidence of where one is.
-
-**Two traps:**
-- **The world must never draw a picture from a place refined by that same picture:** it would be told the answer. Hence the order above. Mamba's message to the world already obeys this rule (`b_pred`).
+- **The world never draws a picture from a place refined by that same picture:** it would be told the answer. Hence the order.
 - **The last four pictures, which the world sees directly, stay tied to the present by the sensed steps.** Otherwise every right correction would tear them away from the present, and look like a mistake.
+- **In a dream there is no sight:** the place goes on with the foreseen steps.
 
-## 2. A whole stretch at once, in three rounds
+## 2. How the place is found: the memory fills the blank
 
-Mamba is trained on 64 steps in one pass. That works here too, because only the place depends on the last answer, and the place is arithmetic.
+One formula, the agreed one. A memory's score is how much its look is like what is seen, less how far it lies from where the agent now believes that surface to be. Summed over the memories, it says how well a place fits all that is seen.
 
-- **The first round** asks along the path counted from the beginning of the stretch, which is known beforehand. Mamba weighs the answers over the stretch, and the corrections are added up along it. That gives a better path.
-- **The second round** asks along that better path: "if I'm there, does what I see fit?" **The third** asks once more.
-- So the rounds sit before Mamba's fourth, fifth and sixth layers. Its lower half hears the senses, its upper half talks with the memory. They share the memory's keys, made once per stretch.
+- **The place that fits best is one step up that hill,** worked out in closed form; three rounds, three steps. How steep the hill is says how sure sight is, in each direction. Along a bare wall it is flat: sight says nothing there.
+- **The step is weighed against the counted place by the two doubts** (a Kalman step), for a whole stretch of 64 frames at once ([Särkkä & García-Fernández 2021](https://arxiv.org/abs/1905.13002)). So Mamba still trains in one pass, its rounds before its fourth, fifth and sixth layers.
+- **What Mamba adds is judgement:** how much to trust each answer now, and how fast the doubt grows. It hears what came back, how well it fits, how old it is and how unsure the agent was then.
+- **What it needs from the memory is there already:** the looks' part of the shared key, each surface's place, and two more numbers per moment, the doubt.
 
-**Mamba's other questions use the same rounds** (agreed, 27 December), from the first step of the next maze agent, [AP1.6](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md). Until then it asked once, before the fourth layer, and couldn't follow up on what it recalled, in the same step or later: its question was formed below the place where the answers enter. A round further up hears them, those of this step and of the steps before. Don't expect better reward
-forecasts from it: in Craftax there was no sign of any. It is for comparing, revising and following up what was recalled ([asking again](../../artifacts/experiments/20261227_mamba_rounds/RESULTS.md)).
+## 3. What teaches it
 
-## 3. What a memory says about place
+**The lesson.** In training, each stream senses its movement worse than the recording did, by a degree of its own, from not at all to a poor robot's; now and then it slips without feeling it. It lives by what it senses, and files its moments where it believes itself to be. The answer it should have found is where the *recorded* movement says it went. Nobody tells it a true position.
 
-| | Today | Then |
-|---|---|---|
-| **The place** (a few numbers) | exact: where the camera stood, which way it faced; each surface's point laid out from it | the same, **as believed at the time, with its doubt:** two more numbers |
-| **Mamba's belief** (256 numbers, a field of the key already) | what it believed | the same field, now also shaped by finding its place: what else it could be, what this visit is like, perhaps a map |
+**Why not the next picture, as I had proposed.** Codex tested it on the finished maze agent: it points the right way for 74% of shifts, but 39% when there is also a turn, and a better picture can come from a *worse* place that dodges the old memories. And in AP1 it can't work at first: the world can't judge a place before it can draw.
 
-- **Both are kept, because they do different work.** The numbers let a stored point be projected into the present view. The belief lets a moment be found because things seemed the same then.
-- **Anyone can ask by place.** "Near here" is worked out from where the asker believes itself to be, as the motor does today, so it takes no room in the shared key. Mamba gets it too: "what happened the last time I was here?"
-- **How far to look** follows from the doubt now and the doubt then, together.
-- *A caution:* the belief field is Mamba's output, a summary of a state of some 98,000 numbers. A map could sit in the state without showing in the field.
+**In brains:** a fly's compass learns what the scenery says from the fly's own turning ([Fisher 2019](https://doi.org/10.1038/s41586-019-1772-4), [Kim 2019](https://doi.org/10.1038/s41586-019-1767-1)). Kittens that were carried saw as much as those that walked, and didn't learn depth ([Held & Hein 1963](https://doi.org/10.1037/h0040546)). A leading model of the hippocampus is taught its place by the count of its steps ([Whittington 2020](https://doi.org/10.1016/j.cell.2020.10.024)).
 
-## 4. Given, learned, left to emerge
+**What it gave** (a small module alone, no world model, unseen mazes of 1,000 steps, a poor robot's movement):
 
-| **Given** | **Learned,** over many worlds (weights) | **Left to emerge,** within a life (state) |
-|---|---|---|
-| How a step and a turn move what is around; how a point falls into the camera | What to ask, and what counts in an answer | Several possible places at once |
-| A sense of its own turning, and of gravity | Which evidence to believe, and when not to listen | Finding itself again when lost |
-| That a memory is filed under a place | How fast doubt grows, how ground slips | Which visit's memories to prefer |
-| | | A map |
+| | How far off | Old memories within 25 cm of where it looks for them |
+|---|---:|---:|
+| Never asks | 1.69 m | 7% |
+| The best judge I had made by hand | 0.88 m | 34% |
+| **Taught by its own movement** | **0.55 m** | **44%** |
+| ... and with looks that belong to other surfaces | 0.67 m | 33% |
+| ... and without anything older than 64 steps | 1.42 m | 9% |
 
-**Why the geometry is given:** the brain has its compass before the eyes open ([Tan 2015](https://doi.org/10.1016/j.cub.2014.12.030)). In networks that only predict, a coherent map formed only when they were told which way they faced ([Levenstein 2024](https://doi.org/10.1101/2024.04.28.591528)). And a movement worked out in closed form from learned
-matches beats one that a network puts out ([Wang & Solomon 2019](https://arxiv.org/abs/1905.03304)).
+With exact movement it stays within 3 cm. Whether a recorded movement that drifts itself teaches as well is being tested.
 
-**Why Mamba and not a specialist:**
-- Being lost looks like a changed world. Only a network that sees both can tell which it is.
-- Its cell suits the job: its state is turned at each step by an angle computed from the input, and the angles add up. On returning to places in a small grid world, a Mamba without such turns is right 38% of the time, with them 84% ([MapFormers, 2026](https://arxiv.org/abs/2511.19279)).
-- Models of its family already keep their place by prediction alone: one watches four rooms for 501 steps and redraws them for 500 more, with a fifth of the error of a recurrent network or a transformer ([S4WM](https://arxiv.org/abs/2307.02064)).
-- What breaks them is holding *what was where* for long. That stays with the memory.
+## 4. When a memory's place becomes final
 
-**What isn't built, and why it can come by itself:**
-- **Several guesses.** Plain recurrent networks hold them: 256 units matched a filter with 1,000 explicit guesses ([Kanitscheider & Fiete 2017](https://arxiv.org/abs/1609.09059)). It may cost data ([Ma 2020](https://arxiv.org/abs/1905.12885)).
-- **Preferring one visit's memories.** An answer brings back what Mamba believed then, and Mamba can take it on, as in the [Spatial Memory Pipeline](https://doi.org/10.1101/2020.11.11.378141). Its belief then resembles that visit, and so do the memories filed during it.
-- **When to listen.** On ground never seen, the question still "recognises" something, metres away. Mazes teach this by themselves: in half of the steps between 65 and 250, most of the view is new.
-- **A map.** It can grow in a network's state within one life ([Gregor 2019](https://arxiv.org/abs/1906.09237); [Wijmans 2023](https://arxiv.org/abs/2301.13261)), and brains have one outside the store of memories ([Teng & Squire 1999](https://doi.org/10.1038/23276)). `own` gives it a way to act. But Mamba can always look things up, so there may be no need for one. We read whether
-  it grew, and don't force it.
+**What limits it is no longer its sight, but its map.** With memories filed where it truly was, the same module stays within 0.21 m. Its own were filed while it was drifting, and stay where they are. Under that rule even a perfect recogniser gets only 36% of old memories within 25 cm (`ceiling.py`).
 
-## 5. What teaches it
+**So a memory should settle before it is final.** On 24 mazes never read before (within 25 cm; a lighter setting than above):
 
-- **The lesson is in the next picture.** For today's maze agent, being off by 25 cm makes its error 2.2 times larger. From up to 1 m or 20° off, going half-way back lowers it at least nine times in ten, and just as often at a single noise level, which is all a training step has. However far off the other place is, the right one foresees better in 94 to 99% of frames
-  (24 mazes).
-- **Today it can't reach the place.** Which memories are looked up is a hard choice (`PlaceStore.candidates`), and how two views lie to each other passes no gradient (`Recall.backward`).
-- **So draw the same stretch twice, with the same noise:** once from the places believed in, once with place and doubt nudged at random. The difference in error says which was better, and so which way to go. One extra draw is enough however many numbers are nudged ([Spall 1992](https://doi.org/10.1109/9.119632)). No new loss, and only a forward pass more.
-  - The nudge moves the stretch *as one* against the older memories. Its own recent memories carry the same error as the agent, and would only confirm it.
-  - Lost, there is no slope left to follow. So now and then the nudge goes all the way to an answer that wasn't followed.
-  - The lesson goes back through the arithmetic, the spatial head, Mamba and its questions. Not into the encoder.
-- **First Mamba alone, then both.** The finished maze agent's world has never doubted a place, which makes it the strictest teacher there is. While Mamba learns to place itself, beside its usual lessons, the world stays as it is. Only then do they learn together. The other way round, a judge that knows nothing would teach the world to ignore places.
-- **The steps it senses drift.** Each stream draws its own drift, from none up to a poor robot's (5% slip, 5° per 100 m), and now and then one big slip. Streams without drift keep the world strict.
-- **Nothing limits when it asks.** At every step, 33% of old memories lie within 25 cm of where the agent looks for them, against 20% at one step in eight (`often.py`, a stand-in judge).
+| | Small mazes | Large mazes |
+|---|---:|---:|
+| Files each moment at once, for good | 40% | 17% |
+| Carries back what a stretch's end revealed (closed form, costs nothing) | 49% | 23% |
+| **... and its last two stretches ask once more** | **54%** | **28%** |
+| Any old stretches ask once more, instead of the last ones | 50% | 28% |
 
-## 6. How we will know
+- **Old memories needn't move.** Repairing the last 128 steps does as well as living any part of the past again. So the agreed rule holds, after a short delay: a moment's place is worked out while it is fresh, then left alone.
+- **It resembles the brain's replay.** Right after a run, rats replay their path backwards from where they are, even after a single lap ([Foster & Wilson 2006](https://doi.org/10.1038/nature04587)). In the model of [Evans & Burgess (2019)](https://papers.neurips.cc/paper_files/paper/2019/file/aa68c75c4a77c87f97fb686b2f068676-Paper.pdf), replay is what corrects the map, and such backward sequences come out by themselves.
+- **What it costs:** its doubt gets too small (32% of the time inside its own 68% ring, against 53% without). It never trained with settling; whether it learns to be honest again when it does is open. Codex finds the same gain and the same flaw on other readings.
 
-On the maze agent, once its AP1 is done. The simulator's truth is for the judges only. All readings are on mazes never seen.
+## 5. How far is what I see?
 
-| | What is read | It falls if |
-|---|---|---|
-| **0. The lesson points home** (nothing trained) | 25 cm to 1 m off, one noise level per frame: which way does the lesson of a stretch point, averaged over 16 nudges (one update's worth in test 1)? | It is more than 45° from the way home in over 2 stretches of 10 |
-| **1. Mamba holds the place** (the world stays as it is) | How far off it is, against its old memories. Floor: counting steps. Ceiling: the ideal filter of `drift.py` on the same walks. Control: it asks **another maze's memories** | It closes less than half of the gap; or another maze's memories do as well |
-| **… and loses nothing** | Its reward forecasts, and the pictures drawn from exact places | Either gets more than 5% worse |
-| **2. The world gains** (both learn; run once as designed, and once without the question by sight, to see what they do by themselves about drift) | Hidden places redrawn, by the frozen maze judge, against the agent with exact places | Less than half of what drift costs is won back; or, given exact places, the error is over 5% above today's |
+A place can only be recognised if surfaces lie where they should, and two thirds of what recognition brings comes from the *shape* of the place.
+- **If the robot senses distance** (the rover does), it is used.
+- **If not, the eye estimates it, and movement teaches that too:** how much a surface shifts between two views, when I know how I moved, says how far it is. Codex learned it without labels: 89 to 91% of distances within a factor of 1.25. With nothing but the movement's speed as a guide, a single camera learns true distances ([PackNet, 2020](https://arxiv.org/abs/1905.02693)).
+- **The price today:** given such estimates without having trained on them, my module goes from 0.50 to 0.66 m off (Codex). It should learn with the distances it will live with.
+- **Pictures without any movement can't teach either:** a camera alone can't tell a small near thing from a large far one. Such recordings can still teach looks.
 
-**0 to 2 decide, in that order, and each can stop the work. If Mamba can't do it, or pays for it elsewhere, a second network takes over the judging** (the version of commit 8d08c7c4). Then we read what emerged:
-
-| | What is read | It didn't emerge if |
-|---|---|---|
-| **3. Several guesses** | Where two old places look alike: does a reading of the state give each its true odds? After a false recognition or a big slip: how soon is it back? | The odds are no better than always betting on the best match; or it stays lost |
-| **4. The preference for a visit** | Where a misplaced memory is newer than the right one: how often is the right one taken? | No more often than with the belief blanked in the memories |
-| **5. The doubt** | Does it grow with the walk, and shrink when something *old* is recognised, but not something recent? | It follows neither |
-| **6. A map** | After 500 steps the memories are taken away. What can be read, from Mamba's output and from its whole state, of the walls around that are out of view? How long does it hold its place by sight alone? | No more than before this training, or from the last views |
-
-If something didn't emerge, we find out why before anything is added by hand.
-
-**Checked already, without training the agent:**
+## 6. Inside AP1, from the first update
 
 | | |
 |---|---|
-| Does sight hold the answer? (`find.py`: matching written by hand, one frame) | Lost: within 25 cm and 5° in 31% of frames, by depth alone 10%, with wrong looks 2%. So several frames have to add up |
-| Do old memories need moving? (`drift.py`: an ideal head) | Leaving them where they were filed gives nine tenths of what refitting every position gives, in having a right memory within reach. The rest is ghosts: memories filed just before a correction |
-| Is a hand-made judge enough? (`often.py`) | No. The best brings a third of old memories within 25 cm, against 96% with exact places. One that tracked its own doubt believed false recognitions on new ground, and did hardly better than never asking |
+| **What the recordings must hold** | pictures, commands, and the movement as it was sensed, however roughly. No true position, no true distance |
+| **At first** | movement is as good as recorded; it is made worse little by little over the first fifth of the training. Otherwise the world would first meet a memory full of misplaced moments, and learn to ignore it |
+| **From then on** | every stream lives by its own places: the world draws from them, the memory is filed under them |
+| **Added losses** | two, both answered by the recorded movement: where am I, and how far is it |
+| **Added cost** | my module alone, unoptimised: about 0.4 s per update for 16 streams of 64 frames, 12 surfaces a frame, 2,048 memories, three rounds. Too much for a run that should fit in 13 hours: it needs a kernel of its own, as the denoiser's asking has |
 
-## 7. What changes in the code
+**What changes in the code** (the maze package first; `saccade/` only once judged):
+- **The store** files under the believed place, with two more numbers for the doubt. It is asked from the place counted before the picture.
+- **Mamba's rounds** (`Recollection`) also ask about the surfaces in view, and hear what came back; a small spatial head after each.
+- **The world,** when in doubt, is offered an old memory in one cell drawn within the doubt around its point.
+- **The trainer** makes each stream's movement worse, and adds the two losses.
+- **A test for leaks:** turn and shift the simulator's coordinates at random; nothing in the agent may change.
 
-| Part | Today | Change |
+## 7. How we will know
+
+At AP1.6's checkpoints, on mazes never seen; the simulator's truth is for the judges only.
+
+| | What is read | It falls if |
 |---|---|---|
-| **The store and its lookup** | One exact place per frame | The same code, given two: it is asked from `x⁻`, and files under `x`. Two more numbers per row, the doubt |
-| **The last four pictures** | The same exact geometry | Laid out by the sensed steps. The denoiser takes its geometry separately from the store's already |
-| **In doubt** | A memory is offered to the one cell it lands in | An older memory is offered to one cell drawn within the doubt around that point, so the lists stay as long as today. Not the present stretch's own rows: the kernel's gradient counts on one cell per asking frame (`_recall`, `Edge`) |
-| **The key** | Eight fields, all taken in the newest agent | None added: the belief is one of them |
-| **Mamba's asking** (`Recollection`) | Four questions about moments, before the fourth layer | The same, before the fourth, fifth and sixth; and four about the surfaces in view, with a closed-form movement (the motor's way of asking already returns where each memory is from here) |
-| **The spatial head** | – | One small layer on Mamba's output, the same after each round |
-| **What it may ask** | Rows from before the present stretch of 64 steps | The same rows. Of their surfaces, 8,192 drawn per stream |
-| **The trainer** | One draw per stretch | A second, forward only: for a quarter of the streams, and for all of them in test 1 |
-| **A test for leaks** | – | Turn and shift the simulator's coordinates at random: nothing in the agent may change |
+| **It keeps its place** | How far off, and old memories within 25 cm, beside never asking and the ideal recogniser. Control: it asks **another maze's memories** | It closes less than half of the gap to the ideal; or another maze's memories do as well |
+| **It leaves a right place alone** | Movement exact | More than 10 cm off |
+| **The world gains** | Hidden places redrawn from its own places, against exact places and against counted ones | Less than half of what drift costs is won back |
+| **It loses nothing** | Reward forecasts; pictures drawn from exact places | Over 5% worse than AP1.6's marks |
+| **Its doubt is honest** | How often it is inside its own rings | Under half of the stated share |
 
-**Cost, my estimate, to be measured.** The old surfaces are the same for a whole stretch, so they are fetched once. Asking from a third of the cells, three rounds: 0.3 to 0.6 s per update. The second draw: 0.15 s, or 0.5 for all streams. On maze updates of 1.8 s, that makes 2.3 to 2.9 s. Test 1 and each run of test 2 would be about 2,500 updates, or two hours each.
+Then what emerged by itself: several guesses where two places look alike; being found again after a slip; a map that remains when the memories are taken away.
 
 ## 8. Where I'm least sure
 
-1. **A trained Mamba may ignore a new question.** In December one was given a new read and learned no use of it ([20261218](../../artifacts/experiments/20261218_memory_in_belief/RESULTS.md)). Here the answers are legible, in metres, and go straight to the spatial head as well. Is that enough for a short fine-tune, or must it grow up with the question?
-2. **Is the second draw a good enough teacher?** The evidence comes from steps straight towards home, and from an agent that never doubted a place. The lesson will grow fainter once the world doubts too. Two alternatives: nudge each frame by itself, which teaches far more per draw but needs a second view in the lookup, for the older rows; or let a true gradient
-   through, since a lookup made fuzzy by the doubt is smooth. That means teaching the kernel to pass it on (`pair`).
-3. **New ground.** Mamba has to learn when not to listen, and not to count the same wrong answer again at each step.
-4. **From small errors to large ones?** Trust learned while the slope still reaches should carry over, since it depends on how well an answer fits and not on how far it is. Untested.
-5. **Right after a big correction,** the memories of the last minute lie beside the old ones, and they are the newest. Should the last stretch come along? In the simulation, bending it cut what ghosts cost by 40 to 60%. But that is one more rule, and I'd start without it.
-6. **Averaging.** `Σ follow · step` can land between two places. The lesson punishes it, but nothing forbids it.
-7. **Believing itself.** It corrects itself with memories that it filed itself. It is told how old each answer is, and may not ask its last stretch. Is that enough over a long life?
-8. **Looking wider also finds what isn't there.** With footprints three cells wide, apparent matches on ground never seen rose from 23 to 31% ([Codex](../../artifacts/experiments/20261222_camera_transfer/RESULTS.md)).
-9. **On the rover,** whose AP1 will be a full run: exact places first, or drifting ones from the start?
+1. **Mamba as the judge.** Tonight's judge was a small recurrent network of 64 units, trained for nothing else. Whether Mamba learns it beside its other lessons is untested. If it can't, that small network is there.
+2. **Large mazes.** 28% within 25 cm and 59% within 50 cm, even settled.
+3. **Distances estimated by the eye,** when looks and distances are learned at the same time as the place.
+4. **The world's patience.** At 25 cm off, today's agent draws the next picture with 2.2 times the error. One that grows up with doubt may cope better, or may learn to ignore its memory.
+5. **The first hours.** The eye is untrained then. Codex's small test with an untrained eye gained little (2.1 to 1.6 m).
+6. **Believing itself.** It corrects itself with memories that it filed itself. Settling makes that worse, not better.
 
 ## 9. What it replaces
 
-- **This evening's first version** (commit 8d08c7c4): the same, judged by a second recurrent network that asked at one step in eight. My reason for it was wrong: I said each of its steps depended on its last answer, but only the place does.
-- **November's localiser** ([20261124_learned_location](../../artifacts/experiments/20261124_learned_location/RESULTS.md)): tracking, proposals, verification both ways, commit gates and a trail graph, each with its thresholds, frozen before the world could teach it anything. The user had asked for the present form then.
-- **This afternoon's proposal** ([RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md)): positions worked out again from links between moments. Dropping it closes no door. Each row keeps the step it sensed, and recognitions can be asked again, so the positions could still be fitted if ghosts ever became a problem.
+- **The next picture as teacher,** with its second draw of each stretch (27 December). It missed its mark. It may still refine a place once the world draws well.
+- **The first version's second network** (commit 8d08c7c4), **November's localiser** ([20261124_learned_location](../../artifacts/experiments/20261124_learned_location/RESULTS.md)) with its thresholds and its graph of positions, and **the afternoon's refitted positions** ([RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md)). Refitting every position would still be the most exact map (73% within 25 cm in the simulation), if one were ever needed.

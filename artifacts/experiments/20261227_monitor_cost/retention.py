@@ -119,12 +119,13 @@ def cpu(k):
     save("denoiser_cpu", direct)
 
 
-def resumed(steps, updates):
+def resumed(steps, updates, compile_only=False):
     assert steps in (64, 256)
     ckpt = BASE / "ckpt_10.pt"
-    assert ckpt.is_file() and ckpt.samefile(BASE / "latest.pt")
+    if not compile_only:
+        assert ckpt.is_file() and ckpt.samefile(BASE / "latest.pt")
     sig = []
-    initial = ckpt.stat()
+    initial = None if compile_only else ckpt.stat()
 
     def snapshot(m, st):
         if not sig:
@@ -136,9 +137,13 @@ def resumed(steps, updates):
         TR.p1,
         [
             (
-                '    latest = out_dir / "latest.pt"',
-                "    assert not checkpoints and not any(out_dir.iterdir()) and out_dir.resolve()!=SOURCE.parent.resolve()\n    latest = SOURCE",
+                "    if latest.exists():\n        ck = torch.load(latest, weights_only=False, map_location=dev)",
+                "    assert not checkpoints and not any(out_dir.iterdir()) and out_dir.resolve()!=SOURCE.parent.resolve()\n"
+                "    if SOURCE.exists():\n        ck = torch.load(SOURCE, weights_only=False, map_location=dev)",
             ),
+            # There is no history in this disposable log to backfill. All
+            # original monitors must already be complete on the real run.
+            ('    for k in [k for k in range(1, st["next_ckpt"]) if k not in done]:', "    for k in ():"),
             ('longest + P + (steps or max(d["chunk_steps"]))', 'longest + P + max(d["chunk_steps"])'),
             (
                 '        controller.load_state(ck["fixation_controller"])',
@@ -156,6 +161,10 @@ def resumed(steps, updates):
         SOURCE=ckpt,
         first_gradient=snapshot,
     )
+    if compile_only:
+        return trainer
+    records = [json.loads(line) for line in (BASE / "log.jsonl").read_text().splitlines()]
+    assert [r["checkpoint"] for r in records if "monitor" in r] == list(range(1, 11))
     with tempfile.TemporaryDirectory(dir="/tmp", prefix="stage-speed-") as name:
         folder = Path(name)
         trainer(

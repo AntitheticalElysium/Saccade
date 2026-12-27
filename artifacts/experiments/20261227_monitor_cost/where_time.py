@@ -66,6 +66,12 @@ def main(length, n, warm):
         return generate(fn, edits, **env, sample=sample)
 
     B.provenance()
+    if n == warm == 0:
+        with install(MODE), t.hooks(True), patch.object(engine, "replacement", augment):
+            assert callable(engine.resumed(length, n, compile_only=True))
+        assert not torch.cuda.is_initialized()
+        print("Instrumentation compiled and imported on CPU.")
+        return
     torch.cuda.set_per_process_memory_fraction(0.865)
     with install(MODE), t.hooks(True), patch.object(engine, "replacement", augment):
         logs, eye, grads = engine.resumed(length, n)

@@ -3,6 +3,8 @@
 **For:** the user and Codex. 27 December 2026. Reading only: nothing was run. The user's questions: does the brain ask "where am I?", and does it ask on purpose or by itself? How exactly does
 memory work, and is a memory corrected or overwritten? How do robots do it? The design at the end is **proposed**; what is already agreed is marked.
 
+**Superseded the same evening** for its design (section 6): the user proposed a running, learned belief of the place, and old memories are never re-placed ([PLACE.md](../../../saccade/design/PLACE.md)). The research stands.
+
 ## The answer in short
 
 1. **Nobody rewrites old evidence to fix a position.** Robots keep each observation as it was taken and change only the estimate of where it was taken from. In the brain, what happened and where are

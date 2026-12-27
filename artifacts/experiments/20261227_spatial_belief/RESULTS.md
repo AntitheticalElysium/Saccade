@@ -1,6 +1,10 @@
-# A learned sense of place: what the literature says, and three checks
+# A learned sense of place: what the literature says, and four checks
 
 **For:** the user and Codex. 27 December 2026. The question and the predictions are in [PLAN.md](PLAN.md), written before the results. Nothing was trained; the graphics card was left to Codex.
+**The design that came out of it: [PLACE.md](../../../saccade/design/PLACE.md).**
+
+*Corrected the same evening.* The user agreed to the idea, and objected to three things I had written: that the head should hold a few explicit guesses, that the reader should follow a rule (the visit just recognised comes first), and that the map would only ever be the memories. A second round of reading supports the user on all three.
+The sections below say so where it matters, and check 4 is new.
 
 **The user's idea.** Saccade keeps a running belief of where it is, with its doubt. A small head refines it at every step from sensed movement, what it sees, Mamba's belief and what the shared memory brings back. Old memories are never corrected; new ones are just added. Could this grow from the
 losses we have, without a graph of positions or an explicit loop closure? Is it closer to the brain? What is missing?
@@ -9,11 +13,12 @@ losses we have, without a graph of positions or an explicit loop closure? Is it 
 
 1. **The idea is better than what I proposed this afternoon** (positions worked out again from links), and it needs no graph. Correcting only the present brings about nine tenths of what fitting every position again would bring, in having a right memory within reach (simulated walks, with an ideal head).
 2. **Our loss holds the lesson.** For today's maze agent, being off by 25 cm already makes the error of the next picture 2.2 times larger (the sky left out); losing every old memory, 1.5 times. Up to about a metre and 40 degrees, a step towards the right place nearly always helps. Further off there is no slope left, but the right place still foresees better than a
-   wrong one in nearly every frame. So a head can learn small corrections by sliding, and finding itself again by *choosing between guesses*.
+   wrong one in nearly every frame. So a head can learn small corrections by sliding, and finding itself again by *choosing* among the places its memories offer.
 3. **It won't grow by itself in the agents we have.** They are handed the exact place, so Mamba holds hardly any sense of place, and the world trusts places blindly. The motion must drift in training.
 4. **It is much closer to the brain:** close to the leading model of the hippocampus. The brain, though, is born with its compass.
-5. **Missing from the idea as stated:** several guesses rather than one smooth estimate; a compass, given; a reader that prefers the visit it has just recognised to whatever is newest; and care not to take its own recent memories for evidence.
+5. **Missing from the idea as stated:** a compass, given; a reason to learn it; and care not to take its own recent memories for evidence. I had also asked for several explicit guesses, and for a rule about which memories come first. Neither is needed: a learned state can hold several guesses, and a preference can be learned.
 6. **It has been done in pieces, never whole:** I found no model that has the doubt, its own memories as evidence, prediction as the only teacher, and real drift. Good for a publication, and the main risk.
+7. **A map can grow in the head itself, within one life.** It has in other networks, and brains have both kinds: memories at once, and a slower map outside them. It takes a reason, and our memory may be the easier route.
 
 ## Has anyone done this?
 
@@ -83,7 +88,9 @@ How many times larger the error of the next picture gets when the agent is off, 
 - **For the picture as a whole, being off by 25 cm costs more than losing every old memory.** The agent grew up with exact places, so it has never learned to doubt one. It listens to its misplaced old memories even about what it has just seen: on surfaces seen within the last 8 steps, the error is 2.3 times larger at 25 cm and 6.1 times at 1 m, and hardly larger without old memories (1.1).
 - *The sky:* cells that show some of it are over a third of the picture and take most of the damage at 25 cm, because a wall that lies a little off lands in them. Hence the second column.
 - **The slope reaches about 1 m and 40 degrees.** From there, going half-way back helps about nine times in ten. At 2 m and 80 degrees it helps two times in three; beyond, no longer.
-- **But the right guess nearly always wins.** Given the right place and a wrong one, the next picture prefers the right one in 94 to 99% of frames, however far off the other is. So a lost agent can't slide home, but it can *choose*, if it holds several guesses and one of them is right.
+- **But the right guess nearly always wins.** Given the right place and a wrong one, the next picture prefers the right one in 94 to 99% of frames, however far off the other is. So a lost agent can't slide home, but it can *choose*, if one of the places in question is the right one.
+
+- **One noise level is enough.** A training step sees each frame at one level only. Starting from nothing but noise, going half-way back helps just as often: 96, 98 and 91% from 25 cm, 50 cm and 1 m; 98 and 94% from 10 and 20 degrees.
 
 **What I had predicted, and got wrong:** that the whole picture would barely notice (a few percent), and that the error would level off near "no old memories". It notices enormously, and levels off far above.
 
@@ -115,7 +122,7 @@ For places last seen 65 steps ago or more, in %:
 - **Against my marks** (3 points behind the graph: none needed; more than 10: adding isn't enough), on "the newest is right": 6.5, 12.5, 9.6 and 7.4 points behind. So it isn't settled for the idea as it stands, and it falls short for the poor robot in the mazes.
 - **Why.** What was filed just before a correction stays there as a ghost, and it is newer than the right one. A reader that always trusts the newest is misled.
 - **Two cheap remedies, neither of them a graph.** If the memories of the visit just recognised come first, the gap in the mazes shrinks from 6.5 to 2.8 points and from 12.5 to 4.6. If the stretch just walked bends along once, the gap in the open is about halved (9.6 to 4.6; 7.4 to 3.2).
-  The first is what recall does in people: what comes back brings its neighbours in time ([Kahana 1996](https://doi.org/10.3758/BF03197276)). It may need no new part: our askers are already told how old a match is, so they could ask for others of that age.
+  The first is what recall does in people: what comes back brings its neighbours in time ([Kahana 1996](https://doi.org/10.3758/BF03197276)). It may need no new part: our askers are already told how old a match is, so they could ask for others of that age. As a rule it was only this simulation's stand-in. The design leaves the preference to be learned.
 - **A wrong recognition in ten changes little** (0 to 2 points for the idea, 0 to 3 for the graph), as long as the head weighs how far off it is and lets several that agree overrule it. My first head jumped onto every recognition, and did worse than one that never corrects.
 - **The graph's own ceiling is far from exact places** too: 7 to 26 points on "the newest is right". About a third of what drift destroys, nobody gets back.
 
@@ -144,52 +151,80 @@ With a much stricter rule in the open (1.5 m and 20 degrees, on 12 of the walks)
 - **So a sense of place won't grow by itself in the agents we have.** It takes the need: an agent that isn't handed its place.
 - *Limits:* a linear reading; something stored in another form would escape it. The instrument finds a planted sense of place, and finds nothing where there is none.
 
+## 4. Does what it sees say where it is?
+
+**Yes, but one frame isn't enough.** (`find.py`, [find.txt](find.txt); added after the user's answer, so it isn't in PLAN.md. The agent's own codes, a comparison written by hand, nothing trained. 23 of the same lives, 340 frames of which half had been seen 65 steps ago or more; the first life served to set it up and is left out.)
+
+Each surface in view asks 8,192 older ones, drawn at random, where it has been seen before. The movement that lays the whole view on the answers is worked out in closed form, and the question is asked again from there. How often it ends near the truth, in %:
+
+| It starts | Within 25 cm and 5° | By depth alone | With wrong looks | Within 1 m | By depth alone | With wrong looks |
+|---|---:|---:|---:|---:|---:|---:|
+| slipped by 0.5 m and 10° | **50** [46, 55] | 39 | 27 | 91 | 94 | 87 |
+| slipped by 1 m and 10° | **35** [31, 39] | 18 | 14 | 78 | 66 | 61 |
+| slipped by 2 m and 10° | **20** [16, 23] | 4 | 4 | 52 | 30 | 33 |
+| slipped by 4 m and 10° | **9** [6, 12] | 1 | 2 | 29 | 10 | 15 |
+| lost, with no idea | **31** [26, 36] | 10 | 2 | 50 | 24 | 12 |
+
+- **When it's lost, the look finds the place** (31% against 2% with another surface's looks), and depth alone does part of it (10%). So the place really is in what it sees, and the memory can give it back.
+- **One frame is right a third to a half of the time.** The rest has to add up over steps, which is what a state is for.
+- *Limits:* the mazes, with exact depth. An untrained comparison is a floor for a learned one.
+
+## Can one state hold several guesses?
+
+**Yes.** I had asked for a few candidate places kept apart, because the average of "here" and "there" is a place where one never was. The user objected that the learned representation should hold this. The evidence is on their side.
+
+- **[Kanitscheider & Fiete 2017](https://arxiv.org/abs/1609.09059):** a plain recurrent network of 256 units, noisy steps, walls that all feel alike. Where the true answer was often "multimodal", its error matched a filter with 1,000 explicit guesses, and a method with a single guess did far worse. It "simultaneously entertains multiple possibilities" for which room it is in. It was taught with true positions, over
+  up to 300,000 walks.
+- **[Shai et al. 2024](https://arxiv.org/abs/2405.15943):** networks taught only to predict the next symbol hold the full odds over the hidden states, and these can be read off linearly. A recurrent network that predicts as well as possible must hold everything about the past that matters for the future.
+- **[Dumont et al. 2023](https://doi.org/10.3389/fnins.2023.1190515)** hold a set of places in one vector, as the sum of their codes.
+- *Against:* taught with 10,000 walks, a network with explicit guesses did better than one without, the more so the larger the maze ([Ma 2020](https://arxiv.org/abs/1905.12885)). [SLAM-net](https://arxiv.org/abs/2105.07593), which has nothing but its guesses, locates 30% of its trips with one of them and 77% with 128. So several guesses matter, and leaving them to
+  emerge may cost data.
+
 ## Will a map emerge?
 
-**In Saccade the memory already is one.** On 25 December I drew a whole maze from above from nothing but the agent's own memories, placed by the exact positions it had been given. What the head adds is the thread that holds them together: where each was taken, as far as the agent could tell. Nothing else has to store the map.
+**It may, in the head itself, within one life.** I had written that the memory already is the map and that the head would only know how to find itself. The first half stands: on 25 December I drew a whole maze from above from nothing but the agent's own memories. The second half was too quick.
 
-So the head isn't a geolocaliser in the usual sense, one that tells where on Earth a photo was taken because its weights hold the Earth. Its weights hold only *how to find oneself*. The map of each new world is in the memories and starts empty. That is the division of labour of the Tolman-Eichenbaum machine too: weights that
-know how space works, shared by all worlds, and memories that say what is where in this one.
+**In networks:**
 
-The map won't be exact everywhere, and needn't be: around the agent it fits, far away it may be off by the drift. People's maps have such rips too, and they don't notice ([Warren 2017](https://doi.org/10.1016/j.cognition.2017.05.020)).
+| | Where the map is | What it was taught, and what grew |
+|---|---|---|
+| [SimCore, Gregor 2019](https://arxiv.org/abs/1906.09237) | the state of a recurrent network | To predict its own coming views. In a city it had never seen, "whenever the agent sees a new building, the building appears on a map, and it still preserves the other buildings" |
+| [Wijmans 2023](https://arxiv.org/abs/2301.13261) | the state | To reach a goal without sight, in houses new to it. A second agent handed that state takes shortcuts (path efficiency 62.9 to 85.0). Walls can be read from it (overlap 32.5%, against 12.5% from an untrained one) |
+| [Ventura 2026](https://arxiv.org/abs/2602.03490) | the state | To predict the next token. In new scenes, 99.2% on pairs of places never shown together |
+| Kanitscheider & Fiete 2017 | the state | True positions. It tells 100 rooms it has never seen apart 85% of the time: "a simple form of spontaneous map-building" |
+| [CUT3R 2025](https://arxiv.org/abs/2501.12387) | the state | True 3D. It can be asked for views it hasn't had, and forgets beyond the length it was trained on ([TTT3R 2026](https://arxiv.org/abs/2509.26645)) |
+| [iMAP 2021](https://arxiv.org/abs/2103.12352) | **the weights,** learned live in one room | Colour and depth only. 1 MB is both the map, in 3D, and what finds the camera (2 to 6 cm off). It rehearses old frames so as not to forget |
+
+**What it took:**
+- *Several steps ahead without seeing.* "While next-frame prediction may be sufficient to encode position and orientation, it is necessary to combine expressive generative models with overshoot to form a consistent map" (Gregor). Levenstein needed at least two blind steps, and the sense of direction.
+- *No easier route.* In agents with a depth camera, Wijmans found no conclusive evidence of a map: "the learning problem must not admit 'trivial' solutions".
+- And in a state it fades for what hasn't been seen for long (Gregor, with an LSTM).
+
+**In the brain,** both kinds:
+- *At once, with the memories:* in a new space the code for place starts weak, improves rapidly, and leaves the code of the old space nearly untouched ([Wilson & McNaughton 1993](https://doi.org/10.1126/science.8351520)).
+- *Gradually, as a whole:* in mice that merely explore, the activity of the hippocampus takes the shape of the room, along with replay in sleep ([Guo 2024](https://doi.org/10.1016/j.celrep.2024.115028)).
+- *Outside the store:* a man without a hippocampus could lay out the region where he grew up as well as others, and knew nothing of the neighbourhood he moved to later ([Teng & Squire 1999](https://doi.org/10.1038/23276)). Another kept the general map and lost the details ([Rosenbaum 2000](https://doi.org/10.1038/79867)); a London taxi driver kept the
+  main roads and got lost on small ones ([Maguire 2006](https://doi.org/10.1093/brain/awl286)). In mice, a place code grows slowly in the cortex, and only if the hippocampus is intact ([Mao 2018](https://doi.org/10.1073/pnas.1803224115)).
+- *In 3D:* place cells of flying bats cover the volume ([Yartsev & Ulanovsky 2013](https://doi.org/10.1126/science.1235338)); in climbing rats too, less exactly where moving up and down was harder ([Grieves 2020](https://doi.org/10.1038/s41467-020-14611-7)). The bats' grid is ordered only locally ([Ginosar 2021](https://doi.org/10.1038/s41586-021-03783-x)).
+- *However abstract:* people finding their way through a made-up space of concepts showed the same grid-like signal as in real space, in much the same regions ([Constantinescu 2016](https://doi.org/10.1126/science.aaf0941)). Two social scales learned on separate days were put together into one two-dimensional map ([Park 2020](https://doi.org/10.1016/j.neuron.2020.06.030)).
+- *Caution:* maps have rips that people don't notice ([Warren 2017](https://doi.org/10.1016/j.cognition.2017.05.020)), and searching well doesn't prove one ([Rosenberg 2021](https://doi.org/10.7554/eLife.66175)).
+
+**For Saccade:** a map can grow in three places: in the memories, at once; in the head's state, within a life; in the weights, over a long life with rehearsal (AL1). The likeliest reason for none to grow in the head is that the memory is an easier route. So the design gives it the means and the need, and reads whether it did.
 
 ## What is still missing
 
-1. **Several guesses, not one average.** From the look alone, our agent's best match lies within 2 m of here about half of the time (53%), 78% from nearly the same standpoint ([recall panel](../20261225_recall_panel/RESULTS.md)). "Either here or there" can't be said by one smooth estimate: its average is a place where one never was.
-   The head should hold a few candidate places while it is unsure, and let the next picture choose (section 1).
-2. **A reason to learn it.** All our agents were handed the exact place, so none has learned to doubt it (section 1). What was always true leaves no trace. The motion has to drift in training. From the start it could go wrong the other way: a head that knows nothing yet teaches the reader to ignore places. So: grow with exact places
-   first, then let them fade.
-3. **A compass, given and not learned.** The brain has one before it sees, and Levenstein's networks formed no map without one. The rover has the direction of gravity and its turn rates; a wrong heading is what carries the place away over long distances.
-4. **A reader that prefers the visit it has just recognised** over whatever is newest (section 2).
-5. **Not counting itself twice.** The head corrects itself with memories that it filed itself. Recognising what it filed a minute ago proves nothing about where it is. In November, wrong corrections bred more of them; the makers of the Tolman-Eichenbaum machine warn of the same ("getting an early [one] wrong will form a bad memory, which
+1. **A reason to learn it.** All our agents were handed the exact place, so none has learned to doubt it (section 1). What was always true leaves no trace. The motion has to drift in training. From the start it could go wrong the other way: a head that knows nothing yet teaches the reader to ignore places. So: grow with exact places
+   first, and let the head learn alone against that strict world before both learn together.
+2. **A compass, given and not learned.** The brain has one before it sees, and Levenstein's networks formed no map without one. The rover has the direction of gravity and its turn rates; a wrong heading is what carries the place away over long distances.
+3. **A way for a map to act.** If the head can only follow the places its memories offer, a map in its state is worth nothing, and none will grow. It needs a correction of its own.
+4. **Not counting itself twice.** The head corrects itself with memories that it filed itself. Recognising what it filed a minute ago proves nothing about where it is. In November, wrong corrections bred more of them; the makers of the Tolman-Eichenbaum machine warn of the same ("getting an early [one] wrong will form a bad memory, which
    then influences the memory retrieval many timesteps into the future"). The doubt must grow with the walk, and shrink only when something *old* is recognised.
 
-**And one thing in the code:** today no lesson can reach the place at all. Which memories are looked up is a hard choice, and how two views lie to each other passes no gradient (`PlaceStore.candidates`, `Recall.backward`). Trying a few candidate places and letting the next picture weigh them needs neither.
+**And one thing in the code:** today no lesson can reach the place at all. Which memories are looked up is a hard choice, and how two views lie to each other passes no gradient (`PlaceStore.candidates`, `Recall.backward`). Drawing the same frames once more from a place a little to one side needs neither.
 
-## What I would build (proposed; awaiting the user)
+## What I would build
 
-```
- sensed movement ──► move the place I believe in; its doubt grows
-                     (how much: Mamba knows how the ground behaves here)
-        what I see ──► ask the memory "where have I seen this?" ──► a few earlier moments
-                                                                       │
-                     HEAD (small, learned): stay, slide or jump ◄──────┘
-                     keeps two or three guesses while unsure
-                                │
-          ┌─────────────────────┴──────────────────────┐
-          ▼                                            ▼
- the world asks its memory from there,        this moment is filed under the place I
- more loosely the greater the doubt           believed in, and how sure I was; for good
-          │
-          ▼
-   next picture: right place, right memories; wrong place, wrong picture  ──► teaches the head
-```
-
-- **Only one part is new:** the head. The world's asking changes a little: it has to look more loosely when in doubt. The question "where have I seen this?" is the shared way of asking; the place I believed in and its doubt are one more field of each memory, by the agreed rule that a field is whatever one of the agent's organs delivers.
-- **It replaces this afternoon's proposal** (positions worked out again from links). What stays of it: what was seen is kept as measured from the camera. I would also keep, for each memory, which earlier moment was recognised then: one number, which leaves the full fit possible if we ever need it.
-- **It is what the user asked for on 23 November:** a learned place, taught by the world's own prediction. I built it then from five hand-made parts with thresholds, and froze it before the world could teach it anything.
-
-**The test,** after the maze AP1 already agreed, by a short fine-tune, never a second full run: the exact place fades into drifting motion. Four versions: exact place (ceiling), drift alone, drift with the head, drift with the head fed another maze's memories. If the last does as well as the third, the gain isn't recognition.
+It has its own document, for Codex's review: [PLACE.md](../../../saccade/design/PLACE.md). It replaces this afternoon's proposal (positions worked out again from links). It is also what the user asked for on 23 November: a learned place, taught by the world's own prediction. I built it then from five hand-made parts with thresholds, and froze it before the world could teach it anything.
 
 ## What this doesn't show
 
@@ -199,8 +234,8 @@ The map won't be exact everywhere, and needn't be: around the agent it fits, far
 
 ## How much I read
 
-- **Whole or nearly:** World SLAM Model. GTM-SM (in November; its appendix D again tonight).
-- **Main parts:** Ventura 2026 (up to binding); the Spatial Memory Pipeline (abstract to discussion and most of the methods; its equations are pictures I couldn't read); Levenstein 2024 (second version: results, discussion, training); DVBF-LM (introduction, SLAM results, its transition model); AWM-3DFM (introduction, method outline, ablations);
-  Mitchel 2026 (introduction, method, main test).
-- **Searched for specific statements:** the Tolman-Eichenbaum machine (path integration, inference, training); the drone paper (results); SLAM-net (overview, ablations); Wijmans 2023; Gornet & Thomson 2024 (introduction).
-- **Abstract only:** Recanatesi 2021, Hardcastle 2015, Knierim 1995, Nardini 2008, Ajabi 2023, Kutschireiter 2023, Wei 2025, Tan 2015, Langston 2010, Kahana 1996, Jezek 2011, Warren 2017.
+- **Whole or nearly:** Kanitscheider & Fiete 2017; Ventura 2026; GTM-SM; World SLAM Model; iMAP.
+- **Main parts:** the Spatial Memory Pipeline (main text and methods); Levenstein 2024 (second version: results, discussion, training); the Tolman-Eichenbaum machine (main text, inference, training); Shai 2024 (up to the discussion); Wijmans 2023 (main text); SimCore (introduction, method, city results); Ma 2020 (method, experiments); SLAM-net (method,
+  ablations); DVBF-LM (up to navigation); CUT3R (method); AWM-3DFM (introduction, method outline, ablations); Mitchel 2026 (introduction, method, main test); Wang & Solomon 2019 (method, main comparison).
+- **Searched for specific statements:** the drone paper (results); Gornet & Thomson 2024 (introduction); Dumont 2023; TTT3R.
+- **Abstract only:** all the studies of animals and people, and Recanatesi 2021, Kutschireiter 2023.

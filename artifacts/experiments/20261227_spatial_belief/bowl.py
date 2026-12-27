@@ -128,6 +128,12 @@ def table(out):
                 p = ci(*w)
                 line.append(f"{100 * p[0]:4.0f}% [{100 * p[1]:3.0f}, {100 * p[2]:3.0f}]  {100 * (sum(x for _, x, _ in v) / sum(y for _, _, y in v) - 1):5.1f}%")
             print(f"  from {CASES[first + k]:8s} to {CASES[first + k - 1] if k else 'exact':8s}  " + "      ".join(line))
+    print("\nThe same, half-way back, at a single noise level (nothing but noise), which is all that a training step has: frames of both kinds")
+    alone = {}
+    for row in r:
+        alone.setdefault((row[2], row[0], row[1]), np.zeros(len(CASES)))[int(row[4])] += row[6]
+    for names, first in ((AWAY, 2), (TURNED, 2 + len(AWAY))):
+        print("  " + "   ".join(f"{CASES[first + k]} {100 * np.mean([e[first + k] > e[first + k - 1 if k else 0] for e in alone.values()]):.0f}%" for k in range(len(names))))
 
 
 if __name__ == "__main__":

@@ -59,7 +59,7 @@ for now: it breaks a property the kernel relies on (one source cell feeds at mos
 ## What we give it that the benchmark doesn't
 
 **Exact camera position and depth.** The published agents see only colour. Our maze numbers can't be compared with theirs until
-the model estimates both. The order of removal: position first (from the movement head), then depth (RayRoPE learns it without
+the model estimates both. The order of removal: position first ([PLACE.md](PLACE.md)), then depth (RayRoPE learns it without
 labels, for about 4% more training time than PRoPE, another camera encoding).
 
 ## Memory Maze
@@ -109,7 +109,7 @@ close, the wrong wheels, a battery below zero, too much sensing); all are fixed.
 | **Image** | 63 × 63 | 126 × 126, cells of 14 pixels: the cell size becomes a setting. The coarse view stays as coarse, so the eye finally matters |
 | **Own body in view** | no | `covers`: cells that never show the world (already in the arm) |
 | **Light** | constant | sun, shadow, headlights: one lighting code per frame may not be enough |
-| **Position** | exact | fuzzy, and corrected ([below](#where-the-rover-is)). With this camera, an error of about 10 cm and 2° keeps 56% of points in their exact cell and 99.6% within one cell (Codex). Footprints then stop being optional |
+| **Position** | exact | believed, with its doubt ([below](#where-the-rover-is)). With this camera, an error of about 10 cm and 2° keeps 56% of points in their exact cell and 99.6% within one cell (Codex). Footprints then stop being optional |
 | **World length** | 1,000 steps | hours: 1.5 million points and about 380 MB per hour at 5 frames a second. Needs a spatial index and a bound; the clock stops telling ages apart after 5,250 frames (17 minutes) |
 | **Mission, rewards, tests** | the benchmark's | to design |
 
@@ -120,15 +120,10 @@ remembering the last trip adds nothing to its braking; and choosing the less sli
 
 ### Where the rover is
 
-**Agreed (the user, 27 December):** a position carries its doubt, and gets corrected. **Provisional:** "where am I?" is one more question to the same memory, asked at every step, with its own weights. The research behind both, in brains and robots:
-[RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).
+**Agreed (the user, 27 December):** a position carries its doubt. Saccade keeps a running belief of where it is, which a small learned head refines from sensed movement, what is seen, Mamba's belief, and one more question to the shared memory: "where have I seen this?". Each moment is filed under the place
+believed in at the time, and is never moved. The next picture teaches it. There is no graph of positions. Holding several guesses, and preferring one visit's memories to another's, have to emerge.
 
-**Proposed there, awaiting the user:** a memory never says where in the world it was. It keeps what was sensed, measured from the camera, how the agent had moved, and which earlier moment it recognised. Positions are worked out from these, and worked out again when something is
-recognised, so nothing stored is ever changed. The maze arm stores world points today (`PlaceStore.point`).
-
-**The user's alternative, the same evening; also awaiting a decision:** a running belief of the place, with its doubt, which a small learned head refines at every step from sensed movement, what is seen, Mamba's belief and what the memory brings back. Each moment stays filed under the place
-believed in then. Checked without training in [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md): correcting only the present brings about nine tenths of what working out all positions again would bring, and the next picture holds the lesson the head
-needs. If the user agrees, it replaces the proposal above.
+**The design, in Codex's hands for review: [PLACE.md](PLACE.md).** The checks behind it: [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md). How brains and robots correct a position: [RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).
 
 ## Order (agreed 27 December: one run of each until there is funding)
 

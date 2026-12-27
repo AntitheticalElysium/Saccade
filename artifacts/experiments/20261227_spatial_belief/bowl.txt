@@ -115,3 +115,7 @@ Frame by frame: from this far off, how often does going half-way back lower the 
   from 40.0 deg to 20.0 deg    93% [ 85,  98]   57.3%        69% [ 54,  83]   57.8%
   from 80.0 deg to 40.0 deg    66% [ 55,  76]   11.0%        56% [ 40,  71]   29.2%
   from 160.0 deg to 80.0 deg    48% [ 36,  59]  -14.8%        40% [ 25,  54]  -25.6%
+
+The same, half-way back, at a single noise level (nothing but noise), which is all that a training step has: frames of both kinds
+  0.25 m 96%   0.5 m 98%   1.0 m 91%   2.0 m 68%   4.0 m 46%   8.0 m 30%
+  2.5 deg 94%   5.0 deg 97%   10.0 deg 98%   20.0 deg 94%   40.0 deg 83%   80.0 deg 65%   160.0 deg 43%

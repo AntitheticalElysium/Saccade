@@ -1,0 +1,26 @@
+23 mazes, 340 frames of which half had been seen 65 steps ago or more. How often it ends within 25 cm and 5 degrees of the truth, in % (in brackets, the 95% interval); then within 1 m; then its median error in cm
+
+slipped by 0.5 m and 10 degrees
+  look and depth         50 [46, 55]       91 [89, 93]      23
+  depth alone            39 [33, 44]       94 [93, 96]      29
+  wrong looks            27 [22, 33]       87 [83, 91]      35
+
+slipped by 1.0 m and 10 degrees
+  look and depth         35 [31, 39]       78 [74, 81]      36
+  depth alone            18 [14, 22]       66 [61, 70]      65
+  wrong looks            14 [10, 18]       61 [58, 65]      72
+
+slipped by 2.0 m and 10 degrees
+  look and depth         20 [16, 23]       52 [49, 56]      81
+  depth alone               4 [2, 6]       30 [26, 33]     185
+  wrong looks               4 [2, 6]       33 [29, 37]     164
+
+slipped by 4.0 m and 10 degrees
+  look and depth           9 [6, 12]       29 [25, 33]     234
+  depth alone               1 [0, 1]        10 [7, 12]     371
+  wrong looks               2 [0, 4]       15 [12, 18]     306
+
+lost: no idea where it is
+  look and depth         31 [26, 36]       50 [45, 56]      92      one of its four guesses is within 1 m:  65 [60, 70]
+  depth alone             10 [7, 14]       24 [20, 27]     649      one of its four guesses is within 1 m:  42 [38, 47]
+  wrong looks               2 [1, 4]        12 [8, 15]     608      one of its four guesses is within 1 m:  21 [17, 26]

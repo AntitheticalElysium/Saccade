@@ -60,3 +60,33 @@ In the brain: after a run, rats replay their path backwards from where they are 
 | **7. ... and spoils nothing** | movement exact: still at most 5 cm off | more than 10 cm |
 
 Read beside them: how much replay is enough (2, 6), and whether its doubt still tells the truth.
+
+---
+
+## Added at 3:40: a lesson without any true place, as the idea has it
+
+**What mark 4's training does wrong.** Its answer is the recorded count since the life began. On a poor robot that count is metres off after some hundred steps. So when the module rightly recognises an old place, the lesson calls it a mistake. After 400 updates it had learned nothing (0.536 m, against 0.532 without asking; the exact teacher was at 0.37). But the idea was that movement is good *over a short way*.
+
+**The lesson as it should be: get lost on purpose, and find the way back.** The agent lives by its movement as it was recorded, drift included, and files its moments where it believes itself to be. In half of the lives of each stretch it is displaced by a known amount (5 cm to 2 m, up to 20 degrees) and senses its steps worse. The answer: where it believed itself to be, and on from there by the recorded steps, 64 at most. True places appear nowhere,
+neither in the lesson nor in the memory (`place.py learn NAME teacher=own lives=0`).
+
+**Claim:** recordings without a single true position can teach it. **Rival:** its own misplaced map spoils the lesson, or it learns only to trust its steps. **What separates them:** the exam of the plan, unchanged: true walks, never seen, old memories.
+
+| | Passes | Fails |
+|---|---|---|
+| **4b. No true position anywhere** | keeps four fifths of what the exact teacher gained over never asking: 37% within 25 cm or more | loses half: 26% or less |
+
+If it fails, AP1 needs recordings with good positions, or another teacher.
+
+---
+
+## Added at 3:55: no true distance either
+
+The user's constraint for AP1: recordings "may lack ground-truth position and depth". The lesson above needs no true position. This run takes the true distances away as well: colours only, with the distances that Codex's network reads from them. It learned those from colours and short, noisy movements, without a label ([20261228_sensed_place](../20261228_sensed_place/RESULTS.md)); 89% are within a factor of 1.25, half of the surfaces within 12 cm of their true spot, one in ten over 64 cm off.
+Given to a module that learned on true distances, they cost most of its gain (Codex). **Claim:** it can learn to live with them, by trusting each surface as it deserves. **Rival:** such distances are too poor to recognise a place by. **What separates them:** the same training on guessed distances (`teacher=own lives=0 sense=guessed`), the same exam, with guessed distances there too.
+
+| | Passes | Fails |
+|---|---|---|
+| **8. No true position, no true distance** | 37% within 25 cm or more | 26% or less |
+
+If it fails while 4b passes, AP1.6 needs a sense of distance, as the rover has one. This is the last run of the night on this question.

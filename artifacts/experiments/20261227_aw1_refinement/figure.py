@@ -1,4 +1,4 @@
-"""Paired outcomes only. Run after both first-choice motor fits and the live exchange."""
+"""Paired outcomes only. Show only the completed fit and its live choices."""
 
 from pathlib import Path
 import sys, json
@@ -28,16 +28,16 @@ def read(name):
 
 
 def draw(starts=256, worlds=144, episodes=256):
-    o = read(f"pooled_{worlds}_8_decisions")
+    o = read(f"main4_{worlds}_8_decisions")
     t = o["groups"]["all"]
-    r = read(f"pooled_live_matched_{starts}")
-    gaze = read(f"pooled_live_feedback_{starts}")
-    assay = read(f"pooled_gaze_{episodes}")
-    yoke = read(f"pooled_exchange_{starts}")
-    assert r["tags"] == gaze["tags"] == yoke["agents"] == assay["agents"]
-    assert len(r["tags"]) == len(o["file"]) == 2 and t["worlds"] == worlds
-    price = [read(q + "_timing")["means"] for q in r["tags"]]
-    assert r["n"] == gaze["n"] == starts and assay["episodes"] == episodes
+    r = read(f"main4_matched_{starts}_live")
+    gaze = read(f"main4_feedback_{starts}_live")
+    assay = read(f"main4_512_{episodes}_gaze")
+    yoke = read(f"main4_exchange_{starts}")
+    assert r["parent"] == gaze["parent"] == assay["model"] == o["file"] == read("main4_verified")["model"]
+    assert t["worlds"] == worlds and yoke["agents"] == ["main4"]
+    price = [read("main4_timing")["means"]]
+    assert r["starts"] == gaze["starts"] == starts and assay["games"] == episodes
     mpl.rcParams.update(
         {
             "font.family": "DejaVu Sans",
@@ -77,7 +77,7 @@ def draw(starts=256, worlds=144, episodes=256):
     text(
         0.05,
         0.958,
-        "SACCADE     /     CRAFTAX CLASSIC      ·      AW1     /     TWO POLICY INITIALIZATIONS",
+        "SACCADE     /     CRAFTAX CLASSIC      ·      AW1     /     ONE COMPLETED FIT",
         10,
         TEAL,
         "bold",
@@ -119,7 +119,7 @@ def draw(starts=256, worlds=144, episodes=256):
         box(0.341, y, 0.13, stage, LIGHT if kind == "carry" else SKY, TEAL if kind == "carry" else COBALT)
         text(0.496, y, tag, 9.4)
         text(0.664, y, f"{t['agents'][key]['nll'][0]:.4f}", 11, NAVY, "bold")
-        text(0.774, y, f"{r['arms'][key + '_predictive']['reward'][0]:.2f}", 11, NAVY, "bold")
+        text(0.774, y, f"{r['arm'][key + '_predictive']['reward'][0]:.2f}", 11, NAVY, "bold")
         ms = np.mean([p[key][2] for p in price])
         text(0.878, y, f"{ms:.0f} ms", 10)
         if j == 1:
@@ -141,13 +141,13 @@ def draw(starts=256, worlds=144, episodes=256):
         MUTED,
     )
     sign = ["Periphery only", "Prior belief", "Exchanged plan"]
-    offline = [assay["paired"]["intent_minus_" + key]["score"] for key in ("image", "belief", "intent_swap")]
-    active = [gaze["differences"]["carry_intent_minus_carry_" + key]["reward"] for key in ("image", "belief")] + [
+    offline = [assay["all"]["intent"]["vs_" + key]["nats"] for key in ("image", "belief", "intent_swap")]
+    active = [gaze["paired"]["carry_intent_minus_carry_" + key]["reward"] for key in ("image", "belief")] + [
         yoke["intent_minus_exchanged"]["reward"]
     ]
     for j, (values, title, note) in enumerate(
         [
-            (offline, "Demonstration log score", f"{assay['n']:,} moments  ·  all 49 locations  ·  nats"),
+            (offline, "Demonstration log score", f"{assay['test']:,} moments  ·  all 49 locations  ·  nats"),
             (active, "Real reward", f"{starts} matched starts  ·  actions chosen by the policy"),
         ]
     ):
@@ -173,7 +173,7 @@ def draw(starts=256, worlds=144, episodes=256):
     text(
         0.05,
         0.076,
-        "Lines show paired 95% intervals over games, grouping swapped pairs. The two fits share one AP1 parent.",
+        "Lines show paired 95% intervals over games, grouping swapped pairs. One completed AW1 fit on one AP1 parent.",
         9.4,
         MUTED,
     )

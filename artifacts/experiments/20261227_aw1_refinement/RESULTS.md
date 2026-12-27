@@ -1,5 +1,11 @@
 # AW1 investigation
 
+**One completed fit.** The second initialization was stopped on request at update 62 and excluded throughout. Nothing is queued. These results compare the eight policies that shared one predictor, with four primary actors tested in live play. They quantify uncertainty over games, not across training seeds. [Compute boundary](REPLICATION.md#final-compute-boundary-27-december)
+
+![One completed fit, recorded decisions and real games](decision.png)
+
+**Recommendation.** Keep the original policy as a reference. Dividing one stack into four layers before and four after the look is the simpler candidate. It matched the observed return at lower motor cost. The confidence interval still allows a moderate loss. Carrying state through two full passes with a shortcut from the first decision performed worse. The motor message demonstrably steered fixation, with no clear return gain. Keep the link experimental.
+
 Implementation and coverage evidence are separate from learning. The matched continuation can start only after the new parent finishes its own evaluation. The [plan](PLAN.md) and [judgement](MEASURE.md) specify which comparisons identify the mechanism.
 
 ## Before the parent completes
@@ -63,7 +69,7 @@ On 47,112 voluntary decisions in 144 persistent DEV worlds, carry cost 0.0164 [0
 | Split with early shortcut | 1.3946 | 54.67% | 55 |
 | Before only | 1.3550 | 55.37% | 56 |
 
-¹ [Forward and backward](main4_timing.json) on one 64-observation sequence of a fixed world. The shared world and instructor are outside this clock. All numbers in this table have a second initialization pending.
+¹ [Forward and backward](main4_timing.json) on one 64-observation sequence of a fixed world. The shared world and instructor are outside this clock. The table covers one complete initialization.
 
 I added a [simultaneous check](comparisons.py) after seeing the imitation results. The common 95% band uses the largest absolute standardized bootstrap shift over all 28 policy pairs, within each metric. Direct carry versus the packed control was −0.00044 [−0.00618, +0.00530] nats. Removing the shortcut on the carried state saved 0.01679 [0.01168, 0.02191]. Split and before-only differed by just 0.0014, unresolved. So the benefit over waiting for the crop could come from early processing even if the crop adds little. [All contrasts](main4_decide_allpairs_144.json)
 
@@ -106,7 +112,7 @@ The recorded demonstration panel alone did not tell us which policies would play
 
 Carry versus packed was −0.736 [−1.252, −0.221], split versus after-only +0.096 [−0.382, +0.604] and split versus packed +0.030 [−0.495, +0.554]. The split player achieved much the same observed mean in about half the *motor* computation of two full separate calls. The packed control is already cheaper to train than two separate calls. The gap to the instructor is substantial. Uniform random actions earned 1.52 and the instructor at 25%, 10% and zero random substitutions earned 12.92, 16.33 and 18.29 on the same starts. The instructor has symbolic input. No learned policy here collected a diamond. [Task outcomes](main4_achievements_256.json) · [Symbolic policy](teacher_summary_256.json)
 
-In this first fit, the most distinct shortfalls of carry compared with packed were stone collection (−14.1 points) and making a stone sword (−13.7). It earned the waking achievement 15.6 points more often. The descriptive 95% band across all 22 achievement differences has a radius of 10.9 points. The second initialization tests whether that profile repeats.
+In this first fit, the most distinct shortfalls of carry compared with packed were stone collection (−14.1 points) and making a stone sword (−13.7). It earned the waking achievement 15.6 points more often. The descriptive 95% band across all 22 achievement differences has a radius of 10.9 points. These are descriptive differences within a single fit.
 
 ### The signal reaches the eye
 

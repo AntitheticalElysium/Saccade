@@ -1,5 +1,7 @@
 # A motor that can revise its decision
 
+**Completed sample** — use only `main4`. The user stopped the repeat. The two-initialization and supplementary instructions below describe the original protocol. No pooled results are used. [Actual coverage](REPLICATION.md#final-compute-boundary-27-december)
+
 This study belongs in AW1. The only permitted trained parent is the independent [motor-free world](../20261227_ap1_shared/README.md), after the full 25.6M observations and all ten readings. AP1 remains usable on its own. None of the code in this directory is imported by that run.
 
 Read [the comparison and budget](PLAN.md), [what is being measured](MEASURE.md) and [results](RESULTS.md) together. See the [older eye interventions](../20261226_motor_and_eye/RESULTS.md) for the earlier causal observations that motivated the comparison.

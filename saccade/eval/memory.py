@@ -1,9 +1,9 @@
 """What the experience store gives in worlds of several lives, and the movement head (design/TEST_SPEC.md, S1: the memory).
 
 DEV worlds of the persistent corpus, uniform looks, real history from each world's start.
-1. Mamba's read (`belief`): the forecasts of reward (1 and 2-8 frames ahead) and continuation with the read intact, cut to the
-   present life, with another world's earlier lives in their place, and removed. By life, on changed rewards, and in worlds
-   where each law is changed or standard. Only the read differs: the addresses and values come before it.
+1. What Mamba asks (`belief`): the forecasts of reward (1 and 2-8 frames ahead) and continuation when it asks its own world's
+   moments, only those of the present life, another world's of the same age, and none. By life, on changed rewards, and in
+   worlds where each law is changed or standard. Each time the world is lived again, so what it files hangs on what it asked.
 2. The denoiser's read (`world`): one-step error of each world cell's coarse token (mean over the finest grid's signal levels, and
    from pure noise; the same noise in every arm) with the store intact, cut to the present life, empty, and with its own places
    and ages holding another world's contents. By when the cell was LAST seen, over every earlier frame (Codex,
@@ -63,32 +63,12 @@ def known(view, pos, life, covered):
     return out
 
 
-def tables(model, w):
-    """The association's table per frame from everything readable, and from the present life alone."""
-    a, keep = model.belief.association, {}
-    scan = a.scan
-
-    def both(c, k, v, first, fresh):
-        keep["all"], keep["life"] = scan(c, k, v, first, fresh)[0], scan(c, k, v, first, first)[0]
-        return keep["all"], scan(c, k, v, first, fresh)[1]
-    a.scan = both
-    try:
-        believe(model, w)
-    finally:
-        a.scan = scan
-    return keep["all"].cpu(), keep["life"].cpu()
-
-
-def believe(model, w, table=None):
-    a = model.belief.association
-    scan = a.scan
-    if table is not None:
-        a.scan = lambda c, k, v, first, fresh: (table.to(DEV), scan(c, k, v, first, fresh)[1])
-    try:
-        y, _ = model.belief(w["x"], model.belief.initial(1, DEV), w["seq"], fresh=w["fresh"])
-    finally:
-        a.scan = scan
-    return torch.cat([torch.zeros_like(y[:, :1]), y[:, 1::2][:, :-1]], 1) * (~w["c"]["first"])[..., None]
+def lived(model, cfg, w, other=None, apart=False):
+    """The world lived again (train.live): the belief predicted before each frame, and the store. other: a finished store that Mamba asks in place of its own; apart: each life
+    its own world, so that only the present one can be asked."""
+    c = {**w["c"], **({"world": w["c"]["episode"]} if apart else {})}
+    before, after, st = TR.live(model, cfg, c, w["P"], w["embed"], None, other=other)
+    return before, after, st
 
 
 def encode(model, cfg, episodes):
@@ -102,9 +82,8 @@ def encode(model, cfg, episodes):
         before, after = model.record.scan(P.p, c["first"][:, s], state)
         state = after[:, -1].clone()
         parts.append(P.parts()), embs.append(model.belief.percept_embed(P, after)), reads.append(before.bfloat16().cpu())
-    x = model.belief.tokens(torch.cat(embs, 1), c["reward"], c["terminated"], c["action"])
-    return dict(c=c, P=M.Percept(*(torch.cat(z, 1) for z in zip(*parts)), c["fixation"]), record=torch.cat(reads, 1), x=x,
-                seq=c["first"].long().cumsum(1).repeat_interleave(2, 1), fresh=torch.arange(len(recs), device=DEV)[None] == 0)
+    w = dict(c=c, P=M.Percept(*(torch.cat(z, 1) for z in zip(*parts)), c["fixation"]), record=torch.cat(reads, 1), embed=torch.cat(embs, 1))
+    return {**w, **dict(zip(("before", "after", "store"), lived(model, cfg, w)))}
 
 
 def forecast(model, bp, c):
@@ -123,24 +102,25 @@ def forecast(model, bp, c):
             "continuation": -F.logsigmoid(torch.where(c["terminated"], -cont, cont))[0].cpu()}
 
 
-def world_reads(model, cfg, w, bp, targets, donor):
+def world_reads(model, cfg, w, targets, donor):
     """The store written over the world in its context role; the movement head on those tokens; then each target frame denoised
     in every arm. donor: another world's store values (None for the first world: that arm is then NaN). Returns the coarse error
     [targets, arms, levels, 63], log P(moved) per frame, and this world's own values."""
-    P, sc, den, c, Pe = cfg["data"]["context_prefix"], cfg["shortcut"], model.denoiser, w["c"], w["P"]
+    P, sc, den, c, Pe, bp = cfg["data"]["context_prefix"], cfg["shortcut"], model.denoiser, w["c"], w["P"], w["before"]
     place, L, k = den.place, c["first"].shape[1], den.k_max
     st, gen, moves = place.store(1, P + L, DEV, blank=P), torch.Generator(DEV).manual_seed(1), []
-    tc, e = sc["context_signal"], k.bit_length() - 1
+    tc, e, came = sc["context_signal"], k.bit_length() - 1, model.outcome.surprise(bp, c["reward"], c["terminated"])
     for a in range(0, L, 64):
         j = torch.arange(a - P, min(a + 64, L), device=DEV)
         ok, j = j[None] >= 0, j.clamp(min=0)
-        cc = {**{n: c[n][:, j] for n in ("position", "episode", "world", "first", "prev_action", "fixation")}, "valid": ok}
-        run, hid = place.run(st, M.Percept(*(z[:, j[P:]] for z in (*Pe.parts(), Pe.fix))), cc, P), []
+        cc = {**{n: c[n][:, j] for n in c if n != "frames"}, "valid": ok}
+        if a:
+            TR.settle(model, st, cc, P, bp[:, a])
+        run, hid = place.run(st, M.Percept(*(z[:, j[P:]] for z in (*Pe.parts(), Pe.fix))), cc, P, w["after"][:, j[P:]], came[:, j[P:]]), []
         z = tuple(q[:, j] for q in Pe.parts())
         z = tuple(q.to(o.dtype) for q, o in zip(M.context_noise(tuple(q.float() for q in z), tc / k, gen), z))
         code = torch.full(ok.shape, M.shortcut_code(tc, e, k), device=DEV)
-        den(z, code, cc["prev_action"], (model.belief.memory(bp[:, j]), w["record"][:, j.cpu()].to(DEV)), cc["fixation"], cc["episode"], ok,
-            cc["position"], run, hid)
+        den(z, code, cc["prev_action"], model.recall(bp[:, j], w["record"][:, j.cpu()].to(DEV)), cc["fixation"], cc["episode"], ok, cc["position"], run, hid)
         logp = model.movement(hid[0][:, P:], c["action"][:, j[P:]]).float().log_softmax(-1)
         still = (model.movement.codes == 0).all(-1)
         moves.append(logp[0][:, ~still].logsumexp(-1).cpu())
@@ -159,7 +139,7 @@ def world_reads(model, cfg, w, bp, targets, donor):
         z = tuple((1 - M._bcast(tau, q)) * n + M._bcast(tau, q) * q for q, n in zip(x0, noise))
         row = torch.arange(t - P, t + 1, device=DEV).expand(k, -1) + P
         own, none = rep(c["episode"]), torch.full((k, P + 1), -1, device=DEV)
-        memory, out = (model.belief.memory(rep(bp)), w["record"][:, sl].to(DEV).expand(k, -1, -1, -1)), []
+        memory, out = tuple(q.expand(k, *q.shape[1:]) for q in model.recall(bp[:, sl], w["record"][:, sl].to(DEV))), []
         for world, facts in ((rep(c["world"]), st), (own, life_store(st)), (none, st), (rep(c["world"]), lent(st, donor))):
             if facts is None:
                 out.append(torch.full_like(out[0], float("nan")))
@@ -194,25 +174,21 @@ def evaluate(model, cfg, worlds):
     rows, cells, steps, values = [], [], [], None
     enc = [None] * len(worlds)
     with TR.autocast(DEV, cfg):
+        blank = model.denoiser.place.store(1, 9, DEV, blank=8)
         for n, eps in enumerate(worlds):
             w = enc[n] or encode(model, cfg, eps)
-            w["tables"] = w.get("tables") or tables(model, w)
-            m = (n + 1) % len(worlds)                                    # the world whose earlier lives stand in for its own
+            m = (n + 1) % len(worlds)                                    # the world whose moments stand in for its own
             if m > n:
                 enc[m] = encode(model, cfg, worlds[m])
-                enc[m]["tables"] = tables(model, enc[m])
-                donor = enc[m]["tables"]
+                donor = enc[m]["store"]
                 if n == 0:
-                    opening = w["tables"]
+                    opening = w["store"]
             else:
                 donor = opening
             enc[n] = None
-            every, life = w["tables"]
-            at = torch.arange(every.shape[1]).clamp(max=donor[0].shape[1] - 1)
-            arm = {"intact": None, "life": life, "other": life + (donor[0] - donor[1])[:, at], "none": torch.zeros_like(life)}
             c, (L, laws) = w["c"], labels(eps)
             first, number = c["first"][0].cpu().numpy(), c["episode"][0].cpu().numpy()
-            bp = {k: believe(model, w, t) for k, t in arm.items()}
+            bp = {"intact": w["before"], "life": lived(model, cfg, w, apart=True)[0], "other": lived(model, cfg, w, donor)[0], "none": lived(model, cfg, w, blank)[0]}
             f = {k: forecast(model, b, c) for k, b in bp.items()}
             rows.append({"world": np.full(len(first), n), "first": first, "life": number - number[0], "reward": c["reward"][0].cpu().numpy(), "laws": laws,
                          **{(k, q): v.numpy() for k, z in f.items() for q, v in z.items()}})
@@ -223,7 +199,7 @@ def evaluate(model, cfg, worlds):
             pool = {"ordinary": settled, "earlier life": inside & ((kind >= 4).sum(1) >= 5), "changed since an earlier life": inside & (kind == 5).any(1),
                     "sleep onset": settled & L["sleep"] & ~np.r_[False, L["sleep"][:-1]]}
             picks = [np.sort(rng.permutation(np.nonzero(pool[k])[0])[:m]) for k, m in PANELS.items()]
-            err, moved, values = world_reads(model, cfg, w, bp["intact"], np.concatenate(picks), values)
+            err, moved, values = world_reads(model, cfg, w, np.concatenate(picks), values)
             cells.append((np.full(len(err), n), np.repeat(np.arange(len(picks)), [len(x) for x in picks]), kind[np.concatenate(picks)], err.numpy()))
             a, went = c["action"][0, :-1].cpu().numpy(), (np.diff(L["pos"], axis=0) != 0).any(1)
             ok = ~first[1:] & np.isin(a, (1, 2, 3, 4)) & ~L["sleep"][:-1]

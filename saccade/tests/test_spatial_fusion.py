@@ -13,7 +13,7 @@ def percept(shape=(3, 4)):
 
 
 def test_fusion_is_shared_local_scale_bounded_and_observation_immutable():
-    cfg = TR.load_cfg(); bel = M.Belief(cfg)
+    cfg = TR.load_cfg(); bel = M.M0(cfg).belief
     P = percept((49,)); P.fix = torch.cartesian_prod(torch.arange(1,8),torch.arange(1,8))
     old = [x.clone() for x in P.parts()]
     cells = M.window(P.fix); out = bel.spatial_fusion(P,cells)
@@ -31,14 +31,14 @@ def test_fusion_is_shared_local_scale_bounded_and_observation_immutable():
 
 
 def test_no_raw_fine_bypass_into_belief(monkeypatch):
-    cfg=TR.load_cfg(); bel=M.Belief(cfg); P=percept((2,))
+    cfg=TR.load_cfg(); bel=M.M0(cfg).belief; P=percept((2,))
     monkeypatch.setattr(bel.spatial_fusion,'forward',lambda p,c:torch.zeros_like(p.g))
     alternative=M.Percept(P.p,P.g+10,P.v,P.fix); rec=torch.randn(2,81,M.Record.size(cfg))
     assert torch.equal(bel.percept_embed(P,rec),bel.percept_embed(alternative,rec))
 
 
 def test_fusion_connects_all_three_inputs_and_parameters():
-    cfg=TR.load_cfg(); bel=M.Belief(cfg); P=percept((2,))
+    cfg=TR.load_cfg(); bel=M.M0(cfg).belief; P=percept((2,))
     for t in P.parts():t.requires_grad_(True)
     bel.spatial_fusion(P,M.window(P.fix))[...,0].square().sum().backward()
     assert all(t.grad is not None and torch.isfinite(t.grad).all() and t.grad.abs().sum()>0 for t in P.parts())

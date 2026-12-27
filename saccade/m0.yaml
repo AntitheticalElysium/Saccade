@@ -65,10 +65,9 @@ denoiser:                                     # D4-style factorised space-time t
                                               # frame bands carry the last 16 location phases (20261214_spatial_motion)
   cond_channels: 256                          # discrete signal-level, step-size and action embeddings, summed then projected
 
-memory:                                       # AGENT.md decision 6: one append-only store of the agent's own codes, two
-                                              # readers and a one-pass writer (20261218_capability_reader, 20261221_phase5,
-                                              # 20261221_memory_runtime). A row is readable once it leaves the denoiser's
-                                              # temporal window (World-T3, arXiv 2610.17434), or with its life
+memory:                                       # AGENT.md decision 6; EYE_AND_MEMORY.md: one append-only store of what the agent's organs delivered, asked in one way by
+                                              # everyone (asking.py), and written in one pass. For the denoiser a row is readable once it leaves its temporal
+                                              # window (World-T3, arXiv 2610.17434), or with its life
   location: artifacts/experiments/20261125_place_memory/run/place.pt   # stage A's learned location code and camera
                                               # calibration (frozen; every sighting's address comes from it)
   sensor: artifacts/eda/s0                    # the motion sensor's record: the S0 labels' player positions, read only as
@@ -78,23 +77,34 @@ memory:                                       # AGENT.md decision 6: one append-
                                               # scores (20261129_t3_associative_read/null_fit.json)
   stores: 4                                   # values written per sighting (the user 12-03: each by the first of two
                                               # consecutive layers, read by both)
-  value_channels: 16                          # per world cell, and per head of the reader: the coarse token's width
-  reader:                                     # the denoiser's (20261218_capability_reader/config.yaml, reader)
-    heads: 4
-    softmax_heads: 2                          # with a learned empty answer; the others stick-breaking, newest first (Tan et
-                                              # al. 2024): 2 + 2 kept both readings (20261218_capability_reader)
-    where_dim: 8                              # the embedding of the screen cell in the key
-    key_hidden: 64
-    clock_hidden: 32                          # the clock: log age and code match -> a term of the key
-    clock_limit: 5250                         # the oldest age told apart (20261221_memory_runtime, its checked range); the
-    clock_nodes: 10                           # clock is interpolated over the ages from Chebyshev nodes, its slope in the
-    clock_slope_nodes: 6                      # match from fewer (same source, fast.py): relative error 7.7e-6 on its
-    clock_match: [0.94, 0.99, 1.0]            # fixtures, read again at every monitor (clock_error)
-  association:                                # Mamba's (20261221_phase5/store.py; no age term: 20261221_memory_runtime
-    layer: 3                                  # TIME_RESULTS, all time codes under its threshold); before the 4th of 6 layers
-    keys: 8
-    values: 256
-    hidden: 96
+  value_channels: 16                          # per world cell, and per question of the denoiser: the coarse token's width
+  cells: 62                                   # the screen cells that move with the world (the camera calibration found them); the other 19 are what the body says:
+                                              # the display's two rows, and the body's own cell
+  asking:                                     # one way of asking (20261225_grown_together/PLAN.md; trained from scratch in 20261227_ap1_shared)
+    views: 2                                  # a look needs two comparisons, as it was and freed from the light (20261225_one_recall)
+    view_thing: 16                            # numbers per view: as many as a look has;
+    view_moment: 8                            # for a moment's fields, half; working
+    slots: 8                                  # the moments' part of the key has room for eight organs, all taken (the motor's keys leave room for no more: motor.WIDTH)
+    rate: 0.01                                # the running spread of each code, at DreamerV3's normaliser rate
+    floor: 0.05                               # its smallest standard deviation: a code that hardly varies isn't blown up; working
+    late: {came: 2560000, surprised: 2560000}   # frames after which what came of each moment, and how it surprised, join (20261227_ap1_shared)
+    world:                                    # the denoiser's questions, for each world cell
+      heads: 4
+      lean: 1.0                               # how far apart the shares begin (standard deviation of their logits); working
+      sharp: [4, 32]                          # and the sharpness; working
+      fresh: [0.3, 30]                        # and the weight on log age: the panel's best were 1 (how does it look?) and 30 (what stands there?)
+      near: [1, 3, 9]                         # cells: the scales at which two sightings' own places are compared
+    mamba:                                    # Mamba's, over the moments of its world
+      layers: [3, 4, 5]                       # a round before its 4th, 5th and 6th layer: the first where its earlier read was (20261223_mamba_write_depth); a later one
+                                              # hears what came back before it, in this step and in earlier ones (20261227_mamba_rounds, 20261227_ap16_mazes)
+      every: 64                               # frames computed at once, which may ask the moments before them: at 256, what a first waking paid is hidden
+                                              # from the next (20261226_query_speed/WINDOWS.md; 20261227_ap1_shared/publication_10.json)
+      heads: 4
+      lean: 1.0                               # as the denoiser's
+      sharp: [4, 32]
+      fresh: [0.03, 3]                        # four spans of the past: nearly all of it alike, down to the last hundred steps or so (20261223_own_errors: all, 1,024, 256, 64)
+      values: 64                              # what each round reads of a moment, in numbers: as many as the denoiser's notes
+      hidden: 96                              # its read-in's width
 
 shortcut:                                     # D4 eq. 6-8, as both D4 reimplementations: shortcut forcing on x-prediction,
                                               # each frame at its own signal level, mean over a frame's 1,880 percept scalars
@@ -178,3 +188,27 @@ fixation:                                     # AP1's predictive eye (AGENT.md d
       visual_margin: 0.0002                   # nats per RGB value (eye_qualification.py)
       bootstrap: 4000                         # episode-clustered resamples (eye_qualification.py)
       seed: 1210                              # its own draws
+
+motor:                                        # AW1 (AGENT.md decision 1 and decision 3 item 8; saccade/motor.py): the motor joins a world that AP1 has finished
+  tokens: 8                                   # 20261224_maze_motor; and so all of this block unless said otherwise
+  layers_before_look: 4                       # of eight: one stack around the look, as good in play as two whole ones (20261227_aw1_refinement)
+  mlp_hidden: 172                             # a quarter of the world's MLP
+  gate: 0.1                                   # its blocks' gates a little open from the start (Codex, 20261220_aw1_campaign/net.py)
+  moment: 96                                  # numbers in which it keeps the whole moment among its contents; working
+  heads: 4                                    # questions of each token, at each of the four layers where it asks
+  lean: 2.0                                   # working: some lean on a single part from the start
+  sharp: [1, 64]                              # the first motor's gains on a cosine went from 0 to 64
+  fresh: [0.03, 30]                           # working: most don't mind age
+  periods: [3, 8, 24, 72]                     # cells: the waves in which a place is written, two for near, two for far; working
+  entries: 5120                               # memories drawn per lesson
+  entries_in_play: 8192                       # and in play (20261227_aw1_refinement/play.py)
+  watches: 8                                  # of the streams, always the same; both corpora alike (20261227_aw1_refinement)
+  frames: 1280000                             # what the world goes on learning from meanwhile, 1,250 updates of 64 steps (same source)
+  checkpoint_every_fraction: 0.5
+  accumulate: 4                               # microbatches (6 GB card)
+  lr: 1.0e-3                                  # its own AdamW; linear warm-up over a twentieth, cosine to a tenth (20261227_aw1_refinement/policy.py)
+  betas: [0.9, 0.98]
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_fraction: 0.05
+  min_lr_ratio: 0.1

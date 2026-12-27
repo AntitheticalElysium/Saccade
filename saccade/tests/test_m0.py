@@ -167,6 +167,9 @@ def world(cfg, seed=0):
             m.weight.normal_(std=0.02)
         for gate in model.denoiser.place.gate:
             gate.normal_(std=0.02)
+        for read in model.belief.recollection.read:
+            read[-1].weight.normal_(std=0.02)
+    model.denoiser.place.fields.join(10 ** 9)                            # every organ there
     return model
 
 
@@ -181,11 +184,15 @@ def losses(model, cfg, chunk):
 @gpu
 def test_mamba_chunks_steps_and_resets(cfg):
     torch.manual_seed(0)
-    bel = M.Belief(cfg).cuda()
+    bel = world(cfg).belief
     W = cfg["belief"]["width"]
     x = _tokens(2, 24, W).cuda()
-    c0 = tuple(type(c)(*(torch.randn_like(getattr(c, f.name)) for f in fields(c))) for c in bel.initial(2, "cuda"))
-    c0 = (*c0[:-1], type(c0[-1])(*(getattr(c0[-1], f.name).abs() for f in fields(c0[-1]))))   # a table of matches: positive
+    c0 = tuple(type(c)(*(torch.randn_like(getattr(c, f.name)) for f in fields(c))) for c in bel.initial(2, "cuda")[:-1])
+    R, mind = 30, bel.recollection                                       # and a past that it may ask: 30 earlier moments, some of another world
+    g = torch.Generator("cuda").manual_seed(3)
+    past = M.Past(torch.randn(2, R, mind.question[0].D, device="cuda", generator=g) * .3, torch.randn(2, R, mind.view.out_features, device="cuda", generator=g),
+                  torch.where(torch.rand(2, R, device="cuda", generator=g) < .3, -1, torch.arange(R, device="cuda")), torch.full((2,), R, device="cuda"))
+    c0 = (*c0, past)
     with torch.no_grad():
         full, cf = bel(x, c0)
         a, ca = bel(x[:, :10], c0)
@@ -203,7 +210,8 @@ def test_mamba_chunks_steps_and_resets(cfg):
         after, cafter = bel(x[:, 8:], bel.initial(2, "cuda"))
         assert near(y[:, :8], before) and near(y[:, 8:], after)
         for u, v in zip(cr, cafter):                                                  # carry = the new episode's
-            assert all(near(getattr(u, f.name), getattr(v, f.name)) for f in fields(u))
+            assert isinstance(u, M.Past) or all(near(getattr(u, f.name), getattr(v, f.name)) for f in fields(u))
+        assert (cr[-1].born == -1).all() and cr[-1].now.tolist() == [R + 12] * 2      # (each life its own world here: nothing is left to ask)
         # a chunk starting with an episode start (first index 1) drops the carried state
         y1, _ = bel(x, c0, torch.ones(2, 24, dtype=torch.long, device="cuda"))
         y0, _ = bel(x, bel.initial(2, "cuda"))
@@ -240,10 +248,11 @@ def test_mamba_phase_gradient_crosses_calls_but_not_life_boundaries(cfg):
 @gpu
 def test_prefix_uses_cached_beliefs_and_is_never_replayed(cfg, split, monkeypatch):
     """Chunked P1 bookkeeping (8-frame prefix, cached predicted beliefs, carried state, resets) gives the predicted
-    beliefs of one contiguous scan; Mamba only ever scans the chunk's own 2T tokens."""
+    beliefs of one contiguous scan, without a memory to ask; Mamba only ever scans the chunk's own 2T tokens."""
     cfg = copy.deepcopy(cfg)
     cfg["p1"]["precision"] = "fp32"
     model = world(cfg)
+    model.belief.recollection.layers = []
     eps = sorted(split["train"], key=lambda e: e.T)[:3]                 # short episodes: the chunks cross resets
     s = D.Streams(eps, 1, 8, 0, cfg["memory"]["sensor"])
     chunks = [s.next(20) for _ in range(3)]
@@ -288,12 +297,12 @@ def _denoiser(cfg):
 
 
 def _den_inputs(cfg, B, T, seed=0):
-    """(x, (memory tokens, record), previous actions, fixations, positions) and the parts' shapes."""
+    """(x, (memory tokens, the cells' reads of their record), previous actions, fixations, positions) and the parts' shapes."""
     g, pc = torch.Generator().manual_seed(seed), cfg["perception"]
     dims = [(M.N, pc["periphery"]["token_dim"]), (M.G, pc["fovea"]["token_dim"]), (pc["lighting"]["dim"],)]
     x = tuple(torch.randn(B, T, *d, generator=g) for d in dims)
     mem = (torch.randn(B, T, cfg["denoiser"]["memory_tokens"], cfg["denoiser"]["width"], generator=g),
-           torch.randn(B, T, M.N, M.Record.size(cfg), generator=g))
+           torch.randn(B, T, M.N, cfg["denoiser"]["width"], generator=g))
     act = torch.randint(-1, 17, (B, T), generator=g)
     fix = torch.randint(1, 8, (B, T, 2), generator=g)
     return x, mem, act, fix, torch.randint(-1, 2, (B, T, 2), generator=g).cumsum(1), dims
@@ -406,7 +415,7 @@ def test_forecasts_never_read_the_frame_they_forecast(cfg, split, monkeypatch):
     other = chunk["frames"].copy()
     other[:, -1] = 255 - other[:, -1]                                   # only the last frame: its targets and readers
     t1, b = run(other)
-    assert sorted(f for f, _ in a) == [False, True] and [f for f, _ in a] == [f for f, _ in b]
+    assert sorted(f for f, _ in a) == [False, True, True] and [f for f, _ in a] == [f for f, _ in b]        # (the reader; the forecasts, and what they make of the outcome's surprise)
     for (forecast, x), (_, y) in zip(a, b):
         assert torch.equal(x, y) if forecast else not torch.equal(x[:, -1], y[:, -1])
     assert t0["tsp"] != t1["tsp"] and t0["reward_forecast"] == t1["reward_forecast"]

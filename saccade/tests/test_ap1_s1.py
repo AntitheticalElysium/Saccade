@@ -99,6 +99,7 @@ def fake(n):
         p=torch.randn(n, 81, 16),
         g=torch.randn(n, 9, 64),
         v=torch.randn(n, 8),
+        b=torch.randn(n, 256),
         bp=torch.randn(n, 256),
         fix=torch.randint(1, 8, (n, 2)),
         prev_action=torch.randint(0, 17, (n,)),
@@ -175,6 +176,8 @@ def test_stream_matches_native_and_never_commits_a_query(monkeypatch):
         def get(k):
             return r[k][None, i : i + 1].cuda()
 
+        came = model.outcome.surprise(get("bp"), get("reward"), get("terminated"))
+        bank.settle(get("reward"), get("terminated"), get("prev_action"), came)
         bank.read(get("pos"), torch.ones((1, 1), dtype=torch.long, device=ev.dev))
         if i == t:
             break
@@ -183,13 +186,14 @@ def test_stream_matches_native_and_never_commits_a_query(monkeypatch):
                 model.denoiser,
                 tuple(get(k) for k in ("p", "g", "v")),
                 get("prev_action"),
-                (model.belief.memory(get("bp")), rec),
+                model.recall(get("bp"), rec[:, None]),
                 get("fix"),
                 cache,
                 bank.frame[0],
                 cfg,
                 R.generator(ev.dev, 7300000 + i),
                 place=bank,
+                belief=get("b"),
             )
         rec = model.record.scan(get("p"), torch.zeros(1, 1, dtype=torch.bool, device=ev.dev), rec)[1][:, -1]
     with T.autocast(ev.dev, cfg):

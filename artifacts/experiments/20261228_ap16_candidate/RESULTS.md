@@ -106,3 +106,28 @@ I repeated the end-to-end checks after changing the simulated sensor. At 16 and 
 - The uncompressed two-update [start test](standard_start.json), [initialization boundary](boundary.json), both gate trials and the [time records](final_price_long.json) agree on the same owner identity. The first versions are kept for audit. None of these programs starts production, changes readiness or touches another run.
 
 With the same isolated wrapper, `final_check.py held cut`, `held restore` and `held continuous` exercise the reduced panel. Use `direct cut` and `direct restore` for the two full panels. `entry.py canary` exercises the first two ordinary steps in a temporary directory. `final_price.py short` and `final_price.py long` exercise the two costs. Use separate new destinations for a fresh rehearsal. The CPU checks are `causal_checks.py`, `final_check.py verify held`, `final_check.py verify direct`, `paired_drills.py`, `final_price.py report`, and `evidence.py`. The last one needs only the committed measurements.
+
+## Scoring the first actual checkpoint
+
+[Checkpoint consumer](assess.py) · [Cold 24-walk example](assessed_first.json)
+
+This consumer accepts a numbered camera checkpoint in this arm only, or the named cold fixture. It checks the version, exposure, model, optimizer-independent source identity and corpus manifest, includes the checkpoint’s file digest in the output path and checks the file again after the operation. It does not overwrite model state, publish a change, train on the evaluation data, or modify a checkpoint. The 96 calibration records are TRAIN walks 400–495. The calibration uses synthetic disturbances and the ordinary movement forecast. The signed response uses the same recorded movements, camera distances and optical derivative. Calibration does not require a true distance field. The scientific replays hold fixation draws fixed across conditions, including a deliberately wrong map. The trained head was loaded and exercised separately by the controller qualification. A fixed-tape read cannot measure that head's benefit.
+
+After a reviewed run has actually produced checkpoint 01 and released the GPU, the individual calls from the repository root would be
+
+```bash
+K=artifacts/experiments/20261228_ap16_candidate
+Q=artifacts/experiments/20261226_query_speed
+P=.venv/bin/python
+"$P" "$K/assess.py" verify 01
+bash "$Q/run.sh" gpu maze ../20261228_ap16_candidate/assess.py fit 01
+"$P" "$K/assess.py" signed 01
+bash "$Q/run.sh" gpu maze ../20261228_ap16_candidate/assess.py replay 01 first
+"$P" "$K/assess.py" report 01 first
+```
+
+The last two calls can use `second` to read the remaining 72. Run the calls separately to handle any error. This panel requires the corresponding maze-judge files and [prior eligibility table](../20261228_sensed_place/HOW.md). The owner training itself does not. The owner can apply the same protocol at other numbered checkpoints. Eye release and this scientific read are different decisions.
+
+**The cold rehearsal does not already know where it is.** I tested all five calls with `fixture` on its 32,768-frame checkpoint. The 96-walk scale fit took 53.35 seconds and the signed fit ran separately on CPU. The first attempt at the latter received a termination signal before writing its result. A fresh process finished the complete fit. The checkpoint digest remained unchanged. On the 24 development walks only 15.5% of finite rays were within a factor of 1.25 of their actual distance. Under impaired movement the newest sample hit 7.37% counting steps and 6.60% with both corrections. The change was −0.77 percentage points [−1.88, +0.28]. Mean position error decreased from 1.770 to 1.639 m. The picture metric barely changed. A serving eye and an improving pose are insufficient evidence of successful recall.
+
+This is a useful failing control. It is too early for an acceptance decision about capability. The larger 524,288-observation research fits were different learners with uniform looks. The first regular checkpoint would be at 2,560,000 observations. Read it against its own integration control, displaced appearances and other-maze evidence, including the costs on reliable movement. Before relying on a long trained result, also check the original first-touch, color, command and wall tests in the correct new sensory regime.

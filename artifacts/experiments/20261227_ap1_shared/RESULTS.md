@@ -265,3 +265,9 @@ On 1,029 late unambiguous hits with a previous example, the new parent ranked th
 | 5 | 76 | 71 | 48 |
 
 The simple most-common-amount check wins over all 463 nondefault events by 30.2 points [11.9, 46.5]. In particular 110 of 113 damage-1 cases were assigned 2. A genuine log-score gain from the correct law and a substantial confusion between nearby amounts coexist. A diagnostic rule given the bins and the default is not a substitute for a policy. [New](amounts_new_10.json) · [Original](amounts_old_10.json)
+
+### Does the mature model still need frequent access?
+
+Yes, on the specific events. At 25.6M observations the 256-step access schedule still costs 0.000196 [0.000084, 0.000320] nats overall late in a world. The 224 repeat wakings at which a blocked prior award matters cost 0.0682 [0.0250, 0.1207]. When the award remains available, the cost is 0.0038 [−0.0002, 0.0082] on the other 990. Keep access at 64 while optimizing the arithmetic. [Final test](publication_10.json)
+
+The CPU measurement process stopped with signal 15 partway through the probability calibration. It resumed from the 80 completed world files. All 144 are present and the saved forecast checks apply to all. No model training was interrupted.

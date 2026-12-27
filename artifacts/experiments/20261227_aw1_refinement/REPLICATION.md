@@ -35,3 +35,7 @@ For completeness, keep the whole provisional bank in the recorded 49-location as
 ## Timed admission on 27 December
 
 At 07:02 UTC, before any held-out motor evaluation, the resumed 32-update check had completed. Excluding the first five updates, the four-microbatch run averaged 6.85 seconds an update and peak allocation stayed at 3.96 GiB. This supports **1,250 matched updates for each of two initializations of all eight policies**, approximately 2 h 23 min per fit on this clock. Use identical four-way accumulation on the independent second fit. The tags are `main4` and `replica`. The first two-microbatch attempt was discarded before the training budget was selected. The player is allowed to use only the official uniform fallback in the baseline. Assess the learned alternatives separately. Choose the number of live games based on elapsed costs before seeing the returns.
+
+## Resource note
+
+Other CPU-heavy work appeared during the first fit. The median update was 6.84 s on steps 100–219 and 21.37 s on steps 315–328. I confined my GPU feeder to the two logical threads of one physical core on steps 330–341, with a median of 21.68 s. I restored its original affinity. I also lowered the quota on my own optional CPU forecast replay from 83% to 40% of one core. After host load dropped the same learner returned to about 6.8 s without a restart. The timing change documents host contention. It is not a controlled benchmark of affinity. Step count, masks and learning schedules were unchanged.

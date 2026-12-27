@@ -43,7 +43,7 @@ def ratios(a, b):
     return [a.sum() / b.sum(), *np.quantile(a[w].sum(1) / b[w].sum(1).clip(1), [0.025, 0.975])]
 
 
-def grade():
+def grade(prefix="combined", inputs=WALKS):
     sample = records()
     rows, ix, m, t, s, cell, asked = eligible()
     m_old = m[ix]
@@ -79,8 +79,8 @@ def grade():
     ideal, _ = hit(truth[m_old, s], truth[m, t], src_rel)
     assert ideal["latest"][0] > 0.995
 
-    for name in WALKS:
-        path = D.OUT / f"combined-{name}.npz"
+    for name in inputs:
+        path = D.OUT / f"{prefix}-{name}.npz"
         if not path.is_file():
             continue
         d = dict(np.load(path))
@@ -141,9 +141,11 @@ def grade():
             ],
         )
     bundle = dict(eligible=count.sum(), exact=ideal, scores=results, differences=paired)
-    dest = D.HOME / "combined.json" if len(allmeas) == len(WALKS) + 6 else D.OUT / "combined-part.json"
+    complete = len(allmeas) == len(inputs) + len(set(k.split("-")[0] for k in inputs))
+    dest = D.HOME / (prefix + ".json") if complete else D.OUT / (prefix + "-part.json")
     dest.write_text(json.dumps(bundle, indent=1, allow_nan=False, default=lambda v: v.item()) + "\n")
     print(dest)
+    return allmeas, count
 
 
 if __name__ == "__main__":

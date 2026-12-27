@@ -89,11 +89,17 @@ def evaluation(mon, gaze):
                     patch.object(M.Recollection, "past", refuse),
                     patch.object(M.Recollection, "ask", empty),
                 ):
-                    if gaze == "zero":
-                        return use(model, eye, episodes)
-                    # This is a separate release-only rollout graph in the controller.
-                    # Do not capture room=1 on the persistent training graph.
-                    with patch.object(eye, "rollout", rec(eye.rollout)):
+                    # Leave the training graph and its past capacity untouched.
+                    # Warm-up and policy evaluation use their own capture buffers.
+                    from copy import copy
+
+                    private = copy(eye.rollout)
+                    private.graph = None
+                    for attr in ("_qs_uniform", "output", "buffers", "_qs_state"):
+                        if attr in vars(private):
+                            delattr(private, attr)
+                    active = private if gaze == "zero" else rec(private)
+                    with patch.object(eye, "rollout", active):
                         return use(model, eye, episodes)
 
             pool.enter_context(patch.object(PE, "qualify", short))

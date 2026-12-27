@@ -24,6 +24,7 @@ REFERENCE = TR.p1_losses
 BLOCK = M.Block.forward
 MIXER = M.FunctionalMamba3.forward
 BELIEF = M.Belief.forward
+READ = M.PlaceMemory.read
 
 
 def hashes():
@@ -34,6 +35,9 @@ def hashes():
 
 
 def check():
+    import quiet
+
+    quiet.start()
     assert B.MAZE and Path(M.__file__).parent == H / "arm/maze/saccade"
     anchor = json.loads((HERE.parent / "20261227_localization_review/measurement_price.json").read_text())
     assert FAST == anchor["mode"]

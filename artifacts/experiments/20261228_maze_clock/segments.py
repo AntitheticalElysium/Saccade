@@ -21,7 +21,7 @@ def layout(seg):
     return stream, cu, carry, last
 
 
-def apply(use, batch=False):
+def apply(use, batch=False, little=False):
     src = inspect.getsource(MIXER)
     i = src.index("            seg = torch.zeros(Bn, L")
     j = src.index("        flat = lambda", i)
@@ -58,6 +58,14 @@ def apply(use, batch=False):
             flat=lambda v:v
             heads=lambda v:v.transpose(1,2)
         y, kernel_angle, ssm, k, v = mamba3_siso_combined(""",
+            )
+        )
+    if little:
+        old = "chunk_size=c.chunk_size, Input_States=states,"
+        edits.append(
+            (
+                old,
+                "chunk_size=(16 if L==2 and backend=='contiguous' and not torch.is_grad_enabled() else c.chunk_size), Input_States=states,",
             )
         )
     fast = variants.replacement(MIXER, edits, layout=layout)

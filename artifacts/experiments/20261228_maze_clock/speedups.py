@@ -5,7 +5,7 @@ from dataclasses import fields
 
 from runtime import M, TR, torch, variants
 
-from runtime import REFERENCE
+from runtime import READ, REFERENCE
 import heads
 
 DEN = M.Denoiser.forward
@@ -77,12 +77,56 @@ def together():
 
 
 def apply(flags, use, stack):
+    if "omit" in flags:
+        import omit
+        from saccade import asking
+
+        use(asking, "_sources", omit.Empty())
+        flags.remove("omit")
+    if "retain" in flags:
+        edits = [
+            (
+                "y = checkpoint(self.hear, y, seen, s, use_reentrant=False) if torch.is_grad_enabled() else self.hear(y, seen, s)",
+                "y = self.hear(y, seen, s)",
+            )
+        ]
+        if "retain" in flags:
+            edits.append(
+                (
+                    "ask = checkpoint(self.ask, z, use_reentrant=False) if torch.is_grad_enabled() else self.ask(z)",
+                    "ask = self.ask(z)",
+                )
+            )
+        use(M.PlaceMemory, "read", variants.replacement(READ, edits))
+        flags.discard("retain")
+        flags.discard("hear")
+    if "cast" in flags:
+        import cache_look
+
+        cache_look.apply(use)
+        flags.remove("cast")
     if "segments" in flags or "batch" in flags:
         import segments
 
-        segments.apply(use, "batch" in flags)
+        segments.apply(use, "batch" in flags, "little" in flags)
+        flags.discard("little")
         flags.discard("segments")
         flags.discard("batch")
+    if "memo" in flags:
+        flags.remove("memo")
+        baseline = M.Recollection.forward
+        source = inspect.getsource(baseline)
+        row = next(line for line in source.splitlines() if "p = p + (checkpoint(self.ask" in line)
+        use(
+            M.Recollection,
+            "forward",
+            variants.replacement(baseline, [(row, "            p = p + self.ask(*args)")]),
+        )
+    if "joined" in flags:
+        from saccade import asking
+
+        flags.remove("joined")
+        use(asking.Question, "forward", variants.merged)
     if "panel" in flags:
         import panel
 

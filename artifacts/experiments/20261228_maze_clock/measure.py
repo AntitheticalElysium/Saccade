@@ -94,7 +94,7 @@ class Trace:
             (TR.Controller, "prepare", "plan"),
             (TR.Controller, "learn", "teach"),
             (torch.Tensor, "backward", "backward"),
-            (torch.optim.AdamW, "step", "adam"),
+            (getattr(torch.optim.AdamW, "func", torch.optim.AdamW), "step", "adam"),
             (M.PlaceStore, "candidates", "pairs"),
             (M.PlaceStore, "rekey", "rekey"),
             (M.PlaceMemory, "run", "store"),
@@ -134,7 +134,7 @@ def time_arm(cfg, a, arm, n, length, force):
     t0 = time.monotonic()
     g = torch.cuda
     with (
-        tempfile.TemporaryDirectory(dir="/tmp", prefix="ap16-clock-") as tmp,
+        tempfile.TemporaryDirectory(dir=OUT, prefix="ap16-clock-") as tmp,
         install(FAST),
         optimized(arm),
         serve(force),
@@ -165,7 +165,13 @@ def time_arm(cfg, a, arm, n, length, force):
                     with open(OUT / f"{a.name}.log", "a") as log, contextlib.redirect_stdout(log):
                         start = time.monotonic()
                         mm = TR.p1(
-                            cfg, a.seed, Path(tmp), updates=n, log_every=1, steps=length, checkpoints=False
+                            cfg,
+                            a.seed,
+                            Path(tmp),
+                            updates=n,
+                            log_every=1,
+                            steps=None if a.actual and length == 64 else length,
+                            checkpoints=False,
                         )
                     traces.append(logger.finish())
                     durations.append(time.monotonic() - last_update[0])
@@ -250,6 +256,9 @@ if __name__ == "__main__":
     p.add_argument("name")
     p.add_argument("stage")
     p.add_argument("arm", nargs="+")
+    p.add_argument(
+        "--actual", action="store_true", help="Use the full-run 1265-row allocation even at 64 steps."
+    )
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--warm", type=int, default=8)
     p.add_argument("--count", type=int, default=8)

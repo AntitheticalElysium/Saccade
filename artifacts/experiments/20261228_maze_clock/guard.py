@@ -19,6 +19,13 @@ def size(v):
 
 def stage(m, cfg, parts, b, n, mode, past=True, changed=False, seed=38751):
     dev = next(m.parameters()).device
+    # The group weights are updated at every loss call, even on an unoptimized
+    # model. Every trial and future intervention starts with the SAME averages.
+    if not hasattr(m, "_before"):
+        m._before = {name: v.detach().clone() for name, v in m.named_buffers()}
+    with torch.no_grad():
+        for name, value in m.named_buffers():
+            value.copy_(m._before[name])
     f = m.denoiser.place.fields
     m.zero_grad(set_to_none=True)
     f.join(25_600_000)

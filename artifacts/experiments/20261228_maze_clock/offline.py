@@ -5,6 +5,7 @@ from triton.backends.compiler import GPUTarget
 import triton
 import panel
 import heads
+import sweep
 
 
 def make(f, desc, values, warps=4, stages=2):
@@ -31,3 +32,6 @@ if __name__ == "__main__":
         make(panel._ahead, "bbffffbfbft", [95, 32, b])
         make(panel._time, "bbbmbfbbft", [95, 64, 64, b])
     make(panel._backwards, "bbbmfbffffbt", [95, 32, 64])
+    for width in (2, 8):
+        for backward in (False, True):
+            make(sweep._walk, "ffffmfffffft", [width, backward], 1, 1)

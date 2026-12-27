@@ -139,9 +139,10 @@ def report(name, d):
     )
 
 
-def train(name, dev="cuda", engine="fast", n=LIMIT):
+def train(name, dev="cuda", engine="fast", n=LIMIT, alias=None):
     stage(dev)
-    target = OUT / f"motion-{name}.pt"
+    label = alias or name
+    target = OUT / f"motion-{label}.pt"
     assert not target.exists()
     if dev == "cuda":
         assert (D.HOME / (engine + "_" + dev + "_matched.json")).exists()
@@ -237,7 +238,7 @@ def train(name, dev="cuda", engine="fast", n=LIMIT):
         target.with_suffix(".partial"),
     )
     target.with_suffix(".partial").replace(target)
-    report("motion-" + name, meta)
+    report("motion-" + label, meta)
     return model
 
 
@@ -255,9 +256,10 @@ def trial_inputs(spread, dev):
 
 
 @torch.no_grad()
-def test(name, dev="cuda", engine="fast"):
+def test(name, dev="cuda", engine="fast", alias=None, prefix=None, trials=None):
     stage(dev)
     srcname = "reliable" if name.startswith("q") else name
+    srcname = alias or srcname
     endpoint = torch.load(OUT / f"motion-{srcname}.pt", map_location="cpu", weights_only=False)
     model = (
         cue.model()
@@ -285,13 +287,17 @@ def test(name, dev="cuda", engine="fast"):
     start = time.monotonic()
     if name in ("cue", "variance"):
         forecast = cue.for_test(panel, INDEX).to(dev)
-    for key in tuple(FIXTURE) + (
+    listed = tuple(FIXTURE) + (
         ("estimated-2-foreign", "clean-2-foreign") if name in ("cue", "variance") else ()
-    ):
-        target = OUT / f"matched-{name}-{key}.npz"
+    )
+    prefix = prefix or ("matched-" + name)
+    for key in listed if trials is None else trials:
+        target = OUT / f"{prefix}-{key}.npz"
         if target.is_file():
             continue
         active = healthy if key.startswith("clean") else poor
+        if key.startswith("middle"):
+            active = (healthy + poor) * 0.5
         late = int(key.split("-")[1])
         state = torch.zeros((N, 1001, 3), dtype=torch.float64, device=dev)
         live = C.Lives(data, torch.arange(N, device=dev), state, active.to(dev))

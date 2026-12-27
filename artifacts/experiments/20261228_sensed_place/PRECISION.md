@@ -24,3 +24,21 @@ I let each reported short step influence the variance **before comparing it with
 On a disjoint subset of 72 remaining DEV mazes (36 small and 36 large), evaluate the existing pair and a second pair with seed 922. This is new for this particular test. Earlier optical diagnostics involved the whole DEV panel. Neither use of DEV makes these unseen by the study as a whole. No FINAL data. Use the same sources of movement as before, plus an intermediate impairment with half of all three amplitudes. Keep the original model, no retuning, same 1,000 updates and same 128-step backward extension. Report the result for both fits and maze-paired averages, plus what is lost by moving the appearance one cell with the geometry intact.
 
 For confirmation require a positive improvement on impaired motion against counting and less than 5 points of harm to precise sensing in both fits. Treat a 95% paired interval past a limit or a negative result on the intermediate condition as a concern. Test that the learned variance improves clean movement against its matched control. Do not rescue a miss by selecting from the constants. No permanent rule, curriculum or detector follows from this small-reader test.
+
+## Confirmation
+
+**Both fits passed the two address requirements on 7,489 eligible returns.** All walks used estimated distance at the same resolution. The table averages the two fits. The 95% intervals resample the 72 mazes, with fits fixed.
+
+| Relative step at evaluation | Integrate steps | Plain learned correction | Conditional uncertainty | Conditional minus integration |
+|---|---:|---:|---:|---:|
+| Impaired | 17.24% | 27.01% | 25.84% | +8.60 [6.92, 10.30] |
+| Half the perturbation | 30.59% | 44.72% | 41.01% | +10.42 [8.66, 12.18] |
+| Precise | 72.05% | 63.11% | 68.41% | −3.64 [−4.46, −2.89] |
+
+Impaired gains were +8.95 and +8.25 points. Precise costs were 3.32 and 3.95. The conditional variance protected 5.31 points [4.32, 6.44] on the precise movements against the ordinary visual correction. At intermediate impairment it cost 3.71 points [2.26, 5.06]. With shifted appearance the score under impairment fell 1.84 points [1.18, 2.51]. That control keeps geometry available.
+
+I would take the *idea* of predicting uncertainty conditional on knowledge already present in the belief into the real comparison. This small controller still uses an external optical command prediction. There is no evidence from this experiment that the extra predictor itself should be permanent. For the actual machine, fit the same quantity from the agent's available movement expectation and information about the instrument, and test what happens if that expectation is wrong.
+
+**The hazards remain large.** Even in the stronger comparison the majority of difficult returns with drift missed their newest address. With impaired motion and intermediate motion respectively the conditional reader put only 53.6% and 53.0% of positions inside its nominal 95% region. Accurate-motion coverage was 97.7%. Anchored error under impairment was 1.206 m, versus 1.051 with ordinary learning. These are results on one simulated body. They measure access before observation, without testing whether the world model uses the answer.
+
+[72-maze analysis and paired differences](replication.json) · [First fit](hold-variance-722.json) · [Second fit](hold-variance-922.json) · [First control](hold-reliable-722.json) · [Second control](hold-reliable-922.json) · [Reproduction](replicate.py). Run the retrospective sensitivity with `motion_fits.py sweep`, fit and test using `motion_fits.py fit variance cuda fast`, and use `paired_lessons.py reliable variance`. The repeat uses `motion_fits.py replicate reliable:722 variance:722 reliable:922 variance:922` and `replicate.py score`. All were isolated behind the clock experiment's device guard.

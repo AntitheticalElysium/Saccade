@@ -11,8 +11,9 @@ from grade import ci
 def main(names):
     scores = {}
     for learner in names:
-        measurements, den = grade(prefix="matched-" + learner, inputs=FIXTURE)
-        assert len(measurements) == len(FIXTURE) + 2
+        tests = FIXTURE + (("estimated-2-foreign", "clean-2-foreign") if learner == "cue" else ())
+        measurements, den = grade(prefix="matched-" + learner, inputs=tests)
+        assert len(measurements) == len(tests) + 2
         scores[learner] = measurements
     contrasts = {}
     for a in names:

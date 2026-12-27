@@ -26,3 +26,25 @@ A constant 15% scale change affected this normalized score by at most 1.23 × 10
 The analogy with biology is at the level of cue reliability. Humans and macaques changed the weighting of optic flow and vestibular evidence as reliability varied, with deviations from an ideal observer in some subjects. The entorhinal response to changing the relation between vision and movement also depended on context in a mouse experiment. This supports comparing cues and testing conflicts. It does not specify a particular estimator, a magic number of memory slots or how to teach it. [Fetsch et al.](https://pubmed.ncbi.nlm.nih.gov/20007484/) · [Campbell et al.](https://ganguli-gang.stanford.edu/pdf/18.landmark.pdf)
 
 A possible next source of range information would be the **actual earlier camera views** together with the moving agent's own short-step estimates. Compare to simply using more history in the RGB encoder. ManyDepth reports failure cases from moving objects and stationary cameras, and tests ways of recognizing unreliable matches. Methods for ranking which depths to trust also need testing in the downstream location task. [Watson et al.](https://openaccess.thecvf.com/content/CVPR2021/papers/Watson_The_Temporal_Opportunist_Self-Supervised_Multi-Frame_Monocular_Depth_CVPR_2021_paper.pdf) · [Poggi et al.](https://openaccess.thecvf.com/content_CVPR_2020/papers/Poggi_On_the_Uncertainty_of_Self-Supervised_Monocular_Depth_Estimation_CVPR_2020_paper.pdf)
+
+## Results
+
+All three runs completed. The new [fast code](../20261228_maze_clock/place_time.py) made these checks inexpensive, about 67 seconds of updates and six seconds of evaluation per fit. I also compared actual gradient vectors at launch. The maximum relative difference across the two initialized comparisons was 0.000057. [GPU training check](fast_cuda_matched.json) · [CPU check](path_cpu_matched.json). The 16-step CPU result from earlier has a different exposure and does not belong in this table.
+
+The primary score is whether the latest eligible old surface would be offered to the correct one of the 81 coarse cells *before* the returning view. There were 2,455 such opportunities in 24 already-inspected DEV walks. Relative movement came from a simulator-based instrument, always aligned to the start of a segment or world. The reliable branch receives exact relative movement during the teaching stage. It is equivalent to having a very accurate trajectory up to an arbitrary choice of origin and orientation. The rougher references cannot use that trajectory after the corruption is generated. None of the three uses the depth channel, a learned observer previously trained on exact depth or labels from the memory judge.
+
+| Teacher | Impaired, online | Impaired, 128-step revision | Error from origin | With shifted old appearances | Precise movement, revised |
+|---|---:|---:|---:|---:|---:|
+| Count alone | 17.5% | 17.5% | 1.770 m | — | 70.5% |
+| Reliable | 25.1% | 27.7% | 0.842 m | 25.3% | 61.6% |
+| Drifting | 19.6% | 20.0% | 1.099 m | 19.2% | 52.9% |
+| Nearby | 19.8% | 19.4% | 1.445 m | 19.2% | 67.6% |
+
+Impaired motion improved by +10.2 [6.9, 13.7] points for the reliable lesson, +2.5 [0.7, 4.5] for drifting, and +1.9 [0.7, 3.2] for nearby. With accurate movement the losses were 8.9 [6.9, 11.2], 17.7 [13.4, 22.6], and 2.9 [1.5, 4.5]. Only nearby met the initial tolerance on both conditions. Its modest benefit survived with the wrong visual code, with a difference of just 0.16 [−0.4, 0.8] points between correct and shifted appearance. This is weak evidence of a learned visual correction. The same comparison for the reliable lesson gave 2.44 [0.72, 3.95] points. Shape remains available under this particular intervention.
+
+The results rule out reading a low error on short movements as a solution to long memory. The latest-revision forecast still cannot match the measured-distance reference on the same panel. A useful learner must protect accurate motion **and** recover after drift. The story of the almost uninformative nearby lesson would be missed if only the clean guard were shown. These results are from one fit per condition. Uncertainty intervals concern differences between mazes, with fit and sensor perturbations held fixed.
+
+- [Reliable reference](matched-reliable.json) · [already noisy reference](matched-drifting.json) · [short support](matched-nearby.json) · [matched differences](versus-reliable-drifting-nearby.json)
+- [Code](matched.py) · [Independent scorer](score_combined.py) · [Paired comparison](paired_lessons.py) · [Next cue test](INNOVATION.md)
+
+Use the CPU preparation in [HOW](HOW.md), including the optical predictions and codes. The exact invocations for the three fits were `motion_fits.py check fast cuda` and `motion_fits.py fit NAME cuda fast`, one name at a time, behind the same GPU checks as the clock experiment. Score afterward with `paired_lessons.py`. The 64-step limit on earlier evidence in Nearby does not change the evaluated walk. At evaluation the queries can see the past as in the other arms.

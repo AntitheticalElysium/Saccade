@@ -107,6 +107,8 @@ def grade(prefix="combined", inputs=WALKS):
             delta = metric[:, 200:, :2] - truth[:, 200:, :2]
             distance = np.linalg.norm(delta, axis=-1)
             result = dict(address=fixed, oracle_range=rng, error=G.ci(distance.mean(1)), report_scale=scale)
+            if prefix.startswith("matched-"):
+                result["after_observation"] = hit(old, track[m, t], local)[0]
             if not counted:
                 sigma = scale * np.sqrt(d["cov"][:, 200:, :2, :2].trace(axis1=-1, axis2=-2) / 2)
                 result["confidence95"] = G.ci((distance < 2.45 * sigma).mean(1))

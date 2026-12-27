@@ -13,6 +13,7 @@ import numpy as np
 from combined import D, C, panel, INDEX, N, pinned, records, eligible, drift, O
 from teach import load, getrows
 from grade import read
+import cue
 
 clock = D.HOME.parent / "20261228_maze_clock"
 sys.path.insert(0, str(clock))
@@ -65,12 +66,14 @@ def crop_reference():
 
 
 def inputs(name, device):
-    assert name in NAMES
+    assert name in (*NAMES, "cue")
     shards = list(D.SPLIT["fit"])
     # Same color code as in TEACH. Only RGB, a previously learned optical
     # estimate and the motion tape are needed. No absolute geometry file.
     data, spread = load(shards, "inferred")
-    if name == "reliable":
+    if name == "cue":
+        data["cue"] = cue.commands(shards)
+    if name in ("reliable", "cue"):
         data["pose"] = O.integrate(torch.cat([read(i, "instrument") for i in shards]).double())
     assert torch.count_nonzero(data["pose"][:, 0]) == 0
     return {k: v.to(device) for k, v in data.items()}, spread
@@ -143,9 +146,11 @@ def train(name, dev="cuda", engine="fast", n=LIMIT):
         assert (D.HOME / (engine + "_" + dev + "_matched.json")).exists()
     data, spread = inputs(name, dev)
     torch.manual_seed(SEED)
-    model = C.Where().to(dev)
+    model = (cue.model(data) if name == "cue" else C.Where()).to(dev)
     optim = torch.optim.AdamW(model.parameters(), 0.003, weight_decay=0.001)
     batch = crop_reference() if name == "nearby" else C.practise
+    if name == "cue":
+        batch = cue.sample()
     log = []
     start = time.monotonic()
     meta = dict(
@@ -183,6 +188,8 @@ def train(name, dev="cuda", engine="fast", n=LIMIT):
                     0.003 * min(1.0, (i + 1) / 100) * (0.05 + 0.95 * 0.5 * (1.0 + math.cos(math.pi * i / n)))
                 )
             z = batch(data, model, BATCH, ROWS, CELLS, "exact")
+            if name == "cue":
+                model.hear.expectation = z.pop("cue")
             # 'exact' here disables any *additional* corruption of the recorded teacher.
             # It cannot turn an estimate into the true trajectory.
             optim.zero_grad(set_to_none=True)
@@ -244,7 +251,7 @@ def trial_inputs(spread, dev):
 def test(name, dev="cuda", engine="fast"):
     stage(dev)
     endpoint = torch.load(OUT / f"motion-{name}.pt", map_location="cpu", weights_only=False)
-    model = C.Where()
+    model = cue.model() if name == "cue" else C.Where()
     model.load_state_dict(endpoint["state"])
     model.to(dev).eval()
     data = trial_inputs(endpoint["spread"], dev)
@@ -262,7 +269,9 @@ def test(name, dev="cuda", engine="fast"):
         dtype=torch.float32,
     )
     start = time.monotonic()
-    for key in FIXTURE:
+    if name == "cue":
+        forecast = cue.for_test(panel, INDEX).to(dev)
+    for key in tuple(FIXTURE) + (("estimated-2-foreign", "clean-2-foreign") if name == "cue" else ()):
         target = OUT / f"matched-{name}-{key}.npz"
         if target.is_file():
             continue
@@ -303,6 +312,11 @@ def test(name, dev="cuda", engine="fast"):
                 ):
                     z = live.stretch(model, ROWS, CELLS, n, bad, True, generator)
                 z.pop("true")
+                if name == "cue":
+                    expected = forecast[:, live.now]
+                    if key.endswith("foreign"):
+                        expected = expected.unflatten(0, (2, -1)).roll(1, dims=1).flatten(0, 1)
+                    model.hear.expectation = expected
                 out, stateh = model(
                     z["x0"],
                     z["P0"],

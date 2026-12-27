@@ -1,6 +1,6 @@
 # Can localization start with AP1 if nobody supplies pose or distance?
 
-28 December 2026 · [Plan](PLAN.md) · [Short optical fits](LOCAL.md) · [Actual world integration](BRIDGE.md) · [Estimated inputs to the motion teacher](XFER.md) · [Combined inputs](COMBINED.md) · [Clock investigation](../20261228_maze_clock/PLAN.md)
+28 December 2026 · [Plan](PLAN.md) · [Short optical fits](LOCAL.md) · [Actual world integration](BRIDGE.md) · [Estimated inputs to the motion teacher](XFER.md) · [Combined inputs](COMBINED.md) · [Matched teaching](MATCHED.md) · [Step cues](INNOVATION.md) · [Clock investigation](../20261228_maze_clock/PLAN.md)
 
 ![How a view is predicted, observed and remembered, with the measured depth, drift and old-address results](camera.png)
 

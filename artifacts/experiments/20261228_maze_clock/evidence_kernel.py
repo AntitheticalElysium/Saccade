@@ -24,11 +24,14 @@ def _weight(
     Delta,
     DX,
     DP,
+    DT,
+    DS,
     Q,
     E: tl.constexpr,
     TILE: tl.constexpr,
     BACK: tl.constexpr,
     DIRECT: tl.constexpr,
+    AGE: tl.constexpr,
 ):
     i = tl.program_id(0)
     b = i // (Q * 2)
@@ -98,6 +101,9 @@ def _weight(
         dz = weights * (df + g - dot)
         dx = tl.load(Delta + ix + 9) * weights + dz * sharp
         tl.store(DX + i * E + idx, dx, idx < E)
+        if AGE:
+            tl.store(DT + i * E + idx, weights * tl.load(Delta + ix + 7) - dz * fresh, idx < E)
+            tl.store(DS + i * E + idx, weights * tl.load(Delta + ix + 8) - dz * sure, idx < E)
         # Five separate adjoints, one vector per query. No floating point atomics.
         jx = (f * 2 + h) * 5
         tl.store(DP + jx, tl.sum(dz * sim, 0))
@@ -107,7 +113,7 @@ def _weight(
         tl.store(DP + jx + 4, -tl.sum(dz * dist, 0))
 
 
-def apply(a, b, x, y, w, g, ok, bulk, param, out, log, dy=None):
+def apply(a, b, x, y, w, g, ok, bulk, param, out, log, dy=None, age=False):
     n, h, q, d = a.shape
     e = b.shape[1]
     assert h == 2 and d == 32 and 0 < e <= 8192
@@ -117,6 +123,7 @@ def apply(a, b, x, y, w, g, ok, bulk, param, out, log, dy=None):
     other = dy is not None
     ds = torch.empty_like(sim) if other else None
     dp = x.new_empty((n, q, 2, 5)) if other else None
+    dt, dsigma = (torch.empty_like(sim) for _ in range(2)) if age else (None, None)
     _weight[(n * 2 * q,)](
         sim,
         x,
@@ -131,11 +138,14 @@ def apply(a, b, x, y, w, g, ok, bulk, param, out, log, dy=None):
         dy,
         ds,
         dp,
+        dt,
+        dsigma,
         q,
         e,
         triton.next_power_of_2(e),
         other,
         True,
+        age,
         num_warps=4 if e <= 4096 else 8,
         enable_fp_fusion=False,
     )
@@ -143,7 +153,8 @@ def apply(a, b, x, y, w, g, ok, bulk, param, out, log, dy=None):
         del sim
         da = torch.bmm(ds, b).view_as(a)
         db = torch.bmm(ds.mT, a.flatten(1, 2))
-        return da, db, dp[..., 4], dp[..., :4].sum((0, 1))
+        daxis = torch.stack((dt.sum(1), dsigma.sum(1)), 1) if age else None
+        return da, db, dp[..., 4], dp[..., :4].sum((0, 1)), daxis
 
 
 class Match(torch.autograd.Function):
@@ -162,12 +173,12 @@ class Match(torch.autograd.Function):
 
     @staticmethod
     def backward(ctx, dy):
-        da, db, dh, dparam = apply(*ctx.saved_tensors, dy.contiguous())
-        return da, db, None, None, dh, None, None, None, dparam
+        da, db, dh, dparam, daxis = apply(*ctx.saved_tensors, dy.contiguous(), ctx.needs_input_grad[5])
+        return da, db, None, None, dh, daxis, None, None, dparam
 
 
 def ask(self, r, p, q, h, m, k, a, ok, bulk):
-    assert not any(v.requires_grad for v in (p, m, a, bulk))
+    assert not any(v.requires_grad for v in (p, m, bulk))
     assert q.shape[-1] == k.shape[-1] == 32
     with torch.autocast(q.device.type, enabled=False):
         spread = self.lean[r].float().softmax(-1)

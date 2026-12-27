@@ -6,6 +6,8 @@ import triton
 import panel
 import heads
 import sweep
+import frame
+import evidence_kernel
 
 
 def make(f, desc, values, warps=4, stages=2):
@@ -35,3 +37,9 @@ if __name__ == "__main__":
     for width in (2, 8):
         for backward in (False, True):
             make(sweep._walk, "ffffmfffffft", [width, backward], 1, 1)
+    for active, age in [(False, False), (True, False), (True, True)]:
+        make(evidence_kernel._weight, "ffffmffffffffff" + "t", [2048, 2048, active, True, age])
+    for back in (False, True):
+        make(frame._project, "bffffbbft", [95, 32, back])
+    for mode in (0, 1, 2):
+        make(frame._frame, "bbfbb", [95, 64 if not mode else 32, mode])

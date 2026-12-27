@@ -132,6 +132,11 @@ def apply(flags, use, stack):
 
         flags.remove("panel")
         use(M.Block, "dense_time", panel.enable(M.Block.dense_time))
+    if "frame" in flags:
+        import frame
+
+        flags.remove("frame")
+        use(M.Block, "forward", frame.forward())
     if "heads" in flags:
         flags.remove("heads")
         use(M.Block, "forward", heads.forward())

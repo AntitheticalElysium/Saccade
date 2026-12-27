@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import hashlib
 import time
+import threading
 import subprocess
 import os
 import tempfile
@@ -38,6 +39,49 @@ def device():
         ],
         text=True,
     ).strip()
+
+
+@contextlib.contextmanager
+def telemetry(active):
+    if not active:
+        yield []
+        return
+    start = time.monotonic()
+    log = []
+    keys = [
+        "temperature.gpu",
+        "power.draw",
+        "clocks.sm",
+        "clocks.mem",
+        "memory.free",
+        "utilization.gpu",
+        "utilization.memory",
+        "clocks_event_reasons.active",
+    ]
+    stop = threading.Event()
+
+    def record():
+        while not stop.wait(2.5):
+            try:
+                cmd = [
+                    "nvidia-smi",
+                    "-i",
+                    "0",
+                    "--query-gpu=" + ",".join(keys),
+                    "--format=csv,noheader,nounits",
+                ]
+                values = subprocess.check_output(cmd, text=True, timeout=4).strip().split(", ")
+                log.append({"time": time.monotonic() - start, **dict(zip(keys, values, strict=True))})
+            except (ValueError, subprocess.SubprocessError) as exc:
+                log.append({"warning": str(exc)})
+
+    reader = threading.Thread(target=record, daemon=True)
+    reader.start()
+    try:
+        yield log
+    finally:
+        stop.set()
+        reader.join()
 
 
 class Trace:
@@ -239,7 +283,9 @@ def main(a):
         cfg, length, force = phase(a.stage)
         n = a.warm + a.count
         prior = device()
-        result = time_arm(cfg, a, tag, n, length, force)
+        with telemetry(a.telemetry) as log:
+            result = time_arm(cfg, a, tag, n, length, force)
+        result["telemetry"] = log
         result.update(before=prior, after=device())
         info["runs"].append(result)
         save(a.name, info)
@@ -263,5 +309,6 @@ if __name__ == "__main__":
     p.add_argument("--warm", type=int, default=8)
     p.add_argument("--count", type=int, default=8)
     p.add_argument("--profile", action="store_true")
+    p.add_argument("--telemetry", action="store_true")
     p.add_argument("--check", action="store_true")
     main(p.parse_args())

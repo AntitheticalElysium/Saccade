@@ -1,0 +1,10 @@
+# Active sensor price
+
+The first sensor experiment used a fixed look tape. This extension asks what it costs to run the same movement and moment queries in the causal acquisition pass. Include 16 streams, 12 current surfaces, 2,048 samples from the shared store and all three Mamba reads. Keep a live 80% mixture for costing even if the real run might stay in shadow. Per-layer probe inputs are a diagnostic, not a closed-loop active eye.
+
+One detail matters. The batched location estimator linearizes round k about the trajectory found by round k−1. A live agent therefore has to advance **each** of those trajectories from the estimate it held at the previous time, up to the 64-step publication. Advancing all iterations from the same just-updated posterior can give a different answer from training.
+
+- Verify each sequential read against the full block for real surface observations, with and without resets and with varying activation. Compare the literal and fused inference code using the same data and poses. Keep the actual movement sensor and the visible view distinct.
+- Exercise acquisition on actual streams at real hidden states. Compare observed gaze, movement estimates, and committed posterior for repeated acquisition on the same model. Use an independent controller and disposable graph, never a production tape.
+- The output of the visibility comparison is available after the observation. Retain the forecast uncertainty separately. Exclude a version that mixes worlds or allows future changes to move the old forecast.
+- Do not apply a discount for skipping the candidate release, a teacher path, or cheaper pressure on the network. Price any remaining integration gaps separately. The live estimate should refine the extra cost, not be counted a second time on top of the existing active-eye charge.

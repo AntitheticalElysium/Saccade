@@ -9,3 +9,7 @@
 5. Measure the additional work. Distinguish the optimistic component cost from actual joint steps. In particular a fast training scan does not show an active eye can acquire 256 dependent observations cheaply. Give bounds where the staged application still needs work. Do not claim that deployable localization, the qualification procedure or a new trainer is settled merely because the model differentiates.
 
 The external 13-hour target includes all 25.6 million observations and the existing training checks. Keep a tested price for the exact-geometry parent separate throughout.
+
+## Teacher decision after 5285cb03
+
+Claude's large reference just failed its two lessons on an unreliable movement teacher. The version with a private displacement reached 15.78% by its own 25 cm measure. For the main integration, use the proposed reliable *relative* instrument, degraded for input independently of the trajectory target. No second Mamba replay or hidden clean state is necessary under that teacher. Keep the disturbed streams on their own actual recordings. Never pass the teacher trace into retrieval. The separate [comparison](../20261228_sensed_place/MATCHED.md) still tests the reliability requirement using estimated ranges. This narrows which result can justify the first run, while the hypotheses about other recordings stay open.

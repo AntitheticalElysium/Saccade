@@ -21,3 +21,7 @@ Fit the same small window scorer three times per setting. Center and scale all f
 ## Optional live check
 
 If time and hardware permit, use actual commands from new Classic resets with paired environment tapes, a fixed horizon of 256 commands and the original rewards up to termination. Test the published predictive eye on the policies as a shared reference. A second arm may let the trained intention-dependent shadow scorer drive the carried policy directly. Keep that separate from the validated predictive eye, verify the same decision under controlled playback, and report realized score, time alive and decisions over all starts. This is a pilot on new held-out starts, with a small sample, and gives no basis for a choice of AL1 policy.
+
+## Interpreting actual returns at 256 steps
+
+For a matched scale on the same fresh starts, measure the original symbolic PPO instructor at zero, 10% and 25% random commands. Preserve its stochastic choice from logits and its own recurrent state. These scores are context, with no privileged observations supplied to Saccade. Check the first four archived collector batches for exact action recovery to 96 steps or termination, and reproduce the independently saved random-policy trajectory summaries on the live seeds. Use the same batches as the eventual scored policies in the comparison. The teaching policy uses a different input format. Its return is a reference, not a hard maximum. Do not use reference returns to set the size of the live test.

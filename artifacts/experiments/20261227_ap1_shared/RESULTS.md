@@ -247,3 +247,21 @@ The 16 spatial questions favored 7.22 distinct candidates on an average same-lif
 ### The shadow eye at the final checkpoint
 
 On 32 persistent DEV worlds, in a separate replay starting from the same real history and the same 49 candidate windows, version 6021 improved one-step joint reward and continuation log score over uniform by 0.00032 [−0.00153, 0.00240] on the uniform sample, 0.0712 [0.0457, 0.0993] on health-loss events, and 0.1570 [0.0729, 0.2522] on deaths. This was weaker on the last two cohorts than the sixth candidate on the sixth world. The worlds have also changed. Access to recalled moments hardly changes the eye. Withholding Mamba's external memory since reset changed the highest-ranked candidate on zero of 256 uniformly timed observations and three of 256 health-loss examples. This does not imply a lack of predictive information in the memory or later action benefit. [Actual policy](route_10_32.json) · [Shadow policies](standby_10_32.json)
+
+### Where the forecast advantage comes from
+
+A two-part decomposition on the common uniform tape gives an important qualification. Of the 0.00438 nats saved on late reward forecasts, 0.00356 [0.00287, 0.00427] comes from the conditional sign and size of the reward once there is a change. The contribution from anticipating **whether** it will change is 0.00082 [−0.00040, +0.00207]. These are averages over all actions. The conditional term accounts for 81% of the point estimate. On the rarer negative events average precision is actually 0.729 versus 0.737 for AP1.5. The model knows more about what a consequence means here. That alone does not show better danger detection. [Bin decomposition](odds_10.json) · [Scoring and independent calibration](CALIBRATION.md)
+
+### Conditional amount at the final checkpoint
+
+On 1,029 late unambiguous hits with a previous example, the new parent ranked the actual amount first among the five negative bins on 72.6%, against AP1.5's 54.6%. On the 224 higher-damage examples with all relevant earlier hits in previous lives, this was 56.7% [44.2%, 70.6%] against 21.0%. The new model drops to zero there with its direct read suppressed or limited to this life, often predicting the ordinary 2. These are diagnostic conditionals on actual hits. None of these percentages are hit-prediction rates.
+
+| Actual damage | Events | Top bin correct, new | Most frequent earlier negative payment |
+|---|---:|---:|---:|
+| 1 | 113 | 3 | 113 |
+| 2 | 566 | 562 | 494 |
+| 3 | 158 | 42 | 106 |
+| 4 | 116 | 69 | 58 |
+| 5 | 76 | 71 | 48 |
+
+The simple most-common-amount check wins over all 463 nondefault events by 30.2 points [11.9, 46.5]. In particular 110 of 113 damage-1 cases were assigned 2. A genuine log-score gain from the correct law and a substantial confusion between nearby amounts coexist. A diagnostic rule given the bins and the default is not a substitute for a policy. [New](amounts_new_10.json) · [Original](amounts_old_10.json)

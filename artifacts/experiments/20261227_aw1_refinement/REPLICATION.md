@@ -31,3 +31,7 @@ The expanded panel is for imitation and interpretation. Actual play and the prim
 ### Is the first token a narrow channel?
 
 For completeness, keep the whole provisional bank in the recorded 49-location assay, as well as its provisional action distribution. Apply the earlier study’s location-specific attention read to all eight vectors at the same nominal parameter count. Also supply the belief and provisional vector together and exchange *only* that vector across episodes. Test the original two individual readouts again inside this analysis, requiring reproduction of the earlier score distributions. These are supplemental tests. No live selector is chosen from them. [Implementation](messages.py)
+
+## Timed admission on 27 December
+
+At 07:02 UTC, before any held-out motor evaluation, the resumed 32-update check had completed. Excluding the first five updates, the four-microbatch run averaged 6.85 seconds an update and peak allocation stayed at 3.96 GiB. This supports **1,250 matched updates for each of two initializations of all eight policies**, approximately 2 h 23 min per fit on this clock. Use identical four-way accumulation on the independent second fit. The tags are `main4` and `replica`. The first two-microbatch attempt was discarded before the training budget was selected. The player is allowed to use only the official uniform fallback in the baseline. Assess the learned alternatives separately. Choose the number of live games based on elapsed costs before seeing the returns.

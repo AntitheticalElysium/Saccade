@@ -92,3 +92,33 @@ The original crop scores were reproduced exactly on replay. Two different mixed-
 ### What the older scores represent
 
 I reproduced the [earlier recorded actions](HISTORY.md) in the current simulator on all 320 older starting maps under each original environment tape. Each observed reward, end, achievement, tool opportunity and tool outcome matched. The three-fit ensemble's discounted 10.724 is 12.605 undiscounted. The first 320 games of the one-token revision study score 4.907 discounted and 5.603 undiscounted. They can serve as separate references on those tapes. Their amounts cannot be subtracted directly from the current 256-start test. [Original tapes reconstructed](archived_controls.json)
+
+### First 256 actual starts
+
+The recorded demonstration panel alone did not tell us which policies would play well. The following are mean undiscounted rewards through first death or 256 actions, with paired 95% intervals for the differences. Use the [256 independent starts](main4_matched_256_live.json). Each candidate sampled actions from its own distribution. Every first-fit baseline used the official uniform fixation fallback.
+
+| Main policy | Reward | Made a wooden pickaxe | Made a stone pickaxe |
+|---|---:|---:|---:|
+| Two fresh states packed | 9.65 | 214/256 | 57/256 |
+| Carried with early shortcut | 8.92 | 188/256 | 35/256 |
+| Split | 9.68 | 210/256 | 61/256 |
+| After only | 9.59 | 217/256 | 78/256 |
+
+Carry versus packed was −0.736 [−1.252, −0.221], split versus after-only +0.096 [−0.382, +0.604] and split versus packed +0.030 [−0.495, +0.554]. The split player achieved much the same observed mean in about half the *motor* computation of two full separate calls. The packed control is already cheaper to train than two separate calls. The gap to the instructor is substantial. Uniform random actions earned 1.52 and the instructor at 25%, 10% and zero random substitutions earned 12.92, 16.33 and 18.29 on the same starts. The instructor has symbolic input. No learned policy here collected a diamond. [Task outcomes](main4_achievements_256.json) · [Symbolic policy](teacher_summary_256.json)
+
+In this first fit, the most distinct shortfalls of carry compared with packed were stone collection (−14.1 points) and making a stone sword (−13.7). It earned the waking achievement 15.6 points more often. The descriptive 95% band across all 22 achievement differences has a radius of 10.9 points. The second initialization tests whether that profile repeats.
+
+### The signal reaches the eye
+
+Same 256 starts, same trained carried motor, same environment and action noise. These follow-up gaze selectors were fit to the frozen motor's 49-location responses on other games. The choices were made prospectively on each agent's actual trajectory. There is no goal label, simulator consequence or information from the actual patch available when choosing.
+
+| Fixation rule | Mean return |
+|---|---:|
+| Official uniform fallback | 8.92 |
+| Learned from pre-look visual features | 9.04 |
+| Same with prior belief | 8.94 |
+| Same with provisional motor state | 8.67 |
+| Same intention selector with another game's signal | 9.06 |
+| Unserved predictive candidate at the end of AW1 | 8.97 |
+
+The relevant motor cue changed 88.5% of the sampled locations relative to the exchanged cue, using the same uniform draw at eligible moments on the exchange histories. The effect is not simply an artifact of how the sampler orders its choices. On the recorded panel, the corresponding first readout seed produced a mean total variation distance of 0.743 and a different most likely location on 87.3% of trials. Information changes the decision to look. No clear improvement in play followed. Return with the real motor message against the belief cue was −0.27 [−0.77, +0.22]. Against that exact same selector fed the exchanged message it was −0.39 [−0.85, +0.06], grouping games in their 128 exchange pairs. The shadow predictor versus uniform was +0.05 [−0.36, +0.45]. [Gaze](main4_feedback_256_live.json) · [Signal intervention](main4_exchange_256.json)

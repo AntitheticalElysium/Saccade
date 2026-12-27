@@ -109,7 +109,8 @@ def make_checker(sim):
         act = q["action"]
         keep, metrics = records(q)
         parts = []
-        for j in range(0, TOTAL, BATCH):
+        assert len(act) == len(begin) == tape.shape[1] and len(act) % BATCH == 0
+        for j in range(0, len(act), BATCH):
             a = slice(j, j + BATCH)
             trace = exe(begin[a], tape[:, a], jnp.asarray(act[a], dtype=jnp.int32))
             parts.append([np.asarray(x) for x in trace])

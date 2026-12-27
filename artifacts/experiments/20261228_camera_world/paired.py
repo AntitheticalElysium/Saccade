@@ -57,6 +57,15 @@ def score():
             "lagged",
             "laggedblind",
             "laggedexchange",
+            "laggedpast",
+            "laggedinfo",
+            "pilotscaled",
+            "pilotfixed",
+            "pilotoffset",
+            "online",
+            "onlinefixed",
+            "onlineinfo",
+            "pilotscaledinfo",
         )
         if (ROOT / (a + "-intact.npz")).exists()
     ]
@@ -93,6 +102,23 @@ def score():
                     and tag in ("expectedlow", "instrument", "lagged")
                 ):
                     score_detail["versus_" + ref] = pair(x, data[ref][k])
+            if tag in ("laggedinfo", "laggedpast"):
+                score_detail["versus_lagged"] = pair(x, data["lagged"][k])
+            if tag == "online" and "onlinefixed" in data and k in data["onlinefixed"]:
+                score_detail["versus_constant"] = pair(x, data["onlinefixed"][k])
+            if tag in ("online", "onlineinfo", "pilotscaledinfo"):
+                ref = "pilotscaled" if tag == "pilotscaledinfo" else "lagged"
+                score_detail["versus_comparison"] = pair(x, data[ref][k])
+            if tag == "pilotscaled":
+                for suffix in ("fixed", "offset"):
+                    ref = "pilot" + suffix
+                    if ref in data and k in data[ref]:
+                        score_detail["versus_" + suffix] = pair(x, data[ref][k])
+            if tag.endswith(("low", "fixed", "offset", "scaled")):
+                ref = (
+                    "expected" if tag.endswith("low") else ("online" if tag.startswith("online") else "pilot")
+                )
+                score_detail["count"] = pair(x, data[ref]["clean_count" if k == "clean" else "count"])
             for control, ref in [
                 ("count", "count" if k == "intact" else "clean_count"),
                 ("shifted", "wrong" if k == "intact" else "clean_wrong"),

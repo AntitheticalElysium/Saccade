@@ -4,6 +4,12 @@
 
 **The combination is technically possible. It has not earned a production launch.** This experiment exercises real perception, three reads in Mamba, the shared memory, temporal and spatial attention, denoising, the outcome, movement and range heads, and training through them at the two chunk lengths. It starts from scratch. It measures connectivity, cost and separation in time. It has no actor or policy imitation. The separate controller used for the [72-maze confirmation](../20261228_sensed_place/PRECISION.md) was trained for placement. This short integration has not been trained to that standard. Its pictures and coordinates therefore cannot be used to claim such a gain.
 
+**The result that changes the recommendation** is [confidence from previous movement predictions](CALIBRATION.md). After fitting one scalar on distinct training episodes, the original 524,288-observation camera passes the early address and picture requirements on both the 24-walk development sample and the remaining 72. It still misplaces most individual old samples when motion drifts. The case for a learned sense of place is stronger than the case for a particular clearance threshold or a long launch. The [online check](ONGOING.md) asks whether the extra fitting stage itself is necessary.
+
+![Where correction helps and how much it costs good motion](confidence.png)
+
+Use [the guide](GUIDE.md) for reproduction and [the sensor investigation](../20261228_sensed_place/RESULTS.md) for footage with no position, depth or movement labels.
+
 ## What changes in one observation
 
 1. Take a **relative** movement measurement. A real action is on the tape. Neither proposed motor commands nor simulator position enter. The source reader normally supplies exact camera points to several consumers. Here only the step already present in the body channels and the RGB samples cross that boundary. For controlled tests the instrument is derived by the simulator, with an independent disturbance applied to the agent's input.

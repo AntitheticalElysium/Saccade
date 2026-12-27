@@ -39,6 +39,18 @@ def sources():
         "keep.py",
         "continuity.py",
     ]
+    w.extend(
+        [
+            "online.py",
+            "scale.py",
+            "noise_read.json",
+            "lagged.py",
+            "expected.py",
+            "instrument.py",
+            "adaptive.py",
+            "scaled_live.py",
+        ]
+    )
     files = [HERE / k for k in w] + [pilot.V / "work_order.py", HERE / "run/pilot.pt"]
     return dict(pilot.hashes(), **{f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in files})
 
@@ -73,7 +85,7 @@ def snapshot(net, cfg, book, streams, eye, opt, indices, contract):
         memory=mem,
         store=active,
         pose=(keep.center, keep.covariance, keep.measured),
-        history=(keep.ring, keep.previous),
+        history=tuple(vars(keep).values())[3:],
         eye=eye.state(),
         steps=indices.copy(),
         rng=(torch.get_rng_state(), torch.cuda.get_rng_state()),
@@ -100,7 +112,13 @@ def restore(path, net, cfg, book, streams, eye, opt, contract):
     tape.load(before["memory"])
     assert tape.t == before["store"]["t"]
     tape.first_observation = before["store"]["pad"]
-    book["h"] = E.S.History(*carry(before["pose"] + before["history"], dev))
+    if len(before["history"]) == 2:
+        cls = E.S.History
+    else:
+        from lagged import History
+
+        cls = History
+    book["h"] = cls(*carry(before["pose"] + before["history"], dev))
     eye.load_state(before["eye"])
     torch.set_rng_state(before["rng"][0])
     torch.cuda.set_rng_state(before["rng"][1])
@@ -132,10 +150,11 @@ def exercise(mode, mark="rapid"):
     check()
     params = TR.pin_kernels()
     torch.cuda.set_per_process_memory_fraction(0.868)
-    proof = dict(sources=sources(), flavor=mark, kernels=params)
+    family = E.Live.__module__
+    proof = dict(sources=sources(), flavor=mark, kernels=params, capture=family)
     folder = HERE / "run" / ("restart-" + mark)
     folder.mkdir(exist_ok=True)
-    latest = folder / "bound.pt"
+    latest = folder / "latest.pt"
     before = folder / "start.json"
     meta = folder / "full.json"
     if mode == "first":

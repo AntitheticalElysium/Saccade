@@ -53,6 +53,28 @@ def trial(name, label, kind):
         if name == "lagged"
         else contextlib.nullcontext
     )
+    if name == "online":
+        import online
+
+        def use():
+            return online.active("cue")
+
+    if name == "laggedinfo":
+        import event
+
+        use = event.sensitive()
+        name = "lagged"
+        label = "info" + label
+    if name in ("scaled", "fixed"):
+        import scale
+
+        kind_mode = "cue" if name == "scaled" else "fixed"
+
+        def use():
+            return scale.use(kind_mode)
+
+        name = "pilot"
+        label = kind_mode + label
     with use(), extra(), instrument.rename(name, label):
         states = J.motions()
         if kind == "primary":

@@ -1,0 +1,497 @@
+{
+ "transferred": {
+  "model": true,
+  "opt": true,
+  "streams": true,
+  "state": true,
+  "cpu": true,
+  "gpu": true,
+  "memory": true,
+  "at": true,
+  "pad": true
+ },
+ "rate": [
+  4.043534767492639e-06,
+  4.043534767492639e-06,
+  1.3478449224975465e-05,
+  0.00013478449224975465,
+  1.3478449224975465e-05,
+  0.00013478449224975465
+ ],
+ "history": [
+  {
+   "update": 897,
+   "elapsed": 2.0399494980229065,
+   "peak": 3.612833023071289,
+   "rng": "7934cd8b212a18efc46b8e2ce4346d4623502ddccb059fbd2926956064a50a09",
+   "digest": "71cdd28c34face30c068128c698ab58c34506aa9940099a0069c4558f72b2ae2",
+   "loss": 4.38501501083374,
+   "position": -7.238607406616211,
+   "photo": -3.3281197547912598,
+   "g1": 0.007801014464348555,
+   "known": [
+    1523,
+    1531,
+    1543,
+    1497,
+    1604,
+    1502,
+    1475,
+    1546
+   ],
+   "reads": 3,
+   "revisions": [
+    0.6374261379241943
+   ],
+   "poses_by_span": [
+    12221
+   ],
+   "derivatives": {
+    "scene": 0.09388823807239532,
+    "belief": 0.169077068567276,
+    "range": 0.005274746101349592,
+    "trust-0": 0.22812187671661377,
+    "trust-1": 0.27862367033958435,
+    "trust-2": 0.2880595326423645,
+    "look-0": 0.00031771429348737,
+    "look-1": 5.103621333546471e-06,
+    "look-2": 9.42411588766845e-06,
+    "focus": 0.010802035219967365
+   },
+   "global_grad": 5.525726795196533
+  },
+  {
+   "update": 898,
+   "elapsed": 2.6545437180320732,
+   "peak": 3.733705520629883,
+   "rng": "df69c25c22d8c8660888734ad818c55893a62e8bb3abd8ddc53bee90105e32bd",
+   "digest": "c5fdf3e026b5989144b062d0d42cf6715dc580587eee6655581586818f19943a",
+   "loss": 4.562469005584717,
+   "position": -7.036050319671631,
+   "photo": -3.3546314239501953,
+   "g1": 0.007477765437215567,
+   "known": [
+    1550,
+    1487,
+    1583,
+    1517,
+    1562,
+    1538,
+    1501,
+    1499
+   ],
+   "reads": 3,
+   "revisions": [
+    0.6813056468963623
+   ],
+   "poses_by_span": [
+    12237
+   ],
+   "derivatives": {
+    "scene": 0.08158700913190842,
+    "belief": 0.20037265121936798,
+    "range": 0.005056849215179682,
+    "trust-0": 0.15578103065490723,
+    "trust-1": 0.18432559072971344,
+    "trust-2": 0.1850336343050003,
+    "look-0": 0.0003246843989472836,
+    "look-1": 5.191766831558198e-06,
+    "look-2": 6.0214297263883054e-06,
+    "focus": 0.0015616907039657235
+   },
+   "global_grad": 6.02297830581665
+  },
+  {
+   "update": 928,
+   "elapsed": 22.042437788040843,
+   "peak": 4.051046371459961,
+   "rng": "c5fd9ead6c5d495da204b8bd53997a343e2261e95149efb9a7264bac70d0ce43",
+   "digest": "b368a5efdbf10d80230163f1532ab768cfc0cee8a4a9bfbc18f1080bce72ee88",
+   "loss": 2.0174975395202637,
+   "position": -9.709771156311035,
+   "photo": -3.3492608070373535,
+   "g1": 0.007965755648911,
+   "known": [
+    1517,
+    1552,
+    1524,
+    1584,
+    1494,
+    1527,
+    1539,
+    1514
+   ],
+   "reads": 3,
+   "revisions": [
+    0.32518839836120605
+   ],
+   "poses_by_span": [
+    12251
+   ],
+   "derivatives": {
+    "scene": 0.1132538765668869,
+    "belief": 0.1542481929063797,
+    "range": 0.00924629531800747,
+    "trust-0": 0.1638670712709427,
+    "trust-1": 0.1684589982032776,
+    "trust-2": 0.16685602068901062,
+    "look-0": 2.365366162848659e-05,
+    "look-1": 5.352399512048578e-06,
+    "look-2": 6.904034307808615e-06,
+    "focus": 0.0008100072154775262
+   },
+   "global_grad": 5.828547954559326
+  },
+  {
+   "update": 960,
+   "elapsed": 42.840763907996006,
+   "peak": 4.051046371459961,
+   "rng": "133cf74f6f3ff15e8f2f68b97f3df82b37756e71dc8a1e770204e6fc17bede86",
+   "digest": "e5551485e0bdc10a287bdcc49c6dd66713e8da1f83710d85c941dba5f039e7d5",
+   "loss": 3.6773641109466553,
+   "position": -8.286526679992676,
+   "photo": -3.3499996662139893,
+   "g1": 0.008009949699044228,
+   "known": [
+    1605,
+    1586,
+    1574,
+    1611,
+    1610,
+    1587,
+    1524,
+    1566
+   ],
+   "reads": 3,
+   "revisions": [
+    0.38054752349853516
+   ],
+   "poses_by_span": [
+    12663
+   ],
+   "derivatives": {
+    "scene": 0.13173025846481323,
+    "belief": 0.2104412466287613,
+    "range": 0.005925118923187256,
+    "trust-0": 0.1406133770942688,
+    "trust-1": 0.1538860946893692,
+    "trust-2": 0.15675024688243866,
+    "look-0": 1.2395544217724819e-05,
+    "look-1": 1.0182267942582257e-05,
+    "look-2": 7.3844112193910405e-06,
+    "focus": 0.0013709107879549265
+   },
+   "global_grad": 6.456197738647461
+  },
+  {
+   "update": 992,
+   "elapsed": 63.77941011701478,
+   "peak": 4.051046371459961,
+   "rng": "79477d2cf65b818dca05805bf1249a78c55640f738cbf0dfb1f11c231e9cf877",
+   "digest": "79602a1122e6cda04026b0be1dca742ba4e9fa4b5476258071ad54d30beab1b0",
+   "loss": 4.26359224319458,
+   "position": -7.137054443359375,
+   "photo": -3.3755908012390137,
+   "g1": 0.00805940106511116,
+   "known": [
+    1556,
+    1499,
+    1544,
+    1547,
+    1568,
+    1550,
+    1498,
+    1517
+   ],
+   "reads": 3,
+   "revisions": [
+    0.32866573333740234
+   ],
+   "poses_by_span": [
+    12279
+   ],
+   "derivatives": {
+    "scene": 0.3357505798339844,
+    "belief": 0.12897714972496033,
+    "range": 0.011672457680106163,
+    "trust-0": 0.07126396894454956,
+    "trust-1": 0.06719829142093658,
+    "trust-2": 0.06859046220779419,
+    "look-0": 6.374623626470566e-05,
+    "look-1": 6.89744501869427e-06,
+    "look-2": 1.2626309398910962e-05,
+    "focus": 0.002106997650116682
+   },
+   "global_grad": 4.305824279785156
+  },
+  {
+   "update": 1024,
+   "elapsed": 84.82870800804812,
+   "peak": 4.051046371459961,
+   "rng": "773cfe80eef6ea2ad8dd97e34d752c58e698799cff3c3b9fa1f6bec9ab87d3ff",
+   "digest": "1ed87d9f7e75891b6dc6e3e38aed4412c374ac0ecad2606300d16e023feccd97",
+   "loss": 3.6396946907043457,
+   "position": -7.655336380004883,
+   "photo": -3.362858295440674,
+   "g1": 0.007223045453429222,
+   "known": [
+    1530,
+    1530,
+    1575,
+    1535,
+    1550,
+    1594,
+    1501,
+    1566
+   ],
+   "reads": 3,
+   "revisions": [
+    0.44074201583862305
+   ],
+   "poses_by_span": [
+    12381
+   ],
+   "derivatives": {
+    "scene": 0.1326008439064026,
+    "belief": 0.16280962526798248,
+    "range": 0.004892940167337656,
+    "trust-0": 0.0774710476398468,
+    "trust-1": 0.06397933512926102,
+    "trust-2": 0.06222452223300934,
+    "look-0": 2.6321871700929478e-05,
+    "look-1": 7.0064011197246145e-06,
+    "look-2": 6.225441211427096e-06,
+    "focus": 0.004638792481273413
+   },
+   "global_grad": 6.234177589416504
+  },
+  {
+   "update": 1056,
+   "elapsed": 105.75756700802594,
+   "peak": 4.051046371459961,
+   "rng": "722e78b819bb435c76790486c10111b9c781c867539faa7b512d7f0811ae3a7e",
+   "digest": "1012730af2afb49220996504fcfb671f4e748ab7818a7b579518879bb8f21e3a",
+   "loss": 6.5920634269714355,
+   "position": -4.944135665893555,
+   "photo": -3.3377137184143066,
+   "g1": 0.00781832542270422,
+   "known": [
+    1510,
+    1525,
+    1538,
+    1536,
+    1543,
+    1537,
+    1570,
+    1538
+   ],
+   "reads": 3,
+   "revisions": [
+    1.3167285919189453
+   ],
+   "poses_by_span": [
+    12297
+   ],
+   "derivatives": {
+    "scene": 0.10177909582853317,
+    "belief": 0.26538652181625366,
+    "range": 0.004241946619004011,
+    "trust-0": 0.030186867341399193,
+    "trust-1": 0.04182739183306694,
+    "trust-2": 0.04448253661394119,
+    "look-0": 2.059810867649503e-05,
+    "look-1": 8.81780761119444e-06,
+    "look-2": 8.725055522518232e-06,
+    "focus": 0.0012713809264823794
+   },
+   "global_grad": 5.620319843292236
+  },
+  {
+   "update": 1088,
+   "elapsed": 126.78199936001329,
+   "peak": 4.051046371459961,
+   "rng": "b5cc9b18a827a45320e7abb00812abdea4666c1f55cef3b00baddc698944ccdc",
+   "digest": "57a587891383a49edf4bfa5c4007fee1df6d11f96daa223590632d192a37eb27",
+   "loss": 3.228656768798828,
+   "position": -8.135543823242188,
+   "photo": -3.344233512878418,
+   "g1": 0.007239289581775665,
+   "known": [
+    1557,
+    1548,
+    1597,
+    1576,
+    1527,
+    1556,
+    1554,
+    1549
+   ],
+   "reads": 3,
+   "revisions": [
+    0.37708091735839844
+   ],
+   "poses_by_span": [
+    12464
+   ],
+   "derivatives": {
+    "scene": 0.07795204222202301,
+    "belief": 0.11733607947826385,
+    "range": 0.005288357380777597,
+    "trust-0": 0.1734001189470291,
+    "trust-1": 0.15094690024852753,
+    "trust-2": 0.15243057906627655,
+    "look-0": 8.385965338675305e-05,
+    "look-1": 8.133194569381885e-06,
+    "look-2": 7.809432645444758e-06,
+    "focus": 0.0008567315526306629
+   },
+   "global_grad": 7.418846607208252
+  },
+  {
+   "update": 1120,
+   "elapsed": 147.8839287540177,
+   "peak": 4.051046371459961,
+   "rng": "9357222f9240fb4d65c5eaca13165d1efd91c83e85e2c05782bdd41552e86045",
+   "digest": "ac80d9ffbb3b3177c7c3a6114fe1fef725397b1ad10d3dea33dc4845292dede4",
+   "loss": 4.797968864440918,
+   "position": -7.158719539642334,
+   "photo": -3.3564767837524414,
+   "g1": 0.007390384096652269,
+   "known": [
+    1597,
+    1564,
+    1548,
+    1512,
+    1582,
+    1546,
+    1517,
+    1525
+   ],
+   "reads": 3,
+   "revisions": [
+    0.5650978088378906
+   ],
+   "poses_by_span": [
+    12391
+   ],
+   "derivatives": {
+    "scene": 0.12861309945583344,
+    "belief": 0.14837250113487244,
+    "range": 0.007640358991920948,
+    "trust-0": 0.213587686419487,
+    "trust-1": 0.1945229023694992,
+    "trust-2": 0.19903898239135742,
+    "look-0": 0.00030386087018996477,
+    "look-1": 8.328496733156499e-06,
+    "look-2": 1.7620670405449346e-05,
+    "focus": 0.0018480801954865456
+   },
+   "global_grad": 6.590190410614014
+  },
+  {
+   "update": 1152,
+   "elapsed": 168.91663519805297,
+   "peak": 4.051046371459961,
+   "rng": "d74fba2ba75acba560d666ad6b0bb06f24e2b42379e57e3780ab4a67a686e98f",
+   "digest": "923fef4af296c41184ca047a82e39fd3a4f58b633162e5394dfce8b5eb990f50",
+   "loss": 3.9638144969940186,
+   "position": -7.736448287963867,
+   "photo": -3.3648416996002197,
+   "g1": 0.007454224396497011,
+   "known": [
+    1534,
+    1561,
+    1611,
+    1532,
+    1596,
+    1545,
+    1549,
+    1512
+   ],
+   "reads": 3,
+   "revisions": [
+    0.37351512908935547
+   ],
+   "poses_by_span": [
+    12440
+   ],
+   "derivatives": {
+    "scene": 0.09735379368066788,
+    "belief": 0.2075866311788559,
+    "range": 0.007950718514621258,
+    "trust-0": 0.03460012003779411,
+    "trust-1": 0.05042288824915886,
+    "trust-2": 0.08931773900985718,
+    "look-0": 0.00038253460661508143,
+    "look-1": 8.439351404376794e-06,
+    "look-2": 1.6438618331449106e-05,
+    "focus": 0.0007553351460956037
+   },
+   "global_grad": 5.100900173187256
+  }
+ ],
+ "sources": {
+  "ancestor": "25c50a12e6428a60c7ce13e8cb147c2b97c001878fc4a3665301334c7c8c6fe6",
+  "version": "71b2512d",
+  "different_source": {
+   "artifacts/experiments/20261228_maze_clock/runtime.py": "c9cafe11082c0fc4823e98955c5dbda07dbe1a4227b803c22cc9e3f88ef02d9c",
+   "artifacts/experiments/20261228_maze_clock/installation.py": "a3be0b2b2b77e618b47377a2cc92aa3fbfdbbe0d046a019c307710ce5eac9180",
+   "installation.py": "a3be0b2b2b77e618b47377a2cc92aa3fbfdbbe0d046a019c307710ce5eac9180"
+  },
+  "current": {
+   "20261227_ap16_mazes/base.py": "8b62d8e59e174036ef3f5b6c47850af78fc8a588dffb41ecc4f619e49218bd73",
+   "20261227_ap16_mazes/build.py": "131fe65f5c8012205c7d4ee81cd1abff1e806f25ab2153451597383522355649",
+   "20261227_ap16_mazes/package.json": "741e9a2fd8aab0168f5c947ad6a50d6b13f16a3819300d725f92c2695081f27c",
+   "20261227_ap16_mazes/card.py": "d1efcd17b748d27519c721fac274cec30f8e430eb73a30658ce0cb6c6d9f99a0",
+   "20261227_ap16_mazes/run.py": "86e1561f38d9ed854a0871cc7eb6954fe841a52192b33b074089088e8a305b30",
+   "20261226_query_speed/variants.py": "7fac1b8f9980606a43fb7a2f02b4e1a9021698520ce5891aba02a7a722915801",
+   "20261226_query_speed/form.py": "735f21e72325f4cf8dd203e69ff52098767decf863dda4c275d4252a6219c70b",
+   "20261226_query_speed/spatial.py": "86aba7dad6e2d9848588d15fa173efc0d9a7e10c51a4f65d84154fbf8d09576a",
+   "20261226_query_speed/temporal.py": "97fd8c4b9956371f1400cfc0c5d42f18c0729b99aa3d346ba3ae1f24c7d8b49b",
+   "20261226_query_speed/tuning.py": "9e2ad5259b6b507d348d4dedd4a2c4e1c343a9bdf04b5d0c7d4eb9224fa25352",
+   "20261226_query_speed/rotating.py": "02f584aae0478a6eacbb9b82f6761e52fad8265069837a86d5c41834247f40a7",
+   "20261226_query_speed/shadow.py": "45356a66023594d5c2810599e779058d95af7b9b33dcb7144d85243baa6c84bc",
+   "20261226_query_speed/refresh.py": "81ff9c061a8e4155cc210eb074b5c85311f42f322423fb68a54493710713c49f",
+   "20261226_query_speed/projection.py": "ba9aff41b7a6d7b555dc29187e0944a04a8b7088e0d0087b6fe2eabb9f4480de",
+   "20261226_query_speed/tune_maze.json": "67adc8614968c38b2829acc360514ccfda1be31af1bcbbf5b803e2b1aca99155",
+   "artifacts/experiments/20261228_maze_clock/runtime.py": "6aa717d9d3660fee97c57b78dd43f8da26e555fbd671c5ec9f9262fe60c0f382",
+   "artifacts/experiments/20261228_maze_clock/frame.py": "fa3f288a1265f5679d04745aafe792d2411a6a86e269a217a5ff0b944f295ad9",
+   "artifacts/experiments/20261228_maze_clock/heads.py": "2251cdde5fd41ca558a5e595ef598afce2906ade5b867604a94e951cd577370a",
+   "artifacts/experiments/20261228_maze_clock/panel.py": "1c51061e4077293e9150df6c6e99f9260ca24ccbae993fa4868de9f424639be5",
+   "artifacts/experiments/20261228_maze_clock/cache_look.py": "53a8dd51f3cd76d8ed4176b490039dd2be534919ef70de01d5d42dd2b1f06f89",
+   "artifacts/experiments/20261228_maze_clock/segments.py": "442b471d10aee95d3625d99e3227e7dc97ea9d5b61fc214a0575ab4789a96f8b",
+   "artifacts/experiments/20261228_maze_clock/sight.py": "a661be0c238f5fb17ef20ea5ab5f9aa881daf324232f8cb9e7ebc89e4aba9296",
+   "artifacts/experiments/20261228_maze_clock/sight.cu": "8961b413220208aeb666a59da28ae6d74b17923be3591f5fd13142dcbf154bf3",
+   "artifacts/experiments/20261228_maze_clock/speedups.py": "05b18713c8241c2bfe9e8dff238bb1301656cce1d966b14d0eb0068f7042b7db",
+   "artifacts/experiments/20261228_maze_clock/installation.py": "5bb803717078223b001d56cf28d523ff5fd05fbe78f46839a478a26e1bda5ceb",
+   "artifacts/experiments/20261228_maze_clock/readings.py": "0a0f6ef81f4fa68b3142144f09c56151e50cac691d9c93e010dce7d2c29063bc",
+   "artifacts/experiments/20261228_maze_clock/quiet.py": "7112d8a2087b4b1dc51c6892fe141cd74198305e35b29145d5742af84282f890",
+   "artifacts/experiments/20261226_query_speed/warp.py": "ac08f8773c5208ebe05f350ba8c6909e84f1a930e17fa7b01626acc931468a80",
+   "artifacts/experiments/20261226_query_speed/measurements.py": "30a9a9c88f4869710acb1f44541e754b738d6e09865d1f5a21d2d1f9b0de361a",
+   "artifacts/experiments/20261227_monitor_cost/independent.py": "321604c957f38431cdf3b68fd056d708ba6bb249e332e6bc735be17756834db1",
+   "artifacts/experiments/20261227_monitor_cost/release.py": "2c32781b6ab9a868f46eacc45571239ee0f74e77a447cfff0c878ec5787e3cfc",
+   "pilot.py": "da60745a2a6e4be86aef0cefddb7b5d916194b2b93bd1052e77e7b2eb594b771",
+   "local.py": "9caeb35af6bea7dbdf79f998f1e079adc8c9ba777b62eb428933187c36f2d6dd",
+   "session.py": "79a9c222d1f45109670eea79c8d3eebc42ac26804c100ba59ee41162a9776086",
+   "exercise_time.py": "0ec1204648f3d9245d040ba54c8f1735d43f30b794c92c69a35acf7f839fe2bd",
+   "replay.py": "30d144c8cdfd0f42a9e5d3937ed14d1dcf41f2b4d9ba4558ac9b8a663ae5c1b1",
+   "chronology.py": "0ccf1531b1c7f0ff892577dbfdbb60e392c6ec194a6af66ba283b2bdcb9b431b",
+   "place_ref.py": "e5c3e7c6a7160168f979d55dbc280591853867425ae706fe02fcaf52fe7f96d7",
+   "walk3.cu": "ed9294f933f63f90a978bde3aeea1fce10a407a894d716c73942bcec7b320d88",
+   "walk3.py": "09e706fd2e07acc1888e80df34657685dc727f8917c0ac1fa73db8399d70c96c",
+   "evidence_kernel.py": "d687cfc0660ef3a687c16aba2060717c3abebdf9e1ade41a1dfbe201c78fe5a8",
+   "before.py": "60e54896da4c72818fd76539102e5fae3a73207503ff2252b05363c502b16193",
+   "installation.py": "5bb803717078223b001d56cf28d523ff5fd05fbe78f46839a478a26e1bda5ceb",
+   "reference": "bffad0e1e0086e346950bb7464f90af0dab4fd7b48f43cdc1ec86c28f687dece"
+  },
+  "calibration": "35ec13f8aaa31ab54c3252725b52aeab3ced398a4b7a75be3918f9966eb397b8",
+  "new": {
+   "after.py": "208ca507984de67a71990cebdcc45d176cf32611127c0f2b51dff5f61af0fa0d",
+   "scale.py": "c6443ee207450aba36398ef5d4d75aa28d001e1404b06780050534d2fb0fe29b",
+   "stable.py": "71c371f9ad871d5afa672177c24c11edc7e3b10bcb0ec459540ca6e0b767397c",
+   "ordered.py": "12c045bf73bb48239e7c2f135ebde12c94c0161aa6ff28dc50ad779ff3c368df",
+   "lagged.py": "caed1781f529d1ff059c8f1c64cdb79f408197e65784370a033a02233e6689ca"
+  }
+ },
+ "arm": "later"
+}

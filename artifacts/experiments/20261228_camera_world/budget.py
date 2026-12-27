@@ -113,6 +113,7 @@ def result(flavor="rapid", label="trial", prefix="holdout", path="camera_cost"):
         ("earlier_before_ordering", ("rated64_retained", "rated256_retained")),
         ("screen", ("rated64_rapid", "rated256_rapid")),
         ("other", (prefix + "_short", prefix + "_long")),
+        ("wide", ("wide_short", "wide_long")),
     ]:
         bill = price(phases, *pair, stages, extra)
         bill["plus_one_calibration"] = (bill["seconds"] + rate) / 3600

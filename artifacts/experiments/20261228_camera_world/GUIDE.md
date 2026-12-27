@@ -42,3 +42,22 @@ For the clock, see [GAZE](GAZE.md). To assess calibration, use `contours.py` wit
 ## What transfers
 
 The camera already participates in the three Mamba reads and in the existing denoiser in this test. A production learner would need to choose which instruments are actually in the recording and in live use. Keep the full treatment in the released eye's history, the stored memory, the judging program and checkpoint state. The original plan's first-touch, redrawing, action, wall and retention gates still apply. Training and testing the later 4+4 motor belongs to AW1. The December teacher, including its counterfactual advice, is absent here.
+
+## Additional measurements
+
+The isolated launcher accepts these arguments after `camera_trial`. Run each once from the same unmodified dependency versions in its own clean study folder. It is unnecessary to repeat the runs to inspect the reports.
+
+| Question | Device checks | CPU checks |
+|---|---|---|
+| Sensor privilege | `private gpu` | `private.py cpu` |
+| Counterfactual calibration | `scale test cue`, `scale test fixed`, `cross test scaled 72 primary` | `judge.py report pilotscaled`, `cross.py score pilotcue72`, `transport.py pilotcue72`, `address_limits.py pilotcue72 pilotscaled`, `sources.py pilotcue72 pilotscaled` |
+| Rate and switches | `latency pilot`, `cross test scaled Mid72 middle`, `cross test scaled Ch72 change` | `paired.py` and `transport.py pilotcueMid72 pilotcueCh72` |
+| Single surprise | `event single` | `event.py outcome` and `case_data.py` |
+| Signed travel discrepancy | `refine check`, `refine null`, `refine test` | Before these, `gain.py collect`, `gain.py score`, `link.py collect`, `link.py score`. Afterward use `paired.py`. The count-only test with visual updates deliberately differs from plain integration |
+| Fit during the first exposure | `online check`, `online train`, `online test cue`, `online test fixed` | `online.py equivalent`, `judge.py report online`, `paired.py` |
+| Frozen calibration on the same data | `retune replay pilot`, `retune test pilot`, then the same pair ending in `online` | `paired.py` |
+| Delayed activation | `after calibrate`, `after train later`, `after train shadow`, `after test later`, `after test shadow`, `after blind` | `after_stats.py check`, `judge.py report later`, `judge.py report shadow`, `after_stats.py score` |
+| Activation fidelity | `scaled_live compare scaled_pool`, `scaled_live agree agree64 64 18 frozen` and the corresponding long case `scaled_live agree agree256 256 5 frozen` | [Agreement](GAZE.md) |
+| Clock and restart | `lockstep replay first rapid`, then `lockstep replay resume rapid`, `scale_monitor screen_check`, `scale_monitor monitor_scaled`, `release camera_release` | [Budget](PRICE.md) · [Restart](RESTORE.md) |
+
+The snapshot identity of the delayed-activation test is intentionally narrow. For a fresh replication of the study the parent will be a new object and must be identified as a *new* experiment, without rewriting the original provenance. The optional first-stage adapters were investigated on bfloat16 CUDA with a fixed deterministic Mamba kernel layout. Do a new geometry and restart check on another device.

@@ -5,7 +5,9 @@ from pathlib import Path
 import sys
 import numpy as np
 from scipy.stats import chi2, f
-from judge import ROOT, records, rebase, ci, S
+from expected import judge as J
+
+ROOT, records, rebase, ci, S = J.ROOT, J.records, J.rebase, J.ci, J.S
 
 HERE = Path(__file__).resolve().parent
 

@@ -53,12 +53,40 @@ def trial(name, label, kind):
         if name == "lagged"
         else contextlib.nullcontext
     )
+    if name in ("later", "shadow"):
+        import scale, after
+
+        @contextlib.contextmanager
+        def use():
+            with scale.use("cue"), patch.object(scale, "CAL", after.CAL):
+                yield
+
     if name == "online":
         import online
 
         def use():
             return online.active("cue")
 
+    if name == "slope":
+        import one_view
+
+        @contextlib.contextmanager
+        def use():
+            with one_view.scale.use("cue"), one_view.use():
+                yield
+
+        name = "pilot"
+        label = "slope" + label
+    if name == "joint":
+        import refine
+
+        @contextlib.contextmanager
+        def use():
+            with refine.scale.use("cue"), refine.optical():
+                yield
+
+        name = "pilot"
+        label = "joint" + label
     if name == "laggedinfo":
         import event
 
@@ -79,6 +107,8 @@ def trial(name, label, kind):
         states = J.motions()
         if kind == "primary":
             options = J.TESTS
+        elif kind == "context":
+            options = ["clean", "intact"]
         elif kind == "middle":
             states = (states[0], states[0] * 0.5 + states[1] * 0.5)
             options = ["count", "intact"]

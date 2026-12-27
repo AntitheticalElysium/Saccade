@@ -57,7 +57,7 @@ Mamba is trained on 64 steps in one pass. That works here too, because only the 
 - **The second round** asks along that better path: "if I'm there, does what I see fit?" **The third** asks once more.
 - So the rounds sit before Mamba's fourth, fifth and sixth layers. Its lower half hears the senses, its upper half talks with the memory. They share the memory's keys, made once per stretch.
 
-**Mamba's other questions can use the same rounds** (proposed, awaiting the user). Today it asks once, before the fourth layer, and can't follow up on what it recalled, in the same step or later: its question is formed below the place where the answers enter. A round further up hears them, those of this step and of the steps before. Don't expect better reward
+**Mamba's other questions use the same rounds** (agreed, 27 December), from the first step of the next maze agent, [AP1.6](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md). Until then it asked once, before the fourth layer, and couldn't follow up on what it recalled, in the same step or later: its question was formed below the place where the answers enter. A round further up hears them, those of this step and of the steps before. Don't expect better reward
 forecasts from it: in Craftax there was no sign of any. It is for comparing, revising and following up what was recalled ([asking again](../../artifacts/experiments/20261227_mamba_rounds/RESULTS.md)).
 
 ## 3. What a memory says about place

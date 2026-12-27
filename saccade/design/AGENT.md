@@ -611,7 +611,7 @@ missions. It is the lifetime judge's protocol with natural changes instead of ed
 | 3. How each part learns | Agreed 11-23; AP1's recipe (item 7); AW1 written and deferred (item 8) | AP1: the world and the eye |
 | 4. The life cycle | Agreed 11-23; numbers provisional | No |
 | 5. Knowing what it doesn't know | Closed for now 11-23 | Readings validated on P1.5 |
-| 6. Memory | This form 12-22; one way of asking agreed 12-25 | The form of 12-22: trained from scratch in Craftax (AP1.5) and, in 3D, on the mazes. One way of asking: no |
+| 6. Memory | This form 12-22; one way of asking agreed 12-25 | The form of 12-22: trained from scratch in Craftax (AP1.5) and, in 3D, on the mazes. One way of asking: in arms (Craftax AP1 of 12-27; AP1.6 planned) |
 | 7. The fast channel | Undecided | No |
 | Thinking, retasking, goal shaping | Parked, deferred, on hold | No |
 | The first proof's judge | Settled 11-25 | No |

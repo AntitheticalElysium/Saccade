@@ -127,8 +127,8 @@ believed in at the time, and is never moved. The next picture teaches it. There 
 
 ## Order (agreed 27 December: one run of each until there is funding)
 
-1. AP1 in Craftax on the shared memory, without a motor (Codex, ends the evening of 27 December); then its test of four motors.
-2. If that AP1 is at least level with AP1.5: the same recipe in the mazes, about 16 hours.
+1. AP1 in Craftax on the shared memory, without a motor (Codex). Finished on 27 December, about level with AP1.5: rewards foreseen 2% better, pictures 2% worse. Its test of four motors is running.
+2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba. [The plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md) and the code wait for Codex's review; nothing is launched.
 3. Dreams with a moving camera: watch 500 steps, imagine the next 500.
 4. AW1 in the mazes, and the game's score.
 5. A small AL1 in the mazes.

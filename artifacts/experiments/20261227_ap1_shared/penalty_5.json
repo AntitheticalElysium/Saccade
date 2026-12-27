@@ -2,7 +2,6 @@
  "age": 5,
  "worlds": 71,
  "edits": 918,
- "controls": {},
  "cohorts": {
   "late": {
    "n": 463,
@@ -165,8 +164,8 @@
    }
   },
   "none_readable": {
-   "n": 197638,
-   "maps": 144,
+   "n": 13678,
+   "maps": 71,
    "joint": {
     "odds_log_shift": [
      0.0,
@@ -324,6 +323,13 @@
     ]
    }
   }
+ },
+ "controls": {
+  "omitted_worlds": 73,
+  "untested_rows": 183960,
+  "checked_rows": 13678,
+  "checked_early_attacks": 88,
+  "readable_effects_before_publication": 0
  },
  "lower": {
   "n": 350,

@@ -63,9 +63,10 @@ def draw(end=None):
         fontsize=11,
         color=GREY,
     )
+    active = [r for r in new[:end] if r["share"] > 0.5]
     maps = [
-        ("New, initial", new[0]),
-        ("New, first served", new[1]),
+        ("New, first learned", active[0]),
+        ("New, last learned", active[-1]),
         ("New, latest", new[end - 1]),
         ("AP1.5, same age", old[end - 1]),
     ]

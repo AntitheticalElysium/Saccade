@@ -1,6 +1,33 @@
 # A motor-free shared memory world
 
-The 16:06:55 UTC launch on 26 December is an isolated Craftax experiment. The timestamp in the run directory is local to Sydney, the morning of the 27th. The canonical package, December pilot and its continuations stay unchanged. Use [progress.py](progress.py) for live observations and [the preflight](PREFLIGHT.md) for timing, hard limits and risks. The files here are a working record until the last checkpoint and its monitor finish.
+**Training completed.** The 16:06:55 UTC launch on 26 December reached 25.6M observations with the tenth monitor at 06:27:57 UTC on the 27th. This is a single isolated Craftax experiment. The canonical package, December pilot and its continuations stay unchanged. Use [the preflight](PREFLIGHT.md) for the design and assumptions.
+
+## Completed AP1
+
+- 15,625 optimizer updates from scratch. No motor or expert targets in those updates. All ten release tests and monitors completed. No restart. The complete parent is [ckpt_10.pt](../../saccade_ap1_shared_craftax/p1_world1/ckpt_10.pt). It and latest.pt are the same file. Only the final numbered checkpoint is fully resumable. [Recovery checks](../20261227_aw1_refinement/parent_10.json)
+- **14 h 21 min 3 s total**, including about 12 h 48 min of active updates, 23 min of eye tests and 69 min for monitoring, writes, startup and the remaining costs. The total is measured. Active time extrapolates from complete groups of updates away from the release boundaries. The 256-step updates averaged 8.03 s, with peak allocation 3.86 GiB. This is 21 minutes over the 14-hour target. [Accounting](wall.json) · [Optimization follow-up](../20261227_monitor_cost/PLAN.md)
+- The final denoising monitor was 0.001628 against 0.001601 on AP1.5, 1.71% higher. Single-life loss was 0.001522 versus 0.001490 and persistent-world loss was 0.001734 versus 0.001711. All are within-model latent errors. Compare the controlled physical reconstructions and outcome forecasts separately.
+- **The eye learned and was withdrawn.** Both the new and previous models logged 24,780 head updates and the same time-weighted 40% mixture of learned looks. Those looks came at different times. The new world used an 80% mixture in intervals 2–6 and a uniform policy in the rest. The last candidate, v6021, gained 0.0220 on changed rewards and 0.0662 on death, but scored −0.00063 [−0.00157, +0.00020] on ordinary vision against uniform. The guard returned inconclusive. The official fallback at the end is uniform. The later policy experiments keep that fact explicit. [Full trace](training_summary.json) · [Coverage definition](ATTENTION.md)
+
+## What the final parent forecasts
+
+On identical histories of 144 persistent DEV worlds, with the same uniform looks and all real commands, both outcome measures improved. The comparison is across one seed per recipe. Confidence intervals below resample 72 pairs of worlds. They describe uncertainty over these games. They cannot estimate how much another training seed would vary.
+
+| Loss, nats per transition | AP1.5 | New AP1 | Saving [95% interval] |
+|---|---:|---:|---:|
+| Reward, all 362,880 actions | 0.103384 | 0.101022 | 0.002362 [0.001183, 0.003647] |
+| Reward, 181,224 late actions | 0.101349 | 0.096972 | 0.004377 [0.002837, 0.006026] |
+| Reward, late and awake | 0.107507 | 0.103462 | 0.004044 [0.002331, 0.005915] |
+| Reward, late and asleep | 0.075886 | 0.070132 | 0.005754 [0.003086, 0.008624] |
+| Continuation given reward, late | 0.003846 | 0.003539 | 0.000307 [0.000112, 0.000511] |
+
+In the new model a plausible but unrelated history costs 0.02171 nats late [0.01702, 0.02701]. This is worse than removing all direct Mamba retrieval (0.01625) and worse than restricting the reader to this life (0.00949). AP1.5's unrelated-history penalty is 0.00019 [−0.00005, 0.00047]. In the new model the swap penalty is now larger while awake (0.02388) than asleep (0.01274). The trained model can depend strongly on its own evidence while an individual task remains imperfect. For example, on unpaid repeat wakings, the new loss of 0.668 is actually above AP1.5's 0.651 and the paired difference is unresolved. [Complete outcomes](outcomes_10_old_10.json)
+
+![When the correct history matters](trajectory.png)
+
+**Which world is it?** Replace the real prior records with another world's, matching the player noise, crossing the uncommon rules and excluding the ordinary damage setting. On 458 clean attacks, using the history with the matching damage law instead of the rival's improved the log score by 0.891 nats [0.405, 1.364]. All 16 independent quartets favored the correct rule. AP1.5 improved by 0.0069 [0.0006, 0.0169]. The new advantage also holds among the 297 attacks in ten quartets that compare 3, 4 and 5 alone, with a gain of 0.386 [0.132, 0.753] nats. No equally convincing transfer appeared for fatigue. The comparisons do not show that an agent can itself choose another goal or recall any arbitrary detail. [Direct comparison](resolution_10.json) · [Fatigue and exclusions](specific_new_10.json) · [Definitions](DAMAGE.md)
+
+![Acquisition at different training ages](sight.png)
 
 ## What counts
 
@@ -114,7 +141,7 @@ There is also a smaller, independent effect of fatigue. On 7,193 first-sleep obs
 | Change from a higher amount to 1 | 350 | +0.860 [0.685, 1.053] |
 | Change one high amount to another | The same 350 | −0.026 [−0.036, −0.018] |
 
-On the 274 of 463 late cases where **all** edited evidence the model could consult came from a previous life, the original, intact memory saved 0.162 [0.106, 0.223] nats of actual log loss over the edited record. The record edits had exactly zero effect on all 197,638 control forecasts made before any changed row could have been read, including 88 unambiguous early attacks. Altering the comparison vectors alone moved the odds by 0.618, and altering only what came back moved them by 0.097, against 0.738 for both. These nonlinear effects are separate interventions and need not add.
+On the 274 of 463 late cases where **all** edited evidence the model could consult came from a previous life, the original, intact memory saved 0.162 [0.106, 0.223] nats of actual log loss over the edited record. The record edits had exactly zero effect on all 13,678 control forecasts in the 71 edited worlds made before any changed row could have been read, including 88 unambiguous early attacks. Altering the comparison vectors alone moved the odds by 0.618, and altering only what came back moved them by 0.097, against 0.738 for both. These nonlinear effects are separate interventions and need not add.
 
 The early result supports a learned distinction between low and higher damage, including consequences beyond a life. It argues against claiming the model already identifies fine distinctions among high costs. [All outcomes](penalty_3.json) · [Severity splits and mechanisms](changes_3.json)
 
@@ -170,3 +197,53 @@ The full monitor recorded 0.001650 versus AP1.5's 0.001633. Under common uniform
 No learned eye served in the eighth interval. On the held-out release the candidate gained 0.02573 [0.01735, 0.03460] on changed rewards, with a small loss of 0.00421 on ordinary reward. Its visual advantage was −0.00042 [−0.00148, +0.00055], again inconclusive. It stayed in shadow. The full visual monitor scored 0.001649 against 0.001618, a 1.9% higher loss. [Observed looks](attention_new_8.json)
 
 The new model's late reward loss was 0.10124, better by 0.00625 [0.00443, 0.00823] nats at the same age. Swapping histories cost 0.02049 [0.01623, 0.02529] nats overall in this period and 0.02255 [0.01759, 0.02812] while awake. The first question picked the paid event as the strongest prior memory on 186 of the 196 repeat wakings. [Outcomes](outcomes_8_old_8.json) · [Memory interventions](demand_new_8_24.json)
+
+## At 23.04M observations
+
+The visual monitor reached 0.001635. Version 5396 had an inconclusive visual result, −0.00064 [−0.00147, +0.00013] and passed the four outcome checks against uniform. It stayed in shadow. The guards are unchanged. [Acquisition](attention_new_9.json)
+
+Under common uniform looks, late reward loss was 0.09770, improving on AP1.5 by 0.00468 [0.00315, 0.00629]. The costs of blocking earlier lives, blocking the entire Mamba read and borrowing an unrelated world's past were 0.00886, 0.01561 and 0.02174 nats. This advantage now spans the last five checkpoints, with the same maps at each age. It is one learning trajectory. [Outcomes](outcomes_9_old_9.json) · [Evidence tests](demand_new_9_24.json)
+
+## Sensed motion and the action test
+
+Both endpoint models predict the correct displacement on all **1,152 simulated branches** from 192 held-out starting states with six candidate commands each. This includes all 534 successful movements, 234 blocked attempts and 384 wait or interact commands. The new model gave the correct displacement probability 0.99976 on average. AP1.5 gave 0.99974. This is the movement head given the actual observation and a command. It does not measure a policy's choice or enforce that a generated scene will follow the displacement. [Previous](motion_cuda_old_10.json) · [Current](motion_cuda_new_10.json) · [Test code](motion.py)
+
+## Does earlier evidence drive the forecast?
+
+In a separate intervention only the stored consequences and their corresponding signed prediction errors change. The original observations, actions and surrounding events remain fixed. Across 274 later nondefault attacks for which every eligible earlier observation came from another life, a wrong memory cost 1.406 [1.051, 1.793] nats of forecast loss. Within the harder 224 cases that compare only 3, 4 and 5, a false amount cost 0.610 [0.416, 0.845] nats. Its advantage over the true amount in predicted log odds shifted by 1.133 [0.941, 1.358]. Changing only the keys shifted it 0.541 [0.387, 0.728], changing only the contents shifted it 0.663 [0.495, 0.861]. This localizes the effect to both ranking the past and using what comes back. It was still small on ordinary later awake observations without an attack, +0.0002 [−0.0005, 0.0009] nats. This is a model intervention and leaves other evidence potentially in conflict with the edit.
+
+**Correction.** My earlier pre-access control count included zero placeholders for 73 ineligible worlds. On the 71 worlds actually edited there were 13,678 causal controls, all exactly unchanged, including 88 early attacks. I corrected the count at ages 3, 5 and 10 and verified that every other estimate in those reports is unchanged. [Procedure and audit](DAMAGE.md) · [All edits](penalty_10.json) · [Harder cases](changes_10.json)
+
+On the separate 24-world field test, withholding past belief cost 0.00880 nats on late actions, withholding outcome 0.00597 and withholding prediction error 0.00404. Removing either action field in isolation still had no clear cost. The first Mamba question put the correct earlier paid event first on 182/196 repeat wakings. Its effective support narrowed from a median of 122 past observations on ordinary late awake steps to 2.57 on these repeat wakings. Turning the distribution into a single winner cost 0.336 [0.152, 0.514] nats on the 98 first paid wakings. Flexibility to decline or combine memories remains valuable. [Direct interventions](demand_new_10_24.json)
+
+### Physical scene on all 144 maps
+
+Both worlds recall where they have been. In a replay of 359,081 scored cells on the GPU, the ratio of the new world's color error to the old one's on 48,899 returns was 0.980 [0.924, 1.038]. There was no clear difference. This interval is also too broad to conclude parity within 1%.
+
+| Cell type | Cells | New error / AP1.5 | New error without a spatial read / intact |
+|---|---:|---:|---:|
+| Current | 308,745 | 1.004 [0.998, 1.011] | 1.31 |
+| Out of view, same life | 25,541 | 1.027 [0.987, 1.065] | 53.29 |
+| Last seen in another life | 17,023 | 0.960 [0.896, 1.032] | 8.82 |
+| Revised | 6,335 | 1.035 [0.935, 1.151] | 30.25 |
+| Never seen | 1,437 | 1.022 [0.971, 1.078] | 1.14 |
+
+The small cost of disabling spatial answers even on unseen cells argues for measuring possible interference as well as direct lookup. It does not establish recall of an unseen fact. [Full paired panel](views_cuda_new_10_cuda_old_10_144.json) · [Cross-test comparison](comparison.png)
+
+### Chaining at maturity
+
+I repeated the [earlier focus and chaining controls](../20261226_query_speed/FOCUS.md) on eight selected target frames per world in 48 held-out worlds, enriched for returns, using the motor-free parent. Intact color errors agreed with the independent full-panel run at a correlation above 0.99999999. The small control with silence was exact. The table shows relative increases in error when the request at the named round has to be the one it would have made without any answers. The requested real content can still come back. The fourth column applies the same replacement at *each* round, only at the current target, keeping earlier context intact.
+
+| Place | Round 2 | Round 3 | All rounds on current target |
+|---|---:|---:|---:|
+| Same life, absent from view | +106% [44, 176] | +24% [4, 47] | +224% [126, 351] |
+| Revised | +2% [−4, 11] | +92% [54, 165] | +116% [69, 211] |
+| Earlier life | −1% [−4, 3] | +2% [0.1, 5] | +6% [−2, 21] |
+
+Round one has no earlier answer and its control had zero effect. There is a real progression within the four queries. A later question depends on what came back, and which round is consequential varies with the evidence. The result is strongest within the current life and on revision. Calling this symbolic multi-step reasoning would overstate it.
+
+The 16 spatial questions favored 7.22 distinct candidates on an average same-life return, out of about 65 available, but only 3.77 beat the null answer. Retaining only the winner raised error by 13.4% [−8.0%, 44.3%] on those targets. Keeping each head’s acceptance probability reduced that to 7.1% [−0.3%, 16.1%]. Pooling answers while preserving individual acceptance signals cost 1.0% [−1.2%, 3.1%]. These effects are less resolved than the dependence on previous answers. They distinguish a variety of preferred addresses from a requirement for independent value mixtures in every head. [Mature reader test](mature.py) · [Measurements](depth10.json)
+
+### The shadow eye at the final checkpoint
+
+On 32 persistent DEV worlds, in a separate replay starting from the same real history and the same 49 candidate windows, version 6021 improved one-step joint reward and continuation log score over uniform by 0.00032 [−0.00153, 0.00240] on the uniform sample, 0.0712 [0.0457, 0.0993] on health-loss events, and 0.1570 [0.0729, 0.2522] on deaths. This was weaker on the last two cohorts than the sixth candidate on the sixth world. The worlds have also changed. Access to recalled moments hardly changes the eye. Withholding Mamba's external memory since reset changed the highest-ranked candidate on zero of 256 uniformly timed observations and three of 256 health-loss examples. This does not imply a lack of predictive information in the memory or later action benefit. [Actual policy](route_10_32.json) · [Shadow policies](standby_10_32.json)

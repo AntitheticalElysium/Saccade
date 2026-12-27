@@ -34,7 +34,9 @@ def events():
         earlier_life=scored & (older >= count),
         same_life_available=scored & (older < count),
         no_exposure=active & (count == 0),
-        none_readable=count == 0,
+        # Only worlds with at least one intervention were run. The rest
+        # cannot provide a negative control by having a default zero.
+        none_readable=(count == 0) & active.any(1, keepdims=True),
         early=active & (count > 0) & (t + 1 < 1265),
         later_control=(t + 1 >= 1265) & (count > 0) & (z == 0) & ~c["sleep"],
         sleep=(t + 1 >= 1265) & (count > 0) & c["sleep"],
@@ -114,7 +116,8 @@ def compute(age, n=71):
                 measured = []
                 for mode in KINDS:
                     changed = dict(
-                        key=key if mode == "values_only" else newkey, values=val if mode == "keys_only" else newval
+                        key=key if mode == "values_only" else newkey,
+                        values=val if mode == "keys_only" else newval,
                     )
                     alt, s = forecast(w, ev, {"theta": changed}, bins)
                     np.testing.assert_array_equal(
@@ -128,7 +131,9 @@ def compute(age, n=71):
             results = np.stack(scores)
             assert np.isfinite(results).all() and len(rivals) == 3
             with path.with_suffix(".tmp").open("wb") as fd:
-                np.savez_compressed(fd, mean=results.mean(0), rivals=rivals, sub=results[:, :, active[i]], rows=at)
+                np.savez_compressed(
+                    fd, mean=results.mean(0), rivals=rivals, sub=results[:, :, active[i]], rows=at
+                )
             path.with_suffix(".tmp").replace(path)
             p.note("edit", int(i), len(at), np.mean(results[:, 0, :, 0]))
             del others, z, newkey, newval, changed, before, st, codes, whole, ev, valid
@@ -152,7 +157,20 @@ def report(age):
             for name, keep in [("lower", r["rivals"] < mag[i]), ("higher", r["rivals"] > mag[i])]:
                 if keep.any():
                     combos[name].append((i, r["sub"][keep, 0][:, on].mean(0)))
-    out = dict(age=age, worlds=len(valid), edits=active.sum(), controls={}, cohorts={})
+    assert not np.any(d[:, masks["none_readable"]])
+    out = dict(
+        age=age,
+        worlds=len(valid),
+        edits=active.sum(),
+        cohorts={},
+        controls=dict(
+            omitted_worlds=len(c["reward"]) - len(valid),
+            untested_rows=(len(c["reward"]) - len(valid)) * active.shape[1],
+            checked_rows=masks["none_readable"].sum(),
+            checked_early_attacks=masks["no_exposure"].sum(),
+            readable_effects_before_publication=0,
+        ),
+    )
     for cohort, on in masks.items():
         v = out["cohorts"][cohort] = dict(n=int(on.sum()), maps=len(np.unique(ids[on])))
         for j, mode in enumerate(KINDS):

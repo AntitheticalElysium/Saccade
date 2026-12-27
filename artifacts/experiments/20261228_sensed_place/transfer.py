@@ -24,7 +24,9 @@ import often as often  # noqa: E402
 T.ROOT = D.ROOT
 T.DEV = "cpu"
 dt = torch.float32
-panel = np.load(Path.home() / ".cache/saccade_runs/20261223_maze_judge/panel/dev.npz")["mazes"]
+# Only identifiers. Recreate the declared order of 20261223_maze_judge/panel.py::join.
+# Training imports this geometry, so it must never require or open a DEV judge cache.
+panel = np.asarray(sorted(((g, i) for g in D.SPLIT["dev"] for i in range(24)), key=lambda v: (sum(v) % 2, v)))
 WHICH = [tuple(map(int, r)) for r in panel[5:25]]
 
 

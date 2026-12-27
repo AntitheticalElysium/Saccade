@@ -1,7 +1,7 @@
 """A bounded matched experiment started from a completed AP1. Private outputs only.
 
 Run from the repository root under the same guard as the pretraining job.
-Save under /tmp during the timed study. Export result weights under run/.
+Keep resumable training state and evaluation weights separately under run/.
 No queueing or automatic adoption.
 """
 
@@ -32,6 +32,7 @@ from policy import Learners
 S = 64
 TERMINAL = 15625
 ROOT = Path("/tmp") / ("saccade-27dec-aw1-" + str(os.getuid()))
+RECOVERY = DIR / "recovery"
 MODE_ACTOR = MODE + "+taps"
 
 
@@ -68,7 +69,7 @@ def args_valid(tag):
 def write_blob(obj, path):
     # Every *.pt write is in the new study. Never use the AP1 writer's
     # compact-snapshot convention on the AW1 state.
-    assert path.parent.resolve().parent in (DIR.resolve(), ROOT.resolve())
+    assert path.parent.resolve().parent in (DIR.resolve(), RECOVERY.resolve())
     tmp = path.with_suffix(".pending")
     torch.save(obj, tmp)
     tmp.replace(path)
@@ -82,9 +83,9 @@ class Trial:
         self.dev = dev
         self.cfg = cfg = config()
         self.seed = 1
-        self.folder = folder = ROOT / args_valid(settings.tag)
+        self.folder = folder = RECOVERY / args_valid(settings.tag)
         folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-        assert folder.resolve().parent == ROOT and folder.stat().st_uid == os.getuid()
+        assert folder.resolve().parent == RECOVERY and folder.stat().st_uid == os.getuid()
         last = folder / "latest.pt"
         self.start_fresh = not last.exists()
         self.hash = TR.file_sha256(parent())
@@ -370,9 +371,10 @@ def main():
     args = p.parse_args()
     assert torch.cuda.is_available() and os.environ["MAMBA_DETERMINISTIC"] == "1"
     assert 0 < args.budget <= 1250 and 0 < (args.stop or args.budget) <= args.budget
-    assert ROOT.resolve().parent == Path("/tmp") and not ROOT.is_symlink()
-    ROOT.mkdir(mode=0o700, exist_ok=True)
-    assert ROOT.stat().st_uid == os.getuid()
+    assert DIR.resolve() == DIR and not RECOVERY.is_symlink() and args.tag != RECOVERY.name
+    RECOVERY.mkdir(parents=True, mode=0o700, exist_ok=True)
+    assert RECOVERY.stat().st_uid == os.getuid()
+    assert shutil.disk_usage(RECOVERY).free > 4 * 2**30
     torch.cuda.set_per_process_memory_fraction(0.87)
     B.provenance()
     with install(MODE_ACTOR):

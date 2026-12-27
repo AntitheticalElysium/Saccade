@@ -15,3 +15,7 @@ Keep all six draws, the same monitor episodes, common warm-up, two tapes, candid
 ## Budget
 
 A short CPU fixture checks the grouping of different lengths, reset boundaries and location identities. No CPU wall time is projected to the training GPU. Use the full trained model when the GPU is free, time synchronized runs with full-precision summaries, and keep a full reference. The remaining motor investigation takes priority. Project only the measured change to the actual full cost, including the checkpoint writes and qualification time. No canonical change.
+
+## An independent recheck of the refusal
+
+At checkpoint six the original gate withdrew the incumbent because it hurt the ordinary visual score. Its challenger was better than the incumbent but inconclusive on that criterion against uniform. Predeclare a separate check using the complete single-life DEV split instead of those same monitor windows. These games are disjoint from eye qualification. Other analyses have used DEV, so this is no substitute for an untouched final test. Keep the entire six-draw protocol including the memory-silent initialization. Reproduce the archived decision first. Evaluate the independent games once for this disputed decision and at the endpoint. No alternative draw count, threshold adjustment, relaunch, promotion or change to the recorded history is allowed by this diagnostic. [Implementation](holdout.py)

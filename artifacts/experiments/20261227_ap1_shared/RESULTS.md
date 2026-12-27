@@ -121,3 +121,28 @@ The early result supports a learned distinction between low and higher damage, i
 ## Halfway
 
 After 12.8M observations and 6 h 40 min of wall time the new monitor was 0.001828 against 0.001846 on AP1.5. The original guard promoted version 2896. Its gain over uniform was 0.0030 on ordinary visual prediction and 0.164 on termination. The ending visual score fell by 0.023. This readout is logged separately and is not a serving guard. The first four blocks of real 256-frame training continued the new 80% mixture. The changed length does not slow down the publication of moment observations to Mamba. [Actual interval leading up to release](attention_new_5.json)
+
+### The sharper test also changed by halfway
+
+On the same 144 persistent DEV replay at 12.8M observations, the new agent’s late reward loss was 0.12047 against AP1.5's 0.12361. The advantage was 0.00314 [0.00149, 0.00490] nats per decision. Using somebody else's past cost 0.01264 [0.00948, 0.01622]. Losing all earlier lives cost 0.00521 [0.00375, 0.00688]. In awake play the two costs were 0.01424 and 0.00641. Accuracy against the reference was not monotonically improving. At 10.24M the agent was *behind* by 0.00306. [Fourth](outcomes_4_old_4.json) · [Fifth](outcomes_5_old_5.json)
+
+In the smaller sample the first head found the same life's actual paid awakening at 182 of 196 eligible repeat wakings. Its median effective support on those observations was 1.58, compared with 76.9 on ordinary late awake steps. Withholding belief, surprise or ordinary outcome from earlier memories each incurred a measurable cost late in the world. The outgoing action alone still had no reliable average effect. [Matched removal tests](demand_new_5_24.json)
+
+The finer damage comparison also became informative. Among 3, 4 and 5, using a real history with the same damage setting instead of a different one improved the log probability of the actual reward by 0.145 [0.027, 0.307] nats in 297 strict events. The predicted odds favored the right amount by a further 0.287 [0.061, 0.603] in log units. Only ten four-world groups contribute and some pairs of amounts were much harder than others. On 350 later events in the within-world test the relative response to substituting a different high damage amount went from −0.026 to +0.406 [0.337, 0.487]. On the 224 events with all the relevant memories from earlier lives it was +0.415 [0.329, 0.513]. This transfer is specific enough to be useful. It does not imply that the model always puts the maximum probability on the correct value. [Real donor controls](resolution_5.json) · [Record interventions](changes_5.json)
+
+### Can it name the amount?
+
+Conditional on one of the five negative amounts, the most probable bin on 1,029 late clean attacks was correct 69.6% of the time, against 54.8% with the direct read turned off. This includes 566 attacks at the default setting of 2. On the 463 nondefault cases accuracy was only 33.5%, and on 113 attacks at damage 1 it was 1.8%. On the 224 high-damage events in 38 worlds where all accessible clean examples came from previous lives, the answer changed materially.
+
+| Highest-ranked negative amount is correct | 7.68M | 12.8M |
+|---|---:|---:|
+| Own memory | 33.9% | 48.2% |
+| Current life alone | 0% | 0% |
+| Most recent negative payment | 40.2% | 40.2% |
+| Most frequent negative payment | 66.1% | 66.1% |
+
+At 12.8M the forecast log likelihood benefit of including previous lives was 2.394 [2.091, 2.748] nats on that last subset. Its conditional accuracy advantage over the simple mode was −17.9 points [−36.2, +1.5]. So the learned world used relevant experiences and there is still a plausible substantial shortfall. These diagnostic baselines use all visible negative payments of these amounts, including other causes. They are given the nominal bins and the default. They cannot tell *when* the hit occurs. [Definition](DAMAGE.md) · [Earlier agent](amounts_new_3.json) · [Halfway](amounts_new_5.json)
+
+## At 15.36M observations
+
+The complete monitor reached 0.0016814 against 0.0016598 at the same age for AP1.5. The first full long-block interval averaged 9.00 seconds per 4,096 observations away from checks. The eye changed too. During that interval the 80% mixture containing version 2896 reached a zombie in 54.5% of eligible awake frames. At the end of the interval, that same head lost visual score to uniform by 0.00180 [0.00100, 0.00267]. The candidate improved on the incumbent but was inconclusive against uniform (−0.000011 [−0.000916, +0.000867]). Its event and death gains could not waive the visual test. The original guard withdrew the incumbent. The very next updates used 0% learned looks with the candidate continuing to learn. [Training exposure](attention_new_6.json) · [Independent check planned](../20261227_monitor_cost/PLAN.md)

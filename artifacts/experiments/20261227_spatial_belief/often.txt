@@ -1,0 +1,30 @@
+== Read: twenty mazes, settings fixed beforehand
+
+poor robot, 20 mazes                newest old memory within 25 cm of where it looks, %      within 50 cm, %      trust in the answers where the view was known / new
+  never                                     7 [5, 8]                 24 [21, 28]                            
+  eighth-answers0.4                      20 [18, 23]                 50 [45, 55]                 0.75 / 0.06
+  every-answers0.1                       33 [29, 37]                 62 [56, 68]                 0.33 / 0.01
+  every-doubt                             13 [9, 16]                 24 [18, 31]                 0.47 / 0.18
+    every-answers0.1 over eighth-answers0.4: +13 points [+9, +16]
+    every-doubt over every-answers0.1: -21 points [-24, -18]
+
+Steps at which it had seen less than a quarter of the view 65 steps ago or more (spots of 50 cm): 50% of steps 65 to 250, 6% of steps 250 to 500, 2% of steps 500 to 1001
+The longest such stretch of a life: 64 steps (median; from 20 to 111)
+
+== Trial: the four mazes on which the judges learned and the settings were picked
+
+poor robot, 4 mazes                newest old memory within 25 cm of where it looks, %      within 50 cm, %      trust in the answers where the view was known / new
+  never                                     5 [3, 7]                 23 [16, 31]                            
+  eighth-answers0.1                      14 [12, 16]                 41 [35, 45]                 0.35 / 0.01
+  eighth-answers0.2                       14 [7, 20]                 38 [22, 50]                 0.52 / 0.02
+  eighth-answers0.4                      18 [13, 22]                 46 [33, 54]                 0.76 / 0.07
+  eighth-answers0.8                         4 [3, 6]                  11 [9, 14]                 0.74 / 0.17
+  eighth-doubt                            10 [7, 13]                 27 [19, 32]                 0.79 / 0.23
+  every-answers0.1                       24 [14, 32]                 48 [30, 62]                 0.27 / 0.01
+  every-answers0.2                        18 [8, 28]                 39 [20, 58]                 0.37 / 0.03
+  every-answers0.4                        13 [6, 21]                 29 [11, 47]                 0.66 / 0.16
+  every-answers0.8                          5 [4, 6]                 14 [12, 16]                 0.85 / 0.42
+  every-doubt                              9 [4, 12]                  18 [9, 25]                 0.47 / 0.17
+
+Steps at which it had seen less than a quarter of the view 65 steps ago or more (spots of 50 cm): 59% of steps 65 to 250, 12% of steps 250 to 500, 3% of steps 500 to 1001
+The longest such stretch of a life: 56 steps (median; from 36 to 71)

@@ -3,6 +3,7 @@
 **For:** Codex, which reviews it, and the user. **Status, 27 December 2026:** the idea is the user's, and agreed. The form below is my proposal. Nothing is built, and nothing will be before the review.
 **Where it applies:** wherever the agent isn't handed its exact place: the rover, and the mazes once we take the exact place away there, which a fair score needs anyway.
 **Behind it:** the checks, their numbers, and how much was read of each paper are in [RESULTS.md](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md).
+**Under discussion (27 December, night):** the user asks whether Mamba itself should be the head, asking at every step. The evidence says yes ([RESULTS.md](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md), check 5 and the section after it). If agreed, sections 1, 4, 6 and 7 change: hold the review until then.
 **From the review I'd like:** what breaks this. My own doubts are in [section 7](#7-where-im-least-sure).
 
 ## In short

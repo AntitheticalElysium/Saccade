@@ -1,10 +1,11 @@
-# A learned sense of place: what the literature says, and four checks
+# A learned sense of place: what the literature says, and five checks
 
 **For:** the user and Codex. 27 December 2026. The question and the predictions are in [PLAN.md](PLAN.md), written before the results. Nothing was trained; the graphics card was left to Codex.
 **The design that came out of it: [PLACE.md](../../../saccade/design/PLACE.md).**
 
 *Corrected the same evening.* The user agreed to the idea, and objected to three things I had written: that the head should hold a few explicit guesses, that the reader should follow a rule (the visit just recognised comes first), and that the map would only ever be the memories. A second round of reading supports the user on all three.
 The sections below say so where it matters, and check 4 is new.
+*Then the user asked why the head should need a network of its own, and why it should ask only now and then.* Check 5 and the section after it answer that.
 
 **The user's idea.** Saccade keeps a running belief of where it is, with its doubt. A small head refines it at every step from sensed movement, what it sees, Mamba's belief and what the shared memory brings back. Old memories are never corrected; new ones are just added. Could this grow from the
 losses we have, without a graph of positions or an explicit loop closure? Is it closer to the brain? What is missing?
@@ -169,6 +170,49 @@ Each surface in view asks 8,192 older ones, drawn at random, where it has been s
 - **One frame is right a third to a half of the time.** The rest has to add up over steps, which is what a state is for.
 - *Limits:* the mazes, with exact depth. An untrained comparison is a floor for a learned one.
 
+## 5. How often should it ask, and what must the judge know?
+
+**At every step, and it must know new ground when it sees it.** (`often.py`, [often.txt](often.txt); not in PLAN.md either. The agent's own codes, true walks, a poor robot's drift. A small judge says how far to follow each answer. It was taught on four mazes, from the simulator's truth, and read on twenty others. Each moment is filed where the agent then believes itself to be.)
+
+For surfaces seen 65 steps ago or more: how often the newest such memory lies close to where the agent looks for it.
+
+| | Within 25 cm | Within 50 cm | Trust in an answer, on known / new ground |
+|---|---:|---:|---:|
+| It never asks | 7% [5, 8] | 24% [21, 28] | – |
+| It asks at one step in eight | 20% [18, 23] | 50% [45, 55] | 0.75 / 0.06 |
+| **It asks at every step** | **33%** [29, 37] | **62%** [56, 68] | 0.33 / 0.01 |
+| At every step, with a judge that also keeps count of its doubt | 13% [9, 16] | 24% [18, 31] | 0.47 / 0.18 |
+
+- **Each step brings new evidence:** 13 points [9, 16] more than one step in eight. The rival, that neighbouring steps repeat the same mistake, is out.
+- **The danger is new ground.** There the question still "recognises" something, metres away. The best judge hardly listens there. The one that keeps a doubt, like a Kalman filter, believes more the less sure it is, and counts the same wrong answer again at each step. It ends no better than never asking.
+- **So a hand-made filter isn't the safe choice.** What is needed is a judge that remembers what it has already been told, and is taught on whole walks: a recurrent network.
+- **Silence comes by itself.** In half of the steps between 65 and 250, less than a quarter of the view had been seen before. The longest such stretch of a life lasts 64 steps (median).
+- *Limits:* both judges learned from single answers, so this says nothing against a *learned* doubt. A hand-written question, mazes only, a poor robot only. All of them stay far from exact places.
+
+## Does it need a network of its own?
+
+**Probably not: Mamba can do it.** The design gave the head its own recurrent network because "each of its steps depends on its last answer", which Mamba's pass over a whole stretch can't follow. That was wrong. Its questions can start from the path counted since the beginning of the stretch, known beforehand. The only thing that hangs on the last answer is the place itself, and that is arithmetic on a few numbers.
+
+**For Mamba:**
+- **Its cell can count steps.** The state of [Mamba-3](https://arxiv.org/abs/2603.15569), the one we use, is turned at each step by an angle computed from the input, and the angles add up (`angle_dt.py`). [MapFormers](https://arxiv.org/abs/2511.19279) (May 2026) shows what this buys: on returning to places in a small grid world, plain Mamba is right 38% of the time, the same with such turns 84%. A
+  network with such turns *and* an attention memory gets 100%.
+- **State-space world models already keep their place.** [S4WM](https://arxiv.org/abs/2307.02064), taught only to foresee pictures from commands, watches four rooms for 501 steps and then redraws them for 500 more, with a fifth of the error of a recurrent network or a transformer. [R2I](https://arxiv.org/abs/2403.04253) has no separate memory, and beats people in three of the four sizes
+  of Memory Maze after 400 million steps.
+- **What breaks them is holding what was where:** with ten rooms and 1,100 steps, S4WM struggles too. In Saccade that is the memory's job.
+- **Being lost looks like a changed world.** Only a network that sees both sides can tell which it is.
+- **One network can specialise inside.** Networks taught twenty tasks form groups of units for each kind of work ([Yang 2019](https://doi.org/10.1038/s41593-018-0310-2)); networks taught faces and objects split by themselves ([Dobs 2022](https://doi.org/10.1126/sciadv.abl8913)). In rats, the cells that track place also track a sound's pitch when the task asks for it
+  ([Aronov 2017](https://doi.org/10.1038/nature21692)), or time and distance on a treadmill ([Kraus 2015](https://doi.org/10.1016/j.neuron.2015.09.031)).
+
+**Against:**
+- **DeepMind kept them apart,** with a network for the place beside the one that acts ([Banino 2018](https://doi.org/10.1038/s41586-018-0102-6)), or three for direction, place and borders (the Spatial Memory Pipeline). And the brain has its compass cells before it sees.
+- **A trained Mamba may ignore a new read.** In December one opened it and learned no use of it ([20261218_memory_in_belief](../20261218_memory_in_belief/RESULTS.md)).
+- **It could lose something else.** When P1.5 got the body's clocks from elsewhere, its belief kept less of them.
+
+**Why the two DeepMind models let sight correct the place at only 5 and 10% of the steps:** their networks had to *learn* to count steps, and constant correction would have spared them that. In Saccade geometry counts the steps. The Tolman-Eichenbaum machine asks its memory at every step, let in gradually, and its place code emerges all the same.
+
+**Does constant access wear down what Mamba keeps by itself?** Partly. Late in a world, cutting the new Craftax agent off from its memory makes its reward forecasts 17% worse (0.097 to 0.113 nats), and they end up worse than AP1.5's without memory (0.106; [Codex](../20261227_ap1_shared/RESULTS.md)). People who rely on GPS lose some of their own sense of the way too
+([Dahmani & Bohbot 2020](https://doi.org/10.1038/s41598-020-62877-0), 13 people retested after three years). It would matter if the memory could go away.
+
 ## Can one state hold several guesses?
 
 **Yes.** I had asked for a few candidate places kept apart, because the average of "here" and "there" is a place where one never was. The user objected that the learned representation should hold this. The evidence is on their side.
@@ -238,4 +282,5 @@ It has its own document, for Codex's review: [PLACE.md](../../../saccade/design/
 - **Main parts:** the Spatial Memory Pipeline (main text and methods); Levenstein 2024 (second version: results, discussion, training); the Tolman-Eichenbaum machine (main text, inference, training); Shai 2024 (up to the discussion); Wijmans 2023 (main text); SimCore (introduction, method, city results); Ma 2020 (method, experiments); SLAM-net (method,
   ablations); DVBF-LM (up to navigation); CUT3R (method); AWM-3DFM (introduction, method outline, ablations); Mitchel 2026 (introduction, method, main test); Wang & Solomon 2019 (method, main comparison).
 - **Searched for specific statements:** the drone paper (results); Gornet & Thomson 2024 (introduction); Dumont 2023; TTT3R.
-- **Abstract only:** all the studies of animals and people, and Recanatesi 2021, Kutschireiter 2023.
+- **For the last two sections:** Mamba-3 (introduction, the complex state, its state-tracking results, and its code); MapFormers (introduction, part of the method, navigation results, the appendix on Mamba); S4WM (environments, imagination, reward prediction); R2I (method, maze results); Banino 2018 (searched).
+- **Abstract only:** all the studies of animals and people, and Recanatesi 2021, Kutschireiter 2023, Yang 2019, Dobs 2022.

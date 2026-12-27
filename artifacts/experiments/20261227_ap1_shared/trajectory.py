@@ -67,14 +67,14 @@ def draw(out, limit):
     fg.text(
         0.068,
         0.837,
-        "Each point replays the same games with the same uniform looks. Lines connect observations of a single training run.",
+        "At every checkpoint both models see the same games and the same uniform looks. One training run per model.",
         color=GREY,
         size=11,
     )
     panels = [
         ("Reward prediction", "Late log loss ×1,000. Lower is better."),
         ("Which model predicts better?", "Improvement over AP1.5 ×1,000. Positive favors the new world."),
-        ("While awake", "Loss from replacing the past with another world’s ×1,000."),
+        ("While awake", "Extra loss with another world’s memories ×1,000."),
         ("During sleep", "Same intervention. Positive means the correct history helps."),
     ]
     for j, (a, b) in enumerate(panels):
@@ -97,7 +97,8 @@ def draw(out, limit):
             trace(vec("late", "reference_nll"), OLD, "--")
             trace(vec("late", "nll"), BLUE, "-")
             ax.legend(
-                ["", "AP1.5", "New memory"], frameon=False, ncols=3, handlelength=1.6, loc="upper right", fontsize=9
+                ax.lines[-2:], ["AP1.5", "New memory"], frameon=False, ncols=2, handlelength=1.6,
+                loc="upper right", fontsize=9
             )
         elif j == 1:
             trace(vec("late", "better"), BLUE, "-", True)

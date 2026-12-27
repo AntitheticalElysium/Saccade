@@ -59,7 +59,7 @@ def draw(end=None):
     fig.text(
         0.06,
         0.844,
-        "One interval contains 2.56 million observations. All counts include the uniform exploration policy.",
+        "Each interval covers 2.56M observations. A released eye chooses 80% of looks. Otherwise all looks are uniform.",
         fontsize=11,
         color=GREY,
     )
@@ -98,7 +98,8 @@ def draw(end=None):
                 weight="bold",
                 color="white" if arr[ix] > 0.25 * upper else TEXT,
             )
-        ax.set_xlabel(f"Interval {row['phase']}   ·   HUD {row['hud']:.1%}", color=GREY, size=10, labelpad=7)
+        slot = f"v{row['serving'][0]}" if row["share"] > 0.5 else "uniform"
+        ax.set_xlabel(f"{row['phase']}   ·   {slot}   ·   HUD {row['hud']:.1%}", color=GREY, size=9.6, labelpad=7)
     fig.text(
         0.06,
         0.405,
@@ -112,13 +113,16 @@ def draw(end=None):
         x = np.arange(1, end + 1)
         y = lambda a, metric: np.array([r["windows"][name][metric] for r in a[:end]]) * 100
         ax.grid(axis="y", color=LINE)
+        for age, row in enumerate(new[:end], 1):
+            if row["share"] < 0.5:
+                ax.axvspan(age - 0.45, age + 0.45, color="#DEE7ED", zorder=-1, linewidth=0)
         ax.plot(x, y(old, "rate"), "o--", c=OLD, label="AP1.5", lw=1.8, ms=4)
         ax.plot(x, y(new, "same_centers"), ":", c="#BD642E", label="Same centers, unrelated scene", lw=2)
         ax.plot(x, y(new, "rate"), "o-", c=NEW, label="New", lw=2.5, ms=4)
         limit = max(y(new, "rate").max(), y(old, "rate").max()) * 1.37
         ax.set_ylim(0, max(30, limit))
         ax.set_xticks(x)
-        ax.set_xlim(0.75, end + 0.25)
+        ax.set_xlim(0.5, end + 0.5)
         if k == 0:
             ax.legend(
                 ncols=3,
@@ -131,7 +135,7 @@ def draw(end=None):
     fig.text(
         0.06,
         0.032,
-        "Curves use awake observations. A crop covering a creature tells us the eye had a chance to see it. The agent may still miss it.",
+        "Shading marks intervals with uniform looks in the new run. Coverage gives a chance to see a target, including in the dark.",
         color=GREY,
         size=9,
     )

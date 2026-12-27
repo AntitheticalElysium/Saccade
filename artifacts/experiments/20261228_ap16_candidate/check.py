@@ -1,7 +1,7 @@
 """No-go preflight. All observations, time and outputs are for the experiment only."""
 
 from pathlib import Path
-import sys, json, os
+import sys, json
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "20261228_maze_clock"))
@@ -11,7 +11,6 @@ if __name__ == "__main__":
     quiet.start()
 sys.path.insert(0, str(HERE))
 import arm
-from resume import fingerprint
 
 
 def run(label, phase, updates):

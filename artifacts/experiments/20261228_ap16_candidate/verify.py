@@ -47,6 +47,7 @@ def guard(cfg, folder):
     logs = [json.loads(v) for v in (folder / "log.jsonl").read_text().splitlines()]
     plain = [r for r in logs if "steps" in r]
     assert len(plain) == read["state"]["update"]
+    assert all(v["retained_projections"] == ([0, 0] if v["steps"] == 64 else [64, 64]) for v in plain)
     assert [r["update"] for r in plain] == list(range(1, len(plain) + 1))
     stats = [r for r in logs if "monitor" in r]
     for r in stats:
@@ -67,6 +68,12 @@ def guard(cfg, folder):
         trace=hashlib.sha256((folder / "predictive_gaze.bin").read_bytes()).hexdigest(),
         final_epoch=read["state"],
         signature=read["provenance"],
+        retained=sum(v["retained_projections"][1] for v in plain),
+        fixation_records=[
+            {k: r[k] for k in ("learned_fraction", "version", "served_version", "head_updates", "labels")}
+            for r in events
+            if "chunk_frames" in r
+        ],
         versions=read["fixation_controller"]["version"],
         ledger=read["place"]["world"].shape[1],
         sample_bytes=latest.stat().st_size,
@@ -88,8 +95,37 @@ def test(label):
         training=refire(train1) == refire(train2),
         checks=rows["checks"] == other["checks"],
         eye=rows["releases"] == other["releases"],
+        log=(base / "pieces" / "predictive_gaze.jsonl").read_bytes()
+        == (base / "whole" / "predictive_gaze.jsonl").read_bytes(),
         trace=rows["trace"] == other["trace"],
     )
+    if label != "large":
+        original = json.loads((HOME / "second_receipt.json").read_text())["continued"]
+        baseline = [{k: x for k, x in v.items() if k != "retained_projections"} for v in train1]
+        same["baseline_losses"] = refire(baseline) == refire(original["training"])
+        same["baseline_trace"] = rows["trace"] == original["trace"]
+        same["baseline_checks"] = rows["checks"] == original["checks"]
+        # Read the original result as data, not as a compatible checkpoint.
+        old = arm.torch.load(
+            HOME / "run" / "second" / "pieces" / "latest.pt",
+            map_location="cpu",
+            weights_only=False,
+            mmap=True,
+        )
+        differences = [k for k, v in a.items() if fingerprint(old[k]) != v]
+        assert sorted(differences) == ["camera", "cfg"]
+        assert (
+            old["camera"]["format"] == old["cfg"]["implementation"]["method"] == "ordered-rgb-camera-review-1"
+        )
+        assert arm.METHOD == "ordered-rgb-camera-review-2"
+        # Normalize only the two expected source labels for this separate
+        # cross-version comparison. The actual restart check above is unmodified.
+        camera = dict(old["camera"], format=arm.METHOD)
+        before_cfg = dict(old["cfg"], implementation=dict(old["cfg"]["implementation"], method=arm.METHOD))
+        same["baseline_camera_payload"] = fingerprint(camera) == a["camera"]
+        same["baseline_settings"] = fingerprint(before_cfg) == a["cfg"]
+        same["baseline_other_groups"] = len(differences) == 2
+        rows["baseline_labels"] = [old["camera"]["format"], arm.METHOD]
     print(same)
     (HOME / (label + "_receipt.json")).write_text(
         json.dumps(dict(same=same, continued=rows, uninterrupted=other), allow_nan=False, indent=1) + "\n"

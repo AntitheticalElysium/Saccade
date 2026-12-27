@@ -1,0 +1,49 @@
+{
+ "digest": "fa814c79fa7cda73dd2b63d9c08ded7cbdf9c1344c183fa5aeab65488ca13c7d",
+ "updates": 2,
+ "initial": {
+  "frames": 0,
+  "update": 0,
+  "next_ckpt": 1
+ },
+ "first_logged": {
+  "update": 1,
+  "frames": 1024,
+  "steps": 64,
+  "lr": 0.0,
+  "grad_norm": 7.313809871673584,
+  "sigma": [
+   0.7610495090484619,
+   1.0808844566345215,
+   7.090421199798584,
+   12.680964469909668
+  ],
+  "g1": 0.32773788273334503,
+  "tsp": 0.2944670617580414,
+  "rec": 0.2953629791736603,
+  "reward": 5.520940065383911,
+  "cont": 0.6968885362148285,
+  "cont_forecast": 0.6974234580993652,
+  "reward_forecast_1": 5.537523031234741,
+  "reward_forecast_2": 5.557536602020264,
+  "reward_forecast_3": 5.530073404312134,
+  "reward_forecast_4": 5.47685980796814,
+  "reward_forecast_5": 5.490485191345215,
+  "reward_forecast_6": 5.533660888671875,
+  "reward_forecast_7": 5.548760890960693,
+  "reward_forecast_8": 5.518414497375488,
+  "reward_forecast": 11.059779644012451,
+  "movement": 12.431529998779297,
+  "distance": 0.9377504885196686,
+  "noise": 12.633158683776855,
+  "location": -14.370457172393799,
+  "photometry": -3.2430115938186646,
+  "sec_per_update": 2.6101233959198,
+  "retained_projections": [
+   0,
+   0
+  ],
+  "peak_gib": 3.5615668296813965
+ },
+ "observations": 2048
+}

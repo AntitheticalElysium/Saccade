@@ -4,8 +4,6 @@ The module has no launch entry point and owns no production output directory.
 
 from pathlib import Path
 import sys
-import inspect
-import json
 import gc
 import contextlib
 import hashlib
@@ -21,10 +19,9 @@ sys.path[:0] = [str(W), str(V)]
 import scaled_live as L
 import end_check as E
 import scale, stable, stream_rgb, work_order, chronology, bundle, pool, replay, pilot, margin
-from runtime import B, TR, M, D, FAST, configuration, variants, install, optimized, verify_parent
+from runtime import B, TR, M, D, FAST, configuration, variants, install, verify_parent
 from end_check import PE
 import session as S
-from place_ref import choice
 import release as exam
 import monitor as meter
 from saccade import predictive_eye
@@ -32,7 +29,7 @@ from saccade import predictive_eye
 assert TR.D is D and PE is predictive_eye
 assert Path(exam.__file__).parent == Path(meter.__file__).parent == W
 assert Path(M.__file__).parent == B.PACKAGE
-METHOD = "ordered-rgb-camera-review-1"
+METHOD = "ordered-rgb-camera-review-2"
 
 
 def recipe():
@@ -158,7 +155,7 @@ class Engine:
         self.context = None
         self.outgoing = []
         self.collect = margin.Periodic()
-        self.checked = False
+        self.projections = [0, 0]
 
     def bind(self, net, cfg, store):
         assert store.world.shape == (16, 1265)
@@ -191,6 +188,15 @@ class Engine:
         use(pool.shared())
         use(replay.use(shared=True))
         use(patch.object(S, "prepare", E.coherent()))
+        # It is easy to patch the wrong checkpoint call and silently
+        # measure no reuse. Count the actual matmuls and reuses in this graph.
+        project = E.keep.Down.forward
+
+        def call(ctx, x, w, slot):
+            self.projections[int(bool(slot))] += 1
+            return project(ctx, x, w, slot)
+
+        use(patch.object(E.keep.Down, "forward", staticmethod(call)))
         self.live = L.Live(self.net, True)
 
     def acquire(self, streams, length, index):
@@ -198,6 +204,7 @@ class Engine:
         if index % 8 == 0:
             self.collect.collect()
         tape = streams.next(length)
+        self.projections = [0, 0]
         self.index = index
         self.width = length
         law = self.cfg["camera"]
@@ -232,7 +239,10 @@ class Engine:
         store.source_rows = s
         history = L.portion(dict(h=self.history), s)
         ref = self.ref[s, : len(chunk["first"][0]) - 8]
-        with bundle.use():
+        # The checkpoint closure owns the retained output until backward.
+        # Leave the single-lane diagnostic pass unchanged.
+        cache_output = not diagnostic and self.width == 256
+        with bundle.use(), E.keep.projections() if cache_output else contextlib.nullcontext():
             pub = chronology.Publication(net, chunk, history, ref, store, idx * 1000, True)
             net.current_segment = pub
             try:
@@ -249,6 +259,9 @@ class Engine:
                 del net.current_segment
 
     def learn(self, controller, n):
+        count = 8 * self.cfg["data"]["accumulate_at_256"] if self.width == 256 else 0
+        assert self.projections == [count, count], (self.width, self.projections)
+
         def join(xs):
             if isinstance(xs[0], tuple):
                 return tuple(join(v) for v in zip(*xs))
@@ -408,6 +421,10 @@ def bind(engine):
                 '+ terms["distance"] + terms["location"] + terms["photometry"]) / micro',
             ),
             ("controller.learn(observed)", "engine.learn(controller,observed)"),
+            (
+                '"peak_gib": torch.cuda.max_memory_allocated()',
+                '"retained_projections": engine.projections, "peak_gib": torch.cuda.max_memory_allocated()',
+            ),
             ("controller.release(model, single,", "engine.release(controller,model,single,"),
             (
                 'mon = monitor(model, cfg, split["monitor"])\n        model.load_state_dict(keep)',

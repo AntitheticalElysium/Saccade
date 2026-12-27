@@ -34,9 +34,16 @@ def ellipse(data, truth, before):
 
 def report(labels):
     trajectory = records()["pose"].numpy()
-    target = rebase(trajectory, trajectory[:, :1])
+    primary = rebase(trajectory, trajectory[:, :1])
     table = {}
     for tag in labels:
+        if tag.endswith("72"):
+            import cross
+
+            second = cross.other()["pose"].numpy()
+            target = rebase(second, second[:, :1])
+        else:
+            target = primary
         table[tag] = {}
         for k in ("intact", "clean", "count"):
             if not (ROOT / (tag + "-" + k + ".npz")).exists():

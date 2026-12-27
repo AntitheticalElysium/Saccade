@@ -74,7 +74,7 @@ def result(flavor="rapid", label="trial", prefix="holdout", path="camera_cost"):
     cold_overhead = max(
         0.0, sum(r["seconds"] for r in bootstrap["times"][:152]) - 152 * read(phases["learn"])["mean"]
     )
-    camera = read("camera_monitor")
+    camera = read("monitor_scaled" if (HERE/"monitor_scaled.json").exists() else "camera_monitor")
     serving = read("camera_release")
     assert camera["episodes"] == serving["episodes"] == 48 and camera["windows"] == 2000
     assert serving["result"]["census"]["kept"] == 720
@@ -98,7 +98,7 @@ def result(flavor="rapid", label="trial", prefix="holdout", path="camera_cost"):
     )
     book = dict(charges=expenses, forecasts={})
     for name, pair in [
-        ("screen", ("inside64_" + flavor, "inside256_" + flavor)),
+        ("screen", ("rated64_" + flavor, "rated256_" + flavor)),
         ("other", (prefix + "_short", prefix + "_long")),
     ]:
         bill = price(phases, *pair, stages, extra)

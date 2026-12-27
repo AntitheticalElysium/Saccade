@@ -102,7 +102,7 @@ def graphs(cls):
             with patch.object(cls, "update", remind):
                 yield c
 
-    with patch.object(replay, "use", full):
+    with patch.object(replay, "use", full), patch.object(replay, "PIECE", piece):
         yield
 
 
@@ -176,6 +176,16 @@ if __name__ == "__main__":
         with use("frozen"), patch.object(E.A, "build", trained):
             assert "pool" in name
             speed_test.run(name)
+    elif mode == "blocks":
+        import stages
+
+        with use("frozen"):
+            stages.price(name, *sys.argv[3:])
+    elif mode == "profile":
+        import whole_trace
+
+        with use("frozen"):
+            whole_trace.run(name, int(sys.argv[3]), int(sys.argv[4]), sys.argv[5])
     elif mode == "replay":
         import continuity
 

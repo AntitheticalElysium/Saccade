@@ -60,6 +60,10 @@ def score():
             "laggedpast",
             "laggedinfo",
             "pilotscaled",
+            "pilotjoint",
+            "pilotunchanged",
+            "pilotlong",
+            "onlinelong",
             "pilotfixed",
             "pilotoffset",
             "online",
@@ -109,6 +113,15 @@ def score():
             if tag in ("online", "onlineinfo", "pilotscaledinfo"):
                 ref = "pilotscaled" if tag == "pilotscaledinfo" else "lagged"
                 score_detail["versus_comparison"] = pair(x, data[ref][k])
+            if tag == "pilotjoint" and k in ("intact", "clean"):
+                part = "clean_count" if k == "clean" else "count"
+                score_detail["optical_only"] = pair(data[tag][part], data["pilotscaled"][part])
+                score_detail["composed_address"] = ratios(x["address"], denom)
+                score_detail["optical_address"] = ratios(data[tag][part]["address"], denom)
+            if tag in ("pilotjoint", "pilotunchanged", "pilotlong", "onlinelong"):
+                target = "online" if tag.startswith("online") else "pilotscaled"
+                score_detail["versus_unmodified"] = pair(x, data[target][k])
+                score_detail["raw_motion"] = pair(x, data[target]["clean_count" if k == "clean" else "count"])
             if tag == "pilotscaled":
                 for suffix in ("fixed", "offset"):
                     ref = "pilot" + suffix
@@ -129,7 +142,7 @@ def score():
                 tag,
                 k,
                 {
-                    name: np.round(v["address"], 4).tolist() if "address" in v else round(float(v[0]), 3)
+                    name: np.round(v["address"], 4).tolist() if isinstance(v, dict) else round(float(v[0]), 3)
                     for name, v in score_detail.items()
                 },
             )

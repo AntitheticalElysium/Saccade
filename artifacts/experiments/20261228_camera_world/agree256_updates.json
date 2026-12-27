@@ -1,0 +1,268 @@
+{
+ "phase": "rapid",
+ "stage": "full",
+ "length": 256,
+ "n": 5,
+ "warm": 2,
+ "peak": 4.012684345245361,
+ "mean": 7.519461556648214,
+ "times": [
+  {
+   "objectives": [
+    0.013550157775171101,
+    -5.249177873134613,
+    -3.3294819593429565
+   ],
+   "norm": 7.459014415740967,
+   "version": 2272,
+   "labels": 16,
+   "head_updates": 4,
+   "rows": 4096,
+   "cursor": 264,
+   "seconds": 8.664548694039695,
+   "collect": 0.18010848097037524,
+   "peak": 3.515073299407959,
+   "held": 0.720496654510498,
+   "reserved": 3.892578125
+  },
+  {
+   "objectives": [
+    0.013772561796940863,
+    -0.8556776978075504,
+    -3.346472918987274
+   ],
+   "norm": 7.733959674835205,
+   "version": 2273,
+   "labels": 32,
+   "head_updates": 8,
+   "rows": 8192,
+   "cursor": 520,
+   "seconds": 7.327214189979713,
+   "collect": 2.528302138671279e-05,
+   "peak": 3.753633499145508,
+   "held": 0.7204980850219727,
+   "reserved": 4.142578125
+  },
+  {
+   "objectives": [
+    0.013064628059510142,
+    0.39983028918504715,
+    -3.341136634349823
+   ],
+   "norm": 8.01392650604248,
+   "version": 2274,
+   "labels": 48,
+   "head_updates": 12,
+   "rows": 12288,
+   "cursor": 776,
+   "seconds": 7.5790253930026665,
+   "collect": 2.339697675779462e-05,
+   "peak": 3.883481979370117,
+   "held": 0.7204980850219727,
+   "reserved": 4.26171875
+  },
+  {
+   "objectives": [
+    0.013106030179187655,
+    0.15985239297151566,
+    -3.342866212129593
+   ],
+   "norm": 7.036567211151123,
+   "version": 2275,
+   "labels": 64,
+   "head_updates": 16,
+   "rows": 16384,
+   "cursor": 1032,
+   "seconds": 7.809268974990118,
+   "collect": 2.255896106362343e-05,
+   "peak": 4.012684345245361,
+   "held": 0.7204980850219727,
+   "reserved": 4.390625
+  },
+  {
+   "objectives": [
+    0.012969436473213136,
+    -2.6729847863316536,
+    -3.3509879112243652
+   ],
+   "norm": 7.521522045135498,
+   "version": 2276,
+   "labels": 80,
+   "head_updates": 20,
+   "rows": 20480,
+   "cursor": 279,
+   "seconds": 7.170090301951859,
+   "collect": 2.486404264345765e-05,
+   "peak": 4.012684345245361,
+   "held": 0.7204980850219727,
+   "reserved": 4.390625
+  }
+ ],
+ "hardware": [
+  {
+   "time": 2.5225242480519228,
+   "temperature.gpu": "63.62",
+   "power.draw": "31.03",
+   "clocks.sm": "1425",
+   "clocks.mem": "7001",
+   "memory.free": "3994",
+   "utilization.gpu": "9",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000000"
+  },
+  {
+   "time": 5.041431956051383,
+   "temperature.gpu": "67.19",
+   "power.draw": "67.16",
+   "clocks.sm": "1935",
+   "clocks.mem": "7001",
+   "memory.free": "1264",
+   "utilization.gpu": "26",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000400"
+  },
+  {
+   "time": 7.564238210034091,
+   "temperature.gpu": "68.81",
+   "power.draw": "76.74",
+   "clocks.sm": "1492",
+   "clocks.mem": "7001",
+   "memory.free": "1129",
+   "utilization.gpu": "92",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 10.089250680000987,
+   "temperature.gpu": "69.34",
+   "power.draw": "75.33",
+   "clocks.sm": "1582",
+   "clocks.mem": "7001",
+   "memory.free": "1119",
+   "utilization.gpu": "46",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 12.618909559038002,
+   "temperature.gpu": "68.62",
+   "power.draw": "76.48",
+   "clocks.sm": "1432",
+   "clocks.mem": "7001",
+   "memory.free": "909",
+   "utilization.gpu": "51",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 15.139351655030623,
+   "temperature.gpu": "70.28",
+   "power.draw": "78.55",
+   "clocks.sm": "1440",
+   "clocks.mem": "7001",
+   "memory.free": "881",
+   "utilization.gpu": "100",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 17.666432320023887,
+   "temperature.gpu": "69.16",
+   "power.draw": "76.30",
+   "clocks.sm": "1785",
+   "clocks.mem": "7001",
+   "memory.free": "863",
+   "utilization.gpu": "58",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 20.190695222001523,
+   "temperature.gpu": "71.09",
+   "power.draw": "76.85",
+   "clocks.sm": "1395",
+   "clocks.mem": "7001",
+   "memory.free": "783",
+   "utilization.gpu": "100",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 22.716966340027284,
+   "temperature.gpu": "71.06",
+   "power.draw": "75.20",
+   "clocks.sm": "1672",
+   "clocks.mem": "7001",
+   "memory.free": "774",
+   "utilization.gpu": "100",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 25.24197771900799,
+   "temperature.gpu": "72.00",
+   "power.draw": "77.34",
+   "clocks.sm": "1702",
+   "clocks.mem": "7001",
+   "memory.free": "732",
+   "utilization.gpu": "70",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 27.769632452051155,
+   "temperature.gpu": "71.81",
+   "power.draw": "76.05",
+   "clocks.sm": "1440",
+   "clocks.mem": "7001",
+   "memory.free": "681",
+   "utilization.gpu": "99",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 30.295652818051167,
+   "temperature.gpu": "71.66",
+   "power.draw": "77.65",
+   "clocks.sm": "1455",
+   "clocks.mem": "7001",
+   "memory.free": "675",
+   "utilization.gpu": "100",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 32.824390919005964,
+   "temperature.gpu": "72.31",
+   "power.draw": "76.88",
+   "clocks.sm": "1552",
+   "clocks.mem": "7001",
+   "memory.free": "599",
+   "utilization.gpu": "67",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 35.35275850404287,
+   "temperature.gpu": "72.31",
+   "power.draw": "76.71",
+   "clocks.sm": "1447",
+   "clocks.mem": "7001",
+   "memory.free": "599",
+   "utilization.gpu": "98",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  },
+  {
+   "time": 37.88042172900168,
+   "temperature.gpu": "71.44",
+   "power.draw": "75.60",
+   "clocks.sm": "1912",
+   "clocks.mem": "7001",
+   "memory.free": "609",
+   "utilization.gpu": "59",
+   "utilization.memory": "100",
+   "clocks_event_reasons.active": "0x0000000000000004"
+  }
+ ]
+}

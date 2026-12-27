@@ -120,7 +120,7 @@ remembering the last trip adds nothing to its braking; and choosing the less sli
 
 ### Where the rover is
 
-**Agreed (the user, 27 December):** a position carries its doubt. Saccade keeps a running belief of where it is, which a small learned head refines from sensed movement, what is seen, Mamba's belief, and one more question to the shared memory: "where have I seen this?". Each moment is filed under the place
+**Agreed (the user, 27 December):** a position carries its doubt. Saccade keeps a running belief of where it is. Sensed movement carries it along, and Mamba judges it: at every step it asks the shared memory "where have I seen this?", weighs the answers, and says how far off the count is. Each moment is filed under the place
 believed in at the time, and is never moved. The next picture teaches it. There is no graph of positions. Holding several guesses, and preferring one visit's memories to another's, have to emerge.
 
 **The design, in Codex's hands for review: [PLACE.md](PLACE.md).** The checks behind it: [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md). How brains and robots correct a position: [RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).

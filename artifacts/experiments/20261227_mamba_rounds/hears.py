@@ -1,10 +1,10 @@
-"""Does Mamba's question hear what it recalled before? Same inputs, two different pasts: are its questions the same? (the maze agent, on the processor)"""
+"""Does Mamba's question hear what it recalled before? Same inputs, two different pasts: are its questions the same? The maze agent (20261225_grown_together, at two fifths), on the processor, with the project's own Python: CUDA_VISIBLE_DEVICES= .venv/bin/python hears.py"""
 import os, sys
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
-sys.path.insert(0, "/home/antithetical/EPITA/PERSO/DynamicHorizons-Mamba-JEPA/artifacts/experiments/20261226_memory_review")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "20261226_memory_review"))
 import torch
 from maze_cpu import net
-model, cfg, _ = net(2) if len(sys.argv) < 2 else net(int(sys.argv[1]))
+model, cfg, _ = net(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
 b, r = model.belief, model.belief.recollection
 torch.manual_seed(0); torch.set_num_threads(4)
 T, W, R = 64, cfg["belief"]["width"], 500

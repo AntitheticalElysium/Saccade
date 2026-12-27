@@ -487,8 +487,8 @@ canonical code gives the same addresses, matches and keys, reads and outputs wit
 - **Trust from independent, consistent evidence:** supports from distinct viewpoints, and a learned commit gate at
   0.95.
 - **The trail graph and repair:** ORB-SLAM's spread-back of corrections, and a fresh local trail when lost.
-- **The replacement (the user, 27 December): a learned belief of the place,** refined by a small head and taught by the next
-  picture. Old memories stay where they were filed. In review: [PLACE.md](PLACE.md).
+- **The replacement (the user, 27 December): a learned belief of the place,** judged by Mamba, which asks the memory at every
+  step, and taught by the next picture. Old memories stay where they were filed. In review: [PLACE.md](PLACE.md).
 
 **Deferred:**
 - **When storage has to scale:** compress or drop entries by how much the readers used them (EYE_AND_MEMORY.md). A new entry

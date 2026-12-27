@@ -42,21 +42,28 @@ def extract(out, *worlds):
             assert off < 1e-4, off                                       # the same forecasts as when the world was lived
             r = c["reward"][0]
             half = lambda x: x.float().numpy().astype(np.float16)
-            np.savez(out / f"world-{i:03d}.npz", heard=half(heard[0, ::2]), deaf=half(deaf[0, ::2]), before=half(before[0]), key=half(past.key[0]), whole=half(whole[0]), first=first[0].numpy(),
+            keep(out, i, heard=half(heard[0, ::2]), deaf=half(deaf[0, ::2]), before=half(before[0]), key=half(past.key[0]), whole=half(whole[0]), first=first[0].numpy(),
                      base=model.outcome.bin_logp(model.outcome.features(before[0], None)).float().numpy(), bin=model.outcome.bin_of(r).numpy(), there=f.there()[-a.question.P:].numpy())
         print(f"world {i}: {time.time() - tic:.0f} s, replay off by {off:.1e}", flush=True)
         del ev, st, past, whole, heard, deaf, y
         gc.collect()
 
 
+def keep(out, i, **what):
+    """One file per field, so that readers trained side by side share one copy in memory."""
+    for k, v in what.items():
+        np.save(Path(out) / f"world-{i:03d}-{k}.npy", v)
+
+
 class World:
-    def __init__(self, folder, i):
+    def __init__(self, folder, i, kind):
         import torch
-        z = np.load(Path(folder) / f"world-{i:03d}.npz")
-        for k in ("heard", "deaf", "before", "key", "whole", "base"):
-            setattr(self, k, torch.tensor(z[k].astype(np.float32)))
-        self.bin, self.there = torch.tensor(z["bin"]).long(), torch.tensor(z["there"])
-        self.when = torch.tensor(np.flatnonzero(~z["first"]))            # the frames whose reward is foreseen, from the belief before them; who asks: the frame before
+        of = lambda k: torch.from_numpy(np.load(Path(folder) / f"world-{i:03d}-{k}.npy", mmap_mode="c"))
+        self.asks = None if kind == "none" else of("heard" if kind == "follow-up" else "deaf")      # what its questions are formed from
+        self.key, self.whole = (None, None) if kind == "none" else (of(k) for k in ("key", "whole"))
+        self.before, self.base, self.wide = of("before"), of("base"), of("whole").shape[1]
+        self.bin, self.there = of("bin").long(), of("there")
+        self.when = torch.nonzero(~of("first"))[:, 0]            # the frames whose reward is foreseen, from the belief before them; who asks: the frame before
 
 
 def reader(kind, wide, bins, there):
@@ -75,27 +82,27 @@ def reader(kind, wide, bins, there):
         def forward(self, w, at, memory=None):
             """The log chances of each reward at frames `at` of world w; memory: whose moments are asked (its own)."""
             m, who = memory or w, at - 1
-            told = w.before.new_zeros(len(at), HEADS * (READ + 2))
+            told = w.base.new_zeros(len(at), HEADS * (READ + 2))
             if kind != "none":
-                y, count, fresh, none = (z.squeeze(1) for z in self.question((w.heard if kind == "follow-up" else w.deaf)[who][:, None], there))
+                y, count, fresh, none = (z.squeeze(1) for z in self.question(w.asks[who][:, None].float(), there))
                 rows = torch.arange(len(m.key))
                 ok = (rows >= PREFIX) & (rows < PREFIX + who[:, None] // BLOCK * BLOCK)                                 # [N, R]
                 age = (who[:, None] + PREFIX - rows).clamp(min=1).float().log()
                 newest = torch.where(ok, age, torch.inf).amin(-1, keepdim=True).nan_to_num(posinf=0.)
-                z = torch.einsum("nhd,rd->nhr", y * count[..., self.question.part], m.key) - fresh[..., None] * (age - newest)[:, None]
+                z = torch.einsum("nhd,rd->nhr", y * count[..., self.question.part], m.key.float()) - fresh[..., None] * (age - newest)[:, None]
                 q = torch.cat([none[..., None], z.masked_fill(~ok[:, None], -torch.inf)], -1).softmax(-1)[..., 1:]
-                told = torch.cat([q @ self.view(m.whole), q.sum(-1, keepdim=True), (q * age[:, None]).sum(-1, keepdim=True) / 8], -1).flatten(1)
-            return (w.base[at] + self.net(torch.cat([self.norm(w.before[at]), told], -1))).log_softmax(-1)
+                told = torch.cat([q @ self.view(m.whole.float()), q.sum(-1, keepdim=True), (q * age[:, None]).sum(-1, keepdim=True) / 8], -1).flatten(1)
+            return (w.base[at] + self.net(torch.cat([self.norm(w.before[at].float()), told], -1))).log_softmax(-1)
     return Reader()
 
 
 def fit(folder, kind, seed, steps=1500):
     import torch
     torch.set_num_threads(1)
-    tic, groups = time.time(), [[World(folder, i) for i in g] for g in (FIT, STOP)]
+    tic, groups = time.time(), [[World(folder, i, kind) for i in g] for g in (FIT, STOP)]
     train, stop = groups
     torch.manual_seed(int(seed))
-    net = reader(kind, train[0].whole.shape[1], train[0].base.shape[1], train[0].there)
+    net = reader(kind, train[0].wide, train[0].base.shape[1], train[0].there)
     opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-2)
     zero = train[0].bin.mode().values
     rng, best = torch.Generator().manual_seed(int(seed)), (np.inf, None, 0)
@@ -118,7 +125,7 @@ def fit(folder, kind, seed, steps=1500):
         opt.zero_grad(), loss.backward(), opt.step()
     net.load_state_dict(best[1])
     del train, groups
-    test = [World(folder, i) for i in TEST]
+    test = [World(folder, i, kind) for i in TEST]
     with torch.no_grad():
         score = lambda w, m=None: -net(w, w.when, m).gather(1, w.bin[w.when][:, None])[:, 0].numpy()
         half = len(TEST) // 2                                            # (a world's partner is half the list away)

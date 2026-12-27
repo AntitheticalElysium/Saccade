@@ -2,9 +2,9 @@
 
     G="bash ../20261226_query_speed/run.sh gpu maze ../20261227_ap16_mazes/read.py"
     $G pictures CHECKPOINT OUT.npz [MAZES]     # judge.read: what it no longer sees, redrawn, with its memory and without
-    $G rewards CHECKPOINT OUT.npz [MAZES]      # judge.foresee: the next reward, with its own memory, another maze's, none
+    $G rewards CHECKPOINT OUT.npz [MAZES]      # as judge.foresee: the next reward, with its own memory, another maze's of the same size, none; and how likely a reward of 1 was held at every step
     $G rounds CHECKPOINT OUT.npz [MAZES]       # what each of Mamba's rounds is worth, and whether a later one follows up on what came back before it
-    .venv/bin/python read.py contacts OUT.npz  # the reward foreseen at the first touches of the recorded walks, from what `rewards` saved
+    .venv/bin/python read.py contacts OUT.npz  # the reward foreseen at the first touches of the recorded walks, and where none came, from what `rewards` saved
     .venv/bin/python read.py table OUT.npz     # the rounds, from what `rounds` saved
 December's agent is read by the same judge with its own package: ../20261225_grown_together/run.sh maze judge.py read|foresee CHECKPOINT OUT.npz; then judge.py compare|rules NEW OLD.
 
@@ -13,19 +13,20 @@ In `rounds`, Mamba lives each maze several times side by side, over one record a
     round 1 alone             the later two find nothing: Mamba as it was before AP1.6
     deaf                      every round finds what it finds, but asks what it would have asked had nothing ever come back: more questions, and no follow-up
     no echoes                 the memory of this maze as it would be had Mamba recalled nothing while it lived it: each moment files Mamba's state, which holds what it had just recalled
-    another maze's memory     the memory of another held-out maze, of the same age
+    ... in its beliefs        only the filed states are those; ... in its surprises: only what surprised, which hangs on what was foreseen (Codex: the two apart)
+    another maze's memory     the memory of another held-out maze of the same size and age (Codex: of the other size, it could tell the size)
     none                      no round finds anything
 What that costs: the next reward, foretold; and the next picture, in colours, since the denoiser hears what Mamba believes.
 """
-import contextlib, sys, time
+import contextlib, copy, sys, time
 from pathlib import Path
 
 from base import D, M, TR, torch                                         # (first: it puts AP1.6's package in its place)
 import numpy as np
 import judge as J
 
-CASES = {"as it is": (), "without round 1": (0,), "without round 2": (1,), "without round 3": (2,), "round 1 alone": (1, 2), "deaf": (), "no echoes": (), "another maze's memory": (), "none": (0, 1, 2)}
-DEAF, PLAIN, OTHER, NONE = (list(CASES).index(k) for k in ("deaf", "no echoes", "another maze's memory", "none"))
+CASES = {"as it is": (), "without round 1": (0,), "without round 2": (1,), "without round 3": (2,), "round 1 alone": (1, 2), "deaf": (), "no echoes": (), "... in its beliefs": (), "... in its surprises": (), "another maze's memory": (), "none": (0, 1, 2)}
+DEAF, PLAIN, BELIEFS, SURPRISES, OTHER, NONE = (list(CASES).index(k) for k in ("deaf", "no echoes", "... in its beliefs", "... in its surprises", "another maze's memory", "none"))
 P, FRAMES = J.P, 8                                                       # pictures per maze: those with the most places out of view for 65 steps or more
 RAW = Path.home() / ".cache/saccade_runs/20261223_maze_judge/raw"
 
@@ -61,15 +62,32 @@ def silent(mind):
         del mind.ask
 
 
+def pairs(worlds, few):
+    """The mazes two by two, each other's strangers, of one size (the panel holds the small ones, then the large ones): all of them, or `few` spread evenly."""
+    two = np.arange(len(worlds)).reshape(-1, 2)
+    assert len(two) % 2 == 0, "a pair would hold both sizes"
+    return two[np.linspace(0, len(two) - 1, min(len(two), int(few or len(worlds)) // 2)).astype(int)].tolist()
+
+
+def lent(fields, st, other, name):
+    """The store st with one field of its moments as `other` has it."""
+    z, sizes = copy.copy(st), list(fields.moments.values())
+    a = sum(sizes[:list(fields.moments).index(name)])
+    z.codes = st.codes.clone()
+    z.codes[..., a:a + fields.moments[name]] = other.codes[..., a:a + fields.moments[name]]
+    return z
+
+
 def relive(model, c, embs, own, plain, other):
     """A maze lived again by Mamba alone, once per case, asking memories that are already written (train.live, without the writing) -> the belief before each frame [cases, L, W], and how the first case's
     rounds asked, over the second half of the maze [rounds, numbers of asked()]."""
     mind, n, L, dev = model.belief.recollection, len(CASES), embs.shape[1], embs.device
-    wide, whose = lambda x: x.expand(n, *x.shape[1:]), torch.tensor([{PLAIN: 1, OTHER: 2}.get(i, 0) for i in range(n)], device=dev)
+    wide, whose = lambda x: x.expand(n, *x.shape[1:]), torch.tensor([{PLAIN: 1, OTHER: 2, BELIEFS: 3, SURPRISES: 4}.get(i, 0) for i in range(n)], device=dev)
+    stores = own, plain, other, *(lent(model.denoiser.place.fields, own, plain, k) for k in ("belief", "surprised"))
     carry, before, last, said = model.belief.initial(n, dev), [], None, []
     with cases(mind):
         for a in range(0, L, 64):
-            s, new, past = slice(a, min(a + 64, L)), wide(c["first"][:, a:a + 64]), [mind.past(st, t=P + a) for st in (own, plain, other)]
+            s, new, past = slice(a, min(a + 64, L)), wide(c["first"][:, a:a + 64]), [mind.past(st, t=P + a) for st in stores]
             past = M.Past(*(torch.cat([getattr(q, k) for q in past])[whose] for k in ("key", "what", "born", "now")))
             x = model.belief.tokens(wide(embs[:, s]), *(wide(c[k][:, s]) for k in ("reward", "terminated", "action", "felt")))
             mind.tally = [] if a >= L // 2 else None
@@ -103,12 +121,11 @@ def rounds(model, cfg, out, few=None):
     split, embs, tic = D.load_split(cfg), [], time.time()
     panel, embed, gifts, pictures, looks = J.Panel(split), model.belief.percept_embed, [], [], []
     model.belief.percept_embed = lambda *a: embs.append(embed(*a)) or embs[-1]
-    half = len(panel.worlds) // 2
     with TR.autocast(J.DEV, cfg):
         reader = J.Reader(model, cfg, split["monitor"])
         embs.clear()
-        for n in np.linspace(0, half - 1, min(half, int(few or 2 * half) // 2)).astype(int):
-            two, lives = (n, n + half), []
+        for two in pairs(panel.worlds, few):
+            lives = []
             for i in two:
                 seed = [0, panel.worlds[i][0].shard, panel.worlds[i][0].slot]
                 w, st = J.life(model, cfg, panel.worlds[i], seed)
@@ -167,8 +184,35 @@ def table(path):
         print(f"round {int(k) + 1:<4d}" + "".join(f"{x:12.3f}" for x in q[q[:, 1] == k, 2:].mean(0)))
 
 
+@torch.no_grad()
+def rewards(model, cfg, out, few=None):
+    """judge.foresee, each maze beside a stranger of its own size; and how likely Mamba held a reward of 1 at every step, whatever came."""
+    worlds, rows, paid, tic = J.Panel(D.load_split(cfg)).worlds, [], [], time.time()
+    blank = model.denoiser.place.store(1, 16, J.DEV)
+    blank.t = 16
+    with TR.autocast(J.DEV, cfg):
+        for two in pairs(worlds, few):
+            seed = lambda i: [0, worlds[i][0].shard, worlds[i][0].slot]
+            own = [J.life(model, cfg, worlds[i], seed(i), notes=False) for i in two]
+            for k, i in enumerate(two):
+                every = [own[k][0]] + [J.life(model, cfg, worlds[i], seed(i), notes=False, other=o)[0] for o in (own[1 - k][1], blank)]
+                c, got = own[k][0]["c"], []
+                r, end, on = c["reward"][0], c["terminated"][0], ~c["first"][0]
+                for w in every:
+                    h = model.outcome.features(w["before"][0], None)
+                    got += [model.outcome.reward_logp(h, r), torch.nn.functional.logsigmoid(torch.where(end, 1., -1.) * -model.outcome.cont_logit(h, r).float())]
+                    if w is every[0]:
+                        paid.append(model.outcome.reward_logp(h, torch.ones_like(r))[on].float().exp().cpu().numpy())
+                L = len(r)
+                rows.append(torch.stack([torch.full((L,), i, device=J.DEV), torch.arange(L, device=J.DEV), r, end, *got], 1)[on].float().cpu().numpy())
+            print(f"mazes {len(rows)}, {time.time() - tic:.0f} s", flush=True)
+    np.savez_compressed(out, rows=np.concatenate(rows), names=["own", "another world's", "none"], paid=np.concatenate(paid))
+    J.rules(out)
+
+
 def contacts(path):
-    """At the first touch of a thing the game pays if it's the one asked for (../20261222_maze_3d/instruction.py: a touch that goes on never pays). Here only the touches of the recorded walks."""
+    """At the first touch of a thing the game pays if it's the one asked for (../20261222_maze_3d/instruction.py: a touch that goes on never pays). Here only the touches of the recorded walks. Then the rewards
+    foreseen where none came, over all steps: an agent that expected one everywhere would pass on the first touches alone (Codex)."""
     p, r = {k: v for k, v in np.load(J.PANEL).items() if k == "mazes" or k.startswith("count_")}, np.load(path)["rows"]
     said = {(int(m), int(t)): (pay, logp) for m, t, pay, logp in r[:, [0, 1, 2, 4]]}
     on = np.flatnonzero(p["count_touched"] >= 0)
@@ -185,6 +229,11 @@ def contacts(path):
     for name, x in rows.items():
         m, v = np.array(x).T
         print(f"first touch of {name:22s}{len(v):5d}   the reward foreseen: " + "{:.4f} [{:.4f}, {:.4f}]".format(*mean(v, m.astype(int))))
+    paid = np.load(path)["paid"]
+    touching = np.array([t > 0 and facts(*p["mazes"][int(m)])[1][int(t) - 1] > 0 for m, t in r[:, :2]])
+    for name, at in (("while touching something", touching), ("anywhere else", ~touching)):
+        at = at & (r[:, 2] <= 0)
+        print(f"no reward came, {name:25s}{at.sum():6d} steps   a reward of 1 foreseen: " + "{:.5f} [{:.5f}, {:.5f}]".format(*mean(paid[at], r[at, 0].astype(int))) + f"; held likelier than not {int((paid[at] > .5).sum())} times")
 
 
 def facts(g, j, kept={}):
@@ -204,7 +253,7 @@ def load(path):
 
 if __name__ == "__main__":
     what, *args = sys.argv[1:]
-    if what == "rounds":
-        rounds(*load(args[0]), *args[1:])
+    if what in ("rounds", "rewards"):
+        {"rounds": rounds, "rewards": rewards}[what](*load(args[0]), *args[1:])
     else:
-        {"pictures": J.read, "rewards": J.foresee, "contacts": contacts, "table": table}[what](*args)
+        {"pictures": J.read, "contacts": contacts, "table": table}[what](*args)

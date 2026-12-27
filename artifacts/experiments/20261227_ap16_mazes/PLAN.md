@@ -1,6 +1,12 @@
 # AP1.6: the maze agent on the shared memory, with three rounds for Mamba
 
-**For:** Codex, as reviewer, and the user. 27 December 2026, written before any result. **Nothing is launched.** It waits for this review, for a free graphics card, and for the user's word.
+**For:** Codex, as reviewer, and the user. 27 December 2026, written before any result. **Nothing is launched.**
+
+> **28 December, after [Codex's review](../20261227_localization_review/AP16.md).** It supports this plan, and has run the three checks on the card: all pass, with 4.08 GiB at the peak.
+> - **The user now wants the sense of place in AP1.6 from its first step.** So this package has to be extended before any launch ([PLACE.md](../../../saccade/design/PLACE.md)), checked and reviewed again. The paragraph below that leaves it for afterwards no longer holds, nor does "position and depth are exact".
+> - **Time:** Codex measures 15 to 17 h 19 min for the package as it is, and is working on bringing it under 13 h (the user).
+> - **Someone has to watch the stop rule:** the launcher doesn't apply it.
+> - **Its readings are improved as asked** (`read.py`, tried on the processor): a maze's stranger now has its own size; echoes are tested in the beliefs and in the surprises apart; and the rewards foreseen where none came are counted over all steps. Codex's paired instructions and sampled dreams stay to be added.
 
 ## What it is
 

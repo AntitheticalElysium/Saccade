@@ -26,7 +26,18 @@ margin = ROOT / "margin_cost.json"
 if margin.is_file():
     ledger["forecasts"]["economy"] = json.loads(margin.read_text())["projections"]
     presets.append(option("economy", "Long-step cache"))
+actual = ROOT.parent / "20261228_ap16_candidate/priced.json"
+default = presets[-1]["key"]
+if actual.is_file():
+    test = json.loads(actual.read_text())
+    table = test["schedule"]
+    presets.append(
+        dict(key="instrument", title="Final sensor", short=table["short"]["mean"], long=table["long"]["mean"])
+    )
+    if test["hours"] > test["prior"]:
+        default = "instrument"
 inputs = dict(
+    plan=default,
     presets=presets,
     early=sum(base["parts"][k]["subtotal"] for k in ["start", "learn", "middle"]),
     checks=base["extra_seconds"],
@@ -58,8 +69,8 @@ section{background:white;padding:clamp(1rem,3vw,1.7rem);border-radius:15px;borde
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.32rem}.legend b{display:block;margin-top:.3rem;font-size:1.13rem}
 small,.legend,#desc,footer{font-size:.83rem;color:#426071}.legend b{color:#18374d}
 #desc{border-top:1px solid #e0e8eb;padding-top:1rem;line-height:1.6}
-.controls{margin-top:1rem}.choose{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
-nav{display:flex;gap:.4rem;flex-wrap:wrap}button,input{font:inherit;color:inherit}button{padding:.55rem .9rem;border:1px solid #bdced3;background:white;border-radius:6px;font-weight:590;font-size:.83rem;cursor:pointer}
+.controls{margin-top:1rem}.choose{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.9rem}
+nav{display:flex;gap:.4rem;flex-wrap:wrap}button,input{font:inherit;color:inherit}button{padding:.55rem .72rem;border:1px solid #bdced3;background:white;border-radius:6px;font-weight:590;font-size:.83rem;cursor:pointer}
 button:hover{border-color:#087567}button[aria-pressed=true]{background:#133d54;color:white;border-color:#133d54}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem 3rem;margin-top:1.5rem}
 label{font-size:.94rem;font-weight:600;display:block}
@@ -84,7 +95,7 @@ header{font-size:.64rem}#margin{font-size:.88rem}}
 <label>Calibration fits <output id="fitsText"></output><input type="range" id="fits" min="0" max="10" step="1" value="1"></label>
 <label>Extra training time <output id="delayText"></output><input type="range" id="delay" min="0" max="15" step=".5" value="0"></label>
 </div>
-<p>Update times include routine memory collection. Enter observed averages including due eye lessons, excluding checkpoint tests. Extra time applies to all training stages. All scenarios share timings for the first 5,000 updates. Long-step cache uses the same episodes as Reset cycle, with selective reuse and less host cleanup.</p>
+<p>Update times include routine memory collection. Enter observed averages including due eye lessons, excluding checkpoint tests. Extra time applies to all training stages. All scenarios share timings for the first 5,000 updates. Long-step cache reuses the Reset cycle episodes. Final sensor uses new walks and the corrected movement stream. The slower of those last two estimates is selected initially.</p>
 </section>
 <footer>Short measurements projected over a full schedule. Assumes a warm compiler cache and an 80% learned eye in service after the first release. Includes ten release checks, monitors and saves. Excludes separate scientific evaluation, interruptions, the additional signed travel experiment and AW1. Each fit is charged at the measured cost on 96 training mazes.</footer>
 </main>
@@ -132,6 +143,6 @@ function render(){
  get('desc').textContent=q.limit>0?'To finish on time, keep the 256-step average at or below '+(Math.floor(q.limit*1000)/1000).toFixed(3)+' seconds before the extra slowdown. The schedule includes '+data.long.toLocaleString('en')+' long updates.':'The first stages and checks already use the entire budget.';
 }
 for(const k of ['short','long','fits','delay'])get(k).addEventListener('input',()=>{if(k==='short'||k==='long')chosen=null;render()});
-apply(data.presets.at(-1))
+apply(data.presets.find(p=>p.key===data.plan))
 </script></body></html>"""
 (ROOT / "clock.html").write_text(html.replace("@@INPUT@@", json.dumps(inputs, separators=(",", ":"))) + "\n")

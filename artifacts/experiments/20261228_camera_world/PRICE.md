@@ -1,6 +1,6 @@
 # Price of the learned-camera experiment
 
-**Under thirteen hours on measured rates, with little margin.** The final measured configuration projects **12 h 38 min** with one calibration. See [the selected setup](#selected-timing) below. [Interactive schedule](clock.html). This is for a 25.6 million observation AP1.6 with three memory queries and learned RGB range, including uncertainty from earlier movements. It is a projection from short real-device runs. No full training was launched. The [separate 11 h 29–31 result](../20261228_maze_clock/RESULTS.md) uses the previous simulator geometry. It cannot be used as the price of the proposed camera.
+**Under thirteen hours on measured rates, with little margin.** The [owner candidate](../20261228_ap16_candidate/RESULTS.md#budget-on-the-owner-version) projects **12 h 41 min** with one calibration. The preceding measurement on the same compute configuration and earlier sensor draw was [12 h 38 min](#selected-timing). [Interactive schedule](clock.html). This is for a 25.6 million observation AP1.6 with three memory queries and learned RGB range, including uncertainty from earlier movements. It is a projection from short real-device runs. No full training was launched. The [separate 11 h 29–31 result](../20261228_maze_clock/RESULTS.md) uses the previous simulator geometry. It cannot be used as the price of the proposed camera.
 
 [All charges](camera_cost.json) · [Calculator](budget.py) · [Input and implementation checks](GAZE.md) · [Restart](RESTORE.md)
 
@@ -69,4 +69,16 @@ The logged frame, position and optical losses, the gradient norms and controller
 
 The estimated saving from those differences is another **13 min 22 s**. The resulting training component is 43,199 s. Together with 2,195 s for checks and overhead and one 57 s fit, it gives **12 h 37 min 31 s**, leaving 22 min 29 s. With ten fits it is **12 h 46 min 07 s**. Training 5% slower gives 13 h 14 min with one fit. The measured long-step timings vary with device and history. I would still reserve all thirteen hours and monitor actual rates. Using a single fit and the measured short rate, the break-even long update averages about 7.94 s including routine collection. Do not shorten exposure, waive a gate or cut the camera to force a target.
 
-[Short reproduction](test_margin_short.json) · [Long reproduction](test_margin_long.json) · [Timing and memory code](margin.py) · [Ledger](margin_cost.json) · [Arithmetic](margin_budget.py) · [Implementation and recovery](economy.py). The [offline calculator](clock.html) defaults to this setting and includes the three previous rates for reference.
+[Short reproduction](test_margin_short.json) · [Long reproduction](test_margin_long.json) · [Timing and memory code](margin.py) · [Ledger](margin_cost.json) · [Arithmetic](margin_budget.py) · [Implementation and recovery](economy.py). The [offline calculator](clock.html) includes the earlier rates and selects the slower of this and the last sensor measurement by default.
+
+### How much margin is real?
+
+I also divided each warmed timing sample into four consecutive equal parts. I then charged the **slowest** observed quarter separately in every phase, including garbage collection, without assuming the five worst blocks had occurred together. Charging only the two slower late phases that way gives **12 h 47 min 34 s**. Charging all five at their slowest observed quarter gives **12 h 52 min 07 s**. A sustained slowdown of 3.12% over the whole training component erases the margin of the central estimate. These are arithmetic scenarios, not confidence intervals. A 12-step block of long updates cannot certify the behavior of a GPU at hour twelve. [Script](exposure.py) · [All rates](exposure.json)
+
+The [real 16-stream rehearsal](../20261228_ap16_candidate/full_panel.json) independently measured 100.0 s for the first release and 153.0 s with the incumbent. The two central long updates, after loading and before checkpoint work, took 7.29 and 7.68 s. I retain the much wider timing sample for the projection. The additional one-minute allowance is for the confidence fit. Post-training diagnostics, including extracting and fitting the signed response and running the long-return judge, are outside that allowance.
+
+### Confirmation on the final instrument
+
+Changing the disturbance generator and testing another set of histories gave [1.681 s per short update and 7.545 per long one](../20261228_ap16_candidate/priced.json), with collection. The ordered kernels and the long-only retained projections are unchanged. The two highest-cost phases were remeasured. The shared earlier rates, checks, cold fit allowance and extra confidence fit are common to the two projections.
+
+The two resulting estimates on the retained setup are 12 h 37 min 31 s and **12 h 40 min 33 s**. I selected the slower as specified. The new budget would be exhausted by a sustained 2.69% slowdown or by a 7.918 s average on the long steps with all else equal. The [interactive calculator](clock.html) includes both settings and the earlier reference trials. No 25.6 million frame job ran as part of the clock study.

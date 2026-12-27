@@ -1,9 +1,10 @@
 # A location estimate the world can learn to use
 
-**Current result** · [Final comparison of the two visual corrections](READOUT.md) · [When to use them](DURING.md) · [Results with the real eye](../20261228_ap16_candidate/RESULTS.md) · [12 h 38 min estimate](PRICE.md)
+**Current result** · [Final comparison of the two visual corrections](READOUT.md) · [When to use them](DURING.md) · [Results with the real eye](../20261228_ap16_candidate/RESULTS.md) · [12 h 41 min estimate](PRICE.md)
 
 On 72 further development mazes the trained camera went from 16.77% to 25.05% on its newest usable old sample, and from 1.96 m to 1.17 m of drift. With precise movement the correction cost 2.00 points. Reliable simulated relative motion was available for the training loss. The three Mamba reads and the learned camera are live from the beginning. Keep the extra recalibration in shadow during training. The short full-controller rehearsal and the longer learning test with a uniform fixation tape answer separate questions.
 
+**Why use motion measurements when available?** In the [joint teacher comparison](../20261228_relative_teacher/RESULTS.md), imperfect odometry in place of *every* training displacement was useful. It improved placement on new walks by 5.41 points under strong drift and by 4.42 with a comparable moderate instrument at deployment. The original command-only technique improved just 0.43 point. With no measured motion, a [symmetry of that body's command responses](../20261228_relative_teacher/RESULTS.md#through-the-actual-world-from-the-same-command-checkpoint) brought the final score to 28.05%. Commanded travel with noisy measured rotation reached 33.22%. Separately, [the round interventions](ROUNDS.md) found evidence for successive refinement of the spatial estimate and little for the need to use the previous Mamba replies so early. The [4+4 actor handoff](../20261228_aw1_camera_contract/RESULTS.md) needs the map captured before the end-of-window revision.
 
 For AP1.6 review · [Full joint test](RESULTS.md) · [Camera evidence](../20261228_sensed_place/RESULTS.md) · [Cost](PRICE.md) · [Reproduction](GUIDE.md)
 

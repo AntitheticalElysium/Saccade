@@ -33,3 +33,14 @@ The uncertainty intervals resample whole mazes. These are linked investigations,
 The experimenters in rats manipulated the apparent motion of visual patterns without fixing a specific location. They measured a change in the spatial scale that partially persisted after the moving patterns were gone. That result separates the influence of optic flow from recognizing a landmark. [Madhav et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11563580/) A later simultaneous recording found closely matched recalibration of place and head-direction signals during locomotion, with a different result for head scanning during immobility. [Current Biology, 2026](https://pubmed.ncbi.nlm.nih.gov/41850282/) This gives a reason to distinguish evidence about how the body moves from evidence about where it is, and to consider which motions are informative.
 
 The motion-weighted test was motivated by the failure near a wall. The biology is an independent analogy. No claim is made that neurons compute our derivative or update cadence. In particular, a correct **one-step** adjustment in our experiment does not demonstrate persistence after removal of the visual evidence. The stored global pose can change because an earlier step changed. To show enduring recalibration would require a matched path after removing the visual cue and a change in *subsequent inferred steps*.
+
+## How difficult are the bigger mazes?
+
+The same 72 include two equal-sized groups, checked against the independent panel's recorded maze widths. These are descriptive breakdowns of the same measurement.
+
+| Width | Eligible returns | Count | With both | Effect in points | Returning-cell loss |
+|---|---:|---:|---:|---:|---:|
+| 9 | 4,171 | 20.45% | 29.99% | +9.54 [7.97, 11.23] | −2.33% |
+| 15 | 3,318 | 12.15% | 18.84% | +6.69 [4.77, 8.73] | −1.63% |
+
+Improvement was positive in all four bins of elapsed steps since the newest usable observation. The 464 samples separated by over 512 steps rose from 5.82% to 20.04%. These are different surfaces at different intervals, so higher percentage gains at a particular delay do not imply that the same memory improves with age. The large-maze result puts the absolute capability in perspective. Even among samples that could be projected under perfect geometry, the latest old view still usually misses the cell. [Size and delay](size.json) · [Script](size.py)

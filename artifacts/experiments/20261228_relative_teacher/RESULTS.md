@@ -39,3 +39,46 @@ Instead of the clean/strong-drift stress pair, give the learned world a previous
 On the 72, that is +4.42 points [3.51, 5.32] over integrating the recorded instrument and +3.42 points [2.34, 4.58] over using another maze for spatial correction. At least one eligible remembered sample landed in the correct cell on 68.46% of these returns, versus 62.45% for straight integration. G1 fell 0.14% [0.12, 0.17] and the returning-cell loss fell 0.49% [0.27, 0.73]. An erroneous movement record can teach a useful optical and memory response when the agent learns to undo *additional* disturbances. This does not mean it can recognize an arbitrary shared systematic error in all its sensors.
 
 The first result script requested the wrong local file prefix and printed a repeated list rather than converting one interval to percent. I corrected only those lookups and display units in the analysis and reread the unchanged replay arrays.
+
+## How to reproduce the teacher studies
+
+The two learner runs were isolated from the AP1 training package. Both used 16-bit mixed precision, the shared kernel workspace and ordered derivatives. The earlier accurate teacher had the same learning budget, but different derivative ordering, a recovered training process and a separate calibration subset. Treat across-learner comparisons as practical references. The interventions with or without the correction and with irrelevant location evidence compare the *same* trained weights.
+
+The experiment uses the original research noise tapes, in which the number of simulated errors prepared could depend on the full chunk. No within-maze test changes the underlying action or motion sequence across the competing corrections. Scores use a fixed trajectory and no added training noise, so this does not misalign the comparative tests. The [new candidate](../20261228_ap16_candidate/RESULTS.md#final-sensor-boundary) also fixes future-input changes in how training disturbances are sampled.
+
+- Use the developer checkout with the inputs in [the optical study](../20261228_sensed_place/HOW.md) and [the camera study](../20261228_camera_world/GUIDE.md). Before device work use `sensors.py` and `recording.py` on CPU. `verify_results.py` reads just tracked code and results after both fits.
+- Use the same isolated device wrapper as the camera study with the executable `../20261228_relative_teacher/trial.py` for this folder. For each of `odometer` and `command` run the arguments `train NAME` then `calibrate NAME`. It refuses to overwrite a completed checkpoint. Next run `trial.py estimate NAME` on CPU.
+- On the device run `replay NAME first own` and `replay NAME second own`, then, on CPU, `evidence.py NAME-native-24 NAME-native-72`. The odometer also gets both replay calls with `external` instead of `own`, then `evidence.py odometer-external-24 odometer-external-72`. Results are kept per replay. Only a previously unseen destination should be used for a fresh fit.
+- The important distinction is whether a physical observation is available *at decision time*. The optical pretraining derives a command-based prior from preceding commands. A comparison using the current view can help the next evaluation but cannot be fed back into the same prior. No observation-only movie supplies a control signal without another source of information.
+
+## Can the body measurement disappear entirely?
+
+In the second world, I replaced the private teacher and deployment input by the starting move derived from **executed commands only**. The prior was fitted earlier on 96 of the same training maps by using RGB to predict neighboring views, keeping the movement for the next image independent of that image. The second stage saw no true motion, camera pose or range. It still had recorded commands, rewards and instructions. It learned for [1,024 updates](command.json). The [scale](command_likelihood.json) and [travel adjustment](command_slope.json) were trained on its own substitute instrument.
+
+| Test | Integrate the commands | Correct the estimate | Effect in points | Corrected with a different map |
+|---|---:|---:|---:|---:|
+| [First 24](command-native.json) | 19.31% | 20.00% | +0.69 [0.12, 1.35] | 18.98% |
+| [Other 72](command-native72.json) | 21.99% | 22.42% | +0.43 [0.07, 0.80] | 22.07% |
+
+The literal placement and G1 checks pass. On the other 72 the incremental useful signal is small. Mean G1 fell just 0.020%, the returning-cell change of −0.068% [−0.152, +0.012] spans zero and the test against a foreign map is unresolved at +0.35 points [−0.01, +0.72]. Any useful earlier sample landed in the right cell 40.70% of the time compared to 39.66% counting alone.
+
+The command model does not have an independent metric unit. For a concrete error in metres I used **one factor, 1.10828**, from the earlier command fit's MONITOR scoring only. It never entered learning or spatial recall. On the 72 other walks measured drift was 4.11 → 4.06 m with that factor or 4.57 → 4.54 assuming one unit already equals one metre. Even the more favorable reading is far from the odometer case. The address fractions above need no factor. The same model can estimate a distance in camera units quite well yet lack a reliable account of actual travel. This is particularly important at a blocked command.
+
+## Does predictability of a command mislead the confidence estimate?
+
+A repeatable command prior is predictable without knowing whether a wheel actually moved. The calibrated model assigned its native command tape a median multiplier on movement variance of **0.0223** in the 72-maze panel. That is strong trust. The extra perturbations can teach the model to restore its usual stream. This does not ensure the stream itself accurately reports the body.
+
+I held weights and observations fixed. The **base** condition leaves the trained camera variance alone. The **adjusted** condition applies the post-fit scalar. The optical correction changes only the estimated travel distance. Both versions can use earlier landmarks.
+
+| Scale and visual correction | First 24, placement | Other 72, placement | Other 72, drift |
+|---|---:|---:|---:|
+| No correction | 19.31% | 21.99% | 4.109 m |
+| Adjusted, landmarks | 20.08% | 22.45% | 4.064 m |
+| Adjusted, both | 20.00% | 22.42% | 4.063 m |
+| Base, landmarks | **20.98%** | **23.10%** | **3.955 m** |
+| Base, both | 19.27% | 22.22% | 3.965 m |
+| Base, both with an unrelated map | 17.15% | 21.35% | 4.220 m |
+
+The adjustment suppressed part of the camera's useful response. Removing it reduced drift by 10.9 cm [8.1, 13.5] in the landmark-only case. The corresponding placement effect of +0.65 points [−0.12, +1.42] is uncertain. Adding the signed travel correction to unadjusted landmarks instead **cost** 0.88 points [0.04, 1.70], although G1 improved by 0.025%. The best placement result still added just 1.11 points [0.16, 2.06] over counting. These readings favor physical movement evidence over trying to tune this particular correction to resolve a major disagreement. This part is exploratory and uses the same models and development panels as above.
+
+[First 24](doubt.json) · [Other 72](doubt72.json) · [Procedure](doubt.py). Run that script with `replay first` and `replay second` on device, then `score first` and `score second` on CPU.

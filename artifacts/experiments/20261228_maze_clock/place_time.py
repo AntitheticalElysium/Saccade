@@ -57,6 +57,7 @@ def test(dev, name):
     allrows = {}
     for n in (2, 8, 16):
         net, x = fixture(dev, n)
+        net.train()
         record = allrows[n] = {}
         for case in ["reference", "fast", "score", "path"]:
             with choice(case):

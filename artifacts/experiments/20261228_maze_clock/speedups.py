@@ -77,6 +77,13 @@ def together():
 
 
 def apply(flags, use, stack):
+    if "sight" in flags:
+        from saccade import asking
+        import sight
+
+        new = sight.Operator(64, 64, legacy=asking._recall)
+        use(asking, "_recall", new)
+        flags.remove("sight")
     if "omit" in flags:
         import omit
         from saccade import asking

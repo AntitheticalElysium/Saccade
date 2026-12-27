@@ -9,4 +9,8 @@ if __name__ == "__main__":
     quiet.start()
     d = Path(__file__).resolve().parent.parent / "20261228_sensed_place"
     sys.path.insert(0, str(d))
-    runpy.run_path(str(d / "matched.py"), run_name="__main__")
+    program = "matched.py"
+    if sys.argv[1] == "replicate":
+        sys.argv.pop(1)
+        program = "replicate.py"
+    runpy.run_path(str(d / program), run_name="__main__")

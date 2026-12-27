@@ -18,7 +18,11 @@ def prior(net, posterior, covariance, step, first=None):
     future = A @ covariance @ A.mT + torch.diag_embed(v)
     if first is not None:
         mu = mu.masked_fill(first[..., None], 0.0)
-        h = torch.diag_embed(v.new_tensor([0.0004, 0.0004, 0.00001]))
+        h = torch.diag_embed(
+            net.origin_variance
+            if hasattr(net, "origin_variance")
+            else v.new_tensor([0.0004, 0.0004, 0.00001])
+        )
         future = torch.where(first[..., None, None], h, future)
     return mu, future
 

@@ -135,13 +135,17 @@ def follow(self, x0, P0, u, proof=None, more=None):
 
 
 @torch.no_grad()
-def settle(x, P, bx, bP, u):
+def settle(x, P, bx, bP, u, first=None):
     # Work in local coordinates. Never allow smoothing into the active prediction.
     assert x.shape == bx.shape == u.shape and x.shape[-1] == 3
     assert P.shape == bP.shape == (*x.shape, 3)
     offset = x[:, :1]
     last = torch.cat([offset, x[:, :-1]], 1)
     A, _ = coefficients(u.float(), last.float())
+    if first is not None:
+        A = A.masked_fill(first[..., None, None], 0.0)
+        # No arithmetic involving a previous world's origin, even for round-off.
+        offset = offset * (first.cumsum(1) == 0)[..., None]
     packet = [z.float().contiguous() for z in (A, x - offset, P, bx - offset, bP)]
     x_, P_ = torch.empty_like(packet[1]), torch.empty_like(packet[2])
     module(u.device.type)("settle", (*packet, x_, P_))

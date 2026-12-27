@@ -4,12 +4,12 @@ All checkpoint files live in a temporary directory. The parent has no GPU tensor
 
 from pathlib import Path
 import sys
-import contextlib
+import installation
 import json
 import tempfile
 import subprocess
 
-from runtime import check, optimized, install, save, torch, OUT
+from runtime import check, save, torch, OUT, FAST, configuration
 import card
 from resume import fingerprint
 
@@ -17,12 +17,15 @@ from resume import fingerprint
 def child(opt, folder, index):
     check()
 
-    @contextlib.contextmanager
-    def select(mode):
-        with install(mode), optimized(opt):
-            yield
+    assert opt == installation.SCORE
+    card.provenance = installation.pin
+    card.configuration = lambda: installation.mark(configuration())
 
-    card.install = select
+    def enter(mode):
+        assert mode == FAST
+        return installation.chosen(opt)
+
+    card.install = enter
     card.short(folder, index)
 
 

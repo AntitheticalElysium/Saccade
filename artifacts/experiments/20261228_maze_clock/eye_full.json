@@ -1,0 +1,232 @@
+{
+ "episodes": 48,
+ "measure": "eye",
+ "device": "cuda",
+ "options": "reference",
+ "rows": [
+  {
+   "mode": "base",
+   "seconds": 178.14098821597872,
+   "results": {
+    "candidate": {
+     "visual": {
+      "mean": 1.3357345778786112e-05,
+      "lower": -0.00014992253923857654,
+      "upper": 0.000178653326023508,
+      "episodes": 48,
+      "events": 4320
+     },
+     "ending_visual": null,
+     "reward": {
+      "mean": 1.7134190784418024e-05,
+      "lower": -5.8924141155609344e-05,
+      "upper": 9.476543217102875e-05,
+      "episodes": 48,
+      "events": 136962
+     },
+     "changed_reward": {
+      "mean": -0.0023710262030363083,
+      "lower": -0.006221680487255088,
+      "upper": 0.0008996980965725218,
+      "episodes": 46,
+      "events": 1278
+     },
+     "continued": {
+      "mean": -2.8377241528820818e-11,
+      "lower": -3.767746699460052e-10,
+      "upper": 2.328778115422785e-10,
+      "episodes": 48,
+      "events": 138240
+     },
+     "termination": null
+    },
+    "served": {
+     "visual": {
+      "mean": -0.00011060036194976419,
+      "lower": -0.00027925663938124974,
+      "upper": 5.530175925404936e-05,
+      "episodes": 48,
+      "events": 4320
+     },
+     "ending_visual": null,
+     "reward": {
+      "mean": 3.1742703868076205e-05,
+      "lower": -1.4472465402230022e-05,
+      "upper": 8.048546773666532e-05,
+      "episodes": 48,
+      "events": 136962
+     },
+     "changed_reward": {
+      "mean": -0.002097747288644314,
+      "lower": -0.005972503042469422,
+      "upper": 0.0013866395252333588,
+      "episodes": 46,
+      "events": 1278
+     },
+     "continued": {
+      "mean": -4.76454375952784e-10,
+      "lower": -1.2191841280920528e-09,
+      "upper": -2.8517298125342993e-13,
+      "episodes": 48,
+      "events": 138240
+     },
+     "termination": null
+    },
+    "versus": {
+     "visual": {
+      "mean": 0.0001239577104570344,
+      "lower": -1.4480660083117306e-05,
+      "upper": 0.00025924007097880047,
+      "episodes": 48,
+      "events": 4320
+     },
+     "ending_visual": null,
+     "reward": {
+      "mean": -1.4608503988711163e-05,
+      "lower": -7.47343054976057e-05,
+      "upper": 4.2179736276861234e-05,
+      "episodes": 48,
+      "events": 136962
+     },
+     "changed_reward": {
+      "mean": -0.0002732789143919945,
+      "lower": -0.00434149550775137,
+      "upper": 0.0038888937177649157,
+      "episodes": 46,
+      "events": 1278
+     },
+     "continued": {
+      "mean": 4.480771309545162e-10,
+      "lower": 1.8476032446050212e-10,
+      "upper": 8.374031342752638e-10,
+      "episodes": 48,
+      "events": 138240
+     },
+     "termination": null
+    },
+    "census": {
+     "episodes": 48,
+     "too_short": 0,
+     "roots": 720,
+     "kept": 720
+    }
+   },
+   "count": 427680,
+   "hash": "1baec775786367e1f23fbadaa4ddbbe27b08cc83c61ad60ff828a1a14d720325",
+   "mem": 1.6285319328308105
+  },
+  {
+   "mode": "reuse",
+   "seconds": 145.5922648840351,
+   "results": {
+    "candidate": {
+     "visual": {
+      "mean": 1.3357345778786112e-05,
+      "lower": -0.00014992253923857654,
+      "upper": 0.000178653326023508,
+      "episodes": 48,
+      "events": 4320
+     },
+     "ending_visual": null,
+     "reward": {
+      "mean": 1.7134190784418024e-05,
+      "lower": -5.8924141155609344e-05,
+      "upper": 9.476543217102875e-05,
+      "episodes": 48,
+      "events": 136962
+     },
+     "changed_reward": {
+      "mean": -0.0023710262030363083,
+      "lower": -0.006221680487255088,
+      "upper": 0.0008996980965725218,
+      "episodes": 46,
+      "events": 1278
+     },
+     "continued": {
+      "mean": -2.8377241528820818e-11,
+      "lower": -3.767746699460052e-10,
+      "upper": 2.328778115422785e-10,
+      "episodes": 48,
+      "events": 138240
+     },
+     "termination": null
+    },
+    "served": {
+     "visual": {
+      "mean": -0.00011060036194976419,
+      "lower": -0.00027925663938124974,
+      "upper": 5.530175925404936e-05,
+      "episodes": 48,
+      "events": 4320
+     },
+     "ending_visual": null,
+     "reward": {
+      "mean": 3.1742703868076205e-05,
+      "lower": -1.4472465402230022e-05,
+      "upper": 8.048546773666532e-05,
+      "episodes": 48,
+      "events": 136962
+     },
+     "changed_reward": {
+      "mean": -0.002097747288644314,
+      "lower": -0.005972503042469422,
+      "upper": 0.0013866395252333588,
+      "episodes": 46,
+      "events": 1278
+     },
+     "continued": {
+      "mean": -4.76454375952784e-10,
+      "lower": -1.2191841280920528e-09,
+      "upper": -2.8517298125342993e-13,
+      "episodes": 48,
+      "events": 138240
+     },
+     "termination": null
+    },
+    "versus": {
+     "visual": {
+      "mean": 0.0001239577104570344,
+      "lower": -1.4480660083117306e-05,
+      "upper": 0.00025924007097880047,
+      "episodes": 48,
+      "events": 4320
+     },
+     "ending_visual": null,
+     "reward": {
+      "mean": -1.4608503988711163e-05,
+      "lower": -7.47343054976057e-05,
+      "upper": 4.2179736276861234e-05,
+      "episodes": 48,
+      "events": 136962
+     },
+     "changed_reward": {
+      "mean": -0.0002732789143919945,
+      "lower": -0.00434149550775137,
+      "upper": 0.0038888937177649157,
+      "episodes": 46,
+      "events": 1278
+     },
+     "continued": {
+      "mean": 4.480771309545162e-10,
+      "lower": 1.8476032446050212e-10,
+      "upper": 8.374031342752638e-10,
+      "episodes": 48,
+      "events": 138240
+     },
+     "termination": null
+    },
+    "census": {
+     "episodes": 48,
+     "too_short": 0,
+     "roots": 720,
+     "kept": 720
+    }
+   },
+   "count": 427680,
+   "hash": "1baec775786367e1f23fbadaa4ddbbe27b08cc83c61ad60ff828a1a14d720325",
+   "mem": 1.7915387153625488,
+   "changed": 0,
+   "numeric_gap": 0.0
+  }
+ ]
+}

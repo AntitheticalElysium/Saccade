@@ -43,3 +43,52 @@ The first private allocation (two microbatches of eight streams, all eight polic
 Before reading any play scores I verified the original symbolic teacher against all 24 slots of each of the first four archived batches, through death or 96 steps. Every one of 8,764 commands, rewards and terminations matched the original collector. On the 256 independent starting states the stripped-down simulator also exactly reproduced the earlier random-policy summaries, within 0.000001 reward. The same starts serve for the zero, 10% and 25% exogenous-action references. The teacher sees symbolic input. The player has only its normal inputs. [Reference](teacher_256.json)
 
 [Forecast handoff](fixture_drift_outcomes.json) on two paired comparisons had the expected zero difference from the completed AP1. [Live memory fixture](deny_fixture.json) let a disposable policy depend on memory with all incoming observations, aims and commands forced identical. The direct motor switch changed action logits and left the posterior identical. Withholding all store addresses across the three paths also moved the posterior after the first 64-step refresh. Recent-only and equally thinned motor memories agreed with ordinary inference through step 65. My first logging attempt indexed the test policy's logits twice and stopped on the first step. The corrected fixture reads the returned logit vector directly.
+
+## First fit
+
+The first fit, `main4`, finished all 1,250 updates and 1.28M additional observations. Each of the eight policies received 423,663 voluntary commands. One fresh process verified the full state at the end, including all actor optimizers. The evaluation export matched each restored policy, the world and the eye. The shadow candidate reached v6333 on 101,920 sites. It had no new release opportunity in this half-interval, so the official baseline remains uniform. Median update 6.79 s for the entire matched group. Peak allocation 3.96 GiB. The [interruption at initial sizing](#admission-to-the-matched-fit) was outside this fit. [Run timeline](main4_training.json) · [Export identities](main4_verified.json) · [Verification](verify_export.py)
+
+### First fit on unseen actions
+
+On 47,112 voluntary decisions in 144 persistent DEV worlds, carry cost 0.0164 [0.0126, 0.0201] nats over the two fresh states with the same early shortcut. Dividing a single stack into two halves saved 0.0101 [0.0059, 0.0142] against doing all the work at the end. Each compares the same depth and the same final rule. Their signs differ. [Decisions](main4_144_8_decisions.json)
+
+| Layout | Log loss | Exact sampled action | Milliseconds¹ |
+|---|---:|---:|---:|
+| Two fresh states packed together | 1.3448 | 55.60% | 63 |
+| Carry, 8 + 8 with early shortcut | 1.3611 | 55.26% | 101 |
+| Split, 4 + 4 | 1.3536 | 55.36% | 55 |
+| After only | 1.3637 | 55.12% | 55 |
+| Two fresh states, separate calls | 1.3501 | 55.49% | 101 |
+| Carry, 8 + 8 with direct final read | 1.3443 | 55.55% | 101 |
+| Split with early shortcut | 1.3946 | 54.67% | 55 |
+| Before only | 1.3550 | 55.37% | 56 |
+
+¹ [Forward and backward](main4_timing.json) on one 64-observation sequence of a fixed world. The shared world and instructor are outside this clock. All numbers in this table have a second initialization pending.
+
+I added a [simultaneous check](comparisons.py) after seeing the imitation results. The common 95% band uses the largest absolute standardized bootstrap shift over all 28 policy pairs, within each metric. Direct carry versus the packed control was −0.00044 [−0.00618, +0.00530] nats. Removing the shortcut on the carried state saved 0.01679 [0.01168, 0.02191]. Split and before-only differed by just 0.0014, unresolved. So the benefit over waiting for the crop could come from early processing even if the crop adds little. [All contrasts](main4_decide_allpairs_144.json)
+
+On the live sensor forks the movement head retained [1,152/1,152](../20261227_ap1_shared/motion_cuda_main4_10.json). The motor does use memory directly in recorded play. Removing its access cost the split controller 0.1331 nats overall. On the 2,012 demonstrations whose teacher's preferred command changed after truncating history, it cost 0.3256 nats and 1.39 accuracy points. These states are difficult. The controller matched only 28.3% of actual actions in that subset with full access. Having a helpful direct memory does not establish that the information used was old.
+
+### What the second pass receives
+
+The first held-out fit shows a distinction between dependence and architectural preference. In the 48-world replay, replace the carried state with a fresh post-look start **while preserving the original contribution of the preliminary decision to the classifier**. The actual 8 + 8 policy loses 0.110 [0.092, 0.129] nats. The split policy loses 0.492 [0.436, 0.551]. So a model given this path uses it. It might still be matched by a different model allowed to learn another computation.
+
+Keeping the first vector and restarting the other seven instead costs the split policy 0.0067 [0.0037, 0.0098] nats. Restarting just the first costs 0.489 [0.431, 0.550]. Forcing all 32 requests in the same bank at a layer to share a mixture costs 0.0158 [0.0063, 0.0265]. Forcing only the best real encounter, preserving the probability of one, costs 0.0093 [0.0036, 0.0147]. But blocking feedback into later questions gives an unresolved +0.00087 [−0.00158, +0.00368]. There are independent uses for multiple questions even if much of the state that must survive a fixation is summarized in one vector. [All first-fit interventions](main4_routes_48.json) · [Controls](HANDOFF.md)
+
+### A different test of usefulness
+
+On 474 held-out moments, all 49 windows were compared at both ordinary and degraded resolution. A scorer with the actual first provisional token improves demonstration log score by 0.00204 [−0.00079, 0.00501] nats over the same scorer with another episode's token. Compared with the predictor using the prior belief, the change is +0.00025 [−0.00206, 0.00263]. Neither is conclusive. Even the best location chosen in hindsight gains 0.0388 over uniform while the high-resolution part at that choice contributes just 0.0012 [−0.0010, 0.0030]. A low-resolution crop still communicates its location and the scene there. These numbers do not separate those two signals. The eight-vector alternative, the action distribution, and belief plus the first vector did not resolve a matching-message benefit either. [Look intervention](main4_512_256_gaze.json) · [Multiple messages](main4_extra_messages.json)
+
+On the repeated forecast panel the further-trained world saved 0.00063 [0.00027, 0.00099] nats of late reward loss versus the completed AP1. The change in continuation loss was +0.00003 [−0.00006, 0.00013]. This further training used normal world losses independent of the actor gradients. [Drift](main4_drift_outcomes.json)
+
+### Sharp detail versus the availability of a second computation
+
+On the same 474 held-out single-life moments, replacing each current sharp observation with the degraded view at the same address changed the preferred command in 0.46% of cases for the packed policy, 0.61% for carry, 0.43% for split and 0.44% for after only. Rates are expectations across 49 choices at one moment. The complete before-only control was invariant. No reliable demonstration log likelihood benefit of full detail emerged for any of the four primary policies. For carry the change was −0.00024 [−0.00086, +0.00039] nats. Two independently chosen sharp locations yielded different commands at 1.91% on that policy. Compare that with the 17.14% of changes between provisional and final choices in the separate, persistent-world exam. Such a revision can come from further computation or an updated belief even when the choice of detail carries little weight. The samples differ. Do not subtract these percentages. [Crossing belief with the visual path](main4_acuity_256.json)
+
+The original crop scores were reproduced exactly on replay. Two different mixed-precision batch layouts had maximum logit discrepancy 0.0625. The resulting change in the estimated value of sharpness on carry was −0.000014 [−0.000070, +0.000042] nats. The main log score conclusion does not depend on treating near-tied argmax choices as hard evidence.
+
+**Live precision check.** I excluded the fine-only shortcut after [a trained preflight failure](REPLICATION.md#precision-and-live-sizing). Across all eight deployed variants, sixteen held-out streams and 72 observations each, pre-look proposals, policy logits, temporal keys, cached tensors and stored hidden features then matched the full recomputation exactly in the original layout. This covers 9,216 policy steps, with the actual commands forced in order to compare states. [Verified result](main4_live_verification.json)
+
+### What the older scores represent
+
+I reproduced the [earlier recorded actions](HISTORY.md) in the current simulator on all 320 older starting maps under each original environment tape. Each observed reward, end, achievement, tool opportunity and tool outcome matched. The three-fit ensemble's discounted 10.724 is 12.605 undiscounted. The first 320 games of the one-token revision study score 4.907 discounted and 5.603 undiscounted. They can serve as separate references on those tapes. Their amounts cannot be subtracted directly from the current 256-start test. [Original tapes reconstructed](archived_controls.json)

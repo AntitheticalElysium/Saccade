@@ -1,9 +1,7 @@
-"""An optional genuine Classic rollout with a single pre-crop physical pass.
+"""Classic rollout with the trained layout and a full causal reference.
 
-The unmodified AP1 store reads the earlier sensory tape. For a pre/post
-decision only nine fine tokens need recomputation after fixation. They
-replace the masked placeholders before the first and only commit. A
-literal second whole pass is the causal reference.
+After trained GPU calibration the nine-token shortcut is diagnostic only.
+During scoring the full observed frame precedes the single actual commit.
 """
 
 from context import M, torch, F, GR
@@ -196,7 +194,7 @@ class Player(Agent):
         ledger.t += 1
 
     @torch.no_grad()
-    def advance(self, rgb, reward, done, pos, forced=None, fixation=None, verify=False, whole=False, sample=True):
+    def advance(self, rgb, reward, done, pos, forced=None, fixation=None, verify=False, whole=True, sample=True):
         t, dev = self.clock, self.device
         assert self.st.t == t + 8
         c = dict(
@@ -238,7 +236,15 @@ class Player(Agent):
             layers, cond = [], None
         seen = self._seen(c, codes, there, self.pred, layers, cond)
         offered = self._offer(seen)
-        if need:
+        # The packed actor was trained as a single SDPA. A different
+        # kernel shape can move the provisional activations in bfloat16.
+        # Run its original mask with only placeholders available. Discard
+        # the dummy second state. The factual first state is compared
+        # against this saved proposal after acquisition.
+        native_packed = whole and self.motor.kind == "packed"
+        if native_packed:
+            plan = self.motor.decide(self.f, seen, offered, self.own).plan
+        elif need:
             first = self.motor.prepare(self.f, seen, offered, self.own)
             plan = first[0]
         ix = (
@@ -257,19 +263,21 @@ class Player(Agent):
         )
         codes, there = self.current(sense, c, body)
         seen = self._seen(c, codes, there, body, layers, cond)
-        if need:
+        if need and not native_packed:
             after, past = self.motor.complete(self.f, seen, offered, first, self.own)
             seed = first[0] if CONFIG[self.motor.kind][1] == "residual" else after
             logits = self.motor.out(self.motor.norm(seed[:, :, 0] + self.motor.correct(after[:, :, 0]))).float()
         else:
             q = self.motor.decide(self.f, seen, offered, self.own)
             logits, past = q.logits, q.memory
+            if native_packed:
+                torch.testing.assert_close(q.plan, plan, atol=0.0, rtol=0.0)
         if verify:
             (direct, refcache, refcond), reference = self.full(c, parts, fix, mem)
             match = self._seen(c, codes, there, body, direct, refcond)
             answer = self.motor.decide(self.f, match, offered, self.own)
             delta = float((answer.logits - logits).abs().max())
-            initial = 0 if not need else float((answer.plan - first[0]).abs().max())
+            initial = 0 if not need else float((answer.plan - plan).abs().max())
             layers_max = max(
                 float((x.float() - z.float()).abs().max())
                 for k, (chunk1, chunk2) in enumerate(zip(layers, direct))

@@ -1,0 +1,83 @@
+{
+ "label_count": 423663,
+ "restored": {
+  "parent": "fb123b3d5fbe3336b2540bf06ba9ed1f4cdcd1e2bb433c50cb6c2233d89fea93",
+  "turn": 1250,
+  "proof": {
+   "model": "ebaad06728ab132a3b4080c4532fd6520a8a602b0100fcedbec0eda44f14f48f",
+   "carry": "589cecea5ee80b039ba9360da23d9e21688eefe28c29209ea311f71faa1c8ea1",
+   "cache": "d3e7daa5d7737234d51fa98b7cb991bffae18ddbdbad1b5fb46d21b0b8531a87",
+   "record": "c1caecfb844d3fb89f0828a8ad1a50f920c923cc35511292c6c18610f10bce42",
+   "streams": "6c50b2f112c03208ee192aaf20f9091fd2868fe038a576792e01bff3dc7cad6b",
+   "rng": "fb037fc321bdf8e0d31bb7c8f4d77c27726892534d47819cbd543de65b388d4c",
+   "opt": "454bdca24f9d51c23058739afd140282ba745c99f8c0a827740dc4b2ffdb249e",
+   "fixation_controller": "c962cb56bded8e0778b974c5d6c5edf8c5152f848d23e7064e4a136789c0eeea",
+   "place": "11492cb4a2a97b1a7a65305c3b703b922c836d171a97794613fdeba8d4396013",
+   "actor": "c089b03798a75b47ed81202963bc9014b6d1a01c50432370e2e9817c323a567b"
+  },
+  "labels": 423663,
+  "tape": "36bb7f96800a046a908a5cd4be348be458b619b07b51e8c73a335e0f964852f7",
+  "lessons": "9d1ed891eae736809ef459fb4095c5e984b9a614f89571ee3a7e5c7e94c1ae86",
+  "init": 1226,
+  "utc": "2026-12-27T09:53:03+00:00",
+  "eye": [
+   101920,
+   6333,
+   0
+  ],
+  "code": {
+   "artifacts/experiments/20261227_aw1_refinement/context.py": "96fc374fc193e7e239cf8c804ccc5c148f4c68a8b087c559cff56bd5bd660742",
+   "artifacts/experiments/20261227_aw1_refinement/lessons.py": "7c7866b57a44ea38836138266548e024a1cc331bf6ede987b8acc2cc5a1830d7",
+   "artifacts/experiments/20261227_aw1_refinement/policy.py": "072c28360bbea65e5d2915b967cf0ad3bb7481449604fa1c8b85ab2ac40a4b15",
+   "artifacts/experiments/20261227_aw1_refinement/stage.py": "ea58a9aaeb4ba44f355480c66598cdccd27742a9388830ac916d2e2af9d18d50",
+   "artifacts/experiments/20261226_motor_and_eye/stream.py": "4e0f925f9c79af5573219d9ca68caa25e29f0135099ae95259cd01d85fc2965f",
+   "artifacts/experiments/20261226_motor_and_eye/course.py": "c0e40218c08c88dd5d3767ebe4b1a70bdd553b47da20fd30d1994ae20fdfee7b",
+   "artifacts/experiments/20261226_motor_and_eye/awake.py": "05dc39ce1d80714a57b5a1427856df9bfd140a1d3eb7874d54e7c31dade0a8f1",
+   "artifacts/experiments/20261227_ap1_shared/arm/craftax/saccade/watch.py": "accef5856988597b6a01fdad0508e65faeb20fe6e2e4f0bd9406baf7662a5fb5",
+   "artifacts/experiments/20261227_ap1_shared/arm/craftax/saccade/motor.py": "0139579d54507da92bf5a5e6bcfcbb1134826eedc921eaf63ac1b98e75c1dc2b"
+  },
+  "streams": [
+   0,
+   1,
+   2,
+   3,
+   8,
+   9,
+   10,
+   11
+  ],
+  "available": 2406
+ },
+ "actors": [
+  "packed",
+  "carry",
+  "split",
+  "late",
+  "parallel",
+  "carry_direct",
+  "split_skip",
+  "early"
+ ],
+ "model": "d6cdda3db2a42017539ae6ea3ecb9770d49c0e382358e58f6d2ad9d2d4c66ab4",
+ "recovery": "d70b3ca177d208bb172331fa98fcdd123093229812aa4b92ac4c00a90687f443",
+ "visits": [
+  1,
+  2,
+  129,
+  257,
+  385,
+  513,
+  641,
+  769,
+  897,
+  1025,
+  1153
+ ],
+ "training_dates": [
+  "2026-12-27T06:57:48+00:00",
+  "2026-12-27T09:51:24+00:00"
+ ],
+ "memory": 2815,
+ "duration_seconds": 10296.183072853397,
+ "median_step": 6.793838637502631
+}

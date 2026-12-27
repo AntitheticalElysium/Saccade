@@ -32,7 +32,7 @@ It is what the world already does, turned round. The world hides the look and fo
                              │
  5 FILE            this moment goes under that place, with Mamba's belief beside it
                              │
- 6 SETTLE          when the stretch is over: what its end revealed is carried back along it, and it asks once more. Then its places are final
+ 6 SETTLE          when the stretch is over: what its end revealed is carried back along the last 128 steps. Older places are final
 ```
 
 - **The world never draws a picture from a place refined by that same picture:** it would be told the answer. Hence the order.
@@ -77,13 +77,14 @@ With exact movement it stays within 3 cm. Whether a recorded movement that drift
 | | Small mazes | Large mazes |
 |---|---:|---:|
 | Files each moment at once, for good | 40% | 17% |
-| Carries back what a stretch's end revealed (closed form, costs nothing) | 49% | 23% |
-| **... and its last two stretches ask once more** | **54%** | **28%** |
-| Any old stretches ask once more, instead of the last ones | 50% | 28% |
+| **Carries back what a stretch's end revealed, over the last 128 steps** | **49%** | **23%** |
+| ... and lets those 128 steps ask the memory once more | 54% | 28% |
+| ... or any two older stretches, instead | 50% | 28% |
 
+- **I'd start with carrying back alone.** It is a closed form and costs nothing. To ask once more, Mamba would have to live those steps a second time; the checkpoints can tell whether that is worth it.
 - **Old memories needn't move.** Repairing the last 128 steps does as well as living any part of the past again. So the agreed rule holds, after a short delay: a moment's place is worked out while it is fresh, then left alone.
 - **It resembles the brain's replay.** Right after a run, rats replay their path backwards from where they are, even after a single lap ([Foster & Wilson 2006](https://doi.org/10.1038/nature04587)). In the model of [Evans & Burgess (2019)](https://papers.neurips.cc/paper_files/paper/2019/file/aa68c75c4a77c87f97fb686b2f068676-Paper.pdf), replay is what corrects the map, and such backward sequences come out by themselves.
-- **What it costs:** its doubt gets too small (32% of the time inside its own 68% ring, against 53% without). It never trained with settling; whether it learns to be honest again when it does is open. Codex finds the same gain and the same flaw on other readings.
+- **What it costs:** its doubt gets too small: inside its own 68% ring 43% of the time when it carries back, 32% when it also asks once more, 53% with neither. It never trained with settling; whether it learns to be honest again when it does is open. Codex finds the same gain and the same flaw on other readings.
 
 ## 5. How far is what I see?
 
@@ -127,7 +128,7 @@ Then what emerged by itself: several guesses where two places look alike; being 
 ## 8. Where I'm least sure
 
 1. **Mamba as the judge.** Tonight's judge was a small recurrent network of 64 units, trained for nothing else. Whether Mamba learns it beside its other lessons is untested. If it can't, that small network is there.
-2. **Large mazes.** 28% within 25 cm and 59% within 50 cm, even settled.
+2. **Large mazes.** 23% within 25 cm and 47% within 50 cm, even when what an end reveals is carried back.
 3. **Distances estimated by the eye,** when looks and distances are learned at the same time as the place.
 4. **The world's patience.** At 25 cm off, today's agent draws the next picture with 2.2 times the error. One that grows up with doubt may cope better, or may learn to ignore its memory.
 5. **The first hours.** The eye is untrained then. Codex's small test with an untrained eye gained little (2.1 to 1.6 m).

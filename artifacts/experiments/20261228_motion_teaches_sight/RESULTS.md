@@ -6,7 +6,7 @@ A small module alone, no world model: 480 training mazes, the looks as the maze 
 ## In short
 1. **Yes, movement teaches sight.** Over 1,000 steps on a poor sense of movement, the agent stays 0.55 m off instead of 1.69 m, and no longer drifts away. With exact movement it leaves a right place alone (3 cm).
 2. **Its sight isn't what limits it, its map is.** With memories filed where it truly was, it stays within 0.21 m. Its own were filed while it was drifting, and stay there. If memories are final at once, even a perfect recogniser does no better than this.
-3. **Memories that settle first make a better map.** If what a stretch's end revealed is carried back, and the last two stretches ask once more, 40% → 54% of old memories lie within 25 cm in small mazes and 17% → 28% in large ones, with nothing retrained. Moving older ones adds nothing.
+3. **Memories that settle first make a better map.** With what a stretch's end revealed carried back over the last 128 steps, which costs nothing, old memories within 25 cm go from 40% to 49% in small mazes and from 17% to 23% in large ones; to 54% and 28% if those steps also ask once more. Nothing was retrained. Repairing older ones adds nothing.
 
 ## The marks
 
@@ -36,9 +36,9 @@ A small module alone, no world model: 480 training mazes, the looks as the maze 
 | **+ the last two stretches ask once more** | **54 / 89%** | **28 / 59%** |
 | + any two old stretches ask once more, instead | 50 / 85% | 28 / 58% |
 
-Asking once more adds 5.5 points [2.6, 8.3] to carrying back alone. How far off it is in absolute terms hardly moves (0.41 → 0.39 m, 1.00 → 0.89 m): what improves is how well the memories agree with each other, and that is what recall needs.
+Carrying back alone brings 7.0 points [5.5, 8.6], and asking once more 5.5 [2.6, 8.3] on top. In the agent the second isn't cheap: the judge is Mamba, which would have to live those steps again. So [PLACE.md](../../../saccade/design/PLACE.md) starts with the first. How far off it is in absolute terms hardly moves (0.41 → 0.39 m, 1.00 → 0.89 m): what improves is how well the memories agree with each other, and that is what recall needs.
 
-**The flaw:** its doubt gets too small, 32% of the time inside its own 68% ring against 53% without. It never trained with settling. Codex, who repeated the idea on readings of its own (the right memory in the right cell, 38% → 47%), sees the same.
+**The flaw:** its doubt gets too small: inside its own 68% ring 53% of the time with neither, 43% when it carries back, 32% when it also asks once more. It never trained with settling. Codex, who repeated the idea on readings of its own (the right memory in the right cell, 38% → 47%), sees the same.
 
 ## What the looks add
 Two thirds of what recognition brings comes from the shape of the place, one third from how it looks. So distances matter: with distances guessed from pictures, Codex finds the same module 0.66 m off instead of 0.50.

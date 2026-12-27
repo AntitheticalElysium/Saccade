@@ -9,7 +9,19 @@ if __name__ == "__main__":
     quiet.start()
     where = Path(__file__).resolve().parent.parent / "20261228_camera_world"
     sys.path.insert(0, str(where))
-    allowed = {"instant", "exercise_time", "price", "budget", "speed_test", "stream_check", "end_check"}
+    allowed = {
+        "recover",
+        "pilot",
+        "judge",
+        "instant",
+        "active",
+        "exercise_time",
+        "price",
+        "budget",
+        "speed_test",
+        "stream_check",
+        "end_check",
+    }
     k = sys.argv.pop(1)
     assert k in allowed
     runpy.run_path(str(where / (k + ".py")), run_name="__main__")

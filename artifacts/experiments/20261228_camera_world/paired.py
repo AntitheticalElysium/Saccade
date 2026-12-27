@@ -45,7 +45,19 @@ def score():
 
     learners = [
         a
-        for a in ("pilot", "adapt", "adaptblind", "expected", "expectedblind", "expectedlow")
+        for a in (
+            "pilot",
+            "adapt",
+            "adaptblind",
+            "expected",
+            "expectedblind",
+            "expectedlow",
+            "instrument",
+            "instrumentblind",
+            "lagged",
+            "laggedblind",
+            "laggedexchange",
+        )
         if (ROOT / (a + "-intact.npz")).exists()
     ]
     data = {
@@ -73,6 +85,14 @@ def score():
                     score_detail[z] = np.exp(ci(x[z])).tolist()
             if tag + "blind" in data and k in data[tag + "blind"]:
                 score_detail["versus_neutral"] = pair(x, data[tag + "blind"][k])
+            for ref in ("expected", "instrument", "laggedexchange"):
+                if (
+                    ref != tag
+                    and ref in data
+                    and k in data[ref]
+                    and tag in ("expectedlow", "instrument", "lagged")
+                ):
+                    score_detail["versus_" + ref] = pair(x, data[ref][k])
             for control, ref in [
                 ("count", "count" if k == "intact" else "clean_count"),
                 ("shifted", "wrong" if k == "intact" else "clean_wrong"),

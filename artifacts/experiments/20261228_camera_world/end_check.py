@@ -139,7 +139,7 @@ def init(path, seed, use_pilot):
     return net, cfg, book, streams, eye, opt
 
 
-def chronology_step(net, book, ctrl, opt, cfg, streams, sensor, raw, SZ, idx, flavor):
+def chronology_step(net, book, ctrl, opt, cfg, streams, sensor, raw, SZ, idx, flavor, frames=None):
     place = book["store"]
     fields = net.denoiser.place.fields
     cache = book["cache"]
@@ -163,7 +163,9 @@ def chronology_step(net, book, ctrl, opt, cfg, streams, sensor, raw, SZ, idx, fl
         served = (*book["carry"][:-1], past)
     with torch.no_grad(), sensor.watch(), bundle.use(skip_loss=True):
         sensor.init(dict(chunk), ref, book, idx * 1000)
-        ctrl.prepare(chunk, streams, served, cache, book["record"], SZ * 16 * idx, idx)
+        ctrl.prepare(
+            chunk, streams, served, cache, book["record"], SZ * 16 * idx if frames is None else frames, idx
+        )
         if sensor.now:
             assert sensor.now == SZ
             sensor.close(chunk)
@@ -312,6 +314,7 @@ def run(name, length=64, number=16, warm=4, flavor="basic", phase="full"):
             patch.object(S, "prepare", coherent()),
         ):
             for i in range(number):
+                t_collect = time.monotonic()
                 if i % 8 == 0:
                     gc.collect()
                 torch.cuda.synchronize()
@@ -321,6 +324,7 @@ def run(name, length=64, number=16, warm=4, flavor="basic", phase="full"):
                 torch.cuda.synchronize()
                 st.update(
                     seconds=time.monotonic() - time0,
+                    collect=time0 - t_collect,
                     peak=torch.cuda.max_memory_allocated() / 2**30,
                     held=torch.cuda.memory_allocated() / 2**30,
                     reserved=torch.cuda.max_memory_reserved() / 2**30,

@@ -27,3 +27,5 @@ The [expanded rehearsal](dry_2_expanded.json) also covered two separate calls to
 ## Checking what passes between the two decisions
 
 A separate [test of the handoff](HANDOFF.md) preserves the activated early state used by the classifier while substituting fresh seeds in the second pass. With a disposable policy it reproduced the main examiner exactly for all four actors. Replaying queries from the empty-memory pass had **zero** effect before the connections from the query's state were opened. After giving those projections nonzero values, the same intervention moved the maximum action logit by 0.043 to 0.054 across the four actors. The cast to dense scores alone had an effect below 0.0009. [Numerical controls](handoff_fixture.json)
+
+For the [sensory pathways](EVIDENCE.md) the independent CPU replay agreed with the carried motor's original sharp and degraded sweeps to within 0.00000036 on two test frames. With nonzero sensitivity readouts, all four controllers responded to both of the possible paths from the crop. The before-only policy remained exactly invariant to both paths, across all 49 alternatives. [Two-path tests](acuity_fixture.json)

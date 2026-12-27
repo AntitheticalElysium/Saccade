@@ -117,6 +117,8 @@ def get_info(net):
         outputs["prior_cov"] = ctx.sigma
         outputs["depth"] = ctx.blocks[0].d
         outputs["weight"] = ctx.blocks[0].gate
+        if hasattr(ctx.blocks[0], "factor"):
+            outputs["factor"] = ctx.blocks[0].factor
         outputs["picture"] = out[0][:, 8:].float()
 
     h = net.denoiser.register_forward_hook(see)
@@ -172,7 +174,7 @@ def run(label, options):
                         )
                     c = actual(data(i), moved, u, ids, i)
                     with contextlib.ExitStack() as stack:
-                        if tag == "wrong":
+                        if tag.endswith("wrong"):
                             stack.enter_context(patch.object(S, "prepare", unpair(S.prepare)))
                         q = stack.enter_context(get_info(m))
                         A.step(

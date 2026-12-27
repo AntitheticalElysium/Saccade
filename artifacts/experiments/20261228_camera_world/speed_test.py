@@ -13,6 +13,8 @@ import torch
 import exercise_time as A
 from runtime import TR, check
 import replay
+import keep
+import bundle
 import pool
 from local import Camera
 
@@ -51,13 +53,19 @@ def run(label):
                 part["lr"] = 0.0
             ref = {}
             for mode in (
-                ("reference", "pool", "end")
+                ("reference", "bundle", "keep", "end")
+                if "extra" in label
+                else ("reference", "pool", "end")
                 if "pool" in label
                 else ("reference", "replay", "verify", "share", "end")
             ):
                 model.load_state_dict(init)
                 torch.cuda.reset_peak_memory_stats()
                 with contextlib.ExitStack() as stack:
+                    if mode == "bundle":
+                        stack.enter_context(bundle.use())
+                    if mode == "keep":
+                        stack.enter_context(keep.projections())
                     if mode == "pool":
                         stack.enter_context(pool.shared())
                         stack.enter_context(replay.use(shared=True))

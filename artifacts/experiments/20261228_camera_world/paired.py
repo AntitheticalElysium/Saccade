@@ -1,0 +1,92 @@
+"""Compare coordinate and score effects over independent complete mazes."""
+
+from pathlib import Path
+import numpy as np
+import json
+from judge import TESTS, ROOT, eligible, records, addresses, rebase, ci, ratios, bootratio
+
+HOME = Path(__file__).resolve().parent
+
+
+def score():
+    truth = records()["pose"].numpy()
+    frame = rebase(truth, truth[:, :1])
+    _, edge, m, t, src, cell, target = eligible()
+    order = np.lexsort((cell, src, edge))
+    latest = np.full(len(m), -1)
+    latest[edge[order]] = order
+    valid = latest >= 0
+
+    def group(arr):
+        return np.bincount(m, weights=arr * valid, minlength=24)
+
+    denom = group(valid)
+    table = {}
+
+    def load(label, case):
+        with np.load(ROOT / (label + "-" + case + ".npz")) as f:
+            delta = np.linalg.norm(f["post"][:, 200:, :2] - frame[:, 200:, :2], axis=-1)
+            vote = addresses.project(f["sources"][latest], f["prior"][m, t], target)
+            v = dict(
+                metric=delta.mean(1),
+                g1=f["g1"][:, 1:].mean(1),
+                cell=group(f["weighted"]),
+                address=group(vote),
+                angle=np.mean(
+                    np.abs(np.angle(np.exp(1j * (f["post"][:, 200:, 2] - frame[:, 200:, 2])))), axis=1
+                )
+                * 180
+                / np.pi,
+            )
+            if "factor" in f:
+                for k, x in enumerate(["travel", "heading"]):
+                    v[x] = np.log(f["factor"][:, 1:, k]).mean(1)
+            return v
+
+    learners = [a for a in ("pilot", "adapt", "adaptblind") if (ROOT / (a + "-intact.npz")).exists()]
+    data = {
+        label: {k: load(label, k) for k in TESTS if (ROOT / (label + "-" + k + ".npz")).exists()}
+        for label in learners
+    }
+
+    def pair(y, x):
+        d = {"address": ratios(y["address"] - x["address"], denom)}
+        for k in ("g1", "cell"):
+            d[k] = [v - 1 for v in bootratio(y[k], x[k])]
+        for k in ("metric", "angle"):
+            d[k] = ci(y[k] - x[k])
+        return d
+
+    for tag, bank in data.items():
+        block = table[tag] = {}
+        for k in ("clean", "intact"):
+            if k not in bank:
+                continue
+            x = bank[k]
+            score_detail = block[k] = dict(versus_original=pair(x, data["pilot"][k]))
+            if "travel" in x:
+                for z in ["travel", "heading"]:
+                    score_detail[z] = np.exp(ci(x[z])).tolist()
+            if tag == "adapt" and "adaptblind" in data and k in data["adaptblind"]:
+                score_detail["versus_neutral"] = pair(x, data["adaptblind"][k])
+            for control, ref in [
+                ("count", "count" if k == "intact" else "clean_count"),
+                ("shifted", "wrong" if k == "intact" else "clean_wrong"),
+            ]:
+                if ref in bank:
+                    score_detail[control] = pair(x, bank[ref])
+            print(
+                tag,
+                k,
+                {
+                    name: np.round(v["address"], 4).tolist() if "address" in v else round(float(v[0]), 3)
+                    for name, v in score_detail.items()
+                },
+            )
+    (HOME / "within.json").write_text(
+        json.dumps(table, indent=1, allow_nan=False, default=lambda v: v.item()) + "\n"
+    )
+
+
+if __name__ == "__main__":
+    score()

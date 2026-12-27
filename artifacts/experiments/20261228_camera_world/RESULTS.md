@@ -26,3 +26,29 @@ One technical distinction matters. The sensor may be corrupted in the additional
 ## Limits of the integration
 
 This is experiment code. It has tests for the official staging arm's step sizes but is not the new training package. The learner tests use a fixed uniform tape to isolate the training path. The fully active eye has also been costed separately. The exact-geometry arm's successful restore cannot certify a new camera state. The posterior, covariance, unmodified filter history, position versions, camera-relative points and observation masks all need to survive a restart. The proposed stochastic treatment of spatial uncertainty in world retrieval has not been adopted here. The [conditional-uncertainty study](../20261228_sensed_place/PRECISION.md) uses a separately trained placement reference and an optically trained command prior. It is not an extra input to this integration. Differences on sustained learned navigation, calibrated uncertainty and the quality of worlds drawn from estimated positions remain open.
+
+## Did the learner develop this ability?
+
+[Bounded learning test](PILOT.md) · [Trainer](pilot.py) · [Model and loss history](pilot.json) · [Evaluator](judge.py) · [All paired scores](pilot_scores.json)
+
+The first controller uses the current picture to estimate the quality of the match. Before it sees the picture, its uncertainty increment depends on measured motion and a learned sensor-noise model. It ran for 1,024 updates, 524,288 observations. This is about 2% of the full AP1 exposure. The camera and all world weights start untrained. Temporal and place history are real. Eight streams are used, with two fed uncorrupted motion, six at a range of amplitudes, increasing over 205 updates. The perceptual and world losses retain the original heads, encoder rate multiplier and clipping. The maximum rate for the new camera is 0.001. The short schedule has a 100-update warm-up with cosine decay. The eye uses a fixed uniform tape. There is no actor.
+
+The comparison is paired within 24 mazes and includes exactly 2,455 genuine returns with old evidence. An eligible source was visible at least 65 steps ago and corresponds to the right surface with measured geometry. The test asks where its newest sample, filed at the location and range available to the model, actually lands **before** the returning view. The primary control withholds geometric matches. Mamba still has its associative moment reads and the denoiser still asks its usual spatial memory. This isolates localization, not the whole faculty of memory.
+
+| Instrument and spatial response | Right old sample | Mean error from the origin | G1 |
+|---|---:|---:|---:|
+| Impaired, integrate motion | 16.86% | 1.770 m | .007716 |
+| Impaired, learned correction | 20.49% | 1.218 m | .007691 |
+| Impaired, old appearance shifted | 20.33% | 1.269 m | .007694 |
+| Accurate, integrate motion | 69.16% | <.001 m | .00757 |
+| Accurate, learned correction | 54.26% | .321 m | .00758 |
+
+The geometry helped with impaired motion. The address gain was 3.63 points [2.44, 4.82]. It closed only a small part of the cost of drift. G1 fell **0.33%** [0.24, 0.42] relative to counting, and ramp-weighted errors on eligible returning cells fell **0.69%** [0.15, 1.21]. These are same-world, same-noise effects in a small trained model. G1 is a denoising loss. It is neither a screen accuracy percentage nor the reward of a policy. The latter would require AW1.
+
+**This fails the adoption check.** The cost on precise steps was 14.91 points [11.29, 18.89]. Its nominal 95% circle covered only 46% of the impaired positions. Shifting the old colors relative to the points made the estimate 5 cm worse, but the address effect was only 0.16 points [−0.58, 0.87]. This intervention leaves shape and time available. Distance accuracy was 83.1% within a factor of 1.25 on finite rays under 25 m. These checks motivate [testing a reliability read from the prior command](ADAPTIVE.md).
+
+### Memory incident
+
+Short timing tests missed an allocation failure. The first fit ran out of device memory while requesting 144 MiB in the gated MLP backward after saving update 384. There was no competing training process. I checked the implementation digests, restored the model, optimizer, Mamba state, camera trajectory, historical rows, measured path, data streams and random generators, and finished all 640 remaining updates with an allocation observer and explicit garbage collection. [Observer](recover.py) · [Record](allocations.json). In that continuation the highest allocation was 4,223 MiB and there were up to 9,492,528 visible matches. The maximum still allocated after returning from a step was 650 MiB. This does not prove the isolated trigger.
+
+In the independent, full-width active test, a similar failure recurred at the eighth update. The revised implementation [shares temporary graph storage](pool.py) only for disjoint serialized camera calculations. Every returned result and gradient is copied out and every backward recomputes from separate immutable inputs. The eye retains its own storage. This is the independent-graph case in [PyTorch's CUDA graph documentation](https://docs.pytorch.org/docs/2.12/notes/cuda.html#sharing-memory-across-captures). The [result and derivative comparisons](pool_check.json) passed, and the corresponding active test continued past the failure without reducing streams or truncating training. Keep a longer stress check and a real recovery checkpoint before committing to a full run.

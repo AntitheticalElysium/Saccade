@@ -583,7 +583,7 @@ missions. It is the lifetime judge's protocol with natural changes instead of ed
     - the Moon brings a black sky, hard shadows, 1/6 g and two-week nights.
   - **Fixed across worlds:** the task family (stay powered, reach places, gather samples, avoid traps) and the
     sensors, so competence stays comparable.
-  - **The body:** a simple rover we design. No arms or legs until a real platform supports them. Each mission adds a
+  - **The body:** JPL's Open Source Rover, in simulation (22 December; [EMBODIED.md](EMBODIED.md#the-rover)). No arms or legs until a real platform supports them. Each mission adds a
     few changes its environment justifies, for example:
     - headlights on the Moon (VIPER);
     - a radioisotope source instead of solar on Titan, and possibly flight (Dragonfly);

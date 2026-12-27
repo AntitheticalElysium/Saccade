@@ -1,10 +1,11 @@
 # From Craftax to a camera: Memory Maze, then the rover
 
-**For:** the user and Codex. **No maze run is scheduled.** The principles agreed on 23 December, the order and what is still open are in
+**For:** the user and Codex. The principles agreed on 23 December are in
 [PROPOSAL.md](../../artifacts/experiments/20261222_shift_audit/PROPOSAL.md); what Craftax gave for free is in
 [AUDIT.md](../../artifacts/experiments/20261222_shift_audit/AUDIT.md). This document says how the arm is built.
-**Status, 23 December:** the 3D memory, the direction and the new inputs are built in an arm (`artifacts/experiments/20261222_maze_3d`). It hasn't been trained. The
-rover has a body that drives. `saccade/` is unchanged by either; each part moves there only once its test passes.
+**Status, 27 December:** the 3D memory was trained in full on the mazes and holds: without it, places unseen for 65 steps or more are redrawn with 249% more error
+([RESULTS](../../artifacts/experiments/20261222_maze_3d/RESULTS.md), 24 December). The one way of asking has been tried there on top of it, to two fifths of a training ([RESULTS](../../artifacts/experiments/20261225_grown_together/RESULTS.md)). The rover
+has a body that drives, and no mission, senses in Saccade, or data yet. `saccade/` is unchanged by all this; each part moves there only once its test passes.
 
 ## The idea
 
@@ -108,19 +109,33 @@ close, the wrong wheels, a battery below zero, too much sensing); all are fixed.
 | **Image** | 63 × 63 | 126 × 126, cells of 14 pixels: the cell size becomes a setting. The coarse view stays as coarse, so the eye finally matters |
 | **Own body in view** | no | `covers`: cells that never show the world (already in the arm) |
 | **Light** | constant | sun, shadow, headlights: one lighting code per frame may not be enough |
-| **Position** | exact | exact first, then estimated. With this camera, an error of about 10 cm and 2° keeps 56% of points in their exact cell and 99.6% within one cell (Codex). Footprints then stop being optional |
+| **Position** | exact | fuzzy, and corrected ([below](#where-the-rover-is)). With this camera, an error of about 10 cm and 2° keeps 56% of points in their exact cell and 99.6% within one cell (Codex). Footprints then stop being optional |
 | **World length** | 1,000 steps | hours: 1.5 million points and about 380 MB per hour at 5 frames a second. Needs a spatial index and a bound; the clock stops telling ages apart after 5,250 frames (17 minutes) |
 | **Mission, rewards, tests** | the benchmark's | to design |
 
-**The mission must need memory.** Before any large corpus, simple controllers with no memory must fail at it.
+**The mission must need memory.** Before any large corpus, simple controllers with no memory must fail at it. The first two tried didn't need it (Codex, `20261222_rover_decision`): once a driver feels the ground for half a second,
+remembering the last trip adds nothing to its braking; and choosing the less slippery side from memory was no faster than always taking each map's better side. Memory pays when the choice comes *before* anything can be felt.
 
-## Order
+**Worlds, bodies and data** (Earth first; then Mars, the Moon and Titan, in an order still open; small changes of the body between them) are in [AGENT.md](AGENT.md#the-rover-the-user-12-16).
 
-1. AP1.5 on Craftax (running).
-2. The arm tested on the GPU, the full corpus on the user's word, then a pilot to the first checkpoint, judged. Then AP1 on the mazes.
-3. What passed moves into `saccade/`, Craftax becoming the `w = 1` case.
-4. The rover's senses and mission, with a small pilot corpus. The simple controllers first.
-5. AP1 on the rover.
+### Where the rover is
+
+**Agreed (the user, 27 December):** a position carries its doubt, and gets corrected. **Provisional:** "where am I?" is one more question to the same memory, asked at every step, with its own weights. The research behind both, in brains and robots:
+[RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).
+
+**Proposed there, awaiting the user:** a memory never says where in the world it was. It keeps what was sensed, measured from the camera, how the agent had moved, and which earlier moment it recognised. Positions are worked out from these, and worked out again when something is
+recognised, so nothing stored is ever changed. The maze arm stores world points today (`PlaceStore.point`).
+
+## Order (agreed 27 December: one run of each until there is funding)
+
+1. AP1 in Craftax on the shared memory, without a motor (Codex, ends the evening of 27 December); then its test of four motors.
+2. If that AP1 is at least level with AP1.5: the same recipe in the mazes, about 16 hours.
+3. Dreams with a moving camera: watch 500 steps, imagine the next 500.
+4. AW1 in the mazes, and the game's score.
+5. A small AL1 in the mazes.
+6. The rover: senses and mission first, with the simple controllers and a small pilot corpus; then AP1, AW1 and the real AL1.
+
+What passes moves into `saccade/`, Craftax becoming the `w = 1` case.
 
 ## The five design questions, after Codex's review
 

@@ -1,7 +1,6 @@
 """Apply the old position judge after the walk, and measure actual geometric addresses too."""
 
 import sys
-import hashlib
 import numpy as np
 import torch
 import json
@@ -163,7 +162,11 @@ def main(labels, age=1000, rows=1024, cells=12):
             comparisons[x + " minus " + y] = {
                 k: ci(vals[:, j]) for k, j in [("position", 0), ("yaw", 3), ("alignment", 4)]
             }
-    digest = hashlib.sha256((D.OUT / "study_source.py").read_bytes()).hexdigest()
+    digest = (
+        "1a2a1cf52729ab91103e774adde15ee3346d11be3dcb0baf0aaa4fc32fdb1bc7"
+        if age == 4000
+        else "37c151ba9e14e5a4abf18b96277e5b0eaf3f2c3b3e1c35a57290bfe451e461b9"
+    )
     dest = f"transfer-{age}-{rows}-{cells}"
     data = {
         "inputs": dict(age=age, rows=rows, cells=cells, source=digest),

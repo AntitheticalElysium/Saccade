@@ -102,6 +102,19 @@ def run():
         out["reset_prior"] = maxgap(with_left["prior"], isolated["prior"])
         out["reset_coarse"] = maxgap(with_left["coarse"], isolated["coarse"])
         assert max(out["reset_geometry"], out["reset_prior"], out["reset_coarse"]) < 0.0001
+        # Pack an actual final 4 observations of one walk and a fresh 4 of the next.
+        # Changing every command of the preceding world must leave the new one intact.
+        earlier = chunk(episodes, 0, 32, 4)
+        seam = chunk(episodes, 1, 0, 4, tape_id=2)
+        trial = {k: torch.cat([v, seam[k][:, 8:]], 1) for k, v in earlier.items()}
+        rival = {k: v.clone() for k, v in trial.items()}
+        rival["prev_action"][:, :12] = (rival["prev_action"][:, :12] + 1) % 6
+        rival["action"][:, :12] = (rival["action"][:, :12] + 1) % 6
+        left = test(trial)
+        right = test(rival)
+        for key in ["prior", "after", "coarse", "step"]:
+            out["packed_reset_" + key] = maxgap(left[key][:, 4:], right[key][:, 4:])
+            assert out["packed_reset_" + key] < 0.00002, out
         # The temperature/noise-level override isolates the first unobserved prediction.
         # The regular training test below restores the original levels.
     with slow(), J.training():

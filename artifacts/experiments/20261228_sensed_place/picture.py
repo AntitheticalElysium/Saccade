@@ -23,7 +23,10 @@ EDGE = "#CDDBE1"
 def create():
     scores = json.loads((H / "evidence.json").read_text())["dev"]
     f = plt.figure(figsize=(14, 8.9), facecolor=BG)
-    text = lambda x, y, t, size=10, color=INK, **extra: f.text(x, y, t, fontsize=size, color=color, **extra)
+
+    def text(x, y, t, size=10, color=INK, **extra):
+        return f.text(x, y, t, fontsize=size, color=color, **extra)
+
     text(
         0.05,
         0.940,

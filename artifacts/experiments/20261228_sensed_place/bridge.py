@@ -151,7 +151,10 @@ class Sensor(nn.Module):
         # c has no position. No extra RGB or depth channel, and no expert data.
         assert "position" not in c and c["frames"].shape[-1] == 3
         x = retina(c["frames"][:, P - 1 :]).float() / 255
-        cmd = c["prev_action"].unfold(1, 8, 1)[:, 1:].flatten(0, 1)
+        order = c["prev_action"].unfold(1, P, 1)[:, 1:]
+        # A new maze may begin anywhere in the eight command slots.
+        ids = c["world"].unfold(1, P, 1)[:, 1:]
+        cmd = order.masked_fill(ids != ids[..., -1:], -1).flatten(0, 1)
         b, t = x.shape[:2]
         left = x[:, :-1].flatten(0, 1)
         right = x[:, 1:].flatten(0, 1)
@@ -267,8 +270,7 @@ def construct():
 def training():
     # The tested training path for one 64-or-shorter microbatch. The actual
     # world and all original forecast heads are unmodified.
-    a = "        x0 = tuple(torch.cat([a, b.detach()], 1) for a, b in zip(x0fix, Pc.parts()))"
-    a = a.replace("x0fix", "Pp.parts()")
+    a = "        x0 = tuple(torch.cat([a, b.detach()], 1) for a, b in zip(Pp.parts(), Pc.parts()))"
     loss = replacement(TR.p1_losses, [(a, "        t = model._spatial.positions(t)\n" + a)])
     run = replacement(
         M.PlaceMemory.run, [("P, pos[:, prefix:], world[:, prefix:]", 'P, c["filing"], world[:, prefix:]')]

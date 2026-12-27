@@ -20,3 +20,18 @@ The calibration routine validated against the [frozen fit](CALIBRATION.md), and 
 The model in the two-state study learned with a continuously changing scale. The static test froze the producer of prediction errors, used additional trajectories for calibration and deliberately left the scale out of the developmental updates. The number of training summaries also differed. The fact that the **two worlds** give different results cannot by itself decide whether or when to activate scale.
 
 Here is a paired separating test. Use just the original 512 training walks. Fit the same scalar *after* the initial learning for both of the final worlds. Recompute the statistic at the same age, with the same uncorrected scale while collecting evidence. Take the same 96 walks and simulate the same eight levels on each. Estimate from the same number of summaries in both. At test give each world its recalibrated read. Measure the precisely sensed and impaired scores and compare to the same world's original scale. This tests how much the changing results reflect calibration conditional on a fixed world. It leaves joint weight development as a possible cause. Also check a publication time appropriate to the longer half. Do not change the price forecast to assume an untested calibration cadence is free.
+
+## Separating the data source from the changed training
+
+I instead measured each producer at a stationary point. Keep the weights it already has. Replay 96 TRAIN walks that the learner has already trained on, fit on precisely the same movements and evaluate each frozen model. This eliminates a concern about needing extra training maps to teach the simpler calibration. The results are paired within each world model.
+
+| Learner and calibration | Drift, change versus counting | Precise, change versus counting |
+|---|---:|---:|
+| Original joint learner, extra 96 TRAIN walks for fitting | +3.87 [2.23, 5.59] | −2.16 [−4.04, −0.69] |
+| Original learner, 96 reused TRAIN walks | +3.79 [2.14, 5.50] | −2.24 [−4.11, −0.73] |
+| Learning alongside an active calibration, served as learned | +1.91 [−0.45, 4.24] | −6.64 [−9.49, −3.98] |
+| Same active-calibration learner, stationary fit on 96 reused walks | +2.61 [0.07, 5.09] | −6.97 [−9.84, −4.25] |
+
+A late fit on the original learner worked almost identically on extra or reused games. On the other learner, replacing its final calibration did not cure the problem. This locates a difference in what developed with the scale **active**. It does not distinguish immaturity of the movement head, adaptation to the initial low scales, changing ranges, loss balance or an effect of the particular short schedule. On the original learner the extra exposure cost 57.33 s, including model setup after program entry. [Fit on earlier games](retune-pilot.json) · [The same games on the second learner](retune-online.json) · [Shared evaluator](retune.py) · [Paired estimates](within.json) · [Time](fit_cost.json).
+
+I would let the sensor, the physical camera update and the three reads learn from the first step. Fit the **one scalar confidence adjustment** at a stationary checkpoint and compare its effect at that same checkpoint before serving. This is an engineering recommendation based on repeated observation *within* one run. Its effect on training after that point has to be measured. There is no support here for permanently freezing the camera or introducing a second world model.

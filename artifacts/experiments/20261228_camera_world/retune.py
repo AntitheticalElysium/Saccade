@@ -53,7 +53,12 @@ if __name__ == "__main__":
             tic = time.monotonic()
             R.variants.replacement(scale.prepare, [("[1024:1120]", "[400:496]")])()
             scale.fit()
-            print("recompute and fit seconds", time.monotonic() - tic)
+            seconds = time.monotonic() - tic
+            out = HERE / ("fit_cost.json" if name == "pilot" else "alternate_fit_cost.json")
+            out.write_text(
+                json.dumps(dict(model=name, seconds=seconds, worlds=96, blocks=1440), indent=1) + "\n"
+            )
+            print("recompute and fit seconds", seconds)
         elif task == "test":
             with instrument.rename(name, "recal"):
                 J.run(name, ["intact", "clean"])

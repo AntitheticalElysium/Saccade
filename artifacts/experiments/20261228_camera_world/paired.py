@@ -68,6 +68,8 @@ def score():
             "pilotoffset",
             "online",
             "onlinefixed",
+            "pilotrecal",
+            "onlinerecal",
             "onlineinfo",
             "pilotscaledinfo",
         )
@@ -122,6 +124,10 @@ def score():
                 target = "online" if tag.startswith("online") else "pilotscaled"
                 score_detail["versus_unmodified"] = pair(x, data[target][k])
                 score_detail["raw_motion"] = pair(x, data[target]["clean_count" if k == "clean" else "count"])
+            if tag in ("pilotrecal", "onlinerecal"):
+                ref = "online" if tag == "onlinerecal" else "pilotscaled"
+                score_detail["versus_distinct_or_recent"] = pair(x, data[ref][k])
+                score_detail["raw_motion"] = pair(x, data[ref]["clean_count" if k == "clean" else "count"])
             if tag == "pilotscaled":
                 for suffix in ("fixed", "offset"):
                     ref = "pilot" + suffix

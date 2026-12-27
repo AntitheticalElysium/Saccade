@@ -74,15 +74,17 @@ def result(flavor="rapid", label="trial", prefix="holdout", path="camera_cost"):
     cold_overhead = max(
         0.0, sum(r["seconds"] for r in bootstrap["times"][:152]) - 152 * read(phases["learn"])["mean"]
     )
-    camera = read("monitor_scaled" if (HERE/"monitor_scaled.json").exists() else "camera_monitor")
+    camera = read("monitor_scaled" if (HERE / "monitor_scaled.json").exists() else "camera_monitor")
     serving = read("camera_release")
     assert camera["episodes"] == serving["episodes"] == 48 and camera["windows"] == 2000
     assert serving["result"]["census"]["kept"] == 720
     parent = json.loads((HERE.parent / "20261228_maze_clock/time_budget.json").read_text())["pricing"]
     # Existing diagnostic, loading and save estimates come from an actual 160-step run.
     # Add measured private camera save, without discount for any overlap.
-    restart = read("recovery_" + flavor)
-    assert all(restart["load"].values()) and all(restart["trace"].values())
+    restart = read("stable_recovery_" + flavor)
+    assert (
+        all(restart["load"].values()) and all(restart["trace"].values()) and all(restart["endpoint"].values())
+    )
     expenses = dict(
         grade=camera["seconds"],
         release=serving["seconds"],
@@ -96,12 +98,27 @@ def result(flavor="rapid", label="trial", prefix="holdout", path="camera_cost"):
         + parent["startup"]
         + cold_overhead
     )
+    price_file = HERE / "fit_cost.json"
+    assert price_file.exists(), (
+        "Measure the cost of a separate stationary fit before estimating the camera run."
+    )
+    rate = json.loads(price_file.read_text())["seconds"]
+    expenses["one_calibration"] = rate
     book = dict(charges=expenses, forecasts={})
+    assert flavor == "rapid"
+    # The original attempted cache is an observed pass through the
+    # unmodified projections. Leave its trial name (and no-op) visible.
+    assert read("rated256_retained_counts") == dict(fresh=0, repeated=0)
     for name, pair in [
-        ("screen", ("rated64_" + flavor, "rated256_" + flavor)),
+        ("earlier_before_ordering", ("rated64_retained", "rated256_retained")),
+        ("screen", ("rated64_rapid", "rated256_rapid")),
         ("other", (prefix + "_short", prefix + "_long")),
     ]:
         bill = price(phases, *pair, stages, extra)
+        bill["plus_one_calibration"] = (bill["seconds"] + rate) / 3600
+        bill["plus_ten_calibrations"] = (bill["seconds"] + 10 * rate) / 3600
+        bill["one_plus_slow_5"] = bill["slower5"] + rate / 3600
+        bill["ten_plus_slow_5"] = bill["slower5"] + 10 * rate / 3600
         book["forecasts"][name] = bill
         print(name, bill["hours"], bill["critical_slowdown"], bill["slower5"], bill["slack_s"])
     print(expenses)

@@ -32,12 +32,18 @@ class Down(torch.autograd.Function):
 
 @contextlib.contextmanager
 def projections():
-    original = M.checkpoint
+    # variants.replacement constructs a private globals dictionary for
+    # the staged Denoiser.forward. Bind the symbol that executes the call.
+    namespace = M.Denoiser.forward.__globals__
+    original = namespace["checkpoint"]
+    assert original is M.checkpoint
+    invoked = []
 
     def call(work, *args, **kw):
         defaults = getattr(work, "__defaults__", None)
         if not (defaults and isinstance(defaults[0], M.Block)):
             return original(work, *args, **kw)
+        invoked.append(1)
         block = defaults[0]
         slot = []
 
@@ -50,5 +56,10 @@ def projections():
 
         return original(saved, *args, **kw)
 
-    with patch.object(M, "checkpoint", call):
+    namespace["checkpoint"] = call
+    try:
         yield
+        if not invoked:
+            raise RuntimeError("No checkpointed layer used the cache")
+    finally:
+        namespace["checkpoint"] = original

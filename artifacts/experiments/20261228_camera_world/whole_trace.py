@@ -19,7 +19,7 @@ def run(label, n, steps, kind):
     step = E.chronology_step
 
     def past(*args):
-        if args[8] == n - 1:
+        if args[9] == n - 1:
             torch.cuda.synchronize()
             trace.start()
             result = step(*args)

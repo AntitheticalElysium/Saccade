@@ -80,9 +80,15 @@ def optical(neutral=False):
         self.u = self.untouched
         try:
             for index, (x, p, _, _, gate, extra) in enumerate(self.recorded[0]):
-                then = torch.cat([self.a[:, None], x[:, :-1]], 1)
-                spread = torch.cat([self.h.covariance[:, None], p[:, :-1]], 1)
-                mean, var = prior(self.read, then, spread, self.u, self.first)
+                # Publication is under no_grad. Keep the ordinary before-view
+                # supervision's graph while reconstructing the causal prior
+                # from the differentiable previous posterior in a training pass.
+                with torch.set_grad_enabled(x.requires_grad or p.requires_grad):
+                    then = torch.cat([self.a[:, None], x[:, :-1]], 1)
+                    spread = torch.cat([self.h.covariance[:, None], p[:, :-1]], 1)
+                    mean, var = prior(self.read, then, spread, self.u, self.first)
+                assert not x.requires_grad or mean.requires_grad
+                assert not p.requires_grad or var.requires_grad
                 self.recorded[0][index] = (x, p, mean, var, gate, extra)
             return commit(self, t)
         finally:

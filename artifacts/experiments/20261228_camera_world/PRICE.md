@@ -1,6 +1,6 @@
 # Price of the learned-camera experiment
 
-**Under thirteen hours on measured rates, with little margin.** The most complete timing sample projects 12 h 51 min with one calibration. [Interactive schedule](clock.html). This is for a 25.6 million observation AP1.6 with three memory queries and learned RGB range, including uncertainty from earlier movements. It is a projection from short real-device runs. No full training was launched. The [separate 11 h 29–31 result](../20261228_maze_clock/RESULTS.md) uses the previous simulator geometry. It cannot be used as the price of the proposed camera.
+**Under thirteen hours on measured rates, with little margin.** The final measured configuration projects **12 h 38 min** with one calibration. See [the selected setup](#selected-timing) below. [Interactive schedule](clock.html). This is for a 25.6 million observation AP1.6 with three memory queries and learned RGB range, including uncertainty from earlier movements. It is a projection from short real-device runs. No full training was launched. The [separate 11 h 29–31 result](../20261228_maze_clock/RESULTS.md) uses the previous simulator geometry. It cannot be used as the price of the proposed camera.
 
 [All charges](camera_cost.json) · [Calculator](budget.py) · [Input and implementation checks](GAZE.md) · [Restart](RESTORE.md)
 
@@ -27,7 +27,7 @@ Other expenses in seconds include a [full visual monitor](monitor_scaled.json) a
 
 These are two schedules on one RTX 3060 Laptop GPU. They are not an interval on completion time. The compiled device cache was warm. The reset-cycle stress sample below includes more timing variation. No restart, a different thermal environment, missing files or competing GPU jobs were priced. With all ten calibrations the slower of these first two observations has room for only **0.98%** slower updates. The latest result on turning calibration on during continued learning should decide whether repeated fitting is useful. The extra signed travel experiment, a separate frozen judge, scientific interventions and AW1 are not in this projection.
 
-The [active observer](scaled_live.py) holds the scores issued by the previous completed interval. Its gain is passed as an input both to graph forward and to the matching derivative. The two [independent holdout samples](holdout_short.json) and [long sample](holdout_long.json) used the final fixed-order protection and no optional retained projection. The peak in the full bootstrap was 4.39 GiB allocated. Reserved device memory can be higher. The script uses the controller's ordinary settings for work counting. For short observations label teaching starts at a different point to measure its various phases without consuming 25.6 million frames.
+The [active observer](scaled_live.py) holds the scores issued by the previous completed interval. Its gain is passed as an input both to graph forward and to the matching derivative. The [independent short](holdout_short.json) and [long](holdout_long.json) samples used the final fixed-order protection and no optional retained projection. The peak in the full bootstrap was 4.39 GiB allocated. Reserved device memory can be higher. The script uses the controller's ordinary settings for work counting. For short observations label teaching starts at a different point to measure its various phases without consuming 25.6 million frames.
 
 ## Reviewer navigation
 
@@ -54,4 +54,19 @@ With the scalar tracked in shadow, a different training order and the complete o
 
 Including host collection, this stress price is **12 h 50 min 53 s** with one stationary fit and **12 h 59 min 29 s** with ten. That leaves 9 min 7 s or 31 s respectively. With a 5% slowdown in training those totals are 13 h 28 min and 13 h 36 min. One fit is my best estimate for the current design. Treat the full 13 hours as occupied. Neither projection should be used as an assurance of finishing by a deadline.
 
-The [calculator](clock.html) defaults to this additional check. Its editable rates include collection so they can be compared with logs. It uses the unrounded underlying rates until edited. Its [automated check](verify_clock.mjs) compares all presets at zero, one and ten fits, with and without 5% additional training time, to the independent Python ledger and verifies the computed break-even point.
+The [calculator](clock.html) includes this additional check as Reset cycle. Its editable rates include collection so they can be compared with logs. It uses the unrounded underlying rates until edited. Its [automated check](verify_clock.mjs) compares all presets at zero, one and ten fits, with and without 5% additional training time, to the independent Python ledger and verifies the computed break-even point.
+
+## Selected timing
+
+**I would take this final combination.** Two changes provided extra margin on exactly the same trajectories as the reset-cycle test. I retained the MLP's output projection during recomputation only at the longer length, where more device memory was available. I left the short stage's projection alone. I also collected newer Python objects every eight updates and all generations every 64, instead of a full collection every eight. The calculation credits these changes only in the two late stages that were tested, keeping all other charges in the earlier budget. The two effects were not separately estimated on this longer timing sample.
+
+| Repeated on the same data | Before, including collection | After, including collection | Peak allocated after |
+|---|---:|---:|---:|
+| Short, 40 updates including 8 warm | 1.6920 s | 1.6715 s | 4.28 GiB |
+| Long, 52 updates including 4 warm | 7.7161 s | 7.5085 s | 4.29 GiB |
+
+The logged frame, position and optical losses, the gradient norms and controller counters were equal for **all 92 corresponding updates**. The cache was actually reused 3,328 times. After updates, the high-water amount still held over all four quarters of the long test stayed at 0.7205 GiB. The same short analysis stayed at 0.7560 GiB. The larger peak fits the earlier warm-up allocation. A [second recovery test](economy_recovery_rapid.json) with the selected implementation passed, including both 256-step updates after loading, all 15 groups, the gaze trace and its log. This is a reproducibility result on the tested trajectory, not a promise of bit identity on every device.
+
+The estimated saving from those differences is another **13 min 22 s**. The resulting training component is 43,199 s. Together with 2,195 s for checks and overhead and one 57 s fit, it gives **12 h 37 min 31 s**, leaving 22 min 29 s. With ten fits it is **12 h 46 min 07 s**. Training 5% slower gives 13 h 14 min with one fit. The measured long-step timings vary with device and history. I would still reserve all thirteen hours and monitor actual rates. Using a single fit and the measured short rate, the break-even long update averages about 7.94 s including routine collection. Do not shorten exposure, waive a gate or cut the camera to force a target.
+
+[Short reproduction](test_margin_short.json) · [Long reproduction](test_margin_long.json) · [Timing and memory code](margin.py) · [Ledger](margin_cost.json) · [Arithmetic](margin_budget.py) · [Implementation and recovery](economy.py). The [offline calculator](clock.html) defaults to this setting and includes the three previous rates for reference.

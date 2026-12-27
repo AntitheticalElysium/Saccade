@@ -22,6 +22,10 @@ def option(key, title):
 presets = [option("screen", "First sample"), option("other", "Second sample")]
 if "wide" in ledger["forecasts"]:
     presets.append(option("wide", "Reset cycle"))
+margin = ROOT / "margin_cost.json"
+if margin.is_file():
+    ledger["forecasts"]["economy"] = json.loads(margin.read_text())["projections"]
+    presets.append(option("economy", "Long-step cache"))
 inputs = dict(
     presets=presets,
     early=sum(base["parts"][k]["subtotal"] for k in ["start", "learn", "middle"]),
@@ -80,7 +84,7 @@ header{font-size:.64rem}#margin{font-size:.88rem}}
 <label>Calibration fits <output id="fitsText"></output><input type="range" id="fits" min="0" max="10" step="1" value="1"></label>
 <label>Extra training time <output id="delayText"></output><input type="range" id="delay" min="0" max="15" step=".5" value="0"></label>
 </div>
-<p>Update times include routine memory collection. Enter observed averages including due eye lessons, excluding checkpoint tests. Extra time applies to all training stages. All scenarios share timings for the first 5,000 updates.</p>
+<p>Update times include routine memory collection. Enter observed averages including due eye lessons, excluding checkpoint tests. Extra time applies to all training stages. All scenarios share timings for the first 5,000 updates. Long-step cache uses the same episodes as Reset cycle, with selective reuse and less host cleanup.</p>
 </section>
 <footer>Short measurements projected over a full schedule. Assumes a warm compiler cache and an 80% learned eye in service after the first release. Includes ten release checks, monitors and saves. Excludes separate scientific evaluation, interruptions, the additional signed travel experiment and AW1. Each fit is charged at the measured cost on 96 training mazes.</footer>
 </main>

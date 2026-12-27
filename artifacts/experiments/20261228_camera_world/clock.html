@@ -47,12 +47,12 @@ header{font-size:.64rem}#margin{font-size:.88rem}}
 <label>Calibration fits <output id="fitsText"></output><input type="range" id="fits" min="0" max="10" step="1" value="1"></label>
 <label>Extra training time <output id="delayText"></output><input type="range" id="delay" min="0" max="15" step=".5" value="0"></label>
 </div>
-<p>Update times include routine memory collection. Enter observed averages including due eye lessons, excluding checkpoint tests. Extra time applies to all training stages. All scenarios share timings for the first 5,000 updates.</p>
+<p>Update times include routine memory collection. Enter observed averages including due eye lessons, excluding checkpoint tests. Extra time applies to all training stages. All scenarios share timings for the first 5,000 updates. Long-step cache uses the same episodes as Reset cycle, with selective reuse and less host cleanup.</p>
 </section>
 <footer>Short measurements projected over a full schedule. Assumes a warm compiler cache and an 80% learned eye in service after the first release. Includes ten release checks, monitors and saves. Excludes separate scientific evaluation, interruptions, the additional signed travel experiment and AW1. Each fit is charged at the measured cost on 96 training mazes.</footer>
 </main>
 <script>
-const data={"presets":[{"key":"screen","title":"First sample","short":1.688881516132824,"long":7.310734776001482},{"key":"other","title":"Second sample","short":1.65984226099863,"long":7.666725775310624},{"key":"wide","title":"Reset cycle","short":1.691991516692724,"long":7.716128105519601}],"early":7198.576489673709,"checks":2194.621927163331,"calibration":57.331649956002366,"short":7500,"long":3125,"budget":46800};
+const data={"presets":[{"key":"screen","title":"First sample","short":1.688881516132824,"long":7.310734776001482},{"key":"other","title":"Second sample","short":1.65984226099863,"long":7.666725775310624},{"key":"wide","title":"Reset cycle","short":1.691991516692724,"long":7.716128105519601},{"key":"economy","title":"Long-step cache","short":1.6715435557198361,"long":7.508484436923027}],"early":7198.576489673709,"checks":2194.621927163331,"calibration":57.331649956002366,"short":7500,"long":3125,"budget":46800};
 const get=id=>document.getElementById(id);
 const colors=['#7794ba','#345889','#037565','#cf9850'];
 const groups=['First 5,000 updates','Active short','Active long','Checks and setup'];

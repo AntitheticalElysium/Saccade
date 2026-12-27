@@ -1,5 +1,10 @@
 # Where location can enter the real maze learner
 
+**Current result** · [Final comparison of the two visual corrections](READOUT.md) · [When to use them](DURING.md) · [Results with the real eye](../20261228_ap16_candidate/RESULTS.md) · [12 h 38 min estimate](PRICE.md)
+
+On 72 further development mazes the trained camera went from 16.77% to 25.05% on its newest usable old sample, and from 1.96 m to 1.17 m of drift. With precise movement the correction cost 2.00 points. Reliable simulated relative motion was available for the training loss. The three Mamba reads and the learned camera are live from the beginning. Keep the extra recalibration in shadow during training. The short full-controller rehearsal and the longer learning test with a uniform fixation tape answer separate questions.
+
+
 28 December 2026 · [Plan](PLAN.md) · [Measurement conditions](../20261228_sensed_place/PRECISION.md) · [Time budget](../20261228_maze_clock/PLAN.md) · [Place proposal](../../../saccade/design/PLACE.md)
 
 **The combination is technically possible. It has not earned a production launch.** This experiment exercises real perception, three reads in Mamba, the shared memory, temporal and spatial attention, denoising, the outcome, movement and range heads, and training through them at the two chunk lengths. It starts from scratch. It measures connectivity, cost and separation in time. It has no actor or policy imitation. The separate controller used for the [72-maze confirmation](../20261228_sensed_place/PRECISION.md) was trained for placement. This short integration has not been trained to that standard. Its pictures and coordinates therefore cannot be used to claim such a gain.

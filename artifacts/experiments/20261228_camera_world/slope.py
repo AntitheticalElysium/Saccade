@@ -57,9 +57,9 @@ def check():
         stats = dict(
             count=len(u),
             peak=float(s.abs().max()),
-            error=float((s + d).abs().max()),
+            error=float((s + d).abs().max().detach()),
             stationary=float(turn.abs().max()),
-            stationary_depth=float(t.abs().max()),
+            stationary_depth=float(t.abs().max().detach()),
         )
     print(stats)
     assert stats["error"] < 1e-6 and stats["stationary"] < 1e-10

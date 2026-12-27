@@ -48,20 +48,20 @@ def draw():
     with extra():
         real = J.records()["pose"].numpy()
         truth = J.rebase(real, real[:, :1])
-    scores = json.loads((HOME / "live_gain72.json").read_text())
+    scores = json.loads((HOME / "all_routes72.json").read_text())["results"]
     tables = dict(
         count=("Motion only", SLATE, "pilotcue72", "count"),
-        optical=("Travel correction", OCHRE, "pilotjoint72", "count"),
-        map=("Landmark correction", BLUE, "pilotcue72", "intact"),
-        both=("Both corrections", GREEN, "pilotjoint72", "intact"),
+        optical=("Travel correction", OCHRE, "pilotprotectedslope72", "count"),
+        map=("Landmark correction", BLUE, "pilotprotectedonly72", "intact"),
+        both=("Both corrections", GREEN, "pilotprotectedslope72", "intact"),
     )
     for i, (kind, (label, color, file, mode)) in enumerate(tables.items()):
         with np.load(J.ROOT / (file + "-" + mode + ".npz")) as d:
             e = np.linalg.norm(d["post"][:, :, :2] - truth[:, :, :2], axis=-1)
         row = scores["intact"][kind]
-        assert abs(e[:, 200:].mean() - row["metres"][0]) < 1.0e-6
+        assert abs(e[:, 200:].mean() - row["mae"][0]) < 1.0e-6
         a.plot(e.mean(0), lw=2.35 if kind == "both" else 1.9, label=label, color=color)
-        centre, low, high = np.array(row["score"]) * 100
+        centre, low, high = np.array(row["new"]) * 100
         b.plot([low, high], [i, i], color=color, lw=2.3, zorder=4)
         b.scatter(centre, i, facecolor=color, edgecolor=PAPER, s=64, zorder=5)
         b.text(
@@ -113,9 +113,9 @@ def draw():
         )
     )
     for x, number, unit in [
-        (0.072, "1.96 m → 1.18 m", "Mean drift over steps 200–1,000"),
-        (0.398, "+8.41 points", "Useful old samples under drift"),
-        (0.695, "−2.35 points", "Cost with accurate motion"),
+        (0.072, "1.96 m → 1.17 m", "Mean drift over steps 200–1,000"),
+        (0.398, "+8.28 points", "Correct projections under drift"),
+        (0.695, "−2.00 points", "Cost with accurate motion"),
     ]:
         f.text(x, 0.147, number, fontsize=16, weight="bold", color=GREEN)
         f.text(x, 0.107, unit, fontsize=10, color=INK)

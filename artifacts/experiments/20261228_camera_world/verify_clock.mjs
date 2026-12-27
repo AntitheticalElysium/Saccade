@@ -4,6 +4,7 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 const page = fs.readFileSync(new URL("clock.html", import.meta.url), "utf8");
 const values = JSON.parse(fs.readFileSync(new URL("camera_cost.json", import.meta.url), "utf8"));
+values.forecasts.economy=JSON.parse(fs.readFileSync(new URL("margin_cost.json",import.meta.url),"utf8")).projections;
 const source=page.match(/<script>([\s\S]*?)<\/script>/)[1].split('const buttons=')[0];
 const input=vm.runInNewContext(source+";({data,forecast})",{});
 for(const v of input.data.presets){

@@ -12,6 +12,12 @@ if __name__ == "__main__":
     allowed = {
         "felt",
         "instrument",
+        "lagged",
+        "near",
+        "cross",
+        "continuity",
+        "whole_trace",
+        "stages",
         "expected",
         "release",
         "monitor",

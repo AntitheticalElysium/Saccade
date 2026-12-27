@@ -14,6 +14,8 @@ if __name__ == "__main__":
         "instrument",
         "lagged",
         "near",
+        "scale",
+        "agreement",
         "cross",
         "continuity",
         "whole_trace",

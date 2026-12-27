@@ -1,7 +1,7 @@
 """Can the agent's own movement teach its sight where it is? (PLAN.md.) No world model: a small module, the looks as the maze agent's eye codes them, true walks, a sense of movement made worse (../20261227_spatial_belief/drift.py).
 
     python place.py prepare                               # 480 mazes of the training corpus and the 24 of the earlier tests: coarse cells, depth, poses -> CACHE
-    python place.py learn NAME [key=value ..]             # eye=pilot|blank   teacher=exact|drifting   updates=..   seed=..          -> CACHE/NAME.pt
+    python place.py learn NAME [key=value ..]             # eye=pilot|blank   teacher=exact|drifting|own (with lives=0)   sense=true|guessed   updates=..   seed=..          -> CACHE/NAME.pt
     python place.py walk NAME [key=value ..]              # looks=own|wrong   old=1|0   robot=poor|good|none   slip=metres   at=updates   -> CACHE/walk-NAME-....npz
     python place.py table [NAME ..]
 
@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CACHE = Path.home() / ".cache/saccade_runs/20261228_motion_teaches_sight"
 sys.path.append(str(HERE.parent / "20261227_spatial_belief"))
+sys.path.append(str(HERE.parent / "20261228_sensed_place"))
 sys.path.insert(0, str(HERE.parent / "20261225_grown_together/arm/maze"))   # (the pilot's checkpoint holds its own classes)
 DEV, STEPS, OLD, SHARDS = os.environ.get("PLACE_DEV", "cuda"), 64, 64, range(10, 30)
 VIEWS, SIZE, ROUNDS, ASKED = 2, 16, 3, 2                                 # as in the shared key: two views of 16 numbers of a look; three rounds; two questions per surface: one near, one wide
@@ -118,9 +119,26 @@ class Eye(nn.Module):
         return out(self.p_out(h))
 
 
-def mazes(names, eye, spread=None):
-    """Looks (standardised by the training mazes' spread), cells, poses of many mazes, on the card."""
+@torch.no_grad()
+def guessed(z):
+    """A set of mazes as an agent without a sense of distance has them: colours only. Its distances are those that Codex's small network reads from them (../20261228_sensed_place: learned from colours and short, noisy movements, without a label, on 96 of the
+    training mazes): in the place of the sensed ones in what the eye gets, and in where each surface lies."""
+    import optics, view_model
+    net = view_model.Local("noisy").to(DEV).eval()
+    net.load_state_dict(torch.load(HERE.parent / "20261228_sensed_place/run/noisy_2401_2400.pt", map_location=DEV, weights_only=True)["state"])
+    (B, T), out = z["coarse"].shape[:2], []
+    for rgb in z["coarse"][..., :27].flatten(0, 1).split(2048):
+        d = net.distance(rgb.to(DEV).float().view(-1, 9, 9, 3, 3, 3).permute(0, 3, 1, 4, 2, 5).reshape(-1, 3, 27, 27) / 255)
+        out.append(d.view(-1, 9, 3, 9, 3).transpose(2, 3).reshape(-1, 81, 9).cpu())
+    d = torch.cat(out).view(B, T, 81, 9)
+    code = ((d / .1).log() * (255 / math.log(1000))).clamp(0, 255).round().byte()                               # (as the corpus codes distances)
+    return {**z, "coarse": torch.cat([z["coarse"][..., :27], code], -1), "rel": optics.rays(9, "cpu").flatten(1).T * d[..., 4, None], "solid": d[..., 4] < 25}
+
+
+def mazes(names, eye, spread=None, sense="true"):
+    """Looks (standardised by the training mazes' spread), cells, poses of many mazes, on the card. sense: the distances of what is seen, true or guessed."""
     got = [torch.load(CACHE / f"{n}.pt", weights_only=False) for n in names]
+    got = [guessed(z) for z in got] if sense == "guessed" else got
     look = torch.cat([torch.cat([eye(z["coarse"][i].to(DEV), z["stats"][i].to(DEV).float()).half()[None] for i in range(len(z["pose"]))]) for z in got])
     if spread is None:
         some = look[:, ::20].float().flatten(0, 2)
@@ -427,13 +445,28 @@ class Lives:
         self.path[:, now], self.doubt[:, now], self.var[:, now] = torch.cat([x[..., :2].double() + mid, x[..., 2:].double()], -1), S, (S[..., 0, 0] + S[..., 1, 1]) / 2
 
 
+def lost(z, u):
+    """A lesson that needs no true place (teacher "own"): in half of the lives of a stretch z (Lives.stretch), the agent is displaced on purpose, by up to 2 m and 20 degrees, and senses its steps u worse than they were recorded. The answer: where it
+    believed itself to be, and on by the recorded steps. Half of those know that they are lost: their doubt says by how much. -> which lives, the answers, and z as they get it."""
+    B, dev = len(u), u.device
+    log = lambda lo, hi: torch.exp(torch.rand(B, device=dev) * math.log(hi / lo) + math.log(lo))
+    who, know = torch.rand(B, device=dev) < .5, torch.rand(B, device=dev) < .5
+    far, way, spin = log(.05, 2.), torch.rand(B, device=dev) * 2 * math.pi, log(.5, 20.) * math.pi / 180
+    off = torch.stack([far * way.cos(), far * way.sin(), spin * torch.randn(B, device=dev)], -1) * who[:, None]
+    bad = worse(u, log(.005, .1) * who, log(.005, .1) * who, log(.5, 10.) * who)
+    more = torch.diag_embed(torch.stack([far.square() / 2, far.square() / 2, spin.square()], -1)) * (who & know)[:, None, None]
+    return who, count(z["x0"], u)[:, 1:], {**z, "x0": z["x0"] + off, "P0": z["P0"] + more, "u": bad}
+
+
 def begun(data, B, teacher):
     """B new lives in training mazes: how well each senses its movement is drawn anew; one in five feels it as it is; one in three slips once without feeling it."""
     dev, dtype = DEV, torch.float64
     i, log = torch.randint(len(data["pose"]), (B,), device=dev), lambda lo, hi: torch.exp(torch.rand(B, device=dev) * math.log(hi / lo) + math.log(lo))
     x = data["pose"][i]
-    if teacher == "drifting":
+    if teacher in ("drifting", "own"):
         x = count(x[:, 0], worse(steps(x), *(torch.full((B,), v, device=dev, dtype=dtype) for v in (.05, .05, 5.))))
+    if teacher == "own":                                                 # it lives by its movement as it was recorded, which drifts
+        return Lives(data, i, x, steps(x))
     fine, slip = torch.rand(B, device=dev) < .2, torch.rand(B, device=dev) < .33
     u = worse(steps(x), log(.005, .1) * ~fine, log(.005, .1) * ~fine, log(.5, 10.) * ~fine)
     way, far = torch.rand(B, device=dev) * 2 * math.pi, log(.1, 2.) * slip
@@ -441,10 +474,10 @@ def begun(data, B, teacher):
     return Lives(data, i, x, u)
 
 
-def learn(name, eye="pilot", teacher="exact", updates=4000, seed=0, batch=16, rows=2048, cells=12, lr=3e-3, shards=len(SHARDS), lives=1500):
+def learn(name, eye="pilot", teacher="exact", updates=4000, seed=0, batch=16, rows=2048, cells=12, lr=3e-3, shards=len(SHARDS), lives=1500, sense="true"):
     """Until update `lives` it practises on stretches drawn anywhere, among memories filed where it truly was until it lost itself (as in an AP1 whose places are exact); from then on it lives whole lives by its own places, in groups of four that began
     at different times."""
-    data, spread = mazes([f"train-{s}" for s in SHARDS[:int(shards)]], Eye(eye).to(DEV))
+    data, spread = mazes([f"train-{s}" for s in SHARDS[:int(shards)]], Eye(eye).to(DEV), sense=sense)
     torch.cuda.empty_cache(), torch.cuda.reset_peak_memory_stats()
     torch.manual_seed(int(seed))
     net, updates, log = Where().to(DEV), int(updates), []
@@ -453,7 +486,7 @@ def learn(name, eye="pilot", teacher="exact", updates=4000, seed=0, batch=16, ro
     for n in range(updates + 1):
         if n in (0, 250, 500, 1000, 1500, 2000, 2500, 3000, updates):
             keep[n] = {k: z.detach().cpu().clone() for k, z in net.state_dict().items()}
-            torch.save(dict(nets=keep, spread=spread, eye=eye, teacher=teacher, log=log), CACHE / f"{name}.pt")
+            torch.save(dict(nets=keep, spread=spread, eye=eye, teacher=teacher, sense=sense, log=log), CACHE / f"{name}.pt")
         if n == updates:
             break
         for g in opt.param_groups:
@@ -467,23 +500,31 @@ def learn(name, eye="pilot", teacher="exact", updates=4000, seed=0, batch=16, ro
                     on[g] = begun(data, int(batch) // 4, teacher)
             group = [g.stretch(net, int(rows), int(cells)) for g in on]
             z, judge = {k: torch.cat([p[k] for p in group]) for k in group[0]}, None
+            if teacher == "own":
+                given = z["x0"], z["P0"], z["u"]
+                who, answer, z = lost(z, z["u"])
+                z["true"] = answer                                       # (Lives gave the count since the life began, which drifts)
             if any(g.judge is not None for g in on):
                 judge = [torch.cat([torch.zeros(1, int(batch) // 4, net.state.hidden_size, device=DEV) if g.judge is None else g.judge[r] for g in on], 1) for r in range(ROUNDS)]
         else:
             z, judge = practise(data, net, int(batch), int(rows), int(cells), teacher), None
         outs, state = net(z["x0"], z["P0"], z["u"], (z["rel"], net.code(z["look"]), z["on"]), (z["m"], net.code(z["mlook"]), z["a"], z["ok"], z["bulk"]), judge)
-        loss = sum((miss(o[0], o[1], z["true"]) + miss(o[2], o[3], z["true"])).mean() for o in outs) / ROUNDS
+        lesson = lambda v: v.mean() if teacher != "own" else (v * who[:, None]).sum() / (who.sum().clamp(min=1) * v.shape[1])
+        loss = sum(lesson(miss(o[0], o[1], z["true"]) + miss(o[2], o[3], z["true"])) for o in outs) / ROUNDS
         opt.zero_grad(set_to_none=True), loss.backward()
         size = nn.utils.clip_grad_norm_(net.parameters(), 1.)
         if size.isfinite():
             opt.step()
         with torch.no_grad():
-            off = lambda x: (x[:, 16:, :2] - z["true"][:, 16:, :2]).norm(dim=-1)
-            blind = net.follow(z["x0"], z["P0"], z["u"])[0]
+            whose, filed, blind = slice(None) if teacher != "own" else who, outs[-1][:2], net.follow(z["x0"], z["P0"], z["u"])[0]
+            off = lambda x: (x[whose][:, 16:, :2] - z["true"][whose][:, 16:, :2]).norm(dim=-1)
+            log.append([float(loss), float(off(blind).mean()), *(float(off(o[0]).mean()) for o in outs), float(off(outs[-1][0]).median()), float(outs[-1][4].mean())])
+            if teacher == "own":                                         # whoever was lost on purpose goes on as if it hadn't been: from where it believed itself to be, by the recorded steps
+                filed = [torch.where(who.view(-1, *[1] * (x.ndim - 1)), y, x) for x, y in zip(filed, (z["true"], net.follow(*given)[1]))]
+                state = [torch.where(who[None, :, None], torch.zeros_like(h) if judge is None else judge[r], h) for r, h in enumerate(state)]
             for g, one in enumerate(on):
                 part = slice(g * int(batch) // 4, (g + 1) * int(batch) // 4)
-                one.lived([q[part] for q in outs[-1]], [h[:, part].contiguous() for h in state])
-            log.append([float(loss), float(off(blind).mean()), *(float(off(o[0]).mean()) for o in outs), float(off(outs[-1][0]).median()), float(outs[-1][4].mean())])
+                one.lived([q[part] for q in filed], [h[:, part].contiguous() for h in state])
         if n % 100 == 0:
             print(n, f"{time.time() - tic:.0f}s", " ".join(f"{v:.3f}" for v in np.mean(log[-100:], 0)), f"{torch.cuda.max_memory_allocated() / 2 ** 30:.2f} GiB", flush=True)
 
@@ -491,13 +532,14 @@ def learn(name, eye="pilot", teacher="exact", updates=4000, seed=0, batch=16, ro
 # ---- walking on it
 
 @torch.no_grad()
-def walk(name, looks="own", old=1, robot="poor", slip=0, at=None, sight=1, rows=8192, own=1, stretch=STEPS, replay=0, order="random", panel="dev", cells=81, late=0):    # order: random|recent
+def walk(name, looks="own", old=1, robot="poor", slip=0, at=None, sight=1, rows=8192, own=1, stretch=STEPS, replay=0, order="random", panel="dev", cells=81, late=0, sense=None):    # order: random|recent
     """The 24 mazes of the earlier tests lived at once, with the drift of often.py, by the very code that it learned with: each stretch asks the moments before it, and every moment is filed where the agent then believes itself to be, and never moved."""
     import drift
     ck = torch.load(CACHE / f"{name}.pt", weights_only=False, map_location=DEV)
     net = Where().to(DEV)
     net.load_state_dict(ck["nets"][int(at) if at else max(ck["nets"])])
-    data, _ = mazes([panel], Eye(ck["eye"]).to(DEV), ck["spread"])
+    sense = sense or ck.get("sense", "true")
+    data, _ = mazes([panel], Eye(ck["eye"]).to(DEV), ck["spread"], sense)
     true, B, dice = data["pose"], len(data["pose"]), torch.Generator(DEV).manual_seed(2)
     if robot == "none":
         u = steps(true)
@@ -539,7 +581,7 @@ def walk(name, looks="own", old=1, robot="poor", slip=0, at=None, sight=1, rows=
             far = life.s - STEPS
             low = 0 if order == "random" else max(0, far - STEPS)       # (recent: only among the last 128 steps)
             life.again(net, low + int(torch.randint(far - low + 1, (1,), device=DEV, generator=dice)), int(rows), min(24, int(cells)), dice)
-    tag = "-".join([name, looks, "old" if int(old) else "recent", robot] + ([f"slip{slip}"] if float(slip) else []) + ([f"at{at}"] if at else []) + ([] if int(sight) else ["blind"]) + ([] if int(own) else ["truemap"]) + ([f"stretch{stretch}"] if stretch != STEPS else []) + ([f"rows{rows}"] if int(rows) != 8192 else []) + ([f"cells{cells}"] if int(cells) != 81 else []) + ([f"replay{replay}{order}"] if int(replay) else []) + ([f"late{late}"] if int(late) else []) + ([panel] if panel != "dev" else []))
+    tag = "-".join([name, looks, "old" if int(old) else "recent", robot] + ([f"slip{slip}"] if float(slip) else []) + ([f"at{at}"] if at else []) + ([] if int(sight) else ["blind"]) + ([] if int(own) else ["truemap"]) + ([f"stretch{stretch}"] if stretch != STEPS else []) + ([f"rows{rows}"] if int(rows) != 8192 else []) + ([f"cells{cells}"] if int(cells) != 81 else []) + ([f"replay{replay}{order}"] if int(replay) else []) + ([f"late{late}"] if int(late) else []) + ([] if sense == "true" else [sense]) + ([panel] if panel != "dev" else []))
     lived[:, 0] = true[:, 0]
     np.savez_compressed(CACHE / f"walk-{tag}.npz", path=lived.cpu().numpy(), was=np.stack(was), last=life.path.cpu().numpy(), stretch=stretch, true=true.cpu().numpy(), sigma=sigma.cpu().numpy(), trust=trust.cpu().numpy())
     say(tag)

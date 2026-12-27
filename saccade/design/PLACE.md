@@ -3,12 +3,13 @@
 **For:** the user, and Codex as reviewer. **Status, 28 December 2026, night.**
 **Agreed** (the user, 27 December): a running belief of the place, with its doubt; Mamba as its judge, asking the memory at every step; no graph of positions, no list of guesses, no rule about which memory to prefer. It has to be learned inside AP1 (28 December), from recordings that may lack true positions and distances.
 **Proposed here, after the night's tests, and not yet agreed:** its own movement as the teacher, in place of the next picture; and memories that settle for a while before their place is final.
+**Not met yet:** learning from recordings whose movement is poor, or that lack distances (sections 3 and 5).
 **Behind it:** [movement teaches sight](../../artifacts/experiments/20261228_motion_teaches_sight/RESULTS.md) (mine) · [distance and movement from pictures](../../artifacts/experiments/20261228_sensed_place/RESULTS.md) (Codex) · [the sense of place](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md) and [Codex's review of it](../../artifacts/experiments/20261227_localization_review/RESULTS.md) · [asking again](../../artifacts/experiments/20261227_mamba_rounds/RESULTS.md).
 
 ## In short
 
-> **Movement is right over a short way and wrong over a long one. Sight is the other way round. So each teaches the other.**
-> 1. **Over a short way, movement teaches sight:** how far things are, and which looks belong to one place.
+> **Movement is right over a short way and wrong over a long one. Sight is the other way round. So each helps the other.**
+> 1. **Movement teaches sight,** wherever it was recorded well: how far things are, and which looks belong to one place.
 > 2. **Over a long way, sight corrects movement:** at every step Mamba asks the memory "where have I seen this?".
 > 3. **Once a stretch is over, it settles:** what its end has revealed is carried back along it, and its moments are filed for good.
 
@@ -35,7 +36,7 @@ It is what the world already does, turned round. The world hides the look and fo
  6 SETTLE          when the stretch is over: what its end revealed is carried back along the last 128 steps. Older places are final
 ```
 
-- **The world never draws a picture from a place refined by that same picture:** it would be told the answer. Hence the order.
+- **The world never draws a picture from a place refined by that same picture:** it would be told the answer. Hence the order. Nor may it be given a doubt that the picture has already changed: Codex caught my prototype at that. What the judge adds to the doubt counts from the next step on.
 - **The last four pictures, which the world sees directly, stay tied to the present by the sensed steps.** Otherwise every right correction would tear them away from the present, and look like a mistake.
 - **In a dream there is no sight:** the place goes on with the foreseen steps.
 
@@ -50,7 +51,10 @@ One formula, the agreed one. A memory's score is how much its look is like what 
 
 ## 3. What teaches it
 
-**The lesson.** In training, each stream senses its movement worse than the recording did, by a degree of its own, from not at all to a poor robot's; now and then it slips without feeling it. It lives by what it senses, and files its moments where it believes itself to be. The answer it should have found is where the *recorded* movement says it went. Nobody tells it a true position.
+**The lesson.** Each stream feels its movement worse than it was recorded, by a degree of its own, from not at all to a poor robot's; now and then it slips without feeling it. It lives by what it feels, and files its moments where it believes itself to be. The answer: where the *recorded* movement says it went. The denoiser learns a picture by taking the noise off it; this learns a place by taking the noise off it. It needs no extra pass, and no world that can already draw.
+
+**It needs movement that was recorded well.** The mazes' recordings are exact, so AP1.6 can use it. Taught by a poor robot's recordings it fails (10% of old memories within 25 cm; 16% with a lesson that asks only for the way back after being displaced on purpose, against 44%): they are half a metre off after 50 steps, so they can't teach even over a short way, and the memories filed by them are too misplaced to practise on. A good robot's are 0.2 m off after 50 steps and
+0.75 m after 1,000. **Whether that is enough isn't tested.** It decides whether real recordings can teach it, or whether the agent must learn its place in simulators first.
 
 **Why not the next picture, as I had proposed.** Codex tested it on the finished maze agent: it points the right way for 74% of shifts, but 39% when there is also a turn, and a better picture can come from a *worse* place that dodges the old memories. And in AP1 it can't work at first: the world can't judge a place before it can draw.
 
@@ -66,7 +70,7 @@ One formula, the agreed one. A memory's score is how much its look is like what 
 | ... and with looks that belong to other surfaces | 0.67 m | 33% |
 | ... and without anything older than 64 steps | 1.42 m | 9% |
 
-With exact movement it stays within 3 cm. Whether a recorded movement that drifts itself teaches as well is being tested.
+Its recordings' movement was exact. When its own is exact too, it stays within 3 cm.
 
 ## 4. When a memory's place becomes final
 
@@ -98,17 +102,16 @@ A place can only be recognised if surfaces lie where they should, and two thirds
 
 | | |
 |---|---|
-| **What the recordings must hold** | pictures, commands, and the movement as it was sensed, however roughly. No true position, no true distance |
-| **At first** | movement is as good as recorded; it is made worse little by little over the first fifth of the training. Otherwise the world would first meet a memory full of misplaced moments, and learn to ignore it |
-| **From then on** | every stream lives by its own places: the world draws from them, the memory is filed under them |
-| **Added losses** | two, both answered by the recorded movement: where am I, and how far is it |
+| **What the recordings must hold** | pictures, commands, and a well recorded movement (the mazes': exact). Distances if they were sensed; else the eye's guesses, on which this hasn't been trained yet |
+| **From the first update** | every stream lives by its own places: the world draws from them, the memory is filed under them. What it feels of its movement is made worse little by little, over the first fifth of the training. Otherwise the world would first meet a memory full of misplaced moments, and learn to ignore it |
+| **Added losses** | two, both answered by the recorded movement: where am I; and, without a sense of distance, how far is it |
 | **Added cost** | my module alone, unoptimised: about 0.4 s per update for 16 streams of 64 frames, 12 surfaces a frame, 2,048 memories, three rounds. Too much for a run that should fit in 13 hours: it needs a kernel of its own, as the denoiser's asking has |
 
 **What changes in the code** (the maze package first; `saccade/` only once judged):
 - **The store** files under the believed place, with two more numbers for the doubt. It is asked from the place counted before the picture.
 - **Mamba's rounds** (`Recollection`) also ask about the surfaces in view, and hear what came back; a small spatial head after each.
 - **The world,** when in doubt, is offered an old memory in one cell drawn within the doubt around its point.
-- **The trainer** makes each stream's movement worse, and adds the two losses.
+- **The trainer** makes what each stream feels of its movement worse, and adds the two losses.
 - **A test for leaks:** turn and shift the simulator's coordinates at random; nothing in the agent may change.
 
 ## 7. How we will know
@@ -127,12 +130,13 @@ Then what emerged by itself: several guesses where two places look alike; being 
 
 ## 8. Where I'm least sure
 
-1. **Mamba as the judge.** Tonight's judge was a small recurrent network of 64 units, trained for nothing else. Whether Mamba learns it beside its other lessons is untested. If it can't, that small network is there.
-2. **Large mazes.** 23% within 25 cm and 47% within 50 cm, even when what an end reveals is carried back.
-3. **Distances estimated by the eye,** when looks and distances are learned at the same time as the place.
-4. **The world's patience.** At 25 cm off, today's agent draws the next picture with 2.2 times the error. One that grows up with doubt may cope better, or may learn to ignore its memory.
-5. **The first hours.** The eye is untrained then. Codex's small test with an untrained eye gained little (2.1 to 1.6 m).
-6. **Believing itself.** It corrects itself with memories that it filed itself. Settling makes that worse, not better.
+1. **Real recordings.** The lesson fails on a poor robot's, and nobody has tried a good one's.
+2. **Mamba as the judge.** Tonight's judge was a small recurrent network of 64 units, trained for nothing else. Whether Mamba learns it beside its other lessons is untested. If it can't, that small network is there.
+3. **Large mazes.** 23% within 25 cm and 47% within 50 cm, even when what an end reveals is carried back.
+4. **Distances estimated by the eye,** when looks and distances are learned at the same time as the place.
+5. **The world's patience.** At 25 cm off, today's agent draws the next picture with 2.2 times the error. One that grows up with doubt may cope better, or may learn to ignore its memory.
+6. **The first hours.** The eye is untrained then. Codex's small test with an untrained eye gained little (2.1 to 1.6 m).
+7. **Believing itself.** It corrects itself with memories that it filed itself. Settling makes that worse, not better.
 
 ## 9. What it replaces
 

@@ -4,7 +4,7 @@
 A small module alone, no world model: 480 training mazes, the looks as the maze agent's eye codes them, the true distance of what is seen, and a sense of movement that drifts. One training of each kind.
 
 ## In short
-1. **Yes, movement teaches sight.** Over 1,000 steps on a poor sense of movement, the agent stays 0.55 m off instead of 1.69 m, and no longer drifts away. With exact movement it leaves a right place alone (3 cm).
+1. **Yes, movement teaches sight, if it was recorded well.** Taught by exactly recorded movement, then sent on 1,000 steps with a poor sense of it, the agent stays 0.55 m off instead of 1.69 m, and no longer drifts away. With exact movement it leaves a right place alone (3 cm). Taught by a poor robot's recordings, it learns next to nothing.
 2. **Its sight isn't what limits it, its map is.** With memories filed where it truly was, it stays within 0.21 m. Its own were filed while it was drifting, and stay there. If memories are final at once, even a perfect recogniser does no better than this.
 3. **Memories that settle first make a better map.** With what a stretch's end revealed carried back over the last 128 steps, which costs nothing, old memories within 25 cm go from 40% to 49% in small mazes and from 17% to 23% in large ones; to 54% and 28% if those steps also ask once more. Nothing was retrained. Repairing older ones adds nothing.
 
@@ -16,7 +16,8 @@ A small module alone, no world model: 480 training mazes, the looks as the maze 
 | **2. Leaves a right place alone** (movement exact) | at most 5 cm off | 3 cm [3, 4] | **passes** |
 | **3. Recognises** | 15 points better than without old memories | +35 [32, 39] | **passes** |
 | | ... and than with looks that belong to other surfaces | +12 [9, 14] | **in between** |
-| **4. A teacher that drifts itself will do** | keeps four fifths of the gain | not read yet: its training waits for the card | |
+| **4. A teacher that drifts itself will do** | keeps four fifths of the gain, or loses half | 10% [8, 12] within 25 cm, where the exact teacher had 42% at the same age (1,000 updates): nine tenths of the gain are lost | **fails** |
+| **4b. ... with a better lesson:** lost on purpose, and back to where it believed itself to be | 37% passes, 26% fails | 16% [14, 18]; and 24 cm off when movement is exact | **fails** |
 | **5. Living the past again corrects the map** (fresh mazes) | 10 points more, small and large | +10.6 [7.6, 13.4] and +11.2 [7.6, 14.9] | **passes** |
 | **6. ... all of it,** not just the last steps | 5 points better than repairing the last 128 steps | −3.6 [−5.9, −1.5] and +0.2 [−2.6, +2.9] | **fails** |
 | **7. ... and spoils nothing** (movement exact) | at most 5 cm off | 5.5 cm [4.0, 7.1] small, 5.6 [4.7, 6.6] large | **in between** |
@@ -43,6 +44,15 @@ Carrying back alone brings 7.0 points [5.5, 8.6], and asking once more 5.5 [2.6,
 ## What the looks add
 Two thirds of what recognition brings comes from the shape of the place, one third from how it looks. So distances matter: with distances guessed from pictures, Codex finds the same module 0.66 m off instead of 0.50.
 
+## What a recording must hold
+**Its movement has to be recorded well.** Both lessons without true positions used a *poor* robot's recordings, and both failed:
+- **the count since the life began as the answer** (4): old memories and the answer disagree by metres, so whoever rightly recognises an old place is told that it is wrong;
+- **lost on purpose, and back again** (4b): the answer is short, but the map it practises on is as distorted as the recording. It learned a little (7% to 16%), with coarse matches that disturb a right place.
+
+That robot's recording is 0.53 m off after 50 steps and 0.92 m after 100: not "good over a short way". A good robot's (2% slip, 1 degree per 100 m) is 0.19 and 0.33 m off, and 0.75 m after 1,000 steps. **Whether that is good enough is not tested,** and it decides whether real recordings can teach this. The mazes' recordings are exact, so there the lesson works.
+
+**Distances:** a module trained on true ones and given guessed ones loses most of its gain (Codex). Whether one trained on guessed distances does better is not tested here either. I had planned it on top of 4b (mark 8 in the plan); once 4b failed, it could only fail too, so it wasn't run. The means are in place (`sense=guessed`).
+
 ## What limits it, part by part (the 20 mazes of the plan, 8,192 memories, 81 surfaces)
 
 | | Off | |
@@ -55,13 +65,14 @@ Two thirds of what recognition brings comes from the shape of the place, one thi
 ## Mistakes on the way
 - **In my first exam it believed its eyes too much.** It had learned with 12 surfaces per frame and was examined with 81, all added up. Surfaces of one view err together, so more of them don't make it surer. Corrected before any mark was read for good: exact movement went from 14 cm off (a failure) to 3 cm, the poor robot from 0.72 to 0.55 m.
 - **A leak in the first version of living the past again:** it could draw a moment not yet lived, whose place was still the true one. Found before its result was read; unlived places can't be read any more.
+- **Its doubt before a picture was already changed by that picture** (found by Codex). Its places weren't, and no mark hangs on it. In the agent the world must be given the doubt from before.
 - **Its first training misfiled memories and left out the beginnings of lives** ("pilot-exact", kept beside: 43% within 25 cm, 0.65 m).
 - **The settling idea came after the first walks,** so it was written down with marks of its own and read on fresh mazes.
 
 ## What this doesn't show
 - **That Mamba can be the judge.** Here it is a recurrent network of 64 units with nothing else to learn.
 - **That the world gains from it.** No picture was drawn.
-- **Distances estimated by the eye while the place is being learned.** Codex's small trainings on them gained little (2.1 to 1.6 m), with an eye that had never been trained.
+- **How well movement must be recorded, and whether distances can be guessed** (above). Codex's small trainings on guessed distances gained little (2.1 to 1.6 m), with an eye that had never been trained.
 - **One training of each kind,** so differences between trainings are not in the intervals, which resample mazes.
 
 ## Files

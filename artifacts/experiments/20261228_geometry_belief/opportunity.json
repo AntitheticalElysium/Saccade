@@ -1,0 +1,116 @@
+{
+ "train": {
+  "0": {
+   "gaps": 3704,
+   "joint": 51,
+   "with_later_support": 17,
+   "worlds": 15
+  },
+  "8": {
+   "gaps": 3704,
+   "joint": 122,
+   "with_later_support": 45,
+   "worlds": 33
+  },
+  "16": {
+   "gaps": 3704,
+   "joint": 340,
+   "with_later_support": 126,
+   "worlds": 79
+  },
+  "32": {
+   "gaps": 3704,
+   "joint": 1180,
+   "with_later_support": 477,
+   "worlds": 190
+  },
+  "64": {
+   "gaps": 3704,
+   "joint": 2483,
+   "with_later_support": 1191,
+   "worlds": 231
+  },
+  "128": {
+   "gaps": 3704,
+   "joint": 3279,
+   "with_later_support": 1860,
+   "worlds": 237
+  }
+ },
+ "early": {
+  "0": {
+   "gaps": 349,
+   "joint": 3,
+   "with_later_support": 0,
+   "worlds": 0
+  },
+  "8": {
+   "gaps": 349,
+   "joint": 13,
+   "with_later_support": 5,
+   "worlds": 4
+  },
+  "16": {
+   "gaps": 349,
+   "joint": 33,
+   "with_later_support": 11,
+   "worlds": 8
+  },
+  "32": {
+   "gaps": 349,
+   "joint": 92,
+   "with_later_support": 35,
+   "worlds": 18
+  },
+  "64": {
+   "gaps": 349,
+   "joint": 224,
+   "with_later_support": 104,
+   "worlds": 22
+  },
+  "128": {
+   "gaps": 349,
+   "joint": 309,
+   "with_later_support": 167,
+   "worlds": 23
+  }
+ },
+ "dev": {
+  "0": {
+   "gaps": 1477,
+   "joint": 17,
+   "with_later_support": 12,
+   "worlds": 11
+  },
+  "8": {
+   "gaps": 1477,
+   "joint": 47,
+   "with_later_support": 26,
+   "worlds": 18
+  },
+  "16": {
+   "gaps": 1477,
+   "joint": 121,
+   "with_later_support": 52,
+   "worlds": 31
+  },
+  "32": {
+   "gaps": 1477,
+   "joint": 431,
+   "with_later_support": 207,
+   "worlds": 81
+  },
+  "64": {
+   "gaps": 1477,
+   "joint": 989,
+   "with_later_support": 489,
+   "worlds": 94
+  },
+  "128": {
+   "gaps": 1477,
+   "joint": 1304,
+   "with_later_support": 780,
+   "worlds": 95
+  }
+ }
+}

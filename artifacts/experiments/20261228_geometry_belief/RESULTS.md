@@ -215,3 +215,24 @@ The pattern replicated on the other 96 walks and 9,831 rays. The cosine state re
 This is a genuine direct linear read of an evolving state, including a learned comparison component. The trajectory code is an explicit inductive bias in a capability experiment, separate from Mamba's preexisting matrices. It encodes a *path*. The probe knows which date to ask for the graded item, and there is no evidence of independent understanding of the maze's connectivity from this score. A basis of 256 by 1,001 is also 256,256 shared entries if tabulated. The active size alone omits this cost and the retained sensory archive.
 
 **What went missing?** I restored either the old camera center or just its facing *at the final lookup*. With accurate movement, estimated range and the cosine state, placement on the extra panel was 53.10% unaided. Restoring facing gave 68.38%, versus 54.55% restoring position and 71.36% restoring both. On DEV restoring facing gave 69.20%, a 16.23 point gain [14.97, 17.42], versus 2.18 points [1.63, 2.77] restoring position. This is the cost of compression in this camera, and it was largely angular. [Post hoc test](which_axis.py) · [DEV](which_axis_dev.json) · [Transfer](which_axis_extra.json)
+
+**A change at the same capacity.** The fixed-compression state used 512 scalars for translation and 512 for two circular components. I replaced the latter with the same 512 scalars for accumulated reported turn. The final read converts that scalar angle to a direction. This is a comparison for an upright planar camera. Under the same budget mean facing error relative to the measured trajectory fell from 4.58° to 2.50° on accurate DEV motion and from 4.56° to 2.35° on the additional walks. The check with only 256 terms for angle gave little of this gain.
+
+| At exactly 1,024 active trajectory values, corrections on | Circular pair | Accumulated turn | Original file |
+|---|---:|---:|---:|
+| DEV, poor odometer | 19.74% | 21.21% | 21.78% |
+| Additional, poor | 18.48% | 19.75% | 20.46% |
+| DEV, accurate | 50.37% | 60.52% | 71.45% |
+| Additional, accurate | 50.86% | 60.99% | 71.10% |
+
+The improvement on the extra accurate walks was +10.12 points [8.95, 11.27]. The revised active representation still loses about ten points when it has good instruments. A simpler causal policy is to keep evidence of what the body reported, especially its orientation, and let the belief estimate how those reports should now be related. [Heading motivation and scope](HEADING.md) · [Read](heading.py) · [DEV](heading_dev.json) · [Additional walks](heading_extra.json)
+
+## 13. Is the learned comparison just seeing the wrong examples?
+
+The original 84-feature network learned alignment on selected pairs under artificial offsets. I also fitted the same network on the views selected during actual noisy walks. It gets the displacement target from the more reliable training instrument. Both new fits used the same number of inputs, optimization, stopping walks, seeds and supervision. One used exposures sampled from the original training distribution. The other used the pairs the learner would actually encounter. This is a comparison of the two packages of examples. We did not tune the temporal interpretation to the new signed vectors.
+
+**Better local estimates did not suffice.** On the 96 additional walks under poor movement, error on the proposed support pairs fell from 1.144 m to 1.091 m with the change in experience. Placement fell from 20.30% to 20.12%, a difference of −0.18 points [−1.04, +0.66]. Substituting another walk's proposed changes dropped it to 13.85%. On the better instrument the new fit lost 1.61 points [0.84, 2.41]. On accurate movement, −0.12 points [−0.56, +0.31].
+
+Even with the diagnostic overlap condition, the switch test of later evidence was uncertain. The new comparison gained 6.31 cm [−11.19, 23.80] over filing on all questions, 11.23 cm [2.21, 20.26] on one question per pair, under the favorable interpolation diagnostic. Without overlap information the latter was +0.38 cm [−6.93, 7.76]. Improving the local comparison is useful to investigate, but choosing the better isolated fit would have been a poor way to choose a belief update.
+
+[Protocol](VECTOR.md) · [Fit histories](vector_fit.json) · [DEV](vector_dev.json) · [Transfer](vector_extra.json) · [Later evidence](vector_switch.json)

@@ -5,6 +5,7 @@ run.py, card.py and base.py stay as Codex reviewed them, because its check of th
 """
 import json, os, sys, time
 from argparse import Namespace
+from contextlib import nullcontext
 from pathlib import Path
 
 import numpy as np
@@ -92,6 +93,8 @@ if __name__ == "__main__":
         except Behind as why:
             print("AP1.6 stopped by the plan's rule:", why, time.strftime("%F %T"), flush=True)
     elif what == "short":
-        card.short(Path(sys.argv[2]), int(sys.argv[3]))
+        card.install = lambda mode: nullcontext()
+        with chosen():                                                   # switched on before card.short copies the trainer: its copy would keep the plain losses (so it did on 28 December)
+            card.short(Path(sys.argv[2]), int(sys.argv[3]))
     else:
         {"restart": card.restart, "price": price}[what]()

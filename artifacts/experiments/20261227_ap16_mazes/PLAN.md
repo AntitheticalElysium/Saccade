@@ -121,7 +121,8 @@ All by Codex ([its report](../20261228_maze_clock/RESULTS.md)). Each does the sa
 `read.py` was tried on the processor, on one or two mazes, with the pilot's weights in all rounds: all its readings run, and lived again as it was, the belief is the same to 1 part in 100,000. On December's agent, the first touches give the same numbers as the frozen judge's saved answers.
 
 **On the card, with exactly what will run** (28 December, `card.json`, `exact.json`):
-- **Stopped and started again:** all ten parts of the state come back exactly, and the next long block gives the same numbers to the last bit as a training that never stopped.
+- **Stopped and started again:** all ten parts of the state come back exactly, and the next long block gives the same numbers to the last bit as a training that never stopped. *Found afterwards:* this test (like Codex's own) copied the trainer before the speed-ups were switched on, so its layers were the fast ones and its losses the plain ones. The state's return is
+  proven all the same, and the rehearsal below went on from a save with everything on. The test is mended (`fast.py restart`) and will be run again when the card is free.
 - **Speed and memory:** 1.51 s per update of 64 steps, 6.70 s per update of 256; 4.1 GiB at the peak.
 - **The launch itself, rehearsed** (`launch.sh rehearse`, small panels): the eye's test, the save, the monitor, going on from the save, and the rule that stops it.
 - **Nothing of the future in the past:** Codex's check, at both lengths, on a full memory: no change at all.

@@ -310,3 +310,5 @@ done
 ```
 
 The four group processes read disjoint DEV recordings. This [last fixed test](CONFIRM.md) combines the two forward implementations in a single ordinary life for each sensor and each of 72 other recordings. The [preflight](confirmation_check.json) verifies all seven answers on TRAIN including two 64-step renewals. The sensitivity computation resamples the original 24 walks under severe drift on their own and cannot replace the original decision. The final computation uses 100,000 resamplings of whole held-out walks, with the same rows across instruments and no cutoffs chosen per result.
+
+A separate recount of the completed exact-camera judge uses `"$p" "$d/reference_audit.py"` and its recorded inputs under `~/.cache/saccade_runs/20261227_ap16_mazes`. It does not run the judge or consume the accelerator.

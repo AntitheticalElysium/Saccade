@@ -419,3 +419,28 @@ A belief about the displacement between two dates should give zero for a date pa
 | Over 256 | 188.22 cm | 148.11 cm | 133.02 cm |
 
 The two-date estimate changes the write and temporal basis as well as the readout and uses a persistent state. Its error at 5–16 was still 0.37 cm [0.19, 0.56] worse than leaving the original relative movement alone. On the 5,921 eligible returning rays in this subset, with measured range, the two-date estimate placed 17.88% correctly versus 19.03% for the single-date estimate and 14.61% as filed. The direct difference between the two estimates was −1.16 points [−3.03, +0.68]. A more consistent displacement is therefore not by itself a demonstration of better forecasting. [Scope](LOCAL.md) · [Checks](local.py) · [Numbers](local.json) · [Subsequent test](RELATIVE_READ.md)
+
+### What that changed in the live final world
+
+I retained the ordinary history exactly and changed just the answer using [two alternatives](RELATIVE_READ.md). Both receive the same reliability mechanism. The first subtracts the current date's own estimated adjustment from every answer. It does not fit another parameter. The second is the earlier two-date state with the learned linked update and no decay. It changes the dynamics as well as the question. None of the earlier snapshots or pretraining results depended on the outcome.
+
+In the 24 terminal walks the original and the repeated computations matched both the recorded gaze sequences and the common forecasts exactly. For each of 22,281 times per sensor the look was identical in the two passes. The unit of uncertainty is still a walk, not a look. [Recomputed answers](relative.py) · [Scorer](relative_score.py) · [All 24](relative_results.json) · [Independent recount](terminal_audit.json)
+
+| Change in error from the original reliability-weighted single-date adjustment | Severe, recently visible | Severe, long returns | Milder, recently visible | Milder, long returns |
+|---|---:|---:|---:|---:|
+| Subtract today's own adjustment | −3.86% | −1.54% | +0.57% | +4.05% |
+| Learn a two-date update | −4.15% | −1.75% | +2.51% | +3.66% |
+
+**Keep the registered outcome inconclusive.** The two-date update improved 13 of 24 walks on the main recent-cell measure under severe drift. Its interval was −9.689% to **+0.0027%**, just crossing zero. The upper end on long returns was +1.385%, inside the 2% tolerance. Resampling the same 24 a million times instead of 8,000 moved the upper recent-cell endpoint to −0.0276%. That difference measures Monte Carlo sensitivity at a borderline decision. It cannot create new observations. [Precision check](precision_check.json)
+
+The two-date interpretation still beat weighting alone by 2.65% [0.43, 5.02] on severe long returns and 16.67% [9.96, 24.59] on milder ones. A comparable result from subtracting the current correction makes the update itself harder to justify. The remaining walks are the [separate fixed confirmation](CONFIRM.md).
+
+## Cross-check of the separate AP1.6 readings
+
+I checked [Claude's results at 4df04d6e](../20261227_ap16_mazes/RESULTS.md) against the saved forecasts. This comparison uses exact pose, measured depth, a fixed **uniform** fixation tape in [the standard judge](../20261225_grown_together/judge.py), the monitor-trained color readout and the average over corruption levels. It is distinct from the terminal intervention above, which uses the published eye, a genuine prior and latent error.
+
+- The reported ratio **0.966** is for the **8,165** sites the judge labels “out of view.” The same judge keeps **3,184** more long-unseen sites whose best earlier view was at least 30° away as a different group. Over **all 11,349** long-return sites on the same 96 mazes, AP1.6's color error divided by its predecessor's is **0.9699 [0.9408, 0.9983]**. For the view drawn from zero target signal the ratio is **0.9805 [0.9369, 1.0242]**. Both pass the planned 1.05 tolerance. Only the first interval establishes a reduction. The recent ratio is 0.9573 [0.9516, 0.9632].
+- Withholding the spatial read in that computation multiplied pooled long-return error by **3.85** [3.52, 4.18], compared to 4.36 for the similar-angle portion and 2.75 for other angles. In contrast, making all three of Mamba's ordinary queries return nothing changed the color-error ratio to 1.00029 [0.99959, 1.00106] on the 6,928 long-return cells selected for the rounds study. The latter still has the already-written archive for the denoiser. This tests the contribution of those readouts with that path intact.
+- The combined reward comparison text in the original output directory records an order assertion failure. The two raw files use a different ordering of maze and step. The 96,000 unique pairs and reward labels agree exactly after sorting. AP1.6 minus the previous agent was −0.181 [−0.547, +0.153] thousandths of a nat. The recorded probability of reward 1 was 0.96587 on 841 first correct contacts and 0.00124 on 377 other first contacts. The original decision still holds. No one factor gets credit for the comparison of whole training runs.
+
+[Independent calculation](reference_audit.py) · [All rows summarized with source digests](reference_audit.json)

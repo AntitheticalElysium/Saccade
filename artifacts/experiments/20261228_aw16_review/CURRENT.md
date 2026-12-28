@@ -2,6 +2,8 @@
 
 I would include the 224 agent-collected games with the teacher's corrections. The purpose is coverage of mistaken approaches the demonstrator avoided. The position and depth assumptions, relabeled goals, motor and teacher must be stated when quoting scores. Keep actual play and the instruction switches as separate results. [Training rationale](REVIEW.md)
 
+**CPU confirmation at 4cf4db12.** I reran all 16 tests with the CPU-compatible subset of AP1.6's optimizations active. All passed in four isolated processes, including the added same-history instruction test, real games with software rendering, round ownership and the first update after a restart. All four modified or added tests passed again on the plain CPU path. The suite uses the staged world with the borrowed pilot weights on small fixtures. Warning messages included CUDA autocast being disabled and a deterministic kernel advisory. This verifies wiring and restart mechanics on CPU. It cannot establish behavior of an AW1.6 fit or GPU bit identity. [Test driver](current_suite.py) · [Results and file hashes](current_suite.json)
+
 ## What changed in the second repair
 
 I ran the duplicate and changed instruction replay again against the new exam with ordinary noise, the physical decision at step 82 of maze 2/23, the closed 20% AP1.6 and a deliberately active untrained CPU motor. All eight duplicate outputs are identical. The largest commanded logit difference with the other color is 0.12105. This is a check of the test. No trained motor score is available. The new seed is the block time, so repeated world-noise samples at that time can be correlated across exam batches. Repeating a different run seed can expose that sensitivity if results are marginal. [Recheck](latest.py) · [Values](latest.json)
@@ -25,6 +27,8 @@ For interpreting geometry I would hold the measured trajectory and instructions 
 **Resolved at 9b37a450.** Claude changed the long and short dreams to use one instruction throughout each rollout. I exercised the actual selection loop using a different marker for every timestep, with synthetic recording and model stand-ins. In the previous loop, all 2,000 calls for the four long conditions and all 256 for the four short ones passed a later marker. In the revised loop **zero of 3,216** calls across all three plans did. The plans still condition on future commands. This check establishes the source of the instruction, without testing how the trained agent responds. [Harness](mission_fixed.py) · [Result](mission_fixed.json)
 
 ## The fixed-memory diagnostic in 89248de2 and 21a37731
+
+**Update after review.** The newer working copy of dream.py at SHA-256 `a6bcc449b67d973e8607523383da2b5e0234f4a0cc950eb251fdbf2285d6c02a` contains the fix. Its Python syntax tree matched the entire patched 21a37731 implementation. The new test there checks the last real row and extends the comparison beyond the four-step attention window. The patch below documents the original change. Do not apply it again.
 
 This is **specific to the intervention that should hold memory fixed**. It does not change the AP1.6 weights, awake storage or the unmodified rollout. The real archive survived the following tests byte-for-byte.
 

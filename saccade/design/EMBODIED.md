@@ -130,8 +130,8 @@ believed in at the time. There is no graph of positions. Holding several guesses
 
 1. AP1 in Craftax on the shared memory, without a motor (Codex). Finished on 27 December, about level with AP1.5: rewards foreseen 2% better, pictures 2% worse. Its test of eight motors chose the one around the look
    ([AGENT.md](AGENT.md), decision 1).
-2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba, and exact position and depth. Reviewed by Codex, checked on the card, **ready to launch:** [the plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md), about 11 h 30.
-3. **AW1.6:** the motor around the look in the mazes, on AP1.6, and the game's score.
+2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba, and exact position and depth. Reviewed by Codex, checked on the card, **training since 28 December, 12:15:** [the plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md), about 11 h 30.
+3. **AW1.6:** the motor around the look in the mazes, on AP1.6, and the game's score. Written and tested on the processor, **waiting for Codex's review:** [the plan](../../artifacts/experiments/20261228_aw16_motor/PLAN.md).
 4. **The sense of place,** as fine-tunes of AP1.6 (the user, 28 December): [PLACE.md](PLACE.md), section 6.
 5. Dreams with a moving camera: watch 500 steps, imagine the next 500. Nothing to train, so it can be read as soon as AP1.6 is done.
 6. A small AL1 in the mazes.

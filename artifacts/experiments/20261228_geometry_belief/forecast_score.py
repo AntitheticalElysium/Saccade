@@ -72,7 +72,7 @@ def measure(d, on):
         spent = total[:, 0] - total[:, 1]
         complete = lost[idx].sum(1)
         # Quoting a fraction recovered is misleading if even the denominator is ambiguous.
-        if np.percentile(complete, 2.5) > 0:
+        if np.all(complete > 0):
             out["restored"] = [
                 float(spent.sum() / lost.sum()),
                 *np.percentile(spent[idx].sum(1) / complete, [2.5, 97.5]).tolist(),

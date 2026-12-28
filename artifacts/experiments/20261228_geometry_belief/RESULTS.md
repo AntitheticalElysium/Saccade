@@ -2,7 +2,7 @@
 
 **Yes for a useful spatial estimate. The stronger claim that Mamba already holds an independent map is unsupported.** In the exact-camera AP1.6, the sensory records contain much more object-specific geometry than we could recover from the public belief. Teaching a compact interpretation of those records improved return localization. A 48-number competing control retained almost all of that benefit. The real test of old relationships is more demanding than a location score.
 
-This is an isolated CPU study. No checkpoint was changed, no expert command or navigation label trained the spatial rule, and no GPU training was launched. [Design and primary literature](DESIGN.md) · [Scope](PLAN.md) · [AW1.6 is reviewed separately](../20261228_aw16_review/REVIEW.md)
+This is an isolated CPU study. Executed commands came from recorded walks. No recommended command or navigation label supervised the spatial rule. I neither changed a checkpoint nor launched GPU training. [Design and primary literature](DESIGN.md) · [Scope](PLAN.md) · [AW1.6 is reviewed separately](../20261228_aw16_review/REVIEW.md)
 
 ```text
                               slow weights

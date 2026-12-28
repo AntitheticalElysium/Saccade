@@ -1,0 +1,153 @@
+# Reproducing the spatial study
+
+The tracked outputs are summary JSONs and analysis code. The larger paired predictions, episode activations and transient inputs live under the ignored `run/` beside them. The commands below are the dependency order for an empty, isolated output tree. Several steps deliberately reuse finished shards. On this working copy run only the required part. Do not mix older caches from different revisions. No launch, modification of AP1.6, evaluation on FINAL, GPU, live agent or internet data are required.
+
+Run from the repo root. The analysis used Python 3.12.12, PyTorch 2.13.0, NumPy 2.1.0, SciPy 1.18.0 and the installed mamba-ssm 2.3.2.post1. The unrounded CPU expression for the last layer is the one already used in AW1.6. It is a reference calculation, not a claim of GPU bit identity. Each of my computational workers ran at niceness 18 or 19 in its own memory-limited scope, with one CPU math thread. The full evaluation takes hours. Use separate scratch space per study.
+
+## Inputs
+
+- Staged [AP1.6 package](../20261227_ap16_mazes/PLAN.md) and [AW1.6 CPU stand-ins](../20261228_aw16_motor/processor.py). The code checks the exact package, source digests of the core files, checkpoint frame count and manifest. The reference is `artifacts/saccade_ap16_maze/p1_world1/ckpt_02.pt`. Its SHA-256 is `825770f424ad60c31cc2af1b319fb705b3885bfbc798bbb02c32baf82474c5f3`. Use numbered closed files only. The later targeted repeat uses checkpoint 5.
+- Recorded mazes under `artifacts/maze_v2`. The independent judge's recorder under `~/.cache/saccade_runs/20261223_maze_judge` supplies material assignments and diagnostic geometry. The tested 1,001 observations are 1,000 steps of physical play. The interventions use the same movement and gaze for each pair. TRAIN 10–19 supplies the 240 fitting walks. TRAIN 20 supplies 24 stopping walks. DEV 2–5 supplies 96 evaluation walks. Shards 130–131 turn in place often. Probe shards 140–141, 136–137, 138–139 and 132–133 have distinct prespecified roles. Reusing DEV for exploration limits statistical claims.
+- [The prior optical model](../20261228_sensed_place/RESULTS.md) in its original `run/noisy_2401_2400.pt` and the same study's `run/eligible.npz` camera panel. The local RGB range reader checkpoint has SHA-256 `74b3eb57e13d2c43d335da4aee5d48e1b7c5a6c7dc6978ba1e0cc65b89d9b74f`. A comparison with RGB estimates alone in the alignment does not strip the original belief of its range channel.
+- The existing isolated Memory Maze simulator environment is used only for visual interventions and ray visibility. The code requires Mesa software rendering. The device index in the example was verified on this host after limiting vendors to Mesa. Confirm the extension identifies a software renderer on other systems. Keep the original and alternative camera images out of the gradients.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 MALLOC_ARENA_MAX=2
+p=.venv/bin/python
+d=artifacts/experiments/20261228_geometry_belief
+mkdir -p "$d/run"
+simulator_cpu() {
+    env MUJOCO_GL=egl PYOPENGL_PLATFORM=egl MUJOCO_EGL_DEVICE_ID=0 \
+        __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json \
+        GALLIUM_DRIVER=llvmpipe LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe \
+        "$HOME/.cache/sims/memory-maze-venv/bin/python" -u "$@"
+}
+```
+
+## Existing representation and time alignment
+
+```sh
+"$p" "$d/survey.py"
+"$p" "$d/opportunity.py"
+"$p" "$d/native.py" 2 all
+"$p" "$d/decode.py" test
+"$p" "$d/decode.py" 2
+"$p" "$d/readout.py" 2
+"$p" "$d/inside.py" all
+"$p" "$d/retina.py"
+"$p" "$d/stored.py" cache
+"$p" "$d/stored.py" fit
+"$p" "$d/further.py" sketch phase both
+"$p" "$d/further.py" report
+"$p" "$d/trajectory.py" collect
+"$p" "$d/trajectory.py" path narrow denied fresh
+"$p" "$d/compare.py"
+"$p" "$d/panel.py"
+simulator_cpu "$d/recolour.py"
+"$p" "$d/twins.py"
+"$p" "$d/paired_state.py" one sketch belief without input
+"$p" "$d/twins_positive.py"
+"$p" "$d/paired_state.py"
+```
+
+The original branch of the twin evaluation reproduces the saved ordinary classifications before scoring the alternative. The two rows of the intervention are paired by (shard, slot, timestamp, colors). The strict subset has unchanged prompt history and no change to any pixel for at least 65 frames.
+
+```sh
+for snapshot in 2 5
+do
+    "$p" "$d/all_state.py" "$snapshot"
+    "$p" "$d/matrix_read.py" "$snapshot"
+done
+```
+
+## Which computation can preserve a relationship?
+
+```sh
+"$p" "$d/cohort.py"
+"$p" "$d/alignment.py"
+"$p" "$d/evidence.py"
+"$p" "$d/deck.py"
+"$p" "$d/binding.py" conditional direct common
+"$p" "$d/verify.py"
+"$p" "$d/assay.py" conditional direct common
+"$p" "$d/assay.py" report conditional direct common
+"$p" "$d/carrier.py"
+"$p" "$d/carrier_eval.py" 120 271
+"$p" "$d/carrier_eval.py" report
+"$p" "$d/overlap.py"
+"$p" "$d/many.py"
+```
+
+The stored upper-layer input and the start state of each trial come from the fixed prefix. The next comparison is shown only once. The continuous inference experiments receive neither a second copy of a current state nor an oracle matching pair. The conditional experiment uses the filed position at query. The direct one has only a cue. Both receive a favorable pairing at update time. Evaluate the corresponding continuous experiment before considering deployment.
+
+## Continuous inference and additional panels
+
+```sh
+"$p" "$d/walk_data.py"
+"$p" "$d/walk.py" verify
+"$p" "$d/walk.py"
+"$p" "$d/trajectory_data.py"
+"$p" "$d/confidence.py"
+"$p" "$d/confidence_eval.py" verify
+"$p" "$d/confidence_eval.py"
+"$p" "$d/attribution.py"
+simulator_cpu "$d/transfer_panel.py"
+"$p" "$d/transfer.py" prepare
+"$p" "$d/transfer.py" probe turns
+"$p" "$d/reliability.py" fit dev probe turns
+"$p" "$d/trust.py" fit dev probe turns
+"$p" "$d/example_cases.py"
+simulator_cpu "$d/last_panel.py"
+"$p" "$d/instrument_check.py" prepare
+"$p" "$d/instrument_check.py" grade
+"$p" "$d/hidden_sensory.py"
+"$p" "$d/hidden.py"
+"$p" "$d/relation.py" train calibrate
+"$p" "$d/relation_eval.py" dev probe turns sensor
+"$p" "$d/landmarks.py" dev prepare probe turns both
+```
+
+`transfer_panel.py` uses the independent long-return criterion of the original judge on the turn-intensive walks as well as the normal probe walks. The previously saved turns-only panel measures recent returns and cannot stand in for this. The fresh camera panel and all products of this command are written under this study's output tree.
+
+## Sensor reliability and what changes after a switch
+
+```sh
+"$p" "$d/interval_data.py"
+"$p" "$d/interval_fit.py"
+"$p" "$d/interval_eval.py" dev sensor probe turns
+"$p" "$d/exposure.py" prepare train sensor dev probe turns
+simulator_cpu "$d/last_panel.py" confirmation
+"$p" "$d/interval_eval.py" prepare extra
+"$p" "$d/exposure.py" extra
+"$p" "$d/resurvey.py" prepare grade
+"$p" "$d/interval_density.py" train auc sensor dev extra
+"$p" "$d/faults.py"
+simulator_cpu "$d/factor_panel.py"
+"$p" "$d/factor_training.py" prepare train sensor extra dev faults prepare_further confirm
+```
+
+Percentile intervals use paired resampling of complete walks, preserving the repeated questions in each one. We average the two fits first. These intervals describe variation between walks for this world, conditional on the fitted procedures. They do not give between-world training variance, correct for sequential design changes or guarantee transfer to different sensors.
+
+## Full world and abstention
+
+```sh
+g++ -std=c++17 -fPIC -shared -O3 -ffp-contract=off -fopenmp-simd -march=native \
+    "$d/segment.cpp" -o "$d/run/segment.so"
+"$p" "$d/world.py" colors
+"$p" "$d/world.py" proof
+"$p" "$d/world_fast.py"
+"$p" "$d/segments.py"
+"$p" "$d/world_extra.py" check
+"$p" "$d/forecast.py" 0
+"$p" "$d/forecast.py" 1
+"$p" "$d/world_extra.py" -1
+"$p" "$d/abstain.py" smoke
+"$p" "$d/abstain.py"
+"$p" "$d/forecast_score.py" 96
+"$p" "$d/world_metrics.py" 10 96
+```
+
+Two workers can run the first five conditions on disjoint walks. The supplementary worker and the abstention control have independent destinations. Each completed walk is saved atomically. The main scripts verify the source and the fit identity before reusing their own files. The combined scorer checks that all their common source hashes agree. A changed source or activation cache requires an independent destination.
+
+The TRAIN-only full-size original CPU draw exceeded its isolated 4,200 MiB ceiling after computing the history. The streaming version shares the identical preceding frames across the eight signal levels. A CPU reduction works one camera-cell candidate set at a time. [Checks](world_check.json) · [Prefix reuse](world_speed.json) · [CPU numerical comparison](segments.json) · [Calibrated and separate estimates](extra_check.json). The new mechanism is an inference experiment. This establishes neither trainer cost nor a resumable optimization for a deployed checkpoint.

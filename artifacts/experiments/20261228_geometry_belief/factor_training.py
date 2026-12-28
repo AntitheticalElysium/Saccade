@@ -207,8 +207,10 @@ def newfault(p, g, kind):
 def prepare_further():
     with patch.object(X, "GROUPS", FURTHER):
         X.make()
-    for g in FURTHER:
-        D.build(g)
+    with patch.object(D, "ALLOWED", (*D.ALLOWED, *FURTHER)):
+        for g in FURTHER:
+            assert X.D.manifest("artifacts/maze_v2")["shards"][g]["split"] == "probe"
+            D.build(g)
 
 
 if __name__ == "__main__":
@@ -222,6 +224,7 @@ if __name__ == "__main__":
         elif mode == "prepare_further":
             prepare_further()
         elif mode == "confirm":
-            grade(FURTHER, True)
+            with patch.object(D, "ALLOWED", (*D.ALLOWED, *FURTHER)):
+                grade(FURTHER, True)
         else:
             score_earlier(mode)

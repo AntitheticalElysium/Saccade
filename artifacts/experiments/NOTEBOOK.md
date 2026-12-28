@@ -48,6 +48,12 @@ deleted; each names the claim it retires.
   generated-fit one-step control. Neither is an actor or information-theoretic ceiling; see the
   2026-09-29 correction below. Existing JSON files retain their historical meaning. The generated-fit factual readout uses a true root token followed by generated successors; the all-action readout uses generated one-step successors. For the 18k corrt and fmamba worlds, version-2 physical and historical true-fit metrics reproduce the old JSON exactly (maximum absolute delta 0.0); all five LDAD historical true-fit fact grids also reproduce exactly.
 
+## 2026-12-28 — AP1.6, an active spatial belief and the AW1.6 motor
+
+Separate evidence that an old observation is available, that its location can be reinterpreted, and that the answer helps a prediction. The frozen maze agent's belief hardly responds to changing an address in the spatial archive. A learned interpretation on recorded walks helps project misplaced old rays. The initial apparent improvement in the separation of two landmarks after both disappeared did not replicate. The stronger tests include changing the axes, exchanging object identities, denying access to old coordinates, and declining a spatial read altogether. These are CPU experiments on closed checkpoints and recordings. The running training recipe and its launch files are unchanged.
+
+[Findings](20261228_geometry_belief/RESULTS.md) · [Proposed computation](20261228_geometry_belief/FORWARD.md) · [Biology and related work](20261228_geometry_belief/DESIGN.md) · [Reproduction](20261228_geometry_belief/REPRODUCE.md) · [AW1.6 review and dream controls](20261228_aw16_review/CURRENT.md)
+
 ## Canonical pipeline status (2026-09-27)
 - Raw: joint done; H2 bridge trained; **H2 gate failed** (5/7 checks).
   - The checks that fail are 1 broken, 1 borderline and 3 unmeasurable at their sample size (`raw/gates/h2`).

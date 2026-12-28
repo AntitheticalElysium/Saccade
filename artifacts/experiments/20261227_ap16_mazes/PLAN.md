@@ -122,7 +122,7 @@ All by Codex ([its report](../20261228_maze_clock/RESULTS.md)). Each does the sa
 
 **On the card, with exactly what will run** (28 December, `card.json`, `exact.json`):
 - **Stopped and started again:** all ten parts of the state come back exactly, and the next long block gives the same numbers to the last bit as a training that never stopped. *Found afterwards:* this test (like Codex's own) copied the trainer before the speed-ups were switched on, so its layers were the fast ones and its losses the plain ones. The state's return is
-  proven all the same, and the rehearsal below went on from a save with everything on. The test is mended (`fast.py restart`) and will be run again when the card is free.
+  proven all the same, and the rehearsal below went on from a save with everything on. The test is mended (`fast.py restart`), and was run again on 29 December with the fast losses: every part of the state comes back exactly, and the next long block is identical in every number.
 - **Speed and memory:** 1.51 s per update of 64 steps, 6.70 s per update of 256; 4.1 GiB at the peak.
 - **The launch itself, rehearsed** (`launch.sh rehearse`, small panels): the eye's test, the save, the monitor, going on from the save, and the rule that stops it.
 - **Nothing of the future in the past:** Codex's check, at both lengths, on a full memory: no change at all.

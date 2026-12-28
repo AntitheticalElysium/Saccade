@@ -347,6 +347,21 @@ This is a **hand-derived transfer of a learned measurement**, not a probability 
 
 For 1,595 returning cells with poor motion, the combined rule reduced latent error **10.86% [7.5, 14.2] versus declining**, 34.52% [24.3, 43.2] versus applying the calibrated coordinates alone, and 3.01% [1.3, 4.9] versus weighting the original positions. Latent error with no current signal fell 11.80% versus declining. Accurate-motion cost was under 0.1% in magnitude. These passed the predeclared condition for an unchanged replication in the other 72. Error still exceeded exact-odometry performance by 115%. [First panel](admission_first.json) · [Paired scorer](admission_score.py)
 
+### Replication on the other 72 walks
+
+The choice and parameters were frozen before this comparison. The 72 walks include 5,333 returning patches. They had been used in other diagnostics. These are independent walks from the first 24 for this intervention, not a new FINAL evaluation.
+
+| Change in latent error, relative to withholding spatial recall | Long returns | Recently visible patches | All patches on these frames |
+|---|---:|---:|---:|
+| Weight the original addresses by reliability | −5.21% [−6.86, −3.58] | −0.93% [−1.55, −0.31] | −2.15% [−3.41, −0.81] |
+| Also reinterpret the addresses | −6.33% [−7.94, −4.66] | +1.30% [+0.02, +2.90] | +1.32% [−2.01, +5.67] |
+
+**Selectivity replicated. An advantage for moving locations is conditional.** Against applying the coordinate change alone, combining it with reliability weighting reduced return error by 45.20% [40.34, 49.95], improving 72 of 72 walks. The combination beat declining on 58 of 72. The estimated gain changed from 6.33% to 6.39% with equal weight per walk and stayed between 6.06% and 6.61% in the leave-one-out check. For small and large mazes it was 7.96% and 4.69%. On accurate movement the difference from the ordinary uncorrected world was −0.23% [−0.87, +0.16]. Even with the intervention, poor-motion error on long returns was still 105% above accurate-motion error.
+
+Adding the coordinate change to weighting alone moved the primary return error −1.18% [−2.38, +0.27]. With no signal from the current image, the same contrast gave −2.01% [−3.46, −0.48] on latent error and −1.98% [−3.41, −0.44] on the color readout. But over all cells adding the displacement to weighting cost 3.55% [0.54, 7.42] on the primary error. The simpler confidence-only option is a serious competitor, especially where the recent view is sufficient.
+
+[All 72 walks](admission_other.json) · [Independent first-panel audit](admission_audit_first.json) · [Replication audit](admission_audit_other.json) · [Recount code](check_admission.py)
+
 ## 17. Change the answer while keeping the entire episode identical
 
 The experiment above never edited old measurements. But a denoiser that takes different advice *during* the episode can write different learned notes when a view is first observed. I removed this explanation on the original 24 walks by storing the unmodified, poorly situated episode once. The coordinates used at a question and the trust assigned to each source can then change. No changes to Mamba's ordinary output, reward forecasts, S4D or stored state are allowed. I checked each memory array byte for byte after every read and reproduced the original and no-spatial-read controls exactly.

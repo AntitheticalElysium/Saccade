@@ -1,0 +1,848 @@
+{
+ "64": {
+  "seconds": [
+   {
+    "exact": 1.23,
+    "plain": 0.59,
+    "first": 0.39,
+    "new": 0.54
+   },
+   {
+    "exact": 0.8,
+    "plain": 0.44,
+    "first": 0.36,
+    "new": 0.27
+   },
+   {
+    "exact": 0.79,
+    "plain": 0.44,
+    "first": 0.37,
+    "new": 0.29
+   },
+   {
+    "exact": 0.79,
+    "plain": 0.44,
+    "first": 0.35,
+    "new": 0.29
+   },
+   {
+    "exact": 0.79,
+    "plain": 0.45,
+    "first": 0.37,
+    "new": 0.29
+   },
+   {
+    "exact": 0.78,
+    "plain": 0.44,
+    "first": 0.37,
+    "new": 0.28
+   },
+   {
+    "exact": 0.79,
+    "plain": 0.44,
+    "first": 0.36,
+    "new": 0.28
+   },
+   {
+    "exact": 0.79,
+    "plain": 0.44,
+    "first": 0.37,
+    "new": 0.28
+   }
+  ],
+  "gib": [
+   {
+    "exact": 1.27,
+    "plain": 0.89,
+    "first": 0.87,
+    "new": 0.83
+   },
+   {
+    "exact": 1.27,
+    "plain": 0.88,
+    "first": 0.86,
+    "new": 0.83
+   },
+   {
+    "exact": 1.27,
+    "plain": 0.89,
+    "first": 0.87,
+    "new": 0.83
+   },
+   {
+    "exact": 1.27,
+    "plain": 0.88,
+    "first": 0.86,
+    "new": 0.83
+   },
+   {
+    "exact": 1.28,
+    "plain": 0.89,
+    "first": 0.87,
+    "new": 0.83
+   },
+   {
+    "exact": 1.27,
+    "plain": 0.88,
+    "first": 0.86,
+    "new": 0.83
+   },
+   {
+    "exact": 1.27,
+    "plain": 0.88,
+    "first": 0.86,
+    "new": 0.83
+   },
+   {
+    "exact": 1.28,
+    "plain": 0.89,
+    "first": 0.87,
+    "new": 0.83
+   }
+  ],
+  "new_against_first": [
+   {
+    "predictions": 0.002590116113424301,
+    "beliefs": 0.006251543760299683,
+    "gradient": 0.05693100392818451
+   },
+   {
+    "predictions": 0.002555269282311201,
+    "beliefs": 0.00676797004416585,
+    "gradient": 0.03166821599006653
+   },
+   {
+    "predictions": 0.0025533526204526424,
+    "beliefs": 0.0060389041900634766,
+    "gradient": 0.06104316562414169
+   },
+   {
+    "predictions": 0.0026233969256281853,
+    "beliefs": 0.005770284216850996,
+    "gradient": 0.026196369901299477
+   },
+   {
+    "predictions": 0.002522869734093547,
+    "beliefs": 0.005602855700999498,
+    "gradient": 0.06076246127486229
+   },
+   {
+    "predictions": 0.0025019575841724873,
+    "beliefs": 0.0057602981105446815,
+    "gradient": 0.010950401425361633
+   },
+   {
+    "predictions": 0.002589377574622631,
+    "beliefs": 0.005992952734231949,
+    "gradient": 0.021344192326068878
+   },
+   {
+    "predictions": 0.0026251717936247587,
+    "beliefs": 0.005595717113465071,
+    "gradient": 0.013461791910231113
+   }
+  ],
+  "steps": 64,
+  "lanes": 2,
+  "draws": 8,
+  "error": {
+   "plain": {
+    "predictions": 0.0028294574294704944,
+    "beliefs": 0.009552784613333642,
+    "gradient": 0.07398190326057374,
+    "loss_worst": 0.04976291337516159,
+    "gradient denoiser.": 0.18680932186543941,
+    "gradient denoiser.place.": 0.025048395968042314,
+    "gradient belief.": 0.06918920623138547,
+    "gradient belief.recollection.": 0.07614260842092335,
+    "gradient perception.": 0.14152124151587486,
+    "averaged gradient": 0.052796858026445834,
+    "averaged denoiser.": 0.20046544623215512,
+    "averaged denoiser.place.": 0.01732594318930313,
+    "averaged belief.": 0.09191979573701607,
+    "averaged belief.recollection.": 0.06985310288972046,
+    "averaged perception.": 0.13939971431966883
+   },
+   "first": {
+    "predictions": 0.0028303232975304127,
+    "beliefs": 0.009552784613333642,
+    "gradient": 0.06832941481843591,
+    "loss_worst": 0.05044553068000823,
+    "gradient denoiser.": 0.18694098480045795,
+    "gradient denoiser.place.": 0.025625421199947596,
+    "gradient belief.": 0.06920001190155745,
+    "gradient belief.recollection.": 0.07617571554146707,
+    "gradient perception.": 0.14156464580446482,
+    "averaged gradient": 0.048540847528708686,
+    "averaged denoiser.": 0.20063800885108474,
+    "averaged denoiser.place.": 0.01843439844535614,
+    "averaged belief.": 0.09192995305973872,
+    "averaged belief.recollection.": 0.06985384865968758,
+    "averaged perception.": 0.13943583764410253
+   },
+   "new": {
+    "predictions": 0.0028255738725420088,
+    "beliefs": 0.009338253643363714,
+    "gradient": 0.07867019367404282,
+    "loss_worst": 0.053997034672647715,
+    "gradient denoiser.": 0.18691974878311157,
+    "gradient denoiser.place.": 0.025818855967372656,
+    "gradient belief.": 0.06984112807549536,
+    "gradient belief.recollection.": 0.07225161441601813,
+    "gradient perception.": 0.14177842251956463,
+    "averaged gradient": 0.0587121384471103,
+    "averaged denoiser.": 0.2006576939292608,
+    "averaged denoiser.place.": 0.018612179437001237,
+    "averaged belief.": 0.09482712991545815,
+    "averaged belief.recollection.": 0.06577080763856717,
+    "averaged perception.": 0.139781146333504
+   }
+  },
+  "each": {
+   "plain": [
+    {
+     "predictions": 0.002853331621736288,
+     "beliefs": 0.014268343336880207,
+     "gradient": 0.22140955924987793,
+     "loss_worst": 0.01320719439536333,
+     "gradient denoiser.": 0.189836785197258,
+     "gradient denoiser.place.": 0.021291019394993782,
+     "gradient belief.": 0.05723477527499199,
+     "gradient belief.recollection.": 0.0615798644721508,
+     "gradient perception.": 0.14363797008991241
+    },
+    {
+     "predictions": 0.0027364674024283886,
+     "beliefs": 0.010581796057522297,
+     "gradient": 0.037718694657087326,
+     "loss_worst": 0.04236269369721413,
+     "gradient denoiser.": 0.20034094154834747,
+     "gradient denoiser.place.": 0.027787355706095695,
+     "gradient belief.": 0.021041706204414368,
+     "gradient belief.recollection.": 0.02352355234324932,
+     "gradient perception.": 0.13250422477722168
+    },
+    {
+     "predictions": 0.0027725622057914734,
+     "beliefs": 0.008093860931694508,
+     "gradient": 0.14145776629447937,
+     "loss_worst": 0.01890529878437519,
+     "gradient denoiser.": 0.17354406416416168,
+     "gradient denoiser.place.": 0.027469219639897346,
+     "gradient belief.": 0.03728543221950531,
+     "gradient belief.recollection.": 0.06006931513547897,
+     "gradient perception.": 0.13847233355045319
+    },
+    {
+     "predictions": 0.002889708848670125,
+     "beliefs": 0.008509624749422073,
+     "gradient": 0.02940799482166767,
+     "loss_worst": 0.03536560386419296,
+     "gradient denoiser.": 0.20753873884677887,
+     "gradient denoiser.place.": 0.047384828329086304,
+     "gradient belief.": 0.07419929653406143,
+     "gradient belief.recollection.": 0.09253771603107452,
+     "gradient perception.": 0.16968724131584167
+    },
+    {
+     "predictions": 0.002814370673149824,
+     "beliefs": 0.008731131441891193,
+     "gradient": 0.06802144646644592,
+     "loss_worst": 0.018923453986644745,
+     "gradient denoiser.": 0.210082545876503,
+     "gradient denoiser.place.": 0.0268255528062582,
+     "gradient belief.": 0.08472097665071487,
+     "gradient belief.recollection.": 0.0963534265756607,
+     "gradient perception.": 0.14325183629989624
+    },
+    {
+     "predictions": 0.0027705184184014797,
+     "beliefs": 0.009343150071799755,
+     "gradient": 0.03742179647088051,
+     "loss_worst": 0.08923442661762238,
+     "gradient denoiser.": 0.1571783721446991,
+     "gradient denoiser.place.": 0.024171868339180946,
+     "gradient belief.": 0.09893528372049332,
+     "gradient belief.recollection.": 0.09082183241844177,
+     "gradient perception.": 0.15338508784770966
+    },
+    {
+     "predictions": 0.0029211929067969322,
+     "beliefs": 0.008468166925013065,
+     "gradient": 0.029586410149931908,
+     "loss_worst": 0.043406032025814056,
+     "gradient denoiser.": 0.1934104710817337,
+     "gradient denoiser.place.": 0.011550355702638626,
+     "gradient belief.": 0.0690852627158165,
+     "gradient belief.recollection.": 0.06816153228282928,
+     "gradient perception.": 0.12906455993652344
+    },
+    {
+     "predictions": 0.002877507358789444,
+     "beliefs": 0.008426203392446041,
+     "gradient": 0.026831557974219322,
+     "loss_worst": 0.13669860363006592,
+     "gradient denoiser.": 0.1625426560640335,
+     "gradient denoiser.place.": 0.01390696782618761,
+     "gradient belief.": 0.11101091653108597,
+     "gradient belief.recollection.": 0.11609362810850143,
+     "gradient perception.": 0.12216667830944061
+    }
+   ],
+   "first": [
+    {
+     "predictions": 0.002860176842659712,
+     "beliefs": 0.014268343336880207,
+     "gradient": 0.142005056142807,
+     "loss_worst": 0.01320719439536333,
+     "gradient denoiser.": 0.19110070168972015,
+     "gradient denoiser.place.": 0.02322123385965824,
+     "gradient belief.": 0.057247426360845566,
+     "gradient belief.recollection.": 0.06159522756934166,
+     "gradient perception.": 0.14363506436347961
+    },
+    {
+     "predictions": 0.0027370036114007235,
+     "beliefs": 0.010581796057522297,
+     "gradient": 0.03325863927602768,
+     "loss_worst": 0.04236269369721413,
+     "gradient denoiser.": 0.20022732019424438,
+     "gradient denoiser.place.": 0.02710857056081295,
+     "gradient belief.": 0.021041784435510635,
+     "gradient belief.recollection.": 0.023525411263108253,
+     "gradient perception.": 0.1325465589761734
+    },
+    {
+     "predictions": 0.0027754742186516523,
+     "beliefs": 0.008093860931694508,
+     "gradient": 0.1434881091117859,
+     "loss_worst": 0.019385654479265213,
+     "gradient denoiser.": 0.17389194667339325,
+     "gradient denoiser.place.": 0.02835902012884617,
+     "gradient belief.": 0.03730294853448868,
+     "gradient belief.recollection.": 0.06007039546966553,
+     "gradient perception.": 0.13849347829818726
+    },
+    {
+     "predictions": 0.002902094041928649,
+     "beliefs": 0.008509624749422073,
+     "gradient": 0.042749740183353424,
+     "loss_worst": 0.03536560386419296,
+     "gradient denoiser.": 0.20770007371902466,
+     "gradient denoiser.place.": 0.04750758782029152,
+     "gradient belief.": 0.07423683255910873,
+     "gradient belief.recollection.": 0.09253351390361786,
+     "gradient perception.": 0.1698792278766632
+    },
+    {
+     "predictions": 0.0028099415358155966,
+     "beliefs": 0.008731131441891193,
+     "gradient": 0.0791313648223877,
+     "loss_worst": 0.023904036730527878,
+     "gradient denoiser.": 0.20987346768379211,
+     "gradient denoiser.place.": 0.027264975011348724,
+     "gradient belief.": 0.08477733284235,
+     "gradient belief.recollection.": 0.09640493988990784,
+     "gradient perception.": 0.14330846071243286
+    },
+    {
+     "predictions": 0.002764730714261532,
+     "beliefs": 0.009343150071799755,
+     "gradient": 0.04044536501169205,
+     "loss_worst": 0.08923442661762238,
+     "gradient denoiser.": 0.15690504014492035,
+     "gradient denoiser.place.": 0.024317961186170578,
+     "gradient belief.": 0.09889505058526993,
+     "gradient belief.recollection.": 0.09100992232561111,
+     "gradient perception.": 0.15337102115154266
+    },
+    {
+     "predictions": 0.002914528828114271,
+     "beliefs": 0.008468166925013065,
+     "gradient": 0.03413139656186104,
+     "loss_worst": 0.043406032025814056,
+     "gradient denoiser.": 0.1935518980026245,
+     "gradient denoiser.place.": 0.012621293775737286,
+     "gradient belief.": 0.06908709555864334,
+     "gradient belief.recollection.": 0.06818317621946335,
+     "gradient perception.": 0.12908074259757996
+    },
+    {
+     "predictions": 0.0028786365874111652,
+     "beliefs": 0.008426203392446041,
+     "gradient": 0.03142564743757248,
+     "loss_worst": 0.13669860363006592,
+     "gradient denoiser.": 0.1622774302959442,
+     "gradient denoiser.place.": 0.014602727256715298,
+     "gradient belief.": 0.11101162433624268,
+     "gradient belief.recollection.": 0.11608313769102097,
+     "gradient perception.": 0.12220261245965958
+    }
+   ],
+   "new": [
+    {
+     "predictions": 0.0028355452232062817,
+     "beliefs": 0.013704814016819,
+     "gradient": 0.16999036073684692,
+     "loss_worst": 0.00951552577316761,
+     "gradient denoiser.": 0.1904526799917221,
+     "gradient denoiser.place.": 0.025197243317961693,
+     "gradient belief.": 0.047948580235242844,
+     "gradient belief.recollection.": 0.05339791625738144,
+     "gradient perception.": 0.14368359744548798
+    },
+    {
+     "predictions": 0.0027591122779995203,
+     "beliefs": 0.009798298589885235,
+     "gradient": 0.048277270048856735,
+     "loss_worst": 0.033404361456632614,
+     "gradient denoiser.": 0.2001948058605194,
+     "gradient denoiser.place.": 0.028630264103412628,
+     "gradient belief.": 0.024754872545599937,
+     "gradient belief.recollection.": 0.025744667276740074,
+     "gradient perception.": 0.1337280571460724
+    },
+    {
+     "predictions": 0.0028149369172751904,
+     "beliefs": 0.008327656425535679,
+     "gradient": 0.15607856214046478,
+     "loss_worst": 0.014423483982682228,
+     "gradient denoiser.": 0.17391464114189148,
+     "gradient denoiser.place.": 0.030575420707464218,
+     "gradient belief.": 0.043354764580726624,
+     "gradient belief.recollection.": 0.07029344886541367,
+     "gradient perception.": 0.13673879206180573
+    },
+    {
+     "predictions": 0.00287956022657454,
+     "beliefs": 0.008401787839829922,
+     "gradient": 0.04010096564888954,
+     "loss_worst": 0.051710449159145355,
+     "gradient denoiser.": 0.20731720328330994,
+     "gradient denoiser.place.": 0.038675177842378616,
+     "gradient belief.": 0.0521254763007164,
+     "gradient belief.recollection.": 0.07012777775526047,
+     "gradient perception.": 0.167709082365036
+    },
+    {
+     "predictions": 0.002789455698803067,
+     "beliefs": 0.00791227351874113,
+     "gradient": 0.11159632354974747,
+     "loss_worst": 0.020631473511457443,
+     "gradient denoiser.": 0.21066667139530182,
+     "gradient denoiser.place.": 0.025512950494885445,
+     "gradient belief.": 0.04444243758916855,
+     "gradient belief.recollection.": 0.04600401595234871,
+     "gradient perception.": 0.1460089087486267
+    },
+    {
+     "predictions": 0.0027726967819035053,
+     "beliefs": 0.009731054306030273,
+     "gradient": 0.03378206491470337,
+     "loss_worst": 0.12002697587013245,
+     "gradient denoiser.": 0.15693612396717072,
+     "gradient denoiser.place.": 0.032406121492385864,
+     "gradient belief.": 0.16468773782253265,
+     "gradient belief.recollection.": 0.12446185201406479,
+     "gradient perception.": 0.15420696139335632
+    },
+    {
+     "predictions": 0.0028727964963763952,
+     "beliefs": 0.008411664515733719,
+     "gradient": 0.0424603596329689,
+     "loss_worst": 0.045559100806713104,
+     "gradient denoiser.": 0.19274739921092987,
+     "gradient denoiser.place.": 0.010508416220545769,
+     "gradient belief.": 0.06861501932144165,
+     "gradient belief.recollection.": 0.07126883417367935,
+     "gradient perception.": 0.13276810944080353
+    },
+    {
+     "predictions": 0.00288048735819757,
+     "beliefs": 0.008418479934334755,
+     "gradient": 0.027075642719864845,
+     "loss_worst": 0.13670490682125092,
+     "gradient denoiser.": 0.16312846541404724,
+     "gradient denoiser.place.": 0.015045253559947014,
+     "gradient belief.": 0.11280013620853424,
+     "gradient belief.recollection.": 0.11671440303325653,
+     "gradient perception.": 0.11938387155532837
+    }
+   ]
+  },
+  "lossless": true
+ },
+ "256": {
+  "seconds": [
+   {
+    "exact": 1.55,
+    "plain": 0.9,
+    "first": 0.74,
+    "new": 0.48
+   },
+   {
+    "exact": 1.53,
+    "plain": 0.91,
+    "first": 0.92,
+    "new": 0.47
+   },
+   {
+    "exact": 1.48,
+    "plain": 0.93,
+    "first": 0.72,
+    "new": 0.45
+   },
+   {
+    "exact": 1.52,
+    "plain": 0.91,
+    "first": 0.73,
+    "new": 0.45
+   },
+   {
+    "exact": 1.53,
+    "plain": 0.91,
+    "first": 0.74,
+    "new": 0.47
+   },
+   {
+    "exact": 1.48,
+    "plain": 0.88,
+    "first": 0.72,
+    "new": 0.46
+   }
+  ],
+  "gib": [
+   {
+    "exact": 2.28,
+    "plain": 1.56,
+    "first": 1.52,
+    "new": 1.46
+   },
+   {
+    "exact": 2.29,
+    "plain": 1.57,
+    "first": 1.53,
+    "new": 1.47
+   },
+   {
+    "exact": 2.27,
+    "plain": 1.54,
+    "first": 1.5,
+    "new": 1.45
+   },
+   {
+    "exact": 2.29,
+    "plain": 1.57,
+    "first": 1.53,
+    "new": 1.47
+   },
+   {
+    "exact": 2.29,
+    "plain": 1.57,
+    "first": 1.53,
+    "new": 1.47
+   },
+   {
+    "exact": 2.27,
+    "plain": 1.54,
+    "first": 1.5,
+    "new": 1.45
+   }
+  ],
+  "new_against_first": [
+   {
+    "predictions": 0.002476141322404146,
+    "beliefs": 0.005409708246588707,
+    "gradient": 0.01764805056154728
+   },
+   {
+    "predictions": 0.0024435361847281456,
+    "beliefs": 0.0058424933813512325,
+    "gradient": 0.025950836017727852
+   },
+   {
+    "predictions": 0.002436843467876315,
+    "beliefs": 0.005590840242803097,
+    "gradient": 0.032790180295705795
+   },
+   {
+    "predictions": 0.002392393769696355,
+    "beliefs": 0.006175966002047062,
+    "gradient": 0.012066316790878773
+   },
+   {
+    "predictions": 0.002383207203820348,
+    "beliefs": 0.00626322953030467,
+    "gradient": 0.028938524425029755
+   },
+   {
+    "predictions": 0.0023609469644725323,
+    "beliefs": 0.0054343328811228275,
+    "gradient": 0.02764900214970112
+   }
+  ],
+  "steps": 256,
+  "lanes": 1,
+  "draws": 6,
+  "error": {
+   "plain": {
+    "predictions": 0.0027053829204911986,
+    "beliefs": 0.00892382146169742,
+    "gradient": 0.06690367497503757,
+    "loss_worst": 0.031667834147810936,
+    "gradient denoiser.": 0.19364392260710397,
+    "gradient denoiser.place.": 0.02437639484802882,
+    "gradient belief.": 0.0673116110265255,
+    "gradient belief.recollection.": 0.05011543600509564,
+    "gradient perception.": 0.14212726056575775,
+    "averaged gradient": 0.055462339341203586,
+    "averaged denoiser.": 0.1977667060067224,
+    "averaged denoiser.place.": 0.01925049675805945,
+    "averaged belief.": 0.0616626473765557,
+    "averaged belief.recollection.": 0.03992787817361746,
+    "averaged perception.": 0.13958859487725905
+   },
+   "first": {
+    "predictions": 0.0027040215209126472,
+    "beliefs": 0.00892382146169742,
+    "gradient": 0.07421817009647687,
+    "loss_worst": 0.031667834147810936,
+    "gradient denoiser.": 0.19374969601631165,
+    "gradient denoiser.place.": 0.02404448917756478,
+    "gradient belief.": 0.06849163273970287,
+    "gradient belief.recollection.": 0.050261810421943665,
+    "gradient perception.": 0.14216906825701395,
+    "averaged gradient": 0.057903163817307375,
+    "averaged denoiser.": 0.19787110834517607,
+    "averaged denoiser.place.": 0.01889927190213434,
+    "averaged belief.": 0.06253615515597147,
+    "averaged belief.recollection.": 0.03998094433674918,
+    "averaged perception.": 0.13964469395975954
+   },
+   "new": {
+    "predictions": 0.002702912587362031,
+    "beliefs": 0.008925249179204306,
+    "gradient": 0.06893336586654186,
+    "loss_worst": 0.028498344744245212,
+    "gradient denoiser.": 0.19372819364070892,
+    "gradient denoiser.place.": 0.02485169128825267,
+    "gradient belief.": 0.06350609473884106,
+    "gradient belief.recollection.": 0.05085870002706846,
+    "gradient perception.": 0.1424431875348091,
+    "averaged gradient": 0.05374792238414348,
+    "averaged denoiser.": 0.1978140848133658,
+    "averaged denoiser.place.": 0.018836585023741383,
+    "averaged belief.": 0.05350314395828185,
+    "averaged belief.recollection.": 0.03997862884522309,
+    "averaged perception.": 0.13974543897472652
+   }
+  },
+  "each": {
+   "plain": [
+    {
+     "predictions": 0.0027846931479871273,
+     "beliefs": 0.007838385179638863,
+     "gradient": 0.1136176586151123,
+     "loss_worst": 0.0349092110991478,
+     "gradient denoiser.": 0.20608259737491608,
+     "gradient denoiser.place.": 0.03665357083082199,
+     "gradient belief.": 0.11843571811914444,
+     "gradient belief.recollection.": 0.04971557483077049,
+     "gradient perception.": 0.14137062430381775
+    },
+    {
+     "predictions": 0.0027273097075521946,
+     "beliefs": 0.007949693128466606,
+     "gradient": 0.06517110764980316,
+     "loss_worst": 0.07581154257059097,
+     "gradient denoiser.": 0.1835654228925705,
+     "gradient denoiser.place.": 0.015116065740585327,
+     "gradient belief.": 0.06328385323286057,
+     "gradient belief.recollection.": 0.03540482372045517,
+     "gradient perception.": 0.14901843667030334
+    },
+    {
+     "predictions": 0.002794884843751788,
+     "beliefs": 0.009410235099494457,
+     "gradient": 0.07889868319034576,
+     "loss_worst": 0.03172706812620163,
+     "gradient denoiser.": 0.19208119809627533,
+     "gradient denoiser.place.": 0.02310071513056755,
+     "gradient belief.": 0.03599976375699043,
+     "gradient belief.recollection.": 0.02932113967835903,
+     "gradient perception.": 0.1546851098537445
+    },
+    {
+     "predictions": 0.0026671066880226135,
+     "beliefs": 0.011209818534553051,
+     "gradient": 0.05754564329981804,
+     "loss_worst": 0.01810542494058609,
+     "gradient denoiser.": 0.21362315118312836,
+     "gradient denoiser.place.": 0.02625303715467453,
+     "gradient belief.": 0.035088617354631424,
+     "gradient belief.recollection.": 0.07983294874429703,
+     "gradient perception.": 0.12589651346206665
+    },
+    {
+     "predictions": 0.0026439453940838575,
+     "beliefs": 0.009412596002221107,
+     "gradient": 0.04229944944381714,
+     "loss_worst": 0.019312569871544838,
+     "gradient denoiser.": 0.20042362809181213,
+     "gradient denoiser.place.": 0.017636816948652267,
+     "gradient belief.": 0.09399686008691788,
+     "gradient belief.recollection.": 0.05684880539774895,
+     "gradient perception.": 0.13402551412582397
+    },
+    {
+     "predictions": 0.002614357741549611,
+     "beliefs": 0.0077222008258104324,
+     "gradient": 0.04388950765132904,
+     "loss_worst": 0.010141188278794289,
+     "gradient denoiser.": 0.1660875380039215,
+     "gradient denoiser.place.": 0.027498163282871246,
+     "gradient belief.": 0.057064853608608246,
+     "gradient belief.recollection.": 0.049569323658943176,
+     "gradient perception.": 0.14776736497879028
+    }
+   ],
+   "first": [
+    {
+     "predictions": 0.002784213749691844,
+     "beliefs": 0.007838385179638863,
+     "gradient": 0.1223565936088562,
+     "loss_worst": 0.0349092110991478,
+     "gradient denoiser.": 0.2062455266714096,
+     "gradient denoiser.place.": 0.03648879751563072,
+     "gradient belief.": 0.11802373081445694,
+     "gradient belief.recollection.": 0.049753785133361816,
+     "gradient perception.": 0.14168892800807953
+    },
+    {
+     "predictions": 0.002725048689171672,
+     "beliefs": 0.007949693128466606,
+     "gradient": 0.06209540739655495,
+     "loss_worst": 0.07581154257059097,
+     "gradient denoiser.": 0.1836608499288559,
+     "gradient denoiser.place.": 0.015617679804563522,
+     "gradient belief.": 0.06708626449108124,
+     "gradient belief.recollection.": 0.03537861257791519,
+     "gradient perception.": 0.149058997631073
+    },
+    {
+     "predictions": 0.002789377933368087,
+     "beliefs": 0.009410235099494457,
+     "gradient": 0.10258357226848602,
+     "loss_worst": 0.03172706812620163,
+     "gradient denoiser.": 0.19208291172981262,
+     "gradient denoiser.place.": 0.021703436970710754,
+     "gradient belief.": 0.036132581532001495,
+     "gradient belief.recollection.": 0.02932671457529068,
+     "gradient perception.": 0.15471218526363373
+    },
+    {
+     "predictions": 0.0026666438207030296,
+     "beliefs": 0.011209818534553051,
+     "gradient": 0.0537143349647522,
+     "loss_worst": 0.01810542494058609,
+     "gradient denoiser.": 0.21374474465847015,
+     "gradient denoiser.place.": 0.02563396282494068,
+     "gradient belief.": 0.035131070762872696,
+     "gradient belief.recollection.": 0.07985007017850876,
+     "gradient perception.": 0.12602223455905914
+    },
+    {
+     "predictions": 0.0026513475459069014,
+     "beliefs": 0.009412596002221107,
+     "gradient": 0.05521898716688156,
+     "loss_worst": 0.019312569871544838,
+     "gradient denoiser.": 0.20063316822052002,
+     "gradient denoiser.place.": 0.0174631979316473,
+     "gradient belief.": 0.09363096952438354,
+     "gradient belief.recollection.": 0.0572635754942894,
+     "gradient perception.": 0.1337287873029709
+    },
+    {
+     "predictions": 0.00260749738663435,
+     "beliefs": 0.0077222008258104324,
+     "gradient": 0.04934012517333031,
+     "loss_worst": 0.010141188278794289,
+     "gradient denoiser.": 0.16613097488880157,
+     "gradient denoiser.place.": 0.0273598600178957,
+     "gradient belief.": 0.06094517931342125,
+     "gradient belief.recollection.": 0.04999810457229614,
+     "gradient perception.": 0.14780327677726746
+    }
+   ],
+   "new": [
+    {
+     "predictions": 0.0027706054970622063,
+     "beliefs": 0.007749530021101236,
+     "gradient": 0.11139203608036041,
+     "loss_worst": 0.03235996514558792,
+     "gradient denoiser.": 0.20653441548347473,
+     "gradient denoiser.place.": 0.03849458694458008,
+     "gradient belief.": 0.10970816761255264,
+     "gradient belief.recollection.": 0.05628404766321182,
+     "gradient perception.": 0.14111043512821198
+    },
+    {
+     "predictions": 0.002719641663134098,
+     "beliefs": 0.008100072853267193,
+     "gradient": 0.05443587154150009,
+     "loss_worst": 0.07660956680774689,
+     "gradient denoiser.": 0.1836678683757782,
+     "gradient denoiser.place.": 0.019345087930560112,
+     "gradient belief.": 0.05911923944950104,
+     "gradient belief.recollection.": 0.037263862788677216,
+     "gradient perception.": 0.1505434513092041
+    },
+    {
+     "predictions": 0.002785191172733903,
+     "beliefs": 0.009952799417078495,
+     "gradient": 0.09511709213256836,
+     "loss_worst": 0.018425850197672844,
+     "gradient denoiser.": 0.19220100343227386,
+     "gradient denoiser.place.": 0.020530328154563904,
+     "gradient belief.": 0.03831010311841965,
+     "gradient belief.recollection.": 0.03306557238101959,
+     "gradient perception.": 0.15356066823005676
+    },
+    {
+     "predictions": 0.002668167231604457,
+     "beliefs": 0.011108283884823322,
+     "gradient": 0.05667595565319061,
+     "loss_worst": 0.015863580629229546,
+     "gradient denoiser.": 0.21400906145572662,
+     "gradient denoiser.place.": 0.026298101991415024,
+     "gradient belief.": 0.032793909311294556,
+     "gradient belief.recollection.": 0.06617271155118942,
+     "gradient perception.": 0.12723910808563232
+    },
+    {
+     "predictions": 0.0026574227958917618,
+     "beliefs": 0.009206725284457207,
+     "gradient": 0.05096594616770744,
+     "loss_worst": 0.013604054227471352,
+     "gradient denoiser.": 0.2000083029270172,
+     "gradient denoiser.place.": 0.01757749728858471,
+     "gradient belief.": 0.08297652751207352,
+     "gradient belief.recollection.": 0.06798122823238373,
+     "gradient perception.": 0.13365738093852997
+    },
+    {
+     "predictions": 0.002616447163745761,
+     "beliefs": 0.007434083614498377,
+     "gradient": 0.045013293623924255,
+     "loss_worst": 0.014127051457762718,
+     "gradient denoiser.": 0.1659485101699829,
+     "gradient denoiser.place.": 0.026864545419812202,
+     "gradient belief.": 0.05812862142920494,
+     "gradient belief.recollection.": 0.044384777545928955,
+     "gradient perception.": 0.14854808151721954
+    }
+   ]
+  },
+  "lossless": true
+ }
+}

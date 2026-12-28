@@ -5,7 +5,7 @@ newest ones on top of those, 20261228_maze_clock, as fast.py runs them).
 Said before any result: a version that dropped or approximated something would lie further from the exact answer than the plain one does, and its error would stay when gradients are averaged over batches, where rounding fades.
 So `new` is called lossless if, at 64 and at 256 steps, its error is at most 1.25 times the plain version's, on the predictions, the beliefs, the gradient of a batch and the averaged gradient.
 
-    bash ../20261226_query_speed/run.sh gpu maze ../20261227_ap16_mazes/exact.py        # about two minutes, and only while nothing else runs on the card
+    bash ../20261226_query_speed/run.sh gpu maze ../20261227_ap16_mazes/exact.py        # about a minute, and only while nothing else runs on the card
 """
 import inspect, json, sys, time
 from contextlib import contextmanager, nullcontext

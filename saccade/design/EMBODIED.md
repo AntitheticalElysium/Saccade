@@ -122,19 +122,20 @@ remembering the last trip adds nothing to its braking; and choosing the less sli
 
 **Agreed (the user, 27 December):** a position carries its doubt. Saccade keeps a running belief of where it is. Sensed movement carries it along, and Mamba judges it: at every step it asks the shared memory "where have I seen this?", weighs the answers, and says how far off the count is. Each moment is filed under the place
 believed in at the time. There is no graph of positions. Holding several guesses, and preferring one visit's memories to another's, have to emerge.
-**It is learned inside AP1** (the user, 28 December), from recordings that may lack true positions and distances.
+**It is worked out as fine-tunes of the maze agent AP1.6** (the user, 28 December). In the end it has to be learned inside AP1, from recordings that may lack true positions and distances.
 
-**The design: [PLACE.md](PLACE.md).** Its teacher is the movement as it was recorded (agreed 28 December), and a memory is never corrected, its place included. Codex has built it into the maze agent. For the rover it means a good sense of turning: with commands alone, turns are what gets lost. Earlier checks: [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md). How brains and robots correct a position: [RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).
+**The design: [PLACE.md](PLACE.md).** Its teacher is the movement as it was recorded (agreed 28 December), and a memory is never corrected, its place included. Codex has built it for the maze agent. For the rover it means a good sense of turning: with commands alone, turns are what gets lost. Earlier checks: [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md). How brains and robots correct a position: [RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).
 
 ## Order (agreed 27 December: one run of each until there is funding)
 
 1. AP1 in Craftax on the shared memory, without a motor (Codex). Finished on 27 December, about level with AP1.5: rewards foreseen 2% better, pictures 2% worse. Its test of eight motors chose the one around the look
    ([AGENT.md](AGENT.md), decision 1).
-2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba. Codex has reviewed [the plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md) and the code. The user wants the sense of place in it from the start (28 December). Codex has built that package ([candidate](../../artifacts/experiments/20261228_ap16_candidate/RESULTS.md), projected at 12 h 41 min); one part of it, correcting where recent memories lie, is to be switched off. Nothing is launched.
-3. Dreams with a moving camera: watch 500 steps, imagine the next 500.
-4. AW1 in the mazes, and the game's score.
-5. A small AL1 in the mazes.
-6. The rover: senses and mission first, with the simple controllers and a small pilot corpus; then AP1, AW1 and the real AL1.
+2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba, and exact position and depth. Reviewed by Codex, checked on the card, **ready to launch:** [the plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md), about 11 h 30.
+3. **AW1.6:** the motor around the look in the mazes, on AP1.6, and the game's score.
+4. **The sense of place,** as fine-tunes of AP1.6 (the user, 28 December): [PLACE.md](PLACE.md), section 6.
+5. Dreams with a moving camera: watch 500 steps, imagine the next 500. Nothing to train, so it can be read as soon as AP1.6 is done.
+6. A small AL1 in the mazes.
+7. The rover: senses and mission first, with the simple controllers and a small pilot corpus; then AP1, AW1 and the real AL1.
 
 What passes moves into `saccade/`, Craftax becoming the `w = 1` case.
 

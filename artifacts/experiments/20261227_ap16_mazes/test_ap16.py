@@ -2,7 +2,7 @@
 
     CUDA_VISIBLE_DEVICES= .venv/bin/python -m pytest -q -c /dev/null --rootdir . -p no:cacheprovider test_ap16.py
 """
-import inspect, os, pickle, subprocess, sys
+import inspect, json, os, pickle, subprocess, sys
 from pathlib import Path
 
 import numpy as np
@@ -225,3 +225,23 @@ def test_nobody_to_imitate():
     assert not any(w in text for w in ("import Watcher", "watcher.", "WA.", "watch as")) and "D.Streams(eps" in text
     with install(FAST):
         assert "Interval" in TR.p1_losses.__globals__ and M.Recollection.ask.__code__.co_filename.startswith("<benchmark")
+
+
+def test_stops_when_behind(tmp_path, monkeypatch):
+    """The plan's rule (fast.py): over 15% above December's at two checkpoints in a row, and not before the second is saved and logged. Started again, it goes on. Some states are kept whole."""
+    import fast
+    monkeypatch.setattr(fast.D.Streams, "next", lambda self, steps: steps)
+    monkeypatch.setattr(TR, "monitor", lambda: None)
+    december, last = fast.levels(fast.DECEMBER), tmp_path / "latest.pt"
+    assert len(december) == 10
+    fast.watch(tmp_path)
+    for k, against in enumerate((1.3, 1.1, 1.2, 1.16), 1):
+        last.unlink(missing_ok=True), last.write_text(str(k))
+        TR.monitor()
+        with (tmp_path / "log.jsonl").open("a") as h:
+            h.write(json.dumps(dict(checkpoint=k, monitor=dict(g1=against * december[k - 1]))) + "\n")
+        if k == 4:
+            with pytest.raises(fast.Behind):
+                fast.D.Streams.next(None, 64)
+        assert fast.D.Streams.next(None, 64) == 64
+    assert {f.name: f.read_text() for f in tmp_path.glob("whole_*")} == {"whole_01.pt": "1", "whole_02.pt": "2"}

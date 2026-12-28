@@ -1,8 +1,8 @@
 # Where am I? A learned sense of place
 
 **For:** the user and Codex. **Status, 28 December 2026.**
-**Agreed** (the user): a running belief of the place, with its doubt; Mamba asks the memory at every step; no graph of positions, no list of guesses, no rule about which memory to prefer (27 December). It is learned inside AP1, from recordings that may lack true positions and distances. **The recorded movement is its teacher. Memories are never corrected, their place included** (28 December).
-**Built by Codex** in the maze world, and ready for review: [AP1.6's candidate](../../artifacts/experiments/20261228_ap16_candidate/RESULTS.md). It still recomputes the places of the last 128 steps, as an earlier version of this document proposed; that is to be switched off ([section 4](#4-a-memory-is-never-corrected)).
+**Agreed** (the user): a running belief of the place, with its doubt; Mamba asks the memory at every step; no graph of positions, no list of guesses, no rule about which memory to prefer (27 December). **The recorded movement is its teacher. Memories are never corrected, their place included. It is tested and improved as fine-tunes of AP1.6,** which itself is trained with exact places (28 December). In the end it has to be learned inside AP1, from recordings that may lack true positions and distances.
+**Built by Codex** in the maze world: [its candidate](../../artifacts/experiments/20261228_ap16_candidate/RESULTS.md), made to learn all this from an AP1's first update. The fine-tune can start from its code. It still recomputes the places of the last 128 steps, as an earlier version of this document proposed; that is to be switched off ([section 4](#4-a-memory-is-never-corrected)).
 **Behind it:** Codex's [joint world](../../artifacts/experiments/20261228_camera_world/READOUT.md), [what can teach it](../../artifacts/experiments/20261228_relative_teacher/RESULTS.md), [its rounds](../../artifacts/experiments/20261228_camera_world/ROUNDS.md) and [distances from pictures](../../artifacts/experiments/20261228_sensed_place/RESULTS.md); my [movement teaches sight](../../artifacts/experiments/20261228_motion_teaches_sight/RESULTS.md) and [is a correction worth it](../../artifacts/experiments/20261228_fixed_places/RESULTS.md); before that, [the sense of place](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md).
 
 ## In short
@@ -67,7 +67,7 @@ One formula, the agreed one. A memory's score is how much its look is like what 
 
 **The rule** (the user): what was seen, felt and done is written once. So is the place under which it was filed. Only the present place is put right.
 
-**An exception was proposed and dropped.** Moments filed while the agent drifts lie in the wrong place, and with true distances it paid to recompute them for 128 steps (+7 points). With distances guessed from pictures, as in AP1.6, it doesn't: **+1.1 points [0.2, 1.9]**, and 0.3% on the world's error where it returns. It also let the future reach the motor's lessons, through places corrected later (Codex).
+**An exception was proposed and dropped.** Moments filed while the agent drifts lie in the wrong place, and with true distances it paid to recompute them for 128 steps (+7 points). With distances guessed from pictures, as in Codex's maze world, it doesn't: **+1.1 points [0.2, 1.9]**, and 0.3% on the world's error where it returns. It also let the future reach the motor's lessons, through places corrected later (Codex).
 
 **In the brain,** what happened isn't the same thing as the map it hangs on, and the map does get corrected: rats' grid patterns start out local and become one coherent map with experience ([Carpenter 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4425461)), and if the replay ripples of mice are silenced while they learn, place cells don't keep their places ([Roux 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5446786)). But one can also do without. People who learned a maze with impossible shortcuts
 found their way in it with a map whose pieces don't fit together, and were "completely unaware" of it ([Warren 2017](https://par.nsf.gov/servlets/purl/10214057)). (Abstracts read, of all three.)
@@ -81,7 +81,9 @@ found their way in it with a map whose pieces don't fit together, and were "comp
 - **They work, at a price.** Put into the finished walks, true distances would bring only 1.7 points, against 52.9 for true movement. But they also decide how well a place is recognised: on the same 24 walks, a small module beside the world put 37% of the newest sightings in the right cell with true distances, and 23 to 25% with guessed ones, whether or not it had been trained on them. A robot that senses distance should find its way clearly better.
 - **Pictures without any movement can't teach metres:** a camera alone can't tell a small near thing from a large far one.
 
-## 6. Inside AP1.6, from the first update
+## 6. A fine-tune of AP1.6
+
+**Why not from the first update, as first wanted** (the user, 28 December): the design still has open questions ([section 8](#8-where-im-least-sure)). On a finished agent, a tenth of a training answers one in about an hour; from the start, each answer costs a night. And AP1.6 with exact places is the best judge there is: it shows how well the same world draws when nothing is in doubt.
 
 | | |
 |---|---|
@@ -89,18 +91,20 @@ found their way in it with a map whose pieces don't fit together, and were "comp
 | **What each stream feels** | its movement, made worse by a degree of its own; a quarter of them feel it as recorded |
 | **Added losses** | two: where am I (the recorded movement answers); how far is it (two neighbouring views must agree) |
 | **Added corrections, kept aside while training** | how far to trust its own steps, read from its own earlier mistakes; and whether a step was longer or shorter than felt, from how the view shifted. Fitted at a checkpoint, they bring 20 → 25%. Used while it learns, they do a little harm (−1.4 points) |
-| **Time** | 12 h 41 min projected, with three rounds and the eye. 19 minutes of margin: updates that stay 5% slower would make it 13 h 17 |
+| **Time** | about an hour for 2.6 million frames (1.5 s per update of 1,024 frames, and a tenth more for the added parts) |
+
+**It can fail for a reason of its own:** a world that never had to doubt a place, or a Mamba too settled to take up a new question (in December, one made nothing of a read that was added late). So AP1.6 keeps its full state at 10%, 20% and 50% of its training: if the grown agent resists, a younger one can be tried before the design is blamed.
 
 ## 7. How we will know
 
-At AP1.6's checkpoints, on mazes never seen; the simulator's truth is for the judges only.
+After each fine-tune, on mazes never seen; the simulator's truth is for the judges only.
 
 | | What is read | It falls if |
 |---|---|---|
 | **It keeps its place** | The right cell, for places long out of view, beside movement alone. Control: it asks **another maze's memories** | It gains nothing; or another maze's memories do as well |
 | **It leaves a right place alone** | Movement exact | More than 5 points lost, once its trust is fitted |
 | **The world gains** | Its error where it returns, against exact movement | Less than half of what drift costs is won back |
-| **It loses nothing** | Rewards foreseen; pictures drawn in view | Over 5% worse than AP1.6's marks |
+| **It loses nothing** | Rewards foreseen; pictures drawn in view | Over 5% worse than AP1.6's own |
 
 **Where it stands** (Codex's young world, poor movement): drift costs 4.4% more error where the agent returns; sight wins back a third of it as trained, half with the corrections kept aside.
 Then what emerged by itself: several guesses where two places look alike; being found again after a slip; a map that remains when the memories are taken away.

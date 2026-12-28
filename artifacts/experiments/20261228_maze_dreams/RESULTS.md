@@ -7,7 +7,7 @@
 1. **In dreams of 15 steps, a motor can practise.** All four marks pass.
 2. **Dreams of 500 steps collapse,** far below the best published. But the maze isn't lost: the same views, drawn in one jump from what it had watched, stay good to the end.
 3. **What breaks them is the memory, alone:** Saccade files what it dreams as if it had seen it, then takes it for evidence. The other three sources of its past do no harm.
-4. **If a dream files nothing, the published test goes from 14.0 to 21.3 decibels** [19.9, 22.7], level with the best published (21.15). Filing *in doubt* changes nothing: the agent has never learned to give weak evidence less weight.
+4. **If a dream files nothing, the published test goes from 14.0 to 21.3 decibels** [19.9, 22.7], level with the best published (21.15). Filing *in doubt* changes nothing: the agent has never learned what to do with doubtful evidence.
 
 ## 1. Practice dreams: all four marks pass
 

@@ -216,10 +216,11 @@ def test_its_memories(lived):
         # another origin, another north, another floor
         R = torch.linalg.qr(torch.randn(3, 3, generator=torch.Generator().manual_seed(1)))[0]
         R, by, other = (R * torch.linalg.det(R)).to(DEV), torch.tensor([7., -20., 3.], device=DEV), copy.copy(st)
-        other.point = torch.cat([st.point[..., :3] @ R.T + by, st.point[..., 3:]], -1)
-        other.eye, other.ahead = st.eye @ R.T + by, st.ahead @ R.T
-        k2, v2, _ = ask(moved(seen.pos, R, by), other)
-        assert (k2 - k)[..., :D_].abs().max() < within(2e-3, .02) and (v2 - v).abs().max() < within(2e-3, .05) and (ask(seen.pos, other)[1] - v).abs().max() > .5
+        with torch.autocast(DEV.type, enabled=False):                    # (geometry keeps its 32 bits)
+            other.point = torch.cat([st.point[..., :3] @ R.T + by, st.point[..., 3:]], -1)
+            other.eye, other.ahead, there = st.eye @ R.T + by, st.ahead @ R.T, moved(seen.pos, R, by)
+        k2, v2, _ = ask(there, other)
+        assert (k2 - k)[..., :D_].abs().max() < within(2e-3, .02) and ((v2 - v).abs() <= within(2e-3, .01 * v.abs() + .02)).all() and (ask(seen.pos, other)[1] - v).abs().max() > .5
         # one question, written out
         q_, given, there, got = mo.asks["2"].question, mo.present(f, seen, seen.after)[0], torch.cat([f.there(), f.on.new_ones(5)]), []
         h = torch.randn(len(k), 1, mo.T, 256, generator=dice(5), device=DEV)
@@ -227,12 +228,13 @@ def test_its_memories(lived):
         half = lambda z: z.bfloat16() if CARD else z
         mo.asks["2"](h, there, given, bulk, half(k), half(v), got)
         for i, j in ((0, 0), (len(k) // 2, 5), (len(k) - 1, mo.T * 4 - 1)):
-            tok, head = j // 4, j % 4
-            z = torch.zeros(len(k[i]), q_.P, device=DEV).index_add(1, q_.part, k[i][:, :D_] * y[i, 0, tok, head]) @ count[i, 0, tok, head] + k[i][:, D_] * fresh[i, 0, tok, head]
-            z[0] = none[i, 0, tok, head] + bulk[i]
-            z[1:][~ok[i]] = -torch.inf
-            told = F.scaled_dot_product_attention(got[0][None, None, i, j:j + 1], half(k[i][None, None]), half(v[i][None, None]), scale=1.)[0, 0, 0].float()
-            torch.testing.assert_close(told, z.softmax(0) @ v[i], atol=within(1e-4, .06), rtol=within(1e-4, .02))
+            with torch.autocast(DEV.type, enabled=False):
+                tok, head = j // 4, j % 4
+                z = torch.zeros(len(k[i]), q_.P, device=DEV).index_add(1, q_.part, k[i][:, :D_] * y[i, 0, tok, head]) @ count[i, 0, tok, head] + k[i][:, D_] * fresh[i, 0, tok, head]
+                z[0] = none[i, 0, tok, head] + bulk[i]
+                z[1:][~ok[i]] = -torch.inf
+                told = F.scaled_dot_product_attention(got[0][None, None, i, j:j + 1], half(k[i][None, None]), half(v[i][None, None]), scale=1.)[0, 0, 0].float()
+                torch.testing.assert_close(told, z.softmax(0) @ v[i], atol=within(1e-4, .06), rtol=within(1e-4, .02))
 
 
 def test_it_learns_alone_and_can_learn_by_heart(lived, monkeypatch):
@@ -493,7 +495,8 @@ def test_the_world_goes_on_as_if_nobody_watched(small, world):
     x, y = told[3], same[3]                                               # (the fourth update: the first after the stop)
     gaps = {k: abs(x[k] - y[k]) / max(abs(x[k]), 1e-9) for k in ("g1", "reward", "movement", "grad_norm", "motor", "motor_grad_norm")}
     print("the first update after the stop, against a run that never stopped:", {k: f"{v:.1e}" for k, v in gaps.items()})
-    assert max(gaps.values()) <= within(1e-4, 0.)
+    assert max(v for k, v in gaps.items() if not k.startswith("motor")) <= within(1e-4, 0.) and max(gaps.values()) <= within(1e-4, 1e-3)      # (on the card, fast attention sums its gradients in no fixed order: the
+                                                                         # motor's updates repeat to a few digits, with or without a stop; its losses, from one state, to the last bit)
     kept = torch.load(tmp / "a/ckpt_01.pt", weights_only=False)
     assert "motor" in kept and "opt" not in kept and "streams" not in kept and (tmp / "a/ckpt_02.pt").exists()
     begun = torch.load(tmp / "ap1.pt", weights_only=False, map_location=DEV)["model"]

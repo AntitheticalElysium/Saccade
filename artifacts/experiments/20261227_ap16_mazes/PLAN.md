@@ -6,7 +6,7 @@
 > - **The sense of place is out again** (the user): AP1.6 runs with exact position and depth, as first planned. Localisation is then fine-tuned on the finished agent, where a try takes an hour or two instead of a night ([PLACE.md](../../../saccade/design/PLACE.md)).
 > - **It takes about 11 h 30 instead of 15 to 17 h,** with Codex's newest speed-ups. [They lose nothing](#the-speed-ups-and-whether-they-lose-anything).
 > - **The rule for stopping early now applies itself** ([fast.py](fast.py)).
-> - **After [Codex's review](../20261227_localization_review/AP16.md)** (it supports the plan), the readings are improved as it asked (`read.py`): a maze's stranger now has its own size; echoes are tested in the beliefs and in the surprises apart; the rewards foreseen where none came are counted over all steps. Its paired instructions and sampled dreams are still to be added, while the agent trains.
+> - **After [Codex's review](../20261227_localization_review/AP16.md)** (it supports the plan), the readings are improved as it asked (`read.py`): a maze's stranger now has its own size; echoes are tested in the beliefs and in the surprises apart; the rewards foreseen where none came are counted over all steps. Written while the agent trained: its paired instructions ([paired.py](paired.py)), the frozen judge's answers ([frozen_judge.py](frozen_judge.py)), and dreams, which have [a plan of their own](../20261228_maze_dreams/PLAN.md).
 
 ## What it is
 
@@ -66,7 +66,7 @@ Read at the end, on the 96 held-out mazes, against December's finished maze agen
 | It costs nothing | One step ahead, a maze doesn't need it. The sense of place is then its first real job. If it stays idle there too, it goes |
 | A memory *without echoes* serves better than its own | What it recalled gets filed as if it had been lived, and misleads it later |
 
-**Also:** all of Mamba's rewards against December's, with another maze's memory and with none; whether the eye passes its test. **The frozen judge** of 23 December (walls, commands, whole turns) needs a new answers program, since the old one only knows the old store. I'd write it while the agent trains.
+**Also:** all of Mamba's rewards against December's, with another maze's memory and with none; whether the eye passes its test. **The frozen judge** of 23 December (walls, commands, whole turns), answered by [frozen_judge.py](frozen_judge.py): December's own questions and passes, on this memory. **Codex's changed instructions** ([paired.py](paired.py)): the same walk, asked for another thing; December's agent is right under both in 97.3% [96.1, 98.3] of 1,019 pairs.
 
 ## What it can't say
 

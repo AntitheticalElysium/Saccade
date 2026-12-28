@@ -11,7 +11,7 @@ instruction gives the same command twice, and the right ones differ: it never ge
 """
 import copy, json, sys
 
-from aw16 import BASE, D, HERE, M, MO, OUT, TR, np, settings, torch
+from aw16 import BASE, D, HERE, M, MO, OUT, SET, TR, np, settings, torch
 from lessons import Lessons, asked, facts
 from play import made
 
@@ -158,17 +158,18 @@ def table(z):
 
 def main(checkpoint=BASE / "latest.pt"):
     parts, eps, panel, rows = made(checkpoint), D.load_split(settings())["dev"], json.loads(PANEL.read_text()), []
-    by_size = {}
+    n, by_size = parts[1]["data"]["streams"] // parts[1]["motor"]["accumulate"], {}                                      # n mazes side by side: as many as the trainer's microbatch (6 GB card)
     for e in eps:
         by_size.setdefault(len(facts()[e.key]["colours"]), []).append(e)                                                 # (three things in a small maze, six in a large one)
+    by_size = {k: v[:SET["exam"]["mazes"] // 2] for k, v in by_size.items()}
     z = []
     for seed in (1, 2):
-        z.append([sit(parts, group[a:a + 8], seed) for group in by_size.values() for a in range(0, len(group), 8)])
+        z.append([sit(parts, group[a:a + n], seed) for group in by_size.values() for a in range(0, len(group), n)])
     z = [{k: np.concatenate([q[k] for q in s]) for k in s[0]} for s in z]
     np.savez_compressed(OUT / "examine.npz", **{f"{k}_{i}": v for i, s in enumerate(z) for k, v in s.items()})
     for group in by_size.values():
         some = [e for e in group if e.key in panel]
-        rows += [r for a in range(0, len(some), 8) for r in turned(parts, some[a:a + 8], panel)]
+        rows += [r for a in range(0, len(some), n) for r in turned(parts, some[a:a + n], panel)]
     out = table(z)
     (OUT / "examine.json").write_text(json.dumps({**out, "the instruction alone": turning(rows), "pairs": rows}, indent=1) + "\n")
     for name, r in turning(rows).items():

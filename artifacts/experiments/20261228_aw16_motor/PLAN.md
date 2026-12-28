@@ -1,6 +1,6 @@
 # AW1.6: the motor around the look, in the mazes
 
-**For:** the user and Codex. 28 December 2026, written before any result. **Nothing is launched:** AP1.6 is still training, and AW1.6 starts from its end. The code is written and tested on the processor, and reviewed by Codex twice ([first](../20261228_aw16_review/REVIEW.md), [then the corrections](../20261228_aw16_review/FOLLOWUP.md)).
+**For:** the user and Codex. 28 December 2026, written before any result. **Nothing is launched.** AW1.6 starts from AP1.6's end, which [passed its marks](../20261227_ap16_mazes/RESULTS.md) on 28 December. The code is tested on the processor and on the card, and reviewed by Codex twice ([first](../20261228_aw16_review/REVIEW.md), [then the corrections](../20261228_aw16_review/FOLLOWUP.md)).
 
 > **What Codex's review changed** (the same afternoon)
 > - **The instruction's mark is a better one, and Codex's own:** right after a reward, nothing changes but the thing asked for. My first version could be passed by an agent that only heeds the *previous* instruction, since instructions rarely change (Codex: it would be right in 99% of the pairs), and its threshold came from another set of moments.
@@ -95,16 +95,14 @@ filed; the lesson is the next frame's; the watcher draws from the world's random
 
 **One setting was measured** ([census.py](census.py)): at each lesson the motor is offered 5,120 memories drawn at random. A thing that it has noticed is among them 96% of the time in large mazes (89% at the exam's own moments: Codex). In the official game, four times longer, that could fall to 79%; so in play it is offered 20,480 (94%).
 
-## What waits for the card
+## What was checked on the card (29 December, 04:00)
 
-Once AP1.6 has finished, before any launch, about 25 minutes:
-1. `bash run_tests.sh card`: the same tests with the real kernels, their 16 bits, and AP1.6's speed-ups.
-2. `bash launch.sh rehearse`: the whole run in small, from AP1.6's real end (watch, play, watch on, the eye's test, exam, official game).
-3. Speed and memory. **My estimate until then: about 3 h 15,** then 35 minutes for the exam and the score. It adds up AP1.6's measured update, Codex's measured motor (55 ms per stream) and December's measured play.
+- **All 16 tests pass** with the real kernels, their 16 bits and AP1.6's speed-ups (`bash run_tests.sh card`). Three of them first failed through faults of their own: two computed their reference in 16 bits; the third asked the motor's update after a stop to be identical to the last bit. The world's is. The motor's repeats to about four digits, with or without a stop, because PyTorch's fast attention sums its gradients in no fixed order; from one state, its losses are identical.
+- **The whole run in small, from AP1.6's real end** (`bash launch.sh rehearse`, 7 minutes): it watches, plays, takes in its own games, watches on, passes the eye's test, sits the exam, plays the official mazes. The first try ran out of memory in the exam, which put 8 mazes side by side; it now takes 4, as the trainer does.
+- **At full size,** its games fit: 16 lives of 1,000 steps in 1.5 GiB, 12 of 4,000 in 3.3. The training takes 2.6.
+- **What it will cost, measured: about 4 h 35.** 3.2 s per update (2 h 40), 14 rounds of its own games at about 4 minutes (55 minutes), loading and two eye tests (20 minutes); then the exam and the score, 40 minutes. My earlier estimate, 3 h 50 in all, was too low.
 
-A failed check means no launch.
-
-**A correction that also concerns Codex:** the stop-and-resume test of 28 December (`20261227_ap16_mazes/card.py short`, which `20261228_maze_clock/restart.py` uses too) copied the trainer *before* the speed-ups were switched on. Its losses were the plain ones. AP1.6's own training isn't affected. AW1.6's trainer is built after they are on ([train.py](train.py)), and its test will say so on the card.
+**A correction that also concerns Codex:** the stop-and-resume test of 28 December (`20261227_ap16_mazes/card.py short`, which `20261228_maze_clock/restart.py` uses too) copied the trainer *before* the speed-ups were switched on. Its losses were the plain ones. AP1.6's own training isn't affected. AW1.6's trainer is built after they are on ([train.py](train.py)), and its test on the card says so.
 
 ## What could go wrong
 
@@ -115,7 +113,7 @@ A failed check means no launch.
 
 ## To decide, by the user, before the launch
 
-1. **Its own games in the run?** Codex and I both recommend it: about 45 minutes more, and probably the difference between a score and none.
+1. **Its own games in the run?** Codex and I both recommend it: about an hour of the 4 h 35, and probably the difference between a score and none.
 2. **The length:** 3,000 updates, as many lessons as December's pilot, whose agreement still crept up at the end (66.8, 69.5, 70.2%).
 
 ## What stays open after the review

@@ -34,6 +34,9 @@ own_games:                                    # it plays, and its teacher says a
   workers: 6                                  # simulator processes (December)
   first_seed: 20000000                        # fresh mazes, apart from every other set (December; the official ones start at 9,000,000)
 
+exam:
+  mazes: 96                                   # the recorded DEV mazes, half of each size: all that the frozen judge has (20261223_maze_judge)
+
 judge:
   first_seed: 9000000                         # the official mazes that the scripted players and December's motor played (20261224_maze_score)
   mazes: 24                                   # of each size
@@ -44,4 +47,5 @@ judge:
 rehearsal:                                    # the same run in small, for launch.sh rehearse: every step of it on the card, in about ten minutes. No number of it is ever a result
   motor: {frames: 8192, checkpoint_every_fraction: 1.0}
   own_games: {rounds: 1, every: 4, games: 4, steps: 40, workers: 2}
+  exam: {mazes: 8}
   judge: {mazes: 2, games: 2, workers: 2, steps: {9: 40, 15: 40}}

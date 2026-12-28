@@ -40,3 +40,8 @@ judge:
   games: 12                                   # at a time (December)
   workers: 12
   steps: {9: 1000, 15: 4000}                  # the official lengths
+
+rehearsal:                                    # the same run in small, for launch.sh rehearse: every step of it on the card, in about ten minutes. No number of it is ever a result
+  motor: {frames: 8192, checkpoint_every_fraction: 1.0}
+  own_games: {rounds: 1, every: 4, games: 4, steps: 40, workers: 2}
+  judge: {mazes: 2, games: 2, workers: 2, steps: {9: 40, 15: 40}}

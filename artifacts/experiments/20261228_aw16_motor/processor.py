@@ -59,5 +59,6 @@ class Unrounded(types.ModuleType):
 
 
 M.FunctionalMamba3.forward = mamba()
+torch.random.fork_rng = lambda *_, fork=torch.random.fork_rng, **__: fork(devices=[])                                 # (there is no card's generator to spare)
 M.AS.Recall.apply = staticmethod(recall)
 MO.torch = Unrounded("torch")

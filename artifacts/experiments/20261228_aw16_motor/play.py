@@ -8,12 +8,12 @@ import json, os, subprocess, sys, tempfile, time
 from multiprocessing.connection import Listener
 from pathlib import Path
 
-from aw16 import BASE, D, HERE, M, MO, OWN, SET, SP, TR, np, settings, torch
+from aw16 import BASE, HERE, M, MO, OUT, OWN, SET, SP, TR, np, settings, torch
 from live import Agent, Eye
+from saccade.watch import MAZE_LOST as LOST                              # the teacher's word when he has none
 
 FOCAL, CENTRE = 32 / np.tan(np.radians(40)), 32.                         # the corpus's camera (20261222_maze_3d/convert.py)
 SIMULATOR = HERE.parent / "20261224_maze_motor/sim.py"
-LOST = 6                                                                 # the teacher's word when he has none
 
 
 class Simulators:
@@ -45,8 +45,8 @@ class Simulators:
                 job.wait()
 
 
-def play(agent, sims, steps):
-    """-> per maze, the game as the corpus keeps its own (fields), and what the teacher said of it (facts: lessons.py)."""
+def play(agent, sims, steps, pictures=True):
+    """-> per maze, the game as the corpus keeps its own (fields; pictures: with its pictures, 16 MB per 1,000 steps), and what the teacher said of it (facts: lessons.py)."""
     n, pose, log, dev = agent.n, (None,) * 3, [], agent.dev
     colours = np.stack([np.pad(c, ((0, 6 - len(c)), (0, 0))) for c in sims.colours])
     for t in range(steps + 1):
@@ -55,7 +55,7 @@ def play(agent, sims, steps):
             log[-1]["advice"] = advice                                   # (the teacher speaks while the agent thinks, and is heard with the next frame)
         last, pose = pose, (cam, rot.reshape(-1, 3, 3), depth.reshape(n, 81).astype(np.float64))
         where = np.stack([SP.camera(*(np.stack([q[i] for q in both if q is not None]) for both in zip(last, pose)), FOCAL, CENTRE, 7)[-1] for i in range(n)])
-        log.append(dict(observations=images, geometry=where, goal=goal, reward=paid, touched=touched))
+        log.append(dict(**(dict(observations=images) if pictures else {}), geometry=where, goal=goal, reward=paid, touched=touched))
         if t < steps:
             on = lambda x, kind=None: torch.as_tensor(x, dtype=kind, device=dev)
             command = agent.step(on(images), on(paid, torch.float32), on(where), on(colours[np.arange(n), goal.astype(int)], torch.float32))[0].tolist()
@@ -65,7 +65,7 @@ def play(agent, sims, steps):
     whole, still, out = {k: torch.as_tensor(np.stack([q[k] for q in log if k in q], 1)) for k in log[0]}, torch.zeros(steps, dtype=torch.bool), []
     for i in range(n):
         q, seen = {k: v[i].clone() for k, v in whole.items()}, torch.as_tensor(colours[i])
-        out.append(dict(fields=dict(observations=q["observations"], actions_taken=q["action"].long(), rewards=q["reward"].float()[1:], terminated=still.clone(), truncated=still.clone(),
+        out.append(dict(fields=dict(observations=q.get("observations"), actions_taken=q["action"].long(), rewards=q["reward"].float()[1:], terminated=still.clone(), truncated=still.clone(),
                                     geometry=q["geometry"], asked=seen[q["goal"].long()]),
                         facts=dict(teach=q["advice"][..., 0], noticed=q["advice"][..., 1], shown=q["advice"][..., 2], touched=q["touched"][1:], colours=seen, goal=q["goal"])))
     return out
@@ -118,9 +118,9 @@ def official():
         rows, tic = [], time.time()
         for a in range(0, j["mazes"], j["games"]):
             mazes = [(size, j["first_seed"] + k) for k in range(a, min(a + j["games"], j["mazes"]))]
-            rows += reading(play(Agent(*parts, len(mazes), steps, a), Simulators(mazes, j["workers"]), steps))
+            rows += reading(play(Agent(*parts, len(mazes), steps, a), Simulators(mazes, j["workers"]), steps, pictures=False))
         done[size], score = rows, np.array([r["score"] for r in rows])
-        (HERE / "play.json").write_text(json.dumps(done))
+        (OUT / "play.json").write_text(json.dumps(done))
         b = score[np.random.default_rng(0).integers(len(score), size=(10000, len(score)))].mean(1)
         print(f"{size} x {size}, {steps} steps: {score.mean():.1f} [{np.percentile(b, 2.5):.1f}, {np.percentile(b, 97.5):.1f}], worst {score.min():.0f}, best {score.max():.0f}; by quarter "
               f"{np.mean([r['quarters'] for r in rows], 0).round(1).tolist()}; like the teacher {100 * np.mean([r['like_teacher'] for r in rows]):.0f}%, wavers "

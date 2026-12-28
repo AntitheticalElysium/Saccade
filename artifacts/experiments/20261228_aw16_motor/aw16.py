@@ -1,5 +1,5 @@
 """What AW1.6 stands on: AP1.6's world and its speed-ups (20261227_ap16_mazes/fast.py), the motor made for it (build.py) and the settings (aw16.yaml). Every program here begins by importing it."""
-import hashlib, importlib.util, json, sys
+import hashlib, importlib.util, json, os, sys
 from pathlib import Path
 
 import yaml
@@ -11,7 +11,10 @@ from saccade import gaze_rollout as GR, space as SP
 
 SET = yaml.safe_load((HERE / "aw16.yaml").read_text())
 PARENT, BASE = ROOT / "artifacts/saccade_ap16_maze/p1_world1/latest.pt", ROOT / "artifacts/saccade_aw16_maze/world1"
-OWN = Path.home() / ".cache/saccade_runs/20261228_aw16_motor/own"        # its own games, round by round (0.25 GB each)
+OWN, OUT = Path.home() / ".cache/saccade_runs/20261228_aw16_motor/own", HERE       # its own games, round by round (0.25 GB each); what the exam and the score write
+if os.environ.get("AW16_REHEARSE"):                                      # the whole run in small, in a folder of its own (launch.sh rehearse)
+    SET, OUT = {k: {**v, **SET["rehearsal"].get(k, {})} for k, v in SET.items()}, HERE / "run/rehearsal"
+    BASE, OWN = OUT / "world1", OUT / "own"
 
 
 def load(name):

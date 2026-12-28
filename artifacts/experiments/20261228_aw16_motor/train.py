@@ -1,7 +1,8 @@
 """AW1.6, the watching run (AGENT.md, decision 3 item 8): AP1.6's training goes on from its last state, at its final rate, and beside it the motor learns to do as its teacher says. Nothing goes back from
 the motor to the world.
 
-    train.py N        # until AW1.6's update N: from AP1.6's end, or from its own last save. It takes in the rounds of its own games that it finds (play.py), and saves. launch.sh calls it, stage by stage
+    train.py N        # until AW1.6's update N: from AP1.6's end, or from its own last save. It takes in the rounds of its own games that it finds (play.py), and saves. launch.sh calls it, stage by stage;
+                      # a stage that is done already is left alone
 
 EDITS are all that differs from the trainer that trained AP1.6 (its package's train.p1), the same changes that made AW1 of it in saccade/train.py. They are made once the speed-ups are on: the copy that they
 make would otherwise keep the plain losses.
@@ -23,7 +24,7 @@ EDITS = [
         ck = torch.load(latest, weights_only=False, map_location=dev)
         validate_resume(ck, cfg, world_seed, provenance)
 ''', '''    latest, watcher = out_dir / "latest.pt", Watcher(model, cfg, dev, world_seed)
-    if True:
+    if True:                                                             # (whatever follows keeps its place in the text)
         ck = torch.load(latest if latest.exists() else parent, weights_only=False, map_location=dev)
         if latest.exists():
             validate_resume(ck, cfg, world_seed, provenance)
@@ -59,8 +60,10 @@ KEPT = [('("cfg", "world_seed", "state", "model", "provenance")', '("cfg", "worl
 
 
 def identity(theirs, parent):
-    """What the run hangs on: AP1.6's sources and speed-ups (theirs), AW1.6's own, what the teacher says, and the parent."""
-    mine = [HERE / n for n in ("aw16.py", "aw16.yaml", "lessons.py", "train.py", "arm/motor.py")] + [FACTS, parent]
+    """What the run hangs on: AP1.6's sources and speed-ups (theirs), AW1.6's own, the simulator and the teacher in it, what he said of the recorded games, and the parent."""
+    near = HERE.parent
+    mine = [HERE / n for n in ("aw16.py", "aw16.yaml", "lessons.py", "train.py", "live.py", "play.py", "arm/motor.py")] + [FACTS, parent, near / "20261224_maze_motor/sim.py",
+            near / "20261224_maze_teacher/teacher.py", near / "20261224_maze_score/players.py", near / "20261223_maze_judge/collect.py", near / "20261223_maze_judge/panel.py"]
     return {**theirs, "source_sha256": {**theirs["source_sha256"], **{f"aw16/{p.name}": TR.file_sha256(p) for p in mine}}}
 
 
@@ -76,8 +79,13 @@ def trainer(*more, **names):
 
 
 if __name__ == "__main__":
-    until = int(sys.argv[1])
+    until, last = int(sys.argv[1]), BASE / "latest.pt"
+    if last.exists():
+        done = torch.load(last, map_location="cpu", weights_only=False, mmap=True)["state"]
+        if done["update"] - done["began"] >= until:
+            sys.exit(0)
     assert os.environ.get("MAMBA_DETERMINISTIC") == "1" and PARENT.exists() and shutil.disk_usage(HERE).free > 8 * 2 ** 30
+    assert last.exists() or not list(OWN.glob("round-*")), f"{OWN} holds the games of another run"
     torch.cuda.set_per_process_memory_fraction(.868)                     # (as AP1.6)
     pin()
     print("AW1.6, until update", until, time.strftime("%F %T"), flush=True)

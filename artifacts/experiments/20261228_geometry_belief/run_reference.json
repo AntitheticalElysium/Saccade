@@ -1,0 +1,202 @@
+{
+ "source_unit": "saccade-ap16.service",
+ "source_folder": "artifacts/saccade_ap16_maze/p1_world1",
+ "status": "success",
+ "restart_count": 0,
+ "start": "2026-12-28T01:15:42.924356+00:00",
+ "end": "2026-12-28T12:47:37.909173+00:00",
+ "wall": 41514.984817,
+ "checkpoints": [
+  {
+   "number": 1,
+   "frames": 2560000,
+   "updates": 2500,
+   "monitor_g1": 0.00433530705049634,
+   "eye": "worse than uniform",
+   "head": 0
+  },
+  {
+   "number": 2,
+   "frames": 5120000,
+   "updates": 5000,
+   "monitor_g1": 0.0030805368442088366,
+   "eye": "inconclusive",
+   "head": 0
+  },
+  {
+   "number": 3,
+   "frames": 7680000,
+   "updates": 7500,
+   "monitor_g1": 0.0027775487396866083,
+   "eye": "inconclusive",
+   "head": 0
+  },
+  {
+   "number": 4,
+   "frames": 10240000,
+   "updates": 10000,
+   "monitor_g1": 0.002277150982990861,
+   "eye": "inconclusive",
+   "head": 0
+  },
+  {
+   "number": 5,
+   "frames": 12800000,
+   "updates": 12500,
+   "monitor_g1": 0.002100230660289526,
+   "eye": "inconclusive",
+   "head": 0
+  },
+  {
+   "number": 6,
+   "frames": 15360000,
+   "updates": 13125,
+   "monitor_g1": 0.002029577735811472,
+   "eye": "inconclusive",
+   "head": 0
+  },
+  {
+   "number": 7,
+   "frames": 17920000,
+   "updates": 13750,
+   "monitor_g1": 0.0019018668681383133,
+   "eye": "inconclusive",
+   "head": 0
+  },
+  {
+   "number": 8,
+   "frames": 20480000,
+   "updates": 14375,
+   "monitor_g1": 0.0018437175313010812,
+   "eye": "inconclusive",
+   "head": 0
+  },
+  {
+   "number": 9,
+   "frames": 23040000,
+   "updates": 15000,
+   "monitor_g1": 0.0018127292860299349,
+   "eye": "served",
+   "head": 5396
+  },
+  {
+   "number": 10,
+   "frames": 25600000,
+   "updates": 15625,
+   "monitor_g1": 0.001804516650736332,
+   "eye": "served",
+   "head": 6021
+  }
+ ],
+ "final_qualification": {
+  "release_frames": 25600000,
+  "version": 6021,
+  "passed": true,
+  "status": "served",
+  "served_version": 6021,
+  "readings": {
+   "candidate": {
+    "visual": {
+     "mean": 3.841091529466212e-05,
+     "lower": -0.00017100400394863552,
+     "upper": 0.00023838931211718806,
+     "episodes": 48,
+     "events": 4320
+    },
+    "ending_visual": null,
+    "reward": {
+     "mean": -1.4255893802328501e-05,
+     "lower": -7.341951752240321e-05,
+     "upper": 3.926118937608235e-05,
+     "episodes": 48,
+     "events": 136962
+    },
+    "changed_reward": {
+     "mean": -0.002029928145930171,
+     "lower": -0.005089623237479386,
+     "upper": 0.0005584744494224932,
+     "episodes": 46,
+     "events": 1278
+    },
+    "continued": {
+     "mean": 1.9740110154126134e-12,
+     "lower": -7.932925494977354e-12,
+     "upper": 1.254157417416098e-11,
+     "episodes": 48,
+     "events": 138240
+    },
+    "termination": null
+   },
+   "served": {
+    "visual": {
+     "mean": 0.0001553572656121105,
+     "lower": -5.8851066838811933e-05,
+     "upper": 0.000354422983471994,
+     "episodes": 48,
+     "events": 4320
+    },
+    "ending_visual": null,
+    "reward": {
+     "mean": -3.02291755360784e-05,
+     "lower": -8.673422150310477e-05,
+     "upper": 1.6465476133151937e-05,
+     "episodes": 48,
+     "events": 136962
+    },
+    "changed_reward": {
+     "mean": -0.0008038767264224589,
+     "lower": -0.004066848825442072,
+     "upper": 0.002444064883237355,
+     "episodes": 46,
+     "events": 1278
+    },
+    "continued": {
+     "mean": -1.7373371838380613e-11,
+     "lower": -5.261244581052089e-11,
+     "upper": 2.1491474989690573e-12,
+     "episodes": 48,
+     "events": 138240
+    },
+    "termination": null
+   },
+   "versus": {
+    "visual": {
+     "mean": -0.00011694635759340599,
+     "lower": -0.0003203782963531989,
+     "upper": 7.653404027223585e-05,
+     "episodes": 48,
+     "events": 4320
+    },
+    "ending_visual": null,
+    "reward": {
+     "mean": 1.5973282643244602e-05,
+     "lower": -7.20763692843016e-05,
+     "upper": 9.96482382666625e-05,
+     "episodes": 48,
+     "events": 136962
+    },
+    "changed_reward": {
+     "mean": -0.0012260517105460167,
+     "lower": -0.004961615668454627,
+     "upper": 0.0021124343582673345,
+     "episodes": 46,
+     "events": 1278
+    },
+    "continued": {
+     "mean": 1.9347386540080613e-11,
+     "lower": 1.6563579306055278e-12,
+     "upper": 4.615142499908353e-11,
+     "episodes": 48,
+     "events": 138240
+    },
+    "termination": null
+   },
+   "census": {
+    "episodes": 48,
+    "too_short": 0,
+    "roots": 720,
+    "kept": 720
+   }
+  }
+ }
+}

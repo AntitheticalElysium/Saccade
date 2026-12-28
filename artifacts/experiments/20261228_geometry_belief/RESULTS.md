@@ -312,6 +312,29 @@ I fixed eight real frames per walk richest in genuinely long-unseen areas by the
 
 [Plan](WORLD.md) · [Calibration and small-state control](WORLD_EXTRA.md) · [Withholding the read](ABLATION.md) · [Full replay](world.py) · [Reference comparisons](segments.json) · [Causal and small-state tests](extra_check.json)
 
+### What the position change buys at 20% training
+
+On 96 mazes and 6,928 long-return patches, integrating poor wheel-like measurements without checking old views cost 354.6% additional latent error. Letting the active interpretation revise where each observation belongs lowered that error 20.38% [15.12, 25.48] against this impaired baseline. A shared translation lowered it 15.03%. Letting different old observations move differently saved another 6.29% [2.19, 10.33] relative to the shared translation. With no target signal, latent error fell 21.29% [15.71, 26.71] against impaired filing. The color readout under the same condition improved by 21.99% [15.38, 28.33].
+
+This recovers **26.1% [19.6, 32.3] of the extra latent error** introduced by motion noise. It cost 1.82% [0.59, 3.15] error on precise motion. The smaller mazes benefited more under poor motion, 26.71% versus 13.43% in the large ones. The extra benefit over a single translation was unresolved in the large half. [Five-arm results](forecasts.json)
+
+The extended controls covered all 96. Each row below uses the same 6,928 returning patches and the same original 20% world.
+
+| Use of spatial observations | Poor motion, error ↓ | Accurate motion, error ↓ |
+|---|---:|---:|
+| As filed | 0.08038 | 0.01768 |
+| One shared position change | 0.06829 | — |
+| Per-date change, Mamba matrix | 0.06400 | 0.01800 |
+| Also calibrate the size of that change | 0.06403 | 0.01768 |
+| Same calibration, separate spatial state | 0.06401 | — |
+| Withhold the denoiser's spatial read | **0.03967** | 0.03979 |
+
+Putting the calibrated estimate in the small separate state rather than the existing matrix changed the error −0.02% [−1.26, +1.22]. This interval shows similar performance at these settings. It is not an equivalence proof. Correcting the magnitude of the spatial change reduced the clean-motion cost to +0.005% [−0.135, +0.143]. The forecast and reactive reward losses barely moved over 96,000 steps including 843 paid steps. The direction is unresolved. Ordinary gaze and commands were controlled here so no policy could exploit a newly recognized place.
+
+**The more important control reverses the conclusion.** Under poor motion, adjusting old locations still caused 61.39% [48.92, 74.91] more return error than withholding that content. It beat withholding on just 13 walks. Under accurate motion the archive helped all 96 and denying it increased error by 125.06%. In the descriptive subset where the selected earlier sample newly reached the right cell, adjustments reduced the latent error by 42.4% against filing on 605 cases. This does not establish that it was chosen by attention. It is also not the main test, which includes the many cells whose assignments remain wrong.
+
+[Ten-arm scores](all_worlds.json) · [Independent selection and recount](audit_full.json)
+
 ### Where to put the observation and whether to use it
 
 On the first 24 walks, changing the estimated geometry helped against poor raw addresses but was worse than withholding the spatial read. This was the reason for an extra experiment. The withheld condition disables all spatial evidence in the denoiser throughout that history. Mamba's general moment retrievals, sensory record and short temporal attention remain available. I verified that changing the stored denoiser values then had no effect.
@@ -341,3 +364,11 @@ The experiment above never edited old measurements. But a denoiser that takes di
 The combined read-only change saved **10.82% [7.40, 14.44]** versus declining and 48.52% [42.55, 54.38] versus the original poor read. Corrected locations added 2.96% [1.33, 4.81] over reliability weighting alone. With the normal history intervention also enabled, latent return error moved by only another −0.039% [−0.087, +0.006]. The benefit can occur entirely at the time of asking.
 
 Using one mean weight for the whole query preserved total pre-attention weight but lost the advantage. It matters which evidence gets through. Against sharing weight by camera pair the advantage was unresolved on returns (−6.0% [−12.8, +1.7]) and clear over all the sampled cells (−32.6% [−38.4, −26.5]). The small and large maze subsets even favor different methods on the return-only comparison. The result supports selectivity and leaves open the best resolution. [Conditions](SAME_RECORDS.md) · [Frozen history](same_records.py) · [Values](same_results.json)
+
+## 18. Terminal transfer
+
+The separate training service for AP1.6 finished successfully on December 28, 01:15:42.924 to 12:47:37.909 UTC. That is **11 h 31 min 55 s** with zero restarts, including training, monitoring and releases. This is the run without learned localization. It does not cover the cost of the experiments here, an additional fine-tune, assessment after training or AW1.6. Training reached 25,600,000 frames and 15,625 updates. Final G1 on 2,000 monitor windows was 0.00180452. [Log extraction, including eye release](run_reference.json) · [World log](../../saccade_ap16_maze/p1_world1/log.jsonl)
+
+The first published eye was v5396 at 90%, used at 80% for the remainder of world training. The terminal checkpoint served v6021, evaluated here at its actual 100% inference setting with the ordinary first-frame exception. This means the **distribution** for the eye is learned. It still samples. Passing the release guard is not proof of superiority. The final visual and reward intervals against uniform both include zero.
+
+[The predeclared test](TERMINAL.md) uses a stricter timing than the preceding ones. One ordinary live history for each sensor. At the moment of each question the denoiser sees its real temporal cache, the preceding command, the existing record and prior belief, and the incoming motion. It has not received the current image, new goal or reward. The spatial interpretation and uncertainty use actual observations only through the preceding frame. Temporarily changing the answer cannot change which image or action comes next. Then the real agent looks and updates its history once, with the **ordinary** reader. The historical representations and gaze trajectory are the same within a sensor. The eye can follow a different history if the input motion differs. This comparison has no motor or controller fitting. [Source](terminal.py) · [Complete checkpoint reader](terminal_final.py) · [Staged step and causal checks](terminal_check.json) · [Cost trial](terminal_cost.json)

@@ -1,4 +1,4 @@
-"""How often does a random draw of memories hold the thing asked for? (To set how many the motor is offered: aw16.yaml, entries.) On the 48 held-out DEV mazes, every 25 steps, for each thing that
+"""How often does a random draw of memories hold the thing asked for? (To set how many the motor is offered: aw16.yaml, entries.) On the 96 held-out DEV mazes, every 25 steps, for each thing that
 the teacher has noticed and that isn't in view: how many stored cells show it, among all that the maze has shown; and how likely a draw is to hold at least one of them, or eight.
 
     CUDA_VISIBLE_DEVICES= nice -n 19 python census.py          # about a minute, on the processor; no model

@@ -6,9 +6,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p run
-if [ "${1:-}" = rehearse ]; then export AW16_REHEARSE=1; rm -rf run/rehearsal; else grep -q '"ready": true' decision.json || { echo "AW1.6 has no go"; exit 2; }; fi
 exec 8>run/lock
 flock -n 8 || { echo "AW1.6 is already running"; exit 1; }
+if [ "${1:-}" = rehearse ]; then export AW16_REHEARSE=1; rm -rf run/rehearsal; else grep -q '"ready": true' decision.json || { echo "AW1.6 has no go"; exit 2; }; fi
 exec >>"run/${1:-train}.log" 2>&1
 go() { bash ../20261226_query_speed/run.sh gpu maze "../20261228_aw16_motor/$@"; }
 read -r rounds every total < <(../../../.venv/bin/python - <<'EOP'

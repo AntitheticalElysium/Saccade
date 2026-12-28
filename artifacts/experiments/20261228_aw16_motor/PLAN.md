@@ -1,6 +1,13 @@
 # AW1.6: the motor around the look, in the mazes
 
-**For:** Codex, as reviewer, and the user. 28 December 2026, written before any result. **Nothing is launched:** AP1.6 is still training, and AW1.6 starts from its end. The code is written and tested on the processor.
+**For:** the user and Codex. 28 December 2026, written before any result. **Nothing is launched:** AP1.6 is still training, and AW1.6 starts from its end. The code is written and tested on the processor, and [reviewed by Codex](../20261228_aw16_review/REVIEW.md), which reran every test.
+
+> **What Codex's review changed** (the same afternoon)
+> - **The instruction's mark is a better one, and Codex's own:** right after a reward, nothing changes but the thing asked for. My first version could be passed by an agent that only heeds the *previous* instruction, since instructions rarely change (Codex: it would be right in 99% of the pairs), and its threshold came from another set of moments.
+> - **The exam has 96 mazes,** not the 48 that I had written, and its two sittings now share their looks and draws.
+> - **A round of its own games now belongs to the save that played it.** After a run that has gone back, a later motor's games could have taught an earlier one.
+> - **The launch takes its lock before it cleans up.**
+> - It recommends the agent's own games, and keeps the motor as it is.
 
 ## What it is
 
@@ -27,7 +34,7 @@ AP1.6's training goes on from its last state, at its final rate, and beside it a
 |---|---|
 | **The recorded mazes, asked again** | The recorded players knew the maze, so the way they went gave away what they were asked. Here the thing is drawn again, by the game's own rule, and the world lives the same walk under that instruction |
 | **The lesson** | The next command of a [teacher](../20261224_maze_teacher/teacher.py) who knows no more than the camera has shown since the start. One at every moment |
-| **Its own games** | Every 200 updates it plays 16 fresh mazes, and the teacher says at each step what he would have done. Each game is read once as it was lived, then asked again twice. About a quarter of the lessons |
+| **Its own games** | Every 200 updates it plays 16 fresh mazes, and the teacher says at each step what he would have done. Each game is read once as it was lived, then asked again twice: 22% of the lessons (Codex's count) |
 
 **Why its own games:** no maze motor of ours that only watched could play.
 
@@ -43,30 +50,30 @@ They differ in other ways too, so this isn't proof. But it is what the literatur
 
 ## Marks, set before the launch
 
-Read once, at the end. `examine.py`: 48 recorded mazes that it never saw, each walk asked twice for different things. `play.py official`: the official game, 24 mazes of each size.
+Read once, at the end. `examine.py`: 96 recorded mazes that it never saw. `play.py official`: the official game, 24 mazes of each size. *The numbers to compare with come from other sets of moments: they say what is large and what is small, no more.*
 
 | | To compare with | Passes | Fails |
 |---|---|---|---|
 | **The game's score, large mazes** (4,000 steps) | Scripted players: sees only the present 8.5; remembers 64 steps 14.5; remembers everything 71.7. December's pilot 15.5 [8.1, 24.2] | The whole 95% interval is over 14.5 | The whole interval is under 14.5 |
 | **It uses its memory:** what another maze's memories cost it, where it must remember the thing | The motor grown with its world: 5.5 points [1.8, 8.9], on a like question | At least 10 points, and the interval over 5 | The interval holds 0 |
-| **It follows its instruction:** the same walk under two instructions, both things out of view; right under both | The same motor: 15.3% [10.1, 20.6] | The whole interval is over 20.6% | The whole interval is under it |
+| **It hears its instruction:** 375 pairs from 60 mazes. Right after a reward, one thing is asked for, then another, from one and the same past; neither has been in view for 65 steps. Whoever doesn't hear gives the same command twice, and never has both right | By chance: leans the right way in 50%, both right in 0%. On a like set, both right: December's pilot, which was handed a picture of the thing, 41%; the motor grown with its world 9% | It leans the right way more often than by chance (the whole interval over 50%), and has both right in at least 20% | The interval holds 50% |
 | **The world loses nothing:** AP1.6's own marks, read again | AP1.6 at its end | Every interval under 1.05 times its error | One interval over it |
 
 - **In between:** we look at it together.
-- **Read without a mark:** the small mazes' score (December's pilot 15.2, the teacher 26.6); how often it does as the teacher in view, when it must remember, and when it explores (December's pilot 91, 72 and 56%); how often it turns back on itself on the spot (what lost most of the pilot's games).
+- **Read without a mark:** the same walk under two standing instructions; the small mazes' score (December's pilot 15.2, the teacher 26.6); how often it does as the teacher in view, when it must remember, and when it explores (December's pilot 91, 72 and 56%); how often it turns back on itself on the spot (what lost most of the pilot's games).
 - Saccade is given its exact position and distances. The published agents aren't.
 
 **What each outcome would tell**
 
 | If | Then |
 |---|---|
-| It uses its memory, but doesn't follow its instruction | It recalls where it has been paid, not the thing. It needs a start: lessons in pairs (the user's option for later), or a picture of the goal |
+| It uses its memory, but doesn't hear its instruction | It recalls where it has been paid, not the thing. It needs a start: lessons in pairs (the user's option for later), or a picture of the goal |
 | It does as the teacher on recorded walks (about 70%), and scores little | It gets lost where its own mistakes lead: more rounds of its own games |
 | It knows, and turns left and right on the spot | It doesn't hold to a decision. No memory will mend that |
 
 ## What is checked, on the processor
 
-`bash run_tests.sh`: 15 tests, all pass, in about four minutes. Real recorded mazes, AP1.6's world with the pilot's weights lent to it, and the card's kernels replaced by their formulas in 32 bits, so that what must be equal is held to be equal.
+`bash run_tests.sh`: 16 tests, all pass, in about five minutes. Real recorded mazes, AP1.6's world with the pilot's weights lent to it, and the card's kernels replaced by their formulas in 32 bits, so that what must be equal is held to be equal.
 
 - **The motor:** it is the canonical one but for the listed edits. Its thought never sees the look. Nothing comes from later, nor from the lesson. It hears a new instruction at once.
 - **Its memories:** only its own maze's, and earlier. Each lies where the camera saw it, to the millimetre; turning and shifting the whole maze changes nothing. The answer to a question is the formula's. The only draws it refuses are sky.
@@ -76,7 +83,7 @@ Read once, at the end. `examine.py`: 48 recorded mazes that it never saw, each w
 - **The lessons:** asked for what they were really asked, 48 recorded games give back their own rewards. AP1.6's order of mazes goes on, picture for picture. Stopped and started again, the same chunks follow.
 - **The trainer, whole:** it begins at an AP1's end, saves stage by stage, and takes in its own games once a round is complete. After a stop, everything the motor keeps comes back exactly, and the next update gives the same numbers to a millionth.
 - **Real play:** two mazes in the simulator, played and commented, come back as lessons that equal what the agent saw and did.
-- **The exam:** what stands beside each answer is the teacher's word at that moment.
+- **The exam:** what stands beside each answer is the teacher's word at that moment. **The instruction alone:** the exam's passes answer as the living agent does, copied at that very moment (2 parts in 10,000 apart, when the two instructions differ by 15%).
 
 **With the speed-ups:** six of the tests pass as well with those of AP1.6's speed-ups that need no card (`AW16_FAST=1`), the rewritten loss among them. The others wait for the card.
 
@@ -85,7 +92,7 @@ filed; the lesson is the next frame's; the watcher draws from the world's random
 
 **Does a walk asked again still give the answer away?** ([leak.py](leak.py)) No more than walls and habits do. When the thing must be remembered, the player's own next command is the teacher's word 35% of the time, as often as for a thing never seen (35%). Under the recorded instruction it was 40%.
 
-**One setting was measured** ([census.py](census.py)): at each lesson the motor is offered 5,120 memories drawn at random. A thing that it has noticed is among them 96% of the time in large mazes. In the official game, four times longer, that could fall to 79%; so in play it is offered 20,480 (94%).
+**One setting was measured** ([census.py](census.py)): at each lesson the motor is offered 5,120 memories drawn at random. A thing that it has noticed is among them 96% of the time in large mazes (89% at the exam's own moments: Codex). In the official game, four times longer, that could fall to 79%; so in play it is offered 20,480 (94%).
 
 ## What waits for the card
 
@@ -107,16 +114,14 @@ A failed check means no launch.
 
 ## To decide, by the user, before the launch
 
-1. **Its own games in the run?** I recommend it: an hour more, and probably the difference between a score and none.
+1. **Its own games in the run?** Codex and I both recommend it: about 45 minutes more, and probably the difference between a score and none.
 2. **The length:** 3,000 updates, as many lessons as December's pilot, whose agreement still crept up at the end (66.8, 69.5, 70.2%).
 
-## What I'd like Codex to attack
+## What stays open after the review
 
-1. **The six edits** and the geometry: is there a pose for which a memory would lie wrong?
-2. **Overhearing through the plain layers** while the world trains with the fast ones: the motor hears keys that differ from the world's own by rounding. In life, it hears the world's own. Does that matter?
-3. **The lessons:** is there another way in which the walk gives the answer away? And do its own games, read back as experience, teach the world anything false?
-4. **The marks:** is there a way to pass them without what they claim?
-5. **The living agent** ([live.py](live.py)) computes the memory's search twice per step, for the two passes. It is right, and slower than it could be.
+1. **The motor learns from keys heard through the world's plain layers,** while the world trains with the fast ones. In life it hears the world's own. They differ by rounding. The tests on the card will say by how much.
+2. **The living agent searches its memory twice per step,** for its two passes. It is right, and slower than it could be.
+3. **Do its own games, read back as experience, teach the world anything false?** The fourth mark watches it.
 
 ## Files
 

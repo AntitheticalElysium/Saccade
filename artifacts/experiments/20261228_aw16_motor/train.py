@@ -11,6 +11,7 @@ import os, shutil, sys, time
 
 from aw16 import BASE, HERE, MO, OWN, PARENT, SET, TR, chosen, pin, settings, torch
 from lessons import Lessons
+from play import played
 from saccade.watch import FACTS
 from variants import replacement
 
@@ -35,7 +36,7 @@ EDITS = [
             ck["state"] = {**ck["state"], "next_ckpt": 1, "from": ck["state"]["frames"], "began": ck["state"]["update"]}
             ck["fixation_controller"].update(trace_rows=0, log_bytes=0)
 '''),
-    ('    total, every = cfg["p1"]["frames"], cfg["p1"]["frames"] * cfg["p1"]["checkpoint_every_fraction"]\n', '''    for folder in rounds(streams):
+    ('    total, every = cfg["p1"]["frames"], cfg["p1"]["frames"] * cfg["p1"]["checkpoint_every_fraction"]\n', '''    for folder in rounds(streams, latest):
         streams.join(folder, reads)
         print("its own games join:", folder, flush=True)
     total, every = st["from"] + m["frames"], m["frames"] * m["checkpoint_every_fraction"]
@@ -67,9 +68,9 @@ def identity(theirs, parent):
     return {**theirs, "source_sha256": {**theirs["source_sha256"], **{f"aw16/{p.name}": TR.file_sha256(p) for p in mine}}}
 
 
-def rounds(streams):
-    """The rounds of its own games that are on the disk, whole, and that it hasn't had."""
-    return [d for d in sorted(OWN.glob("round-*")) if (d / "manifest.json").exists() and str(d) not in streams.rounds]
+def rounds(streams, last):
+    """The rounds of its own games that it hasn't had: those that the save it starts from has played (play.py, played)."""
+    return [d for d in sorted(OWN.glob("round-*")) if str(d) not in streams.rounds and last.exists() and played(d, last)]
 
 
 def trainer(*more, **names):

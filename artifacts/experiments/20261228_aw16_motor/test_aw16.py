@@ -505,19 +505,22 @@ def test_the_world_goes_on_as_if_nobody_watched(small, world):
 
 
 def test_its_own_games_join(small):
-    """A round of its own games that lies on the disk joins the lessons at the next start, once; and a start after that knows it still."""
+    """A round of its own games joins the lessons at the next start, once, if it is whole and was played by the save that the training starts from; and a start after that knows it still. A round that another save has
+    played never joins."""
     run, tmp, c = small
     run("a", updates=2)
     folder = tmp / "own/round-01"
     folder.mkdir(parents=True)
     e = D.load_split(c)["dev"][0]
     torch.save({"episodes": [{k: v for k, v in D.episode_fields(e).items() if torch.is_tensor(v)}]}, folder / "games.pt"), torch.save([LE.facts()[e.key]], folder / "facts.pt")
-    before = run("a", updates=3)
-    assert before["streams"]["rounds"] == []                                                     # not whole yet
-    (folder / "manifest.json").write_text(json.dumps({"shards": [{"file": "games.pt"}]}))
-    after = run("a", updates=4)
+    save, manifest = tmp / "a/latest.pt", lambda actor: (folder / "manifest.json").write_text(json.dumps({"shards": [{"file": "games.pt"}], "actor": actor}))
+    assert run("a", updates=3)["streams"]["rounds"] == []                                        # not whole yet
+    manifest("the hash of another save")
+    assert run("a", updates=4)["streams"]["rounds"] == []                                        # another's
+    manifest(TR.file_sha256(save))
+    after = run("a", updates=5)
     assert after["streams"]["rounds"] == [str(folder)] and after["streams"]["queue"][0].count(6) == SET["own_games"]["reads"]
-    last = run("a", updates=5)
+    last = run("a", updates=6)
     assert last["streams"]["rounds"] == [str(folder)] and last["streams"]["queue"][0].count(6) == SET["own_games"]["reads"]
 
 
@@ -530,7 +533,8 @@ def test_a_game_that_it_plays_comes_back_as_a_lesson(cfg, world, watcher, tmp_pa
     fed, step, T_ = [], LV.Agent.step, 12
     monkeypatch.setattr(LV.Agent, "step", lambda self, *x, **k: fed.append((x, step(self, *x, **k))) or fed[-1][1])
     eye = LV.Eye(world, cfg, EYE)
-    monkeypatch.setattr(PL, "made", lambda _: (world, cfg, watcher.motor, eye)), monkeypatch.setattr(PL, "OWN", tmp_path / "own")
+    monkeypatch.setattr(PL, "made", lambda _: (world, cfg, watcher.motor, eye)), monkeypatch.setattr(PL, "OWN", tmp_path / "own"), monkeypatch.setattr(PL, "BASE", tmp_path)
+    torch.save({"streams": {"rounds": []}}, tmp_path / "latest.pt")
     monkeypatch.setitem(SET, "own_games", {**SET["own_games"], "games": 2, "steps": T_, "workers": 2})
     PL.own_round(3)
     folder = tmp_path / "own/round-03"
@@ -555,19 +559,27 @@ def test_a_game_that_it_plays_comes_back_as_a_lesson(cfg, world, watcher, tmp_pa
     g = PL.play(LV.Agent(world, cfg, watcher.motor, eye, 1, 3, 0), PL.Simulators(mazes, 1), 3, pictures=False)
     assert g[0]["fields"]["observations"] is None and PL.reading(g)[0]["score"] == float(g[0]["fields"]["rewards"].sum()) and len(fed) == T_ + 3
     del fed[T_:]
-    n = len(fed)
-    PL.own_round(3)                                                       # (a round that is there isn't played again)
-    assert len(fed) == n == T_
+    PL.own_round(3)                                                       # a round that this save has played isn't played again,
+    assert len(fed) == T_
+    torch.save({"streams": {"rounds": [str(folder)]}}, tmp_path / "latest.pt")
+    PL.own_round(3)                                                       # nor one that it has learned from;
+    assert len(fed) == T_
+    torch.save({"streams": {"rounds": []}, "another": 1}, tmp_path / "latest.pt")
+    PL.own_round(3)                                                       # another save plays its own
+    assert len(fed) == 2 * T_
 
 
 # ---- the exam
 
-def test_the_exam(cfg, world, watcher):
-    """Two walks, each asked twice: what is written beside the motor's answers is the teacher's word for the thing asked for, at that very moment; a moment is paired with itself; "another maze's memories" are
+def test_the_exam(cfg, world, watcher, monkeypatch):
+    """Two walks, each asked twice, with the same looks: what is written beside the motor's answers is the teacher's word for the thing asked for, at that very moment; a moment is paired with itself; "another maze's memories" are
     another's (and change nothing where the other is itself); and the table counts right."""
     import examine as EX
-    eps, parts = D.load_split(cfg)["dev"][:2], (world, cfg, watcher.motor, None)
+    eps, parts, looks, ahead = D.load_split(cfg)["dev"][:2], (world, cfg, watcher.motor, None), [], LE.Lessons.next
+    monkeypatch.setattr(LE.Lessons, "next", lambda self, n: looks.append(ahead(self, n)) or looks[-1])
     z = [EX.sit(parts, eps, seed, 72) for seed in (1, 2)]
+    half = len(looks) // 2
+    assert all(equal(a, b, ("felt", "reward", "teach")) for a, b in zip(looks[:half], looks[half:])) and any((a["felt"] != b["felt"]).any() for a, b in zip(looks[:half], looks[half:]))
     for q in z:
         for m, t, g, teach, noticed, shown in zip(*(q[k] for k in ("maze", "t", "goal", "teach", "noticed", "shown"))):
             f = LE.facts()[f"maze-v2:{m // 24}:{m % 24}"]
@@ -582,5 +594,40 @@ def test_the_exam(cfg, world, watcher):
         q["other"] = 9. * (np.arange(6) == (np.maximum(q["teach"], 0)[:, None] + 1) % 6)
     out = EX.table(z)
     assert out["all"]["right"][:3] == [1., 1., 1.] and out["all"]["memory"][0] == 1. and out["all"]["nats"][0] < .01 and out["all"]["right"][3] == sum((q["teach"] >= 0).sum() for q in z)
-    assert out["under both instructions, any two"]["right"][0] == (1. if out["under both instructions, any two"]["right"][3] else 0.)
+    assert out["the same walk under two standing instructions, any two"]["right"][0] == (1. if out["the same walk under two standing instructions, any two"]["right"][3] else 0.)
     assert sum(out[k]["right"][3] for k in ("in view", "must remember it", "explores")) == out["all"]["right"][3]
+
+
+def test_the_instruction_alone(cfg, world, watcher, monkeypatch):
+    """Right after a reward, one thing is asked for, then another, from one and the same past: the exam's passes answer as the living agent does, copied at that very moment. An agent that doesn't hear the instruction gives
+    the same command twice, and is never right twice. (Every memory asked, no noise, and the values written in the context role in both.)"""
+    import examine as EX
+    g, t = "maze-v2:2:23", 82
+    rows, ep = json.loads(EX.PANEL.read_text())[g][str(t)], next(e for e in D.load_split(cfg)["dev"] if e.key == g)
+    f, k = D.episode_fields(ep), world.denoiser.k_max
+    assert float(f["rewards"][t - 1]) == 1 and all(int(LE.facts()[g]["teach"][t, r[i]]) == r[2 + i] for r in rows for i in (0, 1))
+    motor = copy.deepcopy(watcher.motor)
+    remember = motor.remember
+    monkeypatch.setattr(motor, "remember", lambda fields, store, seen, **_: remember(fields, store, seen, every=True))
+    monkeypatch.setattr(M, "context_noise", lambda parts, tau, gen=None: tuple(tau * z for z in parts)), monkeypatch.setattr(torch, "randn_like", torch.zeros_like)
+    monkeypatch.setattr(M, "shortcut_levels", lambda shape, *_, **__: (torch.full(shape, cfg["shortcut"]["context_signal"], device=DEV), torch.full(shape, k.bit_length() - 1, device=DEV)))
+    got = EX.turned((world, cfg, motor, None), [ep], {g: {str(t): rows}})
+    s, looks = LE.Lessons([ep], 1, P, 1, None, cfg["data"]["corpora"]), []
+    while len(looks) <= t:
+        looks += s.next(min(64, t + 1 - len(looks)))["fixation"][0, P:].tolist()                  # (the exam's own looks)
+    agent = LV.Agent(world, cfg, motor, LV.Eye(world, cfg, EYE), 1, t + 1, 0)
+    for u in range(t + 1):
+        x = [on(z[None]) for z in (f["observations"][u], f["rewards"][u - 1] if u else torch.tensor(0.), f["geometry"][u])]
+        go = lambda who, colour: who.step(*x, on(colour[None]), forced=on(f["actions_taken"][u:u + 1].long()), look=on(looks[u]))[1][0].float().cpu().numpy()
+        if u == t:
+            again = {o: go(copy.deepcopy(agent, {id(z): z for z in (world, motor, cfg, agent.eye)}), LE.facts()[g]["colours"][o]) for r in rows for o in r[:2]}
+        go(agent, f["asked"][u])
+    for r, q in zip(rows, got, strict=True):
+        want = np.stack([again[r[0]], again[r[1]]])
+        assert (q["maze"], q["t"], q["age"], q["truth"]) == (g, t, r[4], tuple(r[2:4]))
+        gap = np.linalg.norm(np.array(q["logits"]) - want) / np.linalg.norm(want)
+        print(f"passes against the living agent: {gap:.1e} apart; one instruction against the other: {np.linalg.norm(want[0] - want[1]) / np.linalg.norm(want):.1e}")
+        assert gap < within(2e-3, .06) and np.linalg.norm(want[0] - want[1]) > within(3, 1) * np.linalg.norm(np.array(q["logits"]) - want)
+    deaf, right = ([{**q, "logits": [[9. * (a == q["truth"][i]) for a in range(6)] for i in pick]} for q in got] for pick in ((0, 0), (0, 1)))
+    assert EX.turning(deaf)["both right, all pairs"][0] == 0 and EX.turning(deaf)["leans the right way, all pairs"][0] == .5
+    assert EX.turning(right)["both right, all pairs"][0] == EX.turning(right)["leans the right way, all pairs"][0] == 1

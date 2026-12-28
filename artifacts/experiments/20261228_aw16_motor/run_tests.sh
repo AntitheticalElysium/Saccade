@@ -5,7 +5,7 @@
 cd "$(dirname "$0")"
 where=cpu; [ "${1:-}" = card ] && { where=gpu; shift; }
 export CUDA_VISIBLE_DEVICES= MAMBA_DETERMINISTIC=1 PYTHONDONTWRITEBYTECODE=1 SPEED_WORLD=maze OMP_NUM_THREADS=5 JAX_PLATFORMS=cpu MALLOC_ARENA_MAX=2
-live="living or watching_leaves" train="nobody_watched or own_games" play="plays or exam"
+live="living or watching_leaves" train="nobody_watched or own_games" play="plays or exam or instruction_alone"
 [ $# -gt 0 ] && parts=("$1") || parts=("not ($live or $train or $play)" "$live" "$train" "$play")
 bad=0
 for part in "${parts[@]}"; do

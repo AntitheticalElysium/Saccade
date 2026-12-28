@@ -4,7 +4,7 @@ would have done for every thing in the maze.
     play.py round K       # its own games, for the lessons -> OWN/round-K: what they looked like, and what the teacher said of each moment. From the training's last save (train.py)
     play.py official      # the game's score, on the official mazes and lengths, from the finished run -> play.json
 """
-import json, os, subprocess, sys, tempfile, time
+import json, os, shutil, subprocess, sys, tempfile, time
 from multiprocessing.connection import Listener
 from pathlib import Path
 
@@ -96,18 +96,25 @@ def made(checkpoint, dev="cuda"):
     return model, cfg, motor.to(dev).eval().requires_grad_(False), Eye(model, cfg, ck["fixation_controller"])
 
 
+def played(folder, last):
+    """Whether a round is there, whole, and was played by this very save (Codex's review: a round of a later one, left on the disk by a run that has gone back, must not teach an earlier motor)."""
+    kept = folder / "manifest.json"
+    return kept.exists() and json.loads(kept.read_text())["actor"] == TR.file_sha256(last)
+
+
 def own_round(k):
-    """Its own games: fresh mazes, half of each size, under commands drawn as it draws them."""
-    s, folder, tic = SET["own_games"], OWN / f"round-{k:02d}", time.time()
-    if (folder / "manifest.json").exists():
+    """Its own games: fresh mazes, half of each size, under commands drawn as it draws them. A round that this save has played, or has learned from, isn't played again."""
+    s, folder, last, tic = SET["own_games"], OWN / f"round-{k:02d}", BASE / "latest.pt", time.time()
+    if str(folder) in torch.load(last, map_location="cpu", weights_only=False, mmap=True)["streams"]["rounds"] or played(folder, last):
         return
-    parts, mazes = made(BASE / "latest.pt"), [((9, 15)[i % 2], s["first_seed"] + 1000 * k + i) for i in range(s["games"])]
+    shutil.rmtree(folder, ignore_errors=True)
+    parts, mazes = made(last), [((9, 15)[i % 2], s["first_seed"] + 1000 * k + i) for i in range(s["games"])]
     games = play(Agent(*parts, len(mazes), s["steps"], s["first_seed"] + k), Simulators(mazes, s["workers"]), s["steps"])
     folder.mkdir(parents=True, exist_ok=True)
     torch.save({"episodes": [g["fields"] for g in games]}, folder / "games.pt"), torch.save([g["facts"] for g in games], folder / "facts.pt")
     r = reading(games)
     (folder / "reading.json").write_text(json.dumps(r))
-    (folder / "manifest.json").write_text(json.dumps({"shards": [{"file": "games.pt"}]}))                            # last: a round without it isn't whole, and is played again
+    (folder / "manifest.json").write_text(json.dumps({"shards": [{"file": "games.pt"}], "actor": TR.file_sha256(last)}))      # last: a round without it isn't whole, and is played again
     print(f"round {k}: {np.mean([q['score'] for q in r]):.1f} rewards a game, like the teacher {100 * np.mean([q['like_teacher'] for q in r]):.0f}%, wavers {100 * np.mean([q['wavers'] for q in r]):.0f}%, "
           f"{time.time() - tic:.0f} s", flush=True)
 

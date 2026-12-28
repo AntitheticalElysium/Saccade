@@ -242,3 +242,27 @@ The original 84-feature network learned alignment on selected pairs under artifi
 Even with the diagnostic overlap condition, the switch test of later evidence was uncertain. The new comparison gained 6.31 cm [−11.19, 23.80] over filing on all questions, 11.23 cm [2.21, 20.26] on one question per pair, under the favorable interpolation diagnostic. Without overlap information the latter was +0.38 cm [−6.93, 7.76]. Improving the local comparison is useful to investigate, but choosing the better isolated fit would have been a poor way to choose a belief update.
 
 [Protocol](VECTOR.md) · [Fit histories](vector_fit.json) · [DEV](vector_dev.json) · [Transfer](vector_extra.json) · [Later evidence](vector_switch.json)
+
+## 14. An opening that can only be distinguished by earlier evidence
+
+Swapping colors leaves the maze unchanged. I also changed the layout. In private, software-rendered copies of the 96 DEV worlds I removed a **single intervening wall tile**. On the map, the shortest path between its two open neighbors went from a median of six **grid edges** to two in the admitted cases. These are graph distances. An actual action can rotate the camera or move it only part of a tile.
+
+The two walks replayed the same commands and goals. Among 96 potential changes, 88 matched constraints through the entire requested prefix, 84 had a gap in all altered image and range samples, and **56** met the full replay, visibility and footprint checks. There were 30 small and 26 large mazes. All 56 had compatible recorded reward and physical paths, with maximum measured camera discrepancy below 2 × 10⁻¹⁵. The median exact gap was 134.5 images, range 66–471. Geometry edits can affect object visibility, the texture of a contiguous wall, or shadows. We required a direct effect through the changed tile. The exposure is seeing a different previously existing scene in each branch. The wall does not disappear halfway through the episode.
+
+Give the 50% checkpoint its factual or changed history **only through the preceding step**. Preserve the incoming motion, command, current camera matrix, sensory cache of the last eight views and common uniform look tape. Withhold the target image and the target depths. Issue the first forecast as the altered region comes back into view, averaging four paired draws at zero target signal. The training check agreed with the usual first draw within 8 × 10⁻⁷. Swap only an unavailable input at the target as a negative control. Keep every valid pair. [Protocol](DOOR.md) · [Candidate selection](opening.py) · [Physical change](door_render.py) · [Checks](door_inventory.json) · [Model interventions](door_belief.py) · [Estimator](door_score.py)
+
+## 15. Four times the duration
+
+Twenty-four new 15 × 15 mazes, 4,000 actions each. These are walks by the physical data player. No trained navigation score is claimed. The small 48-scalar estimate and its calibration receive the same sensory comparisons as before, every eight steps, extrapolating its periods without resetting. The ten coefficients were fixed beforehand. The 1,024-scalar direct compression, which depends on episode length, is **not** used here.
+
+There are 1,810 eligible earlier rays. I checked them with independent visibility and the original positions, where all 1,810 reprojected to the intended cell. The ranges below are estimated from RGB. No method was told whether the selected ray would return. Surface criteria and sampling differ from the earlier return-rich 96-walk panel, so their percentages are not directly interchangeable. [Sampling and a failed camera guard](LONG.md) · [Recording](long_collect.py) · [Scoring](long_read.py) · [Audit](audit_long.json) · [Results](long.json)
+
+| Incoming motion | Filed estimate | Interpreted estimate | Gain, percentage points | Filed → interpreted for sources older than 1,000 steps |
+|---|---:|---:|---:|---:|
+| Poor | 9.06% | 11.49% | +2.43 [0.69, 4.10] | 2.23% → 4.65% |
+| Better | 24.09% | 27.85% | +3.76 [1.77, 6.08] | 9.67% → 16.91% |
+| Accurate | 66.80% | 66.49% | −0.30 [−0.90, +0.16] | 62.08% → 60.59% |
+
+**Some benefit survives, absolute reliability does not.** For 269 eligible sources older than 1,000 steps, the gains were +2.42 [0.48, 5.23] and +7.25 [2.81, 12.87] points on poor and better movement. Only 34 dated earlier than 2,000 steps before the query. Here age is the selected source's age. We required the prior 64 views to be uninformative, not continuous invisibility since the old date. The last 1,000 steps, including shorter returns, gave +2.60 [−0.40, 6.05] points on poor movement.
+
+Applying a four-times slower clock *without fitting it* helped more on the better sensor but less on the poorer one. Only three old questions in one walk had mean clock similarity over 0.35, too few to settle aliasing. Some dates around 2,900–3,000 steps apart have similar codes mathematically. The number of such useful encounters in this experiment is too low to blame the main failure on it.

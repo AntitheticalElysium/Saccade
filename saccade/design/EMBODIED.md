@@ -124,13 +124,13 @@ remembering the last trip adds nothing to its braking; and choosing the less sli
 believed in at the time. There is no graph of positions. Holding several guesses, and preferring one visit's memories to another's, have to emerge.
 **It is learned inside AP1** (the user, 28 December), from recordings that may lack true positions and distances.
 
-**The design: [PLACE.md](PLACE.md).** After the tests of 28 December it proposes the agent's own movement as the teacher, and memories that settle for a while before their place is final. Earlier checks: [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md). How brains and robots correct a position: [RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).
+**The design: [PLACE.md](PLACE.md).** Its teacher is the movement as it was recorded (agreed 28 December), and a memory is never corrected, its place included. Codex has built it into the maze agent. For the rover it means a good sense of turning: with commands alone, turns are what gets lost. Earlier checks: [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md). How brains and robots correct a position: [RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).
 
 ## Order (agreed 27 December: one run of each until there is funding)
 
 1. AP1 in Craftax on the shared memory, without a motor (Codex). Finished on 27 December, about level with AP1.5: rewards foreseen 2% better, pictures 2% worse. Its test of eight motors chose the one around the look
    ([AGENT.md](AGENT.md), decision 1).
-2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba. Codex has reviewed [the plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md) and the code. The user wants the sense of place in it from the start (28 December), so the package has to be extended first; nothing is launched.
+2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba. Codex has reviewed [the plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md) and the code. The user wants the sense of place in it from the start (28 December). Codex has built that package ([candidate](../../artifacts/experiments/20261228_ap16_candidate/RESULTS.md), projected at 12 h 41 min); one part of it, correcting where recent memories lie, is to be switched off. Nothing is launched.
 3. Dreams with a moving camera: watch 500 steps, imagine the next 500.
 4. AW1 in the mazes, and the game's score.
 5. A small AL1 in the mazes.

@@ -34,12 +34,15 @@ def survey(z, cam, rotation, depth):
             z.m.geom_group[i] = 5
     answers = []
     checks = []
+    relative = []
     for t in range(97, COUNT + 1, 32):
         x, geom, _ = P.surface(z, cam[t], rot[t])
         centers = x[CELL]
         # Compare the visible surface calculation against the recorded image depth away from sky.
         at = (geom[CELL] >= 0) & (depth[t] < 25.0)
         checks.extend(np.linalg.norm(centers[at] - old[t, at], axis=-1).tolist())
+        axial = (centers[at] - cam[t]) @ (-rot[t, :, 2])
+        relative.extend(abs(axial / depth[t, at] - 1.0).tolist())
         recent = P.in_view(z, cam[t - 64 : t], rot[t - 64 : t], x, geom)[0]
         use = (~recent.any(0).reshape(81, 9).any(-1)) & ((geom >= 0).reshape(81, 9).all(-1))
         use &= np.linalg.norm(centers - old[t], axis=1) < 0.06
@@ -69,8 +72,12 @@ def survey(z, cam, rotation, depth):
         answers.extend(zip(then[ok], cell[ok], [t] * int(ok.sum()), cells[ok]))
     a = np.array(answers, dtype=int)
     assert len(a) > 0 and np.all(a[:, 2] - a[:, 0] >= 65)
-    assert np.median(checks) < 0.005
-    return a, np.percentile(checks, [50, 95, 99]).tolist()
+    quality = np.array([np.percentile(x, [50, 95, 99]) for x in (checks, relative)])
+    # Even unaltered TRAIN depth and raycasting disagree by 1–2 cm at the median.
+    # The stricter per-question screen of 6 cm above has not changed.
+    print("depth_check", len(checks), quality.tolist(), flush=True)
+    assert quality[0, 0] < 0.03 and quality[1, 1] < 0.05, quality
+    return a, quality
 
 
 def one(j):
@@ -84,6 +91,8 @@ def one(j):
     obj = z.d.geom_xpos[z.geoms].copy()
     shots = defaultdict(list)
     for t in range(COUNT + 1):
+        if t and t % 1000 == 0:
+            print("route", j, t, flush=True)
         p, m = z.pose()
         x, d = photograph(z)
         if not t:

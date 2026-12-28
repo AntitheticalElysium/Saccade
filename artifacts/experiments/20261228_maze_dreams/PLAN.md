@@ -39,6 +39,7 @@ the command ─► MOVE      the body's motion is drawn from the movement head, 
 | **told its heading** at every step | the published models are told it too |
 | **told its place** | the pictures alone |
 | **told its place, with another maze's memory** | the control: is it *its own* memory, or would any maze do as well? |
+| **in one jump, told the place** | what could be known at all: each view drawn straight from the moment it closed its eyes, without dreaming the way there (added on 29 December, after a trial on six mazes: nobody can draw a corridor that was never seen) |
 | **awake, one step ahead** | what it foresees when it never stops seeing |
 | the last picture held still; the average of what it watched | knowing nothing |
 
@@ -68,6 +69,24 @@ An interval that straddles a mark: we look at it together. A thing is touched fr
 | Place and pictures are right, the payments aren't | The reward heads misjudge drawn frames |
 | All of it holds | AL1 can practise in dreams of this length, as designed |
 
+## Added on 29 December, before its result: what breaks a long dream?
+
+**What the long dream showed.** Told its place, its pictures fall from 31 decibels to 14 within 250 steps, under those of an average picture (19). Yet the same views, drawn *in one jump* from the moment it closed its eyes, stay at 25 to the end. So what it had watched is enough, and dreaming spoils it.
+
+**The claim:** it takes its own inventions for evidence. Four sources bring the past into a picture, and in a dream all four fill with what it dreamt: the **memory** (filed moments), the **window** (the last four frames), the screen **record**, Mamba's **belief**. Which one misleads it?
+
+**The test** (`reading.py sources`): the same 48 dreams, told their place, for 250 steps. One source at a time is dreamt while the other three stay as life left them; then one at a time stays while the others are dreamt. With all four left alone, a dream is the jump, by construction (tested).
+
+| If | Then |
+|---|---|
+| One source alone, dreamt, breaks the dream as much as all four | It is the culprit, and the others are cleared |
+| Leaving only the **memory** to life mends it | What was dreamt must not count as evidence. How far to trust a filed moment already has a place in the memory (its quality) |
+| Leaving only the **record** or the **window** mends it | They were only ever seen clean, or nearly, in training: the question of noise on the past, open since November |
+| Leaving only the **belief** mends it | Mamba is the one that gets lost, and it is Mamba that has to learn to go on with its eyes closed |
+| Each of them breaks it a little | No single cause: it has never learned to go on without seeing |
+
+**And one step further:** the same dream *resting on what it lived* in all four sources, but moving by itself, or told its heading. Does the body then keep its way?
+
 ## What it can't say
 
 - **The recorded commands are a good player's.** A motor that is still learning goes elsewhere, into walls more often.
@@ -76,7 +95,7 @@ An interval that straddles a mark: we look at it together. A thing is touched fr
 
 ## What is checked, on the processor
 
-`bash run_tests.sh`: 9 tests, on real mazes, with the pilot's weights lent to AP1.6's agent.
+`bash run_tests.sh`: 10 tests, on real mazes, with the pilot's weights lent to AP1.6's agent.
 - **A life lived frame by frame is what training was:** the same beliefs to a millionth and the same memory, across the 64th step, a payment included.
 - **A dream told everything is life:** when what it draws is what was really there, it leaves the agent exactly as a real step does.
 - **What is drawn is what training draws:** a frame's first pass gives the trainer's own output for it (2 parts in 10 million).

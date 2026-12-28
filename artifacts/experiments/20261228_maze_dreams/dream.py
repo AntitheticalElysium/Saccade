@@ -15,6 +15,7 @@ sys.path.insert(1, str(HERE.parent / "20261228_aw16_motor"))
 from aw16 import D, M, SP, TR, np, torch                                 # (first: it puts AP1.6's package in its place)
 from live import Rows
 
+SOURCES = "memory", "window", "record", "belief"                        # what brings the past into a picture: the filed moments, the last four frames, the screen record, Mamba's state
 P, FOCAL, CENTRE = 8, 32 / np.tan(np.radians(40)), 32.                   # the frames before a life; the corpus's camera (20261222_maze_3d/convert.py)
 
 
@@ -44,7 +45,7 @@ class Life:
         self.dev, self.memory, self.carry = dev, Rows(den.place, n, steps + P, dev, P), model.belief.initial(n, dev)
         self.cache, self.record, self.one = den.new_cache(), model.record.zero(n, dev), torch.ones(n, 1, dtype=torch.long, device=dev)
         self.foreseen, self.command, self.lane = torch.zeros(n, 1, cfg["belief"]["width"], device=dev), -self.one, torch.arange(n, device=dev)[:, None]
-        self.tau = cfg["shortcut"]["context_signal"] / den.k_max
+        self.tau, self.lived, self.closed = cfg["shortcut"]["context_signal"] / den.k_max, (), None
         self.seed(seed)
         if not hasattr(den, "said"):                                     # (the last layer's tokens, which the movement head reads)
             den.said = None
@@ -53,9 +54,10 @@ class Life:
     def seed(self, seed):
         self.dice, self.looks = torch.Generator(self.dev).manual_seed(seed), np.random.default_rng(seed)
 
-    def fork(self, steps, seed):
-        """The same life, with a memory of its own, and room for `steps` more."""
+    def fork(self, steps, seed, lived=()):
+        """The same life, with a memory of its own, and room for `steps` more. lived: the SOURCES that stay as life left them, whatever it dreams from here on."""
         z = copy.copy(self)
+        z.lived, z.closed = lived, self.memory.t
         z.memory = self.memory.clone(self.memory.t + steps)
         z.memory.made = 0                                                # (its keys are made again)
         z.seed(seed)
@@ -80,6 +82,8 @@ class Life:
     def act(self, command):
         """The command [n] is given, and Mamba foresees what follows."""
         self.command = command[:, None]
+        if "belief" in self.lived and self.memory.t > self.closed:
+            return
         with TR.autocast(self.dev, self.cfg):
             _, self.foreseen, self.carry = self.believe(self.command)
 
@@ -99,14 +103,21 @@ class Life:
         came = m.outcome.surprise(self.foreseen, c["reward"], c["terminated"])
         if t:
             den.place.settle(st, {k: c[k].expand(-1, 2) for k in ("reward", "terminated", "prev_action", "valid", "first")}, 1, came[:, 0])
-        if t % self.EVERY == 0:
+        if t % self.EVERY == 0 and "memory" not in self.lived:
             self.carry = (*self.carry[:-1], m.belief.recollection.past(st))
         after = m.record.scan(x.p, c["first"], self.record)[1]
         self.embed, told = m.belief.percept_embed(x, after), self.told(x.p.dtype)
         run = den.place.run(st, x, c, 0, self.believe(torch.zeros_like(self.command))[0], came)
         now = tuple(z.to(told[1].dtype) for z in M.context_noise(tuple(z.float() for z in x.parts()), self.tau, self.dice))
         new = den.step(now, self.code(self.cfg["shortcut"]["context_signal"]), self.command, told, x.fix, self.cache, c["position"], place=run)[1]
-        self.tokens, self.cache, self.record, self.place, st.t = den.said[:, 0], den.commit(self.cache, new), after[:, -1], place, st.t + 1
+        self.tokens, self.place = den.said[:, 0], place
+        if "window" not in self.lived:
+            self.cache = den.commit(self.cache, new)
+        if "record" not in self.lived:
+            self.record = after[:, -1]
+        if "memory" in self.lived:
+            st.world[:, st.t] = -1                                       # (filed, but of no world: nobody finds it)
+        st.t += 1
 
     def look(self):
         return torch.as_tensor(D.fixation_prior(self.looks, (self.n, 1)), device=self.dev)
@@ -127,6 +138,12 @@ class Life:
         x = den.step(noise, self.code(0), self.command, told, 1 + 0 * self.one[..., None].expand(-1, -1, 2), self.cache, place[:, None], place=ask)[0]
         clamp = self.cfg["perception"]["tanh_clamp"]
         return self.picture(x[0].float().clamp(-clamp, clamp), x[2].float().clamp(-clamp, clamp)), ask, told
+
+    @torch.no_grad()
+    def imagine(self, place):
+        """The view expected from any place, straight from here: its picture. Nothing is taken in."""
+        with TR.autocast(self.dev, self.cfg):
+            return self.expect(place)[0]
 
     @torch.no_grad()
     def see(self, frames, reward, camera, place, asked, foresee=False):

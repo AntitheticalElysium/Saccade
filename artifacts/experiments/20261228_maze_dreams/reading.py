@@ -4,6 +4,7 @@
     $G practice CHECKPOINT OUT.npz [MAZES]     # 32 steps from every 64th moment of every maze: what AL1 would practise in
     $G published CHECKPOINT OUT.npz [MAZES]    # 500 steps watched, the next 500 imagined, in the 48 small mazes (the test of arXiv 2611.25610)
     $G short CHECKPOINT OUT.npz [MAZES]        # its shorter version: 256 and 64
+    $G sources CHECKPOINT OUT.npz [MAZES]      # what breaks a long dream: each of its sources left as life left it, one at a time, and all but one
     .venv/bin/python reading.py table OUT.npz
     .venv/bin/python reading.py film OUT.npz OUT.mp4     # what was really there, and its dreams, side by side
 """
@@ -13,14 +14,19 @@ from pathlib import Path
 import numpy as np
 
 RAW, SQUARE = Path.home() / ".cache/saccade_runs/20261223_maze_judge/raw", 2.                    # (a square of the map is 2 m wide)
+JUMP = "in one jump, told the place"
 FILM = 6                                                                 # mazes whose dreams are kept as pictures
 
 # What a dream is told of its true way, beside the commands: nothing; its heading at every step (as the published models are); or its whole place, so that the pictures are judged alone.
 HEADING, PLACE = (lambda rec, t: dict(turn=rec.motion(t)[:, 2])), (lambda rec, t: dict(camera=(*rec.camera(t), rec.motion(t))))
-KINDS = {"by itself": (lambda rec, t: {}, False), "told its heading": (HEADING, False), "told its place": (PLACE, False), "told its place, another maze's memory": (PLACE, True)}
+ALONE, SOURCES = (lambda rec, t: {}), ("memory", "window", "record", "belief")
+# name: what it is told, whether it remembers another maze, and which of its sources stay as life left them (dream.SOURCES)
+KINDS = {"by itself": (ALONE, False, ()), "told its heading": (HEADING, False, ()), "told its place": (PLACE, False, ()), "told its place, another maze's memory": (PLACE, True, ()),
+         **{f"told its place, only its {x} dreamt": (PLACE, False, tuple(y for y in SOURCES if y != x)) for x in SOURCES}, **{f"told its place, all dreamt but its {x}": (PLACE, False, (x,)) for x in SOURCES},
+         "by itself, resting on what it lived": (ALONE, False, SOURCES), "told its heading, resting on what it lived": (HEADING, False, SOURCES)}
 PRACTICE = dict(starts=range(64, 961, 64), steps=32, kinds=("by itself", "told its place"))
-PUBLISHED = dict(starts=(499,), steps=500, kinds=tuple(KINDS))
-PLANS = dict(practice=PRACTICE, published=PUBLISHED, short={**PUBLISHED, "starts": (255,), "steps": 64})
+PUBLISHED = dict(starts=(499,), steps=500, kinds=tuple(KINDS)[:4])
+PLANS = dict(practice=PRACTICE, published=PUBLISHED, short={**PUBLISHED, "starts": (255,), "steps": 64}, sources={**PUBLISHED, "steps": 250, "kinds": ("told its place", *tuple(KINDS)[4:])})
 
 
 class Recorded:
@@ -77,6 +83,8 @@ def measured(got, camera, rec, t):
     out = dict(off=np.linalg.norm((at - rec.cam[:, t])[:, :2], axis=1), turned=np.degrees(np.abs((yaw(rot) - yaw(rec.rot[:, t]) + np.pi) % (2 * np.pi) - np.pi)),
                walled=np.array([not ((0 <= q) & (q < len(m))).all() or m[q[1], q[0]] == 0 for q, m in zip(square, rec.layout)], float), chance=got.get("chance"), paid=got.get("paid"))
     for k in ("drawn", "expected"):
+        if k not in got:
+            continue
         out[f"{k} error"], out[f"{k} error on things"], out[f"{k} likeness"] = against(got[k], rec, t)
     return {k: v for k, v in out.items() if v is not None}
 
@@ -95,7 +103,8 @@ def follow(model, cfg, eps, seed, starts, steps, kinds):
         if got:
             keep("awake, one step ahead", starts[0], measured(got, rec.camera(t), rec, t))
         for kind in kinds if t in starts else ():
-            z, (told, another) = life.fork(steps, 1000 * seed + t), KINDS[kind]
+            told, another, lived = KINDS[kind]
+            z = life.fork(steps, 1000 * seed + t, lived)
             if another:
                 z.recall(np.roll(np.arange(n), 1))
             for u in range(t + 1, t + steps + 1):
@@ -104,6 +113,11 @@ def follow(model, cfg, eps, seed, starts, steps, kinds):
                 keep(kind, t, measured(got, z.camera, rec, u))
                 if t == starts[0]:
                     film(kind, got["drawn"])
+        if t in starts:                                                  # what could be known at all: each view drawn in one jump from here, without dreaming the way there
+            z = life.fork(1, 1000 * seed + t)
+            z.act(rec.commands[:, t].to(rec.dev))
+            for u in range(t + 1, t + steps + 1):
+                keep(JUMP, t, measured(dict(expected=z.imagine(rec.places[:, u].to(rec.dev))), rec.camera(u), rec, u))
         for name, picture in (("the last picture, held still", rec.frame(t)[..., :3].float() / 255), ("the average of what it watched", watched / (t + 1))) if t in starts else ():
             for u in range(t + 1, t + steps + 1):
                 keep(name, t, dict(zip(("expected error", "expected error on things", "expected likeness"), against(picture, rec, u))))
@@ -117,7 +131,7 @@ def follow(model, cfg, eps, seed, starts, steps, kinds):
     return whole, films
 
 
-def read(how, checkpoint, to, few=None, beside=48):
+def read(how, checkpoint, to, few=None, beside=24):
     from dream import D, M, TR, torch
     TR.pin_kernels()                                                     # (two readings then agree to the last bit)
     ck, plan, tic, saved = torch.load(checkpoint, weights_only=False, map_location="cpu", mmap=True), PLANS[how], time.time(), []
@@ -180,10 +194,12 @@ def published(z, steps, size):
     print(f"\n{'Over all of them':48s}{'error':>10s}{'on things':>12s}{'SSIM':>8s}")
     for name, kind, what in rows:
         print(f"{name:48s}{mean(z[kind, f'{what} error'])[0]:10.4f}{mean(z[kind, f'{what} error on things'])[0]:12.4f}{mean(z[kind, f'{what} likeness'])[0]:8.3f}")
-    for kind in ("by itself", "told its heading"):
+    for kind in [k for k in KINDS if (k, "off") in z and KINDS[k][0] is not PLACE]:
         print(f"\n{kind}: in the middle maze, the body is off by " + ", ".join(f"{np.median(z[kind, 'off'][:, h - 1]):.2f} m after {h}" for h in (64, 250, 500) if h <= steps) + f"; it stands in a wall in {100 * z[kind, 'walled'].mean():.1f}% of the steps", end="")
-    own, other = (decibels(z[f"told its place{k}", "expected error"]) for k in ("", ", another maze's memory"))
-    print("\nIts own memory instead of another maze's is worth", show(mean(own - other), digits=2), "decibels")
+    print()
+    if ("told its place, another maze's memory", "off") in z:
+        own, other = (decibels(z[f"told its place{k}", "expected error"]) for k in ("", ", another maze's memory"))
+        print("Its own memory instead of another maze's is worth", show(mean(own - other), digits=2), "decibels")
 
 
 def practice(z, steps, size):

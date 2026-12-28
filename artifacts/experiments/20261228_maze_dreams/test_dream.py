@@ -180,20 +180,42 @@ def test_forgetting_and_remembering_another(world, two):
     assert torch.equal(z.carry[0].ssm, life.carry[0].ssm) and torch.equal(z.record, life.record) and not torch.equal(z.carry[-1].what, z.carry[-1].what.flip(0))
 
 
+def test_a_source_left_as_life_left_it(world, two):
+    """A dream may go on taking some of its past from life alone: that source doesn't change, whatever it dreams, and the others do. With all four, each of its pictures is the one that it would draw in one jump from the
+    moment it closed its eyes."""
+    rec, life = two
+    now = lambda z: dict(memory=(z.memory.world >= 0).sum(), window=z.cache["kv"][0][0].float().sum(), record=z.record.sum(), belief=z.carry[0].ssm.sum())
+    for lived in ((), *((x,) for x in DR.SOURCES), DR.SOURCES):
+        z, jump = life.fork(6, 1, lived), life.fork(6, 1)
+        jump.act(on(rec.commands[:, 11]))
+        for t in range(12, 16):
+            z.act(on(rec.commands[:, t - 1]))
+            if t == 12:
+                before = now(z)
+            place = (*rec.camera(t), rec.motion(t))
+            jump.command, jump.memory.t = z.command, z.memory.t
+            z.dice.manual_seed(t), jump.dice.manual_seed(t)
+            got, straight = z.dream(on(rec.asked[:, 11]), camera=place)["expected"], jump.imagine(on(rec.places[:, t]))
+        assert {k for k, v in now(z).items() if torch.equal(v, before[k])} == set(lived)
+        gap = float((got - straight).abs().max())
+        print(f"{'+'.join(lived) or 'nothing'} from life: at most {gap:.1e} from the picture drawn in one jump")
+        assert (gap < within(1e-5, .02)) == (len(lived) == 4)
+
+
 def test_the_measures(two):
     """A picture against itself has no error and a likeness of 1; a small shift of the body is read as such; the recorded body never stands in a wall, and one step outside the maze is one."""
-    rec, _ = two
-    t = 30
+    rec, t = two[0], 30
+    read = lambda *x: {k: v.cpu().numpy() if torch.is_tensor(v) else v for k, v in RE.measured(*x).items()}
     real = rec.frame(t)[..., :3].float() / 255
     got = dict(drawn=real, expected=(real + .1).clamp(0, 1))
-    z = RE.measured(got, rec.camera(t), rec, t)
+    z = read(got, rec.camera(t), rec, t)
     assert (z["drawn error"] == 0).all() and np.allclose(z["drawn likeness"], 1, atol=1e-5) and (z["expected error"] > .001).all() and (z["expected likeness"] < 1).all()
     assert (z["off"] == 0).all() and (z["turned"] == 0).all()
     at, rot = rec.camera(t)
-    z = RE.measured(got, DR.moved(at, rot, np.array([[.3, .4, .1]] * 2)), rec, t)
+    z = read(got, DR.moved(at, rot, np.array([[.3, .4, .1]] * 2)), rec, t)
     assert np.allclose(z["off"], .5, atol=1e-6) and np.allclose(z["turned"], np.degrees(.1), atol=1e-4)
-    assert not any(RE.measured(got, rec.camera(u), rec, u)["walled"].any() for u in range(0, 1001, 50))
-    assert RE.measured(got, (at + [100., 0, 0], rot), rec, t)["walled"].all()
+    assert not any(read(got, rec.camera(u), rec, u)["walled"].any() for u in range(0, 1001, 50))
+    assert read(got, (at + [100., 0, 0], rot), rec, t)["walled"].all()
 
 
 def test_the_reading(world, tmp_path, capsys):
@@ -211,7 +233,7 @@ def test_the_reading(world, tmp_path, capsys):
         real(self, *a)
         self.frames[:, start + 1:], self.rewards[:, start + 1:], self.places[:, start + 1:] = 7, 1., self.places[:, :1]
         self.cam[:, start + 1:], self.rot[:, start + 1:] = self.cam[:, :1], self.rot[:, :1]
-    runs = [RE.follow(*world, eps, 1, **dict(long, kinds=k)) for k in (long["kinds"],)]
+    runs = [RE.follow(*world, eps, 1, **dict(long, kinds=tuple(RE.KINDS)))]
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(RE.Recorded, "__init__", tampered)
         runs.append(RE.follow(*world, eps, 1, **dict(long, kinds=("by itself",))))

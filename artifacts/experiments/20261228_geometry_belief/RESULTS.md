@@ -131,3 +131,34 @@ Dynamic weighting of heading cues has a biological precedent in [Fetsch et al.](
 In the same 242 moments on 54 walks with at least eight eligible overlapping old cameras, the direct readout had 46, 65, 102 and 183 cm average error for one, two, four and eight old cameras when simultaneous cues were simply added. Accounting for overlap gave 47, 46, 47 and 47 cm. The interpretation retaining the original file needed 32 cm with eight. Only one moment supplied 16 valid earlier cameras. I would not give a 16-camera estimate on that evidence.
 
 This is a favorable, simultaneous, eight-step memory task with known cues, measured ranges and orientation, and intentionally disturbed translations. At 64 steps, the eight-camera direct error rose to 142 cm. The readout had been trained at delays four and eight. The failure is a warning against relying on it as a durable replacement for evidence. It is not a proven limit of a retrained system. [Capacity protocol](CAPACITY.md) · [Numbers](capacity.json)
+
+## 7. Change the axes without changing a walk
+
+A belief used by different consumers needs a stable reference. I changed the orientation and origin used to express the same signed comparison. I also advanced all timestamps by 2,867 while preserving the time between events. I tested all 9,944 eligible DEV questions under poor odometry with estimated range and the comparison-history calibration.
+
+The interpretation projected into the actual matrix changed 68 and 22 pass/fail judgments across the two fits after reorientation, and 118 and 24 after the shift of the clock. Mean changes of position were 1.04 and 0.53 cm for the rotation test. Under the separate 48-number state **none** changed in either test. Removing the original mixer's ongoing input to the projection also eliminated the flips. Peak drift in the separate state was about a micrometer across the tested axes. These are effects on a fixed gauge stress test, not every possible transformation of raw video. [Test](REFERENCE.md) · [Results](reference.json)
+
+The recurrent carrier is a superposition of ordinary activity and geometric writes. A coordinated change of basis on the geometric signals and queries does not automatically rotate the contribution of unrelated activity. An agent could canonicalize its starting orientation and time. Explicitly distinguishing the spatial component also makes its transformation law testable.
+
+## 8. Change the instrument, including how it fails
+
+Most of the movement perturbations in training initially changed sideways noise, forward noise, angular drift and a slip component together. A small recognition network could identify a sensor by the wrong clue. On the original panel, independently varying these faults during training helped on unseen fault types. I froze the same comparison for two additional probe shards, 48 walks with 4,754 eligible old rays.
+
+| Change in correct placement against original filing, percentage points | History calibration | First interval likelihood | Separately varied faults |
+|---|---:|---:|---:|
+| Accurate instrument | −0.45 | −0.01 | −1.20 |
+| Poor, original motion law | +4.02 | +4.08 | +4.11 |
+| Angular jitter alone | +3.94 | +0.15 | +4.39 |
+| Slip per patch without random jitter | +5.01 | +1.88 | +5.42 |
+| Smooth slip | +8.88 | +2.42 | +8.39 |
+| Constant error in distance scale | −0.28 | −0.04 | −1.19 |
+
+The gain after exposing faults separately comes at a price. On the original recovery walks, the improved transfer fit now costs 6.25 points on already healthy later-only reports. On the 48 extra recovery walks, it costs 3.78 [1.76, 6.14], while benefiting earlier reports by 5.98 points. The first interval likelihood had a 0.03 point gain after recovery on the latter walks. One fit tends to call a healthy instrument faulty. Another ignores actual smooth slip. A successful test on the paired synthetic noise law is insufficient for a rover. [Protocol](FACTORS.md) · [First panel](component_faults.json) · [Replication](future_faults.json) · [Recovery comparison](component_extra.json)
+
+## 9. Did later evidence actually bear on earlier mistakes?
+
+A measurement connecting two dates matters for a different pair when their relative errors are correlated. Under an independent-increment model for displacement, the covariance of two relative errors is the sum of the variances of the steps shared by the two intervals, with a sign determined by direction. This motivates a judge-only check. Actual errors can also share rotation and scale.
+
+On 988 switch questions, 74.95% [63.40, 86.58] had at least one later comparison of overlapping surfaces that spanned at least half the measured route distance between the two filing dates. This excludes comparison images that showed either object. It uses the same proposed cameras. A matching surface required at least five close ray endpoints on both sides. A long shared interval can still be uninformative on a flat wall or a repeated corridor.
+
+**Give a diagnostic the correct correspondence and signed displacement at those comparisons.** With known recovery time, reliable motion after it and linear interpolation along measured distance, the error in separation of the earlier cameras fell by 47.8 cm [21.5, 74.0]. Error relative to the centers of the two hidden objects fell by 40.8 cm [10.0, 67.6] from the original files. Keeping just one reading per object pair and walk, 130 questions, the reduction was 29.0 cm [11.9, 48.6]. This calculation had privileged information unavailable to the learner. It establishes that there were useful later constraints, even without opening target views. It does not mean that the learned matcher can recover those constraints, or that the earlier model missed 40.8 cm solely because of its writing rule. [Protocol](CREDIT.md) · [Census](bridges.json)

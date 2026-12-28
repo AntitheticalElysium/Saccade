@@ -151,3 +151,38 @@ g++ -std=c++17 -fPIC -shared -O3 -ffp-contract=off -fopenmp-simd -march=native \
 Two workers can run the first five conditions on disjoint walks. The supplementary worker and the abstention control have independent destinations. Each completed walk is saved atomically. The main scripts verify the source and the fit identity before reusing their own files. The combined scorer checks that all their common source hashes agree. A changed source or activation cache requires an independent destination.
 
 The TRAIN-only full-size original CPU draw exceeded its isolated 4,200 MiB ceiling after computing the history. The streaming version shares the identical preceding frames across the eight signal levels. A CPU reduction works one camera-cell candidate set at a time. [Checks](world_check.json) · [Prefix reuse](world_speed.json) · [CPU numerical comparison](segments.json) · [Calibrated and separate estimates](extra_check.json). The new mechanism is an inference experiment. This establishes neither trainer cost nor a resumable optimization for a deployed checkpoint.
+
+## Longer sensor test and the spatial origin
+
+```sh
+"$p" "$d/reference.py"
+simulator_cpu "$d/optical_check.py"
+simulator_cpu "$d/long_collect.py"
+"$p" "$d/long_read.py"
+```
+
+The first command changes only the coordinates of the issue posed to a learned estimate. The new walks use the existing software renderer and physical recording player, with seeds independent of the scored corpus. See [camera calibration](LONG.md) for the failed initial check. The summary for the longer estimate is separate from the world forecast result.
+
+## Which interval does the new evidence constrain?
+
+```sh
+"$p" "$d/bridges.py"
+"$p" "$d/vector_information.py"
+"$p" "$d/spatial_update.py" smoke
+"$p" "$d/spatial_update.py"
+"$p" "$d/spatial_test.py" verify dev transfer switch
+"$p" "$d/spatial_test.py" prepare fresh
+```
+
+The first two calculations use known physical alignment, including the motion sensor recovery date, to evaluate available evidence. The latter two programs learn only from relative movement. They have no object loss. Identity assignment of an earlier report for the diagnostic questions uses a separate fixed supervised reader. The two unseen probe shards are 134–135.
+
+## Does the read belong in the answer?
+
+```sh
+"$p" "$d/admission_build.py"
+"$p" "$d/admission.py" verify
+"$p" "$d/admission.py" first
+"$p" "$d/admission_score.py" first
+```
+
+The diagnostic code specializes the original CPU reduction in memory and writes a separate local library. Neither the earlier forecasts nor the training job loads this library. This program will not run a replication by itself. The [decision rule](ADMISSION.md) specifies when to repeat the last two commands with `other` in place of `first`. Keep the first 24 paired walks separate from the 72 replication walks.

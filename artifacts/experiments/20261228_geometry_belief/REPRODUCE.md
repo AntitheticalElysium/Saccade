@@ -191,9 +191,35 @@ The diagnostic code specializes the original CPU reduction in memory and writes 
 
 ```sh
 "$p" "$d/active.py" check dev extra
-"$p" "$d/student_vectors.py" train dev extra switch
+"$p" "$d/student_vectors.py" train
+"$p" "$d/score_vectors.py" dev extra switch
 ```
 
 [The direct state](ACTIVE.md) learns a shared linear basis from TRAIN displacements and compares it to a fixed basis. Its trajectory diagnostic is separate from training the alignment update. The [exposure test](VECTOR.md) uses unchanged real sensor streams and the same neural architecture, optimizer and input count in its two new fits. Earlier source pairs selected during training were unusually informative. The exposure test uses the pairs the learner actually finds.
 
 The comparison on the later checkpoint uses `ckpt_05.pt` at 12,800,000 frames. Its SHA-256 is `b80403828e2058184f3a42917d1790285308ecfcc974ea2b8bdeadff20f9a798`. The 20% and 50% matrix extraction jobs both use the same uniform fixation tapes and verify the staged source and the data manifest before inference.
+
+The eight fits had already closed when the estimator's first evaluation hit a NumPy indexing error between the walk and time axes. [score_vectors.py](score_vectors.py) corrects just those two reads. The rerun checked every fit against its unchanged source. The correctly trained checkpoints and the independent controls were retained.
+
+```sh
+"$p" "$d/which_axis.py" dev extra
+"$p" "$d/heading.py" dev extra
+"$p" "$d/audit.py" 2 5 long full
+```
+
+The first two isolate loss of location from loss of facing. The audit recomputes the paired object decisions, the selected cells in each actual forecast and the unweighted episode counts from the original data, outside the scoring implementation. It checks source, checkpoint and renderer signatures. `screen` in place of `full` validates just the initial 24 after generating that intermediate score file with `world_metrics.py 10 24` when exactly 24 were complete.
+
+## Change a real barrier
+
+```sh
+"$p" "$d/opening.py"
+simulator_cpu "$d/door_render.py" 10-8 10-18
+"$p" "$d/door_belief.py" check
+"$p" "$d/door_score.py" trial
+simulator_cpu "$d/door_render.py" dev
+"$p" "$d/door_score.py" census
+"$p" "$d/door_belief.py" dev
+"$p" "$d/door_score.py" report
+```
+
+The arena alteration stays in each independent software simulator. Only the single opening is changed in the generated layout. `available` instead of `dev` in the belief check scores the already rendered subset, leaving finished games alone. The final census and report require all 96 simulations to be present. See [the protocol](DOOR.md) for the gap and exclusions.

@@ -63,3 +63,19 @@ The small control maintains 48 live scalars for H, apart from calibration statis
 3. With a reliable short motion instrument, apply a likelihood to relative displacements and their scale. Use the trusted measurements as supervision, with several partly independent ways of corrupting the input. If only video exists, learn local image alignment first and keep global scale open. The [earlier video study](../20261228_sensed_place/RESULTS.md) tested short-range teaching. These longer results do not grant metric scale to monocular video.
 4. Judge a held-out scene before the current image, then the revised posterior on later observations. Require the causal identity tests, return-cell addresses and actual forecast. Retain an explicit no-read control and a one-common-shift control. Stage motor policy experiments separately in AW1.6. There is no purpose in training AP1 against the diagnostic object detector.
 5. On the rover, treat angular error and translation together. A changed camera attitude can dominate the screen displacement of a distant feature. Represent rigid motions by composition in SE(3) and keep uncertainty over angles. Do not translate a moving animal and the entire room just because a visual feature changed. A recurrence may learn the difference, but a dataset with no moving landmarks cannot evaluate that claim.
+
+## The strongest direct alternative we tried
+
+There is also a stricter reading of “the head expresses what the belief knows.” Remove every old camera address from the evidence path. Supply the old image in its local camera frame, its local range and date. Let the current estimate of the earlier camera live entirely in a recurrent matrix. It must even find the earlier views worth comparing from that matrix.
+
+For this test the body measures an increment and composes its current position and heading. Let x(t) be that location and the cosine and sine of heading, four scalars. Bind it to a date code b(t) by addition of an outer product to a matrix G. The direct read is
+
+```text
+G         ← G + x(t) b(t)ᵀ
+relative estimate for s   = [G − x(t) sum(b(u), u ≤ t)ᵀ] b(s)
+camera estimate for s     = x(t) + relative estimate for s
+```
+
+The code and its cumulative sum are the same across all worlds. They can be learned or analytic. Applying the origin change to the state and current camera cancels translation and rotates the relative output. A second low-rank component accumulates **what the visual evidence changed** using the earlier update. It sees proposals computed from those recovered cameras. The original record is no longer required to carry the location to this computation. The heading in this test is compressed. The correction only adjusts planar translation.
+
+[The direct experiment](ACTIVE.md) uses a fixed 1,001-frame duration, a strong simplification. At full rank an orthogonal basis change is just a lossless code for the recorded trajectory. Even perfect placement from such a code would not demonstrate discovery of a shortcut, a representation of traversability or semantic recognition. Discarding old measurements would also make a later disagreement harder to audit. I would preserve the available local evidence and measured movement in all variants.

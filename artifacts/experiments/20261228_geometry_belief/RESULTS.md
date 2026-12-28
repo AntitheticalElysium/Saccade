@@ -166,3 +166,52 @@ On 988 switch questions, 74.95% [63.40, 86.58] had at least one later comparison
 **Change only what the comparison says.** Keep that same favorable selection and interpolation, but supply the actual learned visual displacement. On the 988 readings, the 40.8 cm gain becomes −0.25 cm [−11.17, +11.03]. Supplying measured ranges instead gives +0.62 cm [−10.30, +12.03]. With only the *direction* supplied by the references and length from the learned comparison, +5.60 cm [−2.80, +15.23]. With the true length but estimated direction, the result is noisier and negative. Restricting to one question per pair gives +6.32 cm [0.72, 11.65] with the learned displacement versus +29.03 cm with the true one. No pair in this test could be shown again.
 
 The comparison was fitted in a controlled local alignment problem with many sub-meter errors. A later view can be several meters away from where the instrument predicts. The result puts the accuracy of the *signed alignment* on the critical path for this form of inference. The gap can also involve the interpolation's use of uncertain evidence. Knowing which views overlap and having a useful distribution over their relative positions are different achievements. [Controlled substitutions](vector_information.py) · [Results](vector_information.json)
+
+## 10. Check every recurrent coefficient
+
+A projection could hide a very small but decisive trace. I extracted all 98,304 coefficients in the six recurrent matrices at the eligible moments. The smaller reader now had to learn just one distinction, the association of two identities with two directions. No gradient entered the agent. The diagnostic supplied the two target bearings for scoring only. The probe has a learned low-rank read of both axes and a nonlinear decoder. It still represents a restricted family of questions.
+
+At checkpoint 2, the held-out assignment accuracy across the original trajectories was 50.33% [48.68, 51.90]. On the 404 strict swap cases, balancing the two versions, the learned matrix reader gave 50.06% [49.69, 50.58]. The sign of the answer stayed the same in 803 of 808 case-by-fit comparisons. Withholding the external recalls changed how much the internal state moved, so an intervention was reaching the recurrent computation. Its median relative size on the full matrices was 0.129% with retrieval, 0.066% without.
+
+The matrix reader memorized the *diagnostic training set*. Its final training loss reached about 0.037 while its selection loss deteriorated to 1.65–1.67. Both selected readers stop after one epoch. This is direct evidence of limited generalization by the probe. I would not infer an information bound from it. The same test on the public output also gave 50.06%. [Precommitment](COMPLETE_STATE.md) · [Extraction](all_state.py) · [Training](matrix_read.py) · [20% results](full_state2.json) · [Independent recount](audit_state2.json)
+
+## 11. Updating a relationship and tracking how well it is known
+
+I compared two independent changes under the recorded-motion teacher. One changes which displacements get scored, at fixed information. Of the 12 queries per update we can score six old-to-current and six old-to-old by taking differences of labels we already have. The second change keeps a covariance of the 24 cue dimensions, shared across the two translation axes. A given disagreement can count less if the same relation is already well constrained. The control resets this covariance to identity before every pair of support views while preserving the estimated relationship. Both use exactly the same learned precision and gain parameterization, two starts, 600 updates, clean and degraded movement, and both types of range. The earlier two-date delta is also retained.
+
+The full update gives an online form of regularized least squares at fixed cues. I checked every prefix of a synthetic problem against direct solutions. Maximum difference 3.11 × 10⁻¹⁵ in the mean. The batched training path and sequential computation differed by less than 0.000002 on the training check. The fitted numbers need not be calibrated physical covariances, especially on a route that repeats the same views. [Protocol and literature](CREDIT.md) · [Update](spatial_update.py) · [Controlled check](update_check.json) · [Fits](spatial_fit.json)
+
+| Estimated range, poor motion | Eligible questions | Improvement after both disappeared, cm | Final advantage over reset uncertainty, cm | Final advantage over the earlier delta, cm |
+|---|---:|---:|---:|---:|
+| DEV | 9,397 | 3.78 [1.13, 6.89] | 2.32 [1.08, 3.58] | 0.14 [−2.06, 2.40] |
+| Earlier other walks | 8,872 | 0.71 [−1.13, 2.64] | 2.43 [0.83, 4.17] | 2.11 [−0.36, 4.64] |
+| 48 further walks, 45 contributing | 5,004 | 2.00 [−0.56, 4.53] | 3.51 [0.07, 6.62] | 0.70 [−3.43, 4.32] |
+
+The carry plus contrast fit is the predeclared candidate. Both starts improved after disappearance on the last set, but the interval is still wide. Only one question per pair and gap gives 0.42 [−1.27, 1.86] cm there. When no later selected view showed either item, the effect was 1.71 [−2.40, 5.42] cm on 1,779 questions. With more reliable later movement in the separate 988 switch cases the change from the pre-recovery estimate was 1.39 [−4.73, 6.90] cm. Its sign alone is too little to conclude that distant evidence reliably updates a hidden relationship.
+
+**Carrying uncertainty helped its own matched comparison** in each stationary panel. It is not a clear win over the earlier update. The contrast teaching adds only 0.42 [−0.74, 1.26] cm versus the same covariance trained on displacements to self on the last panel. There is no demonstrated reason for a special objective for old relationships. The covariance uses 576 more scalars and has a numerical cost. Similarly, its uncalibrated placement improves the older raw two-date reader from 21.0% to 22.6% on impaired DEV motion while costing about one point when accurate. Neither variant is in the end-to-end forecast run. [DEV](spatial_dev.json) · [Transfer](spatial_transfer.json) · [Sensor recovery](spatial_switch.json) · [Reserved probes](spatial_fresh.json)
+
+## 12. Can the archive omit the addresses completely?
+
+For this stricter version the active state must answer even where to seek a useful comparison. Only old local imagery, ranges and dates are available on the evidence side. The remembered camera position **and facing** must come from a matrix of current activity. The current integrated motion is given. The date basis is either fixed cosines or learned from 240 training walks by principal components. Both code the camera using four numbers per basis component. A shared time table and deterministic cumulative sums are outside the active state. [Mathematics](FORWARD.md) · [Design](ACTIVE.md) · [Implementation](active.py)
+
+| 96 DEV walks, before any visual update | Active trajectory scalars | Error vs the original center, poor motion | Facing error | Old ray placed correctly, poor motion | Placed correctly, clean motion |
+|---|---:|---:|---:|---:|---:|
+| Cosines, 12 | 48 | 4.05 m | 60.7° | 2.07% | 2.21% |
+| Cosines, 64 | 256 | 0.52 m | 19.7° | 11.15% | 19.15% |
+| Cosines, 128 | 512 | 0.185 m | 9.33° | 14.65% | 36.13% |
+| Cosines, 256 | 1,024 | 0.062 m | 4.58° | 16.35% | 52.97% |
+| Fitted, 256 | 1,024 | 0.094 m | 5.07° | 16.53% | 50.65% |
+| Cosines, 512 | 2,048 | 0.019 m | 2.36° | 17.72% | 63.75% |
+| Full rank | 4,004 | <0.001 m | <0.001° | 17.81% | 71.67% |
+| Access the original estimates | — | 0 | 0 | 17.81% | 71.67% |
+
+These errors measure **loss in retaining what the instrument reported**, even where the instrument was wrong. The final two columns measure actual placement with image-estimated ranges. Full rank changes the representation and preserves the trajectory. It does not discover that the estimates are wrong.
+
+**Disable all coordinate access including while looking for new evidence.** Use 1,024 scalars, fixed before scoring, plus the separate 48-number correction and its calibration. With cosines, the correct cell rate under poor movement rose from 16.35% to 19.74%. With the learned basis it rose from 16.53% to 19.18%. The same interpretation with the original coordinates available reached 21.78%. Only about 55% of the earlier cameras selected from the cosine state were the same ones selected from the original reports. On accurate movement the loss is much larger, 50.37% versus 71.45%. This is not a way to discard the measured path while preserving quality.
+
+The pattern replicated on the other 96 walks and 9,831 rays. The cosine state reached 18.48% versus 20.46% with old addresses under poor motion, a 1.98 point loss [1.01, 2.99]. With accurate motion the figures are 50.86% and 71.10%, a 20.24 point loss [18.71, 21.80]. The full-rank control reproduced the placement rates. At full rank on DEV a tiny number of near-tied comparison dates differed in floating point. The test does not require bit-identical timestamps. [Coordinate tests](active_check.json) · [DEV](active_dev.json) · [Additional walks](active_extra.json)
+
+This is a genuine direct linear read of an evolving state, including a learned comparison component. The trajectory code is an explicit inductive bias in a capability experiment, separate from Mamba's preexisting matrices. It encodes a *path*. The probe knows which date to ask for the graded item, and there is no evidence of independent understanding of the maze's connectivity from this score. A basis of 256 by 1,001 is also 256,256 shared entries if tabulated. The active size alone omits this cost and the retained sensory archive.
+
+**What went missing?** I restored either the old camera center or just its facing *at the final lookup*. With accurate movement, estimated range and the cosine state, placement on the extra panel was 53.10% unaided. Restoring facing gave 68.38%, versus 54.55% restoring position and 71.36% restoring both. On DEV restoring facing gave 69.20%, a 16.23 point gain [14.97, 17.42], versus 2.18 points [1.63, 2.77] restoring position. This is the cost of compression in this camera, and it was largely angular. [Post hoc test](which_axis.py) · [DEV](which_axis_dev.json) · [Transfer](which_axis_extra.json)

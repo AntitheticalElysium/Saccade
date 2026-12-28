@@ -186,3 +186,14 @@ The first two calculations use known physical alignment, including the motion se
 ```
 
 The diagnostic code specializes the original CPU reduction in memory and writes a separate local library. Neither the earlier forecasts nor the training job loads this library. This program will not run a replication by itself. The [decision rule](ADMISSION.md) specifies when to repeat the last two commands with `other` in place of `first`. Keep the first 24 paired walks separate from the 72 replication walks.
+
+## Denial of filed addresses and the source of a signed comparison
+
+```sh
+"$p" "$d/active.py" check dev extra
+"$p" "$d/student_vectors.py" train dev extra switch
+```
+
+[The direct state](ACTIVE.md) learns a shared linear basis from TRAIN displacements and compares it to a fixed basis. Its trajectory diagnostic is separate from training the alignment update. The [exposure test](VECTOR.md) uses unchanged real sensor streams and the same neural architecture, optimizer and input count in its two new fits. Earlier source pairs selected during training were unusually informative. The exposure test uses the pairs the learner actually finds.
+
+The comparison on the later checkpoint uses `ckpt_05.pt` at 12,800,000 frames. Its SHA-256 is `b80403828e2058184f3a42917d1790285308ecfcc974ea2b8bdeadff20f9a798`. The 20% and 50% matrix extraction jobs both use the same uniform fixation tapes and verify the staged source and the data manifest before inference.

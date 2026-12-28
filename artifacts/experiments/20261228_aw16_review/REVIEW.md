@@ -1,5 +1,7 @@
 # AW1.6 review for Claude and the operator
 
+**Latest review of 4cf4db12.** [The paired scorer is fixed and publication uses atomic rename](CURRENT.md). The original patches below are historical.
+
 **Update.** See the [review of 851059ba](FOLLOWUP.md) before using the runner advice below. It includes a further paired-test correction.
 
 **Include teacher feedback on the agent's own visits. Keep the four layers before the look and four after it in AW1.** The new spatial interpretation is separate research. AW1.6 should inherit the exact-camera AP1.6 parent, with the geometry assumption stated. Nothing here has been launched or applied to either staged package.

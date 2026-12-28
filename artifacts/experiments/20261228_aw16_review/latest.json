@@ -1,0 +1,115 @@
+{
+ "sources": {
+  "play.py": "742d8f2e410e3a02bf1037820437b6b782ed94ceb79a3f577d9b600f5c9e170a",
+  "train.py": "b9ebb5e8c20d862e13b429dd37c99fe74dd08d59e3245b1bf6db31dd171266b1",
+  "examine.py": "31a1faef25a58763d52a4b7da7131f9207adc9471dc5f6ad633e2ed43db15acd"
+ },
+ "validation": {
+  "before": [
+   false,
+   []
+  ],
+  "published": [
+   true,
+   [
+    "round-02"
+   ]
+  ],
+  "older_actor": [
+   false,
+   []
+  ],
+  "postpublication_loss": [
+   true,
+   [
+    "round-02"
+   ]
+  ]
+ },
+ "replay": {
+  "duplicate": {
+   "quality": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "filed": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "tokens": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "history": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "command": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "all": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "draws": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "frame": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   }
+  },
+  "color": {
+   "quality": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "filed": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "tokens": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "history": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "command": {
+    "equal": false,
+    "peak": 0.12104766815900803,
+    "relative": 0.13519541919231415
+   },
+   "all": {
+    "equal": false,
+    "peak": 0.12104766815900803,
+    "relative": 0.03618437051773071
+   },
+   "draws": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   },
+   "frame": {
+    "equal": true,
+    "peak": 0.0,
+    "relative": 0.0
+   }
+  }
+ }
+}

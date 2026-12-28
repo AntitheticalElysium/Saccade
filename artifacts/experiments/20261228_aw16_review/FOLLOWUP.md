@@ -1,5 +1,7 @@
 # Review of the revision at 851059ba
 
+**Update.** [The revised 4cf4db12 scorer now passes the duplicate control](CURRENT.md). Do not apply the old patch to it.
+
 **This supersedes the runner advice in the first review.** The lock now precedes cleanup, the ordinary comparison fixes the motor's random draws, the count is 96, and the scorer uses the 375 first-decision pairs in 60 mazes from our common panel as the instruction test. It uses 5,120 candidates and a uniform tape like training. The independent live check used the inference count and the deployed eye. Both are useful.
 
 The guard against replaying another actor's games has improved. The marker now pins the actor. I verified it rejects a marker with the wrong actor. A marker matching the actor but missing both payloads still returns true in `played`, and the pending-round selector accepted it in a private fixture. A normal restart with the files intact is different from recovery after corruption. An absent old game now risks a load failure. Before relying on recovery, validate that games.pt and facts.pt exist, and preferably record their digests and round number. An atomic rename for the manifest keeps a partial JSON write from being mistaken for a complete round. Do not apply the original combined patch to the revised code.

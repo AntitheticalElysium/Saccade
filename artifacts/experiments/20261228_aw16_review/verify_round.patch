@@ -1,0 +1,39 @@
+--- a/artifacts/experiments/20261228_aw16_motor/play.py
++++ b/artifacts/experiments/20261228_aw16_motor/play.py
+@@ -99,7 +99,11 @@
+ def played(folder, last):
+     """Whether a round is there, whole, and was played by this very save (Codex's review: a round of a later one, left on the disk by a run that has gone back, must not teach an earlier motor)."""
+     kept = folder / "manifest.json"
+-    return kept.exists() and json.loads(kept.read_text())["actor"] == TR.file_sha256(last)
++    if not kept.exists() or json.loads(kept.read_text())["actor"] != TR.file_sha256(last):
++        return False
++    from lessons import require_round
++    require_round(folder)
++    return True
+
+
+ def own_round(k):
+--- a/artifacts/experiments/20261228_aw16_motor/lessons.py
++++ b/artifacts/experiments/20261228_aw16_motor/lessons.py
+@@ -11,6 +11,13 @@
+
+ from aw16 import D, np, torch
+ from saccade.watch import MAZE_LOST as LOST, asked, facts
++
++
++def require_round(folder):
++    for name in ("manifest.json", "games.pt", "facts.pt"):
++        file = Path(folder) / name
++        if not file.is_file() or not file.stat().st_size:
++            raise FileNotFoundError(f"Incomplete AW1.6 round, restore the original files before resuming. Missing or empty {file}")
+
+
+ class Lessons(D.Streams):
+@@ -70,6 +77,7 @@
+     def register(self, folder):
+         """A round of its own games (play.py), known from now on. -> their numbers."""
+         new = []
++        require_round(folder)
+         for i, f in enumerate(torch.load(Path(folder) / "facts.pt")):
+             new.append(len(self.eps))
+             self.own[new[-1]] = {k: v.numpy() for k, v in f.items()}

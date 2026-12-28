@@ -186,9 +186,9 @@ def test_a_source_left_as_life_left_it(world, two):
     rec, life = two
     now = lambda z: dict(memory=(z.memory.world >= 0).sum(), window=z.cache["kv"][0][0].float().sum(), record=z.record.sum(), belief=z.carry[0].ssm.sum())
     for lived in ((), *((x,) for x in DR.SOURCES), DR.SOURCES):
-        z, jump = life.fork(6, 1, lived), life.fork(6, 1)
+        z, jump, last = life.fork(10, 1, lived), life.fork(10, 1), P + 11
         jump.act(on(rec.commands[:, 11]))
-        for t in range(12, 16):
+        for t in range(12, 20):                                          # (long enough for the last real moment to leave the window of four, and be asked)
             z.act(on(rec.commands[:, t - 1]))
             if t == 12:
                 before = now(z)
@@ -197,6 +197,7 @@ def test_a_source_left_as_life_left_it(world, two):
             z.dice.manual_seed(t), jump.dice.manual_seed(t)
             got, straight = z.dream(on(rec.asked[:, 11]), camera=place)["expected"], jump.imagine(on(rec.places[:, t]))
         assert {k for k, v in now(z).items() if torch.equal(v, before[k])} == set(lived)
+        assert torch.equal(z.memory.codes[:, last], life.memory.codes[:, last]) == torch.equal(z.memory.there[:, last], life.memory.there[:, last]) == ("memory" in lived)
         gap = float((got - straight).abs().max())
         print(f"{'+'.join(lived) or 'nothing'} from life: at most {gap:.1e} from the picture drawn in one jump")
         assert (gap < within(1e-5, .02)) == (len(lived) == 4)

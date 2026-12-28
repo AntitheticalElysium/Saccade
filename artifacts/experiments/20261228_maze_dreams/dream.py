@@ -102,7 +102,7 @@ class Life:
         self.c = c = dict(reward=reward[:, None].float(), terminated=self.one == 0, position=place[:, None], felt=torch.cat([SP.motion(place), asked], -1)[:, None], prev_action=self.command,
                           first=(self.one == 1) & (t == 0), valid=self.one == 1, episode=self.one, world=self.one, fixation=x.fix)
         came = m.outcome.surprise(self.foreseen, c["reward"], c["terminated"])
-        if t:
+        if t and not ("memory" in self.lived and st.t == self.closed):    # (nor does the last real moment then learn what came of it in the dream: Codex)
             den.place.settle(st, {k: c[k].expand(-1, 2) for k in ("reward", "terminated", "prev_action", "valid", "first")}, 1, came[:, 0])
         if t % self.EVERY == 0 and "memory" not in self.lived:
             self.carry = (*self.carry[:-1], m.belief.recollection.past(st))

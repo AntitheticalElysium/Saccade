@@ -256,3 +256,15 @@ MPLCONFIGDIR="$d/run/mpl" "$p" "$d/barrier_plot.py"
 ```
 
 The figure uses the real images of the two held interventions with the largest changed wall footprint in the first returning frame, ordered by changed area. Nothing shown as a sensor image is synthesized by a display reader. The quantitative comparison uses the actual forecasts in their original latent space.
+
+## Execution and integrity
+
+Three low-priority CPU workers received SIGTERM during the investigation. I did not find an out-of-memory report in the relevant journal interval and could not establish the cause. The AP1.6 training service remained active with zero restarts. The same-history worker had nine of 24 complete pairs, the address-only comparison had none, and the additional confidence reader had 18 completed arm files. Completed numerical files are published by rename, so a restart checks and skips them before continuing. Failed temporary output is never a score. I restarted the same-history and address comparison in sequence.
+
+The final optional helper `admission_tail.py` is for sharing the same 72-walk job with an available CPU core. It walks the final 24 from the other end and yields to the forward worker with a three-maze buffer. It calls the same code and writes the same checksummed files. It does not train, change the protocol or choose cases based on results. The ordinary `admission.py other` on its own suffices for reproduction.
+
+```sh
+"$p" "$d/check_admission.py" first other
+```
+
+This independent reduction checks the selected times, labels and decoder floor and recomputes the relative error on every panel, also giving the median, number of improved walks and leave-one-out ranges.

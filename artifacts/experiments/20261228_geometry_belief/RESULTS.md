@@ -299,3 +299,41 @@ There are 1,810 eligible earlier rays. I checked them with independent visibilit
 **Some benefit survives, absolute reliability does not.** For 269 eligible sources older than 1,000 steps, the gains were +2.42 [0.48, 5.23] and +7.25 [2.81, 12.87] points on poor and better movement. Only 34 dated earlier than 2,000 steps before the query. Here age is the selected source's age. We required the prior 64 views to be uninformative, not continuous invisibility since the old date. The last 1,000 steps, including shorter returns, gave +2.60 [−0.40, 6.05] points on poor movement.
 
 Applying a four-times slower clock *without fitting it* helped more on the better sensor but less on the poorer one. Only three old questions in one walk had mean clock similarity over 0.35, too few to settle aliasing. Some dates around 2,900–3,000 steps apart have similar codes mathematically. The number of such useful encounters in this experiment is too low to blame the main failure on it.
+
+## 16. Does an actual world know when to rely on a memory?
+
+The independent projection tests measure whether a particular old sensor sample could land in the right camera cell. They do not determine what any actual forecast will do. I replayed every original DEV walk from the start on the closed 20% AP1.6, with the same uniform look tape, the same commands, the same 1,001 observed frames, all three Mamba recalls, the ordinary record, denoiser and spatial notes. The world received measured depth as it did in training. The CPU path first had to reproduce the untouched calculation. These are teacher-forced histories, followed by one-step forecasts. This is not an autonomous dream, a navigation task or a localization fine-tune.
+
+I fixed eight real frames per walk richest in genuinely long-unseen areas by the independent judge, before computing the experimental scores. The primary error is mean squared error per latent element on those returning patches, averaged over the eight corruption levels. The zero-signal condition with no current target content is reported separately. The color reading is an auxiliary decoder fit on the monitor set using the same real lighting in every arm. It is a measurement of the coarse prediction, not the world's autonomous light output. “All cells” below includes ordinary and recent areas of these frames. These frames are deliberately enriched, not a random sample of play. The expensive comparison uses one fixed fit (120). Intervals resample complete paired walks.
+
+[Plan](WORLD.md) · [Calibration and small-state control](WORLD_EXTRA.md) · [Withholding the read](ABLATION.md) · [Full replay](world.py) · [Reference comparisons](segments.json) · [Causal and small-state tests](extra_check.json)
+
+### Where to put the observation and whether to use it
+
+On the first 24 walks, changing the estimated geometry helped against poor raw addresses but was worse than withholding the spatial read. This was the reason for an extra experiment. The withheld condition disables all spatial evidence in the denoiser throughout that history. Mamba's general moment retrievals, sensory record and short temporal attention remain available. I verified that changing the stored denoiser values then had no effect.
+
+I transferred the previously fitted **predicted uncertainty in relative motion** to a question about the camera. How likely is a perturbation small enough to preserve the spatial detail of this sighting? A distant surface takes a larger error to shift by half a cell than a near one. I used the fitted two-dimensional error distribution and an inscribed disk at the projected depth to estimate reliability. The denoiser still asks its original questions. The uncertain fraction of each answer contributes zero, including to the statistics of the match. The weight not admitted remains in the denominator. Removing an answer is different from redistributing its influence among the other alternatives.
+
+This is a **hand-derived transfer of a learned measurement**, not a probability learned directly by the world. The fit used controlled displacement corruption and reference motion. It extrapolates from long to short gaps, uses a scalar motion scale, treats every point as if projected at the center of its assigned cell, and does not model visibility, heading or range uncertainty separately. It is vulnerable to the sensor confound in §8. A forward test with the weights forced to one recovered every original score, file and belief exactly. Zero matched declining completely. Changing future evidence left preceding predictions unchanged. [Rule and decision](ADMISSION.md) · [Implementation](admission.py) · [Equivalence](admission_check.json)
+
+### First 24 walks, diagnostic
+
+For 1,595 returning cells with poor motion, the combined rule reduced latent error **10.86% [7.5, 14.2] versus declining**, 34.52% [24.3, 43.2] versus applying the calibrated coordinates alone, and 3.01% [1.3, 4.9] versus weighting the original positions. Latent error with no current signal fell 11.80% versus declining. Accurate-motion cost was under 0.1% in magnitude. These passed the predeclared condition for an unchanged replication in the other 72. Error still exceeded exact-odometry performance by 115%. [First panel](admission_first.json) · [Paired scorer](admission_score.py)
+
+## 17. Change the answer while keeping the entire episode identical
+
+The experiment above never edited old measurements. But a denoiser that takes different advice *during* the episode can write different learned notes when a view is first observed. I removed this explanation on the original 24 walks by storing the unmodified, poorly situated episode once. The coordinates used at a question and the trust assigned to each source can then change. No changes to Mamba's ordinary output, reward forecasts, S4D or stored state are allowed. I checked each memory array byte for byte after every read and reproduced the original and no-spatial-read controls exactly.
+
+| At the question, identical earlier episode | Latent error on returns ↓ | Change vs no spatial read ↓ |
+|---|---:|---:|
+| Trust positions as filed | 0.08174 | +73.2% |
+| Withhold spatial content | 0.04718 | reference |
+| Only adjust the positions | 0.06424 | +36.1% |
+| Only weight the original reports by reliability | 0.04336 | −8.1% |
+| Adjust positions and weight each report | **0.04208** | **−10.8%** |
+| Adjust, but give each source the mean weight of the entire query view | 0.05557 | +17.8% |
+| Adjust, but share the mean within every pair of cameras | 0.04478 | −5.1% |
+
+The combined read-only change saved **10.82% [7.40, 14.44]** versus declining and 48.52% [42.55, 54.38] versus the original poor read. Corrected locations added 2.96% [1.33, 4.81] over reliability weighting alone. With the normal history intervention also enabled, latent return error moved by only another −0.039% [−0.087, +0.006]. The benefit can occur entirely at the time of asking.
+
+Using one mean weight for the whole query preserved total pre-attention weight but lost the advantage. It matters which evidence gets through. Against sharing weight by camera pair the advantage was unresolved on returns (−6.0% [−12.8, +1.7]) and clear over all the sampled cells (−32.6% [−38.4, −26.5]). The small and large maze subsets even favor different methods on the return-only comparison. The result supports selectivity and leaves open the best resolution. [Conditions](SAME_RECORDS.md) · [Frozen history](same_records.py) · [Values](same_results.json)

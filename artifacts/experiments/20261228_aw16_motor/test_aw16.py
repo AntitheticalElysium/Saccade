@@ -50,6 +50,13 @@ def fast():
         yield
 
 
+@pytest.fixture(autouse=True)
+def tidy():
+    """What a test has used is given back."""
+    yield
+    gc.collect()
+
+
 def off_zero(parameters, seed, size=.03):
     g = dice(seed)
     with torch.no_grad():

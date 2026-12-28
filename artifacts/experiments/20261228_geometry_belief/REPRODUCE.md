@@ -268,3 +268,13 @@ The final optional helper `admission_tail.py` is for sharing the same 72-walk jo
 ```
 
 This independent reduction checks the selected times, labels and decoder floor and recomputes the relative error on every panel, also giving the median, number of improved walks and leave-one-out ranges.
+
+## Terminal transfer
+
+```sh
+"$p" "$d/terminal.py" check
+"$p" "$d/terminal.py" all
+"$p" "$d/terminal_score.py"
+```
+
+The preflight uses checkpoint 9, a short TRAIN walk and an untrained motor in a reference loop only. The motor has no influence on the executed commands and is removed for every scored rollout. The second command requires the closed named checkpoint 10. It can instead be divided by instrument with `poor`, `good` and `clean` as separate arguments in independent invocations. Files are validated by method and checkpoint before reuse. This is a stricter forecast than the larger early replay. The preceding eight observations' attention keys have already been computed in the ordinary loop and are immutable throughout each intervention.

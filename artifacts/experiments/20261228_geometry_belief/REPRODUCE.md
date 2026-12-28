@@ -223,3 +223,17 @@ simulator_cpu "$d/door_render.py" dev
 ```
 
 The arena alteration stays in each independent software simulator. Only the single opening is changed in the generated layout. `available` instead of `dev` in the belief check scores the already rendered subset, leaving finished games alone. The final census and report require all 96 simulations to be present. See [the protocol](DOOR.md) for the gap and exclusions.
+
+## Identify a weak intervention signal
+
+```sh
+"$p" "$d/hint.py"
+simulator_cpu "$d/hint_cases.py" make render
+"$p" "$d/hint_decoder.py"
+"$p" "$d/trace_swap.py" check
+"$p" "$d/trace_sanity.py"
+"$p" "$d/trace_swap.py" all
+"$p" "$d/trace_score.py"
+```
+
+Giving the decoder two histories is privileged. [The first test](HINT.md) compares signs by leaving one entire maze out. [The replication](HINT_REPEAT.md) fits on the original 24 DEV histories once, then checks the same decoder without refitting on new color exchanges. The latter test also crosses the three sources of an activation. The two DEV control examples in `trace_sanity.py` are a numerical check using cases in the fit. Their in-sample accuracies must not be reported as generalization. For the 19 questions the new prefix-only replay reproduces the old half-precision state projections to 1.2 × 10⁻¹², and recombining identical input paths reproduces the original block exactly. [Values](trace_sanity.json).

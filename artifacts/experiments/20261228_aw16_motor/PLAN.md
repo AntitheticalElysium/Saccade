@@ -78,6 +78,8 @@ Read once, at the end. `examine.py`: 48 recorded mazes that it never saw, each w
 - **Real play:** two mazes in the simulator, played and commented, come back as lessons that equal what the agent saw and did.
 - **The exam:** what stands beside each answer is the teacher's word at that moment.
 
+**With the speed-ups:** six of the tests pass as well with those of AP1.6's speed-ups that need no card (`AW16_FAST=1`), the rewritten loss among them. The others wait for the card.
+
 **Do the tests catch mistakes?** I planted nine, one at a time, and each made a test fail: the thought sees the glimpse, or starts from the corrected belief; the frame's own row can be remembered; left and right are swapped; the outcome of the present moment is known in it; in life, what came of a command is never
 filed; the lesson is the next frame's; the watcher draws from the world's random numbers; its lesson reaches the world's memory.
 

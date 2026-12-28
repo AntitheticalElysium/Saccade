@@ -1,10 +1,10 @@
 """AW1.6: the motor for a camera, how it watches, the agent living by it, its player and its exam. Real recorded mazes; AP1.6's world with the pilot's weights lent to it (20261227_ap16_mazes/card.py), so that its
 memory is worth asking.
 
-    bash run_tests.sh [WORDS]          # on the processor, by the kernels' formulas in 32 bits (processor.py): what must be equal is held to be equal. Five minutes
+    bash run_tests.sh [WORDS]          # on the processor, by the kernels' formulas in 32 bits (processor.py): what must be equal is held to be equal. Four minutes. AW16_FAST=1 before it: with half of the speed-ups
     bash run_tests.sh card [WORDS]     # on the card, when it is free: the kernels, their 16 bits and AP1.6's speed-ups, with the canonical motor's own tolerances (saccade/tests/test_motor.py)
 """
-import contextlib, copy, gc, json, runpy, sys
+import contextlib, copy, gc, json, os, runpy, sys
 from pathlib import Path
 
 import numpy as np
@@ -14,10 +14,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from aw16 import D, GR, HERE, M, MO, SET, SP, TR, settings, torch
 import torch.nn.functional as F
 import lessons as LE, live as LV, train as TN
+from runtime import optimized
+from variants import install
 from card import lend
 from resume import fingerprint
 
-CARD = torch.cuda.is_available()
+CARD, FAST = torch.cuda.is_available(), bool(os.environ.get("AW16_FAST"))
 if not CARD:
     import processor  # noqa: F401  (it puts the formulas in the kernels' place)
     torch.set_num_threads(5)
@@ -36,9 +38,12 @@ def quiet(cfg):
 
 @pytest.fixture(scope="module", autouse=True)
 def fast():
-    """On the card: the kernels as pinned for the run, and AP1.6's speed-ups."""
+    """On the card: the kernels as pinned for the run, and AP1.6's speed-ups. On the processor: none; or, with AW16_FAST=1, those that rewrite the code and need no kernel of the card (the loss with its two passes as
+    one, the record read once, Mamba's past renewed and its asking kept, no bookkeeping where nothing is taught)."""
     if not CARD:
-        yield
+        with install("bmm+record+rng+refresh") if FAST else contextlib.nullcontext(), optimized("pair+nograd+memo") if FAST else contextlib.nullcontext():
+            assert TR.p1_losses.__code__.co_filename.startswith("<benchmark") == FAST
+            yield
         return
     TR.pin_kernels()
     with TN.chosen():

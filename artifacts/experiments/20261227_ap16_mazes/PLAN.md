@@ -1,6 +1,6 @@
 # AP1.6: the maze agent on the shared memory, with three rounds for Mamba
 
-**For:** the user and Codex. Written on 27 December 2026, before any result; brought up to date on 28 December. **Ready, not launched: it waits for the user's go.**
+**For:** the user and Codex. Written on 27 December 2026, before any result; brought up to date on 28 December. **Launched on 28 December at 12:15, with the user's go** (unit `saccade-ap16`, commit 66f560d7).
 
 > **What changed on 28 December**
 > - **The sense of place is out again** (the user): AP1.6 runs with exact position and depth, as first planned. Localisation is then fine-tuned on the finished agent, where a try takes an hour or two instead of a night ([PLACE.md](../../../saccade/design/PLACE.md)).

@@ -6,12 +6,12 @@
 
 | | Mark | AP1.6 | |
 |---|---|---|---|
-| **Places out of view for 65 steps or more,** redrawn: error in colours, over that of December's finished agent | the whole 95% interval under 1.05 | **0.966** [0.937, 0.997] | passes |
+| **Places out of view for 65 steps or more,** redrawn: error in colours, over that of December's finished agent | the whole 95% interval under 1.05 | **0.970** [0.941, 0.998] | passes |
 | **Places in view,** the same | under 1.05 | **0.957** [0.952, 0.963] | passes |
 | **The reward foreseen at the first touch** of the thing asked for (841) | at least 0.90 | **0.966** [0.953, 0.977] | passes |
 | ... of another thing (377) | at most 0.05 | **0.001** [0.000, 0.004] | passes |
 
-So what comes next can be built on it, as the plan says.
+So what comes next can be built on it, as the plan says. (The first line covers all 11,349 hidden cells: 0.966 [0.937, 0.997] where the place was once seen from a similar direction, 0.979 [0.920, 1.035] where only from others. My first version gave the former alone; Codex corrected it.)
 
 **The training's own monitor,** against December's at each checkpoint: 1.05, 0.95, 1.02, 0.97, 0.98, 1.06, 0.95, 0.98, 1.00, 1.01.
 
@@ -19,8 +19,8 @@ So what comes next can be built on it, as the plan says.
 
 | | AP1.6 | December's |
 |---|---:|---:|
-| **Memory:** how much larger the error of hidden places is without it | 4.4 times [4.1, 4.7] | 4.2 [3.9, 4.5] |
-| ... of places only ever seen from other directions | 2.8 [2.4, 3.2] | 2.7 [2.4, 3.1] |
+| **Memory:** how much larger the error of hidden places is without it | 3.9 times [3.5, 4.2] | 3.7 [3.4, 4.0] |
+| ... of those only ever seen from other directions | 2.8 [2.4, 3.2] | 2.7 [2.4, 3.1] |
 | ... after turning right round (the frozen judge: error saved) | 349% [312, 391] | 329% [293, 368] |
 | **Walls:** how much of the motion it holds back at one (truly 64%; without seeing 10%) | 70% [66, 74] | 70% [67, 74] |
 | **Commands:** its motion is nearest to its own command's | 99.1% | 99.1% |

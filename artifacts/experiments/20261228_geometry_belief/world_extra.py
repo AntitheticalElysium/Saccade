@@ -5,13 +5,15 @@ import time, json, gc, sys, copy
 import numpy as np
 import torch
 from unittest.mock import patch
-import world as W, segments as F
+import segments as F
+import world as W
 from forecast import ORDER, history
 import trust, attribution
 from walk_data import TIMES
 from native import OUT
 
 HOME = Path(__file__).parent
+assert Path(F.__file__).resolve().parent == HOME.resolve()
 TAGS = ("poor-guarded", "clean-guarded", "poor-tiny")
 
 

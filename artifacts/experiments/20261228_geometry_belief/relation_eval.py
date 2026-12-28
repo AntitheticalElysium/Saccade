@@ -176,7 +176,7 @@ def validate_mode(m, p, z, native, rho):
     book, ids, signal, a, beta = p
     k = K.MOMENT
     actual = m.learn(
-        native[:, K.SNAP],
+        native[:, L.SNAP],
         rho[:, 129:993].reshape(24, len(k), 8, 4).prod(2),
         m.codes(book, ids[:, :-1]),
         signal[:, :108],

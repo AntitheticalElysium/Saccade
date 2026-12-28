@@ -294,3 +294,5 @@ done
 ```
 
 The first check measures camera displacement itself, including the case of two identical dates. The second is a follow-up on the same final world. For each walk it requires the original terminal file for that instrument to exist and preserves the two control forecasts for an exact comparison. The relative estimate uses the earlier two-date fit without retraining. The score comparison requires all original and follow-up files.
+
+For an independent reduction of both terminal experiments run `"$p" "$d/terminal_audit.py" all` after the two score files are complete. Without `all` it checks only the original terminal results. This selects questions again from the original judgment file, matches outputs and timestamps, verifies the checkpoint and source, and resamples the **same** walks for the difference between motion regimes.

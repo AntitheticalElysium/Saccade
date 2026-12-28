@@ -246,3 +246,13 @@ Giving the decoder two histories is privileged. [The first test](HINT.md) compar
 ```
 
 [These controls](SAME_RECORDS.md) need the original poor-motion predictions, including the 24 initial probability-weighted recordings. Each control checks the byte digest of the entire historical store across readouts. The read-only comparisons do not choose a new fit, change an existing file in the 72-walk test or alter a running agent.
+
+## Address versus archive content
+
+```sh
+"$p" "$d/door_geometry.py"
+"$p" "$d/barrier_coverage.py"
+MPLCONFIGDIR="$d/run/mpl" "$p" "$d/barrier_plot.py"
+```
+
+The figure uses the real images of the two held interventions with the largest changed wall footprint in the first returning frame, ordered by changed area. Nothing shown as a sensor image is synthesized by a display reader. The quantitative comparison uses the actual forecasts in their original latent space.

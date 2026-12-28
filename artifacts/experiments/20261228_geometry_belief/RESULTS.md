@@ -267,6 +267,23 @@ The two walks replayed the same commands and goals. Among 96 potential changes, 
 
 Give the 50% checkpoint its factual or changed history **only through the preceding step**. Preserve the incoming motion, command, current camera matrix, sensory cache of the last eight views and common uniform look tape. Withhold the target image and the target depths. Issue the first forecast as the altered region comes back into view, averaging four paired draws at zero target signal. The training check agreed with the usual first draw within 8 × 10⁻⁷. Swap only an unavailable input at the target as a negative control. Keep every valid pair. [Protocol](DOOR.md) · [Candidate selection](opening.py) · [Physical change](door_render.py) · [Checks](door_inventory.json) · [Model interventions](door_belief.py) · [Estimator](door_score.py)
 
+**What actually changed the trained forecast?** On the 239 affected cells the forecast moved in the right direction in 51 of 56 paired worlds. Across all affected cells, the projection of the change in the prediction onto the actual change in the latent target was **0.517 [0.374, 0.627]**. One would mean matching the full change in that direction. This is not a percent correct. One large change contributed 18.8% of target energy. Omitting any one walk gave 0.473–0.543. The four noise draws gave 0.511–0.525. On a stricter test requiring both versions to be closer to their respective true targets, 31 of 56 passed.
+
+| What was allowed to differ at the question | Response along the true change |
+|---|---:|
+| All of the earlier evidence | +51.67% |
+| Only the spatial archive, same Mamba and S4D | +52.13% [38.09, 63.06] |
+| No spatial reads, Mamba and S4D as observed | −0.58% [−1.00, −0.23] |
+| No spatial reads, only Mamba different | Under 0.01% in magnitude |
+| No spatial reads, only S4D different | −0.58% |
+| Same prior, perturb unavailable target content and range | Exactly zero |
+
+The earlier evidence changed the actual forecast primarily through the denoiser's spatial memory. That is stronger than retrieving an answer with a special-purpose classifier. It does not show that Mamba or the agent knows how to take a shortcut. In particular, the archive intervention includes its keys, notes, measurements and all the work already done by the two histories. [Source measurements](door_results.json)
+
+![Which memory predicted the opening, with two raw sensor examples](passages.png)
+
+**Why do two large changes behave so differently?** These two cases were chosen by the area of the real change, independently of the response. On the first, 92 earlier images were affected and 138 and 172 earlier altered patch centers could project to the affected returning cells in the respective versions. On the second, there were two earlier affected frames and no such projected center in either. Across all 239 cells, 209 had candidate coverage in both worlds. Their mean response along the true change was 57.22%, compared with 3.36% in the 18 cells covered on neither side. This is a post hoc physical association. I counted potential samples independently of the attention weights. Resolution, depth and the distance of the old view all matter. Global lighting affects the encoding even on patches that did not visibly change, so the figure reports only changed cells. [Coverage](barrier_coverage.json) · [Computation](barrier_coverage.py) · [Figure](barrier_plot.py)
+
 ## 15. Four times the duration
 
 Twenty-four new 15 × 15 mazes, 4,000 actions each. These are walks by the physical data player. No trained navigation score is claimed. The small 48-scalar estimate and its calibration receive the same sensory comparisons as before, every eight steps, extrapolating its periods without resetting. The ten coefficients were fixed beforehand. The 1,024-scalar direct compression, which depends on episode length, is **not** used here.

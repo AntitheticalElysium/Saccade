@@ -202,6 +202,17 @@ def test_a_source_left_as_life_left_it(world, two):
         assert (gap < within(1e-5, .02)) == (len(lived) == 4)
 
 
+def test_what_is_dreamt_can_be_doubted(world, two):
+    """Filed in doubt, a dreamt moment is worth what training gives to a pass from pure noise; a moment that was lived keeps what it was worth. All else is as in any dream."""
+    rec, life = two
+    for doubted in (False, True):
+        z = life.fork(3, 1, doubted=doubted)
+        for t in (12, 13):
+            z.act(on(rec.commands[:, t - 1])), z.dream(on(rec.asked[:, 11]))
+        q = z.memory.quality[:, P:P + 14].exp()
+        assert torch.allclose(q[:, :12], torch.full_like(q[:, :12], .8875)) and torch.allclose(q[:, 12:], torch.full_like(q[:, 12:], .1 if doubted else .8875)) and (z.memory.world[:, P:P + 14] == 1).all()
+
+
 def test_the_measures(two):
     """A picture against itself has no error and a likeness of 1; a small shift of the body is read as such; the recorded body never stands in a wall, and one step outside the maze is one."""
     rec, t = two[0], 30

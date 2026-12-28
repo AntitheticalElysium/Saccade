@@ -7,7 +7,7 @@ A dreamt step, the one that a camera lacked (20261222_shift_audit/AUDIT.md, 10):
     be paid    the reward is drawn from what was foreseen and what was drawn
     take in    as in life, by the same code: Mamba takes the frame in, and the moment is filed, in the dream's own copy of the memory
 """
-import copy, sys
+import copy, math, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,7 +45,7 @@ class Life:
         self.dev, self.memory, self.carry = dev, Rows(den.place, n, steps + P, dev, P), model.belief.initial(n, dev)
         self.cache, self.record, self.one = den.new_cache(), model.record.zero(n, dev), torch.ones(n, 1, dtype=torch.long, device=dev)
         self.foreseen, self.command, self.lane = torch.zeros(n, 1, cfg["belief"]["width"], device=dev), -self.one, torch.arange(n, device=dev)[:, None]
-        self.tau, self.lived, self.closed = cfg["shortcut"]["context_signal"] / den.k_max, (), None
+        self.tau, self.lived, self.closed, self.doubted = cfg["shortcut"]["context_signal"] / den.k_max, (), None, False
         self.seed(seed)
         if not hasattr(den, "said"):                                     # (the last layer's tokens, which the movement head reads)
             den.said = None
@@ -54,10 +54,11 @@ class Life:
     def seed(self, seed):
         self.dice, self.looks = torch.Generator(self.dev).manual_seed(seed), np.random.default_rng(seed)
 
-    def fork(self, steps, seed, lived=()):
-        """The same life, with a memory of its own, and room for `steps` more. lived: the SOURCES that stay as life left them, whatever it dreams from here on."""
+    def fork(self, steps, seed, lived=(), doubted=False):
+        """The same life, with a memory of its own, and room for `steps` more. lived: the SOURCES that stay as life left them, whatever it dreams from here on. doubted: what it dreams is filed for what it is, drawn
+        from pure noise: with the quality that training gives to a pass without any signal (shortcut.ramp), a ninth of what a moment that was seen is worth."""
         z = copy.copy(self)
-        z.lived, z.closed = lived, self.memory.t
+        z.lived, z.closed, z.doubted = lived, self.memory.t, doubted
         z.memory = self.memory.clone(self.memory.t + steps)
         z.memory.made = 0                                                # (its keys are made again)
         z.seed(seed)
@@ -115,6 +116,8 @@ class Life:
             self.cache = den.commit(self.cache, new)
         if "record" not in self.lived:
             self.record = after[:, -1]
+        if self.doubted:
+            st.quality[:, st.t] = math.log(self.cfg["shortcut"]["ramp"][1])
         if "memory" in self.lived:
             st.world[:, st.t] = -1                                       # (filed, but of no world: nobody finds it)
         st.t += 1

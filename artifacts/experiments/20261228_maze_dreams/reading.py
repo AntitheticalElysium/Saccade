@@ -5,6 +5,7 @@
     $G published CHECKPOINT OUT.npz [MAZES]    # 500 steps watched, the next 500 imagined, in the 48 small mazes (the test of arXiv 2611.25610)
     $G short CHECKPOINT OUT.npz [MAZES]        # its shorter version: 256 and 64
     $G sources CHECKPOINT OUT.npz [MAZES]      # what breaks a long dream: each of its sources left as life left it, one at a time, and all but one
+    $G evidence|practice_evidence CHECKPOINT OUT.npz [MAZES]     # the published test and practice again, when what is dreamt isn't filed, or is filed in doubt
     .venv/bin/python reading.py table OUT.npz
     .venv/bin/python reading.py film OUT.npz OUT.mp4     # what was really there, and its dreams, side by side
 """
@@ -20,13 +21,16 @@ FILM = 6                                                                 # mazes
 # What a dream is told of its true way, beside the commands: nothing; its heading at every step (as the published models are); or its whole place, so that the pictures are judged alone.
 HEADING, PLACE = (lambda rec, t: dict(turn=rec.motion(t)[:, 2])), (lambda rec, t: dict(camera=(*rec.camera(t), rec.motion(t))))
 ALONE, SOURCES = (lambda rec, t: {}), ("memory", "window", "record", "belief")
-# name: what it is told, whether it remembers another maze, and which of its sources stay as life left them (dream.SOURCES)
+FILES_NOTHING, FILES_IN_DOUBT, DOUBTED = "files nothing", "files in doubt", ("doubted",)
+# name: what it is told, whether it remembers another maze, and which of its sources stay as life left them (dream.SOURCES); or DOUBTED: all that it dreams is filed, for what it is
 KINDS = {"by itself": (ALONE, False, ()), "told its heading": (HEADING, False, ()), "told its place": (PLACE, False, ()), "told its place, another maze's memory": (PLACE, True, ()),
          **{f"told its place, only its {x} dreamt": (PLACE, False, tuple(y for y in SOURCES if y != x)) for x in SOURCES}, **{f"told its place, all dreamt but its {x}": (PLACE, False, (x,)) for x in SOURCES},
-         "by itself, resting on what it lived": (ALONE, False, SOURCES), "told its heading, resting on what it lived": (HEADING, False, SOURCES)}
+         "by itself, resting on what it lived": (ALONE, False, SOURCES), "told its heading, resting on what it lived": (HEADING, False, SOURCES),
+         **{f"{name}, {how}": (told, False, what) for how, what in ((FILES_NOTHING, ("memory",)), (FILES_IN_DOUBT, DOUBTED)) for name, told in (("by itself", ALONE), ("told its heading", HEADING))}}
 PRACTICE = dict(starts=range(64, 961, 64), steps=32, kinds=("by itself", "told its place"))
 PUBLISHED = dict(starts=(499,), steps=500, kinds=tuple(KINDS)[:4])
-PLANS = dict(practice=PRACTICE, published=PUBLISHED, short={**PUBLISHED, "starts": (255,), "steps": 64}, sources={**PUBLISHED, "steps": 250, "kinds": ("told its place", *tuple(KINDS)[4:])})
+PLANS = dict(practice=PRACTICE, published=PUBLISHED, short={**PUBLISHED, "starts": (255,), "steps": 64}, sources={**PUBLISHED, "steps": 250, "kinds": ("told its place", *tuple(KINDS)[4:14])},
+             evidence={**PUBLISHED, "kinds": tuple(KINDS)[14:]}, practice_evidence={**PRACTICE, "kinds": tuple(k for k in KINDS if k.startswith("by itself, files"))})
 
 
 class Recorded:
@@ -104,7 +108,7 @@ def follow(model, cfg, eps, seed, starts, steps, kinds):
             keep("awake, one step ahead", starts[0], measured(got, rec.camera(t), rec, t))
         for kind in kinds if t in starts else ():
             told, another, lived = KINDS[kind]
-            z = life.fork(steps, 1000 * seed + t, lived)
+            z = life.fork(steps, 1000 * seed + t, *((), True) if lived == DOUBTED else (lived,))
             if another:
                 z.recall(np.roll(np.arange(n), 1))
             for u in range(t + 1, t + steps + 1):
@@ -137,7 +141,7 @@ def read(how, checkpoint, to, few=None, beside=24):
     ck, plan, tic, saved = torch.load(checkpoint, weights_only=False, map_location="cpu", mmap=True), PLANS[how], time.time(), []
     model = M.M0(ck["cfg"]).to("cuda").eval().requires_grad_(False)
     model.load_state_dict(ck["model"])
-    for n, group in ((n, [e for e in D.load_split(ck["cfg"])["dev"] if size(e) == n][:few and int(few)]) for n in ((9, 15) if how == "practice" else (9,))):
+    for n, group in ((n, [e for e in D.load_split(ck["cfg"])["dev"] if size(e) == n][:few and int(few)]) for n in ((9, 15) if how.startswith("practice") else (9,))):
         for a in range(0, len(group), beside):
             saved.append((group[a:a + beside], *follow(model, ck["cfg"], group[a:a + beside], 1 + a + n, **plan)))
             print(f"{n} x {n}: {a + len(saved[-1][0])} mazes, {time.time() - tic:.0f} s, {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GiB", flush=True)
@@ -203,25 +207,25 @@ def published(z, steps, size):
 
 
 def practice(z, steps, size):
-    print(f"{len(size)} mazes, {len(z['starts',])} dreams in each, {steps} steps long")
-    off, turned, walled = (z["by itself", k] for k in ("off", "turned", "walled"))
-    all_ = lambda x: np.ones(x.shape, bool)
-    marks = [h for h in (1, 8, 15, 32) if h <= steps]
-    for h in marks:
-        o, d = off[:, h - 1], turned[:, h - 1]
-        print(f"after {h:2d} steps ({np.median(np.nansum(z['really', 'moved'][:, :h], 1)):4.1f} m further): the body within half a metre in {show(share(o < .5, all_(o)), 100)}% of the dreams; metres off, the middle dream {np.median(o):.3f}, "
-              f"one in ten over {np.percentile(o, 90):.2f}; degrees {np.median(d):.2f}, {np.percentile(d, 90):.1f}")
-    print("the body in a wall: " + ", ".join(f"{show(share(q > 0, all_(q)), 100, 2)}% of the first {h} steps" for h in marks[-2:] for q in [walled[:, :h]]))
+    marks, all_ = [h for h in (1, 8, 15, 32) if h <= steps], lambda x: np.ones(x.shape, bool)
+    kinds = list(dict.fromkeys(k[0] for k in z if k[-1] == "expected error"))
     first = lambda paid, h: np.where((paid[:, :h] > .5).any(1), (paid[:, :h] > .5).argmax(1), 999)      # (the step of the first payment)
-    for h in marks[-2:]:
-        real = first(z["really", "paid"], h)
-        for kind in ("by itself", "told its place"):
-            got = first(z[kind, "paid"], h)
+    print(f"{len(size)} mazes, {len(z['starts',])} dreams in each, {steps} steps long; the player really went " + ", ".join(f"{np.median(np.nansum(z['really', 'moved'][:, :h], 1)):.1f} m in {h}" for h in marks))
+    for kind in [k for k in kinds if (k, "paid") in z]:
+        off, turned, walled = (z[kind, k] for k in ("off", "turned", "walled"))
+        print(kind)
+        for h in marks:
+            o, d = off[:, h - 1], turned[:, h - 1]
+            print(f"  after {h:2d} steps: the body within half a metre in {show(share(o < .5, all_(o)), 100)}% of the dreams; metres off, the middle dream {np.median(o):.3f}, one in ten over {np.percentile(o, 90):.2f}; "
+                  f"degrees {np.median(d):.2f}, {np.percentile(d, 90):.1f}")
+        print("  in a wall: " + ", ".join(f"{show(share(q > 0, all_(q)), 100, 2)}% of the first {h} steps" for h in marks[-2:] for q in [walled[:, :h]]))
+        for h in marks[-2:]:
+            real, got = first(z["really", "paid"], h), first(z[kind, "paid"], h)
             hit, false = share(np.abs(got - real) <= 2, real < 999), share(got < 999, real == 999)
-            print(f"{h} steps, {kind:15s} paid when it should be (within two steps): {show(hit, 100)}% of {hit[3]} dreams; when it shouldn't: {show(false, 100)}% of {false[3]}")
+            print(f"  {h} steps: paid when it should be (within two steps) in {show(hit, 100)}% of {hit[3]} dreams; when it shouldn't, in {show(false, 100)}% of {false[3]}")
     for n in np.unique(size):
         print(f"{n} x {n}, PSNR of the expected picture after {', '.join(map(str, marks))} steps: " + "; ".join(
-              f"{kind} " + ", ".join(f"{decibels(z[kind, 'expected error'][:, h - 1][:, size == n]).mean():.1f}" for h in marks) for kind in dict.fromkeys(k[0] for k in z if k[-1] == "expected error")))
+              f"{kind} " + ", ".join(f"{decibels(z[kind, 'expected error'][:, h - 1][:, size == n]).mean():.1f}" for h in marks) for kind in kinds))
 
 
 def film(path, to, side=4, a_second=8):

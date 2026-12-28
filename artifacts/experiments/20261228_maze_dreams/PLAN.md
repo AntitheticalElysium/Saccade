@@ -87,6 +87,22 @@ An interval that straddles a mark: we look at it together. A thing is touched fr
 
 **And one step further:** the same dream *resting on what it lived* in all four sources, but moving by itself, or told its heading. Does the body then keep its way?
 
+## What follows from it, written before its result (29 December, 03:00)
+
+**The culprit is the memory, alone:** with every source dreamt except the filed moments, the pictures stay at 27.5 decibels from step 65 to 250, against 18.6 with all four dreamt; no other source mends anything. What it dreams, it files as if it had seen it.
+
+**So the same dream tests again** (`evidence`, `practice_evidence`), nothing told but what the published test tells, with one change, in two forms:
+- **It files nothing.** The plainest form. It would fail where a dream changes its world (a stone set down, then left behind): it would forget its own deeds after four frames. Mazes can't show that.
+- **It files in doubt.** Each filed moment already carries a quality: how much signal there was in the pass that wrote it, from 0.1 (pure noise) to 1. A dreamt view is drawn from pure noise, so its quality is 0.1, where a moment of life has 0.89. No new number, no rule about whom to believe.
+
+| If | Then |
+|---|---|
+| Both keep the body's way and the pictures | The second is the one to keep: it is general |
+| Only filing nothing does | The asker prefers the newest too strongly to heed a low quality. It has never met evidence of unequal worth, and has to learn it: the same lesson that doubtful places need (Codex, 28 December) |
+| Neither does | Right pictures weren't enough for the body to find its way: the movement head is next |
+
+The marks are those above; for the published test, its best number.
+
 ## What it can't say
 
 - **The recorded commands are a good player's.** A motor that is still learning goes elsewhere, into walls more often.
@@ -95,7 +111,7 @@ An interval that straddles a mark: we look at it together. A thing is touched fr
 
 ## What is checked, on the processor
 
-`bash run_tests.sh`: 10 tests, on real mazes, with the pilot's weights lent to AP1.6's agent.
+`bash run_tests.sh`: 11 tests, on real mazes, with the pilot's weights lent to AP1.6's agent.
 - **A life lived frame by frame is what training was:** the same beliefs to a millionth and the same memory, across the 64th step, a payment included.
 - **A dream told everything is life:** when what it draws is what was really there, it leaves the agent exactly as a real step does.
 - **What is drawn is what training draws:** a frame's first pass gives the trainer's own output for it (2 parts in 10 million).

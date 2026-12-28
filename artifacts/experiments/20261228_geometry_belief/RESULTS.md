@@ -387,3 +387,17 @@ The separate training service for AP1.6 finished successfully on December 28, 01
 The first published eye was v5396 at 90%, used at 80% for the remainder of world training. The terminal checkpoint served v6021, evaluated here at its actual 100% inference setting with the ordinary first-frame exception. This means the **distribution** for the eye is learned. It still samples. Passing the release guard is not proof of superiority. The final visual and reward intervals against uniform both include zero.
 
 [The predeclared test](TERMINAL.md) uses a stricter timing than the preceding ones. One ordinary live history for each sensor. At the moment of each question the denoiser sees its real temporal cache, the preceding command, the existing record and prior belief, and the incoming motion. It has not received the current image, new goal or reward. The spatial interpretation and uncertainty use actual observations only through the preceding frame. Temporarily changing the answer cannot change which image or action comes next. Then the real agent looks and updates its history once, with the **ordinary** reader. The historical representations and gaze trajectory are the same within a sensor. The eye can follow a different history if the input motion differs. This comparison has no motor or controller fitting. [Source](terminal.py) · [Complete checkpoint reader](terminal_final.py) · [Staged step and causal checks](terminal_check.json) · [Cost trial](terminal_cost.json)
+
+## 19. A consistency error in the location read
+
+A belief about the displacement between two dates should give zero for a date paired with itself. The first version was taught to estimate only relationships to earlier observations at least 65 steps away. A spatial reader can ask about any view from five steps back. I checked the implied displacement to **every eligible camera**, independent of visibility, in the 768 forecast moments. With poor movement the single-date interpretation proposed correcting the camera against itself by **22.56 cm [20.84, 24.36]** on average. The camera never literally asks for that impossible lookup. It exposes the behavior of the learned function next to the short paths on which it is used.
+
+| Age of the reported camera | Error of the measurement | Single-date interpretation | Two-date estimate |
+|---|---:|---:|---:|
+| Same instant | 0 | 22.56 cm | 0 |
+| 5–16 steps | 14.86 cm | 28.76 cm | 15.23 cm |
+| 17–64 | 43.44 cm | 49.68 cm | 44.10 cm |
+| 65–256 | 98.98 cm | 84.43 cm | 86.00 cm |
+| Over 256 | 188.22 cm | 148.11 cm | 133.02 cm |
+
+The two-date estimate changes the write and temporal basis as well as the readout and uses a persistent state. Its error at 5–16 was still 0.37 cm [0.19, 0.56] worse than leaving the original relative movement alone. On the 5,921 eligible returning rays in this subset, with measured range, the two-date estimate placed 17.88% correctly versus 19.03% for the single-date estimate and 14.61% as filed. The direct difference between the two estimates was −1.16 points [−3.03, +0.68]. A more consistent displacement is therefore not by itself a demonstration of better forecasting. [Scope](LOCAL.md) · [Checks](local.py) · [Numbers](local.json) · [Subsequent test](RELATIVE_READ.md)

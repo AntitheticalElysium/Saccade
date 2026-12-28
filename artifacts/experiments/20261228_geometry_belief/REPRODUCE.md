@@ -281,3 +281,16 @@ This independent reduction checks the selected times, labels and decoder floor a
 The preflight uses checkpoint 9, a short TRAIN walk and an untrained motor in a reference loop only. The motor has no influence on the executed commands and is removed for every scored rollout. The third command requires the closed named checkpoint 10. It can instead be divided by instrument with `poor`, `good` and `clean` as separate arguments in independent invocations. Files are validated by method and checkpoint before reuse. This is a stricter forecast than the larger early replay. The preceding observations' attention keys have already been computed in the ordinary loop and are immutable throughout each intervention.
 
 Unlike checkpoint 9, the last file is the resumable save and shares an inode with `latest.pt`. [The final loader](terminal_final.py) checks the exact completed file hash before reading the numbered checkpoint. It requires 15,625 updates, 25,600,000 frames and the resumable format. It retains the model, configuration, data and staged source checks in the original reader. No fitting or optimizer restore occurs. SHA-256 is `cd72c601da43802fda775b09b9d99de08503f623c98c86d6390b060f839e73e5`.
+
+## Relative estimate
+
+```sh
+"$p" "$d/local.py"
+for sensor in poor good clean
+do
+    "$p" "$d/relative.py" "$sensor"
+done
+"$p" "$d/relative_score.py"
+```
+
+The first check measures camera displacement itself, including the case of two identical dates. The second is a follow-up on the same final world. For each walk it requires the original terminal file for that instrument to exist and preserves the two control forecasts for an exact comparison. The relative estimate uses the earlier two-date fit without retraining. The score comparison requires all original and follow-up files.

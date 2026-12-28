@@ -2,6 +2,7 @@
 Use only the recorded DEV goals and rewards. No physics, world evaluation or actor launch."""
 
 from pathlib import Path
+import subprocess
 import json, hashlib, numpy as np
 
 HOME = Path(__file__).resolve().parent
@@ -9,8 +10,17 @@ SRC = HOME.parent / "20261228_maze_dreams" / "reading.py"
 DATA = Path.home() / ".cache" / "saccade_runs" / "20261223_maze_judge" / "raw"
 
 
+def origin():
+    # The updated reader no longer uses the future goals. Preserve the historical
+    # measurement against the exact program it evaluated.
+    return subprocess.check_output(
+        ["git", "show", "4ecb2f26:" + str(SRC.relative_to(HOME.parents[2]))], cwd=HOME.parents[2]
+    )
+
+
 def run():
-    check = SRC.read_text()
+    program = origin()
+    check = program.decode()
     assert "starts=(499,), steps=500" in check
     assert "standing=False" in check and "rec.asked[:, t if standing else u]" in check
     ens = []
@@ -37,7 +47,7 @@ def run():
     total = np.array(ens)[:, 2:].sum(0)
     assert len(ens) == 48
     r = dict(
-        code=hashlib.sha256(SRC.read_bytes()).hexdigest(),
+        code=hashlib.sha256(program).hexdigest(),
         walks=len(ens),
         frames=500 * len(ens),
         walks_with_changes=sum(k[2] > 0 for k in ens),

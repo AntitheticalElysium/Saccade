@@ -18,8 +18,8 @@ FILM = 6                                                                 # mazes
 # What a dream is told of its true way, beside the commands: nothing; its heading at every step (as the published models are); or its whole place, so that the pictures are judged alone.
 HEADING, PLACE = (lambda rec, t: dict(turn=rec.motion(t)[:, 2])), (lambda rec, t: dict(camera=(*rec.camera(t), rec.motion(t))))
 KINDS = {"by itself": (lambda rec, t: {}, False), "told its heading": (HEADING, False), "told its place": (PLACE, False), "told its place, another maze's memory": (PLACE, True)}
-PRACTICE = dict(starts=range(64, 961, 64), steps=32, kinds=("by itself", "told its place"), standing=True)          # standing: it goes on being asked for the same thing
-PUBLISHED = dict(starts=(499,), steps=500, kinds=tuple(KINDS), standing=False)
+PRACTICE = dict(starts=range(64, 961, 64), steps=32, kinds=("by itself", "told its place"))
+PUBLISHED = dict(starts=(499,), steps=500, kinds=tuple(KINDS))
 PLANS = dict(practice=PRACTICE, published=PUBLISHED, short={**PUBLISHED, "starts": (255,), "steps": 64})
 
 
@@ -81,7 +81,7 @@ def measured(got, camera, rec, t):
     return {k: v for k, v in out.items() if v is not None}
 
 
-def follow(model, cfg, eps, seed, starts, steps, kinds, standing):
+def follow(model, cfg, eps, seed, starts, steps, kinds):
     """The mazes eps lived side by side as they were played; at each of `starts`, a dream of each kind goes on from there -> {kind: numbers by name [starts, steps, n]}, and the pictures of the first few. Beside them:
     two ways of knowing nothing (the last picture held still, the average of what was watched); and, if there is one start only, what it foresees one step ahead when it never stops seeing."""
     from dream import Life
@@ -100,7 +100,7 @@ def follow(model, cfg, eps, seed, starts, steps, kinds, standing):
                 z.recall(np.roll(np.arange(n), 1))
             for u in range(t + 1, t + steps + 1):
                 z.act(rec.commands[:, u - 1].to(rec.dev))
-                got = z.dream(rec.asked[:, t if standing else u].to(rec.dev), **told(rec, u))
+                got = z.dream(rec.asked[:, t].to(rec.dev), **told(rec, u))                 # (asked for the same thing to the end: the recorded instruction changes when the player is paid, and would tell)
                 keep(kind, t, measured(got, z.camera, rec, u))
                 if t == starts[0]:
                     film(kind, got["drawn"])

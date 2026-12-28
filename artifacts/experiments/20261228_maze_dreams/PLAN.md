@@ -25,9 +25,11 @@ the command ─► MOVE      the body's motion is drawn from the movement head, 
 
 ## What is read, on the 96 held-out mazes
 
-**Practice** (`reading.py practice`): from every 64th moment of each maze, a dream of 32 steps under the recorded commands: 1,440 dreams. It goes on being asked for the same thing, and only the first payment counts.
+**Practice** (`reading.py practice`): from every 64th moment of each maze, a dream of 32 steps under the recorded commands: 1,440 dreams. Only the first payment counts.
 
 **The published test** (`reading.py published`): the 48 small mazes, 500 steps watched, 500 imagined; `short`: 256 watched, 64 imagined.
+
+**A dream goes on being asked for the same thing to its end.** In the recordings, the instruction changes exactly when the player is paid (Codex: all 245 times in these mazes' second halves), so following it would tell the dream when that happened.
 
 **The same dream, told more or less.** This is what tells causes apart:
 

@@ -237,3 +237,12 @@ simulator_cpu "$d/hint_cases.py" make render
 ```
 
 Giving the decoder two histories is privileged. [The first test](HINT.md) compares signs by leaving one entire maze out. [The replication](HINT_REPEAT.md) fits on the original 24 DEV histories once, then checks the same decoder without refitting on new color exchanges. The latter test also crosses the three sources of an activation. The two DEV control examples in `trace_sanity.py` are a numerical check using cases in the fit. Their in-sample accuracies must not be reported as generalization. For the 19 questions the new prefix-only replay reproduces the old half-precision state projections to 1.2 × 10⁻¹², and recombining identical input paths reproduces the original block exactly. [Values](trace_sanity.json).
+
+## Fixed prior notes
+
+```sh
+"$p" "$d/same_records.py"
+"$p" "$d/same_score.py"
+```
+
+[These controls](SAME_RECORDS.md) need the original poor-motion predictions, including the 24 initial probability-weighted recordings. Each control checks the byte digest of the entire historical store across readouts. The read-only comparisons do not choose a new fit, change an existing file in the 72-walk test or alter a running agent.

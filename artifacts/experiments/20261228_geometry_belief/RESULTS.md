@@ -181,6 +181,22 @@ The matrix reader memorized the *diagnostic training set*. Its final training lo
 
 Leaving out one maze at a time, the privileged matrix decoder scored 48.46% at 20% and 65.60% at 50%. The latter had 18 of 24 walks above half and a one-sided probability of 0.0057 under grouped sign reversal. Pooling repeated cases by count gives 60.40%. Under separate presentation of each history, exactly that same fitted linear decoder gave only 50.87%. Its positive control on the supervised recognition and location results gave 100% paired and 99.89% individually. This motivated a separate test on new color interventions with the 50% readout fixed. [Prediction made before this test](HINT.md) · [Readout](hint.py) · [All controls](hint.json) · [Replication protocol](HINT_REPEAT.md)
 
+**The 65.60% observation failed replication.** I froze the decoder using all 24 DEV walks, then rerendered 86 possible swaps from 288 additional walks. The same strict conditions produced 1,381 questions from 83 mazes, 82 of them large. I asked the same question without a single new fit.
+
+| Source of the counterfactual difference | Equal weight per walk | Pool by question | One history at a time, by walk |
+|---|---:|---:|---:|
+| Checkpoint 5, all six matrices | 51.09% [45.96, 56.30] | 49.89% | 50.01% |
+| Same, before rounding for disk | 50.91% [45.77, 56.16] | 49.82% | 50.01% |
+| Same, public output | 47.96% [43.04, 52.85] | 48.73% | 49.91% |
+| Same, denied all external recollections | 48.28% [43.12, 53.43] | 50.25% | 49.81% |
+| Checkpoint 2, all six matrices | 53.83% [48.84, 58.88] | 52.93% | 50.02% |
+
+For the primary contrast, 36 of 83 walks were above half, grouped sign-flip probability 0.3448. Giving the query in the initial camera's axes instead gave 51.85%. In the 815 cases with a substantial change in bearing during the same hidden interval, reading the current response improved on holding the earlier one by 3.4 points [−2.1, 9.3]. No direction is established.
+
+I also crossed all three sources of a different state at the last memory refresh. Identical inputs reproduced both intact states exactly. Giving only the changed entering Mamba state, keeping subsequent percept inputs and the offered archive identical, gave 52.07%. Changing only the offered archive gave 53.01%. Changing only the current tokens, which can still contain earlier S4D context, gave 48.51%. All three intervals cross 50%. Every path moves the activations. A pathway carrying a useful *answer* was not established. The earlier significance may reflect the variability of a 24-maze panel, many related investigations or a real effect which failed to generalize. I withdraw it as evidence for a usable geometric identity code.
+
+[Scenario list](hint_cases.json) · [Exact decoder conversion](hint_identity.json) · [Replays and crossovers](trace_swap.py) · [Verification](trace_sanity.json) · [Scorer](trace_score.py) · [All results](trace_repeat.json)
+
 ## 11. Updating a relationship and tracking how well it is known
 
 I compared two independent changes under the recorded-motion teacher. One changes which displacements get scored, at fixed information. Of the 12 queries per update we can score six old-to-current and six old-to-old by taking differences of labels we already have. The second change keeps a covariance of the 24 cue dimensions, shared across the two translation axes. A given disagreement can count less if the same relation is already well constrained. The control resets this covariance to identity before every pair of support views while preserving the estimated relationship. Both use exactly the same learned precision and gain parameterization, two starts, 600 updates, clean and degraded movement, and both types of range. The earlier two-date delta is also retained.

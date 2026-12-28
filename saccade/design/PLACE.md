@@ -78,7 +78,7 @@ found their way in it with a map whose pieces don't fit together, and were "comp
 
 - **If the robot senses distance** (the rover does), it is used.
 - **If not, the eye estimates it, and movement teaches that too:** how much a surface shifts between two views, when I know how I moved, says how far it is. 89 to 91% of distances come within a factor of 1.25, without a label (Codex).
-- **It is good enough for now.** On walks with poor movement, true distances would bring 1.7 points and true movement 52.9. Drift is what matters.
+- **They work, at a price.** Put into the finished walks, true distances would bring only 1.7 points, against 52.9 for true movement. But they also decide how well a place is recognised: on the same 24 walks, a small module beside the world put 37% of the newest sightings in the right cell with true distances, and 23 to 25% with guessed ones, whether or not it had been trained on them. A robot that senses distance should find its way clearly better.
 - **Pictures without any movement can't teach metres:** a camera alone can't tell a small near thing from a large far one.
 
 ## 6. Inside AP1.6, from the first update

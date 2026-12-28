@@ -1,0 +1,22 @@
+{
+ "checkpoint": 10,
+ "train": [
+  10,
+  0
+ ],
+ "step": 64,
+ "handoff_gradients": [
+  false,
+  false,
+  false,
+  false
+ ],
+ "source_pairs": 287,
+ "after_shift": 286,
+ "common": 282,
+ "shift_metres": 0.25,
+ "continuous_camera_gradient_norm": 3.7224199771881104,
+ "continuous_placement_gradient_norm": 0.04205073043704033,
+ "fast_cpu_fallback": true,
+ "cuda": false
+}

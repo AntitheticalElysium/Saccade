@@ -301,14 +301,19 @@ For an independent reduction of both terminal experiments run `"$p" "$d/terminal
 
 ```sh
 "$p" "$d/confirmation.py" check
+"$p" "$d/causal_check.py"
+"$p" "$d/address_training.py"
 for group in 2 3 4 5
 do
     "$p" "$d/confirmation.py" "$group"
 done
 "$p" "$d/confirmation_score.py" sensitivity
 "$p" "$d/confirmation_score.py"
+"$p" "$d/check_final.py"
 ```
 
-The four group processes read disjoint DEV recordings. This [last fixed test](CONFIRM.md) combines the two forward implementations in a single ordinary life for each sensor and each of 72 other recordings. The [preflight](confirmation_check.json) verifies all seven answers on TRAIN including two 64-step renewals. The sensitivity computation resamples the original 24 walks under severe drift on their own and cannot replace the original decision. The final computation uses 100,000 resamplings of whole held-out walks, with the same rows across instruments and no cutoffs chosen per result.
+The four group processes read disjoint DEV recordings. This [last fixed test](CONFIRM.md) combines the two forward implementations in a single ordinary life for each sensor and each of 72 other recordings. The [preflight](confirmation_check.json) verifies all seven answers on TRAIN including two 64-step renewals. The additional [causal check](causal_check.py) changes the incoming image, depth and later movement on one TRAIN walk. The sensitivity computation resamples the original 24 walks under severe drift on their own and cannot replace the original decision. The final computation uses 100,000 resamplings of whole held-out walks, with the same rows across instruments and no cutoffs chosen per result.
+
+The last check recomputes means, per-walk wins and the decision from all 216 input files. It compares their recorded digests to the model, model inputs and source files retained in this working copy. The earlier history manifest records the linked reader weights but omitted the digest of its secondary calibration. I preserved [its constants at audit](linked_calibration.json) for a numerical check. A fresh fit or recompilation may change binary digests, so use a different directory for reruns.
 
 A separate recount of the completed exact-camera judge uses `"$p" "$d/reference_audit.py"` and its recorded inputs under `~/.cache/saccade_runs/20261227_ap16_mazes`. It does not run the judge or consume the accelerator.

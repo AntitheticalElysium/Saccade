@@ -1,8 +1,8 @@
 # Can Saccade learn geometry from fallible memories?
 
-**Yes for a useful spatial estimate. The stronger claim that Mamba already holds an independent map is unsupported.** In the exact-camera AP1.6, the sensory records contain much more object-specific geometry than we could recover from the public belief. Teaching a compact interpretation of those records improved return localization. A 48-number competing control retained almost all of that benefit. The real test of old relationships is more demanding than a location score.
+**Let the belief revise what an old view means for today's geometry. Keep the original observation.** I would add a small spatial state to the belief and let Mamba learn to use and update it. I would not ask the public belief to replace the archive, or assume the present Mamba already contains an independently usable layout.
 
-This is an isolated CPU study. Executed commands came from recorded walks. No recommended command or navigation label supervised the spatial rule. I neither changed a checkpoint nor launched GPU training. [Design and primary literature](DESIGN.md) · [Scope](PLAN.md) · [AW1.6 is reviewed separately](../20261228_aw16_review/REVIEW.md)
+[Forward pass](FORWARD.md) · [Biology and related models](DESIGN.md) · [Reproduction](REPRODUCE.md) · [Paired wall examples](passages.png) · [AW1.6 and dream controls](../20261228_aw16_review/CURRENT.md)
 
 ```text
                               slow weights
@@ -12,13 +12,24 @@ This is an isolated CPU study. Executed commands came from recorded walks. No re
                              ↓
                       projected evidence → forecast
 
- after the view  signed agreement with earlier observations
+ after the view  signed discrepancy with earlier views
                              ↓
                   update the active spatial estimate
                   append one unchanged record
 ```
 
 The most important distinction is **what depends on what**. Moving the camera can improve an old landmark's estimated bearing and distance. A single rigid camera motion cannot change the inferred distance between two landmarks. We tested both.
+
+**Decision from the final 72-walk check, §20.** At the last checkpoint with the published eye, interpreting positions and weighting evidence saved 12.15% under milder drift and 3.02% under severe drift in forecast error for returning places versus reliability weighting alone. Reliable motion matters much more than the choice between two ways to express a relative estimate. Against leaving accurate locations alone the gain reversed to a small cost of 0.44%. The first 24 walks and the other 72 are reported separately. [Predeclared comparison](CONFIRM.md) · [Confirmation scores](confirmation_results.json)
+
+### What the distinction buys us
+
+- **Evidence, §14.** In 56 pairs of simulated mazes with one wall changed and the same intervening walk, the trained world usually anticipated the change on returning. Nearly the entire effect came back by exchanging the spatial records alone.
+- **Interpretation, §§16–20.** Two estimates trained from measured relative motion change where an earlier observation belongs and how much it should count. The final experiment uses the fully trained world and its published eye. Each prediction is made before the new view, using the very same past in all seven alternatives.
+- **Understanding, §§4 and 9–13.** Once two objects disappeared, restoring reliable movement helped locate them relative to the observer. Reliable improvement in the distance between those objects did not replicate. Some of the old errors were observable from later overlaps. The learned correspondence often missed their direction.
+- **Where to put it, §§2, 3, 7 and 12.** I wrote geometric evidence into Mamba's actual carried matrices. A separate 48-number state did about as well and respected a change of reference axes more closely. It models an adjustment to the reported trajectory. Removing the original location records and making active state carry the trajectory itself lost too much precision.
+
+The experiments used isolated CPU processes and recorded actions. No recommended command or navigation label supervised spatial learning. Reliable relative motion and artificially degraded measurements provide the teaching comparison. The final world experiments have measured depth in real history. These are development diagnostics on recorded walks, without an end-to-end localization fine-tune, independent FINAL evaluation or learned navigation score. The [initial questions](PLAN.md) and individual follow-ups preserve unsuccessful tests. I left the source and checkpoints of the running projects untouched.
 
 ## 1. What the frozen world already represents
 
@@ -435,9 +446,57 @@ In the 24 terminal walks the original and the repeated computations matched both
 
 The two-date interpretation still beat weighting alone by 2.65% [0.43, 5.02] on severe long returns and 16.67% [9.96, 24.59] on milder ones. A comparable result from subtracting the current correction makes the update itself harder to justify. The remaining walks are the [separate fixed confirmation](CONFIRM.md).
 
+## 20. Did the better answer survive on other walks?
+
+**Yes. Advance a relative spatial estimate with uncertainty to a fine-tune.** Evidence for the exact update rule is weaker. The distinction that matters is whether we ask how one observation relates to another, and how precise the answer has to be to predict a particular part of the view.
+
+I used the 72 remaining DEV walks, 36 per maze size, completely separate from the 24 in §§18–19 for the terminal test. Earlier investigations had used these recordings. This is a replication of the intervention on the final checkpoint, not an untouched FINAL split. No refitting. The unit of resampling is a complete walk. All 100,000 draws pair the same observations and noise across treatments. The 95% intervals on other comparisons describe the pattern. They do not correct for all hypotheses considered in this investigation. [Prior decision](CONFIRM.md) · [Single-stream computation](confirmation.py) · [All results](confirmation_results.json) · [Scorer](confirmation_score.py)
+
+The published eye and the unaltered agent processed 65,642 steps per instrument. Relative to the accurate-motion tape, the looks changed on only 24 steps under poor motion and 14 under better motion. Within each instrument they are identical for all arms. The score averages the squared error of four blind draws. Eight moments per walk were selected for many returns before any forecast. The [independent judge](../20261223_maze_judge/panel.py#L121) requires at least five of nine surface samples in one view 65 or more steps back with no sample in the last 64. That yields 5,018 long-return cells. There are also 23,541 recent cells seen well within eight steps. The 46,656 total include all cells on these selected frames. The findings concern one-step latent prediction.
+
+### Primary result
+
+On poor motion the linked update reduced **recent** error by **3.91% [1.54, 6.62]** relative to the original single-date correction. It won 47/72 walks. With walks given equal weight the gain was 3.89%. Omitting any one walk gave 3.18–4.20%. Both sizes improved, by 3.67% and 4.17%. On **long returns** the difference in error was **−1.28% [−2.92, +0.05]**, inside the upper tolerance of +2%. That passes both parts. It establishes preservation on long returns against the first correction. It does not establish superiority there.
+
+### What was contributing?
+
+The four rightmost columns all use the same method for estimating whether a report should influence the forecast. “Centered” subtracts the estimate for today from the first method's answer. “Linked” learns an update to a difference between two dates. Each uses the same incoming body path and historical data. Lower error is better.
+
+| Mean latent error on long returns | As filed | Decline | Adjust only | Weight only | Single-date | Centered | Linked |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Poor motion | 0.16993 | 0.07450 | 0.13832 | 0.06940 | 0.06817 | 0.06750 | **0.06730** |
+| Better motion | 0.09245 | 0.06662 | 0.05042 | 0.04552 | 0.04018 | 0.04030 | **0.03998** |
+| Accurate motion | **0.01391** | 0.06389 | 0.01394 | 0.01394 | 0.01397 | 0.01397 | 0.01397 |
+
+| Change in error on long returns | Poor motion | Better motion | Accurate motion |
+|---|---:|---:|---:|
+| Unchanged read vs declining | +128.10% [106.11, 152.01] | +38.77% [17.73, 62.79] | −78.22% [−80.68, −75.63] |
+| Single-date with weighting vs declining | −8.49% [−10.69, −6.25] | −39.68% [−43.85, −35.23] | −78.14% [−80.60, −75.53] |
+| Single-date with weighting vs unchanged | −59.88% [−63.69, −55.68] | −56.53% [−62.84, −49.00] | +0.37% [0.01, 0.91] |
+| Single-date with weighting vs weighting alone | −1.77% [−3.25, −0.10] | −11.72% [−17.10, −5.91] | +0.20% [≈0, 0.67] |
+| Linked vs declining | −9.66% [−11.72, −7.70] | −39.98% [−44.35, −35.19] | −78.13% [−80.59, −75.52] |
+| **Linked vs weighting alone** | **−3.02% [−4.19, −1.95]** | **−12.15% [−16.35, −8.00]** | +0.27% [−0.01, 0.84] |
+| Linked vs unchanged | −60.39% [−64.14, −56.27] | −56.75% [−63.07, −49.31] | **+0.44% [0.03, 1.09]** |
+| Linked vs centered | −0.29% [−1.43, 1.11] | −0.79% [−3.47, 2.04] | +0.07% [−0.55, 0.75] |
+
+- **Evidence about where it belongs adds value.** Comparing with the same weighting method isolates the usefulness of changing a location, including the effect on candidate membership and weights. The linked reader beat weighting alone on 52/72 walks with poor motion, and 55/72 with better motion. The difference in gains was 9.13 percentage points [5.02, 13.27] in favor of better motion. It beat declining on 67 and 70 walks respectively. Under poor motion, adjusting without protecting against unreliable reports was still 85.66% worse than declining.
+- **We should respect relative geometry.** The centered control needs no additional fit. On recent cells it reduced error by 3.81% [1.65, 6.34] compared with the original when motion was poor. The linked update differed from centering by −0.10% [−0.83, +0.64] there and −3.03% [−4.75, −1.42] with better movement. A simpler read accounts for much of the gain. The evidence for insisting on the learned linked update is limited.
+- **These comparisons matter outside the long-return mask.** Across all cells on these frames, single-date adjustment and weighting changed error by +1.72% [−2.89, +8.07] versus declining under poor motion, while centering reduced it by 4.72% [3.03, 6.39] and linking reduced it by 5.30% [3.66, 6.90]. With better motion the linked reduction was 18.64% [12.91, 23.93]. Against weighting alone it saved 3.08% [2.03, 4.25] and 13.99% [10.31, 17.60] across all selected cells.
+- **Cost remains.** On accurate motion linking added 0.31% [0.02, 0.71] to all-cell error versus ordinary filing. Even with the better noisy instrument and linking, long-return error remained about 2.9 times ordinary accurate-camera error. Leave the exact-camera branch intact as the reference.
+
+### Decision for Saccade
+
+Keep the observation, including its local measurements. Maintain a compact, revisable estimate of the relationship between views **inside the agent's belief**. Let the visual reader and the eventual motor express different questions in that common frame. Pair this with uncertainty in the projection relative to the detail being requested. I would start with the simple centered interpretation as a control for a learned update. If the more general Mamba state contributes, it must demonstrate that against the small geometric state. In particular, spend capacity on correspondence and orientation before expanding the archive or adding a planner to a position head.
+
+The current [lookup cannot train a new address from the image loss alone](FORWARD.md#how-a-belief-could-learn-to-do-this). Keep pose teaching on measured relative movement and investigate a continuous match between observed views for video. No matched result here says that video alone, joint training, self-generated history, an actor, or a different instrument would produce these scores. The unanswered question is whether **new** information can repair the **mutual** geometry of two unchanged hidden places. A return prediction can improve without that happening.
+
+**Verification.** I recomputed every mean and the main contrasts and counts from the 216 raw files, checked the episode split, code, weights, role order, eye and source digests, and recovered 6,928 long returns across the two separate terminal panels. The two legacy implementations and the shared seven-arm runner agreed exactly on their control steps. On a real TRAIN sequence I changed the target view, ranges and subsequent measured movement. At all four tested updates the state available to the current question, the prefix used to estimate reliability and every displacement remained identical. The estimate at the next step moved materially on three of the four. The first update had negligible effect. [Timing check](causal_check.py) · [Values](causal_check.json) · [Recount](check_final.py) · [Coverage](check_final.json) · [Reproduction](REPRODUCE.md)
+
+Three earlier CPU workers stopped unexpectedly. Their cause was not established. I resumed unfinished work and checked coverage before reporting. No accelerator jobs or training packages were changed.
+
 ## Cross-check of the separate AP1.6 readings
 
-I checked [Claude's results at 4df04d6e](../20261227_ap16_mazes/RESULTS.md) against the saved forecasts. This comparison uses exact pose, measured depth, a fixed **uniform** fixation tape in [the standard judge](../20261225_grown_together/judge.py), the monitor-trained color readout and the average over corruption levels. It is distinct from the terminal intervention above, which uses the published eye, a genuine prior and latent error.
+I checked Claude's original results at 4df04d6e against the saved forecasts. [The updated report at d9c1b9e1](../20261227_ap16_mazes/RESULTS.md) now includes the pooled denominator from this check. This comparison uses exact pose, measured depth, a fixed **uniform** fixation tape in [the standard judge](../20261225_grown_together/judge.py), the monitor-trained color readout and the average over corruption levels. It is distinct from the terminal intervention above, which uses the published eye, a genuine prior and latent error.
 
 - The reported ratio **0.966** is for the **8,165** sites the judge labels “out of view.” The same judge keeps **3,184** more long-unseen sites whose best earlier view was at least 30° away as a different group. Over **all 11,349** long-return sites on the same 96 mazes, AP1.6's color error divided by its predecessor's is **0.9699 [0.9408, 0.9983]**. For the view drawn from zero target signal the ratio is **0.9805 [0.9369, 1.0242]**. Both pass the planned 1.05 tolerance. Only the first interval establishes a reduction. The recent ratio is 0.9573 [0.9516, 0.9632].
 - Withholding the spatial read in that computation multiplied pooled long-return error by **3.85** [3.52, 4.18], compared to 4.36 for the similar-angle portion and 2.75 for other angles. In contrast, making all three of Mamba's ordinary queries return nothing changed the color-error ratio to 1.00029 [0.99959, 1.00106] on the 6,928 long-return cells selected for the rounds study. The latter still has the already-written archive for the denoiser. This tests the contribution of those readouts with that path intact.

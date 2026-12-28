@@ -17,6 +17,7 @@ HERE.mkdir(exist_ok=True)
 
 def change(pose, g, condition):
     # Three starts per walk. One random later change in level per condition.
+    condition = condition.removeprefix("switch_from_")
     trajectories = []
     for j, p in enumerate(pose.astype("float64")):
         r = np.random.default_rng([973, g, j])
@@ -50,7 +51,11 @@ def prepare():
         local = []
         for kind in CONDITIONS:
             with patch.object(W, "perceived", change):
-                z = TD.pack(g, p, kind, dist)
+                z = TD.pack(g, p, "switch_from_" + kind, dist)
+            if kind == "clean":
+                cuts = np.array([np.random.default_rng([973, g, j]).integers(200, 801) for j in range(24)])
+                assert abs(z["y"][TD.FOLLOW[None, :] <= cuts[:, None]]).max() < 0.0001
+                assert abs(z["y"][TD.FOLLOW[None, :] > cuts[:, None]]).max() > 0.005
             new.append(z)
             pose = change(p["pose"], g, kind)
             seen = []

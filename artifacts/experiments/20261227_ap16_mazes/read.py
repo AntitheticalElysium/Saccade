@@ -245,6 +245,8 @@ def facts(g, j, kept={}):
 
 
 def load(path):
+    if J.DEV.type == "cuda":
+        TR.pin_kernels()                                                 # (or Mamba's kernel would choose its settings anew at each start, and round differently)
     ck = torch.load(path, weights_only=False, map_location="cpu", mmap=True)
     model = M.M0(ck["cfg"]).to(J.DEV).eval().requires_grad_(False)
     model.load_state_dict(ck["model"])

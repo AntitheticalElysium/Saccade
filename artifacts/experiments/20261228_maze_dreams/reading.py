@@ -118,7 +118,8 @@ def follow(model, cfg, eps, seed, starts, steps, kinds):
 
 
 def read(how, checkpoint, to, few=None, beside=48):
-    from dream import D, M, torch
+    from dream import D, M, TR, torch
+    TR.pin_kernels()                                                     # (two readings then agree to the last bit)
     ck, plan, tic, saved = torch.load(checkpoint, weights_only=False, map_location="cpu", mmap=True), PLANS[how], time.time(), []
     model = M.M0(ck["cfg"]).to("cuda").eval().requires_grad_(False)
     model.load_state_dict(ck["model"])

@@ -77,7 +77,7 @@ def answer(model, cfg, p, few=None):
     by = {D.episode_fields(e)["episode_id"]: e for s in ("dev", "final", "turns") for e in split[s]}
     mazes, forked = [by[f"maze-v2:{g}:{j}"] for g, j in p["mazes"]], "move_maze" in p
     blank = lambda key, *shape: np.full((len(p[f"{key}_maze"]), *shape), np.nan, np.float32)
-    out = {"recall": blank("cell", 4), "recall_drawn": blank("cell", 4), "distance": blank("cell", 2), **({"move": blank("move", 6, 3), "draw": blank("draw", 6, 6)} if forked else {})}
+    out = {"recall": blank("cell", 4), "distance": blank("cell", 2), **({"move": blank("move", 6, 3), "draw": blank("draw", 6, 6)} if forked else {})}
     embed, embs = model.belief.percept_embed, []
     model.belief.percept_embed = lambda *a: embs.append(embed(*a)) or embs[-1]
     fill, seeded = lambda v, n: torch.full((n,), v, device=J.DEV), lambda s: torch.Generator(J.DEV).manual_seed(int(s))
@@ -102,10 +102,10 @@ def answer(model, cfg, p, few=None):
                         z, s = ask.noised(view, torch.arange(k, device=J.DEV).float().repeat(f), seeded(t[0]), same=k)
                         x, _ = ask(view, z, M.shortcut_code(s.long(), ask.e, k), store, fill(0, f * k), fill(world, f * k))
                         out["recall"][r, a] = (x.unflatten(0, (f, k)) - true[:, None]).square().mean((1, -1)).cpu().numpy()
-                        x = ask.draw(ask.window(fill(0, f), t), seeded(t[0]), store, fill(0, f), fill(world, f))
-                        out["recall_drawn"][r, a] = (x - true).square().mean(-1).cpu().numpy()
-                        if a == 0:
-                            out["distance"][r] = torch.stack([model.distance(q).float() - SP.point(c["position"][0, t])[..., 3].log() for q in (true, x)], -1).cpu().numpy()
+                for r in np.array_split(rows, max(1, len(rows) // 16)):                                   # --- distance: read from the real view, and from one drawn from pure noise
+                    t = torch.as_tensor(p["cell_t"][r[:, 0]].astype(np.int64), device=J.DEV)
+                    x = ask.draw(ask.window(fill(0, len(t)), t), seeded(t[0]), st, fill(0, len(t)), fill(1, len(t)))
+                    out["distance"][r] = torch.stack([model.distance(q).float() - SP.point(c["position"][0, t])[..., 3].log() for q in (w["P"].p[0, t].float(), x)], -1).cpu().numpy()
                 if not forked:
                     continue
                 rows, code = on("move"), model.movement                                                   # --- move: where each command leads
@@ -121,12 +121,14 @@ def answer(model, cfg, p, few=None):
                 with np.load(RAW / f"raw-{g:05d}.npz") as raw:                                            # --- draw: the picture after each, where the motion just foreseen leads
                     pictures = raw[f"{j}_fork_drawn_image"][np.searchsorted(raw[f"{j}_fork_drawn"], p["draw_fork"][rows])]
                     raw = {f"{j}_{q}": raw[f"{j}_{q}"] for q in ("rot", "cam")}
-                for i, r in enumerate(rows):
-                    t = int(p["draw_t"][r])
-                    view = ask.window(fill(0, 6), fill(t + 1, 6), belief=after[i], position=torch.as_tensor(where(raw, j, t, out["move"][at[t]].astype(np.float64)), device=J.DEV), action=torch.arange(6, device=J.DEV))
-                    x = ask.draw(view, seeded(t), st, fill(0, 6), fill(1, 6), same=6)
-                    true = model.perception.periphery(torch.as_tensor(pictures[i], device=J.DEV)[:, None])[0][:, 0].float()
-                    out["draw"][r] = (x[:, None] - true[None]).square().mean((-1, -2)).cpu().numpy()
+                for i in np.array_split(np.arange(len(rows)), max(1, len(rows) // 8)):
+                    t = [int(q) for q in p["draw_t"][rows[i]]]
+                    there = np.concatenate([where(raw, j, q, out["move"][at[q]].astype(np.float64)) for q in t])
+                    view = ask.window(fill(0, 6 * len(t)), torch.tensor(t, device=J.DEV).repeat_interleave(6) + 1, belief=after[i].flatten(0, 1), position=torch.as_tensor(there, device=J.DEV),
+                                      action=torch.arange(6, device=J.DEV).repeat(len(t)))
+                    x = ask.draw(view, seeded(t[0]), st, fill(0, 6 * len(t)), fill(1, 6 * len(t)), same=6).unflatten(0, (len(t), 6))
+                    true = model.perception.periphery(torch.as_tensor(pictures[i], device=J.DEV).flatten(0, 1)[:, None])[0][:, 0].float().unflatten(0, (len(t), 6))
+                    out["draw"][rows[i]] = (x[:, :, None] - true[:, None]).square().mean((-1, -2)).cpu().numpy()
             print(f"mazes {n + 2}/{len(mazes)}, {time.time() - tic:.0f} s", flush=True)
     return out
 

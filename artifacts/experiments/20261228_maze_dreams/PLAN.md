@@ -21,7 +21,7 @@ the command ─► MOVE      the body's motion is drawn from the movement head, 
 ```
 
 - **A dream writes only in its own copies** of the memory, the belief, the record and the last frames ([AGENT.md](../../../saccade/design/AGENT.md), decision 2). Everything is carried from the maze's first step, never rebuilt.
-- **It looks anywhere,** as in every judge of these mazes so far. AP1.6's eye hasn't passed its test yet.
+- **It looks anywhere,** as in every judge of these mazes so far. AP1.6's eye passed its test only at the end of the training; AL1's dreams would use it.
 
 ## What is read, on the 96 held-out mazes
 

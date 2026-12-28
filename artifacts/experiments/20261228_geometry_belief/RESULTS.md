@@ -1,0 +1,133 @@
+# Can Saccade learn geometry from fallible memories?
+
+**Yes for a useful spatial estimate. The stronger claim that Mamba already holds an independent map is unsupported.** In the exact-camera AP1.6, the sensory records contain much more object-specific geometry than we could recover from the public belief. Teaching a compact interpretation of those records improved return localization. A 48-number competing control retained almost all of that benefit. The real test of old relationships is more demanding than a location score.
+
+This is an isolated CPU study. No checkpoint was changed, no expert command or navigation label trained the spatial rule, and no GPU training was launched. [Design and primary literature](DESIGN.md) · [Scope](PLAN.md) · [AW1.6 is reviewed separately](../20261228_aw16_review/REVIEW.md)
+
+```text
+                              slow weights
+                      learn from many journeys
+                                ↓
+ before a view   original report s + the present belief's interpretation
+                             ↓
+                      projected evidence → forecast
+
+ after the view  signed agreement with earlier observations
+                             ↓
+                  update the active spatial estimate
+                  append one unchanged record
+```
+
+The most important distinction is **what depends on what**. Moving the camera can improve an old landmark's estimated bearing and distance. A single rigid camera motion cannot change the inferred distance between two landmarks. We tested both.
+
+## 1. What the frozen world already represents
+
+The numbered 20% snapshot has 5.12M frames, three rounds of moment retrieval and an unqualified eye. I fixed one uniform gaze tape per trajectory. The CPU implementation follows [the exact staged package](../20261227_ap16_mazes/arm/maze/saccade/model.py), with the unrounded reference recurrence. I replayed 240 TRAIN walks, held 24 other TRAIN walks for stopping, and evaluated 96 DEV walks. Two probe fits. The same observations were used in each comparison. Neither a motion sensor nor the sensory record is the whole belief.
+
+**Address intervention.** I changed the archived camera geometry while holding the visual observations and measured body steps fixed. Maximum camera perturbations were 15.58 and 24.48 m. All sampled Mamba outputs were unchanged, including the pre-command state. The current code gives Mamba the movement and remembered moment, without the coordinates used by the spatial reader. A command edit affects subsequent predictions and leaves the earlier prefix untouched. Replaying the allowed moment keys reproduced the belief exactly. [Implementation](native.py) · [Values](inert.json)
+
+| Information given to a diagnostic | Motion 8 back, m ↓ | Motion 64 back, m ↓ | Long-invisible non-goal bearing error ↓ | Correct non-goal assignment ↑ |
+|---|---:|---:|---:|---:|
+| One observation, body and instruction | 0.87 | 9.75 | 77.0° | 50.3% |
+| Public belief | 0.66 | 9.49 | 79.7° | 50.0% |
+| Internal matrix sketch | 0.36 | 5.83 | 67.6° | 51.9% |
+| Same sketch, external recollection off | 0.36 | 5.78 | 67.8° | 50.2% |
+| Fresh mixers, trained sensory inputs, recollection off | 0.40 | 4.93 | 65.0° | 50.3% |
+| Measured path, goals and reward history, no images | 0.20 | 1.05 | 44.1° | 54.7% |
+| Supervised recognition on the stored codes, range and motion | — | — | 1.1° | 100.0% |
+
+The internal sketch is a fixed random projection of the six recurrent matrices, in their current rotation frames. It is 1,152 numbers. Down-projecting it to the public belief's 256 numbers raises 64-step position error to 8.62 m. Fresh mixers share the trained input projections. Their performance means recurrence and probe capacity alone explain some impressive readings. The no-picture control already has the past steps composed in the current body frame. It can exploit the geometry of the recorded behavior and the history of requests. It is a shortcut check. The learned agent never receives this precomputation.
+
+The bearing test uses 17,018 non-goal items. The assignment test uses 5,979 pairs in 74 walks after excluding the goal. Both objects had a prior sighting of at least 25 pixels, were entirely absent for at least 65 steps, and were separated by at least 60 degrees. Given two predicted directions, does the correct allocation to the two actual directions beat the reverse? The public belief gave 49.98% [48.71, 51.24]. The sketch gave 51.92% [50.29, 53.61]. With the task below this small edge is unconvincing as evidence of object identity. The sketch also helped with nearby occluded geometry. For older rear walls sampled by sparse rays, even a one-frame reader beat it in log loss, and the most conservative 65-step frustum subset has only 118 eligible tiles. [Survey](survey.py) · [Decoder](decode.py) · [Inner-state check](inside.py) · [Trajectory controls](trajectory.py) · [Full tables](native2_plus.json)
+
+**Swap the two objects.** I reran the actual simulator in the software renderer, exchanging only the target materials in the old views. I checked poses, physical commands, rewards and factual renders. When the original episode had requested one of the objects, the prompt color was changed to keep that goal attached to the original physical object. On the primary subset neither color had ever been requested. Nothing else differs there. Of 1,374 possible paired times, 1,361 survived an exact identity check on the last 65 rendered images. The strict subset has 404 paired times across 24 walks. The probe never fitted an exchanged example.
+
+A preference that follows the identity must reverse when the colors are exchanged. Average accuracy across both versions was 50.00% for the output, 49.94% for the sketch, and 99.38% [98.34, 100] for the supervised recognition control. Getting **both** versions right happened about 0.37% of the time for either recurrent readout versus 98.76% for the control. This control uses a diagnostic learned color detector, every stored peripheral code and lighting code, nominal ranges, and integrated local motion. It tests recoverability with identity access supplied. This is neither AP1.6's native object reader nor an AW1 motor result. [Panel](panel.py) · [Rendering](recolour.py) · [Replays](twins.py) · [Paired analysis](paired_state.py) · [Detection check](twins_positive.py) · [Results](material.json)
+
+## 2. Can an active state reconcile conflicting old evidence?
+
+I selected 3,400 real return moments with two supplied older cameras that shared visible structure with the new view. I displaced each old camera independently by about half a meter per axis and kept heading correct. The matching signal is computed from the damaged positions and the two sets of camera measurements. It receives no correct match label. The **selection** of two useful views is a substantial advantage. The teacher can compute the desired displacement from the trusted recorded motion. We held some rays out of the comparison and tested what happened to their associated addresses.
+
+| Where the answer comes from, 8 steps later unless immediate | Mean error with measured range | With range learned from RGB |
+|---|---:|---:|
+| Trust the original file | 62.7 cm | 62.7 cm |
+| Small learned comparison, immediately available | 31.1 cm | 41.3 cm |
+| One present shift from the public belief | 51.1 cm | 54.2 cm |
+| Per-source shift from the public belief | 46.5 cm | 51.0 cm |
+| Whole location from the public belief, coordinates hidden at query | 97.0 cm | 99.2 cm |
+| Per-source shift in the protected matrix | 35.3 cm | 44.0 cm |
+| Whole location in the protected matrix | 62.7 cm | 66.7 cm |
+| Whole location with cue overlap accounted for | 46.6 cm | 51.3 cm |
+
+**Why we rejected the first success.** Optimizing the last mixer for geometry alone moved the public belief by more than its original norm and raised next-reward loss by about 3 nats. An agent suffering that change could not use the result. Freezing all AP1.6 weights and teaching a narrow write into the actual recurrent matrix reduced relative public-state movement to 0.044% in the measured-range conditional case. The mean forecast loss there moved from 0.00411493 to 0.00411511 nats, on a panel with 47 immediate rewards. The camera sequence and the lower activations were fixed for this intervention. This measured the local computation. Full feedback is a separate experiment. [Plan](INTERPRETATION.md) · [Calibration](immediate.json) · [Failed adaptation](binding.json) · [Protected update](CARRY.md) · [Scores](carrier.json)
+
+**What is really in the state?** Four heads each have a 64 by 64 matrix in the last mixer. For each head a pair of orthonormal learned bases reads a small area as a 2 by 24 array. A write takes the product of a projected discrepancy with the old sensory cue and adds it in these same directions. We also tested updating by what the fresh estimate changes relative to the current response. The ordinary state dynamics still act on what was written. No extra copy of the current world is needed for the inference step. Under fixed lower inputs, the increment's contribution to the state can be computed exactly by superposition. A literal replay through the mixer checked this computation. Its training shortcut never enters the live readout.
+
+- The **conditional** reader returns a change to apply to the old file, with 35.3 cm [34.6, 36.0] error at eight steps. With no comparison, error returns to 62.7 cm. Binding the comparison to the wrong cue produces 72.5 cm error. Supplying the view of a different physical maze is worse at 74.2 cm. Removing the comparison for just one observation changes that answer by 42 cm and its companion by 10 cm. The interpretation changes relative geometry. The average absolute distance error between two old cameras drops by 21.6 cm [20.5, 22.7], which no shared rigid motion could accomplish.
+- The **direct** reader gets the two proposed coordinates and signed comparisons *at update time*, then must hold their relationship in one state. At read time it gets the old cue and no coordinate. Similar simultaneous questions interfere. Correcting for cue overlap with a regularized two-by-two solve improves that read by 16.1 cm, and by 39.5 cm when absolute cue cosine exceeds 0.3. The gain vanishes for nearly orthogonal cues. This control changes the write, not the old observation. It lowers inter-camera distance error by 8.3 cm [6.2, 10.3]. The conditional version benefits too, reaching 32.2 cm. [Computation](overlap.py) · [Results](overlap.json)
+- Neither assay says that the correct old key would be discovered from an arbitrary question. The direct read addresses an old camera in the reference frame of the observation that supplied the evidence. The result does not mean a color prompt alone retrieves that location.
+
+## 3. Is a cue based on appearance the right cue for geometric error?
+
+The controlled transfer initially failed on continuous walks. The old cameras now have to be selected from the noisy trajectory, by camera separation and viewing direction. No one supplies a matched earlier visit. Under the poor instrument and learned ranges, the selected cameras' average position error fell from 1.34 m to 1.21 m. The independent old-cell score only rose 0.22 points [−0.60, +1.06]. Simply adding every discrepancy on every step lost 8.96 points. The same visual content can recur at dates with unrelated errors in pose. Consecutive observations of different content can share nearly the same error.
+
+**Change the question.** Preserve the same sensory evidence and let the old observation's time inform the current interpretation. The rule is taught through the relative motion between cameras on the actual recorded path. It sees neither an object name nor the correct target cell. It learns which comparisons to trust and how far they affect other moments. It updates on real observations only. Even a correct clock cannot tell where a wall is. It is the association of time with the signed discrepancy learned from actual views that matters.
+
+The independent DEV panel has 11,349 surface returns. The reference geometry can put an earlier ray within 25 cm and in the right cell for 9,944 of them. We use that fixed denominator, choosing the latest qualifying source, and ask before the new view can inform the state. The nominal fixed-extrinsic planar replay missed five of those at cell boundaries; all five remain in the denominator. No gate uses the true correspondence. [Walk plan](WALK.md) · [First failure](walk.json) · [Projection check](projection_check.json) · [Revised comparison](RELIABILITY.md)
+
+| DEV, range estimated from images | Filed positions | One shift for the whole past | Adjust by visual similarity | Adjust by time | Time with calibrated trust |
+|---|---:|---:|---:|---:|---:|
+| Poor odometry | 17.81% | 19.92% | 17.54% | 22.15% | 22.08% |
+| Better odometry | 39.10% | 43.11% | 38.29% | 47.53% | 47.10% |
+| Accurate motion | 71.67% | 68.80% | 70.43% | 67.72% | 71.25% |
+
+Time versus one common shift gained 2.24 points [1.11, 3.39] under poor odometry. That is a paired difference on the same records. In two fits the emphasis went to the long-lived recurrent head. Corrections reached records that never received a direct update. This is a small learned estimate of errors along a trajectory. It is not an entire reconstructed maze.
+
+**The host comparison changed my recommendation.** An alternative with 48 evolving numbers, the same signed evidence and timing rule and a fixed per-step discount taken from TRAIN (0.98706) scored 22.04%. Its difference from the in-layer version was −0.12 points [−0.33, +0.09]. Removing ordinary Mamba activity from the estimate made little difference. Permuting the time labels consistently at both write and read preserved identity but broke the neighborhood structure. It fell to 18.86%. Removing discount without refitting scored 20.07%. [Fitted models](confidence.json) · [Interventions](attribution.json) · [Causal equality](confidence_check.json)
+
+**Generality within this simulator.** For the calibrated time read versus original filing, the first 48 other probe walks yielded +3.53 points under poor odometry, +5.24 under better odometry and −0.48 with accurate motion. On a separate 48 walks with frequent full turns the corresponding figures were +4.01, +8.54 and −0.21. These came from 4,864 and 4,967 eligible rays respectively. The calibration had been chosen on a separate TRAIN subset and was carried unchanged. Its ten coefficients use the proposed shift, strength of the spatial state, and running statistics of the comparisons. With the same numerical fitting, using only the instantaneous signals cost 1.39 points on accurate DEV motion instead of 0.42. An earlier poorly scaled optimization also understated what the simpler read could do. [Calibration](TRUST.md) · [DEV](trust_dev.json) · [Probe](trust_probe.json) · [Turning](trust_turns.json)
+
+## 4. The test closest to the original question
+
+Hold the old sensory reports fixed. Stop using a landmark once it disappears. Can observations of *other* places make its location more accurate? The diagnostic vision reader supplies identity. A comparison is isolated if no old camera selected during that interval contained even one pixel of the item. This selection is made by the judge. The learned correction has no access to it.
+
+Under poor movement and estimated ranges, 9,231 isolated questions on DEV gave 1.589 m error when the estimate at disappearance was held and 1.526 m after later evidence. That is a 6.4 cm gain [3.7, 9.1]. The same question expressed in angle had an unresolved gain. It is possible to give a better answer just by improving the estimate of self. [Hidden conditions](HIDDEN.md) · [Measurements](hidden.json)
+
+**Make the test invariant to a shift of self.** I modified the question to use the difference between the two dates' codes. In the raw field this enforces reversibility and additive consistency of relative translations at a fixed belief. Each observation now constrains both ends of a journey. This is the geometric form of the test. A later nonlinear reliability multiplier need not preserve the algebra exactly. I also gave the field the option of persisting independently of ordinary decay. Four matched fits per seed isolate the two choices. [Two-endpoint design](RELATION.md) · [Results](relation_dev.json)
+
+| Poor motion and estimated ranges | Distance error in original reports | Error when both gone | Error after further experience |
+|---|---:|---:|---:|
+| DEV, 9,397 questions | 1.046 m | 0.927 m | 0.889 m |
+| Other walks, 8,872 questions | 0.987 m | 0.879 m | 0.885 m |
+
+The rows use the persistent two-date estimate. On DEV it improved separation by 3.8 cm after both disappeared. In the strict subset where no later comparison opened either landmark's images, +7.2 cm [3.2, 11.4]. Neither finding replicated on the other walks. The latter result became −3.1 cm [−7.4, +1.1]. The broader replication gave −0.6 cm [−3.1, +2.0]. One question per pair and gap gave +0.9 cm [−0.5, +2.4]. Letting only the clock change did not explain the difference. The extra walks still show an improvement of 10.2 cm [4.5, 16.0] relative to the uncorrected reports. Much of that benefit was available by disappearance. [Follow-up plan](TRANSFER_HIDDEN.md) · [DEV](landmarks_dev.json) · [Other walks](landmarks_both.json)
+
+**What if only the later motion becomes much more reliable?** I kept the motion, imagery, decisions and rewards identical up to a chosen boundary, then made subsequent displacement readings accurate for one branch. Neither landmark could reappear. Across 988 eligible queries in 48 contributing walks, the observer-relative error fell by 44 cm [15, 78] versus continuing the degraded motion. Inter-landmark distance error improved by 2 cm [−4, 7]. Relative to holding the interpretation at the boundary, the latter change was 1 cm [−7, 8]. Even a generous diagnostic that handed in correct translations at sufficiently overlapping comparisons gave a wide interval. These are repeated questions about 130 distinct within-walk pairs. They do not support a conclusion about an unlimited internal map. [Intervention](RESURVEY.md) · [Values](resurvey_all.json)
+
+## 5. Confidence should vary with the journey
+
+Three things changed in turn. First the agent learned a small confidence read. Second, we gave a motion estimator an interval to assess, with learning only through the predicted position. Third, we scored the **uncertainty of that same displacement**. Fitting the rest of the world longer was never part of these tests.
+
+**Unexpected change halfway.** The original calibrated read mostly respects a healthy odometer on walks which are healthy throughout. When a degraded sensor became accurate, it still intervened on 89% of the proposed change on average for pairs whose latest eligible source and return both occurred after recovery. Its error on those 1,705 opportunities increased the miss rate by 10.12 points [6.81, 13.49]. In the very same walks, on returns to *earlier* files, using the interpretation gained 5.07 points. Resetting the entire spatial estimate at the transition would discard useful information, even if the agent knew when to do it. [Controlled sensor change](instruments.json)
+
+**The smallest discriminating change.** Each real step contributes a learned nonnegative number from the reported motion, commanded action and local alignment of consecutive views. File its prefix sum. The difference between the totals at two times estimates how much uncertainty could have accumulated on just that part of the route. Nothing tells the agent which sensor it has or when it changes. A recent-only version has the same inputs, but estimates the whole interval's reliability from its most recent history. The first comparison used only the absolute error of predicted displacement. Changing the experience to include switches without changing the loss did little. Scoring a two-dimensional Student distribution on that same recorded movement trained the uncertainty much better. The scalar scale squared is an accumulated positive output plus a one-centimeter scale floor. It is an experimental assumption about the teaching measurement. [Exposure](EXPOSURE.md) · [Likelihood](PRECISION.md)
+
+| Training and read | Later-only change after sensor recovery, original 48 walks | Other 48 walks with earlier or later recovery |
+|---|---:|---:|
+| Original comparison history | −10.12 pp | −8.72 pp |
+| Interval, absolute error, stationary training streams | −8.71 pp | −7.06 pp |
+| Interval, absolute error, changing training streams | −7.92 pp | −6.32 pp |
+| Recent history, likelihood, changing streams | −5.81 pp | −3.43 pp |
+| Interval, likelihood, changing streams | −0.21 pp | +0.03 pp |
+
+These are changes in correct placement against the same unaltered filing, with estimated distances. The second panel had 1,559 such questions in 48 worlds. The same fitted rule still helped by 6.85 points on records that predated the switch. No record had to be overwritten or globally forgotten. The near-zero number means avoiding harm, not improving an already accurate trajectory. [First switches](density_change_sensor.json) · [Later check](density_change_extra.json) · [Stationary fit](density_stationary_extra.json) · [Exposure-only control](exposure_extra.json)
+
+**A major caveat.** The high discrimination was largely an artifact of the particular movement stream. The local body inputs almost perfectly identify the noisy instrument in this simulator. The image-only input has little discrimination. Repairing just the lateral component of the unreliable sensor reduced the average indicator from 1.89 to about 0.0001. The numerical scale is arbitrary. On patch-dependent scale changes without the usual random jitter the same rule gained only 1.94 points versus 7.71 for the history read. Pure angle drift is another weak point. A good uncertainty score can fit the wrong physical cause. [Faults](faults.json) · [Recognition](precision_dev.json)
+
+Dynamic weighting of heading cues has a biological precedent in [Fetsch et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3398428/). The animals received conflicting visual and vestibular cues of variable reliability. Input-dependent noise estimates are a known approach in [computer vision](https://proceedings.neurips.cc/paper/2017/hash/2650d6089a6d640c5e85b2b88265dc2b-Abstract.html). Neither establishes our scalar estimator, the corruption law, or an interval prefix sum as the brain's mechanism.
+
+## 6. How much fits at once?
+
+In the same 242 moments on 54 walks with at least eight eligible overlapping old cameras, the direct readout had 46, 65, 102 and 183 cm average error for one, two, four and eight old cameras when simultaneous cues were simply added. Accounting for overlap gave 47, 46, 47 and 47 cm. The interpretation retaining the original file needed 32 cm with eight. Only one moment supplied 16 valid earlier cameras. I would not give a 16-camera estimate on that evidence.
+
+This is a favorable, simultaneous, eight-step memory task with known cues, measured ranges and orientation, and intentionally disturbed translations. At 64 steps, the eight-camera direct error rose to 142 cm. The readout had been trained at delays four and eight. The failure is a warning against relying on it as a durable replacement for evidence. It is not a proven limit of a retrained system. [Capacity protocol](CAPACITY.md) · [Numbers](capacity.json)

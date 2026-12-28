@@ -4,7 +4,14 @@ import sys, json, time
 from pathlib import Path
 from unittest.mock import patch
 import torch, numpy as np
-import interval_fit as I, interval_eval as J, exposure as X
+import importlib.util
+
+_x = importlib.util.spec_from_file_location("geometry_exposure", Path(__file__).with_name("exposure.py"))
+X = importlib.util.module_from_spec(_x)
+_x.loader.exec_module(X)
+import interval_fit as I, interval_eval as J
+
+assert Path(X.__file__).resolve().parent == Path(__file__).resolve().parent
 from walk_data import E, ROOT
 from variants import replacement
 from scipy.stats import rankdata

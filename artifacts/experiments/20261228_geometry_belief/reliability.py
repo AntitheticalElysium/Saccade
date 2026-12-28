@@ -70,7 +70,7 @@ def fit():
                 [w], lr=1.0, max_iter=50, line_search_fn="strong_wolfe", tolerance_change=3e-8
             )
 
-            def closure():
+            def closure(data=data):
                 opt.zero_grad(set_to_none=True)
                 f = loss(w, data)
                 f.backward()

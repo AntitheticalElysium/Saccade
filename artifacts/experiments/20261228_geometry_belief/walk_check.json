@@ -1,0 +1,30 @@
+[
+ {
+  "rule": "add",
+  "seed": 120,
+  "max_abs": 1.71661376953125e-05,
+  "mean_relative_output_change": 0.006482100630135392,
+  "max_relative_output_change": 0.02603239193558693
+ },
+ {
+  "rule": "add",
+  "seed": 271,
+  "max_abs": 1.9073486328125e-05,
+  "mean_relative_output_change": 0.007543145347590326,
+  "max_relative_output_change": 0.026467081159353256
+ },
+ {
+  "rule": "delta",
+  "seed": 120,
+  "max_abs": 7.37607479095459e-06,
+  "mean_relative_output_change": 0.0011103877497807843,
+  "max_relative_output_change": 0.00518185505643487
+ },
+ {
+  "rule": "delta",
+  "seed": 271,
+  "max_abs": 5.245208740234375e-06,
+  "mean_relative_output_change": 0.0011057431258377618,
+  "max_relative_output_change": 0.005751327611505985
+ }
+]

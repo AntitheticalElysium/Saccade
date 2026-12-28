@@ -32,7 +32,7 @@ def lived(model, cfg, s, frames, dice, branches=lambda c, at: ()):
             den.place.settle(st, now, 1, model.outcome.surprise(cache[:, -1], now["reward"][:, 1], now["terminated"][:, 1]))
         state = dice.get_state()
         for block, name in (*branches(c, st.t - P), (c, None)):
-            dice.set_state(state)                                        # (the same draws for all of them)
+            dice.set_state(state), torch.manual_seed(st.t)               # (the same draws for all of them, and at every sitting: the world's own too, the noise in which it takes its notes: Codex)
             aside = []
             with TR.autocast(dev, cfg):
                 _, *after = TR.p1_losses(model, block, carry, cache.clone(), cfg, np.zeros(n, bool), 0, record, st, aside=aside)

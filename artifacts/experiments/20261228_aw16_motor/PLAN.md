@@ -1,6 +1,6 @@
 # AW1.6: the motor around the look, in the mazes
 
-**For:** the user and Codex. 28 December 2026, written before any result. **Nothing is launched:** AP1.6 is still training, and AW1.6 starts from its end. The code is written and tested on the processor, and [reviewed by Codex](../20261228_aw16_review/REVIEW.md), which reran every test.
+**For:** the user and Codex. 28 December 2026, written before any result. **Nothing is launched:** AP1.6 is still training, and AW1.6 starts from its end. The code is written and tested on the processor, and reviewed by Codex twice ([first](../20261228_aw16_review/REVIEW.md), [then the corrections](../20261228_aw16_review/FOLLOWUP.md)).
 
 > **What Codex's review changed** (the same afternoon)
 > - **The instruction's mark is a better one, and Codex's own:** right after a reward, nothing changes but the thing asked for. My first version could be passed by an agent that only heeds the *previous* instruction, since instructions rarely change (Codex: it would be right in 99% of the pairs), and its threshold came from another set of moments.
@@ -8,6 +8,7 @@
 > - **A round of its own games now belongs to the save that played it.** After a run that has gone back, a later motor's games could have taught an earlier one.
 > - **The launch takes its lock before it cleans up.**
 > - It recommends the agent's own games, and keeps the motor as it is.
+> - **Its second look found two more faults, both mended.** The exam compares two answers that should differ only by the instruction, but the noise in which the world takes its notes still differed too (1% of a real change of instruction). And a round of games whose files had gone missing could have passed for a whole one.
 
 ## What it is
 
@@ -83,12 +84,12 @@ Read once, at the end. `examine.py`: 96 recorded mazes that it never saw. `play.
 - **The lessons:** asked for what they were really asked, 48 recorded games give back their own rewards. AP1.6's order of mazes goes on, picture for picture. Stopped and started again, the same chunks follow.
 - **The trainer, whole:** it begins at an AP1's end, saves stage by stage, and takes in its own games once a round is complete. After a stop, everything the motor keeps comes back exactly, and the next update gives the same numbers to a millionth.
 - **Real play:** two mazes in the simulator, played and commented, come back as lessons that equal what the agent saw and did.
-- **The exam:** what stands beside each answer is the teacher's word at that moment. **The instruction alone:** the exam's passes answer as the living agent does, copied at that very moment (2 parts in 10,000 apart, when the two instructions differ by 15%).
+- **The exam:** what stands beside each answer is the teacher's word at that moment. Asked the same thing twice, with every noise on, it gives the same answer to the last bit. **The instruction alone:** the exam's passes answer as the living agent does, copied at that very moment (2 parts in 10,000 apart, when the two instructions differ by 15%).
 
 **With the speed-ups:** six of the tests pass as well with those of AP1.6's speed-ups that need no card (`AW16_FAST=1`), the rewritten loss among them. The others wait for the card.
 
-**Do the tests catch mistakes?** I planted nine, one at a time, and each made a test fail: the thought sees the glimpse, or starts from the corrected belief; the frame's own row can be remembered; left and right are swapped; the outcome of the present moment is known in it; in life, what came of a command is never
-filed; the lesson is the next frame's; the watcher draws from the world's random numbers; its lesson reaches the world's memory.
+**Do the tests catch mistakes?** I planted ten, one at a time, and each made a test fail: the thought sees the glimpse, or starts from the corrected belief; the frame's own row can be remembered; left and right are swapped; the outcome of the present moment is known in it; in life, what came of a command is never
+filed; the lesson is the next frame's; the watcher draws from the world's random numbers; its lesson reaches the world's memory; the world's noise is left to chance in the exam.
 
 **Does a walk asked again still give the answer away?** ([leak.py](leak.py)) No more than walls and habits do. When the thing must be remembered, the player's own next command is the teacher's word 35% of the time, as often as for a thing never seen (35%). Under the recorded instruction it was 40%.
 

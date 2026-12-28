@@ -104,17 +104,17 @@ def played(folder, last):
 
 def own_round(k):
     """Its own games: fresh mazes, half of each size, under commands drawn as it draws them. A round that this save has played, or has learned from, isn't played again."""
-    s, folder, last, tic = SET["own_games"], OWN / f"round-{k:02d}", BASE / "latest.pt", time.time()
+    s, folder, part, last, tic = SET["own_games"], OWN / f"round-{k:02d}", OWN / "playing", BASE / "latest.pt", time.time()
     if str(folder) in torch.load(last, map_location="cpu", weights_only=False, mmap=True)["streams"]["rounds"] or played(folder, last):
         return
-    shutil.rmtree(folder, ignore_errors=True)
+    shutil.rmtree(folder, ignore_errors=True), shutil.rmtree(part, ignore_errors=True)
     parts, mazes = made(last), [((9, 15)[i % 2], s["first_seed"] + 1000 * k + i) for i in range(s["games"])]
     games = play(Agent(*parts, len(mazes), s["steps"], s["first_seed"] + k), Simulators(mazes, s["workers"]), s["steps"])
-    folder.mkdir(parents=True, exist_ok=True)
-    torch.save({"episodes": [g["fields"] for g in games]}, folder / "games.pt"), torch.save([g["facts"] for g in games], folder / "facts.pt")
+    part.mkdir(parents=True)
+    torch.save({"episodes": [g["fields"] for g in games]}, part / "games.pt"), torch.save([g["facts"] for g in games], part / "facts.pt")
     r = reading(games)
-    (folder / "reading.json").write_text(json.dumps(r))
-    (folder / "manifest.json").write_text(json.dumps({"shards": [{"file": "games.pt"}], "actor": TR.file_sha256(last)}))      # last: a round without it isn't whole, and is played again
+    (part / "reading.json").write_text(json.dumps(r)), (part / "manifest.json").write_text(json.dumps({"shards": [{"file": "games.pt"}], "actor": TR.file_sha256(last)}))
+    part.rename(folder)                                                  # a round is there whole, or not at all
     print(f"round {k}: {np.mean([q['score'] for q in r]):.1f} rewards a game, like the teacher {100 * np.mean([q['like_teacher'] for q in r]):.0f}%, wavers {100 * np.mean([q['wavers'] for q in r]):.0f}%, "
           f"{time.time() - tic:.0f} s", flush=True)
 

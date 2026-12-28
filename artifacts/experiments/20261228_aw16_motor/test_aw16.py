@@ -588,6 +588,12 @@ def test_the_exam(cfg, world, watcher, monkeypatch):
         assert np.abs(q["own"][q["t"] > 20] - q["other"][q["t"] > 20]).max() > 1e-3 and np.array_equal(q["own"][q["t"] == 0], q["other"][q["t"] == 0])      # (with nothing yet to remember, the same)
     alone = EX.sit(parts, eps[:1], 1, 40)
     assert np.array_equal(alone["own"], alone["other"])
+    # nothing is left to chance: a block passed through three times, with the world's noise on, is answered three times the same to the last bit; and so is a sitting held again (Codex's control)
+    s, dice, said, fields = LE.Lessons(eps[:1], 1, P, 1, None, cfg["data"]["corpora"]), torch.Generator(DEV).manual_seed(1), {}, world.denoiser.place.fields
+    with torch.no_grad():
+        for _, seen, st, name in EX.lived(world, cfg, s, 40, dice, lambda c, at: ((c, "once"), (c, "twice"))):
+            said[name] = EX.answers(watcher.motor, fields, st, seen, {}, dice, cfg)
+    assert np.array_equal(said["once"], said["twice"]) and np.array_equal(said["once"], said[None]) and np.array_equal(alone["own"], EX.sit(parts, eps[:1], 1, 40)["own"])
     # a motor that is always right, and one that is right only with its own memories
     for q in z:
         q["own"] = 9. * (np.arange(6) == np.maximum(q["teach"], 0)[:, None])

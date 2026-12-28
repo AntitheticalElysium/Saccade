@@ -1,0 +1,41 @@
+--- a/artifacts/experiments/20261228_maze_dreams/dream.py
++++ b/artifacts/experiments/20261228_maze_dreams/dream.py
+@@ -102,7 +102,8 @@
+         self.c = c = dict(reward=reward[:, None].float(), terminated=self.one == 0, position=place[:, None], felt=torch.cat([SP.motion(place), asked], -1)[:, None], prev_action=self.command,
+                           first=(self.one == 1) & (t == 0), valid=self.one == 1, episode=self.one, world=self.one, fixation=x.fix)
+         came = m.outcome.surprise(self.foreseen, c["reward"], c["terminated"])
+-        if t:
++        # Under this intervention the last real row cannot acquire a dreamed outcome.
++        if t and not ("memory" in self.lived and st.t == self.closed):
+             den.place.settle(st, {k: c[k].expand(-1, 2) for k in ("reward", "terminated", "prev_action", "valid", "first")}, 1, came[:, 0])
+         if t % self.EVERY == 0 and "memory" not in self.lived:
+             self.carry = (*self.carry[:-1], m.belief.recollection.past(st))
+--- a/artifacts/experiments/20261228_maze_dreams/test_dream.py
++++ b/artifacts/experiments/20261228_maze_dreams/test_dream.py
+@@ -202,6 +202,26 @@
+         assert (gap < within(1e-5, .02)) == (len(lived) == 4)
+
+
++def test_frozen_boundary_after_the_window(world, two):
++    """The first dreamed outcome would settle the last real row. Test it after that row becomes readable."""
++    rec, life = two
++    branch, direct = life.fork(12, 1, DR.SOURCES), life.fork(12, 1)
++    stop = branch.closed
++    codes = branch.memory.codes[:, :stop].clone()
++    there = branch.memory.there[:, :stop].clone()
++    direct.act(on(rec.commands[:, 11]))
++    for t in range(12, 24):
++        branch.act(on(rec.commands[:, t - 1]))
++        direct.command, direct.memory.t = branch.command, branch.memory.t
++        branch.dice.manual_seed(t)
++        direct.dice.manual_seed(t)
++        guessed = branch.dream(on(rec.asked[:, 11]), camera=(*rec.camera(t), rec.motion(t)))["expected"]
++        one = direct.imagine(on(rec.places[:, t]))
++        assert torch.equal(branch.memory.codes[:, :stop], codes)
++        assert torch.equal(branch.memory.there[:, :stop], there)
++        assert float((guessed - one).abs().max()) < within(1e-5, .02)
++
++
+ def test_what_is_dreamt_can_be_doubted(world, two):
+     """Filed in doubt, a dreamt moment is worth what training gives to a pass from pure noise; a moment that was lived keeps what it was worth. All else is as in any dream."""
+     rec, life = two

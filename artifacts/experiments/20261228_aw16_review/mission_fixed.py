@@ -4,7 +4,7 @@ Only the recorder and the model are replaced. No physics or inference in this te
 from mission import SRC, HOME, origin
 from types import SimpleNamespace as Box
 from unittest.mock import patch
-import ast, sys, hashlib, json, numpy as np
+import ast, sys, hashlib, json, subprocess, numpy as np
 
 
 class A(np.ndarray):
@@ -104,7 +104,12 @@ def check(source):
 
 
 if __name__ == "__main__":
-    result = dict(historical=check(origin()), updated=check(SRC.read_bytes()))
+    # Subsequent experiments add other treatment arms. These counts apply only
+    # to the original comparison and its reviewed correction.
+    revision = subprocess.check_output(
+        ["git", "show", "9b37a450:" + str(SRC.relative_to(HOME.parents[2]))], cwd=HOME.parents[2]
+    )
+    result = dict(historical=check(origin()), updated=check(revision))
     assert result["historical"]["cases"]["published"]["later_instruction"] == 2000
     assert all(d["later_instruction"] == 0 for d in result["updated"]["cases"].values())
     (HOME / "mission_fixed.json").write_text(json.dumps(result, indent=1) + "\n")

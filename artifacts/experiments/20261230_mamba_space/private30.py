@@ -18,15 +18,24 @@ def rotate(x, phase):
 
 
 class Microscope:
-    def __init__(self, model):
+    def __init__(self, model, paired=False):
         self.net = model
+        self.paired = paired
+        self.calls = [0] * 6
         self.length = [0] * 6
         self.rows = [[] for _ in self.length]
         self.maximum = []
 
     def tap(self, k):
         def record(mod, args, output):
-            x, carry, seq = args
+            x, carry, seq, backend = args
+            assert backend is None
+            self.calls[k] += 1
+            # curve29 replays the 'fresh' control first. Only capture the original stream.
+            if self.paired and self.calls[k] % 2:
+                torch._assert_async((seq[:, 2] != seq[:, 0]).all(), "not a fresh control")
+                return
+            torch._assert_async((seq[:, 2] == seq[:, 0]).all(), "not the original stream")
             self.length[k] += x.shape[1] // 2
             if self.length[k] not in DATES:
                 return
@@ -58,7 +67,7 @@ class Microscope:
 def sample(model, head, arm, g, slots, mode, n=960, verify=False):
     tape = C.block([(g, k, mode, 28439) for k in slots], total=n + 1)
     cut = (C.section(tape[0], 0, C.P + n), C.section(tape[1], 0, n), tape[2][:, :n])
-    lens = Microscope(model)
+    lens = Microscope(model, paired=True)
     with lens.watch():
         hist = Q.without_drawing(model, head, arm, cut, ("fresh",))
     matrices, gap = lens.result()

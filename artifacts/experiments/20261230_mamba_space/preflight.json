@@ -1,0 +1,435 @@
+{
+ "arms": {
+  "warm": {
+   "initial": {
+    "mamba": [
+     4523524,
+     "c7655609fc9e00b7f52ad202e8ae1dbb0e14c3399eaa47d36724349fc6c73179"
+    ],
+    "head": [
+     50708,
+     "bc09b314035ef34c8af56dbd2c9cfce8740145f46d90621d54d8a7531a4e51a4"
+    ],
+    "sensor": [
+     0,
+     "64e332a51d8179e92b8df14f734025b7d93f69d6ecf6d73f73c24cffb6f030da"
+    ],
+    "world": [
+     0,
+     "93eac98aba7395e6afa1d70f91cbeacb566af0e1349935ebf0d4223c8478c0e7"
+    ]
+   },
+   "cells": 98304
+  },
+  "reset": {
+   "initial": {
+    "mamba": [
+     4523524,
+     "c994d94e33328a69887d0ef4547bef4e59ae10ed1d172084f2a2fbaab4acfe75"
+    ],
+    "head": [
+     50708,
+     "bc09b314035ef34c8af56dbd2c9cfce8740145f46d90621d54d8a7531a4e51a4"
+    ],
+    "sensor": [
+     0,
+     "64e332a51d8179e92b8df14f734025b7d93f69d6ecf6d73f73c24cffb6f030da"
+    ],
+    "world": [
+     0,
+     "93eac98aba7395e6afa1d70f91cbeacb566af0e1349935ebf0d4223c8478c0e7"
+    ]
+   },
+   "cells": 98304,
+   "end": {
+    "mamba": [
+     4523524,
+     "af6e40c3446350ae8b74cae2f521a97b922a2ad4ca054e917bb5cae9662fba3b"
+    ],
+    "head": [
+     50708,
+     "30ef9fef1dc9c8307cfbbfa351c8715a1af6f91eed94ee3a67760153d7b00509"
+    ],
+    "sensor": [
+     0,
+     "64e332a51d8179e92b8df14f734025b7d93f69d6ecf6d73f73c24cffb6f030da"
+    ],
+    "world": [
+     0,
+     "93eac98aba7395e6afa1d70f91cbeacb566af0e1349935ebf0d4223c8478c0e7"
+    ]
+   },
+   "start": {
+    "g1": 0.007766028866171837,
+    "tsp": 0.04526148736476898,
+    "rec": 0.0032826752867549658,
+    "reward": 4.375614166259766,
+    "cont": 0.42885151505470276,
+    "cont_forecast": 0.45360666513442993,
+    "reward_forecast_1": 4.555819511413574,
+    "reward_forecast_2": 4.5890302658081055,
+    "reward_forecast_3": 4.5063090324401855,
+    "reward_forecast_4": 4.641536235809326,
+    "reward_forecast_5": 4.480087757110596,
+    "reward_forecast_6": 4.441347122192383,
+    "reward_forecast_7": 4.4031982421875,
+    "reward_forecast_8": 4.550413131713867,
+    "reward_forecast": 9.071807861328125,
+    "movement": 4.742855548858643,
+    "distance": 0.03653964027762413,
+    "noise": 11.661667823791504,
+    "space": -4.862222671508789,
+    "change": 0.0,
+    "scale": 0.00033773391623981297,
+    "size": 0.0,
+    "field": 0.0,
+    "lrms": 0.0,
+    "world_gradient": 10310.8876953125,
+    "head_gradient": 63.70412826538086
+   },
+   "terminal": {
+    "g1": 0.00638117641210556,
+    "tsp": 0.05745996534824371,
+    "rec": 0.0034405996557325125,
+    "reward": 3.997408866882324,
+    "cont": 0.3206857740879059,
+    "cont_forecast": 0.3447766900062561,
+    "reward_forecast_1": 4.199915409088135,
+    "reward_forecast_2": 4.335941791534424,
+    "reward_forecast_3": 4.293068885803223,
+    "reward_forecast_4": 4.2938032150268555,
+    "reward_forecast_5": 4.267086505889893,
+    "reward_forecast_6": 4.279736518859863,
+    "reward_forecast_7": 4.294489860534668,
+    "reward_forecast_8": 4.348029136657715,
+    "reward_forecast": 8.501652717590332,
+    "movement": 14.072916030883789,
+    "distance": 0.03954742103815079,
+    "noise": 13.092728614807129,
+    "space": -3.9149298667907715,
+    "change": 0.10563437640666962,
+    "scale": 0.00033487792825326324,
+    "size": 0.06822536140680313,
+    "field": 0.0376015231013298,
+    "lrms": 0.009901734068989754,
+    "world_gradient": 7964.62841796875,
+    "head_gradient": 11.655555725097656
+   },
+   "exact": true,
+   "gap": 0.0
+  },
+  "large": {
+   "initial": {
+    "mamba": [
+     4748548,
+     "26c52fc64e2e16f2de156b1235844ae7c8fdab912c3e9447f08f5bfa28f1dc2d"
+    ],
+    "head": [
+     50708,
+     "bc09b314035ef34c8af56dbd2c9cfce8740145f46d90621d54d8a7531a4e51a4"
+    ],
+    "sensor": [
+     0,
+     "64e332a51d8179e92b8df14f734025b7d93f69d6ecf6d73f73c24cffb6f030da"
+    ],
+    "world": [
+     0,
+     "93eac98aba7395e6afa1d70f91cbeacb566af0e1349935ebf0d4223c8478c0e7"
+    ]
+   },
+   "cells": 196608,
+   "end": {
+    "mamba": [
+     4748548,
+     "884abd36539c05c76326e2756121c2eca9702b06d11694ececda1d36b875a491"
+    ],
+    "head": [
+     50708,
+     "40cfc3c7331796bdd0f18b5b93f6a7d00317f1fed4f7877777047e3e975f740b"
+    ],
+    "sensor": [
+     0,
+     "64e332a51d8179e92b8df14f734025b7d93f69d6ecf6d73f73c24cffb6f030da"
+    ],
+    "world": [
+     0,
+     "93eac98aba7395e6afa1d70f91cbeacb566af0e1349935ebf0d4223c8478c0e7"
+    ]
+   },
+   "start": {
+    "g1": 0.007550728507339954,
+    "tsp": 0.051261916756629944,
+    "rec": 0.0032826752867549658,
+    "reward": 3.9498684406280518,
+    "cont": 0.35836145281791687,
+    "cont_forecast": 0.38080570101737976,
+    "reward_forecast_1": 4.147131443023682,
+    "reward_forecast_2": 4.283411026000977,
+    "reward_forecast_3": 4.235264301300049,
+    "reward_forecast_4": 4.186126708984375,
+    "reward_forecast_5": 4.0947265625,
+    "reward_forecast_6": 4.036821365356445,
+    "reward_forecast_7": 3.9571287631988525,
+    "reward_forecast_8": 4.0314226150512695,
+    "reward_forecast": 8.264974594116211,
+    "movement": 4.345172882080078,
+    "distance": 0.03653964027762413,
+    "noise": 12.129273414611816,
+    "space": -4.862222671508789,
+    "change": 0.0,
+    "scale": 0.00033773391623981297,
+    "size": 0.0,
+    "field": 0.0,
+    "lrms": 0.0,
+    "world_gradient": 12354.927734375,
+    "head_gradient": 23.54248046875
+   },
+   "terminal": {
+    "g1": 0.007056756876409054,
+    "tsp": 0.05551810935139656,
+    "rec": 0.0034405996557325125,
+    "reward": 3.182771682739258,
+    "cont": 0.19599339365959167,
+    "cont_forecast": 0.2189628630876541,
+    "reward_forecast_1": 3.441998243331909,
+    "reward_forecast_2": 3.62597393989563,
+    "reward_forecast_3": 3.564174175262451,
+    "reward_forecast_4": 3.4588820934295654,
+    "reward_forecast_5": 3.467881202697754,
+    "reward_forecast_6": 3.3995718955993652,
+    "reward_forecast_7": 3.3729453086853027,
+    "reward_forecast_8": 3.51228666305542,
+    "reward_forecast": 6.927957534790039,
+    "movement": 16.67710304260254,
+    "distance": 0.03954742103815079,
+    "noise": 12.781333923339844,
+    "space": -4.08889102935791,
+    "change": 0.07706232368946075,
+    "scale": 0.00033544955658726394,
+    "size": 0.05636880174279213,
+    "field": 0.02817177027463913,
+    "lrms": 0.009734041057527065,
+    "world_gradient": 8050.64599609375,
+    "head_gradient": 4.08571195602417
+   },
+   "exact": true,
+   "gap": 0.0
+  },
+  "young": {
+   "initial": {
+    "mamba": [
+     4523524,
+     "c994d94e33328a69887d0ef4547bef4e59ae10ed1d172084f2a2fbaab4acfe75"
+    ],
+    "head": [
+     50708,
+     "bc09b314035ef34c8af56dbd2c9cfce8740145f46d90621d54d8a7531a4e51a4"
+    ],
+    "sensor": [
+     366552,
+     "61479057df659ba43fa8494b89c806120567c65dd8f3f16896e1353c34b9b36f"
+    ],
+    "world": [
+     10301476,
+     "ee569d1c582b7dd95e183ae0f6b34405864ef0388067df0bd0746707d959b8fb"
+    ]
+   },
+   "cells": 98304,
+   "end": {
+    "mamba": [
+     4523524,
+     "3ddc456696386340e458a141a6c776529165f9d3129c3ca9a61a96ae45af5aeb"
+    ],
+    "head": [
+     50708,
+     "39ca98c256eeecf13e137a9779ddde7bf84ca2b6f1997945109f83faa2c8cf48"
+    ],
+    "sensor": [
+     366552,
+     "fb6bdeab78446766769184fff31f7ef9fe4a2c55cfde669f4bc5789b9723e7ee"
+    ],
+    "world": [
+     10301476,
+     "8a1bbbf44afb471fc1d9fb09dd2e4cbf2d744dab630432c0b44fa7cd99a8d5f5"
+    ]
+   },
+   "start": {
+    "g1": 0.20424112677574158,
+    "tsp": 0.2902162969112396,
+    "rec": 0.2893145680427551,
+    "reward": 5.47857141494751,
+    "cont": 0.6995529532432556,
+    "cont_forecast": 0.7032878398895264,
+    "reward_forecast_1": 5.482638359069824,
+    "reward_forecast_2": 5.529219627380371,
+    "reward_forecast_3": 5.543888092041016,
+    "reward_forecast_4": 5.455255031585693,
+    "reward_forecast_5": 5.571087837219238,
+    "reward_forecast_6": 5.512874603271484,
+    "reward_forecast_7": 5.573860168457031,
+    "reward_forecast_8": 5.587010383605957,
+    "reward_forecast": 11.021665573120117,
+    "movement": 12.525758743286133,
+    "distance": 7.110939979553223,
+    "noise": 11.748790740966797,
+    "space": -4.862222671508789,
+    "change": 0.0,
+    "scale": 0.00033773391623981297,
+    "size": 0.0,
+    "field": 0.0,
+    "lrms": 0.0,
+    "world_gradient": 11.675667762756348,
+    "head_gradient": 0.009986612014472485
+   },
+   "terminal": {
+    "g1": 0.2248411774635315,
+    "tsp": 0.2784198820590973,
+    "rec": 0.27775925397872925,
+    "reward": 5.458951950073242,
+    "cont": 0.696773111820221,
+    "cont_forecast": 0.7008740901947021,
+    "reward_forecast_1": 5.4680070877075195,
+    "reward_forecast_2": 5.555205821990967,
+    "reward_forecast_3": 5.561609745025635,
+    "reward_forecast_4": 5.452993392944336,
+    "reward_forecast_5": 5.585651397705078,
+    "reward_forecast_6": 5.504462242126465,
+    "reward_forecast_7": 5.569733619689941,
+    "reward_forecast_8": 5.5789947509765625,
+    "reward_forecast": 11.012100219726562,
+    "movement": 12.508810043334961,
+    "distance": 6.0753326416015625,
+    "noise": 12.05550479888916,
+    "space": -4.1301164627075195,
+    "change": 0.07566206902265549,
+    "scale": 0.00033362340764142573,
+    "size": 0.039912935346364975,
+    "field": 0.025312773883342743,
+    "lrms": 0.009867147542536259,
+    "world_gradient": 9.655685424804688,
+    "head_gradient": 0.2682230770587921
+   },
+   "exact": true,
+   "gap": 0.0
+  },
+  "youngjoint": {
+   "initial": {
+    "mamba": [
+     4523524,
+     "c994d94e33328a69887d0ef4547bef4e59ae10ed1d172084f2a2fbaab4acfe75"
+    ],
+    "head": [
+     50708,
+     "bc09b314035ef34c8af56dbd2c9cfce8740145f46d90621d54d8a7531a4e51a4"
+    ],
+    "sensor": [
+     366552,
+     "61479057df659ba43fa8494b89c806120567c65dd8f3f16896e1353c34b9b36f"
+    ],
+    "world": [
+     10301476,
+     "ee569d1c582b7dd95e183ae0f6b34405864ef0388067df0bd0746707d959b8fb"
+    ]
+   },
+   "cells": 98304,
+   "end": {
+    "mamba": [
+     4523524,
+     "515c7ea6ae69b31067e798a27f2e937a5dd3fb22b9ca1aa1534a2ff2a7a6bd54"
+    ],
+    "head": [
+     50708,
+     "0c18c8577404765a3c67cd1897b9d4a04907064f10ee39607a8888cd978bfac4"
+    ],
+    "sensor": [
+     366552,
+     "2c8960223eaee4bc78b45ccbf08d1eb5b16fe76abc974ec4bb66bb98009d87c2"
+    ],
+    "world": [
+     10301476,
+     "0f412b05d0cd3917873a9ccd8f8525fb49e4e5024f6afed14f0e59935d8b4d51"
+    ]
+   },
+   "start": {
+    "g1": 0.20424112677574158,
+    "tsp": 0.2902162969112396,
+    "rec": 0.2893145680427551,
+    "reward": 5.47857141494751,
+    "cont": 0.6995529532432556,
+    "cont_forecast": 0.7032878398895264,
+    "reward_forecast_1": 5.482638359069824,
+    "reward_forecast_2": 5.529219627380371,
+    "reward_forecast_3": 5.543888092041016,
+    "reward_forecast_4": 5.455255031585693,
+    "reward_forecast_5": 5.571087837219238,
+    "reward_forecast_6": 5.512874603271484,
+    "reward_forecast_7": 5.573860168457031,
+    "reward_forecast_8": 5.587010383605957,
+    "reward_forecast": 11.021665573120117,
+    "movement": 12.525758743286133,
+    "distance": 7.110939979553223,
+    "noise": 11.748790740966797,
+    "space": -4.862222671508789,
+    "change": 0.0,
+    "scale": 0.00033773391623981297,
+    "size": 0.0,
+    "field": 0.0,
+    "lrms": 0.0,
+    "world_gradient": 11.675667762756348,
+    "head_gradient": 0.010128595866262913
+   },
+   "terminal": {
+    "g1": 0.2248411327600479,
+    "tsp": 0.27842023968696594,
+    "rec": 0.27775922417640686,
+    "reward": 5.4589385986328125,
+    "cont": 0.69677734375,
+    "cont_forecast": 0.7008787393569946,
+    "reward_forecast_1": 5.46798849105835,
+    "reward_forecast_2": 5.555232524871826,
+    "reward_forecast_3": 5.561689376831055,
+    "reward_forecast_4": 5.453060626983643,
+    "reward_forecast_5": 5.585780620574951,
+    "reward_forecast_6": 5.504395961761475,
+    "reward_forecast_7": 5.569705963134766,
+    "reward_forecast_8": 5.579035758972168,
+    "reward_forecast": 11.012117385864258,
+    "movement": 12.508814811706543,
+    "distance": 6.075335502624512,
+    "noise": 12.05550479888916,
+    "space": -4.660906791687012,
+    "change": 0.0006337626837193966,
+    "scale": 0.0003334429347887635,
+    "size": 0.00012506036728154868,
+    "field": 0.0001392079284414649,
+    "lrms": 0.009863444603979588,
+    "world_gradient": 9.65194320678711,
+    "head_gradient": 0.006101339589804411
+   },
+   "exact": true,
+   "gap": 0.0
+  }
+ },
+ "gradients": {
+  "belief": 0.3596334457397461,
+  "encoder": 0.027655957266688347,
+  "outcome": 0.3755810558795929,
+  "denoiser": 1.1808313131332397,
+  "memory": 1.960131157829892e-06,
+  "read": 0.0014669385273009539,
+  "movement": 1.0579584836959839,
+  "range": 5.909038066864014,
+  "listener": 0.0007073940359987319,
+  "expression": 0.10341077297925949,
+  "scale": 0.0009432918741367757
+ },
+ "files": {
+  "base30.py": "9fd61ffc7636310530330133f8a97ee1536436e18243f1464a603632a05f75f3",
+  "develop30.py": "dab1da9fc84768843c95f231c3e1db2a75a7ea943fa0f2ab713d0a05f577da13",
+  "read30.py": "e4cb474bdb764a8a95c5e807fd339fba9c7e5724bff065547f6c617e43ea4498",
+  "generate30.py": "6f2dc77d8238bcbd578467bd476f97f969ec19029518a08c42f230feab01a4cc",
+  "pixel30.py": "f026ed6f07ac9b6b7c1713d08ba1ae28a371fe45d0bc640665be39712d1efed3",
+  "gpu.sh": "0e448799f92287630990c549cd900b53bcdda027c58c4d730cb413b11e1cd5aa"
+ },
+ "script": "864db13e337a78960b0a31b9fdd4906296857db27bbaeb65f9451d388285e271"
+}

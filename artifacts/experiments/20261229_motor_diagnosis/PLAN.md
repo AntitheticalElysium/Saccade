@@ -132,3 +132,12 @@ Also read: the practice games of the last ten rounds (60 of each size, the same 
 **If both gain about the same,** it is weak at everything it must remember, and detours are only where that shows. The shares of steps taken over are reported beside the gains. *Holds* and *holds 2 m* are now set against G(hidden): two thirds of it would mean that intention is what is missing.
 
 **Dropped:** `drawn`. The pilot's own log answers it: in its last ten rounds of practice, 60 small mazes with commands drawn from its probabilities, it scored 16.3; taking the likeliest, 16.3 in the 48 official ones.
+
+---
+
+# How long does the motor remember a wall?
+
+*Written at 13:08. By then I had read, on recorded walks (`in_memory.py`): where the wall that decides between left and right was last seen in the last 4 frames, the motor takes the right side in 85%; 5 to 16 frames ago, 58%; 17 to 64, 43%; longer ago, 34%. Four frames is the span of its direct view of the past (the
+window of the world's layers). A planner fed with its stored points is right in 97 to 100%.*
+
+**Prediction, before it is run:** a teacher that remembers walls for 4 steps scores about what the motor does, 13 to 20; one that remembers them for 16 steps, clearly more (over 20). If the first plays like the teacher (27), four frames of walls are enough in these mazes, and the motor's loss has another source.

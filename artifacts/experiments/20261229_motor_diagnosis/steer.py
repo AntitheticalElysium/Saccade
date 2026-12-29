@@ -2,6 +2,7 @@
 
     ./run.sh SIZE FIRST LAST CHANGE [CHANGE ...]       # the official mazes 9,000,000 + FIRST .. LAST - 1 -> OUT/CHANGE-SIZE-FIRST.pt
     ./run.sh check                                     # nothing changed: the games it played on 25 December, command by command
+    MOTOR=NAME ./run.sh ...                            # another motor's: OUT/NAME/ckpt.pt, and its games beside it
 
     as it is     nothing is changed: its likeliest command
     drawn        its command is drawn from its own probabilities
@@ -15,7 +16,7 @@
       no detours ... only where it starts less than 60 degrees from it
     explores     the teacher's command while the thing asked for hasn't been noticed yet
 """
-import gc, sys, time
+import gc, os, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +29,9 @@ from stuck import geometry, wrap
 from world import DEV, World
 
 HERE = Path(__file__).resolve().parent
-PILOT, OUT = Path.home() / ".cache/saccade_runs/20261224_maze_motor/first", Path.home() / ".cache/saccade_runs/20261229_motor_diagnosis"
+RUNS = Path.home() / ".cache/saccade_runs"
+OUT = RUNS / "20261229_motor_diagnosis" / os.environ.get("MOTOR", "")
+PILOT = OUT if "MOTOR" in os.environ else RUNS / "20261224_maze_motor/first"
 SIDE, OTHER, FREE = np.array([0, 0, 1, -1, 1, -1]), [0, 1, 3, 2, 5, 4], 0.5             # commands: none, forward, left, right, forward + left, forward + right
 P.HERE, P.WORKERS, P.AT_ONCE = HERE, 12, 2_000_000
 
@@ -105,7 +108,7 @@ def start(seed):
 def games(change, world, motor, depths, mazes, steps):
     p = Play(change, motor, world, depths, mazes, steps)
     if "detours" in change:
-        maps = np.load(OUT / f"maps-{mazes[0][0]}.npz")
+        maps = np.load(RUNS / f"20261229_motor_diagnosis/maps-{mazes[0][0]}.npz")
         p.maps = [(maps[f"{seed - 9_000_000}_layout"], maps[f"{seed - 9_000_000}_objects"]) for _, seed in mazes]
     while p.step(motor):
         pass
@@ -140,4 +143,8 @@ def check(steps=250):
 
 
 if __name__ == "__main__":
-    check() if sys.argv[1] == "check" else main(*map(int, sys.argv[1:4]), *sys.argv[4:])
+    if sys.argv[1] == "recorded":
+        import recorded
+        recorded.answers(PILOT / "ckpt.pt", PILOT / "recorded-dev.pt")
+    else:
+        check() if sys.argv[1] == "check" else main(*map(int, sys.argv[1:4]), *sys.argv[4:])

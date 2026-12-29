@@ -13,7 +13,9 @@ plain = T.Player
 
 class Player(plain):
     def ask(self, checkpoint, mazes, steps, seed, folder):
-        self.folder = Path(folder)
+        self.folder, done = Path(folder), int(Path(folder).name) * 100
+        if done % 500 == 0:                                              # a copy on the way, to see how the skills grow
+            shutil.copy(checkpoint, Path(checkpoint).with_name(f"ckpt-{done}.pt"))
         super().ask(checkpoint, mazes, steps, seed, folder)
 
     def answer(self):

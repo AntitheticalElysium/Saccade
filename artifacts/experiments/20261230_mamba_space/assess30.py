@@ -11,7 +11,19 @@ import curve29 as Q
 from factor29 import average_ci
 
 MODES = ("poor", "good", "clean")
-ASK = ["full", "weight", "file", "off", "deny", "now", "no_chunks", "no_moments", "fresh"]
+ASK = [
+    "full",
+    "weight",
+    "file",
+    "off",
+    "deny",
+    "now",
+    "no_chunks",
+    "no_moments",
+    "fresh",
+    "other_chunks",
+    "other",
+]
 PANELS = range(2, 6)
 
 
@@ -22,7 +34,11 @@ def roots(config, key, step=None):
 
 def run(config, key, step=None, names=None):
     qs = ASK if names is None else names
-    with patch.object(E, "opened", A.model), patch.object(E, "roots", roots), patch.object(E, "RUN", RUN):
+    with (
+        patch.object(E, "opened", A.model),
+        patch.object(E, "roots", roots),
+        patch.object(E, "RUN", RUN),
+    ):
         for mode in MODES:
             E.work(config, key, mode, qs, batch=2, reps=4, step=step)
 
@@ -42,7 +58,9 @@ def history(config, key):
             scales = []
             for j in range(0, 24, 4):
                 check()
-                data = C.block([(20, k, mode, 28439) for k in range(j, j + 4)], total=960)
+                data = C.block(
+                    [(20, k, mode, 28439) for k in range(j, j + 4)], total=960
+                )
                 h = Q.without_drawing(net, head, arm, data)
                 metrics = E.gauges(data, h, dict(full=(h["field"], h["prefix"])))
                 samples.append(metrics.cpu().numpy())
@@ -57,9 +75,17 @@ def history(config, key):
                         float(-h["forecast"][:, 1:].mean()),
                     ]
                 )
-            rows[mode] = dict(geometry=np.concatenate(samples).mean(0), features=np.mean(scales, axis=0))
+            rows[mode] = dict(
+                geometry=np.concatenate(samples).mean(0),
+                features=np.mean(scales, axis=0),
+            )
         del net, head
-        print(key, n, [r["geometry"][:, 5, 0].round(3) for r in (rows[m] for m in MODES)], flush=True)
+        print(
+            key,
+            n,
+            [r["geometry"][:, 5, 0].round(3) for r in (rows[m] for m in MODES)],
+            flush=True,
+        )
     save("learning_" + doc["label"] + "-" + key, out)
 
 
@@ -67,13 +93,18 @@ def calc(label):
     with (
         patch.object(S, "RUN", RUN),
         patch.object(S, "HERE", HERE),
-        patch.object(S, "selection_times", lambda g, m: C.load(g, m, 28439)["selected"].numpy()),
+        patch.object(S, "write", save),
+        patch.object(
+            S, "selection_times", lambda g, m: C.load(g, m, 28439)["selected"].numpy()
+        ),
     ):
         S.report("dev", [label], MODES)
 
 
 def get(name, mode):
-    root, where = (OLD, D.RUN) if name.startswith(("study-", "repeat-")) else (HERE, RUN)
+    root, where = (
+        (OLD, D.RUN) if name.startswith(("study-", "repeat-")) else (HERE, RUN)
+    )
     key = f"dev-{name}-{mode}"
     with np.load(where / (key + ".npz")) as f:
         tab = dict(f)
@@ -86,7 +117,9 @@ def compare(name, against):
     result = {}
     for mode in MODES:
         h, a = get(name, mode)
-        row = result[mode] = dict(trajectory=h["trajectory"], checkpoint=h["source"]["checkpoint"])
+        row = result[mode] = dict(
+            trajectory=h["trajectory"], checkpoint=h["source"]["checkpoint"]
+        )
         geo = row["motion"] = {}
         for lag in (5, 16, 32, 64, 128, 256, 512, 768):
             lab = "error" + str(lag)
@@ -101,6 +134,7 @@ def compare(name, against):
             "no_chunks",
             "no_moments",
             "other_chunks",
+            "other",
             "fresh",
         ):
             if cond + ":return" in a:
@@ -109,9 +143,13 @@ def compare(name, against):
                     for lab in ("return", "recent", "ordinary")
                 }
                 if cond + ":hit" in a:
-                    row["image"][cond]["placement"] = S.result(a["full:hit"], a[cond + ":hit"])
+                    row["image"][cond]["placement"] = S.result(
+                        a["full:hit"], a[cond + ":hit"]
+                    )
                 if cond + ":error256" in a:
-                    row["image"][cond]["position"] = S.result(a["full:error256"], a[cond + ":error256"])
+                    row["image"][cond]["position"] = S.result(
+                        a["full:error256"], a[cond + ":error256"]
+                    )
         row["placement"] = S.result(a["full:hit"], a["file:hit"])
         row["forecast"] = average_ci(a["reward"])
         row["hidden"] = {

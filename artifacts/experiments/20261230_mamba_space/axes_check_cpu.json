@@ -1,0 +1,70 @@
+{
+ "sources": {
+  "channel": {
+   "code": "445849ff6a312cad06c6e5c8f68dc10b4b197f6d4aa0f86e7839e5c2c41ea00f",
+   "sensor": {
+    "observer": "cd5ae9c9b541f5cf94b333bca0ccacb2562ed9aca733fe56ff37317ff736d47b",
+    "compare": "dd6630fc95d349d74fada6edfaaf9defe6e895bcdf92059441eb01a9c37a1f4e",
+    "body": "68fe137145d377c7361a2be944ed75a1e495ed34ef7389740f3891e7a3b2b7ee",
+    "frame": "668efb09aa80f5b48b7d23d8af79f80ac2c986cd5a6fa34ff798e8ac6a72ba05"
+   },
+   "brain": "741e9a2fd8aab0168f5c947ad6a50d6b13f16a3819300d725f92c2695081f27c",
+   "basis": "e439972336b9150e7ddbb3fb8329fa5c33582210f131dea24500c7835e700d5c",
+   "objective": "1b8af7ef7894a79d03741caaf9bc79991cf0c7cf3615b9c78fa0236bd1955b0f"
+  },
+  "program": "c8a5a7710fc38c8b0b609758b08def7088c7b495f1329018cf45b60564ca2406",
+  "config": "1dd1bfcf722feb29ca3e8de91d2b0f31fce83f9f6e370dc2eb6d629827b8fe0f"
+ },
+ "original": true,
+ "report": {
+  "dated": {
+   "input": 4.5634806156158447e-07,
+   "output": 8.940696716308594e-08,
+   "field": 0.24701932072639465
+  },
+  "compass": {
+   "input": 4.5262277126312256e-07,
+   "output": 5.960464477539063e-08,
+   "field": 0.24722465872764587
+  },
+  "calendar": {
+   "input": 5.960464477539063e-08,
+   "output": 5.960464477539063e-08,
+   "field": 0.24592331051826477
+  },
+  "common": {
+   "input": 0.0,
+   "output": 2.9802322387695312e-08,
+   "field": 0.2452765554189682
+  }
+ },
+ "settings": {
+  "groups": 720,
+  "lr": 0.0003,
+  "source": {
+   "channel": {
+    "code": "445849ff6a312cad06c6e5c8f68dc10b4b197f6d4aa0f86e7839e5c2c41ea00f",
+    "sensor": {
+     "observer": "cd5ae9c9b541f5cf94b333bca0ccacb2562ed9aca733fe56ff37317ff736d47b",
+     "compare": "dd6630fc95d349d74fada6edfaaf9defe6e895bcdf92059441eb01a9c37a1f4e",
+     "body": "68fe137145d377c7361a2be944ed75a1e495ed34ef7389740f3891e7a3b2b7ee",
+     "frame": "668efb09aa80f5b48b7d23d8af79f80ac2c986cd5a6fa34ff798e8ac6a72ba05"
+    },
+    "brain": "741e9a2fd8aab0168f5c947ad6a50d6b13f16a3819300d725f92c2695081f27c",
+    "basis": "e439972336b9150e7ddbb3fb8329fa5c33582210f131dea24500c7835e700d5c",
+    "objective": "1b8af7ef7894a79d03741caaf9bc79991cf0c7cf3615b9c78fa0236bd1955b0f"
+   },
+   "program": "c8a5a7710fc38c8b0b609758b08def7088c7b495f1329018cf45b60564ca2406",
+   "config": "1dd1bfcf722feb29ca3e8de91d2b0f31fce83f9f6e370dc2eb6d629827b8fe0f"
+  },
+  "arms": [
+   "compass_full_1381",
+   "compass_full_2227",
+   "calendar_full_1381",
+   "calendar_full_2227",
+   "common_full_1381",
+   "common_full_2227"
+  ]
+ },
+ "gpu": false
+}

@@ -103,3 +103,11 @@ Also read: the practice games of the last ten rounds (60 of each size, the same 
 | The motor loses the same mazes | The two scores go together over the 48 mazes, more than the motor's goes with the teacher's |
 
 **If it plays well,** the motor's hesitation has another cause. With walls kept for 64 steps it should play almost like the teacher (52 against 72 in large mazes in December).
+
+---
+
+# A longer hold
+
+*Written at 12:52, after `holds` was complete (15.6 against 16.3: nothing gained, though it is no longer stuck on the spot) and before any other condition.*
+
+**The objection:** half a metre may be too short to call an intention. **Holds 2 m** is the same rule until it has gone a whole square. If intention is what is missing, the longer hold should gain where the short one didn't. The mark is the same: two thirds of what *told* gains.

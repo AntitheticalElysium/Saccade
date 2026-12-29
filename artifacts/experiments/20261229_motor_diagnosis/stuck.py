@@ -99,6 +99,13 @@ def recorded(size=9):
     return out
 
 
+def scripted(size, n):
+    """The teacher that forgets walls (forgets.py), in the same mazes."""
+    maps, z = np.load(OUT / f"maps-{size}.npz"), np.load(OUT / f"forgets_{n}-{size}.npz")
+    return [geometry({q: z[f"{k}_{q}"] for q in ("a", "y", "goal", "r", "xy")} | dict(known=z[f"{k}_known"] > 0, shown=z[f"{k}_shown"] > 0, yaw=np.unwrap(z[f"{k}_yaw"]), body=z[f"{k}_a"]), maps[f"{k}_layout"],
+                     maps[f"{k}_objects"]) for k in range(sum(q.endswith("_yaw") for q in z.files))]
+
+
 cat = lambda E, k: np.concatenate([e[k][:len(e["a"])] for e in E])
 pc = lambda x: f"{100 * np.mean(x):.0f}%" if len(x) else "-"
 
@@ -174,5 +181,48 @@ def main(size=9):
     print(f"   on recorded walks the body does what the teacher says in {pc((rb == ry)[ry < 6])} of the moments")
 
 
+BINS = (0, 30, 60, 90, 120, 180.1)
+
+
+def turned(E):
+    """Where it must remember the thing: how many degrees the way there turns from the thing's own direction, and which steps these are."""
+    return np.abs(np.degrees(wrap(cat(E, "way") - cat(E, "thing")))), cat(E, "known") & ~cat(E, "shown") & (cat(E, "y") < 6)
+
+
+def way_or_thing(size=9):
+    """Does it go by the way there, or by where the thing is?"""
+    sets = {"the motor, recorded walks, small mazes": recorded(9), "the motor, recorded walks, large mazes": recorded(15), "the motor, its own games": own(size)}
+    sets |= {f"the teacher, forgetting walls {'out of view' if n == 0 else f'after {n} steps'}, its own games": scripted(size, n) for n in (0, 64) if (OUT / f"forgets_{n}-{size}.npz").exists()}
+    head = "".join(f"{f'{a}-{int(b)}':>10s}" for a, b in zip(BINS, BINS[1:]))
+    print(f"\n7. It must remember the thing. Like the teacher, by how many degrees the way there starts from the thing's own direction\n{'':66s}{head}")
+    for name, E in sets.items():
+        (angle, q), right, s, y = turned(E), cat(E, "a") == cat(E, "y"), SIDE[cat(E, "a")], SIDE[cat(E, "y")]
+        cells = [q & (angle >= a) & (angle < b) for a, b in zip(BINS, BINS[1:])]
+        print(f"   {name:63s}" + "".join(f"{100 * right[c].mean():9.0f}%" for c in cells))
+        print(f"   {'   to the teacher side, when both turn':63s}" + "".join(f"{100 * (s == y)[c & (s != 0) & (y != 0)].mean():9.0f}%" for c in cells))
+        print(f"   {'   how often such a moment comes':63s}" + "".join(f"{100 * c.sum() / q.sum():9.0f}%" for c in cells))
+
+
+def same_mazes(size=9):
+    """The teacher with one defect beside the motor, maze by maze."""
+    A, B, T = own(size), scripted(size, 0), scripted(size, "all")
+    a, b, t = (np.array([e["r"].sum() for e in E]) for E in (A, B, T))
+    r = lambda x, y: np.corrcoef(x, y)[0, 1]
+    dice = np.random.default_rng(0).integers(len(a), size=(20000, len(a)))
+    ci = lambda x, y: np.percentile([r(x[i], y[i]) for i in dice[:4000]], [2.5, 97.5]).round(2).tolist()
+    print(f"\n8. The same {len(a)} mazes. Scores: the motor {a.mean():.1f}; the teacher {t.mean():.1f}; the teacher forgetting the walls out of its view {b.mean():.1f}")
+    print(f"   stuck on the spot: {pc(cat(A, 'stuck'))}, {pc(cat(T, 'stuck'))}, {pc(cat(B, 'stuck'))} of their steps")
+    print(f"   the motor's score goes with the forgetful teacher's: {r(a, b):.2f} {ci(a, b)}; with the teacher's: {r(a, t):.2f} {ci(a, t)}; with the first, the second held fixed: "
+          f"{(r(a, b) - r(a, t) * r(b, t)) / ((1 - r(a, t) ** 2) * (1 - r(b, t) ** 2)) ** 0.5:.2f}")
+    low = b <= 7
+    print(f"   where the forgetful teacher gets 7 or fewer ({low.sum()} mazes) the motor gets {a[low].mean():.1f}; elsewhere {a[~low].mean():.1f}")
+    e = cat(B, "stuck") & cat(B, "known") & ~cat(B, "shown")
+    deg = lambda k: np.percentile(np.abs(np.degrees(cat(B, k)[e])), [25, 50, 75]).round().astype(int).tolist()
+    print(f"   where the forgetful teacher hesitates: a wall between {pc(cat(B, 'wall')[e])}; the thing {deg('thing')} degrees off its nose, the way there {deg('way')} (quartiles)")
+
+
 if __name__ == "__main__":
-    main(*map(int, sys.argv[1:]))
+    size = int(sys.argv[1]) if len(sys.argv) > 1 else 9
+    main(size), way_or_thing(size)
+    if (OUT / f"forgets_all-{size}.npz").exists():
+        same_mazes(size)

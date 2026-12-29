@@ -7,6 +7,7 @@
     drawn        its command is drawn from its own probabilities
     holds        once it has begun to turn on the spot, it can't turn the other way before it has gone half a metre or is asked for something else: the
                  likeliest of its other commands is given. It is told nothing about the maze
+    holds 2 m    the same, but until it has gone two metres, a whole square
     told         when it and the teacher both turn, it turns to the teacher's side; whether it also goes forward stays its own choice
     hidden       the teacher's command while the thing asked for has been noticed and is out of view
     explores     the teacher's command while the thing asked for hasn't been noticed yet
@@ -55,8 +56,8 @@ class Play(P.Play):
         teach, noticed, shown = word.T
         self.words.append(word)
         lesson, out = teach < P.NONE, did.copy()
-        if self.change == "holds":
-            self.held[(np.linalg.norm(here - self.since, axis=1) > FREE) | (goal != self.asked)] = 0
+        if self.change.startswith("holds"):
+            self.held[(np.linalg.norm(here - self.since, axis=1) > (2. if "2 m" in self.change else FREE)) | (goal != self.asked)] = 0
             for i in np.flatnonzero(self.held):
                 out[i] = np.where(SIDE == -self.held[i], 0, self.p[-1][i]).argmax()
             new = (self.held == 0) & np.isin(did, (2, 3))

@@ -30,7 +30,7 @@ Read on the same recorded walks and in the same games as the control, paired.
 
 | | It learns to look walls up | It doesn't |
 |---|---|---|
-| **Older walls** (last seen more than 4 frames ago), deciding between left and right: how often the right side, 96 recorded walks of both sizes. December's motor: 52% in small mazes, 55% in large ones | At least 10 points more than the control, the whole interval over 0 | Less than 5 points more |
+| **Older walls** (last seen more than 4 frames ago), deciding between left and right: how often the right side, 96 recorded walks of both sizes. December's motor: 52% in small mazes, 56% in large ones | At least 10 points more than the control, the whole interval over 0 | Less than 5 points more |
 | **The score**, 48 small official mazes | More than the control, the whole interval over 0 | The interval holds 0 |
 
 In between, we look at it together. Then 24 large mazes, for both, without a mark: December's motor scored 15.5 there.

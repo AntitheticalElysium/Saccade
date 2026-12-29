@@ -15,6 +15,7 @@ def signature(arm, plan):
     keys = [
         "base29.py",
         "core29.py",
+        "coherence29.py",
         "observation29.py",
         "spatial29.py",
         "belief29.py",
@@ -121,6 +122,7 @@ def run(arm, spec, label, limit=None, keep=()):
             ctx = C.zeros(m, spec["frames"], engine.net, C.DEV)
             chunks.append([data, ctx])
         count = 0
+        credits = []
         rows = []
         for j, start in enumerate(range(0, spec["frames"], length)):
             idx = group * spec["frames"] // length + j
@@ -128,9 +130,30 @@ def run(arm, spec, label, limit=None, keep=()):
             torch.manual_seed(int(gen.integers(2**31 - 1)))
             boot = gen.permutation(b) < max(1, round(b * 0.25))
             sub = []
+            lastblock = spec["frames"] // length - 1
+            sampling = arm.teach and arm.visual and group % 6 == 0 and j in (1, lastblock // 2, lastblock)
+
+            def tap(bridge, terms, obj):
+                from coherence29 import probe
+
+                credits.append(
+                    dict(
+                        at=start,
+                        sensors=games[:m],
+                        flow=probe(bridge, terms, obj, thin=spec.get("thin", False)),
+                    )
+                )
+
             for i, (data, ctx) in enumerate(chunks):
                 carry, losses = engine.forward(
-                    ctx, data, start, length, idx, boot[i * m : (i + 1) * m], divisor=len(chunks)
+                    ctx,
+                    data,
+                    start,
+                    length,
+                    idx,
+                    boot[i * m : (i + 1) * m],
+                    divisor=len(chunks),
+                    tap=tap if sampling and i == 0 and spec.get("measure", False) else None,
                 )
                 chunks[i][1] = carry
                 sub.append(torch.stack([v.float() for v in losses.values()]))
@@ -150,6 +173,7 @@ def run(arm, spec, label, limit=None, keep=()):
             updates=idx + 1,
             frames=(group + 1) * count,
             groupsize=count,
+            credits=credits,
             loss=dict(zip(keys, out.mean(0).tolist())),
             first=dict(zip(keys, out[0].tolist())),
             last=dict(zip(keys, out[-1].tolist())),

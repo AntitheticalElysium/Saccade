@@ -73,7 +73,15 @@ def record(g, j):
     ep = D.Episode("artifacts/maze_v2", g, j, 1000, f"maze-v2:{g}:{j}")
     raw = D.episode_fields(ep)
     assert raw["episode_id"] == ep.key and raw["split"] == (
-        "dev" if g in (2, 3, 4, 5) else "monitor" if g < 2 else "train"
+        "dev"
+        if g in (2, 3, 4, 5)
+        else "monitor"
+        if g < 2
+        else "train"
+        if g < 130
+        else "turns"
+        if g < 132
+        else "probe"
     )
     fix = D.fixation_prior(np.random.default_rng([831, g, j]), (1001,))
     lines = [(0, 1, t, int(u), int(v)) for t, (u, v) in enumerate(fix)]

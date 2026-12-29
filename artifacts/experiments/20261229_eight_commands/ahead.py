@@ -18,7 +18,7 @@ PLANS, OUT = RUNS / "20261229_eight_commands", RUNS / "20261229_motor_diagnosis"
 
 
 class Lessons(L.Lessons):
-    """The same streams, walk by walk and frame by frame, with the teacher's plan at each frame. The plans were made for a training that nothing interrupts (order.py)."""
+    """The same streams, walk by walk and frame by frame, with the teacher's plan at each frame. The plans were made for a training that nothing interrupts (reading_order.py)."""
 
     def __init__(self, episodes, facts, n, prefix, seed, again=True, spread=None):
         self.plans, self.numbers, self.visits = {}, None, None

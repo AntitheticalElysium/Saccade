@@ -7,7 +7,7 @@ learned (20261224_maze_teacher/labels). A plan ends (6: no lesson) where he woul
     V=~/.cache/sims/memory-maze-venv/bin/python
     $V plans.py law                               # -> OUT/law.npz: how a command moves the body, fitted on 144 recorded walks
     $V plans.py check SIZE MAZES                  # he plays, and is held to his plans: how often does he do, k steps later, what he had planned?
-    $V plans.py label PROCESSES [LAST]            # the walks that the training reads, as it reads them (OUT/visits.npz: order.py) -> OUT/plans/NNNN.npy; what is there is kept
+    $V plans.py label PROCESSES [LAST]            # the walks that the training reads, as it reads them (OUT/visits.npz: reading_order.py) -> OUT/plans/NNNN.npy; what is there is kept
 """
 import ctypes, gc, os, sys, time
 from multiprocessing import Pool

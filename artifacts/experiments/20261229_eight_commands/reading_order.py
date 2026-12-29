@@ -1,6 +1,6 @@
 """Which walks the control training (20261229_motor_diagnosis/watch_only.py) reads, what each is asked, and how far: its own streams, run without their pictures. -> OUT/visits.npz
 
-    PYTHONPATH=../20261224_maze_motor:../20261222_maze_3d python -P order.py        # a minute, no GPU
+    PYTHONPATH=../20261224_maze_motor:../20261222_maze_3d python -P reading_order.py        # a minute, no GPU
 """
 import os
 from pathlib import Path

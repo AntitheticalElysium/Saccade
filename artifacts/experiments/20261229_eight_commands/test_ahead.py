@@ -8,7 +8,7 @@ import yaml
 
 import ahead as A
 import december
-import order
+import reading_order as order
 import play as P
 from motor import STEPS, Motor
 from world import DEV, World

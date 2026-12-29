@@ -47,7 +47,7 @@ def variants(item, g, j, label):
     ).max()
     assert err < 2.0e-6
     assert not np.array_equal(jitter, true) and not np.array_equal(orig, both)
-    return {"clean": left, label: right}, err
+    return {"clean": left, label: right}, float(err)
 
 
 def prepare():

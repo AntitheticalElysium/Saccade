@@ -15,3 +15,21 @@ For matched reading of the same dates use the carried matrix, the public output,
 ### A second distinction
 
 The direct model appeared to learn when to attenuate a read even though the single-time public output failed to indicate a useful direction. Its actual uncertainty calculation adds small positive contributions issued on many steps. At lag 256 and the exact same 44 questions per walk, check the ordering of this accumulated scale across instruments on DEV. Compare it with information available in one instantaneous activation. Test the fraction of matched questions for which each version of the route gets a larger prediction than its less impaired copy. Use the true size of the reported movement discrepancy as a reference. No training or fitting of a conversion function. Also give the empirical 95% coverage for the same state and a check of whether predicted and observed size co-vary *within* each impairment type. Discrimination of a persistent sensor condition by accumulation outside Mamba is different from knowing the correction on the present step.
+
+## Earlier public representations
+
+[AP1.6](../20261229_spatial_learning/readable_study-parent.json) · [Direct continuation](../20261229_spatial_learning/readable_study-direct.json) · [Combined update](../20261229_spatial_learning/readable_study-joint.json) · [Local](../20261229_spatial_learning/readable_study-local.json) · [Reader](../20261229_spatial_learning/decode29.py). These are the predeclared 44 questions per walk. They differ slightly in timing from the native fixed-lag and private-matrix tests. Lower mean error is better. The ridge decoder is trained with reliable relative measurements but never modifies its source.
+
+| Source | Mild, 256 steps | Severe, 256 steps |
+|---|---:|---:|
+| Integrate reported steps only | 45.11 cm | 133.27 cm |
+| AP1.6 public output | 45.24 | 133.34 |
+| Direct continuation's public output | 45.41 | 133.30 |
+| Combined continuation's public output | 45.11 | 132.19 |
+| Same weights with the mixers reset before each input and moment memory withheld | 43.76 | 129.79 |
+| Combined continuation's 48 active coordinates | 32.65 | 109.25 |
+| Local continuation's 48 active coordinates | 32.84 | 110.36 |
+
+The last two are positive controls. The active state's advantage under the combined fit is 12.46 [10.85,14.18] cm and 24.02 [20.76,27.48] cm. The two nonlinear readers achieve 32.9 and 33.9 cm on its mild condition. For the direct continuation, their errors were 45.23 and 45.61 cm. There is little evidence of an accessible correction for the public output. The small severe-drift benefit for the combined public state is weaker than from a fresh state with access to the same sensory comparisons. Recent comparisons can be informative even when Mamba carries no history.
+
+**Error size is different from error direction.** For the same walk, time and view, the ridge estimate of error magnitude put the severe reading above the milder one 50% of the time for the parent, 68% after the direct continuation and 77% after the combined continuation. The fresh control was at 77% for the direct fit and 81% for the combined fit. The actual accumulated uncertainty signal ordered the two 84% and 100% of the time, respectively. But after controlling for instrument and layout its correlation with the remaining log error was only about 0.09–0.11. Reading the noise regime from many emissions and knowing how wrong a particular report is are different abilities. The index of uncertainty is itself a running sum outside Mamba. [Measure](orders30.py) · [Original](ordering_parent.json) · [Direct](ordering_direct.json) · [Combined](ordering_joint.json).

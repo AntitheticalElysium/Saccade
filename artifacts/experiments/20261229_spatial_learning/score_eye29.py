@@ -16,7 +16,8 @@ def score(study, agent, modes):
         maximum = 0.0
         for key in (agent, "parent"):
             records = set()
-            folder = RUN / f"eye-{study}-{key}"
+            parent = "study" if key == "parent" else study
+            folder = RUN / f"eye-{parent}-{key}"
             for g in range(2, 6):
                 for j in (1, 5, 9, 13, 18, 22):
                     with np.load(folder / f"{mode}-{g}-{j}.npz") as data:
@@ -56,6 +57,8 @@ def score(study, agent, modes):
                 for right in (agent + "-weight", agent + "-off", agent + "-file", "parent-file", "parent-off")
             }
         assert summary["return"]["parent-file"]["cases"] == 1910
+        if study == "historical":
+            assert summary["focus_changes"] == 0
         print(
             mode,
             summary["focus_changes"],

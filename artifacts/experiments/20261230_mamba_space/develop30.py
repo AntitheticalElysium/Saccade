@@ -219,6 +219,9 @@ def settings(file, agent):
     arm = Arm(name=agent, **{**doc["base"], **doc["arms"][agent]})
     if arm.interface != "original":
         spec["implementation"]["interface30.py"] = sha(HERE / "interface30.py")
+    if spec.get("extra"):
+        for key in ("experience30.py", "experience.json"):
+            spec["implementation"][key] = sha(HERE / key)
     return doc, arm, spec
 
 
@@ -232,7 +235,16 @@ sig0 = T.signature
 
 def train(file, key, stop=None):
     doc, arm, spec = settings(file, key)
+    outer = nullcontext()
+    if spec.get("extra"):
+        import experience30 as X
+
+        inputs = json.loads((HERE / "experience.json").read_text())
+        assert inputs["source"] == sha(HERE / "experience30.py")
+        assert all(sha(X.path(i, m)) == inputs["sets"][str(i)][m] for i in X.LATER for m in X.MODES)
+        outer = X.more()
     with (
+        outer,
         patch.object(C, "Engine", Engine),
         patch.object(T, "RUN", RUN),
         patch.object(T, "store", write_ck),

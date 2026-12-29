@@ -145,6 +145,8 @@ def check(steps=250):
 if __name__ == "__main__":
     if sys.argv[1] == "recorded":
         import recorded
-        recorded.answers(PILOT / "ckpt.pt", PILOT / "recorded-dev.pt")
+        for ck in sorted(PILOT.glob("ckpt*.pt")):                        # (the copies kept on the way too: watch_only.py)
+            if not (to := PILOT / f"recorded-dev{ck.stem[4:]}.pt").exists():
+                recorded.answers(ck, to)
     else:
         check() if sys.argv[1] == "check" else main(*map(int, sys.argv[1:4]), *sys.argv[4:])

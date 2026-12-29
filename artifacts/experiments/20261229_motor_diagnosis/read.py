@@ -1,20 +1,21 @@
 """What each change to the motor's commands is worth (steer.py's games), against the plan's marks.
 
     python read.py SIZE
+    MOTOR=NAME python read.py SIZE     # another motor (steer.py), paired with December's in the same mazes
 """
 import json, sys
 
 import numpy as np
 import torch
 
-from stuck import OUT, RUNS, stuck
+from stuck import GAMES, OUT, RUNS, stuck
 
 ORDER = ("as it is", "holds", "holds 2 m", "hidden", "detours", "no detours", "explores")
 
 
-def games(size, change):
+def games(size, change, folder=OUT):
     out = {}
-    for path in OUT.glob(f"{change.replace(' ', '_')}-{size}-*.pt"):
+    for path in folder.glob(f"{change.replace(' ', '_')}-{size}-*.pt"):
         for k, g in enumerate(torch.load(path, weights_only=False), int(path.stem.split("-")[-1])):
             r, a, y = g["r"], g["a"], g["word"][:, 0]
             out[k] = dict(score=r.sum(), given=(g["p"].argmax(1) != a).mean(), stuck=stuck(a, g["geometry"][:, -6:-4]).mean(), spot=np.isin(a, (2, 3)).mean(), like=(g["p"].argmax(1) == y)[y < 6].mean(), late=r[len(r) // 2:].sum())
@@ -31,6 +32,8 @@ def teacher(size):
 
 def main(size):
     G = {c: g for c in ORDER if (g := games(size, c))}
+    if GAMES != OUT:
+        G = {"as it is": G["as it is"], GAMES.name: games(size, "as it is", GAMES)}
     base, T = G["as it is"], teacher(size)
     print(f"{size}x{size}, official mazes, one motor. 95% intervals over mazes, paired with `as it is`")
     if len(T) >= len(base):

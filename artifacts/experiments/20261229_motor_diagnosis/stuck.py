@@ -1,8 +1,9 @@
 """Where and how December's motor gets stuck: its own games (`as it is`, steer.py) beside its answers on recorded walks it never saw (recorded.py).
 
     python stuck.py [SIZE]             # numpy only, a minute. The maps (maps.py) serve this reading; nothing here was seen by the motor
+    MOTOR=NAME python stuck.py ...     # another motor's: OUT/NAME (steer.py)
 """
-import sys
+import os, sys
 from collections import deque
 from pathlib import Path
 
@@ -11,6 +12,8 @@ import torch
 
 RUNS = Path.home() / ".cache/saccade_runs"
 OUT = RUNS / "20261229_motor_diagnosis"
+GAMES = OUT / os.environ.get("MOTOR", "")                                # a motor's games, and its answers on recorded walks
+ANSWERS = (GAMES if "MOTOR" in os.environ else RUNS / "20261224_maze_motor/first") / "recorded-dev.pt"
 SIDE = np.array([0, 0, 1, -1, 1, -1, 0])                                 # commands: none, forward, left, right, forward + left, forward + right; 6: no lesson
 WINDOW, FLIPS, NEAR = 12, 4, 0.5                                         # stuck: in 12 commands it changes the side of its turns 4 times or more, and stays within half a metre
 wrap = lambda x: (x + np.pi) % (2 * np.pi) - np.pi
@@ -75,7 +78,7 @@ def geometry(g, L, objects):
 
 def own(size=9, change="as_it_is"):
     maps, out = np.load(OUT / f"maps-{size}.npz"), []
-    for path in sorted(OUT.glob(f"{change}-{size}-*.pt"), key=lambda p: int(p.stem.split("-")[-1])):
+    for path in sorted(GAMES.glob(f"{change}-{size}-*.pt"), key=lambda p: int(p.stem.split("-")[-1])):
         for k, g in enumerate(torch.load(path, weights_only=False), int(path.stem.split("-")[-1])):
             view = g["geometry"][:, :12].reshape(-1, 3, 4)[:, 2]         # the way it faces
             g = dict(a=g["a"], y=g["word"][:, 0], known=g["word"][:, 1] > 0, shown=g["word"][:, 2] > 0, p=g["p"], goal=g["goal"][:-1].astype(int), r=g["r"], xy=g["geometry"][:, -6:-4],
@@ -84,10 +87,10 @@ def own(size=9, change="as_it_is"):
     return out
 
 
-def recorded(size=9):
+def recorded(size=9, answers=ANSWERS):
     """Its answers on 96 recorded walks, asked again for other things. The body (`body`) does what the walk's own player commanded."""
     out = []
-    for r in torch.load(RUNS / "20261224_maze_motor/first/recorded-dev.pt", weights_only=False):
+    for r in torch.load(answers, weights_only=False):
         g, j = r["key"].split(":")[1:]
         with np.load(RUNS / f"20261223_maze_judge/raw/raw-{int(g):05d}.npz") as z:
             L, objects, cam, rot, body = (z[f"{j}_{k}"] for k in ("layout", "objects", "cam", "rot", "action"))
@@ -203,6 +206,22 @@ def way_or_thing(size=9):
         print(f"   {'   how often such a moment comes':63s}" + "".join(f"{100 * c.sum() / q.sum():9.0f}%" for c in cells))
 
 
+def things(size=9):
+    """How long does it remember where a thing is? Recorded walks, the thing known and out of view, nothing in between: when both turn, to the teacher's side, by how long ago the thing was last in view."""
+    facts, age, right = torch.load(RUNS / "20261224_maze_motor/facts.pt", weights_only=False), [], []
+    rows = torch.load(ANSWERS, weights_only=False)
+    for e, r in zip(recorded(size), [r for r in rows if len(facts[r["key"]]["colours"]) == {9: 3, 15: 6}[size]], strict=True):
+        shown, a = facts[r["key"]]["shown"].numpy() > 0, np.zeros(len(e["a"]))
+        last = np.full(shown.shape[1], -10 ** 6)
+        for t, k in enumerate(e["goal"]):
+            a[t], last[shown[t]] = t - last[k], t
+        q = e["known"] & ~e["shown"] & (e["y"] < 6) & ~e["wall"] & (SIDE[e["a"]] != 0) & (SIDE[e["y"]] != 0)
+        age.append(a[q]), right.append((SIDE[e["a"]] == SIDE[e["y"]])[q])
+    age, right = np.concatenate(age), np.concatenate(right)
+    print(f"\n9. {size}x{size}, recorded walks, the way to the thing open. To the right side, the thing last seen " + ", ".join(
+        f"{name}: {pc(right[q])} of {q.sum()}" for name, q in (("in the last 4 frames", age < 5), ("5 to 16 frames ago", (age >= 5) & (age < 17)), ("17 to 64", (age >= 17) & (age < 65)), ("longer ago", age >= 65))))
+
+
 def same_mazes(size=9):
     """The teacher with one defect beside the motor, maze by maze."""
     A, B, T = own(size), scripted(size, 0), scripted(size, "all")
@@ -223,6 +242,6 @@ def same_mazes(size=9):
 
 if __name__ == "__main__":
     size = int(sys.argv[1]) if len(sys.argv) > 1 else 9
-    main(size), way_or_thing(size)
+    main(size), way_or_thing(size), things(9), things(15)
     if (OUT / f"forgets_all-{size}.npz").exists():
         same_mazes(size)

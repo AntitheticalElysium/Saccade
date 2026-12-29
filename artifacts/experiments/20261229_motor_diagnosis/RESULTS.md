@@ -5,7 +5,7 @@
 ## Short answer
 
 - **It isn't a problem of intention.** The motor does hesitate, turning left and right on the spot in 27% of its steps. But when it is made to keep to its own choice, it no longer hesitates and scores no more.
-- **It knows where the thing is, and not how to get there.** It remembers a wall for about four frames, the span of its direct view of the past. Everything older is in its memory, and it never looks it up.
+- **It knows where the thing is, and not how to get there.** It remembers things for as long as you like, but a wall for about four frames, the span of its direct view of the past. Older walls are in its memory, and it doesn't look them up.
 - **So it heads for the thing, and gets stuck behind walls,** like a fly at a window.
 - **Corrected games were not the cure:** a third of its lessons came from them. A motor that never had one has the same weakness, to the same degree.
 
@@ -25,22 +25,21 @@
 - **Kept to its choice, it paces** up and down the corridor beside the thing instead of turning on the spot. In one lost game it walks to and fro under one wall for 860 steps; both ends are open.
 - **Detours carry the loss:** 71% of what help brings in all the moments it must remember, for 5% of its commands. Against *elsewhere*: +2.3 [0.4, 4.4].
 
-## 2. It remembers a wall for about four frames
+## 2. It remembers things for as long as you like, and a wall for about four frames
 
-On 48 recorded walks of each size that no motor learned from. A planner is given nothing but the points that Saccade has stored (81 a frame): it finds the teacher's command in **100%** of the moments in small mazes and **97%** in large ones. So the way is in its memory. The motor finds 78% and 67%; a planner that sees only the
-present frame, 70% and 63%.
+On 48 recorded walks of each size that no motor learned from. How often the motor turns to the right side:
 
-Where a remembered wall decides between left and right, the motor takes the right side in:
-
-| The wall that decides was last seen | Small mazes | Large mazes | A motor that only watched, large mazes |
-|---|---:|---:|---:|
-| in the last 4 frames | **85%** | **82%** | **76%** |
-| 5 to 16 frames ago | 58% | 63% | 64% |
-| 17 to 64 frames ago | 43% | 45% | 56% |
-| longer ago | 34% | 44% | 45% |
+| Last seen | **Where the thing is** (the way is open) | | **The wall that decides** between left and right | | |
+|---|---:|---:|---:|---:|---:|
+| | small mazes | large | small mazes | large | *large, a motor that only watched* |
+| in the last 4 frames | 98% | 94% | **85%** | **82%** | *76%* |
+| 5 to 16 frames ago | 91% | 86% | 58% | 63% | *64%* |
+| 17 to 64 frames ago | 91% | 84% | 43% | 45% | *56%* |
+| longer ago | **97%** | **89%** | **34%** | **44%** | *45%* |
 
 - **A coin gives 50%.** Under it, the motor goes toward the thing, which is then the wrong side.
 - **It does know the recent walls,** and isn't just going on turning: 80% even when its body was turning the other way.
+- **The old walls are in its memory.** A planner given nothing but the points that Saccade has stored (81 a frame) finds the teacher's command in **100%** of the moments in small mazes and **97%** in large ones. The motor finds 78% and 67%; a planner that sees only the present frame, 70% and 63%.
 - **The last column** is the motor of 26 December: 5 million lessons, never a game of its own, never a correction, and the way of asking that AW1.6 has.
 
 ## 3. A teacher with that one defect plays like it
@@ -50,13 +49,15 @@ The scripted teacher never hesitates. It keeps no intention either: it decides a
 | It remembers walls for | Small mazes | Large mazes |
 |---|---:|---:|
 | those in view only | 10.1, hesitating in 63% of its steps | |
-| **4 steps** | **13.5** | LARGE4 |
-| 16 steps | 26.5 | LARGE16 |
+| **4 steps** | **13.5** | **7.3** |
+| 16 steps | 26.5 | **54.0** |
 | 64 steps | 27.2 | 52.4 (December) |
 | always | 27.4 | 73.4 |
 | *The motor* | *16.3* | *15.5* |
 
-**One of my marks failed here.** I expected the motor to lose the same mazes as the teacher that forgets, more than it follows the teacher itself. It follows both equally (0.61 and 0.63 over 48 mazes). The table by age is the evidence, not this.
+- **In large mazes, what separates 7 points from 54 is remembering a wall for 16 steps instead of 4.** The best published agent scores 54.1 there.
+- **Three of my predictions missed.** The motor doesn't lose the same mazes as the teacher that forgets, any more than it follows the teacher itself (0.61 and 0.63 over 48 mazes). In large mazes the 4-step teacher falls just under the motor's interval (7.3; 8.1 to 24.2): the motor knows a little more than four frames. And I expected its
+  swings to last about as long as its view, 4 steps: it turns back after 1 or 2, like the teacher that forgets at once. Where it gets stuck, it does worse than its short memory allows. The table by age is the evidence, not these.
 
 ## 4. What it isn't
 

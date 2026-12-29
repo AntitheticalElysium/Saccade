@@ -6,11 +6,12 @@
                                                       ... drawn SIZE           # could a lesson be answered from what it shows: 5,120 of the memories, drawn at random?
                                                       ... eight SIZE           # how many lessons hinge on a wall the motor no longer sees, for one command and for eight?
                                                       ... first SIZE           # is it worse in its own games than on recorded walks, the first time it stands somewhere?
+    MOTOR=NAME ...                                                             # another motor's: OUT/NAME (steer.py)
 
 Other planners are given the points of the present frame alone, or of the last 4, 16 or 64. Where they disagree with the first, remembering walls is what matters: with whom does the motor side?
 The shortest memory that finds the right command says how long ago the wall that decides was last seen.
 """
-import sys
+import os, sys
 from multiprocessing import Pool
 from pathlib import Path
 from types import SimpleNamespace
@@ -19,6 +20,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 OUT = Path.home() / ".cache/saccade_runs/20261229_motor_diagnosis"
+GAMES = OUT / os.environ.get("MOTOR", "")
 SIDE = np.array([0, 0, 1, -1, 1, -1, 0])                                 # commands: none, forward, left, right, forward + left, forward + right; 6: no lesson
 SPANS = ("all", 0, 4, 16, 64)                                            # frames for which a planner remembers walls (0: those in view)
 AGES = ("in the last 4 frames", "5 to 16 frames ago", "17 to 64 frames ago", "longer ago")
@@ -30,7 +32,7 @@ MOVES = np.array([[0.04, 0], [0.5, 0], [0.03, 0.32], [0.03, -0.32], [0.38, 0.32]
 def dump(size):
     import importlib.util
     import torch
-    from stuck import RUNS, geometry, own, recorded
+    from stuck import ANSWERS, RUNS, geometry, own, recorded
     spec = importlib.util.spec_from_file_location("space", HERE.parent / "20261222_maze_3d/saccade/space.py")
     SP = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(SP)
@@ -42,13 +44,13 @@ def dump(size):
         rot = rot.reshape(-1, 3, 3).astype(np.float64)
         return L, objects, cam, rot, SP.camera(cam[:T].astype(np.float64), rot[:T], depth[:T].reshape(T, 81).astype(np.float64), 32 / np.tan(np.radians(40)), 32., 7) if len(L) == size else None
 
-    seen = [g["geometry"] for path in sorted(OUT.glob(f"as_it_is-{size}-*.pt"), key=lambda p: int(p.stem.split("-")[-1])) for g in torch.load(path, weights_only=False)]
+    seen = [g["geometry"] for path in sorted(GAMES.glob(f"as_it_is-{size}-*.pt"), key=lambda p: int(p.stem.split("-")[-1])) for g in torch.load(path, weights_only=False)]
     if seen:
         maps = np.load(OUT / f"maps-{size}.npz")
         save("games", size, own(size), seen, [(maps[f"{k}_layout"], maps[f"{k}_objects"]) for k in range(len(seen))])
-    walks = [walk(r["key"], len(r["goal"])) for r in torch.load(RUNS / "20261224_maze_motor/first/recorded-dev.pt", weights_only=False)]
+    walks = [walk(r["key"], len(r["goal"])) for r in torch.load(ANSWERS, weights_only=False)]
     save("walks", size, recorded(size), [w[4] for w in walks if w[4] is not None], [w[:2] for w in walks if w[4] is not None])
-    if size == 15:                                                       # the motor of 26 December, which only watched and asks as AW1.6's will: its exam (goals.npz: what it was asked)
+    if size == 15 and GAMES == OUT:                                      # the motor of 26 December, which only watched and asks as AW1.6's will: its exam (goals.npz: what it was asked)
         facts, asked = torch.load(RUNS / "20261224_maze_motor/facts.pt", weights_only=False), np.load(OUT / "goals-26.npz")
         z = np.load(RUNS / "20261225_grown_together/maze-04-motor.npz")
         rows, n, T, k, games, seen, maps = z["rows"], len(z["names"]), 1000, np.arange(1000), [], [], []
@@ -69,7 +71,7 @@ def save(what, size, games, seen, maps):
     out = {}
     for k, (e, x, (L, objects)) in enumerate(zip(games, seen, maps, strict=True)):
         out |= {f"{k}_{q}": v for q, v in dict(points=x[:, 12:336].reshape(-1, 81, 4), eye=x[:, 336:339], layout=L, objects=objects, **{q: e[q] for q in ("y", "a", "known", "shown", "goal", "stuck", "yaw", "thing", "way")}).items()}
-    np.savez(OUT / f"points-{what}-{size}.npz", **out)
+    np.savez(GAMES / f"points-{what}-{size}.npz", **out)
 
 
 # ---- the planners
@@ -80,7 +82,7 @@ class Walk:
     def __init__(self, what, size, k):
         sys.path.insert(0, str(HERE.parent / "20261224_maze_teacher"))
         import teacher as K
-        with np.load(OUT / f"points-{what}-{size}.npz") as g:
+        with np.load(GAMES / f"points-{what}-{size}.npz") as g:
             q = {name: g[f"{k}_{name}"] for name in ("points", "eye", "yaw", "known", "shown", "goal", "objects", "a")}
         self.never, self.T, n, objects = K.Q.NEVER, len(q["a"]), size, q["objects"]
         paper = SimpleNamespace(layout=np.ones((n, n)), targets=range(len(objects)), geoms=np.arange(len(objects)), d=SimpleNamespace(geom_xpos=objects), place=lambda xy: np.asarray(xy) / 2 + n / 2, goal=0)
@@ -161,7 +163,7 @@ def ahead(a, steps=8):
 
 def over(f, what, size):
     """f over the walks of a set -> its answers, end to end; and what is known of each step."""
-    g = np.load(OUT / f"points-{what}-{size}.npz")
+    g = np.load(GAMES / f"points-{what}-{size}.npz")
     K = sum(q.endswith("_yaw") for q in g.files)
     with Pool(4) as pool:
         out = pool.map(f, [(what, size, k) for k in range(K)])
@@ -172,7 +174,7 @@ def over(f, what, size):
 
 def read(size):
     for what, title in (("walks", "December's motor, recorded walks"), ("games", "December's motor, its own games"), ("watched", "The motor of 26 December, which only watched, recorded walks")):
-        if not (OUT / f"points-{what}-{size}.npz").exists():
+        if not (GAMES / f"points-{what}-{size}.npz").exists():
             continue
         K, out, d = over(spans, what, size)
         plans, y, a = np.concatenate(out, 1), d.y, d.a
@@ -217,7 +219,7 @@ def first(size, bins=(0, 30, 60, 90, 120, 181)):
     sets = []
     for what in ("walks", "games"):
         K, out, d = over(spans, what, size)
-        g, rows, at = np.load(OUT / f"points-{what}-{size}.npz"), [], 0
+        g, rows, at = np.load(GAMES / f"points-{what}-{size}.npz"), [], 0
         for k, plans in enumerate(out):
             T = plans.shape[1]
             (p, f), a, y, off = plans[:2], d.a[at:at + T], d.y[at:at + T], d.off[at:at + T]

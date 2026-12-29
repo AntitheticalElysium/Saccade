@@ -67,7 +67,7 @@ And it learned from corrected games. How it would play without them is a separat
 
 # The second question: does it need its own games, corrected?
 
-*Written at 12:50, before any result of this part. By then I had read `as it is` (48 mazes), the first 12 mazes of `holds`, and the walks of the next paragraph.*
+*Written at 12:45, before any result of this part. By then I had read `as it is` (48 mazes), the first 12 mazes of `holds`, and the walks of the next paragraph.*
 
 **What those first readings suggest.** *Holds* doesn't help in its first 12 mazes (133 rewards against 180). Followed on the map, the motor then paces up and down the corridor beside the thing instead of turning on the spot. And on recorded walks, where nothing it does matters, it is like the teacher in 85% of the
 moments when the way there starts within 30 degrees of the thing's own direction, and in 8% when it starts behind its back. So a sharper form of explanation 2: **it heads for where the thing is, not for the way there.** The conditions still running are the test of that, with the marks above.
@@ -86,3 +86,20 @@ compared all along. One training of about 80 minutes.
 Also read: the practice games of the last ten rounds (60 of each size, the same mazes for both), and whether the failing skill, the way that starts behind its back, differs between them on recorded walks.
 
 **What it can't tell:** what corrected games would add to a motor that finds its way around walls; and how much of a difference is the luck of one training.
+
+---
+
+# A teacher with one defect
+
+*Written at 12:48, after four trial mazes of the player below (10.2 rewards; I hadn't looked at how it moves).*
+
+**The idea.** If the motor doesn't use walls it no longer sees, its hesitation needs no lack of intention: facing the wall, it turns to go around it; the wall leaves its view and is forgotten; the straight way looks open again, and it turns back.
+**The test, without any network:** the teacher itself, which never hesitates, made to forget the walls out of its view while it heads for a thing it knows (`forgets.py`). It still remembers the things and what it has searched. It holds no intention either: like the teacher, it decides afresh at every step.
+
+| If forgetting walls is the motor's defect | Mark |
+|---|---|
+| This player hesitates too | It is stuck in at least 15% of its steps (the motor 26%, the teacher should be near 0) |
+| It hesitates where the motor does | Its thing lies nearer to straight ahead, behind a wall, with the way there starting far to the side, as in the motor's stuck places |
+| The motor loses the same mazes | The two scores go together over the 48 mazes, more than the motor's goes with the teacher's |
+
+**If it plays well,** the motor's hesitation has another cause. With walls kept for 64 steps it should play almost like the teacher (52 against 72 in large mazes in December).

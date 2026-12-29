@@ -109,16 +109,19 @@ def episode(model, head, arm, g, j, panel, rows, batch, verify=False):
     assert rows["has_control"].all() and np.array_equal(controls[0].sum((1, 2)), controls[1].sum((1, 2)))
     assert not (controls[0] & controls[1]).any()
     orders = times.repeat(2)
-    old = Q.without_drawing(model, head, arm, data)
+    assert batch == 2
+    pair = gather(data, np.zeros(2, dtype=int))
+    old = Q.without_drawing(model, head, arm, pair)
+    assert torch.equal(old["field"][0], old["field"][1])
     true = old["field"][0]
     assert len(true) == 1001 and mask.any((-1, -2)).all()
     error = 0.0
     if verify:
-        with switches(np.zeros_like(mask[:1]), C.DEV):
-            act = Q.without_drawing(model, head, arm, data)
+        with switches(np.zeros_like(mask[:2]), C.DEV):
+            act = Q.without_drawing(model, head, arm, pair)
             for k in ("prior", "field", "noise", "posterior"):
                 assert torch.equal(act[k], old[k]), k
-    elif panel.startswith("dev_") and arm.name in ("direct", "joint"):
+    if panel.startswith("dev_") and arm.name in ("direct", "joint"):
         with np.load(D.RUN / "evaluation-dev" / ("study-" + arm.name) / f"{mode}-{g}-{j}.npz") as f:
             error = float(np.max(np.abs(true.cpu().numpy() - f["field_full"])))
             assert error < 0.0001, error
@@ -130,12 +133,10 @@ def episode(model, head, arm, g, j, panel, rows, batch, verify=False):
         check()
         stop = min(i + batch, len(mask))
         t = orders[i:stop]
-        length = min(1001, 64 * (int(t.max()) // 64 + 1))
+        length = 1001
         m = mask[i:stop, :length]
-        take = np.zeros(len(t), dtype=int)
-        forms = gather(cutoffs(data, length), take)
         with switches(m, C.DEV):
-            out = Q.without_drawing(model, head, arm, forms)
+            out = Q.without_drawing(model, head, arm, pair)
         time = torch.arange(length, device=C.DEV)
         first = torch.tensor(m.any(2).argmax(1), device=C.DEV)
         before = time[None, :] <= first[:, None]
@@ -198,7 +199,7 @@ def collect(armname, panel, verify=False):
             with np.load(file) as p:
                 assert str(p["meta"]) == sig
             continue
-        result = episode(model, head, arm, g, j, panel, x, 4 if GPU else 2, verify)
+        result = episode(model, head, arm, g, j, panel, x, 2, verify)
         if verify:
             assert result["neural"].max() > 0.0
             if armname == "local":

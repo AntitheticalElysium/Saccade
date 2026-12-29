@@ -62,3 +62,27 @@ G(hidden) and G(explores), against the teacher's own score in the same mazes, sa
 
 It is December's motor: one training, another world than AP1.6, eight copies of one token, a picture of the thing asked for. What AW1.6 shares with it is the kind of lesson: one next command.
 And it learned from corrected games. How it would play without them is a separate question, which this test doesn't answer.
+
+---
+
+# The second question: does it need its own games, corrected?
+
+*Written at 12:50, before any result of this part. By then I had read `as it is` (48 mazes), the first 12 mazes of `holds`, and the walks of the next paragraph.*
+
+**What those first readings suggest.** *Holds* doesn't help in its first 12 mazes (133 rewards against 180). Followed on the map, the motor then paces up and down the corridor beside the thing instead of turning on the spot. And on recorded walks, where nothing it does matters, it is like the teacher in 85% of the
+moments when the way there starts within 30 degrees of the thing's own direction, and in 8% when it starts behind its back. So a sharper form of explanation 2: **it heads for where the thing is, not for the way there.** The conditions still running are the test of that, with the marks above.
+
+**The claim (the user's doubt):** the motor doesn't need corrected games.
+**The competing one:** it plays at all only because it was corrected where its own mistakes led it. None of our maze motors that only watched could play (0 to 0.8), but each differed from December's in other ways: no belief, no thoughts of its own, or a world still growing.
+**The control that separates them:** December's motor trained once more with everything the same (world, first weights, order of the walks, number of lessons, schedule), but its own games never join the lessons (`watch_only.py`). It still plays the same practice mazes at the same moments, so the two can be
+compared all along. One training of about 80 minutes.
+
+| Reading, on the 48 small official mazes, paired by maze | Mark |
+|---|---|
+| **Corrected games aren't needed** | The whole 95% interval of (watched only - corrected) is over -4, a quarter of the score |
+| **They matter** | The whole interval is under 0, and the loss is 4 or more |
+| Unresolved | anything else: one training each can't tell |
+
+Also read: the practice games of the last ten rounds (60 of each size, the same mazes for both), and whether the failing skill, the way that starts behind its back, differs between them on recorded walks.
+
+**What it can't tell:** what corrected games would add to a motor that finds its way around walls; and how much of a difference is the luck of one training.

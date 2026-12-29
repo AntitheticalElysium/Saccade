@@ -11,7 +11,7 @@
     hidden       the teacher's command while the thing asked for has been noticed and is out of view
     explores     the teacher's command while the thing asked for hasn't been noticed yet
 """
-import os, sys, time
+import gc, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -107,6 +107,7 @@ def main(size, first, last, *changes, at_once=12):
             world.gen.manual_seed(9_000_000 + a)                         # the same looks and noise for each change, until its commands differ
             world.looks = 0
             rows = games(change, world, motor, depths, [(size, 9_000_000 + k) for k in range(a, min(a + at_once, last))], steps)
+            gc.collect()                                                 # (a game and its hook hold each other: without this, their memories stay on the card)
             torch.save(rows, to)
             print(f"{size} {change:10s} mazes {a}-{a + len(rows) - 1}: {[int(g['r'].sum()) for g in rows]}  ({time.time() - tic:.0f} s)", flush=True)
 

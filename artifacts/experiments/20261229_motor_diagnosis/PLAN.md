@@ -1,0 +1,64 @@
+# What is wrong with the maze motor?
+
+**For:** the user and Codex. 29 December 2026. Written before any result of the live games below. Nothing is trained.
+
+**The question (the user's):** I had recommended that AW1.6 also learn from its own games, corrected by the teacher. December's motor already did, for a third of its lessons, and it still loses games by turning left
+and right on the spot. So first: what is the actual problem? Is it one of intention?
+
+## What December's saved games already say
+
+From its 24 small official games and 96 recorded walks it never saw (`stuck.py`):
+
+- **It spends 28% of its steps turning left and right on the spot,** 40 to 94% in the games it loses. The teacher would keep to one side throughout.
+- **Everywhere else it is as good as on recorded walks.** So it isn't lost in unfamiliar situations in general.
+- **It gets stuck at detours:** the thing asked for is almost straight ahead, behind a wall, and the way there starts behind its back. To take it, it must turn away from the thing. In those places it turns back toward the
+  thing in 71% of its turns, and gives both sides about the same probability.
+- **It could have kept an intention:** two of its eight layers read its own thoughts of the last four steps. Nothing in its lessons asks for it. The right answer to "what would the teacher do next?" depends on the place, the
+  maze and the thing, never on what the motor chose a moment ago.
+
+Two explanations fit all of this:
+
+1. **Intention.** It knows enough to get out, but decides afresh at every step, so a doubt becomes a trap.
+2. **The way round.** It doesn't know which way leads around the wall. December's reading on old walls points there (34.7% like the teacher where they decide, the same without its memory).
+
+## The test: the same motor, one thing changed in what it does
+
+It sees, remembers and thinks as it did. Only the command that is given changes (`steer.py`):
+
+| | What is given | What it adds |
+|---|---|---|
+| **As it is** | its likeliest command | |
+| **Holds** | once it begins to turn on the spot, it can't turn the other way before it has gone half a metre or is asked for something else; the likeliest of its other commands is given | persistence, nothing about the maze |
+| **Told** | when it and the teacher both turn, the teacher's side | the way, and persistence with it (the teacher keeps to its side) |
+| **Drawn** | a command drawn from its own probabilities | only chance, which breaks loops |
+| **Hidden** | the teacher's command while the thing is known but out of view | all that this situation costs |
+| **Explores** | the teacher's command while the thing hasn't been noticed yet | all that exploring costs |
+
+48 official small mazes (the 24 of December and the next 24), 1,000 steps, the same looks and noise for every change until the commands differ. Then *as it is*, *holds* and *told* in the 24 large ones, 4,000 steps.
+These are measuring instruments: none of them is a proposal for Saccade.
+
+**The harness** replays 8 of December's games command by command when nothing is changed (`./run.sh check`: 250 of 250 steps in each).
+
+## Marks
+
+G(x) is the gain in score over *as it is*, paired by maze, with a 95% interval over mazes.
+
+| Reading | Mark |
+|---|---|
+| **Intention is what is missing** | G(holds) above zero, and at least two thirds of G(told) |
+| **The way round is what is missing** | G(told) above zero, and G(holds) under a third of it |
+| Both | in between |
+| Turning on the spot is a symptom, the games are lost elsewhere | G(told) not above zero |
+| Only a loop of always taking the likeliest command | G(drawn) at least two thirds of G(holds) |
+
+G(hidden) and G(explores), against the teacher's own score in the same mazes, say how much of the whole loss lies in each situation.
+
+## What it would mean for corrected games
+
+- **If intention is missing,** lessons on the next command don't contain it, whether they come from recordings or from its own games.
+- **If the way round is missing,** such lessons can teach it, and the question becomes whether recordings show enough of those moments: 2% of them, against 26% in its own games.
+
+## What this can't tell
+
+It is December's motor: one training, another world than AP1.6, eight copies of one token, a picture of the thing asked for. What AW1.6 shares with it is the kind of lesson: one next command.
+And it learned from corrected games. How it would play without them is a separate question, which this test doesn't answer.

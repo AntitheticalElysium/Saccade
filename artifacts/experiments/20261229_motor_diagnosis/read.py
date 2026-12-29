@@ -9,7 +9,7 @@ import torch
 
 from stuck import OUT, RUNS, stuck
 
-ORDER = ("as it is", "drawn", "holds", "holds 2 m", "told", "hidden", "explores")
+ORDER = ("as it is", "holds", "holds 2 m", "hidden", "detours", "no detours", "explores")
 
 
 def games(size, change):
@@ -55,7 +55,7 @@ def main(size):
         d = np.percentile((y - x)[draw].mean(1), [2.5, 97.5])
         print(f"gain of `{a}` over gain of `{b}`: {x.mean() / y.mean():.2f} [{np.nanpercentile(r, 2.5):.2f}, {np.nanpercentile(r, 97.5):.2f}]; `{b}` - `{a}` = {(y - x).mean():+.1f} [{d[0]:.1f}, {d[1]:.1f}]")
 
-    for a, b in (("holds", "told"), ("holds 2 m", "told"), ("drawn", "holds")):
+    for a, b in (("holds", "hidden"), ("holds 2 m", "hidden"), ("detours", "hidden"), ("no detours", "hidden")):
         if a in gain and b in gain:
             share(a, b)
 

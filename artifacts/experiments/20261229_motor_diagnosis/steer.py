@@ -8,8 +8,11 @@
     holds        once it has begun to turn on the spot, it can't turn the other way before it has gone half a metre or is asked for something else: the
                  likeliest of its other commands is given. It is told nothing about the maze
     holds 2 m    the same, but until it has gone two metres, a whole square
-    told         when it and the teacher both turn, it turns to the teacher's side; whether it also goes forward stays its own choice
+    told         when it and the teacher both turn, it turns to the teacher's side; whether it also goes forward stays its own choice. (A flawed instrument, stopped:
+                 facing the right way it may still turn away, is turned back, turns away again, for ever.)
     hidden       the teacher's command while the thing asked for has been noticed and is out of view
+      detours    ... only where the way there starts 60 degrees or more from the thing's own direction (by the true map)
+      no detours ... only where it starts less than 60 degrees from it
     explores     the teacher's command while the thing asked for hasn't been noticed yet
 """
 import gc, sys, time
@@ -21,6 +24,7 @@ import yaml
 
 import play as P
 from motor import Motor
+from stuck import geometry, wrap
 from world import DEV, World
 
 HERE = Path(__file__).resolve().parent
@@ -65,10 +69,20 @@ class Play(P.Play):
         elif self.change == "told":
             wrong = lesson & (SIDE[did] * SIDE[np.minimum(teach, 5)] < 0)
             out[wrong] = np.array(OTHER)[did[wrong]]
-        elif self.change in ("hidden", "explores"):
-            on = lesson & (shown == 0) & (noticed == (self.change == "hidden"))
+        elif self.change != "as it is" and self.change != "drawn":
+            on = lesson & (shown == 0) & (noticed == (self.change != "explores"))
+            if "detours" in self.change:
+                on = on & ((self.around(goal, here) >= np.pi / 3) == (self.change == "detours"))
             out[on] = teach[on]
         return torch.as_tensor(out, device=DEV)
+
+    def around(self, goal, here):
+        """How far the way to the thing starts from the thing's own direction, in each maze (radians)."""
+        ahead, out = -self.pose[1][:, :2, 2], []
+        for i, (L, objects) in enumerate(self.maps):
+            g = geometry(dict(a=np.zeros(1, int), xy=here[i:i + 1], yaw=np.arctan2(ahead[i:i + 1, 1], ahead[i:i + 1, 0]), goal=goal[i:i + 1].astype(int)), L, objects)
+            out.append(abs(wrap(g["way"] - g["thing"])[0]))
+        return np.array(out)
 
     def games(self):
         self.hook.remove()
@@ -90,6 +104,9 @@ def start(seed):
 
 def games(change, world, motor, depths, mazes, steps):
     p = Play(change, motor, world, depths, mazes, steps)
+    if "detours" in change:
+        maps = np.load(OUT / f"maps-{mazes[0][0]}.npz")
+        p.maps = [(maps[f"{seed - 9_000_000}_layout"], maps[f"{seed - 9_000_000}_objects"]) for _, seed in mazes]
     while p.step(motor):
         pass
     return p.games()

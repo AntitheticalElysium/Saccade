@@ -111,3 +111,24 @@ Also read: the practice games of the last ten rounds (60 of each size, the same 
 *Written at 12:52, after `holds` was complete (15.6 against 16.3: nothing gained, though it is no longer stuck on the spot) and before any other condition.*
 
 **The objection:** half a metre may be too short to call an intention. **Holds 2 m** is the same rule until it has gone a whole square. If intention is what is missing, the longer hold should gain where the short one didn't. The mark is the same: two thirds of what *told* gains.
+
+---
+
+# *Told* was a flawed instrument; two cleaner ones
+
+*Written at 12:56, after the first 12 mazes of `told` (187 rewards against 180) and a look at them, and after the forgetful teacher's score (10.1); before any result below.*
+
+**The flaw.** `told` corrects the side only when both turn. Facing the right way, the teacher says "forward", the motor turns away, is turned back, turns away again: 88 to 99% of the steps of the games it loses are that loop, which my rule made. It is stopped and will not be read.
+**Instead,** the teacher's whole command, where the thing is known and out of view:
+
+- **detours:** only where the way there starts 60 degrees or more from the thing's own direction;
+- **no detours:** only where it starts less than 60 degrees from it;
+- **hidden** (as planned): in both.
+
+| If going around is what the motor lacks | Mark |
+|---|---|
+| Detours carry the loss | G(detours) is at least two thirds of G(hidden), and more than G(no detours) by an interval above zero |
+
+**If both gain about the same,** it is weak at everything it must remember, and detours are only where that shows. The shares of steps taken over are reported beside the gains. *Holds* and *holds 2 m* are now set against G(hidden): two thirds of it would mean that intention is what is missing.
+
+**Dropped:** `drawn`. The pilot's own log answers it: in its last ten rounds of practice, 60 small mazes with commands drawn from its probabilities, it scored 16.3; taking the likeliest, 16.3 in the 48 official ones.

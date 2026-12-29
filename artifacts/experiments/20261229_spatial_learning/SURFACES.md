@@ -13,3 +13,25 @@ At step t the forecast uses only the current reported motion and the field throu
 ## Limits and decision
 
 Check a wall normal, a fully constrained measurement, an absent comparison, sign under a change of basis, equality to the actual query at the selected points and a withheld future. Verify on TRAIN 20 which way the gradient votes against measured displacement on real revisits. Compare the loss locally at zero and the true correction. This can disagree with a per-pair test because some matches constrain only one coordinate. A correct direction on a biased sample is insufficient. Fit two local models on exactly the first study's recorded walks and schedules, at seeds 1381 and 2227, with only the lesson changed. Keep the swapped-vision check. Require both seeds to retain at least half the position gain at >64 steps of their measured-motion peers on both drift levels, and add <4 cm in the clean control. A failure ends this rather than tuning a new loss on these answers. A pass would warrant testing whether the emerging geometry helps the real denoiser and whether the confidence predictions hold up. No blind promotion based on a position error alone.
+
+### Stop after the local test
+
+[Checks](surface_checks.json) · [Learner](surfaces29.py) · [Seed 1381](surfaces_1381.json) · [Seed 2227](surfaces_2227.json). The selected-point calculations reproduce the ordinary location and confidence questions to under 10⁻⁹. Replacing the current and future view comparisons and body cues, retaining the arriving motion only, had zero effect on the current answer. Plane, point, axis rotation and zero-support checks passed.
+
+Meters of error averaged across the 24 independent TRAIN 20 walks for all relative displacements older than 64. The following four columns use the same temporal metric and training order.
+
+| Motion | Integrated as reported | Measured teacher 1381 | Measured teacher 2227 | Surface teacher 1381 | Surface teacher 2227 |
+|---|---:|---:|---:|---:|---:|
+| Accurate | 0 | .010 | .009 | .889 | .881 |
+| Mild drift | .579 | .339 | .339 | 1.026 | 1.017 |
+| Severe drift | 1.682 | 1.325 | 1.322 | 1.761 | 1.753 |
+
+**Failure on all three conditions.** On the accurate path, swapping the first 84 old comparison channels with those of another walk even reduced the resulting error to .575 and .579 m. That is still far worse than the original zero. This is a trained local observer, not the whole agent.
+
+[Why the local sign was misleading](surface_audit.py) · [Details for seed 1381](surface_audit.json). For the two candidate comparisons selected by the sensor, over lags beyond 64:
+
+- Against severe drift, the local gradient pointed toward the correct displacement 75.0% of the time across 22,689 nonempty comparisons. Yet scoring the **complete physical correction** at a fixed scale of 10 cm gave a worse loss (1.729) than keeping the unadjusted address (1.406). A shift in the right direction can move far beyond what the match supports. The full physical correction won on only 49.8% of comparisons. For mild drift those figures were 79.5% for the sign and 64.1% for the full correction.
+- Even with accurate movement, the observation in the best-constrained direction disagreed with the true zero adjustment by over 10 cm for a mean 36.4% of the support, weighting the three scales within each comparison by their strongest eigenvalue. This is error in the *evidence*, before the learner acts. Nearby appearances, mixed surfaces and sampling are possible causes. This comparison does not separate them.
+- On severe drift, the learned surface adjustment did improve the two proposed comparisons from 1.497 to 1.360 m, but the average over all past dates deteriorated. On accurate motion it predicted a mean scale of 1.44 m on the selected long comparisons. Broadening the scale makes very large false shifts less costly. The measured teacher's estimate produced lower held-out surface loss on the same clean comparisons (−0.335 vs +0.343), so the loss also was not fully exploited by this fit.
+
+Using information from a comparison to inform an estimate survived the movement controls. Treating this particular estimate of the match as the answer failed. This study does not exclude more reliable correspondence, searching again after applying a change, a learned camera system or objectives based on prediction through several views. Per the plan there is no further fit of this loss.

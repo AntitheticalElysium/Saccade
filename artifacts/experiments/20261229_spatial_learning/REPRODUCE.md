@@ -142,3 +142,33 @@ bash "$d/gpu.sh" silent29.py period2 poor,good,clean
 "$p" "$d/score29.py" dev silent-period2 poor,good,clean
 "$p" "$d/board29.py" silent-integrated,silent-period1,silent-period2
 ```
+
+### Independent validation and experience design
+
+The instructions, seeds, splits and decision criteria are in [CONFIRM](CONFIRM.md) and [UNPAIR](UNPAIR.md). The latter is a separate question about changed experience, with all previous starts retained. The verification of the original setup preceded any new model predictions. Use only the old CPU simulation environment already installed, with the original software renderer. The collection's first check uses the existing walk with batch 2 and slot 0. No archived training recording is overwritten.
+
+```sh
+software_maze_observation() {
+    env MUJOCO_GL=egl PYOPENGL_PLATFORM=egl MUJOCO_EGL_DEVICE_ID=0 \
+        __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json \
+        GALLIUM_DRIVER=llvmpipe LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe \
+        "$HOME/.cache/sims/memory-maze-venv/bin/python" -u "$d/new_maze.py" "$@"
+}
+software_maze_observation one 2 0
+"$p" "$d/fresh_prep.py" 2
+"$p" "$d/fresh_score.py" check
+bash "$d/gpu.sh" fresh_eval.py check
+software_maze_observation 202 203 204 205 206 207 208 209
+"$p" "$d/unpair29.py" data test 1381 2227
+```
+
+The first exposure-cache write retained a NumPy scalar in its diagnostic header and failed the safe weights-only loader, before any fit. The saved version converts that scalar to a plain number. Regeneration reproduced the same raw perturbations. The no-intervention fitting replay matched both original starts exactly. The change affects 240 of 720 noisy-or-clean copies and no target. The two longer-credit models on the original set and their judges can be run as follows.
+
+```sh
+bash "$d/gpu.sh" small29.py period1 poor,good,clean,gain,yaw
+bash "$d/gpu.sh" small29.py period2 poor,good,clean,gain,yaw
+"$p" "$d/score29.py" dev historical-period1 poor,good,clean,gain,yaw
+"$p" "$d/score29.py" dev historical-period2 poor,good,clean,gain,yaw
+"$p" "$d/board29.py" historical-period1,historical-period2 poor,good,clean,gain,yaw
+"$p" "$d/compare_small29.py"
+```

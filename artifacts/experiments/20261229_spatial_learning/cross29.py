@@ -2,14 +2,54 @@
 
 from pathlib import Path
 import sys, json, time, gc
-from base29 import torch, np, TR, GPU, RUN, HERE, sha, save
+from base29 import torch, np, TR, GPU, RUN, HERE, sha, save, replacement
 import core29 as C
 import evaluate29 as E
 import read29 as R
 import score29 as S
 from sharing29 import check
 
-LABELS = ["full", "deny", "now", "pos_deny", "var_deny", "pos_now", "var_now"]
+LABELS = [
+    "full",
+    "deny",
+    "now",
+    "pos_deny",
+    "var_deny",
+    "pos_now",
+    "var_now",
+    "earlier",
+    "pos_earlier",
+    "var_earlier",
+]
+
+# The linked estimate comes as already-evaluated displacements for these questions.
+# Its scalar prefix is in units of 0.001 m². Keep all four original forward paths.
+predict = replacement(
+    R.predict,
+    [
+        ('if name == "earlier":', 'if name in ("earlier", "pos_earlier"):'),
+        (
+            'if name in ("off", "weight", "file"):',
+            """if name == "pos_earlier":
+                        v = F.pad((trace[lane, t-1, None]-trace[lane]).clamp_min(0)+1.e-4,(P,0),value=1.0).contiguous()
+                    if name == "var_earlier":
+                        v = F.pad(.001*(trace[lane, t-1, None]-trace[lane]).float().clamp_min(0)+1.e-4,(P,0),value=1.0).contiguous()
+                    if name in ("off", "weight", "file"):""",
+        ),
+    ],
+)
+
+
+def load_prior(group, mode, measurement, times):
+    lines = []
+    source = json.loads((HERE / "prior_check.json").read_text())["source"]
+    for i, (g, j) in enumerate(group):
+        with np.load(RUN / "prior" / f"{g}-{j}-{mode}.npz") as f:
+            assert json.loads(str(f["source"])) == source
+            assert np.array_equal(f["pose"], measurement[1]["pose"][i].cpu().numpy())
+            assert np.array_equal(f["times"], times[i].numpy())
+            lines.append((f["d"], f["path"]))
+    return tuple(torch.as_tensor(np.stack(a), device=C.DEV) for a in zip(*lines))
 
 
 @torch.no_grad()
@@ -43,10 +83,11 @@ def run(config, agent, mode):
         seed = 22270 + group[0][0] * 24 + group[0][1]
         history = R.replay(model, head, arm, measurement, times, seed=seed, interventions=extras)
         options = R.answers(head, arm, measurement, history, LABELS[:3])
-        for other in ("deny", "now"):
+        options["earlier"] = load_prior(group, mode, measurement, times)
+        for other in ("deny", "now", "earlier"):
             options["pos_" + other] = options[other][0], options["full"][1]
             options["var_" + other] = options["full"][0], options[other][1]
-        values = R.predict(model, arm, measurement, history, options, repeat=reps, seed=seed + 1, chunk=24)
+        values = predict(model, arm, measurement, history, options, repeat=reps, seed=seed + 1, chunk=24)
         u = torch.stack([values[q] for q in LABELS], 1).cpu().numpy()
         peak = 0.0
         labels = []
@@ -56,8 +97,11 @@ def run(config, agent, mode):
                 assert meta["checkpoint"] == digest and meta["sources"] == E.source()
                 assert np.array_equal(sample["t"], times[z].numpy())
                 labels.append(sample["surface"])
-                for i, key in enumerate(LABELS[:3]):
-                    gap = float(np.max(np.abs(u[z, i] - sample["screen"][list(sample["table"]).index(key)])))
+                for key in [*LABELS[:3], "earlier"]:
+                    i = LABELS.index(key)
+                    gap = float(
+                        np.max(np.abs(u[z, i] - sample["screen"][list(sample["table"]).index(key)]))
+                    )
                     peak = max(peak, gap)
         assert peak < 1.0e-5, peak
         with dst.with_suffix(".part").open("wb") as f:
@@ -99,7 +143,7 @@ def summarize(config, who, mode):
         v = dict(zip(LABELS, s.sum((2, 3)).T))
         base = v["full"]
         summary = out[title] = dict(sites=int(mask.sum()))
-        for alt in ("deny", "now"):
+        for alt in ("deny", "now", "earlier"):
             a, b, c = v["pos_" + alt], v["var_" + alt], v[alt]
             df = (a - base + c - b) / 2
             dv = (b - base + c - a) / 2

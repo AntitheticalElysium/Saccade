@@ -230,6 +230,14 @@ def smoke():
         other, b = run(Arm("test"), spec, label)
         diff = max(abs(v - b[-1]["loss"][k]) for k, v in a[-1]["loss"].items())
         result = dict(unchanged=ref == brief(other), diff=diff, first=a[-1], second=b[-1])
+        del other
+        measured, notes = run(Arm("test"), dict(spec, measure=True), label + "-measured")
+        result.update(
+            monitor=ref == brief(measured),
+            angle=notes[0]["credits"],
+            gap_measured=max(abs(v - notes[-1]["loss"][k]) for k, v in a[-1]["loss"].items()),
+        )
+        assert result["angle"] and result["gap_measured"] < 1e-4
         save("resume_" + C.DEV.type, result)
         assert diff < 0.0001
 

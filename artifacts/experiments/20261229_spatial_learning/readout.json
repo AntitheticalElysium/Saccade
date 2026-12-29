@@ -1,0 +1,109 @@
+{
+ "label": "readout",
+ "base": {
+  "power": 1,
+  "border": 0,
+  "scale": 0.01,
+  "lr": 0.001,
+  "base_rate": 1e-05,
+  "seed": 1381
+ },
+ "arms": {
+  "joint": {}
+ },
+ "spec": {
+  "shards": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "conditions": [
+   "good",
+   "poor",
+   "clean"
+  ],
+  "groups": 120,
+  "batch": 6,
+  "micro": 2,
+  "frames": 960,
+  "length": 64,
+  "order": 61093,
+  "measure": true,
+  "save_every": 2,
+  "projection_credit": {
+   "block_at": "head.predict",
+   "source": "b4b83d42d8188a1d26761625981fa9c4056224451ce50dde3c4cf8263b0257c1"
+  }
+ },
+ "keep": [
+  40,
+  80
+ ],
+ "evaluation": {
+  "domain": "dev",
+  "batch": 2,
+  "draws": 4,
+  "modes": {
+   "main": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "earlier"
+   ],
+   "parent": [
+    "file",
+    "off",
+    "earlier"
+   ],
+   "joint": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "move",
+    "deny",
+    "other",
+    "mismatch",
+    "now",
+    "no_chunks",
+    "no_moments",
+    "other_chunks",
+    "fresh",
+    "earlier"
+   ],
+   "direct": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "deny",
+    "now",
+    "no_chunks",
+    "no_moments",
+    "other_chunks",
+    "fresh",
+    "earlier"
+   ],
+   "scene": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "move",
+    "deny",
+    "mismatch",
+    "now",
+    "no_chunks",
+    "earlier"
+   ]
+  }
+ }
+}

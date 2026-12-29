@@ -1,0 +1,144 @@
+{
+ "unblocked": {
+  "start": {
+   "belief": "c7655609fc9e00b7f52ad202e8ae1dbb0e14c3399eaa47d36724349fc6c73179",
+   "head": "bc09b314035ef34c8af56dbd2c9cfce8740145f46d90621d54d8a7531a4e51a4"
+  },
+  "probe": {
+   "belief": "c7655609fc9e00b7f52ad202e8ae1dbb0e14c3399eaa47d36724349fc6c73179",
+   "head": "8e27cde0ae037750ebac724e68b2018bbc75665082b632ef574085a0f4798975"
+  },
+  "objective": {
+   "g1": 0.000976220821030438,
+   "tsp": 0.0030330063309520483,
+   "rec": 0.002238377695903182,
+   "reward": 8.046610844303359e-08,
+   "cont": 5.884661681554437e-12,
+   "cont_forecast": 5.179083724382583e-12,
+   "reward_forecast_1": 1.0087696864502504e-06,
+   "reward_forecast_2": 0.00012379977852106094,
+   "reward_forecast_3": 0.002409576438367367,
+   "reward_forecast_4": 0.017180461436510086,
+   "reward_forecast_5": 0.0357419028878212,
+   "reward_forecast_6": 0.06992534548044205,
+   "reward_forecast_7": 0.06121303513646126,
+   "reward_forecast_8": 0.03599521145224571,
+   "reward_forecast": 0.03179948404431343,
+   "movement": 30.345733642578125,
+   "distance": 0.03277040645480156,
+   "noise": 5.394613265991211,
+   "space": -1.5842010974884033
+  },
+  "state": "a1c2ed8b2abe44725bbeb828c069fb597f8d9ddf634e6bd826b9e1bc87e6a262",
+  "credit": {
+   "teacher": {
+    "percept": 0.002103256992995739,
+    "final": 0.07538027316331863,
+    "first": 0.0815080776810646,
+    "motion": 0.34878239035606384,
+    "risk": 0.11885889619588852,
+    "input": 0.00035864239907823503
+   },
+   "image": {
+    "percept": 2.869910247227381e-07,
+    "final": 0.00013910970301367342,
+    "first": 0.00012621741916518658,
+    "motion": 4.5777785999234766e-05,
+    "risk": 1.89938182302285e-05,
+    "input": 3.251504097079305e-07
+   },
+   "outcome": {
+    "percept": null,
+    "final": 0.07326098531484604,
+    "first": 0.28669673204421997,
+    "motion": null,
+    "risk": null,
+    "input": 0.0006304563721641898
+   },
+   "all": {
+    "percept": 2.5832365281530656e-05,
+    "final": 0.6269235610961914,
+    "first": 2.452575922012329,
+    "motion": 0.004463615361601114,
+    "risk": 0.0015324295964092016,
+    "input": 0.00539157772436738
+   }
+  },
+  "weights": {
+   "belief": "c7655609fc9e00b7f52ad202e8ae1dbb0e14c3399eaa47d36724349fc6c73179",
+   "head": "8e27cde0ae037750ebac724e68b2018bbc75665082b632ef574085a0f4798975"
+  }
+ },
+ "blocked": {
+  "start": {
+   "belief": "c7655609fc9e00b7f52ad202e8ae1dbb0e14c3399eaa47d36724349fc6c73179",
+   "head": "bc09b314035ef34c8af56dbd2c9cfce8740145f46d90621d54d8a7531a4e51a4"
+  },
+  "probe": {
+   "belief": "c7655609fc9e00b7f52ad202e8ae1dbb0e14c3399eaa47d36724349fc6c73179",
+   "head": "8e27cde0ae037750ebac724e68b2018bbc75665082b632ef574085a0f4798975"
+  },
+  "objective": {
+   "g1": 0.000976220821030438,
+   "tsp": 0.0030330063309520483,
+   "rec": 0.002238377695903182,
+   "reward": 8.046610844303359e-08,
+   "cont": 5.884661681554437e-12,
+   "cont_forecast": 5.179083724382583e-12,
+   "reward_forecast_1": 1.0087696864502504e-06,
+   "reward_forecast_2": 0.00012379977852106094,
+   "reward_forecast_3": 0.002409576438367367,
+   "reward_forecast_4": 0.017180461436510086,
+   "reward_forecast_5": 0.0357419028878212,
+   "reward_forecast_6": 0.06992534548044205,
+   "reward_forecast_7": 0.06121303513646126,
+   "reward_forecast_8": 0.03599521145224571,
+   "reward_forecast": 0.03179948404431343,
+   "movement": 30.345733642578125,
+   "distance": 0.03277040645480156,
+   "noise": 5.394613265991211,
+   "space": -1.5842010974884033
+  },
+  "state": "a1c2ed8b2abe44725bbeb828c069fb597f8d9ddf634e6bd826b9e1bc87e6a262",
+  "credit": {
+   "teacher": {
+    "percept": null,
+    "final": null,
+    "first": null,
+    "motion": 0.34878239035606384,
+    "risk": 0.11885889619588852,
+    "input": null
+   },
+   "image": {
+    "percept": null,
+    "final": 0.00013731815852224827,
+    "first": 0.00012449760106392205,
+    "motion": 4.5777785999234766e-05,
+    "risk": 1.89938182302285e-05,
+    "input": 3.2210763833973033e-07
+   },
+   "outcome": {
+    "percept": null,
+    "final": 0.07326098531484604,
+    "first": 0.28669673204421997,
+    "motion": null,
+    "risk": null,
+    "input": 0.0006304563721641898
+   },
+   "all": {
+    "percept": null,
+    "final": 0.6269649863243103,
+    "first": 2.4527230262756348,
+    "motion": 0.004463615361601114,
+    "risk": 0.0015324295964092016,
+    "input": 0.005392089951783419
+   }
+  },
+  "weights": {
+   "belief": "c7655609fc9e00b7f52ad202e8ae1dbb0e14c3399eaa47d36724349fc6c73179",
+   "head": "8e27cde0ae037750ebac724e68b2018bbc75665082b632ef574085a0f4798975"
+  }
+ },
+ "code": "b4b83d42d8188a1d26761625981fa9c4056224451ce50dde3c4cf8263b0257c1",
+ "verified": true
+}

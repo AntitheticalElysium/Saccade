@@ -17,13 +17,16 @@
 |---|---:|---:|---:|
 | Its own command | 16.3 | | |
 | **It must keep to the side it has chosen,** until it has gone half a metre | 15.6 | **−0.7** [−2.8, +1.2] | 16% |
+| ... until it has gone a whole square, 2 m | 12.9 | **−3.4** [−5.9, −0.9] | 25% |
 | The teacher's command, where the thing is known and out of view | 23.6 | +7.3 [4.8, 9.9] | 12% |
-| **... only at detours** (the way starts 60° or more from the thing's direction) | 21.5 | **+5.2** [3.0, 7.5] | **5%** |
+| **... only at detours** (the way starts 60° or more from the thing's direction) | 21.5 | **+5.2** [3.0, 7.6] | **5%** |
 | ... only elsewhere | 19.1 | +2.9 [0.8, 5.1] | 7% |
+| The teacher's command while it explores | 16.5 | +0.2 [−2.1, +2.5] | 4% |
 | *The teacher alone* | *27.4* | | |
 
-- **Kept to its choice, it paces** up and down the corridor beside the thing instead of turning on the spot. In one lost game it walks to and fro under one wall for 860 steps; both ends are open.
-- **Detours carry the loss:** 71% of what help brings in all the moments it must remember, for 5% of its commands. Against *elsewhere*: +2.3 [0.4, 4.4].
+- **Kept to its choice, it paces** up and down the corridor beside the thing instead of turning on the spot. In one lost game it walks to and fro under one wall for 860 steps; both ends are open. The longer it must keep to a choice, the worse it plays: its choices are wrong too often to be worth keeping.
+- **Detours carry the loss:** 71% of what help brings in all the moments it must remember, for 5% of its commands. Against *elsewhere*: +2.3 [0.4, 4.3].
+- **Exploring isn't where it loses,** in small mazes.
 
 ## 2. It remembers things for as long as you like, and a wall for about four frames
 
@@ -67,7 +70,7 @@ The scripted teacher never hesitates. It keeps no intention either: it decides a
 
 ## 5. Does it need its own games, corrected?
 
-CONTROL
+*The control is training (started 13:33, about 85 minutes): December's motor again with everything the same, but its own corrected games never join its lessons. Its first 50 updates repeat December's to the fifth digit. [Marks](PLAN.md#the-second-question-does-it-need-its-own-games-corrected) are set.*
 
 ## What this can't tell
 

@@ -1,0 +1,84 @@
+{
+ "source": "9fcba91ea537af42754b6ce075c31f4d66b1c4f8f6e2db6850f260959b06d786",
+ "metrics": "290c6113f9351f9974f5c0b9d647d291cf52edacc7e517c3aa75f1990e70a82c",
+ "rows": {
+  "40": {
+   "weights": "2bf95f182b9f8cfa278fe54c4a8513253ce168b9794b63db2c2fdbd197739c3d",
+   "source": {
+    "source": {
+     "rms": 0.34618732906853605,
+     "mean_fraction": 0.25355858025494576,
+     "centered": 0.2990949175130911,
+     "rank": 13.081055531531073,
+     "largest_fraction": 0.26889125757841176,
+     "instrument_fraction": 0.049609790401125904
+    },
+    "delivered": {
+     "rms": 0.21660884296823754,
+     "mean_fraction": 0.6052938082865423,
+     "centered": 0.1360859069879148,
+     "rank": 3.8969885156664974,
+     "largest_fraction": 0.5454248901990263,
+     "instrument_fraction": 0.059680538997618236
+    },
+    "rms_by_mode": [
+     0.21544663608074188,
+     0.21856534481048584,
+     0.21580107510089874
+    ]
+   }
+  },
+  "80": {
+   "weights": "ade0870088cce7d81def6021d5d819a46f5b8462a1657493949b7700bf7f0289",
+   "source": {
+    "source": {
+     "rms": 2.430674669155933,
+     "mean_fraction": 0.6460252487281131,
+     "centered": 1.4461487872697707,
+     "rank": 2.5517817214342498,
+     "largest_fraction": 0.7089207195387496,
+     "instrument_fraction": 0.12370957370548241
+    },
+    "delivered": {
+     "rms": 5.012132313177997,
+     "mean_fraction": 0.7938173014157951,
+     "centered": 2.275876214553619,
+     "rank": 1.2918460383929,
+     "largest_fraction": 0.940481485479602,
+     "instrument_fraction": 0.17039208689087654
+    },
+    "rms_by_mode": [
+     5.102325439453125,
+     5.131747245788574,
+     4.795399188995361
+    ]
+   }
+  },
+  "120": {
+   "weights": "f18c7cf002a1de8ef2ff9b15350c20b24b1fb21f1c728a90d9c81a9a2c73076e",
+   "source": {
+    "source": {
+     "rms": 5.706619457608498,
+     "mean_fraction": 0.7055534069387999,
+     "centered": 3.0965791101203335,
+     "rank": 1.5868878982792307,
+     "largest_fraction": 0.889640485011772,
+     "instrument_fraction": 0.11914520471411279
+    },
+    "delivered": {
+     "rms": 15.831150084092464,
+     "mean_fraction": 0.7670660317014584,
+     "centered": 7.640624889999136,
+     "rank": 1.0575911856986957,
+     "largest_fraction": 0.991281764366139,
+     "instrument_fraction": 0.13162240213318951
+    },
+    "rms_by_mode": [
+     16.20153045654297,
+     16.336788177490234,
+     14.916290283203125
+    ]
+   }
+  }
+ }
+}

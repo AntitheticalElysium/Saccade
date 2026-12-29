@@ -124,6 +124,22 @@ def check(size, mazes, steps=1000):
         print(f"{size}x{size}, {name}: k steps later he does what he had planned in {[round(100 * np.mean(s)) for s in same]}% ({len(same[0])} plans; {len(same[-1])} reach the eighth)", flush=True)
 
 
+def plain():
+    """Mazes without their 90 wall pictures (a quarter of a gigabyte each time, three times that while a maze is made): one dot in the place of every one. For labels only: nothing is drawn, and which wall
+    gets which picture is drawn as before."""
+    import struct, zlib
+    from labmaze import assets
+    dot, mine = OUT / "dot.png", OUT / f"dot-{os.getpid()}.png"          # a grey picture of 2 x 2 (this Python has no PIL)
+    part = lambda name, x: struct.pack(">I", len(x)) + name + x + struct.pack(">I", zlib.crc32(name + x))
+    mine.write_bytes(b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", 2, 2, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress((b"\0" + b"\x80" * 6) * 2)) + part(b"IEND", b""))
+    os.replace(mine, dot)
+    for name in ("wall", "floor"):
+        paths = getattr(assets, f"get_{name}_texture_paths")
+        setattr(assets, f"get_{name}_texture_paths", lambda style, paths=paths: {k: str(dot) for k in paths(style)})
+    sky = assets.get_sky_texture_paths
+    assets.get_sky_texture_paths = lambda style: type(sky(style))(*[str(dot)] * 6)
+
+
 def label(a):
     """The readings of one walk, [(number, goal [T]: what is asked at each frame, the last frame read)]: he sees it once for all of them."""
     import teacher as K
@@ -146,7 +162,7 @@ def label(a):
         np.save(OUT / f"plans/{k:04d}.tmp.npy", p)
         os.replace(OUT / f"plans/{k:04d}.tmp.npy", OUT / f"plans/{k:04d}.npy")
     del z, player
-    gc.collect(), ctypes.CDLL(None).malloc_trim(0)                       # (a maze holds 300 MB of textures)
+    gc.collect(), ctypes.CDLL(None).malloc_trim(0)
 
 
 def main():
@@ -162,7 +178,7 @@ def main():
             if not (OUT / f"plans/{k:04d}.npy").exists():
                 todo.setdefault(key, []).append((k, goal, last))
         todo = list(todo.items())
-        with Pool(int(sys.argv[2]), maxtasksperchild=8) as pool:
+        with Pool(int(sys.argv[2]), initializer=plain) as pool:
             for n, _ in enumerate(pool.imap_unordered(label, todo[:int(sys.argv[3]) if len(sys.argv) > 3 else None]), 1):
                 if n % 50 == 0:
                     print(f"{n} of {len(todo)} walks, {time.time() - tic:.0f} s", flush=True)

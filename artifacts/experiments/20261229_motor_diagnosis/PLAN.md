@@ -144,3 +144,11 @@ window of the world's layers). A planner fed with its stored points is right in 
 
 *Added at 13:15, once the small mazes were read (4 steps: 13.5; 16 steps: 26.5; both as predicted), before the large ones:* in the 24 large mazes the motor scored 15.5 [8.1, 24.2] and the teacher 73.4. If the same four frames explain it there, the teacher that remembers walls for 4 steps should score within the motor's
 interval, and the one that remembers 16 steps clearly over it. (Walls for 64 steps: 52 in December.)
+---
+
+# Likeliest or drawn
+
+*Added at 15:22, after 24 of the control's 48 official games (8.4 rewards against December's 16.5) and its practice games (last ten rounds, small mazes: 13.9 against 16.3).*
+
+**What I saw.** The official games take the motor's likeliest command. In some of them the control turns on the spot in one direction from beginning to end, which no recorded walker ever did. In practice games, commands are drawn from its probabilities, and it plays almost as well as December's.
+**So both motors also play the 48 official mazes with drawn commands.** The mark set at 12:45 was for the likeliest command, December's way of scoring, and it is read as it was set. The second reading says how much of the difference is a loop that chance would break. AW1.6 is planned to draw its commands in its own games; its official score had no rule yet.

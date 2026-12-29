@@ -36,3 +36,25 @@ The observer numbers benefit mechanically from receiving better odometry. Holdin
 **Removing only the geometric writes linked by later wall measurements.** When both old sites are invisible, the combined fit's final separation error differs from its held estimate by −1.35 [−4.10,1.35] cm on the first 723 episodes and −0.61 [−3.03,1.99] cm on the second 711. It does beat the original unadjusted reports by 9.28 and 8.85 cm, respectively. The time of that improvement matters. The effect of retaining the later linked evidence versus removing it is −0.48 [−1.45,0.40] cm and −0.14 [−0.78,0.49] cm. Neither panel gives evidence of reliable benefit from the later updates in these conditions. Keeping the neural input out of the fast update gives small unresolved differences on the same primary comparisons. All subsidiary results, including some favorable subsets, are linked below. Interventions for overlapping episodes were scored separately and resampled together within their own maze.
 
 [Combined, DEV](../20261229_spatial_learning/revised_study-joint_dev_poor.json) · [Combined, other walks](../20261229_spatial_learning/revised_study-joint_probe_poor.json) · [Combined, milder](../20261229_spatial_learning/revised_study-joint_dev_good.json) · [Local, DEV](../20261229_spatial_learning/revised_study-local_dev_poor.json) · [Local, other walks](../20261229_spatial_learning/revised_study-local_probe_poor.json) · [Local, milder](../20261229_spatial_learning/revised_study-local_dev_good.json)
+
+## New 96-walk replication of the unexpected movement recovery
+
+The prefix stayed identical on every eligible walk. There were 1,283 eligible questions in 51 walks. Values are changes in mean absolute error, in centimeters. A negative value is better. Intervals are paired over mazes. A question about **self** uses positions relative to the observer. The **pair** uses only the distance between the two old reports, so even a perfect new camera location could not fix it by itself.
+
+| Model | Self vs continued drift | Pair vs continued drift | Pair vs holding at the switch |
+|---|---:|---:|---:|
+| [Direct](repair_study-direct.json) | −56.52 [−75.19,−38.58] | +0.03 [−0.03,0.09] | +0.88 [−2.35,4.08] |
+| [Combined](repair_study-joint.json) | −55.15 [−71.44,−38.47] | −1.17 [−4.08,2.07] | −2.41 [−6.31,1.89] |
+| [Local](repair_study-local.json) | −56.31 [−74.52,−38.77] | −1.67 [−4.79,1.73] | −1.95 [−5.14,1.47] |
+
+There was a 3.79 [0.80,7.31] cm gain in the combined model on the original **ray** distances against holding. The corresponding comparison against continued drift was 2.37 [−0.65,5.11] cm. The combined model also beat holding by 3.06 [0.54,5.60] cm on the 146 distinct pairs, ignoring whether the target views were reused. Neither establishes the stronger result.
+
+**The strict finding did not replicate.** On the 62 separate pairs with neither target in any newly proposed view, the combined gain was 2.08 [−3.26,7.25] cm vs holding and just 0.14 [−3.69,4.15] cm vs continued drift. The ray results were 1.64 [−2.42,5.66] and 1.19 [−2.82,5.45] cm. Earlier gains in locating oneself are real. A dependable correction of the distance between the two hidden places remains unestablished. The small strict sample cannot exclude modest benefits.
+
+[Selection](repair_set.json) · [Implementation](repair30.py)
+
+## Neural contribution of a later comparison
+
+For the *direct* readout, all earlier calculations agreed bit for bit with and without the intervention. Removing the selected later evidence drove a nonzero immediate neural response in all panels. At the final question the average **size** of the resulting change to the predicted line between the sites was only 2.20 mm (DEV severe), 1.87 mm (other walks severe), 2.91 mm (DEV mild). The **benefit** in absolute separation error of keeping the comparison was 0.21 [−0.10,0.53] mm, −0.13 [−0.49,0.22] mm and 0.02 [−0.45,0.51] mm. In a stricter DEV subset of 54 gaps the full estimate improved against holding by 4.29 cm, but keeping the specified comparison had no benefit. In the corresponding 46 gaps on other walks the net change vs holding went the other way (0.48 cm worse). Moving the values and moving them closer to the answer are different tests.
+
+[Suppression program](cues30.py) · [Severe DEV](neural-direct-dev_poor.json) · [Severe, second panel](neural-direct-probe_poor.json) · [Mild DEV](neural-direct-dev_good.json)

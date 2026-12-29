@@ -91,3 +91,54 @@ bash "$d/gpu.sh" delayed_exact.py
 ```
 
 Credit across old confidence emissions is isolated by [delay29.py](delay29.py). Its config and two distinct real checks precede the full experiment. The original local and integrated comparison had both used the short derivative. No choice of an interpolation weight is made after observing the earlier measurements.
+
+### Further checks
+
+The final integrated comparisons use the original study plan, with the corresponding label and source hashes for the isolated gradient edits. Traces never cross a whole-walk boundary. Evaluating an unmodified parent needs only the evaluation step.
+
+```sh
+"$p" "$d/training_audit.py" study.json all joint,scene,motion,neither,local,direct
+"$p" "$d/factor29.py" study
+"$p" "$d/cells29.py" study-direct study-local study-motion study-neither
+"$p" "$d/board29.py" study-joint,study-local
+"$p" "$d/reward29.py" core study-joint study-local study-neither study-motion study-scene study-direct
+"$p" "$d/scale29.py" proof
+"$p" "$d/scale29.py" 1381 2227
+"$p" "$d/check_held29.py"
+"$p" "$d/silent29.py" test
+"$p" "$d/small29.py" check
+"$p" "$d/plain29.py" test
+"$p" "$d/pay_pre.py"
+"$p" "$d/readout29.py" test
+"$p" "$d/evidence29.py" check
+"$p" "$d/decode29.py" test
+"$p" "$d/boundary_data.py"
+"$p" "$d/boundary_pre.py"
+"$p" "$d/spans29.py"
+"$p" "$d/reconsider29.py" check
+bash "$d/gpu.sh" curve29.py check
+bash "$d/gpu.sh" seeing29.py check
+bash "$d/gpu.sh" boundary_pre.py
+bash "$d/gpu.sh" plain29.py test
+bash "$d/gpu.sh" pay_pre.py
+bash "$d/gpu.sh" readout29.py test
+bash "$d/gpu.sh" delay29.py deferred.json
+bash "$d/gpu.sh" evaluate29.py deferred.json joint poor,good,clean
+"$p" "$d/score29.py" dev deferred-joint poor,good,clean
+"$p" "$d/training_audit.py" deferred.json delay joint
+"$p" "$d/matched29.py" delay deferred-joint study-joint study-local study-parent
+"$p" "$d/attribution29.py" deferred-joint poor,good,clean
+"$p" "$d/board29.py" deferred-joint
+```
+
+For movement-trained observers the original measurements are [positive29.py](positive29.py) and [metric29.py](metric29.py). The fit of the two observers with longer credit is in [local_delay.py](local_delay.py). The temporal frequency normalization is represented equivalently at the input and the readout. Its verification checks the entire recorded period. Select the version as in [the protection controls](PROTECT.md) and [the small follow-up](SMALL.md).
+
+```sh
+bash "$d/gpu.sh" silent29.py integrated poor,good,clean
+bash "$d/gpu.sh" silent29.py period1 poor,good,clean
+bash "$d/gpu.sh" silent29.py period2 poor,good,clean
+"$p" "$d/score29.py" dev silent-integrated poor,good,clean
+"$p" "$d/score29.py" dev silent-period1 poor,good,clean
+"$p" "$d/score29.py" dev silent-period2 poor,good,clean
+"$p" "$d/board29.py" silent-integrated,silent-period1,silent-period2
+```

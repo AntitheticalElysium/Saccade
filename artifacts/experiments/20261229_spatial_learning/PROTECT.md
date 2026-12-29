@@ -38,3 +38,7 @@ The probability assigned to the actual positive outcome was below 0.5 on 30 of 8
 The [device test](control_check_cuda.json) compared a pair of plain continuations to the actual original gradient calculation. The forward losses and carried predictions were identical on both checks. The gradients measured one pass vs two were within 0.87% in vector norm, cosine at least 0.99996. The training path is the same single pass used for the other continuations. It is not bitwise identical to two low-precision backwards.
 
 The [reward path](pay29.py) uses the actual pre-percept belief to record the probability of the realized reward and of the positive event, preserving previous outcomes. It reproduced the training one-step loss in both 64-step blocks exactly on the GPU. Withdrawing the listener exactly restored the baseline in the check. Withdrawing the to-be-predicted reward itself had no effect on that forecast. [Device](pay_pre_cuda.json) · [CPU](pay_pre_cpu.json).
+
+### Protecting the older recipient
+
+All transfers in [the unchanged-world study](SMALL.md) reproduce the prior reward forecast exactly. This demonstrates that the spatial address can improve visual prediction without compromising the reward computation. The apparent improvement in impairment cases and the narrow failure of the two movement-only starts led to the separately declared delayed-credit transfer. The subsequent result needs independent replication.

@@ -13,6 +13,7 @@ export PYTHONDONTWRITEBYTECODE=1 MALLOC_ARENA_MAX=2 SACCADE_SPACE_DEV=isolated
 # A GPU command uses the checkout's private launcher. In an ordinary GPU shell
 # CUDA_VISIBLE_DEVICES must be unset for that invocation.
 run_spatial_gpu() { env -u CUDA_VISIBLE_DEVICES bash "$m/gpu.sh" "$@"; }
+run_prior_gpu() { env -u CUDA_VISIBLE_DEVICES bash "$l/gpu.sh" "$@"; }
 ```
 
 ## Existing fixed fits, state and evidence
@@ -20,6 +21,22 @@ run_spatial_gpu() { env -u CUDA_VISIBLE_DEVICES bash "$m/gpu.sh" "$@"; }
 For public output extraction and the first instrument-switch and suppression tests use the anchored code in the previous folder. Its data, train configuration, field definition and sensor preparation are unchanged. The short names are parent for AP1.6, direct for Mamba's ordinary output, joint for the 48 coefficients influenced by Mamba, and local for the 48 coefficients without that influence.
 
 ```sh
+for a in parent direct joint local
+do
+    run_prior_gpu evidence29.py study.json "$a"
+    "$p" "$l/decode29.py" "study-$a"
+done
+for a in direct joint
+do
+    run_prior_gpu after29.py study.json "$a"
+    "$p" "$l/after29.py" score study.json "$a"
+done
+for a in joint local
+do
+    run_prior_gpu revision_tape.py study.json "$a" dev_poor,probe_poor,dev_good
+    "$p" "$l/reconsider29.py" "study-$a" dev_poor,probe_poor,dev_good
+done
+"$p" "$m/available30.py"
 "$p" "$m/orders30.py" direct joint local parent
 "$p" "$m/rule30.py" 1381 2227 report
 run_spatial_gpu private30.py test
@@ -27,6 +44,7 @@ run_spatial_gpu linear30.py test
 "$p" "$m/twodates30.py" test
 run_spatial_gpu inspect30.py parent direct joint
 run_spatial_gpu decay30.py study parent direct joint
+run_spatial_gpu cues30.py check
 run_spatial_gpu cues30.py direct dev_poor,probe_poor,dev_good
 run_spatial_gpu cues30.py joint dev_poor,probe_poor,dev_good
 run_spatial_gpu propagate30.py study direct good,poor
@@ -47,10 +65,26 @@ run_spatial_gpu channel30.py $("$p" -c 'import json, sys; print(*json.load(open(
 
 The comparison uses exactly one common order, both initialization seeds and all three motion streams. The score script reads one row per walk. The 64-step boundary affects credit during fitting. Running a mixer without its previous state at evaluation is a separate, more invasive intervention. The ensuing comparison of reference frames is conditional on [the original study](AXES.md).
 
+## Distinguishing what changed after both sites disappeared
+
+The old-pair lesson and coordinate experiment are follow-ups to the first observed neural fits. They are not independent replications of the original study.
+
+```sh
+run_spatial_gpu later30.py test
+run_spatial_gpu later30.py fit
+"$p" "$m/late_score30.py"
+"$p" "$m/axes30.py" test
+run_spatial_gpu axes30.py test
+run_spatial_gpu axes30.py fit
+"$p" "$m/axis_score30.py"
+```
+
 ## Learning in the actual model
 
 ```sh
 "$p" "$m/grade_check.py"
+"$p" "$m/experience30.py"
+run_spatial_gpu smoke30.py
 run_spatial_gpu develop30.py restart.json warm
 run_spatial_gpu develop30.py restart.json reset
 run_spatial_gpu develop30.py restart.json large
@@ -73,3 +107,16 @@ run_spatial_gpu assess30.py read development.json young 120
 "$p" "$m/audit30.py" development young,youngjoint
 run_spatial_gpu recipient30.py
 ```
+
+## Checks of the observations used in the test
+
+```sh
+run_spatial_gpu scan_cues30.py pooled_full,pooled_truncated,reference_full,later_full,lateref_full,dated_full,compass_full,common_full dev_poor,probe_poor,dev_good
+run_spatial_gpu bridge_check.py
+run_spatial_gpu conventions30.py
+run_spatial_gpu teaching30.py test
+```
+
+The first intervention changes the comparison *before* a neural read. On the structured baseline it also withholds the direct measurement and its gain. Each of the 16 isolated models here reproduced the trajectory up through each relevant held observation. The paired coordinate integration and access interfaces are pinned to the [implementation](interface30.py). [Two access tests](bridge_check.json) and [the matching coordinate test](conventions.json) use nonzero test weights and also verify silence and equality at initialization. The [teaching gradient check](teaching_check.json) deliberately perturbs an untrained head. Its values are a check on switching, not measurements on trained agents.
+
+To reproduce the pressure readings of fitted controls, give the family and names, e.g. `run_spatial_gpu teaching30.py restart warm reset large`. The score scripts enforce source identity and replicate prior array hashes and sample counts, without writing to the training package.

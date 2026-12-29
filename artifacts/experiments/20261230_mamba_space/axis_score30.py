@@ -19,3 +19,13 @@ if __name__ == "__main__":
     ]
     results = A.evaluate(names, A.SEEDS)
     write("axis_comparison", results)
+    from late_score30 import metrics, case
+
+    all_results = {}
+    for mode in A.SCALES:
+        original = case("dated", mode)
+        tab = all_results[mode] = {}
+        for how in ("compass", "calendar", "common"):
+            changed = case(how, mode)
+            tab[how] = {t: metrics(changed[t], original[t]) for t in original}
+    write("axis_hidden", all_results)

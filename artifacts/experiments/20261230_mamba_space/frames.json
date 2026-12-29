@@ -1,0 +1,54 @@
+{
+ "label": "frames",
+ "base": {
+  "power": 1,
+  "border": 0,
+  "scale": 0.01,
+  "lr": 0.001,
+  "base_rate": 0.0001,
+  "seed": 1381,
+  "mode": "direct",
+  "ramp": 96
+ },
+ "arms": {
+  "moving": {
+   "start": "fresh",
+   "interface": "moving"
+  },
+  "fixed": {
+   "start": "fresh",
+   "interface": "fixed"
+  }
+ },
+ "spec": {
+  "shards": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "conditions": [
+   "good",
+   "poor",
+   "clean"
+  ],
+  "groups": 120,
+  "batch": 6,
+  "micro": 2,
+  "frames": 960,
+  "length": 64,
+  "order": 61093,
+  "measure": false,
+  "save_every": 4
+ },
+ "keep": [
+  40,
+  80
+ ]
+}

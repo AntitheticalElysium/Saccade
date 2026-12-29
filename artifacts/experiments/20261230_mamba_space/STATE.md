@@ -49,3 +49,17 @@ Use exactly the established TRAIN, selection, DEV and same-size exchange, the sa
 ### What if a completely untrained set of recurrent weights can do it?
 
 This matters for the claim of a **learned** spatial code. The [earlier random-weight sketch control](../20261228_geometry_belief/RESULTS.md#1-what-the-frozen-world-already-represents) was useful over short intervals. Before reading the new private results, add this conditional control. If AP1.6's full recurrent matrices carry significantly more information than the fresh-at-each-step control on an older motion question, make an additional reading in AP1.6 with ordinary Mamba mixers replaced by the freshly drawn mixers from the 40,017 initialization. Keep the trained sensory input, archive, recurrent normalization, measurement, heading reference, data and interfaces. Replay causally. Contrast on the same inputs via the same decoders and movement assays. Comparison to a blank recurrent state establishes the value of *having a history*, and comparison to the reinitialized recurrence asks whether the trained mixers improve availability over a random reservoir. This is not a test of whether the rest of the system can operate with a random replacement or whether a task can be solved without any learning at all. The experimenter's reader is always fitted.
+
+### One particularly persistent component
+
+[Trained AP1.6](duration_study-parent.json) · [Direct](duration_study-direct.json) · [Combined](duration_study-joint.json) · [Perturbation verification](decay30.py). With future input to a layer fixed, a change to one of its SSM matrices follows a simple product of the observed, data-dependent decays. Direct perturbations in the implementation matched the predicted proportions to better than 0.000001. Across 24 TRAIN-20 walks with the severe motion instrument:
+
+| Retention of an injected change after 256 steps | AP1.6 | Direct | Combined |
+|---|---:|---:|---:|
+| Strongest head, average | 22.97% | 24.75% | 20.80% |
+| Runner up, average | 1.00% | 0.57% | 0.58% |
+| Share of heads and start times retaining ≥10% | 1/24 | 1/24 | 1/24 |
+
+In AP1.6, the same strongest head retained about 69% after 64 steps and 1.2% after 768. That head is the second head in layer six in all three variants. There are many recurrent coefficients, but only one of the 24 heads directly holds a large proportion of a raw perturbation for 256 observations. This is not a measure of how much the network remembers. In particular, information can be copied up the layers, re-enter via memory or be amplified by the output, and it need not have been encoded in that head in the first place.
+
+**Specific follow-up set during the first state collection, before the full state readings.** A global linear probe of 98,304 coefficients is data limited. Repeat the signed and ordinary motion test and the two earlier dates on the 4,096 coefficients of that single long-lived component. Contrast with the same size component carrying the next greatest fraction on the same TRAIN panel (third head in layer two). The latter is not intended to isolate a pure time constant, since the input layers and signal also differ. The head choice is based only on observed transitions and a TRAIN-only perturbation, not the direction or availability of the target. Use the same walk splits, standardization, criterion and controls. Interpret as a localization diagnostic, never a claim of causal readout.

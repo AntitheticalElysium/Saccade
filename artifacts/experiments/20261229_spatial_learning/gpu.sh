@@ -11,7 +11,7 @@ if grep -E '^saccade-.*(ap16|aw16|watch-only|eight|motor|dream|plan|maze)' <<< "
   echo 'The other maze experiments are still active'
   exit 91
 fi
-export SACCADE_SPACE_DEV=isolated TRITON_CACHE_AUTOTUNING=1 MALLOC_ARENA_MAX=2
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 SACCADE_SPACE_DEV=isolated TRITON_CACHE_AUTOTUNING=1 MALLOC_ARENA_MAX=2
 entry=$1
 shift
 case "$entry" in

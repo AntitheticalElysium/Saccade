@@ -107,7 +107,10 @@ def bench(b, length, cycles, blend):
     data = block([(10, i, "poor", 28439) for i in range(b)])
     ctx = zeros(b, 1001, eng.net, DEV)
     rows = []
+    from sharing29 import check
+
     for i in range(cycles):
+        check()
         boot = np.arange(b) < round(b * 0.25)
         rng.shuffle(boot)
         if GPU:
@@ -142,9 +145,17 @@ def bench(b, length, cycles, blend):
 
 
 if __name__ == "__main__":
+    from contextlib import nullcontext
+
     if GPU:
+        import stable
+        import os
+
+        torch.cuda.set_per_process_memory_fraction(float(os.environ.get("SACC_TEST_FRACTION", ".30")))
         TR.pin_kernels()
-    if sys.argv[1] == "check":
-        compare()
-    else:
-        bench(*map(int, sys.argv[1:4]), float(sys.argv[4]))
+        torch.use_deterministic_algorithms(True)
+    with stable.use() if GPU else nullcontext():
+        if sys.argv[1] == "check":
+            compare()
+        else:
+            bench(*map(int, sys.argv[1:4]), float(sys.argv[4]))

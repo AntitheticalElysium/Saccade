@@ -46,7 +46,7 @@ def opened(config, agent, step=None):
     model, cfg, parent = world(DEV)
     del parent
     doc, arm, state = roots(config, agent, step)
-    head = B.Estimate(arm.mode).to(DEV).requires_grad_(False).eval()
+    head = C.frame29.Estimate(arm.mode, arm.power).to(DEV).requires_grad_(False).eval()
     if agent == "parent":
         assert not step
         return model, head, arm, SHA
@@ -216,6 +216,9 @@ def work(
     line = cases(domain)
     tic = time.monotonic()
     for k in range(0, len(line) if not limit else limit, batch):
+        from sharing29 import check
+
+        check()
         group = line[k : k + batch]
         if part is not None and group[0][0] != part:
             continue

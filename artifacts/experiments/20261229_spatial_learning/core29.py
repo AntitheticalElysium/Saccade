@@ -10,6 +10,7 @@ from pathlib import Path
 from base29 import torch, np, M, SP, TR, GPU, W, CK, SHA, record, world, HERE, RUN, sha, D, replacement
 from torch.nn import functional as F
 import belief29 as B, spatial29 as R, optics
+import frame29
 
 assert Path(optics.__file__).parent == HERE.parent / "20261228_sensed_place"
 P = 8
@@ -72,6 +73,7 @@ class Arm:
     visual: bool = True
     teach: bool = True
     border: float = 0.0
+    power: float | str = 1.0
     scale: float = 0.01
     lr: float = 0.001
     base_rate: float = 1e-5
@@ -102,7 +104,7 @@ def trainable(arm, device=DEV):
     # Frozen shared keys need no per-asker gradient accounting. Their ordinary global observer tries to register a gradient on frozen leaves.
     model.denoiser.place.fields.asked_by = lambda who: nullcontext()
     model.harmoniser.eval()
-    head = B.Estimate(arm.mode).to(device)
+    head = frame29.Estimate(arm.mode, arm.power).to(device)
     opt = torch.optim.AdamW(model.param_groups(), lr=cfg["optimizer"]["lr"])
     opt.load_state_dict(ck["opt"])
     for g in opt.param_groups:

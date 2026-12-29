@@ -1,0 +1,77 @@
+{
+ "label": "pilot",
+ "base": {
+  "power": 1,
+  "border": 0
+ },
+ "arms": {
+  "joint": {},
+  "direct": {
+   "mode": "direct"
+  },
+  "local": {
+   "mode": "local"
+  },
+  "motion": {
+   "visual": false
+  },
+  "scene": {
+   "teach": false
+  }
+ },
+ "spec": {
+  "shards": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "conditions": [
+   "good",
+   "poor",
+   "clean"
+  ],
+  "groups": 2,
+  "batch": 6,
+  "micro": 2,
+  "frames": 960,
+  "length": 64,
+  "order": 490021,
+  "measure": true,
+  "save_every": 1
+ },
+ "evaluation": {
+  "domain": "stop",
+  "batch": 2,
+  "draws": 2,
+  "modes": {
+   "main": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "move",
+    "deny",
+    "other",
+    "mismatch",
+    "now",
+    "no_chunks",
+    "no_moments",
+    "other_chunks",
+    "fresh",
+    "earlier"
+   ],
+   "parent": [
+    "file",
+    "off",
+    "earlier"
+   ]
+  }
+ }
+}

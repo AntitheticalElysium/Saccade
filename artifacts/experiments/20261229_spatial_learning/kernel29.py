@@ -88,7 +88,7 @@ def _recall(Y, C, Fresh, None_, W, KT, KM, V, Src, Where, Spans, Pair, Quality, 
         tl.store(DC + (i * H + h[:, None]) * (NT + NM) + NT + w[None, :], dcm)
         tl.store(DF + i * H + h, df)
         tl.store(DE + i * H + h, -tl.exp(empty - logz) * total)
-        tl.store(DW + (i * H + h[:, None]) * WIDE + p[None, :], tl.where(p[None, :] < PAIR, seen, 0.))
+        tl.store(DW + (i * H + h[:, None]) * WIDE + p[None, :], seen)
     else:
         tl.store(O + (i * H + h[:, None]) * D + a[None, :], acc / denom[:, None])
         tl.store(Seen + (i * H + h[:, None]) * WIDE + p[None, :], seen / denom[:, None])

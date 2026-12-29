@@ -14,11 +14,16 @@ from contextlib import nullcontext
 def signature(arm, plan):
     keys = [
         "base29.py",
+        "gpu.sh",
+        "sharing29.py",
+        "../20261228_camera_world/stable.py",
+        "../20261228_camera_world/ordered.py",
         "core29.py",
         "coherence29.py",
         "observation29.py",
         "spatial29.py",
         "belief29.py",
+        "frame29.py",
         "training29.py",
         "stats.json",
         "kernel29.py",
@@ -90,6 +95,17 @@ def brief(engine):
 
 
 def run(arm, spec, label, limit=None, keep=()):
+    if GPU:
+        import stable
+
+        assert Path(stable.__file__).parent == HERE.parent / "20261228_camera_world"
+        torch.use_deterministic_algorithms(True)
+        with stable.use():
+            return fit(arm, spec, label, limit, keep)
+    return fit(arm, spec, label, limit, keep)
+
+
+def fit(arm, spec, label, limit=None, keep=()):
     assert spec["frames"] % spec["length"] == 0 and spec["frames"] <= 1000
     assert spec["batch"] % spec["micro"] == 0 and spec["batch"] >= 2
     name = label + "-" + arm.name
@@ -125,6 +141,9 @@ def run(arm, spec, label, limit=None, keep=()):
         credits = []
         rows = []
         for j, start in enumerate(range(0, spec["frames"], length)):
+            from sharing29 import check
+
+            check()
             idx = group * spec["frames"] // length + j
             gen = np.random.default_rng([spec["order"], idx, 7816])
             torch.manual_seed(int(gen.integers(2**31 - 1)))
@@ -214,6 +233,8 @@ def run(arm, spec, label, limit=None, keep=()):
 
 
 def smoke():
+    if GPU:
+        torch.cuda.set_per_process_memory_fraction(0.18)
     # No parent is modified. A separate optimizer state and training game are reloaded.
     import tempfile
 
@@ -237,8 +258,11 @@ def smoke():
             angle=notes[0]["credits"],
             gap_measured=max(abs(v - notes[-1]["loss"][k]) for k, v in a[-1]["loss"].items()),
         )
-        assert result["angle"] and result["gap_measured"] < 1e-4
+        print(
+            "Reproduction", result["unchanged"], result["monitor"], diff, result["gap_measured"], flush=True
+        )
         save("resume_" + C.DEV.type, result)
+        assert result["angle"] and result["gap_measured"] < 1e-4
         assert diff < 0.0001
 
 

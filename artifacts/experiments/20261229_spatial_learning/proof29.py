@@ -170,6 +170,7 @@ def compare():
 
 def run():
     if GPU:
+        torch.cuda.set_per_process_memory_fraction(.05)
         TR.pin_kernels()
     torch.manual_seed(232)
     result = dict(solve=explicit())
@@ -178,6 +179,8 @@ def run():
         result["state"] = {k: state(k) for k in ["active", "local", "direct"]}
     print("prior", result["state"], flush=True)
     result["spatial"] = compare()
+    if GPU:
+        result["peak"] = torch.cuda.max_memory_allocated()
     save("proof_" + DEV.type, result)
     print("lookup", result["spatial"])
 

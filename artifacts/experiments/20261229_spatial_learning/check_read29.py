@@ -16,13 +16,14 @@ def gap(x, y):
 @torch.no_grad()
 def test():
     if GPU:
+        torch.cuda.set_per_process_memory_fraction(.18)
         TR.pin_kernels()
     device = C.DEV
     m, cfg, ck = world(device)
     del ck
     torch.manual_seed(2179)
     arm = C.Arm("joint", border=0.2)
-    head = B.Estimate(arm.mode).to(device).requires_grad_(False).eval()
+    head = C.frame29.Estimate(arm.mode, arm.power).to(device).requires_grad_(False).eval()
     for layer in (head.listen, head.mass[-1], head.change[-1]):
         torch.nn.init.normal_(layer.weight, std=0.02)
     subjects = [(10, i, "good" if i == 0 else "poor", 28439) for i in range(2)]

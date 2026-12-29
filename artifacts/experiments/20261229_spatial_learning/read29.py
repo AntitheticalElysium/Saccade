@@ -239,12 +239,20 @@ def predict(model, arm, data, life, forecasts, repeat=2, seed=1946, chunk=32, sa
             told = model.belief.memory(u), old.to(u.dtype)
             for name, (h, trace) in forecasts.items():
                 with torch.autocast(dev.type, enabled=False):
-                    d, v = shifts(h, trace, lane, t)
+                    if name == "earlier":
+                        d = F.pad(h.flatten(0, 1)[idx[seg]], (0, 0, P, 0)).contiguous()
+                        v = F.pad(
+                            0.001 * (trace[lane, t - 1, None] - trace[lane]).float().clamp_min(0) + 1e-4,
+                            (P, 0),
+                            value=1.0,
+                        ).contiguous()
+                    else:
+                        d, v = shifts(h, trace, lane, t)
                     if name in ("off", "weight", "file"):
                         d.zero_()
                     if name in ("file", "off", "move"):
                         v = None
-                    border = arm.border if name not in ("file", "off") else 0.0
+                    border = arm.border if name not in ("file", "off", "earlier") else 0.0
                     w = data[0]["world"][lane, file][:, None]
                     episode = data[0]["episode"][lane, file][:, None]
                     if name == "off":

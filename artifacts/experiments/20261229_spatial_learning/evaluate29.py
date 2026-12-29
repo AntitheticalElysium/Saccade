@@ -125,10 +125,24 @@ def measure(model, head, arm, records, conditions, domain="dev", repeat=4, chunk
     seed = 22270 + records[0][0] * 24 + records[0][1]
     view = R.replay(model, head, arm, d, sites, mode=mode, seed=seed, interventions=extras)
     logs = view[2]
-    asks = R.answers(head, arm, d, view, conditions)
+    asks = R.answers(head, arm, d, view, [n for n in conditions if n != "earlier"])
+    if "earlier" in conditions:
+        lines = []
+        origins = json.loads((HERE / "prior_check.json").read_text())["source"]
+        for i, (g, j, mode, seed0) in enumerate(records):
+            assert seed0 == 28439
+            with np.load(RUN / "prior" / f"{g}-{j}-{mode}.npz") as f:
+                assert json.loads(str(f["source"])) == origins and torch.equal(
+                    torch.from_numpy(f["times"]), sites[i]
+                )
+                assert np.array_equal(f["pose"], d[1]["pose"][i].cpu().numpy())
+                lines.append([f["d"], f["path"]])
+        asks["earlier"] = tuple(
+            torch.as_tensor(np.stack([a[k] for a in lines]), device=DEV) for k in range(2)
+        )
     result = R.predict(model, arm, d, view, asks, repeat=repeat, seed=seed + 1, chunk=chunk)
     predictions = torch.stack([result[k] for k in conditions], 1)
-    physical = {k: v for k, v in asks.items() if k not in ("weight", "off", "file", "move")}
+    physical = {k: v for k, v in asks.items() if k not in ("weight", "off", "file", "move", "earlier")}
     g = gauges(d, logs, physical)
     assert torch.isfinite(predictions).all() and torch.isfinite(g).all()
     receipt = dict(

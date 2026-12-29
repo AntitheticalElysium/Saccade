@@ -109,10 +109,21 @@ def one(config, key, proof=False):
                 64,
                 update,
                 boot,
-                backward=False,
+                backward=True,
                 tap=get if grab else None,
             )
+            # Complete the ordinary backward to release each retained graph. Do not take any optimizer step.
+            e.opt.zero_grad(set_to_none=True)
+        print(
+            key,
+            j,
+            "current MB,peak MB",
+            round(torch.cuda.memory_allocated() / 1.0e6),
+            round(torch.cuda.max_memory_allocated() / 1.0e6),
+            flush=True,
+        )
         del data, context, logs
+        gc.collect()
     assert len(stats) == (1 if proof else 36)
     assert start == A.identity(e)
     assert all(q.grad is None for q in [*e.net.parameters(), *e.head.parameters()])

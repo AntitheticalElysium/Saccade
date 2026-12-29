@@ -36,3 +36,15 @@ The derivative of the sum of old detached weight copies agrees with the local ca
 | Severe drift | 2227 | 132.19 | 136.28 |
 
 The small improvement on accurate motion consistently came with a loss under drift. The intended 95% coverage for mild motion actually *fell* from 82.2% to 71.1% for seed 1381 and from 89.5% to 88.8% for seed 2227. [1381](period_owed_1381.json) · [2227](period_owed_2227.json) · [Original estimators](DEVELOPMENT.md). This is reason to test the net effect under the actual losses if the missing-gradient criterion holds. It cannot justify a change to Saccade.
+
+### How much gradient is missing?
+
+[Real history test](credit_probe.py) · [Data by walk, sensor and block](credit_probe.json). Use the trained joint head under its actual measured input. Hold each earlier belief and displacement fixed. Within each sensor there are 24 walks × 14 blocks with at least one earlier block. Each row compares the derivative of *one 64-step movement loss* to that projection when its earlier contributions are detached and when their credit is included. The key number is the norm of the difference divided by the norm of the full gradient. This is neither a fraction of information nor an estimate of improvement. It can exceed 100%.
+
+| Sensor | Median missing norm / full norm | Cosine between truncated and full, median | Cosine, 10th percentile |
+|---|---:|---:|---:|
+| Accurate | 84.4% | .874 | .651 |
+| Mild drift | 85.5% | .873 | −.609 |
+| Severe drift | 83.2% | .948 | −.593 |
+
+The pooled median is 84.24%, above 10%. The missing derivative often points in roughly the same direction as the existing one, so it need not change learning much with an adaptive optimizer. On some blocks it opposes the shorter signal. Recomputed emissions on these 72 histories were identical. On six actual long streams, at steps 128, 512 and 960, the maximum relative error against a literal derivative was 0.000020. The difference is numerical. In the smaller two-block check with an intervening optimizer update, the CUDA forward, unrelated gradients, and first step matched exactly, with 1.0 × 10⁻⁷ relative discrepancy in the corrected gradient. The [device check](delayed_exact_cuda.json) and [resume test](delayed_resume_cuda.json) passed. These are the predeclared conditions for one matched continuation. See [its only change](delay29.py) and the [manifest](deferred.json).

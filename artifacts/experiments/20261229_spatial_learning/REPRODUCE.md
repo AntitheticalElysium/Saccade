@@ -69,3 +69,25 @@ bash "$d/gpu.sh" evaluate29.py study.json "$name" poor,good,clean
 ```
 
 Evaluation stores one input identity and one response file per walk and sensor. It resumes only complete pairs of walks. The main scores use real observations and the same controlled fixation tape throughout the episode. The published-eye test has a separate data path. Receipts for different checkpoint ages, probes, drawings at earlier ages and memory interventions remain separate. These studies evaluate representations and predictions. No learned command is executed.
+
+### Additional measurement controls
+
+The following names specify one invocation at a time. The surface and delayed-gradient trials do not supply initial weights to the world. Retain the original recorded-trajectory fits for their matched reference.
+
+```sh
+"$p" "$d/eligible29.py"
+"$p" "$d/local_delay.py" 1381 2227
+"$p" "$d/delay29.py" config
+"$p" "$d/delayed_exact.py"
+"$p" "$d/surfaces29.py" test
+"$p" "$d/surfaces29.py" 1381 2227
+"$p" "$d/surface_audit.py"
+"$p" "$d/check_held29.py"
+"$p" "$d/crosscheck29.py"
+"$p" "$d/attribution29.py" study-joint poor,good,clean
+"$p" "$d/cells29.py" study-joint study-scene
+bash "$d/gpu.sh" credit_probe.py
+bash "$d/gpu.sh" delayed_exact.py
+```
+
+Credit across old confidence emissions is isolated by [delay29.py](delay29.py). Its config and two distinct real checks precede the full experiment. The original local and integrated comparison had both used the short derivative. No choice of an interpolation weight is made after observing the earlier measurements.

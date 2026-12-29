@@ -28,3 +28,19 @@ Let n count increments after s and before t. Compare variants of
 Use a proper relative-motion t(4) score with the same floor of 0.0001 m². Give each measurement regime, walk and question equal weight, sampling 16 past dates uniformly per question in TRAIN. Report the likelihood, calibration, concentration and discrimination on the eight other walks. For a transfer measurement, keep the simplest variant within 0.01 nat of the best mean on those checks. Require mean improvement over unmodified with no more than 0.10 nat harm under any instrument. These are feasibility criteria. Keep the other original predictions unchanged. Evaluate the selected and reference read on the already used DEV mazes, including ordinary, return, recent, clean and the two additional fault types. Check if it generalizes to the change experiments. Preexisting long returns cannot reserve a fresh FINAL for us. The goal is to see whether too much harm remains to recommend any integrated version and identify why.
 
 If no variant meets the training-domain criterion, keep the failure and still evaluate the best held-out log score as a diagnostic. A better physical uncertainty score can make the learned visual reader worse. The experiment must include both. Do not repeat a search for another transfer calibration on the development results. Use any subsequent proposal to test the indicated mechanism directly.
+
+## Descriptive localization of the original cost
+
+For each walk compare four answers on exactly the same stored history. Start from the original filing and take each change in both possible orders. Average the two changes in each factor and normalize by the original filing error. These two effects add to the observed change. This is an arithmetic attribution, with substantial interactions. For a conditional question, the direct comparison of updating location **after** weighting remains preferable.
+
+| Difference from the same world reading the original files | Moving the locations | Changing their weights | Total |
+|---|---:|---:|---:|
+| Severe drift | −9.64 points | −57.81 points | −67.45% |
+| Milder drift | −20.76 points | −33.01 points | −53.76% |
+| Accurate movement | +2.53 points | +24.69 points | +27.21% |
+
+With accurate movement 24.69 [17.63, 33.24] points of the extra 27.21 points belong to trust, averaged over the two orders. Locations alone contribute 2.53 [0.68, 4.76] points on the same scale. This is the *same later history*, not a contrast against the original AP1.6 parameters. The first-frame risk is included in the descriptive concentration only. A read takes a difference of cumulative values so it never counts risk accumulated before the older date.
+
+Ten increments out of 1,001 account for 53.6% of the sum on accurate movement, 52.6% on milder drift and 41.0% on severe. The result does not mean all spikes are erroneous. For example, the views associated with fast forward progress contribute more than stationary ones. The clean condition is the strongest falsifier because there is no injected error at all. [Computation](attribution29.py) · [Results by question](separation_study-joint.json)
+
+The implementation checks cumulative reductions against direct intervals at three powers. The scalar objectives have numerical gradient discrepancies under 4e−6 in the independent test. [Test](risk_check.py) · [Values](risk_derivatives.json) · [Measurements](risk_data.py) · [Fit](risk_fit.py) · [Deployment test](risk_transfer.py)

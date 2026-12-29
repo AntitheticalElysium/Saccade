@@ -1,0 +1,12 @@
+24 mazes. Share of the variance told on mazes never seen (1: all, 0: nothing), and the median error
+                                                                      from Mamba        from its last motion alone
+the place it was at 1 steps ago, from here             0.88 [0.87, 0.89], 0.04 m         0.99 [0.99, 0.99], 0.01 m
+the way it faced 1 steps ago                            0.32 [0.30, 0.35], 0.13           0.99 [0.99, 1.00], 0.01 
+the place it was at 8 steps ago, from here             0.50 [0.48, 0.52], 0.87 m         0.43 [0.41, 0.44], 1.09 m
+the way it faced 8 steps ago                            0.21 [0.19, 0.24], 0.68           0.18 [0.17, 0.19], 0.63 
+the place it was at 32 steps ago, from here            0.17 [0.15, 0.20], 5.81 m         0.09 [0.09, 0.10], 6.39 m
+the way it faced 32 steps ago                           0.01 [0.00, 0.02], 0.97           0.01 [0.00, 0.01], 0.97 
+the place it was at 128 steps ago, from here           0.04 [0.03, 0.05], 7.61 m         0.03 [0.02, 0.03], 7.79 m
+the way it faced 128 steps ago                       -0.01 [-0.02, -0.01], 1.00        -0.00 [-0.01, -0.00], 1.00 
+the place where it started, from here                  0.03 [0.01, 0.05], 8.16 m         0.03 [0.02, 0.03], 8.23 m
+the way it faced at the start                        -0.01 [-0.02, -0.00], 1.00         -0.00 [-0.00, 0.00], 1.00 

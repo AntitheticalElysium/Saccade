@@ -1,0 +1,162 @@
+[
+ {
+  "name": "_turn",
+  "signature": [
+   "*bf16",
+   "*fp32",
+   "*fp32",
+   "*bf16",
+   "i32"
+  ],
+  "kw": {
+   "N": 95,
+   "H": 4,
+   "A": 5,
+   "BACK": false,
+   "BLOCK": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 23,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 0
+ },
+ {
+  "name": "_turn",
+  "signature": [
+   "*bf16",
+   "*fp32",
+   "*fp32",
+   "*bf16",
+   "i32"
+  ],
+  "kw": {
+   "N": 95,
+   "H": 4,
+   "A": 5,
+   "BACK": true,
+   "BLOCK": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 46,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 0
+ },
+ {
+  "name": "_find",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*i64",
+   "*i64",
+   "*i64",
+   "*i64",
+   "*i64",
+   "*i64",
+   "*i32",
+   "*i8",
+   "*i32",
+   "i32",
+   "i32"
+  ],
+  "kw": {
+   "S": 81,
+   "WINDOW": 4,
+   "ORDER": 0,
+   "BLOCK": 256
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 38,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 16
+ },
+ {
+  "name": "_pack",
+  "signature": [
+   "*i8",
+   "*i32",
+   "*i64",
+   "*i32",
+   "*i32",
+   "i32",
+   "i32"
+  ],
+  "kw": {
+   "S": 81,
+   "BLOCK": 256
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 32,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 2048
+ },
+ {
+  "name": "_terms",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*i32",
+   "*i32",
+   "*i64",
+   "*fp32",
+   "*i32",
+   "*fp32",
+   "i32"
+  ],
+  "kw": {
+   "S": 81,
+   "ORDER": 0,
+   "BLOCK": 128
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 11,
+   "REG": 40,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 0
+ }
+]

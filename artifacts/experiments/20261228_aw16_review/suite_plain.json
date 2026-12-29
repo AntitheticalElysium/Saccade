@@ -1,0 +1,34 @@
+{
+ "0": {
+  "k": "not (living or watching_leaves or nobody_watched or own_games or plays or exam)",
+  "code": 0,
+  "last": [
+   "9 passed, 6 deselected, 3 warnings in 119.84s (0:01:59)"
+  ],
+  "wall": 121.64456915855408
+ },
+ "1": {
+  "k": "living or watching_leaves",
+  "code": 0,
+  "last": [
+   "2 passed, 13 deselected, 3 warnings in 58.58s"
+  ],
+  "wall": 60.30368781089783
+ },
+ "2": {
+  "k": "nobody_watched or own_games",
+  "code": 0,
+  "last": [
+   "2 passed, 13 deselected, 15 warnings in 138.34s (0:02:18)"
+  ],
+  "wall": 140.29152011871338
+ },
+ "3": {
+  "k": "plays or exam",
+  "code": 0,
+  "last": [
+   "2 passed, 13 deselected, 1 warning in 39.22s"
+  ],
+  "wall": 40.934828996658325
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "backend": "cuda",
+ "steps": 256,
+ "teacher": {
+  "position": [
+   -4.618610382080078,
+   55.926029205322266
+  ],
+  "photo": [
+   -3.3388731479644775,
+   -3.156733751296997
+  ]
+ },
+ "g1": [
+  0.0076883952133357525,
+  0.0076883952133357525
+ ],
+ "predictions": {
+  "pre": 0.0,
+  "cov": 0.0,
+  "x": 0.0,
+  "variance": 0.0,
+  "picture": 0.0,
+  "after": 0.0
+ },
+ "equality": {
+  "record": true,
+  "carry": true,
+  "cache": true,
+  "center": true,
+  "covariance": true,
+  "ring": true,
+  "previous": true,
+  "fact": true,
+  "memories": true
+ }
+}

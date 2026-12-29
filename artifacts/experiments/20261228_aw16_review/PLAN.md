@@ -1,0 +1,8 @@
+# Independent CPU review of AW1.6 and the AP1.6 boundary
+
+28 December 2026. Parent experiment at 959a0712. No GPU work or launch decision. Preserve live source and checkpoint identities. Test the public CPU suite in temporary, disk-backed directories, verify the six edits and compare code paths, observation order, data generation and judgement.
+
+- Count the actual games in the test. Check whether the paired judge changes the instruction alone, or changes other causal evidence, fixations, or sample indices. Verify agreement on valid commands and opportunity denominators, and try a strategy that only has the recorded action or instruction history. Quantify contamination by direct line-of-sight misses. Distinguish what the test can show about a trained response from what it says about mentally picturing a goal.
+- Check whether the geometry change preserves current evidence, and whether clean lives, reset, prefix, attributions and later returns are separated. Inspect time, masks, units, rotation, staleness, storage, size pairing, and the support of the physical teacher. No fitting on the official test layouts.
+- Inspect actual launch, resume and right-to-execute path, provenance and lifetime of rounds. Reproduce any failure on new local fixtures. Check GPU-only facts by tracing the code and leave device claims for the owner's reserved card slot. Supply localized repairs for any material finding without editing a launch package under another person's control.
+- Advise whether to include corrective demonstrations. Do not confuse evidence from earlier incomparable motors with a controlled learning-curve result.

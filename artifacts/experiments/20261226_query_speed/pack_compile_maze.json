@@ -1,0 +1,36 @@
+[
+ {
+  "name": "_write",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*i64",
+   "*i64",
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "*bf16",
+   "i32"
+  ],
+  "kw": {
+   "Entries": 5120,
+   "B": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 44,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 0
+ }
+]

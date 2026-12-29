@@ -40,8 +40,8 @@ def close(a, b, tol):
 
 def test_training_pass_matches_native_forward_and_backward():
     """The chunked factorised pass: per-group adaLN, fused QK-norm and rotary, SwiGLU, windowed temporal attention with
-    past glimpses and an episode boundary inside the chunk, the memory's reads injected (their kernel has no native twin:
-    test_place.py)."""
+    past glimpses and an episode boundary inside the chunk, the denoiser's questions, the memory's reads injected (the asking
+    kernel's twin is in test_place.py)."""
     cfg, den = denoiser()
     B, T, K = 2, 12, den.K
     g = torch.Generator(device="cuda").manual_seed(5)
@@ -50,7 +50,7 @@ def test_training_pass_matches_native_forward_and_backward():
          torch.randn(B, T, M.G, pc["fovea"]["token_dim"], device="cuda", generator=g),
          torch.randn(B, T, pc["lighting"]["dim"], device="cuda", generator=g))
     memory = (torch.randn(B, T, K, den.W, device="cuda", generator=g),
-              torch.randn(B, T, M.N, M.Record.size(cfg), device="cuda", generator=g))
+              torch.randn(B, T, M.N, den.W, device="cuda", generator=g))
     code = tuple(torch.randint(0, 36, (B, T), device="cuda", generator=g) for _ in range(2))
     prev = torch.randint(-1, 17, (B, T), device="cuda", generator=g)
     fix = torch.randint(1, 8, (B, T, 2), device="cuda", generator=g)
@@ -60,13 +60,15 @@ def test_training_pass_matches_native_forward_and_backward():
     weight = [torch.randn(z.shape, device="cuda", generator=g) for z in x]
     pos = torch.randint(-1, 2, (B, T, 2), device="cuda", generator=g).cumsum(1)
     chunk = dict(valid=valid, episode=episode, world=episode, position=pos, first=episode != episode.roll(1, 1),
-                 prev_action=prev, fixation=fix)
+                 prev_action=prev, fixation=fix, reward=torch.zeros(B, T, device="cuda"), terminated=torch.zeros(B, T, dtype=torch.bool, device="cuda"))
+    state = torch.randn(B, T - 1, cfg["belief"]["width"], device="cuda", generator=g), torch.randn(B, T - 1, cfg["heads"]["reward"]["bins"] + 1, device="cuda", generator=g)
+    den.place.fields.join(10 ** 9)
 
     def run():
         den.zero_grad(set_to_none=True)
         xs = tuple(z.clone().requires_grad_(True) for z in x)
         with torch.autocast("cuda", torch.bfloat16):
-            place = den.place.run(den.place.store(B, T, "cuda", blank=1), M.Percept(*(z[:, 1:] for z in x), fix[:, 1:]), chunk, 1)
+            place = den.place.run(den.place.store(B, T, "cuda", blank=1), M.Percept(*(z[:, 1:] for z in x), fix[:, 1:]), chunk, 1, *state)
             out = den(xs, code, prev, memory, fix, episode, valid, pos, place)
         assert place.index[2][:, 1].any()                                # some frame reads a sighting
         sum((o.float() * w).sum() for o, w in zip(out, weight)).backward()
@@ -103,7 +105,7 @@ def test_look_pass_matches_native():
     p = torch.randn(B, 1, M.N, den.inp[0].in_features, device="cuda", generator=g)
     v = torch.randn(B, 1, den.inp[2].in_features, device="cuda", generator=g)
     b = torch.randn(B, 1, den.K, den.W, device="cuda", generator=g)
-    rec = torch.randn(B, 1, M.N, den.record_read[0].in_features, device="cuda", generator=g)
+    rec = torch.randn(B, 1, M.N, den.W, device="cuda", generator=g)
     code = torch.ones(B, 1, dtype=torch.long, device="cuda")
     fix = torch.randint(1, 8, (B, 1, 2), device="cuda", generator=g)
     _, angle = den.embed((p, torch.zeros(B, 1, M.G, den.inp[1].in_features, device="cuda"), v), (b, rec), fix)

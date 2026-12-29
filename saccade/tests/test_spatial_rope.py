@@ -22,7 +22,7 @@ def setup():
                   uid=torch.ones(B, L, dtype=torch.long), valid=torch.ones(B, L, dtype=torch.bool),
                   act=torch.randint(0, 17, (B, L), generator=g), code=torch.full((B, L), 27),
                   x=tuple(torch.randn(B, L, *s, generator=g) for s in ((M.N, 16), (M.G, 64), (8,))),
-                  memory=(torch.randn(B, L, den.K, den.W, generator=g), torch.randn(B, L, M.N, M.Record.size(cfg), generator=g)))
+                  memory=(torch.randn(B, L, den.K, den.W, generator=g), torch.randn(B, L, M.N, den.W, generator=g)))
     return cfg, den, inputs
 
 

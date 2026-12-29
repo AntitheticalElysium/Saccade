@@ -1,0 +1,7 @@
+# Does the result depend on the origin?
+
+Using only relative coordinates entails a useful software constraint. A different choice of map origin and north must give the same prediction after transforming back. A different zero of the clock is also arbitrary. In these fits the origin was always the initial camera and the episode clock started at zero. A change of basis is a stress test of the spatial interface, not a new trajectory.
+
+Use the same 96 DEV walks with poor odometry and estimated range, fixing all candidate times, observations and geometry evidence. Change the planar axes by 1.13 radians and translate by (13, −7) m. Separately change the origin of filing dates by 2,867. Compare the actual projected population and a control in which the ongoing contribution from the preexisting matrix is zero. Use the small separate state too. Grade change of the inferred correction vector after undoing the coordinate transform and changes in which selected cell it lands in. Keep elapsed age, commands and camera views identical.
+
+If the general recurrent matrix leaks an orientation into the nominally coordinate-free state, report it. Rotating the camera chart without accounting for a vector-valued part of the state can itself violate an equivariance requirement. A stable canonical gauge at the sensor boundary would be one remedy. Shifting the origin of all dates tests common labeling only. It cannot establish capacity or extrapolation to a 4,000-step episode.

@@ -8,7 +8,8 @@ import numpy as np
 import torch
 
 from saccade import model as M, train as T, data as D
-from .ap1 import generator, sample_fixation, groups
+from saccade.gaze_rollout import look
+from .ap1 import generator, groups
 
 # Frozen simulator labels from the pre-AP1 experiment. No experiment modules, trained weights or synthetic images.
 PANEL = T.ROOT / "artifacts/experiments/20261215_motion_diagnosis/run"
@@ -69,7 +70,7 @@ def draw(evaluation, model, cache, bank, command, bp, record, seed):
     """All randomness is split from replay and matched between interventions."""
     den = model.denoiser
     device = bp.device
-    memory = (model.belief.memory(bp), record)
+    memory = model.recall(bp, record)
     # A legal placeholder independent of both real and generated choices.
     placeholder = torch.ones((*command.shape, 2), device=device, dtype=torch.long)
     eye = evaluation.eye
@@ -78,7 +79,7 @@ def draw(evaluation, model, cache, bank, command, bp, record, seed):
         g = generator(device, seed + 1)
         pc, vc = M.context_noise((p, v), eye.context / den.k_max, g)
         u = torch.rand(command.shape, dtype=torch.float64, generator=g, device=device)
-        return sample_fixation(eye, pc, vc, command, memory, u, bank.frame[0])
+        return look(eye, pc, vc, memory[1], command, memory[0], u, bank.frame[0])
 
     head = model.outcome
     h = head.features(bp, None)
@@ -100,19 +101,18 @@ def draw(evaluation, model, cache, bank, command, bp, record, seed):
     return dict(p=p[:, 0], v=v[:, 0], g=crop[:, 0], fix=fix[:, 0], r=reward[:, 0], term=stop[:, 0])
 
 
-def branch_beliefs(model, r, t, actions):
-    # Last real frame is t-1. Only the outgoing action changes. Replay once to the last pre-action carry.
-    b = model.belief
-
-    def prev(k):
-        return r[k][:t].to(actions.device)[None]
-
-    inputs = b.tokens(prev("embed").float(), prev("reward"), prev("terminated"), prev("action"))
-    carry = b.initial(1, actions.device)
-    if t > 1:
-        _, carry = b(inputs[:, :-2].contiguous(), carry)
-    z = torch.cat((inputs[:, -2:-1].expand(len(actions), -1, -1), b.action(actions).to(inputs.dtype)), 1)
-    return torch.cat([b(z[i : i + 1], carry, backend="contiguous")[0][:, 1:2] for i in range(len(actions))])
+def branch_beliefs(model, cfg, r, t, actions):
+    """What Mamba foresees of frame t [actions, 1, W] had each of the actions been given at t - 1, the last real frame: the life is lived again up to there, its memory included."""
+    c = {k: r[k][: t + 1].to(actions.device)[None] for k in ("action", "prev_action", "reward", "terminated", "fix", "pos")}
+    n = torch.arange(t + 1, device=actions.device)[None]
+    c |= dict(fixation=c.pop("fix"), position=c.pop("pos"), first=n == 0, episode=n * 0 + 1, world=n * 0 + 1)
+    P = M.Percept(*(r[k][: t + 1].to(actions.device).float()[None] for k in ("p", "g", "v")), c["fixation"])
+    embed, out = r["embed"][: t + 1].to(actions.device).float()[None], []
+    for a in actions:
+        c["action"] = c["action"].clone()
+        c["action"][:, t - 1] = a
+        out.append(T.live(model, cfg, c, P, embed, None)[0][:, t : t + 1])
+    return torch.cat(out)
 
 
 def branch(evaluation, model, r, t, cache, lane, held, past, record, facts, roots, index):
@@ -120,7 +120,7 @@ def branch(evaluation, model, r, t, cache, lane, held, past, record, facts, root
     a = torch.as_tensor(facts["actions"][index, :, 0], device=dev, dtype=torch.long)[:, None]
     if int(r["prev_action"][t]) != roots[index]["recorded"]:
         raise ValueError("Fork time mismatch")
-    b = branch_beliefs(model, r, t, a)
+    b = branch_beliefs(model, evaluation.cfg, r, t, a)
     one = torch.tensor([lane], device=dev)
     same = pick_cache(cache, one)
     # A single RNG reset per action keeps diffusion, outcome and look random numbers identical.
@@ -164,7 +164,7 @@ def slice_chunk(records, lo, hi, dev):
 
     return {
         k: torch.stack([field(r, k) for r in records]).to(dev)
-        for k in ("p", "g", "v", "fix", "bp", "pos", "prev_action")
+        for k in ("p", "g", "v", "fix", "b", "bp", "pos", "prev_action", "reward", "terminated")
     }
 
 
@@ -258,6 +258,7 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
                                     index,
                                 )
                             )
+                    bank.settle(f["reward"], f["terminated"], f["prev_action"], model.outcome.surprise(f["bp"].float(), f["reward"], f["terminated"]))
                     bank.read(pos, uid)
                     if requests:
                         rows = np.array([j for j, _ in requests])
@@ -294,13 +295,14 @@ def replay(evaluation, model, enc, L, ep, ts, *, control_count=CONTROLS):
                         den,
                         actual,
                         f["prev_action"],
-                        (model.belief.memory(f["bp"].float()), mem0),
+                        model.recall(f["bp"].float(), mem0),
                         f["fix"],
                         cache,
                         bank.frame[0],
                         cfg,
                         generator(dev, 7300000 + gidx * 50000 + t),
                         place=bank,
+                        belief=f["b"].float(),
                     )
                     previous = pos
                 if controls or tests:

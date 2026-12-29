@@ -1,0 +1,109 @@
+{
+ "seconds": 152.37649660202442,
+ "result": {
+  "candidate": {
+   "visual": {
+    "mean": -0.0008708376553840935,
+    "lower": -0.001690055780388691,
+    "upper": -0.00010703504085540777,
+    "episodes": 48,
+    "events": 4320
+   },
+   "ending_visual": null,
+   "reward": {
+    "mean": 1.9920851627830416e-05,
+    "lower": 9.48458592059261e-06,
+    "upper": 3.0162780551246596e-05,
+    "episodes": 48,
+    "events": 136962
+   },
+   "changed_reward": {
+    "mean": -0.004007068462669849,
+    "lower": -0.00846317785240652,
+    "upper": 0.00010590499978153716,
+    "episodes": 46,
+    "events": 1278
+   },
+   "continued": {
+    "mean": 7.848958816225604e-09,
+    "lower": 4.125487350399633e-09,
+    "upper": 1.1536040666363544e-08,
+    "episodes": 48,
+    "events": 138240
+   },
+   "termination": null
+  },
+  "served": {
+   "visual": {
+    "mean": -0.0006273881299421191,
+    "lower": -0.001383575670145176,
+    "upper": 0.00010157394188421743,
+    "episodes": 48,
+    "events": 4320
+   },
+   "ending_visual": null,
+   "reward": {
+    "mean": 1.866880302259233e-05,
+    "lower": 9.277496941169481e-06,
+    "upper": 2.7861622843842853e-05,
+    "episodes": 48,
+    "events": 136962
+   },
+   "changed_reward": {
+    "mean": -0.0014628502540290356,
+    "lower": -0.0048319869680532365,
+    "upper": 0.0019884080358411895,
+    "episodes": 46,
+    "events": 1278
+   },
+   "continued": {
+    "mean": 6.9163212934597595e-09,
+    "lower": 3.774762569849457e-09,
+    "upper": 1.0123686455341898e-08,
+    "episodes": 48,
+    "events": 138240
+   },
+   "termination": null
+  },
+  "versus": {
+   "visual": {
+    "mean": -0.00024344953999388963,
+    "lower": -0.0006841618650489383,
+    "upper": 0.00018786463196630827,
+    "episodes": 48,
+    "events": 4320
+   },
+   "ending_visual": null,
+   "reward": {
+    "mean": 1.252049173672276e-06,
+    "lower": -2.10658996900869e-06,
+    "upper": 4.674571391759053e-06,
+    "episodes": 48,
+    "events": 136962
+   },
+   "changed_reward": {
+    "mean": -0.002544218208640814,
+    "lower": -0.0046119837355582645,
+    "upper": -0.0004729057117998321,
+    "episodes": 46,
+    "events": 1278
+   },
+   "continued": {
+    "mean": 9.326369676543322e-10,
+    "lower": -1.675118450380527e-10,
+    "upper": 2.0293274710287883e-09,
+    "episodes": 48,
+    "events": 138240
+   },
+   "termination": null
+  },
+  "census": {
+   "episodes": 48,
+   "too_short": 0,
+   "roots": 720,
+   "kept": 720
+  }
+ },
+ "episodes": 48,
+ "peak": 1.7635340690612793
+}

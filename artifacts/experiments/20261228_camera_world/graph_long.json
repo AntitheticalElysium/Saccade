@@ -1,0 +1,87 @@
+[
+ {
+  "arm": "graph",
+  "streams": 2,
+  "width": 256,
+  "objectives": [
+   31.340431213378906,
+   38.53190994262695,
+   35.87596130371094,
+   35.876468658447266,
+   29.892593383789062,
+   33.53639221191406,
+   32.036190032958984,
+   26.814098358154297,
+   34.643394470214844,
+   45.9615592956543,
+   43.896202087402344,
+   36.33167266845703
+  ],
+  "warm": 4,
+  "total": 8,
+  "mean": 0.7904621722409502,
+  "median": 0.7876069309713785,
+  "allocation": 3.456005573272705,
+  "reserved": 4.267578125,
+  "telemetry": [
+   {
+    "time": 2.5188425829983316,
+    "temperature.gpu": "61.69",
+    "power.draw": "63.47",
+    "clocks.sm": "1987",
+    "clocks.mem": "7001",
+    "memory.free": "1206",
+    "utilization.gpu": "31",
+    "utilization.memory": "100",
+    "clocks_event_reasons.active": "0x0000000000000400"
+   },
+   {
+    "time": 5.040138069947716,
+    "temperature.gpu": "64.09",
+    "power.draw": "74.00",
+    "clocks.sm": "1485",
+    "clocks.mem": "7001",
+    "memory.free": "738",
+    "utilization.gpu": "46",
+    "utilization.memory": "100",
+    "clocks_event_reasons.active": "0x0000000000000404"
+   },
+   {
+    "time": 7.559413951996248,
+    "temperature.gpu": "64.56",
+    "power.draw": "75.72",
+    "clocks.sm": "1792",
+    "clocks.mem": "7001",
+    "memory.free": "729",
+    "utilization.gpu": "100",
+    "utilization.memory": "100",
+    "clocks_event_reasons.active": "0x0000000000000004"
+   },
+   {
+    "time": 10.080336486978922,
+    "temperature.gpu": "65.31",
+    "power.draw": "76.72",
+    "clocks.sm": "1545",
+    "clocks.mem": "7001",
+    "memory.free": "740",
+    "utilization.gpu": "51",
+    "utilization.memory": "100",
+    "clocks_event_reasons.active": "0x0000000000000004"
+   }
+  ],
+  "seconds": [
+   2.309338125982322,
+   0.8054134629783221,
+   0.7732535689719953,
+   0.8024982109782286,
+   0.7993822349817492,
+   0.8153462460031733,
+   0.7664888660074212,
+   0.7851479179807939,
+   0.7900659439619631,
+   0.8259525790344924,
+   0.7662883519660681,
+   0.7750252379919402
+  ]
+ }
+]

@@ -1,0 +1,51 @@
+# AW1.6: every number of the maze motor, its lessons, its own games and its judge, each with its source. The world keeps AP1.6's m0.yaml; only its sleeping `motor` block is replaced by this one.
+# canonical = saccade/m0.yaml, motor (28 December); December = 20261224_maze_motor/motor.yaml, the first maze motor; census = census.py, here; "working" = a declared starting value, never tuned.
+
+motor:
+  tokens: 8                                   # canonical, and so all of this block unless said otherwise
+  layers_before_look: 4
+  mlp_hidden: 172
+  gate: 0.1
+  moment: 96
+  heads: 4
+  lean: 2.0
+  sharp: [1, 64]
+  fresh: [0.03, 30]
+  periods: [3, 8, 24, 72]                     # metres, not cells: the waves in which a place is written (the maze pilot's, 20261225_grown_together); working
+  entries: 5120                               # memories drawn per lesson. A thing that it has noticed is among them 96% of the time in large mazes, seen 13 times over (census)
+  entries_in_play: 20480                      # a large official maze lasts 4,000 steps, not 1,000: a thing long out of view would be missed up to 21% of the time with 5,120, 6% with these (census)
+  watches: 16                                 # every stream: the mazes are one corpus, and every moment has a lesson. (Canonical: 8, four of each corpus)
+  frames: 3072000                             # 3,000 updates: 3 million lessons, as many as December's pilot, whose agreement still crept up at the end (66.8, 69.5, 70.2%)
+  checkpoint_every_fraction: 0.5
+  accumulate: 4                               # microbatches (6 GB card)
+  lr: 1.0e-3
+  betas: [0.9, 0.98]
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_fraction: 0.05
+  min_lr_ratio: 0.1
+
+own_games:                                    # it plays, and its teacher says at every step what he would have done (DAgger, Ross et al. 2011). 0 rounds: it only watches
+  rounds: 14                                  # after updates 200, 400, .. 2,800; working. December: 30 rounds of 12, played beside a frozen world; here the world trains, so the two take turns
+  every: 200                                  # updates between two rounds; working
+  games: 16                                   # at a time, half of each size: as many as fit under 12 GB with their simulators (0.3 GB each); working
+  steps: 1000                                 # as the recorded games
+  reads: 3                                    # of each: once as it was lived, then asked again (December). A quarter of all lessons
+  workers: 6                                  # simulator processes (December)
+  first_seed: 20000000                        # fresh mazes, apart from every other set (December; the official ones start at 9,000,000)
+
+exam:
+  mazes: 96                                   # the recorded DEV mazes, half of each size: all that the frozen judge has (20261223_maze_judge)
+
+judge:
+  first_seed: 9000000                         # the official mazes that the scripted players and December's motor played (20261224_maze_score)
+  mazes: 24                                   # of each size
+  games: 12                                   # at a time (December)
+  workers: 12
+  steps: {9: 1000, 15: 4000}                  # the official lengths
+
+rehearsal:                                    # the same run in small, for launch.sh rehearse: every step of it on the card, in about ten minutes. No number of it is ever a result
+  motor: {frames: 8192, checkpoint_every_fraction: 1.0}
+  own_games: {rounds: 1, every: 4, games: 4, steps: 40, workers: 2}
+  exam: {mazes: 8}
+  judge: {mazes: 2, games: 2, workers: 2, steps: {9: 40, 15: 40}}

@@ -35,7 +35,7 @@ def test_gaze_physical_tokens_match_native_current_frame():
         g=torch.randn(2,1,M.G,den.inp[1].in_features)
         v=torch.randn(2,1,den.inp[2].in_features)
         b=torch.randn(2,1,den.K,den.W)
-        rec=torch.randn(2,1,M.N,den.record_read[0].in_features)
+        rec=torch.randn(2,1,M.N,den.W)
         code=torch.ones(2,1,dtype=torch.long)
         fix=torch.tensor([[[3,4]],[[6,3]]])
         pos=torch.tensor([[[5,-2]],[[-7,11]]])
@@ -62,7 +62,7 @@ def test_interrupted_checkpoint_keeps_previous_complete_state(tmp_path,monkeypat
     TR.atomic_checkpoint({"update":1},latest)
 
     def partial_write(_state,partial):
-        partial.write_bytes(b"partial")
+        partial.write(b"partial")
         raise OSError("simulated interrupted save")
 
     monkeypatch.setattr(torch,"save",partial_write)

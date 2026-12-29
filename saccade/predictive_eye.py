@@ -152,9 +152,9 @@ class Controller:
                     f.truncate(size)
 
     @torch.no_grad()
-    def prepare(self,chunk,streams,carry,belief,record,frames,update):
+    def prepare(self,chunk,streams,carry,belief,record,frames,update,store):
         """The chunk's looks, before the world's update: the uniform prior tape in shadow (the look pass runs only on a
-        teaching packet), the served mixture once released. Teaching packets never stop."""
+        teaching packet), the served mixture once released. Teaching packets never stop. store: the streams' memory."""
         prefix=self.context
         after=frames+int(chunk["valid"][:,prefix:].sum())
         seed=self.seed*1_000_003+17*update
@@ -169,12 +169,12 @@ class Controller:
         served=self.served_version>0
         if len(sites) or served:
             data={k:torch.as_tensor(chunk[k],device=self.device) for k in
-                  ("frames","prev_action","first","valid","reward","terminated","action","position","world")}
+                  ("frames","prev_action","first","valid","reward","terminated","action","position","world","episode")}
             gen=torch.Generator(device=self.device).manual_seed(seed+3)
             u=torch.rand(ix.shape,device=self.device,dtype=torch.float64,generator=gen) if served else \
                 (torch.as_tensor(ix,device=self.device,dtype=torch.float64)+.5)/len(M.CENTRES)
             choice,prob=self.rollout(data,prefix,carry,belief,record,u,
-                                     self.cfg["shortcut"]["context_signal"],seed+4,credit)
+                                     self.cfg["shortcut"]["context_signal"],seed+4,credit,store)
             choice,prob=choice.cpu().numpy(),prob.cpu().numpy()
             if not served and not np.array_equal(choice,ix):
                 raise RuntimeError("A shadow eye changed the uniform fixation tape")
@@ -288,7 +288,7 @@ def qualify(model,eye,episodes):
     pair's two independent tapes are scored in both assignments, the warm-up, diffusion noise and visual probe held, so
     a neutral eye cancels exactly. Scored per look: the forecasts of the next reward and of continuation; at the last
     look, the teacher's future visual credit for a probe window the arms share (gaze_credit.scores). In every arm the
-    denoiser reads no store, and Mamba's association holds only what the window itself showed. The visual guard reads
+    denoiser reads no store, and Mamba has nothing to ask. The visual guard reads
     interior windows (an ending window's last look forecasts a terminal frame, logged as ending_visual). Once a head is
     served it runs too, on the candidate's tapes, so the two heads differ only by their weights. Returns per cohort the
     mean difference and its one-sided 95% bounds, resampling episodes: candidate minus uniform, served minus uniform
@@ -331,7 +331,8 @@ def qualify(model,eye,episodes):
                     g=model.perception.sharp(M.crop(d["frames"][:,:warm],d["fixation"][:,:warm]).flatten(0,1)).unflatten(0,(n,warm))
                     reads,rs=model.record.scan(p,d["first"],model.record.zero(n,dev))
                     emb=model.belief.percept_embed(M.Percept(p[:,:warm],g,v[:,:warm],d["fixation"][:,:warm]),rs[:,:warm])
-                    y,carry=model.belief(model.belief.tokens(emb,*(d[k][:,:warm] for k in fields)),model.belief.initial(n,dev))
+                    y,carry=model.belief(model.belief.tokens(emb,*(d[k][:,:warm] for k in fields)),model.belief.initial(n,dev,model.belief.recollection.room))
+                    reads=den.record_read(reads)
                 belief=torch.zeros(n,warm+1,y.shape[-1],device=dev)
                 belief[:,warm]=y[:,-1]
                 noise=(tau*p+(1-tau)*torch.randn(p.shape,device=dev,generator=gen),

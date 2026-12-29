@@ -1,0 +1,52 @@
+{
+ "labels": [
+  "exact1",
+  "exact2"
+ ],
+ "a": {
+  "objectives": [
+   0.011082893644925207,
+   -2.715347558259964,
+   -3.3510097563266754
+  ],
+  "norm": 5.8552165031433105,
+  "version": 2276,
+  "labels": 80,
+  "head_updates": 20,
+  "rows": 20480,
+  "cursor": 279
+ },
+ "b": {
+  "objectives": [
+   0.011082893644925207,
+   -2.715347558259964,
+   -3.3510097563266754
+  ],
+  "norm": 5.8552165031433105,
+  "version": 2276,
+  "labels": 80,
+  "head_updates": 20,
+  "rows": 20480,
+  "cursor": 279
+ },
+ "hashes": {
+  "weights": true,
+  "optimizer": true,
+  "carry": true,
+  "cache": true,
+  "record": true,
+  "streams": true,
+  "memory": true,
+  "store": true,
+  "pose": true,
+  "history": true,
+  "eye": true,
+  "steps": true,
+  "rng": true,
+  "cfg": true,
+  "provenance": true
+ },
+ "trace": true,
+ "params": 396,
+ "gradients": []
+}

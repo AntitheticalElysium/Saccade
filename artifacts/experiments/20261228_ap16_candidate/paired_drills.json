@@ -1,0 +1,45 @@
+{
+ "trajectory": true,
+ "trace": true,
+ "group": {
+  "model": true,
+  "streams": true,
+  "opt": true,
+  "state": true,
+  "record": true,
+  "place": true,
+  "cache": true,
+  "carry": true,
+  "cfg": false,
+  "camera": true,
+  "rng": true,
+  "fixation_controller": false
+ },
+ "eye": {
+  "settings": false,
+  "candidate": true,
+  "published": true,
+  "optimizer": true,
+  "mean": true,
+  "std": true,
+  "scale": true,
+  "credit_targets": true,
+  "buffer": true,
+  "anchor": true,
+  "updates": true,
+  "labelled": true,
+  "version": true,
+  "served_version": true,
+  "initialized": true,
+  "trace_rows": true,
+  "log_bytes": false
+ },
+ "changed": [
+  "log_bytes",
+  "settings"
+ ],
+ "release": [
+  3,
+  7
+ ]
+}

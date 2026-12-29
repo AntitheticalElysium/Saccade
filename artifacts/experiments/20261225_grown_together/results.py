@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-import codex_pairs as C, exam as E, judge as J, pairs as P
+import by_heart as H, codex_pairs as C, exam as E, judge as J, pairs as P
 from saccade import data as D, model as M, motor as MO, watch as WA
 
 WORLD = next(a for a in ("craftax", "maze") if a in str(Path(M.__file__)))
@@ -118,7 +118,7 @@ def motor():
 def paid():
     """The mazes, seen after the readings: a thing that the teacher has noticed and that has been out of view for 65 steps or more. Has going for it, under this same instruction, already
     paid in this maze? First how each reading moved from one checkpoint to the next, then all of them at each."""
-    curve = {}
+    curve, kept = {}, {}
     for ck, age in AGES.items() if WORLD == "maze" else ():
         r, names = exam(ck)
         if r is None:
@@ -144,12 +144,33 @@ def paid():
         curve[age] = [cell(E.drawn(right[q, 0] - right[q, c] * (c > 0), r[q, 0]), 100, c > 0) for _, q in [("", r[:, 2] == 0), *groups[:3]] for c in (0, 1)]
         for c, name in enumerate(names):
             row(name if c else "as it is", *(cell(E.drawn(right[q, 0] - right[q, c] * (c > 0), r[q, 0]), 100, c > 0) for _, q in groups))
+        kept[age] = (right[:, 0], right[:, 1], right[:, names.index("none")]), r[:, 0], [("all its lessons", r[:, 3] < WA.MAZE_LOST), ("an old memory is needed (the mark)", r[:, 2] == 0), *groups[:3]]
+        if names and age == list(AGES.values())[-1]:
+            print(f"\n**The thing in view, by how long it has been, after {age}** (seen after the readings). How often it does what is best, in %, as it is and with nothing to recall\n")
+            head("", "moments", "as it is", "with nothing to recall")
+            since = np.zeros(len(r))
+            for a in np.flatnonzero(shown):
+                (goal, _), t = asked(int(r[a, 0])), int(r[a, 1])
+                here = (WA.facts()[games()[int(r[a, 0])][0].key]["shown"].numpy()[:t + 1, goal[t]] > 0) & (goal[:t + 1] == goal[t])
+                since[a] = np.argmin(here[::-1]) if not here.all() else t + 1
+            for lo, hi in ((1, 2), (3, 6), (7, 1000)):
+                q = shown & (since >= lo) & (since <= hi)
+                row(f"for {lo} or {hi} steps" if hi == 2 else f"for {lo} to {hi} steps" if hi < 1000 else f"for {lo} steps or more", int(q.sum()), *(cell(E.drawn(v[q], r[q, 0]), 100) for v in (right[:, 0], right[:, names.index("none")])))
     if curve:
         print("\n**The motor, from one checkpoint to the next.** How often it does what is best, in %; and what another maze's memories cost it, in points\n")
         head("", *curve)
         for i, what in enumerate(("an old memory is needed (the mark)", "the thing asked for is in view", "unseen, never paid", "unseen, has paid before")):
             for c, of in enumerate(("right", "another maze's memories cost")):
                 row(f"{what}: {of}", *(v[2 * i + c] for v in curve.values()))
+    if len(kept) > 2:
+        a, b = list(kept)[1], list(kept)[-1]
+        print(f"\n**What it gained, from {a} to {b},** in points, on the same moments: as it is, and with what it recalls taken away. If it gains nothing without its own memories, it gained by recalling\n")
+        head("", "as it is", "with another maze's memories", "with nothing to recall", "what another maze's memories cost", "that cost grew in")
+        (v, on, sets), (u, _, _) = kept[b], kept[a]
+        for what, q in sets:
+            cost = ((v[0] - v[1]) - (u[0] - u[1]))[q]
+            each = np.array([cost[on[q] == i].mean() for i in np.unique(on[q])])
+            row(f"{what} ({q.sum():,})", *(cell(E.drawn((x - y)[q], on[q]), 100, True) for x, y in zip(v, u)), cell(E.drawn(cost, on[q]), 100, True), f"{(each > 0).sum()} of {len(each)} mazes")
 
 
 def told():
@@ -163,6 +184,14 @@ def told():
         n, mazes, _ = next(iter(read.values()))[name]
         for i, what in enumerate(("both commands right, in %", "the command changes, in %", "goes to what is asked rather than to the other, in points", "its odds move by, in nats")):
             row(f"{name} ({n:,} pairs, {mazes} mazes): {what}", *(cell(v[name][2][i], 1 if i == 3 else 100, i > 1, 3 if i == 3 else 1) for v in read.values()))
+    rows = {age: z["rows"] for ck, age in AGES.items() if (z := load(f"{ck}-pairs")) is not None}
+    if len(rows) > 1:
+        print("\n**What changed from one checkpoint to the next,** on the same pairs, in points\n")
+        head("", *(f"{a} to {b}" for a, b in zip(rows, list(rows)[1:])))
+        grew = [P.pairs(rows[b], rows[a]) for a, b in zip(rows, list(rows)[1:])]
+        for name in grew[0]:
+            for i, what in ((0, "both commands right"), (2, "goes to what is asked rather than to the other")):
+                row(f"{name}: {what}", *(cell(g[name][2][i], 100, True) for g in grew))
     read = {age: C.pairs(p) for ck, age in AGES.items() if (p := OUT / f"maze-{ck}-codex.npz").exists()}
     if read:
         n, mazes = next(iter(read.values()))[:2]
@@ -173,6 +202,19 @@ def told():
         row("the command changes", *(v[3] for v in read.values()), round(n * old["switched"][0]))
         row("goes to what is asked rather than to the other, in points", *(cell(v[5], 100, True) for v in read.values()), cell(old["net"], 100, True))
         row("one question's attention follows what is asked, in points", *(cell(v[6], 100, True) for v in read.values()), cell(old["target_lead"], 100, True))
+
+
+def heart():
+    """Does the motor know its walks by heart? (by_heart.py) The mazes it learned from beside the exam's, both under instructions drawn afresh."""
+    for ck, age in AGES.items():
+        if (z := load(f"{ck}-heart")) is None:
+            continue
+        found = H.sets(z["rows"])
+        print(f"\n**The mazes it learned from, beside those that it never met, after {age}.** The same exam on both, under instructions drawn afresh. How often it does what is best, in %, and what another maze's "
+              "memories cost it, in points; and how far apart the two are\n")
+        head("", *(f"{what}: {x}" for what in ("right", "another maze's memories cost") for x in ("learned from", "never met", "apart")))
+        for name, (known, new, apart) in found.items():
+            row(f"{name} ({known[0]:,} and {new[0]:,} moments; {known[1]} and {new[1]} mazes)", *(cell(v, 100, sign) for i in (0, 1) for v, sign in ((known[2][i], i > 0), (new[2][i], i > 0), (apart[i], True))))
 
 
 def habit():
@@ -424,7 +466,7 @@ def hows(ck, age):
 
 if __name__ == "__main__":
     print(f"# {'Craftax' if WORLD == 'craftax' else 'The mazes'}: the readings\n\nMade by `results.py` from what the judges saved; 95% intervals, whole worlds drawn again.")
-    for f in (places, motor, paid, told, habit, shares, how, blank, friction, rules, asleep):
+    for f in (places, motor, paid, told, heart, habit, shares, how, blank, friction, rules, asleep):
         f()
     found = [l for a in ("motor", "world") if (p := OUT / f"{WORLD}-02-search-{a}.txt").exists() for l in p.read_text().splitlines() if l.startswith("the ")]
     if found:

@@ -1,10 +1,11 @@
 # From Craftax to a camera: Memory Maze, then the rover
 
-**For:** the user and Codex. **No maze run is scheduled.** The principles agreed on 23 December, the order and what is still open are in
+**For:** the user and Codex. The principles agreed on 23 December are in
 [PROPOSAL.md](../../artifacts/experiments/20261222_shift_audit/PROPOSAL.md); what Craftax gave for free is in
 [AUDIT.md](../../artifacts/experiments/20261222_shift_audit/AUDIT.md). This document says how the arm is built.
-**Status, 23 December:** the 3D memory, the direction and the new inputs are built in an arm (`artifacts/experiments/20261222_maze_3d`). It hasn't been trained. The
-rover has a body that drives. `saccade/` is unchanged by either; each part moves there only once its test passes.
+**Status, 27 December:** the 3D memory was trained in full on the mazes and holds: without it, places unseen for 65 steps or more are redrawn with 249% more error
+([RESULTS](../../artifacts/experiments/20261222_maze_3d/RESULTS.md), 24 December). The one way of asking has been tried there on top of it, to two fifths of a training ([RESULTS](../../artifacts/experiments/20261225_grown_together/RESULTS.md)). The rover
+has a body that drives, and no mission, senses in Saccade, or data yet. `saccade/` is unchanged by all this; each part moves there only once its test passes.
 
 ## The idea
 
@@ -13,7 +14,7 @@ and occlusion decide where a place appears.
 
 **The change is one idea: each stored cell keeps the 3D point it showed.** To recall, the points of the store are projected into
 the present view, and each screen cell's candidates are the points that land in it. The rest of the memory stays: one append-only
-store, one writer, the learned reader, its clock, and Mamba's own read.
+store, one writer, one way of asking.
 
 Craftax is the special case where the camera looks straight down. On 7.6 million candidates from real Craftax streams, the 3D
 address finds exactly the sightings that today's integer address finds, in the same order (`parity.py`).
@@ -41,8 +42,8 @@ target's depth and checks that its prediction doesn't move by a single bit, whil
 ### Why not just the nearest point
 
 On our mazes the nearest stored point is the right surface in only 65–69% of cells: mazes have corners, and points behind a wall
-fall in the same cells. Only 19–34% of all candidates lie on the surface the cell shows. The reader must learn occlusion, so it
-gets the depth and both kinds of head: softmax heads can prefer the nearest, stick-breaking heads the newest.
+fall in the same cells. Only 19–34% of all candidates lie on the surface the cell shows. The world must learn occlusion, so each
+of its questions is told the depths, and weighs nearness and age in its own way.
 
 ### What stored points cover
 
@@ -58,7 +59,7 @@ for now: it breaks a property the kernel relies on (one source cell feeds at mos
 ## What we give it that the benchmark doesn't
 
 **Exact camera position and depth.** The published agents see only colour. Our maze numbers can't be compared with theirs until
-the model estimates both. The order of removal: position first (from the movement head), then depth (RayRoPE learns it without
+the model estimates both. The order of removal: position first ([PLACE.md](PLACE.md)), then depth (RayRoPE learns it without
 labels, for about 4% more training time than PRoPE, another camera encoding).
 
 ## Memory Maze
@@ -108,19 +109,35 @@ close, the wrong wheels, a battery below zero, too much sensing); all are fixed.
 | **Image** | 63 × 63 | 126 × 126, cells of 14 pixels: the cell size becomes a setting. The coarse view stays as coarse, so the eye finally matters |
 | **Own body in view** | no | `covers`: cells that never show the world (already in the arm) |
 | **Light** | constant | sun, shadow, headlights: one lighting code per frame may not be enough |
-| **Position** | exact | exact first, then estimated. With this camera, an error of about 10 cm and 2° keeps 56% of points in their exact cell and 99.6% within one cell (Codex). Footprints then stop being optional |
+| **Position** | exact | believed, with its doubt ([below](#where-the-rover-is)). With this camera, an error of about 10 cm and 2° keeps 56% of points in their exact cell and 99.6% within one cell (Codex). Footprints then stop being optional |
 | **World length** | 1,000 steps | hours: 1.5 million points and about 380 MB per hour at 5 frames a second. Needs a spatial index and a bound; the clock stops telling ages apart after 5,250 frames (17 minutes) |
 | **Mission, rewards, tests** | the benchmark's | to design |
 
-**The mission must need memory.** Before any large corpus, simple controllers with no memory must fail at it.
+**The mission must need memory.** Before any large corpus, simple controllers with no memory must fail at it. The first two tried didn't need it (Codex, `20261222_rover_decision`): once a driver feels the ground for half a second,
+remembering the last trip adds nothing to its braking; and choosing the less slippery side from memory was no faster than always taking each map's better side. Memory pays when the choice comes *before* anything can be felt.
 
-## Order
+**Worlds, bodies and data** (Earth first; then Mars, the Moon and Titan, in an order still open; small changes of the body between them) are in [AGENT.md](AGENT.md#the-rover-the-user-12-16).
 
-1. AP1.5 on Craftax (running).
-2. The arm tested on the GPU, the full corpus on the user's word, then a pilot to the first checkpoint, judged. Then AP1 on the mazes.
-3. What passed moves into `saccade/`, Craftax becoming the `w = 1` case.
-4. The rover's senses and mission, with a small pilot corpus. The simple controllers first.
-5. AP1 on the rover.
+### Where the rover is
+
+**Agreed (the user, 27 December):** a position carries its doubt. Saccade keeps a running belief of where it is. Sensed movement carries it along, and Mamba judges it: at every step it asks the shared memory "where have I seen this?", weighs the answers, and says how far off the count is. Each moment is filed under the place
+believed in at the time. There is no graph of positions. Holding several guesses, and preferring one visit's memories to another's, have to emerge.
+**It is worked out as fine-tunes of the maze agent AP1.6** (the user, 28 December). In the end it has to be learned inside AP1, from recordings that may lack true positions and distances.
+
+**The design: [PLACE.md](PLACE.md).** Its teacher is the movement as it was recorded (agreed 28 December), and a memory is never corrected, its place included. Codex has built it for the maze agent. For the rover it means a good sense of turning: with commands alone, turns are what gets lost. Earlier checks: [20261227_spatial_belief](../../artifacts/experiments/20261227_spatial_belief/RESULTS.md). How brains and robots correct a position: [RESEARCH.md](../../artifacts/experiments/20261227_memory_correction/RESEARCH.md).
+
+## Order (agreed 27 December: one run of each until there is funding)
+
+1. AP1 in Craftax on the shared memory, without a motor (Codex). Finished on 27 December, about level with AP1.5: rewards foreseen 2% better, pictures 2% worse. Its test of eight motors chose the one around the look
+   ([AGENT.md](AGENT.md), decision 1).
+2. **AP1.6:** the same recipe in the mazes, with three rounds for Mamba, and exact position and depth. Reviewed by Codex, checked on the card, **training since 28 December, 12:15:** [the plan](../../artifacts/experiments/20261227_ap16_mazes/PLAN.md), about 11 h 30.
+3. **AW1.6:** the motor around the look in the mazes, on AP1.6, and the game's score. Written and tested on the processor, **waiting for Codex's review:** [the plan](../../artifacts/experiments/20261228_aw16_motor/PLAN.md).
+4. **The sense of place,** as fine-tunes of AP1.6 (the user, 28 December): [PLACE.md](PLACE.md), section 6.
+5. Dreams with a moving camera: watch 500 steps, imagine the next 500. Nothing to train, so it can be read as soon as AP1.6 is done.
+6. A small AL1 in the mazes.
+7. The rover: senses and mission first, with the simple controllers and a small pilot corpus; then AP1, AW1 and the real AL1.
+
+What passes moves into `saccade/`, Craftax becoming the `w = 1` case.
 
 ## The five design questions, after Codex's review
 

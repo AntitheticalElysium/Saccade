@@ -1,0 +1,25 @@
+# Does an earlier movement error teach the next location?
+
+[Diagnostic](conflict.py) · [Conflict check](conflict.json)
+
+On the first pilot 360 complete 64-step spans gave an AUC of .990, and 72 complete 256-step spans .987 for distinguishing the two instruments from the mean log loss on motion. Use a **completed** span only. The numbers reflect the severity of these two simulated sensors and their persistence within a replay. They cannot identify reliability instantaneously or after an unexpected change. With 4,997 ordinary free moves, negative log probability averaged 4.47 on clean and 7.29 on impaired motion. At the 18 first collisions on just five walks it averaged 11.39 **even on clean motion**, and 11.77 on the noisy instrument. This is limited evidence, but an important warning. A correct surprise at a wall can be evidence about the environment rather than the odometer.
+
+Compare the correction using the optical movement discrepancy with an estimate from the **learner's own** prediction. Reuse the movement score AP1 already computes from the causal representation of the preceding frame. No extra predictor, sensor health code, future image or extra denoising pass.
+
+- Use summaries of the movement score over the preceding training packet. Detach. Accumulate only over the last uninterrupted life and use only while that life continues. Predict an uncertainty multiplier before the new view. The next packet has no access to the current packet's movement score. Use the same packet timing for training and the evaluation. This makes the estimate an empirical model of how reliable this series of readings has been, not an instruction to move when surprised.
+- Initialize the multiplier at one. Include the matched per-step lesson as in [INSTRUMENT](INSTRUMENT.md). Use the same pilot budget, short schedule and controls. Keep the percentage thresholds on correct addresses and visual error. Reserve a check with the multiplier fixed to one. Track agreement when replacing all future data or resetting. A stale control and a reliability switch matter if this succeeds.
+- This is a 64-step experiment. Long blocks would provide older evidence, real decisions need a clock independent of optimizer batching, and the movement model itself is learning. Even a useful result does not justify asking the sensor to distrust every large error. A failure is reason to examine timescale, identifiability or the source of the training lesson. Keep all fits outside the staged model.
+
+## Why this distinction matters
+
+- [Acerbi, Dokka, Angelaki and Ma](https://doi.org/10.1371/journal.pcbi.1006110) compared explicit judgments that two heading cues belonged together with their implicit effect on inertial heading reports. Their combined analysis supported causal inference over compulsory fusion. The tasks did not isolate a unique computation. An agent can attribute a mismatch to a real change in the scene, to its own state or to a bad instrument.
+- In [Brooks, Carriot and Cullen](https://doi.org/10.1038/nn.4077) the discrepancy changes as the animal adapts to an external load. The same reading can become expected as the internal model catches up. The motion prediction in Saccade also develops during AP1. Treat its *excess* surprise and its own entropy separately.
+- [AI-IMU Dead-Reckoning](https://arxiv.org/pdf/1904.06064) uses inertial history to change the trust in vehicle constraints. Its training minimizes relative translation error with accurate reference poses. The intervention and the lesson in Saccade are different. Learn the reliability of a deliberately disturbed *increment* on the actual recordings. Check world accuracy independently, including where putting a map right conflicts with agreement over a short baseline.
+
+At each of three motion coordinates keep the mean of log(1 + observed negative log probability), log(1 + predictive entropy), and the signed logarithm of their untransformed difference. All are obtained from the same three categorical forecasts as the movement score. The form is a compact diagnostic design choice, with no claim that nine recorded numbers are special to the nervous system.
+
+## Development outcome
+
+The [256-step check](delay_check.json) passed, including recomputing the exact existing movement cost from its logits, an internal world boundary and changing four future prefixes. [Training](lagged.json) · [Measurements](lagged_scores.json) · [Same walks with the cue neutralized](laggedblind_scores.json)
+
+Under impaired movement, this learner hit 22.00% of the eligible old samples versus 16.86% by integration, a gain of 5.13 points [2.40, 7.91]. Shifting the old appearance while keeping its geometry cost 1.67 points [0.52, 2.85]. On precise movement, it reached 61.06% versus 68.68%, a loss of 7.62 [5.34, 9.96]. More promising than the other three correction learners, still outside the five-point allowance. The impaired G1 fell by 0.19% [0.05, 0.33]. This is an effect within one trained world. Absolute G1 across separate fits can change because the latent targets themselves change.

@@ -11,7 +11,7 @@ No learning, no memory, no mission yet.
 | Straight, 0.2 to 1.5 m/s | 97–99% of the commanded distance, no drift aside |
 | Turns and spins in place | 98–99% of the commanded turn |
 | Slopes, friction 0.7 | climbs 30°, not 35° (friction alone allows 35°) |
-| A 20° slope by friction | SLOPE |
+| A 20° slope by friction, 12 s | 0.7: 4.2 m along; 0.4: 3.9 m; 0.2: 0.7 m, it slides |
 | Steps | climbs 4 to 20 cm, its frame now touching what it climbs |
 | Empty battery | stops |
 | Camera | sees from 5 cm to 60 m whatever the size of the world |
@@ -38,7 +38,7 @@ The first version had five faults. All were in the simulation, before any data w
 
 ## Still assumed
 
-The 12 kg and where they sit; the 77 Wh battery; one friction number for soil, with no sinking; current estimated from torque, without the
+The 12 kg and where they sit (JPL's README gives no weight); the 77 Wh battery, about 1.5 h at 0.5 m/s, where JPL recommends 7.2 Ah (about 107 Wh) and expects 3 h or more on rough ground; one friction number for soil, with no sinking; current estimated from torque, without the
 steering servos.
 
 **The fixed interface, as agreed:** colour and depth from the mast camera at 0.9 m, wheel speeds, motor current, gravity's

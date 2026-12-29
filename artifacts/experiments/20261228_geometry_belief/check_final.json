@@ -1,0 +1,58 @@
+{
+ "checkpoint": "cd72c601da43802fda775b09b9d99de08503f623c98c86d6390b060f839e73e5",
+ "primary": true,
+ "calibration_at_audit": "b0b5cfd462df2213b8b3d95811ec3d87088b1f87a6d34f9cc43cd7ea87854c70",
+ "disjoint": true,
+ "exposures": {
+  "poor": {
+   "steps": 65642,
+   "different_uniform": 52558,
+   "return": {
+    "cells": 5018,
+    "walks": 72
+   },
+   "recent": {
+    "cells": 23541,
+    "walks": 72
+   },
+   "all": {
+    "cells": 46656,
+    "walks": 72
+   }
+  },
+  "good": {
+   "steps": 65642,
+   "different_uniform": 52561,
+   "return": {
+    "cells": 5018,
+    "walks": 72
+   },
+   "recent": {
+    "cells": 23541,
+    "walks": 72
+   },
+   "all": {
+    "cells": 46656,
+    "walks": 72
+   }
+  },
+  "clean": {
+   "steps": 65642,
+   "different_uniform": 52559,
+   "return": {
+    "cells": 5018,
+    "walks": 72
+   },
+   "recent": {
+    "cells": 23541,
+    "walks": 72
+   },
+   "all": {
+    "cells": 46656,
+    "walks": 72
+   }
+  }
+ },
+ "files": 216,
+ "complete_cells": 6928
+}

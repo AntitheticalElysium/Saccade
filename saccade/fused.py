@@ -3,8 +3,7 @@ and FlashAttention's memory-traffic principle, as Codex built and measured them 
 20261208_ap1_handoff_speed/pointwise.py, 20261208_ap1_speed_attention/fast.py strict mode, 20261208_ap1_speed_eye
 modulate.py; 20261221_memory_runtime layers.py, optimize.py, fast.py). Each keeps the native op's bf16 rounding sites and
 disables float contraction; the native code in model.py and gaze_rollout.py is the reference (tests/test_fused.py) and the
-path CPUs and other shapes take. The place memory's read (Sightings) has no other path: its reference is the direct
-computation in tests/test_place.py.
+path CPUs and other shapes take. The memory's own kernels are in asking.py.
 Token layout: rows [0, n) physical cells, [n, n + g) glimpse, the rest physical."""
 import torch
 import triton
@@ -387,149 +386,94 @@ def record(x, first, state, a, b):
     return before, after
 
 
-# ---- the place memory's read (PlaceMemory.read) ----
+# ---- the training pass: attention over the coarse tokens and over the glimpse's, each with its own mask (Codex, 20261226_query_speed/spatial.py, temporal.py) ----
 
 @triton.jit
-def _sightings(Q, C, Empty, K, V, Src, Where, Spans, Sim, Quality, Basis, O, Stats, GO, DQ, DC, DE, Edge, Dest, LIMIT,
-               CENTRE: tl.constexpr, TLEN: tl.constexpr, NEW: tl.constexpr, NS: tl.constexpr, HEADS: tl.constexpr,
-               D: tl.constexpr, SOFT: tl.constexpr, AGES: tl.constexpr, MODES: tl.constexpr, BACK: tl.constexpr,
-               BLOCK: tl.constexpr):
-    i = tl.program_id(0)
-    head = tl.program_id(1)
-    ih = i * HEADS + head
-    a, f, r = tl.arange(0, D), tl.arange(0, MODES), tl.arange(0, BLOCK)
-    idx, cell = i // NS, i % NS
-    t = tl.load(Where + idx)
-    base, count = tl.load(Spans + i * 2), tl.load(Spans + i * 2 + 1)
-    q = tl.load(Q + ih * D + a).to(tl.float32)
-    c = tl.load(C + ih * MODES + f)
-    empty = tl.load(Empty + ih).to(tl.float32)
-    soft = head < SOFT
-    peak, denom, cum = empty, 1., 0.
-    acc = tl.full((D,), 0., tl.float32)
-    if BACK:
-        go = tl.load(GO + ih * D + a)
-        total = tl.sum(go * tl.load(O + ih * D + a), 0)
-        logz = tl.load(Stats + ih)
-        dc = tl.full((MODES,), 0., tl.float32)
-        used = 0.
-    for start in range(0, count, BLOCK):                                 # the newest sighting first
-        ok = start + r < count
-        off = tl.load(Src + base + count - 1 - start - r, ok, other=0)
-        frame = off // NS
-        lag = tl.where(ok, tl.minimum(tl.maximum(1, t - frame), LIMIT), 1)
-        basis = tl.load(Basis + lag[:, None] * MODES + f[None, :])
-        basis = tl.where(f[None, :] < AGES, basis, basis * (tl.load(Sim + (off % NS) * NS + cell)[:, None] - CENTRE))
-        key = tl.load(K + (off[:, None] * HEADS + head) * D + a[None, :], ok[:, None], other=0.).to(tl.float32)
-        val = tl.load(V + off[:, None] * D + a[None, :], ok[:, None], other=0.).to(tl.float32)
-        z = (tl.sum(key * q[None, :], 1) + tl.sum(basis * c[None, :], 1)) * (D ** -0.5) + tl.load(Quality + frame, ok, other=0.)
-        z = tl.where(ok, z, -float("inf"))
-        if soft:
-            if BACK:
-                w = tl.exp(z - logz)
-            else:
-                top = tl.maximum(peak, tl.max(z, 0))
-                adjust = tl.exp(peak - top)
-                w = tl.exp(z - top)
-                denom = denom * adjust + tl.sum(w, 0)
-                acc = acc * adjust
-                peak = top
-        else:                                                            # what the newer sightings left
-            sp = tl.maximum(z, 0.) + tl.log(1. + tl.exp(-tl.abs(z)))
-            run = tl.cumsum(sp, 0)
-            w = tl.sigmoid(z) * tl.exp(-cum - (run - sp))
-            cum += tl.sum(sp, 0)
-        if BACK:
-            g = w * tl.sum(go[None, :] * val, 1)
-            if soft:
-                dz = g - w * total
-            else:
-                dz = g - tl.sigmoid(z) * (total - used - (tl.cumsum(g, 0) - g))
-                used += tl.sum(g, 0)
-            dz *= D ** -0.5
-            acc += tl.sum(dz[:, None] * key, 0)
-            dc += tl.sum(dz[:, None] * basis, 0)
-            if NEW > 0:                                                  # the chunk's own rows: their gradient's edges, at
-                lane, col = idx // TLEN, idx % TLEN - (TLEN - NEW)       # most one per cell and reading frame
-                u = frame - t + col
-                use = ok & (u >= 0) & (u < NEW) & (col >= 0)
-                edge = ((lane * NEW + u) * NS + off % NS) * NEW + col
-                if head == 0:
-                    tl.store(Dest + edge, i, use)
-                tl.store(Edge + edge * 2 * HEADS + head, dz, use)
-                tl.store(Edge + edge * 2 * HEADS + HEADS + head, w, use)
-        else:
-            acc += tl.sum(w[:, None] * val, 0)
-    if BACK:
-        tl.store(DQ + ih * D + a, acc)
-        tl.store(DC + ih * MODES + f, dc)
-        tl.store(DE + ih, tl.where(soft, -tl.exp(empty - logz) * total, 0.))
-    else:
-        tl.store(O + ih * D + a, tl.where(soft, acc / denom, acc))
-        tl.store(Stats + ih, tl.where(soft, peak + tl.log(denom), 0.))
+def _split(Q, K, V, Qp, Kp, Vp, Qg, Kg, Vg, Count, VS: tl.constexpr, T: tl.constexpr, N: tl.constexpr, G: tl.constexpr, C: tl.constexpr, BLOCK: tl.constexpr):
+    """Tokens in memory order, C numbers each (every head's): rounded once, and written where the two searches read them."""
+    at = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+    token, c, ok = at // C, at % C, at < Count
+    frame, cell = token // T, token % T
+    fine = (cell >= N) & (cell < N + G)
+    p, g = (frame * (T - G) + tl.where(cell < N, cell, cell - G)) * C + c, (frame * G + cell - N) * C + c
+    q, k, v = tl.load(Q + at, ok, 0.).to(tl.bfloat16), tl.load(K + at, ok, 0.).to(tl.bfloat16), tl.load(V + token * VS + c, ok, 0.)
+    tl.store(Qp + p, q, ok & ~fine), tl.store(Kp + p, k, ok & ~fine), tl.store(Vp + p, v, ok & ~fine)
+    tl.store(Qg + g, q, ok & fine), tl.store(Kg + at, k, ok), tl.store(Vg + at, v, ok)
 
 
 @triton.jit
-def _sources(Q, GO, Edge, Dest, DK, DV, NEW: tl.constexpr, NS: tl.constexpr, HEADS: tl.constexpr, D: tl.constexpr,
-             BLOCK: tl.constexpr):
-    i = tl.program_id(0)
-    h = tl.program_id(1)
-    a, r = tl.arange(0, D), tl.arange(0, BLOCK)
-    dk = tl.full((D,), 0., tl.float32)
-    dv = tl.full((D,), 0., tl.float32)
-    for start in range((i // NS) % NEW + 1, NEW, BLOCK):                 # a row precedes every frame that reads it
-        u = i * NEW + start + r
-        d = tl.load(Dest + u, start + r < NEW, other=-1)
-        ok = d >= 0
-        dz = tl.load(Edge + u * 2 * HEADS + h, ok, other=0.)
-        w = tl.load(Edge + u * 2 * HEADS + HEADS + h, ok, other=0.)
-        at = (d[:, None] * HEADS + h) * D + a[None, :]
-        dk += tl.sum(dz[:, None] * tl.load(Q + at, ok[:, None], other=0.).to(tl.float32), 0)
-        dv += tl.sum(w[:, None] * tl.load(GO + at, ok[:, None], other=0.), 0)
-    tl.store(DK + (i * HEADS + h) * D + a, dk)
-    tl.store(DV + (i * HEADS + h) * D + a, dv)
+def _at(Z, S0: tl.constexpr, S1: tl.constexpr, S2: tl.constexpr, frame, h, j, x, ok):
+    return tl.load(Z + frame * S0 + h * S1 + j * S2 + x, ok, 0.).to(tl.float32)
 
 
-class Sightings(torch.autograd.Function):
-    """Each query's read of its sightings (Codex, 20261221_memory_runtime/fast.py): q [Q, H, D]; z [Q, H, modes] the
-    clock's coefficients for that query (PlaceMemory.read); empty [Q, H]; key [R, H D] and val [R, D] the store's rows,
-    without gradient; src the rows' ids sorted by cell of the world, then time; where [frames] each reading frame's row;
-    spans [Q, 2] each query's (start, count) in src; sim [S, S]; quality [frames of the store]; basis [limit + 1, modes].
-    Score = (key + clock) . q / sqrt D + quality. The first `soft` heads are softmax with the empty answer's score, the
-    others stick-breaking from the newest sighting (Tan et al. 2024): what no sighting takes stays empty. fresh: the
-    keys [B, new, S, H D] and values [B, new, S, D] of the last `new` rows that the frames [B, length] can read, attached."""
+@triton.jit
+def _joined(DQp, DKp, DVp, DQg, DKg, DVg, DQ, DK, DV, Count, T: tl.constexpr, N: tl.constexpr, G: tl.constexpr, H: tl.constexpr, D: tl.constexpr, BLOCK: tl.constexpr,
+            P0: tl.constexpr, P1: tl.constexpr, P2: tl.constexpr, S0: tl.constexpr, S1: tl.constexpr, S2: tl.constexpr, K0: tl.constexpr, K1: tl.constexpr, K2: tl.constexpr):
+    at = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+    token, h, x, ok = at // (H * D), at // D % H, at % D, at < Count
+    f, j = token // T, token % T
+    fine, p = (j >= N) & (j < N + G), tl.where(j < N, j, j - G)
+    tl.store(DQ + at, tl.where(fine, _at(DQg, S0, S1, S2, f, h, j - N, x, ok & fine), _at(DQp, P0, P1, P2, f, h, p, x, ok & ~fine)), ok)
+    tl.store(DK + at, _at(DKg, K0, K1, K2, f, h, j, x, ok) + _at(DKp, P0, P1, P2, f, h, p, x, ok & ~fine), ok)
+    tl.store(DV + at, _at(DVg, K0, K1, K2, f, h, j, x, ok) + _at(DVp, P0, P1, P2, f, h, p, x, ok & ~fine), ok)
+
+
+class Split(torch.autograd.Function):
+    """One frame's attention, q, k, v [B, T, H, n, d] as NormalizedRotary leaves them -> in bf16, (q, k, v) of the coarse tokens among themselves, and q of the n0 .. n0 + g
+    glimpse tokens with every token's k and v. The gradients of the two searches are added in full precision, in one write."""
 
     @staticmethod
-    def forward(ctx, q, z, empty, key, val, src, where, spans, sim, quality, basis, centre, ages, soft, length, *fresh):
-        tensors = (q, z, empty, key, val, src, where, spans, sim, quality, basis)
-        assert all(x.is_contiguous() for x in tensors)
-        out, stats = torch.empty_like(q, dtype=torch.float32), torch.empty_like(empty, dtype=torch.float32)
-        ctx.new = fresh[0].shape[1] if fresh else 0
-        ctx.args = dict(CENTRE=centre, TLEN=length if fresh else 1, NEW=ctx.new, NS=len(sim), HEADS=q.shape[1], D=q.shape[2],
-                        SOFT=soft, AGES=ages, MODES=z.shape[2], BLOCK=32, num_warps=2, enable_fp_fusion=False)
-        _sightings[(len(q), q.shape[1])](*tensors, out, stats, *([None] * 6), len(basis) - 1, BACK=False, **ctx.args)
-        ctx.save_for_backward(*tensors, out, stats)
-        ctx.like = [f.dtype for f in fresh]
-        return out
+    def forward(ctx, q, k, v, n0, g):
+        B, T, H, n, d = q.shape
+        assert q.transpose(-2, -3).is_contiguous() and k.transpose(-2, -3).is_contiguous() and v.dtype == torch.bfloat16
+        assert v.stride(-1) == 1 and v.stride(-3) == d and v.stride(1) == n * v.stride(-2) and v.stride(0) == T * v.stride(1)
+        ctx.like, ctx.shape = (q.dtype, k.dtype, v.dtype), (B, T, H, n, d, n0, g)
+        parts = [torch.empty((B, T, m, H, d), device=q.device, dtype=v.dtype) for m in (n - g, n - g, n - g, g, n, n)]
+        _split[(triton.cdiv(q.numel(), 1024),)](q, k, v, *parts, q.numel(), v.stride(-2), n, n0, g, H * d, 1024, num_warps=4)
+        return tuple(x.transpose(2, 3) for x in parts)
 
     @staticmethod
-    def backward(ctx, grad):
-        q, z, empty, *_, basis, out, stats = ctx.saved_tensors
-        (n, H, D), a, new, grad = q.shape, ctx.args, ctx.new, grad.contiguous()
-        dq, dz, de = torch.empty_like(out), torch.empty_like(z), torch.empty_like(stats)
-        edge = dest = None
-        if new:
-            rows = n // a["TLEN"] * new                                  # the fresh rows' cells
-            dest = torch.full((rows, new), -1, device=q.device, dtype=torch.int32)
-            edge = torch.empty((rows, new, 2 * H), device=q.device)
-        _sightings[(n, H)](*ctx.saved_tensors, grad, dq, dz, de, edge, dest, len(basis) - 1, BACK=True, **a)
-        fresh = ()
-        if new:
-            dk, dv = (torch.empty((rows, H, D), device=q.device) for _ in range(2))
-            _sources[(rows, H)](q, grad, edge, dest, dk, dv, new, a["NS"], H, D, 32, num_warps=2, enable_fp_fusion=False)
-            shape = (rows // (new * a["NS"]), new, a["NS"], -1)
-            fresh = dk.view(shape).to(ctx.like[0]), dv.sum(1).view(shape).to(ctx.like[1])
-        return (dq.to(q.dtype), dz, de.to(empty.dtype), *([None] * 12), *fresh)
+    def backward(ctx, *grads):
+        B, T, H, n, d, n0, g = ctx.shape
+        grads = [z if z.stride(-1) == 1 and z.stride(0) == z.stride(1) * T else z.contiguous() for z in grads]
+        if not grads[0].stride() == grads[1].stride() == grads[2].stride() or grads[4].stride() != grads[5].stride():
+            grads = [z.contiguous() for z in grads]
+        out = [torch.empty((B, T, n, H, d), device=grads[0].device, dtype=t) for t in ctx.like]
+        size, strides = out[0].numel(), (z.stride()[1:4] for z in (grads[0], grads[3], grads[4]))
+        _joined[(triton.cdiv(size, 1024),)](*grads, *out, size, n, n0, g, H, d, 1024, *(s for z in strides for s in z), num_warps=4)
+        return (*(z.transpose(2, 3) for z in out), None, None)
+
+
+@triton.jit
+def _fold(G1, G2, Z, T, U0: tl.constexpr, U1: tl.constexpr, U2: tl.constexpr, N: tl.constexpr, H: tl.constexpr, A: tl.constexpr, D: tl.constexpr, BLOCK: tl.constexpr):
+    """A frame's keys were read by itself and by the A - 1 frames after it, in two searches: what each asks of them, added up."""
+    at, lane, x = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK), tl.program_id(1), tl.arange(0, D)
+    frame, h, j = at // (H * N), at // N % H, at % N
+    d = tl.full((BLOCK, D), 0., tl.float32)
+    for lag in tl.static_range(0, A):
+        off, ok = ((lane * H + h) * U0 + (frame + lag) * U1 + ((A - 1 - lag) * N + j) * U2)[:, None] + x[None, :], (frame + lag < T)[:, None]
+        d += tl.load(G1 + off, ok, 0.).to(tl.float32) + tl.load(G2 + off, ok, 0.).to(tl.float32)
+    tl.store(Z + (at + lane * T * H * N)[:, None] * D + x[None, :], d, (frame < T)[:, None])
+
+
+class Windows(torch.autograd.Function):
+    """The keys k [B, T, H, n, d], in full precision, as the frames of a temporal window read them -> twice the same bf16 view [B H, T, (w + 1) n, d], slot w the frame itself: one
+    for the search of the coarse tokens, one for the glimpse's, so that their gradients are added in full precision."""
+
+    @staticmethod
+    def forward(ctx, k, w):
+        ctx.shape = (*k.shape, w + 1)
+        y = torch.nn.functional.pad(k.to(torch.bfloat16).transpose(1, 2), (0, 0, 0, 0, w, 0)).unfold(2, w + 1, 1).movedim(-1, 3).flatten(3, 4).flatten(0, 1)
+        return y, y.view_as(y)
+
+    @staticmethod
+    def backward(ctx, a, b):
+        B, T, H, n, d, w = ctx.shape
+        if a.stride() != b.stride() or a.stride(-1) != 1:
+            a, b = a.contiguous(), b.contiguous()
+        out = torch.empty((B, T, H, n, d), device=a.device)
+        _fold[(triton.cdiv(T * H * n, 8), B)](a, b, out, T, *a.stride()[:3], n, H, w, d, 8, num_warps=4, enable_fp_fusion=False)
+        return out, None
 
 
 # ---- the look pass (detached, one frame per stream, inside its CUDA graph) ----

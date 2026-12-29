@@ -1,0 +1,25 @@
+--- a/artifacts/experiments/20261228_aw16_motor/examine.py
++++ b/artifacts/experiments/20261228_aw16_motor/examine.py
+@@ -26,4 +26,8 @@
+     st = den.place.store(n, frames + P, dev, blank=P)
+     carry, cache, record = model.belief.initial(n, dev), torch.zeros(n, P + 1, cfg["belief"]["width"], device=dev), model.record.zero(n, dev)
++    # p1_losses uses the device's default generator for shortcut levels and noise.
++    # Advance it on the factual walk only. The two sittings start at the same seed.
++    world_draw = torch.Generator(dev).manual_seed(42197)
++    on_card = dev.type == "cuda"
+     while st.t < frames + P:
+         c = s.next(min(BLOCK, frames + P - st.t))
+@@ -36,5 +40,12 @@
+             aside = []
+             with TR.autocast(dev, cfg):
+-                _, *after = TR.p1_losses(model, block, carry, cache.clone(), cfg, np.zeros(n, bool), 0, record, st, aside=aside)
++                with torch.random.fork_rng(devices=[dev] if on_card else []):
++                    if on_card:
++                        torch.cuda.set_rng_state(world_draw.get_state(), dev)
++                    else:
++                        torch.set_rng_state(world_draw.get_state())
++                    _, *after = TR.p1_losses(model, block, carry, cache.clone(), cfg, np.zeros(n, bool), 0, record, st, aside=aside)
++                    if name is None:
++                        world_draw.set_state(torch.cuda.get_rng_state(dev) if on_card else torch.get_rng_state())
+                 seen = MO.overhear(model, cfg, aside[0], st, dice)
+             yield {k: v[:, P:] for k, v in block.items()}, seen, st, name

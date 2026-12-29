@@ -134,7 +134,7 @@ worse. The motor: `exam.py`, field by field. Mamba: `blank.py`, the same lives w
 
 | If | Then |
 |---|---|
-| **All five hold** | Both agents go on to the end: about 16 hours more for Craftax and 20 for the mazes (*corrected on the 26th from the speeds of the run;* I had written 11 and 15½, from an estimate of the motor's cost made before it was built). They are the next AP1, motor included, and the form becomes canonical |
+| **All five hold** | Both agents go on to the end: about 16 hours more for Craftax and 20 for the mazes (*corrected on the 26th from the speeds of the run;* I had written 11 and 15½, from an estimate of the motor's cost made before it was built). The form becomes canonical. *Corrected on the 27th:* I had written "they are the next AP1, motor included". The motor stays out of AP1 and joins in AW1 (the user; `saccade/design/AGENT.md`, decision 3, item 6). It is here to see whether three askers can share a key while they all learn |
 | **1 falls** | First, claim 2's search: do better weights bring it back? Then the form is right and its learning too slow. If the world wastes its weight on contextual fields, a world that may only ask with sensory ones is the cheapest thing to try. If neither, one more night in that world with a key for each asker. If the loss goes, sharing was to blame: one way of asking, a key each. If it stays, the world keeps its own reader, and the form is for those that search |
 | **2 falls, but the best weights work when handed over** | The shape is right and learning it is the problem: look at how questions start, not at new machinery |
 | **2 falls, handed over or not** | Recall isn't what the motor lacks. Stop and look at the motor |
@@ -159,6 +159,8 @@ worse. The motor: `exam.py`, field by field. Mamba: `blank.py`, the same lives w
 | **It passes 10 points** | Time was what it needed. Craftax goes on too |
 | **It grows, and stays below** | We look at the curve together: how much longer, or a start |
 | **It doesn't grow** (under 4 points) | More of the same isn't enough. A start, or lessons in which the memory decides |
+
+*Read on the night of the 26th:* 5.5 points [1.8, 8.9], the middle case ([RESULTS.md](RESULTS.md#another-fifth-the-mazes-is-time-all-it-needs)).
 
 **What this can't tell:** time from experience. In its second fifth the agent meets many walks again under another instruction, about five times more often than in the first (Codex's count, `20261226_memory_review/EXPOSURE.md`). If it gets there, we will know that nothing had to be added, not which of the two did it.
 
@@ -239,6 +241,6 @@ hears the redrawn instruction differs, in the fourth digit.
 - **The form:** `asking.py` (fields, the key, the question, the denoiser's kernels), `motor.py` (the motor and how it learns), `watch.py` (what it watches). `edits.py` and `build.py` make each world's package from the one its finished agent was trained with, by exact replacements; Mamba's asking is in
   `edits.py`.
 - **The judges:** `judge.py` (claims 1 and 5), `exam.py` (claims 2, 3 and 4), `blank.py` (claim 3 for Mamba), `needs.py` and `needs_maze.py` (which moments need an old memory).
-- **Another fifth:** `on.sh` trains and reads; `pairs.py` (the same walk under two instructions), `codex_pairs.py` (Codex's own 386 pairs, on any checkpoint). `results.py` makes all the tables.
+- **Another fifth:** `on.sh` trains and reads; `pairs.py` (the same walk under two instructions), `codex_pairs.py` (Codex's own 386 pairs, on any checkpoint), `by_heart.py` (the exam on mazes that it learned from; added while the readings ran). `results.py` makes all the tables.
 - **The night:** `night.sh` trains and judges both agents, one after the other; `rehearse.py`. `run.sh` runs everything.
 - **Checks made for the plan:** `fields.py`, `eye_need.py`, `recency.py`, `motor_time.py`, with their `.txt`, and `measured.txt`.

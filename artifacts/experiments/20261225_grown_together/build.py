@@ -1,18 +1,19 @@
 """The two worlds' packages with one way of asking: every change as an exact, asserted replacement in the package that the finished agent of that world was trained with
 (edits.py), beside what is new and the same for both: asking.py and motor.py.
 
-    python build.py        # saccade/ -> arm/craftax/saccade/;   ../20261222_maze_3d/saccade/ -> arm/maze/saccade/
+    python build.py        # saccade/ as it was then (THEN) -> arm/craftax/saccade/;   ../20261222_maze_3d/saccade/ -> arm/maze/saccade/
 """
-import re, shutil
+import re, shutil, subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+THEN = "b18143be"                                                        # (one way of asking is canonical since 28 December: these edits no longer apply to saccade/)
 FILES = ("__init__.py", "data.py", "fused.py", "gaze_credit.py", "gaze_rollout.py", "model.py", "predictive_eye.py", "train.py", "m0.yaml")
 
 
 def build(world, source):
-    files = {n: (source / n).read_text() for n in FILES}
+    files = {n: (source / n).read_text() if source else subprocess.check_output(["git", "show", f"{THEN}:saccade/{n}"], cwd=ROOT, text=True) for n in FILES}
 
     def sub(name, old, new, count=1):
         assert files[name].count(old) == count, (world, name, files[name].count(old), old[:100])
@@ -36,6 +37,6 @@ def build(world, source):
 
 
 if __name__ == "__main__":
-    build("craftax", ROOT / "saccade")
+    build("craftax", None)
     build("maze", HERE.parent / "20261222_maze_3d/saccade")
     print("built")

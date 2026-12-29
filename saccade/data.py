@@ -69,6 +69,22 @@ def worlds(episodes) -> list:
     return list(out.values())
 
 
+@functools.cache
+def _annotations(path) -> dict:
+    """A label file's lives: {(shard, slot): which commands were drawn at random, and which were given asleep [T]}."""
+    with np.load(ROOT / path) as z:
+        at, random, asleep = np.r_[0, np.cumsum(z["ep_T"])], z["t_exogenous"].astype(bool), z["s_sleep"].astype(bool)
+        return {(int(g), int(k)): (random[a:b], asleep[a + i:b + i]) for i, (g, k, a, b) in enumerate(zip(z["ep_shard"], z["ep_slot"], at[:-1], at[1:]))}
+
+
+def own(ep: Episode) -> np.ndarray:
+    """[T] bool: the commands that a life's player chose, which AW1 imitates: neither those that its collector drew at random, nor those given asleep, which the game ignores
+    (Codex, 20261226_motor_and_eye/awake.py). The corpus's annotations; nothing else of the simulator is read."""
+    single = f"artifacts/eda/s0/s0_{'dev' if episode_fields(ep)['split'] == 'dev' else 'train'}_labels.npz"
+    random, asleep = _annotations(f"{ep.store}/labels/batch-{ep.shard:06d}.npz" if ep.world else single)[ep.shard, ep.slot]
+    return ~random & ~asleep
+
+
 def fixation_prior(rng, shape) -> np.ndarray:
     """Window centres uniform over the 49 positions of a 3x3 window on the 9x9 screen, HUD included."""
     return rng.integers(1, GRID - 1, size=(*shape, 2))
@@ -103,10 +119,11 @@ class Streams:
     corpus's queue, reshuffled at each pass (no padding). corpora: the configuration's, each with its share of the streams,
     interleaved so that a microbatch holds them all (None: every episode in one queue). A fixation is drawn once per
     emitted frame and kept with it, so a frame reused as context keeps the glimpse its memory was computed with.
-    Deterministic given the seed and the call sequence. sensor: the motion sensor's labels (position)."""
+    Deterministic given the seed and the call sequence. sensor: the motion sensor's labels (position). lessons: with the
+    command to imitate at each frame (gather's `teach`); the chunks are the same."""
 
-    def __init__(self, episodes, n, prefix, seed, sensor, corpora=None):
-        self.eps, self.prefix, self.sensor = episodes, prefix, sensor
+    def __init__(self, episodes, n, prefix, seed, sensor, corpora=None, lessons=False):
+        self.eps, self.prefix, self.sensor, self.lessons = episodes, prefix, sensor, lessons
         every = worlds(episodes)
         self.pools = [every] if corpora is None else [[w for w in every if episodes[w[0]].store == c["store"]] for c in corpora]
         shares, self.pool = [1.] if corpora is None else [c["share"] for c in corpora], []
@@ -151,13 +168,14 @@ class Streams:
             pad = [None] * (self.prefix - len(self.hist[i]))
             recs.append(pad + self.hist[i] + new)
             self.hist[i] = (self.hist[i] + new)[-self.prefix:]
-        return gather(self.eps, recs, self.sensor)
+        return gather(self.eps, recs, self.sensor, self.lessons)
 
 
-def gather(episodes, recs, sensor) -> dict:
+def gather(episodes, recs, sensor, lessons=False) -> dict:
     """Records (episode index, uid, t, fixation row, fixation col) or None (no frame) -> chunk arrays; ts = each frame's
     time in its life, position = the motion sensor's (position). world = uid, this visit of a world, whose memory the frame
-    can read (-1: no frame); episode = the frame's life in it."""
+    can read (-1: no frame); episode = the frame's life in it. lessons: also teach, the command given at the frame where its
+    player chose it (own), else -1."""
     n, L = len(recs), len(recs[0])
     s = episode_fields(episodes[next(r for row in recs for r in row if r is not None)[0]])["observations"].shape[1]
     c = {"frames": np.zeros((n, L, s, s, 3), np.uint8), "action": np.zeros((n, L), np.int64),
@@ -191,6 +209,8 @@ def gather(episodes, recs, sensor) -> dict:
             c["fixation"][i, j:k + 1] = [r[3:5] for r in row[j:k + 1]]
             c["ts"][i, j:k + 1] = ts
             c["position"][i, j:k + 1] = position(sensor, ep, ts)
+            if lessons:
+                c.setdefault("teach", np.full((n, L), -1, np.int64))[i, j:k + 1] = np.where((ts < ep.T) & own(ep)[np.minimum(ts, ep.T - 1)], c["action"][i, j:k + 1], -1)
             j = k + 1
     return c
 

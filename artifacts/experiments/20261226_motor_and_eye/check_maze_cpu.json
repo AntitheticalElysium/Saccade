@@ -1,0 +1,87 @@
+{
+  "parameters": 9391462,
+  "final": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+  },
+  "provisional": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+  },
+  "grad": {
+    "rel": 0.0,
+    "max": 0.0,
+    "changed": 0
+  },
+  "cache": 0.0,
+  "separate": {
+    "final": {
+      "rel": 1.2573953158413936e-07,
+      "max": 3.814697265625e-06,
+      "changed": 40
+    },
+    "provisional": {
+      "rel": 1.2950648200282162e-07,
+      "max": 1.430511474609375e-06,
+      "changed": 46
+    },
+    "grad": {
+      "rel": 0.00039049361517412714,
+      "max": 0.011438906192779541,
+      "changed": 8654559
+    }
+  },
+  "repeat": {
+    "final": {
+      "rel": 0.0,
+      "max": 0.0,
+      "changed": 0
+    },
+    "provisional": {
+      "rel": 0.0,
+      "max": 0.0,
+      "changed": 0
+    },
+    "grad": {
+      "rel": 0.0,
+      "max": 0.0,
+      "changed": 0
+    }
+  },
+  "variants": {
+    "parallel": {
+      "out": 9.197732925415039,
+      "after_delta": 0.0
+    },
+    "packed": {
+      "out": 9.197732925415039,
+      "after_delta": 0.0
+    },
+    "carry": {
+      "out": 1.0342779159545898,
+      "after_delta": 211.80499267578125
+    },
+    "carry_direct": {
+      "out": 1.301858901977539,
+      "after_delta": 211.80499267578125
+    },
+    "split": {
+      "out": 4.927649021148682,
+      "after_delta": 170.56109619140625
+    },
+    "split_skip": {
+      "out": 4.045567035675049,
+      "after_delta": 170.56109619140625
+    },
+    "late": {
+      "out": 9.577437400817871,
+      "after_delta": 0.0
+    },
+    "early": {
+      "out": 0.0,
+      "after_delta": 167.37115478515625
+    }
+  }
+}

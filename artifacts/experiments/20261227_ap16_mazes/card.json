@@ -1,0 +1,43 @@
+{
+ "price_64": {
+  "mean": 1.506083014748583,
+  "median": 1.5058443439775147,
+  "stdev": 0.08818277424479422,
+  "peak": 4.065004825592041,
+  "rss": 3.583740234375,
+  "updates": 16
+ },
+ "price_256": {
+  "mean": 6.697993938374566,
+  "median": 6.74186155400821,
+  "stdev": 0.26507366957102285,
+  "peak": 3.834566593170166,
+  "rss": 4.121707916259766,
+  "updates": 8
+ },
+ "restart": {
+  "restored": {
+   "model": true,
+   "opt": true,
+   "carry": true,
+   "record": true,
+   "streams": true,
+   "cache": true,
+   "place": true,
+   "state": true,
+   "fixation_controller": true,
+   "rng": true
+  },
+  "off": {
+   "g1": 0.0,
+   "movement": 0.0,
+   "distance": 0.0,
+   "reward": 0.0,
+   "cont": 0.0,
+   "grad_norm": 0.0,
+   "tsp": 0.0
+  },
+  "same_games": true,
+  "peak_gib": 3.7694506645202637
+ }
+}

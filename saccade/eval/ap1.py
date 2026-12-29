@@ -9,7 +9,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from saccade import data as D, model as M, train as T, gaze_rollout as GR
+from saccade import data as D, train as T, gaze_rollout as GR
 from saccade.gaze_credit import CREDIT_TARGETS
 from . import gates as G, calib
 
@@ -77,22 +77,6 @@ def groups(lengths, lanes=16, limit=4096):
         left += size
 
 
-def sample_fixation(rollout, pc, vc, command, memory, u, pos):
-    den = rollout.model.denoiser
-    tc = rollout.context
-    code = torch.full_like(command, M.shortcut_code(tc, den.k_max.bit_length() - 1, den.k_max))
-    base = GR.physical_base(den, pc, vc, memory[1], code, command)
-    a = den.time_angles(pos.new_zeros((), dtype=torch.float), pos).unsqueeze(-3)      # the look pass's temporal rotations
-    spatial = a.cos(), a.sin()
-    features = GR.take_windows(GR.current_tokens(den, base, memory[0], rollout.rotary, spatial), rollout.windows)
-    with torch.autocast(pc.device.type, enabled=False):
-        probs = GR.probabilities(
-            rollout.head, features, rollout.mean, rollout.std, rollout.temperature, rollout.mixture
-        )
-        ix = torch.searchsorted(probs.double().cumsum(-1), u.contiguous()).clamp_max(len(rollout.centres) - 1)
-        return rollout.centres[ix]
-
-
 class Evaluation:
     def __init__(self, ck, path, smoke, device):
         self.cfg = cfg = ck["cfg"]
@@ -105,10 +89,7 @@ class Evaluation:
         if SUPPORT not in [c["store"] for c in cfg["data"]["corpora"]] or cfg["data"]["context_prefix"] != 8:
             raise ValueError("This S1 panel requires Craftax support-v2 and the eight-frame context")
         e = ck["fixation_controller"]
-        self.head = GR.LookHead(2 * cfg["denoiser"]["width"], e["settings"]["hidden"]).to(device)
-        self.head.load_state_dict(e["published"])
-        self.head.eval().requires_grad_(False)
-        self.mean, self.std = [e[k].to(device) for k in ("mean", "std")]
+        self.published = {k: e[k] for k in ("published", "mean", "std", "served_version")}
         self.identity = dict(
             scope="smoke" if smoke else "full",
             recipe="AP1",
@@ -127,23 +108,7 @@ class Evaluation:
             T.validate_resume(ck, T.load_cfg(), ck["world_seed"], T.run_provenance(cfg))
 
     def rollout(self, model):
-        r = self.cfg["fixation"]["predictive_eye"]
-
-        def val(n):
-            return torch.tensor(float(n), device=self.dev)
-
-        eye = GR.Rollout(
-            model,
-            self.head,
-            self.mean,
-            self.std,
-            val(r["temperature"]),
-            val(bool(self.version)),
-            r["record_tile"],
-            self.cfg["p1"]["precision"] == "bf16_autocast",
-        )
-        eye.context = self.cfg["shortcut"]["context_signal"]
-        return eye
+        return GR.published(model, self.published, self.cfg)
 
     @torch.no_grad()
     def acquire(self, model, L, seed):
@@ -153,13 +118,14 @@ class Evaluation:
         eps = episodes(L)
         tape = [None] * len(eps)
         lengths = L["ep_T"].astype(int) + 1
-        size = None
+        size, P = None, self.cfg["data"]["context_prefix"]               # (blank frames before each life, as at a stream's start)
+        room = model.belief.recollection.room = P + int(lengths.max())
         for j, ids in enumerate(groups(lengths)):
             group = [eps[i] for i in ids]
             width = int(max(lengths[ids]))
             b = len(ids)
             rows = [
-                [(i, i + 1, t, 1, 1) if t <= ep.T else None for t in range(width)]
+                [None] * P + [(i, i + 1, t, 1, 1) if t <= ep.T else None for t in range(width)]
                 for i, ep in enumerate(group)
             ]
             data = T.tensors(D.gather(group, rows, self.cfg["memory"]["sensor"]), self.dev)
@@ -172,9 +138,10 @@ class Evaluation:
                 (b, width), dtype=torch.float64, device=self.dev, generator=generator(self.dev, key)
             )
             carry = model.belief.initial(b, self.dev)
-            initial = torch.zeros(b, 1, self.cfg["belief"]["width"], device=self.dev)
+            initial = torch.zeros(b, P + 1, self.cfg["belief"]["width"], device=self.dev)
             rec = model.record.zero(b, self.dev)
-            looks, _ = eye(data, 0, carry, initial, rec, uniform, eye.context, key + 1, Audit())
+            store = model.denoiser.place.store(b, room, self.dev, blank=P)
+            looks, _ = eye(data, P, carry, initial, rec, uniform, eye.context, key + 1, Audit(), store)
             centres = eye.centres[looks].cpu().numpy()
             for lane, i in enumerate(ids):
                 tape[i] = centres[lane, : lengths[i]].copy()

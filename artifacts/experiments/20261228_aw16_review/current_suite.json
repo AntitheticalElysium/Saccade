@@ -1,0 +1,65 @@
+{
+ "digests": {
+  "aw16.py": "caeda8ef33d51fc207d0cd743de28aff0512791ebbd10d8356a7dcf552fde86d",
+  "build.py": "80d589fadcdedff25bd9dc399866d064c2b732ffd677311a954f77f4c4c3dca7",
+  "census.py": "b1f23187f951aa4faa3be936d52d7c6c14906ee77d1a8d40424c8d0d306b1a24",
+  "examine.py": "31a1faef25a58763d52a4b7da7131f9207adc9471dc5f6ad633e2ed43db15acd",
+  "leak.py": "f67d9f510c1242da610f4228a077369f49a1a25d12f795afc3e932a30dbc04a2",
+  "lessons.py": "553291f75ff679a2e7b53b429b10da67f76cfe75de5a071782e56f72f9caff6b",
+  "live.py": "9a316bb99a7a56d5cb64f5a5231e604bd7ca639a97afdc929ec9ad4835fac02b",
+  "play.py": "742d8f2e410e3a02bf1037820437b6b782ed94ceb79a3f577d9b600f5c9e170a",
+  "processor.py": "33ee7e96b3968f97f18d0a03b7ca812badee5d61727149d4bf476a504404422c",
+  "test_aw16.py": "755886cf94cd8177164f4807e0697f6c6ead795e18bc8a196378c9a628217f0e",
+  "train.py": "b9ebb5e8c20d862e13b429dd37c99fe74dd08d59e3245b1bf6db31dd171266b1"
+ },
+ "tests": [
+  {
+   "mode": "fast",
+   "selection": "not (living or watching_leaves or nobody_watched or own_games or plays or exam or instruction_alone)",
+   "expected": 9,
+   "checked": true,
+   "summary": "9 passed, 7 deselected, 3 warnings in 203.47s (0:03:23)",
+   "wall": 205.62
+  },
+  {
+   "mode": "fast",
+   "selection": "living or watching_leaves",
+   "expected": 2,
+   "checked": true,
+   "summary": "2 passed, 14 deselected, 3 warnings in 85.80s (0:01:25)",
+   "wall": 88.12
+  },
+  {
+   "mode": "fast",
+   "selection": "nobody_watched or own_games",
+   "expected": 2,
+   "checked": true,
+   "summary": "2 passed, 14 deselected, 17 warnings in 181.36s (0:03:01)",
+   "wall": 183.55
+  },
+  {
+   "mode": "fast",
+   "selection": "plays or exam or instruction_alone",
+   "expected": 3,
+   "checked": true,
+   "summary": "3 passed, 13 deselected, 1 warning in 110.35s (0:01:50)",
+   "wall": 112.48
+  },
+  {
+   "mode": "plain",
+   "selection": "own_games",
+   "expected": 1,
+   "checked": true,
+   "summary": "1 passed, 15 deselected, 11 warnings in 61.44s (0:01:01)",
+   "wall": 63.65
+  },
+  {
+   "mode": "plain",
+   "selection": "plays or exam or instruction_alone",
+   "expected": 3,
+   "checked": true,
+   "summary": "3 passed, 13 deselected, 1 warning in 111.17s (0:01:51)",
+   "wall": 113.34
+  }
+ ]
+}

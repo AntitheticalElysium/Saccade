@@ -1,0 +1,35 @@
+{
+ "backend": "cpu",
+ "steps": 16,
+ "teacher": {
+  "position": [
+   -8.883659362792969,
+   47.23098373413086
+  ],
+  "photo": [
+   -3.3710200786590576,
+   -3.155529499053955
+  ]
+ },
+ "g1": [
+  0.009197371080517769,
+  0.009197371080517769
+ ],
+ "predictions": {
+  "pre": 0.0,
+  "cov": 0.0,
+  "x": 0.0,
+  "variance": 0.0,
+  "picture": 0.0,
+  "after": 0.0
+ },
+ "equality": {
+  "record": true,
+  "carry": true,
+  "cache": true,
+  "center": true,
+  "covariance": true,
+  "ring": true,
+  "memories": true
+ }
+}

@@ -47,7 +47,8 @@ after an action is the predicted belief of the next frame, which conditions the 
 
 - The glimpse enters at its own cells, joined with the coarse tokens and the lighting there.
 - The spatial record enters beside the percept.
-- Before the fourth layer, Mamba reads the experience store (EYE_AND_MEMORY.md).
+- Before its fourth, fifth and sixth layers, Mamba asks the experience store: three rounds, a later one hearing what came back before it (EYE_AND_MEMORY.md).
+  In training it computes 64 frames at once, which may ask the moments before them.
 
 **The spatial record.** Each cell keeps a fixed S4D-Lin summary of its own token's history. It has no parameters. The
 denoiser reads it through the previous frame and Mamba through the current one. It carries hidden clocks that Mamba does not:
@@ -63,7 +64,7 @@ frame and the four before it. Through its two temporal layers it reaches eight f
 - **Conditioning:** the noise level, the step size and the previous action.
 - **Place.** In the temporal layers the 16 slowest frame bands carry the learned location code instead of time
   (AGENT.md decision 3).
-- **Memory.** Four reads of the store, each shared by two consecutive layers, enter behind gates that start at zero.
+- **Memory.** At four depths, each world cell asks the store for its own spot; the answer serves two consecutive layers, behind gates that start at zero.
 
 **Training: shortcut forcing** (Dreamer 4). Each frame of a chunk has its own noise level, and periphery and glimpse have
 theirs. Three quarters of the streams learn to predict the clean frame. The rest learn, from update 5,000, that one large

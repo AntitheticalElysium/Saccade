@@ -1,0 +1,60 @@
+{
+ "smoke": true,
+ "emphatically_untrained": true,
+ "branch_pairs": 3,
+ "moments": 2,
+ "last_tested_step": 121,
+ "new_instruction_max_logit_change": 0.12406617403030396,
+ "same_choice_for_both_goals": {
+  "all": {
+   "mazes": 84,
+   "pairs": 863,
+   "moments": 317,
+   "both": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gain": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prefers": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "long": {
+   "mazes": 60,
+   "pairs": 375,
+   "moments": 149,
+   "both": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gain": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "changed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prefers": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

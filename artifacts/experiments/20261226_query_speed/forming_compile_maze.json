@@ -1,0 +1,200 @@
+[
+ {
+  "name": "_normch",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "i32"
+  ],
+  "kw": {
+   "Channels": 324,
+   "SIDE": 0,
+   "BACK": false,
+   "B": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 11,
+   "REG": 18,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 128
+ },
+ {
+  "name": "_normch",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "i32"
+  ],
+  "kw": {
+   "Channels": 324,
+   "SIDE": 1,
+   "BACK": false,
+   "B": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 11,
+   "REG": 26,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 512
+ },
+ {
+  "name": "_coeff",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*i1",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "i32"
+  ],
+  "kw": {
+   "Channels": 324,
+   "Pair": 10,
+   "Wide": 16,
+   "BACK": false,
+   "B": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 30,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 0
+ },
+ {
+  "name": "_normch",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "i32"
+  ],
+  "kw": {
+   "Channels": 324,
+   "SIDE": 0,
+   "BACK": true,
+   "B": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 21,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 0
+ },
+ {
+  "name": "_normch",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "i32"
+  ],
+  "kw": {
+   "Channels": 324,
+   "SIDE": 1,
+   "BACK": true,
+   "B": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 34,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 512
+ },
+ {
+  "name": "_coeff",
+  "signature": [
+   "*fp32",
+   "*fp32",
+   "*i1",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "*fp32",
+   "i32"
+  ],
+  "kw": {
+   "Channels": 324,
+   "Pair": 10,
+   "Wide": 16,
+   "BACK": true,
+   "B": 8
+  },
+  "num_warps": 4,
+  "stages": 2,
+  "sizes": {
+   "GLOBAL": 0,
+   "REG": 25,
+   "STACK": 0,
+   "SHARED": 0,
+   "LOCAL": 0,
+   "TEXTURE": 0,
+   "SURFACE": 0,
+   "SAMPLER": 0
+  },
+  "smem": 32
+ }
+]

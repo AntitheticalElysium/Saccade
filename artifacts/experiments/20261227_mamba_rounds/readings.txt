@@ -1,0 +1,13 @@
+48 worlds, 3 readers of each kind (their losses averaged); stopped at steps follow-up: [300, 75, 150], deaf: [450, 75, 150], none: [750, 450, 675]
+Loss on the next reward, in thousandths of a nat: the agent as it is; then what each reader gains on it (more is better); then what the follow-up gains on the deaf one, and with another world's memory
+
+late in a world         95.5   no memory  +0.79 [+0.10, +1.49]   deaf  -0.50 [-1.19, +0.14]   follow-up  +0.19 [-0.31, +0.71]   | follow-up over deaf  +0.69 [+0.29, +1.11]   | own over another's  -0.03 [-0.29, +0.23]
+  awake                101.8   no memory  +0.99 [+0.17, +1.81]   deaf  -0.60 [-1.36, +0.14]   follow-up  +0.26 [-0.28, +0.80]   | follow-up over deaf  +0.85 [+0.35, +1.37]   | own over another's  -0.08 [-0.41, +0.24]
+  asleep                71.3   no memory  +0.02 [-1.07, +0.89]   deaf  -0.13 [-0.77, +0.54]   follow-up  -0.07 [-0.73, +0.60]   | follow-up over deaf  +0.06 [-0.24, +0.35]   | own over another's  +0.16 [-0.10, +0.47]
+  hits                1963.3   no memory +38.80 [+3.43, +74.03]   deaf -14.21 [-58.66, +28.52]   follow-up +16.08 [-11.43, +41.44]   | follow-up over deaf +30.29 [+2.20, +60.55]   | own over another's  +1.57 [-17.69, +22.88]
+  health regained     2079.4   no memory +101.29 [+87.24, +117.59]   deaf +51.39 [+34.51, +67.63]   follow-up +131.68 [+118.64, +145.04]   | follow-up over deaf +80.29 [+65.75, +94.35]   | own over another's  -7.76 [-14.47, -1.96]
+  wakings that pay     542.0   no memory +54.25 [-38.57, +135.78]   deaf +40.62 [+3.47, +81.69]   follow-up +47.75 [+13.31, +82.22]   | follow-up over deaf  +7.13 [-2.87, +18.50]   | own over another's  +5.69 [+1.02, +12.34]
+  any gain            1103.1   no memory +43.09 [+34.08, +53.79]   deaf +35.13 [+24.33, +46.35]   follow-up +72.18 [+60.58, +84.29]   | follow-up over deaf +37.05 [+29.75, +44.74]   | own over another's  -1.65 [-5.63, +1.41]
+early in a world       104.1   no memory  +0.97 [+0.29, +1.70]   deaf  +0.38 [-0.27, +1.07]   follow-up  +0.43 [-0.22, +1.12]   | follow-up over deaf  +0.05 [-0.34, +0.43]   | own over another's  +0.04 [-0.36, +0.48]
+
+Each pair of readers alone, follow-up over deaf, late: [1.86, -0.02, 0.23]

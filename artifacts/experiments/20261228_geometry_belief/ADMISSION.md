@@ -1,0 +1,23 @@
+# Can the belief tell a spatial reader how much to trust an address?
+
+This is a follow-up. On the first 24 of the 96 full-world replays, the temporal interpretation beat bare degraded filing, but withholding the denoiser's spatial content entirely did better. With accurate movement, withholding it was costly. We still owe the full 96 results on that first question.
+
+## Separate the two decisions
+
+The prior calibration weights **how much to change an address**. A small proposed change does not mean the original address is useful. Another quantity concerns whether the evidence should contribute at that address at all.
+
+Use the existing scalar uncertainty for the same relative motion, trained on changing instruments by likelihood. **No new fit**. Use the original time interpretation with the ten coefficients as filed in these world runs. The later uncertainty represents error under its own mean model and its own distribution of training corruptions. Treat its transfer to this other mean as a hypothesis. Conditions with near-perfect instrument recognition are favorable, the cause is simulated, and the earlier transfer failures stand. For the symptom to isolate, hold the nominal address and the read unchanged within a question up to the final mixture of memory content. The score assigned to an old observation survives in the denominator. Only its contribution to numerator, including what the reader says it saw, is multiplied by the estimated reliability. A discarded observation gives the reader nothing. The consumer gets the ordinary projection and its existing null answer. This is a diagnostic, with no permanent hand-set rule to identify important observations.
+
+Take the query's camera matrix and a point's predicted depth w. A camera cell is a cone bounded by four planes. Compute the radius in meters that fits between a point on the central ray at this depth and the nearest of those sides, in the plane of horizontal translation. The probability that a two-dimensional isotropic Student variable with four degrees of freedom and the fitted scale lies within this disk is
+
+    1 − (1 + radius² / (4 × scale²))^−2
+
+Use this continuous measure of expected resolution. It is a proxy for confidence. It approximates a sample as the center of its projected cell. It does not integrate to the actual off-center footprint, measure occlusion, include angular uncertainty separately or constitute the probability of matching the correct surface. The scale is a prefix difference from measured body and local reprojection statistics. Stop before the current observation, even though movement into this frame is already available. The small noise floor is part of the fitted distribution. The learned distribution was trained on gaps ≥65, whereas a spatial read can request younger records too.
+
+## Checks and stopping
+
+Use precisely the 20% world, measured depth, two motion tapes, full history, forecast frames and fixed fit 120 from the main integration. Replay the same 24 diagnostic walks first. Measure on poor motion with and without the temporal address change. Use accurate motion with the temporal change to check for lost quality. Unlike a mixture assembled after scoring, apply the change to **all** the memory reads throughout history. A weight of one must recover the original computation. Zero must match withholding spatial content. Perturb the future and require exact equality of the earlier weight and output. Check the conventional estimate against the original implementation.
+
+Primary is latent error on genuine long-unseen returns with poor odometry. Require improvement over **declining** the spatial read, as well as over unguarded use of the corrected address. Keep all screen cells, recently visible cells, color error, and clean motion as checks. Assess whether adding this address interpretation still beats the **same confidence without the interpretation**. Keeping an optional estimate is justified only if it brings value beyond simply reducing reliance on wrong evidence. Include paired walk uncertainty. This is one fixed transfer despite a substantial causal limitation of the learned precision. There is no claim of a best gate.
+
+If the first 24 show a positive point result on long returns against declining and no more than five percent clean long-return damage, hold all choices fixed and replicate those new conditions on the remaining 72. If not, retain the failure and diagnose which part is too generous or too conservative. The original 96-walk study will finish either way. No trial changes which maze was seen or what the agent learned. No GPU or training edits.

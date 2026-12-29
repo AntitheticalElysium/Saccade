@@ -1,0 +1,34 @@
+{
+ "64 before bootstrap": {
+  "updates": 5000,
+  "observed": 4974,
+  "mean": 1.5179230042811518,
+  "median": 1.6186086177825927,
+  "seconds": 7589.615021405759
+ },
+ "64 bootstrap": {
+  "updates": 7500,
+  "observed": 7425,
+  "mean": 1.7882119095606435,
+  "median": 1.7885076427459716,
+  "seconds": 13411.589321704825
+ },
+ "256": {
+  "updates": 3125,
+  "observed": 3000,
+  "mean": 8.031082328081132,
+  "median": 7.834719758033753,
+  "seconds": 25097.132275253538
+ },
+ "last_update": 15625,
+ "release_count": 10,
+ "monitor_count": 10,
+ "active_update_seconds": 46098.33661836412,
+ "release_seconds": 1398.0242037773132,
+ "other_time": 4166.229477941728,
+ "wall": 51662.59030008316,
+ "start": "2026-12-26T16:06:55+00:00",
+ "measured_through": "2026-12-27T06:27:57.590300+00:00",
+ "latest_frames": 25600000,
+ "peak": 3.856144905090332
+}

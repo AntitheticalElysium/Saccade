@@ -30,3 +30,6 @@ judged maze-04-how-mamba m anatomy.py mamba "$R/ckpt_04.pt" "$O/maze-04-how-mamb
 judged maze-04-rewards m judge.py foresee "$R/ckpt_04.pt" "$O/maze-04-rewards.npz"
 judged maze-04-claim4 m exam.py friction "$R/log.jsonl"
 say "all read"
+# (added while the readings ran: its lessons had improved faster than its exam, 54 to 64% against 48 to 54%) does it learn its walks by heart?
+for k in 04 02; do judged maze-$k-heart m by_heart.py "$R/ckpt_$k.pt" "$O/maze-$k-heart.npz" 48; done
+say "by heart read"

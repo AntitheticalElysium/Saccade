@@ -1,0 +1,39 @@
+{
+ "world": "maze",
+ "base": {
+  "git_commit": "487420ee63444c2bdf4813f3f5dd5b7493a1ebb4",
+  "source_sha256": {
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/asking.py": "5d70b0f4530e18b5c7fac73511aeec14188bf127c432bf0eb24fd61e32433287",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/motor.py": "0139579d54507da92bf5a5e6bcfcbb1134826eedc921eaf63ac1b98e75c1dc2b",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/watch.py": "accef5856988597b6a01fdad0508e65faeb20fe6e2e4f0bd9406baf7662a5fb5",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/space.py": "36b9d374edfda97afbcc608931129347c214ae2637d6526752b4930242a263b1",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/model.py": "48cf47ff08e645962a935e104ce6f1a164ee66ab61d87c3d428e5f321422cc95",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/fused.py": "b4cebe74f0249c361adeec32e5857180c8001596b2b0b8644a454c85e5a93657",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/train.py": "e655db0dcd8515c85af12247b57172aaaa35037402579f77c6537ee90c23e881",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/data.py": "d7f336acf6420b1c2c6b8e9104216ca1858277350a9863f0f33ca214dbe1f3f5",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/predictive_eye.py": "da6a4f45d994af4d02e8717a8f8cba46821d0ab38d1e91632bca3a46c6ae883e",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/gaze_rollout.py": "ec627ea3f601e222bc7c68cedfd01a0d87cd4631a2777a3b593a6c09dd8aa053",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/gaze_credit.py": "71229fe40f8a9eb8c865f04e0432c457e011b46de27ea2d3449fc68d4a41e254",
+   "artifacts/experiments/20261225_grown_together/arm/maze/saccade/m0.yaml": "697244fae3603a0473c72e48aee557ad0b49be85df22062a3c6bb8e0b339d2a3"
+  },
+  "manifest_sha256": {
+   "artifacts/maze_v2": "06d2d05824068f6753e884838aa48ba035020d56a05b419ce133e4380a7cdc95"
+  },
+  "torch": "2.13.0+cu130"
+ },
+ "checkpoints": [
+  {
+   "id": 1,
+   "age": 2500,
+   "served": 0,
+   "size": 610220713
+  },
+  {
+   "id": 2,
+   "age": 5000,
+   "served": 0,
+   "size": 567812649
+  }
+ ],
+ "teacher_sha256": "ed66e5aad45ebba24d35583f57ebe4b754e5c846b587510bbb8e47ada24ececd"
+}

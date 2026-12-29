@@ -1,0 +1,107 @@
+{
+ "2500": {
+  "small": {
+   "frames": 1275676,
+   "valid_rewards": 1274400,
+   "contact": 134864,
+   "fresh": 18994,
+   "recorded": 14277,
+   "redrawn": 8465,
+   "both": 7390,
+   "changed_goal": 611507,
+   "without": 10529
+  },
+  "large": {
+   "frames": 1284324,
+   "valid_rewards": 1283040,
+   "contact": 92705,
+   "fresh": 13786,
+   "recorded": 8434,
+   "redrawn": 2483,
+   "both": 1779,
+   "changed_goal": 1010284,
+   "without": 11303
+  },
+  "all": {
+   "frames": 2560000,
+   "valid_rewards": 2557440,
+   "contact": 227569,
+   "fresh": 32780,
+   "recorded": 22711,
+   "redrawn": 10948,
+   "both": 9169,
+   "changed_goal": 1621791,
+   "without": 21832
+  }
+ },
+ "5000": {
+  "small": {
+   "frames": 2573333,
+   "valid_rewards": 2570760,
+   "contact": 270419,
+   "fresh": 38212,
+   "recorded": 28636,
+   "redrawn": 16993,
+   "both": 14827,
+   "changed_goal": 1231729,
+   "without": 21219
+  },
+  "large": {
+   "frames": 2546667,
+   "valid_rewards": 2544120,
+   "contact": 184710,
+   "fresh": 27474,
+   "recorded": 16832,
+   "redrawn": 4962,
+   "both": 3566,
+   "changed_goal": 1996405,
+   "without": 22512
+  },
+  "all": {
+   "frames": 5120000,
+   "valid_rewards": 5114880,
+   "contact": 455129,
+   "fresh": 65686,
+   "recorded": 45468,
+   "redrawn": 21955,
+   "both": 18393,
+   "changed_goal": 3228134,
+   "without": 43731
+  }
+ },
+ "10000": {
+  "small": {
+   "frames": 5105067,
+   "valid_rewards": 5099960,
+   "contact": 538205,
+   "fresh": 75988,
+   "recorded": 57032,
+   "redrawn": 33836,
+   "both": 29489,
+   "changed_goal": 2447104,
+   "without": 42152
+  },
+  "large": {
+   "frames": 5134933,
+   "valid_rewards": 5129800,
+   "contact": 371888,
+   "fresh": 55360,
+   "recorded": 33808,
+   "redrawn": 9895,
+   "both": 7157,
+   "changed_goal": 4030214,
+   "without": 45465
+  },
+  "all": {
+   "frames": 10240000,
+   "valid_rewards": 10229760,
+   "contact": 910093,
+   "fresh": 131348,
+   "recorded": 90840,
+   "redrawn": 43731,
+   "both": 36646,
+   "changed_goal": 6477318,
+   "without": 87617
+  }
+ }
+}

@@ -91,6 +91,7 @@ One at a time. Each ends with a discussion, and any of them may change the next.
 **Claim.** The answer should become the next cue. **Rivals:** many questions at once; or a deeper reader.
 
 - **First across moments:** what was recalled is in the belief, and the belief asks again at the next step. That is depth for free, and it is the brain's loop.
+  **Wrong for Mamba as built** (found on 27 December): its question is formed below the layer where the answers enter, so it never hears them ([20261227_mamba_rounds](../20261227_mamba_rounds/RESULTS.md)).
 - **Then within a moment,** and only if that isn't enough: a round that can repeat, and a learned number of rounds.
 - **Then forward in time:** following an event to what came after it. It is also the road to replay and to dreams.
 - **Known already, not to be tested again:** neither way is better in general (table below).

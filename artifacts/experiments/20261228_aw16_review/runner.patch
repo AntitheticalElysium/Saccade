@@ -1,0 +1,138 @@
+diff --git a/artifacts/experiments/20261228_aw16_motor/launch.sh b/artifacts/experiments/20261228_aw16_motor/launch.sh
+--- a/artifacts/experiments/20261228_aw16_motor/launch.sh
++++ b/artifacts/experiments/20261228_aw16_motor/launch.sh
+@@ -7,7 +7,7 @@
+ cd "$(dirname "$0")"
+ mkdir -p run
+-if [ "${1:-}" = rehearse ]; then export AW16_REHEARSE=1; rm -rf run/rehearsal; else grep -q '"ready": true' decision.json || { echo "AW1.6 has no go"; exit 2; }; fi
+ exec 8>run/lock
+ flock -n 8 || { echo "AW1.6 is already running"; exit 1; }
++if [ "${1:-}" = rehearse ]; then export AW16_REHEARSE=1; rm -rf run/rehearsal; else grep -q '"ready": true' decision.json || { echo "AW1.6 has no go"; exit 2; }; fi
+ exec >>"run/${1:-train}.log" 2>&1
+ go() { bash ../20261226_query_speed/run.sh gpu maze "../20261228_aw16_motor/$@"; }
+@@ -20,4 +20,5 @@
+ EOP
+ )
++CUDA_VISIBLE_DEVICES= ../../../.venv/bin/python -B round_guard.py
+ for k in $(seq "$rounds"); do
+     go train.py $((k * every))
+diff --git a/artifacts/experiments/20261228_aw16_motor/round_guard.py b/artifacts/experiments/20261228_aw16_motor/round_guard.py
+new file mode 100644
+--- /dev/null
++++ b/artifacts/experiments/20261228_aw16_motor/round_guard.py
+@@ -0,0 +1,75 @@
++"""AW1.6 launch guard. Validate ordinary restart cases before a stale round can be replayed."""
++
++from pathlib import Path
++import hashlib
++import json
++
++
++def require(ok, label):
++    if not ok:
++        raise RuntimeError(f"AW1.6 round check failed for {label}")
++
++
++def sha(file):
++    with Path(file).open("rb") as f:
++        return hashlib.file_digest(f, "sha256").hexdigest()
++
++
++def save_manifest(folder, source):
++    """Publish last, by rename, only when both the recorded walk and its labels exist."""
++    meta = dict(shards=[dict(file="games.pt")])
++    if source is not None:
++        meta.update(source=source, digests={k: sha(folder / k) for k in ("games.pt", "facts.pt")})
++    tmp = folder / ".complete.tmp"
++    tmp.write_text(json.dumps(meta, sort_keys=True))
++    tmp.replace(folder / "manifest.json")
++
++
++def verify(latest, own, plan, stage=None):
++    """At entry to the launcher, and before an actual round. CPU only. Source for a pending play."""
++    import torch
++
++    if not latest.exists():
++        require(stage is None and not any(own.glob("round-*")), "fresh run")
++        return None
++    ck = torch.load(latest, weights_only=False, map_location="cpu", mmap=True)
++    st = ck["state"]
++    provenance = ck["provenance"]
++    update = st["update"] - st["began"]
++    every, limit = plan["every"], plan["rounds"]
++    joined = ck["streams"]["rounds"]
++    which = lambda k: own / f"round-{k:02d}"
++    # The checkpoint at k * every is made BEFORE playing round k.
++    n = min(limit, max(0, (update - 1) // every))
++    require(joined == [str(which(k)) for k in range(1, n + 1)], "saved stream order")
++    allowed = min(limit, update // every)
++    require(
++        not set(own.glob("round-*")) - {which(k) for k in range(1, allowed + 1)}, "unexpected round directory"
++    )
++    run_key = hashlib.sha256(json.dumps(provenance, sort_keys=True, default=str).encode()).hexdigest()
++    for k in range(1, allowed + 1) if stage is None else [stage]:
++        require(0 < k <= allowed, "play ahead of trainer")
++        folder = which(k)
++        mark = folder / "manifest.json"
++        source = dict(run=run_key, round=k, at=k * every)
++        if k > n:
++            source["actor"] = sha(latest)
++        if not mark.is_file():
++            require(k > n and update == k * every, "missing consumed round")
++            if stage is not None:
++                return source
++            continue
++        row = json.loads(mark.read_text())
++        require(row["shards"] == [dict(file="games.pt")], mark)
++        require(all(row["source"].get(name) == v for name, v in source.items()), mark)
++        require(len(row["source"]["actor"]) == 64, mark)
++        for name in ("games.pt", "facts.pt"):
++            file = folder / name
++            require(file.is_file() and sha(file) == row["digests"][name], file)
++    return None
++
++
++if __name__ == "__main__":
++    from aw16 import BASE, OWN, SET
++
++    verify(BASE / "latest.pt", OWN, SET["own_games"])
+diff --git a/artifacts/experiments/20261228_aw16_motor/play.py b/artifacts/experiments/20261228_aw16_motor/play.py
+--- a/artifacts/experiments/20261228_aw16_motor/play.py
++++ b/artifacts/experiments/20261228_aw16_motor/play.py
+@@ -97,5 +97,5 @@
+
+
+-def own_round(k):
++def own_round(k, source=None):
+     """Its own games: fresh mazes, half of each size, under commands drawn as it draws them."""
+     s, folder, tic = SET["own_games"], OWN / f"round-{k:02d}", time.time()
+@@ -108,5 +108,6 @@
+     r = reading(games)
+     (folder / "reading.json").write_text(json.dumps(r))
+-    (folder / "manifest.json").write_text(json.dumps({"shards": [{"file": "games.pt"}]}))                            # last: a round without it isn't whole, and is played again
++    from round_guard import save_manifest
++    save_manifest(folder, source)
+     print(f"round {k}: {np.mean([q['score'] for q in r]):.1f} rewards a game, like the teacher {100 * np.mean([q['like_teacher'] for q in r]):.0f}%, wavers {100 * np.mean([q['wavers'] for q in r]):.0f}%, "
+           f"{time.time() - tic:.0f} s", flush=True)
+@@ -131,3 +132,10 @@
+     TR.pin_kernels()
+     torch.cuda.set_per_process_memory_fraction(.868)
+-    own_round(int(sys.argv[2])) if sys.argv[1] == "round" else official()
++    if sys.argv[1] == "round":
++        from round_guard import verify
++        k = int(sys.argv[2])
++        source = verify(BASE / "latest.pt", OWN, SET["own_games"], k)
++        if source is not None:
++            own_round(k, source)
++    else:
++        official()
+diff --git a/artifacts/experiments/20261228_aw16_motor/train.py b/artifacts/experiments/20261228_aw16_motor/train.py
+--- a/artifacts/experiments/20261228_aw16_motor/train.py
++++ b/artifacts/experiments/20261228_aw16_motor/train.py
+@@ -63,5 +63,5 @@
+     """What the run hangs on: AP1.6's sources and speed-ups (theirs), AW1.6's own, the simulator and the teacher in it, what he said of the recorded games, and the parent."""
+     near = HERE.parent
+-    mine = [HERE / n for n in ("aw16.py", "aw16.yaml", "lessons.py", "train.py", "live.py", "play.py", "arm/motor.py")] + [FACTS, parent, near / "20261224_maze_motor/sim.py",
++    mine = [HERE / n for n in ("aw16.py", "aw16.yaml", "lessons.py", "train.py", "live.py", "play.py", "round_guard.py", "arm/motor.py")] + [FACTS, parent, near / "20261224_maze_motor/sim.py",
+             near / "20261224_maze_teacher/teacher.py", near / "20261224_maze_score/players.py", near / "20261223_maze_judge/collect.py", near / "20261223_maze_judge/panel.py"]
+     return {**theirs, "source_sha256": {**theirs["source_sha256"], **{f"aw16/{p.name}": TR.file_sha256(p) for p in mine}}}

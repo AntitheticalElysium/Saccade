@@ -1,0 +1,203 @@
+[
+ {
+  "instant": 2,
+  "metrics": {
+   "effective": {
+    "before": 0.0,
+    "now": 1.4901161193847656e-08,
+    "relative_mean": 4.5021092861509224e-10,
+    "relative_median": 0.0,
+    "count": 1,
+    "later": 0.3284454345703125
+   },
+   "effective_cov": {
+    "before": 0.0,
+    "now": 0.1564816179867752,
+    "relative_mean": 0.46285447895151344,
+    "relative_median": 0.0680716233821765,
+    "count": 24,
+    "later": 0.3472965657711029
+   },
+   "gain": {
+    "before": 0.0,
+    "now": 0.6443826226439918,
+    "relative_mean": 2.3428755532611727,
+    "relative_median": 0.6784291942890133,
+    "count": 24,
+    "later": 0.4091808535158634
+   },
+   "forecast": {
+    "before": 0.0,
+    "now": 0.0,
+    "relative_mean": 0.0,
+    "relative_median": 0.0,
+    "count": 0,
+    "later": 0.3284482955932617
+   },
+   "forecast_cov": {
+    "before": 0.0,
+    "now": 0.0,
+    "relative_mean": 0.0,
+    "relative_median": 0.0,
+    "count": 0,
+    "later": 0.29444411396980286
+   },
+   "posterior": {
+    "before": 0.0,
+    "now": 0.20941884413248993,
+    "relative_mean": 0.0180635615812918,
+    "relative_median": 0.0056036047794190144,
+    "count": 24,
+    "later": 0.33333921432495117
+   },
+   "posterior_cov": {
+    "before": 0.0,
+    "now": 0.11974031206408488,
+    "relative_mean": 0.7605751627526985,
+    "relative_median": 0.4238705443454665,
+    "count": 24,
+    "later": 0.29427123069763184
+   }
+  },
+  "linearization_error_m": 3.755419675144367e-05,
+  "max_linearization_error_m": 0.0021477423142641783,
+  "first_index": 2,
+  "effective": -3.05230450630188,
+  "forecast": -2.9672155380249023,
+  "start": 128
+ },
+ {
+  "instant": 32,
+  "metrics": {
+   "effective": {
+    "before": 0.0,
+    "now": 9.5367431640625e-07,
+    "relative_mean": 3.855453530470494e-09,
+    "relative_median": 0.0,
+    "count": 1,
+    "later": 0.13384437561035156
+   },
+   "effective_cov": {
+    "before": 0.0,
+    "now": 0.013809727745774221,
+    "relative_mean": 0.11178368347097632,
+    "relative_median": 0.03179286902297743,
+    "count": 24,
+    "later": 0.04765656590461731
+   },
+   "gain": {
+    "before": 0.0,
+    "now": 0.3850687666431506,
+    "relative_mean": 0.46974002934666953,
+    "relative_median": 0.47421015293638463,
+    "count": 24,
+    "later": 0.1663561463356018
+   },
+   "forecast": {
+    "before": 0.0,
+    "now": 0.0,
+    "relative_mean": 0.0,
+    "relative_median": 0.0,
+    "count": 0,
+    "later": 0.13384389877319336
+   },
+   "forecast_cov": {
+    "before": 0.0,
+    "now": 0.0,
+    "relative_mean": 0.0,
+    "relative_median": 0.0,
+    "count": 0,
+    "later": 0.03925716131925583
+   },
+   "posterior": {
+    "before": 0.0,
+    "now": 0.08469975921765185,
+    "relative_mean": 0.0016823619324282356,
+    "relative_median": 0.0007121423683523519,
+    "count": 23,
+    "later": 0.13421201705932617
+   },
+   "posterior_cov": {
+    "before": 0.0,
+    "now": 0.045258874410880535,
+    "relative_mean": 0.20646499104416316,
+    "relative_median": 0.04473103691349663,
+    "count": 24,
+    "later": 0.045899391174316406
+   }
+  },
+  "linearization_error_m": 1.0425613254483324e-05,
+  "max_linearization_error_m": 0.000309353054035455,
+  "first_index": 32,
+  "effective": -4.316093921661377,
+  "forecast": -4.22442626953125,
+  "start": 608
+ },
+ {
+  "instant": 62,
+  "metrics": {
+   "effective": {
+    "before": 0.0,
+    "now": 1.4901161193847656e-08,
+    "relative_mean": 3.1915065945277395e-11,
+    "relative_median": 0.0,
+    "count": 1,
+    "later": 0.6293468475341797
+   },
+   "effective_cov": {
+    "before": 0.0,
+    "now": 0.16136280058494665,
+    "relative_mean": 0.2244573139423552,
+    "relative_median": 0.13873452843737394,
+    "count": 24,
+    "later": 0.34125542640686035
+   },
+   "gain": {
+    "before": 0.0,
+    "now": 0.3462187290013752,
+    "relative_mean": 0.6552834081624334,
+    "relative_median": 0.5567170337911288,
+    "count": 24,
+    "later": 0.06296657398343086
+   },
+   "forecast": {
+    "before": 0.0,
+    "now": 0.0,
+    "relative_mean": 0.0,
+    "relative_median": 0.0,
+    "count": 0,
+    "later": 0.6293416023254395
+   },
+   "forecast_cov": {
+    "before": 0.0,
+    "now": 0.0,
+    "relative_mean": 0.0,
+    "relative_median": 0.0,
+    "count": 0,
+    "later": 0.2657746374607086
+   },
+   "posterior": {
+    "before": 0.0,
+    "now": 0.6367525445371941,
+    "relative_mean": 0.0044576600913792735,
+    "relative_median": 0.0014927876383978252,
+    "count": 24,
+    "later": 0.3353848457336426
+   },
+   "posterior_cov": {
+    "before": 0.0,
+    "now": 0.29857246923586556,
+    "relative_mean": 0.31232835552527766,
+    "relative_median": 0.17364810232213504,
+    "count": 24,
+    "later": 0.1761900782585144
+   }
+  },
+  "linearization_error_m": 2.080611557175871e-05,
+  "max_linearization_error_m": 0.0016993434401229024,
+  "first_index": 62,
+  "effective": -3.7202680110931396,
+  "forecast": -3.5962278842926025,
+  "start": 832
+ }
+]

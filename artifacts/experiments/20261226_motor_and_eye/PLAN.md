@@ -1,0 +1,22 @@
+# When should sensing and acting share state?
+
+26 December, in response to the user's motor/eye question. The current raw treatment and data histories are in the earlier review and the joint pilot. This is a separate diagnostic. Do not alter the running continuation or use its results to select a model. Use its 5,000-step parent.
+
+## Distinguish four decisions
+
+1. Reuse the same weights across two evaluations, carry the same token states, or compute one stream that is interrupted by the look. Parameter sharing alone does not imply state sharing.
+2. Give the eye the current nonvisual instruction or an intermediate motor state. A private instruction available before acquisition and the most likely action have different meanings.
+3. Teach the choice of fixation with predictive gain, with motor gain, or both. The primary policy comparisons keep the same looks. An input test must not slip in a different teacher unnoticed.
+4. Test the contribution of sharp detail separately from the location of the crop, the posterior belief, the amount of computation and the benefit of a second readout.
+
+## Current model first
+
+The opportunity census was conducted before scoring the models. Under the previous review's redrawn instruction stream on all 120 large probe mazes, there are 107 non-initial moments where the agent receives a new instruction, it could legally receive a different one instead, the teacher has noticed both goals and would choose different actions. The old instruction, observation and reward history can be held fixed. Use all such sites. Choose the first eligible other goal clockwise in index (no model scores). Evaluate all 49 possible sharp crops under the two requests, using the same history through the present. Score the instructed command probability and actual recorded-action reward forecast. Look for both possible benefit and realized benefit. For a scene, mean maximum utility over goals minus maximum mean utility is the maximum incremental value of goal information to an oracle which otherwise knows both utility curves but has to choose the same crop. This isolates *immediate* selection. It cannot test future value of gathering evidence.
+
+Add two task stresses per eligible maze. Choose a moment with two possible goals whose advice differs, preferring both visible then one visible, and a moment with both invisible for 65 steps. These change only the current instruction, off the usual schedule. Report them separately. The first includes extremely few scenes with both targets clearly visible. Contrast breaking the link at the motor's final addition, swapping only the prior state or only the post-look state, the learned candidate's unmodified gaze, uniform, hindsight, the same location at coarser acuity and a correct versus incorrect pre-cue. Keep original chronologies and availability. Neither the future command nor a label is an eye input. Verify query invariance to current crop and pre-look access to the instruction. Verify the factual branch against the ordinary forward pass. Fit bounded eye readouts only after measuring headroom and keep held-out targets outside training.
+
+## Matched motor comparison
+
+Train fresh motor weights alongside the same **frozen** representation and key from the current pilot. The object of study is organization of the motor, not a new world. Keep temporal attention, the eight learned motor tokens, field keys, four recall depths of the pilot, full 5,120 offers, the two observation routes, trajectory, labels and seen histories. Use the actual next-command loss, not a separate tentative-command label. Feed all alternatives the same experience. Include the pilot, a handoff at the same full expense and a single developing state that receives the update in the middle. Also examine a motor which sees only the post-look evidence and a control for the final readout. Lock exact variants and update count in a supplementary protocol after measuring cost, before scoring any new fits.
+
+Judge on fresh held-out commands, including those where forgetting changes the teacher's choice, paired goals, dependence on blocks before and after looking, the available improvement across looks, losses, runtime and controls. Use paired intervals over worlds. Record seeds individually. A negative short fit is informative about learning at its measured age. It cannot establish asymptotic equivalence. No full training publication, no new permanent objectives, no counterfactual lessons in the main learners. The real pilot and both official checkpoints remain untouched.

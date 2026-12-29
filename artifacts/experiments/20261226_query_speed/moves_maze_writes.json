@@ -1,0 +1,3930 @@
+[
+ [
+  4320.0,
+  24,
+  "add",
+  "bfloat16",
+  "(64, 5120, 288)",
+  ""
+ ],
+ [
+  3206.2,
+  60,
+  "slice_backward",
+  "float32",
+  "(8, 72, 4, 95, 64)",
+  ""
+ ],
+ [
+  2565.0,
+  48,
+  "add",
+  "float32",
+  "(8, 72, 4, 95, 64)",
+  ""
+ ],
+ [
+  2351.2,
+  44,
+  "add",
+  "float32",
+  "(8, 72, 95, 256)",
+  ""
+ ],
+ [
+  1280.0,
+  32,
+  "_to_copy",
+  "float32",
+  "(16, 5120, 128)",
+  "packing.py:82.scatter>compact.py:78.backward"
+ ],
+ [
+  1161.0,
+  48,
+  "_to_copy",
+  "bfloat16",
+  "(576, 4, 86, 64)",
+  "<benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  1161.0,
+  24,
+  "cat",
+  "float32",
+  "(8, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  1161.0,
+  24,
+  "cat",
+  "float32",
+  "(8, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:22.forward>model.py:676.<lambda>"
+ ],
+ [
+  1161.0,
+  24,
+  "_to_copy",
+  "float32",
+  "(576, 4, 86, 64)",
+  ""
+ ],
+ [
+  1068.8,
+  8,
+  "clone",
+  "bfloat16",
+  "(32, 72, 475, 64)",
+  "temporal.py:79.backward"
+ ],
+ [
+  960.0,
+  32,
+  "_to_copy",
+  "float32",
+  "(16, 5120, 96)",
+  "packing.py:82.scatter>compact.py:78.backward"
+ ],
+ [
+  855.0,
+  32,
+  "mul",
+  "float32",
+  "(8, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  855.0,
+  16,
+  "select_backward",
+  "float32",
+  "(8, 72, 4, 95, 32, 2)",
+  ""
+ ],
+ [
+  855.0,
+  16,
+  "_to_copy",
+  "float32",
+  "(8, 72, 4, 95, 64)",
+  "model.py:399.heads><benchmark Block.dense_time>:11.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  774.0,
+  32,
+  "slice_backward",
+  "bfloat16",
+  "(8, 72, 86, 256)",
+  ""
+ ],
+ [
+  641.2,
+  24,
+  "slice_backward",
+  "bfloat16",
+  "(8, 72, 4, 95, 64)",
+  ""
+ ],
+ [
+  641.2,
+  24,
+  "add",
+  "bfloat16",
+  "(8, 72, 4, 95, 64)",
+  ""
+ ],
+ [
+  641.2,
+  24,
+  "_to_copy",
+  "bfloat16",
+  "(576, 4, 95, 64)",
+  "<benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  641.2,
+  12,
+  "slice_backward",
+  "float32",
+  "(8, 4, 72, 95, 64)",
+  ""
+ ],
+ [
+  641.2,
+  12,
+  "clone",
+  "float32",
+  "(8, 72, 95, 4, 64)",
+  "fused.py:297.backward"
+ ],
+ [
+  641.2,
+  12,
+  "add",
+  "float32",
+  "(8, 72, 4, 95, 32, 2)",
+  ""
+ ],
+ [
+  641.2,
+  12,
+  "_to_copy",
+  "float32",
+  "(576, 4, 95, 64)",
+  ""
+ ],
+ [
+  640.0,
+  32,
+  "_to_copy",
+  "float32",
+  "(16, 5120, 64)",
+  "packing.py:82.scatter>compact.py:78.backward"
+ ],
+ [
+  580.5,
+  24,
+  "clone",
+  "bfloat16",
+  "(8, 72, 86, 4, 64)",
+  "<benchmark Block.forward>:25.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  580.5,
+  24,
+  "cat",
+  "bfloat16",
+  "(8, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:22.forward>model.py:676.<lambda>"
+ ],
+ [
+  555.0,
+  16,
+  "cat",
+  "float32",
+  "(1, 64, 4, 555, 64)",
+  "motor.py:285.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  555.0,
+  16,
+  "_to_copy",
+  "float32",
+  "(64, 4, 555, 64)",
+  ""
+ ],
+ [
+  551.8,
+  32,
+  "index_add_",
+  "float32",
+  "(70632, 64)",
+  "packing.py:82.scatter>compact.py:78.backward"
+ ],
+ [
+  534.4,
+  4,
+  "add",
+  "bfloat16",
+  "(32, 72, 475, 64)",
+  ""
+ ],
+ [
+  480.0,
+  32,
+  "cat",
+  "float32",
+  "(64, 5120, 12)",
+  "motor.py:198.waves><benchmark Motor.remember>:38.remember>motor.py:295.forward"
+ ],
+ [
+  480.0,
+  16,
+  "mul",
+  "float32",
+  "(64, 5120, 24)",
+  "motor.py:198.waves><benchmark Motor.remember>:38.remember>motor.py:295.forward"
+ ],
+ [
+  480.0,
+  16,
+  "cat",
+  "float32",
+  "(64, 5120, 24)",
+  "motor.py:198.waves><benchmark Motor.remember>:38.remember>motor.py:295.forward"
+ ],
+ [
+  475.0,
+  16,
+  "_to_copy",
+  "float32",
+  "(1, 64, 4, 475, 64)",
+  "motor.py:285.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  427.5,
+  16,
+  "mul",
+  "float32",
+  "(8, 72, 4, 95, 32)",
+  ""
+ ],
+ [
+  427.5,
+  8,
+  "stack",
+  "float32",
+  "(8, 72, 4, 95, 32, 2)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  427.5,
+  8,
+  "add",
+  "float32",
+  "(8, 4, 72, 95, 64)",
+  ""
+ ],
+ [
+  387.0,
+  16,
+  "add",
+  "bfloat16",
+  "(8, 72, 86, 256)",
+  ""
+ ],
+ [
+  387.0,
+  8,
+  "cat",
+  "float32",
+  "(8, 4, 72, 86, 64)",
+  "<benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward>model.py:676.<lambda>"
+ ],
+ [
+  364.5,
+  32,
+  "add",
+  "float32",
+  "(46656, 4, 16)",
+  ""
+ ],
+ [
+  364.5,
+  8,
+  "index",
+  "float32",
+  "(8, 72, 81, 256)",
+  "<benchmark PlaceMemory.read>:4.read>model.py:1071.__call__>model.py:674.<lambda>"
+ ],
+ [
+  333.0,
+  48,
+  "cat",
+  "float32",
+  "(1, 64, 4, 111, 64)",
+  "motor.py:285.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  333.0,
+  48,
+  "_to_copy",
+  "float32",
+  "(64, 4, 111, 64)",
+  ""
+ ],
+ [
+  320.6,
+  12,
+  "cat",
+  "bfloat16",
+  "(8, 72, 95, 256)",
+  "<benchmark Block.forward>:27.forward>model.py:676.<lambda>>model.py:676.forward"
+ ],
+ [
+  320.6,
+  12,
+  "cat",
+  "bfloat16",
+  "(8, 72, 95, 256)",
+  "<benchmark Block.forward>:27.forward>model.py:676.<lambda>>fused.py:96.backward"
+ ],
+ [
+  320.6,
+  4,
+  "stack",
+  "bfloat16",
+  "(8, 72, 95, 3, 4, 64)",
+  ""
+ ],
+ [
+  320.0,
+  64,
+  "select_backward",
+  "float32",
+  "(1, 64, 5, 4, 16, 32, 2)",
+  ""
+ ],
+ [
+  290.2,
+  24,
+  "_to_copy",
+  "bfloat16",
+  "(288, 4, 86, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward"
+ ],
+ [
+  290.2,
+  12,
+  "cat",
+  "float32",
+  "(4, 72, 4, 86, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:26.forward"
+ ],
+ [
+  290.2,
+  12,
+  "cat",
+  "float32",
+  "(4, 72, 4, 86, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:22.forward"
+ ],
+ [
+  277.5,
+  16,
+  "cat",
+  "bfloat16",
+  "(1, 64, 4, 555, 64)",
+  "motor.py:285.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  277.5,
+  16,
+  "_to_copy",
+  "bfloat16",
+  "(64, 4, 555, 64)",
+  "model.py:406.attend>motor.py:285.think>motor.py:301.forward"
+ ],
+ [
+  270.0,
+  8,
+  "cat",
+  "bfloat16",
+  "(64, 5120, 54)",
+  "packing.py:147.end_tables><benchmark Motor.remember>:40.remember>motor.py:295.forward"
+ ],
+ [
+  267.2,
+  8,
+  "cat",
+  "float32",
+  "(8, 72, 5, 95, 32)",
+  "temporal.py:56.forward><benchmark Block.dense_time>:18.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  256.0,
+  64,
+  "_to_copy",
+  "float32",
+  "(64, 64, 256)",
+  "compact.py:96.gradient>compact.py:126.backward"
+ ],
+ [
+  243.0,
+  64,
+  "mul",
+  "float32",
+  "(64, 2, 8, 4, 243)",
+  ""
+ ],
+ [
+  240.0,
+  48,
+  "add",
+  "float32",
+  "(1, 64, 5, 4, 16, 32, 2)",
+  ""
+ ],
+ [
+  240.0,
+  16,
+  "mul",
+  "float32",
+  "(64, 5120, 3, 4)",
+  "motor.py:196.waves><benchmark Motor.remember>:38.remember>motor.py:295.forward"
+ ],
+ [
+  240.0,
+  16,
+  "_to_copy",
+  "bfloat16",
+  "(64, 5120, 24)",
+  "<benchmark Motor.remember>:13.<lambda>><benchmark Motor.remember>:38.remember>motor.py:295.forward"
+ ],
+ [
+  217.7,
+  24,
+  "_to_copy",
+  "bfloat16",
+  "(216, 4, 86, 64)",
+  "<benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  217.7,
+  12,
+  "cat",
+  "float32",
+  "(3, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  217.7,
+  12,
+  "cat",
+  "float32",
+  "(3, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:22.forward>model.py:676.<lambda>"
+ ],
+ [
+  216.0,
+  128,
+  "slice_backward",
+  "bfloat16",
+  "(8, 72, 1536)",
+  ""
+ ],
+ [
+  213.8,
+  16,
+  "mul",
+  "float32",
+  "(4, 72, 4, 95, 32)",
+  "motor.py:43.__torch_function__>model.py:373.rope><benchmark Block.dense_time>:12.dense_time"
+ ],
+ [
+  213.8,
+  8,
+  "sub",
+  "float32",
+  "(8, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  213.8,
+  8,
+  "cat",
+  "bfloat16",
+  "(8, 72, 95, 256)",
+  "<benchmark Block.dense_time>:31.dense_time><benchmark Block.forward>:18.forward>model.py:676.<lambda>"
+ ],
+ [
+  213.8,
+  8,
+  "add",
+  "float32",
+  "(8, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  213.8,
+  8,
+  "_to_copy",
+  "float32",
+  "(4, 72, 4, 95, 64)",
+  "motor.py:43.__torch_function__>model.py:399.heads><benchmark Block.dense_time>:11.dense_time"
+ ],
+ [
+  213.8,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 4, 95, 64)",
+  ""
+ ],
+ [
+  213.8,
+  4,
+  "slice_backward",
+  "float32",
+  "(8, 72, 95, 256)",
+  ""
+ ],
+ [
+  213.8,
+  4,
+  "mul",
+  "float32",
+  "(8, 72, 95, 256)",
+  ""
+ ],
+ [
+  206.9,
+  24,
+  "mul",
+  "float32",
+  "(1, 872, 81, 2, 16)",
+  ""
+ ],
+ [
+  193.5,
+  8,
+  "clone",
+  "bfloat16",
+  "(8, 72, 86, 4, 64)",
+  "<benchmark Block.dense_time>:27.attend><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  193.5,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(32, 72, 86, 64)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  193.5,
+  4,
+  "_to_copy",
+  "float32",
+  "(32, 72, 86, 64)",
+  ""
+ ],
+ [
+  192.0,
+  96,
+  "mul",
+  "float32",
+  "(64, 2, 8, 4, 16, 8)",
+  ""
+ ],
+ [
+  182.2,
+  16,
+  "slice_backward",
+  "float32",
+  "(46656, 4, 16)",
+  ""
+ ],
+ [
+  182.2,
+  16,
+  "select_backward",
+  "float32",
+  "(46656, 4, 16)",
+  ""
+ ],
+ [
+  182.2,
+  16,
+  "mul",
+  "float32",
+  "(46656, 4, 16)",
+  ""
+ ],
+ [
+  182.2,
+  8,
+  "index",
+  "float32",
+  "(4, 72, 81, 256)",
+  "motor.py:43.__torch_function__><benchmark PlaceMemory.read>:4.read>model.py:1071.__call__"
+ ],
+ [
+  182.2,
+  4,
+  "add",
+  "float32",
+  "(8, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:6.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  182.2,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 81, 1024)",
+  "<benchmark p1_losses>:21.<lambda>><benchmark p1_losses>:22.p1_losses><private trial>:102.p1"
+ ],
+ [
+  180.0,
+  8,
+  "cat",
+  "bfloat16",
+  "(64, 5120, 36)",
+  "packing.py:148.end_tables><benchmark Motor.remember>:40.remember>motor.py:295.forward"
+ ],
+ [
+  180.0,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(8, 64, 90, 256)",
+  "model.py:969.value>model.py:1076.write>model.py:1070.__call__"
+ ],
+ [
+  169.8,
+  2,
+  "zeros",
+  "float16",
+  "(8, 1073, 81, 64)",
+  "model.py:825.rekey>model.py:1031.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  166.5,
+  48,
+  "cat",
+  "bfloat16",
+  "(1, 64, 4, 111, 64)",
+  "motor.py:285.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  166.5,
+  48,
+  "_to_copy",
+  "bfloat16",
+  "(64, 4, 111, 64)",
+  "model.py:406.attend>motor.py:285.think>motor.py:301.forward"
+ ],
+ [
+  162.0,
+  96,
+  "add",
+  "bfloat16",
+  "(8, 72, 1536)",
+  ""
+ ],
+ [
+  162.0,
+  8,
+  "mul",
+  "bfloat16",
+  "(512, 81, 256)",
+  ""
+ ],
+ [
+  162.0,
+  2,
+  "cat",
+  "float32",
+  "(8, 512, 81, 64)",
+  "asking.py:148.thing>model.py:828.rekey>model.py:1031.run"
+ ],
+ [
+  162.0,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 64, 81, 1024)",
+  "<benchmark p1_losses>:21.<lambda>><benchmark p1_losses>:22.p1_losses><private trial>:102.p1"
+ ],
+ [
+  160.3,
+  16,
+  "mul",
+  "float32",
+  "(3, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  160.3,
+  12,
+  "cat",
+  "bfloat16",
+  "(4, 72, 95, 256)",
+  "motor.py:43.__torch_function__><benchmark Block.forward>:27.forward>model.py:676.<lambda>"
+ ],
+ [
+  160.3,
+  12,
+  "_to_copy",
+  "bfloat16",
+  "(288, 4, 95, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward"
+ ],
+ [
+  160.3,
+  8,
+  "_to_copy",
+  "float32",
+  "(3, 72, 4, 95, 64)",
+  "model.py:399.heads><benchmark Block.dense_time>:11.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  160.0,
+  64,
+  "mul",
+  "float32",
+  "(1, 64, 5, 4, 16, 32)",
+  "model.py:373.rope>motor.py:276.think>motor.py:301.forward"
+ ],
+ [
+  160.0,
+  64,
+  "mul",
+  "float32",
+  "(1, 64, 5, 4, 16, 32)",
+  ""
+ ],
+ [
+  145.1,
+  12,
+  "clone",
+  "bfloat16",
+  "(4, 72, 86, 4, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.forward>:25.<lambda>><benchmark Block.forward>:26.forward"
+ ],
+ [
+  145.1,
+  12,
+  "cat",
+  "bfloat16",
+  "(4, 72, 4, 86, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:22.forward"
+ ],
+ [
+  138.0,
+  8,
+  "zeros",
+  "float32",
+  "(70632, 64)",
+  "packing.py:78.scatter>compact.py:78.backward"
+ ],
+ [
+  138.0,
+  8,
+  "cat",
+  "float32",
+  "(1, 872, 81, 64)",
+  "asking.py:148.thing><benchmark Motor.remember>:10.remember>motor.py:295.forward"
+ ],
+ [
+  128.0,
+  32,
+  "mul",
+  "float32",
+  "(64, 64, 256)",
+  "compact.py:96.gradient>compact.py:126.backward"
+ ],
+ [
+  128.0,
+  32,
+  "_to_copy",
+  "float32",
+  "(64, 64, 256)",
+  ""
+ ],
+ [
+  123.0,
+  32,
+  "cat",
+  "float32",
+  "(64, 2, 8, 4, 246)",
+  "motor.py:159.pose>compact.py:171.lookup>motor.py:287.think"
+ ],
+ [
+  121.5,
+  32,
+  "mul",
+  "float32",
+  "(64, 2, 8, 4, 243)",
+  "motor.py:157.pose>compact.py:171.lookup>motor.py:287.think"
+ ],
+ [
+  121.5,
+  32,
+  "index",
+  "float32",
+  "(64, 2, 8, 4, 243)",
+  "motor.py:157.pose>compact.py:171.lookup>motor.py:287.think"
+ ],
+ [
+  121.5,
+  32,
+  "cat",
+  "float32",
+  "(64, 2, 8, 4, 243)",
+  "asking.py:181.forward>motor.py:156.pose>compact.py:171.lookup"
+ ],
+ [
+  121.5,
+  32,
+  "cat",
+  "float32",
+  "(64, 2, 8, 4, 243)",
+  ""
+ ],
+ [
+  121.5,
+  32,
+  "add",
+  "float32",
+  "(64, 2, 8, 4, 243)",
+  "asking.py:180.forward>motor.py:156.pose>compact.py:171.lookup"
+ ],
+ [
+  120.2,
+  12,
+  "cat",
+  "bfloat16",
+  "(3, 72, 95, 256)",
+  "<benchmark Block.forward>:27.forward>model.py:676.<lambda>>model.py:676.forward"
+ ],
+ [
+  120.2,
+  12,
+  "_to_copy",
+  "bfloat16",
+  "(216, 4, 95, 64)",
+  "<benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  108.8,
+  12,
+  "clone",
+  "bfloat16",
+  "(3, 72, 86, 4, 64)",
+  "<benchmark Block.forward>:25.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  108.8,
+  12,
+  "cat",
+  "bfloat16",
+  "(3, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:22.forward>model.py:676.<lambda>"
+ ],
+ [
+  106.9,
+  4,
+  "stack",
+  "float32",
+  "(4, 72, 4, 95, 32, 2)",
+  "motor.py:43.__torch_function__>model.py:373.rope><benchmark Block.dense_time>:12.dense_time"
+ ],
+ [
+  106.9,
+  2,
+  "select_backward",
+  "float32",
+  "(8, 72, 95, 256)",
+  ""
+ ],
+ [
+  106.9,
+  2,
+  "mul",
+  "float32",
+  "(8, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  106.9,
+  2,
+  "cat",
+  "float32",
+  "(8, 72, 95, 256)",
+  "<benchmark Denoiser.embed>:8.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  106.9,
+  2,
+  "add",
+  "float32",
+  "(8, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  96.8,
+  4,
+  "clone",
+  "bfloat16",
+  "(8, 4, 72, 86, 64)",
+  ""
+ ],
+ [
+  96.8,
+  4,
+  "cat",
+  "float32",
+  "(4, 4, 72, 86, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  96.5,
+  28,
+  "add",
+  "float32",
+  "(8, 64, 9, 196)",
+  ""
+ ],
+ [
+  96.0,
+  64,
+  "stack",
+  "bfloat16",
+  "(1, 64, 16, 3, 4, 64)",
+  ""
+ ],
+ [
+  94.0,
+  2,
+  "cat",
+  "float32",
+  "(8, 297, 81, 64)",
+  "asking.py:148.thing>model.py:828.rekey>model.py:1031.run"
+ ],
+ [
+  93.5,
+  2,
+  "index",
+  "float32",
+  "(504, 95, 256)",
+  "<benchmark p1_losses>:60.p1_losses><private trial>:102.p1>timing.py:361.run"
+ ],
+ [
+  91.1,
+  8,
+  "mul",
+  "float32",
+  "(46656, 4, 16)",
+  "model.py:983.hear><benchmark PlaceMemory.read>:11.read>model.py:1071.__call__"
+ ],
+ [
+  91.1,
+  8,
+  "mul",
+  "float32",
+  "(46656, 4, 16)",
+  "model.py:983.hear"
+ ],
+ [
+  91.1,
+  8,
+  "add",
+  "float32",
+  "(46656, 4, 16)",
+  "model.py:983.hear><benchmark PlaceMemory.read>:11.read>model.py:1071.__call__"
+ ],
+ [
+  91.1,
+  8,
+  "add",
+  "float32",
+  "(46656, 4, 16)",
+  "model.py:983.hear"
+ ],
+ [
+  91.1,
+  4,
+  "add",
+  "float32",
+  "(4, 72, 81, 256)",
+  "motor.py:43.__torch_function__><benchmark Denoiser.embed>:6.embed>model.py:668.forward"
+ ],
+ [
+  91.1,
+  4,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 81, 256)",
+  ""
+ ],
+ [
+  91.1,
+  2,
+  "add",
+  "float32",
+  "(8, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  91.1,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  91.1,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 72, 81, 256)",
+  ""
+ ],
+ [
+  82.7,
+  24,
+  "where",
+  "float32",
+  "(8, 64, 9, 196)",
+  ""
+ ],
+ [
+  82.7,
+  24,
+  "mul",
+  "float32",
+  "(8, 64, 9, 196)",
+  ""
+ ],
+ [
+  81.0,
+  4,
+  "mul",
+  "bfloat16",
+  "(512, 81, 256)",
+  "model.py:104.periphery>model.py:114.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  81.0,
+  4,
+  "add",
+  "bfloat16",
+  "(512, 81, 256)",
+  "model.py:104.periphery>model.py:114.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  81.0,
+  2,
+  "mul",
+  "float32",
+  "(8, 512, 81, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  81.0,
+  2,
+  "copy_",
+  "float16",
+  "(8, 512, 81, 64)",
+  "model.py:828.rekey>model.py:1031.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  81.0,
+  2,
+  "add",
+  "float32",
+  "(8, 512, 81, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  81.0,
+  2,
+  "_to_copy",
+  "float16",
+  "(8, 512, 81, 64)",
+  "model.py:828.rekey>model.py:1031.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  80.2,
+  4,
+  "stack",
+  "float32",
+  "(3, 72, 4, 95, 32, 2)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  80.0,
+  16,
+  "stack",
+  "float32",
+  "(1, 64, 5, 4, 16, 32, 2)",
+  "model.py:373.rope>motor.py:276.think>motor.py:301.forward"
+ ],
+ [
+  80.0,
+  16,
+  "index",
+  "float32",
+  "(1, 64, 5, 4, 16, 64)",
+  "motor.py:276.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  80.0,
+  16,
+  "clone",
+  "float32",
+  "(1, 64, 4, 5, 16, 64)",
+  "motor.py:276.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  72.6,
+  24,
+  "_to_copy",
+  "bfloat16",
+  "(72, 4, 86, 64)",
+  "<benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  72.6,
+  12,
+  "cat",
+  "float32",
+  "(1, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  72.6,
+  12,
+  "cat",
+  "float32",
+  "(1, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:22.forward>model.py:676.<lambda>"
+ ],
+ [
+  72.6,
+  4,
+  "cat",
+  "float32",
+  "(3, 4, 72, 86, 64)",
+  "<benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward>model.py:676.<lambda>"
+ ],
+ [
+  69.0,
+  8,
+  "mul",
+  "float32",
+  "(1, 872, 81, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  69.0,
+  8,
+  "mul",
+  "float32",
+  "(1, 872, 81, 32)",
+  ""
+ ],
+ [
+  69.0,
+  8,
+  "add",
+  "float32",
+  "(1, 872, 81, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  69.0,
+  8,
+  "add",
+  "float32",
+  "(1, 872, 81, 2, 16)",
+  ""
+ ],
+ [
+  66.8,
+  4,
+  "cat",
+  "float32",
+  "(4, 72, 5, 95, 32)",
+  "motor.py:43.__torch_function__>temporal.py:56.forward><benchmark Block.dense_time>:18.dense_time"
+ ],
+ [
+  64.0,
+  32,
+  "cat",
+  "bfloat16",
+  "(64, 64, 256)",
+  ""
+ ],
+ [
+  64.0,
+  32,
+  "add",
+  "float32",
+  "(64, 2, 8, 4, 16, 8)",
+  ""
+ ],
+ [
+  64.0,
+  32,
+  "_to_copy",
+  "bfloat16",
+  "(64, 64, 256)",
+  "compact.py:171.lookup>motor.py:287.think>motor.py:301.forward"
+ ],
+ [
+  64.0,
+  32,
+  "_to_copy",
+  "bfloat16",
+  "(64, 64, 256)",
+  "compact.py:110.gradient>compact.py:126.backward"
+ ],
+ [
+  62.0,
+  2,
+  "_to_copy",
+  "float32",
+  "(41472, 4, 7, 7)",
+  "model.py:99.periphery>model.py:114.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  60.8,
+  32,
+  "_to_copy",
+  "bfloat16",
+  "(972, 1024)",
+  ""
+ ],
+ [
+  60.8,
+  32,
+  "_to_copy",
+  "bfloat16",
+  "(1024, 972)",
+  ""
+ ],
+ [
+  60.8,
+  24,
+  "_to_copy",
+  "bfloat16",
+  "(576, 4, 9, 64)",
+  "<benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  60.8,
+  12,
+  "_to_copy",
+  "float32",
+  "(576, 4, 9, 64)",
+  ""
+ ],
+ [
+  60.8,
+  6,
+  "add",
+  "float32",
+  "(8, 64, 81, 64)",
+  ""
+ ],
+ [
+  60.0,
+  16,
+  "sub",
+  "float32",
+  "(64, 5120, 3)",
+  "<benchmark Motor.remember>:34.<lambda>><benchmark Motor.remember>:35.remember>motor.py:295.forward"
+ ],
+ [
+  60.0,
+  16,
+  "index",
+  "float32",
+  "(64, 5120, 3)",
+  "<benchmark Motor.remember>:35.remember>motor.py:295.forward>motor.py:342.lose"
+ ],
+ [
+  57.0,
+  8,
+  "mul",
+  "float32",
+  "(46656, 4, 10)",
+  ""
+ ],
+ [
+  53.4,
+  16,
+  "mul",
+  "float32",
+  "(1, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  53.4,
+  8,
+  "_to_copy",
+  "float32",
+  "(1, 72, 4, 95, 64)",
+  "model.py:399.heads><benchmark Block.dense_time>:11.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  53.4,
+  4,
+  "sub",
+  "float32",
+  "(4, 72, 4, 95, 32)",
+  "motor.py:43.__torch_function__>model.py:373.rope><benchmark Block.dense_time>:12.dense_time"
+ ],
+ [
+  53.4,
+  4,
+  "cat",
+  "bfloat16",
+  "(4, 72, 95, 256)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:31.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  53.4,
+  4,
+  "add",
+  "float32",
+  "(4, 72, 4, 95, 32)",
+  "motor.py:43.__torch_function__>model.py:373.rope><benchmark Block.dense_time>:12.dense_time"
+ ],
+ [
+  53.4,
+  2,
+  "mul",
+  "float32",
+  "(4, 72, 95, 256)",
+  "motor.py:43.__torch_function__>model.py:613.head>model.py:681.forward"
+ ],
+ [
+  53.4,
+  2,
+  "cat",
+  "float32",
+  "(8, 72, 4, 95, 32)",
+  "model.py:628._rotary>model.py:650.past_angles>model.py:660._places"
+ ],
+ [
+  53.4,
+  2,
+  "cat",
+  "float32",
+  "(4, 72, 95, 256)",
+  "motor.py:43.__torch_function__><benchmark Denoiser.embed>:8.embed>model.py:668.forward"
+ ],
+ [
+  53.4,
+  2,
+  "add",
+  "float32",
+  "(4, 72, 95, 256)",
+  "motor.py:43.__torch_function__>model.py:613.head>model.py:681.forward"
+ ],
+ [
+  51.3,
+  4,
+  "_to_copy",
+  "float32",
+  "(8, 64, 6569)",
+  ""
+ ],
+ [
+  50.6,
+  8,
+  "mul",
+  "float32",
+  "(8, 64, 4, 809)",
+  ""
+ ],
+ [
+  50.6,
+  8,
+  "add",
+  "float32",
+  "(8, 64, 4, 809)",
+  ""
+ ],
+ [
+  50.1,
+  4,
+  "cat",
+  "float32",
+  "(3, 72, 5, 95, 32)",
+  "temporal.py:56.forward><benchmark Block.dense_time>:18.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  48.4,
+  4,
+  "clone",
+  "bfloat16",
+  "(4, 72, 86, 4, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:27.attend><benchmark Block.dense_time>:29.dense_time"
+ ],
+ [
+  48.4,
+  4,
+  "_to_copy",
+  "bfloat16",
+  "(16, 72, 86, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:29.dense_time"
+ ],
+ [
+  47.0,
+  2,
+  "mul",
+  "float32",
+  "(8, 297, 81, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  47.0,
+  2,
+  "copy_",
+  "float16",
+  "(8, 297, 81, 64)",
+  "model.py:828.rekey>model.py:1031.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  47.0,
+  2,
+  "add",
+  "float32",
+  "(8, 297, 81, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  47.0,
+  2,
+  "_to_copy",
+  "float16",
+  "(8, 297, 81, 64)",
+  "model.py:828.rekey>model.py:1031.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  46.8,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(504, 95, 256)",
+  "model.py:1448.features>model.py:1456.forward><benchmark p1_losses>:60.p1_losses"
+ ],
+ [
+  46.8,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(504, 95, 256)",
+  "model.py:1446.features>model.py:1456.forward><benchmark p1_losses>:60.p1_losses"
+ ],
+ [
+  46.5,
+  2,
+  "_to_copy",
+  "float32",
+  "(512, 63, 63, 3)",
+  "model.py:97.periphery>model.py:114.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  45.6,
+  32,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 81, 16)",
+  "model.py:1002.inject>model.py:1048.__call__>model.py:1072.__call__"
+ ],
+ [
+  45.6,
+  16,
+  "_to_copy",
+  "float32",
+  "(8, 72, 81, 16)",
+  ""
+ ],
+ [
+  45.6,
+  8,
+  "mul",
+  "float32",
+  "(23328, 4, 16)",
+  "motor.py:43.__torch_function__>model.py:983.hear><benchmark PlaceMemory.read>:11.read"
+ ],
+ [
+  45.6,
+  8,
+  "add",
+  "float32",
+  "(23328, 4, 16)",
+  "motor.py:43.__torch_function__>model.py:983.hear><benchmark PlaceMemory.read>:11.read"
+ ],
+ [
+  45.6,
+  2,
+  "add",
+  "float32",
+  "(4, 72, 81, 256)",
+  "motor.py:43.__torch_function__><benchmark Denoiser.embed>:7.embed>model.py:668.forward"
+ ],
+ [
+  45.6,
+  2,
+  "_to_copy",
+  "float32",
+  "(4, 72, 81, 256)",
+  "motor.py:43.__torch_function__><benchmark Denoiser.embed>:7.embed>model.py:668.forward"
+ ],
+ [
+  45.6,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 81, 256)",
+  "model.py:614.head>model.py:681.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  41.3,
+  12,
+  "sub",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1243.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  40.5,
+  16,
+  "clone",
+  "bfloat16",
+  "(8, 72, 9, 256)",
+  ""
+ ],
+ [
+  40.5,
+  8,
+  "clone",
+  "float32",
+  "(8, 4, 72, 9, 64)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:30.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  40.5,
+  2,
+  "sub",
+  "float32",
+  "(8, 512, 81, 16)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  40.5,
+  2,
+  "mul",
+  "float32",
+  "(8, 512, 81, 16)",
+  "asking.py:102.part>asking.py:145.thing>model.py:828.rekey"
+ ],
+ [
+  40.5,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 512, 81, 16)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  40.1,
+  12,
+  "cat",
+  "bfloat16",
+  "(1, 72, 95, 256)",
+  "<benchmark Block.forward>:27.forward>model.py:676.<lambda>>model.py:676.forward"
+ ],
+ [
+  40.1,
+  12,
+  "_to_copy",
+  "bfloat16",
+  "(72, 4, 95, 64)",
+  "<benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  40.1,
+  4,
+  "sub",
+  "float32",
+  "(3, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  40.1,
+  4,
+  "cat",
+  "bfloat16",
+  "(3, 72, 95, 256)",
+  "<benchmark Block.dense_time>:31.dense_time><benchmark Block.forward>:18.forward>model.py:676.<lambda>"
+ ],
+ [
+  40.1,
+  4,
+  "add",
+  "float32",
+  "(3, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  40.0,
+  16,
+  "sub",
+  "float32",
+  "(1, 64, 5, 4, 16, 32)",
+  "model.py:373.rope>motor.py:276.think>motor.py:301.forward"
+ ],
+ [
+  40.0,
+  16,
+  "index",
+  "bfloat16",
+  "(1, 64, 5, 4, 16, 64)",
+  "motor.py:276.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  40.0,
+  16,
+  "clone",
+  "bfloat16",
+  "(1, 64, 4, 5, 16, 64)",
+  "motor.py:276.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  40.0,
+  16,
+  "add",
+  "float32",
+  "(1, 64, 5, 4, 16, 32)",
+  "model.py:373.rope>motor.py:276.think>motor.py:301.forward"
+ ],
+ [
+  36.3,
+  12,
+  "clone",
+  "bfloat16",
+  "(1, 72, 86, 4, 64)",
+  "<benchmark Block.forward>:25.<lambda>><benchmark Block.forward>:26.forward>model.py:676.<lambda>"
+ ],
+ [
+  36.3,
+  12,
+  "cat",
+  "bfloat16",
+  "(1, 72, 4, 86, 64)",
+  "<benchmark Block.forward>:21.<lambda>><benchmark Block.forward>:22.forward>model.py:676.<lambda>"
+ ],
+ [
+  36.3,
+  4,
+  "clone",
+  "bfloat16",
+  "(3, 72, 86, 4, 64)",
+  "<benchmark Block.dense_time>:27.attend><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  36.3,
+  4,
+  "_to_copy",
+  "bfloat16",
+  "(12, 72, 86, 64)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  34.5,
+  8,
+  "sub",
+  "float32",
+  "(1, 872, 81, 16)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  34.5,
+  8,
+  "sub",
+  "float32",
+  "(1, 872, 81, 16)",
+  "asking.py:97.standard><benchmark Motor.remember>:15.remember>motor.py:295.forward"
+ ],
+ [
+  34.5,
+  8,
+  "mul",
+  "float32",
+  "(1, 872, 81, 16)",
+  "asking.py:102.part>asking.py:145.thing><benchmark Motor.remember>:10.remember"
+ ],
+ [
+  34.5,
+  8,
+  "_to_copy",
+  "float32",
+  "(1, 872, 81, 16)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  34.5,
+  8,
+  "_to_copy",
+  "float32",
+  "(1, 872, 81, 16)",
+  "asking.py:97.standard><benchmark Motor.remember>:15.remember>motor.py:295.forward"
+ ],
+ [
+  34.5,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(70632, 32)",
+  ""
+ ],
+ [
+  34.2,
+  2,
+  "add",
+  "float32",
+  "(3, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:6.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  34.2,
+  2,
+  "add",
+  "float32",
+  "(3, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:6.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  31.3,
+  24,
+  "cat",
+  "bfloat16",
+  "(8, 128, 668)",
+  ""
+ ],
+ [
+  30.4,
+  6,
+  "mul",
+  "float32",
+  "(8, 64, 81, 2, 16)",
+  ""
+ ],
+ [
+  30.0,
+  8,
+  "index",
+  "float32",
+  "(64, 5120, 3)",
+  "<benchmark Motor.remember>:36.remember>motor.py:295.forward>motor.py:342.lose"
+ ],
+ [
+  30.0,
+  8,
+  "cat",
+  "float32",
+  "(64, 5120, 3)",
+  "<benchmark Motor.remember>:39.remember>motor.py:295.forward>motor.py:342.lose"
+ ],
+ [
+  27.6,
+  8,
+  "where",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1245.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  27.6,
+  8,
+  "sub",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1242.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  27.6,
+  8,
+  "_to_copy",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses><private trial>:102.p1"
+ ],
+ [
+  26.9,
+  2,
+  "cat",
+  "float32",
+  "(8, 809, 544)",
+  "asking.py:128.whole>model.py:248.past><benchmark p1_losses>:25.p1_losses"
+ ],
+ [
+  26.7,
+  4,
+  "stack",
+  "float32",
+  "(1, 72, 4, 95, 32, 2)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  26.7,
+  4,
+  "mul",
+  "float32",
+  "(8, 72, 4, 95, 8)",
+  "model.py:628._rotary>model.py:650.past_angles>model.py:660._places"
+ ],
+ [
+  26.7,
+  2,
+  "cat",
+  "float32",
+  "(4, 72, 4, 95, 32)",
+  "motor.py:43.__torch_function__>model.py:628._rotary>model.py:650.past_angles"
+ ],
+ [
+  25.7,
+  2,
+  "cat",
+  "float32",
+  "(8, 64, 6569)",
+  "model.py:329.percept_embed><benchmark p1_losses>:28.believe><benchmark p1_losses>:37.p1_losses"
+ ],
+ [
+  25.7,
+  2,
+  "cat",
+  "float32",
+  "(8, 64, 6569)",
+  "model.py:329.percept_embed><benchmark p1_losses>:28.believe><benchmark p1_losses>:35.p1_losses"
+ ],
+ [
+  25.3,
+  4,
+  "sub",
+  "float32",
+  "(8, 64, 4, 809)",
+  "<benchmark Recollection.ask>:8.ask>model.py:259.forward>model.py:347.forward"
+ ],
+ [
+  25.3,
+  4,
+  "sub",
+  "float32",
+  "(8, 64, 4, 809)",
+  "<benchmark Recollection.ask>:8.ask"
+ ],
+ [
+  25.3,
+  4,
+  "slice_backward",
+  "float32",
+  "(8, 64, 4, 810)",
+  ""
+ ],
+ [
+  25.3,
+  4,
+  "mul",
+  "float32",
+  "(8, 64, 4, 809)",
+  "<benchmark Recollection.ask>:8.ask>model.py:259.forward>model.py:347.forward"
+ ],
+ [
+  25.3,
+  4,
+  "mul",
+  "float32",
+  "(8, 64, 4, 809)",
+  "<benchmark Recollection.ask>:8.ask"
+ ],
+ [
+  25.3,
+  4,
+  "mul",
+  "float32",
+  "(8, 64, 4, 809)",
+  "<benchmark Recollection.ask>:10.ask>model.py:259.forward>model.py:347.forward"
+ ],
+ [
+  25.3,
+  4,
+  "mul",
+  "float32",
+  "(8, 64, 4, 809)",
+  "<benchmark Recollection.ask>:10.ask"
+ ],
+ [
+  25.3,
+  4,
+  "cat",
+  "float32",
+  "(8, 64, 4, 810)",
+  "<benchmark Recollection.ask>:9.ask>model.py:259.forward>model.py:347.forward"
+ ],
+ [
+  25.3,
+  4,
+  "cat",
+  "float32",
+  "(8, 64, 4, 810)",
+  "<benchmark Recollection.ask>:9.ask"
+ ],
+ [
+  24.2,
+  4,
+  "cat",
+  "float32",
+  "(1, 4, 72, 86, 64)",
+  "<benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward>model.py:676.<lambda>"
+ ],
+ [
+  23.5,
+  2,
+  "sub",
+  "float32",
+  "(8, 297, 81, 16)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  23.5,
+  2,
+  "mul",
+  "float32",
+  "(8, 297, 81, 16)",
+  "asking.py:102.part>asking.py:145.thing>model.py:828.rekey"
+ ],
+ [
+  23.5,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 297, 81, 16)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  22.8,
+  8,
+  "add",
+  "float32",
+  "(8, 72, 81, 16)",
+  ""
+ ],
+ [
+  22.8,
+  8,
+  "add",
+  "float32",
+  "(46656, 16)",
+  "model.py:984.hear><benchmark PlaceMemory.read>:11.read>model.py:1071.__call__"
+ ],
+ [
+  22.8,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(4, 72, 81, 256)",
+  "motor.py:43.__torch_function__>model.py:614.head>model.py:681.forward"
+ ],
+ [
+  22.5,
+  16,
+  "slice_backward",
+  "bfloat16",
+  "(8, 64, 90, 16)",
+  ""
+ ],
+ [
+  20.2,
+  8,
+  "clone",
+  "bfloat16",
+  "(8, 72, 9, 4, 64)",
+  "<benchmark Block.dense_time>:27.attend><benchmark Block.dense_time>:30.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  20.2,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(32, 72, 9, 64)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:30.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  20.2,
+  4,
+  "mul",
+  "float32",
+  "(8, 72, 9, 256)",
+  ""
+ ],
+ [
+  20.2,
+  4,
+  "add",
+  "float32",
+  "(8, 72, 9, 256)",
+  "<benchmark Denoiser.embed>:8.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  20.2,
+  4,
+  "_to_copy",
+  "float32",
+  "(32, 72, 9, 64)",
+  ""
+ ],
+ [
+  20.2,
+  2,
+  "scatter",
+  "float32",
+  "(8, 64, 81, 64)",
+  "model.py:327.percept_embed><benchmark p1_losses>:28.believe><benchmark p1_losses>:37.p1_losses"
+ ],
+ [
+  20.2,
+  2,
+  "scatter",
+  "float32",
+  "(8, 64, 81, 64)",
+  "model.py:327.percept_embed><benchmark p1_losses>:28.believe><benchmark p1_losses>:35.p1_losses"
+ ],
+ [
+  20.2,
+  2,
+  "cat",
+  "float32",
+  "(8, 64, 81, 64)",
+  "asking.py:148.thing>model.py:1033.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  20.0,
+  2,
+  "cat",
+  "float32",
+  "(3, 72, 4, 95, 32)",
+  "model.py:628._rotary>model.py:650.past_angles>model.py:660._places"
+ ],
+ [
+  20.0,
+  1,
+  "mul",
+  "float32",
+  "(3, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  20.0,
+  1,
+  "mul",
+  "float32",
+  "(3, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  20.0,
+  1,
+  "cat",
+  "float32",
+  "(3, 72, 95, 256)",
+  "<benchmark Denoiser.embed>:8.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  20.0,
+  1,
+  "cat",
+  "float32",
+  "(3, 72, 95, 256)",
+  "<benchmark Denoiser.embed>:8.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  20.0,
+  1,
+  "add",
+  "float32",
+  "(3, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  20.0,
+  1,
+  "add",
+  "float32",
+  "(3, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  18.0,
+  2,
+  "sub",
+  "float32",
+  "(8, 512, 9, 64)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  18.0,
+  2,
+  "mul",
+  "float32",
+  "(8, 512, 9, 64)",
+  "asking.py:102.part>asking.py:146.thing>model.py:828.rekey"
+ ],
+ [
+  18.0,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 512, 9, 64)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  17.4,
+  2,
+  "_to_copy",
+  "uint8",
+  "(8, 72, 63, 63, 4)",
+  "train.py:129.tensors><benchmark p1_losses>:12.p1_losses><private trial>:102.p1"
+ ],
+ [
+  17.3,
+  16,
+  "where",
+  "bfloat16",
+  "(64, 1, 16, 555)",
+  "model.py:406.attend>motor.py:285.think>motor.py:301.forward"
+ ],
+ [
+  17.2,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(16, 70632)",
+  ""
+ ],
+ [
+  17.2,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(1, 872, 81, 16)",
+  "<benchmark Motor.remember>:13.<lambda>><benchmark Motor.remember>:15.remember>motor.py:295.forward"
+ ],
+ [
+  17.1,
+  6,
+  "mul",
+  "float32",
+  "(8, 72, 81, 16)",
+  ""
+ ],
+ [
+  17.1,
+  1,
+  "add",
+  "float32",
+  "(3, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  17.1,
+  1,
+  "add",
+  "float32",
+  "(3, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  17.1,
+  1,
+  "_to_copy",
+  "float32",
+  "(3, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  17.1,
+  1,
+  "_to_copy",
+  "float32",
+  "(3, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  16.7,
+  8,
+  "where",
+  "bfloat16",
+  "(32, 72, 1, 475)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:30.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  16.7,
+  8,
+  "where",
+  "bfloat16",
+  "(32, 72, 1, 475)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  16.7,
+  4,
+  "cat",
+  "float32",
+  "(1, 72, 5, 95, 32)",
+  "temporal.py:56.forward><benchmark Block.dense_time>:18.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  16.0,
+  8,
+  "_to_copy",
+  "float32",
+  "(2048, 256)",
+  ""
+ ],
+ [
+  15.5,
+  2,
+  "clone",
+  "uint8",
+  "(8, 64, 63, 63, 4)",
+  "model.py:96.periphery>model.py:114.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  15.5,
+  2,
+  "clone",
+  "uint8",
+  "(8, 64, 63, 63, 4)",
+  "model.py:46.crop><benchmark p1_losses>:50.p1_losses><private trial>:102.p1"
+ ],
+ [
+  15.5,
+  2,
+  "clone",
+  "uint8",
+  "(8, 64, 63, 63, 4)",
+  "model.py:115.forward><benchmark p1_losses>:16.p1_losses><private trial>:102.p1"
+ ],
+ [
+  15.5,
+  2,
+  "clone",
+  "uint8",
+  "(512, 9, 9, 4, 7, 7)",
+  "model.py:99.periphery>model.py:114.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  15.3,
+  8,
+  "sub",
+  "float32",
+  "(1, 872, 9, 64)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  15.3,
+  8,
+  "sub",
+  "float32",
+  "(1, 872, 9, 64)",
+  "asking.py:97.standard><benchmark Motor.remember>:17.remember>motor.py:295.forward"
+ ],
+ [
+  15.3,
+  8,
+  "mul",
+  "float32",
+  "(1, 872, 9, 64)",
+  "asking.py:102.part>asking.py:146.thing><benchmark Motor.remember>:10.remember"
+ ],
+ [
+  15.3,
+  8,
+  "mul",
+  "float32",
+  "(1, 872, 9, 64)",
+  "<benchmark Motor.remember>:17.remember>motor.py:295.forward>motor.py:342.lose"
+ ],
+ [
+  15.3,
+  8,
+  "_to_copy",
+  "float32",
+  "(1, 872, 9, 64)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  15.3,
+  8,
+  "_to_copy",
+  "float32",
+  "(1, 872, 9, 64)",
+  "asking.py:97.standard><benchmark Motor.remember>:17.remember>motor.py:295.forward"
+ ],
+ [
+  15.2,
+  12,
+  "_to_copy",
+  "bfloat16",
+  "(288, 4, 9, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.forward>:24.<lambda>><benchmark Block.forward>:26.forward"
+ ],
+ [
+  15.0,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(64, 5120, 3)",
+  "packing.py:146.<lambda>>packing.py:154.end_tables><benchmark Motor.remember>:40.remember"
+ ],
+ [
+  15.0,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(64, 5120, 3)",
+  "packing.py:146.<lambda>>packing.py:153.end_tables><benchmark Motor.remember>:40.remember"
+ ],
+ [
+  15.0,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(64, 5120, 3)",
+  "packing.py:146.<lambda>>packing.py:151.end_tables><benchmark Motor.remember>:40.remember"
+ ],
+ [
+  15.0,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(64, 5120, 3)",
+  "packing.py:146.<lambda>>packing.py:147.end_tables><benchmark Motor.remember>:40.remember"
+ ],
+ [
+  15.0,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(64, 5120, 3)",
+  "<benchmark Motor.remember>:13.<lambda>><benchmark Motor.remember>:39.remember>motor.py:295.forward"
+ ],
+ [
+  15.0,
+  2,
+  "mul",
+  "float32",
+  "(8, 72, 4, 95, 3, 3)",
+  "space.py:37.project>model.py:649.past_angles>model.py:660._places"
+ ],
+ [
+  13.8,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(8, 64, 9, 196)",
+  ""
+ ],
+ [
+  13.8,
+  4,
+  "zeros_like",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1244.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "where",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1252.pixel_nll><benchmark p1_losses>:56.p1_losses><private trial>:102.p1"
+ ],
+ [
+  13.8,
+  4,
+  "where",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1251.pixel_nll><benchmark p1_losses>:56.p1_losses><private trial>:102.p1"
+ ],
+ [
+  13.8,
+  4,
+  "where",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1244.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "where",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1242.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "where",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1241.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "sub",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1251.pixel_nll><benchmark p1_losses>:56.p1_losses><private trial>:102.p1"
+ ],
+ [
+  13.8,
+  4,
+  "sub",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1250.pixel_nll><benchmark p1_losses>:56.p1_losses><private trial>:102.p1"
+ ],
+ [
+  13.8,
+  4,
+  "sub",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1241.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "sub",
+  "float32",
+  "(8, 64, 9, 196)",
+  "<benchmark p1_losses>:55.p1_losses><private trial>:102.p1>timing.py:361.run"
+ ],
+ [
+  13.8,
+  4,
+  "mul",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1242.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "mul",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1241.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "masked_fill_",
+  "float32",
+  "(8, 64, 9, 196)",
+  ""
+ ],
+ [
+  13.8,
+  4,
+  "add",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1252.pixel_nll><benchmark p1_losses>:56.p1_losses><private trial>:102.p1"
+ ],
+ [
+  13.8,
+  4,
+  "add",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1243.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "add",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1241.log_bin_prob>model.py:1253.pixel_nll><benchmark p1_losses>:56.p1_losses"
+ ],
+ [
+  13.8,
+  4,
+  "_to_copy",
+  "float32",
+  "(8, 64, 9, 196)",
+  "model.py:1250.pixel_nll><benchmark p1_losses>:56.p1_losses><private trial>:102.p1"
+ ],
+ [
+  13.8,
+  4,
+  "_to_copy",
+  "float32",
+  "(8, 64, 9, 196)",
+  "<benchmark p1_losses>:55.p1_losses><private trial>:102.p1>timing.py:361.run"
+ ],
+ [
+  13.4,
+  4,
+  "sub",
+  "float32",
+  "(1, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  13.4,
+  4,
+  "mul",
+  "float32",
+  "(4, 72, 4, 95, 8)",
+  "motor.py:43.__torch_function__>model.py:628._rotary>model.py:650.past_angles"
+ ],
+ [
+  13.4,
+  4,
+  "cat",
+  "bfloat16",
+  "(1, 72, 95, 256)",
+  "<benchmark Block.dense_time>:31.dense_time><benchmark Block.forward>:18.forward>model.py:676.<lambda>"
+ ],
+ [
+  13.4,
+  4,
+  "add",
+  "float32",
+  "(1, 72, 4, 95, 32)",
+  "model.py:373.rope><benchmark Block.dense_time>:12.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  13.4,
+  2,
+  "cat",
+  "float32",
+  "(8, 72, 95, 32)",
+  "model.py:628._rotary>model.py:643.time_angles>model.py:660._places"
+ ],
+ [
+  13.4,
+  2,
+  "cat",
+  "float32",
+  "(8, 72, 95, 32)",
+  "<benchmark Denoiser.embed>:13.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  12.8,
+  2,
+  "_to_copy",
+  "float32",
+  "(256, 6569)",
+  ""
+ ],
+ [
+  12.8,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 64, 6569)",
+  "model.py:329.percept_embed><benchmark p1_losses>:28.believe><benchmark p1_losses>:37.p1_losses"
+ ],
+ [
+  12.8,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 64, 6569)",
+  "model.py:329.percept_embed><benchmark p1_losses>:28.believe><benchmark p1_losses>:35.p1_losses"
+ ],
+ [
+  12.7,
+  4,
+  "mul",
+  "float32",
+  "(8, 72, 90, 16)",
+  "<benchmark Denoiser.embed>:12.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  12.7,
+  2,
+  "sub",
+  "float32",
+  "(8, 809, 257)",
+  "asking.py:97.standard>asking.py:128.whole>model.py:248.past"
+ ],
+ [
+  12.7,
+  2,
+  "mul",
+  "float32",
+  "(8, 809, 257)",
+  "asking.py:128.whole>model.py:248.past><benchmark p1_losses>:25.p1_losses"
+ ],
+ [
+  12.7,
+  2,
+  "cat",
+  "float32",
+  "(8, 72, 90, 32)",
+  "<benchmark Denoiser.embed>:12.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  12.7,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 809, 257)",
+  "asking.py:97.standard>asking.py:128.whole>model.py:248.past"
+ ],
+ [
+  12.6,
+  2,
+  "sub",
+  "float32",
+  "(8, 809, 256)",
+  "asking.py:97.standard>asking.py:128.whole>model.py:248.past"
+ ],
+ [
+  12.6,
+  2,
+  "mul",
+  "float32",
+  "(8, 809, 256)",
+  "asking.py:128.whole>model.py:248.past><benchmark p1_losses>:25.p1_losses"
+ ],
+ [
+  12.6,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 809, 256)",
+  "asking.py:97.standard>asking.py:128.whole>model.py:248.past"
+ ],
+ [
+  12.1,
+  4,
+  "clone",
+  "bfloat16",
+  "(1, 72, 86, 4, 64)",
+  "<benchmark Block.dense_time>:27.attend><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  12.1,
+  4,
+  "_to_copy",
+  "bfloat16",
+  "(4, 72, 86, 64)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  11.4,
+  4,
+  "mul",
+  "float32",
+  "(8, 72, 81, 16)",
+  "model.py:1143.<genexpr>>model.py:1143.shortcut_loss><benchmark p1_losses>:42.p1_losses"
+ ],
+ [
+  11.4,
+  2,
+  "sub",
+  "float32",
+  "(512, 81, 36)",
+  "model.py:101.periphery>model.py:114.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  11.4,
+  2,
+  "add",
+  "float32",
+  "(1, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:6.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  11.4,
+  2,
+  "add",
+  "float32",
+  "(1, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:6.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  11.2,
+  8,
+  "add",
+  "bfloat16",
+  "(8, 64, 90, 16)",
+  ""
+ ],
+ [
+  10.4,
+  2,
+  "sub",
+  "float32",
+  "(8, 297, 9, 64)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  10.4,
+  2,
+  "mul",
+  "float32",
+  "(8, 297, 9, 64)",
+  "asking.py:102.part>asking.py:146.thing>model.py:828.rekey"
+ ],
+ [
+  10.4,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 297, 9, 64)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  10.1,
+  8,
+  "index",
+  "bfloat16",
+  "(8, 64, 81, 16)",
+  "model.py:971.value>model.py:1076.write>model.py:1070.__call__"
+ ],
+ [
+  10.1,
+  8,
+  "copy_",
+  "float16",
+  "(8, 64, 81, 16)",
+  "model.py:1077.write>model.py:1070.__call__>model.py:674.<lambda>"
+ ],
+ [
+  10.1,
+  8,
+  "_to_copy",
+  "float16",
+  "(8, 64, 81, 16)",
+  "model.py:1076.write>model.py:1070.__call__>model.py:674.<lambda>"
+ ],
+ [
+  10.1,
+  8,
+  "_to_copy",
+  "float16",
+  "(8, 64, 81, 16)",
+  "asking.py:347.backward"
+ ],
+ [
+  10.1,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(8, 64, 81, 16)",
+  ""
+ ],
+ [
+  10.1,
+  4,
+  "mul",
+  "bfloat16",
+  "(64, 81, 256)",
+  "model.py:104.periphery>model.py:114.forward><benchmark p1_losses>:18.p1_losses"
+ ],
+ [
+  10.1,
+  4,
+  "clone",
+  "float32",
+  "(4, 4, 72, 9, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:30.dense_time"
+ ],
+ [
+  10.1,
+  4,
+  "clone",
+  "bfloat16",
+  "(8, 4, 72, 9, 64)",
+  ""
+ ],
+ [
+  10.1,
+  4,
+  "add",
+  "float32",
+  "(8, 64, 81, 16)",
+  ""
+ ],
+ [
+  10.1,
+  4,
+  "add",
+  "float32",
+  "(4, 72, 9, 256)",
+  "motor.py:43.__torch_function__><benchmark Denoiser.embed>:8.embed>model.py:668.forward"
+ ],
+ [
+  10.1,
+  4,
+  "add",
+  "bfloat16",
+  "(64, 81, 256)",
+  "model.py:104.periphery>model.py:114.forward><benchmark p1_losses>:18.p1_losses"
+ ],
+ [
+  10.1,
+  2,
+  "mul",
+  "float32",
+  "(8, 72, 9, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  10.1,
+  2,
+  "mul",
+  "float32",
+  "(8, 64, 81, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  10.1,
+  2,
+  "mul",
+  "float32",
+  "(8, 64, 81, 32)",
+  ""
+ ],
+ [
+  10.1,
+  2,
+  "index",
+  "float32",
+  "(8, 72, 9, 256)",
+  "<benchmark Denoiser.embed>:8.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  10.1,
+  2,
+  "copy_",
+  "float16",
+  "(8, 64, 81, 64)",
+  "model.py:1034.run><benchmark p1_losses>:41.p1_losses><private trial>:102.p1"
+ ],
+ [
+  10.1,
+  2,
+  "add",
+  "float32",
+  "(8, 72, 9, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  10.1,
+  2,
+  "add",
+  "float32",
+  "(8, 64, 81, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  10.1,
+  2,
+  "add",
+  "float32",
+  "(8, 64, 81, 2, 16)",
+  ""
+ ],
+ [
+  10.1,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 72, 9, 256)",
+  ""
+ ],
+ [
+  10.1,
+  2,
+  "_to_copy",
+  "float16",
+  "(8, 64, 81, 64)",
+  "model.py:1034.<genexpr>>model.py:1034.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  10.0,
+  4,
+  "mul",
+  "float32",
+  "(3, 72, 4, 95, 8)",
+  "model.py:628._rotary>model.py:650.past_angles>model.py:660._places"
+ ],
+ [
+  9.0,
+  2,
+  "mul",
+  "float32",
+  "(8, 512, 9, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  9.0,
+  2,
+  "add",
+  "float32",
+  "(8, 512, 9, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  8.7,
+  16,
+  "cat",
+  "bool",
+  "(1, 64, 16, 555)",
+  "motor.py:285.think>motor.py:301.forward>motor.py:342.lose"
+ ],
+ [
+  8.5,
+  1,
+  "index",
+  "bfloat16",
+  "(3, 72, 81, 256)",
+  "model.py:1155.<lambda>>model.py:1159.<genexpr>>model.py:1159.shortcut_loss"
+ ],
+ [
+  8.5,
+  1,
+  "_to_copy",
+  "bfloat16",
+  "(3, 72, 81, 256)",
+  "model.py:614.head>model.py:681.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  8.5,
+  1,
+  "_to_copy",
+  "bfloat16",
+  "(3, 72, 81, 256)",
+  "model.py:614.head>model.py:681.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  8.3,
+  8,
+  "clone",
+  "bool",
+  "(8, 4, 72, 1, 475)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:30.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  8.3,
+  8,
+  "clone",
+  "bool",
+  "(8, 4, 72, 1, 475)",
+  "<benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:29.dense_time><benchmark Block.forward>:18.forward"
+ ],
+ [
+  8.0,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(2048, 256)",
+  "motor.py:299.forward>motor.py:342.lose><benchmark Watcher.learn>:22.learn"
+ ],
+ [
+  8.0,
+  2,
+  "sub",
+  "float32",
+  "(8, 512, 257)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:135.moment"
+ ],
+ [
+  8.0,
+  2,
+  "sub",
+  "float32",
+  "(8, 512, 256)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:135.moment"
+ ],
+ [
+  8.0,
+  2,
+  "mul",
+  "float32",
+  "(8, 512, 257)",
+  "asking.py:102.part>asking.py:135.moment>model.py:829.rekey"
+ ],
+ [
+  8.0,
+  2,
+  "mul",
+  "float32",
+  "(8, 512, 256)",
+  "asking.py:102.part>asking.py:135.moment>model.py:829.rekey"
+ ],
+ [
+  8.0,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 512, 257)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:135.moment"
+ ],
+ [
+  8.0,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 512, 256)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:135.moment"
+ ],
+ [
+  7.8,
+  2,
+  "_to_copy",
+  "float32",
+  "(5184, 4, 7, 7)",
+  "model.py:99.periphery>model.py:114.forward><benchmark p1_losses>:18.p1_losses"
+ ],
+ [
+  7.7,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(64, 7848)",
+  ""
+ ],
+ [
+  7.7,
+  8,
+  "_to_copy",
+  "bfloat16",
+  "(1, 872, 9, 64)",
+  "<benchmark Motor.remember>:13.<lambda>><benchmark Motor.remember>:17.remember>motor.py:295.forward"
+ ],
+ [
+  7.6,
+  2,
+  "cat",
+  "float32",
+  "(8, 64, 81, 24)",
+  "model.py:1478.forward><benchmark p1_losses>:62.p1_losses><private trial>:102.p1"
+ ],
+ [
+  7.6,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 64, 81, 24)",
+  ""
+ ],
+ [
+  7.5,
+  2,
+  "mul",
+  "float32",
+  "(4, 72, 4, 95, 3, 3)",
+  "motor.py:43.__torch_function__>space.py:37.project>model.py:649.past_angles"
+ ],
+ [
+  6.9,
+  4,
+  "where",
+  "bfloat16",
+  "(8, 64, 9, 196)",
+  ""
+ ],
+ [
+  6.9,
+  2,
+  "sub",
+  "float32",
+  "(8, 64, 9, 196)",
+  "<benchmark p1_losses>:54.p1_losses><private trial>:102.p1>timing.py:361.run"
+ ],
+ [
+  6.9,
+  2,
+  "sub",
+  "float32",
+  "(512, 4, 21, 21)",
+  "model.py:110.sharp>model.py:116.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  6.9,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 64, 9, 196)",
+  "<benchmark p1_losses>:54.p1_losses><private trial>:102.p1>timing.py:361.run"
+ ],
+ [
+  6.9,
+  2,
+  "_to_copy",
+  "float32",
+  "(512, 4, 21, 21)",
+  "model.py:110.sharp>model.py:116.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  6.7,
+  2,
+  "cat",
+  "float32",
+  "(4, 72, 95, 32)",
+  "motor.py:43.__torch_function__>model.py:628._rotary>model.py:643.time_angles"
+ ],
+ [
+  6.7,
+  2,
+  "cat",
+  "float32",
+  "(4, 72, 95, 32)",
+  "motor.py:43.__torch_function__><benchmark Denoiser.embed>:13.embed>model.py:668.forward"
+ ],
+ [
+  6.7,
+  2,
+  "cat",
+  "float32",
+  "(1, 72, 4, 95, 32)",
+  "model.py:628._rotary>model.py:650.past_angles>model.py:660._places"
+ ],
+ [
+  6.7,
+  1,
+  "mul",
+  "float32",
+  "(1, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  6.7,
+  1,
+  "mul",
+  "float32",
+  "(1, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  6.7,
+  1,
+  "cat",
+  "float32",
+  "(1, 72, 95, 256)",
+  "<benchmark Denoiser.embed>:8.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  6.7,
+  1,
+  "cat",
+  "float32",
+  "(1, 72, 95, 256)",
+  "<benchmark Denoiser.embed>:8.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  6.7,
+  1,
+  "add",
+  "float32",
+  "(1, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  6.7,
+  1,
+  "add",
+  "float32",
+  "(1, 72, 95, 256)",
+  "model.py:613.head>model.py:681.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  6.5,
+  2,
+  "cat",
+  "float32",
+  "(8, 64, 9, 184)",
+  "model.py:1288.predict><benchmark p1_losses>:52.p1_losses><private trial>:102.p1"
+ ],
+ [
+  6.5,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 64, 9, 184)",
+  ""
+ ],
+ [
+  6.4,
+  2,
+  "add",
+  "bfloat16",
+  "(256, 6569)",
+  ""
+ ],
+ [
+  6.4,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(256, 6569)",
+  "model.py:329.percept_embed><benchmark p1_losses>:28.believe><benchmark p1_losses>:35.p1_losses"
+ ],
+ [
+  6.4,
+  1,
+  "add_",
+  "float32",
+  "(256, 6569)",
+  ""
+ ],
+ [
+  6.3,
+  2,
+  "cat",
+  "float32",
+  "(8, 809, 128)",
+  "asking.py:139.moment>model.py:249.past><benchmark p1_losses>:25.p1_losses"
+ ],
+ [
+  6.3,
+  2,
+  "cat",
+  "float32",
+  "(4, 72, 90, 32)",
+  "motor.py:43.__torch_function__><benchmark Denoiser.embed>:12.embed>model.py:668.forward"
+ ],
+ [
+  6.3,
+  2,
+  "add",
+  "float32",
+  "(8, 809, 128)",
+  ""
+ ],
+ [
+  5.8,
+  2,
+  "_to_copy",
+  "float32",
+  "(64, 63, 63, 3)",
+  "model.py:97.periphery>model.py:114.forward><benchmark p1_losses>:18.p1_losses"
+ ],
+ [
+  5.7,
+  2,
+  "sub",
+  "float32",
+  "(8, 72, 81, 16)",
+  "model.py:1151.shortcut_loss><benchmark p1_losses>:42.p1_losses><private trial>:102.p1"
+ ],
+ [
+  5.7,
+  2,
+  "mul",
+  "float32",
+  "(8, 72, 81, 16)",
+  "model.py:1151.shortcut_loss><benchmark p1_losses>:42.p1_losses><private trial>:102.p1"
+ ],
+ [
+  5.7,
+  2,
+  "cat",
+  "float32",
+  "(8, 72, 81, 16)",
+  "<benchmark p1_losses>:38.<genexpr>><benchmark p1_losses>:38.p1_losses><private trial>:102.p1"
+ ],
+ [
+  5.7,
+  2,
+  "cat",
+  "float32",
+  "(8, 72, 81, 16)",
+  "<benchmark p1_losses>:19.p1_losses><private trial>:102.p1>timing.py:361.run"
+ ],
+ [
+  5.7,
+  2,
+  "add",
+  "float32",
+  "(8, 72, 81, 16)",
+  "model.py:1143.<genexpr>>model.py:1143.shortcut_loss><benchmark p1_losses>:42.p1_losses"
+ ],
+ [
+  5.7,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 72, 81, 16)",
+  "model.py:1151.shortcut_loss><benchmark p1_losses>:42.p1_losses><private trial>:102.p1"
+ ],
+ [
+  5.7,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(512, 81, 36)",
+  "model.py:104.periphery>model.py:114.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  5.7,
+  1,
+  "add",
+  "float32",
+  "(1, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  5.7,
+  1,
+  "add",
+  "float32",
+  "(1, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  5.7,
+  1,
+  "_to_copy",
+  "float32",
+  "(1, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  5.7,
+  1,
+  "_to_copy",
+  "float32",
+  "(1, 72, 81, 256)",
+  "<benchmark Denoiser.embed>:7.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  5.6,
+  2,
+  "mul",
+  "float32",
+  "(3, 72, 4, 95, 3, 3)",
+  "space.py:37.project>model.py:649.past_angles>model.py:660._places"
+ ],
+ [
+  5.2,
+  2,
+  "mul",
+  "float32",
+  "(8, 297, 9, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  5.2,
+  2,
+  "add",
+  "float32",
+  "(8, 297, 9, 32)",
+  "asking.py:111.seen>asking.py:102.part>asking.py:146.thing"
+ ],
+ [
+  5.1,
+  4,
+  "clone",
+  "bfloat16",
+  "(4, 72, 9, 4, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:27.attend><benchmark Block.dense_time>:30.dense_time"
+ ],
+ [
+  5.1,
+  4,
+  "_to_copy",
+  "bfloat16",
+  "(16, 72, 9, 64)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:30.dense_time"
+ ],
+ [
+  5.1,
+  2,
+  "sum",
+  "float32",
+  "(8, 512, 81, 2, 1)",
+  "asking.py:30.unit>asking.py:111.seen>asking.py:102.part"
+ ],
+ [
+  5.1,
+  2,
+  "sub",
+  "float32",
+  "(8, 64, 81, 16)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:145.thing"
+ ],
+ [
+  5.1,
+  2,
+  "sub",
+  "float32",
+  "(41472, 16)",
+  "variants.py:127.stat>model.py:1026.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  5.1,
+  2,
+  "mul",
+  "float32",
+  "(8, 64, 81, 16)",
+  "asking.py:102.part>asking.py:145.thing>model.py:1033.run"
+ ],
+ [
+  5.1,
+  2,
+  "mul",
+  "float32",
+  "(512, 81, 16)",
+  "model.py:29.out_map>model.py:105.periphery>model.py:114.forward"
+ ],
+ [
+  5.1,
+  2,
+  "mul",
+  "float32",
+  "(512, 81, 16)",
+  ""
+ ],
+ [
+  5.1,
+  2,
+  "mul",
+  "float32",
+  "(4, 72, 9, 256)",
+  "motor.py:43.__torch_function__>model.py:613.head>model.py:681.forward"
+ ],
+ [
+  5.1,
+  2,
+  "index",
+  "float32",
+  "(8, 81, 1024)",
+  "<private trial>:103.p1>timing.py:361.run>timing.py:418.main"
+ ],
+ [
+  5.1,
+  2,
+  "index",
+  "float32",
+  "(8, 64, 81, 16)",
+  "model.py:818.append>model.py:1025.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  5.1,
+  2,
+  "index",
+  "float32",
+  "(8, 64, 81, 16)",
+  "model.py:1033.run><benchmark p1_losses>:41.p1_losses><private trial>:102.p1"
+ ],
+ [
+  5.1,
+  2,
+  "index",
+  "float32",
+  "(8, 64, 81, 16)",
+  "model.py:1026.run><benchmark p1_losses>:41.p1_losses><private trial>:102.p1"
+ ],
+ [
+  5.1,
+  2,
+  "index",
+  "float32",
+  "(4, 72, 9, 256)",
+  "motor.py:43.__torch_function__><benchmark Denoiser.embed>:8.embed>model.py:668.forward"
+ ],
+ [
+  5.1,
+  2,
+  "clone",
+  "float32",
+  "(8, 81, 1024)",
+  "<benchmark p1_losses>:20.p1_losses><private trial>:102.p1>timing.py:361.run"
+ ],
+ [
+  5.1,
+  2,
+  "add",
+  "float32",
+  "(8, 512, 81, 2, 1)",
+  "asking.py:30.unit>asking.py:111.seen>asking.py:102.part"
+ ],
+ [
+  5.1,
+  2,
+  "add",
+  "float32",
+  "(4, 72, 9, 256)",
+  "motor.py:43.__torch_function__>model.py:613.head>model.py:681.forward"
+ ],
+ [
+  5.1,
+  2,
+  "_to_copy",
+  "float32",
+  "(512, 81, 16)",
+  "model.py:29.out_map>model.py:105.periphery>model.py:114.forward"
+ ],
+ [
+  5.1,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 9, 256)",
+  "model.py:614.head>model.py:681.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  5.1,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 9, 256)",
+  ""
+ ],
+ [
+  5.0,
+  2,
+  "sum",
+  "float32",
+  "(8, 72, 4, 95, 3)",
+  "space.py:37.project>model.py:649.past_angles>model.py:660._places"
+ ],
+ [
+  5.0,
+  2,
+  "cat",
+  "float32",
+  "(3, 72, 95, 32)",
+  "model.py:628._rotary>model.py:643.time_angles>model.py:660._places"
+ ],
+ [
+  5.0,
+  2,
+  "add",
+  "float32",
+  "(8, 72, 4, 95, 3)",
+  "space.py:37.project>model.py:649.past_angles>model.py:660._places"
+ ],
+ [
+  4.7,
+  2,
+  "sub",
+  "float32",
+  "(8, 297, 257)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:135.moment"
+ ],
+ [
+  4.7,
+  2,
+  "mul",
+  "float32",
+  "(8, 297, 257)",
+  "asking.py:102.part>asking.py:135.moment>model.py:829.rekey"
+ ],
+ [
+  4.7,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 297, 257)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:135.moment"
+ ],
+ [
+  4.6,
+  2,
+  "sub",
+  "float32",
+  "(8, 297, 256)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:135.moment"
+ ],
+ [
+  4.6,
+  2,
+  "mul",
+  "float32",
+  "(8, 297, 256)",
+  "asking.py:102.part>asking.py:135.moment>model.py:829.rekey"
+ ],
+ [
+  4.6,
+  2,
+  "_to_copy",
+  "float32",
+  "(8, 297, 256)",
+  "asking.py:97.standard>asking.py:102.part>asking.py:135.moment"
+ ],
+ [
+  4.5,
+  2,
+  "add",
+  "float32",
+  "(8, 72, 4, 256)",
+  "<benchmark Denoiser.embed>:9.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  4.2,
+  4,
+  "where",
+  "bfloat16",
+  "(16, 72, 1, 475)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:30.dense_time"
+ ],
+ [
+  4.2,
+  4,
+  "where",
+  "bfloat16",
+  "(16, 72, 1, 475)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:29.dense_time"
+ ],
+ [
+  4.2,
+  2,
+  "zeros",
+  "float16",
+  "(8, 1073, 128)",
+  "model.py:825.rekey>model.py:1031.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  4.0,
+  2,
+  "zeros_like",
+  "float32",
+  "(2048, 256)",
+  "<benchmark Watcher.learn>:12.learn><private trial>:109.p1>timing.py:361.run"
+ ],
+ [
+  4.0,
+  2,
+  "cat",
+  "float32",
+  "(8, 512, 128)",
+  "asking.py:139.moment>model.py:829.rekey>model.py:1031.run"
+ ],
+ [
+  3.8,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 64, 81, 24)",
+  "model.py:1478.forward><benchmark p1_losses>:62.p1_losses><private trial>:102.p1"
+ ],
+ [
+  3.4,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(512, 4, 21, 21)",
+  "model.py:111.sharp>model.py:116.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  3.2,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 64, 9, 184)",
+  "model.py:1288.predict><benchmark p1_losses>:52.p1_losses><private trial>:102.p1"
+ ],
+ [
+  2.8,
+  2,
+  "add",
+  "bfloat16",
+  "(8, 72, 81, 16)",
+  ""
+ ],
+ [
+  2.8,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 81, 16)",
+  "<benchmark Denoiser.embed>:6.embed>model.py:668.forward>model.py:1147.shortcut_loss"
+ ],
+ [
+  2.8,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 81, 16)",
+  ""
+ ],
+ [
+  2.8,
+  1,
+  "index",
+  "bfloat16",
+  "(1, 72, 81, 256)",
+  "model.py:1155.<lambda>>model.py:1159.<genexpr>>model.py:1159.shortcut_loss"
+ ],
+ [
+  2.8,
+  1,
+  "_to_copy",
+  "bfloat16",
+  "(1, 72, 81, 256)",
+  "model.py:614.head>model.py:681.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  2.8,
+  1,
+  "_to_copy",
+  "bfloat16",
+  "(1, 72, 81, 256)",
+  "model.py:614.head>model.py:681.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  2.5,
+  2,
+  "copy_",
+  "float16",
+  "(8, 64, 81, 16)",
+  "model.py:818.append>model.py:1025.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  2.5,
+  2,
+  "_to_copy",
+  "float16",
+  "(8, 64, 81, 16)",
+  "model.py:815.<lambda>>model.py:818.append>model.py:1025.run"
+ ],
+ [
+  2.5,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(512, 81, 16)",
+  ""
+ ],
+ [
+  2.5,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(4, 72, 9, 256)",
+  "motor.py:43.__torch_function__>model.py:614.head>model.py:681.forward"
+ ],
+ [
+  2.5,
+  1,
+  "cat",
+  "float32",
+  "(3, 72, 95, 32)",
+  "<benchmark Denoiser.embed>:13.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  2.5,
+  1,
+  "cat",
+  "float32",
+  "(3, 72, 95, 32)",
+  "<benchmark Denoiser.embed>:13.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  2.4,
+  1,
+  "cat",
+  "float32",
+  "(3, 72, 90, 32)",
+  "<benchmark Denoiser.embed>:12.embed>model.py:668.forward>model.py:1166.shortcut_loss"
+ ],
+ [
+  2.4,
+  1,
+  "cat",
+  "float32",
+  "(3, 72, 90, 32)",
+  "<benchmark Denoiser.embed>:12.embed>model.py:668.forward>model.py:1162.shortcut_loss"
+ ],
+ [
+  2.2,
+  2,
+  "_to_copy",
+  "bfloat16",
+  "(8, 72, 4, 256)",
+  ""
+ ],
+ [
+  2.1,
+  4,
+  "clone",
+  "bool",
+  "(4, 4, 72, 1, 475)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:30.dense_time"
+ ],
+ [
+  2.1,
+  4,
+  "clone",
+  "bool",
+  "(4, 4, 72, 1, 475)",
+  "motor.py:43.__torch_function__><benchmark Block.dense_time>:26.attend><benchmark Block.dense_time>:29.dense_time"
+ ],
+ [
+  2.0,
+  2,
+  "copy_",
+  "float16",
+  "(8, 512, 128)",
+  "model.py:829.rekey>model.py:1031.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  2.0,
+  2,
+  "_to_copy",
+  "float16",
+  "(8, 512, 128)",
+  "model.py:829.rekey>model.py:1031.run><benchmark p1_losses>:41.p1_losses"
+ ],
+ [
+  2.0,
+  1,
+  "zeros_like",
+  "float32",
+  "(2048, 256)",
+  "motor.py:330.begin><private trial>:94.p1>timing.py:361.run"
+ ],
+ [
+  2.0,
+  1,
+  "mul",
+  "float32",
+  "(2048, 256)",
+  "motor.py:388.step><private trial>:120.p1>timing.py:361.run"
+ ],
+ [
+  1.9,
+  2,
+  "clone",
+  "uint8",
+  "(8, 8, 63, 63, 4)",
+  "model.py:96.periphery>model.py:114.forward><benchmark p1_losses>:18.p1_losses"
+ ],
+ [
+  1.9,
+  2,
+  "clone",
+  "uint8",
+  "(8, 8, 63, 63, 4)",
+  "model.py:115.forward><benchmark p1_losses>:18.p1_losses><private trial>:102.p1"
+ ],
+ [
+  1.9,
+  2,
+  "clone",
+  "uint8",
+  "(64, 9, 9, 4, 7, 7)",
+  "model.py:99.periphery>model.py:114.forward><benchmark p1_losses>:18.p1_losses"
+ ],
+ [
+  1.7,
+  2,
+  "index",
+  "uint8",
+  "(512, 21, 21, 4)",
+  "model.py:49.crop>model.py:116.forward><benchmark p1_losses>:16.p1_losses"
+ ],
+ [
+  1.7,
+  2,
+  "index",
+  "uint8",
+  "(512, 21, 21, 4)",
+  "model.py:49.crop><benchmark p1_losses>:50.p1_losses><private trial>:102.p1"
+ ],
+ [
+  1.7,
+  2,
+  "clone",
+  "uint8",
+  "(8, 64, 3, 3, 7, 7, 4)",
+  "model.py:56.cell_pixels><benchmark p1_losses>:50.p1_losses><private trial>:102.p1"
+ ]
+]

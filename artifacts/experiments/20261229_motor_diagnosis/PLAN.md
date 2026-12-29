@@ -141,3 +141,6 @@ Also read: the practice games of the last ten rounds (60 of each size, the same 
 window of the world's layers). A planner fed with its stored points is right in 97 to 100%.*
 
 **Prediction, before it is run:** a teacher that remembers walls for 4 steps scores about what the motor does, 13 to 20; one that remembers them for 16 steps, clearly more (over 20). If the first plays like the teacher (27), four frames of walls are enough in these mazes, and the motor's loss has another source.
+
+*Added at 13:15, once the small mazes were read (4 steps: 13.5; 16 steps: 26.5; both as predicted), before the large ones:* in the 24 large mazes the motor scored 15.5 [8.1, 24.2] and the teacher 73.4. If the same four frames explain it there, the teacher that remembers walls for 4 steps should score within the motor's
+interval, and the one that remembers 16 steps clearly over it. (Walls for 64 steps: 52 in December.)

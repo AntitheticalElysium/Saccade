@@ -17,7 +17,7 @@ def games(size, change):
     for path in OUT.glob(f"{change.replace(' ', '_')}-{size}-*.pt"):
         for k, g in enumerate(torch.load(path, weights_only=False), int(path.stem.split("-")[-1])):
             r, a, y = g["r"], g["a"], g["word"][:, 0]
-            out[k] = dict(score=r.sum(), stuck=stuck(a, g["geometry"][:, -6:-4]).mean(), spot=np.isin(a, (2, 3)).mean(), like=(g["p"].argmax(1) == y)[y < 6].mean(), late=r[len(r) // 2:].sum())
+            out[k] = dict(score=r.sum(), given=(g["p"].argmax(1) != a).mean(), stuck=stuck(a, g["geometry"][:, -6:-4]).mean(), spot=np.isin(a, (2, 3)).mean(), like=(g["p"].argmax(1) == y)[y < 6].mean(), late=r[len(r) // 2:].sum())
     return out
 
 
@@ -45,7 +45,7 @@ def main(size):
         mean = lambda n: 100 * np.mean([g[i][n] for i in k])
         print(f"{c:12s} {s.mean():5.1f} {ci(s):14s} gain {(s - b).mean():+5.1f} {ci(s - b):14s} {len(k)} mazes; better in {(s > b).sum()}, worse in {(s < b).sum()}; nothing in the second half in "
               f"{sum(g[i]['late'] == 0 for i in k)} (as it is: {sum(base[i]['late'] == 0 for i in k)}); stuck {mean('stuck'):.0f}% of its steps, turning on the spot {mean('spot'):.0f}%; "
-              f"its own choice is the teacher's in {mean('like'):.0f}%")
+              f"its own choice is the teacher's in {mean('like'):.0f}%; another command than its own is given in {mean('given'):.0f}%")
 
     def share(a, b):
         k = sorted(set(gain[a]) & set(gain[b]))
@@ -55,7 +55,7 @@ def main(size):
         d = np.percentile((y - x)[draw].mean(1), [2.5, 97.5])
         print(f"gain of `{a}` over gain of `{b}`: {x.mean() / y.mean():.2f} [{np.nanpercentile(r, 2.5):.2f}, {np.nanpercentile(r, 97.5):.2f}]; `{b}` - `{a}` = {(y - x).mean():+.1f} [{d[0]:.1f}, {d[1]:.1f}]")
 
-    for a, b in (("holds", "hidden"), ("holds 2 m", "hidden"), ("detours", "hidden"), ("no detours", "hidden")):
+    for a, b in (("holds", "hidden"), ("holds 2 m", "hidden"), ("detours", "hidden"), ("no detours", "hidden"), ("no detours", "detours")):
         if a in gain and b in gain:
             share(a, b)
 

@@ -5,6 +5,7 @@
     ~/.cache/sims/memory-maze-venv/bin/python in_memory.py read SIZE           # the simulator's Python, which has the teacher (nothing is simulated)
                                                       ... drawn SIZE           # could a lesson be answered from what it shows: 5,120 of the memories, drawn at random?
                                                       ... eight SIZE           # how many lessons hinge on a wall the motor no longer sees, for one command and for eight?
+                                                      ... first SIZE           # is it worse in its own games than on recorded walks, the first time it stands somewhere?
 
 Other planners are given the points of the present frame alone, or of the last 4, 16 or 64. Where they disagree with the first, remembering walls is what matters: with whom does the motor side?
 The shortest memory that finds the right command says how long ago the wall that decides was last seen.
@@ -59,6 +60,7 @@ def dump(size):
             y = np.where(np.isin(k, at), f["teach"].numpy()[k, goal].astype(int), 6)
             games.append(geometry(dict(a=a, y=y, known=f["noticed"].numpy()[k, goal] > 0, shown=f["shown"].numpy()[k, goal] > 0, goal=goal, xy=cam[:T + 1, :2],
                                        yaw=np.unwrap(np.arctan2(-rot[:, 1, 2], -rot[:, 0, 2]))[:T + 1]), L, objects))
+            games[-1]["stuck"][:] = False                                # (it isn't its own body)
             seen.append(x), maps.append((L, objects))
         save("watched", size, games, seen, maps)
 
@@ -209,5 +211,35 @@ def eight(size):
           f"(the 2nd {100 * d[:, 1].mean():.0f}%, the 4th {100 * d[:, 3].mean():.0f}%, the 8th {100 * d[:, 7].mean():.0f}%)")
 
 
+def first(size, bins=(0, 30, 60, 90, 120, 181)):
+    """Left or right where remembered walls decide, once per square and request: the first such moment of its first stay there (a trap is visited often because it is a trap). Recorded walks
+    are weighed to the same angles between the way and the thing's direction."""
+    sets = []
+    for what in ("walks", "games"):
+        K, out, d = over(spans, what, size)
+        g, rows, at = np.load(OUT / f"points-{what}-{size}.npz"), [], 0
+        for k, plans in enumerate(out):
+            T = plans.shape[1]
+            (p, f), a, y, off = plans[:2], d.a[at:at + T], d.y[at:at + T], d.off[at:at + T]
+            square, ask, seen, at = (g[f"{k}_eye"][:T, :2] / 2 + size / 2).astype(int), np.r_[0, np.cumsum(np.diff(g[f"{k}_goal"][:T].astype(int)) != 0)], {}, at + T
+            for t, place in enumerate(zip(ask.tolist(), *square.T.tolist())):
+                new, last = place not in seen, seen.get(place)
+                if new or last == (t - 1, True):                         # still in its first stay, and nothing counted yet
+                    count = p[t] >= 0 and y[t] < 6 and p[t] == y[t] and SIDE[p[t]] * SIDE[f[t]] < 0 and SIDE[a[t]] != 0
+                    if count:
+                        rows.append((k, SIDE[a[t]] == SIDE[p[t]], off[t]))
+                    seen[place] = (t, not count)
+        sets.append(np.array(rows, float))
+
+    def alike(w, g):
+        part = [((x[:, 2:] >= a) & (x[:, 2:] < b))[:, 0] for a, b in zip(bins, bins[1:]) for x in (w, g)]
+        return sum(j.mean() * w[i, 1].mean() for i, j in zip(part[::2], part[1::2]) if i.any())
+    W, G = sets
+    dice, some = np.random.default_rng(0), lambda x: np.concatenate([x[x[:, 0] == k] for k in dice.choice(np.unique(x[:, 0]), len(np.unique(x[:, 0])))])
+    gap = [g[:, 1].mean() - alike(w, g) for w, g in ((some(W), some(G)) for _ in range(3000))]
+    print(f"{size}x{size}, the first time in a square for this request, where remembered walls decide between left and right: the right side in {100 * G[:, 1].mean():.0f}% of its own games' moments ({len(G)}), "
+          f"in {100 * alike(W, G):.0f}% on recorded walks with the same angles ({len(W)}): {100 * (G[:, 1].mean() - alike(W, G)):+.0f} points {np.percentile(100 * np.array(gap), [2.5, 97.5]).round().astype(int).tolist()}")
+
+
 if __name__ == "__main__":
-    dict(dump=dump, read=read, drawn=drawn, eight=eight)[sys.argv[1]](int(sys.argv[2]))
+    dict(dump=dump, read=read, drawn=drawn, eight=eight, first=first)[sys.argv[1]](int(sys.argv[2]))

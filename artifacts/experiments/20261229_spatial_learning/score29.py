@@ -267,7 +267,8 @@ def report(domain, names, modes):
                 ]:
                     if k in a and k in b:
                         row[k] = result(a[k], b[k])
-    write("versus-" + domain + "-" + names[0], out)
+    if out:
+        write("versus-" + domain + "-" + names[0], out)
 
 
 if __name__ == "__main__":

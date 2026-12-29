@@ -1,0 +1,66 @@
+{
+ "label": "control",
+ "base": {
+  "power": 1,
+  "border": 0,
+  "scale": 0.01,
+  "lr": 0.0,
+  "base_rate": 1e-05,
+  "seed": 1381,
+  "visual": false,
+  "teach": false,
+  "mode": "local"
+ },
+ "arms": {
+  "drift": {},
+  "calm": {}
+ },
+ "spec": {
+  "shards": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "conditions": [
+   "good",
+   "poor",
+   "clean"
+  ],
+  "groups": 120,
+  "batch": 6,
+  "micro": 2,
+  "frames": 960,
+  "length": 64,
+  "order": 61093,
+  "measure": true,
+  "save_every": 2,
+  "control": {
+   "code": "43ff8ab6499cc927cd00680defd39a229f3318a226a4ca79e0a13f7d8b0df525",
+   "drift": "original sensor mix",
+   "calm": "repeat the clean recording"
+  }
+ },
+ "keep": [
+  40,
+  80
+ ],
+ "evaluation": {
+  "domain": "dev",
+  "batch": 2,
+  "draws": 4,
+  "modes": {
+   "main": [
+    "file",
+    "off",
+    "earlier"
+   ]
+  }
+ }
+}

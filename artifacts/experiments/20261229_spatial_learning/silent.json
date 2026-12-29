@@ -1,0 +1,80 @@
+{
+ "label": "silent",
+ "base": {
+  "power": 1,
+  "border": 0,
+  "scale": 0.01,
+  "lr": 0.001,
+  "base_rate": 1e-05,
+  "seed": 1381,
+  "mode": "local"
+ },
+ "arms": {
+  "integrated": {},
+  "period1": {},
+  "period2": {
+   "seed": 2227
+  }
+ },
+ "spec": {
+  "shards": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "conditions": [
+   "good",
+   "poor",
+   "clean"
+  ],
+  "groups": 120,
+  "batch": 6,
+  "micro": 2,
+  "frames": 960,
+  "length": 64,
+  "order": 61093,
+  "measure": true,
+  "save_every": 2
+ },
+ "keep": [
+  40,
+  80
+ ],
+ "evaluation": {
+  "domain": "dev",
+  "batch": 2,
+  "draws": 4,
+  "modes": {
+   "main": [
+    "full",
+    "weight",
+    "file",
+    "off",
+    "move",
+    "earlier"
+   ]
+  }
+ },
+ "inputs": {
+  "parent": "cd72c601da43802fda775b09b9d99de08503f623c98c86d6390b060f839e73e5",
+  "script": "0e107fad5049056ec8d63f3d93672d7d93a63feb0ca189b339a2abd1359a492a",
+  "attached": {
+   "integrated": "3017a0e95f0881b99f2dadea431287c06c5937ac3ae7c1cf75bd4cd37c2c48a1",
+   "period1": "2d99dd89fb3fb384af19c4dd526dc57a7a5577ab8479068c0065eac8df546c24",
+   "period2": "2262de84df7f309428785a90031716c3086a5fb4260a339083cf481dc5f33491"
+  },
+  "comparison": {
+   "positive29.py": "ae6c8d235565864b10dcb73b3af64b466ddf9b26be39942ec65ce534c6a6087c",
+   "metric29.py": "b66d83c2a471b608c7aee94c22e8f0e50bd79c423cd8611b2d679bd7b6b8da6c",
+   "frame29.py": "e439972336b9150e7ddbb3fb8329fa5c33582210f131dea24500c7835e700d5c",
+   "core29.py": "2e82fe73177a87f7d71fc629bf39ef554a4d3c7e728030a1d827250fd2aac84f"
+  }
+ }
+}

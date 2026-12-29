@@ -10,8 +10,17 @@ def check(now=False):
     global THEN
     if not GPU:
         return
-    if not now and time.monotonic() - THEN < 4.0:
+    if not now and time.monotonic() - THEN < 1.5:
         return
+    if (
+        subprocess.call(
+            ["systemctl", "--user", "is-active", "--quiet", "saccade-eight-commands.service"], timeout=6
+        )
+        == 0
+    ):
+        raise RuntimeError(
+            "The other scheduled experiment is starting. Reopen the preceding group when free."
+        )
     rows = subprocess.check_output(
         ["nvidia-smi", "--query-compute-apps=pid,used_memory,name", "--format=csv,noheader,nounits"],
         text=True,

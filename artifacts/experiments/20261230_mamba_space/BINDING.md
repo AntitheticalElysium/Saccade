@@ -7,3 +7,16 @@ Replay the very same pairs, observation tape, original commands and teacher-free
 Read the same post-percept public output and six private matrices. Apply the earlier ridge decoder definition without changing its regularization, treatment of angular axes, weights or source walks. Fit a diagnostic with the 404 pairs from 24 original DEV walks. Report equal-walk assignment accuracy, bootstrap intervals and controls on all eligible pairs from the independent prior probe set (1,381 questions across 83 walks). Validate the scoring and matrix extraction against checkpoint 5 and the raw earlier artifacts. The scorer has a true unordered pair of bearings supplied. Its most generous reading is additionally given the *difference between two histories*. Report separately what happens when each history is presented alone and how often both assignments are right. Significance on that easier contrast is still insufficient to demonstrate native recall. A failure says something about the tested read, not that every possible code lacks object information. There is no motor, steering or navigation result here.
 
 The earlier probes and this one did not use the released gaze policy. Do not equate their results with an eye intervention. Do not infer a deficit in the actual denoiser's ability to recall a place.
+
+## Result at all 25.6M frames
+
+[Implementation](identity30.py) · [Earlier score and replay check](identity_check.json) · [Terminal readings](identity_final.json). The earlier checker reproduced the full original checkpoint 5 statistics for this test and the rerun in two calibration mazes agreed with the saved projections to within 0.000000000001. The checkpoint-10 readings use the same selected pairs and uniform gaze, with the decoder fitted afresh to that checkpoint. Neither tested history supplies its label to Saccade.
+
+| Source | Given both histories | Grading the histories one at a time | Got both assignments right |
+|---|---:|---:|---:|
+| All recurrent matrices | 52.40% [47.10,57.49] | 50.10% [49.93,50.35] | 0.30% [0.03,0.77] |
+| Public activation | 50.32% [45.48,55.07] | 49.94% [49.83,50.00] | 0.04% [0.00,0.13] |
+
+There are two directions to assign, so a guess in a single history has a 50% chance. The histories are deliberately dependent. A decoder that makes the same choice in both will get exactly one right and miss the paired test every time. The primary score gives equal weight to each of the 83 walks across 1,381 questions. Only 41 of the 83 walks were above half using the most generous neural comparison (grouped sign flip p = .189). On the 815 questions where the observer's bearing changed substantially while both objects remained invisible, the paired matrix read beat a fixed earlier response by 6.1 points [−2.3,+14.4]. This remains unresolved.
+
+The test of location identity had a working content control in the [earlier simulations](../20261228_geometry_belief/RESULTS.md#1-what-the-frozen-world-already-represents). That control read the old views and positions using a separately trained recognizer. It was not a successful read of the original Mamba state. We cannot infer from these linear interventions that no higher-order binding exists, only that an accessible, reliable assignment was not found here, even after finishing the actual training run.

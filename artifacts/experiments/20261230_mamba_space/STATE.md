@@ -63,3 +63,40 @@ This matters for the claim of a **learned** spatial code. The [earlier random-we
 In AP1.6, the same strongest head retained about 69% after 64 steps and 1.2% after 768. That head is the second head in layer six in all three variants. There are many recurrent coefficients, but only one of the 24 heads directly holds a large proportion of a raw perturbation for 256 observations. This is not a measure of how much the network remembers. In particular, information can be copied up the layers, re-enter via memory or be amplified by the output, and it need not have been encoded in that head in the first place.
 
 **Specific follow-up set during the first state collection, before the full state readings.** A global linear probe of 98,304 coefficients is data limited. Repeat the signed and ordinary motion test and the two earlier dates on the 4,096 coefficients of that single long-lived component. Contrast with the same size component carrying the next greatest fraction on the same TRAIN panel (third head in layer two). The latter is not intended to isolate a pure time constant, since the input layers and signal also differ. The head choice is based only on observed transitions and a TRAIN-only perturbation, not the direction or availability of the target. Use the same walk splits, standardization, criterion and controls. Interpret as a localization diagnostic, never a claim of causal readout.
+
+## Reading the actual six matrices
+
+[Extraction](private30.py) · [Linear readout](linear30.py) · [Old-to-old measurement](twodates30.py). The 12 requested state snapshots were physically stopped after the percept, before the outgoing command. Across each of these three models, extracting the shortened computation agreed with the corresponding outputs exactly. The largest relative rounding error on the private matrices was below 0.00021 in norm. The unmodified model was trained with accurate geometry. Asking it about corrupted signals is a transfer check.
+
+### Motion and drift differ
+
+In this table every item uses **the same 12 times per walk** and 96 DEV walks. The first three numbers are error in meters in estimating the actual displacement, for three lags, on severe drift. The last two are the error in centimeters **after applying the decoded correction to the reported displacement** at lag 256. Zero corrective information leaves 44.83 and 132.32 cm. A reader with no motion information can still minimize average error by guessing a typical movement. A motion measurement on this instrument beats a blind guess by a very wide margin.
+
+| What the reader sees | Physical 16 | Physical 64 | Physical 256 | Corrected mild | Corrected severe |
+|---|---:|---:|---:|---:|---:|
+| Mean movement only, no correction | 3.27 | 10.40 | 10.57 | 44.83 | 132.32 |
+| Fresh AP1.6 activation | 3.16 | 10.42 | 10.60 | 44.8 | 132.3 |
+| Public AP1.6 | 2.57 | 10.02 | 10.59 | 44.8 | 132.3 |
+| Private AP1.6 | 1.31 | 9.15 | 10.51 | 44.8 | 132.3 |
+| Private, direct continuation | 1.25 | 9.15 | 10.51 | 44.8 | 132.3 |
+| Private, combined continuation | 1.25 | 9.13 | 10.50 | 44.8 | 132.3 |
+| Active coefficients, same continuation | 3.21 | 10.32 | 10.65 | 33.29 | 110.04 |
+| Actual measured path | 0.22 | 0.57 | 1.32 | 44.83 | 132.32 |
+
+[Parent](ridge_parent.json) · [Direct](ridge_direct.json) · [Combined](ridge_joint.json). The 256-step neural correction probes of the individual matrices selected the strongest regularization. A reader trained on all six concatenated matrices has about 98,000 inputs for 8,640 paired training examples from only 240 walks. That is a difficult statistical problem. We check smaller components separately. It would be wrong to conclude there was no information simply because these readers went close to the mean. As a positive control, a linear reader of the combined model's 48-coefficient estimate can recover a large useful correction under the same conditions. It is much less helpful for estimating what the trajectory looked like without access to the motion measurement.
+
+There **is** a signature of the instrument in the matrices. Subtract the state on a copy of the very same walk with accurate movement and estimate the correction from the difference. At lag 16 in AP1.6 the severe movement error falls from 22.4 to 14.7 cm. At lag 256 in the direct continuation this saves about 2.0 and 3.3 cm in mild and severe drift. The counterfactual copy contains the very information we wish the agent could infer. It is never available to the actual model and says little about whether the needed factor is accessible on any single walk.
+
+### Fitting the very same earlier displacement again, 64 and 256 steps later
+
+Mean absolute distance error in cm, severe drift, cameras 192 steps apart, the more recent one already 64 steps old at the first question. The movement difference uses a fresh view of the state each time. No update at all would leave about 69.9 cm of error. A single shift or rotation of the observer cannot improve this score.
+
+| Source | Initial | 64 later | 256 later |
+|---|---:|---:|---:|
+| [Private, AP1.6](twodates_parent.json) | 69.88 | 69.96 | 70.42 |
+| [Private, direct continuation](twodates_direct.json) | 69.88 | 69.92 | 70.10 |
+| [Private, combined continuation](twodates_joint.json) | 69.87 | 69.92 | 70.11 |
+| Combined, fitted linear read of the active coefficients | 57.90 | 58.39 | 58.67 |
+| Combined, native estimate | 59.03 | 60.15 | 58.59 |
+
+The native reading is much better than the original measurement. The change after the first question is −0.45 [−2.23,+1.35] cm. Mild drift gave 18.19 → 17.52 cm with change −0.66 [−1.61,+0.26] cm. Both are consistent with keeping the original improvement. Neither shows reliable additional improvement. The general private state gives some information about a typical inter-camera distance. Even though its distance estimate did better than a constant, exchanging the private history between same-sized worlds usually changed little on this task. Knowing a distance typical of the layout class, knowing the particular place, and knowing the **correction** required for this visit are separate.

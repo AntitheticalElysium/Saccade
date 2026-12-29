@@ -1,0 +1,22 @@
+# A better spatial read at the expense of prediction elsewhere?
+
+**After all six original fits and their original parent.** [First matched results](factorial_study.json). The combined model reduced long-return error under mild drift by 52.94%, but on accurate movement lost 33.67% [25.23,43.88]. The local fit lost 22.29% [15.89,30.09]. Every continuation lost more than half again as much on next-reward log loss, including the one with both new teaching paths blocked. On the 96,000 actual transitions with accurate movement the original loss is .001349 nat, the blocked continuation .002757, the combined model .002963. There are only 843 positive steps. The relative comparison alone is insufficient.
+
+The blocked model is a control for **teaching**. It has a trained input of the comparison channels to Mamba and a fixed initial discount of the read. It is not a continued version of the original system without those changes. The following diagnostics are added to explain the failure of the guard. Do not change the 5% decision threshold.
+
+## Where is the harm?
+
+Reconstruct the one-step cost by world, paid steps, unpaid steps, contact and episode time. Check the actual correct and incorrect first contacts in the recorded walks against the previous judge. Include how much of the change in nats is accounted for by rare outliers, and whether the first step after a training boundary is problematic. When only the probability assigned to the realized class is available, do not infer the distribution over unused bins. Repeat on controlled real histories while recording the exact probability assigned to reward 1 and the residual probability assigned to other bins. Reproduce the prior stored cost first. Contrast the parent, first-screen joint, local and blocked networks with and without the learned input at the **first** of the three rounds, changing nothing else. In addition, feed this learned input to the parent. No supervised navigation action enters.
+
+## Separate continued training from the spatial work
+
+A plain continuation has no spatial correction, no attenuation of the original spatial read, no comparison message to Mamba, and no additional losses. Give the same recurrent and frozen weights the same optimizer treatment as in the six main fits. Use the original order. First reproduce the original losses and Mamba learning. One version sees the same stable, mild and severe trajectories as in the study. In a second, the original reliable movement is intact on every walk, including the two repeats. This tests the aggregate cost of teaching on impaired movement. It does not separate increased diversity of measurements from the introduction of drift. The same repeated agent frames remain. The controls are about fine-tuning under this particular optimizer and partial freeze. Neither is training again from scratch.
+
+## A necessary practical control
+
+The local update does not require a new general belief or new weights for the original world. At the **unmodified** AP1.6 checkpoint, run the learned local spatial state without its comparison message entering Mamba, leaving the gaze fixed for the primary comparison. Compare both local observers already available.
+
+1. The integrated local version trained with the image derivative and measured displacement. Here only its new spatial head transfers.
+2. The two development observers trained on the identical movement tapes, seeds 1381 and 2227, with the same temporal metric, clipping and teacher, no Mamba, and no image loss. Use the fitted weights without modification except expressing their change of phase basis. Check against their original computation.
+
+This tests whether a separate spatial part of belief can solve the practical problem without introducing the observed neural drift. It cannot show that Mamba understands the geometry or that a different actor uses it. The raw one-step outcome probabilities must be unchanged. Withhold displacement and remove the entire spatial read on the **same** history as well. Compare with the parent using ordinary, recent, long, accurate and event measurements as in the original judgment. Keep the earlier, separately calibrated estimate. Require benefit over simple attenuation on the primary impaired instrument and the previously specified guard. A candidate that passes this more favorable comparison would still need to survive the different sensor faults and a new early-training check. Include no calibration based on DEV and no change to the original runs.

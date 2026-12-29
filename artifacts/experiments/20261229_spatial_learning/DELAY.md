@@ -19,3 +19,20 @@ This is an exact derivative on a **restricted** path. It differentiates the evid
 3. Judge by a reduction in the joint fit's **accurate-motion** long-return penalty, measured on identical walks under the two policies' individual histories. To favor the change, require the entire paired interval below the joint error under accurate motion, and less than 5% additional error at both drift levels. Also preserve the original clean guard against the parent, rewards and ordinary-frame checks before discussing any adoption. If the issue is delayed confidence, the shift in behavior should be strongest under the confidence intervention. A change to calibration alone cannot establish an improvement to spatial understanding.
 
 One alternative after this test, where the cost of storing traces is excessive, would be to compute uncertainties on demand from the existing recordings. Recomputing the forward under new weights is a different experiment, so it is not included in this contrast.
+
+### Local checks first
+
+The derivative of the sum of old detached weight copies agrees with the local calculation to 4 parts in 10¹⁶ in double precision and 2.4 parts in 10⁷ in single precision, including a case where each past block had different weights. A signed pulse affecting only one interval also matches. [Algebra](eligible29.py) · [Errors](eligibility_math.json). The [real two-block comparison](delayed_exact.py) on the processor compared three paths through AP1.6, using the actual forward terms, scalar gradients and optimizer. Ordinary truncation, local traces and a real graph through a copy of the earlier parameters agreed bitwise on the forward terms, Mamba gradients and all other parameters before applying the first changed update. The corrected gradient differed from the literal one by 7.8 × 10⁻⁸. [Exactness](delayed_exact_cpu.json) · [Group restart](delayed_resume_cpu.json).
+
+[Second fit of the development control](local_delay.py), with the extra gradient to the scalar confidence emissions only. Identical settings, source digests and exposures. The long comparisons are older than 64 steps on 24 TRAIN 20 walks. These fits omit the general belief and visual teaching entirely.
+
+| Position error in cm | Seed | Ordinary truncation | Credit across 64-step boundaries |
+|---|---:|---:|---:|
+| Accurate | 1381 | 1.00 | 0.68 |
+| Accurate | 2227 | 0.94 | 0.62 |
+| Mild drift | 1381 | 33.87 | 34.79 |
+| Mild drift | 2227 | 33.91 | 34.20 |
+| Severe drift | 1381 | 132.47 | 135.44 |
+| Severe drift | 2227 | 132.19 | 136.28 |
+
+The small improvement on accurate motion consistently came with a loss under drift. The intended 95% coverage for mild motion actually *fell* from 82.2% to 71.1% for seed 1381 and from 89.5% to 88.8% for seed 2227. [1381](period_owed_1381.json) · [2227](period_owed_2227.json) · [Original estimators](DEVELOPMENT.md). This is reason to test the net effect under the actual losses if the missing-gradient criterion holds. It cannot justify a change to Saccade.

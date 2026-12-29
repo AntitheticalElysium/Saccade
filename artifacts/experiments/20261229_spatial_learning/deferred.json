@@ -1,0 +1,109 @@
+{
+ "label": "deferred",
+ "base": {
+  "power": 1,
+  "border": 0,
+  "scale": 0.01,
+  "lr": 0.001,
+  "base_rate": 1e-05,
+  "seed": 1381
+ },
+ "arms": {
+  "joint": {}
+ },
+ "spec": {
+  "shards": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "conditions": [
+   "good",
+   "poor",
+   "clean"
+  ],
+  "groups": 120,
+  "batch": 6,
+  "micro": 2,
+  "frames": 960,
+  "length": 64,
+  "order": 61093,
+  "measure": true,
+  "save_every": 2,
+  "confidence_traces": {
+   "delay29.py": "cedd720ce7975ffa77234cf295d06b031ad51aafbfb9049bd6421d312d839d57",
+   "eligible29.py": "56cfb2117910601696434d2d269308f4b7960303e0ee5e86a904b27a3f8ea514"
+  }
+ },
+ "keep": [
+  40,
+  80
+ ],
+ "evaluation": {
+  "domain": "dev",
+  "batch": 2,
+  "draws": 4,
+  "modes": {
+   "main": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "earlier"
+   ],
+   "parent": [
+    "file",
+    "off",
+    "earlier"
+   ],
+   "joint": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "move",
+    "deny",
+    "other",
+    "mismatch",
+    "now",
+    "no_chunks",
+    "no_moments",
+    "other_chunks",
+    "fresh",
+    "earlier"
+   ],
+   "direct": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "deny",
+    "now",
+    "no_chunks",
+    "no_moments",
+    "other_chunks",
+    "fresh",
+    "earlier"
+   ],
+   "scene": [
+    "full",
+    "weight",
+    "off",
+    "file",
+    "move",
+    "deny",
+    "mismatch",
+    "now",
+    "no_chunks",
+    "earlier"
+   ]
+  }
+ }
+}

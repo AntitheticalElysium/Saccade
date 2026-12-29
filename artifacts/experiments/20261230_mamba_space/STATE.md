@@ -100,3 +100,25 @@ Mean absolute distance error in cm, severe drift, cameras 192 steps apart, the m
 | Combined, native estimate | 59.03 | 60.15 | 58.59 |
 
 The native reading is much better than the original measurement. The change after the first question is −0.45 [−2.23,+1.35] cm. Mild drift gave 18.19 → 17.52 cm with change −0.66 [−1.61,+0.26] cm. Both are consistent with keeping the original improvement. Neither shows reliable additional improvement. The general private state gives some information about a typical inter-camera distance. Even though its distance estimate did better than a constant, exchanging the private history between same-sized worlds usually changed little on this task. Knowing a distance typical of the layout class, knowing the particular place, and knowing the **correction** required for this visit are separate.
+
+### Replacing the recurrent weights changed what I infer from the trace
+
+[Control](reservoir30.py) · [Weights](reservoir_check.json) · [Fresh mixers](ridge_reservoir.json) · [Two older dates](twodates_reservoir.json) · [Paired comparisons](matrix_comparison.json).
+
+For severe drift the private AP1.6 matrices improved over a state reset at every observation by 1.85 [1.77,1.93] m at 16 steps and 1.26 [0.99,1.53] m at 64 steps. At 256 steps it was 0.09 [−0.11,0.28] m. The experimenter's ability to read some previous movement is real. What did **learning** contribute?
+
+I repeated the read with the trained incoming sensory network and surrounding world intact but all six mixer weights replaced by those of a new model. The inputs to the agent were identical. All subsequent changes in its neural activations and recollections were allowed. The new diagnostic was fitted under the identical protocol.
+
+| Lag | Private AP1.6 | Private with fresh mixers | Trained minus fresh-weight error |
+|---|---:|---:|---:|
+| 16 | 1.31 m | 1.02 m | +0.29 [0.25,0.33] m |
+| 64 | 9.15 | 8.24 | +0.91 [0.70,1.12] m |
+| 256 | 10.51 | 10.24 | +0.27 [0.09,0.44] m |
+
+The fresh-weight state also lacked a useful signed correction. Score relative to a reset state and ability to read old motion from activations do **not** suffice to claim that learning created a map. Changing the mixer weights may expose features more readily to a linear decoder, and it changes the states seen by the later inputs. The result does not rank the two agents as world models. This is a single replacement draw.
+
+### Reading the most persistent head alone
+
+The head selected purely by its passive time constant did **not** provide the needed correction. In the original parent, with severe drift, estimated physical displacement errors at 16, 64 and 256 steps were 3.03, 10.11 and 10.63 m in that head. The runner-up in layer two gave 2.15, 9.52 and 10.80 m. Neither resolved the 132.32 cm motion discrepancy over 256 steps (132.33 and 132.30 cm after correction) or the 69.9 cm discrepancy between two old cameras. The same two slots after either continuation also gave essentially zero useful correction. This argues against mistaking capacity to retain a persistent quantity for a developed metric and against attributing the global null solely to the number of coefficients in the global read. It does not test nonlinear codes or all possible head combinations.
+
+[Component protocol](component30.py) · [Trained parent](component_parent.json) · [Fresh replacement](component_reservoir.json) · [Direct](component_direct.json) · [Combined](component_joint.json) · [Paired measurements](matrix_comparison_heads.json)

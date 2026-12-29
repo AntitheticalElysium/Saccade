@@ -120,3 +120,16 @@ run_spatial_gpu teaching30.py test
 The first intervention changes the comparison *before* a neural read. On the structured baseline it also withholds the direct measurement and its gain. Each of the 16 isolated models here reproduced the trajectory up through each relevant held observation. The paired coordinate integration and access interfaces are pinned to the [implementation](interface30.py). [Two access tests](bridge_check.json) and [the matching coordinate test](conventions.json) use nonzero test weights and also verify silence and equality at initialization. The [teaching gradient check](teaching_check.json) deliberately perturbs an untrained head. Its values are a check on switching, not measurements on trained agents.
 
 To reproduce the pressure readings of fitted controls, give the family and names, e.g. `run_spatial_gpu teaching30.py restart warm reset large`. The score scripts enforce source identity and replicate prior array hashes and sample counts, without writing to the training package.
+
+## Controls for what is in the state
+
+```sh
+run_spatial_gpu reservoir30.py
+run_spatial_gpu component30.py parent direct joint reservoir
+"$p" "$m/measured30.py" parent direct joint reservoir
+"$p" "$m/measured30.py" parent direct joint reservoir --heads
+"$p" "$m/identity30.py" check
+"$p" "$m/identity30.py" all
+```
+
+The identity test requires the two existing paired material directories and the already tested checkpoints and answers of the [earlier experiment](../20261228_geometry_belief/REPRODUCE.md). Its CPU interpreter cannot be mixed with the live GPU model. A separate script calls the earlier CPU implementation and verifies the exact intended package before any new result. It uses the old commands and looks throughout. The comparison mixes no new assignments into training.

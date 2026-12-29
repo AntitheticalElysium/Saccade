@@ -8,6 +8,7 @@ from base29 import M, SP, torch, world, live, RUN, HERE, record, save, sha, CK, 
 import spatial29 as geo
 
 assert not GPU
+sys.path.insert(0,str(HERE.parent/"20261228_geometry_belief"))
 import terminal as T
 
 SIZES = (0.0, 0.06, 0.25, 1.0)

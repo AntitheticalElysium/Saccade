@@ -99,6 +99,8 @@ def trainable(arm, device=DEV):
     # Recompute activations only in the training pass. Dropout is absent.
     model.denoiser.train(bool(GPU))
     model.denoiser.place.fields.watching = False
+    # Frozen shared keys need no per-asker gradient accounting. Their ordinary global observer tries to register a gradient on frozen leaves.
+    model.denoiser.place.fields.asked_by = lambda who: nullcontext()
     model.harmoniser.eval()
     head = B.Estimate(arm.mode).to(device)
     opt = torch.optim.AdamW(model.param_groups(), lr=cfg["optimizer"]["lr"])

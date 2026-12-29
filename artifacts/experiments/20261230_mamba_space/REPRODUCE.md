@@ -133,3 +133,21 @@ run_spatial_gpu component30.py parent direct joint reservoir
 ```
 
 The identity test requires the two existing paired material directories and the already tested checkpoints and answers of the [earlier experiment](../20261228_geometry_belief/REPRODUCE.md). Its CPU interpreter cannot be mixed with the live GPU model. A separate script calls the earlier CPU implementation and verifies the exact intended package before any new result. It uses the old commands and looks throughout. The comparison mixes no new assignments into training.
+
+## Restart and the equal-exposure test
+
+```sh
+# For each current arm after its GPU read use the matching grade command
+"$p" "$m/readset30.py" restart
+"$p" "$m/direction30.py" study-direct study-joint study-local
+"$p" "$m/dose30.py" test
+run_spatial_gpu dose30.py test
+run_spatial_gpu dose30.py fit
+run_spatial_gpu teaching30.py restart warm reset large
+run_spatial_gpu combined_gradient30.py restart warm reset large
+run_spatial_gpu both30.py study
+"$p" "$m/both30.py" grade
+"$p" "$m/study_figure.py"
+```
+
+The shared audit tool first checks the complete schedule and all per-walk source digests, then compares all eligible peers, with the same estimates used for the direction check. Only paired errors with the same units enter the comparisons. The figure uses the isolated model's results, and the scripts use no on-device data beyond the saved reports when drawing.

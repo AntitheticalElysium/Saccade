@@ -1,0 +1,55 @@
+{
+ "label": "phases",
+ "base": {
+  "power": 1,
+  "border": 0,
+  "scale": 0.01,
+  "lr": 0.001,
+  "base_rate": 0.0001,
+  "seed": 1381,
+  "mode": "direct",
+  "ramp": 96
+ },
+ "arms": {
+  "percept": {
+   "start": "fresh",
+   "interface": "serial"
+  },
+  "measurement": {
+   "start": "fresh",
+   "interface": "serial"
+  }
+ },
+ "spec": {
+  "shards": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "conditions": [
+   "good",
+   "poor",
+   "clean"
+  ],
+  "groups": 120,
+  "batch": 6,
+  "micro": 2,
+  "frames": 960,
+  "length": 64,
+  "order": 61093,
+  "measure": false,
+  "save_every": 4,
+  "phases": "75a73d60287fac9f436db0d068a878a1a9e0b3850fb26173d863869ced372616"
+ },
+ "keep": [
+  40,
+  80
+ ]
+}

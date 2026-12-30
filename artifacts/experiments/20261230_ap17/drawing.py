@@ -54,7 +54,7 @@ def sample(f,rows,index,n,draws,gen,old):
     # One whole moment + n dates' cells sampled uniformly without replacement by strata.
     patch=torch.arange(n+1,device=index.device)>0
     p=patch.view(1,1,-1).expand(b,m,-1)
-    cell=F.pad(((torch.rand((b,m,n),device=index.device,generator=gen)+ids(n,index))*81/n).long(),(1,0))
+    cell=F.pad(((torch.rand((b,m,n),device=index.device,generator=gen)+ids(n,index))*81/n).long().clamp_max(80),(1,0))
     j=index[:,:,None].expand_as(cell).flatten(1)
     keys,raw=encode(f,rows,j,cell.flatten(1),p.flatten(1),with_notes=old)
     z=ids(b,index)[:,None]

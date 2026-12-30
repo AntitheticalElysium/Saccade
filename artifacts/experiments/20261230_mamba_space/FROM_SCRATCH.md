@@ -48,3 +48,18 @@ Logged training time including measurement and save overhead was about 175 and 1
 To check the route from Mamba to the spatial answer, keep the ordinary image and motion sequence and alter only what the spatial calculation is allowed to use from general belief. At 7,200 updates and severe drift, the difference in 256-step position error with the intact model vs suppressing its general neural input was +0.18 [−0.11,+0.47] cm. Suppressing all but the current neural input and the sensory record gave +0.41 [−0.08,+0.91] cm in that comparison. Both are small relative to the **26.30 cm** saved by the complete spatial estimate over the unadjusted path. Omitting the three moment reads within each block changed error by about 0.05 cm. The mild comparison against zero general input was +0.27 [0.11,0.42] cm. On clean motion the direction changed, with small benefits of the intact model. [Full matched interventions](effects_development-youngjoint.json).
 
 This rules out the inference that the large motion gain must have been supplied by general neural history. The learned sensory comparison and its persistent 48 coordinates remain available in these tests. The shared Mamba could still shape what is learned, especially the decoding of past images or reliability. The control does not remove all of Mamba from Saccade. The [two old sites](REPEAT.md) and [effect of the newer measurements](DEEPER.md) need their own tests.
+
+## Put every spatial answer into the same visual world
+
+[Common-receiver code](recipient30.py) · [Mild](common_development_good.json) · [Severe](common_development_poor.json) · [Accurate](common_development_clean.json). I inserted just the displacement fields at the final questions of the *original AP1.6*. The original forecasts, old cameras, old visual codes, uncertainty, periphery, context history, gaze, sampling noise and all other computations remain identical on the paired questions. The pass without a shift uses the same constant contribution of 0.000337734 per step as all ten transferred estimates. The no-spatial-read and untouched file controls reproduced the corresponding saved screens exactly.
+
+| Position estimate transferred | Error change vs zero shift, mild | Severe | Accurate |
+|---|---:|---:|---:|
+| Direct, 1,800 | −0.14% [−1.42,+0.99] | +0.63% [−0.23,+1.52] | +1.46% [+0.45,+2.61] |
+| Structured, 1,800 | −6.27% [−8.09,−4.53] | −5.74% [−7.69,−3.82] | +0.30% [−0.04,+0.67] |
+| Direct, 7,200 | +0.30% [−0.59,+1.23] | −0.43% [−1.22,+0.38] | +1.46% [+0.39,+2.61] |
+| Structured, 7,200 | −7.01% [−9.23,−4.84] | −6.82% [−9.07,−4.65] | +0.05% [−0.16,+0.27] |
+
+Using the structured answers at 7,200 also lowered ordinary error by 4.64% under mild drift and 3.61% under severe drift. Accurate ordinary error changed by +0.13% [−0.01,+0.31]. The fact that an independent visual learner can use these shifts is evidence for the quality of the corrections. This is not a statement that a complete new model beats the old one in ordinary play.
+
+**Why keep both comparisons?** With severe drift, the original AP1.6's returning-patch error multiplied by 1,000 falls from 164.97 to 63.74 just from applying a constant uncertainty rule. The learned direct shift produces 63.46. The learned structured shift gives 59.39. With accurate movement the same constant uncertainty changes 14.33 to 34.83, and adding the structured shift gives 34.84. It would be a serious misreading to credit the full 164.97 → 59.39 to positional correction, or to recommend this constant uncertainty for deployment. It isolates an effect that is otherwise easy to miss.

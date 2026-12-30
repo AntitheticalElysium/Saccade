@@ -31,3 +31,17 @@ Measure the same signal in the context of what the next mixer actually sees, usi
 ### Evolution
 
 [Inherited](incoming_age_restart-warm.json) · [Reset](incoming_age_restart-reset.json) · [Doubled](incoming_age_restart-large.json) · [New world](incoming_age_development-young.json). On the same sensor tape, in the fresh belief within the mature world, input RMS grew from 0.56 at update 600 to 8.13 at update 1,200 and 38.85 at update 1,800. The leading direction accounted for 92.4%, 94.9% and 99.2% of centered variance respectively. On inherited weights the corresponding fractions were 54.5%, 94.0% and 99.1%. With an entirely new world they were 57.2%, 72.5%, 67.7% and 66.6% at updates 1,800, 3,600, 5,400 and 7,200. The fresh sensory world clearly changes how this input is used. The direct estimate still failed to correct movement. Neither the presence of a narrow signal nor a larger number of directions by itself accounts for performance.
+
+### At the mixer itself
+
+I checked the projection from the actual GPU pass directly at the affected mixer. On 24 TRAIN-20 walks the added signal plus the unmodified input exactly reproduced the percept token presented to the fourth mixer. Interleaved action tokens did not change at that point.
+
+| Model | Median size of added signal / size of earlier residual | Median change after normalization / original magnitude of full normalized input |
+|---|---:|---:|
+| [Inherited](residual_restart-warm.json) | 0.43 | 0.43 |
+| [Fresh Mamba, mature world](residual_restart-reset.json) | 0.55 | 0.53 |
+| [Doubled](residual_restart-large.json) | 0.36 | 0.36 |
+| [New world, direct](residual_development-young.json) | 0.35 | 0.33 |
+| [New world, structured](residual_development-youngjoint.json) | 0.36 | 0.35 |
+
+In the full structured world the measurement's RMS was 8.59, with 74.8% of centered variance on the first axis and effective rank 2.46 [before entry](input_development-youngjoint.json). The fully new worlds' input magnitudes relative to the stream are similar. The newly added vectors do not simply disappear on normalization. These are comparisons against omitting the entire added vector. They do not demonstrate that changing one directional feature meaningfully steers the network.

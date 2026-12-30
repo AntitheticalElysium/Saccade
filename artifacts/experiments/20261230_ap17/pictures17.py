@@ -6,7 +6,12 @@ forecast as the intact agent. Neither intervention receives the movement into th
 """
 from startup import *
 import time
-import judge as J
+from importlib.util import spec_from_file_location,module_from_spec
+# Loader dependencies have several different modules named judge. Select this source by path.
+spec=spec_from_file_location("ap16_picture_judge",EX/"20261225_grown_together/judge.py")
+J=module_from_spec(spec)
+spec.loader.exec_module(J)
+assert J.M is M and J.TR is TR and J.D is D
 import replay17 as R
 import selection17 as SEL
 import world17 as W
@@ -228,34 +233,40 @@ class Grader:
 
 @torch.no_grad()
 def parent_batch(net,cfg,eps,reader,g,check=False):
-    """Vectorisation over independent queries. Compare the first combined group to the literal AP1.6 scorer."""
+    """Use the original draw exactly. A read-only hook also collects predicted lighting."""
     e=eps[0]
     w,st=J.life(net,cfg,eps,[0,e.shard,e.slot])
     at,lab=frames()[g]
     c=w["c"]
     rows=[]
-    for i in range(0,len(at),4):
-        times=at[i:i+4]
+    for i in range(len(at)):
+        times=at[i:i+1]
         stamp=torch.as_tensor(times,device=DEV)
         ids9=stamp[:,None]+ids(9,stamp)[None]-8
-        sel=lambda z:z[0,ids9]
-        x0=tuple(sel(z) for z in w["P"].parts())
-        z,code=noise(times,x0)
-        blank=np.full(lab[i:i+4].shape,-1)
-        row,target=item(reader,x0,c["frames"][0,stamp],np.full(len(stamp),g),times,lab[i:i+4],blank,blank)
-        take=lambda z:repeat(sel(z))
-        mem=net.belief.memory(take(w["before"])),repeat(w["record"][0,ids9.cpu()].to(DEV))
-        prev,fix,episode,valid,pos,world=(take(c[key]) for key in ("prev_action","fixation","episode","valid","position","world"))
-        if check and i==0:
+        x0=tuple(z[0,ids9] for z in w["P"].parts())
+        blank=np.full(lab[i:i+1].shape,-1)
+        row,target=item(reader,x0,c["frames"][0,stamp],np.full(len(stamp),g),times,lab[i:i+1],blank,blank)
+        outputs=[]
+        verify=check and i==0
+        if verify:
+            z,code=noise(times,x0)
+        def capture(_,inputs,out):
+            if verify:
+                for local,official in zip(z,inputs[0],strict=True):
+                    assert torch.equal(local,official)
+                assert torch.equal(code,inputs[1])
+            outputs.append(out)
+        hook=net.denoiser.register_forward_hook(capture)
+        try:
             literal=J.draw(net,cfg,w,st,int(times[0]))
-        for j,(name,who) in enumerate((("own",world),("none",torch.full_like(world,-1)))):
-            run=M.PlaceRun(net.denoiser.place,st,torch.zeros_like(who),repeat(ids9)+8,pos,who,episode,st.t)
-            out=net.denoiser(z,code,prev,mem,fix,episode,valid,pos,run)
-            if check and i==0:
-                err=float((out[0][:8,-1].float()-literal[j]).abs().max())
-                print("AP1.6 vectorized vs literal",name,err,flush=True)
-                torch.testing.assert_close(out[0][:8,-1].float(),literal[j],atol=.005,rtol=.01)
-            add(row,name,errors(reader,*target,out))
+        finally:
+            hook.remove()
+        assert len(outputs)==2
+        for j,name in enumerate(("own","none")):
+            assert torch.equal(outputs[j][0][:,-1].float(),literal[j])
+            add(row,name,errors(reader,*target,outputs[j]))
+        if verify:
+            print("matched noise and inputs at all levels; AP1.6 scored by literal judge",flush=True)
         rows.append(row)
     h=net.outcome.features(w["before"][0],None)
     actual=c["reward"][0]
@@ -266,7 +277,7 @@ def parent_batch(net,cfg,eps,reader,g,check=False):
 
 
 @torch.no_grad()
-def assess(who,amount=96,batch=3,offset=0):
+def assess(who,amount=96,batch=1,offset=0):
     assert GPU and who in ("parent","poor","clean","good")
     if who=="parent":
         p=HIST/"ckpt_01.pt"

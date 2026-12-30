@@ -85,7 +85,20 @@ def collect_answers(net,before,after,eps,filed=None):
         dates=np.stack([p["cut"]-1,p["cut"],p["q"]],1)
         old=np.repeat(p["s"][:,None,:],3,1)
         ans=ask_at(net,pre,post,dates.reshape(1,-1),old.reshape(1,-1,2),stored)[0].reshape(-1,3,2,2,8)
-        data.append(dict(ages=age,rays=pixels,pair=ans,previous=prev))
+        # Supplemental, after the primary readouts. More ages and a reference substitution.
+        dates=np.arange(3,1001,4)
+        lag=np.asarray([1,2,4,8,12,16,24,32,48,64,128,256,512])
+        past=(dates[:,None]-lag).clip(min=0)
+        extra=ask_at(net,pre,post,dates[None],past[None],stored)[0,:,:,1]
+        # Only the earlier reference changes. Each group uses the same clock, exposure and instrument.
+        b=(i+1)%len(after)
+        j=torch.as_tensor(past,device=DEV).long()
+        ref=after[b,j].float()
+        if filed is not None:
+            ref=torch.where((j//T<torch.as_tensor(dates,device=DEV)[:,None]//T)[...,None],filed[b,j].float(),ref)
+        wrong=net.space(after[i,torch.as_tensor(dates,device=DEV)],ref,torch.as_tensor(dates,device=DEV)[:,None]-j)
+        data.append(dict(ages=age,rays=pixels,pair=ans,previous=prev,extra=extra,stamp=dates,lags=lag,
+                         reference_swap=wrong.cpu().numpy(),source_swap=np.array([eps[b].shard,eps[b].slot])))
     return data
 
 

@@ -1,5 +1,7 @@
 # Can the same unaltered Mamba be taught better?
 
+> **Paused for design discussion.** Only the [initialization and arithmetic checks](weight_math.json) were performed on CPU. The training arms were not run.
+
 The short geometry-only learner and the control that withheld the ordinary world gradients both improved displacement on the drifting instruments. In the matched full model the explicit motion gradient entering the fourth and sixth mixers was only around 0.1% of the world gradient on the new core. The final position projection got roughly equal contributions. The two comparisons still differ in how the sensor projection is initialized. The remaining access and coordinate experiments have not yet been judged. This conditional check changes no network, state, observation, activation of a separate reader, task, target or inference rule.
 
 ## Choice before results

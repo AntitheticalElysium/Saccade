@@ -1,5 +1,7 @@
 # Reproducing the spatial-belief experiments
 
+> **Paused for design discussion.** These commands document completed work. They are not a queue or authorization to resume testing. Read [the input limitation](NATIVE.md) before interpreting any trained spatial result.
+
 These are individual commands for a separate checkout with the original recordings, parent model, Python environment and [29 December artifacts](../20261229_spatial_learning/REPRODUCE.md). Results use the archived AP1.6 implementation identified by the checkpoint. There are **no** edits to the working agent. Every machine result linked from the report is a measurement receipt. The raw trajectory arrays, model weights, solver scratch matrices and logs in both run folders are excluded from version control. Keep the original result files for comparison. A previous activation with a different layout is not an acceptable substitute for an intervention control.
 
 The two GPU entry points check the other experiments and take the same lock. Use only one at a time, with no other model on the card. A Linux machine with a user service manager, CUDA environment and the same kernel package is required to reproduce the GPU arm. The reference proofs and grading can run on the processor. Use a cgroup for host memory on the instrumented jobs. We ran with a single CPU thread for numerical libraries and a maximum of roughly 8 GiB for the largest command.
@@ -197,3 +199,30 @@ run_spatial_gpu private_new30.py development-young development-youngjoint
 ```
 
 Here the CPU line test verifies the saved values first. The accelerator version then includes the two separate sets of earlier archived walks. The temporary recurrent array extraction for the second pair of new models is verified in a temporary working directory and automatically released after reduction. Its numerical digest accompanies the report. The programs read all required checkpoint data from their own run or from the checked parent and never replace the canonical model.
+
+## The last authorized comparison
+
+The matched set uses the previously graded `restart-reset` cell. The two isolated-gradient cells require the [memory-safe backward](zero30.py). Unlike a new learning rule that treatment has exactly the same ordinary output and motion-only derivatives as the original detach, including whether a parameter received a gradient. A direct detach failed for memory before completing even one group. The failed [garbage collection check](release_graph30.py) is retained for diagnosis only. No process is configured to restart it.
+
+```sh
+run_spatial_gpu zero30.py test
+run_spatial_gpu zero30.py lesson
+run_spatial_gpu develop30.py bridge.json first
+run_spatial_gpu zero30.py together
+# Each trained cell used this existing evaluation
+for arm in lesson first together
+do
+    run_spatial_gpu assess30.py read bridge.json "$arm"
+    "$p" "$m/assess30.py" grade "bridge-$arm"
+done
+"$p" "$m/readset30.py" bridge
+"$p" "$m/bridge_table.py"
+```
+
+Remaining design sketches and preflights are on hold. No native-only learning arm, new sensor ordering challenge, timed-input training, reweighted training or integrated alternative coordinate fit followed this comparison. See [discussion boundary](NATIVE.md) for exactly what was computed.
+
+## What is and is not included
+
+The current study has 30 completed single-objective fits in the matched mixer, date, credit, timing and dose series, including their explicit reference variants. There were two starts per condition. The separate rule decomposition trained four operations twice. The main shared-world comparison includes three short starts, two newly developing worlds, and three additional short treatments in the last factorial comparison (the fourth cell reuses the fresh reset). Historical controls and numerical preflights are not additional independent training seeds. The tables report variations over walks under the tested fits. The follow-up comparisons are not corrected for trying several ideas.
+
+The initial scheduling conditions changed when the user paused the study. These historical plans remain for the record only. [Integrated axes](INTEGRATION.md) received numerical checks, [input initialization and objective scaling](WEIGHT.md) received an arithmetic and initial-state check, and [sensory phases](PHASES.md) received a CPU feasibility check. None had an experimental training run. The proposed [sensor transfer check](TRUST.md) was not run. There is no queued follow-up.

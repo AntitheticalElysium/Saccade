@@ -1,5 +1,7 @@
 # Conditional test of one state with two sensory inputs
 
+> **Paused for design discussion.** Only the [CPU feasibility checks](phase_cpu.json) were performed. No training run tested this sequence design.
+
 The [controlled restart](BRIDGE.md) has shown a gain in the actual Mamba on a displacement task when other training signals are removed. Those runs destroy other predictions. Earlier injection with all losses did not give useful correction. The other coordinate and weighting selections have yet to run. If those do not yield a working shared state, there is **one alternative organization** worth a test. Change how measurements use the recurrent sequence. Do not add a spatial recurrence, permanent learning objective, private memory, extra layer or new parameter.
 
 ## Principle

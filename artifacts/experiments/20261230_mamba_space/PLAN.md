@@ -1,5 +1,7 @@
 # Can Mamba hold and revise the spatial belief?
 
+> **Paused for design discussion.** The performed tests and the limits of their interpretation are in [RESULTS](RESULTS.md). All spatial learners received an added programmed comparison. See [the input audit](NATIVE.md).
+
 30 December local time. Scope restricted to the user's question about the recurrent state, its initial conditions, capacity and revision of earlier places. No change to Saccade, the gaze controller, motors, data collection, deployed components or a training queue. The other branches of the preceding work stay stopped. The independent set of 192 walks is incomplete and remains sealed. Use no FINAL data.
 
 ## What was confounded

@@ -1,5 +1,7 @@
 # Test the coordinate result inside AP1.6
 
+> **Paused for design discussion.** Only the numerical [coordinate check](conventions.json) was performed. The integrated placements were not fitted. The earlier [isolated study](AXES.md) is separate.
+
 The [isolated neural test](AXES.md) implicated coordinates in loss of an existing relationship while both sites were gone. It adds no state to use the same convention for what goes into Mamba and what comes back out. Test this **one factor** under the actual losses. This is a transfer experiment. It is not a comparison of the best of a sweep against the previous architecture.
 
 - Keep the baseline fresh belief in a mature world, 1,800 steps, all observations held fixed. Always use the original sensor entry at mixer 4, even if the pending access experiment suggests something else. Keep all ordinary world gradients and displacement credit on. Match [restart](LOCK.md) exposure exactly. Do not change the two leading developmental arms.

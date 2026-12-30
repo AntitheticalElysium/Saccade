@@ -48,6 +48,12 @@ deleted; each names the claim it retires.
   generated-fit one-step control. Neither is an actor or information-theoretic ceiling; see the
   2026-09-29 correction below. Existing JSON files retain their historical meaning. The generated-fit factual readout uses a true root token followed by generated successors; the all-action readout uses generated one-step successors. For the 18k corrt and fmamba worlds, version-2 physical and historical true-fit metrics reproduce the old JSON exactly (maximum absolute delta 0.0); all five LDAD historical true-fit fact grids also reproduce exactly.
 
+## 2026-12-30 — What Mamba learns when supplied geometric comparisons
+
+Paused for design discussion after the final matched input and loss comparison. The added sensor computation chose past cameras and supplied signed geometric disagreements. The native-input learning hypothesis remains open. With those features, six ordinary Mamba mixers integrated movement when trained on geometry alone. In the full world neither reopening nor restarting or enlarging Mamba solved drift through the direct projection. Two new worlds saw the same 2,764,800 frames each. On severe drift, 256-step error was 132.59 cm from the reported path, 132.69 cm with the shared direct read and 106.29 cm with the explicit update. The latter improved earlier placement reliably. Further improvement in the distance between two already hidden objects did not replicate on both additional panels.
+
+[Findings](20261230_mamba_space/RESULTS.md) · [Which computations we supplied](20261230_mamba_space/NATIVE.md) · [Last comparison](20261230_mamba_space/BRIDGE.md) · [Settings and reproduction](20261230_mamba_space/REPRODUCE.md) · [Prior study](20261229_spatial_learning/INITIAL.md)
+
 ## 2026-12-28 — AP1.6, an active spatial belief and the AW1.6 motor
 
 Separate evidence that an old observation is available, that its location can be reinterpreted, and that the answer helps a prediction. The frozen maze agent's belief hardly responds to changing an address in the spatial archive. A learned interpretation on recorded walks helps project misplaced old rays. The initial apparent improvement in the separation of two landmarks after both disappeared did not replicate. The stronger tests include changing the axes, exchanging object identities, denying access to old coordinates, and declining a spatial read altogether. These are CPU experiments on closed checkpoints and recordings. The running training recipe and its launch files are unchanged.

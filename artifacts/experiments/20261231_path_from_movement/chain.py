@@ -22,8 +22,6 @@ def compose(rs):                                                               #
     p = np.zeros((len(rs) + 1, 3))
     for i, (x, y, t) in enumerate(rs): c, s = np.cos(p[i, 2]), np.sin(p[i, 2]); p[i + 1] = p[i] + [c * x - s * y, s * x + c * y, t]
     return p
-LAGS = [")]
-exec(head)
 LAGS = [1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 128, 256, 512]; wrap = lambda x: (x + np.pi) % (2 * np.pi) - np.pi; nm = lambda x: np.linalg.norm(x, axis=-1)
 def load(u, case="poor"):
     out = []

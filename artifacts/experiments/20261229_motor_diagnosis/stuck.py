@@ -34,6 +34,18 @@ def beside(L, s):
     return [n for n in ((s[0] + a, s[1] + b) for a, b in ((0, 1), (1, 0), (0, -1), (-1, 0))) if 0 <= n[0] < len(L) and 0 <= n[1] < len(L) and L[n]]
 
 
+def spinning(yaw, xy, least=2 * np.pi):
+    """The steps of every stretch in which the body turns one way for more than a full circle without going a metre."""
+    d, on, s = np.diff(yaw), np.zeros(len(yaw) - 1, bool), 0
+    while s < len(d):
+        e = s
+        while e < len(d) and np.sign(d[e]) == np.sign(d[s]) and abs(d[e]) > 0.05 and np.linalg.norm(xy[e + 1] - xy[s]) < 1:
+            e += 1
+        on[s:e] = abs(yaw[e] - yaw[s]) > least
+        s = max(e, s + 1)
+    return on
+
+
 def distances(L, goal):
     D, queue = np.full(L.shape, 999), deque([goal])
     D[goal] = 0

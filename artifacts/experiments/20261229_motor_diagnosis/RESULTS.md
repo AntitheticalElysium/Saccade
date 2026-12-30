@@ -1,13 +1,13 @@
 # What is wrong with the maze motor: it forgets the walls, not its intentions
 
-**For:** the user and Codex. 29 December 2026. December's motor (one training), played and read again; [plan and marks](PLAN.md), all written before the results they judge. What the literature measured about corrected games is on [its own page](LITERATURE.md).
+**For:** the user and Codex. 29 December 2026. December's motor (one training), played and read again; [plan and marks](PLAN.md), written before the results they judge (the table of section 2 was found by exploring, then held in large mazes and in a second motor). What the literature measured about corrected games is on [its own page](LITERATURE.md).
 
 ## Short answer
 
 - **It isn't a problem of intention.** The motor does hesitate, turning left and right on the spot in 27% of its steps. But when it is made to keep to its own choice, it no longer hesitates and scores no more.
 - **It knows where the thing is, and not how to get there.** It remembers things for as long as you like, but a wall for about four frames, the span of its direct view of the past. Older walls are in its memory, and it doesn't look them up.
 - **So it heads for the thing, and gets stuck behind walls,** like a fly at a window.
-- **Corrected games were not the cure:** a third of its lessons came from them. A motor that never had one has the same weakness, to the same degree.
+- **Corrected games didn't cure it:** a third of its lessons came from them, and a motor that never had one has the same weakness. They do cure another failure, turning on the spot for ever ([section 5](#5-does-it-need-its-own-games-corrected-they-help-for-one-thing-the-recordings-never-show)).
 
 ## 1. Hesitating is a symptom
 
@@ -68,9 +68,22 @@ The scripted teacher never hesitates. It keeps no intention either: it decides a
 - **Not the lessons' draw:** a lesson shows 5,120 memories drawn at random. The same planner answers 98 to 100% of them from that draw.
 - **Not only its own unfamiliar games.** The weakness shows on recorded walks, where nothing it does matters. There is a part of it all the same: the first time it stands in a square, it takes the right side in 60% of its own games' moments against 69% on recorded walks with the same angles, 8 points less [2, 14] (`in_memory.py first`).
 
-## 5. Does it need its own games, corrected?
+## 5. Does it need its own games, corrected? They help, for one thing the recordings never show
 
-*The control is training (started 13:33, about 85 minutes): December's motor again with everything the same, but its own corrected games never join its lessons. Its first 50 updates repeat December's to the fifth digit. [Marks](PLAN.md#the-second-question-does-it-need-its-own-games-corrected) are set.*
+December's motor was trained once more with everything the same, except that its own corrected games never joined its lessons ([marks](PLAN.md#the-second-question-does-it-need-its-own-games-corrected); its first 50 updates repeat December's to the fifth digit). 48 official small mazes, paired:
+
+| How it plays | With corrected games | Only watched | Difference |
+|---|---:|---:|---:|
+| Its likeliest command (the mark's reading) | 16.3 | 11.8 | **−4.5** [−7.6, −1.6] |
+| Commands drawn from its probabilities | 14.9 | 12.8 | −2.0 [−3.9, −0.1] |
+
+- **By the mark set before the run, corrected games matter.** This goes against what I expected.
+- **What they cured is another failure.** Taking its likeliest command, the motor that only watched turns round and round on the spot in 32% of its steps, for over half the game in 17 of 48 mazes. With corrected games: 1.5%, and never. The recorded walks hold almost none of it (0.03% of their steps), so nothing there could teach it to stop. Drawing the commands breaks
+  most spins (2%).
+- **They didn't cure the walls** (section 2), and on recorded walks the motor that only watched does slightly better: 71.5% like the teacher against 70.2%.
+- **In practice games,** drawn, the last ten rounds: −2.4 [−4.0, −0.8] in small mazes, −1.0 [−1.7, −0.3] in large ones. Before that, no difference.
+
+So experience of its own mistakes is worth something, about 2 to 4.5 points here. A teacher's corrections are one way to get it; practising in dreams, as Dreamer does, is another. One training each.
 
 ## What this can't tell
 

@@ -36,7 +36,7 @@ One dose is AP1.7's pilot: 2,500 updates of 16 walks by 64 steps. Metres off (de
 | **AP1.7's lesson, with the counted place as a sense** | 0.03 | 0.44 | 0.67 | 0.99 | **1.62** (4°) |
 | *The sensor added up, by hand* | *0.03* | *0.22* | *0.36* | *0.58* | *1.33 (4°)* |
 
-- **A step is 0.35 m long.** With the position by squared error, the learner no longer knows its last step.
+- **A step is 0.35 m long.** With the position by squared error, the learner no longer knows its last step. It is somewhat better at 64 steps (6.6 m against 9.4), and no better than chance on heading at 256.
 - **Why:** by Codex's own measurement in AP1.7, that lesson makes the pull on Mamba 2,000 times weaker for the last 4 steps, and ten times stronger beyond 64.
 
 ## 3. About the "360 times"

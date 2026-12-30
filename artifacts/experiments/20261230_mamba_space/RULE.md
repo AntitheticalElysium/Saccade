@@ -32,3 +32,14 @@ There are three lessons.
 3. Distinguishing the two proposals is less important here. Averaging them within a step still gives each date a specific direction to update, and the state can still change its mind selectively. This contrasts with averaging the encoded comparisons and withholding the explicit time directions. The difference in mild placement is −0.61 [−1.57,+0.34] points, severe +0.11 [−0.78,+1.06]. At 256 steps on severe motion, the average proposal still costs 3.17 [2.05,4.34] cm. These are not equivalence tests.
 
 The reference's greater correction has a small cost in accurate conditions. Last-observation-only scored 99.85% there vs 98.77% for the original. A distribution with only accurate movement rewards doing nothing. These measurements cannot infer that a trained neural recurrence is incapable of discovering a related operation, or that general belief has to live elsewhere.
+
+## What exactly is different even at identical initialization?
+
+Consider one measured relation at a time. Let d be the difference of its two date codes in the same weighted coordinates, and let U be the current two by 24 state in those coordinates. The input network supplies the strength g and an estimate z that already includes that strength. The actual rank-one update and its action on a question k are
+
+    U'   = U + (z − g U d) dᵀ
+    U' k = U k + (z − g U d) (dᵀ k).
+
+If k is orthogonal to d, its answer is unchanged by that measurement. If z equals g times what the agent already predicted, nothing is added. For a repeated, normalized d, and z = g times a fixed target, the response along d moves a fraction g toward the target on each observation. Plain addition accumulates the same report again, even if it already agrees. The actual computation uses two proposals together. Nearby dates may share a component, so selectivity is not perfect. No argument here says an old report is true or that the rule knows the identity of an object.
+
+A single SISO Mamba head has a shared, input-dependent attenuation of its matrix and incoming terms based on its current and immediately preceding inputs. It has no identical subtraction of the current answer *at the selected date pair* in that one layer. Earlier layers can inform a later write, so this distinction in operations does not prove an impossibility. The six-mixer experiments show that several ordinary layers do learn useful integration. The issue is how much of the storage, addressing, correction and readout they have to learn while also doing other jobs. The small rule makes a particular calculation economical and gives displacement error a direct route to its weights. It is a prior about which changes should interact. Sharing a per-world experience log is compatible with either organization.

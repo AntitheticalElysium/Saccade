@@ -184,3 +184,16 @@ The input tests read the learned adapter, with no change to training. The first 
 "$p" "$m/stages30.py" restart-warm restart-reset restart-large development-young development-youngjoint
 run_spatial_gpu stages30.py restart-warm restart-reset restart-large development-young development-youngjoint
 ```
+
+## Two origins for a change to the estimate
+
+```sh
+"$p" "$m/revisit30.py" development-youngjoint
+"$p" "$m/line30.py" development-youngjoint development-young
+run_spatial_gpu line30.py development-youngjoint development-young
+run_spatial_gpu propagate30.py development young good,poor
+run_spatial_gpu propagate30.py development youngjoint good,poor
+run_spatial_gpu private_new30.py development-young development-youngjoint
+```
+
+Here the CPU line test verifies the saved values first. The accelerator version then includes the two separate sets of earlier archived walks. The temporary recurrent array extraction for the second pair of new models is verified in a temporary working directory and automatically released after reduction. Its numerical digest accompanies the report. The programs read all required checkpoint data from their own run or from the checked parent and never replace the canonical model.

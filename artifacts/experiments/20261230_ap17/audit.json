@@ -1,0 +1,63 @@
+{
+  "splits": {
+    "train": 2880,
+    "monitor": 48,
+    "dev": 96,
+    "final": 96,
+    "turns": 48,
+    "probe": 240
+  },
+  "tape_frames": 18432,
+  "first_2560_world_visits": {
+    "clean": 864,
+    "good": 824,
+    "poor": 872
+  },
+  "poisoned_world_geometry": "student and teaching stream identical",
+  "motion_reference_max_m": 5.6745419972559025e-06,
+  "motion_reference_max_rad": 1.1715728750666944e-06,
+  "projection": {
+    "n": 47235,
+    "max": 0.015425489700531148,
+    "mean": 9.086725703880385e-05
+  },
+  "vertical_control": {
+    "range_m": 0.007237792015075684,
+    "maximum_cells": 4.579620938404242e-05,
+    "planar_p999": 0.0020499552666228727
+  },
+  "wrong_sign_projection_median": 4.1490002767374285,
+  "density_max_difference": 8.539932090378954e-07,
+  "literal": {
+    "normal": {
+      "key": 3.725290298461914e-07,
+      "what": 1.0132789611816406e-06,
+      "n": 2132
+    },
+    "moments": {
+      "key": 2.682209014892578e-07,
+      "what": 7.152557373046875e-07,
+      "n": 26
+    },
+    "shuffle": {
+      "key": 3.725290298461914e-07,
+      "what": 9.5367431640625e-07,
+      "n": 2132
+    }
+  },
+  "query_fields": [
+    "look",
+    "sharp",
+    "ray",
+    "notes",
+    "light",
+    "moved",
+    "command",
+    "told",
+    "belief",
+    "came",
+    "surprised",
+    "executed",
+    "where"
+  ]
+}

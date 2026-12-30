@@ -1,0 +1,39 @@
+{
+  "tensors": 1640,
+  "elements": 188288410,
+  "max_difference": 6.280530780553818,
+  "mismatches": 1200,
+  "examples": [
+    [
+      "root.model.perception.light.0.weight",
+      2.9802322387695312e-08
+    ],
+    [
+      "root.model.perception.light.0.bias",
+      2.9802322387695312e-08
+    ],
+    [
+      "root.model.perception.light.2.weight",
+      5.587935447692871e-08
+    ],
+    [
+      "root.model.perception.light.2.bias",
+      1.4901161193847656e-08
+    ],
+    [
+      "root.model.perception.p_layers.0.weight",
+      6.332993507385254e-08
+    ]
+  ],
+  "training_records": [
+    true,
+    false,
+    false
+  ],
+  "resets": 16,
+  "peak_training_gib": 2.7426414489746094,
+  "peak_host_gib": 3.7994308471679688,
+  "seconds_plain": 3.5027042579264767,
+  "seconds_with_eye": 4.667397970755701,
+  "signature": "dbb8e86357fd2a7d9c331d67cf083a9beb9189799ac6b1d329c18b1e52f1c63d"
+}

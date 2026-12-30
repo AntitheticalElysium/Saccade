@@ -30,6 +30,7 @@ One dose is AP1.7's pilot: 2,500 updates of 16 walks by 64 steps. Metres off (de
 | AP1.7 itself | 0.04 | 1.43 | 5.83 | 10.95 | 10.64 (90°) |
 | **AP1.7's lesson, movement only** | 0.05 | 0.92 | 3.52 | 9.36 | **10.32** (91°) |
 | ... twice the dose | 0.04 | 0.59 | 2.68 | 8.31 | 10.13 (90°) |
+| ... three times | 0.01 | 0.40 | 1.96 | 7.23 | 10.05 (90°) |
 | Position by squared error, its uncertainty apart | **0.77** | 2.09 | 3.73 | 6.56 | 9.47 (85°) |
 | ... twice the dose | 0.60 | 1.74 | 3.09 | 5.40 | 9.28 (85°) |
 | The same for the heading too | 0.55 | 2.57 | 4.20 | 6.76 | 10.01 (84°) |
@@ -46,6 +47,6 @@ Codex found the lesson 360 times more sensitive to a metre of error at 1 step th
 ## What this can't tell
 
 - **Nothing about recognising a place,** or revising where two hidden places lie. Counting steps isn't understanding space. AP1.7 couldn't show either: an agent 10 m off can't be seen correcting a drift of 1.3 m.
-- **Whether a full training would teach the counting.** Two doses of ten were tried. A smaller learning rate, longer lessons or another start might too.
+- **Whether a full training would teach the counting.** Three doses of ten were tried. Its reach grows, slowly: at 64 steps 9.4, 8.3, then 7.2 m; nothing yet at 256. A smaller learning rate, longer lessons or another start might too.
 - **What Codex's run will give in the whole agent,** which also sees. Its own snapshots will say.
 - *Both freed* was stopped after one dose and *position* after two, to leave the machine to Codex's training.

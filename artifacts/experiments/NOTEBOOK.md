@@ -48,6 +48,12 @@ deleted; each names the claim it retires.
   generated-fit one-step control. Neither is an actor or information-theoretic ceiling; see the
   2026-09-29 correction below. Existing JSON files retain their historical meaning. The generated-fit factual readout uses a true root token followed by generated successors; the all-action readout uses generated one-step successors. For the 18k corrt and fmamba worlds, version-2 physical and historical true-fit metrics reproduce the old JSON exactly (maximum absolute delta 0.0); all five LDAD historical true-fit fact grids also reproduce exactly.
 
+## 2026-12-30 — AP1.7 from scratch on Memory Maze
+
+Stopped at the agreed 2.56M observations. One shared archive, native RGB-D and local motion, three Mamba rounds over all eligible moments and patches, predictive eye in shadow, learned relative pose and uncertainty in the shared belief. Against 96 DEV mazes, the 256-step error was 10.63 m versus 1.33 m by accumulating the impaired instrument. The supplied earlier state helped, while denying the three searches barely changed localisation. A 0.50 m apparent improvement on hidden pairs persisted with the wrong pairs. Hidden-surface colour error rose 80% over the same-age AP1.6 with its privileged geometry. The full run remains on hold. The pilot is isolated from canonical code.
+
+[Decision and evidence](20261230_ap17/RESULTS.md) · [Spatial test](20261230_ap17/SPATIAL.md) · [World and eye](20261230_ap17/PREDICTIONS.md) · [Reproduction](20261230_ap17/REPRODUCE.md) · [Per-maze results](20261230_ap17/by_maze.csv)
+
 ## 2026-12-30 — What Mamba learns when supplied geometric comparisons
 
 Paused for design discussion after the final matched input and loss comparison. The added sensor computation chose past cameras and supplied signed geometric disagreements. The native-input learning hypothesis remains open. With those features, six ordinary Mamba mixers integrated movement when trained on geometry alone. In the full world neither reopening nor restarting or enlarging Mamba solved drift through the direct projection. Two new worlds saw the same 2,764,800 frames each. On severe drift, 256-step error was 132.59 cm from the reported path, 132.69 cm with the shared direct read and 106.29 cm with the explicit update. The latter improved earlier placement reliably. Further improvement in the distance between two already hidden objects did not replicate on both additional panels.

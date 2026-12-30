@@ -6,6 +6,7 @@ For each target compare draws that happened to offer a qualifying sighting and t
 from startup import *
 import pictures17 as Q, score17 as CS, selection17 as SEL, replay17 as R, world17 as W
 import drawing as G
+import offer_trace17 as OT
 import time
 from dataclasses import replace
 from functools import lru_cache
@@ -40,6 +41,7 @@ class Revisit:
         self.net=net
         self.original=Q.Grader(net,reader,offset,eps,("own","trusted"),"poor",1)
         self.data=[]
+        self.trace=[]
         self.control=False
         self.offset=offset
 
@@ -56,7 +58,10 @@ class Revisit:
         for j,step in enumerate(SEEDS):
             alternate=another(self.net,live,t,a,seed+step)
             self.original.data=[]
-            self.original(eps,k,t,live,replace(a,draw=alternate),seed)
+            observers=[]
+            with patch.object(Q,"Active",OT.observe(observers)):
+                self.original(eps,k,t,live,replace(a,draw=alternate),seed)
+            self.trace.extend(OT.evaluate(observers,self.original.data,k))
             for row in self.original.data:
                 who,at=map(int,(row["id"][0,0],row["time"][0,0]))
                 ix=np.flatnonzero(np.isin(row["kind"][0],[1,4]))
@@ -85,12 +90,13 @@ def collect():
             item=Revisit(net,reader,i,group)
             R.play(net,group,"poor",item,skip_answers=True)
             assert item.control
-            R.pack(path,data=np.array(item.data),checkpoint=stamp)
+            R.pack(path,data=np.array(item.data),trace=np.array(item.trace),checkpoint=stamp)
             print(i+len(group),len(item.data),round(time.monotonic()-timer,1),round(torch.cuda.max_memory_allocated()/2**30,2),flush=True)
 
 
 def grade():
     pool={}
+    traces=[]
     for i in range(0,96,4):
         with np.load(Q.DEST/"poor"/f"group{i:02d}.npz") as z:
             keep=np.flatnonzero(np.isin(z["kind"],[1,4]))
@@ -100,12 +106,14 @@ def grade():
             stamp=z["checkpoint"]
         with np.load(OUT/f"{i:02d}.npz") as q:
             assert q["checkpoint"]==stamp
+            traces.append(q["trace"])
             for m,t,k,j,r,u,v in q["data"]:
                 row=pool[int(m),int(t),int(k)]
                 assert not len(row[int(j)])
                 row[int(j)]=[r,u,v]
     assert len(pool)==11349
     rows=[]
+    tr=np.concatenate(traces)
     for m in range(96):
         array=np.array([v[:4] for k,v in pool.items() if k[0]==m and v[4]>0],float).reshape(-1,4,3)
         offered=array[:,:,0]>0
@@ -120,6 +128,12 @@ def grade():
             row[s+".with"]=avg(a)
             row[s+".without"]=avg(b)
             row[s+".saved"]=avg(b-a)
+        for which,tag in enumerate(("own","trusted")):
+            sel=tr[(tr[:,0]==m)&(tr[:,2]==which)]
+            for i,key in enumerate(("concentration","mass","nonnull","all_older")):
+                row[tag+"."+key]=avg(sel[:,5+i])
+            for layer in range(4):
+                row[tag+".concentration"+str(layer)]=avg(sel[sel[:,3]==layer,5])
         rows.append(row)
     result=CS.stats(rows)
     assert result["switch"]["n"]==9944

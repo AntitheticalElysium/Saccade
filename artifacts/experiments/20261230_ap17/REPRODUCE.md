@@ -64,3 +64,11 @@ bash "$a/run.sh" cpu pressure17.py
 bash "$a/run.sh" gpu offers17.py collect
 bash "$a/run.sh" cpu offers17.py grade
 ```
+
+The four earlier readouts were actually batched in one process with `development17.py read` on GPU and `development17.py grade` on CPU. This avoids repeatedly loading the pinned package and yields the same named reports.
+
+### Portable numbers
+
+[by_maze.csv](by_maze.csv) contains compact contributions to the estimates, with one row per independently sampled maze. Each quantity has a `_sum` and a `_n` column. Sum the first and divide by the sum of the second. Do not average across all columns indiscriminately. In paired resampling use the same sampled maze indices for both sides, including their counts. [portable17.py](portable17.py) checks the export against the reported primary, visual and eye estimates. The `head_m` columns give mean translation errors by age. `step_m` uses accumulated readings. `poor` is the intact primary arm, `off` silences the three Mamba reads, `moments` leaves them the whole-moment candidates and `shuffle` scrambles the binding of their visual bundles. `head_deg` is absolute angle error. `rev` is the reduction of hidden-pair distance error, with a positive number favouring the later belief. `right` and `wrong` are the probabilities of a reward on the two kinds of first contact. The image columns use the selected uniform or surface panel. For `eye`, `normal` is the intact candidate, `off` silences that candidate's direct memory read, and `shuffle` breaks key to value binding. The original checkpoint and per-observation recordings stay on the research workstation.
+
+From a copy of the repository without the original weights, use `python3 verify_public.py` inside this directory. It checks 149 reported quantities against the per-maze contributions, plus the number of training records and selected control receipts, with only the Python standard library. It cannot rerun the model or re-create the hidden observation masks.

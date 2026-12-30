@@ -32,3 +32,17 @@ dose (2,500 updates of 16 x 64), then three times that.
 **My expectation:** none keeps a path at one dose, or only *both freed* does, because position depends on heading.
 
 **What it can't tell:** anything about recognising places. Adding up one's own movement isn't understanding space. One seed. Learning rates are kinder than AP1.7's (3e-4 for Mamba, 1e-3 for the rest), so failure here is stronger evidence than success.
+
+---
+
+# A positive control: the counted place as one more sense
+
+*Added at 00:32, after the first dose of the three lessons (256 steps back: 10.3, 9.5 and 10.0 m; none keeps a path), before this result.*
+
+**What is still open:** either Mamba can't *count* its steps at this dose, or the head can't *read* a relation out of two states even when the place is in them. **Counted:** the same learner with AP1.7's lesson, which also feels where its own impaired steps, added up, have taken it since the start (forward, left, direction). That sum is
+the sensor's own, with all its drift. It is step 1 of [our design of 27 December](../../../saccade/design/PLACE.md) ("the place I believed in moves along"), which AP1.7 asked Mamba to learn instead.
+
+| 256 steps back, one dose | Then |
+|---|---|
+| Under 3 m (the sensor added up: 1.3 m) | The head and the lesson work. Counting is what isn't learned |
+| Still about 10 m | The readout is at fault, whatever Mamba holds |

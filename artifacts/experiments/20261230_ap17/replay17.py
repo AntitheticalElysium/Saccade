@@ -40,7 +40,7 @@ def pack(path,**items):
     tmp.replace(path)
 
 
-def ask_at(net,before,after,when,which):
+def ask_at(net,before,after,when,which,filed=None):
     """Answer on named earlier encounters only after the causal replay. Multiple references allowed."""
     n=len(after)
     current=torch.as_tensor(when,device=DEV).long()
@@ -48,7 +48,12 @@ def ask_at(net,before,after,when,which):
     lag=current[...,None]-old
     if (lag<0).any():
         raise ValueError("reference is in the future")
-    source=batch_take(after,old)
+    source=batch_take(after,old).float()
+    # Within a block the head received the current percept-state precision.
+    # An older reference must be read from the actual (bf16) archive, as in training.
+    if filed is not None:
+        older=old//T<current[...,None]//T
+        source=torch.where(older[...,None],batch_take(filed,old).float(),source)
     y=[]
     for scene in before,after:
         answer=net.space(batch_take(scene,current),source,lag)
@@ -59,21 +64,22 @@ def ask_at(net,before,after,when,which):
     return torch.stack(y,-2).cpu().numpy()
 
 
-def collect_answers(net,before,after,eps):
+def collect_answers(net,before,after,eps,filed=None):
     data=[]
     for i,e in enumerate(eps):
         pre,post=before[i:i+1],after[i:i+1]
+        stored=None if filed is None else filed[i:i+1]
         t=SEL.DATES
         h=np.stack([np.maximum(t-lag,0) if lag!="first" else np.zeros_like(t) for lag in SEL.TAGS],-1)
-        age=ask_at(net,pre,post,t[None],h[None])[0]
+        age=ask_at(net,pre,post,t[None],h[None],stored)[0]
         rays=SEL.maps(e)
         src,cell,at,dest=rays.T
-        pixels=ask_at(net,pre,post,at[None],src[None,:,None])[0,:,0] if len(at) else np.empty((0,2,8))
-        prev=ask_at(net,pre,post,(at-1)[None],src[None,:,None])[0,:,0,1] if len(at) else np.empty((0,8))
+        pixels=ask_at(net,pre,post,at[None],src[None,:,None],stored)[0,:,0] if len(at) else np.empty((0,2,8))
+        prev=ask_at(net,pre,post,(at-1)[None],src[None,:,None],stored)[0,:,0,1] if len(at) else np.empty((0,8))
         p=SEL.slices(e)
         dates=np.stack([p["cut"]-1,p["cut"],p["q"]],1)
         old=np.repeat(p["s"][:,None,:],3,1)
-        ans=ask_at(net,pre,post,dates.reshape(1,-1),old.reshape(1,-1,2))[0].reshape(-1,3,2,2,8)
+        ans=ask_at(net,pre,post,dates.reshape(1,-1),old.reshape(1,-1,2),stored)[0].reshape(-1,3,2,2,8)
         data.append(dict(ages=age,rays=pixels,pair=ans,previous=prev))
     return data
 
@@ -180,10 +186,10 @@ def play(net,eps,case,callback=None,source=None,skip_answers=False,mode_override
             del a,v,t
         d=seq(after)
         y=seq(before)
-        items=[{} for _ in eps] if skip_answers else collect_answers(net,y,d,eps)
+        items=[{} for _ in eps] if skip_answers else collect_answers(net,y,d,eps,live.book.belief(net.denoiser.place.fields))
         m=net.denoiser.place.fields
         # The frozen earlier reference is the same representation retrieval sees. All rows from the same life.
-        filed=live.book.belief(m)
+        filed=live.book.belief(m)[:,:d.shape[1]]
         gap=float((filed-d.to(filed.dtype)).abs().max())
         assert gap==0,gap
         lp,pd=seq(logp).cpu().numpy(),seq(pay).cpu().numpy()

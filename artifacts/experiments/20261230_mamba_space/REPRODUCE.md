@@ -151,3 +151,9 @@ run_spatial_gpu both30.py study
 ```
 
 The shared audit tool first checks the complete schedule and all per-walk source digests, then compares all eligible peers, with the same estimates used for the direction check. Only paired errors with the same units enter the comparisons. The figure uses the isolated model's results, and the scripts use no on-device data beyond the saved reports when drawing.
+
+## Storage during this investigation
+
+All four private-state measurements, component readouts, movement controls and two-date scores were completely reduced and checked before releasing temporary copies. The 180 materialized matrices are reproducible transient data, about 9.6 GiB. To re-read those matrices, run the extraction commands above first. Smaller inputs, model identities, checksums, predictions and all learned model snapshots remain. The experiment directory contains the scored outputs, scripts and settings, not the original sensor corpus or large run directory.
+
+While the comparison was running, automatic Git repacks temporarily consumed disk space. I stopped the still-writing pack child of my own automatic maintenance, verified the two unfinished files were closed, unused and classified as garbage by Git, and cleared those temporary files. Repository connectivity checks succeeded before and after. No completed pack, index, object, commit, training data or user working file was removed. The later experiment commits run with automatic maintenance suppressed only on their own command lines.

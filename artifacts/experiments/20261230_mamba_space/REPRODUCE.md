@@ -157,3 +157,30 @@ The shared audit tool first checks the complete schedule and all per-walk source
 All four private-state measurements, component readouts, movement controls and two-date scores were completely reduced and checked before releasing temporary copies. The 180 materialized matrices are reproducible transient data, about 9.6 GiB. To re-read those matrices, run the extraction commands above first. Smaller inputs, model identities, checksums, predictions and all learned model snapshots remain. The experiment directory contains the scored outputs, scripts and settings, not the original sensor corpus or large run directory.
 
 While the comparison was running, automatic Git repacks temporarily consumed disk space. I stopped the still-writing pack child of my own automatic maintenance, verified the two unfinished files were closed, unused and classified as garbage by Git, and cleared those temporary files. Repository connectivity checks succeeded before and after. No completed pack, index, object, commit, training data or user working file was removed. The later experiment commits run with automatic maintenance suppressed only on their own command lines.
+
+## Later comparisons in the two developing worlds
+
+Complete the paired readings using `young` and `youngjoint`, at group 120 and the terminal group for each. Training statistics are in separate files. A numerical proof and causal tests use no extra optimization.
+
+```sh
+"$p" "$m/readset30.py" development
+"$p" "$m/checkpair30.py"
+run_spatial_gpu oldpair30.py development youngjoint young
+run_spatial_gpu later_world30.py test
+run_spatial_gpu later_world30.py geometric development youngjoint
+run_spatial_gpu later_world30.py neural development young
+run_spatial_gpu later_world30.py neural development youngjoint
+run_spatial_gpu repair30.py development youngjoint young
+run_spatial_gpu teaching30.py development young youngjoint
+run_spatial_gpu decay30.py development young youngjoint
+```
+
+The late-pair test uses identical sensor-discrepancy tapes with the bad instrument throughout. The recovery test uses the same archived walks but changes the motion signal after the boundary. Their per-walk questions differ. The only uses of true object identity are measurement and selecting intervention points. The reference data never choose an update in a trained candidate.
+
+The input tests read the learned adapter, with no change to training. The first line is a CPU measure. The second uses the same weights at intermediate ages. The GPU then verifies the measurement as received in the actual residual stream.
+
+```sh
+"$p" "$m/input30.py" study-direct study-joint restart-warm restart-reset restart-large development-young development-youngjoint dose_full_1381 dose_full_2227 pooled_full_1381 pooled_full_2227
+"$p" "$m/stages30.py" restart-warm restart-reset restart-large development-young development-youngjoint
+run_spatial_gpu stages30.py restart-warm restart-reset restart-large development-young development-youngjoint
+```

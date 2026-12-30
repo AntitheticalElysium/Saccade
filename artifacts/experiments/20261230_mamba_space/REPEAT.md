@@ -26,3 +26,17 @@ Establishing that general neural history is important to **that** revision requi
 ### Independent check before replay
 
 [Check](checkpair30.py) · [Numerical validation](pair_world_check.json). Replay the earlier, already judged study with a no-update branch, which must give the exact held answer, and an identical-update branch, which must recover the recorded answer. The native, forward and reversed calculations agreed to better than 0.0001 m including sums over distinct gaps in a walk. The transferred procedure verifies every original DEV input, the position fields, the actual endpoints and every count against the paired numerical recordings. The test measures an altered interpretation of unchanged old sensory reports. No object location enters the update itself.
+
+## Did it repeat?
+
+[Structured, all panels](earlier_pairs_development-youngjoint.json). This table grades one final reading per distinct pair and gap, severe drift. Gains are reductions in cm. Intervals resample entire walks, keeping all queries in each resampled walk together. Only walks with qualifying pairs contribute. The original DEV calculation and the independent replay match numerically, with small interval differences from the order of the bootstrap rows. The table uses the independent replay throughout.
+
+| Walks with questions | Pairs and gaps | Error from raw measurements | At disappearance | Final | Gain during absence, centers | Gain during absence, rays |
+|---|---:|---:|---:|---:|---:|---:|
+| DEV, 96/96 | 1,387 | 88.87 | 80.81 | 78.57 | +2.25 [0.46,4.01] | +2.02 [0.14,3.79] |
+| First repeat, 92/96 | 1,376 | 100.63 | 88.91 | 88.60 | +0.31 [−1.52,2.06] | −0.60 [−2.57,1.26] |
+| Second repeat, 90/96 | 1,322 | 81.85 | 74.41 | 73.64 | +0.77 [−0.97,2.44] | +1.07 [−0.80,2.83] |
+
+**The earlier improvement holds. The further improvement fails the replication rule.** On the three panels the final answer beats the raw measurement by 10.31 [6.68,14.06], 12.03 [7.77,16.44] and 8.21 [5.01,11.30] cm. All three estimates with *every* eligible time step, which put more weight on long gaps, point toward small improvement after disappearance but none resolves it. The three small, strict subsets where neither earlier object ever appeared in any newly proposed old image have center errors worsening by 4.74, 3.89 and 3.63 cm. All three intervals span zero.
+
+**Which part was necessary?** Using the true neural contribution after disappearance vs zero, keeping the same spatial estimate up to that point, changed center error by −0.02 [−0.35,0.33] cm on DEV. Exchanging the neural contribution between walks changed the intact model's relative error by −0.03 [−0.46,0.43] cm. Withholding its three moment reads within each block yielded a difference of −0.01 [−0.04,0.03] cm. Neither the complete neural state nor access to the rest of the archive has been shown necessary for the large, repeatable effect in the top table. The time at which the fork starts is crucial. Only the additional improvement **after disappearance** is tested here. A smaller neural effect on the last question is possible. The first repeat preferred true history over reset mixers by 0.69 [0.13,1.25] cm on centers, with corresponding differences of 0.17 and 0.33 cm on the other two, both unresolved.

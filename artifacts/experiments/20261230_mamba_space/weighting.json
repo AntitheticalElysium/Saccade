@@ -1,0 +1,53 @@
+{
+ "label": "weighting",
+ "base": {
+  "power": 1,
+  "border": 0,
+  "scale": 0.01,
+  "lr": 0.001,
+  "base_rate": 0.0001,
+  "seed": 1381,
+  "mode": "direct",
+  "ramp": 96
+ },
+ "arms": {
+  "weighted": {
+   "start": "fresh"
+  },
+  "present": {
+   "start": "fresh"
+  }
+ },
+ "spec": {
+  "shards": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "conditions": [
+   "good",
+   "poor",
+   "clean"
+  ],
+  "groups": 120,
+  "batch": 6,
+  "micro": 2,
+  "frames": 960,
+  "length": 64,
+  "order": 61093,
+  "measure": false,
+  "save_every": 4,
+  "training_code": "b7813c63c619715266cb1f3e9cbacfd16f04310ffb01d0c30bec9804d9869b20"
+ },
+ "keep": [
+  40,
+  80
+ ]
+}

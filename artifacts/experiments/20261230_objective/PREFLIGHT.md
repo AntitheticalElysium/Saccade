@@ -1,6 +1,6 @@
 # Before changing the world
 
-The prior AP1.7 had a median early-to-late imbalance in output errors. Its earlier report's factor of roughly 360 compared *mean derivative norms with respect to position in metres* at ages 1 and 256. It did not measure the signal reaching any shared weights.
+The prior AP1.7 had an early-to-late imbalance in output errors. Its earlier report's factor of roughly 360 compared *mean derivative norms with respect to position in metres* at ages 1 and 256. It did not measure the signal reaching any shared weights.
 
 ## Real training graphs
 
